@@ -29,6 +29,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The picture on a photo item is 32 x 32 pixels in a white frame instead of 8 x 8, so a held photo shows what is on it.
 - The photo window fits its picture, with no empty space around a wide or tall photo.
 - A camera's flash brightly lights everything within about 8 tiles for a moment, for everyone around, and the photo is taken in its light.
+- Items given their own size no longer sink into the floor when you stand over them, and a slot draws a big item at that size too.
 
 ## [1.17.0-pre-alpha] - 2026-11-28
 

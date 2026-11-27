@@ -1491,7 +1491,7 @@ void fragment() {
         bool filtering = real != null && item.Entry.Animation != null
             && FilterPlayback.TryEvaluate(real.TablesOf(_replica), shown, item.Entry.Animation, tick, Anomaly.Core.Motion.MotionMath.TicksPerSecond, out filterLooks);
         // DV575: an item too big for its slot's square is drawn on its own, fitted into it (UpdateFitted); the slot's picture leaves it out
-        List<ComposedAppearance> fitted = real != null && item.Entry.VisChildren != null ? HudPictures.OversizedChildren(_replica, _textures, item.Entry, seconds) : null;
+        List<(ComposedAppearance Picture, float Fit)> fitted = real != null && item.Entry.VisChildren != null ? HudPictures.OversizedChildren(_replica, _textures, item.Entry, seconds) : null;
         IAppearanceSource tables = null;
         if (fitted is { Count: > 0 })
             shown = HudPictures.WithoutOversized(real, _replica, shown, out tables);
@@ -1559,7 +1559,7 @@ void fragment() {
     }
 
     // DV575: the oversized items of a slot, each fitted into the slot's icon square (moved by its own pixel offset, as BYOND moves its children)
-    private void UpdateFitted(Item item, List<ComposedAppearance> fitted, HudRect rect, in ComposedAppearance holder)
+    private void UpdateFitted(Item item, List<(ComposedAppearance Picture, float Fit)> fitted, HudRect rect, in ComposedAppearance holder)
     {
         int count = fitted?.Count ?? 0;
         for (int i = 0; i < Math.Max(count, item.Fitted.Count); i++)
@@ -1574,8 +1574,8 @@ void fragment() {
             float k = holder.PixelWidth > 0 ? rect.Width / holder.PixelWidth : 0f;
             (int shiftX, int shiftY) = _replica.TryGetAppearance(item.Entry.Appearance, out AppearanceEntry own) ? (own.PixelX, own.PixelY) : (0, 0);
             var square = new Rect2(rect.Left + (holder.OriginX + shiftX) * k, rect.Top + rect.Height - (holder.OriginY + shiftY + 32) * k, 32f * k, 32f * k);
-            Rect2 at = HudPictures.FittedIn(square, fitted[i]);
-            Apply(item.Fitted[i], fitted[i].Texture, new HudRect(at.Position.X, at.Position.Y, at.Size.X, at.Size.Y));
+            Rect2 at = HudPictures.FittedIn(square, fitted[i].Picture, fitted[i].Fit);
+            Apply(item.Fitted[i], fitted[i].Picture.Texture, new HudRect(at.Position.X, at.Position.Y, at.Size.X, at.Size.Y));
             item.Fitted[i].Modulate = item.Whole.Modulate;
             item.Fitted[i].Visible = item.Whole.Visible;
         }

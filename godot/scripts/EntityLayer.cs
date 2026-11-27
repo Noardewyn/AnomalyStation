@@ -817,8 +817,11 @@ public partial class EntityLayer : Node3D
         }
         if (e.IsVisual)
         {
-            // M4v slice 3: a visual takes its host's scale (VisualAnchor): a pickup image on the floor is drawn as the item lay there.
+            // M4v slice 3: a visual takes its host's scale (VisualAnchor): a pickup image on the floor is drawn as the item lay there (a photo's card at the
+            // size the hand holds it, ViewModel.Shrink, as the floor's tuning draws it)
             scale = e.VisualScale;
+            if (_tables.TryGetAppearance(appearance, out AppearanceEntry shown))
+                scale *= Hud.ViewModel.Shrink(_tables.ResolveResource(shown.Icon) ?? _tables.ResolveString(shown.Icon), _tables.ResolveString(shown.IconState), raster.Image.Width, raster.Image.Height);
             item = scale != 1f;
         }
         scale *= look.Size;

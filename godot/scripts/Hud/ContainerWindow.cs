@@ -290,17 +290,17 @@ public partial class ContainerWindow : Control, IHudSurface
                 DrawRect(r, new Color(0.45f, 0.52f, 0.64f, 0.9f), false, 1.5f);
             }
             // DV575: a slot's item too big for its square is drawn on its own, fitted into it (the slot's picture leaves it out); so is an item in a storage cell
-            List<ComposedAppearance> fitted = _replica.Screen.TryGetValue(cell.EntryId, out ScreenEntry held) && _textures is AppearanceTextures
+            List<(ComposedAppearance Picture, float Fit)> fitted = _replica.Screen.TryGetValue(cell.EntryId, out ScreenEntry held) && _textures is AppearanceTextures
                 ? HudPictures.OversizedChildren(_replica, _textures, held, _now) : null;
             if (_replica.Screen.TryGetValue(cell.EntryId, out ScreenEntry entry) && ComposeCell(entry, fitted, out ComposedAppearance c))
             {
                 float s = r.Size.X / 32f;
                 var rect = new Rect2(r.Position.X - c.OriginX * s, r.Position.Y + r.Size.Y + c.OriginY * s - c.PixelHeight * s, c.PixelWidth * s, c.PixelHeight * s);
-                if (cell.Role == ContainerCellRole.Item && HudChildDrawn.FitOf(c.PixelWidth, c.PixelHeight) > 0f)
-                    rect = HudPictures.FittedIn(r, c);
+                if (cell.Role == ContainerCellRole.Item && HudPictures.FitOf(_replica, entry.Appearance, c.PixelWidth, c.PixelHeight) is > 0f and float cellFit)
+                    rect = HudPictures.FittedIn(r, c, cellFit);
                 DrawTextureRect(c.Texture, rect, false);
-                foreach (ComposedAppearance big in fitted ?? Enumerable.Empty<ComposedAppearance>())
-                    DrawTextureRect(big.Texture, HudPictures.FittedIn(r, big), false);
+                foreach ((ComposedAppearance big, float fit) in fitted ?? Enumerable.Empty<(ComposedAppearance, float)>())
+                    DrawTextureRect(big.Texture, HudPictures.FittedIn(r, big, fit), false);
                 // Protocol version 18: tg's item count (storage_interface.dm numberdisplay) and a stack's amount are the item's maptext.
                 if (_textures is AppearanceTextures real)
                     MaptextRenderer.Shared.Draw(this, real, _replica, entry.Appearance, new Vector2(r.Position.X, r.Position.Y + r.Size.Y), s, _maptextBoxes);
@@ -315,7 +315,7 @@ public partial class ContainerWindow : Control, IHudSurface
     }
 
     // A cell's picture: the entry's own, without the items drawn fitted on their own (DV575).
-    private bool ComposeCell(in ScreenEntry entry, List<ComposedAppearance> fitted, out ComposedAppearance composed)
+    private bool ComposeCell(in ScreenEntry entry, List<(ComposedAppearance Picture, float Fit)> fitted, out ComposedAppearance composed)
     {
         if (fitted is not { Count: > 0 } || _textures is not AppearanceTextures real)
             return _textures.TryCompose(_replica, entry.Appearance, 2, _now, out composed);

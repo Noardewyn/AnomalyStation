@@ -905,8 +905,6 @@ public sealed class ModelTests
     [InlineData("icons/obj/machines/microwave.dmi", "mw_complete", new string[0], "microwave_idle")]
     [InlineData("icons/obj/machines/microwave.dmi", "engi_back_off", new[] { "engi_cell_25" }, "microwave_engineering_cell_25")]
     [InlineData("icons/obj/machines/microwave.dmi", "engi_back_off", new[] { "engi_cell_100" }, "microwave_engineering_idle")]
-    [InlineData("icons/obj/machines/kitchen.dmi", "juicer", new[] { "juicer-beaker", "juicer-on" }, "reagent_grinder_beaker_ready")]
-    [InlineData("icons/obj/machines/kitchen.dmi", "juicer", new string[0], "reagent_grinder_empty_off")]
     [InlineData("icons/obj/digital_clock.dmi", "digital_clock_base", new string[0], "digital_clock")]
     [InlineData("icons/obj/medical/chemical_tanks.dmi", "pepper", new string[0], "pepper_spray_refiller")]
     [InlineData("icons/obj/machines/wall_healer.dmi", "wall_healer", new[] { "bar0", "bar5", "bar_shadow" }, "wall_healer")]
@@ -935,6 +933,14 @@ public sealed class ModelTests
         // The owner: floor atmospherics (pumps, connectors) stay 2D, their models were removed.
         Assert.Null(Catalog.Find("icons/obj/machines/atmospherics/binary_devices.dmi", "pump_on-1"));
         Assert.Null(Catalog.Find("icons/obj/machines/atmospherics/unary_devices.dmi", "connector"));
+    }
+
+    [Fact]
+    public void TheReagentGrinderKeepsItsSprite()
+    {
+        // the blender's models are set aside for now: it draws tg's juicer sprite, with or without a beaker
+        Assert.Null(Catalog.Find("icons/obj/machines/kitchen.dmi", "juicer"));
+        Assert.Null(Catalog.Find("icons/obj/machines/kitchen.dmi", "juicer", new[] { "juicer-beaker", "juicer-on" }));
     }
 
     [Theory]

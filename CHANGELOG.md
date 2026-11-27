@@ -13,6 +13,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Shots no longer vanish in mid-air short of the wall they hit: they fly all the way and burst where they land.
 - Hover tooltips in windows (species perks and diet, recipes, seeds) now close when the mouse moves away.
+- The recycler's rollers now spin while it runs and stop when its safety trips or it loses power.
+- Items lying near a wall no longer show up hung flat on the wall; only real wall fittings such as intercoms hang there.
 - Mass drivers throw things and people their full range again instead of dropping them one tile off the driver.
 - Items and people blown to a hull breach no longer stop on the hole left by a removed wall; the wind carries them out into space.
 - Pasting a whole song into an instrument keeps its lines instead of squeezing it into one.
@@ -21,6 +23,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The admin commands (traitor-panel, check-antagonists, ban, pm and the others) work from a player's dev console on a --client-console server.
 - A PDA program that asks for an ID no longer covers the PDA's own close button, so it can't lock you out of the PDA.
 - Overlays in windows cover only what tg covers: PDA and laptop programs keep their close button, the uplink keeps its tabs, and rows of buttons sit in rows.
+- The blender (the reagent grinder) is drawn as its 2D sprite again for now.
 
 ## [1.17.0-pre-alpha] - 2026-11-28
 

@@ -288,7 +288,9 @@ public class MiningGearTests
             r.Step();
             zipping = r.In(() => miner.x > 4);
         }
-        r.Step(2 * Second);
+        // until it lands (the landing's dust lasts a second)
+        for (int i = 0; i < 2 * Second && r.In(() => gun.zipline != null); i++)
+            r.Step();
         r.In(() =>
         {
             Assert.Equal(11f, miner.x);

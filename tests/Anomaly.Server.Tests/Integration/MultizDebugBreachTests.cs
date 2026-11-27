@@ -70,8 +70,11 @@ public class MultizDebugBreachTests
         }
     }
 
-    [Fact]
-    public void APlayerBlownOutOfAHullBreachDriftsOnIntoSpace()
+    // the owner (2026-11-27): a wall taken down leaves plating, and what the wind brought onto it stopped there (DV699)
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void APlayerBlownOutOfAHullBreachDriftsOnIntoSpace(bool plating)
     {
         string maps = RepoMaps();
         if (maps == null)
@@ -89,7 +92,13 @@ public class MultizDebugBreachTests
         }
         w.Run(40);
         using (w.World.Enter())
-            Waiting.NoSleep(locate(42, 20, 6).ChangeTurf(typeof(turf_open_space))); // a breach in the hull, walls on both sides of it
+        {
+            // a breach in the hull, walls on both sides of it: open space, or the plating a wall taken down leaves (with gravity)
+            if (plating)
+                Waiting.NoSleep(locate(42, 20, 6).ScrapeAway());
+            else
+                Waiting.NoSleep(locate(42, 20, 6).ChangeTurf(typeof(turf_open_space)));
+        }
         var xs = new List<int>();
         w.Run(20 * 15, _ =>
         {
@@ -109,7 +118,10 @@ public class MultizDebugBreachTests
     [InlineData(typeof(obj_item_wrench))]
     [InlineData(typeof(obj_structure_closet))]
     [InlineData(typeof(mob_living_basic_mouse))]
-    public void AThingBlownOutOfAHullBreachDriftsOnIntoSpace(Type type)
+    [InlineData(typeof(obj_item_wrench), true)]
+    [InlineData(typeof(obj_structure_closet), true)]
+    [InlineData(typeof(mob_living_basic_mouse), true)]
+    public void AThingBlownOutOfAHullBreachDriftsOnIntoSpace(Type type, bool plating = false)
     {
         string maps = RepoMaps();
         if (maps == null)
@@ -125,7 +137,12 @@ public class MultizDebugBreachTests
         }
         w.Run(40);
         using (w.World.Enter())
-            Waiting.NoSleep(locate(42, 20, 6).ChangeTurf(typeof(turf_open_space)));
+        {
+            if (plating)
+                Waiting.NoSleep(locate(42, 20, 6).ScrapeAway());
+            else
+                Waiting.NoSleep(locate(42, 20, 6).ChangeTurf(typeof(turf_open_space)));
+        }
         var xs = new List<int>();
         w.Run(20 * 15, _ =>
         {

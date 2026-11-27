@@ -292,6 +292,7 @@ public partial class EntityLayer : Node3D
         }
         using (Dev.FrameProbe.Scope("entities/AddPending"))
             AddPending(viewerX, viewerY);
+        DropLanded();
 
         // DV46: where the own body is drawn and the own mob's server tile, for the particles of the own body (NearEyeFade.OwnShift).
         bool hasOwn = _entries.TryGetValue(ownId, out Entry ownEntry) && TryPose(ownEntry.Entity, renderTick, out _ownPose);
@@ -1468,6 +1469,9 @@ public partial class EntityLayer : Node3D
         float length = BeamSegment.LengthOf(root.Transform);
         if (kind is ShotKind.Muzzle or ShotKind.Impact or ShotKind.Firing)
         {
+            // an impact bursts when the render tick reaches its tick, where the shot drawn then lands (on arrival it burst before the shot got there)
+            if (kind == ShotKind.Impact && e.Entity.SampleCount > 0 && _renderTick < e.Entity.Sample(e.Entity.SampleCount - 1).Tick)
+                return true;
             if (!e.ShotFlashed)
             {
                 e.ShotFlashed = true;
@@ -2287,7 +2291,7 @@ public partial class EntityLayer : Node3D
             return;
         }
         if (_entries.ContainsKey(entity.Id))
-            Remove(entity);
+            Remove(entity, false);
         if (_host != null && _host.OnSpawned(entity))
             return;
         AddNode(entity);
@@ -2335,7 +2339,26 @@ public partial class EntityLayer : Node3D
         _list.Add(entry);
     }
 
-    private void Remove(ReplicaEntity entity)
+    private readonly List<Entry> _landing = new(); // deleted shots still flying to their last place (Remove)
+
+    // The deleted shots the render tick reached the last place of go now (one taken over by a new entity of its id is already gone).
+    private void DropLanded()
+    {
+        for (int i = _landing.Count - 1; i >= 0; i--)
+        {
+            Entry e = _landing[i];
+            bool still = _entries.TryGetValue(e.Entity.Id, out Entry same) && same == e;
+            if (still && _renderTick < e.LandsAt)
+                continue;
+            _landing.RemoveAt(i);
+            if (still)
+                Remove(e.Entity, false);
+        }
+    }
+
+    private void Remove(ReplicaEntity entity) => Remove(entity, true);
+
+    private void Remove(ReplicaEntity entity, bool letLand)
     {
         _pending.Remove(entity.Id);
         if (_visuals.Remove(entity.Id, out Entry visual))
@@ -2343,6 +2366,15 @@ public partial class EntityLayer : Node3D
             visual.Node.QueueFree(); // its duration ended: the server deleted it (tg's QDEL_IN_CLIENT_TIME)
             if (visual.AbsorbedBy != 0)
                 (_host as MapRenderer ?? _map)?.ReleaseVisual(visual.AbsorbedBy, entity.Id);
+            return;
+        }
+        // A flying shot is drawn at the render tick, behind its newest place: deleted now it vanished short of what it hit, in the air.
+        // It flies on to its last place and goes when the render tick reaches it (DropLanded).
+        if (letLand && _entries.TryGetValue(entity.Id, out Entry flying) && flying.ShotLine.HasValue && entity.SampleCount > 0
+            && _renderTick < entity.Sample(0).Tick)
+        {
+            flying.LandsAt = entity.Sample(0).Tick;
+            _landing.Add(flying);
             return;
         }
         _throws.Forget(entity.Id);
@@ -2524,6 +2556,7 @@ public partial class EntityLayer : Node3D
         public Color ShotColour;
         public long ShotLineTick; // the tick the shot's line last turned (a ricochet): its places before it are on the old line (FlyShot)
         public ShotState? ShotLine; // the line the shot was last drawn on: a new one is a turn in flight (a ricochet)
+        public double LandsAt; // a deleted shot's last tick: it is drawn flying until the render tick reaches it
         public Vector3 ShotFromMuzzle; // D285: an own bolt's start, from its line's start to the first-person muzzle
         public bool ShotMuzzleKnown; // ShotFromMuzzle was found (once, when the shot is first drawn)
         public bool ShotTurned; // the shot's line turned in flight (ShotFlight)

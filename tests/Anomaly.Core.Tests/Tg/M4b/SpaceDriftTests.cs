@@ -19,6 +19,13 @@ public class SpaceDriftTests
 {
     private const int Second = 20;
 
+    // no air in the room: its floors beside the lane would be hull breaches, whose wind blows back into the lane (DV699)
+    private static void Airless(T2Room r) => r.In(() =>
+    {
+        foreach (turf_open t in Dm.each<turf_open>(Builtins.block(locate(1, 1, 1), locate(world.maxx, world.maxy, 1))))
+            t.air = SSair.parse_gas_string(AIRLESS_ATMOS) as datum_gas_mixture;
+    });
+
     [Fact]
     public void APushSurelyDriftsInOpenSpaceOnly()
     {
@@ -158,6 +165,7 @@ public class SpaceDriftTests
             for (int x = 3; x <= 13; x++)
                 Waiting.NoSleep(locate(x, 8, 1).ChangeTurf(typeof(turf_open_space)));
         });
+        Airless(r);
         mob_living_carbon_human bob = r.Dummy(4, 8, name: "bob");
         r.In(() => ADD_TRAIT(bob, TRAIT_GODMODE, "test"));
         r.Step(Second);
@@ -198,6 +206,7 @@ public class SpaceDriftTests
                 Waiting.NoSleep(locate(x, 9, 1).ChangeTurf(typeof(turf_closed_wall)));
             }
         });
+        Airless(r);
         mob_living_carbon_human bob = r.Dummy(4, 8, name: "bob");
         r.In(() => ADD_TRAIT(bob, TRAIT_GODMODE, "test"));
         r.Step(Second);

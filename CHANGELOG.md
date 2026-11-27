@@ -7,6 +7,14 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+
+
+### Fixed
+
+- Shots no longer vanish in mid-air short of the wall they hit: they fly all the way and burst where they land.
+- Mass drivers throw things and people their full range again instead of dropping them one tile off the driver.
+- Items and people blown to a hull breach no longer stop on the hole left by a removed wall; the wind carries them out into space.
+
 ## [1.17.0-pre-alpha] - 2026-11-28
 
 ### Protocol

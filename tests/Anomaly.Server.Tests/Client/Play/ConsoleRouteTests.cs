@@ -91,6 +91,13 @@ public class ConsoleRouteTests
         }
         foreach (string verb in DevConsoleModel.ClientVerbs)
             Assert.False(DevCommandLine.IsDevVerb(verb), verb + " is the client's only");
+        // every verb the server console's help names is in the client's list, else the client sends it as a dev command
+        foreach (string line in ConsoleCommand.Help.Split('\n').Skip(1))
+        {
+            string word = line.Trim().Split(' ')[0];
+            if (word.Length > 0 && !word.Contains('|') && word is not ("help" or "dev-help"))
+                Assert.True(DevConsoleModel.ServerVerbs.Contains(word), word + " (in the server console's help) is in the client's list");
+        }
     }
 
     [Theory]
@@ -153,6 +160,7 @@ public class ConsoleRouteTests
             ["GAS"] = "plasma", ["MOLES"] = "10", ["R"] = "1", ["K"] = "300", ["DIR"] = "2", ["SLOT"] = "back", ["ENERGY"] = "600",
             ["DEV"] = "1", ["HEAVY"] = "2", ["LIGHT"] = "3", ["FLASH"] = "0", ["FLAME"] = "3", ["INTENSITY"] = "4", ["THRESHOLD"] = "0.7",
             ["DEV"] = "1", ["HEAVY"] = "2", ["LIGHT"] = "3", ["FLASH"] = "0", ["FLAME"] = "3", ["POWER"] = "1000000", ["TILES"] = "1.5",
+            ["KEY"] = "bob", ["DURATION"] = "perm", ["IP"] = "10.0.0.1", ["ID"] = "1", ["TEXT"] = "hi", ["MESSAGE"] = "hi", ["JSON"] = "{}",
             ["ACCEL"] = "4", ["DECEL"] = "3", ["BACK"] = "0.3", ["STRAFE"] = "0.1", ["PLATFORM"] = "2",
         };
         foreach (ConsoleCommandInfo c in ConsoleCatalog.Commands.Where(c => c.Route != ConsoleRoute.Client && c.Verb != "dev-help"))

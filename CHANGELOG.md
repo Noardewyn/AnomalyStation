@@ -16,7 +16,9 @@ client's top-right corner, in its window title and in the first line of the serv
 - Mass drivers throw things and people their full range again instead of dropping them one tile off the driver.
 - Items and people blown to a hull breach no longer stop on the hole left by a removed wall; the wind carries them out into space.
 - Pasting a whole song into an instrument keeps its lines instead of squeezing it into one.
+- Speech to text no longer opens the chat when you are not typing: the phrase is said at once, so you keep walking and your keys stay in the game.
 - The PDA's main menu shows the alert level again, its ID buttons sit on the Details title row, and the messenger's buttons (Set Ringtone) sit in a row.
+- The admin commands (traitor-panel, check-antagonists, ban, pm and the others) work from a player's dev console on a --client-console server.
 - A PDA program that asks for an ID no longer covers the PDA's own close button, so it can't lock you out of the PDA.
 - Overlays in windows cover only what tg covers: PDA and laptop programs keep their close button, the uplink keeps its tabs, and rows of buttons sit in rows.
 

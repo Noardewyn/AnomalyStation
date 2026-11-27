@@ -8,8 +8,8 @@ using Anomaly.Protocol;
 namespace Anomaly.Client;
 
 // D307: speech to text (opt-in, Settings > Speech). Holding the push to talk key records the microphone; on release Whisper turns the
-// phrase into text, which goes after what is typed in the open chat input (the say window opens when no input is open). The player
-// reads, fixes and sends it as any typed line. tg has nothing of this.
+// phrase into text, which goes after what is typed in the open chat input, or is said at once when no input is open (D357). The player
+// reads, fixes and sends a typed one as any typed line. tg has nothing of this.
 public partial class GameScene
 {
     private const string MicBus = "Mic";
@@ -18,6 +18,7 @@ public partial class GameScene
     private AudioEffectCapture _micCapture;
     private readonly List<float> _micSamples = new();
     private bool _micRecording;
+    private bool _micToInput; // started while typing or from the chat's Mic button: the phrase goes into that input
     private SttEngine _stt;
 
     // Before the GUI: the push to talk key starts and stops the recording, and its repeats while held never type into the input it opened.
@@ -40,7 +41,7 @@ public partial class GameScene
         if (!key.Pressed || key.Echo || (chat ? !typing : !game || TextFieldTyping) || _console.IsOpen || _optionsPanel.IsOpen || _escMenu.IsOpen)
             return false;
         GetViewport().SetInputAsHandled();
-        StartPushToTalk();
+        StartPushToTalk(chat);
         return true;
     }
 
@@ -48,13 +49,14 @@ public partial class GameScene
     private void MicButton(bool down)
     {
         if (down && !_micRecording)
-            StartPushToTalk();
+            StartPushToTalk(true);
         else if (!down && _micRecording)
             StopMic();
     }
 
-    private void StartPushToTalk()
+    private void StartPushToTalk(bool toInput)
     {
+        _micToInput = toInput;
         if (!_options.SpeechToText)
         {
             _balloon.Add("Speech to text is off (Settings, Speech)", App.NowSeconds);
@@ -141,13 +143,10 @@ public partial class GameScene
         // the input being typed in: the say window over the chat window
         if (SayOpen)
             _sayWindow.AppendText(text);
-        else if (ChatWindowOpen)
+        else if (_micToInput && ChatWindowOpen)
             _chatWindow.AppendInput(text);
-        else
-        {
-            _sayWindow.Open(SayChannels.Say);
-            _sayWindow.AppendText(text);
-        }
+        else // not typing: said at once, so the keys stay on moving and the hands
+            Say(new SayOut(SayTypes.Entry, Channel: SayChannels.Say, Entry: text.Length < _sayModel.MaxLength ? text : text[..(_sayModel.MaxLength - 1)]));
     }
 
     private void TeardownSpeechToText()

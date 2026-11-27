@@ -674,7 +674,7 @@ public static class Limits
     public const int MaxPhotoSide = 1024;
 
     /// <summary>Version 99: the largest <see cref="PhotoRequestMessage"/> (the id, three tiles of up to 5 bytes each, the frame and the size).</summary>
-    public const int MaxPhotoRequestBytes = 1 + 5 + 3 * 5 + 2 + 4;
+    public const int MaxPhotoRequestBytes = 1 + 5 + 3 * 5 + 2 + 4 + 1; // version 101: the flash byte
 
     /// <summary>Version 99: the most bytes of a photo's PNG (a 448 x 448 render of the widest aperture fits).</summary>
     public const int MaxPhotoBytes = 512 * 1024;

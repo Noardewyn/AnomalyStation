@@ -21,6 +21,7 @@ public class ProtocolV99PhotoTests
         {
             new PhotoRequestMessage(1, 7, 5, 1, 3, 3, 192, 192),
             new PhotoRequestMessage(uint.MaxValue, -4, 300, 12, Limits.MaxPhotoTiles, 1, Limits.MaxPhotoSide, 1),
+            new PhotoRequestMessage(3, 7, 5, 1, 3, 3, 192, 192) { Flash = true }, // version 101 (DV702)
         })
         {
             byte[] bytes = Codec.Encode(request);
@@ -35,6 +36,9 @@ public class ProtocolV99PhotoTests
         byte[] good = Codec.Encode(new PhotoRequestMessage(2, 1, 1, 1, 3, 3, 192, 192));
         Assert.False(Codec.TryDecode(good.AsSpan(0, good.Length - 1), out PhotoRequestMessage _, out _));
         Assert.False(Codec.TryDecode(good.Concat(new byte[] { 0 }).ToArray(), out PhotoRequestMessage _, out _));
+        byte[] badFlash = good.ToArray();
+        badFlash[^1] = 2;
+        Assert.False(Codec.TryDecode(badFlash, out PhotoRequestMessage _, out _)); // the flash byte is 0 or 1
     }
 
     [Fact]

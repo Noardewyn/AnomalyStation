@@ -3563,3 +3563,11 @@ queue (`ServerHost.UiActs.cs`). Params whose JSON is over 64 KiB are not sent. A
 at `MaxUiStringBytes` (4096 bytes).
 
 Tests: `Protocol/ProtocolV101UiActPartTests`, `Integration/InstrumentImportGameplayTests`.
+
+## 103. Version 101, also (DV702: a flashed photo)
+
+`PhotoRequest` (section 94) ends with `[u8 flash]`, 0 or 1 (any other value is refused): the camera flashed. The client then renders the shot
+once its own entity's light is on (the flash's, sent in the tick's Delta before the request), at most 0.3 s later, so the picture shows the
+world in the flash's light.
+
+Tests: `Protocol/ProtocolV99PhotoTests`, `Integration/CameraFlashGameplayTests`.

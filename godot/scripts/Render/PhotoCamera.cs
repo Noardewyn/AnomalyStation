@@ -8,15 +8,30 @@ namespace Anomaly.Client.Render;
 /// DV685 (protocol version 99): the photographer's side of tg's camera. For each picture the server asks for, one frame of the game's world
 /// from the own eye (<see cref="PhotoPose"/>) into an offscreen viewport of the asked size, which shares the world and draws what the player's
 /// camera draws (its layers, environment and attributes: no HUD, which is 2D), read back as a PNG and sent. A PNG over the cap is shrunk
-/// until it fits.
+/// until it fits. A flashed shot (DV702) waits for the flash's light to reach the world first, so the picture is taken in it.
 /// </summary>
 public partial class PhotoCamera : Node
 {
-    /// <summary>Renders <paramref name="request"/> from <paramref name="eye"/> and hands the PNG to <paramref name="send"/> (nothing when it cannot be made).</summary>
-    public async void Take(PhotoRequestMessage request, Camera3D eye, Action<uint, byte[]> send)
+    /// <summary>How long a flashed shot waits for its flash (the server sends it with the request's tick or before; tg's flash lasts 0.2 s).</summary>
+    public const double FlashWaitSeconds = 0.3;
+
+    /// <summary>
+    /// Renders <paramref name="request"/> from <paramref name="eye"/> and hands the PNG to <paramref name="send"/> (nothing when it cannot be made); a
+    /// flashed one once <paramref name="flashLit"/> says the flash is on (at most <see cref="FlashWaitSeconds"/>), a frame later, as the lamps take it.
+    /// </summary>
+    public async void Take(PhotoRequestMessage request, Camera3D eye, Action<uint, byte[]> send, Func<bool> flashLit = null)
     {
         if (eye == null || !IsInsideTree())
             return;
+        if (request.Flash && flashLit != null)
+        {
+            ulong until = Time.GetTicksMsec() + (ulong)(FlashWaitSeconds * 1000);
+            while (!flashLit() && Time.GetTicksMsec() < until && IsInsideTree())
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            if (eye == null || !IsInstanceValid(eye) || !IsInsideTree())
+                return;
+        }
         Vector3 at = eye.GlobalPosition;
         (float yaw, float pitch, float fov) = PhotoPose.Of(at.X, at.Y, at.Z, eye.GlobalRotation.Y, request.X, request.Y, request.Z, request.TilesX);
         var viewport = new SubViewport

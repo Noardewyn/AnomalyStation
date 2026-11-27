@@ -210,18 +210,33 @@ public class PhotographyTests
             string path = Dm.str((photo.picture.picture_image.dm_file as DmResource)?.Path);
             Assert.StartsWith("rsc/", path);
             Assert.Same(png, DmWorldState.Current.RuntimeResources[path]);
-            // tg's small picture: the photo sprite with the image scaled to 8 x 8 pixels on it, which the photo item now shows
+            // tg's small picture, which the photo item now shows: the photo sprite grown to 36 x 36 for its frame, with the image
+            // on it at 32 x 32 pixels (DV700; tg: 8 x 8)
             string small = photo.picture.picture_icon.dm_resource();
             Assert.StartsWith("iconops:icons/obj/art/camera.dmi|photo|", small);
             Assert.Contains(path, small);
+            Assert.Contains(",s,32,32", Uri.UnescapeDataString(Uri.UnescapeDataString(small))); // the image's Scale(32, 32)
+            Assert.Contains("102,-1,-1,k,34,34", Uri.UnescapeDataString(small)); // the card's Crop to 36 x 36
             Assert.Equal(small, Dm.str((photo.icon as icon)?.dm_resource()));
 
             photo.show(bob);
             TguiOutput page = bob.client.dm_tgui_output.Last(o => o.Kind == TguiOutputKind.Browse);
             Assert.Equal("photo_showing", page.WindowId);
             using JsonDocument doc = JsonDocument.Parse(page.Json);
-            Assert.Contains("<img src='" + path + "' width='480'", doc.RootElement.GetProperty("html").GetString());
+            Assert.Contains("<img src='" + path + "' width='480' height='480'", doc.RootElement.GetProperty("html").GetString());
             Assert.Equal(480, doc.RootElement.GetProperty("height").GetInt32());
+
+            // DV701: a wide picture (7 x 3 tiles) is 480 wide and as tall as its shape, and so is its window: no empty band under it
+            (float wasX, float wasY) = (Dm.num(photo.picture.psize_x), Dm.num(photo.picture.psize_y));
+            photo.picture.psize_x = 7 * 32;
+            photo.picture.psize_y = 3 * 32;
+            photo.show(bob);
+            using (JsonDocument wide = JsonDocument.Parse(bob.client.dm_tgui_output.Last(o => o.Kind == TguiOutputKind.Browse).Json))
+            {
+                Assert.Contains("width='480' height='206'", wide.RootElement.GetProperty("html").GetString());
+                Assert.Equal((480, 206), (wide.RootElement.GetProperty("width").GetInt32(), wide.RootElement.GetProperty("height").GetInt32()));
+            }
+            (photo.picture.psize_x, photo.picture.psize_y) = (wasX, wasY);
 
             // the same answer again is refused, as is one for no request
             Assert.NotNull(PhotoSeam.Develop(bob.client, request.Id, png));

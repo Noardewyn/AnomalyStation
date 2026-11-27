@@ -99,6 +99,9 @@ public partial class GameScene : Node3D
     }
     private CameraRig _rig;
     private Anomaly.Client.Render.PhotoCamera _photoCamera;
+
+    // DV702: whether the own entity carries a light that is on now (a camera's flash in the hand)
+    private bool OwnLit() => _feed.Replica != null && _feed.Replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && me.Light.On && !me.Light.IsNone;
     private PlaySession _session;
     private PlayOptions _options;
     private HudLayer _hudLayer;
@@ -558,7 +561,7 @@ public partial class GameScene : Node3D
             _session.Frame(now, moveKeys, facing, controlling);
         ApplyMapLook();
         while (_feed.TryTakePhotoRequest(out PhotoRequestMessage photo)) // DV685: a picture this client's camera took, rendered from the own eye
-            _photoCamera.Take(photo, _rig.Camera, _feed.SendPhoto);
+            _photoCamera.Take(photo, _rig.Camera, _feed.SendPhoto, OwnLit);
         Starfield.SetSun(EditorOn ? EditorSunAzimuth(_feed.Replica?.SunAzimuth ?? float.NaN) : _feed.Replica?.SunAzimuth ?? float.NaN, dt); // tg's SSsun, moved once a minute
         bool ashen = _feed.Replica?.IsNoParallax(_ownZ) == true; // D305: Lavaland's own sky (the own or the watched mob's level, last frame's)
         Starfield.SetAshen(ashen);

@@ -266,14 +266,15 @@ public static class ReplicatedFields
     /// <c>light_system</c> is not one of tg's four; values are clamped into the codec's ranges. <c>On</c> is <c>light_on</c>.
     /// The visual offset is <c>calculate_light_offset</c> without the matrix and irregular-icon terms (the client has no icon
     /// sizes of tg's): the negated pixel shift in tiles, unless <c>LIGHT_IGNORE_OFFSET</c>, plus the atom's <c>get_light_offset</c>.
+    /// <paramref name="system"/> stands in for <c>light_system</c> (an overlay light component's own kind).
     /// </summary>
-    public static LightState OwnLight(atom a)
+    public static LightState OwnLight(atom a, float? system = null)
     {
         float range = a.light_range;
         float power = a.light_power;
         if (!(range > 0f) || !float.IsFinite(power) || power == 0f) return LightState.None;
-        float system = a.light_system;
-        if (!(system >= COMPLEX_LIGHT && system <= OVERLAY_LIGHT_BEAM)) return LightState.None;
+        float system_ = system ?? a.light_system;
+        if (!(system_ >= COMPLEX_LIGHT && system_ <= OVERLAY_LIGHT_BEAM)) return LightState.None;
         float angle = a.light_angle;
         float height = a.light_height;
         float ox = 0f, oy = 0f;
@@ -286,19 +287,23 @@ public static class ReplicatedFields
         var opinion = (DmList)a.get_light_offset();
         ox += Dm.num(opinion[1]);
         oy += Dm.num(opinion[2]);
-        return Light(range, power, a.light_color, Dm.truthy(a.light_on), angle, a.light_dir, height, ox, oy, system) with { Flicker = a.dm_light_flicker }; // version 99: DV688's flame
+        return Light(range, power, a.light_color, Dm.truthy(a.light_on), angle, a.light_dir, height, ox, oy, system_) with { Flicker = a.dm_light_flicker }; // version 99: DV688's flame
     }
 
     /// <summary>
     /// The light an overlay light component shows on <paramref name="holder"/>: its parent's vars, tg's range (the component's
     /// clamped <c>range</c>), all around, and for a directional light the cast (<c>cast_directional_light</c>: the light's
-    /// centre <c>directional_offset</c> pixels from the holder's, less tg's <c>-(range - 1) * 32</c> centring of the mask).
+    /// centre <c>directional_offset</c> pixels from the holder's, less tg's <c>-(range - 1) * 32</c> centring of the mask). The kind is
+    /// the component's (directional, beam), not the parent's <c>light_system</c>: a component added by hand (a camera's flash, a glowing
+    /// plant) lights a parent whose <c>light_system</c> is NONE.
     /// </summary>
     public static LightState OverlayLight(atom_movable source, datum_component_overlay_lighting light, atom_movable holder)
     {
-        LightState own = OwnLight(source);
+        float kind = Dm.truthy(light.beam) ? OVERLAY_LIGHT_BEAM : Dm.truthy(light.directional) ? OVERLAY_LIGHT_DIRECTIONAL : OVERLAY_LIGHT;
+        LightState own = OwnLight(source, kind);
         if (own.IsNone) return own;
-        float range = light.range ?? source.light_range;
+        // DV702: a camera's flash reaches its own 8 tiles, past the component's clamp to 6 (tg's light masks' size; the client draws no masks)
+        float range = light is datum_component_overlay_lighting_camera ? source.light_range : light.range ?? source.light_range;
         float ox = 0f, oy = 0f;
         if (Dm.truthy(light.directional) && light.directional_offset_x is float dx && light.directional_offset_y is float dy)
         {
@@ -307,7 +312,7 @@ public static class ReplicatedFields
             oy = -(dy + centring) / 32f;
         }
         bool on = Dm.truthy(light.currently_displaying) && light.current_holder == holder;
-        return Light(range, source.light_power, source.light_color, on, 360f, 0f, LIGHTING_HEIGHT, ox, oy, source.light_system) with { Flicker = source.dm_light_flicker };
+        return Light(range, source.light_power, source.light_color, on, 360f, 0f, LIGHTING_HEIGHT, ox, oy, kind) with { Flicker = source.dm_light_flicker };
     }
 
     // The overlay light component of an atom whose light it shows on itself (tg's GET_PARENT is the atom and the holder too).

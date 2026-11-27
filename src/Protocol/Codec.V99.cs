@@ -27,6 +27,7 @@ public static partial class Codec
         w.WriteByte(message.TilesY);
         w.WriteUInt16(message.Width);
         w.WriteUInt16(message.Height);
+        w.WriteByte(message.Flash ? (byte)1 : (byte)0); // version 101 (DV702): the flash
         return buffer.Slice(0, Finish(ref w, Limits.MaxPhotoRequestBytes)).ToArray();
     }
 
@@ -49,8 +50,11 @@ public static partial class Codec
             byte tilesX = r.ReadByte(), tilesY = r.ReadByte();
             ushort width = r.ReadUInt16(), height = r.ReadUInt16();
             CheckPhotoRequest((uint)id, tilesX, tilesY, width, height);
+            byte flash = r.ReadByte(); // version 101 (DV702)
+            if (flash > 1)
+                throw Bad("a PhotoRequest flash flag that is not 0 or 1");
             r.ExpectEnd();
-            value = new PhotoRequestMessage((uint)id, (int)x, (int)y, (int)z, tilesX, tilesY, width, height);
+            value = new PhotoRequestMessage((uint)id, (int)x, (int)y, (int)z, tilesX, tilesY, width, height) { Flash = flash == 1 };
             return true;
         }
         catch (ProtocolException e)

@@ -12,7 +12,11 @@ namespace Anomaly.Protocol;
 /// (<see cref="X"/>, <see cref="Y"/>, <see cref="Z"/>) and frames <see cref="TilesX"/> by <see cref="TilesY"/> tiles around it, rendered at
 /// most <see cref="Width"/> by <see cref="Height"/> pixels.
 /// </summary>
-public sealed record PhotoRequestMessage(uint Id, int X, int Y, int Z, byte TilesX, byte TilesY, ushort Width, ushort Height);
+public sealed record PhotoRequestMessage(uint Id, int X, int Y, int Z, byte TilesX, byte TilesY, ushort Width, ushort Height)
+{
+    /// <summary>Version 101 (DV702): the camera flashed; the client renders the shot once the flash's light reaches its world.</summary>
+    public bool Flash { get; init; }
+}
 
 /// <summary>
 /// Version 99: one part of the PNG answering the <see cref="PhotoRequestMessage"/> <see cref="Id"/>: the PNG's <see cref="Total"/> length,

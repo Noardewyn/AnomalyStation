@@ -84,9 +84,16 @@ public partial class datum_picture : datum
         if (picture_image == null)
             return;
         icon small_img = Dm.icon(picture_image);
-        icon ic = Dm.icon("icons/obj/art/camera.dmi", Dm.truthy(iconstate) ? iconstate : "photo");
-        small_img.Scale(8, 8);
-        ic.Blend(small_img, ICON_OVERLAY, 13, 13);
+        object state = Dm.truthy(iconstate) ? iconstate : "photo";
+        icon ic = Dm.icon("icons/obj/art/camera.dmi", state);
+        // DEVIATION(DV700): the picture is 32 x 32 (tg: 8 x 8 at 13, 13 on the photo card), as a held photo is drawn large in the 3D view;
+        // the icon grows to 36 x 36 for the card around it, a grey edge and a white border in the state's own colours (the aged photo's yellowed)
+        bool old = Dm.eq(state, "photo_old");
+        ic.Crop(-1, -1, 34, 34);
+        ic.DrawBox(old ? "#64624a" : "#535353", 1, 1, 36, 36);
+        ic.DrawBox(old ? "#dbd9c0" : "#eeeeee", 2, 2, 35, 35);
+        small_img.Scale(32, 32);
+        ic.Blend(small_img, ICON_OVERLAY, 3, 3);
         picture_icon = ic;
     }
 

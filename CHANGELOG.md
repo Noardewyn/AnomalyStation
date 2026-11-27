@@ -26,6 +26,9 @@ client's top-right corner, in its window title and in the first line of the serv
 - Overlays in windows cover only what tg covers: PDA and laptop programs keep their close button, the uplink keeps its tabs, and rows of buttons sit in rows.
 - The blender (the reagent grinder) is drawn as its 2D sprite again for now.
 - Long text typed or pasted into windows (an instrument's Import a Song, a paper's text) reaches the server instead of being silently dropped.
+- The picture on a photo item is 32 x 32 pixels in a white frame instead of 8 x 8, so a held photo shows what is on it.
+- The photo window fits its picture, with no empty space around a wide or tall photo.
+- A camera's flash brightly lights everything within about 8 tiles for a moment, for everyone around, and the photo is taken in its light.
 
 ## [1.17.0-pre-alpha] - 2026-11-28
 

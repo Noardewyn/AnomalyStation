@@ -19,7 +19,7 @@ public sealed partial class ServerHost
         foreach (PhotoRequest request in s.Client.dm_photo_requests)
         {
             Send(s, Channel.State, Codec.Encode(new PhotoRequestMessage(request.Id, request.X, request.Y, request.Z,
-                (byte)request.TilesX, (byte)request.TilesY, (ushort)request.Width, (ushort)request.Height)));
+                (byte)request.TilesX, (byte)request.TilesY, (ushort)request.Width, (ushort)request.Height) { Flash = request.Flash }));
             s.PhotoRequestsSent++;
         }
         s.Client.dm_photo_requests.Clear();

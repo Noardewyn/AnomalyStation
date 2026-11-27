@@ -1243,7 +1243,20 @@ public static class TguiRender
     // M10x slice G6 (DV216): a browse() page, drawn as tg's chat lines are; its links go to the server's Topic
     private static Control Html(UiNode node, TguiRenderEnv env)
     {
+        // a page that is one picture of a given size (tg's photo window): the picture alone at that size, no text box margins or scrollbar
+        List<HtmlPiece> only = HtmlImages.Split(node.TextValue ?? "").Where(p => p.Source != null || !string.IsNullOrWhiteSpace(HtmlText.ToPlain(p.Html, new List<ChatLink>(), new List<ChatSpan>()))).ToList();
+        if (only.Count == 1 && only[0] is { Source: not null, Width: > 0, Height: > 0 } single && env.Icon?.Invoke(single.Source, "") is Texture2D alone)
         {
+            var centre = new CenterContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+            centre.AddChild(new TextureRect
+            {
+                Texture = alone,
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                StretchMode = TextureRect.StretchModeEnum.Scale,
+                TextureFilter = CanvasItem.TextureFilterEnum.Nearest, // tg's image-rendering:pixelated
+                CustomMinimumSize = new Vector2(single.Width, single.Height),
+            });
+            return centre;
         }
         var text = new RichTextLabel
         {

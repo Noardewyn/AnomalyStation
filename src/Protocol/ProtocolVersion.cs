@@ -221,6 +221,7 @@ public static class ProtocolVersion
     /// (<c>MotionParams.Pulling</c>): the client draws the pulled thing trailing the own body while the server says it is pulled.
     /// Version 101, also (docs/ai/specs/protocol.md section 101): the UiActPart message (id 37), a window action too long for an Action (a pasted
     /// song, a paper's text) in parts of its params' JSON, at most <see cref="Limits.MaxUiActLongBytes"/> 64 KiB.
+    /// Version 101, also (DV702; docs/ai/specs/protocol.md section 102): the PhotoRequest's flash byte, so a flashed shot is rendered in the flash's light.
     public const ushort Current = 101;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>

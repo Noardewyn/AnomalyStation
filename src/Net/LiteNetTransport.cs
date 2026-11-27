@@ -58,8 +58,8 @@ public sealed class LiteNetServerTransport : IServerTransport
     private byte[] _serverFull;
 
     /// <param name="maxPendingRequests">Requests waiting for an answer at once; more are rejected (<see cref="Limits.MaxPendingConnectionRequests"/>).</param>
-    /// <param name="disconnectTimeoutMs">LiteNetLib's <c>DisconnectTimeout</c> (5000 ms by default).</param>
-    public LiteNetServerTransport(int maxPendingRequests = Limits.MaxPendingConnectionRequests, int disconnectTimeoutMs = 5000)
+    /// <param name="disconnectTimeoutMs">LiteNetLib's <c>DisconnectTimeout</c>: 15 s, not the library's 5 s, so a Wi-Fi hiccup or a client hitch does not end the session.</param>
+    public LiteNetServerTransport(int maxPendingRequests = Limits.MaxPendingConnectionRequests, int disconnectTimeoutMs = Limits.DisconnectTimeoutMs)
     {
         MaxPendingRequests = maxPendingRequests;
         DisconnectTimeoutMs = disconnectTimeoutMs;
@@ -119,7 +119,8 @@ public sealed class LiteNetServerTransport : IServerTransport
             DisconnectTimeout = DisconnectTimeoutMs,
             MaxFragmentsCount = (ushort)MaxInboundFragments,
             EnableStatistics = true,
-            DisconnectOnUnreachable = true,
+            // One ICMP unreachable (a NAT rebinding, a router blip) must not drop a player; the timeout decides.
+            DisconnectOnUnreachable = false,
         };
         if (!manager.Start(v4, v6, port))
             throw new InvalidOperationException("cannot listen on " + (bindAddress ?? "any address") + ":" + port + " (in use?)");
@@ -184,6 +185,10 @@ public sealed class LiteNetServerTransport : IServerTransport
         return false;
     }
 
+    /// <summary>LiteNetLib's own reason (and the socket error, if any) for the logs: several reasons share one <see cref="TransportDisconnectKind"/>.</summary>
+    internal static string Detail(LnlDisconnectInfo info) =>
+        info.SocketErrorCode == System.Net.Sockets.SocketError.Success ? info.Reason.ToString() : info.Reason + " " + info.SocketErrorCode;
+
     internal static TransportDisconnectKind KindOf(LnlDisconnectReason reason) => reason switch
     {
         LnlDisconnectReason.DisconnectPeerCalled => TransportDisconnectKind.LocalClose,
@@ -244,7 +249,7 @@ public sealed class LiteNetServerTransport : IServerTransport
         }
 
         byte[] data = info.AdditionalData == null || info.AdditionalData.AvailableBytes == 0 ? Array.Empty<byte>() : info.AdditionalData.GetRemainingBytes();
-        Disconnected?.Invoke(connection, new TransportDisconnect(KindOf(info.Reason), data));
+        Disconnected?.Invoke(connection, new TransportDisconnect(KindOf(info.Reason), data, Detail(info)));
     }
 
     private void HandleReceive(NetPeer peer, NetPacketReader reader, byte channelNumber, DeliveryMethod method)
@@ -504,7 +509,7 @@ public sealed class LiteNetClientTransport : IClientTransport, IChannelCounters
 
     /// <param name="manualMode">True: LiteNetLib's manual mode, driven by <see cref="Poll"/>; false: its own threads.</param>
     /// <param name="disconnectTimeoutMs">LiteNetLib's <c>DisconnectTimeout</c>.</param>
-    public LiteNetClientTransport(bool manualMode, int disconnectTimeoutMs = 5000)
+    public LiteNetClientTransport(bool manualMode, int disconnectTimeoutMs = Limits.DisconnectTimeoutMs)
     {
         ManualMode = manualMode;
         DisconnectTimeoutMs = disconnectTimeoutMs;
@@ -652,7 +657,8 @@ public sealed class LiteNetClientTransport : IClientTransport, IChannelCounters
             DisconnectTimeout = DisconnectTimeoutMs,
             MaxConnectAttempts = MaxConnectAttempts,
             ReconnectDelay = ReconnectDelayMs,
-            DisconnectOnUnreachable = true,
+            // One ICMP unreachable (a NAT rebinding, a router blip) must not drop a player; the timeout decides.
+            DisconnectOnUnreachable = false,
             EnableStatistics = true,
         };
         bool v6 = address.AddressFamily == System.Net.Sockets.AddressFamily.InterNetworkV6;

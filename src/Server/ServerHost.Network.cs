@@ -662,7 +662,7 @@ public sealed partial class ServerHost
     {
         if (!_byConnection.Remove(connection.Id, out Session s)) return;
         if (s.State is SessionState.Leaving or SessionState.Closed) return;
-        _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"leave #{s.Ordinal} {s.Key} at tick {World.Tick} ({info.Kind})"));
+        _out.WriteLine(string.Create(CultureInfo.InvariantCulture, $"leave #{s.Ordinal} {s.Key} at tick {World.Tick} ({info.Kind}{(info.Detail == null ? "" : ": " + info.Detail)})"));
         SessionGone(s);
     }
 

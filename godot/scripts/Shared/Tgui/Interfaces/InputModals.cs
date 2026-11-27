@@ -137,7 +137,8 @@ public static class TextInputModal
         {
             if (value == c.UseState("input", placeholder))
                 return;
-            c.SetState("input", multiline ? SanitizeMultiline(value) : RemoveAllSkiplines(value));
+            value = multiline ? SanitizeMultiline(value) : RemoveAllSkiplines(value);
+            c.SetState("input", max_length > 0 && value.Length > max_length ? value[..max_length] : value); // tgui-core's maxLength
         }
 
         bool visualMultiline = multiline || input.Length >= 30;
@@ -163,10 +164,11 @@ public static class TextInputModal
                     new UiNode(UiKind.StackItem).With(
                         new UiNode(UiKind.Box) { Color = "label", Text = message }),
                     new UiNode(UiKind.StackItem) { Grow = 1 }.With(
-                        // DEVIATION(DV158): tgui-core's TextArea is the kit's one-line Input (the kit has no text area); a long entry does
-                        // not wrap, the window still grows as tg's
-                        new UiNode(UiKind.Input)
+                        // DEVIATION(DV158): a one-line entry is the kit's Input (a long one does not wrap, the window still grows as tg's); a
+                        // multiline one is the kit's TextArea, so a pasted song keeps its lines
+                        new UiNode(multiline ? UiKind.TextArea : UiKind.Input)
                         {
+                            Wrap = multiline,
                             Key = "entry",
                             AutoFocus = true,
                             Fluid = true,

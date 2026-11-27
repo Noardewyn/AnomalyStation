@@ -12,8 +12,13 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Shots no longer vanish in mid-air short of the wall they hit: they fly all the way and burst where they land.
+- Hover tooltips in windows (species perks and diet, recipes, seeds) now close when the mouse moves away.
 - Mass drivers throw things and people their full range again instead of dropping them one tile off the driver.
 - Items and people blown to a hull breach no longer stop on the hole left by a removed wall; the wind carries them out into space.
+- Pasting a whole song into an instrument keeps its lines instead of squeezing it into one.
+- The PDA's main menu shows the alert level again, its ID buttons sit on the Details title row, and the messenger's buttons (Set Ringtone) sit in a row.
+- A PDA program that asks for an ID no longer covers the PDA's own close button, so it can't lock you out of the PDA.
+- Overlays in windows cover only what tg covers: PDA and laptop programs keep their close button, the uplink keeps its tabs, and rows of buttons sit in rows.
 
 ## [1.17.0-pre-alpha] - 2026-11-28
 

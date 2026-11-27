@@ -5,7 +5,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
 // Translated from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/NtosDeptOrder.tsx (gaps P4d, D298: the Departmental
 // Orders app): the department's free packs by category with their cooldown estimate, the cooldown with the heads' override, and the
-// unlinked console's link button. tg's Dimmer is the kit's Modal (as in DnaConsole) and its Blink a plain icon. Engine-free (compiled
+// unlinked console's link button. tg's Dimmer is the kit's Modal, over the program below the NtOS header, and its Blink a plain icon. Engine-free (compiled
 // into the tests too).
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 

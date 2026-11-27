@@ -10,7 +10,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // (tg's /datum/asset/simple/genetics GIFs, icons/ui/dna/), the gene pairs that a click steps, a right click steps back and a
 // Ctrl+click sets to X, the joker and the held sequence scanner's copy; the enzymes and features pulse board with the emitter's
 // settings and the genetic makeup buffers; the console, disk and advanced injector storage with the mutation info, the
-// chromosomes and the combining. Dimmer is the kit's Modal (over the window, where tg dims its section); a picture's corner
+// chromosomes and the combining. Dimmer is the kit's Modal (the makeup buffers' section hosts its own); a picture's corner
 // letter is an Overlay anchor; tg's orange outline of a gene the console X'd is the button's StrokeColor. Engine-free.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
@@ -646,7 +646,7 @@ public static class DnaConsole
         bool diskHasMakeup = data.Truthy("diskHasMakeup");
         double capacity = data.Get("makeupCapacity") is { IsNull: false } cap ? cap.AsNum(3) : 3;
         UiValue storage = data.Get("makeupStorage");
-        var section = new UiNode(UiKind.Section) { Key = "makeup-buffers", Title = "Genetic Makeup Buffers" };
+        var section = new UiNode(UiKind.Section) { Key = "makeup-buffers", Title = "Genetic Makeup Buffers", ModalHost = true }; // the cooldown dims this section only
         // tg: DnaConsoleEnzymes.jsx:200  <Dimmer>: the transfer's cooldown
         double cooldown = data.Num("geneticMakeupCooldown");
         if (cooldown != 0)

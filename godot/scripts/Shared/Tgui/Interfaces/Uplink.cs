@@ -108,7 +108,7 @@ public static class Uplink
                 new UiNode(UiKind.Button) { Key = "lock", Icon = "lock", Color = "transparent", TextAlign = "center", Text = "Lock", OnClick = () => c.Act("lock") }));
         }
 
-        var body = new UiNode(UiKind.StackItem) { Key = "body", Grow = 1 };
+        var body = new UiNode(UiKind.StackItem) { Key = "body", Grow = 1, ModalHost = true }; // SHOP LOCKED dims the market, not the tabs and Lock
         if (currentTab == 0 && primary_objectives != null)
             body.With(PrimaryObjectiveMenu(c, primary_objectives, can_renegotiate));
         else

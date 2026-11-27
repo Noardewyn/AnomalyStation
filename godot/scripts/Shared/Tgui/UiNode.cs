@@ -100,6 +100,12 @@ public enum UiKind : byte
     Modal,
 
     /// <summary>
+    /// tgui-core's <c>Dimmer</c> over a box: its first child drawn as usual and dimmed, its other children in the middle over it. It
+    /// covers that box only, so the rest of the window (an NtOS program's header with its close button) stays usable.
+    /// </summary>
+    Dimmer,
+
+    /// <summary>
     /// tgui-core's <c>Slider</c> (the SMES's input and output levels): a bar dragged sideways (<see cref="UiNode.StepPixelSize"/> pixels a
     /// step); a click without a drag types the value. <see cref="UiNode.FillValue"/> is the lighter bar behind the value (what is available).
     /// </summary>
@@ -234,6 +240,12 @@ public sealed class UiNode
 
     /// <summary>A box's text wraps at the width of its column (HTML's normal flow; the kit's labels do not wrap otherwise); a labeled item's content wraps its elements in rows; a stack's items wrap into rows (tgui's <c>Stack wrap</c>).</summary>
     public bool Wrap { get; set; }
+
+    /// <summary>
+    /// A Modal inside covers this box rather than the whole window (tgui's Modal covers its nearest positioned box: an NtOS program's
+    /// content, below the NtOS header with its close button).
+    /// </summary>
+    public bool ModalHost { get; set; }
 
     /// <summary>A dotted underline of the text (PersonalCrafting's ingredient that has its own recipe).</summary>
     public bool Underline { get; set; }
@@ -449,6 +461,9 @@ public sealed class UiNode
 
     /// <summary>A text field's text when it loses focus or Enter is pressed (tgui's <c>onBlur</c>, <c>onEnter</c>).</summary>
     public Action<string> OnCommit { get; set; }
+
+    /// <summary>
+    /// </summary>
 
     /// <summary>A number field's validity (tgui's <c>onValidationChange</c>).</summary>
     public Action<bool> OnValidation { get; set; }

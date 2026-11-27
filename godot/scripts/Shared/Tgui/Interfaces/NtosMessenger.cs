@@ -113,7 +113,7 @@ public static class NtosMessenger
                 new UiNode(UiKind.Stack) { Vertical = true }.With(
                     new UiNode(UiKind.StackItem) { Key = "title", Bold = true, TextAlign = "center", Icon = "address-card", Text = "SpaceMessenger V6.5.4" },
                     new UiNode(UiKind.StackItem) { Key = "motto", Opacity = 0.3, TextAlign = "center", Text = "Bringing you spy-proof communications since 2467." },
-                    new UiNode(UiKind.StackItem) { Key = "toolbar" }.With(new UiNode(UiKind.Box) { Wrap = true }.With(toolbar))),
+                    new UiNode(UiKind.StackItem) { Key = "toolbar" }.With(new UiNode(UiKind.Stack) { Wrap = true }.With(toolbar))),
                 new UiNode(UiKind.Stack) { Justify = "space-between", Align = "center" }.With(
                     new UiNode(UiKind.StackItem) { Key = "searchlabel", Icon = "magnifying-glass", Text = "Search For User" },
                     new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Input)
@@ -143,10 +143,10 @@ public static class NtosMessenger
         var screen = new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(items);
         if (!noId)
             return screen;
-        // tg: NtosMessenger/index.tsx:376  NoIDDimmer
-        return new UiNode(UiKind.Fragment).With(screen, new UiNode(UiKind.Modal) { Key = "noid" }.With(
+        // tg: NtosMessenger/index.tsx:376  NoIDDimmer: over the messenger, not the NtOS header, whose close button leads back to Imprint ID
+        return new UiNode(UiKind.Dimmer) { Key = "noid", Fill = true }.With(screen,
             new UiNode(UiKind.Box) { Key = "noidicon", Color = "red", Icon = "address-card", FontSize = "48px" },
-            new UiNode(UiKind.Box) { Key = "noidtext", FontSize = "18px", Text = "Please imprint an ID to continue." }));
+            new UiNode(UiKind.Box) { Key = "noidtext", FontSize = "18px", Text = "Please imprint an ID to continue." });
     }
 
     // tg: NtosMessenger/index.tsx:330  SendToAllSection

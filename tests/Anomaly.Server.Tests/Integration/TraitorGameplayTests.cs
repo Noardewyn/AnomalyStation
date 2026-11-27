@@ -5,7 +5,9 @@ using Anomaly.Client.Shared.Tgui;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
+using Anomaly.Net;
 using Anomaly.Protocol;
+using Anomaly.Server.Tests.M3Maps.R4;
 
 namespace Anomaly.Server.Tests.Integration;
 
@@ -143,5 +145,53 @@ public sealed class TraitorGameplayTests : IDisposable
         Assert.Contains("Composition C-4", report);
         Assert.Contains("The code phrases were:", report);
         Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
+    }
+
+    [Fact]
+    public void Bob_sets_the_ringtone_of_the_pda_his_job_gave_him()
+    {
+        using var w = new RealHeadlessWorld(config: Config(), strict: false);
+        SetsTheJobPdasRingtone(w);
+    }
+
+    [Fact]
+    [Trait("Category", "Meta")]
+    public void On_metastation_bob_sets_the_ringtone_of_the_pda_his_job_gave_him()
+    {
+        var config = new ServerConfig { Seed = 7, Console = false, StatusEveryTicks = 100000, Map = "metastation", MapsFolder = MetaServer.Folder(), DevCommands = false };
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 9, TimeoutSteps = 4000 }, config, strict: false);
+        SetsTheJobPdasRingtone(w);
+    }
+
+    private static void SetsTheJobPdasRingtone(RealHeadlessWorld w)
+    {
+        RealHeadlessWorld.Player bob = w.Join("Bob");
+        w.Run(4 * Second);
+        var bobMob = (mob_living_carbon_human)w.MobOf(bob);
+        var pda = In(w, () =>
+        {
+            var own = Dm.each<obj_item_modular_computer_pda>(bobMob.get_all_contents()).FirstOrDefault();
+            Assert.NotNull(own);
+            Waiting.NoSleep(bobMob.dropItemToGround(own));
+            Assert.True(Dm.truthy(Waiting.NoSleep(bobMob.put_in_hands(own))));
+            return own;
+        });
+        w.Run(Second);
+        bob.Session.Keybinding(KeybindingCode.ActivateInhand);
+        w.Run(Second);
+        UiWindowState ntos = bob.Session.Replica.UiWindows.Values.First(v => v.Interface.StartsWith("Ntos", StringComparison.Ordinal));
+        Assert.Matches("^[A-Z]{3}$", ntos.Merged.Str("alert_name")); // the main menu's alert level button (tg's GRN, BLU)
+        Assert.False(string.IsNullOrEmpty(ntos.Merged.Str("alert_color")));
+        Assert.True(bob.Session.UiAct(ntos.Window, "PC_runprogram", UiValue.ObjectOf(("name", UiValue.Of("nt_messenger")))));
+        w.Run(Second);
+        UiWindowState messenger = Needed(w, bob, "NtosMessenger");
+        // the messenger's buttons sit under tg's "imprint an ID" dimmer while it names no owner
+        Assert.False(messenger.Merged.Get("owner") is null or { IsNull: true }, "the job's PDA has no owner: " + In(w, () => Dm.str(pda.saved_identification)));
+        Assert.True(bob.Session.UiAct(messenger.Window, "PDA_ringSet"));
+        w.Run(Second);
+        UiWindowState input = Needed(w, bob, "TextInputModal");
+        Assert.True(bob.Session.UiAct(input.Window, "submit", UiValue.ObjectOf(("entry", UiValue.Of("honk")))));
+        w.Run(2 * Second);
+        Assert.Equal("honk", In(w, () => Dm.each<datum_computer_file_program_messenger>(pda.stored_files).Single().ringtone));
     }
 }

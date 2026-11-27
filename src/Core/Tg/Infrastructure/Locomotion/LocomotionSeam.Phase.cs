@@ -820,7 +820,8 @@ public static partial class LocomotionSeam
                 ? (short)Math.Clamp(MotionMath.Quantize(MotionMath.TickDeciseconds / InertiaDelayFromRest(c.Mob)), 0, short.MaxValue) : (short)0,
             Seam.Of(World.Current).Feel, BeltsAround(c), PassesFlaps: PassesFlaps(c.Mob),
             HaltsAtHandhold: (driftX != 0 || driftY != 0) && HaltsAtHandhold(c.Mob),
-            SteersByHandhold: c.OnGrid && UsesZeroG(c.Mob) && !IsNoClip(c.Mob) && !SteersWithoutBackup(c.Mob) && !HAS_TRAIT(c.Mob, TRAIT_NOGRAV_ALWAYS_DRIFT)), c);
+            SteersByHandhold: c.OnGrid && UsesZeroG(c.Mob) && !IsNoClip(c.Mob) && !SteersWithoutBackup(c.Mob) && !HAS_TRAIT(c.Mob, TRAIT_NOGRAV_ALWAYS_DRIFT),
+            Pulling: c.Mob.pulling?.dm_id ?? 0), c);
     }
 
     // Protocol version 89: whether tg's drift of this mob halts where it can grab something (drift_handler.dm:153 after_move's

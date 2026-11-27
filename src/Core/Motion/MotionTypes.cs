@@ -207,11 +207,13 @@ public struct MotionState
 /// <param name="SteersByHandhold">Protocol version 89 (DV534): the weightless mob steers only by something to push off (no jetpack's stabilizer, no pull, no
 /// <c>TRAIT_NOGRAV_ALWAYS_DRIFT</c>), so the predictor lets the wish move it only while a handhold is within <see cref="MotionMath.HandReach"/>, and a step
 /// that leaves the last one behind starts the drift of <see cref="ImpulseSpeed"/>.</param>
+/// <param name="Pulling">Protocol version 101: the world id of what the mob pulls (tg's <c>pulling</c>), 0 for nothing; the client draws it trailing the
+/// own body (DV533) while the server says it is pulled.</param>
 /// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule enters a flaps tile (<see cref="ICollisionView.IsFlaps"/>).</param>
 public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool OnClimbable = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,
     bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, short ImpulseSpeed = 0, MoveFeel Feel = default, BeltField Belt = default,
-    BeltField Wind = default, int PullX = 0, int PullY = 0, short PullSpeed = 0, bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false)
+    BeltField Wind = default, int PullX = 0, int PullY = 0, short PullSpeed = 0, bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0)
 {
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;

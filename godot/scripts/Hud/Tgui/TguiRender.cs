@@ -1290,8 +1290,9 @@ public static class TguiRender
         StyleInput(area);
         area.TextChanged += () =>
         {
-            env.Local.SetQuiet(key, area.Text);
-            node.OnInput?.Invoke(area.Text);
+            string text = area.Text.Replace("\r\n", "\n").Replace('\r', '\n'); // a browser's textarea value: a pasted Windows line end is one \n
+            env.Local.SetQuiet(key, text);
+            node.OnInput?.Invoke(text);
         };
         if (node.OnEnter != null) // tgui-core's onEnter: Enter sends, Shift+Enter is a new line
         {

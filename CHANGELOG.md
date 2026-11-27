@@ -13,6 +13,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Shots no longer vanish in mid-air short of the wall they hit: they fly all the way and burst where they land.
 - Hover tooltips in windows (species perks and diet, recipes, seeds) now close when the mouse moves away.
+- A crate or body you let go of stops following you at once, however the pull ended.
 - The recycler's rollers now spin while it runs and stop when its safety trips or it loses power.
 - Items lying near a wall no longer show up hung flat on the wall; only real wall fittings such as intercoms hang there.
 - Mass drivers throw things and people their full range again instead of dropping them one tile off the driver.
@@ -24,6 +25,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A PDA program that asks for an ID no longer covers the PDA's own close button, so it can't lock you out of the PDA.
 - Overlays in windows cover only what tg covers: PDA and laptop programs keep their close button, the uplink keeps its tabs, and rows of buttons sit in rows.
 - The blender (the reagent grinder) is drawn as its 2D sprite again for now.
+- Long text typed or pasted into windows (an instrument's Import a Song, a paper's text) reaches the server instead of being silently dropped.
 
 ## [1.17.0-pre-alpha] - 2026-11-28
 

@@ -129,4 +129,7 @@ public enum MessageId : byte
 
     /// <summary>Version 100 also (DV698): <see cref="Anomaly.Protocol.ActionsMessage"/>: server to client, State channel (the own action buttons with their names, active states and cooldowns, after the tick's Delta, when they change).</summary>
     Actions = 36,
+
+    /// <summary>Version 101: <see cref="Anomaly.Protocol.UiActPart"/>: client to server, State channel (a part of a window action too long for an Action).</summary>
+    UiActPart = 37,
 }

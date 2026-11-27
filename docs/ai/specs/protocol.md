@@ -3541,3 +3541,25 @@ removed), cut at 64 bytes, never empty. A zero flags byte, an unknown bit, a mis
 
 Tests: `M4aServer/P6/CodecV4Tests`, `Client/Play/KeyChipsTests`, `Client/Play/LiveHudTests`, `Client/Play/PlaySessionTests`,
 `Integration/HintsImprovedGameplayTests`.
+## 101. Version 101 (DV533: what the own mob pulls)
+
+The own motion parameters' `[u8 handhold]` byte (section 86) has bit 4: the own mob pulls something (tg's `pulling`), and `[varuint
+world id]` of the pulled thing follows the byte (`MotionParams.Pulling`, never 0 with the bit). The client draws that thing trailing the own
+body (DV533) only while the server names it, so a pull ended any way (the stop-pulling key, the HUD's pull button, the radial, the server
+letting go, a pull the server refused) stops the trail at once; before, the client guessed the pull from its own ctrl-clicks and kept it
+until the stop-pulling key. A thing the own body pushes is left out until the server's word changes (tg's `PushAM` stops the pull).
+
+Tests: `Protocol/ProtocolV101PullingTests`, `Integration/PushSmoothnessTests` (server).
+
+## 102. Version 101, also (long window actions)
+
+`UiActPart` (client to server, State channel, id 37): `[varuint window 1..MaxUiWindows] [string action 1..48 bytes]
+[varuint total 1..MaxUiActLongBytes (64 KiB)] [varuint offset < total] [varuint length 1..4096, offset + length <= total] [bytes]`. A
+window action whose params are over an Action's 140 bytes (a song pasted into an instrument's Import a Song, a paper's text, any long
+entry of tg's text input) was dropped by the client; it now goes as its params' UTF-8 JSON in parts sent in order from offset 0, as the
+bug report's (section 57) and the photo's (section 94). A part out of order is a strike, and so are params that are not a JSON object
+within `MaxUiValues` values and `MaxUiDepth` levels. The whole action takes an Action's UiAct path: its checks, the click bucket and the
+queue (`ServerHost.UiActs.cs`). Params whose JSON is over 64 KiB are not sent. A string of a window's data the server sends is still clipped
+at `MaxUiStringBytes` (4096 bytes).
+
+Tests: `Protocol/ProtocolV101UiActPartTests`, `Integration/InstrumentImportGameplayTests`.

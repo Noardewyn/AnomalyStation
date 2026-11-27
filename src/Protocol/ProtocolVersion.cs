@@ -217,7 +217,11 @@ public static class ProtocolVersion
     /// which a move may take an item out of or put one into.
     /// Version 100 also (ui-overhaul.md section 15, DV698; MessagesV100Actions.cs): the Actions message, the own action buttons with their names,
     /// active states and cooldowns, and tg's action palette's screen objects, for the client's actions menu and its nine slots.
-    public const ushort Current = 100;
+    /// Version 101 (DV533; Codec.V101.cs): the own motion parameters' handhold flags byte has bit 4, what the own mob pulls, followed by its world id
+    /// (<c>MotionParams.Pulling</c>): the client draws the pulled thing trailing the own body while the server says it is pulled.
+    /// Version 101, also (docs/ai/specs/protocol.md section 101): the UiActPart message (id 37), a window action too long for an Action (a pasted
+    /// song, a paper's text) in parts of its params' JSON, at most <see cref="Limits.MaxUiActLongBytes"/> 64 KiB.
+    public const ushort Current = 101;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

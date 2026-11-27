@@ -575,7 +575,7 @@ public static partial class Codec
     private const int OwnFlagImages = 8; // version 4: the private images
     private const int OwnFlagsAll = 255; // version 22: OwnFlagLayer (16), Codec.V22.cs; version 23: OwnFlagBody (32), Codec.V23.cs; version 29: OwnFlagGamePlane (64), Codec.V29.cs; version 31: OwnFlagVision (128), Codec.V31.cs
 
-    private const int MaxMotionBytes = 2 + 2 + 5 + 2 + 1 + 2 + 5 + 5 + 4 + 4 + 5;
+    private const int MaxMotionBytes = 2 + 2 + 5 + 2 + 1 + 2 + 5 + 5 + 4 + 4 + 5 + 10; // version 101: the pulled world id
     private const int MaxAppearanceFixedBytes = 5 + 5 + 5 + 1 + 4 + 80 + 1 + 4 + 5 + 10 + 10 + 24 + 5 + 1 + 5 + 5 + 5 + 5 + 5 + 5 + 5;
     private const int MaxScreenEntryFixedBytes = 10 + 5 + 5 + 1;
 
@@ -831,7 +831,14 @@ public static partial class Codec
             w.WriteVarUInt(CheckCoordinate(parameters.PullY, Limits.MaxMapSize, "pull y"));
         }
         w.WriteByte(parameters.PassesFlaps ? (byte)1 : (byte)0); // version 73 (DV360)
-        w.WriteByte((byte)((parameters.HaltsAtHandhold ? 1 : 0) | (parameters.SteersByHandhold ? 2 : 0))); // version 89 (DV534): the handhold flags
+        // version 89 (DV534): the handhold flags; version 101: bit 4, what the mob pulls, [varuint world id] after the byte
+        w.WriteByte((byte)((parameters.HaltsAtHandhold ? 1 : 0) | (parameters.SteersByHandhold ? 2 : 0) | (parameters.Pulling != 0 ? 4 : 0)));
+        if (parameters.Pulling != 0)
+        {
+            if (parameters.Pulling < 0)
+                throw Bad("a negative pulled world id");
+            w.WriteVarUInt((ulong)parameters.Pulling);
+        }
     }
 
     private static void WriteField(ref WireWriter w, BeltField field, string what)
@@ -921,13 +928,16 @@ public static partial class Codec
         byte passesFlaps = r.ReadByte(); // version 73 (DV360)
         if (passesFlaps > 1)
             throw Bad("the own flaps flag is not 0 or 1");
-        byte handhold = r.ReadByte(); // version 89 (DV534)
-        if (handhold > 3)
-            throw Bad("the own handhold flags have bits other than 1 and 2");
+        byte handhold = r.ReadByte(); // version 89 (DV534); version 101: bit 4, the pulled thing
+        if (handhold > 7)
+            throw Bad("the own handhold flags have bits other than 1, 2 and 4");
+        long pulling = (handhold & 4) != 0 ? ReadNonNegativeLong(ref r, "the pulled world id") : 0;
+        if ((handhold & 4) != 0 && pulling == 0)
+            throw Bad("the own motion flags a pull of world id 0");
         parameters = parameters with
         {
             Wind = wind, PullX = pullX, PullY = pullY, PullSpeed = (short)pullSpeed, PassesFlaps = passesFlaps == 1,
-            HaltsAtHandhold = (handhold & 1) != 0, SteersByHandhold = (handhold & 2) != 0,
+            HaltsAtHandhold = (handhold & 1) != 0, SteersByHandhold = (handhold & 2) != 0, Pulling = pulling,
         };
         CheckParams(parameters);
     }

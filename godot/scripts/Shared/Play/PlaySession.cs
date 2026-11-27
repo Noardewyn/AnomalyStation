@@ -281,7 +281,6 @@ public sealed class PlaySession
     {
         if (target == 0 || button == ClickButton.None)
             return false;
-        NotePull(target, button, modifiers);
         Send(Make(ActionKind.Click, target, button, modifiers));
         return true;
     }
@@ -303,17 +302,8 @@ public sealed class PlaySession
         }
         if (!target.IsSet || button == ClickButton.None || LiveHud.IsOurs(target)) // slice 4A: any other of ours (the own sprite) is never sent
             return false;
-        if (target.Kind == TargetKind.Entity)
-            NotePull(target.Id, button, modifiers);
         Send(MakeTargeted(ActionKind.Click, target, button, modifiers, aim));
         return true;
-    }
-
-    // DV533: tg's ctrl-click on a movable pulls it (base_click_ctrl); the poses draw it trailing the own body while it follows
-    private void NotePull(long target, ClickButton button, ClickModifiers modifiers)
-    {
-        if (button == ClickButton.Left && modifiers == ClickModifiers.Ctrl && target != _feed.OwnEntity)
-            Poses.PullTarget = target;
     }
 
     /// <summary>
@@ -453,8 +443,6 @@ public sealed class PlaySession
     {
         if (code == KeybindingCode.None || code > KeybindingCode.Last)
             return;
-        if (code == KeybindingCode.StopPulling)
-            Poses.PullTarget = 0;
         if (up)
             _heldKeybindings.Remove(code);
         else if (HasRelease(code))
@@ -701,17 +689,38 @@ public sealed class PlaySession
     /// <summary>Version 15: radial picks sent.</summary>
     public int RadialPicksSent { get; private set; }
 
+    private static bool FitsOneAction(UiValue parameters)
+    {
+        try
+        {
+            return Codec.UiValueBytes(parameters) <= Limits.MaxUiParamsBytes;
+        }
+        catch (ProtocolException) // a string over an Action's caps
+        {
+            return false;
+        }
+    }
+
     /// <summary>
     /// Protocol version 16 (DV44): tg's <c>act(action, params)</c> from the tgui window <paramref name="window"/> (<see cref="ReplicaWorld.UiWindows"/>);
     /// <paramref name="parameters"/> is an object or null. False (nothing sent) for a window out of range, an empty or over-long action, or
-    /// params that are no object or over <see cref="Limits.MaxUiParamsBytes"/> on the wire.
+    /// params that are no object, or whose JSON is over <see cref="Limits.MaxUiActLongBytes"/>. Params over <see cref="Limits.MaxUiParamsBytes"/>
+    /// on the wire (a pasted song, a paper's text) go in UiActPart messages (version 101).
     /// </summary>
     public bool UiAct(int window, string action, UiValue parameters = null)
     {
         if (window < 1 || window > Limits.MaxUiWindows || string.IsNullOrEmpty(action) || System.Text.Encoding.UTF8.GetByteCount(action) > Limits.MaxUiActionBytes)
             return false;
-        if (parameters != null && (parameters.Kind != UiValueKind.Object || Codec.UiValueBytes(parameters) > Limits.MaxUiParamsBytes))
+        if (parameters != null && parameters.Kind != UiValueKind.Object)
             return false;
+        if (parameters != null && !FitsOneAction(parameters))
+        {
+            if (System.Text.Encoding.UTF8.GetByteCount(parameters.ToJson()) > Limits.MaxUiActLongBytes || _feed.Phase != FeedPhase.Playing)
+                return false;
+            _feed.SendUiActParts(window, action, parameters);
+            UiActsSent++;
+            return true;
+        }
         Send(Make(ActionKind.UiAct) with { UiWindow = window, UiAction = action, UiParams = parameters });
         UiActsSent++;
         return true;

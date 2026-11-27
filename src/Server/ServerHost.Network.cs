@@ -215,7 +215,7 @@ public sealed partial class ServerHost
         if (!_codec.TryPeekId(message, out MessageId id)) { Strike(s, "an unknown message id"); return; }
         // version 38: a say action carries up to 1024 characters, every other message keeps the 256-byte cap
         // version 53: a bug report carries its screenshot; version 99: a photo's part carries 4 KB of its PNG
-        int cap = id switch { MessageId.Action => Limits.MaxSayActionBytes, MessageId.BugReport => Limits.MaxBugReportPartMessageBytes, MessageId.PhotoPart => Limits.MaxPhotoPartMessageBytes, _ => Limits.MaxInboundMessageBytes };
+        int cap = id switch { MessageId.Action => Limits.MaxSayActionBytes, MessageId.BugReport => Limits.MaxBugReportPartMessageBytes, MessageId.PhotoPart => Limits.MaxPhotoPartMessageBytes, MessageId.UiActPart => Limits.MaxUiActPartMessageBytes, _ => Limits.MaxInboundMessageBytes };
         if (message.Length > cap) { Strike(s, "an oversized message"); return; }
         if (_waiting.Contains(s))
             return; // D306: a session waiting between rounds has no world to command (the old round's last inputs may still come)
@@ -232,6 +232,9 @@ public sealed partial class ServerHost
                 return;
             case MessageId.PhotoPart when channel == Channel.State:
                 ReceivePhotoPart(s, message);
+                return;
+            case MessageId.UiActPart when channel == Channel.State:
+                ReceiveUiActPart(s, message);
                 return;
             default:
                 // A second Hello, a server message, the version-1 InputFrame, or a right message on the wrong channel.
@@ -266,6 +269,12 @@ public sealed partial class ServerHost
         if (s.State != SessionState.Joined) { Strike(s, "a command before Welcome"); return; }
         if (message.Length > Limits.MaxSayActionBytes) { Strike(s, "an oversized Action"); return; } // the decoder holds every other kind to MaxActionMessageBytes
         if (!_codec.TryDecode(message, out ActionMessage action, out ProtocolError error)) { Strike(s, "a malformed Action (" + error + ")"); return; }
+        AcceptAction(s, action);
+    }
+
+    // A decoded action, from an Action message or a long window action's parts (version 101): its checks, rate limits and queue.
+    private void AcceptAction(Session s, ActionMessage action)
+    {
         s.ActionsReceived++; // version 43: whatever happens to it below, it is settled once it is not pending
         if (!ValidAction(action, out string why)) { Strike(s, "an invalid Action (" + why + ")"); return; }
         if (action.FrameSeq > (long)s.Jitter.LastTakenSeq + Limits.MaxInputSeqLead) { Strike(s, "an Action whose frame seq is out of range"); return; }

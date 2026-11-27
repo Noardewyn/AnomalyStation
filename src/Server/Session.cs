@@ -140,6 +140,11 @@ public sealed class Session
 
     internal int PhotoTotal { get; set; }
 
+    /// <summary>Version 101: the long window action being received (its params' JSON so far), or null; <see cref="UiActFirst"/> is its first part.</summary>
+    internal System.IO.MemoryStream UiActBody { get; set; }
+
+    internal UiActPart UiActFirst { get; set; }
+
     /// <summary>Version 99: photo requests sent to this client.</summary>
     public int PhotoRequestsSent { get; set; }
 

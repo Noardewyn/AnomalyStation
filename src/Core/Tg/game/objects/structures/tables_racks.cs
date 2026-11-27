@@ -1064,9 +1064,12 @@ public partial class obj_structure_table_optable : obj_structure_table
     }
 
     // tg: code/game/objects/structures/tables_racks.dm:1028
-    public override async DmTask make_climbable()
+    public override DmTask make_climbable()
     {
-        await AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 12));
+        // as on every table (DV154): the client lifts a body on it to the model's top; tg's 12-pixel shift on top of that floated it
+        // under the ceiling, and its animate() on the own mob threw the camera
+        Dm.Deferred("code/game/objects/structures/tables_racks.dm:1029", "make_climbable: AddElement(/datum/element/elevation, pixel_shift = 12): the client draws a body on the table's top instead (D239, DV154, DV127)");
+        return DmTask.CompletedTask;
     }
 
     // surgical tools cannot be placed on the op table while a patient is also on it

@@ -219,6 +219,10 @@ public class BillboardMathTests
         Assert.Equal(40, facing.Update(true, 40));   // falls looking where it looked
         Assert.Equal(40, facing.Update(true, 200));  // the camera turns: the body does not
         Assert.Equal(77, facing.Update(false, 77));  // gets up: the pose's yaw again
+        // buckled or limp (DV703): the server holds its yaw, so a turn it makes (Turn around) is drawn
+        Assert.Equal(77, facing.Update(true, 77, held: true));
+        Assert.Equal(205, facing.Update(true, 205, held: true));
+        Assert.Equal(205, facing.Update(true, 9));    // no longer held (wakes up lying): keeps the last
     }
 
     [Fact]

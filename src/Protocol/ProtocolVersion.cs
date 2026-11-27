@@ -222,6 +222,9 @@ public static class ProtocolVersion
     /// Version 101, also (docs/ai/specs/protocol.md section 101): the UiActPart message (id 37), a window action too long for an Action (a pasted
     /// song, a paper's text) in parts of its params' JSON, at most <see cref="Limits.MaxUiActLongBytes"/> 64 KiB.
     /// Version 101, also (DV702; docs/ai/specs/protocol.md section 102): the PhotoRequest's flash byte, so a flashed shot is rendered in the flash's light.
+    /// Version 101, also (DV703): the own motion parameters' handhold flags byte has bit 8, Turn around's ask to turn the own view
+    /// (<c>MotionParams.TurnSeq</c>, <c>TurnYaw</c>), a number and a compass yaw after the pulled world id; the radial's Turn around (a
+    /// ContextPick) on a standing body.
     public const ushort Current = 101;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>

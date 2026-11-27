@@ -91,6 +91,10 @@ public static partial class LocomotionSeam
         internal MotionInput Frame;
         internal bool Framed;
 
+        // DV703: Turn around's ask to the player's client to turn the view to TurnYaw, each ask a new TurnSeq (0 none yet; MotionParams).
+        internal byte TurnSeq;
+        internal ushort TurnYaw;
+
         // tg's slowdown (deciseconds per tile) and the parameters for the next tick (the private block, TryGetState).
         internal float Slowdown;
         internal MotionParams NextParams;
@@ -187,6 +191,8 @@ public static partial class LocomotionSeam
             h.Add((int)Frame.Yaw);
             h.Add((int)Frame.Flags);
             h.Add(Framed);
+            h.Add(TurnSeq);
+            h.Add(TurnYaw);
             h.Add(Slowdown);
             h.Add(NextParams.TilesPerTick);
             h.Add(NextParams.CanMove);

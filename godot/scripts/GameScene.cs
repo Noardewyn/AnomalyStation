@@ -79,6 +79,7 @@ public partial class GameScene : Node3D
         return (MoveKeys.Forward, _bodyYaw);
     }
     private int _ownZ = 1;
+    private readonly ViewTurn _viewTurn = new();
     private bool _observing; // protocol 51 (DV201): the camera looked through another mob's eyes last frame
     private RenderPose _eyePose; // the drawn pose of the mob the camera looks from, when another (ViewerPosition)
     private bool _cameraEye; // DV382: the mob the camera looked from last frame was a camera eye (seen from a ghost's orbit)
@@ -556,6 +557,13 @@ public partial class GameScene : Node3D
         bool uiOpen = PanelsOpen || _imgui?.WantsText == true || _tguiHost?.Typing == true || SayOpen || ChatTyping;
         MoveKeys keys = _rig.Mode == CameraMode.Free || uiOpen ? MoveKeys.None : (_walker != null ? WalkerKeys(now) : ReadMoveKeys());
         bool controlling = _rig.Mode != CameraMode.Free && !uiOpen;
+        if (_feed.Replica is { } turnReplica && turnReplica.Own.HasMotion && !_session.Ghosting) // DV703: Turn around turns the own view
+        {
+            MotionParams turnAsk = turnReplica.Own.Params;
+            float turned = (float)_viewTurn.Step(turnAsk.TurnSeq, turnAsk.TurnYaw, _rig.Yaw, dt);
+            if (turned != _rig.Yaw)
+                _rig.Yaw = (float)(_bodyYaw = turned); // the free look's body turns with it
+        }
         (MoveKeys moveKeys, double facing) = FreeLookMove(keys, now);
         using (Dev.FrameProbe.Scope("GameScene/session.Frame"))
             _session.Frame(now, moveKeys, facing, controlling);

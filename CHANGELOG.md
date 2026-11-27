@@ -7,10 +7,13 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
 
+- Turn around in a standing body's context menu: after 3 seconds it faces you, or turns away if it already did.
 
 ### Fixed
 
+- A patient on the operating table lies in its middle, and people near or on it no longer float to the ceiling or jolt the camera.
 - Shots no longer vanish in mid-air short of the wall they hit: they fly all the way and burst where they land.
 - Hover tooltips in windows (species perks and diet, recipes, seeds) now close when the mouse moves away.
 - A crate or body you let go of stops following you at once, however the pull ended.

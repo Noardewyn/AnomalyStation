@@ -3571,3 +3571,14 @@ once its own entity's light is on (the flash's, sent in the tick's Delta before 
 world in the flash's light.
 
 Tests: `Protocol/ProtocolV99PhotoTests`, `Integration/CameraFlashGameplayTests`.
+
+## 104. Version 101, also (DV703: Turn around)
+
+The own motion parameters' `[u8 handhold]` byte (section 86) has bit 8: Turn around's ask to turn the own view, and `[u8 number 1..255]
+[u16 compass yaw]` follow the pulled world id (section 101) (`MotionParams.TurnSeq`, `TurnYaw`; a number 0 with the bit is refused). The
+server keeps the last ask in every tick's parameters; the client turns its camera to the yaw, quickly with an easing, once each time the
+number changes (not for the number it finds on joining), and its frames then bring the new yaw and dir to the server as any turn of the
+view does. A standing body no player steers is turned by the server itself. Turn around is offered on a standing body only; a lying one has
+the radial's Turn over (section 98).
+
+Tests: `Protocol/ProtocolV101TurnTests`, `Protocol/CodecV2Tests`, `Integration/TurnAroundGameplayTests` (server).

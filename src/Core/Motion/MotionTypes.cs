@@ -209,11 +209,14 @@ public struct MotionState
 /// that leaves the last one behind starts the drift of <see cref="ImpulseSpeed"/>.</param>
 /// <param name="Pulling">Protocol version 101: the world id of what the mob pulls (tg's <c>pulling</c>), 0 for nothing; the client draws it trailing the
 /// own body (DV533) while the server says it is pulled.</param>
+/// <param name="TurnSeq">Protocol version 101 (DV703): Turn around's ask to the own client, a number that changes with each ask (0 for none yet): the
+/// client turns its view to <see cref="TurnYaw"/> once per new number.</param>
+/// <param name="TurnYaw">Protocol version 101 (DV703): the compass yaw the view is turned to (<see cref="TurnSeq"/>).</param>
 /// <param name="PassesFlaps">DV360 (protocol version 73): tg's plastic flaps (<c>CanAllowThrough</c>) let this mover through standing: <c>PASSFLAPS</c> or <c>PASSGLASS</c>, a tiny or ventcrawling mob, a mulebot's passenger. Without it only a lying capsule enters a flaps tile (<see cref="ICollisionView.IsFlaps"/>).</param>
 public readonly record struct MotionParams(float TilesPerTick, float Radius, bool CanMove, short MoveDelayTicks, bool NoClip = false, short DriftX = 0, short DriftY = 0, bool OnClimbable = false,
     ulong GravityMask = 0, int GravityX = 0, int GravityY = 0, float OtherTilesPerTick = 0f, float IntentTilesPerTick = 0f, short IntentMoveDelayTicks = 0,
     bool OtherCanMove = false, float InertiaTilesPerTick = 0f, short UnblockTicks = 0, short ImpulseSpeed = 0, MoveFeel Feel = default, BeltField Belt = default,
-    BeltField Wind = default, int PullX = 0, int PullY = 0, short PullSpeed = 0, bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0)
+    BeltField Wind = default, int PullX = 0, int PullY = 0, short PullSpeed = 0, bool PassesFlaps = false, bool HaltsAtHandhold = false, bool SteersByHandhold = false, long Pulling = 0, byte TurnSeq = 0, ushort TurnYaw = 0)
 {
     /// <summary>The bits of a full <see cref="GravityMask"/>: 7 x 7 tiles.</summary>
     public const ulong GravityMaskAll = (1UL << 49) - 1;

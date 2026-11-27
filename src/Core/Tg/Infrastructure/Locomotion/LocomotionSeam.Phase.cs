@@ -800,6 +800,57 @@ public static partial class LocomotionSeam
         return wishDir != MotionDir.None && PreviewCanMove(mob);
     }
 
+    // DEVIATION(DV703): the radial's Turn around: after three seconds of the user's do_after a standing body faces him, or turns its back to
+    // him when it faced him already (a lying body has DV690's Turn over, mob_living.radial_turn_over). A body its player steers
+    // (CanFace, a client) turns by its player's view: the own motion parameters ask his client to turn the camera (TurnSeq, TurnYaw), and
+    // his frames bring the yaw and dir back as any turn of the view does. Any other body is turned here, its yaw swept over a few ticks:
+    // the capsule's and the frame it repeats (a mob without a player keeps its last one), its dir set on the way (a buckled mob's wire
+    // yaw is its dir, DV126).
+    internal const int TurnAroundTicks = 5;
+
+    internal static async DmTask TurnAround(World world, mob_living user, mob_living mob)
+    {
+        if (QDELETED(mob) || QDELETED(user) || mob.body_position == LYING_DOWN || !Dm.truthy(await do_after(user, 3 * SECONDS, mob)) || QDELETED(mob) || QDELETED(user))
+            return;
+        Seam seam = Seam.Of(world);
+        seam.Capsules.TryGetValue(mob.dm_id, out Capsule c);
+        seam.Capsules.TryGetValue(user.dm_id, out Capsule u);
+        // free movement lets two capsules share a tile, where get_dir is 0: the positions say where he stands
+        (int mx, int my) = c != null ? (c.State.X, c.State.Y) : ((int)Dm.num(mob.x) * MotionMath.SubunitsPerTile, (int)Dm.num(mob.y) * MotionMath.SubunitsPerTile);
+        (int ux, int uy) = u != null ? (u.State.X, u.State.Y) : ((int)Dm.num(user.x) * MotionMath.SubunitsPerTile, (int)Dm.num(user.y) * MotionMath.SubunitsPerTile);
+        if (mob.body_position == LYING_DOWN)
+            return; // lay down during the wait: the radial offers it Turn over now
+        if (mx == ux && my == uy)
+            return; // on one spot: no side to face
+        ushort yaw = YawToward(ux - mx, uy - my);
+        ushort facing = c?.State.Yaw ?? MotionFacing.YawOf((byte)Dm.num(mob.dir));
+        if (Math.Abs((int)(short)(ushort)(yaw - facing)) < 0x4000) // (int: a half turn is short.MinValue)
+            yaw = (ushort)(yaw + 0x8000); // it faces him already: its back is turned to him
+        if (c != null && mob.client != null && CanFace(mob, MotionDir.None))
+        {
+            c.TurnSeq = (byte)(c.TurnSeq == byte.MaxValue ? 1 : c.TurnSeq + 1);
+            c.TurnYaw = yaw;
+            return;
+        }
+        await mob.setDir(MotionFacing.Nearest(yaw));
+        if (c == null)
+            return;
+        ushort from = c.State.Yaw;
+        int turn = (short)(ushort)(yaw - from); // the short way round, -32768 to 32767
+        for (int i = 1; i <= TurnAroundTicks && !QDELETED(mob); i++)
+        {
+            var now = (ushort)(from + turn * i / TurnAroundTicks);
+            c.State.Yaw = now;
+            c.Frame = c.Frame with { Yaw = now };
+            if (i < TurnAroundTicks)
+                await sleep(Dm.world.tick_lag);
+        }
+    }
+
+    // The compass yaw (north 0, clockwise, 65536 a turn) of the direction (dx east, dy north).
+    internal static ushort YawToward(long dx, long dy)
+        => (ushort)((int)Math.Round(Math.Atan2(dx, dy) / (2 * Math.PI) * 65536.0) & 0xFFFF);
+
     // The next tick's parameters. CanMove is the preview's after this tick's step, and false where the gate refused the held
     // wish this tick (a COMSIG_MOB_CLIENT_PRE_LIVING_MOVE blocker such as a slip's force_move, a direction Process_Spacemove
     // refuses, a failed grab resist): the predictor follows the server's own answer, not only the preview's.
@@ -821,7 +872,7 @@ public static partial class LocomotionSeam
             Seam.Of(World.Current).Feel, BeltsAround(c), PassesFlaps: PassesFlaps(c.Mob),
             HaltsAtHandhold: (driftX != 0 || driftY != 0) && HaltsAtHandhold(c.Mob),
             SteersByHandhold: c.OnGrid && UsesZeroG(c.Mob) && !IsNoClip(c.Mob) && !SteersWithoutBackup(c.Mob) && !HAS_TRAIT(c.Mob, TRAIT_NOGRAV_ALWAYS_DRIFT),
-            Pulling: c.Mob.pulling?.dm_id ?? 0), c);
+            Pulling: c.Mob.pulling?.dm_id ?? 0, TurnSeq: c.TurnSeq, TurnYaw: c.TurnYaw), c);
     }
 
     // Protocol version 89: whether tg's drift of this mob halts where it can grab something (drift_handler.dm:153 after_move's

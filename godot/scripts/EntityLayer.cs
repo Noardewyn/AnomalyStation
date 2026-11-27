@@ -359,6 +359,7 @@ public partial class EntityLayer : Node3D
             e.HasLast = true;
             // A thing at rest on a tile lies on what is there: a closet's shelf (its own offset is not used), a table's top.
             e.OnSlot = false;
+            e.LiesOnTop = false;
             if (Rest != null && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath) && (AtRest(pose, out int tx, out int ty) || RestsWhereLanded(e.Entity, pose, out tx, out ty))
                 && Rest(e.Entity.Id, tx, ty, (int)MathF.Round(pose.Z), out Vector3 rest, out bool onSlot))
             {
@@ -371,7 +372,10 @@ public partial class EntityLayer : Node3D
                 && (PostureBits.IsBuckled(e.Entity.State.Posture)
                     ? LieOn(e.Entity.State.X, e.Entity.State.Y, e.Entity.State.Z, out float lieHeight)
                     : LieOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out lieHeight)))
+            {
                 position += new Vector3(0f, lieHeight, 0f);
+                e.LiesOnTop = true;
+            }
             // DEVIATION(DV154): a standing mob on a table, a crate or another structure he climbed stands on its top (tg's elevation)
             else if (StandOn != null && e.Entity.IsMob() && !PostureBits.IsLying(pose.Posture) && !PostureBits.IsIncorporeal(pose.Posture)
                 && (e.Entity.Id != ownId || OwnCanStandOn?.Invoke() != false)
@@ -779,7 +783,7 @@ public partial class EntityLayer : Node3D
         // to, one buckled to a bed or a table its front, from every side (the replicated posture's bits: the own pose re-encodes only lying and limp).
         bool lyingBuckled = PostureBits.IsBuckled(e.Entity.State.Posture);
         bool? turnedFaceUp = PostureBits.TurnedFaceUp(e.Entity.State.Posture);
-        byte yaw = e.Entity.IsMob() ? e.Facing.Update(lying, pose.Yaw) : pose.Yaw;
+        byte yaw = e.Entity.IsMob() ? e.Facing.Update(lying, pose.Yaw, held: (pose.Posture & (PostureBits.Limp | PostureBits.Buckled)) != 0) : pose.Yaw;
         if (liesFlat || (!e.Entity.HasPos && !e.Entity.IsMob()) || !hasViewer) // a mob with an AI has no capsule, only its dir, and is seen from each side too (its yaw is the dir's)
             dir = pose.Dir == 0 ? ByondDir.South : pose.Dir;
         else if (lying)
@@ -873,8 +877,11 @@ public partial class EntityLayer : Node3D
         // D329: an item's offset is where tg put it on its tile (a table's placing at the clicked pixel, the drop key's point), not scaled with
         // its picture; a thing on a flight's arc or at its rest point is drawn at that point (DV416), its offset not added
         float offsetScale = !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath) ? 1f : scale;
-        if (hasRoot && (root.PixelX != 0 || root.PixelY != 0) && e.Entity.State.Flight.IsNone)
-            ground = new Vector3(root.PixelX * (TileSpace.TileSize / 32f) * offsetScale, 0f, -root.PixelY * (TileSpace.TileSize / 32f) * offsetScale);
+        // a body on a bed or a table lies across its top's middle: tg's lying pixel_y (-6, living.dm:750) pulls the 2D sprite onto the
+        // table's drawn top, in 3D it put the body on the table's south edge
+        int groundY = e.LiesOnTop ? 0 : root.PixelY;
+        if (hasRoot && (root.PixelX != 0 || groundY != 0) && e.Entity.State.Flight.IsNone)
+            ground = new Vector3(root.PixelX * (TileSpace.TileSize / 32f) * offsetScale, 0f, -groundY * (TileSpace.TileSize / 32f) * offsetScale);
         if (e.VisualFlat)
         {
             // A visual on a wall decal lies in the decal's plane, centred on its face point; its pixel offsets move it along the wall and up.
@@ -2502,6 +2509,7 @@ public partial class EntityLayer : Node3D
         public int ListIndex; // where it is in _list
         /// <summary>Drawn on a resting slot (a closet's shelf): its own pixel offset is not used.</summary>
         public bool OnSlot;
+        public bool LiesOnTop; // lying on a bed's or a table's top (DV127): tg's lying pixel_y is not its ground offset
 
         public ReplicaEntity Entity;
         public Node3D Node;

@@ -110,6 +110,15 @@ public partial class TguiHost : Control
     /// <summary>A text field of a window has the keyboard (the game's keys stay off while it is typed in).</summary>
     public bool Typing => GetViewport()?.GuiGetFocusOwner() is (LineEdit or TextEdit) and Control edit && IsAncestorOf(edit);
 
+    // A browser ends a text field's edit on a click anywhere else (tgui commits its inputs on blur). Godot keeps the focus when
+    // the click lands on a focus-less control, which every tgui button and the close cross are, so a typed name would never be sent.
+    public override void _Input(InputEvent e)
+    {
+        if (e is InputEventMouseButton { Pressed: true } click && GetViewport().GuiGetFocusOwner() is (LineEdit or TextEdit) and Control edit
+            && IsAncestorOf(edit) && !edit.GetGlobalRect().HasPoint(click.Position))
+            edit.ReleaseFocus();
+    }
+
     public void Bind(TguiWindows windows, IAppearanceTextures textures)
     {
         _windows = windows;

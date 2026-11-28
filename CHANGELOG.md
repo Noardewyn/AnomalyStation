@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Ash can be scooped into a container with space, full containers deny more scooping than their fill limit.
+
 ### Fixed
 
 - Matching floor residues keep their reagents when they merge, including ant patches left by butchering.

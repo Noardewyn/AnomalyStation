@@ -96371,7 +96371,7 @@ proc	/obj/effect/decal/cleanable	wash	code/game/objects/effects/decals/cleanable
 proc	/obj/effect/decal/cleanable	handle_merge_decal	code/game/objects/effects/decals/cleanable.dm:69	merger	yes	full	proc root
 proc	/obj/effect/decal/cleanable	lazy_init_reagents	code/game/objects/effects/decals/cleanable.dm:81		yes	full	proc root
 proc	/obj/effect/decal/cleanable	init_reagents	code/game/objects/effects/decals/cleanable.dm:87	reagent,amount	yes	full	proc root
-proc	/obj/effect/decal/cleanable	item_interaction	code/game/objects/effects/decals/cleanable.dm:97	user,tool,modifiers	stub	deferred	proc
+proc	/obj/effect/decal/cleanable	item_interaction	code/game/objects/effects/decals/cleanable.dm:97	user,tool,modifiers	yes	full	proc
 proc	/obj/effect/decal/cleanable	can_bloodcrawl_in	code/game/objects/effects/decals/cleanable.dm:116		yes	full	proc root
 proc	/obj/effect/decal/cleanable	attackby	code/game/objects/effects/decals/cleanable.dm:126	weapon,user,modifiers,attack_modifiers	stub	deferred	proc
 type	/obj/effect/decal/cleanable/crayon	/obj/effect/decal/cleanable	code/game/objects/effects/decals/crayon.dm:2	live	obj_effect_decal_cleanable_crayon	1	0

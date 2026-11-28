@@ -2437,7 +2437,6 @@ scanner's paper report (`autopsy_scanner.dm:51` `scan_cadaver`, gaps autopsy). T
 | `operations/_operation.dm:921` | the sandman achievement of an operation on a sleeping patient (`Dm.Deferred`) | an operation on a sleeper | achievements (M10+) | `operations/_operation.cs` |
 | `operation_brainwash.dm:61` | the brainwashed antagonist and its objective (`Dm.Deferred`): the operation runs, its messages, logs and success, with no antagonist made (the sleeper protocol's conspiracy phobia came with gaps B1) | the brainwashing and sleeper protocol disks | the antagonists (M10+) | `operation_brainwash.cs` |
 | `operation_lobotomy.dm:52`, `operation_organ_repair.dm:489` | removing a brainwashing antagonist datum (`Dm.Deferred`) | a lobotomy or brain surgery on a brainwashed patient | the antagonists (M10+) | `operation_lobotomy.cs`, `operation_organ_repair.cs` |
-| `operation_wing_repair.dm:56` | healing the moth's wings and antennae (`Dm.Deferred`; moths are not ported) | a moth's wing repair | the species | `operation_wing_repair.cs` |
 | `operation_zombie.dm:71` | the Romerol tumor put in (`Dm.Deferred`; `zombie_infection` is inert) | the zombie operation | the zombies (M10+) | `operation_zombie.cs` |
 | `operation_asthma.dm:43`, `:57` | the asthma quirk's inflammation (`Dm.Deferred`; the quirk is inert) | the asthma operation | the quirks | `operation_asthma.cs` |
 | `surgery_tray.dm:36`, `:39` | the tray's screentips (`register_context` deferred, `add_context` a live-partial row) | hovering the tray | D264 | `surgery_tray.cs` |

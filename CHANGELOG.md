@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Matching floor residues keep their reagents when they merge, including ant patches left by butchering.
+- Successful wing repair surgery restores a moth's burnt wings and antennae.
 
 ## [1.18.0-pre-alpha] - 2026-11-29
 

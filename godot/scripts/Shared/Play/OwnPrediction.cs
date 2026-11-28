@@ -295,24 +295,27 @@ public sealed class OwnPrediction
         _predictor.Decay((float)dtSeconds);
         double tick = TickSeconds;
         int due = _clock.Advance(dtSeconds);
+        // The wish is weighed in shares of the tick, as the phase is, not in seconds: the clock's rate changes within a tick (the server's buffer
+        // depth), and seconds summed at one rate and divided by a tick at another left a held key short of a whole wish, a frame a subunit short
         if (due <= 0)
         {
-            _wish.Add(_wishNow.East, _wishNow.North, dtSeconds);
-            _phase = Math.Min(_phase + dtSeconds / tick, 1.0);
+            double next = Math.Min(_phase + dtSeconds / tick, 1.0);
+            _wish.Add(_wishNow.East, _wishNow.North, next - _phase);
+            _phase = next;
             return;
         }
         // The part of the frame before the boundary completes the tick that ends; each further due tick is a whole one.
         double toBoundary = Math.Clamp((1.0 - _phase) * tick, 0.0, dtSeconds);
-        _wish.Add(_wishNow.East, _wishNow.North, toBoundary);
+        _wish.Add(_wishNow.East, _wishNow.North, 1.0 - _phase);
         for (int i = 0; i < due; i++)
         {
-            (sbyte east, sbyte north) = i == 0 ? _wish.Take(tick) : MoveWishNow();
+            (sbyte east, sbyte north) = i == 0 ? _wish.Take(1.0) : MoveWishNow();
             Push(east, north, send);
         }
         double leftover = Math.Max(0.0, dtSeconds - toBoundary - (due - 1) * tick);
         _wish.Reset();
-        _wish.Add(_wishNow.East, _wishNow.North, leftover);
         _phase = Math.Min(leftover / tick, 1.0);
+        _wish.Add(_wishNow.East, _wishNow.North, _phase);
     }
 
     private void Push(sbyte east, sbyte north, Action<MotionInputMessage> send)
@@ -384,7 +387,7 @@ public sealed class OwnPrediction
     {
         PushingAhead = null;
         MotionState state = _predictor.Predicted;
-        (sbyte east, sbyte north) = _wish.Peek(TickSeconds);
+        (sbyte east, sbyte north) = _wish.Peek(1.0);
         if (state.Slide.Active)
         {
             // A slide (a shove) plays the part of its next share that the tick in progress has reached, whatever the keys (M4c slice 7: a
@@ -400,7 +403,7 @@ public sealed class OwnPrediction
             // DV263: the ramped velocity is no partial wish, so draw the share of the tick's whole step that has passed, the step taken with
             // the wish the frame will carry if the keys stay as they are; at the tick's end it is the step the frame makes.
             double phase = Math.Clamp(_phase, 0.0, 1.0);
-            (float soFarE, float soFarN) = _wish.Average(TickSeconds);
+            (float soFarE, float soFarN) = _wish.Average(1.0);
             float wholeE = soFarE + _wishNow.East * (float)(1.0 - phase), wholeN = soFarN + _wishNow.North * (float)(1.0 - phase);
             MotionState next = state;
             _renderEvents.Clear();

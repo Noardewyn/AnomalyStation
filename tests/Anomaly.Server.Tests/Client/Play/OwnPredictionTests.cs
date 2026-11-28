@@ -150,6 +150,25 @@ public class OwnPredictionTests
     }
 
     [Fact]
+    public void AKeyHeldThroughTheClocksRateChangesIsAWholeWishEveryFrame()
+    {
+        // The server's buffer depth changes the input clock's rate within a tick; a held key still carries the whole wish (a frame a subunit
+        // short stood the drawn body back for a frame while pushing)
+        OwnPrediction p = Started(out _);
+        var frames = new List<MotionInput>();
+        double slowest = 1, fastest = 1;
+        for (int f = 0; f < 600; f++)
+        {
+            p.Frame(1.0 / 60, MoveKeys.Forward, 0, m => frames.Add(m.Frames[^1]));
+            if (f % 7 == 3) // the server agrees with the prediction, its queue now starving, now full
+                p.OnOwnState(State(p.Predicted, p.NewestSeq, f / 70 % 2 == 0 ? 0 : 3));
+            (slowest, fastest) = (Math.Min(slowest, p.ClockRate), Math.Max(fastest, p.ClockRate));
+        }
+        Assert.True(slowest < 0.99 && fastest > 1.01, $"the clock ran at {slowest:0.000} to {fastest:0.000}");
+        Assert.All(frames.Skip(2), frame => Assert.Equal(127, frame.MoveY));
+    }
+
+    [Fact]
     public void AKeyHeldForAPartOfATickIsAFractionOfAStep()
     {
         OwnPrediction p = Started(out _);

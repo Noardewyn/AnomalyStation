@@ -32,6 +32,28 @@ public partial class Radial : Control
     /// <summary>The owner (2026-10-30): how opaque the backgrounds and buttons are (PlayOptions.RadialOpacity); text and icons stay solid.</summary>
     public float Opacity { get; set; } = 1f;
 
+    /// <summary>DV694: where the client's own wheel is centred (the inventory's right-click wheel: at the pointer); null: the screen's centre, the crosshair.</summary>
+    public Vector2? Centre { get; set; }
+
+    // the ring's sizes, the reference being a window 1650 px high (the owner, 2026-10-30): its radius and an entry's height
+    private (float Ui, float Radius, float Height) Ring()
+    {
+        float ui = Mathf.Clamp(UiScale, 0.5f, 2f) * GetViewportRect().Size.Y / 1650f;
+        return (ui, 300f * ui, 56f * ui);
+    }
+
+    /// <summary>DV694: the centre for a wheel opened at <paramref name="at"/>, moved in from the screen's edges so the ring and its entries stay on it.</summary>
+    public Vector2 CentreNear(Vector2 at)
+    {
+        Vector2 size = GetViewportRect().Size;
+        (_, float radius, float height) = Ring();
+        // an entry's label reaches out sideways; the title stands above; a staggered wheel's outer entries stand a row further out (_Draw)
+        float marginX = radius + 4.65f * height, marginY = radius + 2.65f * height;
+        float x = size.X <= 2f * marginX ? size.X / 2f : Mathf.Clamp(at.X, marginX, size.X - marginX);
+        float y = size.Y <= 2f * marginY ? size.Y / 2f : Mathf.Clamp(at.Y, marginY, size.Y - marginY);
+        return new Vector2(x, y);
+    }
+
     public void Bind(RadialModel model, ReplicaWorld replica = null, IAppearanceTextures textures = null)
     {
         _model = model;
@@ -61,27 +83,31 @@ public partial class Radial : Control
             DrawServer();
             return;
         }
-        Vector2 centre = GetViewportRect().Size / 2f;
+        Vector2 centre = Centre ?? GetViewportRect().Size / 2f;
         Font font = ThemeDB.FallbackFont;
         // the owner (2026-10-30): a wider ring of larger buttons, each with an icon (a pile item its own sprite); the ring and its
         // buttons keep their share of the screen at every resolution, the sizes below being those of a window 1650 px high
-        float ui = Mathf.Clamp(UiScale, 0.5f, 2f) * GetViewportRect().Size.Y / 1650f;
-        int size = Mathf.RoundToInt(19 * ui), chordSize = Mathf.RoundToInt(13 * ui);
-        float icon = 40f * ui, pad = 8f * ui, height = icon + 2f * pad;
-        float radius = 300f * ui, line = Mathf.Max(1f, ui);
+        float ui = Ring().Ui;
         IReadOnlyList<RadialEntry> entries = _model.Entries;
-        DrawCircle(centre, radius + height, new Color(0f, 0f, 0f, 0.28f * Opacity));
+        // DV694: a wheel of many entries (every click, verb and extra of a thing) staggers them, every other one a row further out, and draws them
+        // smaller past twelve, so neighbours do not overlap; the aim still picks by direction alone (RadialModel.IndexAt), so nothing else changes
+        bool staggered = entries.Count > 8;
+        float shrink = entries.Count > 12 ? Mathf.Max(0.75f, 12f / entries.Count) : 1f;
+        int size = Mathf.RoundToInt(19 * ui * shrink), chordSize = Mathf.RoundToInt(13 * ui * shrink);
+        float icon = 40f * ui * shrink, pad = 8f * ui * shrink, height = icon + 2f * pad;
+        float radius = 300f * ui, line = Mathf.Max(1f, ui), outer = staggered ? 1.15f * height : 0f;
+        DrawCircle(centre, radius + height + outer, new Color(0f, 0f, 0f, 0.28f * Opacity));
         DrawArc(centre, radius, 0, (float)Mathf.Tau, 96, new Color(1f, 1f, 1f, 0.25f * Opacity), 2f * line);
         DrawCircle(centre, (float)RadialModel.DeadZone * 0.5f, new Color(1f, 1f, 1f, 0.5f));
         if (Title.Length > 0)
-            DrawString(font, centre + new Vector2(-radius, -radius - height), Title, HorizontalAlignment.Center, 2f * radius, Mathf.RoundToInt(22 * ui), new Color(1f, 0.95f, 0.7f));
+            DrawString(font, centre + new Vector2(-radius, -radius - height - outer), Title, HorizontalAlignment.Center, 2f * radius, Mathf.RoundToInt(22 * ui), new Color(1f, 0.95f, 0.7f));
         (double ax, double ay) = _model.Aim;
         DrawLine(centre, centre + new Vector2((float)ax, (float)ay).LimitLength(radius), new Color(1f, 1f, 0.6f, 0.9f), 3f * line);
         double seconds = Time.GetTicksMsec() / 1000.0;
         for (int i = 0; i < entries.Count; i++)
         {
             RadialEntry entry = entries[i];
-            (double px, double py) = RadialModel.PositionOf(i, entries.Count, radius);
+            (double px, double py) = RadialModel.PositionOf(i, entries.Count, radius + (i % 2 == 1 ? outer : 0f));
             string chord = entry.Chord;
             float width = Mathf.Max(font.GetStringSize(entry.Label, HorizontalAlignment.Left, -1, size).X, font.GetStringSize(chord, HorizontalAlignment.Left, -1, chordSize).X);
             var box = new Rect2(centre + new Vector2((float)px, (float)py) - new Vector2((icon + width) / 2f + 1.5f * pad, height / 2f), new Vector2(icon + width + 3f * pad, height));

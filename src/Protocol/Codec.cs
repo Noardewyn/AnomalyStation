@@ -866,7 +866,9 @@ public static partial class Codec
         ReadEntityStates(ref r, delta.Spawned, false, Limits.MaxTypeTableEntries, budget, delta.Tick, Limits.MaxAppearanceTableEntries);
         budget -= delta.Spawned.Count;
         int changed = r.ReadCount(budget, MinEntityChangeBytes);
-        delta.Changed.Capacity = changed;
+        // not presized from the count: a change is a 256-byte struct that can travel in 3 bytes, so the count alone could make a malformed
+        // message allocate about 85 bytes for each of its own; the list grows with the changes actually read
+        delta.Changed.Capacity = Math.Min(changed, 8);
         long previous = 0;
         for (int i = 0; i < changed; i++)
         {
@@ -1333,8 +1335,9 @@ public static partial class Codec
 
     private static void CheckPosture(byte posture)
     {
-        if ((posture & ~63) != 0)
-            throw Bad("a posture byte " + posture + " sets bits that are not defined");
+        // version 100 (DV690): the turned side's two bits, only on a lying body, face up only with the side fixed
+        if ((posture & PostureBits.SideFixed) != 0 && (posture & PostureBits.Lying) == 0 || (posture & (PostureBits.SideFixed | PostureBits.FaceUp)) == PostureBits.FaceUp)
+            throw Bad("a posture byte " + posture + " sets a turned side that is not defined");
     }
 
     // ---- ids: zigzag differences from the previous id of the list (0 before the first) ----

@@ -116416,6 +116416,25 @@ public static partial class TypeOrder
 29840	y/datum/sprite_accessory/wings/slime
 #squish_damage
 33871	f75
+#src_based
+1598	f0
+1743	f1
+1744	f1
+1746	f1
+1748	f1
+1751	f1
+1752	f1
+1753	f1
+1772	f1
+1775	f1
+1777	f1
+1778	f1
+1780	f1
+1783	f1
+1785	f1
+1787	f1
+1794	f1
+1797	f1
 #stable_population
 32619	f1
 32620	f5

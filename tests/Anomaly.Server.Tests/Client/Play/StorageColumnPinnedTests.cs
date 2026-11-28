@@ -14,7 +14,7 @@ public class StorageColumnPinnedTests
 
     private static HudRect R(float x, float y, float w, float h) => new(x, y, w, h);
 
-    private static HudRect[] Row(float left, float top, int count) => Enumerable.Range(0, count).Select(i => R(left + 52 * i, top, 48, 48)).ToArray();
+    private static HudRect[] Row(float left, float top, int count) => Enumerable.Range(0, count).Select(i => R(left + 48 * i, top, 48, 48)).ToArray();
 
     private static bool Overlaps(HudRect a, HudRect b) => a.Width > 0 && a.Height > 0 && b.Width > 0 && b.Height > 0 && a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
 
@@ -54,19 +54,19 @@ public class StorageColumnPinnedTests
         Assert.Equal(R(1241, 932, 567, 48), strip.Clip);
         Assert.Equal(Row(1241, 932, 3), strip.Cells);
         Assert.Equal((0f, 0f), (strip.Scroll, strip.MaxScroll));
-        // the box (seven slots, one row) pinned 12 over it, as a carried storage's panel is drawn: its header and one row of seven cells
+        // the box (seven slots, one row) pinned 8 over it, as a carried storage's panel is drawn: its header and one row of seven cells
         Assert.Equal(panels.Count - 1, l.Pinned);
         StoragePanelRects box = l.Panels[l.Pinned];
-        Assert.Equal(R(1237, 780, 575, 96), box.Backing);
-        Assert.Equal(R(1241, 784, 567, 36), box.Header);
-        Assert.Equal(R(1241, 784, 36, 36), box.Picture);
-        Assert.Equal(R(1241, 824, 567, 48), l.PinnedClip);
-        Assert.Equal(Row(1241, 824, 7), box.Cells);
+        Assert.Equal(R(1237, 784, 575, 96), box.Backing);
+        Assert.Equal(R(1241, 788, 567, 36), box.Header);
+        Assert.Equal(R(1241, 788, 36, 36), box.Picture);
+        Assert.Equal(R(1241, 828, 567, 48), l.PinnedClip);
+        Assert.Equal(Row(1241, 828, 7), box.Cells);
         Assert.Equal(0f, l.PinnedMax);
-        // the line, 1 thick, in the middle of the gap of 12 over it; the own storages above it, from the column's top, as before
-        Assert.Equal(R(1237, 773, 575, 1), l.Line);
-        Assert.Equal(R(1237, 141, 575, 627), l.Column);
-        Assert.Equal(R(1237, 141, 575, 200), l.Panels[0].Backing);
+        // the line, 1 thick, in the middle of the gap of 8 over it; the own storages above it, from the column's top, as before
+        Assert.Equal(R(1237, 779, 575, 1), l.Line);
+        Assert.Equal(R(1237, 141, 575, 635), l.Column);
+        Assert.Equal(R(1237, 141, 575, 144), l.Panels[0].Backing);
         Assert.Equal(Column, l.Whole);
         // what the HUD pick gets: the box's backing and cells under its panel's ids, the strip's backing and cells under the strip's
         List<HudDrawn> drawn = DrawnOf(l);
@@ -77,8 +77,8 @@ public class StorageColumnPinnedTests
         // with no other container the line stands over the strip; with no strip and no other container the column is as slice 4B-2 made it
         StorageColumnLayout plain = StorageColumn.Layout(Column, 48f, 1f, With(null), 0f, nearby: 0);
         Assert.Equal(-1, plain.Pinned);
-        Assert.Equal(R(1237, 881, 575, 1), plain.Line);
-        Assert.Equal(R(1237, 141, 575, 735), plain.Column);
+        Assert.Equal(R(1237, 883, 575, 1), plain.Line);
+        Assert.Equal(R(1237, 141, 575, 739), plain.Column);
         StorageColumnLayout before = StorageColumn.Layout(Column, 48f, 1f, With(null), 0f);
         Assert.Null(before.Strip);
         Assert.Equal(Column, before.Column);
@@ -88,16 +88,18 @@ public class StorageColumnPinnedTests
     [Fact]
     public void ThePinnedPanelTakesAtMostHalfTheHeightOverTheStripAndScrollsItsRowsUnderItsHeader()
     {
-        // a bag of 64 slots: seven rows (360 of grid, 408 of panel) are more than half of the 735 over the strip (367)
+        // a column 700 tall (141 to 841) and a bag of 64 slots: six rows of eleven (288 of grid, 336 of panel) are more than half of the 596 over the
+        // strip (298)
+        var column = new HudRect(1237, 141, 575, 700);
         List<StoragePanel> panels = With(Box(64, 40));
-        StorageColumnLayout top = StorageColumn.Layout(Column, 48f, 1f, panels, 0f, nearby: 0);
+        StorageColumnLayout top = StorageColumn.Layout(column, 48f, 1f, panels, 0f, nearby: 0);
         StoragePanelRects bag = top.Panels[top.Pinned];
-        Assert.Equal(R(1237, 888 - 12 - 367, 575, 367), bag.Backing);
-        Assert.Equal(R(1241, 553, 567, 319), top.PinnedClip); // under the header (513 to 549) and its gap, 4 inside the backing's bottom
-        Assert.Equal(360f - 319f, top.PinnedMax);
+        Assert.Equal(R(1237, 745 - 8 - 298, 575, 298), bag.Backing);
+        Assert.Equal(R(1241, 483, 567, 250), top.PinnedClip); // under the header (443 to 479) and its gap, 4 inside the backing's bottom
+        Assert.Equal(288f - 250f, top.PinnedMax);
         Assert.Equal(top.PinnedClip.Top, bag.Cells[0].Top);
         // scrolled to its end: the last row ends at the clip's bottom, the header stays; the pick gets each cell only on its part inside the clip
-        StorageColumnLayout end = StorageColumn.Layout(Column, 48f, 1f, panels, 0f, nearby: 0, otherScroll: float.MaxValue);
+        StorageColumnLayout end = StorageColumn.Layout(column, 48f, 1f, panels, 0f, nearby: 0, otherScroll: float.MaxValue);
         StoragePanelRects scrolled = end.Panels[end.Pinned];
         Assert.Equal(end.PinnedMax, end.PinnedScroll);
         Assert.Equal(end.PinnedClip.Bottom, scrolled.Cells[^1].Bottom);
@@ -105,29 +107,29 @@ public class StorageColumnPinnedTests
         Assert.Equal(bag.Cells[0].Top - end.PinnedMax, scrolled.Cells[0].Top);
         List<HudDrawn> drawn = DrawnOf(end);
         HudDrawn first = drawn.Single(d => d.EntryId == StorageColumn.CellId(end.Pinned, 0));
-        Assert.Equal(R(1241, 553, 48, 48 - 41), first.Rect);
+        Assert.Equal(R(1241, 483, 48, 48 - 38), first.Rect);
         Assert.All(Enumerable.Range(0, 64).Select(c => StorageColumn.CellId(end.Pinned, c)),
             id => Assert.All(drawn.Where(d => d.EntryId == id), d => Assert.True(Inside(d.Rect, end.PinnedClip), $"{id} at {d.Rect}")));
         // the scroll kept between its ends; the wheel's step is a row
-        Assert.Equal(0f, StorageColumn.Layout(Column, 48f, 1f, panels, 0f, nearby: 0, otherScroll: -30f).PinnedScroll);
-        Assert.Equal(41f, StorageColumn.Scrolled(0f, 1, 1f, top.PinnedMax));
+        Assert.Equal(0f, StorageColumn.Layout(column, 48f, 1f, panels, 0f, nearby: 0, otherScroll: -30f).PinnedScroll);
+        Assert.Equal(38f, StorageColumn.Scrolled(0f, 1, 1f, top.PinnedMax));
         // the own storages keep the rest above it
-        Assert.Equal(R(1237, 141, 575, 509 - 12 - 141), top.Column);
+        Assert.Equal(R(1237, 141, 575, 439 - 8 - 141), top.Column);
     }
 
     [Fact]
     public void OnAShortColumnTheOwnStoragesGiveWayFirstThenThePinnedPanelAndAColumnTooShortForTheStripPlacesNothing()
     {
         List<StoragePanel> panels = With(Box(64, 40), StorageColumnTests.Many());
-        // 300 tall: 192 over the strip; half (96) would leave the own storages 84, less than their first header and row (96 and the gap): the
+        // 300 tall: 196 over the strip; half (98) would leave the own storages 90, less than their first header and row (96 and the gap): the
         // pinned panel keeps its header and one row (96) and the own storages get what is left
         StorageColumnLayout l = StorageColumn.Layout(R(1237, 141, 575, 300), 48f, 1f, panels, 0f, nearby: 2);
         Assert.Equal(96f, l.Panels[l.Pinned].Backing.Height);
-        Assert.Equal(84f, l.Column.Height);
+        Assert.Equal(92f, l.Column.Height);
         Assert.True(l.MaxScroll > 0f);
-        // 200 tall: 92 over the strip, all of it the pinned panel's (its header and less than a row, which scrolls); the own storages none
+        // 200 tall: 96 over the strip, all of it the pinned panel's (its header and one row of six, which scrolls); the own storages none
         l = StorageColumn.Layout(R(1237, 141, 575, 200), 48f, 1f, panels, 0f, nearby: 2);
-        Assert.Equal(92f, l.Panels[l.Pinned].Backing.Height);
+        Assert.Equal(96f, l.Panels[l.Pinned].Backing.Height);
         Assert.Equal(0f, l.Column.Height);
         Assert.Equal(default, l.Line);
         Assert.True(l.PinnedMax > 0f);
@@ -147,14 +149,14 @@ public class StorageColumnPinnedTests
     [Fact]
     public void TheStripMovesAlongItsRowWhenItsItemsDoNotFitAndShowsOneEmptyCellWithNothingNearby()
     {
-        // twenty items: 1036 of row in 567: the wheel moves it along by a cell, kept between its ends
+        // twenty items: 960 of row in 567: the wheel moves it along by a cell, kept between its ends
         StorageColumnLayout l = StorageColumn.Layout(Column, 48f, 1f, With(null), 0f, nearby: 20);
         Assert.Equal(20, l.Strip.Cells.Length);
-        Assert.Equal(1036f - 567f, l.Strip.MaxScroll);
+        Assert.Equal(960f - 567f, l.Strip.MaxScroll);
         StorageColumnLayout end = StorageColumn.Layout(Column, 48f, 1f, With(null), 0f, nearby: 20, nearbyScroll: float.MaxValue);
         Assert.Equal(end.Strip.MaxScroll, end.Strip.Scroll);
         Assert.Equal(end.Strip.Clip.Right, end.Strip.Cells[^1].Right);
-        Assert.Equal(52f, StorageColumn.Scrolled(0f, 1, 1f, end.Strip.MaxScroll));
+        Assert.Equal(48f, StorageColumn.Scrolled(0f, 1, 1f, end.Strip.MaxScroll));
         // the pick gets only the parts inside the row
         List<HudDrawn> drawn = DrawnOf(end);
         Assert.All(drawn.Where(d => StorageColumn.DecodeStrip(d.EntryId, out int c) && c >= 0), d => Assert.True(Inside(d.Rect, end.Strip.Clip), $"{d.Rect}"));

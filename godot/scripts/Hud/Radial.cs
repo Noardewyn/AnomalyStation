@@ -118,7 +118,7 @@ public partial class Radial : Control
             DrawRect(box, lit ? Colors.White : new Color(0.7f, 0.78f, 0.9f, 0.9f * Opacity), false, (lit ? 4f : 1.5f) * line);
             Color ink = lit ? Colors.Black : Colors.White;
             Vector2 iconCentre = box.Position + new Vector2(pad + icon / 2f, height / 2f);
-            if (entry.Kind == RadialKind.Item)
+            if (entry.Kind == RadialKind.Item || entry.Kind == RadialKind.Extra && !entry.Icon.IsNone) // an item's action: its button's picture
                 DrawPicture(entry.Icon, iconCentre, icon / 32f, seconds);
             else if (entry.IconName is string name && FontAwesomeFont.Glyph(name) is string glyph)
                 DrawString(font, iconCentre + new Vector2(-icon / 2f, icon * 0.3f), glyph, HorizontalAlignment.Center, icon, Mathf.RoundToInt(icon * 0.75f), ink);

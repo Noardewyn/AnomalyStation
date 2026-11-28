@@ -399,14 +399,14 @@ public static class InventoryRules
     /// the item is held or worn), tg's context entries for it (each its click with its modifiers), "Use in hand" when it is in the active hand
     /// (<paramref name="inActiveHand"/>), and Examine. Never empty: with nothing else, Examine.
     /// </summary>
-    public static List<RadialEntry> MenuEntries(ContextHintsMessage hints, bool inActiveHand)
+    public static List<RadialEntry> MenuEntries(ContextHintsMessage hints, bool inActiveHand, ActionsMessage actions = null, IReadOnlyDictionary<long, ScreenEntry> screen = null)
     {
         var entries = new List<RadialEntry>();
         if (hints != null)
         {
             foreach (ContextHint hint in hints.Hints)
                 if (hint.Action == ContextHintAction.Extra)
-                    entries.Add(new RadialEntry(RadialKind.Extra, hint.Label));
+                    entries.Add(new RadialEntry(RadialKind.Extra, hint.Label, Icon: ActionPicture(actions, screen, hint.Label)));
             foreach (ContextHint hint in hints.Hints)
                 if (hint.Action == ContextHintAction.Click)
                     entries.Add(new RadialEntry(RadialKind.Hint, hint.Label, hint.Button, hint.Modifiers));
@@ -415,6 +415,20 @@ public static class InventoryRules
             entries.Add(new RadialEntry(RadialKind.UseInHand, "Use in hand"));
         entries.Add(new RadialEntry(RadialKind.Examine, "Examine", ClickButton.Left, ClickModifiers.Shift));
         return entries;
+    }
+
+    /// <summary>
+    /// The picture of the own action button named <paramref name="name"/> (its screen object's appearance), drawn on the wheel's entry for that
+    /// action; none when no button has that name or its screen object is not known.
+    /// </summary>
+    public static TableRef ActionPicture(ActionsMessage actions, IReadOnlyDictionary<long, ScreenEntry> screen, string name)
+    {
+        if (actions == null || screen == null || string.IsNullOrEmpty(name))
+            return default;
+        foreach (ActionButtonState b in actions.Buttons)
+            if (b.Name == name && screen.TryGetValue(b.Button, out ScreenEntry entry))
+                return entry.Appearance;
+        return default;
     }
 
     /// <summary>

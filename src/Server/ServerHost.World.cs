@@ -962,7 +962,7 @@ public sealed partial class ServerHost
                 RememberFrozenLook(s, command);
         }
         NoteReach(s, target, command.TargetKind);
-        _clients.Hover(s.Client, target);
+        _clients.Hover(s.Client, target, command.TargetKind == TargetKind.Screen);
         s.HoversApplied++;
     }
 
@@ -1026,7 +1026,7 @@ public sealed partial class ServerHost
                 {
                     AimAt(mob, due.AimZone, log: false);
                     NoteReach(s, target, due.TargetKind);
-                    _clients.Hover(s.Client, target);
+                    _clients.Hover(s.Client, target, due.TargetKind == TargetKind.Screen);
                 }
             }
             catch (Exception e)

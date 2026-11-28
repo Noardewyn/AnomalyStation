@@ -101,7 +101,7 @@ public partial class ActionsView : Control
                 AcceptEvent();
                 break;
             case InputEventMouseButton { ButtonIndex: MouseButton.WheelUp or MouseButton.WheelDown, Pressed: true } wheel:
-                _scroll += (wheel.ButtonIndex == MouseButton.WheelDown ? 1f : -1f) * (_cell + _layout.NameHeight + MathF.Round(UiTokens.StorageCellGap * _unit));
+                _scroll += (wheel.ButtonIndex == MouseButton.WheelDown ? 1f : -1f) * (_cell + _layout.NameHeight + MathF.Round(UiTokens.ActionCellGap * _unit));
                 AcceptEvent();
                 break;
             case InputEventMouseButton { ButtonIndex: MouseButton.Left } left:
@@ -209,7 +209,7 @@ public partial class ActionsView : Control
                 continue; // a row cut by the edge is not drawn half: the list scrolls by whole rows
             States(cell, _buttons[i], font, picture: true);
             string name = _message.Find(_buttons[i])?.Name;
-            float pitch = cell.Width + MathF.Round(UiTokens.StorageCellGap * _unit);
+            float pitch = cell.Width + MathF.Round(UiTokens.ActionCellGap * _unit);
             string cut = LiveHud.HintName(name, pitch, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, nameSize).X);
             if (!string.IsNullOrEmpty(cut))
                 DrawString(font, new Vector2(cell.Left - (pitch - cell.Width) / 2f, cell.Bottom + font.GetAscent(nameSize) + MathF.Round(_unit)), cut,

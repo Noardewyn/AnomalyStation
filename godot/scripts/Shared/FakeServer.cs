@@ -107,7 +107,10 @@ public sealed partial class FakeServer
     // Private (session) table layout: what the client's HUD asks the atlas for.
     private const string ScreenGenIcon = "icons/hud/screen_gen.dmi";
     private const string ScreenFullIcon = "icons/hud/screen_full.dmi";
-    private const long DollId = 1001, HealthId = 1002, FullscreenId = 1003, IntentId = 1004;
+    private const long DollId = 1001, HealthId = 1002, FullscreenId = 1003;
+
+    /// <summary>tg's run/walk toggle (screen/mov_intent) on the fake's HUD.</summary>
+    public const long IntentId = 1004;
 
     /// <summary>tg's target zone selector (<c>zone_sel</c>) and combat toggle on the player's screen.</summary>
     public const long ZoneSelId = 1005, CombatId = 1006;
@@ -889,7 +892,7 @@ public sealed partial class FakeServer
             _screen[FullscreenId] = new ScreenEntry(FullscreenId, Leaf(ScreenFullIcon, "brutedamageoverlay", (byte)(40 + severity * 30), 18f), "CENTER-7,CENTER-7");
         else
             _screen.Remove(FullscreenId);
-        _screen[IntentId] = new ScreenEntry(IntentId, Leaf(ScreenGenIcon, p.Run ? "running" : "walking", 255, 20f), "EAST-2:26,SOUTH:5") { Group = HudGroup.Static }; // tg: HUD_GROUP_STATIC (hud/human.dm)
+        _screen[IntentId] = new ScreenEntry(IntentId, Leaf(HudIcon, p.Run ? "running" : "walking", 255, 20f), "EAST-2:26,SOUTH:5") { Group = HudGroup.Static }; // tg: HUD_GROUP_STATIC in the HUD style (hud/human.dm)
         // tg's human HUD (hud/human.dm): the zone selector (HUD_GROUP_STATIC, ui_zonesel) with the selected zone as its overlay (the client shows it
         // in cursor mode only), and the combat toggle (HUD_GROUP_INFO, ui_acti) whose icon state follows combat mode
         if (p.ZoneSelected != _zoneShown || initial)

@@ -10,9 +10,12 @@ namespace Anomaly.Server.Tests.Client.Play;
 /// </summary>
 public class TabInventoryTests
 {
-    // tg's human HUD entries still drawn under Tab (hud/human.dm, __DEFINES/hud.dm): the combat toggle in the corner and the row left of it (the zone
+    // tg's human HUD entries still drawn under Tab (hud/human.dm, __DEFINES/hud.dm): the bottom-right group (LiveHud.CornerSquare: the combat toggle, run/walk, pull; the Tab row of the zone
     // selector, the memories button, the area creator); with the reduced vitals tg's right status column and sleep button
-    private static readonly string[] TgBottomRight = { "EAST-1:28,SOUTH:5", "EAST-2:26,SOUTH:5", "EAST-3:24,SOUTH:5", "EAST-4:22,SOUTH:5" };
+    private static readonly LiveHudRole[] TgBottomRight =
+    {
+        LiveHudRole.CombatToggle, LiveHudRole.MoveIntent, LiveHudRole.Pull, LiveHudRole.ZoneSelector, LiveHudRole.Memories, LiveHudRole.AreaCreator,
+    };
 
     private static readonly string[] TgStatus =
     {
@@ -35,7 +38,8 @@ public class TabInventoryTests
     private static HudRect Place(string loc, HudMetrics metrics) => ScreenLoc.Place(Parse(loc), metrics, 32, 32, 0, 0, out _);
 
     private static List<(string Name, HudRect Rect)> TgDrawn(HudMetrics metrics, LiveHudLayout vitals, int actionRows)
-        => TgBottomRight.Concat(vitals.Vitals ? Array.Empty<string>() : TgStatus).Concat(ActionButtons(actionRows)).Select(loc => (loc, Place(loc, metrics))).ToList();
+        => TgBottomRight.Select(role => (role.ToString(), LiveHud.CornerSquare(role, metrics, vitals).Value))
+            .Concat((vitals.Vitals ? Array.Empty<string>() : TgStatus).Concat(ActionButtons(actionRows)).Select(loc => (loc, Place(loc, metrics)))).ToList();
 
     private static bool Overlaps(HudRect a, HudRect b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
 
@@ -59,19 +63,21 @@ public class TabInventoryTests
         Assert.Equal(new HudRect(0, 141, 538, 843), tab.Chat);
         // the panel centred in the middle column (538 to 1229) between the same lines: the sprite at 6 screen pixels per tg pixel (192 across) ...
         Assert.Equal(6, tab.SpriteScale);
-        Assert.Equal(new HudRect(787, 518, 192, 192), tab.Sprite);
+        Assert.Equal(new HudRect(787, 514, 192, 192), tab.Sprite);
         Assert.Equal(1f, tab.CellUnit);
-        // ... and the cells of the bar's size (48), 4 apart and 12 from the sprite: above it the ears, the head and the eyes, under them the mask and
-        // the neck; left of it the suit, the uniform and the gloves; right of it the back, suit storage and the belt; under it the shoes
+        // ... and the cells of the bar's size (48), side by side and 6 from the sprite: above it the ears, the head and the eyes, under them the mask
+        // and the neck; left of it the suit, the uniform and the gloves; right of it the back, suit storage and the belt; under it the shoes
         HudRect[] expected =
         {
-            new(807, 354, 48, 48), new(859, 354, 48, 48), new(911, 354, 48, 48), // ears, head, eyes
-            new(859, 406, 48, 48), new(859, 458, 48, 48), // mask, neck
-            new(727, 538, 48, 48), new(727, 590, 48, 48), new(727, 642, 48, 48), // suit, uniform, gloves
-            new(991, 538, 48, 48), new(991, 590, 48, 48), new(991, 642, 48, 48), // back, suit storage, belt
-            new(859, 722, 48, 48), // shoes
+            new(811, 364, 48, 48), new(859, 364, 48, 48), new(907, 364, 48, 48), // ears, head, eyes
+            new(859, 412, 48, 48), new(859, 460, 48, 48), // mask, neck
+            new(733, 538, 48, 48), new(733, 586, 48, 48), new(733, 634, 48, 48), // suit, uniform, gloves
+            new(985, 538, 48, 48), new(985, 586, 48, 48), new(985, 634, 48, 48), // back, suit storage, belt
+            new(859, 712, 48, 48), // shoes
         };
         Assert.Equal(expected, tab.Cells);
+        // the opaque backing behind them, 4 round the sprite and the cells (300 x 396)
+        Assert.Equal(new HudRect(729, 360, 308, 404), tab.Backing);
         // with no action buttons the chat and the panel stand where they do with one row (under the palette button's place), so they do not jump when
         // the first button comes; a second row (the palette under it) moves the chat's top down
         TabInventoryLayout none = Reference(actionRows: 0), two = Reference(actionRows: 2);
@@ -237,18 +243,26 @@ public class TabInventoryTests
     [Fact]
     public void OnTheTestersPortraitScreenTheChatKeepsClearOfTheChipLeftOfTheVitals()
     {
-        // 640 x 990 at 220 %, no action buttons: the twelfth chip's place (177, 262, 81 x 81) stands over the chat column's right edge (179)
-        var metrics = new HudMetrics(640, 990, 2.2f);
-        LiveHudLayout vitals = LiveHud.Layout(metrics, human: true);
-        List<HudRect> chips = LiveHud.AlertStack(metrics, LiveHud.MaxChips, vitals);
-        var chip = new HudRect(177, 262, 81, 81);
-        Assert.Contains(chip, chips);
-        TabInventoryLayout tab = TabInventory.Layout(metrics, LiveHud.Hands(metrics, true, false, vitals, tab: true), vitals, TgDrawn(metrics, vitals, 0).Select(t => t.Rect).ToList());
-        Assert.False(Overlaps(tab.Chat, chip), $"chat {tab.Chat} over chip {chip}");
-        foreach (HudRect c in chips)
-            Assert.False(Overlaps(tab.Chat, c), $"chat {tab.Chat} over chip {c}");
-        // the column still has room under the chip: docked under it, the full 28 % wide
-        Assert.True(tab.Chat.Height > 0 && tab.Chat.Top >= chip.Bottom && tab.Chat.Right == 179, $"{tab.Chat}");
+        // the tester's 640 x 990 and other portrait screens at large scales, no action buttons: wherever one of the twelve chips' places stands over
+        // the chat column's right edge (28 % of the width), the docked chat keeps clear of every chip, docked under it the full 28 % wide where the
+        // column has room; at least one such screen is checked
+        int seen = 0;
+        foreach ((int w, int h) in new[] { (640, 990), (600, 960), (720, 1280), (768, 1024) })
+        for (int percent = 150; percent <= PlayOptions.MaxUiScale; percent += 5)
+        {
+            var metrics = new HudMetrics(w, h, percent / 100f);
+            float split = MathF.Round(UiTokens.OverlayLeftShare * w);
+            LiveHudLayout vitals = LiveHud.Layout(metrics, human: true);
+            List<HudRect> chips = LiveHud.AlertStack(metrics, LiveHud.MaxChips, vitals);
+            if (!chips.Any(c => c.Left < split && c.Right > split))
+                continue;
+            seen++;
+            TabInventoryLayout tab = TabInventory.Layout(metrics, LiveHud.Hands(metrics, true, false, vitals, tab: true), vitals, TgDrawn(metrics, vitals, 0).Select(t => t.Rect).ToList());
+            foreach (HudRect c in chips)
+                Assert.False(Overlaps(tab.Chat, c), $"{w}x{h} at {percent} %: chat {tab.Chat} over chip {c}");
+            Assert.True(tab.Chat.Height <= 0 || tab.Chat.Right == split, $"{w}x{h} at {percent} %: {tab.Chat}");
+        }
+        Assert.True(seen > 0);
     }
 
     [Fact]

@@ -855,7 +855,13 @@ public partial class GameScene : Node3D
         _lobbyCorner.PivotOffset = _lobbyCorner.Size + new Vector2(16, 16);
         _lobbyCorner.Scale = Vector2.One * (GetViewport().GetVisibleRect().Size.Y / 1080f);
         if (_cursorHint.Visible)
+        {
             _cursorHint.Text = "Cursor mode: " + KeyLabel(PlayAction.CursorMode) + " returns to the view";
+            // under the build's version tag in the top-right corner, which a centred hint reaches on a narrow window
+            float top = Math.Max(8f, (App.Instance?.VersionTagBottom ?? 0f) + 4f);
+            _cursorHint.OffsetTop = top;
+            _cursorHint.OffsetBottom = top + _cursorHint.GetCombinedMinimumSize().Y;
+        }
         long interactionStart = System.Diagnostics.Stopwatch.GetTimestamp();
         UpdateInteraction(now);
         _interactionTicks += System.Diagnostics.Stopwatch.GetTimestamp() - interactionStart;

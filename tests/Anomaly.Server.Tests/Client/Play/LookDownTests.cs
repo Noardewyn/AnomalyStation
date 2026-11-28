@@ -10,6 +10,44 @@ public class LookDownTests
     private const double Eye = 1.3; // the default standing eye (D157)
     private const double Near = 0.05; // the first-person camera's near plane (scenes/game.tscn)
 
+    // A ray looking north at a standing card at the origin through picture column `col`, row 10 from the bottom; the card along the view's right
+    // (east), or its left for the own body (FacesBack).
+    private static bool LookAtColumn(Raster image, int col, bool facesBack, out byte iconX)
+    {
+        SpriteRect rect = SpriteRect.Of(32, 32, 0, 0);
+        PickShape card = PickShape.StandingPicture(1, PickSurface.Billboard, 1, 1, 1, 0, 0, 0, rect, image, 0, 0);
+        card.FacesBack = facesBack;
+        double u = rect.Left + (col + 0.5) * rect.PixelSize, v = rect.Bottom + 10.5 * rect.PixelSize;
+        var ray = new PickRay(facesBack ? -u : u, -2, v, 1, 0, 1, 0, 10, RightEast: 1, RightNorth: 0);
+        return card.TryHit(ray, 10, out _, out _, out _, out _, out iconX, out _);
+    }
+
+    [Fact]
+    public void ALookBetweenTheOwnLegsHitsTheNearestLegAndAnyoneElsesGapStaysClear()
+    {
+        // two legs, columns 15 and 17, a one-pixel gap at 16 (where the crosshair's middle column falls facing south), and a lone pixel at 5
+        var image = new Raster(32, 32);
+        for (int row = 0; row < 32; row++)
+            foreach (int col in new[] { 5, 15, 17 })
+                image.Pixels[(row * 32 + col) * 4 + 3] = 255;
+        // the own body: the gap takes the nearest leg (the left one, column 15, when both are as near), its icon pixel the leg's
+        Assert.True(LookAtColumn(image, 16, facesBack: true, out byte own));
+        Assert.Equal(16, own); // column 15 is tg's icon-x 16
+        Assert.True(LookAtColumn(image, 15, facesBack: true, out byte onLeg));
+        Assert.Equal(16, onLeg);
+        Assert.True(LookAtColumn(image, 18, facesBack: true, out byte right));
+        Assert.Equal(18, right); // column 17, one to the left
+        // no further than PickShape.OwnBodyReach pixels: three columns from any opaque pixel stays a miss
+        Assert.Equal(2, PickShape.OwnBodyReach);
+        Assert.False(LookAtColumn(image, 10, facesBack: true, out _));
+        Assert.True(LookAtColumn(image, 7, facesBack: true, out byte lone));
+        Assert.Equal(6, lone);
+        // anyone else's picture: a clear pixel is a miss, as before
+        Assert.False(LookAtColumn(image, 16, facesBack: false, out _));
+        Assert.True(LookAtColumn(image, 17, facesBack: false, out byte other));
+        Assert.Equal(18, other);
+    }
+
     [Fact]
     public void TheEyeTurnsAboutAPointTwentyFiveCentimetresUnderItAndOnlyLookingDown()
     {

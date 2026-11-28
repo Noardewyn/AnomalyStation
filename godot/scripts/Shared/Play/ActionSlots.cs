@@ -190,12 +190,12 @@ public static class ActionsMenu
     public const float MaxHeightShare = 0.7f;
 
     /// <summary>
-    /// The nine slots of the top-left row in first person: cells of <paramref name="cell"/> pixels, <see cref="UiTokens.StorageCellGap"/> apart, from
+    /// The nine slots of the top-left row in first person: cells of <paramref name="cell"/> pixels, <see cref="UiTokens.ActionCellGap"/> apart, from
     /// <see cref="UiTokens.ScreenMargin"/> in from the screen's top left corner, at <paramref name="unit"/> screen pixels per reference pixel.
     /// </summary>
     public static HudRect[] Row(float cell, float unit)
     {
-        float margin = MathF.Round(UiTokens.ScreenMargin * unit), gap = MathF.Round(UiTokens.StorageCellGap * unit);
+        float margin = MathF.Round(UiTokens.ScreenMargin * unit), gap = MathF.Round(UiTokens.ActionCellGap * unit);
         var row = new HudRect[ActionSlots.Count];
         for (int i = 0; i < row.Length; i++)
             row[i] = new HudRect(margin + i * (cell + gap), margin, cell, cell);
@@ -204,14 +204,14 @@ public static class ActionsMenu
 
     /// <summary>
     /// The window in the middle of a screen of <paramref name="metrics"/>: a backing (<see cref="UiTokens.StoragePanelPad"/> round its content), a title
-    /// line, the nine slots in a row (cells of <paramref name="cell"/>, <see cref="UiTokens.StorageCellGap"/> apart), and under them the list of
+    /// line, the nine slots in a row (cells of <paramref name="cell"/>, <see cref="UiTokens.ActionCellGap"/> apart), and under them the list of
     /// <paramref name="actions"/> actions in rows of nine, each a cell with its name under it (one cell's room when there are none). The window is as
     /// tall as its content up to <see cref="MaxHeightShare"/> of the screen; past that the list is seen in what is left and scrolls by
     /// <paramref name="scroll"/>, kept from 0 to the overflow. Everything at whole pixels.
     /// </summary>
     public static ActionsMenuLayout Layout(in HudMetrics metrics, float cell, float unit, int actions, float scroll)
     {
-        float pad = MathF.Round(UiTokens.StoragePanelPad * unit * 2f), gap = MathF.Round(UiTokens.StorageCellGap * unit);
+        float pad = MathF.Round(UiTokens.StoragePanelPad * unit * 2f), gap = MathF.Round(UiTokens.ActionCellGap * unit);
         float title = MathF.Round(UiTokens.StorageHeaderFont * unit * 1.6f), name = MathF.Round(UiTokens.SwapCapFont * unit * 1.5f);
         float width = 2 * pad + Columns * cell + (Columns - 1) * gap;
         int rows = Math.Max(1, (actions + Columns - 1) / Columns);

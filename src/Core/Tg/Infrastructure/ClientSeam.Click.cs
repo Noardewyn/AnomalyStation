@@ -196,7 +196,10 @@ public static partial class ClientSeam
     /// <c>on_mouse_enter(client)</c> once per tick for the last hovered atom, and the screentip it builds reaches
     /// <see cref="ScreentipSeam"/>. Not detached: tg's <c>MouseEntered</c> does not sleep.
     /// </summary>
-    public static void Hover(client player, atom target)
+    /// <param name="player">The hovering client.</param>
+    /// <param name="target">The atom hovered.</param>
+    /// <param name="onScreen">The client named the target as one on its screen (a HUD entry, an item its inventory shows): no aim turf from it.</param>
+    public static void Hover(client player, atom target, bool onScreen = false)
     {
         ArgumentNullException.ThrowIfNull(player);
         if (!player.dm_connected || player.gc_destroyed != null)
@@ -213,8 +216,9 @@ public static partial class ClientSeam
             // slot's outline, the zone selector's part, an action button's tooltip).
             atom previous = player.dm_mouse_over;
             player.dm_mouse_over = target;
-            // DEVIATION(DV65): the turf the crosshair aims at, for building where the player looks.
-            if (!IsScreenTarget(player, target) && GlobalProcs.get_turf(target) is turf aimed)
+            // DEVIATION(DV65): the turf the crosshair aims at, for building where the player looks; never from what the screen shows (an
+            // item in a bag the inventory lists has the player's own turf)
+            if (!onScreen && !IsScreenTarget(player, target) && GlobalProcs.get_turf(target) is turf aimed)
                 player.dm_aim_turf = aimed;
             if (previous != null && previous != target)
                 Exit(player, previous);

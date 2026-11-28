@@ -132,6 +132,30 @@ public class GuardAndHoverTests
         room.AssertNoRuntimes();
     }
 
+    [Fact]
+    public void AHoverOfWhatTheScreenShowsLeavesTheAimTurfAndAMapHoverSetsIt()
+    {
+        var (room, a, _) = P1.Room(426);
+        var machine = P1.At<obj_structure_test_p1_machine>(room, 6, 5);
+        // an item inside a held one: the inventory lists it, its turf is the player's own
+        var box = P1.Hold<obj_item_test_p1_stub>(room, a);
+        var stored = room.In(() => Dm.@new<obj_item_test_p1_stub>(box));
+        room.Command(() => ClientSeam.Hover(a.client, machine));
+        room.Step(1);
+        turf aimed = room.In(() => a.client.dm_aim_turf);
+        Assert.Same(room.In(() => locate(6, 5, 1)), aimed);
+        // DV65: a hover the client names as on its screen does not move the aim to the player's own tile
+        room.Command(() => ClientSeam.Hover(a.client, stored, onScreen: true));
+        room.Step(1);
+        Assert.Same(aimed, room.In(() => a.client.dm_aim_turf));
+        Assert.Same(stored, room.In(() => a.client.dm_mouse_over)); // still tg's hover of it (its screentip)
+        // the same item hovered as a map thing would aim at its turf, as before
+        room.Command(() => ClientSeam.Hover(a.client, stored));
+        room.Step(1);
+        Assert.Same(room.In(() => get_turf(a)), room.In(() => a.client.dm_aim_turf));
+        room.AssertNoRuntimes();
+    }
+
     // ---- examine -------------------------------------------------------------------------------------------------
 
     [Fact]

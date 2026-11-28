@@ -141,7 +141,7 @@ public class ActionsMenuClientTests
     public void TheRowIsAtTheTopLeftAndTheMenuIsCentredInRowsOfNineAndScrollsWhenLong()
     {
         var metrics = new HudMetrics(1920, 1080, 1f);
-        float unit = UiTokens.Unit(metrics), cell = MathF.Round(UiTokens.HotbarSlot * unit), gap = MathF.Round(UiTokens.StorageCellGap * unit);
+        float unit = UiTokens.Unit(metrics), cell = MathF.Round(UiTokens.HotbarSlot * unit), gap = MathF.Round(UiTokens.ActionCellGap * unit);
         HudRect[] row = ActionsMenu.Row(cell, unit);
         Assert.Equal(9, row.Length);
         Assert.Equal(MathF.Round(UiTokens.ScreenMargin * unit), row[0].Left);

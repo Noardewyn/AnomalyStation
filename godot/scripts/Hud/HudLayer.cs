@@ -98,6 +98,7 @@ void fragment() {
 
     // tg: code/__DEFINES/layers.dm  #define SPLASHSCREEN_PLANE 42
     private const int SplashscreenPlane = 42;
+    private const int FullscreenPlane = 33; // tg's FULLSCREEN_PLANE (layers.dm)
     private int _lastDollTotal = -1;
     private Label _labels;
     private readonly List<ZoneState> _zoneStates = new();
@@ -547,6 +548,10 @@ void fragment() {
         item.Analyze = true;
         item.Layer = _replica.TryGetAppearance(entry.Appearance, out AppearanceEntry appearance) ? appearance.Layer : 0f;
         item.Splash = appearance != null && appearance.Plane == SplashscreenPlane;
+        // tg's FULLSCREEN_PLANE is under the HUD planes: a text-only object there (the round-start spawn text) goes on the fullscreens' layer, under the panels
+        item.UnderHud = appearance != null && appearance.Plane == FullscreenPlane;
+        if (item.UnderHud && item.Container.GetParent() == _root)
+            item.Container.Reparent(_fullscreenRoot, keepGlobalTransform: false);
         _sortDirty = true;
     }
 
@@ -951,9 +956,9 @@ void fragment() {
             foreach (Item item in _order)
             {
                 LiveHudRole role = RoleNow(item);
-                bool tg = role is LiveHudRole.Tg or LiveHudRole.CombatToggle or LiveHudRole.ZoneSelector or LiveHudRole.Memories or LiveHudRole.AreaCreator;
-                // what tg draws now: a picture made at least once, or one of tg's entries that stands at its human place only under Tab
-                if (!tg || !item.HasSpec || item.Hidden || item.Splash || item.Fullscreen || (item.Whole?.Texture == null && LiveHud.HumanPlace(role) == null))
+                bool tg = role == LiveHudRole.Tg || LiveHud.InCorner(role);
+                // what tg draws now: a picture made at least once, or one of tg's entries in the bottom-right group
+                if (!tg || !item.HasSpec || item.Hidden || item.Splash || item.Fullscreen || (item.Whole?.Texture == null && !LiveHud.InCorner(role)))
                     continue;
                 HudRect at = Place(item, metrics, 32, 32, 0, 0, out bool full);
                 if (!full && at.Width < metrics.Width / 2f && at.Height < metrics.Height / 2f) // not a picture over the screen (a range, an overlay)
@@ -972,7 +977,7 @@ void fragment() {
         _panelCells.Clear();
         if (!_panel.Shown || !_root.Visible)
         {
-            _view.ShowPanel(_panelCells, 0f, null, default, default);
+            _view.ShowPanel(_panelCells, 0f, null, default, default, default);
             return;
         }
         // section 16: tg's slot picture fills the cell, the worn item stays in the cell's picture square (where the HUD pick finds it)
@@ -1000,7 +1005,7 @@ void fragment() {
                 (_spriteRaster, _spritePick) = (raster, TabInventory.SpritePick(raster.Image, raster.OriginX, raster.OriginY));
             _spriteShown = _spritePick;
         }
-        _view.ShowPanel(_panelCells, _panel.CellUnit, sprite, shown, source);
+        _view.ShowPanel(_panelCells, _panel.CellUnit, sprite, shown, source, _panel.Backing);
     }
 
     // Slice 4A: an entity's picture facing south, as the game draws the body, fitted to `square` as its icon square and cut at it (a picture larger than
@@ -1318,8 +1323,11 @@ void fragment() {
             fullscreen = false;
             return ScreenLoc.FitIcon(vital, width, height, originX, originY);
         }
-        if (_humanHud && LiveHud.HumanPlace(RoleNow(item)) is ScreenLocSpec moved) // slice E: tg's combat toggle in the corner, the Tab row left of it
-            return ScreenLoc.Place(moved, metrics, width, height, originX, originY, out fullscreen);
+        if (_humanHud && LiveHud.CornerSquare(RoleNow(item), metrics, _layout) is HudRect corner) // the bottom-right group: combat, run/walk, pull; the Tab row
+        {
+            fullscreen = false;
+            return ScreenLoc.FitIcon(corner, width, height, originX, originY);
+        }
         int slot = ScreenLoc.AlertSlot(item.Spec);
         if (slot == 0 || width >= HudMetrics.GridTiles * 32)
             return ScreenLoc.Place(item.Spec, metrics, width, height, originX, originY, out fullscreen);
@@ -1543,7 +1551,7 @@ void fragment() {
         item.Fullscreen = fullscreen;
         ShowMaptext(item, metrics, shown, moved);
         // tg's SPLASHSCREEN_PLANE (the cinematic and its black backdrop): its own layer, never dimmed (D70 is for effects)
-        Control parent = item.Splash ? _splashRoot : fullscreen ? _fullscreenRoot : _root;
+        Control parent = item.Splash ? _splashRoot : fullscreen || item.UnderHud ? _fullscreenRoot : _root;
         if (item.Splash)
         {
             item.Whole.Modulate = new Color(moved.Red, moved.Green, moved.Blue, moved.Alpha);
@@ -1810,6 +1818,7 @@ void fragment() {
         public bool HasSpec;
         public float Layer;
         public bool Splash; // tg's SPLASHSCREEN_PLANE (syndicate N1a: the cinematic)
+        public bool UnderHud; // tg's FULLSCREEN_PLANE: drawn on the fullscreens' layer, under every HUD panel
         public bool Analyze = true;
         public int Indicator = -1;
         public TextureRect Whole;

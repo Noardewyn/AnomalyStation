@@ -108,9 +108,16 @@ public partial class obj_effect_decal_cleanable : obj_effect_decal
         if (!Dm.truthy(reagents) && !Dm.truthy(decal_reagent))
             return;
 
-        // the merge of the two decals' reagents (:73-79): the decal_reagent hand-over or reagents.trans_to into the merger,
-        // whose holder procs (add_reagent, trans_to) are not in the port yet
-        Dm.Deferred("code/game/objects/effects/decals/cleanable.dm:73", "handle_merge_decal: the merged decal takes the reagents of the deleted one (reagents, M8)");
+        if (!Dm.truthy(reagents) && !Dm.truthy(merger.reagents) && (!Dm.truthy(merger.decal_reagent) || Dm.eq(merger.decal_reagent, decal_reagent)))
+        {
+            merger.decal_reagent = decal_reagent;
+            merger.reagent_amount += reagent_amount;
+        }
+        else if (await lazy_init_reagents() is datum_reagents incoming && await merger.lazy_init_reagents() is datum_reagents surviving)
+        {
+            surviving.maximum_volume += incoming.total_volume;
+            await incoming.trans_to(merger, incoming.total_volume);
+        }
     }
 
     /// Returns reagents datum if it exists, or lazyloads one if it doesn't

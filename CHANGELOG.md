@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.17.0-pre-alpha] - 2026-11-28
+
+### Protocol
+
+- Network protocol 100: clients and servers older than 1.17.0-pre-alpha cannot connect to this version.
+
 ### Changed
 
 - New default keys follow Space Station 14: Shift switches walk and run, C lies down, Ctrl+Q throws, Shift+click examines; saved keys stay as they were.

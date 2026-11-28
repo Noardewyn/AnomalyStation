@@ -69,6 +69,7 @@ internal static class RigSoundLengths
         ["sound/mobs/humanoids/human/scream/malescream_5.ogg"] = 19.5497f,
         ["sound/mobs/humanoids/human/scream/malescream_6.ogg"] = 16.3638f,
         ["sound/mobs/humanoids/human/scream/wilhelm_scream.ogg"] = 11.8082f,
+        ["sound/mobs/humanoids/moth/scream_moth.ogg"] = 14.1476f,
         // /datum/looping_sound/computer (machinery_sounds.dm:135): a modular computer console's hum (E2)
         ["sound/machines/computer/computer_start.ogg"] = 73.0041f,
         ["sound/machines/computer/computer_mid1.ogg"] = 19.9948f,

@@ -71,6 +71,9 @@ public class WingRepairGameplayTests(ITestOutputHelper output)
         Assert.True(In(() => HAS_TRAIT(pat, TRAIT_READY_TO_OPERATE)), "the table's patient is ready to operate on");
         Assert.True(In(() => Dm.num(get_dist(me, table)) <= 1 && Dm.num(get_dist(me, computer)) <= 1), "the doctor reaches the table and the computer");
         int bootRuntimes = w.World.RuntimeErrorCount; // Meta's boot reaches code of later milestones (strict: false)
+        var runtimes = new List<string>();
+        Action<Exception> sink = w.World.RuntimeErrorSink;
+        w.World.RuntimeErrorSink = e => { runtimes.Add(e.ToString()); sink?.Invoke(e); };
 
         List<string> WingLooks() => CrewOutfitTests.Icons(replica, replica.Entities.Single(e => e.Id == In(() => pat.dm_id)).State.Appearance)
             .Where(i => (i.Icon ?? "").EndsWith("moth_wings.dmi", StringComparison.Ordinal) || (i.Icon ?? "").EndsWith("moth_antennae.dmi", StringComparison.Ordinal))
@@ -124,6 +127,6 @@ public class WingRepairGameplayTests(ITestOutputHelper output)
         Assert.DoesNotContain(after, s => s.Contains("burnt_off", StringComparison.Ordinal));
         Assert.Contains(after, s => s.Contains("moth_wings.dmi", StringComparison.Ordinal) && s.Contains("monarch", StringComparison.Ordinal));
         Assert.Contains(after, s => s.Contains("moth_antennae.dmi", StringComparison.Ordinal) && s.Contains("royal", StringComparison.Ordinal));
-        Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
+        Assert.True(bootRuntimes == w.World.RuntimeErrorCount, string.Join("\n", runtimes));
     }
 }

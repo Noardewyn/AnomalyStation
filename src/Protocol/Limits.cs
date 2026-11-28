@@ -233,8 +233,8 @@ public static class Limits
 
     // server to client
 
-    /// <summary>Entries of one <see cref="ContextHintsMessage"/> (tg has 8 context keys).</summary>
-    public const int MaxContextHints = 10;
+    /// <summary>Entries of one <see cref="ContextHintsMessage"/> (tg has 8 context keys; version 100 also, DV694: 24, as the wheels list every click, verb and extra of a thing).</summary>
+    public const int MaxContextHints = 24;
 
     /// <summary>The byte cap of a <see cref="ContextHint.Label"/> (tg's labels are a few words: "Weld shut", "Swipe ID").</summary>
     public const int MaxContextLabelBytes = 64;

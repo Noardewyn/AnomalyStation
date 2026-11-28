@@ -653,7 +653,7 @@ deterministic, independent of the wall clock and replays exactly from `LoopbackO
 | `Action` message | 248 bytes (a dev command's 200 bytes of text is the largest part; version 15 adds a radial pick's 15; a version 16 UiAct's body, at most 194 bytes, fits in the dev command's room); a UiAct takes the click bucket, a UiClose only the overall one; rate 20 per second, burst 10 overall; per kind: click 10 per second burst 5, keybinding 10 per second burst 5, hover 10 per second burst 5 (a hover over its rate is dropped silently), toggles 4 and 4, dev 4 and 4 | codec; the host (the rate) |
 | click and hover targets | an id of at least 1; a turf of x and y 1 to 255, z 1 to 80; an icon pixel 0 to 32 | codec; the host (a turf or id the world does not have, or out of tg's view range of the mob, is dropped and counted) |
 | keybinding codes | 1 to 9 (`KeybindingCode`; 9, `StopPulling`, since version 20) | codec; the host |
-| `ContextHints` message | 10 hints, name 256 bytes, label 64 bytes each, 959 bytes in all | codec |
+| `ContextHints` message | 24 hints (version 100 also, DV694; 10 before), name 256 bytes, label 64 bytes each, 2131 bytes in all | codec |
 | private images | 64 in all and per list | codec, replica |
 | `ScreenEntry.Group` | 0 to 6 (`HudGroup`) | codec, replica |
 | input seq lead | 1200 frames past the last applied | the host (a forged seq is a strike) |
@@ -846,12 +846,12 @@ target:              Entity (1) and Screen (3): [varuint id >= 1]       Turf (2)
 
 tg's screentip of the hovered target (D125): the target as the hover named it (an entity or screen entry by id, a turf by its
 cell), tg's name (`used_name`, at most `MaxContextNameBytes`; null for no screentip: screentips off or `NO_SCREENTIPS_1`) and up
-to `MaxContextHints` (10) entries in tg's order of lines (LMB, RMB, Ctrl-LMB, Ctrl-RMB, Alt-LMB, Alt-RMB, Shift-LMB,
+to `MaxContextHints` (24; version 100 also, DV694: the wheels list every click, verb and extra of a thing) entries in tg's order of lines (LMB, RMB, Ctrl-LMB, Ctrl-RMB, Alt-LMB, Alt-RMB, Shift-LMB,
 Ctrl-Shift-LMB; `ScreentipSeam.ContextKeys`), a button of 1 left, 2 right (3 middle is allowed by the codec, tg has none) with
 the held modifiers, and tg's label as plain text (a stray tag is removed, at most `MaxContextLabelBytes`, never null). Private to
 the hovering session: tg's `on_mouse_enter` (once per tick, `SSmouse_entered`) calls `ScreentipSeam.Publish`, the host's sink
 (`ScreentipRouter`, installed when the first player joins) encodes the message into the viewer's session and `SendChat` sends it
-after the tick (the newest 8 are kept for a slow link). Cap `MaxContextHintsMessageBytes` (959).
+after the tick (the newest 8 are kept for a slow link). Cap `MaxContextHintsMessageBytes` (2131 with the tail).
 
 Out of reach (DV691, the designer 2026-11-26; still protocol 100, no new field): a message for a world target (an entity, a turf, a ceiling
 cell) with a **zero-length name** (not null) and no hints means "out of reach": the player's mob cannot reach the target by tg's test of a

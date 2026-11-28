@@ -69,6 +69,63 @@ public static class HintExtras
         return (use, alt, user is mob_living_carbon_human && QuickEquips(user, item));
     }
 
+    /// <summary>
+    /// DEVIATION(DV694): the wheels' clicks on <paramref name="target"/> (an item of the own inventory, or a thing in the view) for
+    /// <paramref name="user"/>, each with a plain label naming the click, in tg's order of lines: every click whose tg handler, where tg's click
+    /// would land now, the target's class (or, for a click with the held item, that item's class) has code of its own for, beyond the generic
+    /// definitions of atoms, objects, items, machines, structures, turfs and mobs. "Left click": with the active hand empty <c>attack_hand</c>,
+    /// <c>interact</c> or <c>ui_interact</c>; with an item in it the target's <c>attackby</c>, <c>item_interaction</c> or the held tool's act
+    /// (<c>wrench_act</c>), or the held item's <c>interact_with_atom</c> or <c>pre_attack</c>; none on the held item itself (activate in hand is its
+    /// own entry). "Right click": the same procs' <c>_secondary</c> ones, and on the active hand's own item <c>attack_self_secondary</c>.
+    /// "Ctrl-click" (<c>click_ctrl</c>, an item's <c>item_ctrl_click</c>), "Alt-click" (<c>click_alt</c>), "Alt+right click"
+    /// (<c>click_alt_secondary</c>), "Ctrl+Shift-click" (<c>click_ctrl_shift</c>). tg's screentip names few of them here, its <c>add_context</c>
+    /// being deferred (D291); the caller leaves out a click tg's own context names. Pure: no world access but the hands.
+    /// </summary>
+    public static List<ScreentipHint> Clicks(mob user, atom target)
+    {
+        var clicks = new List<ScreentipHint>();
+        if (user == null || target == null || QDELETED(target))
+            return clicks;
+        obj_item held = user.get_active_held_item() as obj_item;
+        if (held != target && (held == null ? Handles(target, "attack_hand", "interact", "ui_interact") : UsedOn(held, target, "")))
+            clicks.Add(new ScreentipHint(LEFT_CLICK, false, false, false, I18n.T("Left click")));
+        if (held == target ? Handles(target, "attack_self_secondary") : held == null ? Handles(target, "attack_hand_secondary") : UsedOn(held, target, "_secondary"))
+            clicks.Add(new ScreentipHint(RIGHT_CLICK, false, false, false, I18n.T("Right click")));
+        if (Handles(target, "click_ctrl", "item_ctrl_click"))
+            clicks.Add(new ScreentipHint(LEFT_CLICK, false, true, false, I18n.T("Ctrl-click")));
+        if (Handles(target, "click_alt"))
+            clicks.Add(new ScreentipHint(LEFT_CLICK, false, false, true, I18n.T("Alt-click")));
+        if (Handles(target, "click_alt_secondary"))
+            clicks.Add(new ScreentipHint(RIGHT_CLICK, false, false, true, I18n.T("Alt+right click")));
+        if (Handles(target, "click_ctrl_shift"))
+            clicks.Add(new ScreentipHint(LEFT_CLICK, true, true, false, I18n.T("Ctrl+Shift-click")));
+        return clicks;
+    }
+
+    // the held item used on the target: the target's handler for an item (or for the held tool's behaviour), or the held item's own
+    private static bool UsedOn(obj_item held, atom target, string secondary)
+        => Handles(target, "attackby" + secondary, "item_interaction" + secondary) || held.tool_behaviour is string { Length: > 0 } tool && Handles(target, tool + "_act" + secondary)
+            || Handles(held, "interact_with_atom" + secondary, "pre_attack" + secondary);
+
+    // The generic definitions: a handler defined only there does what tg does for any such thing, not something of this one's own.
+    private static readonly System.Collections.Frozen.FrozenSet<Type> Generic = System.Collections.Frozen.FrozenSet.ToFrozenSet(new[]
+    {
+        typeof(atom), typeof(atom_movable), typeof(obj), typeof(obj_item), typeof(obj_machinery), typeof(obj_structure), typeof(turf), typeof(mob),
+        typeof(mob_living), typeof(mob_living_carbon), typeof(mob_living_carbon_human),
+    });
+
+    // Whether the thing's class has tg code of its own for one of the procs below the generic definitions (the hints' "Use" test, Held);
+    // an override left untranslated is refused by D132's guard, so it is not offered.
+    private static bool Handles(atom thing, params string[] procs)
+    {
+        foreach (string proc in procs)
+        {
+            if (InertSeam.TgDefiningClass(thing, proc) is Type defining && !Generic.Contains(defining) && !InertSeam.HasUndeclaredOverride(thing, proc))
+                return true;
+        }
+        return false;
+    }
+
     // tg's equip_to_best_slot (inventory.dm:600) asked without acting: a slot of equip_to_appropriate_slot's order whose mob_can_equip takes it,
     // else (not for an item with an equip delay) the open storage, the other held items and the storages worn on the belt, the back, the dextrous
     // storage, the suit and the uniform, whose can_insert takes it, all with tg's messages off.

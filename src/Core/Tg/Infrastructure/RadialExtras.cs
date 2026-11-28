@@ -55,6 +55,12 @@ public enum RadialExtra : byte
     /// there only: <c>item_action_slot_check</c>), by the action's name; picking it is tg's click on that button (<c>action_button/Click</c>).
     /// </summary>
     ItemAction = 12,
+
+    /// <summary>
+    /// DV694 (both wheels): one of the thing's tg verbs that the player could use on it now (a src verb, <see cref="TargetVerbs"/>), by the verb's
+    /// name; picking it is tg's verb call on the thing (SSverbs' <c>invoke_verb</c>).
+    /// </summary>
+    Verb = 13,
 }
 
 public static class RadialExtras
@@ -68,7 +74,8 @@ public static class RadialExtras
     /// his active hand empty), Climb in or Climb on (a thing whose tg drop of him would take him, DV639, or an open closet, DV640), Climb (a climbable tg's drag would start climbing), Pull (a thing tg lets him pull) or Stop pulling (the thing he pulls), and Strip (a human whose strip menu
     /// tg's drag of him onto oneself would open: <c>should_strip</c> and <c>can_perform_action</c>), Offer item (slice E: a living mob tg's
     /// <c>give</c> would offer his held item to, <see cref="CanOffer"/>), and Turn over (DV690: a lying carbon). Only for a movable on a turf next to
-    /// him (tg's <c>Adjacent</c>); none for a mob he would buckle to (tg's grabs, M9) or for himself. Called in the tick (the hover).
+    /// him (tg's <c>Adjacent</c>); none for a mob he would buckle to (tg's grabs, M9) or for himself. Before them (DV694): an own item's action
+    /// buttons, and the thing's tg verbs he could use on it where it is (<see cref="TargetVerbs"/>, an item of his inventory too). Called in the tick (the hover).
     /// </summary>
     public static List<(RadialExtra Kind, string Label)> Of(mob user, atom target)
     {
@@ -79,6 +86,9 @@ public static class RadialExtras
             foreach ((datum_action action, _) in ItemButtons(user, own))
                 entries.Add((RadialExtra.ItemAction, action.name));
         }
+        // DV694: the thing's tg verbs the player could use on it where it is (both wheels)
+        foreach (TargetVerb verb in TargetVerbs.For(user, target))
+            entries.Add((RadialExtra.Verb, verb.Name));
         if (user is not mob_living living || target is not atom_movable thing || thing == user || QDELETED(thing) || QDELETED(user)
             || !isturf(thing.loc) || !Dm.truthy(Waiting.NoSleep(thing.Adjacent(user))))
             return entries;
@@ -135,6 +145,35 @@ public static class RadialExtras
                 ClientSeam.Click(player, button, ClientSeam.ClickParams(LEFT_CLICK, false, false, false, 0, 0, button.screen_loc));
                 return;
             }
+        }
+        // DV694: a verb of the thing the wheels offer now: tg's verb call on it with usr the player's mob (SSverbs' invoke_verb, as BYOND runs a verb)
+        foreach (TargetVerb verb in TargetVerbs.For(user, target))
+        {
+            if (verb.Name != label || SSverbs == null)
+                continue;
+            World verbWorld = World.Current;
+            object verbUsr = verbWorld.usr;
+            try
+            {
+                verbWorld.usr = user;
+                Waiting.Detach(SSverbs.invoke_verb(target, verb.Path, Dm.list(), user));
+            }
+            finally
+            {
+                verbWorld.usr = verbUsr;
+            }
+            return;
+        }
+        // DV694: a click of the world wheel (HintExtras.Clicks): tg's click with its modifiers on the thing, as the client's own click sends it
+        foreach (ScreentipHint click in HintExtras.Clicks(user, target))
+        {
+            if (click.Label != label)
+                continue;
+            string screenLoc = target is atom_movable shown && ClientSeam.IsScreenTarget(player, target)
+                ? (Dm.@in(shown, player.screen) ? shown : ClientSeam.ScreenHolderOf(player, shown))?.screen_loc
+                : null;
+            ClientSeam.Click(player, target, ClientSeam.ClickParams(click.Button, click.Shift, click.Ctrl, click.Alt, 16, 16, screenLoc));
+            return;
         }
         foreach ((RadialExtra kind, string offered) in Of(user, target))
         {

@@ -146,6 +146,98 @@ public class InventoryWheelGameplayTests
     }
 
     [Fact]
+    public void The_inventory_wheel_offers_the_clicks_and_verbs_of_a_jumpsuit_and_each_pick_does_tgs_thing()
+    {
+        // DV694: tg's jumpsuit has no context line here (add_context deferred, D291), but its class handles the right click (the sensor modes),
+        // the ctrl-click (tracking) and the alt-click (rolling it down), and tg gives it two verbs: the wheel offers the clicks by their names
+        // (a pick sends that click) and the verbs by theirs (a pick is tg's verb call)
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7613, TimeoutSteps = 9000 });
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        var her = (mob_living_carbon_human)w.MobOf(alice);
+        obj_item_clothing_under suit = null;
+        obj_item_wrench wrench = null;
+        In(w, () =>
+        {
+            foreach (obj_item item in new[] { her.w_uniform as obj_item, her.l_store, her.r_store, her.belt, her.wear_id, her.get_item_for_held_index(1) as obj_item,
+                her.get_item_for_held_index(2) as obj_item })
+                if (item != null)
+                    qdel(item);
+            suit = Dm.@new<obj_item_clothing_under_color_grey>(get_turf(her));
+            Assert.True(Dm.truthy(Waiting.NoSleep(her.equip_to_slot_if_possible(suit, ITEM_SLOT_ICLOTHING))));
+            suit.set_sensor_mode(SENSOR_OFF);
+            wrench = Dm.@new<obj_item_wrench>(get_turf(her));
+            Assert.True(Dm.truthy(Waiting.NoSleep(her.equip_to_slot_if_possible(wrench, ITEM_SLOT_LPOCKET))));
+            return 0;
+        });
+        w.Run(2 * Second);
+        // the Tab inventory shows tg's toggled inventory (the jumpsuit's slot is in it): the client expands it with tg's toggle (HudLayer.InventoryExpander)
+        if (!In(w, () => Dm.truthy(her.hud_used.inventory_shown)))
+        {
+            long toggle = In(w, () => ((atom)her.hud_used.screen_objects[HUD_HUMAN_TOGGLE_INVENTORY]).dm_id);
+            Assert.True(alice.Session.Click(new ClickTarget(TargetKind.Screen, toggle, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+            w.Run(Second);
+        }
+        Assert.True(In(w, () => Dm.truthy(her.hud_used.inventory_shown)));
+        int runtimes = w.World.RuntimeErrorCount;
+
+        // the worn jumpsuit, her hands empty: each click once, as the scene sends it
+        List<RadialEntry> worn = Wheel(w, alice, suit, activeHand: false);
+        RadialEntry right = Assert.Single(worn, e => e.Kind == RadialKind.Hint && e.Button == ClickButton.Right && e.Modifiers == ClickModifiers.None);
+        Assert.Equal("Right click", right.Label);
+        RadialEntry ctrl = Assert.Single(worn, e => e.Kind == RadialKind.Hint && e.Button == ClickButton.Left && e.Modifiers == ClickModifiers.Ctrl);
+        Assert.Equal("Ctrl-click", ctrl.Label);
+        RadialEntry alt = Assert.Single(worn, e => e.Kind == RadialKind.Hint && e.Button == ClickButton.Left && e.Modifiers == ClickModifiers.Alt);
+        Assert.Equal("Alt-click", alt.Label);
+        // and tg's two verbs of a jumpsuit (set src in usr: it is in her contents), as entries the server runs
+        RadialEntry sensorsVerb = Assert.Single(worn, e => e.Kind == RadialKind.Extra && e.Label == "Adjust Suit Sensors");
+        RadialEntry styleVerb = Assert.Single(worn, e => e.Kind == RadialKind.Extra && e.Label == "Adjust Jumpsuit Style");
+        Assert.Equal(worn.Count, worn.Select(e => e.Label).Distinct().Count()); // one entry each
+        Assert.Equal(RadialKind.Examine, worn[^1].Kind);
+
+        // picking Right click: tg's right click on the jumpsuit opens its sensor modes (tgui_input_list); the mode picked is set, the suit stays worn
+        Assert.True(alice.Session.Click(InventoryRules.MenuTarget(suit.dm_id), right.Button, right.Modifiers));
+        w.Run(Second);
+        UiWindowState list = Assert.Single(alice.Session.Replica.UiWindows.Values, v => v.Interface == "ListInputWindow");
+        Assert.True(alice.Session.UiAct(list.Window, "submit", UiValue.ObjectOf(new[] { new KeyValuePair<string, UiValue>("entry", UiValue.Of("Exact vitals")) })));
+        w.Run(Second);
+        Assert.Equal((float)SENSOR_VITALS, In(w, () => suit.sensor_mode));
+        Assert.Same(suit, In(w, () => her.w_uniform));
+
+        // picking Ctrl-click: tg's ctrl-click sets it to tracking
+        Assert.True(alice.Session.Click(InventoryRules.MenuTarget(suit.dm_id), ctrl.Button, ctrl.Modifiers));
+        w.Run(Second);
+        Assert.Equal((float)SENSOR_COORDS, In(w, () => suit.sensor_mode));
+
+        // picking Alt-click: tg's alt-click rolls it down; the verb Adjust Jumpsuit Style rolls it back up
+        Assert.Equal((float)NORMAL_STYLE, In(w, () => suit.adjusted));
+        Assert.True(alice.Session.Click(InventoryRules.MenuTarget(suit.dm_id), alt.Button, alt.Modifiers));
+        w.Run(Second);
+        Assert.Equal((float)ALT_STYLE, In(w, () => suit.adjusted));
+        Assert.True(alice.Session.ContextPick(InventoryRules.MenuTarget(suit.dm_id), styleVerb.Label));
+        w.Run(Second);
+        Assert.Equal((float)NORMAL_STYLE, In(w, () => suit.adjusted));
+
+        // picking the verb Adjust Suit Sensors: tg's sensor modes again, the mode picked is set
+        Assert.True(alice.Session.ContextPick(InventoryRules.MenuTarget(suit.dm_id), sensorsVerb.Label));
+        w.Run(Second);
+        list = Assert.Single(alice.Session.Replica.UiWindows.Values, v => v.Interface == "ListInputWindow");
+        Assert.True(alice.Session.UiAct(list.Window, "submit", UiValue.ObjectOf(new[] { new KeyValuePair<string, UiValue>("entry", UiValue.Of("Off")) })));
+        w.Run(Second);
+        Assert.Equal((float)SENSOR_OFF, In(w, () => suit.sensor_mode));
+
+        // the wrench in her pocket: its class handles none of those clicks and has no verb, so the wheel offers none of them
+        Assert.DoesNotContain(Wheel(w, alice, wrench, activeHand: false), e => e.Kind is RadialKind.Hint or RadialKind.Extra);
+
+        // the wrench in her active hand: tg's right click on the worn jumpsuit is the wrench's attack now, so no Right click; the ctrl-click stays
+        Assert.True(In(w, () => Dm.truthy(Waiting.NoSleep(her.put_in_hand(Dm.@new<obj_item_wrench>(get_turf(her)), her.active_hand_index)))));
+        w.Run(Second);
+        List<RadialEntry> holding = Wheel(w, alice, suit, activeHand: false);
+        Assert.DoesNotContain(holding, e => e.Label == "Right click");
+        Assert.Contains(holding, e => e.Label == "Ctrl-click");
+        Assert.Equal(runtimes, w.World.RuntimeErrorCount);
+    }
+
+    [Fact]
     public void An_action_name_picked_on_an_item_that_does_not_offer_it_does_nothing()
     {
         // the server runs only an action button the item's wheel offers now: a forged name, another's tank, a stored tank (no button) do nothing

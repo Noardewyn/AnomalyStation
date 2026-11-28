@@ -1075,6 +1075,13 @@ public sealed partial class ServerHost
             {
                 message.TargetKind = TargetKind.Screen;
                 message.Target = target.dm_id;
+                // DEVIATION(DV694): the inventory wheel's clicks the item's class handles that tg's context names no line for (HintExtras.Clicks), each
+                // sent as its click
+                if (target is obj_item own && viewer.mob is mob owner)
+                {
+                    IReadOnlyList<ScreentipHint> tg = hints;
+                    hints = tg.Concat(HintExtras.Clicks(owner, own).Where(c => !tg.Any(h => ChordOf(h) == ChordOf(c)))).ToList();
+                }
             }
             else if (target is turf cell)
             {
@@ -1101,8 +1108,7 @@ public sealed partial class ServerHost
             foreach (ScreentipHint hint in hints)
             {
                 if (message.Hints.Count >= Limits.MaxContextHints) break;
-                ClickModifiers modifiers = (hint.Shift ? ClickModifiers.Shift : 0) | (hint.Ctrl ? ClickModifiers.Ctrl : 0) | (hint.Alt ? ClickModifiers.Alt : 0);
-                ClickButton button = hint.Button == RIGHT_CLICK ? ClickButton.Right : hint.Button == LEFT_CLICK ? ClickButton.Left : ClickButton.None;
+                (ClickButton button, ClickModifiers modifiers) = ChordOf(hint);
                 if (button == ClickButton.None) continue;
                 // DEVIATION(DV139): tg's "Offer item" of a carbon (carbon_context.dm, the Ctrl+Shift-click, offered with any item in hand) is the wheel's
                 // Offer item extra now, offered only when tg's give would go through; the Ctrl+Shift-click itself is tg's still
@@ -1121,9 +1127,22 @@ public sealed partial class ServerHost
                     RadialExtra.Pull => new ContextHint(ClickButton.Left, ClickModifiers.Ctrl, label),
                     RadialExtra.StopPulling => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.StopPulling),
                     RadialExtra.Strip => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.DropOntoSelf),
-                    RadialExtra.Flip or RadialExtra.StepIn or RadialExtra.TurnOver or RadialExtra.Offer or RadialExtra.ItemAction => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.Extra), // version 86 (DV503, DV640); 100 (DV690); DV139 slice E; DV694's item actions
+                    RadialExtra.Flip or RadialExtra.StepIn or RadialExtra.TurnOver or RadialExtra.Offer or RadialExtra.ItemAction or RadialExtra.Verb => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.Extra), // version 86 (DV503, DV640); 100 (DV690); DV139 slice E; DV694's item actions and verbs
                     _ => new ContextHint(ClickButton.Left, ClickModifiers.None, label), // Unbuckle: the empty hand's click
                 });
+            }
+
+            // DEVIATION(DV694): the world wheel's clicks the thing handles that no entry above names by its click or its label (HintExtras.Clicks). They
+            // go as entries that are no click (the crosshair's prompt lists only clicks), which the server runs as that click (RadialExtras.Pick).
+            if (!outOfReach && message.TargetKind == TargetKind.Entity && viewer.mob is mob clicker)
+            {
+                foreach (ScreentipHint click in HintExtras.Clicks(clicker, target))
+                {
+                    if (message.Hints.Count >= Limits.MaxContextHints) break;
+                    (ClickButton button, ClickModifiers modifiers) = ChordOf(click);
+                    if (message.Hints.Exists(h => h.Action == ContextHintAction.Click && h.Button == button && h.Modifiers == modifiers || string.Equals(h.Label, click.Label, StringComparison.OrdinalIgnoreCase))) continue;
+                    message.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, click.Label, ContextHintAction.Extra));
+                }
             }
 
             if (message.TargetKind == TargetKind.Entity && message.Target < 1) return; // an object the replica cannot name
@@ -1173,6 +1192,11 @@ public sealed partial class ServerHost
                 _host._chatMutedFor = null;
             }
         }
+
+        // tg's button and modifiers of a screentip line as the wire names them (None: a button the wire has no entry for)
+        private static (ClickButton Button, ClickModifiers Modifiers) ChordOf(ScreentipHint hint)
+            => (hint.Button == RIGHT_CLICK ? ClickButton.Right : hint.Button == LEFT_CLICK ? ClickButton.Left : ClickButton.None,
+                (hint.Shift ? ClickModifiers.Shift : 0) | (hint.Ctrl ? ClickModifiers.Ctrl : 0) | (hint.Alt ? ClickModifiers.Alt : 0));
 
         // tg's labels are plain words; a stray tag or entity from a context builder is removed.
         private static string PlainLabel(string label)

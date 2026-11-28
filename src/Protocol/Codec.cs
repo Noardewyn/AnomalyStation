@@ -866,7 +866,9 @@ public static partial class Codec
         ReadEntityStates(ref r, delta.Spawned, false, Limits.MaxTypeTableEntries, budget, delta.Tick, Limits.MaxAppearanceTableEntries);
         budget -= delta.Spawned.Count;
         int changed = r.ReadCount(budget, MinEntityChangeBytes);
-        delta.Changed.Capacity = changed;
+        // not presized from the count: a change is a 256-byte struct that can travel in 3 bytes, so the count alone could make a malformed
+        // message allocate about 85 bytes for each of its own; the list grows with the changes actually read
+        delta.Changed.Capacity = Math.Min(changed, 8);
         long previous = 0;
         for (int i = 0; i < changed; i++)
         {

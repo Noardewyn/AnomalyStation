@@ -49,7 +49,7 @@ public static partial class Codec
         ReadEntityStates(ref r, own.LayerSpawned, true, Limits.MaxTypeTableEntries, budget, tick, Limits.MaxAppearanceTableEntries);
         budget -= own.LayerSpawned.Count;
         int changed = r.ReadCount(budget, MinEntityChangeBytes);
-        own.LayerChanged.Capacity = changed;
+        own.LayerChanged.Capacity = Math.Min(changed, 8); // not from the count alone: a 256-byte change can travel in 3 bytes (ReadDeltaBody)
         long previous = 0;
         for (int i = 0; i < changed; i++)
         {

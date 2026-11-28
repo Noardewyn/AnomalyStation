@@ -30,6 +30,8 @@ public class NoStaticStateTests
         (typeof(InertSeam), "StubCache"),
         // silicons SI4: a mob type's command verbs, computed from the types alone
         (typeof(CommandVerbs), "s_byType"),
+        // DV694: a thing type's src verbs, computed from the types alone
+        (typeof(TargetVerbs), "s_byType"),
     };
 
     [Fact]

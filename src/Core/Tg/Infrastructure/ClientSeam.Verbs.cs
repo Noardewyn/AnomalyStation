@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Linq;
 using System.Reflection;
 using Anomaly.Core.DmShim;
@@ -86,6 +87,98 @@ public static class CommandVerbs
             if (bodyAt <= 0 || owner.GetMember(body.Substring(bodyAt + "/proc/".Length), MemberTypes.Method, BindingFlags.Public | BindingFlags.Instance).Length == 0)
                 continue;
             verbs[path] = new CommandVerb(category, name, path, owner);
+        }
+        return verbs;
+    }
+}
+
+/// <summary>One verb of a thing (tg's GAME_VERB_SRC): its name, verb path, owner type and BYOND's <c>set src in</c> setting.</summary>
+public sealed record TargetVerb(string Name, string Path, Type Owner, string Src);
+
+/// <summary>
+/// DEVIATION(DV694): the verbs tg gives a thing (GAME_VERB_SRC: a /datum/verb_metadata with <c>src_based</c>) that the wheels list, as BYOND's
+/// right-click verb menu would show them: the thing's type has the verb, its body is translated (<see cref="SrcSettings"/>), and BYOND's <c>set src in</c> setting admits
+/// the thing for the player (<c>usr</c>: in his contents; <c>usr.loc</c>: beside him in his container or on his turf; <c>view(1)</c>: in his
+/// contents or on a turf within a tile; <c>oview(1)</c>: the same but not his own contents). Verbs given at run time to a thing are not read.
+/// </summary>
+public static class TargetVerbs
+{
+    // shortcut: BYOND's `set src in` setting of each src verb with a C# body (GAME_VERB_SRC's third argument, copied from its tg line), as the types
+    // converter does not record it; null where the body is a Dm.NotTranslated stub, which is not listed either. A verb with no row is not listed;
+    // RadialVerbsTests checks every one has a row. Upgrade when the converter records the setting.
+    public static readonly FrozenDictionary<string, string> SrcSettings = new Dictionary<string, string>
+    {
+        ["/obj/machinery/iv_drip/verb/eject_beaker"] = "view(1)",
+        ["/obj/machinery/iv_drip/verb/toggle_mode"] = "view(1)",
+        ["/obj/item/pipe/verb/flip"] = null, // view(1); its body is a stub
+        ["/obj/item/verb/move_to_top"] = null, // oview(1); its body is a stub
+        ["/obj/item/verb/verb_pickup"] = null, // oview(1); its body is a stub
+        ["/obj/structure/closet/verb/verb_toggleopen"] = null, // view(1); its body is a stub
+        ["/obj/item/clothing/mask/gas/sechailer/verb/halt"] = "usr",
+        ["/obj/item/clothing/shoes/magboots/verb/toggle"] = "usr",
+        ["/obj/item/clothing/under/verb/toggle"] = "usr",
+        ["/obj/item/clothing/under/verb/jumpsuit_adjust"] = "usr",
+        ["/obj/machinery/gibber/verb/eject"] = "oview(1)",
+        ["/obj/machinery/processor/verb/eject"] = "oview(1)",
+        ["/obj/item/brain_processor/verb/Toggle_Listening"] = "usr.loc",
+        ["/obj/item/modular_computer/laptop/verb/open_computer"] = "view(1)",
+        ["/obj/item/paper/verb/rename"] = "usr",
+        ["/obj/item/reagent_containers/spray/verb/empty"] = "usr",
+        ["/obj/item/photo/verb/rename"] = "usr",
+    }.ToFrozenDictionary(StringComparer.Ordinal);
+
+    private static readonly Lazy<List<TargetVerb>> s_all = new(Load);
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<Type, IReadOnlyList<TargetVerb>> s_byType = new();
+
+    /// <summary>Every src verb of a thing (not a mob) with a C# body, with its <c>set src in</c> setting (null: no row, or a stub body: not listed).</summary>
+    public static IReadOnlyList<TargetVerb> All => s_all.Value;
+
+    /// <summary>The verbs of <paramref name="target"/> that <paramref name="user"/> could use on it where it is now, by name.</summary>
+    public static IReadOnlyList<TargetVerb> For(mob user, atom target)
+    {
+        if (user == null || target == null || GlobalProcs.QDELETED(target) || GlobalProcs.QDELETED(user) || target is mob)
+            return Array.Empty<TargetVerb>();
+        IReadOnlyList<TargetVerb> declared = s_byType.GetOrAdd(target.GetType(), static t => s_all.Value
+            .Where(v => v.Src != null && v.Owner.IsAssignableFrom(t)).OrderBy(v => v.Name, StringComparer.Ordinal).ToList());
+        if (declared.Count == 0)
+            return declared;
+        return declared.Where(v => Admits(v.Src, user, target)).ToList();
+    }
+
+    private static bool Admits(string src, mob user, atom target)
+    {
+        bool near = target.loc is turf && Dm.num(Builtins.get_dist(user, target)) <= 1;
+        return src switch
+        {
+            "usr" => target.loc == user,
+            "usr.loc" => user.loc != null && target.loc == user.loc,
+            "view(1)" => target.loc == user || near,
+            "oview(1)" => near,
+            _ => false,
+        };
+    }
+
+    private static List<TargetVerb> Load()
+    {
+        var verbs = new List<TargetVerb>();
+        foreach (Type type in typeof(datum_verb_metadata).Assembly.GetTypes())
+        {
+            if (!type.IsSubclassOf(typeof(datum_verb_metadata)) || type.IsAbstract || !Dm.truthy(Dm.initial(type, (datum_verb_metadata m) => m.src_based)))
+                continue;
+            string name = Dm.initial(type, (datum_verb_metadata m) => m.name) as string;
+            string path = Dm.initial(type, (datum_verb_metadata m) => m.verb_path) as string;
+            string body = Dm.initial(type, (datum_verb_metadata m) => m.body_path) as string;
+            int at = path?.IndexOf("/verb/", StringComparison.Ordinal) ?? -1;
+            int bodyAt = body?.IndexOf("/proc/", StringComparison.Ordinal) ?? -1;
+            if (string.IsNullOrEmpty(name) || at <= 0 || bodyAt <= 0)
+                continue;
+            Type owner = DmTypes.FromPath(path.Substring(0, at));
+            if (owner == null || !typeof(atom).IsAssignableFrom(owner) || typeof(mob).IsAssignableFrom(owner))
+                continue;
+            // the body (/owner/proc/__gvb_x), which SSverbs.invoke_verb calls: a verb whose body is not translated is not listed
+            if (owner.GetMember(body.Substring(bodyAt + "/proc/".Length), MemberTypes.Method, BindingFlags.Public | BindingFlags.Instance).Length == 0)
+                continue;
+            verbs.Add(new TargetVerb(name, path, owner, SrcSettings.TryGetValue(path, out string src) ? src : null));
         }
         return verbs;
     }

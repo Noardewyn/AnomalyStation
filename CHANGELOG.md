@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.18.0-pre-alpha] - 2026-11-29
+
+### Protocol
+
+- Network protocol 101: clients and servers older than 1.18.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - Turn around in a standing body's context menu: after 3 seconds it faces you, or turns away if it already did.

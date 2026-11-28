@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M3 I1a): the cleanable decal's life cycle (Initialize with the random icon state and the merge of a second decal
 // of its type, Destroy, washing, the reagent holder's lazy creation), so that the mapped dirt, cobwebs and other messes are
-// live; the beauty element since gaps MS1. Not here: the reagents a decal carries into its holder and merges (reagents, M8),
-// diseases (M8); scooping and the combat-mode attack are generated live-partial stubs (docs/ai/specs/live-partial.txt, ## I1);
+// live; the beauty element since gaps MS1; the merge of two decals' reagents. Not here: the reagents a decal carries into its
+// holder (reagents, M8), diseases (M8); scooping and the combat-mode attack are generated live-partial stubs (docs/ai/specs/live-partial.txt, ## I1);
 // the bloodcrawl check came with Bubblegum, who warps through blood. spawn_unique_cleanable (M4b: welding fuel from the fire
 // extender makes a fuel pool); spawn_glitter (a /turf proc of this file; gaps ST3, the glittery crates). The var block is generated (D111).
 
@@ -113,10 +113,10 @@ public partial class obj_effect_decal_cleanable : obj_effect_decal
             merger.decal_reagent = decal_reagent;
             merger.reagent_amount += reagent_amount;
         }
-        else if (await lazy_init_reagents() is datum_reagents incoming && await merger.lazy_init_reagents() is datum_reagents surviving)
+        else if (Dm.truthy(await lazy_init_reagents()) && Dm.truthy(await merger.lazy_init_reagents()))
         {
-            surviving.maximum_volume += incoming.total_volume;
-            await incoming.trans_to(merger, incoming.total_volume);
+            ((datum_reagents)merger.reagents).maximum_volume += ((datum_reagents)reagents).total_volume;
+            await ((datum_reagents)reagents).trans_to(merger, ((datum_reagents)reagents).total_volume);
         }
     }
 

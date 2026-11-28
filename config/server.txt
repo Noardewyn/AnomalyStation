@@ -146,7 +146,7 @@ BUG_REPORTS data/bug_reports
 #SERVER_MODE Roleplay, medium
 #STATUS
 
-## The game client this server's players run: the file tools/make-client-manifest.sh writes after a release build (docs/hosting.md).
+## The game client this server's players run: the release's client-build.json, which names its clients on GitHub (docs/hosting.md).
 #CLIENT_BUILD config/client-build.json
 
 ## Players join through the launcher's login only, and a player's name is the account's: the hub's public key

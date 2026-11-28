@@ -2,14 +2,17 @@
 # Installs or updates the server on a Linux VPS (docs/hosting.md), as root; tools/deploy-server.sh uploads and runs it:
 #
 #   sudo sh install-server.sh AnomalyStation-server-linux-x64.zip
+#   sudo sh install-server.sh AnomalyStation-server-linux-x64.zip client-build.json   # also the release's client manifest
 #
 # Into /opt/anomaly, run by the system user anomaly as the systemd service anomaly: started at boot, stopped with SIGTERM (the server ends cleanly), started
 # again 5 s after it stops for any reason (a crash, an admin's quit). An update replaces every file but config/ (the host's settings and admins; it
 # only adds the config files the host does not have yet) and data/ (the database, the character saves, the bug reports). When ufw is on, the server's
-# UDP port is opened in it.
+# UDP port is opened in it. A client manifest given (the release's client-build.json, which names its game clients on GitHub) replaces
+# config/client-build.json, and config/server.txt gets a CLIENT_BUILD line for it if it has none.
 set -eu
 
-zip=${1:?usage: install-server.sh AnomalyStation-server-linux-x64.zip}
+zip=${1:?usage: install-server.sh AnomalyStation-server-linux-x64.zip [client-build.json]}
+manifest=${2:-}
 dir=/opt/anomaly
 
 if ! command -v unzip >/dev/null; then
@@ -46,6 +49,10 @@ for item in "$src"/*; do
     fi
     cp -R "$item" "$dir/"
 done
+if [ -n "$manifest" ]; then
+    cp "$manifest" "$dir/config/client-build.json"
+    grep -q '^[[:space:]]*CLIENT_BUILD[[:space:]]' "$dir/config/server.txt" || printf '\nCLIENT_BUILD config/client-build.json\n' >> "$dir/config/server.txt"
+fi
 chown -R anomaly:anomaly "$dir"
 
 cat > /etc/systemd/system/anomaly.service <<'UNIT'

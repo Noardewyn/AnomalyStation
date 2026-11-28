@@ -68,8 +68,10 @@ tools/publish-clients.sh vX.Y.Z
 
 The first builds the server from the tag's commit and makes the release `vX.Y.Z` with `AnomalyStation-server-linux-x64.zip` and `install-server.sh`.
 The second exports the Windows, Linux and macOS clients (Godot 4.7.2 mono and its export templates) and adds their zips and the client manifest
-`client-build.json` to the same release; set `ANOMALY_SIGNING_KEY` first to sign them as official builds. Copy `dist/client-build.json` to each
-server's `config/` ([Settings](#settings), `CLIENT_BUILD`). Either script run again replaces its files in the release.
+`client-build.json` to the same release; set `ANOMALY_SIGNING_KEY` first to sign them as official builds. The launcher downloads the clients
+from the release, and a player can download them from the release page by hand. A server installed from the release (cloud-init below) or
+updated by `tools/deploy-server.sh` takes that release's `client-build.json` as its `CLIENT_BUILD` by itself. Either script run again replaces
+its files in the release.
 
 Each server, in the provider's server creation form:
 
@@ -102,7 +104,8 @@ For the launcher (the launcher's own repository, AnomalyLauncher, describes its 
   hub asks it twice a minute, and so does a launcher that connects by address. The server is put on the list on the hub's host:
   `./Anomaly.Hub servers add play.example.org:7777`.
 - `CLIENT_BUILD config/client-build.json`: the game client this server's players run. `tools/publish-clients.sh vX.Y.Z` puts the
-  clients in the GitHub release and writes this file for them. To host the zips elsewhere, after a release build upload the client
+  clients in the GitHub release and writes this file for them; cloud-init and `tools/deploy-server.sh` install the release's copy and
+  this line (`ANOMALY_KEEP_CLIENT_BUILD=1 tools/deploy-server.sh ...` keeps the server's own). To host the zips elsewhere, after a release build upload the client
   zips of `dist/` and run `tools/make-client-manifest.sh https://<where the zips are>`: it writes `dist/client-build.json` with each
   zip's address, size and SHA-256. With `ANOMALY_SIGNING_KEY` set to the project's private key it also signs them as official
   builds; the launcher asks a player before it runs an unsigned one. Copy the file beside the server's config.

@@ -2,7 +2,9 @@
 # A server that installs itself on its first boot (docs/hosting.md): paste this whole file into the provider's cloud-init field ("Cloud config",
 # "User data") when you create an Ubuntu 24.04 server, and fill in the settings below there, in the field: never commit a token to this file.
 # The server downloads the newest GitHub release that tools/publish-server.sh made (or TAG's) and installs it with that release's
-# install-server.sh: the systemd service anomaly on UDP 7777, which the provider's firewall must let in. Its log: /var/log/cloud-init-output.log.
+# install-server.sh: the systemd service anomaly on UDP 7777, which the provider's firewall must let in. The release's client-build.json, when it has
+# one (tools/publish-clients.sh), becomes the server's CLIENT_BUILD: the launcher downloads the game clients from the release. Its log:
+# /var/log/cloud-init-output.log.
 set -euo pipefail
 
 GITHUB_TOKEN=''                  # fine-grained: this repository only, Contents read-only (any process on the server can read the user data back)
@@ -31,19 +33,24 @@ for r in data if isinstance(data, list) else [data]:
     urls = {a["name"]: a["url"] for a in r["assets"]}
     found = [next((urls[n] for n in names if n in urls), None) for names in specs]
     if not r["draft"] and None not in found:
-        print(r["tag_name"], *found)
+        print(r["tag_name"], *found, urls.get("client-build.json", "-"))
         break
 else:
     sys.exit("cloud-init: no release of the repository has " + " and ".join(sys.argv[1:]))
 ' $assets <<<"$releases")
-read -r tag zip_url install_url <<<"$picked"
+read -r tag zip_url install_url manifest_url <<<"$picked"
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 get -H 'Accept: application/octet-stream' -o "$work/server.zip" "$zip_url"
 get -H 'Accept: application/octet-stream' -o "$work/install-server.sh" "$install_url"
+manifest=
+if [ "$manifest_url" != - ]; then
+    get -H 'Accept: application/octet-stream' -o "$work/client-build.json" "$manifest_url"
+    manifest=$work/client-build.json
+fi
 echo "cloud-init: installing $REPO $tag"
-sh "$work/install-server.sh" "$work/server.zip"
+sh "$work/install-server.sh" "$work/server.zip" $manifest
 
 if [ -n "$ADMINS" ]; then
     printf '\n%s\n' "$ADMINS" >> /opt/anomaly/config/admins.txt

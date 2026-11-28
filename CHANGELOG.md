@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - Turn around in a standing body's context menu: after 3 seconds it faces you, or turns away if it already did.
+- A backpack or any other worn bag can be taken off another player from the strip menu.
 
 ### Fixed
 

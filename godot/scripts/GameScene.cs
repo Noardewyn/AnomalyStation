@@ -762,6 +762,7 @@ public partial class GameScene : Node3D
             _light.LevelsAboveHidden = _hideAbove != 0;
         // the things of the own level's stack only, as the map draws them: a server without interest sends every level's (Lavaland's mobs hung over the station)
         _viewLevel = hasOwn ? (int)pose.Z : 0;
+        _gasLayer?.ShowLevels(EditorOn ? 0 : _viewLevel, _hideAbove);
         _entities.InSight = EditorOn ? _editorInSight ??= (_, _, z) => EditorLevelShown(z) : _viewLevel != 0 || _hideAbove != 0 || _fovOn ? _inView ??= (x, y, z) =>
             (_viewLevel == 0 || (_feed?.Replica?.SameStack(z, _viewLevel) ?? true)) && (_hideAbove == 0 || z <= _hideAbove) && (!_fovOn || _fov.PointVisible(x, y, z))
             : null;

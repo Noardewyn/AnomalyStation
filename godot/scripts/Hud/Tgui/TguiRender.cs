@@ -1216,14 +1216,19 @@ public static class TguiRender
             env.Local.SetQuiet(key, text);
             node.OnInput?.Invoke(text);
         };
+        // ShowsServerAfterCommit: the field forgets its typed copy and redraws with the server's value (the old one until the reply)
+        void Commit(string text)
         {
+            if (node.OnCommit == null) return;
+            node.OnCommit(text);
+            if (node.ShowsServerAfterCommit) env.Local.Set<string>(key, null);
         }
         field.TextSubmitted += text =>
         {
-            node.OnCommit?.Invoke(text);
+            Commit(text);
             node.OnEnter?.Invoke();
         };
-        field.FocusExited += () => node.OnCommit?.Invoke(field.Text);
+        field.FocusExited += () => Commit(field.Text);
         AutoFocus(field, node, env, key);
         env.Fields[key] = field;
         if (node.Fluid) field.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;

@@ -463,7 +463,10 @@ public sealed class UiNode
     public Action<string> OnCommit { get; set; }
 
     /// <summary>
+    /// After a commit the field shows <see cref="TextValue"/> again, the server's answer, instead of the typed text: a value the server
+    /// may refuse (a character's name) is not left in the field as if it were taken.
     /// </summary>
+    public bool ShowsServerAfterCommit { get; set; }
 
     /// <summary>A number field's validity (tgui's <c>onValidationChange</c>).</summary>
     public Action<bool> OnValidation { get; set; }

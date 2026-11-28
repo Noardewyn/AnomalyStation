@@ -127,4 +127,32 @@ public class ActionsMenuGameplayTests
             Assert.Equal(runtimes, w.World.RuntimeErrorCount);
         }
     }
+
+    // Actions are sent only when they differ from what the session was last sent: a player who loses every action is sent the empty list, so the
+    // client shows none.
+    [Fact]
+    public void Losing_every_action_sends_the_empty_list_and_the_client_shows_none()
+    {
+        var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 1502, TimeoutSteps = 9000 });
+        using (w)
+        {
+            RealHeadlessWorld.Player alice = w.Join("Alice");
+            var body = (mob_living_carbon_human)w.MobOf(alice);
+            ReplicaWorld replica = alice.Session.Replica;
+            w.Run(Second);
+            Assert.NotEmpty(replica.Actions.Buttons); // the test room's kit has actions (its flashlight)
+
+            // every item that gives the body an action is deleted
+            In(w, () =>
+            {
+                foreach (obj_item item in Dm.each_cast<datum_action>(body.actions).Select(a => a.target).OfType<obj_item>().Distinct().ToList())
+                    qdel(item);
+                return 0;
+            });
+            w.Run(Second);
+            Assert.Empty(In(w, () => Dm.each_cast<datum_action>(body.actions).ToList()));
+            Assert.NotSame(ActionsMessage.None, replica.Actions); // a message came: the empty list
+            Assert.Empty(replica.Actions.Buttons);
+        }
+    }
 }

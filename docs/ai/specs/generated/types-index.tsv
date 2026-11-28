@@ -51783,7 +51783,7 @@ proc	/mob/living	fully_heal	code/modules/mob/living/living.dm:977	heal_flags	yes
 proc	/mob/living	do_strange_reagent_revival	code/modules/mob/living/living.dm:1020	healing_amount	yes	full	proc root
 proc	/mob/living	can_be_revived	code/modules/mob/living/living.dm:1037		yes	full	proc root
 proc	/mob/living	update_damage_overlays	code/modules/mob/living/living.dm:1044		yes	full	proc root
-proc	/mob/living	Move	code/modules/mob/living/living.dm:1047	newloc,direct,glide_size_override	yes	partial	proc
+proc	/mob/living	Move	code/modules/mob/living/living.dm:1047	newloc,direct,glide_size_override	yes	full	proc
 proc	/mob/living	lying_angle_on_movement	code/modules/mob/living/living.dm:1084	direct	yes	full	proc root
 proc	/mob/living	itch	code/modules/mob/living/living.dm:1098	target_part,damage,can_scratch,silent	yes	full	proc root
 proc	/mob/living	experience_pressure_difference	code/modules/mob/living/living.dm:1111	pressure_difference,direction,pressure_resistance_prob_delta	yes	full	proc
@@ -52737,7 +52737,7 @@ proc	/mob/living/carbon/human	toggle_externals	code/modules/mob/living/carbon/hu
 proc	/mob/living/carbon/human	equipOutfit	code/modules/mob/living/carbon/human/inventory.dm:344	outfit,visuals_only	yes	full	proc root
 proc	/mob/living/carbon/human	equip_species_outfit	code/modules/mob/living/carbon/human/inventory.dm:360	outfit,visuals_only	yes	full	proc root
 proc	/mob/living/carbon/human	delete_equipment	code/modules/mob/living/carbon/human/inventory.dm:377		yes	skeleton	proc root
-proc	/mob/living/carbon/human	smart_equip_targeted	code/modules/mob/living/carbon/human/inventory.dm:385	slot_type,slot_item_name	yes	skeleton	proc root
+proc	/mob/living/carbon/human	smart_equip_targeted	code/modules/mob/living/carbon/human/inventory.dm:385	slot_type,slot_item_name	yes	full	proc root
 proc	/mob/living/carbon/human	change_number_of_hands	code/modules/mob/living/carbon/human/inventory.dm:427	amt	no	-	proc
 proc	/mob/living/carbon/human	can_breathe_helmet	code/modules/mob/living/carbon/human/inventory.dm:452		yes	full	proc root
 proc	/mob/living/carbon/human	can_breathe_mask	code/modules/mob/living/carbon/human/inventory.dm:457		yes	full	proc root
@@ -61041,7 +61041,7 @@ proc	/obj/item/gun	screwdriver_act	code/modules/projectiles/gun.dm:608	user,I	ye
 proc	/obj/item/gun	welder_act	code/modules/projectiles/gun.dm:625	user,I	yes	full	proc
 proc	/obj/item/gun	wirecutter_act	code/modules/projectiles/gun.dm:642	user,I	yes	full	proc
 proc	/obj/item/gun	animate_atom_living	code/modules/projectiles/gun.dm:659	owner	stub	deferred	proc
-proc	/obj/item/gun	handle_suicide	code/modules/projectiles/gun.dm:662	user,target,params,bypass_timer	yes	skeleton	proc root
+proc	/obj/item/gun	handle_suicide	code/modules/projectiles/gun.dm:662	user,target,params,bypass_timer	yes	full	proc root
 proc	/obj/item/gun	unlock	code/modules/projectiles/gun.dm:707		yes	full	proc root
 proc	/obj/item/gun	before_firing	code/modules/projectiles/gun.dm:714	target,user	yes	full	proc root
 proc	/obj/item/gun	on_mail_unwrap	code/modules/projectiles/gun.dm:717	source,user,letter	yes	full	proc root

@@ -51,6 +51,15 @@ public sealed class PoseSource : IPoseSource
             (_ownX, _ownY, _ownZ) = (x, y, z);
         }
         _ownDrawn = drawn;
+        OwnState served = _replica.Own;
+        if (served.HasMotion)
+        {
+            MotionState m = served.Motion;
+            double sx = m.X - _servedX, sy = m.Y - _servedY;
+            if (_servedSeen && m.Z == _servedZ)
+                _servedTravel += Math.Sqrt(sx * sx + sy * sy) / MotionMath.SubunitsPerTile;
+            (_servedX, _servedY, _servedZ, _servedSeen) = (m.X, m.Y, m.Z, true);
+        }
     }
 
     /// <summary>DV533: the entity the own mob last ctrl-clicked (tg's pull, <c>base_click_ctrl</c>), 0 for none: drawn trailing the own body while it is pulled.</summary>
@@ -71,7 +80,7 @@ public sealed class PoseSource : IPoseSource
     /// <summary>DV533: how far past its server tile's edges the drawn point may be before it is brought back (tiles).</summary>
     public const float TrailSlack = 0.3f;
 
-    /// <summary>DV533: the own body's walk after the thing's last step (tiles) after which it is no longer taken for pulled (tg moves it every tile).</summary>
+    /// <summary>DV533: the own body's walk on the server after the thing's last step (tiles) after which it is no longer taken for pulled (tg moves it every tile).</summary>
     public const double TrailWalk = 2.5;
 
     /// <summary>DV533: the time the drawing takes to stop trailing (seconds); it starts trailing where it is drawn, at once.</summary>
@@ -95,6 +104,10 @@ public sealed class PoseSource : IPoseSource
     private double _ownTravel; // DV533: tiles the own body has been drawn walking
     private float _ownStep; // DV533: of them, this frame's
     private float _ownMoveX, _ownMoveY; // DV535: this frame's walk
+    // DV533: tiles the own body has walked on the server (the replica's own state), from which a pulled thing's steps come
+    private double _servedTravel;
+    private int _servedX, _servedY, _servedZ;
+    private bool _servedSeen;
 
     /// <summary>D325: the stairs' rise under a point (DV370), so a climb up the flight is no level jump for <see cref="LevelRise"/>.</summary>
     public RampHeight RampOn { get; set; }
@@ -272,7 +285,7 @@ public sealed class PoseSource : IPoseSource
             (int ax, int ay, int az) = track.TrailTile;
             int sx = s.X - ax, sy = s.Y - ay;
             track.TrailTile = (s.X, s.Y, s.Z);
-            track.TrailStep = _ownTravel;
+            track.TrailStep = _servedTravel;
             if (az == s.Z && Math.Abs(sx) + Math.Abs(sy) == 1 && !entity.HasPos && (entity.ServerState.Flags & EntityFlags.Pushable) != 0 && _ownDrawn)
             {
                 // a step away from the own body right behind it (as the prediction has it) is tg's PushAM, which stops a pull of the thing
@@ -305,7 +318,7 @@ public sealed class PoseSource : IPoseSource
         int apart = Math.Max(Math.Abs(s.X - own.Motion.TileX), Math.Abs(s.Y - own.Motion.TileY));
         // tg keeps it in the next tile or the puller's own; two while the replica has one of their steps and not the other
         bool pulled = target && _ownDrawn && own.HasMotion && s.Z == _ownZ && own.Motion.Z == s.Z && apart <= 2 && !track.HadFlight
-            && _ownTravel - track.TrailStep < TrailWalk;
+            && _servedTravel - track.TrailStep < TrailWalk; // the server's walk: the drawn one runs the prediction's lead ahead of the thing's steps
         if (!pulled)
         {
             track.TrailBlend = Math.Max(0, track.TrailBlend - _dt / TrailBlendSeconds);

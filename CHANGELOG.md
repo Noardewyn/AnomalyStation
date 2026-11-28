@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Changed
+
+- Ctrl+right click now moves the pulled thing all the way to the tile at the crosshair, not one step.
+
 ## [1.17.0-pre-alpha] - 2026-11-28
 
 ### Protocol

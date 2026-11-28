@@ -394,7 +394,8 @@ public partial class GameScene
         // button let go where the release never reached OnSelfDragReleased: the drag of oneself ends, nothing sent
         if (_selfDrag.Lost(_feed.OwnEntity, firstPerson, _mouse.CursorMode, panels, _ownBodyShowable, SelfDragOverlay, Input.IsMouseButtonPressed(MouseButton.Left)))
             _selfDrag.Cancel();
-        bool pointerAim = (firstPerson || thirdPerson) && _mouse.CursorMode && !panels && !_drag.Dragging && !PointerHud().IsSet;
+        UpdateMovePulled(now);
+        bool pointerAim =(firstPerson || thirdPerson) && _mouse.CursorMode && !panels && !_drag.Dragging && !PointerHud().IsSet;
         bool aiming = (firstPerson || thirdPerson) && !_mouse.CursorMode && !panels || pointerAim;
         _hit = default;
         _hitShape = null;
@@ -833,6 +834,8 @@ public partial class GameScene
         // is tg's left click with Shift or Ctrl, and with a modifier held on top of the binding (KeyBindings.ModifiedClick: Pull bound to Shift+left
         // click is tg's Ctrl-click), so it takes the left click's ways (cursor mode, the radial)
         (PlayAction? modified, bool ownShift, bool ownCtrl) = name == null || modifiers != ClickModifiers.None ? (null, false, false) : _options.Bindings.MatchPress(name, button.ShiftPressed, button.CtrlPressed);
+        if (modified != PlayAction.MovePulled && action != PlayAction.MovePulled)
+            _movePulled.Stop(); // DV697: another click stops a carry of the pulled thing (its own key does in MovePulledAtCrosshair)
         if (KeyBindings.TakesModifiedMouse(modified))
         {
             modifiers = KeyBindings.ModifiedClick(modified.Value, button.ShiftPressed && !ownShift, button.CtrlPressed && !ownCtrl);
@@ -1593,14 +1596,55 @@ public partial class GameScene
         }
     }
 
-    // Slice 4E: tg's way of moving the pulled thing, its empty-hand click on the turf under the crosshair (turf/attack_hand: Move_Pulled, one step
-    // onto a turf next to the player; tg's reach decides), only with the active hand empty (with an item held tg's click would use it on the floor)
-    // and the cursor captured
+    // Slice 4E: tg's way of moving the pulled thing, its empty-hand click on a turf next to the player (turf/attack_hand: Move_Pulled, one step
+    // toward it; tg's reach decides), only with the active hand empty (with an item held tg's click would use it on the floor) and the cursor
+    // captured. DV697: the tile next to the player nearest the crosshair's; the click is sent again step by step until the pulled thing stands
+    // there (MovePulledCarry). Pressed again during a carry, the key only stops it.
     private void MovePulledAtCrosshair()
     {
+        if (_movePulled.Active)
+        {
+            _movePulled.Stop();
+            return;
+        }
         if (_mouse.CursorMode || _hudLayer.HeldItem != 0 || !_hit.IsHit || _hit.Kind is not (TargetKind.Entity or TargetKind.Turf))
             return;
-        SendClick(new ClickTarget(TargetKind.Turf, 0, _hit.X, _hit.Y, _hit.Z, 16, 16), ClickButton.Left, ClickModifiers.None);
+        ReplicaWorld replica = _feed.Replica;
+        long pulled = _session.Poses.PullTarget;
+        if (replica != null && replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && MovePulledCarry.TargetOf(TileOf(me), (_hit.X, _hit.Y, _hit.Z)) is { } target)
+        {
+            // with nothing known pulled, or the pulled thing not in the replica: tg's one click on that tile, as before
+            if (pulled == 0 || !replica.TryGet(pulled, out ReplicaEntity thing))
+                SendMovePulledStep(target);
+            else if (_movePulled.Start(App.NowSeconds, pulled, TileOf(thing), TileOf(me), target))
+                SendMovePulledStep(target);
+            return;
+        }
+        SendMovePulledStep((_hit.X, _hit.Y, _hit.Z)); // another level: tg's one click on the crosshair's turf, its reach decides
+    }
+
+    private readonly MovePulledCarry _movePulled = new();
+
+    private static (int X, int Y, int Z) TileOf(ReplicaEntity entity) => (entity.State.X, entity.State.Y, entity.State.Z);
+
+    private void SendMovePulledStep((int X, int Y, int Z) tile)
+        => SendClick(new ClickTarget(TargetKind.Turf, 0, tile.X, tile.Y, tile.Z, 16, 16), ClickButton.Left, ClickModifiers.None);
+
+    // DV697: once a frame, the carry's next step when the last one has shown and tg's click delay is over (MovePulledCarry.Update)
+    private void UpdateMovePulled(double now)
+    {
+        if (!_movePulled.Active)
+            return;
+        ReplicaWorld replica = _feed.Replica;
+        if (replica == null || !replica.TryGet(_feed.OwnEntity, out ReplicaEntity me))
+        {
+            _movePulled.Stop();
+            return;
+        }
+        long pulled = _session.Poses.PullTarget;
+        (int X, int Y, int Z)? at = pulled != 0 && replica.TryGet(pulled, out ReplicaEntity thing) ? TileOf(thing) : null;
+        if (_movePulled.Update(now, pulled, at, TileOf(me), _hudLayer.HeldItem == 0))
+            SendMovePulledStep(_movePulled.Target);
     }
 
     // Whether a key of the action a held keybinding came from is down now (a binding's key past its modifiers; a mouse binding counts as down)

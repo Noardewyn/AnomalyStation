@@ -25,6 +25,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Matching floor residues keep their reagents when they merge, including ant patches left by butchering.
 - Successful wing repair surgery restores a moth's burnt wings and antennae.
+- Escape menu: the player list shows each player's real ping instead of 0 ms.
+
 
 ## [1.18.0-pre-alpha] - 2026-11-29
 

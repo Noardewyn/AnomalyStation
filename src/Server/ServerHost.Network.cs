@@ -728,8 +728,11 @@ public sealed partial class ServerHost
     {
         foreach (Session s in _sessions) // version 79: the tick's new runtime resources go before the deltas that may name them
         {
-            if (s.State == SessionState.Joined)
-                SendRuntimeResources(s);
+            if (s.State != SessionState.Joined) continue;
+            // tg sets these from tgui's "ping/set" message; the transport already measures the round trip (the escape menu's player list reads avgping)
+            if (s.Client != null)
+                s.Client.lastping = s.Client.avgping = s.Connection.RoundTripMs;
+            SendRuntimeResources(s);
         }
         SendDeltaMessages(frame);
         RecordClickLatencies();

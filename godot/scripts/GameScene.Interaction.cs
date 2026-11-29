@@ -667,6 +667,15 @@ public partial class GameScene
 
     private void SendClick(in ClickTarget clicked, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null)
     {
+        if (clicked.Kind == TargetKind.Screen && clicked.Id == WornBlock.TabId) // DV789: the worn tab opens or closes its block, on the client alone
+        {
+            if (button == ClickButton.Left)
+            {
+                _options.Hud.WornOpen = !_options.Hud.WornOpen;
+                SaveOptions();
+            }
+            return;
+        }
         // D183: with an item in the active hand, a click on a limb of the health doll is a click on the own mob aimed at that limb; slice 4A: a click on
         // the own sprite of the Tab inventory is one on the doll, or on the own mob at the part of the sprite clicked
         bool holds = _viewModel?.HasItem == true;

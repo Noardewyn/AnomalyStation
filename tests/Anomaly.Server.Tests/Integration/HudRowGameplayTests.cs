@@ -84,4 +84,60 @@ public class HudRowGameplayTests
         Assert.True(In(w, () => body.get_item_for_held_index(other) == backpack && body.back == null));
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
+
+    // DV789: the worn tab's open block at the bottom left: its mask cell, drawn and picked as HudLayer does, names tg's worn mask slot; a click there
+    // with a lit lighter in hand lights the cigarette in the mouth, as the same slot's click does in the Tab inventory
+    [Fact]
+    public void The_worn_blocks_mask_cell_lights_the_cigarette_in_the_mouth_with_a_lighter_in_hand()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7803, TimeoutSteps = 9000 });
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        var body = (mob_living_carbon_human)w.MobOf(alice);
+        obj_item_cigarette cigarette = null;
+        In(w, () =>
+        {
+            foreach (obj_item item in new[] { body.wear_mask, body.get_item_for_held_index(1) as obj_item, body.get_item_for_held_index(2) as obj_item })
+                if (item != null)
+                    qdel(item);
+            cigarette = Dm.@new<obj_item_cigarette>(get_turf(body));
+            Assert.True(Dm.truthy(Waiting.NoSleep(body.equip_to_slot_if_possible(cigarette, ITEM_SLOT_MASK))));
+            var lighter = Dm.@new<obj_item_lighter>(get_turf(body));
+            Assert.True(Dm.truthy(Waiting.NoSleep(body.put_in_active_hand(lighter))));
+            lighter.set_lit(1);
+            return 0;
+        });
+        w.Run(Second);
+        int runtimes = w.World.RuntimeErrorCount;
+        PlaySession session = alice.Session;
+        // tg's clothing slots exist while its inventory is expanded, which the client keeps so on the human HUD (InventoryExpander)
+        ScreenEntry toggle = session.Replica.Screen.Values.Single(e => LiveHud.RoleOf(session.Replica, e) == LiveHudRole.InventoryToggle);
+        if (!session.Replica.Screen.Values.Any(e => e.SlotId == ITEM_SLOT_MASK))
+        {
+            session.Click(new ClickTarget(TargetKind.Screen, toggle.Id, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None);
+            w.Run(10);
+        }
+        ScreenEntry slot = session.Replica.Screen.Values.Single(e => e.SlotId == ITEM_SLOT_MASK);
+
+        var metrics = new HudMetrics(1920, 1080, PlayOptions.DefaultUiScale / 100f) { BarScale = 1.25f };
+        (HudRect tab, HudRect block, float cell, float gap, float unit) = WornBlock.Places(metrics, open: true);
+        HudRect at = WornBlock.CellOf(block, cell, gap, ITEM_SLOT_MASK);
+        Assert.True(at.Width > 0f && at.Bottom <= tab.Top, "the opened block shows the mask slot above the tab");
+        var drawn = new List<HudDrawn>();
+        LiveHud.SlotCellDrawn(at, unit, slot.Id, Array.Empty<HudChildDrawn>(), drawn);
+        drawn.Add(new HudDrawn(WornBlock.TabId, tab, null, 0, 0));
+        PickHit hit = new HudPicker(new Surface(drawn)).PickScreen(at.Left + at.Width / 2f, at.Top + at.Height / 2f);
+        Assert.Equal(slot.Id, hit.Id);
+        Assert.Equal(WornBlock.TabId, new HudPicker(new Surface(drawn)).PickScreen(tab.Left + tab.Width / 2f, tab.Top + tab.Height / 2f).Id);
+        var target = new ClickTarget(TargetKind.Screen, hit.Id, 0, 0, 0, 16, 16);
+        Assert.Equal(new InvPlace(InvKind.Slot, cigarette.dm_id, (int)ITEM_SLOT_MASK),
+            InventoryRules.Resolve(target, session.Replica.Screen, new List<StoragePanel>(), 0, new long[HotbarMessage.BeltCells]));
+
+        // the tab is ours: a click on it is never sent to the server
+        Assert.False(session.Click(new ClickTarget(TargetKind.Screen, WornBlock.TabId, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None));
+        Assert.False(In(w, () => Dm.truthy(cigarette.lit)));
+        Assert.True(session.Click(target, ClickButton.Left, ClickModifiers.None));
+        w.Run(10);
+        Assert.True(In(w, () => Dm.truthy(cigarette.lit)), "the lighter lit the cigarette in the mouth");
+        Assert.Equal(runtimes, w.World.RuntimeErrorCount);
+    }
 }

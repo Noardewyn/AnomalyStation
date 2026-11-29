@@ -24,12 +24,22 @@ public sealed class HudOptions
     /// <summary>DV780: tg's worn backpack, belt and suit storage slots at the hands' row's ends (<c>hud.storage_slots</c>), off by default.</summary>
     public bool StorageSlots { get; set; }
 
+    /// <summary>DV789: tg's inventory button at the bottom left, opening the worn clothing slots above it (<c>hud.worn_tab</c>), off by default.</summary>
+    public bool WornTab { get; set; }
+
+    /// <summary>DV789: the worn tab's block is open (<c>hud.worn_open</c>, saved only while <see cref="WornTab"/> is on), kept across rounds.</summary>
+    public bool WornOpen { get; set; }
+
     public void AppendTo(StringBuilder sb)
     {
         if (Hands == HandsArrangement.Together)
             sb.Append("hud.hands=together\n");
         if (StorageSlots)
             sb.Append("hud.storage_slots=on\n");
+        if (WornTab)
+            sb.Append("hud.worn_tab=on\n");
+        if (WornTab && WornOpen) // the block's state means nothing without the tab, so the tab off writes no line
+            sb.Append("hud.worn_open=on\n");
     }
 
     /// <summary>Sets one option by its name after <c>hud.</c>; false with the problem when the name or value is wrong.</summary>
@@ -48,6 +58,15 @@ public sealed class HudOptions
                 StorageSlots = value == "on";
                 return true;
             case "storage_slots":
+                problem = "expected on or off";
+                return false;
+            case "worn_tab" when value is "on" or "off":
+                WornTab = value == "on";
+                return true;
+            case "worn_open" when value is "on" or "off":
+                WornOpen = value == "on";
+                return true;
+            case "worn_tab" or "worn_open":
                 problem = "expected on or off";
                 return false;
             default:

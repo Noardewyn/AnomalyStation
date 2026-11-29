@@ -55,6 +55,9 @@ public partial class LiveHudView : Control
     /// <summary>Slice C: the hands; slice D: the hint strip.</summary>
     public HandsScene Hands { get; } = new();
 
+    /// <summary>DV789: tg's inventory button at the bottom left, the worn tab (null: not shown).</summary>
+    public Picture? WornTab { get; set; }
+
     private readonly List<HudRect> _alertChips = new();
     private readonly StyleBoxFlat _chipStyle = new();
 
@@ -130,6 +133,8 @@ public partial class LiveHudView : Control
     public override void _Draw()
     {
         Font font = ThemeDB.FallbackFont;
+        if (WornTab is Picture tab) // DV789
+            DrawTextureRect(tab.Texture, tab.Rect, false, ChatLines.Rgba(tab.Rgba));
         if (Hands.Shown)
             DrawHands(font);
         foreach (HudRect chip in _alertChips)

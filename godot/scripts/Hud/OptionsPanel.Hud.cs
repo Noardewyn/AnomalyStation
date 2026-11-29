@@ -17,5 +17,9 @@ public partial class OptionsPanel
         ui.AddChild(Tip(Check(I18n.T("Backpack, belt and suit storage slots beside the hands"), hud.StorageSlots, v => hud.StorageSlots = v),
             I18n.T("Your worn backpack and belt at the left end of the bottom row and your suit storage at its right end, used as in the inventory. "
                 + "The row is drawn a little smaller to make room, so nothing around it moves.")));
+        // DV789: tg's inventory button at the bottom left, opening the worn clothing slots above it
+        ui.AddChild(Tip(Check(I18n.T("Worn slots tab"), hud.WornTab, v => hud.WornTab = v),
+            I18n.T("tg's inventory button at the bottom left of the screen: click it in cursor mode to open your worn clothing slots above it, and again to close them. "
+                + "While open, the slots stand over the lower left of the chat lines.")));
     }
 }

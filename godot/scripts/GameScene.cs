@@ -397,6 +397,7 @@ public partial class GameScene : Node3D
         ui.AddChild(_optionsPanel);
         _optionsPanel.Bind(_options, new WindowChrome(_optionsPanel, "settings", _options, SaveOptions));
         _optionsPanel.Changed += OnOptionsChanged;
+        InterfaceThemes.Current = _options.Theme; // DV740: the saved theme, for every surface that follows it
         ApplyDevUiScale();
         BuildInteractionUi(ui, textures);
         BuildSpeechUi(ui, (textures as AppearanceTextures)?.Library);
@@ -1205,6 +1206,7 @@ public partial class GameScene : Node3D
 
     private void OnOptionsChanged()
     {
+        InterfaceThemes.Current = _options.Theme; // DV740: the surfaces that follow it retint at once
         ApplyQuality(_options.Graphics);
         ApplyLook();
         ApplyFullscreenResolution();

@@ -493,6 +493,8 @@ void fragment() {
                 && (ActionSlotOf(item) > 0 || item.LastRect.Top < band && item.LastRect.Left < band * 6)) // section 15: the whole row of slots
                 right = Mathf.Max(right, item.LastRect.Right);
         }
+        if (_options.Hud.ActionRow && _actionRow.Length > 0) // DV795: the row's empty slots are drawn too
+            right = Mathf.Max(right, _actionRow[^1].Right);
         return right;
     }
 

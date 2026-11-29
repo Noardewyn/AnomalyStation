@@ -21,5 +21,9 @@ public partial class OptionsPanel
         ui.AddChild(Tip(Check(I18n.T("Worn slots tab"), hud.WornTab, v => hud.WornTab = v),
             I18n.T("tg's inventory button at the bottom left of the screen: click it in cursor mode to open your worn clothing slots above it, and again to close them. "
                 + "While open, the slots stand over the lower left of the chat lines.")));
+        // DV795: the top-left action row with its empty slots too
+        ui.AddChild(Tip(Check(I18n.T("Show all nine action slots"), hud.ActionRow, v => hud.ActionRow = v),
+            I18n.T("The row of action slots at the top left (Shift+1 to Shift+9) shows its empty slots too, not only the ones holding an action. "
+                + "Drag an action from the actions menu onto any slot.")));
     }
 }

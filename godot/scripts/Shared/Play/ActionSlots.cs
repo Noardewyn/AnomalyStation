@@ -71,8 +71,11 @@ public sealed class ActionSlots
             _slots[slot - 1] = 0;
     }
 
-    /// <summary>Whether slot <paramref name="slot"/> is drawn: a slot with an action always, an empty one only while an action is being dragged.</summary>
-    public bool Drawn(int slot, bool dragging) => ButtonIn(slot) != 0 || dragging && slot is >= 1 and <= Count;
+    /// <summary>
+    /// Whether slot <paramref name="slot"/> is drawn: a slot with an action always, an empty one only while an action is being dragged, or
+    /// (DEVIATION(DV795): the HUD option <paramref name="all"/>) always.
+    /// </summary>
+    public bool Drawn(int slot, bool dragging, bool all = false) => ButtonIn(slot) != 0 || (dragging || all) && slot is >= 1 and <= Count;
 
     /// <summary>The buttons of <paramref name="message"/> the client can draw (it has their screen entries), in the message's order.</summary>
     public static List<long> Drawable(ActionsMessage message, IReadOnlyDictionary<long, ScreenEntry> screen)

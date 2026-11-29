@@ -30,6 +30,9 @@ public sealed class HudOptions
     /// <summary>DV789: the worn tab's block is open (<c>hud.worn_open</c>, saved only while <see cref="WornTab"/> is on), kept across rounds.</summary>
     public bool WornOpen { get; set; }
 
+    /// <summary>DV795: the top-left action row shows all nine slots, the empty ones too (<c>hud.action_row=all</c>); off, only the slots holding an action.</summary>
+    public bool ActionRow { get; set; }
+
     public void AppendTo(StringBuilder sb)
     {
         if (Hands == HandsArrangement.Together)
@@ -40,6 +43,8 @@ public sealed class HudOptions
             sb.Append("hud.worn_tab=on\n");
         if (WornTab && WornOpen) // the block's state means nothing without the tab, so the tab off writes no line
             sb.Append("hud.worn_open=on\n");
+        if (ActionRow)
+            sb.Append("hud.action_row=all\n");
     }
 
     /// <summary>Sets one option by its name after <c>hud.</c>; false with the problem when the name or value is wrong.</summary>
@@ -68,6 +73,12 @@ public sealed class HudOptions
                 return true;
             case "worn_tab" or "worn_open":
                 problem = "expected on or off";
+                return false;
+            case "action_row" when value is "all" or "filled":
+                ActionRow = value == "all";
+                return true;
+            case "action_row":
+                problem = "expected all or filled";
                 return false;
             default:
                 problem = "unknown HUD option";

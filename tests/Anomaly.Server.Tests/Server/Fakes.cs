@@ -732,7 +732,7 @@ internal sealed class FakeClients : IClientEntryPoints
     public void Keybinding(client player, byte code, bool down)
         => Keybindings.Add((World.Current.Tick, ((client_test_m1_server_client)player).key, code, down, World.Current.usr));
 
-    public void Hover(client player, atom target)
+    public void Hover(client player, atom target, bool onScreen = false)
         => Hovers.Add((World.Current.Tick, ((client_test_m1_server_client)player).key, target, World.Current.usr));
 
     public void Disconnect(client player)

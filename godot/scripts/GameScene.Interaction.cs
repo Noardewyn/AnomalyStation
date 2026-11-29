@@ -212,7 +212,7 @@ public partial class GameScene
         // DV694: the answer to the hover of the inventory wheel's item brings its action buttons and tg's context entries
         if (_inventoryMenu && _radialModel.Phase == RadialPhase.Open && HintsFor(_radialTarget) == hints)
         {
-            List<RadialEntry> entries = InventoryRules.MenuEntries(hints, _inventoryMenuHand);
+            List<RadialEntry> entries = InventoryRules.MenuEntries(hints, _inventoryMenuHand, _feed.Replica?.Actions, _feed.Replica?.Screen);
             if (!entries.SequenceEqual(_radialModel.Entries))
                 _radialModel.SetEntries(entries);
             if (KeyChips.ServerName(hints) is string named)
@@ -392,8 +392,9 @@ public partial class GameScene
         bool panels = PanelsOpen;
         // DV695: the view lost (a window, death, a stun that lays the body down, a body swap), something else taking the mouse, or the left
         // button let go where the release never reached OnSelfDragReleased: the drag of oneself ends, nothing sent
-        if (_selfDrag.Lost(_feed.OwnEntity, firstPerson, _mouse.CursorMode, panels, _ownBodyShowable, SelfDragOverlay, Input.IsMouseButtonPressed(MouseButton.Left)))
+        if (_selfDrag.Lost(_feed.OwnEntity, firstPerson, _mouse.CursorMode, panels, _ownBodyShowable, SelfDragOverlay, Input.IsMouseButtonPressed(MouseButton.Left), _feed.Replica?.Own.HandsBlocked == true))
             _selfDrag.Cancel();
+        UpdateMovePulled(now);
         bool pointerAim = (firstPerson || thirdPerson) && _mouse.CursorMode && !panels && !_drag.Dragging && !PointerHud().IsSet;
         bool aiming = (firstPerson || thirdPerson) && !_mouse.CursorMode && !panels || pointerAim;
         _hit = default;
@@ -459,8 +460,9 @@ public partial class GameScene
             hover = hover with { Aim = _entities.AimZoneAt(hover.Id, hover.IconX, hover.IconY, hover.Picture) };
         // Protocol version 14: in cursor mode the pointer hovers the HUD entry under it, as BYOND's mouse over the screen does (tg's hover
         // states: the suit display's percentage, an inventory slot's outline, the action buttons' names), and leaving it is an unhover.
+        // A tgui window lying over the HUD takes the pointer: the HUD under it is not hovered (no tooltip of it over the window).
         if (_mouse.CursorMode && _session.Predicting && !PanelsOpen && !pointerAim)
-            hover = ClickTarget.Of(_hudPicker.PickScreen(GetViewport().GetMousePosition().X, GetViewport().GetMousePosition().Y));
+            hover = PointerOnWindow() ? ClickTarget.None : ClickTarget.Of(_hudPicker.PickScreen(GetViewport().GetMousePosition().X, GetViewport().GetMousePosition().Y));
         // DV694: while the inventory wheel is open its item stays hovered (the server's hints for it fill the wheel), and no tooltip shows over it
         bool menu = _inventoryMenu && _radialModel.Phase == RadialPhase.Open;
         if (menu)
@@ -833,6 +835,8 @@ public partial class GameScene
         // is tg's left click with Shift or Ctrl, and with a modifier held on top of the binding (KeyBindings.ModifiedClick: Pull bound to Shift+left
         // click is tg's Ctrl-click), so it takes the left click's ways (cursor mode, the radial)
         (PlayAction? modified, bool ownShift, bool ownCtrl) = name == null || modifiers != ClickModifiers.None ? (null, false, false) : _options.Bindings.MatchPress(name, button.ShiftPressed, button.CtrlPressed);
+        if (modified != PlayAction.MovePulled && action != PlayAction.MovePulled)
+            _movePulled.Stop(); // DV697: another click stops a carry of the pulled thing (its own key does in MovePulledAtCrosshair)
         if (KeyBindings.TakesModifiedMouse(modified))
         {
             modifiers = KeyBindings.ModifiedClick(modified.Value, button.ShiftPressed && !ownShift, button.CtrlPressed && !ownCtrl);
@@ -927,6 +931,9 @@ public partial class GameScene
     }
 
     // ---- drag and drop (protocol version 17; docs/ai/specs/interaction.md section 8) ----
+
+    // Whether the pointer is over a tgui window (the control under it is one of the windows' host).
+    private bool PointerOnWindow() => _tguiHost != null && GetViewport().GuiGetHoveredControl() is Control over && _tguiHost.IsAncestorOf(over);
 
     // The HUD entry (or the item shown in a slot) under the pointer.
     private ClickTarget PointerHud()
@@ -1123,7 +1130,7 @@ public partial class GameScene
         _inventoryMenuHand = place.Kind == InvKind.Hand && place.Index == _hudLayer.ActiveHand;
         _inventoryMenu = true;
         _radialSticky = true;
-        _radialModel.OpenSticky(InventoryRules.MenuEntries(HintsFor(_radialTarget), _inventoryMenuHand));
+        _radialModel.OpenSticky(InventoryRules.MenuEntries(HintsFor(_radialTarget), _inventoryMenuHand, _feed.Replica?.Actions, _feed.Replica?.Screen));
         _radial.Centre = _radial.CentreNear(at);
         _radial.MoveToFront(); // over the docked chat column, which the wheel may reach into
         _radial.Title = _hudLayer.ItemOf(place).Name ?? KeyChips.ServerName(HintsFor(_radialTarget)) ?? string.Empty;
@@ -1593,14 +1600,55 @@ public partial class GameScene
         }
     }
 
-    // Slice 4E: tg's way of moving the pulled thing, its empty-hand click on the turf under the crosshair (turf/attack_hand: Move_Pulled, one step
-    // onto a turf next to the player; tg's reach decides), only with the active hand empty (with an item held tg's click would use it on the floor)
-    // and the cursor captured
+    // Slice 4E: tg's way of moving the pulled thing, its empty-hand click on a turf next to the player (turf/attack_hand: Move_Pulled, one step
+    // toward it; tg's reach decides), only with the active hand empty (with an item held tg's click would use it on the floor) and the cursor
+    // captured. DV697: the tile next to the player nearest the crosshair's; the click is sent again step by step until the pulled thing stands
+    // there (MovePulledCarry). Pressed again during a carry, the key only stops it.
     private void MovePulledAtCrosshair()
     {
+        if (_movePulled.Active)
+        {
+            _movePulled.Stop();
+            return;
+        }
         if (_mouse.CursorMode || _hudLayer.HeldItem != 0 || !_hit.IsHit || _hit.Kind is not (TargetKind.Entity or TargetKind.Turf))
             return;
-        SendClick(new ClickTarget(TargetKind.Turf, 0, _hit.X, _hit.Y, _hit.Z, 16, 16), ClickButton.Left, ClickModifiers.None);
+        ReplicaWorld replica = _feed.Replica;
+        long pulled = _session.Poses.PullTarget;
+        if (replica != null && replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && MovePulledCarry.TargetOf(TileOf(me), (_hit.X, _hit.Y, _hit.Z)) is { } target)
+        {
+            // with nothing known pulled, or the pulled thing not in the replica: tg's one click on that tile, as before
+            if (pulled == 0 || !replica.TryGet(pulled, out ReplicaEntity thing))
+                SendMovePulledStep(target);
+            else if (_movePulled.Start(App.NowSeconds, pulled, TileOf(thing), TileOf(me), target))
+                SendMovePulledStep(target);
+            return;
+        }
+        SendMovePulledStep((_hit.X, _hit.Y, _hit.Z)); // another level: tg's one click on the crosshair's turf, its reach decides
+    }
+
+    private readonly MovePulledCarry _movePulled = new();
+
+    private static (int X, int Y, int Z) TileOf(ReplicaEntity entity) => (entity.State.X, entity.State.Y, entity.State.Z);
+
+    private void SendMovePulledStep((int X, int Y, int Z) tile)
+        => SendClick(new ClickTarget(TargetKind.Turf, 0, tile.X, tile.Y, tile.Z, 16, 16), ClickButton.Left, ClickModifiers.None);
+
+    // DV697: once a frame, the carry's next step when the last one has shown and tg's click delay is over (MovePulledCarry.Update)
+    private void UpdateMovePulled(double now)
+    {
+        if (!_movePulled.Active)
+            return;
+        ReplicaWorld replica = _feed.Replica;
+        if (replica == null || !replica.TryGet(_feed.OwnEntity, out ReplicaEntity me))
+        {
+            _movePulled.Stop();
+            return;
+        }
+        long pulled = _session.Poses.PullTarget;
+        (int X, int Y, int Z)? at = pulled != 0 && replica.TryGet(pulled, out ReplicaEntity thing) ? TileOf(thing) : null;
+        if (_movePulled.Update(now, pulled, at, TileOf(me), _hudLayer.HeldItem == 0))
+            SendMovePulledStep(_movePulled.Target);
     }
 
     // Whether a key of the action a held keybinding came from is down now (a binding's key past its modifiers; a mouse binding counts as down)

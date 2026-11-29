@@ -115,6 +115,21 @@ public class SelfDragTests
     }
 
     [Fact]
+    public void LostControlWhileStandingEndsTheDragAndNothingIsSentOnTheRelease()
+    {
+        var drag = new SelfDrag();
+        drag.Press(OwnLeg, Own, false, ClickModifiers.None, 1.0);
+        // a stun, sleep or cuffs that leave the body standing: the server's hands-blocked flag, the body still showable
+        Assert.False(drag.Lost(Own, firstPerson: true, cursorMode: false, panels: false, bodyShowable: true, overlay: false, buttonDown: true, handsBlocked: false));
+        Assert.True(drag.Lost(Own, firstPerson: true, cursorMode: false, panels: false, bodyShowable: true, overlay: false, buttonDown: true, handsBlocked: true));
+        drag.Cancel(); // what the scene does on Lost
+        Assert.Equal(SelfDragOutcome.None, drag.Release(Table, Own, false, 1.5, out DragRelease drop));
+        Assert.Equal(default, drop);
+        // nothing held: nothing lost
+        Assert.False(drag.Lost(Own, firstPerson: true, cursorMode: false, panels: false, bodyShowable: true, overlay: false, buttonDown: true, handsBlocked: true));
+    }
+
+    [Fact]
     public void ABodySwapWhileHeldEndsTheDragAndTheOldBodyIsNeverSent()
     {
         const long newBody = 77;

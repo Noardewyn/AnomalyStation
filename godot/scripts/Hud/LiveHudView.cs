@@ -72,19 +72,21 @@ public partial class LiveHudView : Control
     private float _panelUnit;
     private Texture2D _sprite;
     private Rect2 _spriteAt, _spriteFrom;
+    private HudRect _panelBack;
+    private readonly StyleBoxFlat _panelBackStyle = new() { BgColor = ChatLines.Rgba(UiTokens.CharacterBack) };
 
     /// <summary>
     /// Slice 4A: the character panel this frame: the cells of tg's worn slots at <paramref name="unit"/> (section 16: tg's slot picture filling each,
     /// the worn item in its picture square), and the own sprite's picture (<paramref name="sprite"/>; null: none), its part <paramref name="from"/>
-    /// drawn at <paramref name="at"/>. No backing.
+    /// drawn at <paramref name="at"/>, all over the opaque <paramref name="backing"/> (empty: none).
     /// </summary>
-    public void ShowPanel(List<CellScene> cells, float unit, Texture2D sprite, Rect2 at, Rect2 from)
+    public void ShowPanel(List<CellScene> cells, float unit, Texture2D sprite, Rect2 at, Rect2 from, HudRect backing)
     {
         if (sprite == null && _sprite == null && cells.Count == 0 && _panelCells.Count == 0)
             return;
         _panelCells.Clear();
         _panelCells.AddRange(cells);
-        (_panelUnit, _sprite, _spriteAt, _spriteFrom) = (unit, sprite, at, from);
+        (_panelUnit, _sprite, _spriteAt, _spriteFrom, _panelBack) = (unit, sprite, at, from, backing);
         QueueRedraw(); // the sprite's and the items' pictures animate and change with what is worn: drawn afresh while shown
     }
 
@@ -132,7 +134,12 @@ public partial class LiveHudView : Control
             _chipStyle.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * c)));
             DrawStyleBox(_chipStyle, R(chip));
         }
-        // slice 4A: the panel's cells as the bar's (section 16: tg's slot picture, the worn item, tg's marks), and the own sprite
+        // slice 4A: the panel's cells as the bar's (section 16: tg's slot picture, the worn item, tg's marks), and the own sprite, on its opaque backing
+        if (_panelBack.Width > 0f && (_sprite != null || _panelCells.Count > 0))
+        {
+            _panelBackStyle.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * _panelUnit)));
+            DrawStyleBox(_panelBackStyle, R(_panelBack));
+        }
         foreach (CellScene cell in _panelCells)
             DrawCell(font, cell, _panelUnit);
         if (_sprite != null)
@@ -460,7 +467,7 @@ public partial class LiveHudView : Control
             StripScene s = _scene;
             Font font = ThemeDB.FallbackFont;
             float k = s.Unit;
-            _back.BgColor = ChatLines.Rgba(UiTokens.StoragePanelBack);
+            _back.BgColor = ChatLines.Rgba(UiTokens.CharacterBack); // opaque, as the own character panel's backing, so the target stands out from the room
             _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * k)));
             DrawStyleBox(_back, R(s.Panel));
             int size = FontPx(UiTokens.StorageHeaderFont, k);

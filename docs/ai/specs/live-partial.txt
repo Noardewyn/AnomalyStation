@@ -28,13 +28,11 @@
 /obj/machinery/door/airlock	vv_edit_var	M10+	deferred	admin variable editing and map saving
 /obj/item/lipstick	vv_edit_var	M10+	deferred	admin variable editing and map saving
 /obj/machinery/door/airlock	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/machinery/door/airlock	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 /obj/machinery/door/airlock	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	rust_heretic_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/poddoor	get_save_vars	M10+	deferred	admin variable editing and map saving
-/obj/machinery/door/poddoor	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 ## P4 (M3): turfs, structures, smoothing, spawners, decals, undertile
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
@@ -83,7 +81,6 @@
 
 ## M4b slice 2: firelocks and fire alarms
 # The firelocks and the fire alarms are live; the procs they leave out:
-/obj/machinery/door/firedoor	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 /obj/machinery/door/firedoor	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## M4b slice 2: air alarms

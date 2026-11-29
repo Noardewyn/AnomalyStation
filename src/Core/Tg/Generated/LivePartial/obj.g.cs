@@ -1903,15 +1903,6 @@ public partial class obj_machinery_door_airlock
         return DmTask<object>.FromResult(default);
     }
 
-    // tg: code/game/machinery/doors/airlock.dm:751
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/machinery/doors/airlock.dm:751", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-
     // tg: code/modules/mod/modules/modules_ninja.dm:412
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
     [DmGeneratedStub]
@@ -1943,15 +1934,6 @@ public partial class obj_machinery_door_airlock
 // tg: code/game/machinery/doors/firedoor.dm:7
 public partial class obj_machinery_door_firedoor
 {
-    // tg: code/game/machinery/doors/firedoor.dm:132
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/machinery/doors/firedoor.dm:132", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-
     // tg: code/modules/mod/modules/modules_ninja.dm:675
     // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
     [DmGeneratedStub]
@@ -1971,15 +1953,6 @@ public partial class obj_machinery_door_poddoor
     public override object get_save_vars()
     {
         Dm.Deferred("code/game/machinery/doors/poddoor.dm:48", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
-    }
-
-    // tg: code/game/machinery/doors/poddoor.dm:62
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/machinery/doors/poddoor.dm:62", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
         return default;
     }
 }

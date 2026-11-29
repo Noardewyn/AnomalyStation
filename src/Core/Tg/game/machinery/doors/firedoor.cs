@@ -114,6 +114,87 @@ public partial class obj_machinery_door_firedoor : obj_machinery_door
         return dot;
     }
 
+    // tg: code/game/machinery/doors/firedoor.dm:132
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (!isliving(user))
+            return dot;
+
+        mob_living living_user = (mob_living)user;
+
+        if (held_item == null)
+        {
+            if (Dm.truthy(density))
+            {
+                if (isalienadult(living_user) || issilicon(living_user))
+                {
+                    context[SCREENTIP_CONTEXT_LMB] = "Open";
+                    return CONTEXTUAL_SCREENTIP_SET;
+                }
+                if (!Dm.truthy(living_user.combat_mode))
+                {
+                    if (ishuman(living_user))
+                    {
+                        context[SCREENTIP_CONTEXT_LMB] = "Knock";
+                        return CONTEXTUAL_SCREENTIP_SET;
+                    }
+                }
+                else if (ishuman(living_user))
+                {
+                    context[SCREENTIP_CONTEXT_LMB] = "Bash";
+                    return CONTEXTUAL_SCREENTIP_SET;
+                }
+            }
+            else if (issilicon(living_user))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Close";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            return dot;
+        }
+
+        if (!Dm.truthy(Waiting.NoSleep(Adjacent(this, living_user))))
+            return dot;
+
+        object sw__1 = held_item.tool_behaviour;
+        if (Dm.eq(sw__1, TOOL_CROWBAR))
+        {
+            if (!Dm.truthy(density))
+                context[SCREENTIP_CONTEXT_LMB] = "Close";
+            else if (!Dm.truthy(welded))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Hold open";
+                context[SCREENTIP_CONTEXT_RMB] = "Open permanently";
+            }
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(sw__1, TOOL_WELDER))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(welded) ? "Unweld shut" : "Weld shut";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(sw__1, TOOL_WRENCH))
+        {
+            if (Dm.truthy(welded) && !Dm.truthy(boltslocked))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Unfasten bolts";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+        else if (Dm.eq(sw__1, TOOL_SCREWDRIVER))
+        {
+            if (Dm.truthy(welded))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Unlock bolts";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+
+        return dot;
+    }
+
     // tg: code/game/machinery/doors/firedoor.dm:182
     public override object update_name(float? updates = null)
     {

@@ -73,7 +73,7 @@ public partial class LiveHudView : Control
     private Texture2D _sprite;
     private Rect2 _spriteAt, _spriteFrom;
     private HudRect _panelBack;
-    private readonly StyleBoxFlat _panelBackStyle = new() { BgColor = ChatLines.Rgba(UiTokens.StoragePanelBack) }; // see-through, as the storage panels
+    private readonly StyleBoxFlat _panelBackStyle = new();
 
     /// <summary>
     /// Slice 4A: the character panel this frame: the cells of tg's worn slots at <paramref name="unit"/> (section 16: tg's slot picture filling each,
@@ -110,6 +110,11 @@ public partial class LiveHudView : Control
         AddChild(StripPanel);
     }
 
+    // DV740: the chrome's colours follow the interface theme at once (HudChrome)
+    public override void _EnterTree() => InterfaceThemes.Changed += QueueRedraw;
+
+    public override void _ExitTree() => InterfaceThemes.Changed -= QueueRedraw;
+
     /// <summary>Slice C: <see cref="Hands"/> was filled for this frame (the held items' pictures animate, so it is drawn afresh while shown).</summary>
     public void ShowHands()
     {
@@ -130,13 +135,14 @@ public partial class LiveHudView : Control
         foreach (HudRect chip in _alertChips)
         {
             float c = chip.Width / UiTokens.AlertChip; // a chip made smaller to fit has smaller corners too
-            _chipStyle.BgColor = ChatLines.Rgba(UiTokens.DollPanelBack);
+            _chipStyle.BgColor = ChatLines.Rgba(HudChrome.ChipBack);
             _chipStyle.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * c)));
             DrawStyleBox(_chipStyle, R(chip));
         }
         // slice 4A: the panel's cells as the bar's (section 16: tg's slot picture, the worn item, tg's marks), and the own sprite, on its see-through backing
         if (_panelBack.Width > 0f && (_sprite != null || _panelCells.Count > 0))
         {
+            _panelBackStyle.BgColor = ChatLines.Rgba(HudChrome.StorageBack); // see-through, as the storage panels
             _panelBackStyle.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * _panelUnit)));
             DrawStyleBox(_panelBackStyle, R(_panelBack));
         }
@@ -347,7 +353,7 @@ public partial class LiveHudView : Control
             Font font = ThemeDB.FallbackFont;
             float k = _unit;
             int size = FontPx(UiTokens.StorageHeaderFont, k);
-            _back.BgColor = ChatLines.Rgba(UiTokens.StoragePanelBack);
+            _back.BgColor = ChatLines.Rgba(HudChrome.StorageBack);
             _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * k)));
             foreach (PanelScene p in _panels)
             {
@@ -359,12 +365,12 @@ public partial class LiveHudView : Control
                 float baseline = header.Top + (header.Height + font.GetAscent(size) - font.GetDescent(size)) / 2f;
                 float room = p.Room == null ? 0f : font.GetStringSize(p.Room, HorizontalAlignment.Left, -1, size).X;
                 if (p.Room != null)
-                    DrawString(font, new Vector2(header.Right - room, baseline), p.Room, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(UiTokens.LocalText));
+                    DrawString(font, new Vector2(header.Right - room, baseline), p.Room, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(HudChrome.StorageText));
                 float left = p.Rects.Picture.Width > 0f ? p.Rects.Picture.Right + MathF.Round(UiTokens.StoragePanelPad * k) : header.Left;
                 float width = header.Right - room - MathF.Round(UiTokens.StoragePanelPad * 2 * k) - left;
                 string title = p.Title == null ? null : LiveHud.HintName(p.Title, width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, size).X);
                 if (!string.IsNullOrEmpty(title) && width > 0f)
-                    DrawString(font, new Vector2(left, baseline), title, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(UiTokens.LocalText));
+                    DrawString(font, new Vector2(left, baseline), title, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(HudChrome.StorageText));
                 foreach (CellScene cell in p.Cells)
                     DrawCellOn(this, font, cell, k, _frame);
             }
@@ -467,7 +473,7 @@ public partial class LiveHudView : Control
             StripScene s = _scene;
             Font font = ThemeDB.FallbackFont;
             float k = s.Unit;
-            _back.BgColor = ChatLines.Rgba(UiTokens.CharacterBack); // opaque, as the own character panel's backing, so the target stands out from the room
+            _back.BgColor = ChatLines.Rgba(HudChrome.CharacterBack); // opaque, so the target stands out from the room
             _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * k)));
             DrawStyleBox(_back, R(s.Panel));
             int size = FontPx(UiTokens.StorageHeaderFont, k);
@@ -475,12 +481,12 @@ public partial class LiveHudView : Control
             float width = (s.Close.Width > 0f ? s.Close.Left - MathF.Round(UiTokens.StoragePanelPad * k) : s.Title.Right) - s.Title.Left;
             string title = LiveHud.HintName(s.TitleText, width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, size).X);
             if (!string.IsNullOrEmpty(title) && width > 0f)
-                DrawString(font, new Vector2(s.Title.Left, baseline), title, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(UiTokens.LocalText));
+                DrawString(font, new Vector2(s.Title.Left, baseline), title, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(HudChrome.StorageText));
             if (s.Close.Width > 0f)
             {
                 // the X: two strokes in the middle half of its square
                 float inset = s.Close.Width / 4f, line = Math.Max(1f, MathF.Round(2f * k));
-                Color ink = ChatLines.Rgba(UiTokens.LocalText);
+                Color ink = ChatLines.Rgba(HudChrome.StorageText);
                 DrawLine(new Vector2(s.Close.Left + inset, s.Close.Top + inset), new Vector2(s.Close.Right - inset, s.Close.Bottom - inset), ink, line);
                 DrawLine(new Vector2(s.Close.Right - inset, s.Close.Top + inset), new Vector2(s.Close.Left + inset, s.Close.Bottom - inset), ink, line);
             }

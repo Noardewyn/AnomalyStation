@@ -864,6 +864,7 @@ void fragment() {
         ShowOne(_view.StripCells, strip?.Clip ?? default, _stripCells, unit);
         HudRect line = _column.Line;
         _view.Line.Visible = line.Width > 0f && line.Height > 0f;
+        _view.Line.Color = ChatLines.Rgba(HudChrome.StorageLine); // DV740: the interface theme's
         (_view.Line.Position, _view.Line.Size) = (new Vector2(line.Left, line.Top), new Vector2(line.Width, line.Height));
         foreach (Counts c in new[] { _ownTexts, _pinnedTexts, _stripTexts })
             c.End();

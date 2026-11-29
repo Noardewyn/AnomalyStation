@@ -1,0 +1,124 @@
+using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Tgui;
+using Anomaly.Core.DmShim;
+using Anomaly.Core.Kernel;
+using Anomaly.Core.Tg;
+using Anomaly.Net;
+using Anomaly.Protocol;
+using Anomaly.Server.Tests.M3Maps.R4;
+using Xunit.Abstractions;
+using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.GlobalProcs;
+
+namespace Anomaly.Server.Tests.Integration;
+
+/// <summary>
+/// Service and household /tg/ behaviour through the real server on MetaStation, each test driven by a player's ordinary clicks and
+/// citing the tg proc it checks.
+/// </summary>
+public class ServiceGameplayTests(ITestOutputHelper output)
+{
+    private const int Second = 20;
+    private const int X = 46, Y = 122; // the arrivals corridor, open floor east and west
+
+    private static T In<T>(RealHeadlessWorld w, Func<T> f)
+    {
+        using (w.World.Enter())
+            return f();
+    }
+
+    private sealed class Round : IDisposable
+    {
+        public RealHeadlessWorld W { get; }
+        public RealHeadlessWorld.Player P { get; }
+        public mob_living_carbon_human Me { get; }
+        public int Z { get; }
+        public List<string> Chat { get; } = new();
+        public List<SoundEvent> Heard { get; } = new();
+        private readonly long _bootRuntimes;
+
+        public Round(ulong seed)
+        {
+            W = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 8000 },
+                MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+            _bootRuntimes = W.World.RuntimeErrorCount;
+            P = W.Join("Assistant");
+            Me = (mob_living_carbon_human)W.MobOf(P);
+            Z = In(W, () => (int)Me.z);
+            P.Client.ServerTextReceived += t => Chat.Add(t.Html);
+            P.Session.Replica.SoundsReceived += events => Heard.AddRange(events);
+            using (W.World.Enter())
+                Waiting.NoSleep(Me.forceMove(locate(X, Y, Z)));
+            W.Run(Second);
+        }
+
+        public void Dispose() => W.Dispose();
+
+        public T Place<T>(int dx = 0) where T : atom => In(W, () => Dm.@new<T>(locate(X + dx, Y, Z)));
+
+        public bool Said(string text) => Chat.Any(c => c.Contains(text, StringComparison.Ordinal));
+
+        public void Click(atom target, ClickButton button = ClickButton.Left, ClickModifiers modifiers = ClickModifiers.None, AimZone zone = AimZone.Chest) =>
+            Assert.True(P.Session.Click(new ClickTarget(TargetKind.Entity, target.dm_id, 0, 0, 0, 16, 16, zone), button, modifiers));
+
+        public void Starve()
+        {
+            using (W.World.Enter())
+                Waiting.NoSleep(Me.set_nutrition(40));
+        }
+
+        public float InStomach(Type reagent) => In(W, () => Dm.num(((datum_reagents)((obj_item_organ_stomach)Me.get_organ_slot(ORGAN_SLOT_STOMACH)).reagents).get_reagent_amount(reagent)));
+
+        public void AssertNoNewRuntimes() => Assert.True(_bootRuntimes == W.World.RuntimeErrorCount, W.Err.ToString());
+    }
+
+    [MetaServerFact]
+    public void A_pill_hidden_in_bread_is_noticed_by_the_player_who_eats_it()
+    {
+        using var r = new Round(71);
+        RealHeadlessWorld w = r.W;
+        In(w, () => DevCommands.Give(r.Me, "/obj/item/reagent_containers/applicator/pill/iron"));
+        var pill = In(w, () => r.Me.get_active_held_item() as obj_item_reagent_containers_applicator_pill);
+        Assert.NotNull(pill);
+
+        // the eater may also spot the pill before biting it (food_storage.dm:177) and pull it out: then it goes into a new loaf
+        for (int loaf = 0; loaf < 4 && !r.Said("You swallow something small"); loaf++)
+        {
+            var bread = r.Place<obj_item_food_bread_plain>();
+            w.Run(Second);
+            using (w.World.Enter())
+            {
+                if (r.Me.get_active_held_item() != pill)
+                {
+                    Waiting.NoSleep(r.Me.dropItemToGround(pill));
+                    Assert.True(Dm.truthy(Waiting.NoSleep(r.Me.put_in_active_hand(pill))));
+                }
+            }
+
+            // a right click on the bread with the pill slips it inside after 1.5 s (food_storage.dm:56, :110)
+            r.Click(bread, ClickButton.Right);
+            w.Run(3 * Second);
+            Assert.Same(bread, In(w, () => pill.loc));
+
+            // pick the bread up and eat it, a click on himself at a time, until a bite finds the pill
+            r.Click(bread);
+            w.Run(Second);
+            Assert.Same(bread, In(w, () => r.Me.get_active_held_item()));
+            for (int bite = 0; bite < 12 && !r.Said("You swallow something small") && In(w, () => pill.loc) == bread; bite++)
+            {
+                r.Starve();
+                r.Click(r.Me, zone: AimZone.Head);
+                w.Run(4 * Second); // eat_time 3 s (bread.dm:11)
+            }
+            using (w.World.Enter())
+                if (!QDELETED(bread))
+                    qdel(bread);
+        }
+        output.WriteLine(string.Join("\n", r.Chat));
+        Assert.True(r.Said("You slip"));
+        Assert.True(r.Said("You swallow something small. Was that in"), "a human's tongue hides no pill (pill.dm:156)");
+        Assert.True(In(w, () => pill.loc == r.Me || pill.loc is obj_item_organ_stomach || QDELETED(pill)), "the pill went down: " + In(w, () => pill.loc));
+        r.AssertNoNewRuntimes();
+    }
+}

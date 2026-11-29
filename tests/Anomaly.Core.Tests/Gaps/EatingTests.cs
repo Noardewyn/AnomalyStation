@@ -192,6 +192,27 @@ public class EatingTests
     }
 
     [Fact]
+    public void APillBittenInFoodIsNoticedUnlessTheEaterLikesTheFood()
+    {
+        // pill.dm:156 asks get_food_taste_reaction(source_item) without foodtypes, so only a tongue that likes the food itself hides
+        // the pill: a jellyperson's, for food a silver slime made (_tongue.dm:708)
+        var (r, feed, bob) = Room(9708);
+        var (bread, silver) = r.In(() => (Dm.@new<obj_item_food_bread_plain>(bob.loc), Dm.@new<obj_item_food_bread_plain>(bob.loc)));
+        r.Step(2);
+        r.In(() =>
+        {
+            Waiting.NoSleep(Dm.@new<obj_item_reagent_containers_applicator_pill_iron>(bob.loc).on_accidental_consumption(bob, bob, bread));
+            Assert.True(feed.Any("You swallow something small. Was that in"), string.Join(" | ", feed.Chat.Select(c => c.Html)));
+            feed.Chat.Clear();
+            Assert.True(Dm.truthy(Waiting.NoSleep(Dm.@new<obj_item_organ_tongue_jelly>().Insert(bob))));
+            ADD_TRAIT(silver, TRAIT_FOOD_SILVER, "test");
+            Waiting.NoSleep(Dm.@new<obj_item_reagent_containers_applicator_pill_iron>(bob.loc).on_accidental_consumption(bob, bob, silver));
+            Assert.False(feed.Any("You swallow something small."), string.Join(" | ", feed.Chat.Select(c => c.Html)));
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void ACupIsDrunkAGulpAtATimeAndItsJuiceFeeds()
     {
         var (r, feed, bob) = Room(9706);

@@ -432,9 +432,15 @@ public static class StorageColumn
 
     private static (int PerRow, float Side) Grid(float width, float cell, float pad, float gap)
     {
-        float inner = width - 2 * pad, side = Math.Max(1f, Math.Min(cell, MathF.Floor(inner)));
+        // a narrow column (a low screen, a large scale) makes the cells smaller so a row holds MinPerRow, down to the least cell size
+        float inner = width - 2 * pad, fit = MathF.Floor((inner + gap) / MinPerRow - gap);
+        cell = Math.Min(cell, Math.Max(fit, UiTokens.TabCellMinPixels));
+        float side = Math.Max(1f, Math.Min(cell, MathF.Floor(inner)));
         return (Math.Max(1, (int)MathF.Floor((inner + gap) / (side + gap))), side);
     }
+
+    // the fewest cells a panel's row holds before its cells are made smaller: a row of tg's backpack (21 slots in three rows)
+    private const int MinPerRow = 7;
 
     private static float PanelHeight(int cells, int perRow, float side, float header, float pad, float gap)
     {

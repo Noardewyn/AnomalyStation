@@ -16,6 +16,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - HUD: larger default scale (up to 300 %), the bottom bar always centred, tighter cells, a smaller bottom-right group with run/walk and pull back, the character on a backing.
 - Playtest fixes: a stun ends the drag of oneself, the round-start text and tooltips no longer cover the inventory.
 - Ctrl+right click now moves the pulled thing all the way to the tile at the crosshair, not one step.
+- HUD: stamina bolt back under the mood face; resist and rest over combat and run; crafting and languages packed by the zone selector under Tab.
+- Settings: own scales for the hotbar, action buttons, status stack, bottom-right buttons, effects, tooltip and ping/FPS; fixed-size version title.
+- HUD: the bottom-right status and buttons keep their share of the screen's height at every resolution.
+- Inventory: the character panel is half again as large on a see-through backing, and it and the bags shrink to fit low or narrow screens.
 
 ### Fixed
 

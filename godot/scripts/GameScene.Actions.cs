@@ -60,6 +60,6 @@ public partial class GameScene
             return;
         Vector2 size = GetViewport().GetVisibleRect().Size;
         _actionsView.Frame(_feed.Replica, _dragTextures, _actionSlots, _hudLayer.ActionRow, _hudLayer.ActionCell, _hudLayer.ActionUnit,
-            new HudMetrics(size.X, size.Y, _options.UiScale), _feed.Replica.Tick, now, _options);
+            _options.HudMetricsAt(size.X, size.Y), _feed.Replica.Tick, now, _options);
     }
 }

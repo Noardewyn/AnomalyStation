@@ -63,6 +63,27 @@ public readonly record struct HudMetrics(float Width, float Height, float Scale)
     /// on a 4K screen text grown with the height took the whole screen).
     /// </summary>
     public float TextScale => 2f * Scale * Math.Min(1f, Height / TextReferenceHeight);
+
+    /// <summary>The bottom bar's (the hands, the hotbar, the hint strip) own factor on top of <see cref="Scale"/> (the options' HUD element scales).</summary>
+    public float BarScale { get; init; } = 1f;
+
+    /// <summary>The top-left row of action buttons' own factor on top of <see cref="Scale"/>.</summary>
+    public float ActionsScale { get; init; } = 1f;
+
+    /// <summary>The bottom-right vitals stack's (the doll, health, mood, stamina) own factor on top of <see cref="Scale"/>.</summary>
+    public float VitalsScale { get; init; } = 1f;
+
+    /// <summary>The bottom-right buttons' (combat, run/walk, pull, resist, rest and the Tab row) own factor on top of <see cref="Scale"/>.</summary>
+    public float CornerScale { get; init; } = 1f;
+
+    /// <summary>The status effect chips' (tg's alerts and status indicators) own factor on top of <see cref="Scale"/>.</summary>
+    public float AlertsScale { get; init; } = 1f;
+
+    /// <summary>The prompt block's (the tooltip beside the crosshair or the pointer) own factor on top of <see cref="Scale"/>.</summary>
+    public float TipScale { get; init; } = 1f;
+
+    /// <summary>The ping and FPS chip's and the debug lines' (the top right corner) own factor on top of <see cref="Scale"/>.</summary>
+    public float StatsScale { get; init; } = 1f;
 }
 
 /// <summary>

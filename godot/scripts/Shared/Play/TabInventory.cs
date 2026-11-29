@@ -23,7 +23,7 @@ public readonly record struct TabInventoryLayout(HudRect Chat, HudRect Sprite, i
     /// <summary>Slice 4D-1: the middle and right columns taken as one, cut clear of what stands there: the strip panel's place where the right column is too narrow for it.</summary>
     public HudRect Both { get; init; }
 
-    /// <summary>The opaque backing behind the sprite and the cells (<see cref="UiTokens.CharacterBack"/>), inside <see cref="Middle"/>; empty where the panel is left out.</summary>
+    /// <summary>The see-through backing behind the sprite and the cells (<see cref="UiTokens.StoragePanelBack"/>), inside <see cref="Middle"/>; empty where the panel is left out.</summary>
     public HudRect Backing { get; init; }
 
     /// <summary>Whether the character panel is shown.</summary>
@@ -73,7 +73,7 @@ public static class TabInventory
     /// of tg's entries, the vitals' pictures or the chips' places over the column where there are more) down to that gap over the bottom row's top
     /// line (the active hand box's) or over the highest of them standing in the column's lower half; empty (the chat stays undocked) where nothing
     /// is left between;</description></item>
-    /// <item><description>the character panel on its opaque backing (<see cref="TabInventoryLayout.Backing"/>), centred in the middle column (<see cref="UiTokens.OverlayLeftShare"/> to
+    /// <item><description>the character panel on its see-through backing (<see cref="TabInventoryLayout.Backing"/>), centred in the middle column (<see cref="UiTokens.OverlayLeftShare"/> to
     /// <see cref="UiTokens.OverlayRightShare"/> of the width) between the same top and bottom, and clear of everything above: the sprite at
     /// <see cref="UiTokens.TabSpritePixels"/> screen pixels per tg pixel at the reference size, a whole number, the slots round it as cells of the
     /// bar's size, <see cref="UiTokens.TabCellGap"/> apart and <see cref="UiTokens.TabSpriteGap"/> from the sprite. Where it does not fit the sprite
@@ -82,7 +82,7 @@ public static class TabInventory
     /// </list>
     /// Everything at whole pixels.
     /// </summary>
-    public static TabInventoryLayout Layout(in HudMetrics metrics, in HandsLayout hands, in LiveHudLayout vitals, IReadOnlyList<HudRect> tgDrawn)
+    public static TabInventoryLayout Layout(in HudMetrics metrics, in HandsLayout hands, in LiveHudLayout vitals, IReadOnlyList<HudRect> tgDrawn, int chips = LiveHud.MaxChips)
     {
         float u = UiTokens.Unit(metrics), gap = MathF.Round(UiTokens.ChatRowGap * u);
         float split = MathF.Round(UiTokens.OverlayLeftShare * metrics.Width), end = MathF.Round(UiTokens.OverlayRightShare * metrics.Width);
@@ -99,8 +99,11 @@ public static class TabInventory
         {
             obstacles.Add(vitals.Health);
             obstacles.Add(vitals.Mood);
+            obstacles.Add(vitals.Stamina);
         }
-        for (int n = 0; n <= LiveHud.MaxChips; n++)
+        // the places of `chips` chips (the caller's room for them: the most there can be, or those shown with a column's worth at least, so a
+        // narrow screen keeps its storage column)
+        for (int n = 0; n <= chips; n++)
             obstacles.AddRange(LiveHud.AlertStack(metrics, n, vitals));
 
         // the chat column, under what stands over it in the top half and over what stands in it in the bottom half; left undocked (empty) where
@@ -132,14 +135,17 @@ public static class TabInventory
         if (box.Width <= 0f || box.Height <= 0f)
             return new TabInventoryLayout(chat, default, 0, null, 0f, column) { Both = both };
 
-        float full = LiveHud.BarCell(hands, 1).Width;
-        int first = FirstScale(metrics);
+        // the panel at TabPanelGrowth of the bar's size, stepping down from there where it does not fit
+        float full = MathF.Round(LiveHud.BarCell(hands, 1).Width * UiTokens.TabPanelGrowth);
+        int first = Math.Max(1, (int)Math.Round(UiTokens.TabSpritePixels * UiTokens.TabPanelGrowth * UiTokens.Unit(metrics), MidpointRounding.AwayFromZero));
+        // on a lower screen the whole panel steps down: the sprite a tg pixel at a time and the cells with it, in the same proportion
         for (int s = first; s >= 1; s--)
         {
-            if (TryPanel(box, s, full, out HudRect sprite, out HudRect[] cells, out HudRect backing))
-                return new TabInventoryLayout(chat, sprite, s, cells, full / UiTokens.HotbarSlot, column, box) { Both = both, Backing = backing };
+            float cell = Math.Max(UiTokens.TabCellMinPixels, MathF.Round(full * s / first));
+            if (TryPanel(box, s, cell, out HudRect sprite, out HudRect[] cells, out HudRect backing))
+                return new TabInventoryLayout(chat, sprite, s, cells, cell / UiTokens.HotbarSlot, column, box) { Both = both, Backing = backing };
         }
-        for (float side = full - 1f; side >= UiTokens.TabCellMinPixels; side--)
+        for (float side = MathF.Round(full / first) - 1f; side >= UiTokens.TabCellMinPixels; side--)
         {
             if (TryPanel(box, 1, side, out HudRect sprite, out HudRect[] cells, out HudRect backing))
                 return new TabInventoryLayout(chat, sprite, 1, cells, side / UiTokens.HotbarSlot, column, box) { Both = both, Backing = backing };
@@ -204,7 +210,7 @@ public static class TabInventory
         return true;
     }
 
-    /// <summary>The room between the character's opaque backing and the sprite and cells it holds, for cells of <paramref name="side"/> (<see cref="UiTokens.CharacterBackPad"/> scaled with them).</summary>
+    /// <summary>The room between the character panel's backing and the sprite and cells it holds, for cells of <paramref name="side"/> (<see cref="UiTokens.CharacterBackPad"/> scaled with them).</summary>
     public static float BackingPad(float side) => Math.Max(1f, MathF.Round(UiTokens.CharacterBackPad * side / UiTokens.HotbarSlot));
 
     /// <summary>

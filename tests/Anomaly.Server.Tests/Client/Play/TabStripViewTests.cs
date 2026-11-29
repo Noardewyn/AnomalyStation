@@ -60,6 +60,7 @@ public class TabStripViewTests
     private static readonly LiveHudRole[] TgBottomRight =
     {
         LiveHudRole.CombatToggle, LiveHudRole.MoveIntent, LiveHudRole.Pull, LiveHudRole.ZoneSelector, LiveHudRole.Memories, LiveHudRole.AreaCreator,
+        LiveHudRole.Resist, LiveHudRole.Rest, LiveHudRole.Crafting, LiveHudRole.Language,
     };
 
     private static readonly string[] TgStatus =
@@ -77,7 +78,7 @@ public class TabStripViewTests
     }
 
     private static List<HudRect> TgDrawn(HudMetrics metrics, LiveHudLayout vitals)
-        => TgBottomRight.Select(role => LiveHud.CornerSquare(role, metrics, vitals).Value).Concat((vitals.Vitals ? Array.Empty<string>() : TgStatus).Concat(ActionButtons(2))
+        => TgBottomRight.Select(role => LiveHud.DrawnPart(role, LiveHud.CornerSquare(role, metrics, vitals).Value)).Concat((vitals.Vitals ? Array.Empty<string>() : TgStatus).Concat(ActionButtons(2))
             .Select(loc => ScreenLoc.TryParse(loc, out ScreenLocSpec spec) ? ScreenLoc.Place(spec, metrics, 32, 32, 0, 0, out _) : throw new ArgumentException(loc))).ToList();
 
     // what the strip view must keep clear of: tg's entries still drawn, the vitals, every place a chip can take, and the docked chat column

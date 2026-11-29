@@ -65,7 +65,7 @@ public enum LiveHudRole : byte
     /// <summary>tg's hunger bar (<c>ui_hunger</c>): slice E, the first status chip after the alerts while the full stack is shown and tg draws it.</summary>
     Hunger,
 
-    /// <summary>tg's stamina indicator (<c>ui_stamina</c>): a chip after the hunger chip while the full stack is shown and tg draws it.</summary>
+    /// <summary>tg's stamina indicator (<c>ui_stamina</c>): under the mood face in the full vitals stack, in every state tg draws.</summary>
     Stamina,
 
     /// <summary>tg's internals indicator (<c>ui_internal</c>): a chip after the stamina chip while the full stack is shown and tg draws it.</summary>
@@ -86,13 +86,13 @@ public enum LiveHudRole : byte
     /// </summary>
     KeyButton,
 
-    /// <summary>Slice E: tg's crafting button (<c>craft</c>): not drawn on the human HUD; the crafting key sends its click (<see cref="LiveHud.ButtonOf"/>).</summary>
+    /// <summary>tg's crafting button (<c>craft</c>): on the human HUD under Tab only, in the bottom-right Tab row; the crafting key sends its click too (<see cref="LiveHud.ButtonOf"/>).</summary>
     Crafting,
 
-    /// <summary>Slice E: tg's language menu button (<c>talk_wheel</c>): the same, for the language key.</summary>
+    /// <summary>tg's language menu button (<c>talk_wheel</c>): the same, for the language key.</summary>
     Language,
 
-    /// <summary>Slice E: tg's navigate button (<c>navigate</c>): the same, for the navigate key.</summary>
+    /// <summary>Slice E: tg's navigate button (<c>navigate</c>): not drawn on the human HUD; the navigate key sends its click.</summary>
     Navigate,
 
     /// <summary>Slice E: tg's memories button (<c>memories</c>): on the human HUD under Tab only, at tg's combat toggle's place (<c>ui_acti</c>).</summary>
@@ -113,6 +113,12 @@ public enum LiveHudRole : byte
     /// <summary>tg's pull button (<c>pull</c> while pulling, <c>pull0</c> otherwise): on the human HUD left of the run/walk toggle; a click is tg's stop pulling.</summary>
     Pull,
 
+    /// <summary>tg's resist button (<c>act_resist</c>): on the human HUD in the bottom-right group left of the pull button; a click is tg's resist.</summary>
+    Resist,
+
+    /// <summary>tg's rest button (<c>act_rest</c>, <c>act_rest_on</c> while resting): left of the resist button; a click is tg's rest toggle.</summary>
+    Rest,
+
     /// <summary>Slice E: what <see cref="LiveHud.Placed"/> makes of an entry the human HUD neither draws nor lets be clicked.</summary>
     Hidden,
 }
@@ -124,11 +130,13 @@ public enum LiveHudRole : byte
 /// the reduced arrangement, the doll alone left of tg's right column, which keeps tg's status icons.</param>
 /// <param name="Health">The square tg's health indicator's 32 x 32 icon fills, under the doll.</param>
 /// <param name="Mood">The square tg's mood face fills, under the health indicator.</param>
-/// <param name="CellScale">Screen pixels per tg pixel of the health indicator and the mood face: the doll's less one, at least one.</param>
-public readonly record struct LiveHudLayout(HudRect Doll, int DollScale, bool Vitals = false, HudRect Health = default, HudRect Mood = default, int CellScale = 0)
+/// <param name="CellScale">Screen pixels per tg pixel of the health indicator, the mood face and the stamina indicator: the doll's less one, at least one.</param>
+/// <param name="Stamina">The square tg's stamina indicator fills, under the mood face.</param>
+public readonly record struct LiveHudLayout(HudRect Doll, int DollScale, bool Vitals = false, HudRect Health = default, HudRect Mood = default, int CellScale = 0,
+    HudRect Stamina = default)
 {
-    /// <summary>The pictures together: the doll, and with the full stack the health indicator and the mood face under it.</summary>
-    public HudRect Stack => Vitals ? new HudRect(Doll.Left, Doll.Top, Math.Max(Doll.Right, Mood.Right) - Doll.Left, Mood.Bottom - Doll.Top) : Doll;
+    /// <summary>The pictures together: the doll, and with the full stack the health indicator, the mood face and the stamina indicator under it.</summary>
+    public HudRect Stack => Vitals ? new HudRect(Doll.Left, Doll.Top, Math.Max(Doll.Right, Stamina.Right) - Doll.Left, Stamina.Bottom - Doll.Top) : Doll;
 
     /// <summary>The stack's left edge (the doll's, the widest picture): whatever stands left of it (the zone labels, the prompts) ends a gap before it.</summary>
     public float Left => Doll.Left;
@@ -216,7 +224,9 @@ public static class LiveHud
     // craft, language_menu, navigate, memories, area_creator, sleep; their update_icon_state's states too)
     private static LiveHudRole? ButtonRole(string state) => state switch
     {
-        "act_resist" or "act_rest" or "act_rest_on" or "act_throw" or "act_throw_on" or "act_drop" or "act_swap" or "floor_change" or "floor_change_v"
+        "act_resist" => LiveHudRole.Resist,
+        "act_rest" or "act_rest_on" => LiveHudRole.Rest,
+        "act_throw" or "act_throw_on" or "act_drop" or "act_swap" or "floor_change" or "floor_change_v"
             => LiveHudRole.KeyButton,
         "running" or "walking" => LiveHudRole.MoveIntent,
         "pull" or "pull0" => LiveHudRole.Pull,
@@ -238,7 +248,7 @@ public static class LiveHud
     /// </summary>
     public static bool Shown(LiveHudRole placed, bool cursorMode) => placed switch
     {
-        LiveHudRole.ZoneSelector or LiveHudRole.Memories or LiveHudRole.AreaCreator or LiveHudRole.WornSlot => cursorMode,
+        LiveHudRole.ZoneSelector or LiveHudRole.Memories or LiveHudRole.AreaCreator or LiveHudRole.Crafting or LiveHudRole.Language or LiveHudRole.WornSlot => cursorMode,
         LiveHudRole.Hidden => false,
         _ => true,
     };
@@ -253,12 +263,13 @@ public static class LiveHud
     public static LiveHudRole Placed(LiveHudRole role, bool humanHud, bool vitals = false) => role switch
     {
         LiveHudRole.LeftHand or LiveHudRole.RightHand or LiveHudRole.BarSlot or LiveHudRole.WornSlot or LiveHudRole.Alert when !humanHud => LiveHudRole.Tg,
-        LiveHudRole.Health or LiveHudRole.Mood when !humanHud || !vitals => LiveHudRole.Tg,
-        LiveHudRole.Hunger or LiveHudRole.Stamina or LiveHudRole.Internals or LiveHudRole.SpaceSuit or LiveHudRole.StatusOther or LiveHudRole.Sleep
+        LiveHudRole.Health or LiveHudRole.Mood or LiveHudRole.Stamina when !humanHud || !vitals => LiveHudRole.Tg,
+        LiveHudRole.Hunger or LiveHudRole.Internals or LiveHudRole.SpaceSuit or LiveHudRole.StatusOther or LiveHudRole.Sleep
             => humanHud && vitals ? LiveHudRole.Alert : LiveHudRole.Tg,
-        LiveHudRole.KeyButton or LiveHudRole.Crafting or LiveHudRole.Language or LiveHudRole.Navigate => humanHud ? LiveHudRole.Hidden : LiveHudRole.Tg,
+        LiveHudRole.KeyButton or LiveHudRole.Navigate => humanHud ? LiveHudRole.Hidden : LiveHudRole.Tg,
         LiveHudRole.InventoryToggle when humanHud => LiveHudRole.Hidden,
-        LiveHudRole.Memories or LiveHudRole.AreaCreator or LiveHudRole.MoveIntent or LiveHudRole.Pull when !humanHud => LiveHudRole.Tg,
+        LiveHudRole.Memories or LiveHudRole.AreaCreator or LiveHudRole.Crafting or LiveHudRole.Language or LiveHudRole.MoveIntent or LiveHudRole.Pull
+            or LiveHudRole.Resist or LiveHudRole.Rest when !humanHud => LiveHudRole.Tg,
         _ => role,
     };
 
@@ -267,14 +278,15 @@ public static class LiveHud
 
     /// <summary>Whether an entry drawn in the role <paramref name="placed"/> stands in the human HUD's bottom-right group (<see cref="CornerSquare"/>).</summary>
     public static bool InCorner(LiveHudRole placed) => placed is LiveHudRole.CombatToggle or LiveHudRole.MoveIntent or LiveHudRole.Pull
-        or LiveHudRole.ZoneSelector or LiveHudRole.Memories or LiveHudRole.AreaCreator;
+        or LiveHudRole.Resist or LiveHudRole.Rest or LiveHudRole.ZoneSelector or LiveHudRole.Memories or LiveHudRole.AreaCreator or LiveHudRole.Crafting
+        or LiveHudRole.Language;
 
     /// <summary>
     /// The screen the human HUD's bottom-right group is placed on with tg's places: the same screen with a scale that makes tg's tile
     /// <see cref="UiTokens.CornerTile"/> at the bottom row's unit (<see cref="BandUnit"/>), so the group keeps its size beside the bar at every
     /// screen height and grows and shrinks with it. tg's places measure from the right and bottom edges, so the group stays in the corner.
     /// </summary>
-    public static HudMetrics CornerMetrics(in HudMetrics metrics) => CornerAt(metrics, BandUnit(metrics));
+    public static HudMetrics CornerMetrics(in HudMetrics metrics) => CornerAt(metrics, GroupUnit(metrics));
 
     // the screen with tg's tile at CornerTile times `unit`
     private static HudMetrics CornerAt(in HudMetrics metrics, float unit)
@@ -284,8 +296,10 @@ public static class LiveHud
     /// The 32 x 32 icon square, on the human HUD, of an entry drawn in the role <paramref name="placed"/> in the bottom-right group (null for any other
     /// role), on the screen <paramref name="metrics"/> with the vitals <paramref name="vitals"/> (<see cref="Layout"/>). One row at tg's own places on
     /// <see cref="CornerMetrics"/>: tg's combat toggle in the corner (<c>ui_zonesel</c>), tg's run/walk toggle left of it (<c>ui_movi</c>) and tg's
-    /// pull button left of that (<c>ui_acti</c>). Under Tab only, a row of the same tiles over the hands' row, ending a gap left of the vitals'
-    /// widest picture: from the right tg's zone selector, the memories button and the area creator.
+    /// pull button left of that (<c>ui_acti</c>); a second row over it, never wider, so the bar keeps its size: tg's resist button over the
+    /// combat toggle, the rest button over the run/walk toggle (<see cref="CornerTop"/>; the vitals stand on it). Under Tab only, over the hands'
+    /// row and that row, ending a gap left of the vitals' widest picture: tg's zone selector, and left of it, touching, the memories, crafting,
+    /// language buttons and the area creator as a 2 x 2 grid of quarter tiles (<see cref="QuarterButton"/>), as tall as the zone selector.
     /// </summary>
     public static HudRect? CornerSquare(LiveHudRole placed, in HudMetrics metrics, in LiveHudLayout vitals)
     {
@@ -294,24 +308,57 @@ public static class LiveHud
             LiveHudRole.CombatToggle => ZoneselLoc,
             LiveHudRole.MoveIntent => MoviLoc,
             LiveHudRole.Pull => ActiLoc,
+            LiveHudRole.Resist => ZoneselLoc,
+            LiveHudRole.Rest => MoviLoc,
             _ => null,
         };
         if (first is ScreenLocSpec spec)
-            return ScreenLoc.Place(spec, CornerMetrics(metrics), 32, 32, 0, 0, out _);
+        {
+            HudRect at = ScreenLoc.Place(spec, CornerMetrics(metrics), 32, 32, 0, 0, out _);
+            return placed is LiveHudRole.Resist or LiveHudRole.Rest ? at with { Top = at.Top - at.Height } : at;
+        }
         int index = placed switch
         {
             LiveHudRole.ZoneSelector => 0,
             LiveHudRole.Memories => 1,
-            LiveHudRole.AreaCreator => 2,
+            LiveHudRole.Crafting => 2,
+            LiveHudRole.Language => 3,
+            LiveHudRole.AreaCreator => 4,
             _ => -1,
         };
         if (index < 0)
             return null;
         HudMetrics corner = CornerMetrics(metrics);
-        float k = BandUnit(metrics), gap = MathF.Round(UiTokens.VitalsMargin * k), side = MathF.Round(corner.Tile); // whole pixels, so the squares only touch
-        float rowTop = ScreenLoc.Place(ZoneselLoc, corner, 32, 32, 0, 0, out _).Top, handsTop = Row(metrics, true, true).Right.Top;
+        // whole pixels and an even side, so the squares and their quarters only touch
+        float k = GroupUnit(metrics), gap = MathF.Round(UiTokens.VitalsMargin * k), side = 2f * MathF.Max(1f, MathF.Round(corner.Tile / 2f)), half = side / 2f;
+        float rowTop = CornerTop(metrics), handsTop = Row(metrics, true, true).Right.Top;
         float bottom = MathF.Floor(Math.Min(rowTop, handsTop) - gap), right = MathF.Floor(vitals.Doll.Left - gap);
-        return new HudRect(right - (index + 1) * side, bottom - side, side, side);
+        var zone = new HudRect(right - side, bottom - side, side, side);
+        if (index == 0)
+            return zone;
+        // the four small buttons draw in their icon's bottom-right quarter (tg packs four to a tile): a 2 x 2 grid of quarters left of the zone
+        // selector, its bottom row the memories and crafting buttons, over them the language button and the area creator
+        int column = (index - 1) % 2, row = (index - 1) / 2;
+        float quarterLeft = zone.Left - (column + 1) * half, quarterTop = zone.Bottom - (row + 1) * half;
+        return new HudRect(quarterLeft - half, quarterTop - half, side, side);
+    }
+
+    /// <summary>Whether tg draws an entry of <paramref name="placed"/> in its icon's bottom-right quarter only (the memories, crafting and language buttons, the area creator).</summary>
+    public static bool QuarterButton(LiveHudRole placed) => placed is LiveHudRole.Memories or LiveHudRole.Crafting or LiveHudRole.Language or LiveHudRole.AreaCreator;
+
+    /// <summary>
+    /// The part of an entry's icon square <paramref name="square"/> that tg draws in: its bottom-right quarter for a <see cref="QuarterButton"/>,
+    /// the whole square for any other role. What keeps clear of the HUD's entries keeps clear of this.
+    /// </summary>
+    public static HudRect DrawnPart(LiveHudRole placed, HudRect square) => QuarterButton(placed)
+        ? new HudRect(square.Left + square.Width / 2f, square.Top + square.Height / 2f, square.Width / 2f, square.Height / 2f)
+        : square;
+
+    /// <summary>The top of the bottom-right group's second row (the resist and rest buttons), screen pixels: the full vitals stand on it.</summary>
+    public static float CornerTop(in HudMetrics metrics)
+    {
+        HudRect combat = ScreenLoc.Place(ZoneselLoc, CornerMetrics(metrics), 32, 32, 0, 0, out _);
+        return combat.Top - combat.Height;
     }
 
     /// <summary>The role of tg's button whose click the key <paramref name="action"/> sends (slice E: crafting, the language menu, navigate); null for any other action.</summary>
@@ -550,7 +597,7 @@ public static class LiveHud
             return true;
         if (!IndicatorShown(replica, entry, stateExists))
             return false;
-        return role != LiveHudRole.Stamina || !(replica.TryGetAppearance(entry.Appearance, out AppearanceEntry app) && replica.ResolveString(app.IconState) == "stamina_full");
+        return true;
     }
 
     /// <summary>The swap-hands key cap's label: the first key bound to swapping hands; null while it is unbound.</summary>
@@ -615,7 +662,7 @@ public static class LiveHud
         if (column.Doll.Width <= 0f || tab)
             return row;
         float named = hint > 0f ? HintNameWidth(metrics, row, hint, name) : 0f;
-        HudRect strip = HintBy(metrics, row, column, named > 0f ? hint + UiTokens.HintGap * UiTokens.Unit(metrics) + named : hint, out float share);
+        HudRect strip = HintBy(metrics, row, column, named > 0f ? hint + UiTokens.HintGap * UiTokens.BarUnit(metrics) + named : hint, out float share);
         return row with { Hint = strip, HintShare = share, HintName = strip.Width > 0f ? named : 0f };
     }
 
@@ -633,7 +680,7 @@ public static class LiveHud
     {
         if (name <= 0f)
             return 0f;
-        float room = MathF.Floor(RowWidth(row) - hint - UiTokens.HintGap * UiTokens.Unit(metrics));
+        float room = MathF.Floor(RowWidth(row) - hint - UiTokens.HintGap * UiTokens.BarUnit(metrics));
         return room <= 0f ? 0f : Math.Min(MathF.Ceiling(name), room);
     }
 
@@ -703,13 +750,20 @@ public static class LiveHud
     /// so the row always fits centred between the group and the same room at the left edge), and no taller than a fifth of the screen's height.
     /// It never falls as the HUD scale rises.
     /// </summary>
-    public static float BandUnit(in HudMetrics metrics)
+    public static float BandUnit(in HudMetrics metrics) => UiTokens.BarUnit(metrics) * BandShrink(metrics);
+
+    // the bottom-right buttons' unit: their own scale, shrunk with the row
+    private static float GroupUnit(in HudMetrics metrics) => UiTokens.CornerUnit(metrics) * BandShrink(metrics);
+
+    // the share both the row (at the bar's scale) and the group (at the buttons' scale) are drawn at: less than one where the row centred on
+    // the screen would reach the group or be taller than a fifth of the screen, never less than a tenth
+    private static float BandShrink(in HudMetrics metrics)
     {
-        float u = UiTokens.Unit(metrics);
+        float bar = UiTokens.BarUnit(metrics), group = UiTokens.CornerUnit(metrics);
         // the room the group and a gap take from the right edge, reference pixels: tg's pull button's place (ui_acti) is the group's left end
         float reach = metrics.Width - ScreenLoc.Place(ActiLoc, CornerAt(metrics, 1f), 32, 32, 0, 0, out _).Left + UiTokens.DollPanelGap;
-        float fit = Math.Min(metrics.Width / (2f * (RowHalf + reach)), metrics.Height * 0.2f / RowHeight);
-        return Math.Max(0.1f * u, Math.Min(u, fit));
+        float fit = Math.Min(metrics.Width / (2f * (RowHalf * bar + reach * group)), metrics.Height * 0.2f / (RowHeight * bar));
+        return Math.Clamp(fit, 0.1f, 1f);
     }
 
     // The row centred at the bottom at the bottom row's unit.
@@ -901,15 +955,16 @@ public static class LiveHud
     {
         if (human && VitalsColumn(metrics) is LiveHudLayout vitals)
             return vitals;
-        float u = UiTokens.Unit(metrics);
+        float u = UiTokens.VitalsUnit(metrics);
         float right = metrics.Width - 2 * metrics.Tile - UiTokens.DollPanelGap * u; // EAST-1's tile starts two tiles from the right edge
         float floor = ScreenLoc.Place(BottomRow, metrics, 32, 32, 0, 0, out _).Top - UiTokens.DollPanelGap * u;
-        float ceiling = human ? UiTokens.CardTopRoom * u : 0f; // where the doll may start from the top
+        float ceiling = human ? UiTokens.TopRoom(metrics) : 0f; // where the doll may start from the top
         int k = DollScaleAt(u);
         while (k > 1 && HudMetrics.IconPixels * k > floor - ceiling)
             k--;
         // never past the screen's left edge (a portrait screen at a large scale), on the human HUD with room for a column of the smallest chips left of it
-        float room = MathF.Max(1f, MathF.Floor(right - (human ? MathF.Round(UiTokens.AlertStackGap * u) + Math.Min(MathF.Round(UiTokens.AlertChip * u), UiTokens.AlertChipMinPixels) : 0f)));
+        float a = UiTokens.AlertsUnit(metrics);
+        float room = MathF.Max(1f, MathF.Floor(right - (human ? MathF.Round(UiTokens.AlertStackGap * a) + Math.Min(MathF.Round(UiTokens.AlertChip * a), UiTokens.AlertChipMinPixels) : 0f)));
         while (k > 1 && HudMetrics.IconPixels * k > room)
             k--;
         float side = Math.Min(HudMetrics.IconPixels * k, room);
@@ -934,24 +989,25 @@ public static class LiveHud
     /// </summary>
     public static LiveHudLayout? VitalsColumn(in HudMetrics metrics)
     {
-        float u = UiTokens.Unit(metrics), gap = MathF.Round(UiTokens.VitalsMargin * u);
+        float u = UiTokens.VitalsUnit(metrics), gap = MathF.Round(UiTokens.VitalsMargin * u);
         float width = metrics.Width;
         // whole pixels (tg's combat toggle can stand at a fraction of one), so every square of the stack is whole
-        float floor = MathF.Floor(ScreenLoc.Place(ZoneselLoc, CornerMetrics(metrics), 32, 32, 0, 0, out _).Top - gap);
-        float ceiling = MathF.Ceiling(UiTokens.CardTopRoom * u);
+        float floor = MathF.Floor(CornerTop(metrics) - gap);
+        float ceiling = MathF.Ceiling(UiTokens.TopRoom(metrics));
         const float icon = HudMetrics.IconPixels;
         for (int s = DollScaleAt(u); s >= 1; s--)
         {
             int cell = Math.Max(1, s - 1);
-            if (floor - icon * (s + 2 * cell) - 2 * gap < ceiling)
+            if (floor - icon * (s + 3 * cell) - 3 * gap < ceiling)
                 continue;
             // the doll's square (the widest) against the edge, the axis its middle; the others centred on it (a square of 32 tg pixels at a whole
             // scale is an even number of screen pixels, so their halves are whole)
             float axis = MathF.Floor(width) - icon * s / 2f;
-            var mood = new HudRect(axis - icon * cell / 2f, floor - icon * cell, icon * cell, icon * cell);
+            var stamina = new HudRect(axis - icon * cell / 2f, floor - icon * cell, icon * cell, icon * cell);
+            var mood = stamina with { Top = stamina.Top - gap - icon * cell };
             var health = mood with { Top = mood.Top - gap - icon * cell };
             var doll = new HudRect(axis - icon * s / 2f, health.Top - gap - icon * s, icon * s, icon * s);
-            return new LiveHudLayout(doll, s, true, health, mood, cell);
+            return new LiveHudLayout(doll, s, true, health, mood, cell, stamina);
         }
         return null;
     }
@@ -967,6 +1023,7 @@ public static class LiveHud
     {
         LiveHudRole.Health => layout.Health,
         LiveHudRole.Mood => layout.Mood,
+        LiveHudRole.Stamina => layout.Stamina,
         _ => null,
     };
 
@@ -999,7 +1056,7 @@ public static class LiveHud
     };
 
     // the bottom-right group's first row, drawn under Tab and in first person
-    private static readonly LiveHudRole[] CornerRow = { LiveHudRole.CombatToggle, LiveHudRole.MoveIntent, LiveHudRole.Pull };
+    private static readonly LiveHudRole[] CornerRow = { LiveHudRole.CombatToggle, LiveHudRole.MoveIntent, LiveHudRole.Pull, LiveHudRole.Resist, LiveHudRole.Rest };
 
     /// <summary>
     /// Where the held-item hint strip goes over the hands' row <paramref name="row"/>, and the share of its size it is drawn at (<paramref name="share"/>;
@@ -1016,7 +1073,7 @@ public static class LiveHud
         share = 0f;
         if (natural <= 0f)
             return default;
-        float u = UiTokens.Unit(metrics), rowWidth = RowWidth(row);
+        float u = UiTokens.BarUnit(metrics), rowWidth = RowWidth(row);
         float fit = natural > rowWidth ? rowWidth / natural : 1f;
         if (fit * UiTokens.HintShare < UiTokens.HintLeastShare - 0.0001f)
             return default;
@@ -1036,13 +1093,13 @@ public static class LiveHud
                 return default;
         }
         List<HudRect> chips = AlertStack(metrics, MaxChips, column);
-        foreach (HudRect ours in new List<HudRect>(chips) { column.Doll, column.Health, column.Mood })
+        foreach (HudRect ours in new List<HudRect>(chips) { column.Doll, column.Health, column.Mood, column.Stamina })
         {
             if (Over(hint, ours))
                 return default;
         }
         float edge = Math.Min(LeftOfVitals(column, metrics), LeftOfAlerts(chips, metrics));
-        HudRect prompt = KeyChips.PromptBlock(metrics, KeyChips.MaxPromptLines, UiTokens.PromptMaxWidth * u, metrics.Width / 2f, metrics.Height / 2f,
+        HudRect prompt = KeyChips.PromptBlock(metrics, KeyChips.MaxPromptLines, UiTokens.PromptMaxWidth * UiTokens.TipUnit(metrics), metrics.Width / 2f, metrics.Height / 2f,
             KeyChips.SightReach(false, 0f, 70f, metrics.Height, 1f), edge);
         if (Over(hint, prompt))
             return default;
@@ -1053,7 +1110,7 @@ public static class LiveHud
     // the hint strip's bottom: at the whole pixel above the active box (the row's place can end at a fraction of one), so the strip and its picture
     // stand at whole pixels
     private static float HintBottom(in HudMetrics metrics, in HandsLayout row)
-        => MathF.Floor(row.Hotbar.Bottom - MathF.Round(UiTokens.HandActive * row.Unit)) - MathF.Round(UiTokens.HintRise * UiTokens.Unit(metrics));
+        => MathF.Floor(row.Hotbar.Bottom - MathF.Round(UiTokens.HandActive * row.Unit)) - MathF.Round(UiTokens.HintRise * UiTokens.BarUnit(metrics));
 
     /// <summary>
     /// The largest place the hint strip can take over the hands' row <paramref name="row"/> (<see cref="HintBy"/>): as wide as the row with both boxes
@@ -1061,7 +1118,7 @@ public static class LiveHud
     /// </summary>
     public static HudRect HintSpan(in HudMetrics metrics, in HandsLayout row)
     {
-        float width = RowWidth(row), height = MathF.Round(UiTokens.HintHeight * UiTokens.Unit(metrics)), bottom = HintBottom(metrics, row);
+        float width = RowWidth(row), height = MathF.Round(UiTokens.HintHeight * UiTokens.BarUnit(metrics)), bottom = HintBottom(metrics, row);
         return new HudRect(MathF.Round(row.Hotbar.Left + row.Hotbar.Width / 2f - width / 2f), bottom - height, width, height);
     }
 
@@ -1099,12 +1156,15 @@ public static class LiveHud
     /// </summary>
     public static bool AlertsAbove(in HudMetrics metrics, in LiveHudLayout layout)
     {
-        float u = UiTokens.Unit(metrics), side = MathF.Round(UiTokens.AlertChip * u), gap = MathF.Round(UiTokens.AlertChipGap * u);
-        return layout.Stack.Top - MathF.Round(UiTokens.AlertStackGap * u) - (MaxAlerts * side + (MaxAlerts - 1) * gap) >= MathF.Ceiling(UiTokens.CardTopRoom * u);
+        float u = UiTokens.AlertsUnit(metrics), side = MathF.Round(UiTokens.AlertChip * u), gap = MathF.Round(UiTokens.AlertChipGap * u);
+        return layout.Stack.Top - MathF.Round(UiTokens.AlertStackGap * u) - (MaxAlerts * side + (MaxAlerts - 1) * gap) >= MathF.Ceiling(UiTokens.TopRoom(metrics));
     }
 
     // tg shows five alerts at most (alert.dm get_ui_alert_placement)
     private const int MaxAlerts = 5;
+
+    /// <summary>The chips of one column (tg's five alerts): the least room the Tab inventory keeps for them.</summary>
+    public const int ChipColumn = MaxAlerts;
 
     /// <summary>
     /// The chips of <paramref name="count"/> alerts, square, in tg's order from top to bottom (alert 1 at the top), by the vitals
@@ -1122,14 +1182,14 @@ public static class LiveHud
         var chips = new List<HudRect>(Math.Max(0, count));
         if (count <= 0 || layout.Doll.Width <= 0f)
             return chips;
-        float u = UiTokens.Unit(metrics), stackGap = MathF.Round(UiTokens.AlertStackGap * u);
+        float u = UiTokens.AlertsUnit(metrics), stackGap = MathF.Round(UiTokens.AlertStackGap * u), top0 = MathF.Ceiling(UiTokens.TopRoom(metrics));
         float full = MathF.Round(UiTokens.AlertChip * u), fullGap = MathF.Round(UiTokens.AlertChipGap * u);
         HudRect stack = layout.Stack;
         if (AlertsAbove(metrics, layout))
         {
             float bottom = stack.Top - stackGap;
             // the first chips in the column at the edge, as many as fit (five at least); the chips after them go on in the next column to the left
-            int above = Math.Max(MaxAlerts, (int)MathF.Floor((bottom - MathF.Ceiling(UiTokens.CardTopRoom * u) + fullGap) / (full + fullGap)));
+            int above = Math.Max(MaxAlerts, (int)MathF.Floor((bottom - top0 + fullGap) / (full + fullGap)));
             for (int i = 0; i < count; i++)
             {
                 int column = i / above, row = i % above, inColumn = Math.Min(above, count - column * above);
@@ -1140,19 +1200,21 @@ public static class LiveHud
             }
             return chips;
         }
-        float top = Math.Max(stack.Top, MathF.Ceiling(UiTokens.CardTopRoom * u));
+        float top = Math.Max(stack.Top, top0);
         float right = stack.Left - stackGap; // the doll is the widest picture
-        float handsRow = metrics.Height - (UiTokens.HotbarMargin + UiTokens.HandActive) * u; // the hands' row at its full size: it is only ever smaller
+        float handsRow = metrics.Height - (UiTokens.HotbarMargin + UiTokens.HandActive) * UiTokens.BarUnit(metrics); // the hands' row at its full size: it is only ever smaller
         // above the bottom-right group (its Tab row stands over its first row and the hands' row, left of the vitals); with the reduced arrangement
         // above tg's rows of buttons at their places as before
-        float buttons = layout.Vitals ? CornerSquare(LiveHudRole.ZoneSelector, metrics, layout).Value.Top : ScreenLoc.Place(BottomRow, metrics, 32, 32, 0, 0, out _).Top;
+        float buttons = layout.Vitals
+            ? CornerSquare(LiveHudRole.ZoneSelector, metrics, layout).Value.Top
+            : ScreenLoc.Place(BottomRow, metrics, 32, 32, 0, 0, out _).Top;
         float floor = Math.Min(buttons, handsRow) - stackGap;
         HudRect sleep = ScreenLoc.Place(SleepLoc, metrics, 32, 32, 0, 0, out _);
         if (!layout.Vitals && sleep.Left < right) // tg's sleep button at its place, higher than that row, reaches under the column where tg's tiles are wide (a 4K screen at a large scale)
             floor = Math.Min(floor, sleep.Top - stackGap);
         // the widest prompt block beside the crosshair, which ends before the column: where there is no room for it right of the crosshair it
         // stands left of it, under the column on a narrow screen at a large scale, and the column then ends above it
-        HudRect prompt = KeyChips.PromptBlock(metrics, KeyChips.MaxPromptLines, UiTokens.PromptMaxWidth * u, metrics.Width / 2f, metrics.Height / 2f,
+        HudRect prompt = KeyChips.PromptBlock(metrics, KeyChips.MaxPromptLines, UiTokens.PromptMaxWidth * UiTokens.TipUnit(metrics), metrics.Width / 2f, metrics.Height / 2f,
             KeyChips.SightReach(false, 0f, 70f, metrics.Height, 1f), right - full - UiTokens.DollPanelGap * u);
         if (prompt.Right > right - full && prompt.Left < right)
             floor = Math.Min(floor, prompt.Top - stackGap);

@@ -386,7 +386,7 @@ public partial class GameScene : Node3D
         // under the HUD's top left button (a HUD tile from the top, which grows with the screen and the HUD scale) until the player drags it;
         // its place keeps its share of the screen, the panel sizes and scales itself
         Vector2 screen = GetViewport().GetVisibleRect().Size;
-        float tile = new HudMetrics(screen.X, screen.Y, _options.UiScale).Tile;
+        float tile = _options.HudMetricsAt(screen.X, screen.Y).Tile;
         minimapChrome.Place(new Vector2(0.25f, 1.4f) * tile, Vector2.One * MinimapPanel.Side);
         _console = new DevConsolePanel();
         ui.AddChild(_console);
@@ -1475,14 +1475,14 @@ public partial class GameScene : Node3D
     {
         // the HUD's text size (HudMetrics.TextScale), for the version tag as well, which the App draws on every screen
         Vector2 view = GetViewport().GetVisibleRect().Size;
-        var metrics = new HudMetrics(view.X, view.Y, _options.UiScale);
+        var metrics = _options.HudMetricsAt(view.X, view.Y);
         App.Instance.HudTextScale = metrics.TextScale;
         StatsCorner.TextAlpha = _options.HudTextOpacity;
         _statsCorner.Visible = _options.ShowStats;
         if (!_statsCorner.Visible) return;
         CultureInfo c = CultureInfo.InvariantCulture;
-        _statsCorner.TextScale = metrics.TextScale;
-        _statsCorner.Unit = UiTokens.Unit(metrics);
+        _statsCorner.TextScale = metrics.TextScale * metrics.StatsScale;
+        _statsCorner.Unit = UiTokens.Unit(metrics) * metrics.StatsScale;
         // ui-overhaul.md section 6: the ping and the FPS in one chip, the numbers as the template's arguments
         _statsCorner.Chip = Anomaly.Core.DmShim.I18n.T("Ping [] ms | [] FPS", _feed.RoundTripMs, (int)Math.Round(Engine.GetFramesPerSecond()));
         _statsCorner.Lines = new[]

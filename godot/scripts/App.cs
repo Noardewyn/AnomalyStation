@@ -200,14 +200,14 @@ public partial class App : Node
         set => _versionTag.Visible = value;
     }
 
-    /// <summary>Sizes the version tag like F4's corner text (11 at the HUD's text scale, outline 4), when the scale changed.</summary>
+    /// <summary>Sizes the version tag (11, outline 4, at a fixed text scale) once.</summary>
     private void UpdateVersionTag()
     {
         if (_versionTag == null)
             return;
         _versionTag.Modulate = new Color(1, 1, 1, Hud.StatsCorner.TextAlpha);
-        Vector2 view = GetViewport().GetVisibleRect().Size;
-        float scale = HudTextScale ?? new HudMetrics(view.X, view.Y, 1f).TextScale;
+        // one size on every screen and at every HUD scale: the HUD's text size at 125 % on a 1080-line screen
+        const float scale = 2f * 1.25f;
         if (Math.Abs(scale - _versionTagScale) < 0.001f)
             return;
         _versionTagScale = scale;

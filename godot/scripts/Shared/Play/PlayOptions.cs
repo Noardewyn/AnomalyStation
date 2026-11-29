@@ -748,6 +748,48 @@ public sealed class PlayOptions
     public const int MinUiScale = 50, MaxUiScale = 300, DefaultUiScale = 175;
 
     /// <summary>
+    /// The HUD elements' own scales on top of <see cref="UiScalePercent"/>, <see cref="MinPartScale"/> to <see cref="MaxPartScale"/> per cent: the
+    /// bottom bar (hands and hotbar), the top-left action buttons, the bottom-right vitals stack and buttons, the status effect chips and the tooltip beside the
+    /// crosshair (<see cref="HudMetricsAt"/>).
+    /// </summary>
+    public int BarScalePercent { get; set; } = 100;
+
+    /// <inheritdoc cref="BarScalePercent"/>
+    public int ActionsScalePercent { get; set; } = 100;
+
+    /// <inheritdoc cref="BarScalePercent"/>
+    public int VitalsScalePercent { get; set; } = 100;
+
+    /// <inheritdoc cref="BarScalePercent"/>
+    public int CornerScalePercent { get; set; } = 100;
+
+    /// <inheritdoc cref="BarScalePercent"/>
+    public int AlertsScalePercent { get; set; } = 100;
+
+    /// <inheritdoc cref="BarScalePercent"/>
+    public int TipScalePercent { get; set; } = 100;
+
+    /// <summary>The ping and FPS chip's and the debug lines' (the top right corner) own scale, as <see cref="BarScalePercent"/>.</summary>
+    public int StatsScalePercent { get; set; } = 100;
+
+    /// <summary>The range of the HUD elements' own scales (<see cref="BarScalePercent"/> and the others).</summary>
+    public const int MinPartScale = 50, MaxPartScale = 200;
+
+    /// <summary>The HUD's screen of <paramref name="width"/> x <paramref name="height"/> pixels at <see cref="UiScale"/> with the HUD elements' own scales.</summary>
+    public HudMetrics HudMetricsAt(float width, float height) => new(width, height, UiScale)
+    {
+        BarScale = Part(BarScalePercent),
+        ActionsScale = Part(ActionsScalePercent),
+        VitalsScale = Part(VitalsScalePercent),
+        CornerScale = Part(CornerScalePercent),
+        AlertsScale = Part(AlertsScalePercent),
+        TipScale = Part(TipScalePercent),
+        StatsScale = Part(StatsScalePercent),
+    };
+
+    private static float Part(int percent) => Math.Clamp(percent, MinPartScale, MaxPartScale) / 100f;
+
+    /// <summary>
     /// tg's windows (tgui, the crafting menu, the input windows) and the tooltips: 50 to 300 per cent of their size on a 1080-pixel-high
     /// screen (<see cref="WindowScaleFor"/>; the owner, 2026-10-16: they were too small on a large screen). Ctrl+= and Ctrl+- change it in game.
     /// </summary>
@@ -1140,6 +1182,13 @@ public sealed class PlayOptions
         sb.Append("hatch_cues=").Append(HatchCues ? "true" : "false").Append('\n');
         sb.Append("block_windows=").Append(BlockWindows ? "true" : "false").Append('\n');
         sb.Append("ui_scale=").Append(UiScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_bar_scale=").Append(BarScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_actions_scale=").Append(ActionsScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_status_scale=").Append(VitalsScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_buttons_scale=").Append(CornerScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_effects_scale=").Append(AlertsScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_stats_scale=").Append(StatsScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_tooltip_scale=").Append(TipScalePercent.ToString(c)).Append('\n');
         sb.Append("window_scale=").Append(WindowScalePercent.ToString(c)).Append('\n');
         sb.Append("chat_scale=").Append(ChatScalePercent.ToString(c)).Append('\n');
         sb.Append("chat_lines_scale=").Append(ChatLinesScalePercent.ToString(c)).Append('\n');
@@ -1325,6 +1374,23 @@ public sealed class PlayOptions
                     return true;
                 }
                 problem = "expected 50 to 300";
+                return false;
+            case "hud_bar_scale" or "hud_actions_scale" or "hud_status_scale" or "hud_buttons_scale" or "hud_effects_scale" or "hud_tooltip_scale" or "hud_stats_scale":
+                if (int.TryParse(value, NumberStyles.None, c, out int part) && part >= MinPartScale && part <= MaxPartScale)
+                {
+                    switch (name)
+                    {
+                        case "hud_bar_scale": BarScalePercent = part; break;
+                        case "hud_actions_scale": ActionsScalePercent = part; break;
+                        case "hud_status_scale": VitalsScalePercent = part; break;
+                        case "hud_buttons_scale": CornerScalePercent = part; break;
+                        case "hud_stats_scale": StatsScalePercent = part; break;
+                        case "hud_effects_scale": AlertsScalePercent = part; break;
+                        default: TipScalePercent = part; break;
+                    }
+                    return true;
+                }
+                problem = $"expected {MinPartScale} to {MaxPartScale}";
                 return false;
             case "window_scale":
                 if (int.TryParse(value, NumberStyles.None, c, out int windowScale) && windowScale >= MinWindowScale && windowScale <= MaxWindowScale)

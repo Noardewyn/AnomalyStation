@@ -15,6 +15,7 @@ public class StorageColumnTests
     private static readonly LiveHudRole[] TgBottomRight =
     {
         LiveHudRole.CombatToggle, LiveHudRole.MoveIntent, LiveHudRole.Pull, LiveHudRole.ZoneSelector, LiveHudRole.Memories, LiveHudRole.AreaCreator,
+        LiveHudRole.Resist, LiveHudRole.Rest, LiveHudRole.Crafting, LiveHudRole.Language,
     };
 
     private static readonly string[] TgStatus =
@@ -35,7 +36,7 @@ public class StorageColumnTests
         => ScreenLoc.Place(ScreenLoc.TryParse(loc, out ScreenLocSpec spec) ? spec : throw new ArgumentException(loc), metrics, 32, 32, 0, 0, out _);
 
     private static List<HudRect> TgDrawn(HudMetrics metrics, LiveHudLayout vitals, int actionRows)
-        => TgBottomRight.Select(role => LiveHud.CornerSquare(role, metrics, vitals).Value)
+        => TgBottomRight.Select(role => LiveHud.DrawnPart(role, LiveHud.CornerSquare(role, metrics, vitals).Value))
             .Concat((vitals.Vitals ? Array.Empty<string>() : TgStatus).Concat(ActionButtons(actionRows)).Select(loc => Place(loc, metrics))).ToList();
 
     internal static StorageItem Item(long id, string name = null, uint look = 0, int count = 0)
@@ -100,24 +101,24 @@ public class StorageColumnTests
         List<StoragePanel> panels = StorageColumn.Panels(s, StorageColumn.BeltOnBar(bar));
         Assert.Equal(new long[] { 100, 300, 500 }, panels.Select(p => p.Storage));
         StorageColumnLayout l = Reference(panels);
-        // the column: from 64 % of 1920 (1229) and the gap of 8 to the vitals' left edge (1812, 12 left of them), from the chat column's top (141,
-        // under tg's action buttons) to 8 over the Tab row of the bottom-right group (its top at 928, left of the vitals over the hands' row)
-        Assert.Equal(R(1237, 141, 575, 779), l.Column);
+        // the column: from 64 % of 1920 (1229) and the gap of 8 to 8 left of the alert chips' column (they stand left of the vitals here, at 1704),
+        // from the chat column's top (141, under tg's action buttons) to 8 over the bottom row's top line (992; the Tab grid stands right of it)
+        Assert.Equal(R(1237, 141, 459, 843), l.Column);
         // the backpack: a backing as wide as the column, its header 4 inside it as tall as an item's picture in a cell (36) with the bag's picture at
-        // its left, under it 21 cells of the bar's 48 side by side, eleven to a row
+        // its left, under it 21 cells of the bar's 48 side by side, nine to a row
         StoragePanelRects bag = l.Panels[0];
-        Assert.Equal(R(1237, 141, 575, 144), bag.Backing);
-        Assert.Equal(R(1241, 145, 567, 36), bag.Header);
+        Assert.Equal(R(1237, 141, 459, 192), bag.Backing);
+        Assert.Equal(R(1241, 145, 451, 36), bag.Header);
         Assert.Equal(R(1241, 145, 36, 36), bag.Picture);
-        Assert.Equal(Row(1241, 185, 11).Concat(Row(1241, 233, 10)), bag.Cells);
+        Assert.Equal(Row(1241, 185, 9).Concat(Row(1241, 233, 9)).Concat(Row(1241, 281, 3)), bag.Cells);
         // 8 under it the pocket box's seven cells, then the locked box's header alone
-        Assert.Equal(R(1237, 293, 575, 96), l.Panels[1].Backing);
-        Assert.Equal(R(1241, 297, 567, 36), l.Panels[1].Header);
-        Assert.Equal(Row(1241, 337, 7), l.Panels[1].Cells);
-        Assert.Equal(R(1237, 397, 575, 44), l.Panels[2].Backing);
-        Assert.Equal(R(1241, 401, 567, 36), l.Panels[2].Header);
+        Assert.Equal(R(1237, 341, 459, 96), l.Panels[1].Backing);
+        Assert.Equal(R(1241, 345, 451, 36), l.Panels[1].Header);
+        Assert.Equal(Row(1241, 385, 7), l.Panels[1].Cells);
+        Assert.Equal(R(1237, 445, 459, 44), l.Panels[2].Backing);
+        Assert.Equal(R(1241, 449, 451, 36), l.Panels[2].Header);
         Assert.Empty(l.Panels[2].Cells);
-        Assert.Equal(300f, l.Content);
+        Assert.Equal(348f, l.Content);
         Assert.Equal(0f, l.MaxScroll);
         Assert.Equal(default, l.Thumb); // no scroll bar: they fit
         // a belt of 9 holding 9 (seven on the bar) has a panel of its two slots beyond the bar, after the backpack
@@ -125,11 +126,11 @@ public class StorageColumnTests
         panels = StorageColumn.Panels(s, StorageColumn.BeltOnBar(bar));
         Assert.Equal(new long[] { 100, 200, 300, 500 }, panels.Select(p => p.Storage));
         l = Reference(panels);
-        Assert.Equal(R(1237, 293, 575, 96), l.Panels[1].Backing);
-        Assert.Equal(Row(1241, 337, 2), l.Panels[1].Cells);
-        Assert.Equal(R(1237, 397, 575, 96), l.Panels[2].Backing);
-        Assert.Equal(R(1237, 501, 575, 44), l.Panels[3].Backing);
-        Assert.Equal(404f, l.Content);
+        Assert.Equal(R(1237, 341, 459, 96), l.Panels[1].Backing);
+        Assert.Equal(Row(1241, 385, 2), l.Panels[1].Cells);
+        Assert.Equal(R(1237, 445, 459, 96), l.Panels[2].Backing);
+        Assert.Equal(R(1237, 549, 459, 44), l.Panels[3].Backing);
+        Assert.Equal(452f, l.Content);
     }
 
     [Fact]
@@ -266,12 +267,12 @@ public class StorageColumnTests
     {
         List<StoragePanel> panels = Many();
         StorageColumnLayout top = Reference(panels);
-        // eight panels are taller than the column (779): the content's height, the overflow, a scroll bar at the column's right edge
+        // eight panels are taller than the column (843): the content's height, the overflow, a scroll bar at the column's right edge
         Assert.True(top.Content > top.Column.Height, $"{top.Content}");
         Assert.Equal(top.Content - top.Column.Height, top.MaxScroll);
-        Assert.Equal(R(1808, 141, 4, 779), top.Track);
+        Assert.Equal(R(1692, 141, 4, 843), top.Track);
         Assert.Equal(top.Column.Top, top.Thumb.Top);
-        Assert.Equal(1237 + 575 - 4 - 4f, top.Panels[0].Backing.Right); // the panels narrower by the bar and a gap
+        Assert.Equal(1237 + 459 - 4 - 4f, top.Panels[0].Backing.Right); // the panels narrower by the bar and a gap
         // one step of the wheel is one row of cells (48: cells stand side by side), clamped at both ends
         Assert.Equal(48f, StorageColumn.Scrolled(0f, 1, 1f, top.MaxScroll));
         Assert.Equal(96f, StorageColumn.Scrolled(48f, 1, 1f, top.MaxScroll));

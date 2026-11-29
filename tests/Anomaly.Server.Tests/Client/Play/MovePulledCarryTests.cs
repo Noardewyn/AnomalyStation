@@ -11,11 +11,12 @@ public class MovePulledCarryTests
     private const long Crate = 42;
     private static readonly (int X, int Y, int Z) Player = (10, 10, 1);
 
-    // a crate pulled from behind (south of the player), carried to the tile in front (north): two steps
+    // a crate pulled at the player's south-west corner, carried along the south side to the south-east corner: two steps east, as tg's
+    // Move_Pulled steps straight toward the target (get_dir), never across the player's own tile
     private static MovePulledCarry Started(out bool first)
     {
         var carry = new MovePulledCarry();
-        first = carry.Start(0, Crate, (10, 9, 1), Player, (10, 11, 1));
+        first = carry.Start(0, Crate, (9, 9, 1), Player, (11, 9, 1));
         return carry;
     }
 
@@ -38,13 +39,13 @@ public class MovePulledCarryTests
         MovePulledCarry carry = Started(out bool first);
         Assert.True(first); // the first step goes on the press
         Assert.True(carry.Active);
-        Assert.False(carry.Update(0.05, Crate, (10, 9, 1), Player, true)); // not shown yet: no second click
-        Assert.False(carry.Update(0.10, Crate, (11, 10, 1), Player, true)); // shown, but within tg's click delay
-        Assert.True(carry.Update(0.16, Crate, (11, 10, 1), Player, true)); // the second step
-        Assert.False(carry.Update(0.20, Crate, (11, 10, 1), Player, true)); // waits for it
-        Assert.False(carry.Update(0.30, Crate, (10, 11, 1), Player, true)); // it stands on the target: done
+        Assert.False(carry.Update(0.05, Crate, (9, 9, 1), Player, true)); // not shown yet: no second click
+        Assert.False(carry.Update(0.10, Crate, (10, 9, 1), Player, true)); // shown, but within tg's click delay
+        Assert.True(carry.Update(0.16, Crate, (10, 9, 1), Player, true)); // the second step
+        Assert.False(carry.Update(0.20, Crate, (10, 9, 1), Player, true)); // waits for it
+        Assert.False(carry.Update(0.30, Crate, (11, 9, 1), Player, true)); // it stands on the target: done
         Assert.False(carry.Active);
-        Assert.False(carry.Update(0.50, Crate, (10, 11, 1), Player, true));
+        Assert.False(carry.Update(0.50, Crate, (11, 9, 1), Player, true));
     }
 
     [Fact]
@@ -61,9 +62,9 @@ public class MovePulledCarryTests
     public void AStepThatDidNotMoveItStopsTheCarry()
     {
         MovePulledCarry carry = Started(out _);
-        Assert.False(carry.Update(MovePulledCarry.StepWait - 0.01, Crate, (10, 9, 1), Player, true));
+        Assert.False(carry.Update(MovePulledCarry.StepWait - 0.01, Crate, (9, 9, 1), Player, true));
         Assert.True(carry.Active); // still waiting for the step
-        Assert.False(carry.Update(MovePulledCarry.StepWait, Crate, (10, 9, 1), Player, true));
+        Assert.False(carry.Update(MovePulledCarry.StepWait, Crate, (9, 9, 1), Player, true));
         Assert.False(carry.Active); // blocked
     }
 
@@ -71,10 +72,10 @@ public class MovePulledCarryTests
     public void StopsWhenThePullEndsOrChanges()
     {
         MovePulledCarry carry = Started(out _);
-        Assert.False(carry.Update(0.2, 0, (11, 10, 1), Player, true));
+        Assert.False(carry.Update(0.2, 0, (10, 9, 1), Player, true));
         Assert.False(carry.Active);
         carry = Started(out _);
-        Assert.False(carry.Update(0.2, 7, (11, 10, 1), Player, true));
+        Assert.False(carry.Update(0.2, 7, (10, 9, 1), Player, true));
         Assert.False(carry.Active);
         carry = Started(out _);
         Assert.False(carry.Update(0.2, Crate, null, Player, true)); // the pulled thing left the replica
@@ -85,7 +86,7 @@ public class MovePulledCarryTests
     public void StopsWhenTheActiveHandHoldsSomething()
     {
         MovePulledCarry carry = Started(out _);
-        Assert.False(carry.Update(0.2, Crate, (11, 10, 1), Player, false));
+        Assert.False(carry.Update(0.2, Crate, (10, 9, 1), Player, false));
         Assert.False(carry.Active);
     }
 
@@ -93,7 +94,7 @@ public class MovePulledCarryTests
     public void StopsWhenThePlayerMovesToAnotherTile()
     {
         MovePulledCarry carry = Started(out _);
-        Assert.False(carry.Update(0.2, Crate, (11, 10, 1), (10, 11, 1), true));
+        Assert.False(carry.Update(0.2, Crate, (10, 9, 1), (10, 11, 1), true));
         Assert.False(carry.Active);
     }
 
@@ -103,7 +104,7 @@ public class MovePulledCarryTests
         MovePulledCarry carry = Started(out _);
         carry.Stop();
         Assert.False(carry.Active);
-        Assert.False(carry.Update(0.2, Crate, (11, 10, 1), Player, true));
+        Assert.False(carry.Update(0.2, Crate, (10, 9, 1), Player, true));
     }
 
     [Fact]

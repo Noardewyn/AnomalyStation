@@ -2,7 +2,7 @@ using System;
 
 namespace Anomaly.Client.Shared;
 
-// DEVIATION(DV740): a client option recolours the interface's flat panels by theme; tg's ui_style picks a HUD sprite set, and Classic, the default, changes nothing.
+// DEVIATION(DV740): a client option recolours the interface's flat panels and windows by theme; tg's ui_style picks a HUD sprite set, and Classic, the default, changes nothing.
 
 /// <summary>DV740: the interface theme the player chose. Classic is the port's own look: each surface keeps its own colours.</summary>
 public enum UiTheme : byte
@@ -104,4 +104,11 @@ public static class InterfaceThemes
 
     /// <summary>Raised after <see cref="Current"/> changes.</summary>
     public static event Action Changed;
+
+    /// <summary>
+    /// Whether a theme recolours a tgui window: one in tg's default theme (no <paramref name="windowTheme"/> of its own: a machine's, a console's),
+    /// not one with its own (an NtOS device, an uplink) nor one drawn in the Esc menu's look (<paramref name="menuStyle"/>: the changelog), which
+    /// takes the menu's own tint instead.
+    /// </summary>
+    public static bool RecoloursWindow(string windowTheme, bool menuStyle) => windowTheme == null && !menuStyle;
 }

@@ -9,7 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
-- Settings > Interface: a new Interface theme option recolours the HUD's panels and the minimap's frame; Classic, the default, is today's look.
+- Settings > Interface: an Interface theme recolours the HUD's panels, the windows and the chat; Classic, the default, is today's look.
 
 ## [1.19.0-pre-alpha] - 2026-11-29
 

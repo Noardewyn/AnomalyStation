@@ -113,4 +113,16 @@ public class InterfaceThemeTests
             InterfaceThemes.Current = was;
         }
     }
+
+    // The windows read the same table: Classic has none, so Settings, the Esc menu, the chat and tgui windows keep their own colours; a theme
+    // recolours only a tgui window in tg's default theme, never one with a theme of its own or the Esc menu's look
+    [Fact]
+    public void AThemeRecoloursOnlyWindowsInTgsDefaultTheme()
+    {
+        Assert.Null(InterfaceColors.Of(default)); // Classic: no surface has a palette to take
+        Assert.True(InterfaceThemes.RecoloursWindow(null, menuStyle: false)); // a vending machine, a dispenser
+        Assert.False(InterfaceThemes.RecoloursWindow("ntos", menuStyle: false)); // an NtOS device keeps its theme
+        Assert.False(InterfaceThemes.RecoloursWindow("syndicate", menuStyle: false)); // an uplink keeps its theme
+        Assert.False(InterfaceThemes.RecoloursWindow(null, menuStyle: true)); // the changelog takes the menu's tint
+    }
 }

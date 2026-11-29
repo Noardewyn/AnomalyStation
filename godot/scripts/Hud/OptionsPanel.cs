@@ -53,7 +53,7 @@ public partial class OptionsPanel : PanelContainer
         chrome.MinSize = new Vector2(420, 300);
         var column = new VBoxContainer();
         AddChild(column);
-        column.AddChild(MenuStyle.Restyle(chrome.TitleBar("Settings", () => Visible = false)));
+        column.AddChild(_titleBar = MenuStyle.Restyle(chrome.TitleBar("Settings", () => Visible = false))); // DV740: retinted with the theme
         var tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         column.AddChild(tabs);
         column.AddChild(chrome.Grip());
@@ -274,6 +274,7 @@ public partial class OptionsPanel : PanelContainer
         Vector2 screen = GetViewportRect().Size;
         var size = new Vector2(600, 620);
         chrome.Place((screen - size) / 2f, size);
+        ApplyInterfaceTheme(); // DV740: the theme already in use (a later round of the same run raises no change)
         _building = false;
     }
 

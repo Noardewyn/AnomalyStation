@@ -1,6 +1,7 @@
 using Godot;
 using Anomaly.Client.Hud.Maptext;
 using Anomaly.Client.Hud.Tgui;
+using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Maptext;
 
 namespace Anomaly.Client.Hud;
@@ -19,30 +20,62 @@ internal static class MenuStyle
     public static readonly Color TitleBar = new(0.11f, 0.13f, 0.18f);
 
     private static Font _title, _text;
-    private static Theme _theme;
+    private static readonly System.Collections.Generic.Dictionary<UiTheme, Theme> Themes = new();
 
     public static Font TitleFont => _title ??= WithFallback(MaptextRenderer.Shared.Fonts.Get(MaptextFont.Pixellari, false, false));
 
     public static Font TextFont => _text ??= WithFallback(MaptextRenderer.Shared.Fonts.Get(MaptextFont.Grand9K, false, false));
 
     /// <summary>The Godot theme of a window in this look: set it on the window's root.</summary>
-    public static Theme Theme => _theme ??= BuildTheme();
+    public static Theme Theme => ThemeFor(UiTheme.Classic);
+
+    /// <summary>DV740: <see cref="Theme"/> in an interface theme's colours (its text, accent, dim text and control colour; Classic: this look's own).</summary>
+    public static Theme ThemeFor(UiTheme theme)
+    {
+        if (!Themes.TryGetValue(theme, out Theme made))
+            Themes[theme] = made = BuildTheme(ColorsOf(theme));
+        return made;
+    }
+
+    /// <summary>DV740: the colours a window in this look is drawn in: this look's own, or an interface theme's.</summary>
+    internal readonly record struct Look(Color Text, Color Accent, Color Dim, Color Disabled, Color Bar, Color Rim);
+
+    internal static Look ColorsOf(UiTheme theme) => UiPresentationPalette.For(theme) is { } p
+        ? new Look(p.Text, p.Accent, p.Disabled, p.Disabled.Darkened(0.35f), p.Control, p.Disabled with { A = 0.6f })
+        : new Look(Text, Accent, Dim, Disabled, TitleBar, new Color(0.35f, 0.4f, 0.5f));
 
     /// <summary>The tgui window palette in this look (a window drawn by TguiHost, the changelog).</summary>
     public static readonly TguiTheme.Palette Palette = new(new Color(0.07f, 0.08f, 0.11f), new Color(0.07f, 0.08f, 0.11f), TitleBar, Accent,
         new Color(0, 0, 0, 0.25f), Accent, Text, Dim, new Color(0.04f, 0.04f, 0.05f), new Color(0.35f, 0.4f, 0.5f), new Color(1, 1, 1, 0.1f),
         new Color(0.16f, 0.19f, 0.26f), new Color(1, 1, 1, 0.5f));
 
-    /// <summary>A <see cref="WindowChrome.TitleBar"/> in this look: the menu's title font and colours.</summary>
-    public static Control Restyle(Control bar)
+    /// <summary>
+    /// DV740: <see cref="Palette"/> in an interface theme's colours (its panel, title bar, accent, text and dim text over this look's inputs and
+    /// rules); Classic: <see cref="Palette"/>.
+    /// </summary>
+    public static TguiTheme.Palette PaletteFor(UiTheme theme)
     {
-        bar.AddThemeStyleboxOverride("panel", TguiRender.Flat(TitleBar, 0));
+        if (UiPresentationPalette.For(theme) is not { } p)
+            return Palette;
+        Look look = ColorsOf(theme);
+        return Palette with
+        {
+            WindowBg = p.Surface, WindowBgEnd = p.Surface, TitleBarBg = look.Bar, TitleText = look.Accent, SectionRule = look.Accent,
+            Text = look.Text, Label = look.Dim, InputBorder = look.Rim, ButtonDefault = look.Bar,
+        };
+    }
+
+    /// <summary>A <see cref="WindowChrome.TitleBar"/> in this look: the menu's title font and colours; DV740: its bar in an interface theme's control colour.</summary>
+    public static Control Restyle(Control bar, UiTheme theme = UiTheme.Classic)
+    {
+        Look look = ColorsOf(theme);
+        bar.AddThemeStyleboxOverride("panel", TguiRender.Flat(look.Bar, 0));
         foreach (Node node in bar.FindChildren("*", "Label", true, false))
         {
             var label = (Label)node;
             label.AddThemeFontOverride("font", TitleFont);
             label.AddThemeFontSizeOverride("font_size", 20);
-            label.AddThemeColorOverride("font_color", Accent);
+            label.AddThemeColorOverride("font_color", look.Accent);
         }
         return bar;
     }
@@ -51,13 +84,13 @@ internal static class MenuStyle
     /// The owner (2026-10-28): a button looks like one, apart from the text around it: a framed box, gold framed under the pointer,
     /// darker pressed, faint when off.
     /// </summary>
-    public static void StyleButton(Button button)
+    public static void StyleButton(Button button, UiTheme theme = UiTheme.Classic)
     {
-        foreach ((string state, StyleBox box) in ButtonBoxes())
+        foreach ((string state, StyleBox box) in ButtonBoxes(ColorsOf(theme)))
             button.AddThemeStyleboxOverride(state, box);
     }
 
-    private static (string, StyleBox)[] ButtonBoxes()
+    private static (string, StyleBox)[] ButtonBoxes(Look look)
     {
         StyleBoxFlat Box(Color bg, Color border)
         {
@@ -68,9 +101,9 @@ internal static class MenuStyle
         }
         return new (string, StyleBox)[]
         {
-            ("normal", Box(new Color(1, 1, 1, 0.06f), new Color(0.35f, 0.4f, 0.5f))),
-            ("hover", Box(new Color(1f, 0.85f, 0.4f, 0.12f), Accent)),
-            ("pressed", Box(new Color(0, 0, 0, 0.3f), Accent)),
+            ("normal", Box(new Color(1, 1, 1, 0.06f), look.Rim)),
+            ("hover", Box(look.Accent with { A = 0.12f }, look.Accent)),
+            ("pressed", Box(new Color(0, 0, 0, 0.3f), look.Accent)),
             ("disabled", Box(new Color(1, 1, 1, 0.02f), new Color(0.22f, 0.24f, 0.28f))),
             ("focus", new StyleBoxEmpty()),
         };
@@ -78,27 +111,27 @@ internal static class MenuStyle
 
     private static Font WithFallback(Font face) => new FontVariation { BaseFont = face, Fallbacks = new Godot.Collections.Array<Font> { ThemeDB.FallbackFont } };
 
-    private static Theme BuildTheme()
+    private static Theme BuildTheme(Look look)
     {
         var theme = new Theme { DefaultFont = TextFont, DefaultFontSize = 16 };
-        theme.SetColor("font_color", "Label", Text);
+        theme.SetColor("font_color", "Label", look.Text);
         foreach (string type in new[] { "Button", "TabContainer", "TabBar" })
         {
             theme.SetFont("font", type, TitleFont);
             theme.SetFontSize("font_size", type, 19);
         }
-        theme.SetColor("font_color", "Button", Text);
-        theme.SetColor("font_hover_color", "Button", Accent);
+        theme.SetColor("font_color", "Button", look.Text);
+        theme.SetColor("font_hover_color", "Button", look.Accent);
         theme.SetColor("font_pressed_color", "Button", Colors.White);
-        theme.SetColor("font_disabled_color", "Button", Disabled);
-        foreach ((string state, StyleBox box) in ButtonBoxes())
+        theme.SetColor("font_disabled_color", "Button", look.Disabled);
+        foreach ((string state, StyleBox box) in ButtonBoxes(look))
             theme.SetStylebox(state, "Button", box);
         foreach (string type in new[] { "TabContainer", "TabBar" })
         {
-            theme.SetColor("font_selected_color", type, Accent);
-            theme.SetColor("font_unselected_color", type, Dim);
-            theme.SetColor("font_hovered_color", type, Text);
-            var selected = new StyleBoxFlat { BgColor = TitleBar, BorderColor = Accent, BorderWidthBottom = 2, ContentMarginLeft = 10, ContentMarginRight = 10, ContentMarginTop = 4, ContentMarginBottom = 4 };
+            theme.SetColor("font_selected_color", type, look.Accent);
+            theme.SetColor("font_unselected_color", type, look.Dim);
+            theme.SetColor("font_hovered_color", type, look.Text);
+            var selected = new StyleBoxFlat { BgColor = look.Bar, BorderColor = look.Accent, BorderWidthBottom = 2, ContentMarginLeft = 10, ContentMarginRight = 10, ContentMarginTop = 4, ContentMarginBottom = 4 };
             var idle = new StyleBoxFlat { BgColor = new Color(0, 0, 0, 0), ContentMarginLeft = 10, ContentMarginRight = 10, ContentMarginTop = 4, ContentMarginBottom = 4 };
             theme.SetStylebox("tab_selected", type, selected);
             theme.SetStylebox("tab_unselected", type, idle);

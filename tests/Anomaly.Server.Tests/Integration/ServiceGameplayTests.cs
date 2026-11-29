@@ -121,4 +121,36 @@ public class ServiceGameplayTests(ITestOutputHelper output)
         Assert.True(In(w, () => pill.loc == r.Me || pill.loc is obj_item_organ_stomach || QDELETED(pill)), "the pill went down: " + In(w, () => pill.loc));
         r.AssertNoNewRuntimes();
     }
+
+    [MetaServerFact]
+    public void Water_vapour_let_out_of_a_canister_washes_the_dirt_off_the_floor()
+    {
+        using var r = new Round(72);
+        RealHeadlessWorld w = r.W;
+        var canister = r.Place<obj_machinery_portable_atmospherics_canister_water_vapor>(1);
+        var dirt = new[] { r.Place<obj_effect_decal_cleanable_dirt>(1), r.Place<obj_effect_decal_cleanable_dirt>(2) };
+        w.Run(Second);
+
+        // an empty hand opens the canister's window; above the room's one atmosphere (its Max button), the valve lets the vapour out
+        // (canister.dm, ui_act "pressure" and "valve")
+        r.Click(canister);
+        w.Run(Second);
+        UiWindowState window = Assert.Single(r.P.Session.Replica.UiWindows.Tgui(), v => v.Interface == "Canister");
+        Assert.True(r.P.Session.UiAct(window.Window, "pressure", UiValue.ObjectOf(("pressure", UiValue.Of("max")))));
+        w.Run(2);
+        Assert.True(r.P.Session.UiAct(window.Window, "valve", null));
+        for (int i = 0; i < 20 && dirt.Any(d => !In(w, () => QDELETED(d))); i++)
+        {
+            w.Run(Second);
+            output.WriteLine(In(w, () => $"{i + 1} s: valve {canister.valve_open}, " + string.Join(", ", Enumerable.Range(0, 3).Select(dx =>
+            {
+                var t = (turf_open)locate(X + dx, Y, r.Z);
+                var air = (datum_gas_mixture)t.air;
+                return $"+{dx}: {Dm.num(air.moles[typeof(datum_gas_water_vapor)]):0.00} mol at {Dm.num(air.temperature):0} K, wet {t.GetComponent(typeof(datum_component_wet_floor)) != null}";
+            }))));
+        }
+        Assert.True(In(w, () => dirt.All(d => QDELETED(d))), "the condensing vapour washed both tiles (_open.dm:537)");
+        Assert.NotNull(In(w, () => locate(X + 2, Y, r.Z).GetComponent(typeof(datum_component_wet_floor))));
+        r.AssertNoNewRuntimes();
+    }
 }

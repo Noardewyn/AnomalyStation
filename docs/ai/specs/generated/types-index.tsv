@@ -108608,7 +108608,7 @@ proc	/turf/open	GetHeatCapacity	code/game/turfs/open/_open.dm:510		yes	full	proc
 proc	/turf/open	GetTemperature	code/game/turfs/open/_open.dm:513		yes	full	proc
 proc	/turf/open	TakeTemperature	code/game/turfs/open/_open.dm:516	temp	yes	full	proc
 proc	/turf/open	freeze_turf	code/game/turfs/open/_open.dm:520		yes	full	proc root
-proc	/turf/open	water_vapor_gas_act	code/game/turfs/open/_open.dm:531		yes	partial	proc root
+proc	/turf/open	water_vapor_gas_act	code/game/turfs/open/_open.dm:531		yes	full	proc root
 proc	/turf/open	handle_slip	code/game/turfs/open/_open.dm:540	slipper,knockdown_amount,slippable,lube,paralyze_amount,daze_amount,force_drop	yes	full	proc
 proc	/turf/open	MakeSlippery	code/game/turfs/open/_open.dm:610	wet_setting,min_wet_time,wet_time_to_add,max_wet_time,permanent,should_display_overlay	yes	full	proc root
 proc	/turf/open	MakeDry	code/game/turfs/open/_open.dm:613	wet_setting,immediate,amount	yes	full	proc root

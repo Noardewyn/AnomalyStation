@@ -83841,7 +83841,7 @@ type	/obj/machinery/door	/obj/machinery	code/game/machinery/doors/door.dm:7	base
 proc	/obj/machinery/door	on_object_saved	code/game/machinery/doors/door.dm:101		no	-	proc
 proc	/obj/machinery/door	Initialize	code/game/machinery/doors/door.dm:109	mapload	yes	full	proc
 proc	/obj/machinery/door	examine	code/game/machinery/doors/door.dm:145	user	yes	full	proc
-proc	/obj/machinery/door	add_context	code/game/machinery/doors/door.dm:155	source,context,held_item,user	no	-	proc
+proc	/obj/machinery/door	add_context	code/game/machinery/doors/door.dm:155	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/door	check_access_list	code/game/machinery/doors/door.dm:168	access_list	yes	full	proc
 proc	/obj/machinery/door	set_init_door_layer	code/game/machinery/doors/door.dm:173		yes	full	proc root
 proc	/obj/machinery/door	Destroy	code/game/machinery/doors/door.dm:179		yes	full	proc
@@ -83971,7 +83971,7 @@ proc	/obj/machinery/door/airlock	handle_deny_end	code/game/machinery/doors/airlo
 proc	/obj/machinery/door/airlock	animation_length	code/game/machinery/doors/airlock.dm:676	animation	yes	full	proc
 proc	/obj/machinery/door/airlock	animation_segment_delay	code/game/machinery/doors/airlock.dm:683	animation	yes	full	proc
 proc	/obj/machinery/door/airlock	examine	code/game/machinery/doors/airlock.dm:698	user	yes	full	proc
-proc	/obj/machinery/door/airlock	add_context	code/game/machinery/doors/airlock.dm:751	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/door/airlock	add_context	code/game/machinery/doors/airlock.dm:751	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/door/airlock	attack_ai	code/game/machinery/doors/airlock.dm:809	user	yes	full	proc
 proc	/obj/machinery/door/airlock	check_hacking	code/game/machinery/doors/airlock.dm:823	user,success_message	yes	full	proc root
 proc	/obj/machinery/door/airlock	hack	code/game/machinery/doors/airlock.dm:843	user	yes	full	proc root
@@ -84189,7 +84189,7 @@ proc	/obj/machinery/door/firedoor	post_machine_initialize	code/game/machinery/do
 proc	/obj/machinery/door/firedoor	adjust_lights_starting_offset	code/game/machinery/doors/firedoor.dm:109		yes	full	proc root
 proc	/obj/machinery/door/firedoor	Destroy	code/game/machinery/doors/firedoor.dm:112		yes	full	proc
 proc	/obj/machinery/door/firedoor	examine	code/game/machinery/doors/firedoor.dm:118	user	yes	full	proc
-proc	/obj/machinery/door/firedoor	add_context	code/game/machinery/doors/firedoor.dm:132	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/door/firedoor	add_context	code/game/machinery/doors/firedoor.dm:132	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/door/firedoor	update_name	code/game/machinery/doors/firedoor.dm:182	updates	yes	full	proc
 proc	/obj/machinery/door/firedoor	CalculateAffectingAreas	code/game/machinery/doors/firedoor.dm:194		yes	full	proc root
 proc	/obj/machinery/door/firedoor	remove_from_areas	code/game/machinery/doors/firedoor.dm:206		yes	full	proc root
@@ -84266,7 +84266,7 @@ proc	/obj/machinery/door/poddoor	Initialize	code/game/machinery/doors/poddoor.dm
 proc	/obj/machinery/door/poddoor	Destroy	code/game/machinery/doors/poddoor.dm:35		yes	full	proc
 proc	/obj/machinery/door/poddoor	get_save_vars	code/game/machinery/doors/poddoor.dm:48		stub	deferred	proc
 proc	/obj/machinery/door/poddoor	examine	code/game/machinery/doors/poddoor.dm:51	user	yes	full	proc
-proc	/obj/machinery/door/poddoor	add_context	code/game/machinery/doors/poddoor.dm:62	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/door/poddoor	add_context	code/game/machinery/doors/poddoor.dm:62	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/door/poddoor	on_craft_completion	code/game/machinery/doors/poddoor.dm:91	components,current_recipe,crafter	yes	full	proc
 proc	/obj/machinery/door/poddoor	item_interaction	code/game/machinery/doors/poddoor.dm:95	user,tool,modifiers	yes	full	proc
 proc	/obj/machinery/door/poddoor	screwdriver_act	code/game/machinery/doors/poddoor.dm:148	user,tool	yes	full	proc
@@ -89203,7 +89203,7 @@ type	/obj/machinery/atmospherics/components/binary/dp_vent_pump/on/layer2	/obj/m
 type	/obj/machinery/atmospherics/components/binary/dp_vent_pump/on/layer4	/obj/machinery/atmospherics/components/binary/dp_vent_pump/on	code/modules/atmospherics/machinery/components/binary_devices/dp_vent_pump.dm:131	live	obj_machinery_atmospherics_components_binary_dp_vent_pump_on_layer4	0	0
 type	/obj/machinery/atmospherics/components/binary/passive_gate	/obj/machinery/atmospherics/components/binary	code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:11	live	obj_machinery_atmospherics_components_binary_passive_gate	1	1
 proc	/obj/machinery/atmospherics/components/binary/passive_gate	Initialize	code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:25	mapload	yes	full	proc
-proc	/obj/machinery/atmospherics/components/binary/passive_gate	add_context	code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:29	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmospherics/components/binary/passive_gate	add_context	code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:29	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/passive_gate	click_ctrl	code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:35	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/passive_gate	click_alt	code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:43	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/passive_gate	update_icon_nopipes	code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:53		yes	full	proc
@@ -89217,7 +89217,7 @@ type	/obj/machinery/atmospherics/components/binary/passive_gate/layer2	/obj/mach
 type	/obj/machinery/atmospherics/components/binary/passive_gate/layer4	/obj/machinery/atmospherics/components/binary/passive_gate	code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:123	live	obj_machinery_atmospherics_components_binary_passive_gate_layer4	0	1
 type	/obj/machinery/atmospherics/components/binary/pressure_valve	/obj/machinery/atmospherics/components/binary	code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:2	live	obj_machinery_atmospherics_components_binary_pressure_valve	1	0
 proc	/obj/machinery/atmospherics/components/binary/pressure_valve	Initialize	code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:17	mapload	yes	full	proc
-proc	/obj/machinery/atmospherics/components/binary/pressure_valve	add_context	code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:21	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmospherics/components/binary/pressure_valve	add_context	code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:21	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/pressure_valve	click_ctrl	code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:27	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/pressure_valve	click_alt	code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:35	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/pressure_valve	update_icon_nopipes	code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:45		yes	full	proc
@@ -89234,7 +89234,7 @@ type	/obj/machinery/atmospherics/components/binary/pressure_valve/on/layer2	/obj
 type	/obj/machinery/atmospherics/components/binary/pressure_valve/on/layer4	/obj/machinery/atmospherics/components/binary/pressure_valve/on	code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:140	live	obj_machinery_atmospherics_components_binary_pressure_valve_on_layer4	0	0
 type	/obj/machinery/atmospherics/components/binary/pump	/obj/machinery/atmospherics/components/binary	code/modules/atmospherics/machinery/components/binary_devices/pump.dm:14	live	obj_machinery_atmospherics_components_binary_pump	1	1
 proc	/obj/machinery/atmospherics/components/binary/pump	Initialize	code/modules/atmospherics/machinery/components/binary_devices/pump.dm:26	mapload	yes	full	proc
-proc	/obj/machinery/atmospherics/components/binary/pump	add_context	code/modules/atmospherics/machinery/components/binary_devices/pump.dm:31	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmospherics/components/binary/pump	add_context	code/modules/atmospherics/machinery/components/binary_devices/pump.dm:31	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/pump	click_ctrl	code/modules/atmospherics/machinery/components/binary_devices/pump.dm:37	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/pump	click_alt	code/modules/atmospherics/machinery/components/binary_devices/pump.dm:45	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/pump	update_icon_nopipes	code/modules/atmospherics/machinery/components/binary_devices/pump.dm:55		yes	full	proc
@@ -89516,7 +89516,7 @@ type	/obj/machinery/atmospherics/components/binary/pump/off/supply/hidden/layer4
 type	/obj/machinery/atmospherics/components/binary/pump/off/supply/hidden/layer5	/obj/machinery/atmospherics/components/binary/pump/off/supply/hidden	code/modules/atmospherics/machinery/pipes/mapping.dm:94	live	obj_machinery_atmospherics_components_binary_pump_off_supply_hidden_layer5	0	0
 type	/obj/machinery/atmospherics/components/binary/temperature_gate	/obj/machinery/atmospherics/components/binary	code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:2	live	obj_machinery_atmospherics_components_binary_temperature_gate	1	0
 proc	/obj/machinery/atmospherics/components/binary/temperature_gate	Initialize	code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:21	mapload	yes	full	proc
-proc	/obj/machinery/atmospherics/components/binary/temperature_gate	add_context	code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:25	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmospherics/components/binary/temperature_gate	add_context	code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:25	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/temperature_gate	click_ctrl	code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:31	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/temperature_gate	click_alt	code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:39	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/temperature_gate	examine	code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:50	user	yes	full	proc
@@ -89532,7 +89532,7 @@ type	/obj/machinery/atmospherics/components/binary/temperature_gate/layer2	/obj/
 type	/obj/machinery/atmospherics/components/binary/temperature_gate/layer4	/obj/machinery/atmospherics/components/binary/temperature_gate	code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:160	live	obj_machinery_atmospherics_components_binary_temperature_gate_layer4	0	0
 type	/obj/machinery/atmospherics/components/binary/temperature_pump	/obj/machinery/atmospherics/components/binary	code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm:2	live	obj_machinery_atmospherics_components_binary_temperature_pump	1	0
 proc	/obj/machinery/atmospherics/components/binary/temperature_pump	Initialize	code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm:16	mapload	yes	full	proc
-proc	/obj/machinery/atmospherics/components/binary/temperature_pump	add_context	code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm:21	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmospherics/components/binary/temperature_pump	add_context	code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm:21	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/temperature_pump	click_ctrl	code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm:27	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/temperature_pump	click_alt	code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm:35	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/temperature_pump	update_icon_nopipes	code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm:45		yes	full	proc
@@ -89571,7 +89571,7 @@ proc	/obj/machinery/atmospherics/components/binary/volume_pump	click_alt	code/mo
 proc	/obj/machinery/atmospherics/components/binary/volume_pump	update_icon_nopipes	code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:57		yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/volume_pump	process_atmos	code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:68		yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/volume_pump	examine	code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:108	user	yes	full	proc
-proc	/obj/machinery/atmospherics/components/binary/volume_pump	add_context	code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:114	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmospherics/components/binary/volume_pump	add_context	code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:114	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/volume_pump	ui_interact	code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:122	user,ui	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/volume_pump	ui_data	code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:128		yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/volume_pump	ui_act	code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:135	action,params,ui,state	yes	full	proc
@@ -89638,7 +89638,7 @@ proc	/obj/machinery/atmospherics/components/trinary	get_node_connects	code/modul
 proc	/obj/machinery/atmospherics/components/trinary	set_overlay_offset	code/modules/atmospherics/machinery/components/trinary_devices/trinary_devices.dm:53	pipe_layer	yes	full	proc root
 type	/obj/machinery/atmospherics/components/trinary/filter	/obj/machinery/atmospherics/components/trinary	code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:2	live	obj_machinery_atmospherics_components_trinary_filter	1	1
 proc	/obj/machinery/atmospherics/components/trinary/filter	Initialize	code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:18	mapload	yes	full	proc
-proc	/obj/machinery/atmospherics/components/trinary/filter	add_context	code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:22	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmospherics/components/trinary/filter	add_context	code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:22	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/trinary/filter	click_ctrl	code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:28	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/trinary/filter	click_alt	code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:36	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/trinary/filter	update_overlays	code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:45		yes	full	proc
@@ -89705,7 +89705,7 @@ type	/obj/machinery/atmospherics/components/trinary/filter/atmos/flipped/antinob
 type	/obj/machinery/atmospherics/components/trinary/filter/critical	/obj/machinery/atmospherics/components/trinary/filter	code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:396	live	obj_machinery_atmospherics_components_trinary_filter_critical	0	0
 type	/obj/machinery/atmospherics/components/trinary/mixer	/obj/machinery/atmospherics/components/trinary	code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:2	live	obj_machinery_atmospherics_components_trinary_mixer	1	1
 proc	/obj/machinery/atmospherics/components/trinary/mixer	Initialize	code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:21	mapload	yes	full	proc
-proc	/obj/machinery/atmospherics/components/trinary/mixer	add_context	code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:28	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmospherics/components/trinary/mixer	add_context	code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:28	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/trinary/mixer	click_ctrl	code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:34	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/trinary/mixer	click_alt	code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:42	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/trinary/mixer	update_overlays	code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:51		yes	full	proc

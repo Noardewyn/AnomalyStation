@@ -13,6 +13,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- Settings: new players start from tuned interface defaults (HUD 150 % with per-element scales, smaller chat and dev windows, minimap 100 %).
+- Controls: fullscreen is back on F12 by default.
 - HUD: larger default scale (up to 300 %), the bottom bar always centred, tighter cells, a smaller bottom-right group with run/walk and pull back, the character on a backing.
 - Playtest fixes: a stun ends the drag of oneself, the round-start text and tooltips no longer cover the inventory.
 - Ctrl+right click now moves the pulled thing all the way to the tile at the crosshair, not one step.

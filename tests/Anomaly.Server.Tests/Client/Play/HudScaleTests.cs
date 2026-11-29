@@ -112,15 +112,15 @@ public class HudScaleTests
     [Fact]
     public void TheDefaultScaleIsLargerTheSliderGoesFurtherAndASavedFileKeepsItsScale()
     {
-        Assert.Equal(175, PlayOptions.DefaultUiScale);
+        Assert.Equal(150, PlayOptions.DefaultUiScale);
         Assert.Equal(PlayOptions.DefaultUiScale, new PlayOptions().UiScalePercent);
         Assert.Equal(300, PlayOptions.MaxUiScale);
-        // the HUD at the new default against the old one (125 %), on a 1080 and a 1440 screen: the bar's cells 40 % larger
+        // the HUD at the new default against the old one (125 %), on a 1080 and a 1440 screen: the bar's cells 20 % larger
         foreach ((int w, int h) in new[] { (1920, 1080), (2560, 1440) })
         {
             float before = LiveHud.BarCell(LiveHud.Hands(new HudMetrics(w, h, 1.25f), true, false), 1).Width;
             float now = LiveHud.BarCell(LiveHud.Hands(new HudMetrics(w, h, PlayOptions.DefaultUiScale / 100f), true, false), 1).Width;
-            Assert.True(now >= 1.39f * before, $"{w}x{h}: {now} against {before}");
+            Assert.True(now >= 1.19f * before, $"{w}x{h}: {now} against {before}");
         }
         // a new player starts from the shipped file at the default; a saved file keeps the scale it holds, the largest included
         Assert.Equal(PlayOptions.DefaultUiScale, PlayOptions.Parse(ShippedDefaults()).UiScalePercent);
@@ -176,7 +176,7 @@ public class HudScaleTests
     [Fact]
     public void EachHudElementHasItsOwnScaleOnTopOfTheHudScaleSavedWithTheOptions()
     {
-        // the options: 100 % each by default, saved and read back, refused outside 50 to 200
+        // the options: saved and read back, refused outside 50 to 200 (the default kept)
         var options = new PlayOptions
         {
             BarScalePercent = 150, ActionsScalePercent = 80, VitalsScalePercent = 120, CornerScalePercent = 90, AlertsScalePercent = 50, TipScalePercent = 200,
@@ -185,7 +185,7 @@ public class HudScaleTests
         PlayOptions read = PlayOptions.Parse(options.ToText());
         Assert.Equal((150, 80, 120, 90, 50, 200, 140), (read.BarScalePercent, read.ActionsScalePercent, read.VitalsScalePercent, read.CornerScalePercent,
             read.AlertsScalePercent, read.TipScalePercent, read.StatsScalePercent));
-        Assert.Equal(100, PlayOptions.Parse("hud_bar_scale=20").BarScalePercent);
+        Assert.Equal(new PlayOptions().BarScalePercent, PlayOptions.Parse("hud_bar_scale=20").BarScalePercent);
         HudMetrics m = options.HudMetricsAt(1920, 1080);
         Assert.Equal((1.5f, 0.8f, 1.2f, 0.9f, 0.5f, 2f, 1.4f), (m.BarScale, m.ActionsScale, m.VitalsScale, m.CornerScale, m.AlertsScale, m.TipScale, m.StatsScale));
         Assert.Equal(1.4f * UiTokens.TopRoom(new HudMetrics(1920, 1080, 1f)), UiTokens.TopRoom(m with { Scale = 1f }), 3);

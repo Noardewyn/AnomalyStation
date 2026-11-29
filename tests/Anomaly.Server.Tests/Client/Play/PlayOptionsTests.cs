@@ -55,7 +55,7 @@ public class PlayOptionsTests
         Assert.Equal(new[] { "MouseRight" }, keys.KeysOf(PlayAction.SecondaryClick));
         Assert.Equal(new[] { "MouseLeft" }, keys.KeysOf(PlayAction.PrimaryClick));
         Assert.Equal(new[] { "Backslash" }, keys.KeysOf(PlayAction.DevMenu)); // D137: the | key (F8 before)
-        Assert.Equal(new[] { "F11" }, keys.KeysOf(PlayAction.Fullscreen));
+        Assert.Equal(new[] { "F12" }, keys.KeysOf(PlayAction.Fullscreen));
         Assert.Equal(new[] { "H", "Delete" }, keys.KeysOf(PlayAction.StopPulling)); // tg's stop_pulling hotkeys (keybinding/mob.dm)
         Assert.Equal(new[] { "Ctrl_MouseLeft" }, keys.KeysOf(PlayAction.Pull));
         Assert.Equal(new[] { "Space" }, keys.KeysOf(PlayAction.MoveUpLevel)); // DV422: the owner's level keys
@@ -232,23 +232,23 @@ public class PlayOptionsTests
         options.WindowScalePercent = 150;
         Assert.Equal(3f, options.WindowScaleFor(2160));
         var errors = new List<string>();
-        Assert.Equal(80, PlayOptions.Parse("window_scale=20\n", errors).WindowScalePercent);
+        Assert.Equal(85, PlayOptions.Parse("window_scale=20\n", errors).WindowScalePercent);
         Assert.Single(errors);
         // the chat has its own scale, the windows' scale leaves it alone
-        Assert.Equal(2f, options.ChatWindowScaleFor(1080) / 0.8f, 3);
+        Assert.Equal(2f, options.ChatWindowScaleFor(1080) / 0.5f, 3);
         Assert.Equal(150, PlayOptions.Parse(new PlayOptions { ChatScalePercent = 150 }.ToText(), errors).ChatScalePercent);
     }
 
     [Fact]
-    public void TheChatLinesOverTheViewHaveTheirOwnScaleHalfTheHudsByDefault()
+    public void TheChatLinesOverTheViewHaveTheirOwnScale()
     {
-        Assert.Equal(0.5f, new PlayOptions().ChatLinesScale);
+        Assert.Equal(0.4f, new PlayOptions().ChatLinesScale);
         var errors = new List<string>();
         PlayOptions read = PlayOptions.Parse(new PlayOptions { ChatLinesScalePercent = 75 }.ToText(), errors);
         Assert.Empty(errors);
         Assert.Equal(75, read.ChatLinesScalePercent);
-        Assert.Equal(80, read.ChatScalePercent); // the chat window's own scale is apart
-        Assert.Equal(50, PlayOptions.Parse("chat_lines_scale=10\n", errors).ChatLinesScalePercent);
+        Assert.Equal(50, read.ChatScalePercent); // the chat window's own scale is apart
+        Assert.Equal(40, PlayOptions.Parse("chat_lines_scale=10\n", errors).ChatLinesScalePercent);
         Assert.Single(errors);
     }
 
@@ -320,7 +320,7 @@ public class PlayOptionsTests
     public void TheHudTextOpacityIsSaved()
     {
         var options = new PlayOptions();
-        Assert.Equal(0.6f, options.HudTextOpacity);
+        Assert.Equal(0.55f, options.HudTextOpacity);
         options.HudTextOpacityPercent = 30;
         Assert.Equal(30, PlayOptions.Parse(options.ToText(), null).HudTextOpacityPercent);
         Assert.False(options.TrySet("hud_text_opacity", "5", out _));
@@ -427,13 +427,13 @@ public class PlayOptionsTests
     }
 
     [Fact]
-    public void TheMinimapIs200PerCentByDefaultAndAnOlderFilesFirstDefaultMovesToIt()
+    public void TheMinimapIs100PerCentByDefaultAndAnOlderFilesFirstDefaultMovesTo200()
     {
-        Assert.Equal(200, new PlayOptions().MinimapSizePercent);
+        Assert.Equal(100, new PlayOptions().MinimapSizePercent);
         Assert.Equal(200, PlayOptions.Parse("options_version=3\nminimap_size=100\n", null).MinimapSizePercent); // D315's first default
         Assert.Equal(150, PlayOptions.Parse("options_version=3\nminimap_size=150\n", null).MinimapSizePercent); // a chosen size stays
         Assert.Equal(100, PlayOptions.Parse("options_version=4\nminimap_size=100\n", null).MinimapSizePercent);
-        Assert.Contains("minimap_size=200", new PlayOptions().ToText());
+        Assert.Contains("minimap_size=100", new PlayOptions().ToText());
     }
 
     [Fact]
@@ -513,7 +513,7 @@ public class PlayOptionsTests
         [PlayAction.Console] = new[] { "Quoteleft" },
         [PlayAction.DebugHud] = new[] { "F3" },
         [PlayAction.HideInterface] = new[] { "Shift_F4" },
-        [PlayAction.Fullscreen] = new[] { "F11" },
+        [PlayAction.Fullscreen] = new[] { "F12" },
         [PlayAction.Names] = new[] { "F4" },
         [PlayAction.ViewPetCommands] = new[] { "J" },
         [PlayAction.CursorMode] = new[] { "Tab" },

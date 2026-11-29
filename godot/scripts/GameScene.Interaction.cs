@@ -1726,7 +1726,7 @@ public partial class GameScene
         // (in the map editor every key is the editor's: the push-to-talk key, N, was taken from its text fields, and the microphone started)
         if (!_leaving && !EditorOn && @event is InputEventKey talk && PushToTalkInput(talk))
             return; // D307
-        // the fullscreen key (F11) works over every window and menu (a player's report: not in the options): taken here before the GUI and OnKey's early returns;
+        // the fullscreen key (F12) works over every window and menu (a player's report: not in the options): taken here before the GUI and OnKey's early returns;
         // the options panel's key capture (a child, its _Input runs first) has already taken a key being bound
         if (!_leaving && @event is InputEventKey { Pressed: true, Echo: false } full && _options.Bindings.ActionOfPress(full.PhysicalKeycode.ToString(), full.ShiftPressed, full.CtrlPressed) == PlayAction.Fullscreen)
         {

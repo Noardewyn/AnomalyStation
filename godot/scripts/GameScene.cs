@@ -1222,7 +1222,7 @@ public partial class GameScene : Node3D
         _console.ApplyScale(scale);
     }
 
-    // D137: the fullscreen key (F11) switches the window between fullscreen and windowed.
+    // D137: the fullscreen key (F12) switches the window between fullscreen and windowed.
     private void ToggleFullscreen()
     {
         DisplayServer.WindowSetMode(IsFullscreen() ? DisplayServer.WindowMode.Windowed : DisplayServer.WindowMode.Fullscreen);

@@ -173,7 +173,7 @@ an existing function. Saved options files keep the keys their player had.
 | Console | ` | ShowDebugConsole: ~ | unchanged (the same key) |
 | Debug HUD | F4 | ShowDebugMonitors: F3 | F3 |
 | Hide interface | F6 | HideUI: Shift+F4 | Shift+F4 |
-| Fullscreen | F12 | ToggleFullscreen: F11 | F11 |
+| Fullscreen | F12 | ToggleFullscreen: F11 | F11, back to F12 after the playtest of 2026-11-29 |
 | Names | F3 | none | F4 |
 | Pet commands (held) | Shift | none; Shift is Walk | J |
 | Cursor mode / Tab overlay | Tab | none in play | unchanged |

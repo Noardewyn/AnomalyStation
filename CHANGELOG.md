@@ -7,16 +7,20 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
-### Fixed
+### Added
 
-- Matching floor residues keep their reagents when they merge, including ant patches left by butchering.
-- Successful wing repair surgery restores a moth's burnt wings and antennae.
+- Admins: `forcenukies` makes the next round with 5 or more ready players start with nuclear operatives (`forcenukies off` cancels).
 
 ### Changed
 
 - HUD: larger default scale (up to 300 %), the bottom bar always centred, tighter cells, a smaller bottom-right group with run/walk and pull back, the character on a backing.
 - Playtest fixes: a stun ends the drag of oneself, the round-start text and tooltips no longer cover the inventory.
 - Ctrl+right click now moves the pulled thing all the way to the tile at the crosshair, not one step.
+
+### Fixed
+
+- Matching floor residues keep their reagents when they merge, including ant patches left by butchering.
+- Successful wing repair surgery restores a moth's burnt wings and antennae.
 
 ## [1.18.0-pre-alpha] - 2026-11-29
 

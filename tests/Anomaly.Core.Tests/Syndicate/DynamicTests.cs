@@ -171,6 +171,28 @@ public class DynamicTests
         r.AssertNoRuntimes();
     }
 
+    // DV704
+    [Fact]
+    public void A_forced_nukies_flag_queues_the_operatives_from_five_players_once()
+    {
+        var (r, _) = Room(3110, 1);
+        r.In(() =>
+        {
+            rustg_file_write("1", datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE);
+            Waiting.NoSleep(SSdynamic.queue_forced_nukies(4));
+            Assert.Equal(0, Dm.length(SSdynamic.queued_rulesets));
+            Assert.True(Dm.truthy(fexists(datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE))); // waits for a bigger round
+
+            Waiting.NoSleep(SSdynamic.queue_forced_nukies(5));
+            Assert.IsType<datum_dynamic_ruleset_roundstart_nukies>(Assert.Single(Dm.each(SSdynamic.queued_rulesets).ToList()));
+            Assert.False(Dm.truthy(fexists(datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE)));
+
+            Waiting.NoSleep(SSdynamic.queue_forced_nukies(5)); // used up: nothing more
+            Assert.Equal(1, Dm.length(SSdynamic.queued_rulesets));
+        });
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void A_latejoin_traitor_comes_at_tgs_chance()
     {

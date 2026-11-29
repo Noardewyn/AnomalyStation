@@ -298,6 +298,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
 
     // Gaps R2: the old world's tg FUTURE_STATION_TRAITS_FILE between a reboot and the next world (BYOND's data folder outlives a reboot).
     private string _futureStationTraits;
+    private string _forcedNukies; // DV704: the forcenukies flag file over the reboot
 
     private World CreateWorld()
     {
@@ -327,6 +328,9 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             if (_futureStationTraits != null)
                 state.Files.WriteText(Defines.FUTURE_STATION_TRAITS_FILE, _futureStationTraits);
             _futureStationTraits = null;
+            if (_forcedNukies != null)
+                state.Files.WriteText(datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE, _forcedNukies);
+            _forcedNukies = null;
             // tg's strings (M2 F1): the name and word lists that world start reads with world.file2list (names.dm,
             // languages.dm), from the tgstation clone (TgStrings.Locate, as the icons tool finds it). Without them a crew
             // member keeps tg's "Unknown" (CrewStandIn.Name).

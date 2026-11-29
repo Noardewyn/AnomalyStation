@@ -15,6 +15,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - Ash can be scooped into a container with space, full containers deny more scooping than their fill limit.
 - Blood can be scooped from the floor and carries its DNA.
 
+### Changed
+
+- Settings: rows are grouped for easier navigation and a less overwhelming first look; the window remembers which groups were open.
+
 ### Fixed
 
 - Esc now closes the Settings window first if it is open, then the Esc menu behind it.

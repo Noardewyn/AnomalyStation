@@ -62,21 +62,21 @@ public partial class OptionsPanel : PanelContainer
 
         // the owner (2026-11-08): the tabs of most games, each setting in its own one
         VBoxContainer gameplay = Tab(tabs, "Gameplay");
-        VBoxContainer camera = Group(gameplay, I18n.T("Camera"), true);
+        VBoxContainer camera = Group(gameplay, "gameplay.camera", I18n.T("Camera"), true);
         camera.AddChild(Slider("Field of view", PlayOptions.MinFov, PlayOptions.MaxFov, 1, options.FovDegrees, v => options.FovDegrees = (float)v, " deg"));
         camera.AddChild(Check("Head bob", options.HeadBob, v => options.HeadBob = v));
         camera.AddChild(Check("Camera shake", options.CameraShake, v => options.CameraShake = v));
-        VBoxContainer views = Group(gameplay, I18n.T("Zero gravity and third person"), false);
+        VBoxContainer views = Group(gameplay, "gameplay.zero_gravity", I18n.T("Zero gravity and third person"), false);
         views.AddChild(Level("Zero gravity: the eye floats", options.ZeroGBob, v => options.ZeroGBob = v));
         views.AddChild(Level("Zero gravity: the view leans into a glide", options.ZeroGRoll, v => options.ZeroGRoll = v));
         views.AddChild(Check("Third person: shade what your character cannot see", options.ThirdPersonFov, v => options.ThirdPersonFov = v));
         views.AddChild(Slider("Third person free look: face the aim after a shot", 0, PlayOptions.MaxAimFacingSeconds, 0.1, options.AimFacingSeconds, v => options.AimFacingSeconds = (float)v, " s"));
-        VBoxContainer highlights = Group(gameplay, I18n.T("Highlights"), true);
+        VBoxContainer highlights = Group(gameplay, "gameplay.highlights", I18n.T("Highlights"), true);
         highlights.AddChild(Check("Names over other players' heads", options.PlayerNames, v => options.PlayerNames = v));
         highlights.AddChild(Check("Outline the floor tile under the crosshair", options.HighlightTile, v => options.HighlightTile = v));
         highlights.AddChild(Check("Outline the thing under the crosshair", options.HighlightThing, v => options.HighlightThing = v));
         // D319: the chat translator, off until turned on; turning it on downloads the chosen language's models
-        VBoxContainer chat = Group(gameplay, I18n.T("Chat translation"), false);
+        VBoxContainer chat = Group(gameplay, "gameplay.chat_translation", I18n.T("Chat translation"), false);
         chat.AddChild(Check("Translate other players' chat lines, the original under the translation (Helsinki-NLP's Opus-MT models, CC BY 4.0)", options.ChatTranslation, v =>
         {
             options.ChatTranslation = v;
@@ -149,14 +149,14 @@ public partial class OptionsPanel : PanelContainer
 
         // D288: a preset sets every setting under it; changing one of them makes the player's own set, custom
         VBoxContainer graphics = Tab(tabs, "Graphics");
-        Group(graphics, I18n.T("Display"), true).AddChild(Row("Fullscreen resolution", Resolutions(options)));
+        Group(graphics, "graphics.display", I18n.T("Display"), true).AddChild(Row("Fullscreen resolution", Resolutions(options)));
         string[] qualityNames = RenderPreset.All.Select(p => p.Name).Append(RenderPreset.CustomName).ToArray();
         var quality = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         foreach (string name in qualityNames)
             quality.AddItem(name);
         quality.Selected = Math.Max(0, Array.IndexOf(qualityNames, options.Quality));
-        Group(graphics, I18n.T("Quality"), true).AddChild(Row("Preset", quality));
-        VBoxContainer details = Group(graphics, I18n.T("Quality details"), false);
+        Group(graphics, "graphics.quality", I18n.T("Quality"), true).AddChild(Row("Preset", quality));
+        VBoxContainer details = Group(graphics, "graphics.quality_details", I18n.T("Quality details"), false);
         var picks = new List<(GraphicsSetting Setting, OptionButton Pick)>();
         void ShowSettings()
         {
@@ -183,10 +183,10 @@ public partial class OptionsPanel : PanelContainer
             ShowSettings();
         });
         // D298: the post-processing look, a style beside the preset
-        VBoxContainer picture = Group(graphics, I18n.T("Picture"), true);
+        VBoxContainer picture = Group(graphics, "graphics.picture", I18n.T("Picture"), true);
         picture.AddChild(Choice("Tonemapping", PostLook.Tonemaps, options.Tonemap, v => options.Tonemap = v));
         picture.AddChild(Slider("Bloom strength", 0, 300, 10, options.BloomPercent, v => options.BloomPercent = (int)v, "%"));
-        VBoxContainer effects = Group(graphics, I18n.T("Color and effects"), false);
+        VBoxContainer effects = Group(graphics, "graphics.effects", I18n.T("Color and effects"), false);
         effects.AddChild(Slider("Saturation", 0, 200, 5, options.SaturationPercent, v => options.SaturationPercent = (int)v, "%"));
         effects.AddChild(Slider("Contrast", 50, 150, 5, options.ContrastPercent, v => options.ContrastPercent = (int)v, "%"));
         effects.AddChild(Slider("Cool shadows, warm lights", 0, 100, 5, options.SplitTonePercent, v => options.SplitTonePercent = (int)v, "%"));
@@ -211,7 +211,7 @@ public partial class OptionsPanel : PanelContainer
 
         // D307: both are off until the player turns them on; turning one on downloads its model
         VBoxContainer speech = Tab(tabs, "TTS/STT");
-        VBoxContainer tts = Group(speech, I18n.T("Text to speech"), true);
+        VBoxContainer tts = Group(speech, "speech.text_to_speech", I18n.T("Text to speech"), true);
         tts.AddChild(Check("Text to speech: voice what characters say", options.TextToSpeech, v =>
         {
             options.TextToSpeech = v;
@@ -238,11 +238,11 @@ public partial class OptionsPanel : PanelContainer
         radio.AddItem("Off", (int)RadioSpeech.Off);
         radio.Selected = (int)options.RadioSpeech;
         radio.ItemSelected += index => Apply(() => options.RadioSpeech = (RadioSpeech)(int)index);
-        VBoxContainer radioVoices = Group(speech, I18n.T("Radio voices"), false);
+        VBoxContainer radioVoices = Group(speech, "speech.radio_voices", I18n.T("Radio voices"), false);
         radioVoices.AddChild(Row("Voice the radio", radio));
         radioVoices.AddChild(Slider("Radio voices volume", 0, 100, 5, options.RadioSpeechVolumePercent, v => options.RadioSpeechVolumePercent = (int)v, "%"));
         radioVoices.AddChild(Check("Hear your own radio lines", options.HearOwnRadio, v => options.HearOwnRadio = v));
-        VBoxContainer stt = Group(speech, I18n.T("Speech to text"), true);
+        VBoxContainer stt = Group(speech, "speech.speech_to_text", I18n.T("Speech to text"), true);
         stt.AddChild(Check("Speech to text: hold the push to talk key and speak to type", options.SpeechToText, v =>
         {
             options.SpeechToText = v;
@@ -255,7 +255,7 @@ public partial class OptionsPanel : PanelContainer
         _recognition = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         _recognition.ItemSelected += index => Apply(() => options.SpeechToTextLanguage = _recognition.GetItemMetadata((int)index).AsString());
         stt.AddChild(Row("Speech to text language", _recognition));
-        VBoxContainer voiced = Group(speech, I18n.T("Languages"), false);
+        VBoxContainer voiced = Group(speech, "speech.languages", I18n.T("Languages"), false);
         voiced.AddChild(new Label { Text = "Languages to voice and recognize (a line in another language is not voiced)", AutowrapMode = TextServer.AutowrapMode.WordSmart });
         var languages = new GridContainer { Columns = 3 };
         foreach ((string code, string name) in SpeechLanguages.All)
@@ -318,8 +318,10 @@ public partial class OptionsPanel : PanelContainer
 
     // A named group of rows that folds: the header has the heading's look with ▾ (open) or ▸ (folded), takes a click across its full width and
     // turns gold under the pointer as a button does; folded, it says how many settings are inside. The rows go in the returned box.
-    private VBoxContainer Group(VBoxContainer page, string title, bool open)
+    // The window remembers a group the player opened or folded against how it starts (PlayOptions.GroupsOpen, by the id).
+    private VBoxContainer Group(VBoxContainer page, string id, string title, bool startsOpen)
     {
+        bool open = _options.GroupsOpen.GetValueOrDefault(id, startsOpen);
         if (page.GetChildCount() > 0)
             page.AddChild(new Control()); // one more separation: 12 above a header that follows rows
         var header = new HBoxContainer { MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.PointingHand };
@@ -344,8 +346,13 @@ public partial class OptionsPanel : PanelContainer
             if (input is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
                 return;
             open = !open;
+            if (open == startsOpen)
+                _options.GroupsOpen.Remove(id);
+            else
+                _options.GroupsOpen[id] = open;
             Show();
             header.AcceptEvent();
+            Changed?.Invoke();
         };
         header.MouseEntered += () => name.AddThemeColorOverride("font_color", MenuStyle.Accent);
         header.MouseExited += () => name.AddThemeColorOverride("font_color", MenuStyle.Heading);

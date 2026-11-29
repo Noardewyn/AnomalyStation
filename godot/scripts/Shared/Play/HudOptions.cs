@@ -2,21 +2,54 @@ using System.Text;
 
 namespace Anomaly.Client.Shared;
 
+/// <summary>Where the two hand boxes stand on the hands' row (<see cref="LiveHud.Hands"/>).</summary>
+public enum HandsArrangement : byte
+{
+    /// <summary>The left hand's box left of the bar and the right hand's right of it (upstream's).</summary>
+    Split,
+
+    /// <summary>DEVIATION(DV780): both boxes side by side in the middle, the bar split round them.</summary>
+    Together,
+}
+
 /// <summary>
 /// The HUD's own options, in the options file as <c>hud.NAME=VALUE</c> lines (<see cref="PlayOptions"/>). Every default draws the HUD as it is
 /// without them and writes no line, so a file that never set one saves as before; each is read every frame, so a change shows at once.
 /// </summary>
 public sealed class HudOptions
 {
+    /// <summary>DV780: where the hand boxes stand (<c>hud.hands</c>), split by default.</summary>
+    public HandsArrangement Hands { get; set; } = HandsArrangement.Split;
+
+    /// <summary>DV780: tg's worn backpack, belt and suit storage slots at the hands' row's ends (<c>hud.storage_slots</c>), off by default.</summary>
+    public bool StorageSlots { get; set; }
+
     public void AppendTo(StringBuilder sb)
     {
+        if (Hands == HandsArrangement.Together)
+            sb.Append("hud.hands=together\n");
+        if (StorageSlots)
+            sb.Append("hud.storage_slots=on\n");
     }
 
     /// <summary>Sets one option by its name after <c>hud.</c>; false with the problem when the name or value is wrong.</summary>
     public bool TrySet(string name, string value, out string problem)
     {
+        problem = null;
         switch (name)
         {
+            case "hands" when value is "split" or "together":
+                Hands = value == "together" ? HandsArrangement.Together : HandsArrangement.Split;
+                return true;
+            case "hands":
+                problem = "expected split or together";
+                return false;
+            case "storage_slots" when value is "on" or "off":
+                StorageSlots = value == "on";
+                return true;
+            case "storage_slots":
+                problem = "expected on or off";
+                return false;
             default:
                 problem = "unknown HUD option";
                 return false;

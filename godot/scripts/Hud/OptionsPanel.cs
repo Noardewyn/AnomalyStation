@@ -470,6 +470,18 @@ public partial class OptionsPanel : PanelContainer
         return label;
     }
 
+    // a short label's explanation as hover text on the whole row and the control in it
+    private static T Tip<T>(T row, string text) where T : Control
+    {
+        row.TooltipText = text;
+        foreach (Node child in row.GetChildren())
+        {
+            if (child is Control control && control is not Label)
+                control.TooltipText = text;
+        }
+        return row;
+    }
+
     // a switch, which reads as on or off on the dark panel (the theme's empty check box hardly shows there)
     private CheckButton Check(string text, bool value, Action<bool> set)
     {

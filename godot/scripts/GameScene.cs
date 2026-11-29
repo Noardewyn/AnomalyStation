@@ -1597,10 +1597,8 @@ public partial class GameScene : Node3D
         ChatFeed.Line feedLine = _chat.Add(styled, App.NowSeconds, links, spans, box);
         TranslateChat(entry, feedLine); // D319
         PingOoc(entry);
-        _lastServerText = plain.Replace('\n', ' ');
-        if (_lastServerText.Length > 120)
-            _lastServerText = _lastServerText.Substring(0, 120);
-        GD.Print($"[anomaly] server: {_lastServerText}");
+        _lastServerText = ServerTextLog.OneLine(plain);
+        GD.Print(ServerTextLog.LineOf(plain)); // the whole text: a long chat line or note is in the log as it came
     }
 
     private string Summary()

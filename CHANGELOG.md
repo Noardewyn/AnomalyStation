@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- The client log keeps long chat lines whole instead of cutting them at 120 characters; messages themselves stay capped at 1,024.
+
 ## [1.19.0-pre-alpha] - 2026-11-29
 
 ### Added

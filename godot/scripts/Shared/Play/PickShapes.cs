@@ -251,8 +251,14 @@ public sealed class PickShape
             if (col < 0 || col >= test.Width || fromBottom < 0 || fromBottom >= test.Height)
                 return false;
             int row = test.Height - 1 - fromBottom;
-            if (test.Pixels[(row * test.Width + col) * 4 + 3] < BillboardMath.PickAlpha)
+            int found = Opaque(test, row, col) ? col : -1;
+            // T5b: the own body for its own eye is met on its middle column only, which falls between the legs facing some ways: the
+            // nearest opaque pixel of the row within OwnBodyReach takes the look (the left one first when both are as near)
+            for (int step = 1; found < 0 && FacesBack && step <= OwnBodyReach; step++)
+                found = Opaque(test, row, col - step) ? col - step : Opaque(test, row, col + step) ? col + step : -1;
+            if (found < 0)
                 return false;
+            u += (found - col) * pixel;
         }
         // The icon square's lower left corner is OriginX, OriginY pixels in from the rectangle's.
         double squareLeft = Rect.Left + OriginX * pixel, squareBottom = Rect.Bottom + OriginY * pixel;
@@ -260,6 +266,12 @@ public sealed class PickShape
         pictureY = (int)Math.Floor((v - squareBottom) / pixel) + 1;
         return true;
     }
+
+    /// <summary>T5b: how many picture pixels to either side a look at the own body (<see cref="FacesBack"/>) on a clear pixel reaches for its nearest opaque one.</summary>
+    public const int OwnBodyReach = 2;
+
+    private static bool Opaque(Raster test, int row, int col)
+        => col >= 0 && col < test.Width && test.Pixels[(row * test.Width + col) * 4 + 3] >= BillboardMath.PickAlpha;
 
     private bool HitBox(in PickRay ray, double maxT, out double t, out double east, out double north, out double up, out byte iconX, out byte iconY)
     {

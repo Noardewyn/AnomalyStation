@@ -57,11 +57,17 @@ public static class UiTokens
     /// <summary>The own sprite is drawn at this many screen pixels per tg pixel at the reference size (a whole number at every size).</summary>
     public const float TabSpritePixels = 6f;
 
-    /// <summary>The gap between two of the panel's slot cells.</summary>
-    public const float TabCellGap = 4f;
+    /// <summary>The gap between two of the panel's slot cells: none, tg's slot pictures carry their own margin.</summary>
+    public const float TabCellGap = 0f;
 
     /// <summary>The gap between the sprite and the slot cells round it.</summary>
-    public const float TabSpriteGap = 12f;
+    public const float TabSpriteGap = 6f;
+
+    /// <summary>The opaque backing behind the character panel's sprite and cells and behind the strip view's target, so the character stands out from the room: the local pill's slate.</summary>
+    public const uint CharacterBack = LocalBack;
+
+    /// <summary>The room between that backing's edge and the sprite and cells it holds.</summary>
+    public const float CharacterBackPad = 4f;
 
     /// <summary>The least side the panel's cells are made where the panel does not fit at a sprite scale of 1, screen pixels; below it the panel is left out.</summary>
     public const float TabCellMinPixels = 12f;
@@ -69,10 +75,13 @@ public static class UiTokens
     // ---- the Tab inventory's right column: the storage panels (StorageColumn; ui-overhaul.md section 12, slice 4B-2) ----
 
     /// <summary>The gap between two storage panels.</summary>
-    public const float StoragePanelGap = 12f;
+    public const float StoragePanelGap = 8f;
 
-    /// <summary>The gap between two cells of a panel's grid.</summary>
-    public const float StorageCellGap = 4f;
+    /// <summary>The gap between two cells of a panel's grid (and of the Nearby strip): none, tg's slot pictures carry their own margin.</summary>
+    public const float StorageCellGap = 0f;
+
+    /// <summary>The gap between two of tg's action buttons in the top-left row and in the actions menu.</summary>
+    public const float ActionCellGap = 4f;
 
     /// <summary>The room between a panel's backing and its header and cells, and between its header and its grid.</summary>
     public const float StoragePanelPad = 4f;
@@ -256,14 +265,14 @@ public static class UiTokens
     /// <summary>... their side ...</summary>
     public const float HotbarSlot = 48f;
 
-    /// <summary>... the gap between two in one group ...</summary>
-    public const float HotbarSlotGap = 4f;
+    /// <summary>... the gap between two in one group: none, tg's slot pictures carry their own margin ...</summary>
+    public const float HotbarSlotGap = 0f;
 
-    /// <summary>... and between two groups (the belt's, the pockets', the ID slot's).</summary>
-    public const float HotbarGroupGap = 12f;
+    /// <summary>... and between the two groups (the belt's 1 to 7; the pockets' and the ID slot's 8, 9 and 0), and between the bar and each hand.</summary>
+    public const float HotbarGroupGap = 16f;
 
-    /// <summary>The hotbar's whole width: ten cells, seven gaps within the groups and two between them.</summary>
-    public const float HotbarWidth = HotbarSlots * HotbarSlot + (HotbarSlots - 3) * HotbarSlotGap + 2 * HotbarGroupGap;
+    /// <summary>The hotbar's whole width: ten cells, eight gaps within the groups and one between them.</summary>
+    public const float HotbarWidth = HotbarSlots * HotbarSlot + (HotbarSlots - 2) * HotbarSlotGap + HotbarGroupGap;
 
     /// <summary>A cell's rim, drawn over tg's slot picture only for <see cref="HotbarRefusedSeconds"/> after a press that did nothing: red.</summary>
     public const uint HotbarRefusedRim = Security;
@@ -296,8 +305,17 @@ public static class UiTokens
     public const float HandInset = 6f;
 
 
-    /// <summary>The gap between a hand box and the hotbar.</summary>
-    public const float HandGap = 8f;
+    /// <summary>The gap between a hand box and the hotbar: a group's gap.</summary>
+    public const float HandGap = HotbarGroupGap;
+
+    // ---- tg's entries still drawn at the bottom right on the human HUD (LiveHud.CornerMetrics) ----
+
+    /// <summary>
+    /// The side of one of tg's tiles there (the combat toggle, the run/walk toggle, the pull button; under Tab the zone selector and the memories
+    /// button): a reference size, so the group keeps its size beside the bar at every screen height (tg's own tile is a fifteenth of the screen's
+    /// height, 72 at 1080 lines and 96 at 1440).
+    /// </summary>
+    public const float CornerTile = 56f;
 
     /// <summary>The swap-hands key cap in the inactive hand box's top outer corner: its height ...</summary>
     public const float SwapCapHeight = 18f;

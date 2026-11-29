@@ -212,12 +212,12 @@ public static class StorageColumn
         panels ??= Array.Empty<StoragePanel>();
         if (column.Width <= 0f || column.Height <= 0f || (panels.Count == 0 && nearby < 0))
             return StorageColumnLayout.None with { Column = column };
-        float pad = Math.Max(1f, MathF.Round(UiTokens.StoragePanelPad * unit)), gap = Math.Max(1f, MathF.Round(UiTokens.StorageCellGap * unit));
+        float pad = Math.Max(1f, MathF.Round(UiTokens.StoragePanelPad * unit)), gap = Math.Max(0f, MathF.Round(UiTokens.StorageCellGap * unit));
         float between = MathF.Round(UiTokens.StoragePanelGap * unit), bar = Math.Max(1f, MathF.Round(UiTokens.StorageScrollBar * unit));
         float line = Math.Max(1f, MathF.Round(UiTokens.StorageLineWidth * unit)), over = Math.Max(between, line);
         cell = MathF.Floor(cell);
         // a column too narrow for one cell of the least size beside a scroll bar has no panels (as the character panel is left out below it)
-        if (column.Width - 2 * pad - bar - gap < UiTokens.TabCellMinPixels)
+        if (column.Width - 2 * pad - bar - pad < UiTokens.TabCellMinPixels) // a pad between the panels and the scroll bar
             return StorageColumnLayout.None with { Column = column };
         (int perRow, float side) = Grid(column.Width, cell, pad, gap);
         float header = HeaderHeight(side, unit);
@@ -307,7 +307,7 @@ public static class StorageColumn
             return (0f, 0f, 0f, default, default);
         float content = Measure(area.Width, cell, unit, pad, gap, between, panels, count);
         bool overflow = content > area.Height;
-        float width = overflow ? area.Width - bar - gap : area.Width;
+        float width = overflow ? area.Width - bar - pad : area.Width;
         if (overflow)
             content = Measure(width, cell, unit, pad, gap, between, panels, count);
         float max = Math.Max(0f, content - area.Height);

@@ -64,10 +64,12 @@ public sealed class SelfDrag
     /// or a window), a panel took the input, something else takes the mouse (<paramref name="overlay"/>: the emote wheel, a radial, the dev
     /// menu, a text field), the left button is no longer down without the release having ended the drag (<paramref name="buttonDown"/> false:
     /// the release went elsewhere, or the window lost the focus), or the own body can no longer be shown (<paramref name="bodyShowable"/>:
-    /// <see cref="LookDown.CanShowOwnBody"/>; death or a stun lays it down). Looking away from the body is the gesture itself and keeps it.
+    /// <see cref="LookDown.CanShowOwnBody"/>; death or a stun lays it down), or the own mob lost control (<paramref name="handsBlocked"/>: the
+    /// server's <see cref="OwnState.HandsBlocked"/>, tg's ClickOn refusing clicks: stunned, paralysed, asleep, in crit, cuffed, also standing).
+    /// Looking away from the body is the gesture itself and keeps it.
     /// </summary>
-    public bool Lost(long ownEntity, bool firstPerson, bool cursorMode, bool panels, bool bodyShowable, bool overlay, bool buttonDown)
-        => Holding && (Pressed.Id != ownEntity || ownEntity == 0 || !firstPerson || cursorMode || panels || !bodyShowable || overlay || !buttonDown);
+    public bool Lost(long ownEntity, bool firstPerson, bool cursorMode, bool panels, bool bodyShowable, bool overlay, bool buttonDown, bool handsBlocked = false)
+        => Holding && (Pressed.Id != ownEntity || ownEntity == 0 || !firstPerson || cursorMode || panels || !bodyShowable || overlay || !buttonDown || handsBlocked);
 
     /// <summary>
     /// The button came up with the crosshair on <paramref name="over"/>: on the own body the click on oneself (<paramref name="release"/>'s

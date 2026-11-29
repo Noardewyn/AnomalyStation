@@ -96,6 +96,27 @@ public class InventoryRulesTests
         Assert.Equal((RadialKind.Examine, ClickButton.Left, ClickModifiers.Shift), (entries[4].Kind, entries[4].Button, entries[4].Modifiers));
         // not in the active hand (the other hand, a slot, a bag): no Use in hand
         Assert.DoesNotContain(InventoryRules.MenuEntries(hints, inActiveHand: false), e => e.Kind == RadialKind.UseInHand);
+        // without the actions known the action entry has no picture (the wheel falls back to its glyph)
+        Assert.True(entries[0].Icon.IsNone);
+    }
+
+    [Fact]
+    public void TheInventoryWheelsActionEntryShowsItsActionButtonsPicture()
+    {
+        var replica = new ReplicaWorld();
+        TableRef internals = replica.LocalAppearance(new AppearanceEntry { IconState = replica.LocalString("internals") });
+        TableRef other = replica.LocalAppearance(new AppearanceEntry { IconState = replica.LocalString("flashlight") });
+        var actions = new ActionsMessage { Buttons = new[] { new ActionButtonState(5, "Toggle Light", false), new ActionButtonState(6, "Set Internals", false) } };
+        var screen = new Dictionary<long, ScreenEntry> { [5] = new ScreenEntry(5, other, null), [6] = new ScreenEntry(6, internals, null) };
+        var hints = new ContextHintsMessage { TargetKind = TargetKind.Screen, Target = 11, Name = "oxygen tank" };
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, "Set Internals", ContextHintAction.Extra));
+        hints.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, "Unknown Action", ContextHintAction.Extra));
+        List<RadialEntry> entries = InventoryRules.MenuEntries(hints, inActiveHand: false, actions, screen);
+        Assert.Equal(internals, entries[0].Icon); // the button of that name, not another
+        Assert.True(entries[1].Icon.IsNone); // no button of that name: none
+        Assert.Equal(RadialKind.Extra, entries[0].Kind); // still a ContextPick of its name
+        // a button whose screen object is not known yet: none
+        Assert.True(InventoryRules.ActionPicture(actions, new Dictionary<long, ScreenEntry>(), "Set Internals").IsNone);
     }
 
     [Theory]

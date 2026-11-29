@@ -79,4 +79,29 @@ public class ScreentipsGameplayTests
         Assert.Contains(new ContextHint(ClickButton.Right, ClickModifiers.None, "Weld shut"), welder);
         Assert.Contains(new ContextHint(ClickButton.Left, ClickModifiers.None, "Repair"), welder);
     }
+
+    // tg's pump context (pump.dm:31): the pump names its Ctrl click and its Alt click, and the Ctrl click the hint names turns it on
+    [Fact]
+    public void A_pump_names_its_ctrl_and_alt_clicks_and_the_ctrl_click_turns_it_on()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 4605, TimeoutSteps = 9000 });
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        var body = (mob_living_carbon_human)w.MobOf(alice);
+        var pump = Beside(w, body, 10, 10, at => Dm.@new<obj_machinery_atmospherics_components_binary_pump>(at));
+        w.Run(Second);
+        var hints = new List<ContextHintsMessage>();
+        alice.Client.ContextHintsReceived += hints.Add;
+        var target = new ClickTarget(TargetKind.Entity, In(w, () => pump.dm_id), 0, 0, 0, 16, 16);
+        Assert.True(alice.Session.Hover(target, w.Now));
+        w.Run(4);
+        List<ContextHint> lines = hints.Last(h => h.Target == target.Id).Hints;
+        string seen = string.Join(" | ", lines.Select(h => $"{h.Button} {h.Modifiers} {h.Label} {h.Action}"));
+        Assert.False(In(w, () => Dm.truthy(pump.on)));
+        Assert.True(lines.Contains(new ContextHint(ClickButton.Left, ClickModifiers.Ctrl, "Turn on")), seen);
+        Assert.True(lines.Contains(new ContextHint(ClickButton.Left, ClickModifiers.Alt, "Maximize target pressure")), seen);
+
+        Assert.True(alice.Session.Click(target, ClickButton.Left, ClickModifiers.Ctrl));
+        w.Run(Second);
+        Assert.True(In(w, () => Dm.truthy(pump.on)), "the Ctrl click the hint names turned the pump on");
+    }
 }

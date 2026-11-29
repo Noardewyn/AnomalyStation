@@ -2365,84 +2365,6 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
     }
 }
 
-// tg: code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:11
-public partial class obj_machinery_atmospherics_components_binary_passive_gate
-{
-    // tg: code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:29
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/binary_devices/passive_gate.dm:29", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:2
-public partial class obj_machinery_atmospherics_components_binary_pressure_valve
-{
-    // tg: code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:21
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:21", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/binary_devices/pump.dm:14
-public partial class obj_machinery_atmospherics_components_binary_pump
-{
-    // tg: code/modules/atmospherics/machinery/components/binary_devices/pump.dm:31
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/binary_devices/pump.dm:31", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:2
-public partial class obj_machinery_atmospherics_components_binary_temperature_gate
-{
-    // tg: code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:25
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/binary_devices/temperature_gate.dm:25", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm:2
-public partial class obj_machinery_atmospherics_components_binary_temperature_pump
-{
-    // tg: code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm:21
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/binary_devices/temperature_pump.dm:21", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:14
-public partial class obj_machinery_atmospherics_components_binary_volume_pump
-{
-    // tg: code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:114
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:114", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:7
 public partial class obj_machinery_atmospherics_components_binary_crystallizer
 {
@@ -2452,32 +2374,6 @@ public partial class obj_machinery_atmospherics_components_binary_crystallizer
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         Dm.Deferred("code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:49", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:2
-public partial class obj_machinery_atmospherics_components_trinary_filter
-{
-    // tg: code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:22
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/trinary_devices/filter.dm:22", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:2
-public partial class obj_machinery_atmospherics_components_trinary_mixer
-{
-    // tg: code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:28
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:28", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
         return default;
     }
 }

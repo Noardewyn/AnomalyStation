@@ -35,9 +35,20 @@ public partial class obj_machinery_atmospherics_components_binary_volume_pump : 
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddComponent(typeof(datum_component_usb_port), typecacheof(Dm.list(typeof(obj_item_circuit_component_atmos_volume_pump)), only_root_path: TRUE)));
-        // register_context() (datums/screentips/atom_context.dm:5): the screentip context of the held tool
-        Dm.Deferred("code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:39", "Initialize: register_context(): screentip contexts (M10+)");
+        // tg: code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:37
+        register_context();
         return dot;
+    }
+
+    // tg: code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:114
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("Turn []", Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = "Maximize transfer rate";
+        if (held_item != null && Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
+            context[SCREENTIP_CONTEXT_LMB] = Dm.text("[]able pressure limits", Dm.truthy(overclocked) ? "En" : "Dis");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/atmospherics/machinery/components/binary_devices/volume_pump.dm:39

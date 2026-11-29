@@ -32,6 +32,10 @@
     "mode": "billboard",
     "scale": 0.34
   },
+  "/obj/item/photo/old": {
+    "mode": "billboard",
+    "scale": 0.69
+  },
   "/obj/machinery/reagentgrinder": {
     "scale": 0.41,
     "y": 0.067

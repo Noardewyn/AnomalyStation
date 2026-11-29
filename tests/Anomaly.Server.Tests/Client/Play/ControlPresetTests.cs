@@ -152,6 +152,50 @@ public class ControlPresetTests
         Assert.Single(errors);
     }
 
+    // DV723, DV724: the SS14-style preset's fill-ins come with it, and go with Classic TG; a player's own change on top is kept
+    [Fact]
+    public void TheFillInsFollowThePresetAndThePlayersOwnChangeIsKept()
+    {
+        var options = new PlayOptions();
+        Assert.Equal(PlayOptions.Ss14FillInsByDefault, options.UseInHandOnSelf);
+        Assert.Equal(PlayOptions.Ss14FillInsByDefault, options.InteractToSit);
+        Assert.DoesNotContain("\nuse_in_hand=", options.ToText());
+        Assert.DoesNotContain("interact_to_sit", options.ToText());
+        options.LoadControlPreset(ControlPreset.ClassicTg);
+        Assert.False(options.UseInHandOnSelf);
+        Assert.False(options.InteractToSit);
+        options.InteractToSit = true; // the player's own choice on top of Classic TG
+        var errors = new List<string>();
+        PlayOptions read = PlayOptions.Parse(options.ToText(), errors);
+        Assert.Empty(errors);
+        Assert.Equal(ControlPreset.ClassicTg, read.ControlPreset);
+        Assert.False(read.UseInHandOnSelf);
+        Assert.True(read.InteractToSit);
+        read.LoadControlPreset(ControlPreset.Default);
+        Assert.Equal(PlayOptions.Ss14FillInsByDefault, read.UseInHandOnSelf); // not set by hand: it follows the preset
+        Assert.True(read.InteractToSit); // set by hand (true): it stays as the player set it
+        Assert.False(PlayOptions.Parse("use_in_hand=item\n", errors).UseInHandOnSelf);
+        Assert.Empty(errors);
+        PlayOptions.Parse("use_in_hand=bite\n", errors);
+        Assert.Single(errors);
+    }
+
+    // a profile saved before this update reads with every setting it had; only the documented new defaults (the fill-ins) are new
+    [Fact]
+    public void AnExistingProfileChangesOnlyByTheDocumentedFillInDefault()
+    {
+        var before = new PlayOptions();
+        before.Bindings.Bind(PlayAction.Rest, "Apostrophe");
+        before.MouseSensitivity = 0.004f;
+        string saved = string.Concat(before.ToText().Split('\n').Where(line => line != "bind.point=").Select(line => line + "\n"));
+        PlayOptions read = PlayOptions.Parse(saved);
+        Assert.Equal(before.ToText(), read.ToText());
+        Assert.Equal(ControlPreset.Default, read.ControlPreset);
+        Assert.Equal(PlayOptions.Ss14FillInsByDefault, read.UseInHandOnSelf);
+        Assert.Equal(PlayOptions.Ss14FillInsByDefault, read.InteractToSit);
+        Assert.False(read.FreeCursorHold); // independent of the preset
+    }
+
     // DV720: each preset keeps the player's own keys; switching never throws them away
     [Fact]
     public void ARebindOnOnePresetSurvivesASwitchToTheOtherAndBack()
@@ -189,6 +233,25 @@ public class ControlPresetTests
         read.LoadControlPreset(ControlPreset.Default);
         Assert.Equal(new[] { "MouseMiddle" }, read.Bindings.KeysOf(PlayAction.Point)); // the other preset untouched
         Assert.Equal(text.Replace("classic_tg_bind.rest=Apostrophe", "classic_tg_bind.rest=U").Replace("control_preset=classic_tg\n", ""), read.ToText());
+    }
+
+    // DV723, DV724: a switch set by hand stays as the player set it across preset changes; one not touched follows the preset
+    [Fact]
+    public void ASwitchSetByHandStaysAcrossPresetChanges()
+    {
+        var options = new PlayOptions();
+        options.UseInHandOnSelf = false; // by hand, on SS14-style
+        options.LoadControlPreset(ControlPreset.ClassicTg);
+        Assert.False(options.UseInHandOnSelf);
+        Assert.False(options.InteractToSit); // follows Classic TG
+        options.LoadControlPreset(ControlPreset.Default);
+        Assert.False(options.UseInHandOnSelf); // still the player's
+        Assert.Equal(PlayOptions.Ss14FillInsByDefault, options.InteractToSit); // follows SS14-style again
+        PlayOptions read = PlayOptions.Parse(options.ToText());
+        Assert.False(read.UseInHandOnSelf);
+        read.LoadControlPreset(ControlPreset.ClassicTg);
+        read.LoadControlPreset(ControlPreset.Default);
+        Assert.False(read.UseInHandOnSelf); // the hand-set value came back from the file as the player's
     }
 
     [Fact]

@@ -22,8 +22,22 @@
   "/obj/item/bodypart/leg/right": {
     "scale": 1.2
   },
+  "/obj/item/card/id/advanced": {
+    "scale": 0.72
+  },
+  "/obj/item/modular_computer/pda/crew/assistant": {
+    "scale": 0.7
+  },
   "/obj/item/photo": {
     "mode": "billboard",
     "scale": 0.34
+  },
+  "/obj/machinery/reagentgrinder": {
+    "scale": 0.41,
+    "y": 0.067
+  },
+  "/obj/structure/flora/bush/large/style_random": {
+    "scale": 0.75,
+    "y": -0.926
   }
 }

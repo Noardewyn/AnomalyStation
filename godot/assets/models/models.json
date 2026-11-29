@@ -8754,7 +8754,7 @@
       "source": {"width": 0.9, "height": 0.9},
       "fit": {"width": "uniform", "height": 1.2},
       "overlayFrames": true,
-      "offset": [0, 0, -1.0],
+      "offset": [ 0, -0.295, -1 ],
       "parts": {
         "model": {"file": "structures/warning_sign/warning_sign_space.glb"}
       }
@@ -11909,6 +11909,7 @@
     },
     {
       "id": "operating_table",
+      "scale": 0.878,
       "icons": ["icons/obj/medical/surgery_table.dmi"],
       "states": ["surgery_table"],
       "rule": "single",
@@ -13568,6 +13569,7 @@
     },
     {
       "id": "food_processor",
+      "offset": [ 0, -0.716, 0.752 ],
       "dir": {"awayFromWall": true},
       "icons": ["icons/obj/machines/kitchen.dmi"],
       "states": ["processor", "processor_open"],

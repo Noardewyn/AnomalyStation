@@ -390,7 +390,7 @@ public partial class GameScene : Node3D
         minimapChrome.Place(new Vector2(0.25f, 1.4f) * tile, Vector2.One * MinimapPanel.Side);
         _console = new DevConsolePanel();
         ui.AddChild(_console);
-        _console.Bind(_consoleModel, _options.Bindings, new WindowChrome(_console, "dev_console", _options, SaveOptions));
+        _console.Bind(_consoleModel, () => _options.Bindings, new WindowChrome(_console, "dev_console", _options, SaveOptions));
         _console.Submitted += OnConsoleSubmitted;
         _consoleModel.Interface = InterfaceCommand;
         _optionsPanel = new OptionsPanel();

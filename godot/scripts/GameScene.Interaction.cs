@@ -927,6 +927,9 @@ public partial class GameScene
                     _session.MouseDown(_target, ClickButton.Middle, modifiers, _aim, App.NowSeconds);
                 ClickAtCrosshair(ClickButton.Middle, modifiers);
                 break;
+            case PlayAction.Point:
+                OnInteractionKey(action); // DV722: Point bound to a mouse button is the Point key
+                break;
         }
     }
 
@@ -1596,6 +1599,10 @@ public partial class GameScene
             case PlayAction.Examine:
                 // tg's shift-click on what is under the crosshair (ShiftClickOn -> examinate), with a modifier held on top of the binding
                 ClickAtCrosshair(ClickButton.Left, KeyBindings.ModifiedClick(PlayAction.Examine, _pressExtraShift, _pressExtraCtrl));
+                break;
+            case PlayAction.Point:
+                // DEVIATION(DV722): Point is a key of its own, sent as tg's shift-middle-click on what is under the crosshair (ShiftMiddleClickOn -> pointed)
+                ClickAtCrosshair(ClickButton.Middle, ClickModifiers.Shift);
                 break;
         }
     }

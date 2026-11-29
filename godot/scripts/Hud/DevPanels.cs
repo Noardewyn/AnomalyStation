@@ -19,7 +19,7 @@ public partial class DevConsolePanel : PanelContainer
     private const int VisibleLines = 12;
 
     private DevConsoleModel _model;
-    private KeyBindings _bindings;
+    private Func<KeyBindings> _bindings; // read at each key: a control preset or "Default keys" replaces the layout
     private ConsoleLineEdit _line;
     private WheelScrollContainer _scroll;
     private RichTextLabel _log;
@@ -43,7 +43,7 @@ public partial class DevConsolePanel : PanelContainer
     /// <summary>The console is open and has the keyboard.</summary>
     public bool IsOpen => Visible;
 
-    public void Bind(DevConsoleModel model, KeyBindings bindings, WindowChrome chrome)
+    public void Bind(DevConsoleModel model, Func<KeyBindings> bindings, WindowChrome chrome)
     {
         _model = model;
         _bindings = bindings;
@@ -216,7 +216,7 @@ public partial class DevConsolePanel : PanelContainer
     {
         if (@event is not InputEventKey { Pressed: true } key)
             return;
-        if (key.PhysicalKeycode == Key.Escape || _bindings.Has(PlayAction.Console, key.PhysicalKeycode.ToString()))
+        if (key.PhysicalKeycode == Key.Escape || _bindings().Has(PlayAction.Console, key.PhysicalKeycode.ToString()))
         {
             Close();
             _line.AcceptEvent();

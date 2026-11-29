@@ -1,0 +1,185 @@
+using System.Collections.Generic;
+using System.Linq;
+using Anomaly.Client.Shared;
+
+namespace Anomaly.Server.Tests.Client.Play;
+
+/// <summary>DV720: the control presets. Default is the port's own keys, untouched; Classic TG is loaded by choice.</summary>
+public class ControlPresetTests
+{
+    private static Dictionary<string, string> KeysById(KeyBindings keys) =>
+        Enum.GetValues<PlayAction>().ToDictionary(KeyBindings.IdOf, action => string.Join(',', keys.KeysOf(action)));
+
+    [Fact]
+    public void ANewPlayerHasTheDefaultKeysAndNoPresetLines()
+    {
+        var options = new PlayOptions();
+        Assert.Equal(ControlPreset.Default, options.ControlPreset);
+        Assert.Equal(KeysById(KeyBindings.Defaults()), KeysById(options.Bindings));
+        Assert.Equal(KeysById(KeyBindings.Defaults()), KeysById(KeyBindings.Preset(ControlPreset.Default)));
+        Assert.Empty(options.Bindings.KeysOf(PlayAction.Point));
+        string text = options.ToText();
+        Assert.DoesNotContain("control_preset", text);
+    }
+
+    [Fact]
+    public void AProfileSavedBeforeThePresetsKeepsItsKeysAndStaysDefault()
+    {
+        // such a file has every bind.* line of its time and no preset line; the player's own key is among them
+        var before = new PlayOptions();
+        before.Bindings.Bind(PlayAction.Rest, "Apostrophe");
+        string saved = string.Concat(before.ToText().Split('\n').Where(line => line != "bind.point=").Select(line => line + "\n"));
+        var errors = new List<string>();
+        PlayOptions read = PlayOptions.Parse(saved, errors);
+        Assert.Empty(errors);
+        Assert.Equal(ControlPreset.Default, read.ControlPreset);
+        Assert.Equal(KeysById(before.Bindings), KeysById(read.Bindings));
+        Assert.Equal(before.ToText(), read.ToText());
+    }
+
+    // The keys of KeyBindings.Defaults() before the SS14-style defaults, written out for the actions that still exist.
+    private const string EarlierKeys =
+        "move_forward=W,Up;move_back=S,Down;move_left=A,Left;move_right=D,Right;rest=U;toggle_move_intent=C;toggle_combat_mode=F;"
+        + "primary_click=MouseLeft;secondary_click=MouseRight;middle_click=MouseMiddle;drop_item=Q;throw_mode=R;swap_hand=X;"
+        + "activate_in_hand=Z;quick_equip=E;hold_throw=;cursor_mode=Tab;examine=V;stop_pulling=Delete;pull=H;resist=B;say=T;radio=Y;"
+        + "me=M;ooc=O;pray=P;emote_wheel=J;chat_window=Shift_T;view_pet_commands=Shift;close_windows=Shift_Escape;"
+        + "inventory=I;push_to_talk=N;push_to_talk_typing=Alt;move_up_level=Space;move_down_level=Ctrl;"
+        + "action_button1=Key1,Kp1;action_button2=Key2,Kp2;action_button3=Key3,Kp3;action_button4=Key4,Kp4;action_button5=Key5,Kp5;"
+        + "action_button6=Key6,Kp6;action_button7=Key7,Kp7;action_button8=Key8,Kp8;action_button9=Key9,Kp9;console=Quoteleft;"
+        + "options=F10;dev_menu=Backslash;camera_mode=F1;third_person_view=F5;ceiling=F2;names=F3;debug_hud=F4;hide_interface=F6;"
+        + "flashlight=L;scoreboard=K;fullscreen=F12";
+
+    [Fact]
+    public void ClassicTgIsTheEarlierKeySetAndNoKeyServesTwoActions()
+    {
+        KeyBindings classic = KeyBindings.ClassicTg();
+        Dictionary<string, string> keys = KeysById(classic);
+        foreach (string[] pair in EarlierKeys.Split(';').Select(pair => pair.Split('=')))
+            Assert.True(pair[1] == keys[pair[0]], $"{pair[0]}: expected '{pair[1]}', got '{keys[pair[0]]}'");
+        // the newer actions whose default key an earlier action takes back are left unbound
+        foreach (PlayAction freed in new[] { PlayAction.WorldInteract, PlayAction.LanguageMenu, PlayAction.Navigate, PlayAction.ActionsMenu, PlayAction.Hotbar1, PlayAction.Hotbar9 })
+            Assert.Empty(classic.KeysOf(freed));
+        // the others keep the default
+        Assert.Equal(new[] { "Key0", "Kp0" }, classic.KeysOf(PlayAction.Hotbar10));
+        Assert.Equal(new[] { "Alt_E" }, classic.KeysOf(PlayAction.AltInteract));
+        Assert.Equal(new[] { "Shift_E" }, classic.KeysOf(PlayAction.QuickEquipBelt));
+        Assert.Equal(new[] { "Ctrl_MouseLeft" }, classic.KeysOf(PlayAction.QuickTransfer));
+        var seen = new HashSet<string>();
+        foreach (PlayAction action in Enum.GetValues<PlayAction>())
+            foreach (string key in classic.KeysOf(action))
+                Assert.True(seen.Add(key), key + " is bound twice");
+        Assert.Equal(PlayAction.Examine, classic.ActionOfPress("V", shift: false));
+        Assert.Equal(PlayAction.PrimaryClick, classic.ActionOfPress("MouseLeft", shift: true)); // Shift held to run still clicks
+    }
+
+    // DV722
+    [Fact]
+    public void PointIsItsOwnKeyAndTakesTheMiddleButtonFromTheSwapOfHandsWhenBoundThere()
+    {
+        KeyBindings keys = KeyBindings.Defaults();
+        Assert.Empty(keys.KeysOf(PlayAction.Point));
+        Assert.Equal(PlayAction.MiddleClick, keys.ActionOf("MouseMiddle"));
+        Assert.Equal(PlayAction.MiddleClick, keys.Bind(PlayAction.Point, "MouseMiddle"));
+        Assert.Equal(PlayAction.Point, keys.ActionOf("MouseMiddle"));
+        Assert.Equal(new[] { "X" }, keys.KeysOf(PlayAction.SwapHand));
+        Assert.Equal("point", KeyBindings.IdOf(PlayAction.Point));
+        var options = new PlayOptions();
+        options.Bindings.Bind(PlayAction.Point, "MouseMiddle");
+        PlayOptions read = PlayOptions.Parse(options.ToText());
+        Assert.Equal(PlayAction.Point, read.Bindings.ActionOf("MouseMiddle"));
+        Assert.Empty(read.Bindings.KeysOf(PlayAction.MiddleClick));
+    }
+
+    // DV722: the Settings capture's rule (what OptionsPanel asks of a mouse press, not Bind): Point takes the plain middle button, never the left
+    // or right one, which are the primary and secondary clicks, nor a modified middle press (Shift with the middle click already points)
+    [Fact]
+    public void TheCaptureTakesThePlainMiddleButtonForPointAndNoOtherButton()
+    {
+        Assert.Equal("MouseMiddle", KeyBindings.MouseBindingName(PlayAction.Point, "MouseMiddle", shift: false, ctrl: false));
+        Assert.Null(KeyBindings.MouseBindingName(PlayAction.Point, "MouseLeft", shift: false, ctrl: false));
+        Assert.Null(KeyBindings.MouseBindingName(PlayAction.Point, "MouseRight", shift: false, ctrl: false));
+        Assert.Null(KeyBindings.MouseBindingName(PlayAction.Point, "MouseMiddle", shift: true, ctrl: false));
+        Assert.Null(KeyBindings.MouseBindingName(PlayAction.Point, "MouseMiddle", shift: false, ctrl: true));
+        Assert.Equal("MouseMiddle", KeyBindings.MouseBindingName(PlayAction.MiddleClick, "MouseMiddle", shift: false, ctrl: false)); // as before
+        Assert.Empty(KeyBindings.Defaults().KeysOf(PlayAction.Point)); // still unbound by default
+    }
+
+    [Theory]
+    [InlineData(ControlPreset.ClassicTg, "classic_tg")]
+    public void AChosenPresetLoadsItsKeysAndSurvivesTheFile(ControlPreset preset, string id)
+    {
+        var options = new PlayOptions();
+        options.Bindings.Bind(PlayAction.Say, "Apostrophe"); // loading a preset replaces the player's keys, as "Default keys" does
+        options.LoadControlPreset(preset);
+        Assert.Equal(KeysById(KeyBindings.Preset(preset)), KeysById(options.Bindings));
+        string text = options.ToText();
+        Assert.Contains("control_preset=" + id + "\n", text);
+        var errors = new List<string>();
+        PlayOptions read = PlayOptions.Parse(text, errors);
+        Assert.Empty(errors);
+        Assert.Equal(preset, read.ControlPreset);
+        Assert.Equal(KeysById(options.Bindings), KeysById(read.Bindings));
+        Assert.Equal(text, read.ToText());
+    }
+
+    [Fact]
+    public void ThePlayersOwnChangesOnTopOfAPresetSurviveTheFile()
+    {
+        var options = new PlayOptions();
+        options.LoadControlPreset(ControlPreset.ClassicTg);
+        options.Bindings.Bind(PlayAction.Rest, "Apostrophe");
+        PlayOptions read = PlayOptions.Parse(options.ToText());
+        Assert.Equal(ControlPreset.ClassicTg, read.ControlPreset);
+        Assert.Equal(new[] { "Apostrophe" }, read.Bindings.KeysOf(PlayAction.Rest));
+        Assert.Equal(new[] { "V" }, read.Bindings.KeysOf(PlayAction.Examine));
+    }
+
+    // DV720: each preset keeps the player's own keys; switching never throws them away
+    [Fact]
+    public void ARebindOnOnePresetSurvivesASwitchToTheOtherAndBack()
+    {
+        var options = new PlayOptions();
+        options.Bindings.Bind(PlayAction.Point, "MouseMiddle"); // on SS14-style (the default)
+        options.LoadControlPreset(ControlPreset.ClassicTg);
+        Assert.Equal(KeysById(KeyBindings.ClassicTg()), KeysById(options.Bindings)); // Classic TG's own stock keys the first time
+        options.Bindings.Bind(PlayAction.Rest, "Apostrophe"); // on Classic TG
+        options.LoadControlPreset(ControlPreset.Default);
+        Assert.Equal(new[] { "MouseMiddle" }, options.Bindings.KeysOf(PlayAction.Point));
+        Assert.Equal(new[] { "C" }, options.Bindings.KeysOf(PlayAction.Rest)); // Classic TG's rebind stays on Classic TG
+        options.LoadControlPreset(ControlPreset.ClassicTg);
+        Assert.Equal(new[] { "Apostrophe" }, options.Bindings.KeysOf(PlayAction.Rest));
+        Assert.Empty(options.Bindings.KeysOf(PlayAction.Point));
+    }
+
+    [Fact]
+    public void BothPresetsRebindsSurviveARestartAndDefaultKeysResetsOnlyOne()
+    {
+        var options = new PlayOptions();
+        options.Bindings.Bind(PlayAction.Point, "MouseMiddle");
+        options.LoadControlPreset(ControlPreset.ClassicTg);
+        options.Bindings.Bind(PlayAction.Rest, "Apostrophe");
+        string text = options.ToText();
+        Assert.Contains("bind.point=MouseMiddle\n", text); // the default preset's layout: the bind.* lines, as before the presets
+        Assert.Contains("classic_tg_bind.rest=Apostrophe\n", text);
+        var errors = new List<string>();
+        PlayOptions read = PlayOptions.Parse(text, errors);
+        Assert.Empty(errors);
+        Assert.Equal(ControlPreset.ClassicTg, read.ControlPreset);
+        Assert.Equal(new[] { "Apostrophe" }, read.Bindings.KeysOf(PlayAction.Rest));
+        read.Bindings = KeyBindings.Preset(read.ControlPreset); // "Default keys", on Classic TG
+        Assert.Equal(new[] { "U" }, read.Bindings.KeysOf(PlayAction.Rest));
+        read.LoadControlPreset(ControlPreset.Default);
+        Assert.Equal(new[] { "MouseMiddle" }, read.Bindings.KeysOf(PlayAction.Point)); // the other preset untouched
+        Assert.Equal(text.Replace("classic_tg_bind.rest=Apostrophe", "classic_tg_bind.rest=U").Replace("control_preset=classic_tg\n", ""), read.ToText());
+    }
+
+    [Fact]
+    public void AnUnknownPresetIsAnErrorAndLeavesTheKeysAlone()
+    {
+        var errors = new List<string>();
+        PlayOptions read = PlayOptions.Parse("bind.rest=Apostrophe\ncontrol_preset=goon\n", errors);
+        Assert.Single(errors);
+        Assert.Equal(ControlPreset.Default, read.ControlPreset);
+        Assert.Equal(new[] { "Apostrophe" }, read.Bindings.KeysOf(PlayAction.Rest));
+    }
+}

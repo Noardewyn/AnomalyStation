@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Controls: a Classic TG key preset beside the default keys, and a bindable Point key.
+
 ## [1.19.0-pre-alpha] - 2026-11-29
 
 ### Added

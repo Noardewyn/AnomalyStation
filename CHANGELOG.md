@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Items no longer stay drawn in your hand after moving them to a worn slot (update_held_items() was missing). /tg/ faithful.
+
 ## [1.19.0-pre-alpha] - 2026-11-29
 
 ### Added

@@ -15,6 +15,7 @@ public class TabInventoryTests
     private static readonly LiveHudRole[] TgBottomRight =
     {
         LiveHudRole.CombatToggle, LiveHudRole.MoveIntent, LiveHudRole.Pull, LiveHudRole.ZoneSelector, LiveHudRole.Memories, LiveHudRole.AreaCreator,
+        LiveHudRole.Resist, LiveHudRole.Rest, LiveHudRole.Crafting, LiveHudRole.Language,
     };
 
     private static readonly string[] TgStatus =
@@ -38,7 +39,7 @@ public class TabInventoryTests
     private static HudRect Place(string loc, HudMetrics metrics) => ScreenLoc.Place(Parse(loc), metrics, 32, 32, 0, 0, out _);
 
     private static List<(string Name, HudRect Rect)> TgDrawn(HudMetrics metrics, LiveHudLayout vitals, int actionRows)
-        => TgBottomRight.Select(role => (role.ToString(), LiveHud.CornerSquare(role, metrics, vitals).Value))
+        => TgBottomRight.Select(role => (role.ToString(), LiveHud.DrawnPart(role, LiveHud.CornerSquare(role, metrics, vitals).Value)))
             .Concat((vitals.Vitals ? Array.Empty<string>() : TgStatus).Concat(ActionButtons(actionRows)).Select(loc => (loc, Place(loc, metrics)))).ToList();
 
     private static bool Overlaps(HudRect a, HudRect b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
@@ -61,23 +62,24 @@ public class TabInventoryTests
         // the chat column: the left 28 % (538 of 1920), from 8 under tg's action buttons (the first row and the palette button under it, its bottom at
         // 133) to 8 over the bottom row's top line (the active hand box's top, 992)
         Assert.Equal(new HudRect(0, 141, 538, 843), tab.Chat);
-        // the panel centred in the middle column (538 to 1229) between the same lines: the sprite at 6 screen pixels per tg pixel (192 across) ...
-        Assert.Equal(6, tab.SpriteScale);
-        Assert.Equal(new HudRect(787, 514, 192, 192), tab.Sprite);
-        Assert.Equal(1f, tab.CellUnit);
-        // ... and the cells of the bar's size (48), side by side and 6 from the sprite: above it the ears, the head and the eyes, under them the mask
-        // and the neck; left of it the suit, the uniform and the gloves; right of it the back, suit storage and the belt; under it the shoes
+        // the panel centred in the middle column (538 to 1229) between the same lines, at 1.5 times the bar's size: the sprite at 9 screen pixels per
+        // tg pixel (288 across) ...
+        Assert.Equal(9, tab.SpriteScale);
+        Assert.Equal(new HudRect(739, 490, 288, 288), tab.Sprite);
+        Assert.Equal(1.5f, tab.CellUnit);
+        // ... and the cells at 1.5 times the bar's (72), side by side and 9 from the sprite: above it the ears, the head and the eyes, under them the
+        // mask and the neck; left of it the suit, the uniform and the gloves; right of it the back, suit storage and the belt; under it the shoes
         HudRect[] expected =
         {
-            new(811, 364, 48, 48), new(859, 364, 48, 48), new(907, 364, 48, 48), // ears, head, eyes
-            new(859, 412, 48, 48), new(859, 460, 48, 48), // mask, neck
-            new(733, 538, 48, 48), new(733, 586, 48, 48), new(733, 634, 48, 48), // suit, uniform, gloves
-            new(985, 538, 48, 48), new(985, 586, 48, 48), new(985, 634, 48, 48), // back, suit storage, belt
-            new(859, 712, 48, 48), // shoes
+            new(775, 265, 72, 72), new(847, 265, 72, 72), new(919, 265, 72, 72), // ears, head, eyes
+            new(847, 337, 72, 72), new(847, 409, 72, 72), // mask, neck
+            new(658, 526, 72, 72), new(658, 598, 72, 72), new(658, 670, 72, 72), // suit, uniform, gloves
+            new(1036, 526, 72, 72), new(1036, 598, 72, 72), new(1036, 670, 72, 72), // back, suit storage, belt
+            new(847, 787, 72, 72), // shoes
         };
         Assert.Equal(expected, tab.Cells);
-        // the opaque backing behind them, 4 round the sprite and the cells (300 x 396)
-        Assert.Equal(new HudRect(729, 360, 308, 404), tab.Backing);
+        // the see-through backing behind them, 6 round the sprite and the cells
+        Assert.Equal(new HudRect(652, 259, 462, 606), tab.Backing);
         // with no action buttons the chat and the panel stand where they do with one row (under the palette button's place), so they do not jump when
         // the first button comes; a second row (the palette under it) moves the chat's top down
         TabInventoryLayout none = Reference(actionRows: 0), two = Reference(actionRows: 2);
@@ -153,19 +155,21 @@ public class TabInventoryTests
                 ours.AddRange(tab.Cells.Select((c, i) => ($"cell {i}", c)));
                 foreach ((string name, HudRect rect) in ours.Skip(1))
                     Assert.True(rect.Left >= split && rect.Right <= end, $"{at}: {name} {rect} out of the middle column {split}..{end}");
-                // the sprite a whole number of screen pixels per tg pixel; the cells square, of the bar's size unless the sprite is at 1 already
+                // the sprite a whole number of screen pixels per tg pixel; the cells square, at 1.5 times the bar's size unless the sprite is at 1 already
                 Assert.True(tab.SpriteScale >= 1 && tab.Sprite.Width == 32 * tab.SpriteScale && tab.Sprite.Height == tab.Sprite.Width, $"{at}: sprite {tab.Sprite} at {tab.SpriteScale}");
-                float bar = LiveHud.BarCell(hands, 1).Width;
+                float bar = MathF.Round(LiveHud.BarCell(hands, 1).Width * UiTokens.TabPanelGrowth);
                 foreach (HudRect cell in tab.Cells)
                 {
                     // (where the bar's own cells are smaller than the least the panel shrinks to, a 4:3 screen at the largest scales, they are the bar's)
                     Assert.True(cell.Width == cell.Height && cell.Width >= Math.Min(bar, UiTokens.TabCellMinPixels) && cell.Width <= bar, $"{at}: cell {cell}");
-                    Assert.True(cell.Width == bar || tab.SpriteScale == 1, $"{at}: cells made smaller with the sprite at {tab.SpriteScale}");
+                    // smaller with the sprite, in proportion (below a sprite of 1 the cells alone)
+                    int natural = Math.Max(1, (int)Math.Round(UiTokens.TabSpritePixels * UiTokens.TabPanelGrowth * UiTokens.Unit(metrics), MidpointRounding.AwayFromZero));
+                    Assert.True(tab.SpriteScale == 1 || cell.Width == Math.Max(UiTokens.TabCellMinPixels, MathF.Round(bar * tab.SpriteScale / natural)), $"{at}: cell {cell} at sprite {tab.SpriteScale}");
                 }
                 // the bar, the hands, the vitals and every chip's place, ours too
                 ours.AddRange(new[] { ("left hand", hands.Left), ("right hand", hands.Right), ("hotbar", hands.Hotbar), ("doll", vitals.Doll) });
                 if (vitals.Vitals)
-                    ours.AddRange(new[] { ("health", vitals.Health), ("mood", vitals.Mood) });
+                    ours.AddRange(new[] { ("health", vitals.Health), ("mood", vitals.Mood), ("stamina", vitals.Stamina) });
                 ours.AddRange(Enumerable.Range(1, HotbarMessage.CellCount).Select(c => ($"bar cell {c}", LiveHud.BarCell(hands, c))));
                 foreach ((string name, HudRect rect) in ours.Take(2 + TabInventory.CellCount))
                 {
@@ -305,22 +309,23 @@ public class TabInventoryTests
     [Fact]
     public void ThePanelStepsTheSpriteDownThenShrinksTheCellsWhereItDoesNotFitTheHeight()
     {
-        // a low wide screen at a large scale: the sprite at less than its scale for the unit, the cells smaller only once the sprite is at 1
+        // a low wide screen at a large scale: the sprite at less than its scale for the unit and the cells smaller with it, in proportion; below a
+        // sprite of 1 the cells alone
         var seen = new HashSet<string>();
         foreach (object[] row in LiveHudTests.HandScreens())
         {
             var metrics = new HudMetrics((int)row[0], (int)row[1], (float)row[2]);
             HandsLayout hands = LiveHud.Hands(metrics, true, false, tab: true);
             TabInventoryLayout tab = TabInventory.Layout(metrics, hands, LiveHud.Layout(metrics, human: true), Array.Empty<HudRect>());
-            int natural = Math.Max(1, (int)Math.Round(UiTokens.TabSpritePixels * UiTokens.Unit(metrics), MidpointRounding.AwayFromZero));
+            int natural = Math.Max(1, (int)Math.Round(UiTokens.TabSpritePixels * UiTokens.TabPanelGrowth * UiTokens.Unit(metrics), MidpointRounding.AwayFromZero));
             Assert.True(tab.SpriteScale <= natural);
             if (tab.SpriteScale < natural)
                 seen.Add("stepped");
-            if (tab.Cells[0].Width < LiveHud.BarCell(hands, 1).Width)
-            {
-                Assert.Equal(1, tab.SpriteScale);
+            float full = MathF.Round(LiveHud.BarCell(hands, 1).Width * UiTokens.TabPanelGrowth);
+            if (tab.SpriteScale > 1)
+                Assert.Equal(Math.Max(UiTokens.TabCellMinPixels, MathF.Round(full * tab.SpriteScale / natural)), tab.Cells[0].Width);
+            if (tab.Cells[0].Width < full)
                 seen.Add("shrunk");
-            }
         }
         Assert.Contains("stepped", seen);
     }

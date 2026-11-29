@@ -190,6 +190,8 @@ public sealed partial class ServerHost
                 return DevCommands.Reboot(dev.Number, requester, dev.Mode == "now");
             case DevVerb.ChangeMap:
                 return ChangeMap(dev.Mode, requester);
+            case DevVerb.ForceNukies:
+                return ForceNukies(dev.Mode != "off", requester);
             case DevVerb.Breach:
             case DevVerb.Patch:
             case DevVerb.Valve:

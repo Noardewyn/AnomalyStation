@@ -502,7 +502,7 @@ public partial class GameScene
         UpdateDragIcon(now);
 
         Vector2 size = GetViewport().GetVisibleRect().Size;
-        var metrics = new HudMetrics(size.X, size.Y, _options.UiScale);
+        var metrics = _options.HudMetricsAt(size.X, size.Y);
         _viewModel.Update(now, _handsShown, _feed.OwnEntity, HeldHolder());
         // slice 4C-2: tg's storage window is never shown on the human HUD: the Tab inventory shows the storage open (the other container's panel)
         _storageWindow.Withheld = _hudLayer.HumanHud;
@@ -594,7 +594,7 @@ public partial class GameScene
     private void UpdateFeedback(double now, Camera3D camera, bool aiming, bool pointerAim)
     {
         Vector2 view = GetViewport().GetVisibleRect().Size;
-        var metrics = new HudMetrics(view.X, view.Y, _options.UiScale);
+        var metrics = _options.HudMetricsAt(view.X, view.Y);
         _chatLines.Metrics = metrics;
         // ui-overhaul.md section 6: the prompts stand beside the crosshair, or beside the free pointer when it aims at the world (cursor mode)
         _chatLines.PromptAnchor = pointerAim ? GetViewport().GetMousePosition() : view / 2f;
@@ -1261,7 +1261,7 @@ public partial class GameScene
             return;
         }
         Vector2 view = GetViewport().GetVisibleRect().Size;
-        float scale = new HudMetrics(view.X, view.Y, _options.UiScale).PixelScale; // the HUD's own pixel size, as a slot draws the item
+        float scale = _options.HudMetricsAt(view.X, view.Y).PixelScale; // the HUD's own pixel size, as a slot draws the item
         var size = new Vector2(composed.PixelWidth, composed.PixelHeight) * scale;
         Vector2 pointer = self ? view / 2f : GetViewport().GetMousePosition();
         _dragIcon.Texture = composed.Texture;
@@ -1726,7 +1726,7 @@ public partial class GameScene
         // (in the map editor every key is the editor's: the push-to-talk key, N, was taken from its text fields, and the microphone started)
         if (!_leaving && !EditorOn && @event is InputEventKey talk && PushToTalkInput(talk))
             return; // D307
-        // the fullscreen key (F11) works over every window and menu (a player's report: not in the options): taken here before the GUI and OnKey's early returns;
+        // the fullscreen key (F12) works over every window and menu (a player's report: not in the options): taken here before the GUI and OnKey's early returns;
         // the options panel's key capture (a child, its _Input runs first) has already taken a key being bound
         if (!_leaving && @event is InputEventKey { Pressed: true, Echo: false } full && _options.Bindings.ActionOfPress(full.PhysicalKeycode.ToString(), full.ShiftPressed, full.CtrlPressed) == PlayAction.Fullscreen)
         {

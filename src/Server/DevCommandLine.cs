@@ -80,6 +80,9 @@ public enum DevVerb : byte
     /// <summary><c>changemap [MAP]</c> is tg's admin Change Map: the next round loads MAP; without one, the maps.</summary>
     ChangeMap,
 
+    /// <summary>DV704: <c>forcenukies [off]</c>: the next roundstart with at least 5 ready players runs the nuclear operatives (off: cancelled).</summary>
+    ForceNukies,
+
     /// <summary>M4b slice 1 (D134): <c>breach WHO|X Y [Z]</c> opens the turf WHO faces, or the turf at X Y Z, to space.</summary>
     Breach,
 
@@ -405,6 +408,7 @@ public static class DevCommandLine
         + "  reboot [SECONDS]                         tg's admin Reboot World: the world reboots after SECONDS (default 1) into the next round\n"
         + "  reboot now                               tg's Hard Restart: the world reboots at once, with no countdown\n"
         + "  changemap [MAP]                          tg's admin Change Map: the next round loads MAP (without one: the maps)\n"
+        + "  forcenukies [off]                        the next roundstart with 5+ ready players runs the nuclear operatives (off: cancel)\n"
         + "  give WHO TYPE                            a new item of tg's TYPE (/obj/item/...) in WHO's hands (D130; /obj/item/card/id/advanced/debug: all access)\n"
         + "  drop WHO SLOT                            drops what WHO wears in SLOT (back, suit, head, mask, ...) to the floor (tg's dropItemToGround)\n"
         + "  outfit [WHO] TYPE                        tg's admin Select equipment: equipOutfit of a /datum/outfit type (/datum/outfit/job/security)\n"
@@ -1106,6 +1110,10 @@ public static class DevCommandLine
                 if (w.Length > 2) return Fail("usage: changemap [MAP]", out error);
                 command = new DevCommand(verb, Mode: w.Length == 2 ? w[1] : null);
                 return true;
+            case DevVerb.ForceNukies:
+                if (w.Length > 2 || (w.Length == 2 && w[1] != "off")) return Fail("usage: forcenukies [off]", out error);
+                command = new DevCommand(verb, Mode: w.Length == 2 ? w[1] : null);
+                return true;
             case DevVerb.StartNow:
                 if (w.Length != 1) return Fail("usage: startnow", out error);
                 command = new DevCommand(verb);
@@ -1246,6 +1254,7 @@ public static class DevCommandLine
             case "shuttle": verb = DevVerb.Shuttle; return true;
             case "reboot": verb = DevVerb.Reboot; return true;
             case "changemap": verb = DevVerb.ChangeMap; return true;
+            case "forcenukies": verb = DevVerb.ForceNukies; return true;
             case "give": verb = DevVerb.Give; return true;
             case "outfit": verb = DevVerb.Outfit; return true;
             case "antag": verb = DevVerb.Antag; return true;

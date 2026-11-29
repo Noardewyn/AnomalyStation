@@ -201,7 +201,7 @@ public static class KeyChips
     /// </summary>
     public static HudRect PromptBlock(HudMetrics metrics, int lines, float width, float anchorX, float anchorY, float reach, float rightEdge = float.PositiveInfinity)
     {
-        float u = UiTokens.Unit(metrics);
+        float u = UiTokens.TipUnit(metrics);
         float margin = UiTokens.ScreenMargin * u;
         float height = PromptHeight(lines) * u;
         float gap = Math.Max(0f, reach) + UiTokens.PromptOffsetX * u;

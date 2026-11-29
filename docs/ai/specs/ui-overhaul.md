@@ -173,7 +173,7 @@ an existing function. Saved options files keep the keys their player had.
 | Console | ` | ShowDebugConsole: ~ | unchanged (the same key) |
 | Debug HUD | F4 | ShowDebugMonitors: F3 | F3 |
 | Hide interface | F6 | HideUI: Shift+F4 | Shift+F4 |
-| Fullscreen | F12 | ToggleFullscreen: F11 | F11 |
+| Fullscreen | F12 | ToggleFullscreen: F11 | F11, back to F12 after the playtest of 2026-11-29 |
 | Names | F3 | none | F4 |
 | Pet commands (held) | Shift | none; Shift is Walk | J |
 | Cursor mode / Tab overlay | Tab | none in play | unchanged |
@@ -2170,3 +2170,34 @@ commit after the contributor's sign-off; a new deviation row, DV697, for the sea
 - Numbers: three upstream releases in a day each took the protocol version, message ids and deviation numbers this
   branch was using, and each time this branch was renumbered. A reserved block of numbers for the branch, or
   merging it upstream in parts, would stop that.
+
+### Follow-up from the owner's playtest (2026-11-29)
+
+Supersedes the points above where they differ.
+
+- The vitals stack has four pictures again: the doll, tg's health indicator, mood face and stamina indicator, the
+  stamina bolt in every state tg draws (`stamina_full` included). Stamina is no longer a chip.
+- tg's resist and rest buttons are drawn and clickable on the human HUD, a second row of the bottom-right group:
+  resist over the combat toggle, rest over the run/walk toggle. The vitals stand on that row. They sit over the
+  first row rather than left of it so the bar keeps its size at the default scale.
+- Under Tab: tg's zone selector, and left of it, touching, a 2 x 2 grid of quarter tiles: memories and crafting
+  at the bottom, language and the area creator over them. tg draws these four buttons in the bottom-right
+  quarter of their 32 x 32 icon in every HUD style (it packs four to a tile), so each icon square is placed with
+  its quarter in the grid (`LiveHud.QuarterButton`, `LiveHud.DrawnPart`: what keeps clear of tg's entries keeps
+  clear of the quarter only; the pick is per opaque pixel, so the overlapping transparent parts take no clicks).
+- Per-element scales on top of the HUD scale (50 to 200 %, the Interface tab's framed group): the bottom bar and
+  hint strip, the top-left action row, the bottom-right vitals stack, the bottom-right buttons, the status chips,
+  the prompt block and the ping/FPS corner (`HudMetrics.BarScale` and the others, `UiTokens.BarUnit` and the
+  others; a larger ping chip grows the top room, `UiTokens.TopRoom`).
+- The bottom-right vitals stack and buttons scale with the screen's height at every height
+  (`UiTokens.HeightUnit`), so they keep their share of it; everything else still stops growing at 1080 lines, so
+  at 4K they are larger than the bar beside them.
+- The Tab inventory on a low or narrow screen: the character panel steps its sprite and cells down together, in
+  proportion; a storage panel keeps seven cells a row, smaller cells before fewer; the inventory keeps room for
+  the chips shown with one column's worth at least (not twelve chips' places), which on 5:4 left the storage
+  column a sliver. Checked by rendering the layout's rectangles at 1280x720 to 3840x2160, 21:9 and 5:4, at the
+  default scale and at 210 % with the elements at 105-120 %.
+- The version title has one fixed size on every screen and at every HUD scale: the HUD text size at 125 % on a
+  1080-line screen.
+- The Tab character panel is 1.5 times the bar's size (`UiTokens.TabPanelGrowth`), on the storage panels'
+  see-through backing. The strip view's target keeps the opaque one.

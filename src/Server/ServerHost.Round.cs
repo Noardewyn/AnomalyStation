@@ -7,6 +7,7 @@ using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
+using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Server;
@@ -63,6 +64,20 @@ public sealed partial class ServerHost
         _nextMap = chosen; // tg: SSmap_vote.set_next_map(virtual_map); admin_override = TRUE
         message_admins(Dm.text("[] has changed the map to []", by, chosen));
         return "the next round loads " + chosen + " (reboot to start it)";
+    }
+
+    // DV704: the flag file lives in the world's files (Dynamic reads and deletes it at roundstart); RestartWorld carries it over.
+    private string ForceNukies(bool on, mob user)
+    {
+        string by = user != null ? Dm.str(key_name_admin(user)) : ConsoleName;
+        if (on)
+            rustg_file_write("1", datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE);
+        else
+            Dm.fdel(datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE);
+        string what = on ? "forced the nuclear operatives for the next roundstart with 5+ players" : "cancelled the forced nuclear operatives";
+        log_admin(Dm.text("[] []", by, what));
+        message_admins(Dm.text("[] []", by, what));
+        return on ? "the next roundstart with 5 or more ready players runs the nuclear operatives" : "forced nuclear operatives cancelled";
     }
 
     private void RestartWorld()
@@ -129,6 +144,8 @@ public sealed partial class ServerHost
         {
             using (World.Enter())
                 _futureStationTraits = DmWorldState.Of(World).Files.ReadText(Defines.FUTURE_STATION_TRAITS_FILE);
+            using (World.Enter())
+                _forcedNukies = DmWorldState.Of(World).Files.ReadText(datum_controller_subsystem_dynamic.FORCED_NUKIES_FILE);
             // Gaps R6 (D332): the next round's date goes on from where this one ended (world.realtime keeps running over BYOND's reboot)
             if (_realtimeStart != 0d)
                 _realtimeStart = DmWorldState.Of(World).RealtimeStart + World.Time;

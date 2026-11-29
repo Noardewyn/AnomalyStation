@@ -177,6 +177,7 @@ public sealed partial class ServerHost
             DevVerb.Shuttle => R_ADMIN, // Call Shuttle
             DevVerb.Reboot => R_SERVER, // Reboot World
             DevVerb.ChangeMap => R_SERVER, // Change Map
+            DevVerb.ForceNukies => R_SERVER,
             _ => R_DEBUG,               // the debug tools
         },
         _ => 0,

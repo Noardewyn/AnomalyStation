@@ -15,6 +15,12 @@ namespace Anomaly.Core.Tg;
 // tg: code/controllers/subsystem/dynamic/dynamic.dm:1 SUBSYSTEM_DEF(dynamic)
 public partial class datum_controller_subsystem_dynamic : datum_controller_subsystem
 {
+    /// <summary>DV704: the file an admin's forcenukies writes; the server carries it over the reboot like tg's data folder.</summary>
+    public const string FORCED_NUKIES_FILE = "data/forced_nukies";
+
+    /// <summary>DV704: the ready players a round needs for a forced nuclear operatives roundstart.</summary>
+    public const int FORCED_NUKIES_MIN_PLAYERS = 5;
+
     // The New() that SUBSYSTEM_DEF(dynamic) defines (__DEFINES/MC.dm), with NEW_SS_GLOBAL(SSdynamic) (__DEFINES/MC.dm:29) expanded
     // inline (it reads src).
     // tg: code/controllers/subsystem/dynamic/dynamic.dm:1
@@ -127,6 +133,7 @@ public partial class datum_controller_subsystem_dynamic : datum_controller_subsy
         // this also calculates the number of rulesets to spawn
         if (current_tier == null)
             pick_tier(num_real_players);
+        await queue_forced_nukies(num_real_players); // DEVIATION(DV704)
         // put rulesets in the queue (if admins didn't)
         // this will even handle the case in which the tier wants 0 roundstart rulesets
         if (!Dm.truthy(Dm.length(queued_rulesets)))
@@ -162,6 +169,17 @@ public partial class datum_controller_subsystem_dynamic : datum_controller_subsy
         latejoin_ruleset_start = world.time + Dm.num((current_tier.ruleset_type_settings[LATEJOIN] as DmList)[TIME_THRESHOLD]); // COOLDOWN_START
 
         return TRUE;
+    }
+
+    // DEVIATION(DV704): an admin's forcenukies queues the nuclear operatives for a round of at least FORCED_NUKIES_MIN_PLAYERS ready
+    // players, unless an admin queued rulesets already; the flag file stays until such a round uses it
+    public async DmTask queue_forced_nukies(float num_real_players)
+    {
+        if (Dm.truthy(Dm.length(queued_rulesets)) || num_real_players < FORCED_NUKIES_MIN_PLAYERS || !Dm.truthy(fexists(FORCED_NUKIES_FILE)))
+            return;
+        fdel(FORCED_NUKIES_FILE);
+        log_dynamic(Dm.text("Roundstart: nuclear operatives forced by an admin ([] players)", num_real_players));
+        await queue_ruleset(typeof(datum_dynamic_ruleset_roundstart_nukies));
     }
 
     // tg: code/controllers/subsystem/dynamic/dynamic.dm:170

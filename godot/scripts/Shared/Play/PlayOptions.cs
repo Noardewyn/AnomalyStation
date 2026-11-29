@@ -103,7 +103,7 @@ public enum PlayAction : byte
     /// </summary>
     Examine,
 
-    /// <summary>D137: the window fullscreen or windowed [F11, SS14's ToggleFullscreen; F12 before].</summary>
+    /// <summary>D137: the window fullscreen or windowed [F12; F11, SS14's ToggleFullscreen, for a while].</summary>
     Fullscreen,
 
     /// <summary>Pulling (protocol version 20): tg's <c>/datum/keybinding/mob/stop_pulling</c> [H, SS14's ReleasePulledObject, and Delete, as in tg].</summary>
@@ -378,7 +378,7 @@ public sealed class KeyBindings
         b.Set(PlayAction.Flashlight, "U"); // slice E: L is the language menu
         b.Set(PlayAction.Scoreboard, "Capslock"); // section 15: K is the actions menu
         b.Set(PlayAction.ActionsMenu, "K");
-        b.Set(PlayAction.Fullscreen, "F11");
+        b.Set(PlayAction.Fullscreen, "F12");
         b.Set(PlayAction.QuickTransfer, "Ctrl_MouseLeft"); // slice 4B-2: on an inventory item under Tab; Pull keeps the same press elsewhere
         return b;
     }
@@ -689,7 +689,7 @@ public sealed class PlayOptions
     public int MinimapZoomPercent { get; set; } = 200;
 
     /// <summary>D315: the minimap's size, per cent of its 200 x 200 pixels on a 1080-line screen (50 to 300; Settings > View; 200 by default, the owner).</summary>
-    public int MinimapSizePercent { get; set; } = 200;
+    public int MinimapSizePercent { get; set; } = 100;
 
     /// <summary>The minimap's area codes and hover text, per cent of their size (50 to 400; Settings > Interface): in a small window they shrink with the panel (a player's report, 2026-11-14).</summary>
     public int MinimapTextPercent { get; set; } = 100;
@@ -745,22 +745,64 @@ public sealed class PlayOptions
     public int UiScalePercent { get; set; } = DefaultUiScale;
 
     /// <summary>The smallest, the largest and a new player's <see cref="UiScalePercent"/>.</summary>
-    public const int MinUiScale = 50, MaxUiScale = 300, DefaultUiScale = 175;
+    public const int MinUiScale = 50, MaxUiScale = 300, DefaultUiScale = 150;
+
+    /// <summary>
+    /// The HUD elements' own scales on top of <see cref="UiScalePercent"/>, <see cref="MinPartScale"/> to <see cref="MaxPartScale"/> per cent: the
+    /// bottom bar (hands and hotbar), the top-left action buttons, the bottom-right vitals stack and buttons, the status effect chips and the tooltip beside the
+    /// crosshair (<see cref="HudMetricsAt"/>).
+    /// </summary>
+    public int BarScalePercent { get; set; } = 125;
+
+    /// <inheritdoc cref="BarScalePercent"/>
+    public int ActionsScalePercent { get; set; } = 140;
+
+    /// <inheritdoc cref="BarScalePercent"/>
+    public int VitalsScalePercent { get; set; } = 70;
+
+    /// <inheritdoc cref="BarScalePercent"/>
+    public int CornerScalePercent { get; set; } = 105;
+
+    /// <inheritdoc cref="BarScalePercent"/>
+    public int AlertsScalePercent { get; set; } = 110;
+
+    /// <inheritdoc cref="BarScalePercent"/>
+    public int TipScalePercent { get; set; } = 85;
+
+    /// <summary>The ping and FPS chip's and the debug lines' (the top right corner) own scale, as <see cref="BarScalePercent"/>.</summary>
+    public int StatsScalePercent { get; set; } = 65;
+
+    /// <summary>The range of the HUD elements' own scales (<see cref="BarScalePercent"/> and the others).</summary>
+    public const int MinPartScale = 50, MaxPartScale = 200;
+
+    /// <summary>The HUD's screen of <paramref name="width"/> x <paramref name="height"/> pixels at <see cref="UiScale"/> with the HUD elements' own scales.</summary>
+    public HudMetrics HudMetricsAt(float width, float height) => new(width, height, UiScale)
+    {
+        BarScale = Part(BarScalePercent),
+        ActionsScale = Part(ActionsScalePercent),
+        VitalsScale = Part(VitalsScalePercent),
+        CornerScale = Part(CornerScalePercent),
+        AlertsScale = Part(AlertsScalePercent),
+        TipScale = Part(TipScalePercent),
+        StatsScale = Part(StatsScalePercent),
+    };
+
+    private static float Part(int percent) => Math.Clamp(percent, MinPartScale, MaxPartScale) / 100f;
 
     /// <summary>
     /// tg's windows (tgui, the crafting menu, the input windows) and the tooltips: 50 to 300 per cent of their size on a 1080-pixel-high
     /// screen (<see cref="WindowScaleFor"/>; the owner, 2026-10-16: they were too small on a large screen). Ctrl+= and Ctrl+- change it in game.
     /// </summary>
-    public int WindowScalePercent { get; set; } = 80;
+    public int WindowScalePercent { get; set; } = 85;
 
     /// <summary>The owner (2026-11-06): the chat window's own scale, apart from <see cref="WindowScalePercent"/> (<see cref="ChatWindowScaleFor"/>), the same range.</summary>
-    public int ChatScalePercent { get; set; } = 80;
+    public int ChatScalePercent { get; set; } = 50;
 
     /// <summary>
     /// The owner (2026-11-19): the size of the chat lines drawn over the view while the chat window is closed (Hud/ChatLines.cs), a share of the
-    /// HUD's text size, apart from the chat window's <see cref="ChatScalePercent"/>: 50 by default (they were twice too large), 25 to 200.
+    /// HUD's text size, apart from the chat window's <see cref="ChatScalePercent"/>, 25 to 200.
     /// </summary>
-    public int ChatLinesScalePercent { get; set; } = 50;
+    public int ChatLinesScalePercent { get; set; } = 40;
 
     /// <summary>The range of <see cref="ChatLinesScalePercent"/>.</summary>
     public const int MinChatLinesScale = 25, MaxChatLinesScale = 200;
@@ -778,7 +820,7 @@ public sealed class PlayOptions
     public float WindowOpacity => Math.Clamp(WindowOpacityPercent, 10, 100) / 100f;
 
     /// <summary>The owner (2026-11-01): how opaque the HUD's plain text is (the version tag, the stats and the screentip at the top right, the camera mode's name), 10 to 100 per cent.</summary>
-    public int HudTextOpacityPercent { get; set; } = 60;
+    public int HudTextOpacityPercent { get; set; } = 55;
 
     /// <summary><see cref="HudTextOpacityPercent"/> as a factor.</summary>
     public float HudTextOpacity => Math.Clamp(HudTextOpacityPercent, 10, 100) / 100f;
@@ -883,8 +925,8 @@ public sealed class PlayOptions
     /// <summary><see cref="RadialOpacityPercent"/> as a factor.</summary>
     public float RadialOpacity => Math.Clamp(RadialOpacityPercent, 10, 100) / 100f;
 
-    /// <summary>The dev windows' scale (the console, the analyzer, the debug HUD's text), 50 to 400 per cent of their M1 size; 200 by default (the owner, 2026-10-09).</summary>
-    public int DevUiScalePercent { get; set; } = 160;
+    /// <summary>The dev windows' scale (the console, the analyzer, the debug HUD's text), 50 to 400 per cent of their M1 size.</summary>
+    public int DevUiScalePercent { get; set; } = 120;
 
     /// <summary>The crosshair's size, 50 to 400 per cent of its default.</summary>
     public int CrosshairScalePercent { get; set; } = 200;
@@ -1140,6 +1182,13 @@ public sealed class PlayOptions
         sb.Append("hatch_cues=").Append(HatchCues ? "true" : "false").Append('\n');
         sb.Append("block_windows=").Append(BlockWindows ? "true" : "false").Append('\n');
         sb.Append("ui_scale=").Append(UiScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_bar_scale=").Append(BarScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_actions_scale=").Append(ActionsScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_status_scale=").Append(VitalsScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_buttons_scale=").Append(CornerScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_effects_scale=").Append(AlertsScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_stats_scale=").Append(StatsScalePercent.ToString(c)).Append('\n');
+        sb.Append("hud_tooltip_scale=").Append(TipScalePercent.ToString(c)).Append('\n');
         sb.Append("window_scale=").Append(WindowScalePercent.ToString(c)).Append('\n');
         sb.Append("chat_scale=").Append(ChatScalePercent.ToString(c)).Append('\n');
         sb.Append("chat_lines_scale=").Append(ChatLinesScalePercent.ToString(c)).Append('\n');
@@ -1325,6 +1374,23 @@ public sealed class PlayOptions
                     return true;
                 }
                 problem = "expected 50 to 300";
+                return false;
+            case "hud_bar_scale" or "hud_actions_scale" or "hud_status_scale" or "hud_buttons_scale" or "hud_effects_scale" or "hud_tooltip_scale" or "hud_stats_scale":
+                if (int.TryParse(value, NumberStyles.None, c, out int part) && part >= MinPartScale && part <= MaxPartScale)
+                {
+                    switch (name)
+                    {
+                        case "hud_bar_scale": BarScalePercent = part; break;
+                        case "hud_actions_scale": ActionsScalePercent = part; break;
+                        case "hud_status_scale": VitalsScalePercent = part; break;
+                        case "hud_buttons_scale": CornerScalePercent = part; break;
+                        case "hud_stats_scale": StatsScalePercent = part; break;
+                        case "hud_effects_scale": AlertsScalePercent = part; break;
+                        default: TipScalePercent = part; break;
+                    }
+                    return true;
+                }
+                problem = $"expected {MinPartScale} to {MaxPartScale}";
                 return false;
             case "window_scale":
                 if (int.TryParse(value, NumberStyles.None, c, out int windowScale) && windowScale >= MinWindowScale && windowScale <= MaxWindowScale)

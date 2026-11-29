@@ -572,7 +572,7 @@ void fragment() {
             return;
         _lastNow = nowSeconds;
         Vector2 size = GetViewport().GetVisibleRect().Size;
-        var metrics = new HudMetrics(size.X, size.Y, _options.UiScale);
+        var metrics = _options.HudMetricsAt(size.X, size.Y);
         if (_sortDirty)
         {
             _order.Sort((a, b) => a.Layer != b.Layer ? a.Layer.CompareTo(b.Layer) : a.Entry.Id.CompareTo(b.Entry.Id));
@@ -588,7 +588,7 @@ void fragment() {
         _zoneStates.Clear();
         _zoneRects.Clear();
         // section 15: the top-left row of action slots, cells of the bar's size, laid out before the entries are placed in it
-        ActionUnit = UiTokens.Unit(metrics);
+        ActionUnit = UiTokens.ActionsUnit(metrics);
         ActionCell = MathF.Round(UiTokens.HotbarSlot * ActionUnit);
         _actionRow = ActionsMenu.Row(ActionCell, ActionUnit);
         UpdateLiveHud(metrics);
@@ -687,7 +687,7 @@ void fragment() {
         // DV695: while the own body is dragged the strip names it, with or without a held item
         bool selfDrag = SelfDrag && !CursorMode;
         string heldName = selfDrag ? Shared.SelfDrag.HintName : leftActive ? Hotbar?.LeftHand : rightActive ? Hotbar?.RightHand : null;
-        float named = 0f, hint = human ? HintNatural(UiTokens.Unit(metrics), heldName, selfDrag, out named) : 0f;
+        float named = 0f, hint = human ? HintNatural(UiTokens.BarUnit(metrics), heldName, selfDrag, out named) : 0f;
         _hands = LiveHud.Hands(metrics, leftActive, rightActive, human ? _layout : default, hint, named, CursorMode);
         UpdatePanel(metrics, human);
         UpdateColumn(human);
@@ -728,7 +728,7 @@ void fragment() {
         // strip is left out at this size (its stack count and hand are on the hand box)
         scene.Hint = _hands.Hint;
         scene.HintShare = _hands.HintShare;
-        scene.HintUnit = UiTokens.Unit(metrics);
+        scene.HintUnit = UiTokens.BarUnit(metrics);
         HudRect hintSquare = LiveHud.HintPictureSquare(_hands.Hint, scene.HintUnit, _hands.HintShare);
         Pictures(_hands.Hint.Width > 0f && !selfDrag ? active : null, hintSquare, scene.HintPictures);
         if (selfDrag && _hands.Hint.Width > 0f && !SelfDragPicture.IsNone && _textures.TryCompose(_replica, SelfDragPicture, 2, _lastNow, out ComposedAppearance own))
@@ -962,9 +962,9 @@ void fragment() {
                     continue;
                 HudRect at = Place(item, metrics, 32, 32, 0, 0, out bool full);
                 if (!full && at.Width < metrics.Width / 2f && at.Height < metrics.Height / 2f) // not a picture over the screen (a range, an overlay)
-                    _tgDrawn.Add(at);
+                    _tgDrawn.Add(LiveHud.DrawnPart(role, at));
             }
-            _panel = TabInventory.Layout(metrics, _hands, _layout, _tgDrawn);
+            _panel = TabInventory.Layout(metrics, _hands, _layout, _tgDrawn, Math.Max(LiveHud.ChipColumn, _alerts.Count));
             if (Strip != null)
             {
                 // slice 4D-1: the strip view: the storages in the middle column, the strip panel at the right, no character panel

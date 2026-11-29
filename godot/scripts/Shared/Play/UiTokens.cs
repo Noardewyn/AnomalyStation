@@ -15,6 +15,34 @@ public static class UiTokens
     /// </summary>
     public static float Unit(HudMetrics metrics) => metrics.TextScale / 2f;
 
+    /// <summary><see cref="Unit"/> of the bottom bar, the top-left action row, the status chips and the prompt block: times its own factor.</summary>
+    public static float BarUnit(HudMetrics metrics) => Unit(metrics) * metrics.BarScale;
+
+    /// <inheritdoc cref="BarUnit"/>
+    public static float ActionsUnit(HudMetrics metrics) => Unit(metrics) * metrics.ActionsScale;
+
+    /// <summary>
+    /// Screen pixels per reference pixel in proportion to the screen's height at every height (the HUD scale at 1080 lines, more above, less
+    /// below), unlike <see cref="Unit"/>, which stops growing at 1080 lines: the bottom-right vitals stack and buttons keep their share of the
+    /// screen's height on every screen.
+    /// </summary>
+    public static float HeightUnit(HudMetrics metrics) => metrics.Scale * metrics.Height / HudMetrics.TextReferenceHeight;
+
+    /// <summary><see cref="HeightUnit"/> of the bottom-right vitals stack, times its own factor.</summary>
+    public static float VitalsUnit(HudMetrics metrics) => HeightUnit(metrics) * metrics.VitalsScale;
+
+    /// <summary><see cref="HeightUnit"/> of the bottom-right buttons, times their own factor.</summary>
+    public static float CornerUnit(HudMetrics metrics) => HeightUnit(metrics) * metrics.CornerScale;
+
+    /// <inheritdoc cref="BarUnit"/>
+    public static float AlertsUnit(HudMetrics metrics) => Unit(metrics) * metrics.AlertsScale;
+
+    /// <inheritdoc cref="BarUnit"/>
+    public static float TipUnit(HudMetrics metrics) => Unit(metrics) * metrics.TipScale;
+
+    /// <summary>The room the version tag and the ping and FPS chip take at the top, screen pixels (<see cref="CardTopRoom"/>, grown with a larger chip).</summary>
+    public static float TopRoom(HudMetrics metrics) => CardTopRoom * Unit(metrics) * Math.Max(1f, metrics.StatsScale);
+
     /// <summary>A token's colour (<c>0xRRGGBBAA</c>) as red, green and blue from 0 to 1.</summary>
     public static Rgb ToRgb(uint rgba) => new(((rgba >> 24) & 255) / 255f, ((rgba >> 16) & 255) / 255f, ((rgba >> 8) & 255) / 255f);
 
@@ -57,13 +85,16 @@ public static class UiTokens
     /// <summary>The own sprite is drawn at this many screen pixels per tg pixel at the reference size (a whole number at every size).</summary>
     public const float TabSpritePixels = 6f;
 
+    /// <summary>The character panel's size against the bar: its cells this many times a bar cell, its sprite this many times <see cref="TabSpritePixels"/>.</summary>
+    public const float TabPanelGrowth = 1.5f;
+
     /// <summary>The gap between two of the panel's slot cells: none, tg's slot pictures carry their own margin.</summary>
     public const float TabCellGap = 0f;
 
     /// <summary>The gap between the sprite and the slot cells round it.</summary>
     public const float TabSpriteGap = 6f;
 
-    /// <summary>The opaque backing behind the character panel's sprite and cells and behind the strip view's target, so the character stands out from the room: the local pill's slate.</summary>
+    /// <summary>The opaque backing behind the strip view's target, so the character stands out from the room: the local pill's slate.</summary>
     public const uint CharacterBack = LocalBack;
 
     /// <summary>The room between that backing's edge and the sprite and cells it holds.</summary>

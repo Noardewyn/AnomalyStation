@@ -25,7 +25,7 @@ public class ChatPlaceTests
         }
     }
 
-    private static float WindowScale(float height) => new PlayOptions().ChatWindowScaleFor(height);
+    private static float WindowScale(float height) => new PlayOptions { ChatScalePercent = 80 }.ChatWindowScaleFor(height);
 
     private static bool Over(HudRect a, HudRect b) => a.Left < b.Right && b.Left < a.Right && a.Top < b.Bottom && b.Top < a.Bottom;
 

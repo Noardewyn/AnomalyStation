@@ -112,7 +112,7 @@ public partial class GameScene
         else
             _chatWindow.DefaultPlace = (screen, scale) =>
             {
-                HudRect r = ChatPlace.RoundDefault(new HudMetrics(screen.X, screen.Y, _options.UiScale), scale);
+                HudRect r = ChatPlace.RoundDefault(_options.HudMetricsAt(screen.X, screen.Y), scale);
                 return new Rect2(r.Left, r.Top, r.Width, r.Height);
             };
         Vector2? size = _options.WindowSizes.TryGetValue(place, out (int Width, int Height) s) ? new Vector2(s.Width, s.Height) : null;

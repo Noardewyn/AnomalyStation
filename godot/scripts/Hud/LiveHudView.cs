@@ -73,7 +73,7 @@ public partial class LiveHudView : Control
     private Texture2D _sprite;
     private Rect2 _spriteAt, _spriteFrom;
     private HudRect _panelBack;
-    private readonly StyleBoxFlat _panelBackStyle = new() { BgColor = ChatLines.Rgba(UiTokens.CharacterBack) };
+    private readonly StyleBoxFlat _panelBackStyle = new() { BgColor = ChatLines.Rgba(UiTokens.StoragePanelBack) }; // see-through, as the storage panels
 
     /// <summary>
     /// Slice 4A: the character panel this frame: the cells of tg's worn slots at <paramref name="unit"/> (section 16: tg's slot picture filling each,
@@ -134,7 +134,7 @@ public partial class LiveHudView : Control
             _chipStyle.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * c)));
             DrawStyleBox(_chipStyle, R(chip));
         }
-        // slice 4A: the panel's cells as the bar's (section 16: tg's slot picture, the worn item, tg's marks), and the own sprite, on its opaque backing
+        // slice 4A: the panel's cells as the bar's (section 16: tg's slot picture, the worn item, tg's marks), and the own sprite, on its see-through backing
         if (_panelBack.Width > 0f && (_sprite != null || _panelCells.Count > 0))
         {
             _panelBackStyle.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.DollPanelRadius * _panelUnit)));

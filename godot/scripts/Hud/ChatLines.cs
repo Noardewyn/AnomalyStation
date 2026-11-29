@@ -129,7 +129,7 @@ public partial class ChatLines : Control
         }
         float u = UiTokens.Unit(Metrics);
         if (PromptName != null)
-            DrawPrompts(font, u);
+            DrawPrompts(font, UiTokens.TipUnit(Metrics));
         if (!string.IsNullOrEmpty(Balloon))
         {
             HudRect row = KeyChips.BalloonRow(Metrics);

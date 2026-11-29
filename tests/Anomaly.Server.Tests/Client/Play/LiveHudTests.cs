@@ -495,9 +495,10 @@ public class LiveHudTests
 
     // tg's human HUD entries still drawn at the bottom right (LiveHud.CornerSquare): the combat toggle in the corner, the run/walk toggle and the
     // pull button left of it, and under Tab the zone selector, the memories button and the area creator in the row over them
-    private static readonly LiveHudRole[] HumanCorner = { LiveHudRole.CombatToggle, LiveHudRole.MoveIntent, LiveHudRole.Pull };
+    private static readonly LiveHudRole[] HumanCorner = { LiveHudRole.CombatToggle, LiveHudRole.MoveIntent, LiveHudRole.Pull, LiveHudRole.Resist, LiveHudRole.Rest };
 
-    private static readonly LiveHudRole[] HumanTabRow = { LiveHudRole.ZoneSelector, LiveHudRole.Memories, LiveHudRole.AreaCreator };
+    private static readonly LiveHudRole[] HumanTabRow =
+        { LiveHudRole.ZoneSelector, LiveHudRole.Memories, LiveHudRole.AreaCreator, LiveHudRole.Crafting, LiveHudRole.Language };
 
     // tg's right-column status icons of the human HUD and its sleep button: at tg's places with the reduced arrangement, chips with the full stack
     private static readonly string[] HumanStatus =
@@ -515,7 +516,7 @@ public class LiveHudTests
 
     // tg's entries still drawn on the human HUD at this screen and scale, in first person or under Tab
     private static List<(string loc, HudRect rect)> HumanTg(HudMetrics metrics, LiveHudLayout layout, bool tab)
-        => HumanCorner.Concat(tab ? HumanTabRow : Array.Empty<LiveHudRole>()).Select(role => (role.ToString(), LiveHud.CornerSquare(role, metrics, layout).Value))
+        => HumanCorner.Concat(tab ? HumanTabRow : Array.Empty<LiveHudRole>()).Select(role => (role.ToString(), LiveHud.DrawnPart(role, LiveHud.CornerSquare(role, metrics, layout).Value)))
             .Concat((layout.Vitals ? Array.Empty<string>() : HumanStatus).Select(loc => (loc, ScreenLoc.Place(Parse(loc), metrics, 32, 32, 0, 0, out _)))).ToList();
 
     [Theory]
@@ -538,7 +539,7 @@ public class LiveHudTests
             KeyChips.SightReach(false, 0f, 70f, height, 1f), Math.Min(LiveHud.LeftOfVitals(layout, metrics), LiveHud.LeftOfAlerts(chips, metrics)));
         var vitals = new List<(string Name, HudRect Rect)> { ("doll", layout.Doll) };
         if (layout.Vitals)
-            vitals.AddRange(new[] { ("health", layout.Health), ("mood", layout.Mood) });
+            vitals.AddRange(new[] { ("health", layout.Health), ("mood", layout.Mood), ("stamina", layout.Stamina) });
         // every place a chip takes for zero to twelve chips (above the doll a column's chips stand on the doll, so fewer chips stand elsewhere)
         List<HudRect> anyChip = Enumerable.Range(0, LiveHud.MaxChips + 1).SelectMany(n => LiveHud.AlertStack(metrics, n, layout)).Distinct().ToList();
         foreach (bool tab in new[] { false, true })
@@ -642,16 +643,18 @@ public class LiveHudTests
             // three pictures, no box: the doll at S, the health indicator and the mood face at S - 1 (at least 1), all centred on one axis, the doll's
             // square (the widest) touching the screen's right edge, 8 apart, the mood face's bottom 8 over tg's combat toggle in the corner (at the
             // whole pixel above it)
-            float gap = MathF.Round(UiTokens.VitalsMargin * u), axis = width - 16 * layout.DollScale;
+            float gap = MathF.Round(UiTokens.VitalsMargin * UiTokens.VitalsUnit(metrics)), axis = width - 16 * layout.DollScale;
             int cell = Math.Max(1, layout.DollScale - 1);
             Assert.Equal(cell, layout.CellScale);
             Assert.Equal(axis, LiveHud.Axis(layout));
             Assert.Equal(new HudRect(width - 32 * layout.DollScale, layout.Doll.Top, 32 * layout.DollScale, 32 * layout.DollScale), layout.Doll);
             Assert.Equal(new HudRect(axis - 16 * cell, layout.Doll.Bottom + gap, 32 * cell, 32 * cell), layout.Health);
             Assert.Equal(new HudRect(axis - 16 * cell, layout.Health.Bottom + gap, 32 * cell, 32 * cell), layout.Mood);
+            Assert.Equal(new HudRect(axis - 16 * cell, layout.Mood.Bottom + gap, 32 * cell, 32 * cell), layout.Stamina);
             Assert.True(layout.Health.Width <= layout.Doll.Width && layout.Doll.Right == width);
-            HudRect corner = LiveHud.CornerSquare(LiveHudRole.CombatToggle, metrics, layout).Value;
-            Assert.Equal(MathF.Floor(corner.Top - gap), layout.Mood.Bottom);
+            HudRect corner = LiveHud.CornerSquare(LiveHudRole.Resist, metrics, layout).Value;
+            Assert.Equal(MathF.Floor(corner.Top - gap), layout.Stamina.Bottom);
+            Assert.Equal(layout.Stamina, LiveHud.VitalSquare(LiveHudRole.Stamina, layout));
             Assert.Equal(layout.Health, LiveHud.VitalSquare(LiveHudRole.Health, layout));
             Assert.Equal(layout.Mood, LiveHud.VitalSquare(LiveHudRole.Mood, layout));
         }
@@ -679,7 +682,7 @@ public class LiveHudTests
         var others = new List<(string Name, HudRect Rect)>
         {
             ("version tag and ping chip", new HudRect(0, 0, metrics.Width, (UiTokens.CardTopRoom - UiTokens.ScreenMargin) * u)),
-            ("doll", layout.Doll), ("health", layout.Health), ("mood", layout.Mood),
+            ("doll", layout.Doll), ("health", layout.Health), ("mood", layout.Mood), ("stamina", layout.Stamina),
         };
         foreach (bool leftActive in new[] { true, false })
         {
@@ -895,8 +898,8 @@ public class LiveHudTests
             Assert.Equal((0f, 0f), (shown.MoveX, shown.MoveY));
             Assert.True(Inside(picture with { Left = picture.Left + shown.MoveX, Top = picture.Top + shown.MoveY }, chip));
             Assert.Equal(tgs with { MoveX = 0f, MoveY = 0f }, shown); // nothing else of the look changes
-            // the hunger, stamina, internals, suit cell, other status and sleep chips too
-            foreach (LiveHudRole role in new[] { LiveHudRole.Hunger, LiveHudRole.Stamina, LiveHudRole.Internals, LiveHudRole.SpaceSuit, LiveHudRole.StatusOther, LiveHudRole.Sleep })
+            // the hunger, internals, suit cell, other status and sleep chips too
+            foreach (LiveHudRole role in new[] { LiveHudRole.Hunger, LiveHudRole.Internals, LiveHudRole.SpaceSuit, LiveHudRole.StatusOther, LiveHudRole.Sleep })
                 Assert.Equal(shown, LiveHud.ChipLook(LiveHud.Placed(role, humanHud: true, vitals: true), tgs));
             // at tg's places (another HUD, the reduced column) tg's slide plays
             Assert.Equal(tgs, LiveHud.ChipLook(LiveHud.Placed(LiveHudRole.Alert, humanHud: false), tgs));
@@ -1253,14 +1256,14 @@ public class LiveHudTests
     [Fact]
     public void TheIndicatorsArePlacedOnlyWithTheFullStackOfTheHumanHudTheStatusIndicatorsAsChips()
     {
-        foreach (LiveHudRole role in new[] { LiveHudRole.Health, LiveHudRole.Mood })
+        foreach (LiveHudRole role in new[] { LiveHudRole.Health, LiveHudRole.Mood, LiveHudRole.Stamina })
         {
             Assert.Equal(role, LiveHud.Placed(role, humanHud: true, vitals: true));
             Assert.Equal(LiveHudRole.Tg, LiveHud.Placed(role, humanHud: true, vitals: false));
             Assert.Equal(LiveHudRole.Tg, LiveHud.Placed(role, humanHud: false, vitals: true));
         }
         // slice E: the hunger bar and the sleep button are chips too
-        foreach (LiveHudRole role in new[] { LiveHudRole.Hunger, LiveHudRole.Stamina, LiveHudRole.Internals, LiveHudRole.SpaceSuit, LiveHudRole.Sleep })
+        foreach (LiveHudRole role in new[] { LiveHudRole.Hunger, LiveHudRole.Internals, LiveHudRole.SpaceSuit, LiveHudRole.Sleep })
         {
             Assert.Equal(LiveHudRole.Alert, LiveHud.Placed(role, humanHud: true, vitals: true));
             Assert.Equal(LiveHudRole.Tg, LiveHud.Placed(role, humanHud: true, vitals: false));
@@ -1356,17 +1359,20 @@ public class LiveHudTests
         LiveHudLayout layout = LiveHud.Layout(metrics, human: true);
         Assert.True(layout.Vitals);
         Assert.Equal((3, 2), (layout.DollScale, layout.CellScale));
-        // tg's combat toggle in the corner (ui_zonesel on the corner's screen: a tile of 56, tg's 5 pixels at 1.75 each), its top at 1015.25 here:
-        // the mood face's bottom 8 over the whole pixel above it (1007)
+        // tg's combat toggle in the corner (ui_zonesel on the corner's screen: a tile of 56, tg's 5 pixels at 1.75 each), its top at 1015.25 here,
+        // the resist button over it (959.25): the stamina indicator's bottom 8 over the whole pixel above that (951)
         Assert.Equal(1015.25f, LiveHud.CornerSquare(LiveHudRole.CombatToggle, metrics, layout).Value.Top);
-        // one axis (1872), the doll's square against the edge (1824..1920), 8 between pictures: the mood face and the health indicator at 2 (64, 1840..1904), the doll at 3 (96)
-        Assert.Equal(new HudRect(1840, 943, 64, 64), layout.Mood);
-        Assert.Equal(new HudRect(1840, 871, 64, 64), layout.Health);
-        Assert.Equal(new HudRect(1824, 767, 96, 96), layout.Doll);
-        Assert.Equal(new HudRect(1824, 767, 96, 240), layout.Stack);
+        Assert.Equal(959.25f, LiveHud.CornerSquare(LiveHudRole.Resist, metrics, layout).Value.Top);
+        // one axis (1872), the doll's square against the edge (1824..1920), 8 between pictures: the stamina indicator, the mood face and the health
+        // indicator at 2 (64, 1840..1904), the doll at 3 (96)
+        Assert.Equal(new HudRect(1840, 887, 64, 64), layout.Stamina);
+        Assert.Equal(new HudRect(1840, 815, 64, 64), layout.Mood);
+        Assert.Equal(new HudRect(1840, 743, 64, 64), layout.Health);
+        Assert.Equal(new HudRect(1824, 639, 96, 96), layout.Doll);
+        Assert.Equal(new HudRect(1824, 639, 96, 312), layout.Stack);
         Assert.Equal(layout.Health, LiveHud.VitalSquare(LiveHudRole.Health, layout));
         Assert.Equal(layout.Mood, LiveHud.VitalSquare(LiveHudRole.Mood, layout)); // alone, hungry or not
-        Assert.Null(LiveHud.VitalSquare(LiveHudRole.Stamina, layout)); // a chip
+        Assert.Equal(layout.Stamina, LiveHud.VitalSquare(LiveHudRole.Stamina, layout)); // in every state
         Assert.Null(LiveHud.VitalSquare(LiveHudRole.Doll, layout));
         // the stack's size does not depend on which entries show: the layout has no input but the screen and the scale
         Assert.Equal(layout, LiveHud.Layout(metrics, human: true));
@@ -1468,8 +1474,8 @@ public class LiveHudTests
         }), loc) { Group = group };
         foreach ((string state, LiveHudRole role) in new[]
         {
-            ("pull", LiveHudRole.Pull), ("pull0", LiveHudRole.Pull), ("act_resist", LiveHudRole.KeyButton), ("act_rest", LiveHudRole.KeyButton),
-            ("act_rest_on", LiveHudRole.KeyButton), ("act_throw", LiveHudRole.KeyButton), ("act_throw_on", LiveHudRole.KeyButton), ("running", LiveHudRole.MoveIntent),
+            ("pull", LiveHudRole.Pull), ("pull0", LiveHudRole.Pull), ("act_resist", LiveHudRole.Resist), ("act_rest", LiveHudRole.Rest),
+            ("act_rest_on", LiveHudRole.Rest), ("act_throw", LiveHudRole.KeyButton), ("act_throw_on", LiveHudRole.KeyButton), ("running", LiveHudRole.MoveIntent),
             ("walking", LiveHudRole.MoveIntent), ("act_drop", LiveHudRole.KeyButton), ("act_swap", LiveHudRole.KeyButton), ("floor_change", LiveHudRole.KeyButton),
             ("floor_change_v", LiveHudRole.KeyButton), ("craft", LiveHudRole.Crafting), ("talk_wheel", LiveHudRole.Language), ("navigate", LiveHudRole.Navigate),
             ("memories", LiveHudRole.Memories), ("area_edit", LiveHudRole.AreaCreator), ("act_sleep", LiveHudRole.Sleep), ("act_sleep_on", LiveHudRole.Sleep),
@@ -1488,8 +1494,9 @@ public class LiveHudTests
         Assert.Equal(LiveHudRole.Navigate, LiveHud.RoleOf(world, world.Screen[FakeServer.NavigateId]));
         Assert.Equal(LiveHudRole.Memories, LiveHud.RoleOf(world, world.Screen[FakeServer.MemoriesId]));
         Assert.Equal(LiveHudRole.AreaCreator, LiveHud.RoleOf(world, world.Screen[FakeServer.AreaCreatorId]));
-        foreach (long id in new[] { FakeServer.FloorChangerId, FakeServer.ResistId, FakeServer.RestId })
-            Assert.Equal(LiveHudRole.KeyButton, LiveHud.RoleOf(world, world.Screen[id]));
+        Assert.Equal(LiveHudRole.KeyButton, LiveHud.RoleOf(world, world.Screen[FakeServer.FloorChangerId]));
+        Assert.Equal(LiveHudRole.Resist, LiveHud.RoleOf(world, world.Screen[FakeServer.ResistId]));
+        Assert.Equal(LiveHudRole.Rest, LiveHud.RoleOf(world, world.Screen[FakeServer.RestId]));
         Assert.Equal(LiveHudRole.Pull, LiveHud.RoleOf(world, world.Screen[FakeServer.PullButtonId]));
         Assert.Equal(LiveHudRole.MoveIntent, LiveHud.RoleOf(world, world.Screen[FakeServer.IntentId]));
     }
@@ -1498,7 +1505,7 @@ public class LiveHudTests
     public void OnTheHumanHudTheButtonsAKeyDoesAreHiddenAndTheTabRowShowsUnderTabOnly()
     {
         // hidden: no picture, no pick, no tooltip, in first person and under Tab; on another HUD at tg's place
-        foreach (LiveHudRole role in new[] { LiveHudRole.KeyButton, LiveHudRole.Crafting, LiveHudRole.Language, LiveHudRole.Navigate, LiveHudRole.InventoryToggle })
+        foreach (LiveHudRole role in new[] { LiveHudRole.KeyButton, LiveHudRole.Navigate, LiveHudRole.InventoryToggle })
         {
             LiveHudRole placed = LiveHud.Placed(role, humanHud: true, vitals: true);
             Assert.Equal(LiveHudRole.Hidden, placed);
@@ -1508,8 +1515,8 @@ public class LiveHudTests
             Assert.False(LiveHud.InCorner(placed));
             Assert.True(LiveHud.Shown(LiveHud.Placed(role, humanHud: false), cursorMode: false));
         }
-        // the run/walk toggle and the pull button: drawn in first person and under Tab on the human HUD, at tg's place on another
-        foreach (LiveHudRole role in new[] { LiveHudRole.MoveIntent, LiveHudRole.Pull })
+        // the run/walk toggle, the pull, resist and rest buttons: drawn in first person and under Tab on the human HUD, at tg's place on another
+        foreach (LiveHudRole role in new[] { LiveHudRole.MoveIntent, LiveHudRole.Pull, LiveHudRole.Resist, LiveHudRole.Rest })
         {
             Assert.Equal(role, LiveHud.Placed(role, humanHud: true, vitals: true));
             Assert.Equal(role, LiveHud.Placed(role, humanHud: true, vitals: false));
@@ -1518,8 +1525,8 @@ public class LiveHudTests
             Assert.True(LiveHud.InCorner(role));
             Assert.Equal(LiveHudRole.Tg, LiveHud.Placed(role, humanHud: false));
         }
-        // the memories button and the area creator: under Tab only on the human HUD, always at tg's place on another
-        foreach (LiveHudRole role in new[] { LiveHudRole.Memories, LiveHudRole.AreaCreator })
+        // the memories button, the area creator, the crafting and language buttons: under Tab only on the human HUD, always at tg's place on another
+        foreach (LiveHudRole role in new[] { LiveHudRole.Memories, LiveHudRole.AreaCreator, LiveHudRole.Crafting, LiveHudRole.Language })
         {
             Assert.Equal(role, LiveHud.Placed(role, humanHud: true, vitals: true));
             Assert.False(LiveHud.Shown(role, cursorMode: false));
@@ -1544,25 +1551,31 @@ public class LiveHudTests
             Assert.Null(LiveHud.CornerSquare(role, metrics, vitals));
             Assert.False(LiveHud.InCorner(role));
         }
-        // one row, left to right, none over another
+        // one row, left to right, none over another; the resist button right over the combat toggle, the rest button over the run/walk toggle
         HudRect[] row = new[] { LiveHudRole.Pull, LiveHudRole.MoveIntent, LiveHudRole.CombatToggle }.Select(r => LiveHud.CornerSquare(r, metrics, vitals).Value).ToArray();
         for (int i = 1; i < row.Length; i++)
         {
             Assert.Equal(row[0].Top, row[i].Top);
             Assert.True(row[i - 1].Right <= row[i].Left, $"{row[i - 1]} {row[i]}");
         }
+        Assert.Equal(row[2] with { Top = row[2].Top - row[2].Height }, LiveHud.CornerSquare(LiveHudRole.Resist, metrics, vitals));
+        Assert.Equal(row[1] with { Top = row[1].Top - row[1].Height }, LiveHud.CornerSquare(LiveHudRole.Rest, metrics, vitals));
+        HudRect upper = LiveHud.CornerSquare(LiveHudRole.Resist, metrics, vitals).Value;
         // the Tab row: over the first row and the hands' row, right to left from a gap left of the vitals' doll: the zone selector, the memories
         // button, the area creator, the same size as the first row's tiles
         HandsLayout hands = LiveHud.Hands(metrics, true, true);
-        HudRect[] tab = new[] { LiveHudRole.AreaCreator, LiveHudRole.Memories, LiveHudRole.ZoneSelector }.Select(r => LiveHud.CornerSquare(r, metrics, vitals).Value).ToArray();
-        Assert.True(tab[2].Right < vitals.Doll.Left);
-        for (int i = 0; i < tab.Length; i++)
-        {
-            Assert.Equal(row[0].Width, tab[i].Width, 3);
-            Assert.True(tab[i].Bottom < Math.Min(row[0].Top, hands.Right.Top), $"{tab[i]}");
-            if (i > 0)
-                Assert.True(tab[i - 1].Right <= tab[i].Left);
-        }
+        HudRect Part(LiveHudRole r) => LiveHud.DrawnPart(r, LiveHud.CornerSquare(r, metrics, vitals).Value);
+        HudRect zone = Part(LiveHudRole.ZoneSelector);
+        Assert.Equal(MathF.Round(row[0].Width / 2f) * 2f, zone.Width);
+        Assert.True(zone.Right < vitals.Doll.Left && zone.Bottom < Math.Min(upper.Top, hands.Right.Top), $"{zone}");
+        // left of it, touching, the four small buttons' drawn quarters as a 2 x 2 grid as tall as it: memories and crafting at the bottom, the
+        // language button and the area creator over them
+        float q = zone.Width / 2f;
+        Assert.Equal(new HudRect(zone.Left - q, zone.Bottom - q, q, q), Part(LiveHudRole.Memories));
+        Assert.Equal(new HudRect(zone.Left - 2 * q, zone.Bottom - q, q, q), Part(LiveHudRole.Crafting));
+        Assert.Equal(new HudRect(zone.Left - q, zone.Top, q, q), Part(LiveHudRole.Language));
+        Assert.Equal(new HudRect(zone.Left - 2 * q, zone.Top, q, q), Part(LiveHudRole.AreaCreator));
+        Assert.True(LiveHud.QuarterButton(LiveHudRole.Crafting) && !LiveHud.QuarterButton(LiveHudRole.ZoneSelector));
     }
 
     [Fact]
@@ -1582,42 +1595,34 @@ public class LiveHudTests
     }
 
     [Fact]
-    public void TheStaminaChipShowsOnlyWhileStaminaIsDownAndTheChipsAfterItCloseUp()
+    public void TheStaminaIndicatorStandsUnderTheMoodFaceInEveryStateAndIsNoChip()
     {
-        // tg sets "stamina_full" (a blue bolt) after its first update with nothing lost (living.dm:1458-1470): a chip only from stamina_1 on
+        // tg sets "stamina_full" (a blue bolt) after its first update with nothing lost (living.dm:1458-1470): the full stack shows it as it shows
+        // every other state, under the mood face; the chips are the alerts and the other indicators alone
         (_, ReplicaWorld world) = Start();
         ScreenEntry Entry(long id, string icon, string state, string loc, byte group = HudGroup.Info) => new(id, world.LocalAppearance(new AppearanceEntry
         {
             Icon = world.LocalString(icon), IconState = world.LocalString(state),
         }), loc) { Group = group };
         bool All(string icon, string state) => true;
-        ScreenEntry Stamina(string state) => Entry(9600, "icons/hud/screen_gen.dmi", state, "EAST-1:28,CENTER-3:14");
-        Assert.Equal(LiveHudRole.Stamina, LiveHud.RoleOf(world, Stamina("stamina_full")));
-        Assert.False(LiveHud.ChipShown(LiveHudRole.Stamina, world, Stamina("stamina_full"), All));
-        foreach (string down in new[] { "stamina_1", "stamina_3", "stamina_5", "stamina_crit", "stamina_dead" })
-            Assert.True(LiveHud.ChipShown(LiveHudRole.Stamina, world, Stamina(down), All), down);
-        Assert.False(LiveHud.ChipShown(LiveHudRole.Stamina, world, Stamina("stamina0"), (_, s) => s != "stamina0")); // tg's first state has no art
+        foreach (string state in new[] { "stamina_full", "stamina_1", "stamina_5", "stamina_crit", "stamina_dead" })
+        {
+            ScreenEntry stamina = Entry(9600, "icons/hud/screen_gen.dmi", state, "EAST-1:28,CENTER-3:14");
+            Assert.Equal(LiveHudRole.Stamina, LiveHud.RoleOf(world, stamina));
+            Assert.Equal(LiveHudRole.Stamina, LiveHud.Placed(LiveHud.RoleOf(world, stamina), humanHud: true, vitals: true));
+            Assert.True(LiveHud.Shown(LiveHudRole.Stamina, cursorMode: false), state);
+        }
+        var metrics = new HudMetrics(1920, 1080, 1f);
+        LiveHudLayout layout = LiveHud.Layout(metrics, human: true);
+        Assert.Equal(layout.Mood with { Top = layout.Mood.Bottom + MathF.Round(UiTokens.VitalsMargin * UiTokens.Unit(metrics)) }, LiveHud.VitalSquare(LiveHudRole.Stamina, layout));
         // the other indicators keep their rule; an alert always has its chip
         ScreenEntry internals = Entry(9601, "icons/hud/screen_gen.dmi", "internal1", "EAST-1:28,CENTER+1:21");
         Assert.True(LiveHud.ChipShown(LiveHudRole.Internals, world, internals, All));
         ScreenEntry alert = Entry(9602, "icons/hud/screen_alert.dmi", "not_enough_oxy", "EAST-1:28,CENTER+5:27", HudGroup.None);
-        Assert.Equal(LiveHudRole.Alert, LiveHud.RoleOf(world, alert));
         Assert.True(LiveHud.ChipShown(LiveHudRole.Alert, world, alert, All));
-        // the chips as HudLayer lists them (shown ones in tg's order): with full stamina the internals chip takes the place right after the alert
-        var metrics = new HudMetrics(1920, 1080, 1f);
-        LiveHudLayout layout = LiveHud.Layout(metrics, human: true);
-        List<HudRect> Chips(ScreenEntry stamina)
-        {
-            var shown = new[] { alert, stamina, internals }.Where(e => LiveHud.ChipShown(LiveHud.RoleOf(world, e), world, e, All)).ToList();
-            return LiveHud.AlertStack(metrics, shown.Count, layout);
-        }
-        Assert.Equal(2, Chips(Stamina("stamina_full")).Count);
-        Assert.Equal(3, Chips(Stamina("stamina_3")).Count);
-        Assert.Equal(LiveHud.AlertStack(metrics, 2, layout), Chips(Stamina("stamina_full")));
-        // with the reduced arrangement or on another HUD tg's entry is no chip: it is drawn at tg's place in every state, stamina_full included
+        // with the reduced arrangement or on another HUD tg's entry is drawn at tg's place in every state
         Assert.Equal(LiveHudRole.Tg, LiveHud.Placed(LiveHudRole.Stamina, humanHud: true, vitals: false));
         Assert.Equal(LiveHudRole.Tg, LiveHud.Placed(LiveHudRole.Stamina, humanHud: false, vitals: true));
-        Assert.True(LiveHud.Shown(LiveHud.Placed(LiveHudRole.Stamina, humanHud: true, vitals: false), cursorMode: false));
     }
 
     [Fact]

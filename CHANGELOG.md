@@ -14,18 +14,35 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
-- Matching floor residues keep their reagents when they merge, including ant patches left by butchering.
-- Successful wing repair surgery restores a moth's burnt wings and antennae.
 - Biting into food with a pill hidden in it now gives a flavor text warning in chat.
 - Water vapor that condenses on the floor now cleans it and hurts slimes.
 - Glowsticks are now tasty treats, give them to your kids!
 - Floor food now rots over time.
 
+## [1.19.0-pre-alpha] - 2026-11-29
+
+### Added
+
+- Admins: `forcenukies` makes the next round with 5 or more ready players start with nuclear operatives (`forcenukies off` cancels).
+
 ### Changed
 
+- Settings: new players start from tuned interface defaults (HUD 150 % with per-element scales, smaller chat and dev windows, minimap 100 %).
+- Controls: fullscreen is back on F12 by default.
 - HUD: larger default scale (up to 300 %), the bottom bar always centred, tighter cells, a smaller bottom-right group with run/walk and pull back, the character on a backing.
 - Playtest fixes: a stun ends the drag of oneself, the round-start text and tooltips no longer cover the inventory.
 - Ctrl+right click now moves the pulled thing all the way to the tile at the crosshair, not one step.
+- HUD: stamina bolt back under the mood face; resist and rest over combat and run; crafting and languages packed by the zone selector under Tab.
+- Settings: own scales for the hotbar, action buttons, status stack, bottom-right buttons, effects, tooltip and ping/FPS; fixed-size version title.
+- HUD: the bottom-right status and buttons keep their share of the screen's height at every resolution.
+- Inventory: the character panel is half again as large on a see-through backing, and it and the bags shrink to fit low or narrow screens.
+
+### Fixed
+
+- Matching floor residues keep their reagents when they merge, including ant patches left by butchering.
+- Successful wing repair surgery restores a moth's burnt wings and antennae.
+- Escape menu: the player list shows each player's real ping instead of 0 ms.
+
 
 ## [1.18.0-pre-alpha] - 2026-11-29
 

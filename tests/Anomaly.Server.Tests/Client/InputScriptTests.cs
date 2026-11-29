@@ -36,8 +36,8 @@ public class InputScriptTests
             out List<ScriptedInput> steps, out string error), error);
         Assert.Equal(new[] { "SEMICOLON", "BRACKETLEFT", "SHIFT", "APOSTROPHE", "F11" }, steps.Where(s => s.Action == ScriptAction.Press).Select(s => s.Key));
         // the engine's names of the keys (GameScene.ScriptKey parses them so), which the default bindings name
-        foreach (string key in new[] { "SEMICOLON", "BRACKETLEFT", "APOSTROPHE", "F11" })
-            Assert.Contains(KeyBindings.Defaults().ActionOfPress(key == "F11" ? "F11" : char.ToUpperInvariant(key[0]) + key.Substring(1).ToLowerInvariant(), shift: key == "APOSTROPHE"),
+        foreach (string key in new[] { "SEMICOLON", "BRACKETLEFT", "APOSTROPHE", "F12" })
+            Assert.Contains(KeyBindings.Defaults().ActionOfPress(key == "F12" ? "F12" : char.ToUpperInvariant(key[0]) + key.Substring(1).ToLowerInvariant(), shift: key == "APOSTROPHE"),
                 new PlayAction?[] { PlayAction.Radio, PlayAction.Ooc, PlayAction.Me, PlayAction.Fullscreen });
         Assert.False(InputScript.TryParse("1:COLON+", out _, out _));
     }

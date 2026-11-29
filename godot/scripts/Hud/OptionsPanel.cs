@@ -30,6 +30,7 @@ public partial class OptionsPanel : PanelContainer
     private Label _translationStatus;
     private Button _translationDelete;
     private bool _building;
+    private readonly List<Action> _groupHeaders = new();
 
     /// <summary>An option or a binding changed.</summary>
     public event Action Changed;
@@ -290,6 +291,7 @@ public partial class OptionsPanel : PanelContainer
         var size = new Vector2(600, 620);
         chrome.Place((screen - size) / 2f, size);
         ApplyInterfaceTheme(); // DV740: the theme already in use (a later round of the same run raises no change)
+        _groupHeaders.ForEach(show => show());
         _building = false;
     }
 
@@ -307,6 +309,55 @@ public partial class OptionsPanel : PanelContainer
         tabs.AddChild(scroll);
         tabs.SetTabTitle(tabs.GetTabCount() - 1, title);
         return box;
+    }
+
+    // A named group of rows that folds: the header has the heading's look with ▾ (open) or ▸ (folded), takes a click across its full width and
+    // turns gold under the pointer as a button does; folded, it says how many settings are inside. The rows go in the returned box.
+    private VBoxContainer Group(VBoxContainer page, string title, bool open)
+    {
+        if (page.GetChildCount() > 0)
+            page.AddChild(new Control()); // one more separation: 12 above a header that follows rows
+        var header = new HBoxContainer { MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.PointingHand };
+        Label name = Heading(string.Empty);
+        var count = new Label();
+        count.AddThemeColorOverride("font_color", MenuStyle.Dim);
+        header.AddChild(name);
+        header.AddChild(count);
+        page.AddChild(header);
+        VBoxContainer body = Framed(page);
+        var frame = (Control)body.GetParent();
+        static int Settings(Node node) => node is CheckButton or CheckBox or Godot.Range or OptionButton ? 1 : node.GetChildren().Sum(Settings);
+        void Show()
+        {
+            name.Text = SettingsGroups.Title(title, open);
+            count.Text = " " + SettingsGroups.Count(Settings(body));
+            count.Visible = !open;
+            frame.Visible = open;
+        }
+        header.GuiInput += input =>
+        {
+            if (input is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
+                return;
+            open = !open;
+            Show();
+            header.AcceptEvent();
+        };
+        header.MouseEntered += () => name.AddThemeColorOverride("font_color", MenuStyle.Accent);
+        header.MouseExited += () => name.AddThemeColorOverride("font_color", MenuStyle.Heading);
+        _groupHeaders.Add(Show); // the count is known once the rows are in
+        return body;
+    }
+
+    // rows in the faint frame of a group
+    private static VBoxContainer Framed(VBoxContainer page)
+    {
+        var frame = new PanelContainer();
+        frame.AddThemeStyleboxOverride("panel", MenuStyle.Frame());
+        var body = new VBoxContainer();
+        body.AddThemeConstantOverride("separation", 6);
+        frame.AddChild(body);
+        page.AddChild(frame);
+        return body;
     }
 
     public void Toggle() => Visible = !Visible;
@@ -444,7 +495,7 @@ public partial class OptionsPanel : PanelContainer
     {
         var label = new Label { Text = text };
         label.AddThemeFontSizeOverride("font_size", 17);
-        label.AddThemeColorOverride("font_color", new Color(0.75f, 0.9f, 1f));
+        label.AddThemeColorOverride("font_color", MenuStyle.Heading);
         return label;
     }
 

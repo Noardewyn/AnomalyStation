@@ -4,13 +4,15 @@ using Anomaly.Core.Tg;
 using Anomaly.Net;
 using Anomaly.Protocol;
 using Anomaly.Server.Tests.M3Maps.R4;
+using Xunit.Abstractions;
 using static Anomaly.Core.Tg.Builtins;
+using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>A player with a beaker in hand clicks a floor residue next to them on MetaStation and scoops it into the beaker.</summary>
-public class ResidueScoopGameplayTests
+public class ResidueScoopGameplayTests(ITestOutputHelper output)
 {
     [MetaServerFact]
     public void Clicking_an_ash_pile_with_a_beaker_scoops_all_of_it()
@@ -22,6 +24,25 @@ public class ResidueScoopGameplayTests
         {
             Assert.True(QDELETED(ash), "the ash pile is still there");
             Assert.Equal(30f, Dm.num(((datum_reagents)beaker.reagents).get_reagent_amount(typeof(datum_reagent_ash))));
+        }
+    }
+
+    [MetaServerFact]
+    public void Clicking_a_blood_pool_with_a_beaker_takes_a_sample_with_its_DNA()
+    {
+        using var rig = new Rig();
+        var pool = rig.Residue<obj_effect_decal_cleanable_blood>(45);
+        string dna;
+        using (rig.W.World.Enter())
+            dna = Dm.str(Assert.Single(Dm.each(GET_ATOM_BLOOD_DNA(pool))));
+        var beaker = rig.ClickWithBeaker(pool);
+        using (rig.W.World.Enter())
+        {
+            var sample = Assert.IsType<datum_reagent_blood>(((datum_reagents)beaker.reagents).has_reagent(typeof(datum_reagent_blood)));
+            output.WriteLine($"Blood sample {sample.volume}u of {(sample.data as DmList)?[BLOOD_DATA_DNA]}, pool DNA {dna}");
+            Assert.Equal(dna, Dm.str((sample.data as DmList)?[BLOOD_DATA_DNA]));
+            Assert.True(sample.volume > 0);
+            Assert.True(QDELETED(pool), "the blood pool is still there");
         }
     }
 

@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps package P1 (D298): the whole file. The var blocks are generated. The moth's wings and antennae healing (heal_wings,
-// heal_antennae) waits for the moth species' organs (not-translated.md section 118): no moth is playable yet.
+// Gaps package P1 (D298): the whole file. The var blocks are generated.
 
 // tg: code/modules/surgery/operations/operation_wing_repair.dm:1
 public partial class datum_surgery_operation_organ_fix_wings : datum_surgery_operation_organ
@@ -63,7 +62,7 @@ public partial class datum_surgery_operation_organ_fix_wings : datum_surgery_ope
     // tg: code/modules/surgery/operations/operation_wing_repair.dm:47
     public override async DmTask<object> on_success(atom_movable operating_on = null, mob_living surgeon = null, object tool = null, DmList operation_args = null, params object[] __extra)
     {
-        obj_item_organ organ = (obj_item_organ)operating_on;
+        obj_item_organ_wings_moth organ = (obj_item_organ_wings_moth)operating_on;
         display_results(
             surgeon,
             organ.owner,
@@ -72,8 +71,11 @@ public partial class datum_surgery_operation_organ_fix_wings : datum_surgery_ope
             span_notice(I18n.T("[] completes the surgery on []'s wings.", surgeon, organ.owner)));
         await display_pain(organ.owner, I18n.T("You can feel your wings again!"));
         // heal the wings in question
+        organ.heal_wings(surgeon, ALL);
+
         // might as well heal their antennae too
-        Dm.Deferred("code/modules/surgery/operations/operation_wing_repair.dm:56", "on_success: organ.heal_wings(surgeon, ALL) and the antennae's heal_antennae (the moth's wings and antennae, species organs)");
+        obj_item_organ_antennae antennae = (obj_item_organ_antennae)organ.owner.get_organ_slot(ORGAN_SLOT_EXTERNAL_ANTENNAE);
+        antennae?.heal_antennae(surgeon, ALL);
 
         await organ.owner.update_body_parts();
         return null;

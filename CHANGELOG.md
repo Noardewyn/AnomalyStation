@@ -7,6 +7,11 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Matching floor residues keep their reagents when they merge, including ant patches left by butchering.
+- Successful wing repair surgery restores a moth's burnt wings and antennae.
+
 ### Changed
 
 - HUD: larger default scale (up to 300 %), the bottom bar always centred, tighter cells, a smaller bottom-right group with run/walk and pull back, the character on a backing.

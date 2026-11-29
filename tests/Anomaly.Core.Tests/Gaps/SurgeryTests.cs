@@ -193,6 +193,58 @@ public class SurgeryTests
     }
 
     [Fact]
+    public void Repair_wings_restores_burnt_wings_and_antennae_only_after_completion()
+    {
+        var (r, feed, surgeon, patient, table) = Room(9131, computer: true);
+        r.In(() => patient.set_species(typeof(datum_species_moth)));
+        r.Step(Second);
+        var (wings, antennae) = r.In(() =>
+        {
+            var mothWings = (obj_item_organ_wings_moth)patient.get_organ_slot(ORGAN_SLOT_EXTERNAL_WINGS);
+            var mothAntennae = (obj_item_organ_antennae)patient.get_organ_slot(ORGAN_SLOT_EXTERNAL_ANTENNAE);
+            mothWings.burn_wings();
+            mothAntennae.burn_antennae();
+            Waiting.NoSleep(((datum_reagents)patient.reagents).add_reagent(typeof(datum_reagent_medicine_c2_synthflesh), 40));
+            return (mothWings, mothAntennae);
+        });
+        var computer = r.In(() => (obj_machinery_computer_operating)table.computer);
+        Hold<obj_item_disk_surgery_debug>(r, surgeon);
+        Click(r, surgeon, computer);
+        r.Step(2 * Second);
+        Assert.Contains(typeof(datum_surgery_operation_organ_fix_wings), r.In(() => Dm.each(computer.advanced_surgeries).ToList()));
+
+        Hold<obj_item_scalpel>(r, surgeon);
+        Operate(r, surgeon, patient, BODY_ZONE_CHEST, 1.6f);
+        Hold<obj_item_retractor>(r, surgeon);
+        Operate(r, surgeon, patient, BODY_ZONE_CHEST, 2.4f);
+        Hold<obj_item_hemostat>(r, surgeon);
+        Operate(r, surgeon, patient, BODY_ZONE_CHEST, 2.4f);
+
+        void AssertBurnt()
+        {
+            Assert.True(r.In(() => Dm.truthy(wings.burnt)));
+            Assert.True(r.In(() => Dm.truthy(antennae.burnt)));
+            Assert.False(r.In(() => Dm.truthy(wings.can_soften_fall())));
+        }
+
+        // walking away cancels the operation's do-after: nothing heals
+        Operate(r, surgeon, patient, BODY_ZONE_CHEST, 0, pick: "repair wings");
+        AssertBurnt();
+        r.In(() => Waiting.NoSleep(surgeon.forceMove(locate(2, 2, 1))));
+        r.Step(Second);
+        r.In(() => Waiting.NoSleep(surgeon.forceMove(locate(4, 4, 1))));
+        r.Step(Second);
+        AssertBurnt();
+
+        Operate(r, surgeon, patient, BODY_ZONE_CHEST, 24, pick: "repair wings");
+        Assert.True(feed.Any("You succeed in repairing"), Diag(r, feed));
+        Assert.False(r.In(() => Dm.truthy(wings.burnt)));
+        Assert.False(r.In(() => Dm.truthy(antennae.burnt)));
+        Assert.True(r.In(() => Dm.truthy(wings.can_soften_fall())));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void An_arm_is_amputated_and_a_new_one_attached_to_its_stump()
     {
         var (r, feed, bob, pat, _) = Room(9103);

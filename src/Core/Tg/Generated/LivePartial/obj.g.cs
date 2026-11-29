@@ -454,24 +454,6 @@ public partial class obj_item_food_pizza
 // tg: code/game/objects/items/storage/storage.dm:2
 public partial class obj_item_storage
 {
-    // tg: code/game/objects/items/storage/storage.dm:47
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override object canStrip(mob stripper = null, mob owner = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/storage.dm:47", "canStrip: stripping a worn storage item (the strip menu) (M10+)");
-        return default;
-    }
-
-    // tg: code/game/objects/items/storage/storage.dm:50
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override DmTask<object> doStrip(mob stripper = null, mob owner = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/storage.dm:50", "doStrip: stripping a worn storage item (the strip menu) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/game/objects/items/storage/storage.dm:65
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
     [DmGeneratedStub]

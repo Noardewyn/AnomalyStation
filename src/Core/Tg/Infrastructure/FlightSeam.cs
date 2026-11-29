@@ -210,6 +210,13 @@ public sealed class FlightSeam
         // a throw from the floor hops at least FloorThrowPeakPixels high (its peak g T^2 / 8 over a level flight of T ticks)
         double least = gravity && !fromHand ? Math.Sqrt(8 * FloorThrowPeakPixels / g) : MinFlightTicks;
         double ticks = Math.Max(least, dist / tilesPerTick);
+        // a long slow throw (a mass driver's) would rise into the ceiling, bounce down and land a tile off: it flies faster and flatter,
+        // its peak at most the ceiling (the rise from its start plus the fall to its end, each sqrt(2 h / g))
+        if (gravity)
+        {
+            double top = CeilingOf(am);
+            ticks = Math.Min(ticks, Math.Max(least, Math.Sqrt(2 * Math.Max(0, top - sl) / g) + Math.Sqrt(2 * Math.Max(0, top - pl) / g)));
+        }
         double vl = gravity ? (pl - sl) / ticks + 0.5 * g * ticks : 0; // weightless: it flies on level, as tg's throw in space flies on
         var body = new Body
         {

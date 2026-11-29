@@ -61,6 +61,23 @@ public partial class obj_item_storage : obj_item
         // PROTECTED_PROC(TRUE): a lint annotation (rules 7.9); the base populates nothing.
     }
 
+    // tg: code/game/objects/items/storage/storage.dm:47
+    public override object canStrip(mob stripper = null, mob owner = null)
+    {
+        return TRUE;
+    }
+
+    // tg: code/game/objects/items/storage/storage.dm:50
+    public override async DmTask<object> doStrip(mob stripper = null, mob owner = null)
+    {
+        if (HAS_TRAIT(this, TRAIT_NODROP))
+        {
+            await atom_storage.remove_all();
+            return TRUE;
+        }
+        return await base.doStrip(stripper, owner);
+    }
+
     // tg: code/game/objects/items/storage/storage.dm:56
     public override object AllowDrop()
     {

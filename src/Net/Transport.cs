@@ -72,9 +72,9 @@ public enum TransportDisconnectKind : byte
 
 /// <summary>
 /// How a connection ended: the kind and the bytes the other side attached (a protocol <c>DisconnectInfo</c> message, or
-/// empty).
+/// empty), and <paramref name="Detail"/>, the transport's own reason for the logs (or null).
 /// </summary>
-public readonly record struct TransportDisconnect(TransportDisconnectKind Kind, byte[] Data);
+public readonly record struct TransportDisconnect(TransportDisconnectKind Kind, byte[] Data, string Detail = null);
 
 /// <summary>An established connection of a server transport (one per client).</summary>
 public interface IConnection

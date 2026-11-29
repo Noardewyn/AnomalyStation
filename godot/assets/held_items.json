@@ -40,6 +40,9 @@
   "icons/obj/aquarium/wide.dmi:dolphish": {
     "attack": "melee_swing"
   },
+  "icons/obj/art/camera.dmi:photo": {
+    "scale": 0.34
+  },
   "icons/obj/chronos.dmi:chronogun": {
     "yaw": 15,
     "pitch": 36,

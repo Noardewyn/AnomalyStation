@@ -71,7 +71,7 @@ public static class AnomalyRefinery
 
         var coreSection = new UiNode(UiKind.Section)
         {
-            Key = "core", Fill = true, Title = "Inserted Core",
+            Key = "core", Fill = true, ModalHost = true, Title = "Inserted Core",
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "start_implosion", Icon = "compress-arrows-alt", Background = "red", Text = "Implode Core",
@@ -87,7 +87,7 @@ public static class AnomalyRefinery
 
         var bombSection = new UiNode(UiKind.Section)
         {
-            Key = "bomb", Fill = true, Title = "Inserted Bomb",
+            Key = "bomb", Fill = true, ModalHost = true, Title = "Inserted Bomb",
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "swap", Icon = "exchange-alt", Text = "Swap Merging Order", Disabled = !valveReady, OnClick = () => c.Act("swap"),
@@ -124,7 +124,7 @@ public static class AnomalyRefinery
 
         var mixSection = new UiNode(UiKind.Section)
         {
-            Key = "combined", Fill = true, Scrollable = true, Title = combined.Str("name"),
+            Key = "combined", Fill = true, Scrollable = true, ModalHost = true, Title = combined.Str("name"),
             Buttons = new UiNode(UiKind.Button)
             {
                 Key = "react", Icon = "vial", TextAlign = "center",
@@ -144,7 +144,7 @@ public static class AnomalyRefinery
             UiValue individualGasmix = Gas(gasList, i);
             var section = new UiNode(UiKind.Section)
             {
-                Key = "tank" + i, Fill = true, Scrollable = true,
+                Key = "tank" + i, Fill = true, Scrollable = true, ModalHost = true,
                 Title = individualGasmix.Truthy("name") ? individualGasmix.Str("name") : "Not Available",
             };
             if (!individualGasmix.Truthy("total_moles"))

@@ -96,6 +96,32 @@ public class PushSmoothnessTests
         Assert.True(min > 0.6f * mean, $"the pulled crate slowed to {min:0.00} of a mean {mean:0.00}");
     }
 
+    // A pull the server ends by itself (here as the HUD's pull button does, with no stop-pulling key on the client) stops the trail at once:
+    // walking on, the crate is drawn on its own tile, not dragged toward the body (the client used to keep the pull it guessed from its click)
+    [Fact]
+    public void A_crate_released_on_the_server_stops_trailing_at_once()
+    {
+        using RealHeadlessWorld w = NewWorld(3);
+        RealHeadlessWorld.Player p = Join(w, "Puller", 3);
+        var crate = Setup(w, p, 20, 14, 19, 14);
+        Assert.True(p.Session.Click(crate.dm_id, ClickButton.Left, ClickModifiers.Ctrl));
+        w.Run(5);
+        Walk(w, p, crate.dm_id, (24, 14));
+        Assert.Equal(crate.dm_id, p.Session.Poses.PullTarget);
+        using (w.World.Enter())
+            Waiting.NoSleep(w.MobOf(p).stop_pulling());
+        w.Run(Fps); // the server's word reaches the client
+        Assert.Equal(0L, p.Session.Poses.PullTarget);
+        var start = In(w, () => (Dm.num(crate.x), Dm.num(crate.y)));
+        Trace on = Walk(w, p, crate.dm_id, (27, 14));
+        Assert.Equal(start, In(w, () => (Dm.num(crate.x), Dm.num(crate.y)))); // the server left it where it was
+        // poses are worked out only when sampled, so the trail's ease-out (TrailBlendSeconds) runs in the walk's first frames
+        var settled = on.Poses.Skip(Fps / 2).ToList();
+        float moved = Math.Max(settled.Max(q => q.X) - settled.Min(q => q.X), settled.Max(q => q.Y) - settled.Min(q => q.Y));
+        _output.WriteLine($"the released crate drawn moving at most {moved:0.00} tiles");
+        Assert.True(moved < 0.02f, $"the released crate was drawn moving {moved:0.00} tiles while the body walked away");
+    }
+
     // The seed moves the subsystems' random first fire times and the network's delays, so the push begins at another point of a tick and
     // of the jitter each time: the push takes over from the pull at whatever moment the body touches the crate.
     public static TheoryData<int> Seeds => new() { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12 };

@@ -121,7 +121,7 @@ public sealed class AdminHelpGameplayTests : IDisposable
         string plain = HtmlText.ToPlain(drawn.TextValue);
         Assert.Contains("State: OPEN", plain);
         Assert.DoesNotContain("<", plain);
-        Assert.Equal(620, page.WindowWidth);
+        Assert.Equal(620 + Anomaly.Client.Shared.Tgui.Interfaces.Browser.ChromeWidth, page.WindowWidth); // browse()'s 620 is the page's own width
 
         // the player answers through the admin's name in the box (key_name's priv_msg link)
         string answer = bobTexts.Last(t => t.Contains("Admin PM from-", StringComparison.Ordinal));

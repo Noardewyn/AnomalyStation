@@ -181,9 +181,8 @@ public partial class obj_item_modular_computer : obj_item
         }
 
         data["alert_style"] = get_security_level_relevancy();
-        // SSsecurity_level?.current_security_level?.announcement_color and name_shortform: the security levels (SSsecurity_level, M10)
-        data["alert_color"] = null;
-        data["alert_name"] = null;
+        data["alert_color"] = SSsecurity_level?.current_security_level?.announcement_color;
+        data["alert_name"] = SSsecurity_level?.current_security_level?.name_shortform;
 
         return data;
     }

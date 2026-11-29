@@ -153,7 +153,8 @@ public partial class MapRenderer
             foreach (StaticRecord record in here)
             {
                 // a structure standing on the floor and lower than a wall (not a wall-mounted sign or lamp, not a full-height machine)
-                if (record.Model == null || record.Instances.Count == 0 || _models.TopOf(record.Model) <= 0f || record.Model.FitHeight == "wall"
+                // (a wall fixture mapped on the tile, such as the vitals monitor beside an operating table, is no surface: ModelRule.Wall)
+                if (record.Model == null || record.Instances.Count == 0 || _models.TopOf(record.Model) <= 0f || record.Model.FitHeight == "wall" || record.Model.Rule == ModelRule.Wall
                     || MathF.Abs(record.ModelOrigin.Y - TileCenter(x, y, z).Y) > 0.05f)
                     continue;
                 float top = _models.TopOf(record.Model);

@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // server; only the picture's image comes a moment later. Not tg code: a host seam where camera.dm:285 calls camera_get_icon.
 
 /// <summary>A picture the photographer's client is asked to render (the host sends it as the version 99 PhotoRequest).</summary>
-public readonly record struct PhotoRequest(uint Id, int X, int Y, int Z, int TilesX, int TilesY, int Width, int Height);
+public readonly record struct PhotoRequest(uint Id, int X, int Y, int Z, int TilesX, int TilesY, int Width, int Height, bool Flash = false);
 
 public partial class client
 {
@@ -61,9 +61,9 @@ public static class PhotoSeam
     /// <summary>
     /// The camera of <paramref name="user"/> took <paramref name="picture"/> of <paramref name="target"/>, <paramref name="tilesX"/> by
     /// <paramref name="tilesY"/> tiles: its client is asked to render it. Returns the request's id, 0 when there is no client to ask (the
-    /// picture stays blank, as a camera with no one behind it).
+    /// picture stays blank, as a camera with no one behind it). <paramref name="flash"/>: the camera flashed (DV702), so the shot is rendered in its light.
     /// </summary>
-    public static uint Request(mob user, datum_picture picture, turf target, float tilesX, float tilesY)
+    public static uint Request(mob user, datum_picture picture, turf target, float tilesX, float tilesY, bool flash = false)
     {
         client asked = user?.client;
         World world = World.CurrentOrNull;
@@ -83,7 +83,7 @@ public static class PhotoSeam
         holder.Pending[id] = new Pending(picture, asked, world.Tick + DeadlineTicks, width, height);
         if (asked.dm_photo_requests.Count >= client.DmPhotoRequestCap)
             asked.dm_photo_requests.RemoveAt(0);
-        asked.dm_photo_requests.Add(new PhotoRequest(id, (int)target.x, (int)target.y, (int)target.z, tx, ty, width, height));
+        asked.dm_photo_requests.Add(new PhotoRequest(id, (int)target.x, (int)target.y, (int)target.z, tx, ty, width, height, flash));
         return id;
     }
 

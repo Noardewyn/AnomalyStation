@@ -433,7 +433,7 @@ public static class PreferencesMenu
             new UiNode(UiKind.StackItem) { Key = "input", Grow = 1 }.With(new UiNode(UiKind.Input)
             {
                 Key = "name:" + nameKey, Fluid = true, TextValue = name, MaxLength = 42,
-                OnCommit = value => c.Act("set_preference", ("preference", nameKey), ("value", value)),
+                OnCommit = value => c.Act("set_preference", ("preference", nameKey), ("value", value)), ShowsServerAfterCommit = true,
             }),
             new UiNode(UiKind.StackItem) { Key = "dice" }.With(new UiNode(UiKind.Button)
             {
@@ -534,7 +534,7 @@ public static class PreferencesMenu
             var row = new UiNode(UiKind.Stack) { Key = "name:" + key }.With(new UiNode(UiKind.StackItem) { Key = "input", Grow = 1 }.With(new UiNode(UiKind.Input)
             {
                 Key = "alternate:" + key, Fluid = true, TextValue = names?.Str(key) ?? "",
-                OnCommit = value => c.Act("set_preference", ("preference", key), ("value", value)),
+                OnCommit = value => c.Act("set_preference", ("preference", key), ("value", value)), ShowsServerAfterCommit = true,
             }));
             if (type.Value.Truthy("can_randomize"))
                 row.With(new UiNode(UiKind.StackItem) { Key = "dice" }.With(new UiNode(UiKind.Button)

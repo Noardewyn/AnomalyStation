@@ -5,7 +5,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
 // Translated from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/NtosJobManager.jsx (gaps S4a, D327): Plexagon HR
 // Core, the job slots with their open and close buttons and the prioritized jobs. The Dimmer over the cooling-down table is a
-// Modal (the kit has no dimmer, as ApcControl). Engine-free.
+// Modal, over the program below the NtOS header. Engine-free.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class NtosJobManager

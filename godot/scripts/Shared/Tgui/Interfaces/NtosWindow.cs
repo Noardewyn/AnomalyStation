@@ -63,6 +63,6 @@ public static class NtosWindow
         c.WindowTheme = theme;
         return c.Window(width, height, title, new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.StackItem).With(header_row),
-            new UiNode(UiKind.StackItem) { Grow = 1 }.With(content)));
+            new UiNode(UiKind.StackItem) { Grow = 1, ModalHost = true }.With(content))); // NtosWindow.Content: a program's Modal covers it, not the header
     }
 }

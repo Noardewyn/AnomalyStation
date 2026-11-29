@@ -585,6 +585,11 @@ public partial class turf_open : turf
             airflow_vertical = target_turf != null && !Dm.eq(target_turf.z, z) ? (int)Dm.num(get_dir_multiz(this, target_turf)) & (int)Dm.bitor(UP, DOWN) : 0; // DEVIATION(DV34)
             pressure_difference = Dm.num(difference);
         }
+        // DEVIATION(DV699): the tile of a hull breach holds no air of its own (what flows in goes on to space), so tg gives it next to no
+        // wind and what the wind brings there stops on it; it carries the wind of the air flowing through it on into space instead
+        if (target_turf is turf_open hole && hole is not turf_open_space && Dm.eq(hole.z, z) && Dm.num(difference) > hole.pressure_difference
+            && get_step(hole, Dm.num(get_dir(this, hole))) is turf_open_space beyond && Dm.@in(beyond, hole.atmos_adjacent_turfs))
+            hole.consider_pressure_difference(beyond, difference);
     }
 
     // tg: code/modules/atmospherics/environmental/LINDA_turf_tile.dm:383

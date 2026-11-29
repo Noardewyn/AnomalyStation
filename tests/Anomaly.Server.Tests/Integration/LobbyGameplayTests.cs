@@ -119,6 +119,17 @@ public class LobbyGameplayTests
         Assert.True(prefs.Content.Walk().Single(n => n.Kind == UiKind.Button && n.Icon == "venus").Selected);
         Assert.Equal(40, prefs.Content.Walk().Single(n => n.Kind == UiKind.NumberInput && n.Key == "age").Value);
 
+        // a name tg's reject_bad_name would cut (Cyrillic) is refused with an alert, and the name kept before stays
+        prefs.Context.Act("set_preference", ("preference", "real_name"), ("value", "Ада Lovelace"));
+        w.Run(Second / 2);
+        TguiWindow refusal = Window(windows, replica, "AlertModal");
+        Assert.NotNull(refusal);
+        Assert.Contains("only Latin letters", refusal.Context.Data.Str("message"));
+        Assert.Equal("Ada Lovelace", Window(windows, replica, "PreferencesMenu").Context.Data.Get("character_preferences")?.Get("names")?.Str("real_name"));
+        refusal.Content.Walk().First(n => n.Kind == UiKind.Button && n.Text == "Ok").OnClick();
+        w.Run(Second / 2);
+        Assert.Null(Window(windows, replica, "AlertModal"));
+
         // M10x slices D3 and D4: her looks (tg's species_features/basic.dm and clothing.dm) on the page: the hairstyle's button opens
         // its grid of pictures, where she picks the braid; the eyes' colour button opens tg's colour picker
         UiNode hairButton = prefs.Content.Walk().Single(n => n.Kind == UiKind.Button && n.Tooltip == "Hairstyle");

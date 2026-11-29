@@ -128,7 +128,8 @@ void vertex() {
 		v_tex = vec2(UV.x, UV.y);
 		if (billboard) {
 			// An item is drawn at item_scale about the bottom centre of its picture, which rests on the origin; a billboard keeps the picture's own place in its frame.
-			float s = item ? item_scale : 1.0;
+			// A tuned type's size (WorldLooks: the colour's alpha, 0 for none) scales it about the same feet.
+			float s = (item ? item_scale : 1.0) * (COLOR.a > 0.0 ? COLOR.a : 1.0);
 			float bottom = item || resting ? 0.0 : quad.w;
 			VERTEX = vec3(s * (quad.z + VERTEX.x * quad.x), s * (bottom + VERTEX.y * quad.y), 0.0);
 			// M4v: animate()'s look from the instance basis (identity: none), about the icon's centre (an item's and a resting one's frame is moved down by quad.w).

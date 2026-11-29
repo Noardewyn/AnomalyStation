@@ -66,7 +66,7 @@ internal static class HudPictures
                 image = RasterOf(composed.Texture);
                 originX = composed.OriginX;
                 originY = composed.OriginY;
-                fit = HudChildDrawn.FitOf(composed.PixelWidth, composed.PixelHeight); // drawn fitted into the square (OversizedChildren)
+                fit = FitOf(replica, c.Appearance, composed.PixelWidth, composed.PixelHeight); // drawn fitted into the square (OversizedChildren)
             }
             children.Add(new HudChildDrawn(c.Id, image, originX, originY, shiftX, shiftY, c.MouseOpaque, fit));
         }
@@ -82,17 +82,18 @@ internal static class HudPictures
     /// drawn on its own, fitted into the square (<see cref="HudChildDrawn.FitOf"/>, centred), where BYOND spills it up and right over the next slots;
     /// the holder's own picture then leaves it out (<see cref="WithoutOversized"/>). Empty when none is.
     /// </summary>
-    public static List<ComposedAppearance> OversizedChildren(ReplicaWorld replica, IAppearanceTextures textures, in ScreenEntry entry, double seconds)
+    public static List<(ComposedAppearance Picture, float Fit)> OversizedChildren(ReplicaWorld replica, IAppearanceTextures textures, in ScreenEntry entry, double seconds)
     {
-        var big = new List<ComposedAppearance>();
+        var big = new List<(ComposedAppearance, float)>();
         ScreenChild[] items = entry.VisChildren?.Items;
         if (items == null || replica == null || textures == null)
             return big;
         foreach (ScreenChild c in items)
         {
-            if (!textures.TryCompose(replica, c.Appearance, 2, seconds, out ComposedAppearance composed) || HudChildDrawn.FitOf(composed.PixelWidth, composed.PixelHeight) == 0f)
+            if (!textures.TryCompose(replica, c.Appearance, 2, seconds, out ComposedAppearance composed)
+                || FitOf(replica, c.Appearance, composed.PixelWidth, composed.PixelHeight) is not (> 0f and float fit))
                 continue;
-            big.Add(composed);
+            big.Add((composed, fit));
             if (replica.TryGetAppearance(c.Appearance, out AppearanceEntry look))
                 Oversized.Add((replica.ResolveResource(look.Icon), replica.ResolveString(look.IconState)));
         }
@@ -109,10 +110,23 @@ internal static class HudPictures
         return stripper.Strip(appearance);
     }
 
-    /// <summary>Where an oversized child is drawn: fitted into the holder's icon square (screen pixels, y down) and centred in it.</summary>
-    public static Rect2 FittedIn(Rect2 square, in ComposedAppearance child)
+    /// <summary>
+    /// The scale a slot's item of <paramref name="appearance"/> too big for its square is drawn at (<see cref="HudChildDrawn.FitOf"/>), or the smaller size
+    /// the hand holds its picture at (<see cref="ViewModel.Shrink"/>: a photo's 36 x 36 card at tg's card size, as on the floor); 0 when it fits as it is.
+    /// </summary>
+    public static float FitOf(ReplicaWorld replica, TableRef appearance, int width, int height)
     {
-        float fit = HudChildDrawn.FitOf(child.PixelWidth, child.PixelHeight), k = square.Size.X / 32f;
+        float fit = HudChildDrawn.FitOf(width, height);
+        if (fit > 0f && replica != null && replica.TryGetAppearance(appearance, out AppearanceEntry look)
+            && ViewModel.Shrink(replica.ResolveResource(look.Icon) ?? replica.ResolveString(look.Icon), replica.ResolveString(look.IconState), width, height) is float size && size < fit)
+            return size;
+        return fit;
+    }
+
+    /// <summary>Where an oversized child is drawn at its <paramref name="fit"/> (<see cref="FitOf"/>): in the holder's icon square (screen pixels, y down), centred in it.</summary>
+    public static Rect2 FittedIn(Rect2 square, in ComposedAppearance child, float fit)
+    {
+        float k = square.Size.X / 32f;
         var size = new Vector2(child.PixelWidth * fit * k, child.PixelHeight * fit * k);
         return new Rect2(square.Position + (square.Size - size) / 2f, size);
     }

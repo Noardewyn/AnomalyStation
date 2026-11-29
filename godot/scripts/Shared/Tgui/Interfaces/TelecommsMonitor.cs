@@ -74,7 +74,7 @@ public static class TelecommsMonitor
 
         var sortedMachines = machines.Where(m => m.Str("id").Contains(search, StringComparison.OrdinalIgnoreCase)).ToList();
 
-        var titleButtons = new UiNode(UiKind.Box).With(
+        var titleButtons = new UiNode(UiKind.Fragment).With(
             new UiNode(UiKind.Button) { Key = "search", Icon = "magnifying-glass", Selected = searching, Disabled = machines.Count == 0, Tooltip = "Search by ID", OnClick = () => c.SetState(list + ":searching", !searching) },
             buttons);
 

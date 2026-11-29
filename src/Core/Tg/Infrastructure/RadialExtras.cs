@@ -1,5 +1,6 @@
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
+using Anomaly.Core.Motion;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
 using static Anomaly.Core.Tg.GlobalProcs;
@@ -61,6 +62,12 @@ public enum RadialExtra : byte
     /// name; picking it is tg's verb call on the thing (SSverbs' <c>invoke_verb</c>).
     /// </summary>
     Verb = 13,
+
+    /// <summary>
+    /// DV703: a standing body turned to face the user after a do_after (a player's view turned by their client), so its front can be aimed at in 3D
+    /// (<see cref="LocomotionSeam.TurnAround"/>); a lying one has <see cref="TurnOver"/>.
+    /// </summary>
+    TurnAround = 14,
 }
 
 public static class RadialExtras
@@ -116,8 +123,14 @@ public static class RadialExtras
             entries.Add((RadialExtra.StopPulling, I18n.T("Stop pulling")));
         else if (Dm.truthy(Dm.bitand(living.mobility_flags, MOBILITY_PULL)) && Dm.truthy(thing.can_be_pulled(user, living.pull_force)))
             entries.Add((RadialExtra.Pull, I18n.T("Pull")));
-        if (thing is mob_living_carbon_human victim && Dm.truthy(victim.should_strip(user))
-            && Dm.truthy(Waiting.NoSleep(user.can_perform_action(victim, Dm.bitor(FORBID_TELEKINESIS_REACH, ALLOW_RESTING)))))
+        // DEVIATION(DV703): tg's 2D sprite shows a body's front from any side; in 3D its back hides it until it is turned to face the user (a lying
+        // body has Turn over instead)
+        // Turn around and Strip ask tg's same check of the same thing: asked once, so a refusal is said once (tg's line, muted on a hover)
+        bool? canAct = null;
+        bool CanAct() => canAct ??= Dm.truthy(Waiting.NoSleep(user.can_perform_action(thing, Dm.bitor(FORBID_TELEKINESIS_REACH, ALLOW_RESTING))));
+        if (thing is mob_living body && body.body_position == STANDING_UP && CanAct())
+            entries.Add((RadialExtra.TurnAround, I18n.T("Turn around")));
+        if (thing is mob_living_carbon_human victim && Dm.truthy(victim.should_strip(user)) && CanAct())
             entries.Add((RadialExtra.Strip, I18n.T("Strip")));
         if (thing is mob_living taker && CanOffer(living, taker)) // DEVIATION(DV139): slice E's Offer item, the give key's
             entries.Add((RadialExtra.Offer, OfferLabel));
@@ -127,7 +140,7 @@ public static class RadialExtras
     }
 
     /// <summary>
-    /// DV503, DV640: the radial's entry <paramref name="label"/> that is no click (<c>ContextHintAction.Extra</c>: Flip, a closet's Climb in) picked on <paramref name="target"/>: run only
+    /// DV503, DV640, DV703: the radial's entry <paramref name="label"/> that is no click (<c>ContextHintAction.Extra</c>: Flip, a closet's Climb in) picked on <paramref name="target"/>: run only
     /// when <see cref="Of"/> offers it for the target now, with usr the player's mob, detached as BYOND runs a verb.
     /// </summary>
     public static void Pick(client player, atom target, string label)
@@ -178,14 +191,16 @@ public static class RadialExtras
         foreach ((RadialExtra kind, string offered) in Of(user, target))
         {
             if (offered != label || !(kind == RadialExtra.Flip && target is obj_structure_table || kind == RadialExtra.StepIn && target is obj_structure_closet && user is mob_living
-                || kind is RadialExtra.TurnOver or RadialExtra.Offer && target is mob_living))
+                || kind is RadialExtra.TurnOver or RadialExtra.Offer && target is mob_living || kind == RadialExtra.TurnAround && target is mob_living && user is mob_living))
                 continue;
             World world = World.Current;
             object caller_usr = world.usr;
             try
             {
                 world.usr = user;
-                if (target is obj_structure_table table)
+                if (kind == RadialExtra.TurnAround)
+                    Waiting.Detach(LocomotionSeam.TurnAround(world, (mob_living)user, (mob_living)target));
+                else if (target is obj_structure_table table)
                     Waiting.Detach(table.radial_flip(user));
                 else if (kind == RadialExtra.StepIn)
                     Waiting.Detach(ClimbIn.StepInto((obj_structure_closet)target, (mob_living)user));

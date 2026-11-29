@@ -62,8 +62,22 @@ public sealed class PoseSource : IPoseSource
         }
     }
 
-    /// <summary>DV533: the entity the own mob last ctrl-clicked (tg's pull, <c>base_click_ctrl</c>), 0 for none: drawn trailing the own body while it is pulled.</summary>
-    public long PullTarget { get; set; }
+    /// <summary>
+    /// DV533: what the own mob pulls as the server says (tg's <c>pulling</c>, protocol version 101), 0 for none: drawn trailing the own body.
+    /// A thing the own body pushed off is left out until the server's word on it changes (tg's PushAM stops the pull a round trip later).
+    /// </summary>
+    public long PullTarget
+    {
+        get
+        {
+            long pulling = _replica.Own.Params.Pulling;
+            if (pulling != _pushedOff)
+                _pushedOff = 0;
+            return pulling == _pushedOff ? 0 : pulling;
+        }
+    }
+
+    private long _pushedOff;
 
     /// <summary>DV533: how far behind the own body's centre a pulled thing is drawn (tiles): tg's pulled thing stands in the next tile.</summary>
     public const float TrailTiles = 1f;
@@ -296,7 +310,7 @@ public sealed class PoseSource : IPoseSource
                         (track.PushAlong, track.PushSpeed) = (float.NaN, 0f); // a new push starts where it is drawn
                     track.PushDir = (sx, sy);
                     if (entity.Id == PullTarget)
-                        PullTarget = 0;
+                        _pushedOff = entity.Id;
                 }
             }
         }

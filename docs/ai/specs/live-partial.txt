@@ -107,8 +107,6 @@
 
 ## P3 (M4a): storage, closets, crates
 # M4a P3: rows for Meta's closet, crate and storage item types (deconstruction M5, air M4b, resisting M9, admin M10; EMP translated in M7).
-/obj/item/storage	canStrip	M10+	deferred	stripping a worn storage item (the strip menu)
-/obj/item/storage	doStrip	M10+	deferred	stripping a worn storage item (the strip menu)
 /obj/item/storage	apply_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
 /obj/item/storage	remove_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
 /obj/item/storage/toolbox	suicide_act	M10+	deferred	the suicide verb (M10+)

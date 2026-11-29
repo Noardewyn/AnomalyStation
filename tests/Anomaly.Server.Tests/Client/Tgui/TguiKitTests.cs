@@ -43,6 +43,55 @@ public class TguiKitTests
 
     private static UiValue Json(string json) => UiValue.FromJson(json);
 
+    [Fact]
+    public void AMultilineTextInputKeepsAPastedSongsLines()
+    {
+        var local = new TguiLocalState();
+        var (_, tree, _) = Render(TextInputModal.Render, Json("{\"multiline\":1,\"max_length\":15000,\"message\":\"Please paste the entire song\",\"placeholder\":\"\"}"), local);
+        UiNode entry = ByKey(tree, "entry");
+        Assert.Equal(UiKind.TextArea, entry.Kind);
+        entry.OnInput("BPM: 120\nA,B,C\nD,E");
+        var (_, again, acts) = Render(TextInputModal.Render, Json("{\"multiline\":1,\"max_length\":15000,\"placeholder\":\"\"}"), local);
+        ByKey(again, "submit").OnClick();
+        Assert.Equal("{\"entry\":\"BPM: 120\\nA,B,C\\nD,E\"}", Assert.Single(acts).Params);
+        Assert.Equal(UiKind.Input, ByKey(Render(TextInputModal.Render, Json("{\"max_length\":20}")).Tree, "entry").Kind);
+    }
+
+    [Fact]
+    public void AMessengerWithNoIdDimsItselfButNotTheNtosHeaderAndItsPowerButton()
+    {
+        var (_, tree, _) = Render(NtosMessenger.Render, Json("{\"owner\":null,\"PC_device_theme\":\"syndicate\"}"));
+        UiNode dimmer = ByKey(tree, "noid");
+        Assert.Equal(UiKind.Dimmer, dimmer.Kind);
+        Assert.DoesNotContain(tree.Walk(), n => n.Kind == UiKind.Modal);
+        Assert.DoesNotContain(dimmer.Walk(), n => n.Key is "shutdown" or "close" or "minimize");
+        Assert.Contains(tree.Walk(), n => n.Key == "shutdown"); // the header's way out to the main menu's Imprint ID
+    }
+
+    [Fact]
+    public void AnNtosProgramsOverlayCoversItsOwnAreaNotTheHeaderWithThePowerButton()
+    {
+        var (_, tree, _) = Render(NtosJobManager.Render, Json("{\"authed\":1,\"cooldown\":30,\"slots\":[],\"prioritized\":[]}"));
+        UiNode host = tree.Walk().Single(n => n.ModalHost);
+        Assert.Contains(host.Walk(), n => n.Kind == UiKind.Modal);
+        Assert.DoesNotContain(host.Walk(), n => n.Key is "shutdown" or "close" or "minimize");
+        Assert.Contains(tree.Walk(), n => n.Key == "shutdown");
+    }
+
+    [Fact]
+    public void TheUplinksShopLockedDimsTheMarketButNotItsTabsOrLock()
+    {
+        var local = new TguiLocalState();
+        const string data = "{\"primary_objectives\":[],\"shop_locked\":1,\"lockable\":1,\"telecrystals\":20,\"uplink_flag\":1}";
+        var (_, first, _) = Render(Uplink.Render, Json(data), local);
+        ByKey(first, "tab:market").OnClick();
+        var (_, tree, _) = Render(Uplink.Render, Json(data), local);
+        UiNode body = ByKey(tree, "body");
+        Assert.True(body.ModalHost);
+        Assert.Contains(body.Walk(), n => n.Kind == UiKind.Modal && n.Key == "locked");
+        Assert.DoesNotContain(body.Walk(), n => n.Key is "tab:objectives" or "tab:market" or "lock");
+    }
+
     private const string CanisterData = "{\"defaultReleasePressure\":101,\"minReleasePressure\":10,\"maxReleasePressure\":2533,\"pressureLimit\":531484,"
         + "\"holdingTankLeakPressure\":3039,\"holdingTankFragPressure\":4053,\"portConnected\":0,\"tankPressure\":4559,\"releasePressure\":101,"
         + "\"valveOpen\":0,\"hasHoldingTank\":0,\"hasHypernobCrystal\":0,\"reactionSuppressionEnabled\":0,\"holdingTank\":null,\"shielding\":0,\"cellCharge\":0}";

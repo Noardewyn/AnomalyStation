@@ -704,7 +704,8 @@ public static class WallMounts
         face = 0;
         height = 0f;
         along = 0f;
-        if (PropKinds.IsNeverDecal(typePath))
+        // An item's pixel offset is where it lies on its tile (a random drop or table offset reaches 16), not a mount: only wall furniture items (an intercom) hang.
+        if (PropKinds.IsNeverDecal(typePath) || PropKinds.IsItem(typePath) && !PropKinds.IsWallMountType(typePath))
             return false;
         int ax = Math.Abs(pixelX), ay = Math.Abs(pixelY);
         // Two readings of which face it is mounted on, the offset's first: a pixel offset of 16 or more toward a neighbour, then the dir of wall furniture

@@ -3705,59 +3705,8 @@
         "model": "machines/microwave/microwave_engineering_service.glb"
       }
     },
-    {
-      // tg's reagent grinder (reagentgrinder.dm update_overlays): juicer, juicer-beaker with a beaker in it, juicer-on while anchored, closed
-      // and working.
-      "id": "reagent_grinder_beaker_ready",
-      "icons": [ "icons/obj/machines/kitchen.dmi" ],
-      "states": [ "juicer" ],
-      "overlays": [ "juicer-beaker", "juicer-on" ],
-      "rule": "single",
-      "texture": "model",
-      "source": { "width": 0.9, "height": 0.9 },
-      "fit": { "width": "uniform", "height": 1.0 },
-      "parts": {
-        "model": "machines/reagent_grinder/reagent_grinder_beaker_ready.glb"
-      }
-    },
-    {
-      "id": "reagent_grinder_beaker_off",
-      "icons": [ "icons/obj/machines/kitchen.dmi" ],
-      "states": [ "juicer" ],
-      "overlays": [ "juicer-beaker" ],
-      "rule": "single",
-      "texture": "model",
-      "source": { "width": 0.9, "height": 0.9 },
-      "fit": { "width": "uniform", "height": 1.0 },
-      "parts": {
-        "model": "machines/reagent_grinder/reagent_grinder_beaker_off.glb"
-      }
-    },
-    {
-      "id": "reagent_grinder_empty_ready",
-      "icons": [ "icons/obj/machines/kitchen.dmi" ],
-      "states": [ "juicer" ],
-      "overlays": [ "juicer-on" ],
-      "rule": "single",
-      "texture": "model",
-      "source": { "width": 0.9, "height": 0.9 },
-      "fit": { "width": "uniform", "height": 1.0 },
-      "parts": {
-        "model": "machines/reagent_grinder/reagent_grinder_empty_ready.glb"
-      }
-    },
-    {
-      "id": "reagent_grinder_empty_off",
-      "icons": [ "icons/obj/machines/kitchen.dmi" ],
-      "states": [ "juicer" ],
-      "rule": "single",
-      "texture": "model",
-      "source": { "width": 0.9, "height": 0.9 },
-      "fit": { "width": "uniform", "height": 1.0 },
-      "parts": {
-        "model": "machines/reagent_grinder/reagent_grinder_empty_off.glb"
-      }
-    },
+    // tg's reagent grinder (the blender) draws its sprite for now: its models (machines/reagent_grinder/*.glb: beaker_ready, beaker_off,
+    // empty_ready, empty_off, picked by the juicer-beaker and juicer-on overlays) are kept but not used.
     {
       // tg's disposal bin.
       "id": "disposal_unit",
@@ -12500,11 +12449,16 @@
       "fit": {"width": "tile", "height": 2.0},
       "parts": {
         "model": {"file": "machines/resources_wave/recycler.glb", "node": "Recycler_Gantry"},
-        "Intake_Roller_0": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_0", "states": ["grinder-o0", "grinder-o1", "grinder-oOpen"]},
-        "Intake_Roller_1": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_1", "states": ["grinder-o0", "grinder-o1", "grinder-oOpen"]},
-        "Intake_Roller_2": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_2", "states": ["grinder-o0", "grinder-o1", "grinder-oOpen"]},
-        "Intake_Roller_3": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_3", "states": ["grinder-o0", "grinder-o1", "grinder-oOpen"]},
-        "Intake_Roller_4": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_4", "states": ["grinder-o0", "grinder-o1", "grinder-oOpen"]},
+        "Intake_Roller_0": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_0", "states": ["grinder-o0", "grinder-oOpen"]},
+        "Intake_Roller_0_Spin": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_0", "states": ["grinder-o1"], "pivot": true, "axis": [-1, 0, 0], "spin": 360},
+        "Intake_Roller_1": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_1", "states": ["grinder-o0", "grinder-oOpen"]},
+        "Intake_Roller_1_Spin": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_1", "states": ["grinder-o1"], "pivot": true, "axis": [-1, 0, 0], "spin": 360},
+        "Intake_Roller_2": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_2", "states": ["grinder-o0", "grinder-oOpen"]},
+        "Intake_Roller_2_Spin": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_2", "states": ["grinder-o1"], "pivot": true, "axis": [-1, 0, 0], "spin": 360},
+        "Intake_Roller_3": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_3", "states": ["grinder-o0", "grinder-oOpen"]},
+        "Intake_Roller_3_Spin": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_3", "states": ["grinder-o1"], "pivot": true, "axis": [-1, 0, 0], "spin": 360},
+        "Intake_Roller_4": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_4", "states": ["grinder-o0", "grinder-oOpen"]},
+        "Intake_Roller_4_Spin": {"file": "machines/resources_wave/recycler.glb", "node": "Intake_Roller_4", "states": ["grinder-o1"], "pivot": true, "axis": [-1, 0, 0], "spin": 360},
         "Recycler_Status_grinder-o0": {"file": "machines/resources_wave/recycler.glb", "node": "Recycler_Status_grinder-o0", "states": ["grinder-o0"]},
         "Recycler_Status_grinder-o1": {"file": "machines/resources_wave/recycler.glb", "node": "Recycler_Status_grinder-o1", "states": ["grinder-o1"]},
         "Recycler_Status_grinder-oOpen": {"file": "machines/resources_wave/recycler.glb", "node": "Recycler_Status_grinder-oOpen", "states": ["grinder-oOpen"]}

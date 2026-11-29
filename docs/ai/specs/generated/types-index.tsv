@@ -20724,17 +20724,17 @@ proc	/datum/component/fearful	on_examine	code/datums/components/fearful/fearful.
 proc	/datum/component/fearful	comfort_owner	code/datums/components/fearful/fearful.dm:145	source,hugger	yes	full	proc root
 proc	/datum/component/fearful	fearless_added	code/datums/components/fearful/fearful.dm:193	source	yes	full	proc root
 proc	/datum/component/fearful	on_mood_check	code/datums/components/fearful/fearful.dm:197	source,mood_list	yes	full	proc root
-type	/datum/component/decomposition	/datum/component	code/datums/components/food/decomposition.dm:9	inert	datum_component_decomposition	0	0
-proc	/datum/component/decomposition	Initialize	code/datums/components/food/decomposition.dm:31	mapload,decomp_req_handle,decomp_flags,decomp_result,ant_attracting,custom_time,stink_particles	no	-	proc
-proc	/datum/component/decomposition	Destroy	code/datums/components/food/decomposition.dm:52		no	-	proc
-proc	/datum/component/decomposition	RegisterWithParent	code/datums/components/food/decomposition.dm:59		no	-	proc
-proc	/datum/component/decomposition	UnregisterFromParent	code/datums/components/food/decomposition.dm:64		no	-	proc
-proc	/datum/component/decomposition	start_timer	code/datums/components/food/decomposition.dm:71		no	-	proc root
-proc	/datum/component/decomposition	get_time	code/datums/components/food/decomposition.dm:89		no	-	proc root
-proc	/datum/component/decomposition	remove_timer	code/datums/components/food/decomposition.dm:94		no	-	proc root
-proc	/datum/component/decomposition	stink_up	code/datums/components/food/decomposition.dm:105		no	-	proc root
-proc	/datum/component/decomposition	decompose	code/datums/components/food/decomposition.dm:114		no	-	proc root
-proc	/datum/component/decomposition	examine	code/datums/components/food/decomposition.dm:130	source,user,examine_list	no	-	proc root
+type	/datum/component/decomposition	/datum/component	code/datums/components/food/decomposition.dm:9	live	datum_component_decomposition	1	0
+proc	/datum/component/decomposition	Initialize	code/datums/components/food/decomposition.dm:31	mapload,decomp_req_handle,decomp_flags,decomp_result,ant_attracting,custom_time,stink_particles	yes	full	proc
+proc	/datum/component/decomposition	Destroy	code/datums/components/food/decomposition.dm:52		yes	full	proc
+proc	/datum/component/decomposition	RegisterWithParent	code/datums/components/food/decomposition.dm:59		yes	full	proc
+proc	/datum/component/decomposition	UnregisterFromParent	code/datums/components/food/decomposition.dm:64		yes	full	proc
+proc	/datum/component/decomposition	start_timer	code/datums/components/food/decomposition.dm:71		yes	full	proc root
+proc	/datum/component/decomposition	get_time	code/datums/components/food/decomposition.dm:89		yes	full	proc root
+proc	/datum/component/decomposition	remove_timer	code/datums/components/food/decomposition.dm:94		yes	full	proc root
+proc	/datum/component/decomposition	stink_up	code/datums/components/food/decomposition.dm:105		yes	deferred	proc root
+proc	/datum/component/decomposition	decompose	code/datums/components/food/decomposition.dm:114		yes	full	proc root
+proc	/datum/component/decomposition	examine	code/datums/components/food/decomposition.dm:130	source,user,examine_list	yes	full	proc root
 type	/datum/component/edible	/datum/component	code/datums/components/food/edible.dm:18	live	datum_component_edible	1	0
 proc	/datum/component/edible	Initialize	code/datums/components/food/edible.dm:50	initial_reagents,food_flags,foodtypes,volume,eat_time,tastes,eatverbs,bite_consumption,junkiness,after_eat,on_consume,check_liked,reagent_purity,handmade_complexity	yes	full	proc
 proc	/datum/component/edible	RegisterWithParent	code/datums/components/food/edible.dm:80		yes	full	proc

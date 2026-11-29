@@ -171,4 +171,37 @@ public class ServiceGameplayTests(ITestOutputHelper output)
         Assert.Contains(r.Heard, h => h.File == "sound/items/eatfood.ogg");
         r.AssertNoNewRuntimes();
     }
+
+    [MetaServerFact]
+    public void Bread_left_on_the_floor_looks_stale_then_gross_then_goes_moldy()
+    {
+        using var r = new Round(74);
+        RealHeadlessWorld w = r.W;
+        var slice = r.Place<obj_item_food_breadslice_plain>();
+        w.Run(6 * Second); // the germs reach it after 5 s on the floor (germ_sensitive.dm:92)
+
+        string Look()
+        {
+            r.Chat.Clear();
+            r.Click(slice, modifiers: ClickModifiers.Shift);
+            w.Run(Second / 2);
+            return string.Join("\n", r.Chat);
+        }
+
+        Assert.DoesNotContain("stale", Look());
+        int minutes = 0;
+        foreach ((int at, string line) in new[] { (3, "looks kinda stale."), (6, "is starting to look pretty gross."), (9, "barely looks edible.") })
+        {
+            w.Run((at - minutes) * 60 * Second);
+            minutes = at;
+            string seen = Look();
+            output.WriteLine($"{at} min: {seen}");
+            Assert.Contains(line, seen);
+        }
+        w.Run(70 * Second);
+        Assert.True(In(w, () => QDELETED(slice)), "ten minutes on the floor (decomposition.dm:3)");
+        Assert.NotNull(In(w, () => Dm.locate<obj_item_food_breadslice_moldy>(locate(X, Y, r.Z))));
+        Assert.True(r.Said("gets overtaken by mold! Gross!"), string.Join("\n", r.Chat));
+        r.AssertNoNewRuntimes();
+    }
 }

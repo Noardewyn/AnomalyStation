@@ -2111,7 +2111,7 @@ is live since gaps MS1 (section 227).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/food_and_drinks/food/_food.dm:227` | `make_germ_sensitive`: the decomposition of food left on the floor (`Dm.Deferred`; `decomposition.dm` is inert: the mold, the ants and the stink particles; the germs came with gaps VI1, section 228) | every unwrapped food's init | the food decomposition | `modules/food_and_drinks/food/_food.cs` |
+| `code/datums/components/food/decomposition.dm:112` | `stink_up`: the stink lines over food half way to rotting (`add_shared_particles`, `Dm.Deferred`; its `remove_shared_particles` in `Destroy` is a comment) | unwrapped food left on the floor | M10+ (particles, a client visual) | `datums/components/food/decomposition.cs` |
 | `code/datums/components/food/edible.dm:538` | `check_materials`: the golem food buffs of `GLOB.golem_stack_food_directory` (`Dm.Deferred`) | a rock eater eating a material | M10+ (golems) | `datums/components/food/edible.cs` |
 | `code/modules/reagents/reagent_containers/cups/drinks.dm`, `drinkingglass.dm`, `glassbottle.dm` | the drinking glasses, mugs and bottles of `/obj/item/reagent_containers/cup/glass` stay inert: their smash needs the broken bottle's icon mimicry (`icon.SwapColor`, not in the shim) and the glass's look the glass styles (`takes_reagent_appearance`); the live cups (beakers, chemistry bottles, buckets) are drunk from | Meta's bar and kitchen glasses | a later package (the bar's glasses and bottles) | (generated, inert) |
 
@@ -2398,7 +2398,6 @@ honeycomb raid and nutriment's grown tastes. The deferred leaves and what stays 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `grown/replicapod.dm:179` | the pod person (`Dm.Deferred`): `/datum/species/pod` and the random chemical blood type are inert; the harvest makes the seeds only | a replica pod with a blood sample and a mind | the pod species | `modules/hydroponics/grown/replicapod.cs` |
-| `grown/banana.dm:218` | the Gros Michel peel's rotting (`Dm.Deferred`; the decomposition component is inert) | a Gros Michel peel | the food decomposition | `modules/hydroponics/grown/banana.cs` |
 | `_bee.dm:67` | the bee's clickbox (`Dm.Deferred`): a bigger 2D click target | always | never as such (3D clicks) | `modules/mob/living/basic/farm_animals/bee/_bee.cs` |
 | `effects/glowshroom.dm:263` | a glowshroom melting in acid: the acid root `/atom/proc/acid_act` comes with chemistry's acid (a live-partial row) | acid on a glowshroom | chemistry (M8) | (stub) |
 | `hydroponics.dm` (pollen), `beekeeping/bee_smoker.dm` (bee smoke) | the pollen of a pollinating tray and the smoker's smoke: `/particles` are not ported (comments) | cross-pollination, a lit smoker | M10+ (particles) | `modules/hydroponics/hydroponics.cs`, `beekeeping/bee_smoker.cs` |
@@ -3939,7 +3938,6 @@ slices.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `food/_food.dm:228`, `decomposition.dm` | the decomposition of food left on the floor (the germs came with gaps VI1) | food on the floor | the food decomposition | `food/_food.cs` |
 | `machinery/stove_component.dm:269`, `coffeemaker.dm:418`, `:670` | the steam particles' position over a pot (BYOND's `/particles` vars are not declared; particles are not drawn) | cooking soup, brewing coffee | the particles | `stove_component.cs`, `coffeemaker.cs` |
 | `components/ingredients_holder.dm:143` | the custom food's filling colour, read from the ingredient's sprite (`icon.GetPixel`; the server reads no tg icon, D104): the filling overlay is not drawn | putting an ingredient on bread, a bun, a pizza base | the client's icons (D104) | `components/ingredients_holder.cs` |
 

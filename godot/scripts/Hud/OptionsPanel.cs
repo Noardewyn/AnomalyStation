@@ -118,6 +118,8 @@ public partial class OptionsPanel : PanelContainer
         });
         controls.AddChild(Tip(Row("Control preset", preset),
             "Switches between two key sets, each keeping your own changes: SS14-style is the game's default keys, Classic TG the keys from before 1.17 (V examines, R throws, H pulls, U rests, the digits use the action buttons). 'Default keys' puts back the stock keys of the set in use only."));
+        controls.AddChild(Tip(Check("Hold for free cursor", options.FreeCursorHold, v => options.FreeCursorHold = v), // DV721
+            "The cursor-mode key (Tab) frees the mouse only while you hold it, instead of switching on and off. Works with either preset."));
 
         controls.AddChild(Heading("Keys: click an action, then press a key or a mouse button"));
         foreach (PlayAction action in Enum.GetValues<PlayAction>())

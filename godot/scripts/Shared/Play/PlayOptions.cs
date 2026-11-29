@@ -994,6 +994,9 @@ public sealed class PlayOptions
     /// <summary>Radians of view turn per pixel of mouse movement.</summary>
     public float MouseSensitivity { get; set; } = 0.0025f;
 
+    /// <summary>DEVIATION(DV721): the cursor-mode key frees the pointer only while it is held; off (the default), the key toggles cursor mode.</summary>
+    public bool FreeCursorHold { get; set; }
+
     /// <summary>DV720: the preset in use; <see cref="Bindings"/> is its layout, with the player's own changes.</summary>
     public ControlPreset ControlPreset { get; private set; }
 
@@ -1252,6 +1255,8 @@ public sealed class PlayOptions
         // DV720: the preset in use, no line for the default (Parse applies it after the bind.* lines, wherever it stands)
         if (ControlPreset != ControlPreset.Default)
             sb.Append("control_preset=").Append(ControlPresetId(ControlPreset)).Append('\n');
+        if (FreeCursorHold)
+            sb.Append("free_cursor=hold\n"); // DV721: no line for the default, toggle
         sb.Append("head_bob=").Append(HeadBob ? "true" : "false").Append('\n');
         sb.Append("player_names=").Append(PlayerNames ? "true" : "false").Append('\n');
         sb.Append("show_stats=").Append(ShowStats ? "true" : "false").Append('\n');
@@ -1731,6 +1736,14 @@ public sealed class PlayOptions
                     }
                 }
                 problem = "expected default or classic_tg";
+                return false;
+            case "free_cursor":
+                if (value is "toggle" or "hold")
+                {
+                    FreeCursorHold = value == "hold";
+                    return true;
+                }
+                problem = "expected toggle or hold";
                 return false;
             case "mouse_sensitivity":
                 if (float.TryParse(value, NumberStyles.Float, c, out float sensitivity) && sensitivity > 0.0002f && sensitivity < 0.05f)

@@ -1485,7 +1485,7 @@ public partial class GameScene
             action = PlayAction.Inventory;
         if (action is PlayAction.Inventory && _hudLayer?.HumanHud != true)
             action = PlayAction.CursorMode; // another HUD has no inventory overlay: its inventory key is Tab's, as before
-        if (action is PlayAction.CursorMode && _devMenuOpen && !_mouse.CursorMode)
+        if (action is PlayAction.CursorMode && _devMenuOpen && !_mouse.CursorMode && !_cursorKeyLetGo)
         {
             ToggleDevMenuFocus(); // the owner (2026-11-10): the dev menu stays open, Tab gives the mouse to the game and back
             return;
@@ -1494,6 +1494,9 @@ public partial class GameScene
         if (action is PlayAction.CursorMode or PlayAction.Inventory)
         {
             if (InLobby) // the lobby has no view to give the mouse to: a stray Tab would only hide the pointer
+                return;
+            // DEVIATION(DV721): held, the cursor-mode key frees a captured pointer on its press and captures it again on its release (OnKeyUp)
+            if (action == PlayAction.CursorMode && _options.FreeCursorHold && _mouse.CursorMode != _cursorKeyLetGo)
                 return;
             bool was = InventoryShown;
             (bool Cursor, bool Inventory) view = action == PlayAction.CursorMode ? TabInventory.TabPressed(_mouse.CursorMode, was)
@@ -1677,9 +1680,22 @@ public partial class GameScene
         return false;
     }
 
+    private bool _cursorKeyLetGo; // DV721: OnInteractionKey is being told of the cursor-mode key's release
+
     private void OnKeyUp(InputEventKey key)
     {
         string name = key.PhysicalKeycode.ToString();
+        if (_options.FreeCursorHold && _options.Bindings.Has(PlayAction.CursorMode, name))
+        {
+            if (MouseOwner.HoldReleaseCaptures(_mouse.CursorMode, InventoryShown || WindowsOpen, _drag.Pressed))
+            {
+                _cursorKeyLetGo = true;
+                OnInteractionKey(PlayAction.CursorMode);
+                _cursorKeyLetGo = false;
+            }
+            else if (WindowsOpen && !InventoryShown)
+                _mouse.KeptForWindows(); // DV721: kept free for a window, so closing the last one gives the mouse back
+        }
         // a lone Ctrl or Shift let go with nothing else pressed: its press's action now (ModifierTap), unless a panel took the keys meanwhile
         if (_modifierTap.Release(name, KeyboardTaken || _rig.Mode == CameraMode.Free) is PlayAction tapped && !_console.IsOpen && !_optionsPanel.IsOpen && !SayOpen && !_escMenu.IsOpen)
         {

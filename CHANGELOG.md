@@ -9,7 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
-- Controls: a Classic TG key preset beside the default keys, and a bindable Point key.
+- A bindable Point key (on middle click it replaces swap hands; X still swaps), a Classic TG key preset, and hold Tab for a free cursor.
 
 ## [1.19.0-pre-alpha] - 2026-11-29
 

@@ -4,7 +4,7 @@ using Anomaly.Client.Shared;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
-/// <summary>DV720: the control presets. Default is the port's own keys, untouched; Classic TG is loaded by choice.</summary>
+/// <summary>DV720, DV721: the control presets. Default is the port's own keys, untouched; Classic TG is loaded by choice.</summary>
 public class ControlPresetTests
 {
     private static Dictionary<string, string> KeysById(KeyBindings keys) =>
@@ -15,11 +15,13 @@ public class ControlPresetTests
     {
         var options = new PlayOptions();
         Assert.Equal(ControlPreset.Default, options.ControlPreset);
+        Assert.False(options.FreeCursorHold);
         Assert.Equal(KeysById(KeyBindings.Defaults()), KeysById(options.Bindings));
         Assert.Equal(KeysById(KeyBindings.Defaults()), KeysById(KeyBindings.Preset(ControlPreset.Default)));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.Point));
         string text = options.ToText();
         Assert.DoesNotContain("control_preset", text);
+        Assert.DoesNotContain("free_cursor", text);
     }
 
     [Fact]
@@ -128,10 +130,26 @@ public class ControlPresetTests
         var options = new PlayOptions();
         options.LoadControlPreset(ControlPreset.ClassicTg);
         options.Bindings.Bind(PlayAction.Rest, "Apostrophe");
+        options.FreeCursorHold = true;
         PlayOptions read = PlayOptions.Parse(options.ToText());
         Assert.Equal(ControlPreset.ClassicTg, read.ControlPreset);
         Assert.Equal(new[] { "Apostrophe" }, read.Bindings.KeysOf(PlayAction.Rest));
         Assert.Equal(new[] { "V" }, read.Bindings.KeysOf(PlayAction.Examine));
+        Assert.True(read.FreeCursorHold);
+    }
+
+    // DV721
+    [Fact]
+    public void TheFreeCursorTogglesUnlessThePlayerPicksHold()
+    {
+        var options = new PlayOptions { FreeCursorHold = true };
+        Assert.Contains("free_cursor=hold\n", options.ToText());
+        var errors = new List<string>();
+        Assert.True(PlayOptions.Parse(options.ToText(), errors).FreeCursorHold);
+        Assert.False(PlayOptions.Parse("free_cursor=toggle\n", errors).FreeCursorHold);
+        Assert.Empty(errors);
+        PlayOptions.Parse("free_cursor=sticky\n", errors);
+        Assert.Single(errors);
     }
 
     // DV720: each preset keeps the player's own keys; switching never throws them away

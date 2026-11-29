@@ -44,6 +44,10 @@ public partial class TguiHost : Control
     private TguiWindows _windows;
     private IAppearanceTextures _textures;
     private readonly Dictionary<(string, string), Texture2D> _icons = new();
+
+    /// <summary>DV741: drops the icon pictures made so far, which are drawn again from the sheets now in use (the HUD art's theme changed).</summary>
+    public void ForgetIcons() => _icons.Clear();
+
     private TguiWindow _dragging;
     private ReplicaWorld _replica;
     private Vector2 _dragLast;

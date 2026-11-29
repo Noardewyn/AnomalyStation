@@ -1231,6 +1231,13 @@ void fragment() {
 
     private static readonly Dictionary<(string Icon, string State), Texture2D> StatePictures = new();
 
+    /// <summary>DV741: drops the slot and item pictures made so far, which are drawn again from the sheets now in use (the HUD art's theme changed).</summary>
+    public void ForgetArt()
+    {
+        StatePictures.Clear();
+        _itemIcons.Clear();
+    }
+
     // An icon state's first picture facing south (a slot's picture is one frame, one direction), made once; null while its icon file is loading or
     // when it has no such state.
     private Texture2D StatePicture((string Icon, string State)? art)

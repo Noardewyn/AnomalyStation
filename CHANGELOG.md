@@ -9,7 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
-- Settings > Interface: an Interface theme recolours the HUD's panels, the windows and the chat; Classic, the default, is today's look.
+- Settings > Interface: themes recolour the HUD, windows and chat, and draw /tg/ sprites across 9 HUD styles, unchanged. Classic is as before.
 
 ## [1.19.0-pre-alpha] - 2026-11-29
 

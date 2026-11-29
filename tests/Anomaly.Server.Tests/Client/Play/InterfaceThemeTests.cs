@@ -5,6 +5,7 @@ using Anomaly.Client.Shared.Maptext;
 namespace Anomaly.Server.Tests.Client.Play;
 
 /// <summary>DV740: the interface theme. Classic, the default, changes nothing and writes no line; another theme recolours the HUD's chrome.</summary>
+[Collection(nameof(HudArtTests))] // the current theme is static: these and the HUD art's tests run one at a time
 public class InterfaceThemeTests
 {
     public static IEnumerable<object[]> Themes() => Enum.GetValues<UiTheme>().Where(t => t != UiTheme.Classic).Select(t => new object[] { t });

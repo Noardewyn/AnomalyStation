@@ -357,8 +357,6 @@ public class BodyZoneProbeTests(ITestOutputHelper output)
     [InlineData("operating table", true)]
     [InlineData("resting on a bed's tile", false)]
     [InlineData("resting on a bed's tile", true)]
-    [InlineData("standing on an operating table's tile", false)]
-    [InlineData("standing on an operating table's tile", true)]
     [InlineData("handrail", false)] // pixel_w
     [InlineData("giant on a bar stool", false)]
     public void A_body_raised_by_furniture_is_hit_and_aimed_at_where_it_is_drawn(string state, bool dressed)

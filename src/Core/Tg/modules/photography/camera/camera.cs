@@ -34,8 +34,11 @@ public partial class obj_item_camera : obj_item
                 light_holder = parent;
                 parent = light_holder.loc as atom_movable;
             }
-            // light_holder.AddComponentFrom(REF(src), /datum/component/overlay_lighting/camera, ...): the lighting module (D24): the flash is the holder's light_on
-            Dm.Deferred("code/modules/photography/camera/camera.dm:69", "Initialize: /datum/component/overlay_lighting/camera, the flash's overlay light (the lighting module, D24)");
+            // DEVIATION(DV702): the flash lights all around, 8 tiles at power 4 (tg: a cone of 6 tiles ahead at FLASH_LIGHT_POWER 2), as a real flash
+            // lights up a room; the shot is rendered in its light
+            light_range = 8;
+            light_power = 4;
+            Waiting.NoSleep(light_holder.AddComponentFrom(REF(this), typeof(datum_component_overlay_lighting_camera), light_range, light_power, light_color, FALSE, FALSE, FALSE, TRUE));
         }
 
         Waiting.NoSleep(AddComponent(typeof(datum_component_shell), Dm.list(Dm.@new<obj_item_circuit_component_camera>(), Dm.@new<obj_item_circuit_component_remotecam_polaroid>()), SHELL_CAPACITY_SMALL));
@@ -46,7 +49,11 @@ public partial class obj_item_camera : obj_item
     // tg: code/modules/photography/camera/camera.dm:74
     public override object Destroy(float? force = null)
     {
-        light_holder = null;
+        if (light_holder != null)
+        {
+            light_holder.RemoveComponentSource(REF(this), typeof(datum_component_overlay_lighting_camera));
+            light_holder = null;
+        }
         return base.Destroy(force);
     }
 
@@ -307,7 +314,7 @@ public partial class obj_item_camera : obj_item
             null,
             null,
             see_ghosts);
-        PhotoSeam.Request(user, picture, target_turf, width, height);
+        PhotoSeam.Request(user, picture, target_turf, width, height, Dm.truthy(flash_enabled));
         await after_picture(user, picture);
         if (Dm.truthy(_listen_lookup?[COMSIG_CAMERA_IMAGE_CAPTURED]))
             _SendSignal(COMSIG_CAMERA_IMAGE_CAPTURED, Dm.list(this, target, user, picture));

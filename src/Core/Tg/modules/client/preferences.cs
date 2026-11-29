@@ -307,6 +307,15 @@ public partial class datum_preferences : datum
             if (requested_preference == null)
                 return FALSE;
 
+            // DEVIATION(DV599): tg's reject_bad_name drops what it will not take without a word (Cyrillic, digits, double spaces) or
+            // refuses the whole name silently; the name is refused and the player told why, so the round's name is the one typed.
+            // TRUE redraws the menu with the name kept before.
+            if (requested_preference is datum_preference_name name_preference && NameRefusal(name_preference, value) is string refusal)
+            {
+                Waiting.Detach(tgui_alert(parent, refusal, I18n.T("Invalid name")));
+                return TRUE;
+            }
+
             // SAFETY: `update_preference` performs validation checks
             if (!Dm.truthy(update_preference(requested_preference, value)))
                 return FALSE;
@@ -385,6 +394,21 @@ public partial class datum_preferences : datum
         }
 
         return FALSE;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV599): why a typed name is refused, or null when <c>reject_bad_name</c> keeps it whole (its capital letters and the
+    /// spaces it trims aside).
+    /// </summary>
+    internal static string NameRefusal(datum_preference_name preference, object value)
+    {
+        string typed = string.Join(' ', (Dm.str(value) ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        if (reject_bad_name(typed, preference.allow_numbers) is string kept && string.Equals(kept, typed, StringComparison.OrdinalIgnoreCase))
+            return null;
+        string allowed = Dm.truthy(preference.allow_numbers) ? I18n.T("Latin letters, digits, spaces and the signs ' - .") : I18n.T("Latin letters, spaces and the signs ' - .");
+        return !System.Text.Ascii.IsValid(typed)
+            ? I18n.T("The name \"[]\" can't be used: only Latin letters (A-Z) are allowed, not Cyrillic or other alphabets. A name may use [], with at least two letters.", typed, allowed)
+            : I18n.T("The name \"[]\" can't be used. A name may use [], with at least two letters.", typed, allowed);
     }
 
     // tg: code/modules/client/preferences.dm:290

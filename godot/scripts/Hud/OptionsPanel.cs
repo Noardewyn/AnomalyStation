@@ -257,7 +257,7 @@ public partial class OptionsPanel : PanelContainer
         ui.AddChild(Check("Minimap (in cursor mode: drag the map to look around, its edge to move it, the wheel zooms)", options.Minimap, v => options.Minimap = v)); // D315
         ui.AddChild(Slider("Minimap size", 50, 300, 10, options.MinimapSizePercent, v => options.MinimapSizePercent = (int)v, "%"));
         ui.AddChild(Slider("Minimap text size", 50, 400, 10, options.MinimapTextPercent, v => options.MinimapTextPercent = (int)v, "%"));
-        ui.AddChild(Slider("HUD scale", 50, 200, 5, options.UiScalePercent, v => options.UiScalePercent = (int)v, "%"));
+        ui.AddChild(Slider("HUD scale", PlayOptions.MinUiScale, PlayOptions.MaxUiScale, 5, options.UiScalePercent, v => options.UiScalePercent = (int)v, "%"));
         ui.AddChild(Slider("Windows and tooltips scale (Ctrl+=, Ctrl+-)", PlayOptions.MinWindowScale, PlayOptions.MaxWindowScale, 5, options.WindowScalePercent, v => options.WindowScalePercent = (int)v, "%"));
         ui.AddChild(Slider("Chat window scale", PlayOptions.MinWindowScale, PlayOptions.MaxWindowScale, 5, options.ChatScalePercent, v => options.ChatScalePercent = (int)v, "%"));
         ui.AddChild(Slider("Chat lines over the view scale", PlayOptions.MinChatLinesScale, PlayOptions.MaxChatLinesScale, 5, options.ChatLinesScalePercent, v => options.ChatLinesScalePercent = (int)v, "%"));

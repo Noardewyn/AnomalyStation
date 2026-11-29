@@ -246,7 +246,7 @@ public class AimedShotGameplayTests(ITestOutputHelper output)
 
     internal static bool Same(AimZone client, string server) => client switch
     {
-        AimZone.Head => server == BODY_ZONE_HEAD,
+        AimZone.Head or AimZone.Eyes => server == BODY_ZONE_HEAD, // a shot at the eyes hits the head (tg's check_zone)
         AimZone.Chest => server == BODY_ZONE_CHEST,
         AimZone.LeftArm => server == BODY_ZONE_L_ARM,
         AimZone.RightArm => server == BODY_ZONE_R_ARM,

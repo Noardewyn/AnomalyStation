@@ -190,8 +190,8 @@ public class SlotArtTests
         HandsLayout hands = LiveHud.Hands(new HudMetrics(1920, 1080, 1f), true, false);
         HudRect art = LiveHud.SlotArtSquare(hands.Left), square = LiveHud.HandPicture(hands.Left, hands.Unit);
         HudRect Where(TableRef overlay) => LiveHud.ChildPicture(LiveHud.IsSlotMark(world, overlay) ? art : square, 32, 32, 0, 0);
-        Assert.Equal(new HudRect(620, 998, 60, 60), Where(toolbox.Appearance));
-        Assert.Equal(new HudRect(614, 992, 72, 72), Where(cuffs));
+        Assert.Equal(new HudRect(630, 998, 60, 60), Where(toolbox.Appearance));
+        Assert.Equal(new HudRect(624, 992, 72, 72), Where(cuffs));
     }
 
     [Fact]
@@ -200,16 +200,16 @@ public class SlotArtTests
         var metrics = new HudMetrics(1920, 1080, 1f);
         HandsLayout hands = LiveHud.Hands(metrics, leftActive: true, rightActive: false);
         // the active hand's 72, the other's 56, a cell's 48: tg's 32 x 32 picture fills each, at 2.25, 1.75 and 1.5 screen pixels per tg pixel
-        Assert.Equal(new HudRect(614, 992, 72, 72), LiveHud.SlotArtSquare(hands.Left));
-        Assert.Equal(new HudRect(1234, 1008, 56, 56), LiveHud.SlotArtSquare(hands.Right));
-        Assert.Equal(new HudRect(694, 1016, 48, 48), LiveHud.SlotArtSquare(LiveHud.BarCell(hands, 1)));
-        Assert.Equal(new HudRect(1066, 1016, 48, 48), LiveHud.SlotArtSquare(LiveHud.BarCell(hands, 8)));
-        Assert.Equal(new HudRect(1178, 1016, 48, 48), LiveHud.SlotArtSquare(LiveHud.BarCell(hands, 10)));
+        Assert.Equal(new HudRect(624, 992, 72, 72), LiveHud.SlotArtSquare(hands.Left));
+        Assert.Equal(new HudRect(1224, 1008, 56, 56), LiveHud.SlotArtSquare(hands.Right));
+        Assert.Equal(new HudRect(712, 1016, 48, 48), LiveHud.SlotArtSquare(LiveHud.BarCell(hands, 1)));
+        Assert.Equal(new HudRect(1064, 1016, 48, 48), LiveHud.SlotArtSquare(LiveHud.BarCell(hands, 8)));
+        Assert.Equal(new HudRect(1160, 1016, 48, 48), LiveHud.SlotArtSquare(LiveHud.BarCell(hands, 10)));
         // tg's active mark (32 x 32 at the picture's corner) lands exactly on the picture
-        Assert.Equal(new HudRect(614, 992, 72, 72), ScreenLoc.FitIcon(LiveHud.SlotArtSquare(hands.Left), 32, 32, 0, 0));
+        Assert.Equal(new HudRect(624, 992, 72, 72), ScreenLoc.FitIcon(LiveHud.SlotArtSquare(hands.Left), 32, 32, 0, 0));
         // the held item keeps its square, 6 in from the box's edge, as before
-        Assert.Equal(new HudRect(620, 998, 60, 60), LiveHud.HandPicture(hands.Left, hands.Unit));
-        Assert.Equal(new HudRect(700, 1022, 36, 36), LiveHud.HandPicture(LiveHud.BarCell(hands, 1), hands.Unit));
+        Assert.Equal(new HudRect(630, 998, 60, 60), LiveHud.HandPicture(hands.Left, hands.Unit));
+        Assert.Equal(new HudRect(718, 1022, 36, 36), LiveHud.HandPicture(LiveHud.BarCell(hands, 1), hands.Unit));
         // a box that is not square: the largest square of whole pixels, centred
         Assert.Equal(new HudRect(15, 20, 40, 40), LiveHud.SlotArtSquare(new HudRect(10.4f, 20f, 50f, 40f)));
         Assert.Equal(new HudRect(10, 23, 40, 40), LiveHud.SlotArtSquare(new HudRect(10f, 20.2f, 40.6f, 46.5f)));

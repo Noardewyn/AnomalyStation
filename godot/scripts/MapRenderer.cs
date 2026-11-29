@@ -1355,22 +1355,21 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             // An item (D121) is drawn at the item scale about the bottom centre of its picture, which rests on the instance's origin: the shader drops the picture's own vertical offset.
             // A resting billboard (a machine on a table, a holopad) is the same at the tile scale.
             // DV49: a wide picture tg centres by its pixel_x (a tree) takes it across the view instead, as the shader's sideways move (the basis' y.z).
-            // A tuned type (WorldLooks) is drawn at its size about its feet (the basis, which the shader turns about the icon's centre: the origin goes down
-            // to keep the feet where they were) and moved up by hand.
+            // A tuned type (WorldLooks) is drawn at its size about its feet (the instance colour's alpha, which the shader multiplies into the item scale;
+            // a size in the basis turned about the icon's centre and needed the origin moved under the floor, where an item tilted toward an eye above
+            // swung down with it) and moved up by hand.
             float across = AcrossOf(record) * p.Scale;
             WorldLook look = WorldLooks.Active.Find(record.Entity.TypePath);
             Vector3 rest = p.Kind == PlacedKind.Item && TryShelf(record, out Vector3 shelf) ? shelf
                 : center + new Vector3(across == 0f ? p.OffsetX : look.X, p.Height > 0f && p.Height == WorldGeometry.TableTop ? TableTopAt(p.X, p.Y, p.Z) : p.Height, -p.OffsetY);
-            float pivot = (p.Kind == PlacedKind.Item ? WorldScale.ItemScale : 1f) * (TileSpace.TileSize / 2f
-                - (p.Kind is PlacedKind.Item or PlacedKind.Resting ? _atlas.CentreHeightOf(id) - _atlas.QuadHeightOf(id) / 2f : 0f));
-            rest.Y += look.Y - pivot * (1f - p.Scale);
+            rest.Y += look.Y;
             instance = new PropInstance
             {
                 // A thing on a closet's tile rests on its shelf (docs/ai/specs/models.md).
-                Transform = new Transform3D(TunedBasis(p.Scale, across), rest),
-                // its place in its tile's draw order (DepthRank: tg's layer, then its id), so the things of one tile never fight or swap
+                Transform = new Transform3D(TunedBasis(1f, across), rest),
+                // its place in its tile's draw order (DepthRank: tg's layer, then its id), so the things of one tile never fight or swap; its tuned size
                 Color = new Color((p.Kind == PlacedKind.Item ? PieceParts.ModeItem : p.Kind == PlacedKind.Resting ? PieceParts.ModeResting : PieceParts.ModeBillboard) / 8f,
-                    DepthRank.Of(_replica.TryGetAppearance(record.Entity.State.Appearance, out AppearanceEntry layered) ? layered.Layer : 0f, record.Entity.Id), 0, 0),
+                    DepthRank.Of(_replica.TryGetAppearance(record.Entity.State.Appearance, out AppearanceEntry layered) ? layered.Layer : 0f, record.Entity.Id), 0, p.Scale),
                 Custom = new Color(id % 2048, id / 2048, BillboardMath.YawOfDir(p.Dir), frames),
             };
         }
@@ -2438,7 +2437,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             sideways = (t.C + look.PixelW) * metresPerPixel + record.LookRest.Basis.Y.Z; // (DV49: a wide picture's rest is moved across already)
         }
         var origin = record.LookRest.Origin + move;
-        float size = record.LookRest.Basis.X.X; // a tuned size (WorldLooks; 1 for none) under animate()'s transform
+        float size = p.Kind == PlacedKind.FloorDecal ? record.LookRest.Basis.X.X : 1f; // a flat thing's tuned size (WorldLooks; 1 for none) under animate()'s transform (a standing one's is the colour's alpha)
         var basis = new Basis(
             new Vector3((float)t.A * size, (float)t.D * size, 1f - (float)Math.Min(look.Alpha, 1.0)),
             new Vector3((float)t.B * size, (float)t.E * size, (float)sideways),

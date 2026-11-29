@@ -582,8 +582,8 @@ Offer item (server; a wheel entry beyond tg's, like Pull and Strip, DV139):
   can hold items (`TRAIT_CAN_HOLD_ITEMS`). Picking it calls tg's `give` with that mob, which checks everything
   again and makes tg's offer alert on the other side.
 
-Known costs, accepted by the designer or to tell them: nothing on screen shows walking or running; nothing shows
-that something is being pulled (the wheel says "Stop pulling", H stops).
+Known costs, accepted by the designer or to tell them: none since c5002fb9, where tg's run/walk and pull entries came
+back beside the combat toggle (the pull shows while pulling, as tg's art does; the wheel still says "Stop pulling", H stops).
 
 ### Slice E as built (2026-11-26)
 

@@ -20,6 +20,22 @@ namespace Anomaly.Client.Hud;
 public partial class ViewModel : Node3D
 {
     /// <summary>The held things' own turns (HeldTurns), from <see cref="TurnsPath"/>; the dev panel edits them.</summary>
+    /// <summary>The icon a picture is tuned by: its own, or the base file of one composed on the client (a photo's card with its shot: a recipe of its own for each photo).</summary>
+    public static string TuningIcon(string icon)
+        => icon != null && icon.StartsWith(IconOps.Prefix, StringComparison.Ordinal) ? Uri.UnescapeDataString(icon.Substring(IconOps.Prefix.Length).Split('|')[0]) : icon;
+
+    /// <summary>
+    /// The size of a picture bigger than tg's 32 x 32 square that the hand holds smaller (held_items.json: a photo's 36 x 36 card at a third, tg's card's
+    /// size), for the slot it sits in and the pickup image flying to the hand; 1 for any other picture (a tuning for the hand alone leaves those as drawn).
+    /// </summary>
+    public static float Shrink(string icon, string state, int width, int height)
+    {
+        if (width <= 32 && height <= 32 || string.IsNullOrEmpty(state))
+            return 1f;
+        float size = Turns.Find(TuningIcon(icon), state).Size;
+        return size < 1f ? size : 1f;
+    }
+
     public static readonly HeldTurns Turns = HeldTurns.Parse(FileAccess.FileExists(TurnsPath) ? FileAccess.GetFileAsString(TurnsPath) : null);
 
     /// <summary>The dev panel's tuning of every held thing: the view model's field of view, its size and a shift of every pose (metres), saved with the turns.</summary>
@@ -275,6 +291,7 @@ public partial class ViewModel : Node3D
                 }
             }
         }
+        icon = TuningIcon(icon);
         // DV361: a mech's arm is posed as a gun, so it is tuned apart from the held pose's tunings of the same picture (its key's icon is
         // MechTurnPrefix and the file; the dev panel tunes and saves it so)
         if (_hands.Mech && icon != null)

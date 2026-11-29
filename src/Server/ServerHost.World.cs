@@ -962,7 +962,7 @@ public sealed partial class ServerHost
                 RememberFrozenLook(s, command);
         }
         NoteReach(s, target, command.TargetKind);
-        _clients.Hover(s.Client, target);
+        _clients.Hover(s.Client, target, command.TargetKind == TargetKind.Screen);
         s.HoversApplied++;
     }
 
@@ -1026,7 +1026,7 @@ public sealed partial class ServerHost
                 {
                     AimAt(mob, due.AimZone, log: false);
                     NoteReach(s, target, due.TargetKind);
-                    _clients.Hover(s.Client, target);
+                    _clients.Hover(s.Client, target, due.TargetKind == TargetKind.Screen);
                 }
             }
             catch (Exception e)
@@ -1127,7 +1127,7 @@ public sealed partial class ServerHost
                     RadialExtra.Pull => new ContextHint(ClickButton.Left, ClickModifiers.Ctrl, label),
                     RadialExtra.StopPulling => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.StopPulling),
                     RadialExtra.Strip => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.DropOntoSelf),
-                    RadialExtra.Flip or RadialExtra.StepIn or RadialExtra.TurnOver or RadialExtra.Offer or RadialExtra.ItemAction or RadialExtra.Verb => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.Extra), // version 86 (DV503, DV640); 100 (DV690); DV139 slice E; DV694's item actions and verbs
+                    RadialExtra.Flip or RadialExtra.StepIn or RadialExtra.TurnOver or RadialExtra.Offer or RadialExtra.ItemAction or RadialExtra.Verb or RadialExtra.TurnAround => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.Extra), // version 86 (DV503, DV640); 100 (DV690); DV139 slice E; DV694's item actions and verbs; 101 (DV703)
                     _ => new ContextHint(ClickButton.Left, ClickModifiers.None, label), // Unbuckle: the empty hand's click
                 });
             }

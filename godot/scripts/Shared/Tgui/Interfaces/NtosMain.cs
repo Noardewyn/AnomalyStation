@@ -86,7 +86,7 @@ public static class NtosMain
                 : proposedValue ?? "";
         }
 
-        content.Add(new UiNode(UiKind.Section) { Key = "details", Title = "Details", Buttons = new UiNode(UiKind.Box).With(buttons) }.With(
+        content.Add(new UiNode(UiKind.Section) { Key = "details", Title = "Details", Buttons = new UiNode(UiKind.Fragment).With(buttons) }.With(
             new UiNode(UiKind.Table).With(
                 new UiNode(UiKind.TableRow) { Key = "idname" }.With(new UiNode(UiKind.TableCell) { Key = "idname", Text = "ID Name: " + Line("IDName") }),
                 new UiNode(UiKind.TableRow) { Key = "assignment" }.With(new UiNode(UiKind.TableCell) { Key = "assignment", Text = "Assignment: " + Line("IDJob") }))));

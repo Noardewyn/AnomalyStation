@@ -144,18 +144,20 @@ public partial class obj_item_photo : obj_item
             to_chat(user, span_warning(I18n.T("[] seems to be blank...", this)));
             return;
         }
-        string width_height = "width";
-        if (picture.psize_y > picture.psize_x)
-        {
-            // if we're a tall picture, swap our focus to height to stay in frame
-            width_height = "height";
-        }
+        // DEVIATION(DV701): the picture's longer side is 480 (tg: its width, or its height when it is tall, and the browser works out the
+        // other), both sides given, and the window is the picture's size (tg's 480 x 480), so no empty band shows around a picture that is not square
+        int width = 480, height = 480;
+        float sx = Math.Max(1f, Dm.num(picture.psize_x)), sy = Math.Max(1f, Dm.num(picture.psize_y));
+        if (sy > sx)
+            width = (int)Math.Round(480 * sx / sy);
+        else
+            height = (int)Math.Round(480 * sy / sx);
         ClientSeam.BrowseRsc(user, picture.picture_image, "tmp_photo.png"); // user << browse_rsc(picture.picture_image, "tmp_photo.png")
         ClientSeam.Browse(user, Dm.text("<html><head><meta http-equiv='Content-Type' content='text/html; charset=UTF-8'><title>[]</title></head>", name)
             + "<body style='overflow:hidden;margin:0;text-align:center'>"
-            + Dm.text("<img src='tmp_photo.png' []='480' style='image-rendering:pixelated' />", width_height)
+            + Dm.text("<img src='tmp_photo.png' width='[]' height='[]' style='image-rendering:pixelated' />", width, height)
             + (Dm.truthy(scribble) ? Dm.text("<br>Written on the back:<br><i>[]</i>", scribble) : "")
-            + "</body></html>", Dm.text("window=photo_showing;size=[]", Dm.truthy(scribble) ? "480x580" : "480x480"));
+            + "</body></html>", Dm.text("window=photo_showing;size=[]x[]", width, Dm.truthy(scribble) ? height + 100 : height));
         // onclose(user, "[name]"): the window's close callback (browse()'s onclose, not ported: the Browser window closes by itself)
     }
 }

@@ -741,8 +741,11 @@ public sealed class PlayOptions
     /// <summary>D152 (block windows) (<see cref="WorldScale.BlockPieces"/>): windows, grilles and girders as tile-sized blocks. Read when the world is built.</summary>
     public bool BlockWindows { get; set; } = true;
 
-    /// <summary>The HUD's scale, 50 to 300 per cent.</summary>
-    public int UiScalePercent { get; set; } = 125;
+    /// <summary>The HUD's scale, <see cref="MinUiScale"/> to <see cref="MaxUiScale"/> per cent. A saved file keeps the scale it holds.</summary>
+    public int UiScalePercent { get; set; } = DefaultUiScale;
+
+    /// <summary>The smallest, the largest and a new player's <see cref="UiScalePercent"/>.</summary>
+    public const int MinUiScale = 50, MaxUiScale = 300, DefaultUiScale = 175;
 
     /// <summary>
     /// tg's windows (tgui, the crafting menu, the input windows) and the tooltips: 50 to 300 per cent of their size on a 1080-pixel-high
@@ -970,7 +973,7 @@ public sealed class PlayOptions
     public float FullscreenStrength => Math.Clamp(FullscreenStrengthPercent, 0, 100) / 100f;
 
     /// <summary>The HUD scale as a factor.</summary>
-    public float UiScale => Math.Clamp(UiScalePercent, 50, 300) / 100f;
+    public float UiScale => Math.Clamp(UiScalePercent, MinUiScale, MaxUiScale) / 100f;
 
     /// <summary>The smallest and largest <see cref="WindowScalePercent"/>, and its step for the keys.</summary>
     public const int MinWindowScale = 50, MaxWindowScale = 300, WindowScaleStep = 10;
@@ -1316,7 +1319,7 @@ public sealed class PlayOptions
                 problem = "expected 0 to 100";
                 return false;
             case "ui_scale":
-                if (int.TryParse(value, NumberStyles.None, c, out int scale) && scale >= 50 && scale <= 300)
+                if (int.TryParse(value, NumberStyles.None, c, out int scale) && scale >= MinUiScale && scale <= MaxUiScale)
                 {
                     UiScalePercent = scale;
                     return true;

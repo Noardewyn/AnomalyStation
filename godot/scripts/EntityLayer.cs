@@ -292,6 +292,7 @@ public partial class EntityLayer : Node3D
         }
         using (Dev.FrameProbe.Scope("entities/AddPending"))
             AddPending(viewerX, viewerY);
+        DropLanded();
 
         // DV46: where the own body is drawn and the own mob's server tile, for the particles of the own body (NearEyeFade.OwnShift).
         bool hasOwn = _entries.TryGetValue(ownId, out Entry ownEntry) && TryPose(ownEntry.Entity, renderTick, out _ownPose);
@@ -358,6 +359,7 @@ public partial class EntityLayer : Node3D
             e.HasLast = true;
             // A thing at rest on a tile lies on what is there: a closet's shelf (its own offset is not used), a table's top.
             e.OnSlot = false;
+            e.LiesOnTop = false;
             if (Rest != null && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath) && (AtRest(pose, out int tx, out int ty) || RestsWhereLanded(e.Entity, pose, out tx, out ty))
                 && Rest(e.Entity.Id, tx, ty, (int)MathF.Round(pose.Z), out Vector3 rest, out bool onSlot))
             {
@@ -370,7 +372,10 @@ public partial class EntityLayer : Node3D
                 && (PostureBits.IsBuckled(e.Entity.State.Posture)
                     ? LieOn(e.Entity.State.X, e.Entity.State.Y, e.Entity.State.Z, out float lieHeight)
                     : LieOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out lieHeight)))
+            {
                 position += new Vector3(0f, lieHeight, 0f);
+                e.LiesOnTop = true;
+            }
             // DEVIATION(DV154): a standing mob on a table, a crate or another structure he climbed stands on its top (tg's elevation)
             else if (StandOn != null && e.Entity.IsMob() && !PostureBits.IsLying(pose.Posture) && !PostureBits.IsIncorporeal(pose.Posture)
                 && (e.Entity.Id != ownId || OwnCanStandOn?.Invoke() != false)
@@ -778,7 +783,7 @@ public partial class EntityLayer : Node3D
         // to, one buckled to a bed or a table its front, from every side (the replicated posture's bits: the own pose re-encodes only lying and limp).
         bool lyingBuckled = PostureBits.IsBuckled(e.Entity.State.Posture);
         bool? turnedFaceUp = PostureBits.TurnedFaceUp(e.Entity.State.Posture);
-        byte yaw = e.Entity.IsMob() ? e.Facing.Update(lying, pose.Yaw) : pose.Yaw;
+        byte yaw = e.Entity.IsMob() ? e.Facing.Update(lying, pose.Yaw, held: (pose.Posture & (PostureBits.Limp | PostureBits.Buckled)) != 0) : pose.Yaw;
         if (liesFlat || (!e.Entity.HasPos && !e.Entity.IsMob()) || !hasViewer) // a mob with an AI has no capsule, only its dir, and is seen from each side too (its yaw is the dir's)
             dir = pose.Dir == 0 ? ByondDir.South : pose.Dir;
         else if (lying)
@@ -816,8 +821,11 @@ public partial class EntityLayer : Node3D
         }
         if (e.IsVisual)
         {
-            // M4v slice 3: a visual takes its host's scale (VisualAnchor): a pickup image on the floor is drawn as the item lay there.
+            // M4v slice 3: a visual takes its host's scale (VisualAnchor): a pickup image on the floor is drawn as the item lay there (a photo's card at the
+            // size the hand holds it, ViewModel.Shrink, as the floor's tuning draws it)
             scale = e.VisualScale;
+            if (_tables.TryGetAppearance(appearance, out AppearanceEntry shown))
+                scale *= Hud.ViewModel.Shrink(_tables.ResolveResource(shown.Icon) ?? _tables.ResolveString(shown.Icon), _tables.ResolveString(shown.IconState), raster.Image.Width, raster.Image.Height);
             item = scale != 1f;
         }
         scale *= look.Size;
@@ -869,8 +877,11 @@ public partial class EntityLayer : Node3D
         // D329: an item's offset is where tg put it on its tile (a table's placing at the clicked pixel, the drop key's point), not scaled with
         // its picture; a thing on a flight's arc or at its rest point is drawn at that point (DV416), its offset not added
         float offsetScale = !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath) ? 1f : scale;
-        if (hasRoot && (root.PixelX != 0 || root.PixelY != 0) && e.Entity.State.Flight.IsNone)
-            ground = new Vector3(root.PixelX * (TileSpace.TileSize / 32f) * offsetScale, 0f, -root.PixelY * (TileSpace.TileSize / 32f) * offsetScale);
+        // a body on a bed or a table lies across its top's middle: tg's lying pixel_y (-6, living.dm:750) pulls the 2D sprite onto the
+        // table's drawn top, in 3D it put the body on the table's south edge
+        int groundY = e.LiesOnTop ? 0 : root.PixelY;
+        if (hasRoot && (root.PixelX != 0 || groundY != 0) && e.Entity.State.Flight.IsNone)
+            ground = new Vector3(root.PixelX * (TileSpace.TileSize / 32f) * offsetScale, 0f, -groundY * (TileSpace.TileSize / 32f) * offsetScale);
         if (e.VisualFlat)
         {
             // A visual on a wall decal lies in the decal's plane, centred on its face point; its pixel offsets move it along the wall and up.
@@ -1468,6 +1479,9 @@ public partial class EntityLayer : Node3D
         float length = BeamSegment.LengthOf(root.Transform);
         if (kind is ShotKind.Muzzle or ShotKind.Impact or ShotKind.Firing)
         {
+            // an impact bursts when the render tick reaches its tick, where the shot drawn then lands (on arrival it burst before the shot got there)
+            if (kind == ShotKind.Impact && e.Entity.SampleCount > 0 && _renderTick < e.Entity.Sample(e.Entity.SampleCount - 1).Tick)
+                return true;
             if (!e.ShotFlashed)
             {
                 e.ShotFlashed = true;
@@ -2287,7 +2301,7 @@ public partial class EntityLayer : Node3D
             return;
         }
         if (_entries.ContainsKey(entity.Id))
-            Remove(entity);
+            Remove(entity, false);
         if (_host != null && _host.OnSpawned(entity))
             return;
         AddNode(entity);
@@ -2335,7 +2349,26 @@ public partial class EntityLayer : Node3D
         _list.Add(entry);
     }
 
-    private void Remove(ReplicaEntity entity)
+    private readonly List<Entry> _landing = new(); // deleted shots still flying to their last place (Remove)
+
+    // The deleted shots the render tick reached the last place of go now (one taken over by a new entity of its id is already gone).
+    private void DropLanded()
+    {
+        for (int i = _landing.Count - 1; i >= 0; i--)
+        {
+            Entry e = _landing[i];
+            bool still = _entries.TryGetValue(e.Entity.Id, out Entry same) && same == e;
+            if (still && _renderTick < e.LandsAt)
+                continue;
+            _landing.RemoveAt(i);
+            if (still)
+                Remove(e.Entity, false);
+        }
+    }
+
+    private void Remove(ReplicaEntity entity) => Remove(entity, true);
+
+    private void Remove(ReplicaEntity entity, bool letLand)
     {
         _pending.Remove(entity.Id);
         if (_visuals.Remove(entity.Id, out Entry visual))
@@ -2343,6 +2376,15 @@ public partial class EntityLayer : Node3D
             visual.Node.QueueFree(); // its duration ended: the server deleted it (tg's QDEL_IN_CLIENT_TIME)
             if (visual.AbsorbedBy != 0)
                 (_host as MapRenderer ?? _map)?.ReleaseVisual(visual.AbsorbedBy, entity.Id);
+            return;
+        }
+        // A flying shot is drawn at the render tick, behind its newest place: deleted now it vanished short of what it hit, in the air.
+        // It flies on to its last place and goes when the render tick reaches it (DropLanded).
+        if (letLand && _entries.TryGetValue(entity.Id, out Entry flying) && flying.ShotLine.HasValue && entity.SampleCount > 0
+            && _renderTick < entity.Sample(0).Tick)
+        {
+            flying.LandsAt = entity.Sample(0).Tick;
+            _landing.Add(flying);
             return;
         }
         _throws.Forget(entity.Id);
@@ -2467,6 +2509,7 @@ public partial class EntityLayer : Node3D
         public int ListIndex; // where it is in _list
         /// <summary>Drawn on a resting slot (a closet's shelf): its own pixel offset is not used.</summary>
         public bool OnSlot;
+        public bool LiesOnTop; // lying on a bed's or a table's top (DV127): tg's lying pixel_y is not its ground offset
 
         public ReplicaEntity Entity;
         public Node3D Node;
@@ -2524,6 +2567,7 @@ public partial class EntityLayer : Node3D
         public Color ShotColour;
         public long ShotLineTick; // the tick the shot's line last turned (a ricochet): its places before it are on the old line (FlyShot)
         public ShotState? ShotLine; // the line the shot was last drawn on: a new one is a turn in flight (a ricochet)
+        public double LandsAt; // a deleted shot's last tick: it is drawn flying until the render tick reaches it
         public Vector3 ShotFromMuzzle; // D285: an own bolt's start, from its line's start to the first-person muzzle
         public bool ShotMuzzleKnown; // ShotFromMuzzle was found (once, when the shot is first drawn)
         public bool ShotTurned; // the shot's line turned in flight (ShotFlight)

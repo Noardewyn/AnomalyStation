@@ -273,10 +273,45 @@ public class BucklingTests
             Assert.Equal(6f, Dm.num(((DmList)other.offsets[PIXEL_Z_OFFSET])[table.type]));
             Assert.True(Dm.truthy(other.GetComponent(typeof(datum_component_free_operation))));
             Assert.Same(other, table.patient); // lying on its tile: the table's patient
+            Assert.False(HAS_TRAIT(locate(8, 4, 1), TRAIT_ELEVATED_TURF)); // no table's elevation: the client lays him on its top
+        });
+        var surgeon = r.Dummy(7, 4);
+        r.In(() =>
+        {
+            // the radial on the lying patient is Turn over (DV690), on a standing body Turn around (DV703; Integration/TurnAroundGameplayTests turns them)
+            Assert.Contains(RadialExtras.Of(surgeon, other), e => e.Kind == RadialExtra.TurnOver);
+            Assert.DoesNotContain(RadialExtras.Of(surgeon, other), e => e.Kind == RadialExtra.TurnAround);
+            Assert.Contains(RadialExtras.Of(other, surgeon), e => e.Kind == RadialExtra.TurnAround);
             Waiting.NoSleep(table.unbuckle_mob(other));
             Assert.False(Dm.truthy(other.GetComponent(typeof(datum_component_free_operation))));
             Assert.Null(((DmList)other.offsets?[PIXEL_Z_OFFSET])?[table.type]);
         });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void TurnAroundFacesABodyToTheUserOnItsOwnTile()
+    {
+        // free movement lets two capsules share a tile, where get_dir is 0: Turn around turns by the capsules' positions (DV703)
+        var r = new AudioRoom(12, 9, seed: 8809);
+        LocomotionSeam.Install(r.World);
+        var body = r.Dummy(5, 4);
+        var user = r.Dummy(5, 4);
+        r.In(() =>
+        {
+            LocomotionSeam.Register(body);
+            LocomotionSeam.Register(user);
+            LocomotionSeam.Seam seam = LocomotionSeam.Seam.Of(World.Current);
+            seam.Capsules[user.dm_id].State.X += 60; // a little east of the body's centre, the same tile
+            Waiting.NoSleep(body.setDir(WEST));
+            Assert.Equal(0f, Dm.num(get_dir(body, user)));
+            Waiting.Detach(LocomotionSeam.TurnAround(World.Current, user, body));
+        });
+        r.Step(4 * 20);
+        Assert.Equal(EAST, r.In(() => Dm.num(body.dir)));
+        r.In(() => Waiting.Detach(LocomotionSeam.TurnAround(World.Current, user, body))); // facing him: its back to him
+        r.Step(4 * 20);
+        Assert.Equal(WEST, r.In(() => Dm.num(body.dir)));
         r.AssertNoRuntimes();
     }
 

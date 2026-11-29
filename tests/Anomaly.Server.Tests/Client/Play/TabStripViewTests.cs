@@ -55,9 +55,12 @@ public class TabStripViewTests
 
     private static bool Whole(HudRect r) => r.Left == MathF.Round(r.Left) && r.Top == MathF.Round(r.Top) && r.Width == MathF.Round(r.Width) && r.Height == MathF.Round(r.Height);
 
-    // tg's human HUD entries still drawn under Tab (as TabInventoryTests has them): the combat toggle and the row left of it, tg's status column with the
+    // tg's human HUD entries still drawn under Tab (as TabInventoryTests has them): the bottom-right group (LiveHud.CornerSquare), tg's status column with the
     // reduced vitals, two rows of action buttons and the palette under them
-    private static readonly string[] TgBottomRight = { "EAST-1:28,SOUTH:5", "EAST-2:26,SOUTH:5", "EAST-3:24,SOUTH:5", "EAST-4:22,SOUTH:5" };
+    private static readonly LiveHudRole[] TgBottomRight =
+    {
+        LiveHudRole.CombatToggle, LiveHudRole.MoveIntent, LiveHudRole.Pull, LiveHudRole.ZoneSelector, LiveHudRole.Memories, LiveHudRole.AreaCreator,
+    };
 
     private static readonly string[] TgStatus =
     {
@@ -74,8 +77,8 @@ public class TabStripViewTests
     }
 
     private static List<HudRect> TgDrawn(HudMetrics metrics, LiveHudLayout vitals)
-        => TgBottomRight.Concat(vitals.Vitals ? Array.Empty<string>() : TgStatus).Concat(ActionButtons(2))
-            .Select(loc => ScreenLoc.TryParse(loc, out ScreenLocSpec spec) ? ScreenLoc.Place(spec, metrics, 32, 32, 0, 0, out _) : throw new ArgumentException(loc)).ToList();
+        => TgBottomRight.Select(role => LiveHud.CornerSquare(role, metrics, vitals).Value).Concat((vitals.Vitals ? Array.Empty<string>() : TgStatus).Concat(ActionButtons(2))
+            .Select(loc => ScreenLoc.TryParse(loc, out ScreenLocSpec spec) ? ScreenLoc.Place(spec, metrics, 32, 32, 0, 0, out _) : throw new ArgumentException(loc))).ToList();
 
     // what the strip view must keep clear of: tg's entries still drawn, the vitals, every place a chip can take, and the docked chat column
     private static List<HudRect> Obstacles(HudMetrics metrics, LiveHudLayout vitals, TabInventoryLayout tab, List<HudRect> tgDrawn)
@@ -204,12 +207,12 @@ public class TabStripViewTests
         // under the shoes the hands' row (left, right, then the cuffs), centred, and under it the ID and the pockets
         HudRect shoes = l.Cells[K("shoes")];
         HudRect left = l.Cells[K("left_hand")], right = l.Cells[K("right_hand")], cuffs = l.Cells[K("handcuffs")];
-        Assert.Equal(shoes.Bottom + 12, left.Top);
-        Assert.Equal((left.Right + 4, right.Right + 4), (right.Left, cuffs.Left));
+        Assert.Equal(shoes.Bottom + 6, left.Top); // the sprite's gap under the shoes; the cells side by side
+        Assert.Equal((left.Right, right.Right), (right.Left, cuffs.Left));
         Assert.Equal(default, l.Cells[K("legcuffs")]); // not shown by tg
         HudRect id = l.Cells[K("id")], lp = l.Cells[K("left_pocket")], rp = l.Cells[K("right_pocket")];
-        Assert.Equal((left.Bottom + 4, left.Bottom + 4, left.Bottom + 4), (id.Top, lp.Top, rp.Top));
-        Assert.Equal((id.Right + 4, lp.Right + 4), (lp.Left, rp.Left));
+        Assert.Equal((left.Bottom, left.Bottom, left.Bottom), (id.Top, lp.Top, rp.Top));
+        Assert.Equal((id.Right, lp.Right), (lp.Left, rp.Left));
         float middle = l.Panel.Left + l.Panel.Width / 2f;
         Assert.True(Math.Abs((id.Left + rp.Right) / 2f - middle) <= 1f && Math.Abs((left.Left + cuffs.Right) / 2f - middle) <= 1f);
         Assert.True(Math.Abs(l.Sprite.Left + l.Sprite.Width / 2f - middle) <= 1f);

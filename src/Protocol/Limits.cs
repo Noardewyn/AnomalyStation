@@ -46,6 +46,9 @@ public static class Limits
     /// <summary>Connection requests waiting for an answer at once; more are refused with <see cref="DisconnectReason.ServerFull"/>.</summary>
     public const int MaxPendingConnectionRequests = 64;
 
+    /// <summary>Silence after which either side drops the connection (LiteNetLib's default of 5 s dropped players on short network hiccups).</summary>
+    public const int DisconnectTimeoutMs = 15000;
+
     /// <summary>The default of the server's <c>max_players</c> (150 bots and the clients of the M1 soak fit).</summary>
     public const int DefaultMaxPlayers = 200;
 
@@ -673,7 +676,7 @@ public static class Limits
     public const int MaxPhotoSide = 1024;
 
     /// <summary>Version 99: the largest <see cref="PhotoRequestMessage"/> (the id, three tiles of up to 5 bytes each, the frame and the size).</summary>
-    public const int MaxPhotoRequestBytes = 1 + 5 + 3 * 5 + 2 + 4;
+    public const int MaxPhotoRequestBytes = 1 + 5 + 3 * 5 + 2 + 4 + 1; // version 101: the flash byte
 
     /// <summary>Version 99: the most bytes of a photo's PNG (a 448 x 448 render of the widest aperture fits).</summary>
     public const int MaxPhotoBytes = 512 * 1024;
@@ -730,6 +733,20 @@ public static class Limits
     /// length), the palette's count and ids.
     /// </summary>
     public const int MaxActionsBytes = 1 + 1 + MaxActionButtons * (10 + 2 + MaxActionNameBytes + 1 + 10 + 5) + 1 + MaxActionPalette * 10;
+
+    // ---- protocol version 101 (MessagesV101.cs) ----
+
+    /// <summary>
+    /// Version 101: the most UTF-8 bytes of a long window action's params as JSON (<see cref="UiActPart"/>): a song pasted into an
+    /// instrument, a paper's text. tg caps a song at 300000 characters; an action over this is not sent.
+    /// </summary>
+    public const int MaxUiActLongBytes = 64 * 1024;
+
+    /// <summary>Version 101: the most params bytes of one <see cref="UiActPart"/>.</summary>
+    public const int MaxUiActPartBytes = 4096;
+
+    /// <summary>Version 101: the largest <see cref="UiActPart"/> message (the id, the window, the action, the total, the offset and the part's length, and the part).</summary>
+    public const int MaxUiActPartMessageBytes = 1 + 5 + 1 + MaxUiActionBytes + 3 * 5 + MaxUiActPartBytes;
 }
 
 /// <summary>A token bucket: <see cref="PerSecond"/> tokens refill per second of game time (20 ticks), at most <see cref="Burst"/> are kept.</summary>

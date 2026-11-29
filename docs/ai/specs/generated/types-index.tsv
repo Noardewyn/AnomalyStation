@@ -64444,8 +64444,8 @@ proc	/obj/item/storage	Initialize	code/game/objects/items/storage/storage.dm:15	
 proc	/obj/item/storage	create_storage	code/game/objects/items/storage/storage.dm:22	max_slots,max_specific_storage,max_total_storage,canhold,canthold,storage_type	yes	full	proc
 proc	/obj/item/storage	PopulateContents	code/game/objects/items/storage/storage.dm:35		yes	full	proc root
 proc	/obj/item/storage	contents_explosion	code/game/objects/items/storage/storage.dm:38	severity,target	yes	full	proc
-proc	/obj/item/storage	canStrip	code/game/objects/items/storage/storage.dm:47	who	stub	deferred	proc
-proc	/obj/item/storage	doStrip	code/game/objects/items/storage/storage.dm:50	who	stub	deferred	proc
+proc	/obj/item/storage	canStrip	code/game/objects/items/storage/storage.dm:47	who	yes	full	proc
+proc	/obj/item/storage	doStrip	code/game/objects/items/storage/storage.dm:50	who	yes	full	proc
 proc	/obj/item/storage	AllowDrop	code/game/objects/items/storage/storage.dm:56		yes	full	proc
 proc	/obj/item/storage	emptyStorage	code/game/objects/items/storage/storage.dm:60		yes	full	proc root
 proc	/obj/item/storage	apply_fantasy_bonuses	code/game/objects/items/storage/storage.dm:65	bonus	stub	deferred	proc
@@ -104344,7 +104344,7 @@ proc	/obj/structure/table/optable	buckle_feedback	code/game/objects/structures/t
 proc	/obj/structure/table/optable	unbuckle_feedback	code/game/objects/structures/tables_racks.dm:966	being_unbuckled,unbuckler	yes	full	proc
 proc	/obj/structure/table/optable	add_context	code/game/objects/structures/tables_racks.dm:983	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/table/optable	atom_deconstruct	code/game/objects/structures/tables_racks.dm:1009	disassembled	yes	full	proc
-proc	/obj/structure/table/optable	make_climbable	code/game/objects/structures/tables_racks.dm:1028		yes	full	proc
+proc	/obj/structure/table/optable	make_climbable	code/game/objects/structures/tables_racks.dm:1028		yes	deferred	proc
 proc	/obj/structure/table/optable	table_place_act	code/game/objects/structures/tables_racks.dm:1032	user,tool,modifiers	yes	full	proc
 proc	/obj/structure/table/optable	post_buckle_mob	code/game/objects/structures/tables_racks.dm:1040	buckled	yes	full	proc
 proc	/obj/structure/table/optable	post_unbuckle_mob	code/game/objects/structures/tables_racks.dm:1045	buckled	yes	full	proc

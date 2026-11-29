@@ -47,6 +47,8 @@ public static class TguiRender
     {
         if (node == null)
             return null;
+        if (node.ModalHost)
+            return ModalHost(node, env, horizontal);
         Control built = node.Kind switch
         {
             UiKind.Fragment => Container(node.Children, env, horizontal),
@@ -69,6 +71,7 @@ public static class TguiRender
             UiKind.TableRow => Container(node.Children, env, true), // a row outside a table: its cells side by side
             UiKind.TableCell => TableCell(node, env),
             UiKind.Modal => Modal(node, env),
+            UiKind.Dimmer => Dimmer(node, env),
             UiKind.Icon => Icon(node),
             UiKind.ProgressBar => ProgressBar(node),
             UiKind.RoundGauge => new TguiRoundGauge { Node = node },
@@ -140,6 +143,31 @@ public static class TguiRender
 
     // ---- containers ----
 
+    // a Modal built inside the node is laid over the node itself, not handed to the window host
+    private static Control ModalHost(UiNode node, TguiRenderEnv env, bool horizontal)
+    {
+        Control outer = env.Modal;
+        env.Modal = null;
+        node.ModalHost = false;
+        Control built;
+        try
+        {
+            built = Build(node, env, horizontal);
+        }
+        finally
+        {
+            node.ModalHost = true;
+        }
+        Control modal = env.Modal;
+        env.Modal = outer;
+        if (modal == null || built == null)
+            return built;
+        var stack = new MarginContainer { SizeFlagsHorizontal = built.SizeFlagsHorizontal, SizeFlagsVertical = built.SizeFlagsVertical, SizeFlagsStretchRatio = built.SizeFlagsStretchRatio }; // stacks its children
+        stack.AddChild(built);
+        stack.AddChild(modal);
+        return stack;
+    }
+
     private static BoxContainer Container(IEnumerable<UiNode> children, TguiRenderEnv env, bool horizontal, int separation = Spacing)
     {
         BoxContainer box = horizontal ? new HBoxContainer() : new VBoxContainer();
@@ -181,7 +209,10 @@ public static class TguiRender
             row.AddChild(Container(node.Children.Skip(1), env, false, 2));
             return row;
         }
-        Control content = Container(node.Children, env, false);
+        // tg's Box is a block whose buttons are inline: two or more plain (not fluid) buttons flow in a row, wrapping at its width
+        Control content = node.Children.Count > 1 && node.Children.All(c => c is { Kind: UiKind.Button, Fluid: false })
+            ? Flow(node.Children, env)
+            : Container(node.Children, env, false);
         if (node.Background == null)
             return content;
         // silicons SI1: a box with tgui's backgroundColor (LawRack's coloured slots) is a panel of that colour around its children
@@ -342,6 +373,18 @@ public static class TguiRender
             Vector2 at = anchor.GetScreenPosition() + new Vector2(0, anchor.Size.Y);
             popup.Popup(new Rect2I((Vector2I)at, Vector2I.Zero));
         };
+        // closes once the mouse is over neither the anchor nor the popup; checked a frame later, so moving from one onto the other
+        // keeps it open. Both rects are in the coordinates the popup was placed in (GetScreenPosition).
+        void CloseIfLeft()
+        {
+            if (!GodotObject.IsInstanceValid(anchor) || !popup.Visible)
+                return;
+            Vector2 mouse = anchor.GetScreenPosition() + anchor.GetLocalMousePosition();
+            if (!new Rect2(anchor.GetScreenPosition(), anchor.Size).HasPoint(mouse) && !new Rect2(popup.Position, popup.Size).HasPoint(mouse))
+                popup.Hide();
+        }
+        anchor.MouseExited += () => Callable.From(CloseIfLeft).CallDeferred();
+        popup.MouseExited += () => Callable.From(CloseIfLeft).CallDeferred();
         return anchor;
     }
 
@@ -1104,10 +1147,26 @@ public static class TguiRender
         StyleBoxFlat style = Flat(TguiTheme.WindowBg, 2);
         style.ContentMarginLeft = style.ContentMarginRight = style.ContentMarginTop = style.ContentMarginBottom = 12;
         box.AddThemeStyleboxOverride("panel", style);
-        box.AddChild(Container(node.Children, env, false));
+        box.AddChild(node.Children.Count == 0 && !string.IsNullOrEmpty(node.Text) // a modal holding only its text (the anomaly refinery's "No Core Inserted!")
+            ? Text(node.Text, node.Color, node.Bold, FontPx(node.FontSize), node.TextAlign)
+            : Container(node.Children, env, false));
         centre.AddChild(box);
         env.Modal = layer;
         return new Control { Visible = false, MouseFilter = Control.MouseFilterEnum.Ignore };
+    }
+
+    private static Control Dimmer(UiNode node, TguiRenderEnv env)
+    {
+        var stack = new MarginContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsVertical = Control.SizeFlags.ExpandFill }; // stacks its children
+        if (node.Children.Count > 0 && Build(node.Children[0], env) is Control under)
+            stack.AddChild(under);
+        var layer = new ColorRect { Color = new Color(0, 0, 0, 0.75f), MouseFilter = Control.MouseFilterEnum.Stop };
+        var centre = new CenterContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        centre.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        centre.AddChild(Container(node.Children.Skip(1), env, false));
+        layer.AddChild(centre);
+        stack.AddChild(layer);
+        return stack;
     }
 
     private static Control ProgressBar(UiNode node)
@@ -1157,12 +1216,19 @@ public static class TguiRender
             env.Local.SetQuiet(key, text);
             node.OnInput?.Invoke(text);
         };
+        // ShowsServerAfterCommit: the field forgets its typed copy and redraws with the server's value (the old one until the reply)
+        void Commit(string text)
+        {
+            if (node.OnCommit == null) return;
+            node.OnCommit(text);
+            if (node.ShowsServerAfterCommit) env.Local.Set<string>(key, null);
+        }
         field.TextSubmitted += text =>
         {
-            node.OnCommit?.Invoke(text);
+            Commit(text);
             node.OnEnter?.Invoke();
         };
-        field.FocusExited += () => node.OnCommit?.Invoke(field.Text);
+        field.FocusExited += () => Commit(field.Text);
         AutoFocus(field, node, env, key);
         env.Fields[key] = field;
         if (node.Fluid) field.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
@@ -1182,6 +1248,21 @@ public static class TguiRender
     // M10x slice G6 (DV216): a browse() page, drawn as tg's chat lines are; its links go to the server's Topic
     private static Control Html(UiNode node, TguiRenderEnv env)
     {
+        // a page that is one picture of a given size (tg's photo window): the picture alone at that size, no text box margins or scrollbar
+        List<HtmlPiece> only = HtmlImages.Split(node.TextValue ?? "").Where(p => p.Source != null || !string.IsNullOrWhiteSpace(HtmlText.ToPlain(p.Html, new List<ChatLink>(), new List<ChatSpan>()))).ToList();
+        if (only.Count == 1 && only[0] is { Source: not null, Width: > 0, Height: > 0 } single && env.Icon?.Invoke(single.Source, "") is Texture2D alone)
+        {
+            var centre = new CenterContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, SizeFlagsVertical = Control.SizeFlags.ExpandFill };
+            centre.AddChild(new TextureRect
+            {
+                Texture = alone,
+                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+                StretchMode = TextureRect.StretchModeEnum.Scale,
+                TextureFilter = CanvasItem.TextureFilterEnum.Nearest, // tg's image-rendering:pixelated
+                CustomMinimumSize = new Vector2(single.Width, single.Height),
+            });
+            return centre;
+        }
         var text = new RichTextLabel
         {
             ScrollActive = true,
@@ -1227,8 +1308,9 @@ public static class TguiRender
         StyleInput(area);
         area.TextChanged += () =>
         {
-            env.Local.SetQuiet(key, area.Text);
-            node.OnInput?.Invoke(area.Text);
+            string text = area.Text.Replace("\r\n", "\n").Replace('\r', '\n'); // a browser's textarea value: a pasted Windows line end is one \n
+            env.Local.SetQuiet(key, text);
+            node.OnInput?.Invoke(text);
         };
         if (node.OnEnter != null) // tgui-core's onEnter: Enter sends, Shift+Enter is a new line
         {

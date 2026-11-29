@@ -22,7 +22,7 @@ public class VoteboxWindowTests
             Topic = _ => { },
         };
         UiNode drawn = Assert.Single(Browser.Render(context).Walk(), n => n.Kind == UiKind.Html);
-        Assert.Equal((300.0, 300.0), (context.WindowWidth, context.WindowHeight));
+        Assert.Equal((300 + Browser.ChromeWidth, 300 + Browser.ChromeHeight), (context.WindowWidth, context.WindowHeight)); // browse() sizes the page, the window adds its frame
         Assert.Contains("act=toggle_vote", drawn.TextValue);
         Assert.Contains("act=tally", drawn.TextValue);
         Assert.Contains("Best lunch", drawn.TextValue);

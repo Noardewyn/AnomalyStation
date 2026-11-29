@@ -66,6 +66,51 @@ public class StripGameplayTests(ITestOutputHelper output)
         return found;
     });
 
+    [Fact]
+    public void Alice_takes_the_backpack_off_a_standing_player()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 102, TimeoutSteps = 8000 });
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        RealHeadlessWorld.Player bob = w.Join("Bob");
+        w.World.RuntimeErrorSink = e => output.WriteLine("RUNTIME: " + e);
+        var aliceMob = (mob_living_carbon_human)w.MobOf(alice);
+        var bobMob = (mob_living_carbon_human)w.MobOf(bob);
+        ReplicaWorld seenByAlice = alice.Session.Replica;
+        var aliceTexts = new List<ServerText>();
+        alice.Client.ServerTextReceived += t => { aliceTexts.Add(t); output.WriteLine("ALICE: " + t.Html); };
+        var windows = new TguiWindows
+        {
+            SendAct = (window, action, parameters) => alice.Session.UiAct(window, action, parameters),
+            SendClose = window => alice.Session.UiClose(window),
+        };
+        w.Run(Second);
+        List<turf> tiles = OpenTiles(w, (int)In(w, () => aliceMob.x), (int)In(w, () => aliceMob.y), (int)In(w, () => aliceMob.z), 2);
+        Do(w, () => Waiting.NoSleep(bobMob.forceMove(tiles.First(t => t != aliceMob.loc && Dm.num(get_dist(t, aliceMob)) == 1))));
+        var pack = In(w, () => bobMob.back as obj_item);
+        if (pack == null)
+        {
+            pack = In(w, () => Dm.@new<obj_item_storage_backpack>(bobMob.loc as atom));
+            w.Run(2);
+            Do(w, () => Waiting.NoSleep(bobMob.equip_to_slot(pack, ITEM_SLOT_BACK)));
+        }
+        w.Run(Second);
+        Assert.Same(pack, In(w, () => bobMob.back));
+
+        Assert.True(alice.Session.Drop(new DragRelease(On(bobMob), On(aliceMob), ClickButton.Left, ClickModifiers.None, 255)));
+        w.Run(Second / 2);
+        UiWindowState strip = Assert.Single(seenByAlice.UiWindows.Values, v => v.Interface == "StripMenu");
+        UiNode content = Shown(windows, seenByAlice, strip.Window);
+        output.WriteLine(content.AllText());
+        UiNode slot = ByKey(content, "slot:back");
+        Assert.NotNull(slot);
+        Assert.Equal(pack.name, slot.Tooltip);
+        slot.OnClick();
+        w.Run((int)(In(w, () => pack.strip_delay) * 2) + 2 * Second);
+        Assert.Null(In(w, () => bobMob.back)); // tg's storage canStrip: a worn bag can be taken off
+        Assert.Same(In(w, () => bobMob.loc), In(w, () => pack.loc));
+        Assert.Contains(aliceTexts, t => t.Html.Contains("You try to remove", StringComparison.Ordinal));
+    }
+
     [MetaServerFact]
     public void Alice_strips_a_sleeping_friend_of_his_shoes_id_and_pocket_dresses_him_and_sets_his_sensors()
     {

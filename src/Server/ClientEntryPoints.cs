@@ -75,7 +75,7 @@ public interface IClientEntryPoints
     void Keybinding(client player, byte code, bool down) => ClientSeam.Keybinding(player, code, down);
 
     /// <summary>M4a: the crosshair's target changed (<see cref="ClientSeam.Hover"/>: tg's <c>MouseEntered</c>; version 14: BYOND's <c>MouseExited</c> on the last hovered thing first).</summary>
-    void Hover(client player, atom target) => ClientSeam.Hover(player, target);
+    void Hover(client player, atom target, bool onScreen = false) => ClientSeam.Hover(player, target, onScreen);
 
     /// <summary>Version 14: the pointer left the hovered thing over nothing (<see cref="ClientSeam.Unhover"/>: BYOND's <c>MouseExited</c>).</summary>
     void Unhover(client player) => ClientSeam.Unhover(player);

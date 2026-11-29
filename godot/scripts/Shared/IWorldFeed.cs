@@ -226,4 +226,9 @@ public interface IWorldFeed
     void SendPhoto(uint id, byte[] png)
     {
     }
+
+    /// <summary>Protocol version 101: sends a window action too long for an Action in UiActPart messages on the State channel; a no-op unless playing.</summary>
+    void SendUiActParts(int window, string action, UiValue parameters)
+    {
+    }
 }

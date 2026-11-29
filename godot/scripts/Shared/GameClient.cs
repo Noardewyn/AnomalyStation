@@ -294,6 +294,15 @@ public sealed class GameClient : IWorldFeed, IDisposable
             _transport.Send(Channel.State, part);
     }
 
+    public void SendUiActParts(int window, string action, UiValue parameters)
+    {
+        if (_phase != FeedPhase.Playing)
+            return;
+        // version 101: a pasted song or a paper's text, in parts the server takes (8 fragments at most a message)
+        foreach (byte[] part in Codec.EncodeUiActParts(window, action, parameters))
+            _transport.Send(Channel.State, part);
+    }
+
     public void Disconnect()
     {
         if (_phase == FeedPhase.Closed || _phase == FeedPhase.Idle)

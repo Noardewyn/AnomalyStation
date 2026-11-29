@@ -212,7 +212,7 @@ public partial class GameScene
         // DV694: the answer to the hover of the inventory wheel's item brings its action buttons and tg's context entries
         if (_inventoryMenu && _radialModel.Phase == RadialPhase.Open && HintsFor(_radialTarget) == hints)
         {
-            List<RadialEntry> entries = InventoryRules.MenuEntries(hints, _inventoryMenuHand);
+            List<RadialEntry> entries = InventoryRules.MenuEntries(hints, _inventoryMenuHand, _feed.Replica?.Actions, _feed.Replica?.Screen);
             if (!entries.SequenceEqual(_radialModel.Entries))
                 _radialModel.SetEntries(entries);
             if (KeyChips.ServerName(hints) is string named)
@@ -392,7 +392,7 @@ public partial class GameScene
         bool panels = PanelsOpen;
         // DV695: the view lost (a window, death, a stun that lays the body down, a body swap), something else taking the mouse, or the left
         // button let go where the release never reached OnSelfDragReleased: the drag of oneself ends, nothing sent
-        if (_selfDrag.Lost(_feed.OwnEntity, firstPerson, _mouse.CursorMode, panels, _ownBodyShowable, SelfDragOverlay, Input.IsMouseButtonPressed(MouseButton.Left)))
+        if (_selfDrag.Lost(_feed.OwnEntity, firstPerson, _mouse.CursorMode, panels, _ownBodyShowable, SelfDragOverlay, Input.IsMouseButtonPressed(MouseButton.Left), _feed.Replica?.Own.HandsBlocked == true))
             _selfDrag.Cancel();
         UpdateMovePulled(now);
         bool pointerAim =(firstPerson || thirdPerson) && _mouse.CursorMode && !panels && !_drag.Dragging && !PointerHud().IsSet;
@@ -460,8 +460,9 @@ public partial class GameScene
             hover = hover with { Aim = _entities.AimZoneAt(hover.Id, hover.IconX, hover.IconY, hover.Picture) };
         // Protocol version 14: in cursor mode the pointer hovers the HUD entry under it, as BYOND's mouse over the screen does (tg's hover
         // states: the suit display's percentage, an inventory slot's outline, the action buttons' names), and leaving it is an unhover.
+        // A tgui window lying over the HUD takes the pointer: the HUD under it is not hovered (no tooltip of it over the window).
         if (_mouse.CursorMode && _session.Predicting && !PanelsOpen && !pointerAim)
-            hover = ClickTarget.Of(_hudPicker.PickScreen(GetViewport().GetMousePosition().X, GetViewport().GetMousePosition().Y));
+            hover = PointerOnWindow() ? ClickTarget.None : ClickTarget.Of(_hudPicker.PickScreen(GetViewport().GetMousePosition().X, GetViewport().GetMousePosition().Y));
         // DV694: while the inventory wheel is open its item stays hovered (the server's hints for it fill the wheel), and no tooltip shows over it
         bool menu = _inventoryMenu && _radialModel.Phase == RadialPhase.Open;
         if (menu)
@@ -931,6 +932,9 @@ public partial class GameScene
 
     // ---- drag and drop (protocol version 17; docs/ai/specs/interaction.md section 8) ----
 
+    // Whether the pointer is over a tgui window (the control under it is one of the windows' host).
+    private bool PointerOnWindow() => _tguiHost != null && GetViewport().GuiGetHoveredControl() is Control over && _tguiHost.IsAncestorOf(over);
+
     // The HUD entry (or the item shown in a slot) under the pointer.
     private ClickTarget PointerHud()
     {
@@ -1126,7 +1130,7 @@ public partial class GameScene
         _inventoryMenuHand = place.Kind == InvKind.Hand && place.Index == _hudLayer.ActiveHand;
         _inventoryMenu = true;
         _radialSticky = true;
-        _radialModel.OpenSticky(InventoryRules.MenuEntries(HintsFor(_radialTarget), _inventoryMenuHand));
+        _radialModel.OpenSticky(InventoryRules.MenuEntries(HintsFor(_radialTarget), _inventoryMenuHand, _feed.Replica?.Actions, _feed.Replica?.Screen));
         _radial.Centre = _radial.CentreNear(at);
         _radial.MoveToFront(); // over the docked chat column, which the wheel may reach into
         _radial.Title = _hudLayer.ItemOf(place).Name ?? KeyChips.ServerName(HintsFor(_radialTarget)) ?? string.Empty;

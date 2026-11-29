@@ -21,5 +21,9 @@
   },
   "/obj/item/bodypart/leg/right": {
     "scale": 1.2
+  },
+  "/obj/item/photo": {
+    "mode": "billboard",
+    "scale": 0.34
   }
 }

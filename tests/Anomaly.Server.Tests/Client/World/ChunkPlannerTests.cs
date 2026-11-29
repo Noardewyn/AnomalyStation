@@ -174,6 +174,14 @@ public sealed class ChunkPlannerTests
     }
 
     [Fact]
+    public void AnItemWithABigOffsetStaysOnTheGroundButAnIntercomMounts()
+    {
+        Assert.False(WallMounts.TryPlace("/obj/item/seeds/chili", 5, 5, 1, 2, 0, 16, (x, y, z) => true, out _, out _, out _));
+        Assert.True(WallMounts.TryPlace("/obj/item/radio/intercom/directional/north", 5, 5, 1, 2, 0, 26, (x, y, z) => true, out byte face, out _, out _));
+        Assert.Equal(ByondDirConst.North, face);
+    }
+
+    [Fact]
     public void ASmallOffsetIsNotAMountButALightUsesItsDir()
     {
         Assert.False(WallMounts.TryPlace("/obj/structure/chair", 5, 5, 1, 2, 8, 0, (x, y, z) => true, out _, out _, out _));

@@ -39,6 +39,24 @@ public partial class GasLayer : Node3D
     /// <summary>Third person (FovMask): the haze of a cell with nothing in the own mob's sight is not drawn (its chunk is not either, so the shade has no surface to cover it). Null: every cell.</summary>
     public FovMask Sight { get; set; }
 
+    /// <summary>
+    /// The levels drawn, as the map draws them: only the stack of <paramref name="view"/> (levels linked by open space; Lavaland,
+    /// CentCom and the other unlinked levels hang above the station in the world and are not), none above <paramref name="hideAbove"/>.
+    /// 0: no limit.
+    /// </summary>
+    public void ShowLevels(int view, int hideAbove)
+    {
+        if (view == _viewLevel && hideAbove == _hideAbove) return;
+        _viewLevel = view;
+        _hideAbove = hideAbove;
+        _dirty = true;
+    }
+
+    private int _viewLevel, _hideAbove;
+
+    private bool LevelShown(int z) =>
+        (_viewLevel == 0 || (_replica?.SameStack(z, _viewLevel) ?? true)) && (_hideAbove == 0 || z <= _hideAbove);
+
     private sealed class Cell
     {
         public int X, Y, Z;
@@ -196,7 +214,7 @@ public partial class GasLayer : Node3D
         float tile = TileSpace.TileSize, height = TileSpace.LevelHeight;
         foreach (Cell cell in _cells.Values)
         {
-            if (Sight != null && !Sight.CellVisible(cell.X, cell.Y, cell.Z))
+            if (!LevelShown(cell.Z) || (Sight != null && !Sight.CellVisible(cell.X, cell.Y, cell.Z)))
                 continue;
             float cx = TileSpace.WorldX(cell.X), cy = TileSpace.WorldY(cell.Z) + height / 2f, cz = TileSpace.WorldZ(cell.Y);
             int o = i * 16;

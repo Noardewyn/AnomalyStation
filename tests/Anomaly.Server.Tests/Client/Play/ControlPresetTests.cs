@@ -196,6 +196,18 @@ public class ControlPresetTests
         Assert.False(read.FreeCursorHold); // independent of the preset
     }
 
+    // DV723, DV724: the fill-ins are on with the SS14-style preset, which a new player has, and off with Classic TG
+    [Fact]
+    public void TheFillInsAreOnForSs14StyleAndANewPlayerAndOffForClassicTg()
+    {
+        Assert.True(PlayOptions.FillInsOf(ControlPreset.Default));
+        Assert.False(PlayOptions.FillInsOf(ControlPreset.ClassicTg));
+        var player = new PlayOptions();
+        Assert.True(player.UseInHandOnSelf && player.InteractToSit);
+        player.LoadControlPreset(ControlPreset.ClassicTg);
+        Assert.False(player.UseInHandOnSelf || player.InteractToSit);
+    }
+
     // DV720: each preset keeps the player's own keys; switching never throws them away
     [Fact]
     public void ARebindOnOnePresetSurvivesASwitchToTheOtherAndBack()

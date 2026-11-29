@@ -153,4 +153,22 @@ public class ServiceGameplayTests(ITestOutputHelper output)
         Assert.NotNull(In(w, () => locate(X + 2, Y, r.Z).GetComponent(typeof(datum_component_wet_floor))));
         r.AssertNoNewRuntimes();
     }
+
+    [MetaServerFact]
+    public void A_player_bites_a_glowstick()
+    {
+        using var r = new Round(73);
+        RealHeadlessWorld w = r.W;
+        In(w, () => DevCommands.Give(r.Me, "/obj/item/flashlight/glowstick"));
+        var stick = In(w, () => r.Me.get_active_held_item() as obj_item_flashlight_glowstick);
+        Assert.NotNull(stick);
+        r.Starve();
+        r.Click(r.Me, zone: AimZone.Head);
+        w.Run(2 * Second);
+        output.WriteLine(string.Join("\n", r.Chat));
+        Assert.True(In(w, () => Dm.num(((datum_component_edible)stick.GetComponent(typeof(datum_component_edible))).bitecount)) >= 1);
+        Assert.True(r.InStomach(typeof(datum_reagent_luminescent_fluid)) > 0, "the glowstick's fuel went down (flashlight.dm:911)");
+        Assert.Contains(r.Heard, h => h.File == "sound/items/eatfood.ogg");
+        r.AssertNoNewRuntimes();
+    }
 }

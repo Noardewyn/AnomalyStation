@@ -18,6 +18,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Successful wing repair surgery restores a moth's burnt wings and antennae.
 - Biting into food with a pill hidden in it now gives a flavor text warning in chat.
 - Water vapor that condenses on the floor now cleans it and hurts slimes.
+- Glowsticks are now tasty treats, give them to your kids!
 
 ### Changed
 

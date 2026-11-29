@@ -213,6 +213,31 @@ public class EatingTests
     }
 
     [Fact]
+    public void AGlowstickCanBeBittenForItsFuel()
+    {
+        var (r, feed, bob) = Room(9709);
+        r.In(() => Waiting.NoSleep(bob.set_nutrition(40)));
+        var stick = Hold<obj_item_flashlight_glowstick>(r, bob);
+        float fuel = r.In(() => ((datum_reagents)stick.reagents).total_volume);
+        r.In(() =>
+        {
+            var edible = Edible(stick); // flashlight.dm:907
+            Assert.NotNull(edible);
+            Assert.Equal(FOOD_NO_EXAMINE, Dm.num(edible.food_flags));
+            Assert.InRange(Dm.num(edible.bite_consumption), round(fuel / 3f), round(fuel / 2f)); // fuel / rand(2, 3)
+        });
+        Click(r, bob, bob);
+        r.Step(Second + 2);
+        r.In(() =>
+        {
+            Assert.Equal(1f, Edible(stick).bitecount);
+            Assert.True(In(Stomach(bob), typeof(datum_reagent_luminescent_fluid)) > 0, "the fuel reached the stomach");
+        });
+        Assert.NotEmpty(r.Sounds.Of(bob, "sound/items/eatfood.ogg"));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void ACupIsDrunkAGulpAtATimeAndItsJuiceFeeds()
     {
         var (r, feed, bob) = Room(9706);

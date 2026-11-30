@@ -7,6 +7,18 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- Ash can be scooped into a container with space, full containers deny more scooping than their fill limit.
+- Blood can be scooped from the floor and carries its DNA.
+
+### Fixed
+
+- Biting into food with a pill hidden in it now gives a flavor text warning in chat.
+- Water vapor that condenses on the floor now cleans it and hurts slimes.
+- Glowsticks are now tasty treats, give them to your kids!
+- Floor food now rots over time.
+
 ## [1.19.0-pre-alpha] - 2026-11-29
 
 ### Added

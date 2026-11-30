@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Items no longer stay drawn in your hand after moving them to a worn slot (update_held_items() was missing). /tg/ faithful.
 - Biting into food with a pill hidden in it now gives a flavor text warning in chat.
 - Water vapor that condenses on the floor now cleans it and hurts slimes.
 - Glowsticks are now tasty treats, give them to your kids!

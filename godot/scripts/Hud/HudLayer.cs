@@ -721,7 +721,7 @@ void fragment() {
         // DV695: while the own body is dragged the strip names it, with or without a held item
         bool selfDrag = SelfDrag && !CursorMode;
         string heldName = selfDrag ? Shared.SelfDrag.HintName : leftActive ? Hotbar?.LeftHand : rightActive ? Hotbar?.RightHand : null;
-        float named = 0f, hint = human ? HintNatural(UiTokens.BarUnit(metrics), heldName, selfDrag, out named) : 0f;
+        float named = 0f, hint = human && (selfDrag || _options.HeldStrip) ? HintNatural(UiTokens.BarUnit(metrics), heldName, selfDrag, out named) : 0f;
         _hands = LiveHud.Hands(metrics, leftActive, rightActive, human ? _layout : default, hint, named, CursorMode, _options.Hud.Hands, _options.Hud.StorageSlots); // DV780
         _worn = _options.Hud.WornTab && human && !InventoryOpen && _root.Visible ? WornBlock.Places(metrics, _options.Hud.WornOpen) : default; // DV789
         _view.WornTab = WornTabPicture();
@@ -760,6 +760,7 @@ void fragment() {
         scene.LeftRim = HandRim(left);
         scene.RightRim = HandRim(right);
         scene.HintLines = _hintLines;
+        (scene.HintAlpha, scene.HintTextOnly) = (_options.HintOpacity, _options.HintTextOnly); // DV760
         // the held-item hint strip over the row (slice D): the active hand's item and the keys for it; none with an empty active hand, or where the
         // strip is left out at this size (its stack count and hand are on the hand box)
         scene.Hint = _hands.Hint;
@@ -1232,13 +1233,13 @@ void fragment() {
     // (`name`, null: none) measured at the verbs' size (`named`, 0: none).
     private float HintNatural(float unit, string name, bool selfDrag, out float named)
     {
-        _hintLines = selfDrag ? Shared.SelfDrag.HintLines(_options.Bindings) : LiveHud.HintLines(_options.Bindings, HeldHints);
+        _hintLines = selfDrag ? Shared.SelfDrag.HintLines(_options.Bindings) : KeyChips.WithKeys(LiveHud.HintLines(_options.Bindings, HeldHints), _options.HintKeys); // DV760: the keys can be left out
         Font font = ThemeDB.FallbackFont;
         float k = unit * UiTokens.HintShare;
         int capSize = Math.Max(1, (int)Math.Round(UiTokens.ChipFont * k)), verbSize = Math.Max(1, (int)Math.Round(UiTokens.PromptFont * k));
         _hintWidths.Clear();
         foreach (PromptLine line in _hintLines)
-            _hintWidths.Add((font.GetStringSize(line.Key, HorizontalAlignment.Left, -1, capSize).X + 2 * UiTokens.ChipPadX * k, font.GetStringSize(line.Text, HorizontalAlignment.Left, -1, verbSize).X));
+            _hintWidths.Add((line.Key == null ? 0f : font.GetStringSize(line.Key, HorizontalAlignment.Left, -1, capSize).X + (_options.HintTextOnly ? 0f : 2 * UiTokens.ChipPadX * k), font.GetStringSize(line.Text, HorizontalAlignment.Left, -1, verbSize).X));
         _measureVerb = text => font.GetStringSize(text, HorizontalAlignment.Left, -1, verbSize).X;
         named = LiveHud.HintName(name, float.PositiveInfinity, _measureVerb) is string whole ? _measureVerb(whole) : 0f;
         return LiveHud.HintWidth(unit, _hintWidths);

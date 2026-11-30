@@ -208,6 +208,7 @@ public partial class GameScene
 
     private void OnHints(ContextHintsMessage hints)
     {
+        KeyChips.Arrived(hints, _options.Hints); // DV760: readied for the mode, the wheel's entries too
         _session.HintsArrived(hints);
         // DV694: the answer to the hover of the inventory wheel's item brings its action buttons and tg's context entries
         if (_inventoryMenu && _radialModel.Phase == RadialPhase.Open && HintsFor(_radialTarget) == hints)
@@ -267,32 +268,48 @@ public partial class GameScene
 
     // tg's screentip of a hovered HUD entry (on_mouse_enter names it, with its click hints), drawn as the pointer's tooltip where tg's own
     // tooltip (openToolTip: action buttons, alerts) says nothing: the AI's and the cyborgs' HUD buttons have only their names (the owner, 2026-11-14)
-    private TooltipMessage HudTooltip()
+    // DEVIATION(DV763): tg shows the screentip (top of the screen) and the item's tooltip (by the item) at once; here both are the one box at the
+    // pointer, so the server's tooltip, when it comes, gains the hint lines instead of replacing them, and the box before it is drawn in the theme
+    // the server's tooltips use (tg's HUD style, read from the HUD's sheets before the first tooltip), so it keeps its look when the description
+    // arrives. Classic keeps upstream's boxes: the server's tooltip replaces the screentip, which is drawn in tg's default theme.
+    private TooltipMessage HudTooltip(TooltipMessage server)
     {
+        bool classic = _options.Hints == HintMode.Classic;
+        if (classic && server != null)
+            return server;
+        if (server?.Theme != null)
+            _tipTheme = server.Theme;
         string text;
         if (_hudHover.Kind == TargetKind.Screen && _hudHover.Id == TabInventory.SpriteId)
         {
             // slice 4A: over the own sprite of the Tab inventory the prompt names the part under the pointer
-            if (TabInventory.PartName(_hudLayer.SpriteZoneAt(_hudHover.IconX, _hudHover.IconY)) is not string part)
-                return null;
-            text = "<p>" + System.Net.WebUtility.HtmlEncode(part) + "</p>";
+            if (server != null || TabInventory.PartName(_hudLayer.SpriteZoneAt(_hudHover.IconX, _hudHover.IconY)) is not string part)
+                return server;
+            text = KeyChips.TooltipText(null, part, []);
         }
         else if (LiveHud.IsOurs(_hudHover))
         {
             // slice 4B-2: an item in a storage panel's cell or a belt cell of the bar is named from the server's Storages message
-            if (_hudLayer.ItemOf(_hudLayer.PlaceOf(_hudHover)).Name is not string item)
-                return null;
-            text = "<p>" + System.Net.WebUtility.HtmlEncode(item) + "</p>";
+            if (server != null || _hudLayer.ItemOf(_hudLayer.PlaceOf(_hudHover)).Name is not string item)
+                return server;
+            text = KeyChips.TooltipText(null, item, []);
         }
         else if (!_hudHover.IsSet || HintsFor(_hudHover) is not ContextHintsMessage h || string.IsNullOrEmpty(h.Name))
-            return null;
+            return server;
         else
-            text = "<p>" + System.Net.WebUtility.HtmlEncode(h.Name) + "</p>"
-                + string.Concat(KeyChips.Prompts(h, _options.Bindings).Select(line => "<p>[" + System.Net.WebUtility.HtmlEncode(line.Key) + "] " + System.Net.WebUtility.HtmlEncode(line.Text) + "</p>"));
-        if (_hudTip?.Text != text)
-            _hudTip = new TooltipMessage { Kind = TooltipKind.Show, Text = text, Theme = "default" };
+            text = KeyChips.TooltipText(server?.Text, h.Name, KeyChips.WithKeys(KeyChips.Prompts(h, _options.Bindings, _options.Hints), _options.HintKeys));
+        string theme = KeyChips.TipTheme(_options.Hints, server?.Theme, _tipTheme, classic || _tipTheme != null ? null : HudStyleTheme());
+        if (_hudTip?.Text != text || _hudTip.Theme != theme)
+            _hudTip = new TooltipMessage { Kind = TooltipKind.Show, Text = text, Theme = theme };
         return _hudTip;
     }
+
+    private string _tipTheme; // the theme of the server's last tooltip, none before the first
+
+    // DV763: the theme the server's tooltips will have, from the HUD's own sheets, before the first has come
+    private string HudStyleTheme() => _feed.Replica is ReplicaWorld replica
+        ? KeyChips.HudStyleTheme(replica.Screen.Values.Select(e => replica.TryGetAppearance(e.Appearance, out AppearanceEntry app) ? replica.ResolveResource(app.Icon) ?? replica.ResolveString(app.Icon) : null))
+        : null;
 
     private ContextHintsMessage HintsFor(in ClickTarget target) => KeyChips.AnswerFor(_session.Hints, target);
 
@@ -612,16 +629,17 @@ public partial class GameScene
         if (_selfDrag.Holding)
             // DV695: while dragging oneself, only the name of a thing in reach under the crosshair (DV691), no action lines
             name = SelfDrag.PromptName(_target, aiming ? KeyChips.PromptName(HintsFor(_target), _feed is not FakeFeed, TargetName(_target)) : null);
-        else if (aiming && _target.IsSet && _target.Kind != TargetKind.Screen && _radialModel.Phase != RadialPhase.Open)
+        else if (aiming && _options.CrosshairHints && _target.IsSet && _target.Kind != TargetKind.Screen && _radialModel.Phase != RadialPhase.Open)
         {
             ContextHintsMessage answer = HintsFor(_target);
             string targetName = KeyChips.PromptName(answer, _feed is not FakeFeed, TargetName(_target)) ?? "";
-            List<PromptLine> lines = KeyChips.Prompts(answer, _options.Bindings);
+            List<PromptLine> lines = KeyChips.WithKeys(KeyChips.Prompts(answer, _options.Bindings, _options.Hints), _options.HintKeys); // DV760
             if (targetName.Length > 0 || lines.Count > 0)
                 (name, prompts) = (targetName, lines);
         }
         _chatLines.PromptName = name;
         _chatLines.Prompts = prompts;
+        (_chatLines.PromptAlpha, _chatLines.PromptTextOnly) = (_options.HintOpacity, _options.HintTextOnly); // DV760
         List<ProgressBarInfo> bars = _feed.Replica.Images.Count > 0 ? ProgressBars.Of(_feed.Replica) : NoBars;
         _chatLines.PlaceBars(bars, _feed.Replica.OwnEntity, _hudLayer.ActionButtonOf);
     }

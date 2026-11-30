@@ -16,6 +16,7 @@ public partial class OptionsPanel
         Section(ui, "Theme", () => AddThemeRows(ui, options));
         Section(ui, "HUD", () => { AddHudRows(ui, options); AddBaseHudRows(ui, options); });
         Section(ui, "Windows", () => AddBaseWindowRows(ui, options));
+        Section(ui, "Hints", () => AddHintRows(ui, options));
     }
 
     // a heading and the rows under it; the heading hides when there are none

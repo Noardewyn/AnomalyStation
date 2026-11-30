@@ -841,6 +841,7 @@ public sealed class PlayOptions
         CornerScale = Part(CornerScalePercent),
         AlertsScale = Part(AlertsScalePercent),
         TipScale = Part(TipScalePercent),
+        PromptLines = Hints == HintMode.All ? KeyChips.MaxAllLines : KeyChips.MaxPromptLines, // DV760
         StatsScale = Part(StatsScalePercent),
     };
 
@@ -981,6 +982,30 @@ public sealed class PlayOptions
 
     /// <summary><see cref="RadialOpacityPercent"/> as a factor.</summary>
     public float RadialOpacity => Math.Clamp(RadialOpacityPercent, 10, 100) / 100f;
+
+    /// <summary>DV760: the mode the hints start in, one constant: Classic, upstream's hints, until a player picks another.</summary>
+    public const HintMode DefaultHintMode = HintMode.Classic;
+
+    /// <summary>DV760: which actions the prompt beside the crosshair lists (<see cref="KeyChips.Prompts"/>).</summary>
+    public HintMode Hints { get; set; } = DefaultHintMode;
+
+    /// <summary>DV760: the prompt beside the crosshair (the hovered thing's name and its actions) is drawn.</summary>
+    public bool CrosshairHints { get; set; } = true;
+
+    /// <summary>DV760: the held item's hint strip over the hands is drawn.</summary>
+    public bool HeldStrip { get; set; } = true;
+
+    /// <summary>DV760: the hints show each action's key.</summary>
+    public bool HintKeys { get; set; } = true;
+
+    /// <summary>DV760: the hints are text only: the keys as plain text, no chips, boxes or the strip's fill.</summary>
+    public bool HintTextOnly { get; set; }
+
+    /// <summary>DV760: how opaque the hints are (both the prompt and the strip), 10 to 100 per cent of their own look.</summary>
+    public int HintOpacityPercent { get; set; } = 100;
+
+    /// <summary><see cref="HintOpacityPercent"/> as a factor.</summary>
+    public float HintOpacity => Math.Clamp(HintOpacityPercent, 10, 100) / 100f;
 
     /// <summary>The dev windows' scale (the console, the analyzer, the debug HUD's text), 50 to 400 per cent of their M1 size.</summary>
     public int DevUiScalePercent { get; set; } = 120;
@@ -1353,6 +1378,12 @@ public sealed class PlayOptions
         sb.Append("window_opacity=").Append(WindowOpacityPercent.ToString(c)).Append('\n');
         sb.Append("hud_text_opacity=").Append(HudTextOpacityPercent.ToString(c)).Append('\n');
         sb.Append("radial_opacity=").Append(RadialOpacityPercent.ToString(c)).Append('\n');
+        sb.Append("hints=").Append(Hints.ToString().ToLowerInvariant()).Append('\n');
+        sb.Append("crosshair_hints=").Append(CrosshairHints ? "true" : "false").Append('\n');
+        sb.Append("held_strip=").Append(HeldStrip ? "true" : "false").Append('\n');
+        sb.Append("hint_keys=").Append(HintKeys ? "true" : "false").Append('\n');
+        sb.Append("hint_text_only=").Append(HintTextOnly ? "true" : "false").Append('\n');
+        sb.Append("hint_opacity=").Append(HintOpacityPercent.ToString(c)).Append('\n');
         sb.Append("master_volume=").Append(MasterVolumePercent.ToString(c)).Append('\n');
         sb.Append("effects_volume=").Append(EffectsVolumePercent.ToString(c)).Append('\n');
         sb.Append("music_volume=").Append(MusicVolumePercent.ToString(c)).Append('\n');
@@ -1516,6 +1547,26 @@ public sealed class PlayOptions
                 return TryZeroGLevel(value, v => ZeroGRoll = v, out problem);
             case "zone_labels":
                 return TryBool(value, v => ZoneLabels = v, out problem);
+            case "hints":
+                if (Enum.TryParse(value, true, out HintMode hints) && Enum.IsDefined(hints) && !char.IsAsciiDigit(value[0]))
+                {
+                    Hints = hints;
+                    return true;
+                }
+                problem = "expected off, classic, basic or all";
+                return false;
+            case "crosshair_hints":
+                return TryBool(value, v => CrosshairHints = v, out problem);
+            case "held_strip":
+                return TryBool(value, v => HeldStrip = v, out problem);
+            case "hint_keys":
+                return TryBool(value, v => HintKeys = v, out problem);
+            case "hint_text_only":
+                return TryBool(value, v => HintTextOnly = v, out problem);
+            case "hint_opacity":
+                return TryRange(value, 10, 100, v => HintOpacityPercent = v, out problem);
+            case "hint_scale":
+                return true; // an earlier build's own size for the prompt beside the crosshair, which the tooltip's scale sizes: an older file's line is ignored
             case "hatch_cues":
                 return TryBool(value, v => HatchCues = v, out problem);
             case "block_windows":

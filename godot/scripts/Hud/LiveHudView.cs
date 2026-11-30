@@ -36,6 +36,8 @@ public partial class LiveHudView : Control
         public HudRect Hint;
         public float HintShare, HintUnit;
         public List<PromptLine> HintLines = new();
+        public float HintAlpha = 1f; // DV760: the options' hint opacity
+        public bool HintTextOnly; // DV760: no fill, no chips
         public readonly List<Picture> HintPictures = new();
         public string HintName; // package 3: the held item's name at the strip's head, cut to fit (null: none)
         public readonly CellScene[] Cells = Enumerable.Range(0, HotbarMessage.CellCount).Select(_ => new CellScene()).ToArray(); // package 3: the bar
@@ -181,12 +183,17 @@ public partial class LiveHudView : Control
             return;
         // slice D: the hint strip over the row: a dark fill and rounded ends, the held item's picture, then each key cap and its verb
         float s = h.HintUnit * h.HintShare, t = s * UiTokens.HintShare;
-        _boxStyle.BgColor = ChatLines.Rgba(UiTokens.ChipBack);
-        _boxStyle.SetBorderWidthAll(0);
-        _boxStyle.SetCornerRadiusAll(Math.Max(1, (int)(h.Hint.Height / 2f)));
-        DrawStyleBox(_boxStyle, R(h.Hint));
+        float a = h.HintAlpha;
+        Color text = ChatLines.Rgba(UiTokens.LocalText, a);
+        if (!h.HintTextOnly)
+        {
+            _boxStyle.BgColor = ChatLines.Rgba(UiTokens.ChipBack, a);
+            _boxStyle.SetBorderWidthAll(0);
+            _boxStyle.SetCornerRadiusAll(Math.Max(1, (int)(h.Hint.Height / 2f)));
+            DrawStyleBox(_boxStyle, R(h.Hint));
+        }
         foreach (Picture p in h.HintPictures)
-            DrawTextureRect(p.Texture, p.Rect, false);
+            DrawTextureRect(p.Texture, p.Rect, false, new Color(1f, 1f, 1f, a));
         int hintCap = FontPx(UiTokens.ChipFont, t), verbSize = FontPx(UiTokens.PromptFont, t);
         float x = LiveHud.HintPictureSquare(h.Hint, h.HintUnit, h.HintShare).Right;
         float chipHeight = Math.Min(h.Hint.Height, UiTokens.ChipHeight * t);
@@ -194,16 +201,22 @@ public partial class LiveHudView : Control
         if (!string.IsNullOrEmpty(h.HintName)) // package 3: the held item's name leads the line
         {
             x += UiTokens.HintGap * s;
-            DrawString(font, new Vector2(x, baseline), h.HintName, HorizontalAlignment.Left, -1, verbSize, ChatLines.Rgba(UiTokens.LocalText));
+            DrawString(font, new Vector2(x, baseline), h.HintName, HorizontalAlignment.Left, -1, verbSize, text);
             x += font.GetStringSize(h.HintName, HorizontalAlignment.Left, -1, verbSize).X;
         }
         foreach (PromptLine line in h.HintLines)
         {
             x += UiTokens.HintGap * s;
-            float capWidth = font.GetStringSize(line.Key, HorizontalAlignment.Left, -1, hintCap).X + 2 * UiTokens.ChipPadX * t;
-            ChatLines.DrawChip(this, font, new Rect2(x, h.Hint.Top + (h.Hint.Height - chipHeight) / 2f, capWidth, chipHeight), line.Key, hintCap, t, 1f);
-            x += capWidth + UiTokens.HintCapGap * s;
-            DrawString(font, new Vector2(x, baseline), line.Text, HorizontalAlignment.Left, -1, verbSize, ChatLines.Rgba(UiTokens.LocalText));
+            if (line.Key != null) // DV760: the keys can be left out, or drawn as plain text
+            {
+                float capWidth = font.GetStringSize(line.Key, HorizontalAlignment.Left, -1, hintCap).X + (h.HintTextOnly ? 0f : 2 * UiTokens.ChipPadX * t);
+                if (h.HintTextOnly)
+                    DrawString(font, new Vector2(x, baseline), line.Key, HorizontalAlignment.Left, -1, hintCap, text);
+                else
+                    ChatLines.DrawChip(this, font, new Rect2(x, h.Hint.Top + (h.Hint.Height - chipHeight) / 2f, capWidth, chipHeight), line.Key, hintCap, t, a);
+                x += capWidth + UiTokens.HintCapGap * s;
+            }
+            DrawString(font, new Vector2(x, baseline), line.Text, HorizontalAlignment.Left, -1, verbSize, text);
             x += font.GetStringSize(line.Text, HorizontalAlignment.Left, -1, verbSize).X;
         }
     }

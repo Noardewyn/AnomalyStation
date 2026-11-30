@@ -1,3 +1,4 @@
+using System.Linq;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.Tg.Builtins;
@@ -61,7 +62,7 @@ public static class HintExtras
             return (null, null, false);
         DmList context = Context(item, user, item);
         string use = Label(context, SCREENTIP_CONTEXT_LMB);
-        if (use == null && (InertSeam.TgDefiningClass(item, "attack_self") is Type self && self != typeof(obj_item) || Dm.truthy(item._listen_lookup?[COMSIG_ITEM_ATTACK_SELF])))
+        if (use == null && (InertSeam.TgDefiningClass(item, "attack_self") is Type self && self != typeof(obj_item) || ActsOnAttackSelf(item)))
             use = I18n.T("Use");
         // DEVIATION(DV764): tg's line, else the click's written name; none where its tg proc does nothing now; else the generic "Alt use"
         string alt = Label(context, SCREENTIP_CONTEXT_ALT_LMB) ?? HintNames.Of(user, item, HintNames.AltClick);
@@ -69,6 +70,35 @@ public static class HintExtras
             && (InertSeam.TgDefiningClass(item, "click_alt") is Type click && click != typeof(atom) || Dm.truthy(item._listen_lookup?[COMSIG_CLICK_ALT])))
             alt = I18n.T("Alt use");
         return (use, alt, user is mob_living_carbon_human && QuickEquips(user, item));
+    }
+
+    /// <summary>
+    /// DEVIATION(DV762): what a left click with the held tool on <paramref name="target"/> operates, by tg's own check (item_attack.dm:184
+    /// item_interaction, _operation.dm:97 get_available_operations): the one operation's name, "Operate" where tg would offer a choice of several,
+    /// null where the click would not operate (combat mode, an empty hand, a patient not ready, nothing to do with that tool).
+    /// </summary>
+    public static string SurgeryLabel(mob_living user, atom target)
+    {
+        if (target is not mob_living patient || Dm.truthy(user.combat_mode) || !HAS_TRAIT(patient, TRAIT_READY_TO_OPERATE)
+            || user.get_active_held_item() is not obj_item tool || QDELETED(tool))
+            return null;
+        DmList operations = (DmList)Waiting.NoSleep(user.get_available_operations(patient, tool));
+        return Dm.length(operations) switch
+        {
+            0 => null,
+            1 => (Dm.each<datum_radial_menu_choice>(operations).First().name as string) is { Length: > 0 } name ? name : I18n.T("Operate"),
+            _ => I18n.T("Operate"),
+        };
+    }
+
+    // DEVIATION(DV761): a listener on the item's activate in hand that would act. Every storage listens (storage.dm:713's mass_empty), but tg's base
+    // handler returns at once unless the storage allows a quick empty, so a medkit's in-hand use does nothing and is not named.
+    private static bool ActsOnAttackSelf(obj_item item)
+    {
+        object listeners = item._listen_lookup?[COMSIG_ITEM_ATTACK_SELF];
+        bool Inert(object listener) => listener == item.atom_storage && item.atom_storage is datum_storage storage && !Dm.truthy(storage.allow_quick_empty)
+            && InertSeam.TgDefiningClass(storage, "mass_empty") == typeof(datum_storage);
+        return listeners is DmList list ? Dm.each<object>(list).Any(l => !Inert(l)) : Dm.truthy(listeners) && !Inert(listeners);
     }
 
     /// <summary>
@@ -164,6 +194,22 @@ public static class HintExtras
         }
         return false;
     }
+
+    /// <summary>
+    /// DEVIATION(DV760): an empty hand's left click on <paramref name="target"/> picks it up, by the checks that click runs: an item lying on a turf,
+    /// not anchored, whose class leaves tg's <c>/obj/item/attack_hand</c> (items.dm) as it is (or a ballistic gun's, which calls it for a gun off the
+    /// hands) and that nothing intercepts (<c>COMSIG_ATOM_ATTACK_HAND</c>),
+    /// marked for tg's pickup on that click (<c>INTERACT_ITEM_ATTACK_HAND_PICKUP</c>, <c>attempt_pickup</c>) with its pickup code translated (D132),
+    /// for a carbon that is not an alien (whose unarmed click is tg's <c>attack_hand</c>) and is able to pick up (<c>MOBILITY_PICKUP</c>), the active
+    /// hand empty. tg's screentip never names this click. Reach is the hover's (DV691).
+    /// </summary>
+    public static bool PicksUp(mob_living user, atom target)
+        => target is obj_item item && !QDELETED(item) && isturf(item.loc) && !Dm.truthy(item.anchored)
+            && user is mob_living_carbon and not mob_living_carbon_alien && user.get_active_held_item() == null && Dm.truthy(Dm.bitand(user.mobility_flags, MOBILITY_PICKUP))
+            && InertSeam.TgDefiningClass(item, "attack_hand") is Type hand && (hand == typeof(obj_item) || hand == typeof(obj_item_gun_ballistic)) // ballistic.dm:700: its parent's, off the hands
+            && !Dm.truthy(item._listen_lookup?[COMSIG_ATOM_ATTACK_HAND])
+            && Dm.truthy(Dm.bitand(item.interaction_flags_item, INTERACT_ITEM_ATTACK_HAND_PICKUP))
+            && !InertSeam.HasUndeclaredOverride(item, "pickup") && !InertSeam.HasUndeclaredOverride(item, "equipped") && !InertSeam.HasUndeclaredOverride(item, "dropped");
 
     /// <summary>
     /// The move-pulled key's line on <paramref name="target"/>: a turf, while <paramref name="user"/> pulls something with the active hand empty (tg's

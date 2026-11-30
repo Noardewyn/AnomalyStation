@@ -114,13 +114,22 @@ public partial class OptionsPanel : PanelContainer
         preset.AddItem("SS14-style (default)");
         preset.AddItem("Classic TG");
         preset.Selected = (int)options.ControlPreset;
+        // DV723, DV724: the SS14-style preset's fill-ins; a preset sets them, the player may change them after
+        CheckButton eat = Tip(Check("Use in hand: eat, drink, open", options.UseInHandOnSelf, v => options.UseInHandOnSelf = v),
+            "The use-in-hand key (Z) on held food or a drink (a glass, a bottle, a can) eats or drinks, bite after bite, as clicking yourself with it does; a beaker or another chemistry container keeps its own use in hand, the transfer amount (drink from one by clicking yourself with it); on a held medkit, toolbox, backpack or box it opens it. Items whose own use in hand does something (a bag empties, an empty box folds) keep it. Alt+Z puts a held cigarette, cigar, pipe or vape in your mouth. On with SS14-style, off with Classic TG.");
+        CheckButton sit = Tip(Check("Interact to sit", options.InteractToSit, v => options.InteractToSit = v),
+            "The interact key (E), or a click with your hand empty, on a free chair, stool or bed sits you in it, as Buckle in the right-click wheel does (a click in combat mode does not); E or a click on the seat you sit in gets you up. Things with their own empty-hand use keep it. On with SS14-style, off with Classic TG.");
         preset.ItemSelected += index => Apply(() =>
         {
             options.LoadControlPreset((ControlPreset)index);
+            eat.SetPressedNoSignal(options.UseInHandOnSelf);
+            sit.SetPressedNoSignal(options.InteractToSit);
             RefreshBindings();
         });
         controls.AddChild(Tip(Row("Control preset", preset),
-            "Switches between two key sets, each keeping your own changes: SS14-style is the game's default keys, Classic TG the keys from before 1.17 (V examines, R throws, H pulls, U rests, the digits use the action buttons). 'Default keys' puts back the stock keys of the set in use only."));
+            "Switches between two key sets, each keeping your own changes: SS14-style is the game's default keys, Classic TG the keys from before 1.17 (V examines, R throws, H pulls, U rests, the digits use the action buttons). 'Default keys' puts back the stock keys of the set in use only. The two switches below follow the set unless you change them yourself."));
+        controls.AddChild(eat);
+        controls.AddChild(sit);
         controls.AddChild(Tip(Check("Hold for free cursor", options.FreeCursorHold, v => options.FreeCursorHold = v), // DV721
             "The cursor-mode key (Tab) frees the mouse only while you hold it, instead of switching on and off. Works with either preset."));
 

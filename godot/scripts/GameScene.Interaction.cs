@@ -665,6 +665,10 @@ public partial class GameScene
         _viewModel?.Clicked(); // D285: the held thing swings as it leaves the hand
     }
 
+    // DV724: the wheel's Buckle, tg's drag of oneself onto the seat (D230), the server's to check: its buckle checks and delays all apply
+    private void SitOn(in ClickTarget seat)
+        => _session.Drop(new DragRelease(new ClickTarget(TargetKind.Entity, _feed.OwnEntity, 0, 0, 0, 16, 16), seat, ClickButton.Left, ClickModifiers.None, 255));
+
     private void SendClick(in ClickTarget clicked, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null)
     {
         if (clicked.Kind == TargetKind.Screen && clicked.Id == WornBlock.TabId) // DV789: the worn tab opens or closes its block, on the client alone
@@ -683,6 +687,13 @@ public partial class GameScene
             ? TabInventory.SelfClick(clicked, modifiers, holds, _feed.OwnEntity, _hudLayer.DollEntry, _hudLayer.SpriteZoneAt(clicked.IconX, clicked.IconY))
             : DragModel.SelfItemClickOnDoll(clicked, modifiers, holds, _hudLayer.IsDoll, _feed.OwnEntity,
                 clicked.Kind == TargetKind.Screen ? BodyZoneAim.DollFaceAt(_hudLayer.DollZoneAt(clicked.Id, clicked.IconX, clicked.IconY), clicked.IconX, clicked.IconY) : AimZone.None);
+        // DV724: with Interact to sit, an empty-hand plain left click on a free seat sits one in it, as the interact key does (InteractToSit.ClickSits)
+        if (button == ClickButton.Left && modifiers == ClickModifiers.None && _feed.OwnEntity != 0
+            && InteractToSit.ClickSits(_options.InteractToSit, target, _hudLayer.HeldItem, _hudLayer.CombatOn, HintsFor(target)))
+        {
+            SitOn(target);
+            return;
+        }
         ClickTarget aimed = target;
         // DV30: a click on a mob's picture aims at the body part under the crosshair (the server selects it as tg's zone_selected)
         if (target.Kind == TargetKind.Entity && target.IconX != 0)
@@ -1549,7 +1560,13 @@ public partial class GameScene
                 break;
             case PlayAction.ActivateInHand:
                 _actedOn = (_hudLayer.HeldItem, App.NowSeconds); // slice 4B-2: a held box used in hand opens as a listed storage
-                _session.Keybinding(KeybindingCode.ActivateInhand);
+                if (_options.UseInHandOnSelf)
+                {
+                    // DV723: one verb; the server decides on the item in the active hand when it runs (eat, drink, open, or tg's use in hand)
+                    _session.RunVerb(PlayOptions.UseHeldVerb);
+                }
+                else
+                    _session.Keybinding(KeybindingCode.ActivateInhand);
                 break;
             case PlayAction.QuickEquip:
                 _session.Keybinding(KeybindingCode.QuickEquip);
@@ -1559,7 +1576,12 @@ public partial class GameScene
                 break;
             case PlayAction.WorldInteract:
                 // slice 4E (DV697): tg's empty-hand click on what the crosshair points at (the pointer's world pick in cursor mode), the server's to check
-                _session.Interact(_mouse.CursorMode ? ClickTarget.Of(PointerWorldPick(_rig.Camera, out _)) : _target);
+                ClickTarget interacted = _mouse.CursorMode ? ClickTarget.Of(PointerWorldPick(_rig.Camera, out _)) : _target;
+                // DV724: on a seat whose empty-hand click does nothing, the wheel's Buckle (tg's drag of oneself onto it), the server's to check
+                if (_options.InteractToSit && _feed.OwnEntity != 0 && InteractToSit.Buckles(HintsFor(interacted), _hudLayer.HeldItem != 0))
+                    SitOn(interacted);
+                else
+                    _session.Interact(interacted);
                 break;
             case PlayAction.AltInteract:
                 // slice 4E: tg's alt-click on what the crosshair points at; in cursor mode on what the pointer is over (a HUD entry, else the world)
@@ -1570,8 +1592,11 @@ public partial class GameScene
                     SendClick(altTarget, ClickButton.Left, ClickModifiers.Alt);
                 break;
             case PlayAction.AltUseInHand:
-                // slice 4E: tg's alt-click on the item in the active hand, as a click on it in its hand slot with Alt
-                if (_hudLayer.HeldItem != 0)
+                // slice 4E: tg's alt-click on the item in the active hand, as a click on it in its hand slot with Alt; DV723: with the fill-ins the
+                // server decides (a held smokable goes on the mouth, anything else is that alt-click)
+                if (_hudLayer.HeldItem != 0 && _options.UseInHandOnSelf)
+                    _session.RunVerb(PlayOptions.AltUseHeldVerb);
+                else if (_hudLayer.HeldItem != 0)
                     SendClick(InventoryRules.MenuTarget(_hudLayer.HeldItem), ClickButton.Left, ClickModifiers.Alt);
                 break;
             case PlayAction.MovePulled:

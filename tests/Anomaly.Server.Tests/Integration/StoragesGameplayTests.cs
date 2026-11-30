@@ -124,6 +124,29 @@ public class StoragesGameplayTests
     }
 
     [Fact]
+    public void A_held_item_moved_onto_a_pocket_leaves_the_hand_box_on_Alices_screen()
+    {
+        using Rig g = Make(7309);
+        RealHeadlessWorld w = g.W;
+        int runtimes = w.World.RuntimeErrorCount;
+        obj_item wrench = In(w, () =>
+        {
+            obj_item held = Dm.@new<obj_item_wrench>(get_turf(g.Body));
+            Assert.True(Dm.truthy(Waiting.NoSleep(g.Body.put_in_active_hand(held))));
+            return held;
+        });
+        w.Run(Second);
+        bool InAHandBox() => g.Alice.Session.Replica.Screen.Values.Any(e => e.HandIndex > 0 && e.VisChildren != null && e.VisChildren.Contains(wrench.dm_id));
+        Assert.True(InAHandBox(), "the held wrench is drawn in its hand's box");
+        Move(g, wrench, InventoryTarget.Slot, index: (int)ITEM_SLOT_LPOCKET);
+        Assert.True(In(w, () => g.Body.l_store == wrench));
+        // tg's slot click ends in update_held_items (screen_objects.dm:216-217): the hand's box is emptied on the client too
+        Assert.False(InAHandBox(), "the wrench is still drawn in a hand after it went into the pocket");
+        Assert.Contains(g.Alice.Session.Replica.Screen.Values, e => e.SlotId == ITEM_SLOT_LPOCKET && e.VisChildren != null && e.VisChildren.Contains(wrench.dm_id));
+        Assert.Equal(runtimes, w.World.RuntimeErrorCount);
+    }
+
+    [Fact]
     public void Moves_between_the_bag_the_belt_the_pocket_box_the_hands_the_slots_and_the_floor()
     {
         using Rig g = Make(7302);

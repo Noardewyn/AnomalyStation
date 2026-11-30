@@ -7,6 +7,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+
 ### Added
 
 - Ash can be scooped into a container with space, full containers deny more scooping than their fill limit.
@@ -14,6 +15,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Esc now closes the Settings window first if it is open, then the Esc menu behind it.
 - The client log keeps long chat lines whole instead of cutting them at 120 characters; messages themselves stay capped at 1,024.
 - Wall-tearing mobs such as mooks now stop once a rock wall is torn down, instead of tearing at it again with a server error. /tg/ faithful.
 - A click on an item that wobbles past the drag threshold and is let go on the same place counts as the click again. /tg/ faithful.

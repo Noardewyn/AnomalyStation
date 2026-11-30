@@ -1744,6 +1744,14 @@ public partial class GameScene
         if (_leaving || EditorOn || @event is not InputEventKey { Pressed: true, Echo: false, ShiftPressed: false } key
             || (key.PhysicalKeycode != Key.Escape && !_options.Bindings.Has(PlayAction.CursorMode, key.PhysicalKeycode.ToString())))
             return;
+        // DEVIATION(DV203): Esc closes Settings when it is open, the top window, before a focused control or the Esc menu under it takes the key
+        // (the panel's own key capture, a child, has already taken an Esc that cancels a binding); the mouse goes back as the Settings key's close does
+        if (key.PhysicalKeycode == Key.Escape && _optionsPanel.IsOpen)
+        {
+            _optionsPanel.Visible = false;
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if (TextFieldTyping)
         {
             BackToGame();

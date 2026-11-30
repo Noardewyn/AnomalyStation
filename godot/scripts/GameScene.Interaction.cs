@@ -990,6 +990,9 @@ public partial class GameScene
         _hudLayer.DragOver = default;
         DragOutcome outcome = _drag.Release(over, App.NowSeconds, out DragRelease release);
         _dragIcon.Visible = false;
+        // tg: code/_onclick/drag_drop.dm:99-101 (is_drag_clickable): an inventory item's drag let go on its own place is its click
+        if (dragged && DragModel.ClicksOnItsOwnPlace(from, _hudLayer.PlaceOf(over)))
+            (dragged, outcome, release) = (false, DragOutcome.Click, DragModel.AsClick(release));
         // slice 4B-2: a drag of an item of the Tab inventory, released over anything (nothing at all is the floor): one move, tg's drop, a use on oneself or nothing
         if (dragged && from.Item != 0)
         {
@@ -1060,6 +1063,10 @@ public partial class GameScene
             case InvSendKind.Examine:
                 // tg's Shift+click on a stored item: the server takes it for an item its own carried storages show (DV696)
                 SendClick(new ClickTarget(TargetKind.Screen, send.Item, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.Shift);
+                break;
+            case InvSendKind.StoredClick:
+                // tg's click on a stored item with the held item (the server takes the screen target for an item its own carried storages show)
+                SendClick(new ClickTarget(TargetKind.Screen, send.Item, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None);
                 break;
             case InvSendKind.WorldClick:
                 // slice 4C-2: an item of the Nearby strip: tg's click on it where it lies, as the world's click on it (tg decides reach)
@@ -1760,6 +1767,14 @@ public partial class GameScene
         if (_leaving || EditorOn || @event is not InputEventKey { Pressed: true, Echo: false, ShiftPressed: false } key
             || (key.PhysicalKeycode != Key.Escape && !_options.Bindings.Has(PlayAction.CursorMode, key.PhysicalKeycode.ToString())))
             return;
+        // DEVIATION(DV203): Esc closes Settings when it is open, the top window, before a focused control or the Esc menu under it takes the key
+        // (the panel's own key capture, a child, has already taken an Esc that cancels a binding); the mouse goes back as the Settings key's close does
+        if (key.PhysicalKeycode == Key.Escape && _optionsPanel.IsOpen)
+        {
+            _optionsPanel.Visible = false;
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if (TextFieldTyping)
         {
             BackToGame();

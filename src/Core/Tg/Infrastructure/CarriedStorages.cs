@@ -574,7 +574,11 @@ public sealed class CarriedStorages
                     return false;
                 await user.equip_to_slot(item, index);
                 if (user.get_item_by_slot(index) == item)
+                {
+                    // tg: code/_onclick/hud/screen_objects/screen_objects.dm:216-217 (attack_ui done: update_held_items, which empties the hand's box)
+                    await user.update_held_items();
                     return true;
+                }
                 // tg's equip_to_slot "should not ever fail"; if it does, the item it took from the hand goes back into it
                 if (!QDELETED(item) && item.loc == user && !Dm.truthy(user.is_holding(item)) && !Dm.truthy(await user.put_in_hand(item, hand)))
                     await user.put_in_hands(item);

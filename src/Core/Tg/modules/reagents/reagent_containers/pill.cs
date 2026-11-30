@@ -210,8 +210,8 @@ public partial class obj_item_reagent_containers_applicator_pill : obj_item_reag
     public override async DmTask<object> on_accidental_consumption(mob_living_carbon victim = null, mob_living_carbon user = null, obj_item source_item = null, float? discover_after = null)
     {
         discover_after ??= FALSE;
-        // if(victim.get_food_taste_reaction(source_item) != FOOD_LIKED) to_chat(victim, "You swallow something small. ...")
-        Dm.Deferred("code/modules/reagents/reagent_containers/pill.dm:156", "on_accidental_consumption: the eater's food taste reaction to the food the pill hid in (food, D188/D194)");
+        if (!Dm.eq(victim.get_food_taste_reaction(source_item), FOOD_LIKED)) // If you don't like the food then you notice the pill you just swallowed
+            to_chat(victim, span_warning(I18n.T("You swallow something small. []", source_item != null ? I18n.T("Was that in []?", source_item) : "")));
         await on_consumption(victim, user);
         return FALSE;
     }

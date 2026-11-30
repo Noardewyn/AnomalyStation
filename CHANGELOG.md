@@ -10,6 +10,21 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - A bindable Point key (on middle click it replaces swap hands; X still swaps), a Classic TG key preset, and hold Tab for a free cursor.
+- Ash can be scooped into a container with space, full containers deny more scooping than their fill limit.
+- Blood can be scooped from the floor and carries its DNA.
+
+### Fixed
+
+- Esc now closes the Settings window first if it is open, then the Esc menu behind it.
+- The client log keeps long chat lines whole instead of cutting them at 120 characters; messages themselves stay capped at 1,024.
+- Wall-tearing mobs such as mooks now stop once a rock wall is torn down, instead of tearing at it again with a server error. /tg/ faithful.
+- A click on an item that wobbles past the drag threshold and is let go on the same place counts as the click again. /tg/ faithful.
+- Clicking an item in a bag while holding something uses the held item on it (a lighter lights a stored cigarette). /tg/ faithful.
+- Items no longer stay drawn in your hand after moving them to a worn slot (update_held_items() was missing). /tg/ faithful.
+- Biting into food with a pill hidden in it now gives a flavor text warning in chat.
+- Water vapor that condenses on the floor now cleans it and hurts slimes.
+- Glowsticks are now tasty treats, give them to your kids!
+- Floor food now rots over time.
 
 ## [1.19.0-pre-alpha] - 2026-11-29
 

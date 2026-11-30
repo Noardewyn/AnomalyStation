@@ -106,6 +106,21 @@ public partial class OptionsPanel : PanelContainer
 
         VBoxContainer controls = Tab(tabs, "Controls");
         controls.AddChild(Slider("Mouse sensitivity", 1, 60, 1, options.MouseSensitivity * 10000, v => options.MouseSensitivity = (float)(v / 10000.0), string.Empty));
+        // DV720: a preset loads its keys over the player's, as "Default keys" does; Default is the port's own keys
+        var preset = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        preset.AddItem("SS14-style (default)");
+        preset.AddItem("Classic TG");
+        preset.Selected = (int)options.ControlPreset;
+        preset.ItemSelected += index => Apply(() =>
+        {
+            options.LoadControlPreset((ControlPreset)index);
+            RefreshBindings();
+        });
+        controls.AddChild(Tip(Row("Control preset", preset),
+            "Switches between two key sets, each keeping your own changes: SS14-style is the game's default keys, Classic TG the keys from before 1.17 (V examines, R throws, H pulls, U rests, the digits use the action buttons). 'Default keys' puts back the stock keys of the set in use only."));
+        controls.AddChild(Tip(Check("Hold for free cursor", options.FreeCursorHold, v => options.FreeCursorHold = v), // DV721
+            "The cursor-mode key (Tab) frees the mouse only while you hold it, instead of switching on and off. Works with either preset."));
+
         controls.AddChild(Heading("Keys: click an action, then press a key or a mouse button"));
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
         {
@@ -123,7 +138,7 @@ public partial class OptionsPanel : PanelContainer
         var defaults = new Button { Text = "Default keys", SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         defaults.Pressed += () =>
         {
-            _options.Bindings = KeyBindings.Defaults();
+            _options.Bindings = KeyBindings.Preset(_options.ControlPreset);
             RefreshBindings();
             Changed?.Invoke();
         };
@@ -468,6 +483,18 @@ public partial class OptionsPanel : PanelContainer
         label.AddThemeFontSizeOverride("font_size", 17);
         label.AddThemeColorOverride("font_color", new Color(0.75f, 0.9f, 1f));
         return label;
+    }
+
+    // a short label's explanation as hover text on the whole row and the control in it
+    private static T Tip<T>(T row, string text) where T : Control
+    {
+        row.TooltipText = text;
+        foreach (Node child in row.GetChildren())
+        {
+            if (child is Control control && control is not Label)
+                control.TooltipText = text;
+        }
+        return row;
     }
 
     // a switch, which reads as on or off on the dark panel (the theme's empty check box hardly shows there)

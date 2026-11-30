@@ -7,9 +7,9 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
-
 ### Added
 
+- A bindable Point key (on middle click it replaces swap hands; X still swaps), a Classic TG key preset, and hold Tab for a free cursor.
 - Ash can be scooped into a container with space, full containers deny more scooping than their fill limit.
 - Blood can be scooped from the floor and carries its DNA.
 

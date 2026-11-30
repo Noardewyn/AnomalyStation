@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps S1 (D291): the whole file. The kitchen's links (the grill and the oven, the microwave) came with gaps H2 (D333); the venue
-// price came with the restaurant; the decomposition of food left on the floor (decomposition.dm) stays a Dm.Deferred leaf; its germs
-// came with the diseases (gaps VI1). The var block is generated.
+// price came with the restaurant; the germs of food left on the floor came with the diseases (gaps VI1), and its decomposition
+// (decomposition.dm) with the service fixes. The var block is generated.
 
 ///Abstract class to allow us to easily create all the generic "normal" food without too much copy pasta of adding more components
 // tg: code/modules/food_and_drinks/food/_food.dm:2
@@ -224,9 +224,7 @@ public partial class obj_item_food : obj_item
             return; // You don't eat the package and it protects from decomposing
         await AddComponent(typeof(datum_component_germ_sensitive), mapload); // gaps VI1
         if (!Dm.truthy(preserved_food))
-            // AddComponent(/datum/component/decomposition, mapload, decomp_req_handle, ...): the mold, ants and stink lines of food left
-            // on the floor (datums/components/food/decomposition.dm) are not ported; the germs are (gaps VI1)
-            Dm.Deferred("code/modules/food_and_drinks/food/_food.dm:228", "make_germ_sensitive: the decomposition of food left on the floor (datums/components/food/decomposition.dm: mold, ants, stink particles)");
+            await AddComponent(typeof(datum_component_decomposition), mapload, decomp_req_handle, Dm.named("decomp_flags", foodtypes), Dm.named("decomp_result", decomp_type), Dm.named("ant_attracting", ant_attracting), Dm.named("custom_time", decomposition_time), Dm.named("stink_particles", decomposition_particles));
     }
 
     // tg: code/modules/food_and_drinks/food/_food.dm:231

@@ -110,6 +110,16 @@ public sealed class DragModel
         return over.IsSet ? DragOutcome.Drop : DragOutcome.None;
     }
 
+    /// <summary>
+    /// tg's drag let go on the thing it started from is that thing's click (code/_onclick/drag_drop.dm:99-101, is_drag_clickable: "if(dragging ==
+    /// over) return TRUE"; check_drag_proximity then calls Click on it): a press on an inventory item at <paramref name="from"/> that moved past the
+    /// threshold and was let go on that same place again (<paramref name="over"/>). The release is then sent as its click (<see cref="AsClick"/>),
+    /// not as a drop onto itself.
+    /// </summary>
+    public static bool ClicksOnItsOwnPlace(in InvPlace from, in InvPlace over) => from.Item != 0 && from.SamePlace(over);
+
+    /// <summary>The release as a click on its source (the drag let go where it started, <see cref="ClicksOnItsOwnPlace"/>).</summary>
+    public static DragRelease AsClick(in DragRelease release) => release with { Over = release.Source };
     /// <summary>Forgets the press (the mode changed, a window opened, the session ended).</summary>
     public void Cancel()
     {

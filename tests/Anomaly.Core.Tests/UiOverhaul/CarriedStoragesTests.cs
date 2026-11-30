@@ -246,6 +246,27 @@ public class CarriedStoragesTests
         g.R.AssertNoRuntimes();
     }
 
+    [Fact]
+    public void AHeldItemPutOnAWornSlotLeavesTheHandsBox()
+    {
+        var g = Build(9712);
+        obj_item tool = Make<obj_item_screwdriver>(g);
+        g.R.In(() => Assert.True(Dm.truthy(Waiting.NoSleep(g.Alice.put_in_hand(tool, Active(g.Alice))))));
+        g.R.Step(1);
+        Move(g, tool, MoveTarget.Slot, index: ITEM_SLOT_LPOCKET);
+        Assert.Equal("slot " + ITEM_SLOT_LPOCKET, Place(g, tool));
+        // tg's slot click ends in update_held_items (screen_objects.dm:216-217): the hand's box no longer shows the item, the slot's does
+        g.R.In(() =>
+        {
+            datum_hud hud = g.Alice.hud_used;
+            foreach (object key in Dm.each(hud.screen_objects))
+                if (hud.screen_objects[key] is atom_movable_screen_inventory box)
+                    Assert.True(Dm.@in(tool, box.vis_contents) == (box is not atom_movable_screen_inventory_hand && Dm.eq(box.slot_id, ITEM_SLOT_LPOCKET)),
+                        "shown in " + key);
+        });
+        g.R.AssertNoRuntimes();
+    }
+
     // ---- what tg refuses ----
 
     [Fact]

@@ -79,7 +79,8 @@ public class PlayOptionsTests
         {
             // DV422: the server takes Space as hold throw mode for a mob that cannot change level; section 15: the open-backpack and open-belt keys have
             // no default (V and Shift+V are free; the inventory key does the same)
-            if (action is not (PlayAction.HoldThrow or PlayAction.OpenBackpack or PlayAction.OpenBelt))
+            // DV722: Point has no default key (Shift with the middle click points)
+            if (action is not (PlayAction.HoldThrow or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.Point))
                 Assert.NotEmpty(keys.KeysOf(action));
             foreach (string key in keys.KeysOf(action))
             {
@@ -542,6 +543,7 @@ public class PlayOptionsTests
         [PlayAction.Flashlight] = new[] { "U" },
         [PlayAction.Scoreboard] = new[] { "Capslock" }, // section 15: K is the actions menu
         [PlayAction.ActionsMenu] = new[] { "K" },
+        [PlayAction.Point] = new string[0], // DV722: unbound; Shift with the middle click points
         [PlayAction.MoveUpLevel] = new[] { "Space" },
         [PlayAction.MoveDownLevel] = new[] { "Ctrl" },
         [PlayAction.CameraMode] = new[] { "F1" },
@@ -708,8 +710,8 @@ public class PlayOptionsTests
             Assert.True(string.Join(",", options.Bindings.KeysOf(action)) == pair[1], $"{pair[0]}: {string.Join(",", options.Bindings.KeysOf(action))}, saved {pair[1]}");
         }
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys, slice
-        // 4B-2's quick transfer, slice 4E's twelve keys and section 15's actions menu key, and the give and analyzer keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 1 - 12 - 1 + 2, lines);
+        // 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key and DV722's point key, and the give and analyzer keys
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 1 - 12 - 1 - 1 + 2, lines);
         // slice 4E: quick equip stays on E there, as R is that file's throw key; the world interact key then has none
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.WorldInteract));

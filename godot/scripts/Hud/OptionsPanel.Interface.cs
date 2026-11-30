@@ -9,16 +9,11 @@ namespace Anomaly.Client.Hud;
 public partial class OptionsPanel
 {
     partial void AddThemeRows(VBoxContainer ui, PlayOptions options);
-    partial void AddHudRows(VBoxContainer ui, PlayOptions options);
 
     private void BuildInterfaceTab(VBoxContainer ui, PlayOptions options)
     {
         Section(ui, "Theme", () => AddThemeRows(ui, options));
-        Section(ui, "HUD", () =>
-        {
-            AddBaseHudRows(ui, options);
-            AddHudRows(ui, options);
-        });
+        Section(ui, "HUD", () => AddBaseHudRows(ui, options));
         Section(ui, "Windows", () => AddBaseWindowRows(ui, options));
     }
 

@@ -39,6 +39,24 @@ public sealed class MouseOwner
         return CursorMode != was;
     }
 
+    /// <summary>
+    /// DEVIATION(DV721): whether letting go of the held cursor-mode key gives the mouse back to the view. Not while an interface still needs the
+    /// pointer: the inventory (its strip column and containers), a window (a machine's, a container's, the actions menu) or a press begun on the HUD
+    /// that is still held, so the next click there stays an interface click and never becomes a click on the world. Closing that interface gives
+    /// the mouse back (the inventory by its own rules, a window through <see cref="KeptForWindows"/>); a tap of the key does too.
+    /// </summary>
+    public static bool HoldReleaseCaptures(bool cursorMode, bool interfaceOpen, bool pressHeld) => cursorMode && !interfaceOpen && !pressHeld;
+
+    /// <summary>
+    /// DV721: the held cursor-mode key was let go while a window of the player's is open, and the pointer stays free for it. Cursor mode is the
+    /// windows' from now on, as if a window had turned it on, so closing the last one gives the mouse back to the view.
+    /// </summary>
+    public void KeptForWindows()
+    {
+        if (CursorMode && _windowsWere)
+            _byWindow = true;
+    }
+
     /// <summary>Whether the pointer is free now.</summary>
     public bool Free(bool overlay) => CursorMode || overlay;
 }

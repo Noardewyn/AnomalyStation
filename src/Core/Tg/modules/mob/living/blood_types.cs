@@ -172,11 +172,7 @@ public partial class datum_blood_type : datum
         if (Dm.truthy(new_splat) && !Dm.truthy(blood.decal_reagent))
             blood.decal_reagent = reagent_type;
         else if (Dm.truthy(blood.reagents) && Dm.truthy(blood.bloodiness)) // If reagents don't exist yet, we'll be added via lazyloading
-        {
-            // blood.reagents.add_reagent(reagent_type, round(blood.bloodiness / (GET_ATOM_BLOOD_DNA_LENGTH(blood) - 1) *
-            // BLOOD_TO_UNITS_MULTIPLIER, CHEMICAL_VOLUME_ROUNDING)): the holder's add_reagent is not in the port (reagents, M8)
-            Dm.Deferred("code/modules/mob/living/blood_types.dm:94", "set_up_blood: the new blood's reagent in the decal's holder (reagents, M8)");
-        }
+            await ((datum_reagents)blood.reagents).add_reagent(reagent_type, round(Dm.div(blood.bloodiness, GET_ATOM_BLOOD_DNA_LENGTH(blood) - 1) * BLOOD_TO_UNITS_MULTIPLIER, CHEMICAL_VOLUME_ROUNDING)); // -1 as this happens before bloodiness is adjusted
     }
 
     /**

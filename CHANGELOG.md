@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Wall-tearing mobs such as mooks now stop once a rock wall is torn down, instead of tearing at it again with a server error. /tg/ faithful.
 - A click on an item that wobbles past the drag threshold and is let go on the same place counts as the click again. /tg/ faithful.
 - Clicking an item in a bag while holding something uses the held item on it (a lighter lights a stored cigarette). /tg/ faithful.
 - Items no longer stay drawn in your hand after moving them to a worn slot (update_held_items() was missing). /tg/ faithful.

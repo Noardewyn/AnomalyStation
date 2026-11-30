@@ -18,6 +18,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - Hints: more written names, for parts held to a gun ("Attach suppressor", "Load magazine", "Load bullets").
 - Screentips: doors, fire and blast doors, atmos pumps, valves, filters and mixers, and tracking beacons name their actions. /tg/ faithful.
 
+### Changed
+
+- Settings: rows are grouped for easier navigation and a less overwhelming first look; the window remembers which groups were open.
+
 ### Fixed
 
 - Esc now closes the Settings window first if it is open, then the Esc menu behind it.

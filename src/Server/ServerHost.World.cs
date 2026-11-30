@@ -1080,7 +1080,8 @@ public sealed partial class ServerHost
                 if (target is obj_item own && viewer.mob is mob owner)
                 {
                     IReadOnlyList<ScreentipHint> tg = hints;
-                    hints = tg.Concat(HintExtras.Clicks(owner, own).Where(c => !tg.Any(h => ChordOf(h) == ChordOf(c)))).ToList();
+                    hints = tg.Concat(HintExtras.Clicks(owner, own).Where(c => !tg.Any(h => ChordOf(h) == ChordOf(c)) && !HintNames.DoesNothing(owner, own, c))
+                        .Select(c => HintNames.Of(owner, own, c) is string named ? c with { Label = named } : c)).ToList(); // DV764's written names
                 }
             }
             else if (target is turf cell)
@@ -1141,7 +1142,12 @@ public sealed partial class ServerHost
                     if (message.Hints.Count >= Limits.MaxContextHints) break;
                     (ClickButton button, ClickModifiers modifiers) = ChordOf(click);
                     if (message.Hints.Exists(h => h.Action == ContextHintAction.Click && h.Button == button && h.Modifiers == modifiers || string.Equals(h.Label, click.Label, StringComparison.OrdinalIgnoreCase))) continue;
-                    message.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, click.Label, ContextHintAction.Extra));
+                    // DEVIATION(DV764): a click whose tg proc does nothing now is no entry; one with a written name goes as that click, as tg's own
+                    // context line would
+                    if (HintNames.DoesNothing(clicker, target, click)) continue;
+                    message.Hints.Add(HintNames.Of(clicker, target, click) is string named
+                        ? new ContextHint(button, modifiers, named)
+                        : new ContextHint(ClickButton.Left, ClickModifiers.None, click.Label, ContextHintAction.Extra));
                 }
             }
 

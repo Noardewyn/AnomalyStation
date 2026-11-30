@@ -1151,6 +1151,12 @@ public sealed class PlayOptions
     /// <summary>D282: the scale the player gave a window drawn as cells (the storage, the inventory), percent, saved as <c>window_scale.NAME=p</c>.</summary>
     public Dictionary<string, int> WindowScales { get; } = new(StringComparer.Ordinal);
 
+    /// <summary>
+    /// The Settings window's groups the player opened (true) or folded (false) against how each starts, by the group's id, saved as
+    /// <c>settings_groups=+opened.id,-folded.id</c> and only when there is one. An id this build has no group for is kept and ignored.
+    /// </summary>
+    public Dictionary<string, bool> GroupsOpen { get; } = new(StringComparer.Ordinal);
+
     /// <summary>The fullscreen limit as a factor, 0 to 1.</summary>
     public float FullscreenStrength => Math.Clamp(FullscreenStrengthPercent, 0, 100) / 100f;
 
@@ -1397,6 +1403,8 @@ public sealed class PlayOptions
             sb.Append("window_size.").Append(window.Key).Append('=').Append(window.Value.Width.ToString(c)).Append(',').Append(window.Value.Height.ToString(c)).Append('\n');
         foreach (KeyValuePair<string, int> window in WindowScales.OrderBy(w => w.Key, StringComparer.Ordinal))
             sb.Append("window_scale.").Append(window.Key).Append('=').Append(window.Value.ToString(c)).Append('\n');
+        if (GroupsOpen.Count > 0)
+            sb.Append("settings_groups=").Append(string.Join(',', GroupsOpen.OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => (g.Value ? "+" : "-") + g.Key))).Append('\n');
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
             sb.Append("bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _defaultKeys.KeysOf(action))).Append('\n');
         if (_classicKeys != null) // DV720: Classic TG's layout, once it was chosen
@@ -1709,6 +1717,15 @@ public sealed class PlayOptions
                 }
                 problem = "expected 10 to 100";
                 return false;
+            case "settings_groups":
+                // read tolerantly: a word that is not +id or -id is skipped, so a hand edit never costs the rest of the file
+                GroupsOpen.Clear();
+                foreach (string word in value.Split(',', StringSplitOptions.TrimEntries))
+                {
+                    if (word.Length > 1 && word[0] is '+' or '-' && word.Skip(1).All(ch => ch is >= 'a' and <= 'z' or >= '0' and <= '9' or '_' or '.'))
+                        GroupsOpen[word.Substring(1)] = word[0] == '+';
+                }
+                return true;
             case "window_screen":
                 string[] screen = value.Split(',');
                 if (screen.Length == 2 && int.TryParse(screen[0].Trim(), NumberStyles.None, c, out int screenW) && int.TryParse(screen[1].Trim(), NumberStyles.None, c, out int screenH)

@@ -21,9 +21,18 @@ public partial class obj_machinery_atmospherics_components_binary_pressure_valve
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_context() (datums/screentips/atom_context.dm:5): the screentip context of the held tool
-        Dm.Deferred("code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:19", "Initialize: register_context(): screentip contexts (M10+)");
+        // tg: code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:19
+        register_context();
         return dot;
+    }
+
+    // tg: code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:21
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("Turn []", Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = "Maximize target pressure";
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/atmospherics/machinery/components/binary_devices/pressure_valve.dm:27

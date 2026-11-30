@@ -967,6 +967,94 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         return dot;
     }
 
+    // tg: code/game/machinery/doors/airlock.dm:751
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (isAI(user) || iscyborg(user))
+        {
+            if (!Dm.truthy(Dm.bitand(machine_stat, BROKEN)))
+            {
+                object ui = Waiting.NoSleep(SStgui.try_update_ui(user, this));
+                if (!Dm.truthy(ui) && held_item == null)
+                    context[SCREENTIP_CONTEXT_LMB] = "Open UI";
+                context[SCREENTIP_CONTEXT_SHIFT_LMB] = Dm.truthy(density) ? "Open" : "Close";
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.truthy(locked) ? "Unbolt" : "Bolt";
+                context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.truthy(isElectrified()) ? "Unelectrify" : "Electrify";
+                context[SCREENTIP_CONTEXT_CTRL_SHIFT_LMB] = Dm.truthy(emergency) ? "Unset emergency access" : "Set emergency access";
+                dot = CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+
+        if (!isliving(user))
+            return dot;
+
+        if (!Dm.truthy(Waiting.NoSleep(Adjacent(user))))
+            return dot;
+
+        object sw__1 = held_item?.tool_behaviour;
+        if (Dm.eq(sw__1, TOOL_SCREWDRIVER))
+        {
+            if (Dm.truthy(has_access_panel))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? "Close panel" : "Open panel";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+        else if (Dm.eq(sw__1, TOOL_CROWBAR))
+        {
+            if (Dm.truthy(panel_open))
+            {
+                if (Dm.eq(security_level, AIRLOCK_SECURITY_PLASTEEL_O_S) || Dm.eq(security_level, AIRLOCK_SECURITY_PLASTEEL_I_S))
+                {
+                    context[SCREENTIP_CONTEXT_LMB] = "Remove shielding";
+                    return CONTEXTUAL_SCREENTIP_SET;
+                }
+                else if (Dm.truthy(should_try_removing_electronics()))
+                {
+                    context[SCREENTIP_CONTEXT_LMB] = "Remove electronics";
+                    return CONTEXTUAL_SCREENTIP_SET;
+                }
+            }
+
+            // Not always contextually true, but is contextually false in ways that make gameplay interesting.
+            // For example, trying to pry open an airlock, only for the bolts to be down and the lights off.
+            context[SCREENTIP_CONTEXT_LMB] = "Pry open";
+
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(sw__1, TOOL_WELDER))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(welded) ? "Unweld" : "Weld shut";
+
+            if (Dm.truthy(panel_open))
+            {
+                object sw__2 = security_level;
+                if (Dm.eq(sw__2, AIRLOCK_SECURITY_IRON) || Dm.eq(sw__2, AIRLOCK_SECURITY_PLASTEEL_I) || Dm.eq(sw__2, AIRLOCK_SECURITY_PLASTEEL_O))
+                {
+                    context[SCREENTIP_CONTEXT_LMB] = "Cut shielding";
+                    return CONTEXTUAL_SCREENTIP_SET;
+                }
+            }
+
+            context[SCREENTIP_CONTEXT_LMB] = "Repair";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_wrench_bolter)
+        {
+            if (Dm.truthy(locked))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Raise bolts";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
+
     // tg: code/game/machinery/doors/airlock.dm:809
     public override async DmTask<object> attack_ai(mob user = null)
     {

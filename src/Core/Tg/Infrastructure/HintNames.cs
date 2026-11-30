@@ -8,9 +8,10 @@ namespace Anomaly.Core.Tg;
 /// <summary>
 /// DEVIATION(DV764): written names for clicks tg's screentip leaves unnamed, on chosen types. These are the clicks <see cref="HintExtras.Clicks"/>
 /// can only label by the click itself ("Left click", "Alt-click"). Each name says what the click's tg proc does, in the words of its feedback text.
-/// A row applies where the target's own tg proc for the click is the row type's (a subtype that overrides it is not named by it); the first such
-/// row for the chord decides. A row whose state check fails names nothing; where the row also says its proc then does nothing or only refuses,
-/// the click is no action at all (<see cref="DoesNothing"/>). Add rows one at a time, the more derived type first.
+/// A row applies where the target's own tg proc for the click is the row type's (a subtype that overrides it is not named by it); of the rows
+/// that apply to the chord, the first that names it now wins, so one chord can have a row per state (an empty hand's, a held tool's). A row whose
+/// state check fails names nothing; where no row names the click and one that applies says its proc then does nothing or only refuses, the
+/// click is no action at all (<see cref="DoesNothing"/>). Add rows one at a time, the more derived type first.
 /// </summary>
 public static class HintNames
 {
@@ -50,16 +51,22 @@ public static class HintNames
     /// or wheel entry names it.
     /// </summary>
     public static bool DoesNothing(mob user, atom target, ScreentipHint click)
-        => Find(user, target, click) is { Name: null, Dead: true, Proc: string proc }
+        => Find(user, target, click) is { Name: null, DeadProc: string proc }
             && !Dm.truthy(target._listen_lookup?[proc == "click_alt_secondary" ? COMSIG_CLICK_ALT_SECONDARY : COMSIG_CLICK_ALT]);
 
-    private static (string Proc, string Name, bool Dead) Find(mob user, atom target, ScreentipHint click)
+    // the first applying row's name, else the proc of the first applying row that is dead without one
+    private static (string Name, string DeadProc) Find(mob user, atom target, ScreentipHint click)
     {
+        string deadProc = null;
         foreach ((Type type, string proc, ScreentipHint chord, Func<mob, atom, string> name, bool dead) in Rows)
         {
-            if (type.IsInstanceOfType(target) && click with { Label = null } == chord && InertSeam.TgDefiningClass(target, proc) == type)
-                return (proc, name(user, target), dead);
+            if (!type.IsInstanceOfType(target) || click with { Label = null } != chord || InertSeam.TgDefiningClass(target, proc) != type)
+                continue;
+            if (name(user, target) is string named)
+                return (named, null);
+            if (dead)
+                deadProc ??= proc;
         }
-        return (null, null, false);
+        return (null, deadProc);
     }
 }

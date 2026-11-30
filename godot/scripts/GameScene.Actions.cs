@@ -59,6 +59,7 @@ public partial class GameScene
         if (_actionsView == null)
             return;
         Vector2 size = GetViewport().GetVisibleRect().Size;
+        _actionsView.AllSlots = _options.Hud.ActionRow; // DV795
         _actionsView.Frame(_feed.Replica, _dragTextures, _actionSlots, _hudLayer.ActionRow, _hudLayer.ActionCell, _hudLayer.ActionUnit,
             _options.HudMetricsAt(size.X, size.Y), _feed.Replica.Tick, now, _options);
     }

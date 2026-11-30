@@ -1326,19 +1326,6 @@ public partial class obj_item_pet_carrier
     }
 }
 
-// tg: code/game/objects/items/devices/beacon.dm:2
-public partial class obj_item_beacon
-{
-    // tg: code/game/objects/items/devices/beacon.dm:26
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/objects/items/devices/beacon.dm:26", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/game/objects/items/devices/earthcracker.dm:10
 public partial class obj_item_earthcracker
 {

@@ -104,4 +104,28 @@ public class ScreentipsGameplayTests
         w.Run(Second);
         Assert.True(In(w, () => Dm.truthy(pump.on)), "the Ctrl click the hint names turned the pump on");
     }
+
+    // tg's beacon context (beacon.dm:26): an empty hand's right click is named "Toggle beacon", and the click turns the beacon off
+    [Fact]
+    public void A_tracking_beacon_names_its_right_click_and_the_click_toggles_it()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 4606, TimeoutSteps = 9000 });
+        RealHeadlessWorld.Player alice = w.Join("Alice");
+        var body = (mob_living_carbon_human)w.MobOf(alice);
+        var beacon = Beside(w, body, 10, 10, at => Dm.@new<obj_item_beacon>(at));
+        w.Run(Second);
+        int runtimes = w.World.RuntimeErrorCount;
+        var hints = new List<ContextHintsMessage>();
+        alice.Client.ContextHintsReceived += hints.Add;
+        var target = new ClickTarget(TargetKind.Entity, In(w, () => beacon.dm_id), 0, 0, 0, 16, 16);
+        Assert.True(alice.Session.Hover(target, w.Now));
+        w.Run(4);
+        Assert.Contains(new ContextHint(ClickButton.Right, ClickModifiers.None, "Toggle beacon"), hints.Last(h => h.Target == target.Id).Hints);
+
+        Assert.True(In(w, () => Dm.truthy(beacon.enabled)));
+        Assert.True(alice.Session.Click(target, ClickButton.Right, ClickModifiers.None));
+        w.Run(Second);
+        Assert.False(In(w, () => Dm.truthy(beacon.enabled)), "the right click the hint names turned the beacon off");
+        Assert.Equal(runtimes, w.World.RuntimeErrorCount);
+    }
 }

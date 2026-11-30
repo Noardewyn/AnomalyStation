@@ -76668,7 +76668,7 @@ proc	/obj/item/royale_remote	implant_destroyed	code/game/objects/items/devices/b
 type	/obj/item/beacon	/obj/item	code/game/objects/items/devices/beacon.dm:2	live	obj_item_beacon	1	1
 proc	/obj/item/beacon	Initialize	code/game/objects/items/devices/beacon.dm:14	mapload	yes	full	proc
 proc	/obj/item/beacon	Destroy	code/game/objects/items/devices/beacon.dm:22		yes	full	proc
-proc	/obj/item/beacon	add_context	code/game/objects/items/devices/beacon.dm:26	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/beacon	add_context	code/game/objects/items/devices/beacon.dm:26	source,context,held_item,user	yes	full	proc
 proc	/obj/item/beacon	turn_off	code/game/objects/items/devices/beacon.dm:33		yes	full	proc root
 proc	/obj/item/beacon	attack_self	code/game/objects/items/devices/beacon.dm:38	user	yes	full	proc
 proc	/obj/item/beacon	attack_hand_secondary	code/game/objects/items/devices/beacon.dm:48	user,modifiers	yes	full	proc

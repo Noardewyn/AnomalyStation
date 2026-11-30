@@ -135,8 +135,12 @@ public sealed partial class CeilingSystem
     /// <summary>
     /// D325: a turf of a level with a level above it (tg's <c>GET_TURF_ABOVE</c>) has no ceiling of its own: the turf above (a floor,
     /// open space) is its boundary, built and broken by tg's own code on that level, and the air goes up through open space by LINDA.
+    /// DEVIATION(DV723): plain space above (not tg's see-through space openspace) is no boundary: nothing shows through it and no air goes up
+    /// into it (tg's zAirIn), so the cell keeps a roof of its own, as on a one-level map (a shuttle docked under the space of a level above).
+    /// shortcut: read when the cell's ceiling is made; a floor built later in that space leaves the roof below until the cell is reloaded.
     /// </summary>
-    public static bool HasLevelAbove(turf t) => t != null && GET_TURF_ABOVE(t) != null;
+    public static bool HasLevelAbove(turf t)
+        => t != null && GET_TURF_ABOVE(t) is turf above && (above is not turf_open_space || above is turf_open_space_openspace);
 
     public bool Set(int x, int y, int z, CeilingState state)
     {

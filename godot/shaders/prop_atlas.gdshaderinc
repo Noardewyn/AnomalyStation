@@ -208,7 +208,8 @@ void vertex() {
 			// A pod door or shutters roll up into the ceiling, as tg's (D121, the owner: "better into the ceiling, as in tg"): the slab rises by its height and what goes above the
 			// ceiling of its level is not drawn, so nothing shows under the station or over the roof.
 			// The owner (2026-10-15): open, its bottom edge still hangs a lip under the ceiling, so the player sees there are shutters above the doorway.
-			VERTEX.y += open * (wall_height - POD_DOOR_LIP);
+			// One with its twin straight above (the joints channel's flag, MapRenderer.PodDoorStacked) rolls all the way up: only the upper one hangs the lip.
+			VERTEX.y += open * (wall_height - (INSTANCE_CUSTOM.z > 0.5 ? 0.0 : POD_DOOR_LIP));
 			v_clip = MODEL_MATRIX[3].y + wall_height + 0.002;
 		}
 		else if (want == 10.0) { VERTEX.x += open * 1.95; }

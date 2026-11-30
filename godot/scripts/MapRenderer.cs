@@ -1211,6 +1211,15 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         record.SeenAnimation = entity.State.Animation;
         if (record.SeenAnimation != null)
             _looks.Add(record); // a thing that animates as it appears (an item dropped from a hand glides down)
+        // a pod door under this one rolls up into it now (PodDoorStacked), whichever of the two levels' things came first
+        if (placed.Kind == PlacedKind.Piece && placed.Shape == RenderKind.PodDoor && _byCell.TryGetValue((placed.X, placed.Y, placed.Z - 1), out List<StaticRecord> below))
+        {
+            foreach (StaticRecord under in below.ToArray())
+            {
+                if (under.Placed.Kind == PlacedKind.Piece && under.Placed.Shape == RenderKind.PodDoor)
+                    Replace(under, rebuildAlways: true);
+            }
+        }
     }
 
     // DEVIATION(DV402): a multi-deck hub's parts depend on the hubs of its model over and under it (ModelPart.Deck): the one that appears or goes redraws them.
@@ -1566,6 +1575,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         // D147: a full-tile window stands on its base, drawn in the window frame's steel.
         if (p.Shape == RenderKind.FullWindow)
             parts = parts.Append(PieceParts.WindowBase);
+        // A pod door or shutters with its twin straight above (a two-level station's tall doorway or window, DV723) rolls all the way up into the
+        // level above: only the upper one hangs its lip, under the top ceiling.
+        int rollsUp = p.Shape == RenderKind.PodDoor && PodDoorStacked(p.X, p.Y, p.Z) ? PodDoorRollsUp : 0;
         foreach (int part in parts)
         {
             int partId = part == PieceParts.WindowBase ? WindowBasePicture() : id;
@@ -1574,7 +1586,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Transform = new Transform3D(basis, origin),
                 Color = new Color(PieceParts.ModePiece / 8f, part / 32f, glow, record.IsDoor ? record.Door.Open : part == PieceParts.DirectionalWindow ? BorderPane(record) : HoloPane(record)),
                 // The joints mask (z): the arms of a joined window or grille, the corner posts of a border piece.
-                Custom = new Color(partId % 2048, partId / 2048, p.Joints | PaneCaps(part, p), 1),
+                Custom = new Color(partId % 2048, partId / 2048, p.Joints | PaneCaps(part, p) | rollsUp, 1),
                 Wall = PieceParts.BlocksLight(p.Shape, record.Entity.TypePath),
             };
             record.Instances.Add(instance);

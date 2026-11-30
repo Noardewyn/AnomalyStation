@@ -129,6 +129,14 @@ public partial class MapRenderer
         => z >= 1 && z < _levels && InMap(x, y, z) && _replica.IsLinkedBelow(z + 1) && _plan.Index.Windows.Contains((x, y, z)) && _plan.Index.Windows.Contains((x, y, z + 1))
             && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) == TurfKind.Void;
 
+    // The flag a pod door's instance carries in its joints channel (a pod door has no arms) when it rolls up into the level above: prop_atlas.gdshaderinc.
+    private const int PodDoorRollsUp = 1;
+
+    // A pod door or shutters at (x, y, z) with another straight above it, standing on open space of a linked level: the two close one doorway together.
+    private bool PodDoorStacked(int x, int y, int z)
+        => z >= 1 && z < _levels && InMap(x, y, z + 1) && _replica.IsLinkedBelow(z + 1) && _plan.Index.FrameDoors.Contains((x, y, z + 1))
+            && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) == TurfKind.Void;
+
     // The joined cardinal neighbours (BYOND bits) whose window joins the one above it (dz 0) or below it (dz -1): a step up or down there.
     private int StepsOf(in Placed p, int joined, int dz)
     {
@@ -173,7 +181,8 @@ public partial class MapRenderer
                     continue;
                 foreach (StaticRecord other in there.ToArray())
                 {
-                    if (other.Placed.Kind == PlacedKind.Piece && other.Placed.Shape == RenderKind.FullWindow)
+                    // (and a pod door under one: it rolls up into the level above or hangs its lip, PodDoorStacked)
+                    if (other.Placed.Kind == PlacedKind.Piece && (other.Placed.Shape == RenderKind.FullWindow || dz < 0 && other.Placed.Shape == RenderKind.PodDoor))
                         Replace(other, rebuildAlways: true);
                 }
             }

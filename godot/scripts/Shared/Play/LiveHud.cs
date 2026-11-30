@@ -1179,7 +1179,7 @@ public static class LiveHud
                 return default;
         }
         float edge = Math.Min(LeftOfVitals(column, metrics), LeftOfAlerts(chips, metrics));
-        HudRect prompt = KeyChips.PromptBlock(metrics, KeyChips.MaxPromptLines, UiTokens.PromptMaxWidth * UiTokens.TipUnit(metrics), metrics.Width / 2f, metrics.Height / 2f,
+        HudRect prompt = KeyChips.PromptBlock(metrics, metrics.PromptLines, UiTokens.PromptMaxWidth * UiTokens.TipUnit(metrics), metrics.Width / 2f, metrics.Height / 2f,
             KeyChips.SightReach(false, 0f, 70f, metrics.Height, 1f), edge);
         if (Over(hint, prompt))
             return default;
@@ -1294,7 +1294,7 @@ public static class LiveHud
             floor = Math.Min(floor, sleep.Top - stackGap);
         // the widest prompt block beside the crosshair, which ends before the column: where there is no room for it right of the crosshair it
         // stands left of it, under the column on a narrow screen at a large scale, and the column then ends above it
-        HudRect prompt = KeyChips.PromptBlock(metrics, KeyChips.MaxPromptLines, UiTokens.PromptMaxWidth * UiTokens.TipUnit(metrics), metrics.Width / 2f, metrics.Height / 2f,
+        HudRect prompt = KeyChips.PromptBlock(metrics, metrics.PromptLines, UiTokens.PromptMaxWidth * UiTokens.TipUnit(metrics), metrics.Width / 2f, metrics.Height / 2f,
             KeyChips.SightReach(false, 0f, 70f, metrics.Height, 1f), right - full - UiTokens.DollPanelGap * u);
         if (prompt.Right > right - full && prompt.Left < right)
             floor = Math.Min(floor, prompt.Top - stackGap);

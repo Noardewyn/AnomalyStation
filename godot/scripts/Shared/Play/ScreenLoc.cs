@@ -82,6 +82,9 @@ public readonly record struct HudMetrics(float Width, float Height, float Scale)
     /// <summary>The prompt block's (the tooltip beside the crosshair or the pointer) own factor on top of <see cref="Scale"/>.</summary>
     public float TipScale { get; init; } = 1f;
 
+    /// <summary>DV760: the most lines the prompt block can have in the hint mode, for the room the HUD keeps clear of it (All's limit in All).</summary>
+    public int PromptLines { get; init; } = KeyChips.MaxPromptLines;
+
     /// <summary>The ping and FPS chip's and the debug lines' (the top right corner) own factor on top of <see cref="Scale"/>.</summary>
     public float StatsScale { get; init; } = 1f;
 }

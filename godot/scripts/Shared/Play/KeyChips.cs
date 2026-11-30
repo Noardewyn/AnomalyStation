@@ -1,3 +1,5 @@
+using System.Linq;
+using Anomaly.Client.Shared.Maptext;
 using Anomaly.Core.DmShim;
 using Anomaly.Protocol;
 
@@ -5,8 +7,21 @@ namespace Anomaly.Client.Shared;
 
 // Owner: ui-overhaul.md section 6 (package 2, slice A). Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
 
-/// <summary>One prompt beside the crosshair: the key chip's label and the server's hint text.</summary>
+/// <summary>One prompt beside the crosshair: the key chip's label (null: no key shown) and the server's hint text.</summary>
 public readonly record struct PromptLine(string Key, string Text);
+
+/// <summary>
+/// DV760: which actions the prompt beside the crosshair lists (<see cref="KeyChips.Prompts"/>). <see cref="Classic"/> is upstream's rule: tg's screentip
+/// entries that have a key of their own; <see cref="Basic"/> the primary click, the interact key and the one other action that matters most;
+/// <see cref="All"/> every action the message names, the radial's included; <see cref="Off"/> none (the name alone).
+/// </summary>
+public enum HintMode
+{
+    Off,
+    Classic,
+    Basic,
+    All,
+}
 
 /// <summary>
 /// Keys as a player reads them, and the prompts for what the crosshair is on (ui-overhaul.md section 6): every key shown comes from
@@ -19,6 +34,9 @@ public static class KeyChips
 
     /// <summary>The most lines in all: <see cref="MaxClickLines"/> and the stop-pulling line.</summary>
     public const int MaxPromptLines = MaxClickLines + 1;
+
+    /// <summary>DV760: the most lines <see cref="HintMode.All"/> draws, the stop-pulling line included.</summary>
+    public const int MaxAllLines = 12;
 
     /// <summary>How far right of the free pointer's hot spot its arrow reaches, screen pixels (the system pointer at its usual size).</summary>
     public const float PointerReach = 20f;
@@ -121,7 +139,14 @@ public static class KeyChips
     /// whose action has no key, is left out. At most <see cref="MaxClickLines"/> lines, and the stop-pulling line after them when the server sent
     /// one, so it is never the line cut.
     /// </summary>
-    public static List<PromptLine> Prompts(ContextHintsMessage hints, KeyBindings bindings)
+    public static List<PromptLine> Prompts(ContextHintsMessage hints, KeyBindings bindings, HintMode mode = HintMode.Classic) => mode switch
+    {
+        HintMode.Off => new List<PromptLine>(),
+        HintMode.Classic => ClassicPrompts(hints, bindings),
+        _ => AllPrompts(hints, bindings, mode == HintMode.Basic),
+    };
+
+    private static List<PromptLine> ClassicPrompts(ContextHintsMessage hints, KeyBindings bindings)
     {
         var found = new PromptLine?[Order.Length];
         void Found(PlayAction action, string label)
@@ -150,6 +175,192 @@ public static class KeyChips
         return lines;
     }
 
+    // DV694's labels for a click tg's screentip names nothing for (HintExtras.Clicks), each with its chord: a world thing's come as entries that are
+    // no click, the wheel running them by label; an inventory item's as their click
+    private static readonly (string Label, ClickButton Button, ClickModifiers Modifiers)[] ClickNames =
+    {
+        ("Left click", ClickButton.Left, ClickModifiers.None), ("Right click", ClickButton.Right, ClickModifiers.None),
+        ("Ctrl-click", ClickButton.Left, ClickModifiers.Ctrl), ("Alt-click", ClickButton.Left, ClickModifiers.Alt),
+        ("Alt+right click", ClickButton.Right, ClickModifiers.Alt), ("Ctrl+Shift-click", ClickButton.Left, ClickModifiers.Ctrl | ClickModifiers.Shift),
+    };
+
+    /// <summary>
+    /// DV760: <paramref name="hints"/>, just arrived, turned in place into the answer upstream's server sends, for Classic and Off: without the "Pick up"
+    /// line (no tg screentip writes that label). The surgery step (DV762) and the strip's in-hand use (DV761) are the server's and stay.
+    /// </summary>
+    public static void ToUpstream(ContextHintsMessage hints)
+    {
+        string pickUp = I18n.T("Pick up");
+        hints?.Hints.RemoveAll(h => h.Action == ContextHintAction.Click && h.Button == ClickButton.Left && h.Modifiers == ClickModifiers.None && h.Label == pickUp);
+    }
+
+    /// <summary>
+    /// DV760: <paramref name="hints"/>, just arrived, readied for <paramref name="mode"/> in place, for the prompt, the wheel and the tooltip alike:
+    /// upstream's answer in Classic and Off (<see cref="ToUpstream"/>); in Basic and All without an entry labelled by its click whose click a named
+    /// line already has (the floor's "Left click" beside "Pick up"), the mirror of it.
+    /// </summary>
+    public static void Arrived(ContextHintsMessage hints, HintMode mode)
+    {
+        if (hints == null)
+            return;
+        if (mode is not (HintMode.Basic or HintMode.All))
+        {
+            ToUpstream(hints);
+            return;
+        }
+        hints.Hints.RemoveAll(h => Unnamed(h) is ContextHint chord && hints.Hints.Exists(named => named.Action == ContextHintAction.Click
+            && named.Button == chord.Button && named.Modifiers == chord.Modifiers && Unnamed(named) == null));
+    }
+
+    /// <summary>
+    /// DV763: the theme of the box at the pointer over a HUD entry. Classic draws the screentip in tg's default theme, as upstream does, until the
+    /// server's tooltip replaces it. Basic and All draw one box in the server tooltip's theme: the arrived one's, else the last one's, else
+    /// <paramref name="hudStyle"/> (<see cref="HudStyleTheme"/>), else the default.
+    /// </summary>
+    public static string TipTheme(HintMode mode, string server, string last, string hudStyle)
+        => mode == HintMode.Classic ? TooltipThemes.Default.Name : server ?? last ?? hudStyle ?? TooltipThemes.Default.Name;
+
+    /// <summary>
+    /// DV763: the theme the server gives its tooltips (tg's openToolTip, tooltip.dm:115: the player's ui_style lowercased), read from the HUD's
+    /// own sheets (<c>icons/hud/screen_trasenknox.dmi</c> is "trasen-knox"); null where no sheet is one of tg's HUD styles.
+    /// </summary>
+    public static string HudStyleTheme(IEnumerable<string> sheets)
+    {
+        const string Prefix = "icons/hud/screen_", Suffix = ".dmi";
+        foreach (string sheet in sheets)
+        {
+            if (sheet == null || !sheet.StartsWith(Prefix, StringComparison.Ordinal) || !sheet.EndsWith(Suffix, StringComparison.Ordinal))
+                continue;
+            string style = sheet[Prefix.Length..^Suffix.Length];
+            if (TooltipThemes.HudStyles.FirstOrDefault(theme => theme.Replace("-", "") == style) is string found)
+                return found;
+        }
+        return null;
+    }
+
+    // DV760: an entry DV694 labels by its click, as that click with the label "Use"; null for any other
+    private static ContextHint? Unnamed(ContextHint hint)
+    {
+        if (hint.Action is not (ContextHintAction.Click or ContextHintAction.Extra) || string.IsNullOrEmpty(hint.Label))
+            return null;
+        foreach ((string label, ClickButton button, ClickModifiers modifiers) in ClickNames)
+        {
+            if (hint.Label == I18n.T(label))
+                return new ContextHint(button, modifiers, I18n.T("Use"));
+        }
+        return null;
+    }
+
+    // DV760: where a line of AllPrompts that has no action of its own comes from, in the order All lists them
+    private enum Source { Chord, Drag, Radial }
+
+    // DEVIATION(DV760): Basic's and All's lines, from every entry of the server's message. A click whose chord is an action's goes on that action's
+    // key, as in Classic; an Alt chord with no action of its own on Alt and the mouse button (the client sends Alt with any click, GameScene.HeldModifiers);
+    // every other entry (the drags, the radial's own actions, a second entry for a chord, a chord the client sends only from the radial) on the radial's
+    // key, the wheel being where it is picked. Then the interact key's and the move-pulled key's lines, and Examine on a thing or turf in reach (tg's
+    // examinate takes anything in view, which the hovered thing is). Basic keeps the primary click, the interact key and the first of: stop pulling,
+    // move here, the right click, a drag, another radial action, the Alt click, the pull.
+    private static List<PromptLine> AllPrompts(ContextHintsMessage hints, KeyBindings bindings, bool basic)
+    {
+        var lines = new List<PromptLine>();
+        if (hints == null)
+            return lines;
+        var keyed = new PromptLine?[Order.Length];
+        var others = new List<(Source Source, PromptLine Line)>();
+        string radial = MouseButtonOf(bindings, PlayAction.SecondaryClick) is string hold ? I18n.T("Hold []", hold) : null;
+        PromptLine? Keyed(PlayAction action) => keyed[Array.IndexOf(Order, action)];
+        bool Fill(PlayAction action, string label)
+        {
+            int rank = Array.IndexOf(Order, action);
+            if (keyed[rank] != null || string.IsNullOrEmpty(label) || ChipOf(bindings, action) is not string key)
+                return false;
+            keyed[rank] = new PromptLine(key, label);
+            return true;
+        }
+        foreach (ContextHint sent in hints.Hints)
+        {
+            ContextHint hint = sent;
+            if (Unnamed(sent) is ContextHint plain)
+            {
+                // DEVIATION(DV760): a click labelled by its own name: none in Basic, "Use" on its own key in All, none where it has no key
+                if (basic)
+                    continue;
+                hint = plain;
+                if (ActionOf(hint) is PlayAction own)
+                {
+                    Fill(own, hint.Label);
+                    continue;
+                }
+                if (!hint.Modifiers.HasFlag(ClickModifiers.Alt))
+                    continue;
+            }
+            if (string.IsNullOrEmpty(hint.Label) || ActionOf(hint) is PlayAction action && Fill(action, hint.Label))
+                continue;
+            bool alt = hint.Action == ContextHintAction.Click && hint.Modifiers is ClickModifiers.Alt or (ClickModifiers.Alt | ClickModifiers.Shift);
+            string button = alt ? MouseButtonOf(bindings, hint.Button == ClickButton.Right ? PlayAction.SecondaryClick : PlayAction.PrimaryClick) : null;
+            if (button != null && ActionOf(hint) == null)
+                others.Add((Source.Chord, new PromptLine((hint.Modifiers.HasFlag(ClickModifiers.Shift) ? "Alt+Shift+" : "Alt+") + button, hint.Label)));
+            else if (radial != null)
+                others.Add((hint.Action is ContextHintAction.DropSelf or ContextHintAction.DropOntoSelf ? Source.Drag : Source.Radial, new PromptLine(radial, hint.Label)));
+        }
+        Fill(PlayAction.WorldInteract, hints.EmptyHand);
+        if (hints.MoveHere)
+            Fill(PlayAction.MovePulled, I18n.T("Move here"));
+        if (!basic && hints.Name is not { Length: 0 } && hints.TargetKind is TargetKind.Entity or TargetKind.Turf)
+            Fill(PlayAction.Examine, I18n.T("Examine"));
+        int stopRank = Array.IndexOf(Order, PlayAction.StopPulling);
+        var shown = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (PromptLine? line in keyed)
+        {
+            if (line is PromptLine l)
+                shown.Add(l.Text);
+        }
+        // a chord's line is its own key's, so it repeats a text only on another key
+        List<PromptLine> extra = others.OrderBy(o => o.Source).Where(o => shown.Add(o.Source == Source.Chord ? o.Line.Key + " " + o.Line.Text : o.Line.Text))
+            .Select(o => o.Line).ToList();
+        if (basic)
+        {
+            foreach (PromptLine? line in new[] { Keyed(PlayAction.PrimaryClick), Keyed(PlayAction.WorldInteract) })
+            {
+                if (line is PromptLine l)
+                    lines.Add(l);
+            }
+            PromptLine? FirstOf(Source source) => others.Where(o => o.Source == source && extra.Contains(o.Line)).Select(o => (PromptLine?)o.Line).FirstOrDefault();
+            if ((keyed[stopRank] ?? Keyed(PlayAction.MovePulled) ?? Keyed(PlayAction.SecondaryClick) ?? FirstOf(Source.Drag) ?? FirstOf(Source.Radial)
+                ?? Keyed(PlayAction.AltInteract) ?? Keyed(PlayAction.Pull)) is PromptLine one)
+                lines.Add(one);
+            return lines;
+        }
+        for (int rank = 0; rank < Order.Length; rank++)
+        {
+            if (rank != stopRank && keyed[rank] is PromptLine line)
+                lines.Add(line);
+        }
+        lines.AddRange(extra);
+        int room = MaxAllLines - (keyed[stopRank] == null ? 0 : 1);
+        if (lines.Count > room)
+            lines.RemoveRange(room, lines.Count - room);
+        if (keyed[stopRank] is PromptLine stop)
+            lines.Add(stop);
+        return lines;
+    }
+
+    /// <summary>
+    /// DV760: <paramref name="lines"/> as the options draw them: with no keys (<paramref name="keys"/> off) each line keeps only its text.
+    /// </summary>
+    public static List<PromptLine> WithKeys(List<PromptLine> lines, bool keys) => keys ? lines : lines.ConvertAll(l => l with { Key = null });
+
+    /// <summary>
+    /// DV763: the HTML of the tooltip at the pointer over a HUD entry: the server's tooltip (tg's title, description and force) when it has come,
+    /// else <paramref name="name"/> as a paragraph, then one paragraph per hint line ("[key] text"); null with neither.
+    /// </summary>
+    public static string TooltipText(string server, string name, IEnumerable<PromptLine> lines)
+    {
+        string head = server ?? (string.IsNullOrEmpty(name) ? null : "<p>" + System.Net.WebUtility.HtmlEncode(name) + "</p>");
+        return head == null ? null : head + string.Concat(lines.Select(l =>
+            "<p>" + (l.Key == null ? "" : "[" + System.Net.WebUtility.HtmlEncode(l.Key) + "] ") + System.Net.WebUtility.HtmlEncode(l.Text) + "</p>"));
+    }
+
     /// <summary>The server's newest hints when they answer a hover of <paramref name="target"/> (its id, or its cell for a turf or ceiling), else null.</summary>
     public static ContextHintsMessage AnswerFor(ContextHintsMessage newest, in ClickTarget target)
     {
@@ -176,7 +387,7 @@ public static class KeyChips
     public static string ServerName(ContextHintsMessage answer) => string.IsNullOrEmpty(answer?.Name) ? null : answer.Name;
 
     /// <summary>The prompt block's height in reference pixels: the name line and <paramref name="lines"/> prompt lines.</summary>
-    public static float PromptHeight(int lines) => UiTokens.PromptNameLine + Math.Clamp(lines, 0, MaxPromptLines) * UiTokens.PromptLine;
+    public static float PromptHeight(int lines) => UiTokens.PromptNameLine + Math.Clamp(lines, 0, MaxAllLines) * UiTokens.PromptLine;
 
     /// <summary>
     /// How far right of the screen's middle the drawn crosshair reaches, screen pixels (Hud/OptionsPanel.cs, Crosshair, draws from the same

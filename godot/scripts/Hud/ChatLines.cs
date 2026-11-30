@@ -23,6 +23,11 @@ public partial class ChatLines : Control
     /// <summary>The hovered thing's prompt lines (<see cref="KeyChips.Prompts"/>).</summary>
     public List<PromptLine> Prompts { get; set; } = new();
 
+    /// <summary>DV760: the options' hint opacity (a factor over the HUD text's) and text-only look, set by the scene every frame.</summary>
+    public float PromptAlpha { get; set; } = 1f;
+
+    public bool PromptTextOnly { get; set; }
+
     /// <summary>The screen the HUD is drawn on, with the options' HUD scale (the prompts' and the balloon's sizes, <see cref="UiTokens.Unit"/>), set by the scene every frame.</summary>
     public HudMetrics Metrics { get; set; } = new(1920, 1080, 1f);
 
@@ -169,11 +174,13 @@ public partial class ChatLines : Control
     // HUD text's opacity (the options' HudTextOpacity, as the screentip had in the corner).
     private void DrawPrompts(Font font, float u)
     {
-        float alpha = StatsCorner.TextAlpha;
+        float alpha = StatsCorner.TextAlpha * PromptAlpha;
         int nameSize = FontPx(UiTokens.PromptNameFont, u), textSize = FontPx(UiTokens.PromptFont, u), chipSize = FontPx(UiTokens.ChipFont, u);
+        // DV760: a line without a key starts at the block's left; text only draws the key as plain text, without its chip
+        float KeyWidth(string key) => key == null ? 0f : (PromptTextOnly ? font.GetStringSize(key, HorizontalAlignment.Left, -1, chipSize).X : ChipWidth(font, key, chipSize, u)) + UiTokens.PromptChipGap * u;
         float width = font.GetStringSize(PromptName, HorizontalAlignment.Left, -1, nameSize).X;
         foreach (PromptLine line in Prompts)
-            width = Math.Max(width, ChipWidth(font, line.Key, chipSize, u) + UiTokens.PromptChipGap * u + font.GetStringSize(line.Text, HorizontalAlignment.Left, -1, textSize).X);
+            width = Math.Max(width, KeyWidth(line.Key) + font.GetStringSize(line.Text, HorizontalAlignment.Left, -1, textSize).X);
         HudRect block = KeyChips.PromptBlock(Metrics, Prompts.Count, width, PromptAnchor.X, PromptAnchor.Y, PromptReach, PromptRightEdge);
         float nameLine = UiTokens.PromptNameLine * u;
         string name = KeyChips.Ellipsize(PromptName, block.Width, s => font.GetStringSize(s, HorizontalAlignment.Left, -1, nameSize).X);
@@ -181,9 +188,11 @@ public partial class ChatLines : Control
         float y = block.Top + nameLine;
         foreach (PromptLine line in Prompts)
         {
-            float chipWidth = ChipWidth(font, line.Key, chipSize, u);
-            DrawChip(this, font, new Rect2(block.Left, y, chipWidth, UiTokens.ChipHeight * u), line.Key, chipSize, u, alpha);
-            float textLeft = block.Left + chipWidth + UiTokens.PromptChipGap * u;
+            if (line.Key != null && PromptTextOnly)
+                Outlined(font, new Vector2(block.Left, y + (UiTokens.ChipHeight * u + font.GetAscent(chipSize) - font.GetDescent(chipSize)) / 2f), line.Key, chipSize, block.Width, alpha, u);
+            else if (line.Key != null)
+                DrawChip(this, font, new Rect2(block.Left, y, ChipWidth(font, line.Key, chipSize, u), UiTokens.ChipHeight * u), line.Key, chipSize, u, alpha);
+            float textLeft = block.Left + KeyWidth(line.Key);
             float baseline = y + (UiTokens.ChipHeight * u + font.GetAscent(textSize) - font.GetDescent(textSize)) / 2f;
             float room = Math.Max(1f, block.Right - textLeft);
             string text = KeyChips.Ellipsize(line.Text, room, s => font.GetStringSize(s, HorizontalAlignment.Left, -1, textSize).X);

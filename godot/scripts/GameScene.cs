@@ -872,7 +872,7 @@ public partial class GameScene : Node3D
         _chatWindow?.Update(chatScale);
         UpdateEmoteWheel(now);
         // Protocol version 19: the tooltip under the pointer, while the pointer is free (cursor mode hovers the HUD).
-        _tooltipView?.Show(_feed.Replica?.Tooltip ?? HudTooltip(), GetViewport().GetMousePosition(), GetViewport().GetVisibleRect().Size, windowScale, _mouse.CursorMode || WindowsOpen);
+        _tooltipView?.Show(HudTooltip(_feed.Replica?.Tooltip), GetViewport().GetMousePosition(), GetViewport().GetVisibleRect().Size, windowScale, _mouse.CursorMode || WindowsOpen);
         // version 52 (G4): tg's escape menu window is the menu's data
         if (_feed?.Replica?.UiWindows.TryGetValue(Limits.EscapeMenuUiWindow, out UiWindowState escape) == true && escape.Serial != _escapeSerial)
         {

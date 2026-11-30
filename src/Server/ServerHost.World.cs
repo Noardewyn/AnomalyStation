@@ -1116,6 +1116,21 @@ public sealed partial class ServerHost
                 message.Hints.Add(new ContextHint(button, modifiers, Truncate(PlainLabel(hint.Label), Limits.MaxContextLabelBytes)));
             }
 
+            // DEVIATION(DV760): the empty hand's pickup of an item on the floor, which tg's screentip never names, by the checks the click runs
+            ContextHint? pickUp = null;
+            if (!outOfReach && message.TargetKind == TargetKind.Entity && message.Hints.Count < Limits.MaxContextHints && viewer.mob is mob_living picker
+                && !message.Hints.Exists(h => h.Button == ClickButton.Left && h.Modifiers == ClickModifiers.None) && HintExtras.PicksUp(picker, target))
+            {
+                pickUp = new ContextHint(ClickButton.Left, ClickModifiers.None, I18n.T("Pick up"));
+                message.Hints.Add(pickUp.Value);
+            }
+            // DEVIATION(DV762): the surgery step a tool's click on a prepared patient performs (tg's item_interaction tries it before anything else)
+            if (!outOfReach && message.TargetKind == TargetKind.Entity && viewer.mob is mob_living surgeon && HintExtras.SurgeryLabel(surgeon, target) is { } step)
+            {
+                message.Hints.RemoveAll(h => h.Action == ContextHintAction.Click && h.Button == ClickButton.Left && h.Modifiers == ClickModifiers.None);
+                message.Hints.Insert(0, new ContextHint(ClickButton.Left, ClickModifiers.None, step));
+            }
+
             // D230 (version 36), D238: the radial's Buckle, Unbuckle, Climb in, Climb, Pull and Stop pulling after tg's entries, a label tg gives not repeated.
             foreach ((RadialExtra kind, string label) in outOfReach ? Enumerable.Empty<(RadialExtra, string)>() : QuietExtras(s, viewer.mob, target))
             {
@@ -1140,7 +1155,8 @@ public sealed partial class ServerHost
                 {
                     if (message.Hints.Count >= Limits.MaxContextHints) break;
                     (ClickButton button, ClickModifiers modifiers) = ChordOf(click);
-                    if (message.Hints.Exists(h => h.Action == ContextHintAction.Click && h.Button == button && h.Modifiers == modifiers || string.Equals(h.Label, click.Label, StringComparison.OrdinalIgnoreCase))) continue;
+                    // DV760: the Pick up line takes no entry's place, so the answer without it is upstream's (KeyChips.ToUpstream, the client's Classic)
+                    if (message.Hints.Exists(h => h != pickUp && (h.Action == ContextHintAction.Click && h.Button == button && h.Modifiers == modifiers || string.Equals(h.Label, click.Label, StringComparison.OrdinalIgnoreCase)))) continue;
                     message.Hints.Add(new ContextHint(ClickButton.Left, ClickModifiers.None, click.Label, ContextHintAction.Extra));
                 }
             }

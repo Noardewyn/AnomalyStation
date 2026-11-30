@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M3 I1a): the cleanable decal's life cycle (Initialize with the random icon state and the merge of a second decal
 // of its type, Destroy, washing, the reagent holder's lazy creation), so that the mapped dirt, cobwebs and other messes are
-// live; the beauty element since gaps MS1; the merge of two decals' reagents. Not here: the reagents a decal carries into its
-// holder (reagents, M8), diseases (M8); scooping and the combat-mode attack are generated live-partial stubs (docs/ai/specs/live-partial.txt, ## I1);
+// live; the beauty element since gaps MS1; the merge of two decals' reagents; scooping a decal's reagents into a cup. Not here:
+// the reagents a decal carries into its holder (reagents, M8), diseases (M8); the combat-mode attack is a generated live-partial stub (docs/ai/specs/live-partial.txt, ## I1);
 // the bloodcrawl check came with Bubblegum, who warps through blood. spawn_unique_cleanable (M4b: welding fuel from the fire
 // extender makes a fuel pool); spawn_glitter (a /turf proc of this file; gaps ST3, the glittery crates). The var block is generated (D111).
 
@@ -138,6 +138,31 @@ public partial class obj_effect_decal_cleanable : obj_effect_decal
         create_reagents(amount);
         await ((datum_reagents)reagents).add_reagent(reagent, amount);
         return reagents;
+    }
+
+    // tg: code/game/objects/effects/decals/cleanable.dm:97
+    public override async DmTask<object> item_interaction(mob_living user = null, obj_item tool = null, DmList modifiers = null, params object[] __extra)
+    {
+        // Why are rags cups???
+        if (!istype(tool, typeof(obj_item_reagent_containers_cup)) || istype(tool, typeof(obj_item_rag)))
+            return NONE;
+
+        if (!Dm.truthy((await lazy_init_reagents() as datum_reagents)?.total_volume))
+        {
+            to_chat(user, span_notice(I18n.T("[] isn't thick enough to scoop up!", this)));
+            return ITEM_INTERACT_BLOCKING;
+        }
+
+        if (!Dm.truthy(await ((datum_reagents)reagents).trans_to(tool, ((datum_reagents)reagents).total_volume, transferred_by: user)))
+        {
+            to_chat(user, span_warning(I18n.T("[] is full!", tool)));
+            return ITEM_INTERACT_BLOCKING;
+        }
+
+        to_chat(user, span_notice(I18n.T("You scoop up []\\the [] into \\the []!", ((datum_reagents)reagents).total_volume > 0 ? I18n.T("some of ") : "", this, tool)));
+        if (!Dm.truthy(((datum_reagents)reagents).total_volume)) //scooped up all of it
+            qdel(this);
+        return ITEM_INTERACT_SUCCESS;
     }
 }
 

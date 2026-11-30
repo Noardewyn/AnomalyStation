@@ -4729,9 +4729,9 @@ public partial class datum_component_fearful
     }
 }
 
-// tg: code/datums/components/food/decomposition.dm:9
-[DmPath("/datum/component/decomposition"), DmGeneratedOnly, DmInert]
-public partial class datum_component_decomposition : datum_component
+// tg: code/datums/components/food/decomposition.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/component/decomposition")]
+public partial class datum_component_decomposition
 {
     public float handled = 1; // tg: code/datums/components/food/decomposition.dm:11
     public float @protected = 0; // tg: code/datums/components/food/decomposition.dm:13

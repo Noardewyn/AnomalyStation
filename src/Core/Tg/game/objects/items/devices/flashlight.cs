@@ -916,9 +916,13 @@ public partial class obj_item_flashlight_glowstick : obj_item_flashlight
         Waiting.NoSleep((reagents as datum_reagents).add_reagent(fuel_type, max_fuel));
         object dot = base.Initialize(mapload, Dm.forward(__extra, fuel_override, fuel_type_override));
         set_light_color(color);
-        // AddComponentFrom(SOURCE_EDIBLE_INNATE, /datum/component/edible, food_flags = FOOD_NO_EXAMINE, volume = reagents.total_volume,
-        // bite_consumption = round(reagents.total_volume / (rand(20, 30) * 0.1))): eating a glowstick (food, M8)
-        Dm.Deferred("code/game/objects/items/devices/flashlight.dm:906", "Initialize: AddComponentFrom(SOURCE_EDIBLE_INNATE, /datum/component/edible, ...): a glowstick is edible (food, M8)");
+        Waiting.NoSleep(AddComponentFrom(
+            SOURCE_EDIBLE_INNATE,
+            typeof(datum_component_edible),
+            Dm.named("food_flags", FOOD_NO_EXAMINE),
+            Dm.named("volume", (reagents as datum_reagents).total_volume),
+            Dm.named("bite_consumption", round(Dm.div((reagents as datum_reagents).total_volume, rand(20, 30) * 0.1f)))
+        ));
         RegisterSignal(reagents as datum, COMSIG_REAGENTS_HOLDER_UPDATED, nameof(on_reagent_change));
         return dot;
     }

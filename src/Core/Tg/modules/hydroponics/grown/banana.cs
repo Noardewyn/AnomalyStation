@@ -191,9 +191,7 @@ public partial class obj_item_grown_bananapeel_gros_michel : obj_item_grown_bana
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddComponent(typeof(datum_component_germ_sensitive), mapload)); // inert until the germs (the kitchen)
         transform = Dm.mul(transform, 1.25f);
-        // AddComponent(/datum/component/decomposition, mapload, decomp_req_handle = TRUE, custom_time = 1 MINUTES, decomp_result = ...): rotting
-        // is not ported (the decomposition component is inert, S1's row)
-        Dm.Deferred("code/modules/hydroponics/grown/banana.dm:218", "Initialize: the Gros Michel peel's decomposition (rotting, inert)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_decomposition), mapload, Dm.named("decomp_req_handle", TRUE), Dm.named("custom_time", 1 * MINUTES), Dm.named("decomp_result", typeof(obj_item_food_badrecipe_moldy))));
         return dot;
     }
 }

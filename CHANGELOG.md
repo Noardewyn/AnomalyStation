@@ -16,6 +16,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Blood can be scooped from the floor and carries its DNA.
 - Hints: a case-by-case list names clicks tg left unnamed ("Spin chamber", "Eject magazine", "Browse"), with no new network messages.
 - Hints: more written names, for parts held to a gun ("Attach suppressor", "Load magazine", "Load bullets").
+- Screentips: doors, fire and blast doors, atmos pumps, valves, filters and mixers, and tracking beacons name their actions. /tg/ faithful.
 
 ### Fixed
 

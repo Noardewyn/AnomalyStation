@@ -27,9 +27,18 @@ public partial class obj_machinery_atmospherics_components_trinary_mixer : obj_m
         datum_gas_mixture air3 = airs[3] as datum_gas_mixture;
         air3.volume = 300;
         airs[3] = air3;
-        // register_context() (datums/screentips/atom_context.dm:5): the screentip context of the held tool
-        Dm.Deferred("code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:26", "Initialize: register_context(): screentip contexts (M10+)");
+        // tg: code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:26
+        register_context();
         return dot;
+    }
+
+    // tg: code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:28
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("Turn []", Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = "Maximize target pressure";
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/atmospherics/machinery/components/trinary_devices/mixer.dm:34

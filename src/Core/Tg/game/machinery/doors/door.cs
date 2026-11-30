@@ -43,8 +43,7 @@ public partial class obj_machinery_door : obj_machinery
             update_appearance(UPDATE_OVERLAYS);
         }
         air_update_turf(TRUE, TRUE);
-        // GAP(lead): /atom/proc/register_context (datums/screentips/atom_context.dm:5) is not declared.
-        Dm.Deferred("code/game/machinery/doors/door.dm:118", "Initialize: register_context(): the door's screentips (M10+)");
+        register_context();
         if (Dm.truthy(elevator_mode))
         {
             if (Dm.truthy(transport_linked_id))
@@ -94,6 +93,25 @@ public partial class obj_machinery_door : obj_machinery
         }
         if (Dm.truthy(has_access_panel))
             Dm.append(ref dot, span_notice(I18n.T("Its maintenance panel is [].", Dm.truthy(panel_open) ? I18n.T("open") : I18n.T("<b>screwed</b> in place"))));
+        return dot;
+    }
+
+    // tg: code/game/machinery/doors/door.dm:155
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (!Dm.truthy(can_open_with_hands))
+            return dot;
+
+        if (isaicamera(user) || HAS_SILICON_ACCESS(user))
+            return dot;
+
+        if (held_item == null && Dm.truthy(Waiting.NoSleep(Adjacent(user))))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Open";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
         return dot;
     }
 

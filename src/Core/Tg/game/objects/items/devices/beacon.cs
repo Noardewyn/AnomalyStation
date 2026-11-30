@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps E1a (D327): the whole file, the tracking beacon (GLOB.teleportbeacons: the bluespace anomaly's destination), but its context
-// tips (add_context, a live-partial.txt row: the screentips are not now, the owner's rule of 2026-10-29). The var block is
-// generated (D111).
+// Gaps E1a (D327): the whole file, the tracking beacon (GLOB.teleportbeacons: the bluespace anomaly's destination), its context tip
+// included. The var block is generated (D111).
 
 // tg: code/game/objects/items/devices/beacon.dm:1
 public partial class obj_item_beacon : obj_item
@@ -33,6 +32,18 @@ public partial class obj_item_beacon : obj_item
     {
         Dm.remove(ref GLOB.teleportbeacons, this);
         return base.Destroy(force);
+    }
+
+    // tg: code/game/objects/items/devices/beacon.dm:26
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+        {
+            context[SCREENTIP_CONTEXT_RMB] = "Toggle beacon";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
     }
 
     // tg: code/game/objects/items/devices/beacon.dm:33

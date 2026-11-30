@@ -64,8 +64,10 @@ public static class HintExtras
         string use = Label(context, SCREENTIP_CONTEXT_LMB);
         if (use == null && (InertSeam.TgDefiningClass(item, "attack_self") is Type self && self != typeof(obj_item) || ActsOnAttackSelf(item)))
             use = I18n.T("Use");
-        string alt = Label(context, SCREENTIP_CONTEXT_ALT_LMB);
-        if (alt == null && (InertSeam.TgDefiningClass(item, "click_alt") is Type click && click != typeof(atom) || Dm.truthy(item._listen_lookup?[COMSIG_CLICK_ALT])))
+        // DEVIATION(DV764): tg's line, else the click's written name; none where its tg proc does nothing now; else the generic "Alt use"
+        string alt = Label(context, SCREENTIP_CONTEXT_ALT_LMB) ?? HintNames.Of(user, item, HintNames.AltClick);
+        if (alt == null && !HintNames.DoesNothing(user, item, HintNames.AltClick)
+            && (InertSeam.TgDefiningClass(item, "click_alt") is Type click && click != typeof(atom) || Dm.truthy(item._listen_lookup?[COMSIG_CLICK_ALT])))
             alt = I18n.T("Alt use");
         return (use, alt, user is mob_living_carbon_human && QuickEquips(user, item));
     }

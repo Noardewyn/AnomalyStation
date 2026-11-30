@@ -65,6 +65,53 @@ public partial class obj_machinery_door_poddoor : obj_machinery_door
         return dot;
     }
 
+    // tg: code/game/machinery/doors/poddoor.dm:62
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (held_item == null)
+            return NONE;
+        if (deconstruction == BLASTDOOR_NEEDS_WIRES && held_item is obj_item_stack_cable_coil)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Wire assembly";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (deconstruction == BLASTDOOR_NEEDS_ELECTRONICS && held_item is obj_item_electronics_airlock)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Add electronics";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (deconstruction == BLASTDOOR_FINISHED && held_item is obj_item_assembly_control_blast_door)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Calibrate ID";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        //we do not check for special effects like if they can actually perform the action because they will be told they can't do it when they try,
+        //with feedback on what they have to do in order to do so.
+        object sw__1 = held_item.tool_behaviour;
+        if (Dm.eq(sw__1, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Open panel";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(sw__1, TOOL_CROWBAR))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Remove electronics";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(sw__1, TOOL_WIRECUTTER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Remove wires";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(sw__1, TOOL_WELDER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Disassemble";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
+
     // tg: code/game/machinery/doors/poddoor.dm:91
     public override async DmTask on_craft_completion(DmList components = null, datum_crafting_recipe current_recipe = null, atom crafter = null)
     {

@@ -28,13 +28,11 @@
 /obj/machinery/door/airlock	vv_edit_var	M10+	deferred	admin variable editing and map saving
 /obj/item/lipstick	vv_edit_var	M10+	deferred	admin variable editing and map saving
 /obj/machinery/door/airlock	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/machinery/door/airlock	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 /obj/machinery/door/airlock	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	rust_heretic_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/poddoor	get_save_vars	M10+	deferred	admin variable editing and map saving
-/obj/machinery/door/poddoor	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 ## P4 (M3): turfs, structures, smoothing, spawners, decals, undertile
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
@@ -75,15 +73,9 @@
 # The atmospherics device base, the unary devices, the air vents and the air scrubbers are live; the procs they leave out:
 /obj/machinery/atmospherics/components	get_save_vars	M10+	deferred	admin variable editing and map saving
 /obj/machinery/atmospherics/components/unary/outlet_injector	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
-/obj/machinery/atmospherics/components/trinary/filter	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
-/obj/machinery/atmospherics/components/trinary/mixer	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
-/obj/machinery/atmospherics/components/binary/pump	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
-/obj/machinery/atmospherics/components/binary/volume_pump	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
-/obj/machinery/atmospherics/components/binary/passive_gate	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 ## M4b slice 2: firelocks and fire alarms
 # The firelocks and the fire alarms are live; the procs they leave out:
-/obj/machinery/door/firedoor	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 /obj/machinery/door/firedoor	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## M4b slice 2: air alarms
@@ -245,9 +237,6 @@
 ## M7 supermatter slice (2026-10-20, D163): the crystal, its component, the strategies, the countdown and the warp effect turn live
 /obj/effect/anomaly	vv_edit_var	M10+	deferred	the admins' variable editor making an anomaly immortal stops its countdown (admin tooling, M10+)
 ## M7 slice D172 (the pipes the rapid pipe dispenser dispenses: the pressure gate, the temperature gate, the temperature pump)
-/obj/machinery/atmospherics/components/binary/pressure_valve	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
-/obj/machinery/atmospherics/components/binary/temperature_gate	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
-/obj/machinery/atmospherics/components/binary/temperature_pump	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 ## M7 power monitor slice (S6, D162)
 /obj/machinery/computer	imprint_gps	M10+	deferred	the GPS tag of the circuit board (the GPS component, M10+; only the upload computers and the communications console call it)
 ## M7x slice E (batons, flashes, restraints)
@@ -669,7 +658,6 @@
 /obj/item/newspaper	suicide_act	M10+	deferred	the suicide verb (M10+)
 
 ## Gaps E1a (D327): the anomaly events, the vent clogs
-/obj/item/beacon	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /datum/component/deadchat_control	handle_vv_topic	M10+	deferred	the admins' removal from the variable editor's dropdown (view variables, admin tooling)
 /datum/component/deadchat_control	async_handle_vv_topic	M10+	deferred	the admins' removal from the variable editor's dropdown (view variables, admin tooling)
 

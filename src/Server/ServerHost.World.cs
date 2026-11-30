@@ -1080,7 +1080,8 @@ public sealed partial class ServerHost
                 if (target is obj_item own && viewer.mob is mob owner)
                 {
                     IReadOnlyList<ScreentipHint> tg = hints;
-                    hints = tg.Concat(HintExtras.Clicks(owner, own).Where(c => !tg.Any(h => ChordOf(h) == ChordOf(c)))).ToList();
+                    hints = tg.Concat(HintExtras.Clicks(owner, own).Where(c => !tg.Any(h => ChordOf(h) == ChordOf(c)) && !HintNames.DoesNothing(owner, own, c))
+                        .Select(c => HintNames.Of(owner, own, c) is string named ? c with { Label = named } : c)).ToList(); // DV764's written names
                 }
             }
             else if (target is turf cell)

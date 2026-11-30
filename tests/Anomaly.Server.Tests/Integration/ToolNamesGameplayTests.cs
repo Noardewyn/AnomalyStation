@@ -134,6 +134,46 @@ public class ToolNamesGameplayTests
         Hold(revolver, () => Dm.@new<obj_item_ammo_casing_c357>(body.loc));
         w.Run(Second);
         Assert.Equal("Left click Click", LeftClick(Look(Box(revolver))));
+
+        // a speedloader on the revolver with two chambers emptied: "Load bullets" from its first round, read without making its rounds (the
+        // looked-at box keeps its stored type paths), and the click loads
+        In(w, () =>
+        {
+            foreach (int i in new[] { 1, 2 })
+            {
+                qdel(revolver.magazine.stored_ammo[i] as obj_item_ammo_casing);
+                revolver.magazine.stored_ammo[i] = null;
+            }
+            return 0;
+        });
+        obj_item_ammo_box speedloader = null;
+        Hold(revolver, () => speedloader = Dm.@new<obj_item_ammo_box_speedloader_c357>(body.loc));
+        w.Run(Second);
+        Assert.True(In(w, () => speedloader.stored_ammo[1] is Type), "the box keeps its rounds as type paths until it loads");
+        rounds = Rounds();
+        Assert.Equal("Load bullets Click", LeftClick(Look(Box(revolver))));
+        Assert.True(In(w, () => speedloader.stored_ammo[1] is Type), "looking at the gun made no rounds");
+        Press(revolver);
+        Assert.True(Rounds() > rounds, "the click named Load bullets loaded from the box");
+
+        // a pump shotgun, its tube full with one spent shell: "Load shells" (tg's internal magazine replaces a spent round), and the click does it
+        var shotgun = In(w, () =>
+        {
+            qdel(revolver);
+            var gun = Dm.@new<obj_item_gun_ballistic_shotgun>(body.loc);
+            while (Dm.length(gun.magazine.stored_ammo) < gun.magazine.max_ammo) // the tube topped off past the chambered round
+                gun.magazine.give_round(Dm.@new<obj_item_ammo_casing_shotgun_buckshot>(gun.magazine));
+            var spent = Dm.each<obj_item_ammo_casing>(gun.magazine.ammo_list()).First();
+            spent.loaded_projectile = null;
+            return gun;
+        });
+        bool AnySpent() => In(w, () => Dm.each<obj_item_ammo_casing>(shotgun.magazine.ammo_list()).Any(c => c.loaded_projectile == null));
+        Assert.True(AnySpent());
+        Hold(shotgun, () => Dm.@new<obj_item_ammo_casing_shotgun_buckshot>(body.loc));
+        w.Run(Second);
+        Assert.Equal("Load shells Click", LeftClick(Look(Box(shotgun))));
+        Press(shotgun);
+        Assert.False(AnySpent(), "the click named Load shells replaced the spent shell");
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 }

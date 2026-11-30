@@ -71,8 +71,16 @@ public static class HintNames
         if (!(Dm.eq(gun.bolt_type, BOLT_TYPE_NO_BOLT) || Dm.truthy(gun.internal_magazine)) || gun.magazine is not obj_item_ammo_box_magazine well
             || !Dm.truthy(well.can_load(user)) || !Room(well))
             return false;
-        obj_item_ammo_casing round = tool as obj_item_ammo_casing ?? Dm.each<obj_item_ammo_casing>((tool as obj_item_ammo_box).ammo_list()).FirstOrDefault();
-        return Dm.truthy(well.is_compatible_round(round));
+        // the round tg's try_load tries first (_box_magazine.dm:222), read without the box's ammo_list(), which would make its stored type paths
+        // into casings: a looked-at gun changes nothing. A path is matched as is_compatible_round matches a casing (:193), by its initial caliber.
+        object first = tool is obj_item_ammo_box box ? Enumerable.Range(1, (int)Dm.length(box.stored_ammo)).Select(i => box.stored_ammo[i]).FirstOrDefault(r => r != null) : tool;
+        return first switch
+        {
+            obj_item_ammo_casing round => Dm.truthy(well.is_compatible_round(round)),
+            Type path when typeof(obj_item_ammo_casing).IsAssignableFrom(path) => well.caliber != null
+                ? Dm.eq(well.caliber, Dm.initial(path, (obj_item_ammo_casing p) => p.caliber)) : well.ammo_type == path,
+            _ => false,
+        };
     }
 
     // whether give_round would take a fitting round: a cylinder's empty or spent chamber (_cylinder.dm:41); an internal magazine's free place or,

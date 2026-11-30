@@ -14,6 +14,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- A click on an item that wobbles past the drag threshold and is let go on the same place counts as the click again. /tg/ faithful.
+- Clicking an item in a bag while holding something uses the held item on it (a lighter lights a stored cigarette). /tg/ faithful.
 - Items no longer stay drawn in your hand after moving them to a worn slot (update_held_items() was missing). /tg/ faithful.
 - Biting into food with a pill hidden in it now gives a flavor text warning in chat.
 - Water vapor that condenses on the floor now cleans it and hurts slimes.

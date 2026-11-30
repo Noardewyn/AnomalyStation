@@ -667,6 +667,15 @@ public partial class GameScene
 
     private void SendClick(in ClickTarget clicked, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null)
     {
+        if (clicked.Kind == TargetKind.Screen && clicked.Id == WornBlock.TabId) // DV789: the worn tab opens or closes its block, on the client alone
+        {
+            if (button == ClickButton.Left)
+            {
+                _options.Hud.WornOpen = !_options.Hud.WornOpen;
+                SaveOptions();
+            }
+            return;
+        }
         // D183: with an item in the active hand, a click on a limb of the health doll is a click on the own mob aimed at that limb; slice 4A: a click on
         // the own sprite of the Tab inventory is one on the doll, or on the own mob at the part of the sprite clicked
         bool holds = _viewModel?.HasItem == true;
@@ -927,6 +936,9 @@ public partial class GameScene
                     _session.MouseDown(_target, ClickButton.Middle, modifiers, _aim, App.NowSeconds);
                 ClickAtCrosshair(ClickButton.Middle, modifiers);
                 break;
+            case PlayAction.Point:
+                OnInteractionKey(action); // DV722: Point bound to a mouse button is the Point key
+                break;
         }
     }
 
@@ -987,6 +999,9 @@ public partial class GameScene
         _hudLayer.DragOver = default;
         DragOutcome outcome = _drag.Release(over, App.NowSeconds, out DragRelease release);
         _dragIcon.Visible = false;
+        // tg: code/_onclick/drag_drop.dm:99-101 (is_drag_clickable): an inventory item's drag let go on its own place is its click
+        if (dragged && DragModel.ClicksOnItsOwnPlace(from, _hudLayer.PlaceOf(over)))
+            (dragged, outcome, release) = (false, DragOutcome.Click, DragModel.AsClick(release));
         // slice 4B-2: a drag of an item of the Tab inventory, released over anything (nothing at all is the floor): one move, tg's drop, a use on oneself or nothing
         if (dragged && from.Item != 0)
         {
@@ -1057,6 +1072,10 @@ public partial class GameScene
             case InvSendKind.Examine:
                 // tg's Shift+click on a stored item: the server takes it for an item its own carried storages show (DV696)
                 SendClick(new ClickTarget(TargetKind.Screen, send.Item, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.Shift);
+                break;
+            case InvSendKind.StoredClick:
+                // tg's click on a stored item with the held item (the server takes the screen target for an item its own carried storages show)
+                SendClick(new ClickTarget(TargetKind.Screen, send.Item, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None);
                 break;
             case InvSendKind.WorldClick:
                 // slice 4C-2: an item of the Nearby strip: tg's click on it where it lies, as the world's click on it (tg decides reach)
@@ -1482,7 +1501,7 @@ public partial class GameScene
             action = PlayAction.Inventory;
         if (action is PlayAction.Inventory && _hudLayer?.HumanHud != true)
             action = PlayAction.CursorMode; // another HUD has no inventory overlay: its inventory key is Tab's, as before
-        if (action is PlayAction.CursorMode && _devMenuOpen && !_mouse.CursorMode)
+        if (action is PlayAction.CursorMode && _devMenuOpen && !_mouse.CursorMode && !_cursorKeyLetGo)
         {
             ToggleDevMenuFocus(); // the owner (2026-11-10): the dev menu stays open, Tab gives the mouse to the game and back
             return;
@@ -1491,6 +1510,9 @@ public partial class GameScene
         if (action is PlayAction.CursorMode or PlayAction.Inventory)
         {
             if (InLobby) // the lobby has no view to give the mouse to: a stray Tab would only hide the pointer
+                return;
+            // DEVIATION(DV721): held, the cursor-mode key frees a captured pointer on its press and captures it again on its release (OnKeyUp)
+            if (action == PlayAction.CursorMode && _options.FreeCursorHold && _mouse.CursorMode != _cursorKeyLetGo)
                 return;
             bool was = InventoryShown;
             (bool Cursor, bool Inventory) view = action == PlayAction.CursorMode ? TabInventory.TabPressed(_mouse.CursorMode, was)
@@ -1597,6 +1619,10 @@ public partial class GameScene
                 // tg's shift-click on what is under the crosshair (ShiftClickOn -> examinate), with a modifier held on top of the binding
                 ClickAtCrosshair(ClickButton.Left, KeyBindings.ModifiedClick(PlayAction.Examine, _pressExtraShift, _pressExtraCtrl));
                 break;
+            case PlayAction.Point:
+                // DEVIATION(DV722): Point is a key of its own, sent as tg's shift-middle-click on what is under the crosshair (ShiftMiddleClickOn -> pointed)
+                ClickAtCrosshair(ClickButton.Middle, ClickModifiers.Shift);
+                break;
         }
     }
 
@@ -1670,9 +1696,22 @@ public partial class GameScene
         return false;
     }
 
+    private bool _cursorKeyLetGo; // DV721: OnInteractionKey is being told of the cursor-mode key's release
+
     private void OnKeyUp(InputEventKey key)
     {
         string name = key.PhysicalKeycode.ToString();
+        if (_options.FreeCursorHold && _options.Bindings.Has(PlayAction.CursorMode, name))
+        {
+            if (MouseOwner.HoldReleaseCaptures(_mouse.CursorMode, InventoryShown || WindowsOpen, _drag.Pressed))
+            {
+                _cursorKeyLetGo = true;
+                OnInteractionKey(PlayAction.CursorMode);
+                _cursorKeyLetGo = false;
+            }
+            else if (WindowsOpen && !InventoryShown)
+                _mouse.KeptForWindows(); // DV721: kept free for a window, so closing the last one gives the mouse back
+        }
         // a lone Ctrl or Shift let go with nothing else pressed: its press's action now (ModifierTap), unless a panel took the keys meanwhile
         if (_modifierTap.Release(name, KeyboardTaken || _rig.Mode == CameraMode.Free) is PlayAction tapped && !_console.IsOpen && !_optionsPanel.IsOpen && !SayOpen && !_escMenu.IsOpen)
         {
@@ -1737,6 +1776,14 @@ public partial class GameScene
         if (_leaving || EditorOn || @event is not InputEventKey { Pressed: true, Echo: false, ShiftPressed: false } key
             || (key.PhysicalKeycode != Key.Escape && !_options.Bindings.Has(PlayAction.CursorMode, key.PhysicalKeycode.ToString())))
             return;
+        // DEVIATION(DV203): Esc closes Settings when it is open, the top window, before a focused control or the Esc menu under it takes the key
+        // (the panel's own key capture, a child, has already taken an Esc that cancels a binding); the mouse goes back as the Settings key's close does
+        if (key.PhysicalKeycode == Key.Escape && _optionsPanel.IsOpen)
+        {
+            _optionsPanel.Visible = false;
+            GetViewport().SetInputAsHandled();
+            return;
+        }
         if (TextFieldTyping)
         {
             BackToGame();

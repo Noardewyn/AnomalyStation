@@ -53,7 +53,7 @@ public partial class OptionsPanel : PanelContainer
         chrome.MinSize = new Vector2(420, 300);
         var column = new VBoxContainer();
         AddChild(column);
-        column.AddChild(MenuStyle.Restyle(chrome.TitleBar("Settings", () => Visible = false)));
+        column.AddChild(_titleBar = MenuStyle.Restyle(chrome.TitleBar("Settings", () => Visible = false))); // DV740: retinted with the theme
         var tabs = new TabContainer { SizeFlagsVertical = SizeFlags.ExpandFill };
         column.AddChild(tabs);
         column.AddChild(chrome.Grip());
@@ -106,6 +106,21 @@ public partial class OptionsPanel : PanelContainer
 
         VBoxContainer controls = Tab(tabs, "Controls");
         controls.AddChild(Slider("Mouse sensitivity", 1, 60, 1, options.MouseSensitivity * 10000, v => options.MouseSensitivity = (float)(v / 10000.0), string.Empty));
+        // DV720: a preset loads its keys over the player's, as "Default keys" does; Default is the port's own keys
+        var preset = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
+        preset.AddItem("SS14-style (default)");
+        preset.AddItem("Classic TG");
+        preset.Selected = (int)options.ControlPreset;
+        preset.ItemSelected += index => Apply(() =>
+        {
+            options.LoadControlPreset((ControlPreset)index);
+            RefreshBindings();
+        });
+        controls.AddChild(Tip(Row("Control preset", preset),
+            "Switches between two key sets, each keeping your own changes: SS14-style is the game's default keys, Classic TG the keys from before 1.17 (V examines, R throws, H pulls, U rests, the digits use the action buttons). 'Default keys' puts back the stock keys of the set in use only."));
+        controls.AddChild(Tip(Check("Hold for free cursor", options.FreeCursorHold, v => options.FreeCursorHold = v), // DV721
+            "The cursor-mode key (Tab) frees the mouse only while you hold it, instead of switching on and off. Works with either preset."));
+
         controls.AddChild(Heading("Keys: click an action, then press a key or a mouse button"));
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
         {
@@ -123,7 +138,7 @@ public partial class OptionsPanel : PanelContainer
         var defaults = new Button { Text = "Default keys", SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         defaults.Pressed += () =>
         {
-            _options.Bindings = KeyBindings.Defaults();
+            _options.Bindings = KeyBindings.Preset(_options.ControlPreset);
             RefreshBindings();
             Changed?.Invoke();
         };
@@ -252,45 +267,7 @@ public partial class OptionsPanel : PanelContainer
         speech.AddChild(languages);
         FillRecognitionLanguages(options);
 
-        VBoxContainer ui = Tab(tabs, "Interface");
-        ui.AddChild(Slider("Crosshair size", 50, 400, 10, options.CrosshairScalePercent, v => options.CrosshairScalePercent = (int)v, "%"));
-        ui.AddChild(Check("Minimap (in cursor mode: drag the map to look around, its edge to move it, the wheel zooms)", options.Minimap, v => options.Minimap = v)); // D315
-        ui.AddChild(Slider("Minimap size", 50, 300, 10, options.MinimapSizePercent, v => options.MinimapSizePercent = (int)v, "%"));
-        ui.AddChild(Slider("Minimap text size", 50, 400, 10, options.MinimapTextPercent, v => options.MinimapTextPercent = (int)v, "%"));
-        ui.AddChild(Slider("HUD scale", PlayOptions.MinUiScale, PlayOptions.MaxUiScale, 5, options.UiScalePercent, v => options.UiScalePercent = (int)v, "%"));
-        // the HUD elements' own scales, times the HUD scale, in a framed group of their own
-        var parts = new VBoxContainer();
-        parts.AddThemeConstantOverride("separation", 6);
-        parts.AddChild(new Label { Text = "HUD elements (times the HUD scale)" });
-        (string Text, int Value, Action<int> Set)[] partScales =
-        {
-            ("Hands and hotbar (bottom)", options.BarScalePercent, v => options.BarScalePercent = v),
-            ("Action buttons (top left)", options.ActionsScalePercent, v => options.ActionsScalePercent = v),
-            ("Character status (bottom right)", options.VitalsScalePercent, v => options.VitalsScalePercent = v),
-            ("Buttons (bottom right)", options.CornerScalePercent, v => options.CornerScalePercent = v),
-            ("Status effects (right)", options.AlertsScalePercent, v => options.AlertsScalePercent = v),
-            ("Tooltip beside the cursor", options.TipScalePercent, v => options.TipScalePercent = v),
-            ("Ping and FPS (top right)", options.StatsScalePercent, v => options.StatsScalePercent = v),
-        };
-        foreach ((string text, int value, Action<int> set) in partScales)
-            parts.AddChild(Slider(text, PlayOptions.MinPartScale, PlayOptions.MaxPartScale, 5, value, v => set((int)v), "%"));
-        parts.AddChild(Slider("Chat over the view (chat window closed)", PlayOptions.MinChatLinesScale, PlayOptions.MaxChatLinesScale, 5, options.ChatLinesScalePercent,
-            v => options.ChatLinesScalePercent = (int)v, "%"));
-        var partsFrame = new PanelContainer();
-        partsFrame.AddThemeStyleboxOverride("panel", new StyleBoxFlat
-        {
-            BgColor = new Color(1, 1, 1, 0.04f), BorderColor = new Color(1, 1, 1, 0.18f),
-            BorderWidthLeft = 1, BorderWidthTop = 1, BorderWidthRight = 1, BorderWidthBottom = 1,
-            CornerRadiusTopLeft = 4, CornerRadiusTopRight = 4, CornerRadiusBottomLeft = 4, CornerRadiusBottomRight = 4,
-            ContentMarginLeft = 8, ContentMarginTop = 6, ContentMarginRight = 8, ContentMarginBottom = 8,
-        });
-        partsFrame.AddChild(parts);
-        ui.AddChild(partsFrame);
-        ui.AddChild(Slider("Windows and tooltips scale (Ctrl+=, Ctrl+-)", PlayOptions.MinWindowScale, PlayOptions.MaxWindowScale, 5, options.WindowScalePercent, v => options.WindowScalePercent = (int)v, "%"));
-        ui.AddChild(Slider("Chat window scale", PlayOptions.MinWindowScale, PlayOptions.MaxWindowScale, 5, options.ChatScalePercent, v => options.ChatScalePercent = (int)v, "%"));
-        ui.AddChild(Slider("Windows and chat opacity", 10, 100, 5, options.WindowOpacityPercent, v => options.WindowOpacityPercent = (int)v, "%"));
-        ui.AddChild(Slider("HUD text opacity (top right corner, camera mode)", 10, 100, 5, options.HudTextOpacityPercent, v => options.HudTextOpacityPercent = (int)v, "%"));
-        ui.AddChild(Slider("Radial menu opacity", 10, 100, 5, options.RadialOpacityPercent, v => options.RadialOpacityPercent = (int)v, "%"));
+        BuildInterfaceTab(Tab(tabs, "Interface"), options); // OptionsPanel.Interface.cs: its sections and each feature's rows
 
         VBoxContainer access = Tab(tabs, "Accessibility");
         var palette = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -312,6 +289,7 @@ public partial class OptionsPanel : PanelContainer
         Vector2 screen = GetViewportRect().Size;
         var size = new Vector2(600, 620);
         chrome.Place((screen - size) / 2f, size);
+        ApplyInterfaceTheme(); // DV740: the theme already in use (a later round of the same run raises no change)
         _building = false;
     }
 
@@ -468,6 +446,18 @@ public partial class OptionsPanel : PanelContainer
         label.AddThemeFontSizeOverride("font_size", 17);
         label.AddThemeColorOverride("font_color", new Color(0.75f, 0.9f, 1f));
         return label;
+    }
+
+    // a short label's explanation as hover text on the whole row and the control in it
+    private static T Tip<T>(T row, string text) where T : Control
+    {
+        row.TooltipText = text;
+        foreach (Node child in row.GetChildren())
+        {
+            if (child is Control control && control is not Label)
+                control.TooltipText = text;
+        }
+        return row;
     }
 
     // a switch, which reads as on or off on the dark panel (the theme's empty check box hardly shows there)

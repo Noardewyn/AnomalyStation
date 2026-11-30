@@ -1,5 +1,6 @@
 using Godot;
 using Anomaly.Client.Hud.Maptext;
+using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Maptext;
 using Anomaly.Protocol;
 
@@ -46,11 +47,12 @@ public partial class TooltipView : Control
         }
 
         scale = Mathf.Max(0.5f, scale);
-        if (_box == null || tooltip.Text != _laidText || tooltip.Theme != _laidTheme || !Mathf.IsEqualApprox(scale, _laidScale))
+        string theme = HudArt.TooltipTheme(tooltip.Theme); // DV741: the interface theme's style, while it is one of tg's
+        if (_box == null || tooltip.Text != _laidText || theme != _laidTheme || !Mathf.IsEqualApprox(scale, _laidScale))
         {
-            _box = TooltipLayout.Place(tooltip.Text, tooltip.Theme, new ScaledMetrics(_fonts, scale));
+            _box = TooltipLayout.Place(tooltip.Text, theme, new ScaledMetrics(_fonts, scale));
             _laidText = tooltip.Text;
-            _laidTheme = tooltip.Theme;
+            _laidTheme = theme;
             _laidScale = scale;
             QueueRedraw();
         }

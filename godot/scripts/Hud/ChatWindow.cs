@@ -100,6 +100,30 @@ public sealed partial class ChatWindow : Control
     /// <summary>The input row has the keyboard: the game gets no keys.</summary>
     public bool Typing => Visible && _edit.HasFocus();
 
+    // DV740: the chat's chrome, retinted when the interface theme changes; message colours keep their meaning
+    private StyleBoxFlat _frameBg, _barBg, _field, _fieldFocus;
+    private Label _title;
+    private Button _close;
+
+    // DV740: the window's frame, title bar, title, close button and input in the interface theme's colours; Classic is tgui's default theme, as
+    // the chat was drawn before (its colours were read from tgui's default palette)
+    private void ApplyTheme()
+    {
+        TguiTheme.Palette p = UiPresentationPalette.For(InterfaceThemes.Current) is { } theme ? TguiTheme.OfPresentation(theme) : TguiTheme.Nanotrasen;
+        _frameBg.BgColor = p.WindowBg;
+        _barBg.BgColor = p.TitleBarBg;
+        _title.AddThemeColorOverride("font_color", p.TitleText);
+        _close.AddThemeColorOverride("font_color", p.TitleText);
+        _field.BgColor = _fieldFocus.BgColor = p.InputBg;
+        _field.BorderColor = p.InputBorder.Darkened(0.35f);
+        _fieldFocus.BorderColor = p.InputBorder;
+        _edit.AddThemeColorOverride("font_color", p.Text);
+    }
+
+    public override void _EnterTree() => InterfaceThemes.Changed += ApplyTheme;
+
+    public override void _ExitTree() => InterfaceThemes.Changed -= ApplyTheme;
+
     public override void _Ready()
     {
         Name = "ChatWindow";
@@ -107,7 +131,7 @@ public sealed partial class ChatWindow : Control
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
 
         _frame = new Panel { MouseFilter = MouseFilterEnum.Stop };
-        StyleBoxFlat bg = TguiRender.Flat(TguiTheme.WindowBg, 0);
+        StyleBoxFlat bg = _frameBg = TguiRender.Flat(TguiTheme.WindowBg, 0);
         bg.SetBorderWidthAll(1);
         bg.BorderColor = new Color(0, 0, 0, 0.6f);
         bg.ShadowColor = new Color(0, 0, 0, 0.45f);
@@ -125,16 +149,16 @@ public sealed partial class ChatWindow : Control
 
         // tgui's title bar: the title and the close button; dragging it moves the window.
         var bar = new PanelContainer { MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.Move, CustomMinimumSize = new Vector2(0, (float)TguiWindows.TitleBarHeight) };
-        bar.AddThemeStyleboxOverride("panel", TguiRender.Flat(TguiTheme.TitleBarBg, 0));
+        bar.AddThemeStyleboxOverride("panel", _barBg = TguiRender.Flat(TguiTheme.TitleBarBg, 0));
         bar.GuiInput += OnTitleInput;
         _bar = bar;
         var titleRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        Label title = TguiRender.Text("  Chat", null, false, 14, null);
+        Label title = _title = TguiRender.Text("  Chat", null, false, 14, null);
         title.AddThemeColorOverride("font_color", TguiTheme.TitleText);
         title.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         title.MouseFilter = MouseFilterEnum.Ignore;
         titleRow.AddChild(title);
-        var close = new Button { Text = "✕", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Close" };
+        var close = _close = new Button { Text = "✕", FocusMode = FocusModeEnum.None, Flat = true, CustomMinimumSize = new Vector2(32, 0), TooltipText = "Close" };
         close.AddThemeColorOverride("font_color", TguiTheme.TitleText);
         close.AddThemeColorOverride("font_hover_color", TguiTheme.Hex("#ff6060"));
         TguiRender.BareCloseButton(close);
@@ -235,16 +259,17 @@ public sealed partial class ChatWindow : Control
             CustomMinimumSize = new Vector2(0, 24),
             PlaceholderText = "Type here; Enter sends, Tab or Esc returns to the game, Shift+Tab: channel",
         };
-        StyleBoxFlat field = TguiRender.Flat(TguiTheme.InputBg, 2);
+        StyleBoxFlat field = _field = TguiRender.Flat(TguiTheme.InputBg, 2);
         field.SetBorderWidthAll(1);
         field.BorderColor = TguiTheme.InputBorder.Darkened(0.35f);
         field.ContentMarginLeft = field.ContentMarginRight = 4;
-        StyleBoxFlat focus = (StyleBoxFlat)field.Duplicate();
+        StyleBoxFlat focus = _fieldFocus = (StyleBoxFlat)field.Duplicate();
         focus.BorderColor = TguiTheme.InputBorder;
         _edit.AddThemeStyleboxOverride("normal", field);
         _edit.AddThemeStyleboxOverride("focus", focus);
         _edit.AddThemeColorOverride("font_color", TguiTheme.Text);
         _edit.AddThemeFontSizeOverride("font_size", LogFontSize);
+        ApplyTheme(); // DV740: the theme already chosen
         _edit.TextChanged += OnTextChanged;
         _edit.FocusEntered += () =>
         {

@@ -244,6 +244,12 @@ public sealed class IconSheet : IIcon
         }
     }
 
+    // DV741: the sheet a state this one lacks is drawn from (the server's HUD style sheet behind the theme's); null for a plain sheet
+    private IconSheet _fallback;
+
+    /// <summary>DV741: this sheet's states and pictures, with any state it lacks drawn from <paramref name="fallback"/>.</summary>
+    public IconSheet WithFallback(IconSheet fallback) => new(States, Width, Height, _sheet) { _fallback = fallback };
+
     /// <summary>The first state of that name (BYOND's lookup); movement states only when no plain state has the name.</summary>
     public bool TryGetState(string name, out IIconState state)
     {
@@ -255,7 +261,7 @@ public sealed class IconSheet : IIcon
             return true;
         }
         state = null;
-        return false;
+        return _fallback != null && _fallback.TryGetState(name, out state);
     }
 
     /// <summary>The metadata of a state (null when there is none).</summary>

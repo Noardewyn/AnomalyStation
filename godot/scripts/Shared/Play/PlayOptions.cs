@@ -266,6 +266,22 @@ public enum PlayAction : byte
 
     /// <summary>ui-overhaul.md section 15 (DV698, Space Station 14's OpenAbilitiesMenu) [K]: opens and closes the actions menu, which frees the cursor while open.</summary>
     ActionsMenu,
+
+    /// <summary>
+    /// DV722: points at what the crosshair is on, tg's Shift-middle-click (<c>ShiftMiddleClickOn</c>, pointed), as its own bindable key. Unbound by
+    /// default, where Shift with the middle click still points; bound to the middle button it takes it from <see cref="MiddleClick"/> (swap hands
+    /// keeps <see cref="SwapHand"/>).
+    /// </summary>
+    Point, // DEVIATION(DV722): tg points with Shift+middle-click only
+}
+
+/// <summary>DV720: a named key layout the player can load in Settings. Default is the port's own, SS14-style keys (<see cref="KeyBindings.Defaults"/>).</summary>
+public enum ControlPreset : byte
+{
+    Default,
+
+    /// <summary>tg's keys as the port had them before the SS14-style defaults (<see cref="KeyBindings.ClassicTg"/>).</summary>
+    ClassicTg,
 }
 
 /// <summary>The colourblind palettes of the health HUD (D70: the colours of medical parameters are never the only carrier).</summary>
@@ -383,6 +399,44 @@ public sealed class KeyBindings
         return b;
     }
 
+    /// <summary>The layout a control preset loads.</summary>
+    public static KeyBindings Preset(ControlPreset preset) => preset switch
+    {
+        ControlPreset.ClassicTg => ClassicTg(),
+        _ => Defaults(),
+    };
+
+    /// <summary>
+    /// DEVIATION(DV720): the Classic TG preset: the keys from before the SS14-style defaults (U rests, C switches walk and run, R throws, E quick
+    /// equips, V examines, H pulls, the digits click the action buttons), each taken from the newer action that has it now. Those actions (the
+    /// world interact key, the hotbar's 1 to 9, the language, navigate and actions menus) are left for the player to bind; the rest keep the default.
+    /// </summary>
+    public static KeyBindings ClassicTg()
+    {
+        KeyBindings b = Defaults();
+        b.Claim(PlayAction.Rest, "U");
+        b.Claim(PlayAction.ToggleMoveIntent, "C");
+        b.Claim(PlayAction.ThrowMode, "R");
+        b.Claim(PlayAction.QuickEquip, "E");
+        b.Claim(PlayAction.Examine, "V");
+        b.Claim(PlayAction.StopPulling, "Delete");
+        b.Claim(PlayAction.Pull, "H");
+        b.Claim(PlayAction.Radio, "Y");
+        b.Claim(PlayAction.Me, "M");
+        b.Claim(PlayAction.Ooc, "O");
+        b.Claim(PlayAction.EmoteWheel, "J");
+        b.Claim(PlayAction.ViewPetCommands, "Shift");
+        for (int n = 1; n <= 9; n++)
+            b.Claim((PlayAction)((int)PlayAction.ActionButton1 + n - 1), "Key" + n, "Kp" + n);
+        b.Claim(PlayAction.Names, "F3");
+        b.Claim(PlayAction.DebugHud, "F4");
+        b.Claim(PlayAction.HideInterface, "F6");
+        b.Claim(PlayAction.Flashlight, "L");
+        b.Claim(PlayAction.Scoreboard, "K");
+        b.Claim(PlayAction.Fullscreen, "F12");
+        return b;
+    }
+
     /// <summary>The keys of <paramref name="action"/>, in the order they were bound.</summary>
     public IReadOnlyList<string> KeysOf(PlayAction action) => _keys[action];
 
@@ -493,13 +547,15 @@ public sealed class KeyBindings
     /// ui-overhaul.md section 5: the binding name the options panel records for <paramref name="button"/> pressed for <paramref name="action"/>, or
     /// null when the panel does not take that press (it keeps waiting): a plain button for the three click actions only (a modifier held then is
     /// not recorded); for Examine and Pull the left button with Shift, Ctrl or both, the one whose whole click (press, release, cursor mode's
-    /// drag) the game handles as tg's left click, so they never take a button from a click action; for any other action nothing from the mouse.
+    /// drag) the game handles as tg's left click, so they never take a button from a click action; for Point (DV722) the plain middle button; for any
+    /// other action nothing from the mouse.
     /// </summary>
     public static string MouseBindingName(PlayAction action, string button, bool shift, bool ctrl) => action switch
     {
         PlayAction.PrimaryClick or PlayAction.SecondaryClick or PlayAction.MiddleClick => button,
         PlayAction.Examine or PlayAction.Pull or PlayAction.QuickTransfer when button == "MouseLeft" && (shift || ctrl) => NameOf(button, shift, ctrl),
         PlayAction.MovePulled when button == "MouseRight" && (shift || ctrl) => NameOf(button, shift, ctrl), // slice 4E: the right button with a modifier
+        PlayAction.Point when button == "MouseMiddle" && !shift && !ctrl => button, // DV722: the plain middle button, taken from the middle click
         _ => null,
     };
 
@@ -642,6 +698,7 @@ public sealed class KeyBindings
         PlayAction.Pull => "Pull what the crosshair points at",
         PlayAction.Scoreboard => "Scoreboard (deathmatch, while held)",
         PlayAction.QuickTransfer => "Quick transfer (an item of the Tab inventory to the hand, a held one into the backpack)",
+        PlayAction.Point => "Point (at what is under the crosshair)",
         PlayAction.WorldInteract => "Interact (an empty hand's use of what the crosshair points at)",
         PlayAction.AltInteract => "Alt-click what the crosshair points at",
         PlayAction.AltUseInHand => "Alt-click the item in hand",
@@ -937,6 +994,30 @@ public sealed class PlayOptions
     /// <summary>Radians of view turn per pixel of mouse movement.</summary>
     public float MouseSensitivity { get; set; } = 0.0025f;
 
+    /// <summary>DEVIATION(DV721): the cursor-mode key frees the pointer only while it is held; off (the default), the key toggles cursor mode.</summary>
+    public bool FreeCursorHold { get; set; }
+
+    /// <summary>DV720: the preset in use; <see cref="Bindings"/> is its layout, with the player's own changes.</summary>
+    public ControlPreset ControlPreset { get; private set; }
+
+    /// <summary>
+    /// DV720: switches to a preset's own layout, as the player left it (its stock keys the first time it is chosen), keeping the other preset's
+    /// layout for switching back; only "Default keys" puts a preset's stock keys back.
+    /// </summary>
+    public void LoadControlPreset(ControlPreset preset)
+    {
+        ControlPreset = preset;
+        if (preset == ControlPreset.ClassicTg)
+            _classicKeys ??= KeyBindings.ClassicTg();
+    }
+
+    // DV720: each preset's layout: the default one is the file's bind.* lines, as before the presets; Classic TG's its classic_tg_bind.* lines,
+    // made from its stock keys the first time it is chosen
+    private KeyBindings _defaultKeys = KeyBindings.Defaults(), _classicKeys;
+
+    /// <summary>The words of a control preset in the file.</summary>
+    public static string ControlPresetId(ControlPreset preset) => preset == ControlPreset.ClassicTg ? "classic_tg" : "default";
+
     /// <summary>D288: the graphics preset, low, medium, high or max, or <see cref="RenderPreset.CustomName"/> for <see cref="CustomGraphics"/>.</summary>
     public string Quality { get; set; } = "medium";
 
@@ -971,11 +1052,27 @@ public sealed class PlayOptions
     /// </summary>
     public float ItemScale { get; set; } = WorldScale.DefaultItemScale;
 
+    /// <summary>DV740: the interface theme; Classic (the default) changes nothing.</summary>
+    public UiTheme Theme { get; set; }
+
     /// <summary>The key bindings.</summary>
-    public KeyBindings Bindings { get; set; } = KeyBindings.Defaults();
+    public KeyBindings Bindings
+    {
+        get => ControlPreset == ControlPreset.ClassicTg ? _classicKeys : _defaultKeys;
+        set
+        {
+            if (ControlPreset == ControlPreset.ClassicTg)
+                _classicKeys = value;
+            else
+                _defaultKeys = value;
+        }
+    }
 
     /// <summary>The dev menu's settings (<c>dev.NAME</c> lines; the owner, 2026-10-14).</summary>
     public DevMenuOptions Dev { get; set; } = new();
+
+    /// <summary>The HUD's own options (<c>hud.NAME</c> lines, none at their defaults).</summary>
+    public HudOptions Hud { get; set; } = new();
 
     /// <summary>
     /// M5 slice 3 (D148): where the player dragged each kind of tgui window (tg's interface name to its top left in screen pixels),
@@ -1161,6 +1258,11 @@ public sealed class PlayOptions
         var sb = new StringBuilder();
         sb.Append("# Anomaly Station client options (docs/ai/specs/apps.md section 2); edit here or in the options panel (F10 by default)\n");
         sb.Append("options_version=").Append(FileVersion.ToString(c)).Append('\n');
+        // DV720: the preset in use, no line for the default (Parse applies it after the bind.* lines, wherever it stands)
+        if (ControlPreset != ControlPreset.Default)
+            sb.Append("control_preset=").Append(ControlPresetId(ControlPreset)).Append('\n');
+        if (FreeCursorHold)
+            sb.Append("free_cursor=hold\n"); // DV721: no line for the default, toggle
         sb.Append("head_bob=").Append(HeadBob ? "true" : "false").Append('\n');
         sb.Append("player_names=").Append(PlayerNames ? "true" : "false").Append('\n');
         sb.Append("show_stats=").Append(ShowStats ? "true" : "false").Append('\n');
@@ -1190,6 +1292,8 @@ public sealed class PlayOptions
         sb.Append("hud_stats_scale=").Append(StatsScalePercent.ToString(c)).Append('\n');
         sb.Append("hud_tooltip_scale=").Append(TipScalePercent.ToString(c)).Append('\n');
         sb.Append("window_scale=").Append(WindowScalePercent.ToString(c)).Append('\n');
+        if (Theme != UiTheme.Classic)
+            sb.Append("ui_theme=").Append(InterfaceColors.IdOf(Theme)).Append('\n'); // DV740: the default writes no line
         sb.Append("chat_scale=").Append(ChatScalePercent.ToString(c)).Append('\n');
         sb.Append("chat_lines_scale=").Append(ChatLinesScalePercent.ToString(c)).Append('\n');
         sb.Append("window_opacity=").Append(WindowOpacityPercent.ToString(c)).Append('\n');
@@ -1236,6 +1340,7 @@ public sealed class PlayOptions
         sb.Append("item_scale=").Append(ItemScale.ToString("0.##", c)).Append('\n');
         sb.Append("mouse_sensitivity=").Append(MouseSensitivity.ToString("0.#####", c)).Append('\n');
         Dev.AppendTo(sb);
+        Hud.AppendTo(sb);
         if (WindowScreen.Width > 0 && WindowScreen.Height > 0)
             sb.Append("window_screen=").Append(WindowScreen.Width.ToString(c)).Append(',').Append(WindowScreen.Height.ToString(c)).Append('\n');
         foreach (KeyValuePair<string, (int X, int Y)> window in WindowPositions.OrderBy(w => w.Key, StringComparer.Ordinal))
@@ -1245,7 +1350,10 @@ public sealed class PlayOptions
         foreach (KeyValuePair<string, int> window in WindowScales.OrderBy(w => w.Key, StringComparer.Ordinal))
             sb.Append("window_scale.").Append(window.Key).Append('=').Append(window.Value.ToString(c)).Append('\n');
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
-            sb.Append("bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', Bindings.KeysOf(action))).Append('\n');
+            sb.Append("bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _defaultKeys.KeysOf(action))).Append('\n');
+        if (_classicKeys != null) // DV720: Classic TG's layout, once it was chosen
+            foreach (PlayAction action in Enum.GetValues<PlayAction>())
+                sb.Append("classic_tg_bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _classicKeys.KeysOf(action))).Append('\n');
         return sb.ToString();
     }
 
@@ -1255,6 +1363,7 @@ public sealed class PlayOptions
         var options = new PlayOptions();
         if (string.IsNullOrEmpty(text))
             return options;
+        string presetLine = null, preset = null;
         foreach (string raw in text.Split('\n'))
         {
             string line = raw.Trim();
@@ -1268,10 +1377,14 @@ public sealed class PlayOptions
             }
             string key = line.Substring(0, equals).Trim();
             string value = line.Substring(equals + 1).Trim();
-            if (!options.TrySet(key, value, out string problem))
+            if (key == "control_preset")
+                (presetLine, preset) = (line, value); // DV720: last, so the bind.* lines and their upgrade are the default layout's wherever it stands
+            else if (!options.TrySet(key, value, out string problem))
                 errors?.Add($"'{line}': {problem}");
         }
         options.Upgrade();
+        if (preset != null && !options.TrySet("control_preset", preset, out string presetProblem))
+            errors?.Add($"'{presetLine}': {presetProblem}");
         return options;
     }
 
@@ -1399,6 +1512,17 @@ public sealed class PlayOptions
                     return true;
                 }
                 problem = $"expected {MinWindowScale} to {MaxWindowScale}";
+                return false;
+            case "ui_theme":
+                foreach (UiTheme theme in Enum.GetValues<UiTheme>())
+                {
+                    if (InterfaceColors.IdOf(theme) == value)
+                    {
+                        Theme = theme;
+                        return true;
+                    }
+                }
+                problem = "expected one of " + string.Join(", ", Enum.GetValues<UiTheme>().Select(InterfaceColors.IdOf));
                 return false;
             case "chat_scale":
                 if (int.TryParse(value, NumberStyles.None, c, out int chatScale) && chatScale >= MinWindowScale && chatScale <= MaxWindowScale)
@@ -1622,6 +1746,25 @@ public sealed class PlayOptions
                 }
                 problem = $"expected a scale from {WorldScale.MinItemScale} to {WorldScale.MaxItemScale}";
                 return false;
+            case "control_preset":
+                foreach (ControlPreset choice in Enum.GetValues<ControlPreset>())
+                {
+                    if (ControlPresetId(choice) == value)
+                    {
+                        LoadControlPreset(choice);
+                        return true;
+                    }
+                }
+                problem = "expected default or classic_tg";
+                return false;
+            case "free_cursor":
+                if (value is "toggle" or "hold")
+                {
+                    FreeCursorHold = value == "hold";
+                    return true;
+                }
+                problem = "expected toggle or hold";
+                return false;
             case "mouse_sensitivity":
                 if (float.TryParse(value, NumberStyles.Float, c, out float sensitivity) && sensitivity > 0.0002f && sensitivity < 0.05f)
                 {
@@ -1633,8 +1776,12 @@ public sealed class PlayOptions
         }
         if (name.StartsWith("bind.", StringComparison.Ordinal))
             return TrySetBinding(name.Substring(5), value, out problem);
+        if (name.StartsWith("classic_tg_bind.", StringComparison.Ordinal)) // DV720
+            return TrySetBinding(name.Substring(16), value, out problem, _classicKeys ??= KeyBindings.ClassicTg());
         if (name.StartsWith("dev.", StringComparison.Ordinal))
             return Dev.TrySet(name.Substring(4), value, out problem);
+        if (name.StartsWith("hud.", StringComparison.Ordinal))
+            return Hud.TrySet(name.Substring(4), value, out problem);
         if (name.StartsWith("window.", StringComparison.Ordinal))
             return TrySetWindow(name.Substring(7), value, out problem);
         if (name.StartsWith("window_size.", StringComparison.Ordinal))
@@ -1716,7 +1863,9 @@ public sealed class PlayOptions
         return false;
     }
 
-    public bool TrySetBinding(string id, string keys, out string problem)
+    public bool TrySetBinding(string id, string keys, out string problem) => TrySetBinding(id, keys, out problem, Bindings);
+
+    private static bool TrySetBinding(string id, string keys, out string problem, KeyBindings bindings)
     {
         problem = null;
         PlayAction? action = KeyBindings.ActionOfId(id);
@@ -1737,7 +1886,7 @@ public sealed class PlayOptions
             }
             list.Add(part);
         }
-        Bindings.Claim(action.Value, list.ToArray());
+        bindings.Claim(action.Value, list.ToArray());
         return true;
     }
 

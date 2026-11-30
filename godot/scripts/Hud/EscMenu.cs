@@ -1,5 +1,6 @@
 using Godot;
 using Anomaly.Client.Hud.Maptext;
+using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Maptext;
 using Anomaly.Protocol;
 
@@ -51,6 +52,8 @@ public partial class EscMenu : Control
     private Image _screenshot;
     private ulong _nextReportMsec;
     private bool _formOnly;
+    private UiTheme _theme; // DV740: the interface theme read when the menu opened
+    private MenuStyle.Look _look = MenuStyle.ColorsOf(UiTheme.Classic);
 
     public bool IsOpen => Visible;
 
@@ -118,6 +121,16 @@ public partial class EscMenu : Control
     /// <summary>Opens the menu; with <paramref name="bugReportOnly"/> only its bug report form (the lobby's corner button, D283), which closes the menu when done.</summary>
     public void Open(bool bugReportOnly = false)
     {
+        // DV740: the panel, the buttons, the headings and the report's status line in the interface theme (Classic: the menu's own gold)
+        _theme = InterfaceThemes.Current;
+        _look = MenuStyle.ColorsOf(_theme);
+        _panel.AddThemeStyleboxOverride("panel", PanelStyle.Dark(2f, _theme));
+        _bugStatus.AddThemeColorOverride("font_color", _look.Accent);
+        foreach (Node node in _bugForm.FindChildren("*", "Button", true, false))
+        {
+            if (node.GetType() == typeof(Button)) // Back and Send, not the attach check box
+                ColorMenuButton((Button)node);
+        }
         _screenshot = GetViewport().GetTexture().GetImage(); // the frame before the menu, for a bug report
         _formOnly = bugReportOnly;
         ShowPage(bugReportOnly ? "bug_report" : "home");
@@ -235,10 +248,10 @@ public partial class EscMenu : Control
         scroll.AddChild(list);
         _page.AddChild(scroll);
         IReadOnlyList<UiValue> admins = _data.Get("admins")?.Items ?? Array.Empty<UiValue>();
-        list.AddChild(Text(admins.Count > 0 ? "Admins" : "No Admins Online!", _titleFont, 25, new Color(1f, 0.85f, 0.4f)));
+        list.AddChild(Text(admins.Count > 0 ? "Admins" : "No Admins Online!", _titleFont, 25, _look.Accent));
         foreach (UiValue admin in admins)
             list.AddChild(PlayerLine(admin));
-        list.AddChild(Text("Players", _titleFont, 25, new Color(1f, 0.85f, 0.4f)));
+        list.AddChild(Text("Players", _titleFont, 25, _look.Accent));
         foreach (UiValue player in _data.Get("players")?.Items ?? Array.Empty<UiValue>())
             list.AddChild(PlayerLine(player));
     }
@@ -374,15 +387,20 @@ public partial class EscMenu : Control
     private Button MenuButton(string text, Action pressed, bool disabled = false)
     {
         var button = new Button { Text = text, Disabled = disabled, Alignment = HorizontalAlignment.Left, CustomMinimumSize = new Vector2(0, 46), FocusMode = FocusModeEnum.None };
-        MenuStyle.StyleButton(button);
         button.AddThemeFontOverride("font", _titleFont);
         button.AddThemeFontSizeOverride("font_size", 32);
-        button.AddThemeColorOverride("font_color", new Color(0.85f, 0.85f, 0.85f));
-        button.AddThemeColorOverride("font_hover_color", new Color(1f, 0.85f, 0.4f));
-        button.AddThemeColorOverride("font_pressed_color", Colors.White);
-        button.AddThemeColorOverride("font_disabled_color", new Color(0.4f, 0.4f, 0.4f));
+        ColorMenuButton(button);
         button.Pressed += pressed;
         return button;
+    }
+
+    private void ColorMenuButton(Button button)
+    {
+        MenuStyle.StyleButton(button, _theme);
+        button.AddThemeColorOverride("font_color", _look.Text);
+        button.AddThemeColorOverride("font_hover_color", _look.Accent);
+        button.AddThemeColorOverride("font_pressed_color", Colors.White);
+        button.AddThemeColorOverride("font_disabled_color", _look.Disabled);
     }
 
     // tg's escape-menu__menu-button--blinking while an admin's reply waits (hasTicketNotification): its text white to red and back in
@@ -401,7 +419,7 @@ public partial class EscMenu : Control
     private Button SmallButton(string text, Action pressed)
     {
         var button = new Button { Text = text, FocusMode = FocusModeEnum.None };
-        MenuStyle.StyleButton(button);
+        MenuStyle.StyleButton(button, _theme);
         button.AddThemeFontOverride("font", _textFont);
         button.AddThemeFontSizeOverride("font_size", 15);
         button.Pressed += pressed;

@@ -35,15 +35,23 @@ public sealed class FixtureModelTests
     public void SourceStatesKeepTheirModels(string icon, string state, string id)
         => Assert.Equal(id, Catalog.Find(icon, state)?.Id);
 
+    // A family's variants share one mount: rule, offset, source size, fit and scale. These were moved up or down on purpose and keep their own
+    // height; across and out from the wall they still mount as their family does.
+    private static readonly HashSet<string> OwnHeight = new() { "warning_sign_space" };
+
     [Fact]
     public void VariantsKeepTheirMountAndScale()
     {
         foreach (var family in Catalog.Entries.Where(e => e.Family.Length > 0).GroupBy(e => e.Family))
         {
-            ModelEntry first = family.First();
-            Assert.All(family, e => Assert.Equal(
-                (first.Rule, first.Offset, first.SourceWidth, first.SourceHeight, first.FitWidth, first.FitHeight, first.Scale),
-                (e.Rule, e.Offset, e.SourceWidth, e.SourceHeight, e.FitWidth, e.FitHeight, e.Scale)));
+            ModelEntry first = family.FirstOrDefault(e => !OwnHeight.Contains(e.Id)) ?? family.First();
+            Assert.All(family, e =>
+            {
+                Vector3 Mount(ModelEntry m) => OwnHeight.Contains(e.Id) ? m.Offset with { Y = 0 } : m.Offset;
+                Assert.Equal(
+                    (first.Rule, Mount(first), first.SourceWidth, first.SourceHeight, first.FitWidth, first.FitHeight, first.Scale),
+                    (e.Rule, Mount(e), e.SourceWidth, e.SourceHeight, e.FitWidth, e.FitHeight, e.Scale));
+            });
         }
     }
 

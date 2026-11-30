@@ -354,6 +354,13 @@ public partial class GameScene : Node3D
         // tg's sprites through the same atlas that draws the pictures; without converted icons the flat stand-in shapes.
         IAppearanceTextures textures = app.Textures ?? (IconPaths.Exists && _entities.Textures != null ? _entities.Textures : new PlaceholderTextures());
         _hudLayer.Bind(_feed.Replica, textures, _options);
+        // DV741: the HUD's art follows the interface theme, at once when the theme changes
+        if (textures is AppearanceTextures themed)
+        {
+            themed.Library.SheetAlias = HudArt.Sheet;
+            _themedTextures = themed;
+            InterfaceThemes.Changed += ForgetHudArt;
+        }
         _hudLayer.DamageTaken += () =>
         {
             _session.Camera.AddShake(0.035f, 0.25f);
@@ -390,13 +397,14 @@ public partial class GameScene : Node3D
         minimapChrome.Place(new Vector2(0.25f, 1.4f) * tile, Vector2.One * MinimapPanel.Side);
         _console = new DevConsolePanel();
         ui.AddChild(_console);
-        _console.Bind(_consoleModel, _options.Bindings, new WindowChrome(_console, "dev_console", _options, SaveOptions));
+        _console.Bind(_consoleModel, () => _options.Bindings, new WindowChrome(_console, "dev_console", _options, SaveOptions));
         _console.Submitted += OnConsoleSubmitted;
         _consoleModel.Interface = InterfaceCommand;
         _optionsPanel = new OptionsPanel();
         ui.AddChild(_optionsPanel);
         _optionsPanel.Bind(_options, new WindowChrome(_optionsPanel, "settings", _options, SaveOptions));
         _optionsPanel.Changed += OnOptionsChanged;
+        InterfaceThemes.Current = _options.Theme; // DV740: the saved theme, for every surface that follows it
         ApplyDevUiScale();
         BuildInteractionUi(ui, textures);
         BuildSpeechUi(ui, (textures as AppearanceTextures)?.Library);
@@ -470,8 +478,21 @@ public partial class GameScene : Node3D
             Input.MouseMode = want;
     }
 
+    // DV741: the pictures drawn from the old sheets go, and the next frame draws them from the theme's
+    private AppearanceTextures _themedTextures;
+
+    private void ForgetHudArt()
+    {
+        _themedTextures?.Clear();
+        _hudLayer?.ForgetArt();
+        _tguiHost?.ForgetIcons();
+    }
+
     public override void _ExitTree()
     {
+        InterfaceThemes.Changed -= ForgetHudArt;
+        if (_themedTextures != null)
+            _themedTextures.Library.SheetAlias = null; // the app's shared textures read every sheet as named outside a round
         App.Instance.HudTextScale = null; // the version tag goes back to the screen's own size
         _playJoining?.Dispose(); // a round the map editor was starting
         _playStarting?.Dispose();
@@ -1205,6 +1226,7 @@ public partial class GameScene : Node3D
 
     private void OnOptionsChanged()
     {
+        InterfaceThemes.Current = _options.Theme; // DV740: the surfaces that follow it retint at once
         ApplyQuality(_options.Graphics);
         ApplyLook();
         ApplyFullscreenResolution();
@@ -1597,10 +1619,8 @@ public partial class GameScene : Node3D
         ChatFeed.Line feedLine = _chat.Add(styled, App.NowSeconds, links, spans, box);
         TranslateChat(entry, feedLine); // D319
         PingOoc(entry);
-        _lastServerText = plain.Replace('\n', ' ');
-        if (_lastServerText.Length > 120)
-            _lastServerText = _lastServerText.Substring(0, 120);
-        GD.Print($"[anomaly] server: {_lastServerText}");
+        _lastServerText = ServerTextLog.OneLine(plain);
+        GD.Print(ServerTextLog.LineOf(plain)); // the whole text: a long chat line or note is in the log as it came
     }
 
     private string Summary()

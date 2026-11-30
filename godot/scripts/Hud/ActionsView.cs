@@ -35,6 +35,9 @@ public partial class ActionsView : Control
     /// <summary>Whether the menu is open.</summary>
     public bool Open { get; private set; }
 
+    /// <summary>DV795: the row draws all nine slots, the empty ones too (the HUD option); set by the scene each frame.</summary>
+    public bool AllSlots { get; set; }
+
     /// <summary>A click on an action: tg's click on its button (the screen object's id).</summary>
     public event Action<long> Use;
 
@@ -149,15 +152,15 @@ public partial class ActionsView : Control
             return;
         Font font = ThemeDB.FallbackFont;
         bool dragging = Mouse.Dragging;
-        // the row: over tg's pictures each slot's states and key cap; while dragging the empty slots too
+        // the row: over tg's pictures each slot's states and key cap; while dragging the empty slots too (DV795: or always, with the option)
         for (int slot = 1; slot <= ActionSlots.Count && slot <= _row.Count; slot++)
         {
-            if (!_slots.Drawn(slot, dragging))
+            if (!_slots.Drawn(slot, dragging, AllSlots))
                 continue;
             HudRect cell = _row[slot - 1];
             long button = _slots.ButtonIn(slot);
             if (button == 0)
-                EmptyCell(cell);
+                EmptyCell(cell, rim: dragging);
             else
                 States(cell, button, font, picture: false);
             Cap(font, cell, slot, button == 0 ? UiTokens.HotbarEmptyCapAlpha : 1f);
@@ -232,12 +235,14 @@ public partial class ActionsView : Control
     public const string NoActions = "No actions";
 
     // An empty slot while dragging: the panels' dark backing and a light rim, under the drop
-    private void EmptyCell(HudRect cell)
+    // an empty slot's backing, with the drop rim while an action is dragged (DV795: an always-shown empty slot has none otherwise)
+    private void EmptyCell(HudRect cell, bool rim = true)
     {
         _back.BgColor = ChatLines.Rgba(UiTokens.StoragePanelBack);
         _back.SetCornerRadiusAll(Math.Max(1, (int)Math.Round(UiTokens.ChipRadius * _unit)));
         DrawStyleBox(_back, R(cell));
-        Rim(cell, UiTokens.InventoryDragRim, Math.Max(1, (int)Math.Round(_unit)));
+        if (rim)
+            Rim(cell, UiTokens.InventoryDragRim, Math.Max(1, (int)Math.Round(_unit)));
     }
 
     // An action's square: its picture (in the menu; the row's is tg's own entry), a toggle's highlight, a cooldown's wheel and tg's count

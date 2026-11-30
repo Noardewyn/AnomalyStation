@@ -429,11 +429,11 @@ void fragment() {
             bottomToTop.Add(new HudDrawn(TabInventory.SpriteId, _panel.Sprite, _spriteShown, 0, 0));
         foreach (Item item in _order)
         {
-            if (!item.Container.Visible || !item.HasSpec && ActionSlotOf(item) == 0 || item.Hidden || !LiveHud.Shown(RoleNow(item), CursorMode))
+            if (!item.Container.Visible || !item.HasSpec && ActionSlotOf(item) == 0 || item.Hidden || !LiveHud.Shown(RoleNow(item), CursorMode) && RoleNow(item) != LiveHudRole.WornSlot)
                 continue;
-            if (RoleNow(item) == LiveHudRole.WornSlot) // slice 4A: the panel's cell is tg's slot for clicks, drags and its tooltip
+            if (RoleNow(item) == LiveHudRole.WornSlot) // slice 4A: the panel's cell is tg's slot for clicks, drags and its tooltip (DV780: or the row's)
             {
-                LiveHud.SlotCellDrawn(_panel.CellAt(item.Cell), _panel.CellUnit, item.Entry.Id, HudPictures.ChildrenOf(_replica, _textures, item.Entry, _lastNow), bottomToTop);
+                LiveHud.SlotCellDrawn(WornRect(item), WornUnit(item), item.Entry.Id, HudPictures.ChildrenOf(_replica, _textures, item.Entry, _lastNow), bottomToTop);
                 continue;
             }
             if (item.Zones.Count > 0)
@@ -462,6 +462,8 @@ void fragment() {
                 bottomToTop.Add(new HudDrawn(item.Entry.Id, item.LastRect, HudPictures.RasterOf(item.Whole.Texture), item.OriginX, item.OriginY,
                     HudPictures.ChildrenOf(_replica, _textures, item.Entry, _lastNow)));
         }
+        if (_root.Visible && _worn.Tab.Width > 0f) // DV789: the worn tab over everything, ours (GameScene opens or closes the block)
+            bottomToTop.Add(new HudDrawn(WornBlock.TabId, _worn.Tab, null, 0, 0));
     }
 
     /// <summary>
@@ -491,6 +493,8 @@ void fragment() {
                 && (ActionSlotOf(item) > 0 || item.LastRect.Top < band && item.LastRect.Left < band * 6)) // section 15: the whole row of slots
                 right = Mathf.Max(right, item.LastRect.Right);
         }
+        if (_options.Hud.ActionRow && _actionRow.Length > 0) // DV795: the row's empty slots are drawn too
+            right = Mathf.Max(right, _actionRow[^1].Right);
         return right;
     }
 
@@ -607,6 +611,36 @@ void fragment() {
 
     private bool _dollShown;
 
+    // DV789: the worn tab and its block this frame; empty without the option, off the human HUD and under Tab
+    private (HudRect Tab, HudRect Block, float Cell, float Gap, float Unit) _worn;
+
+    // A worn slot's cell: the character panel's while it shows (slice 4A); DV789: else the worn tab's open block's; DV780: else the hands' row's at
+    // its ends on the human HUD (empty for any other slot, or without either option)
+    private HudRect WornRect(Item item)
+    {
+        if (_panel.Shown)
+            return _panel.CellAt(item.Cell);
+        if (!_humanHud)
+            return default;
+        HudRect block = WornBlock.CellOf(_worn.Block, _worn.Cell, _worn.Gap, item.Entry.SlotId);
+        return block.Width > 0f ? block : LiveHud.RowStorageCell(_hands, item.Entry.SlotId);
+    }
+
+    private float WornUnit(Item item)
+        => _panel.Shown ? _panel.CellUnit : WornBlock.CellOf(_worn.Block, _worn.Cell, _worn.Gap, item.Entry.SlotId).Width > 0f ? _worn.Unit : _hands.Unit;
+
+    // DV789: tg's own inventory button from the HUD style's sheet (the icon file of tg's toggle entry), in its open or closed state by the option:
+    // tg's own toggle stays expanded behind the scenes (InventoryExpander), so its entry is not drawn
+    private LiveHudView.Picture? WornTabPicture()
+    {
+        long id = ExpandedToggle != 0 ? ExpandedToggle : CollapsedToggle;
+        if (_worn.Tab.Width <= 0f || id == 0 || !_items.TryGetValue(id, out Item toggle) || LiveHud.SlotArt(_replica, toggle.Entry) is not (string icon, _))
+            return null;
+        HudRect at = _worn.Tab;
+        return StatePicture((icon, _options.Hud.WornOpen ? "toggle_active" : "toggle")) is Texture2D art
+            ? new LiveHudView.Picture(art, new Rect2(at.Left, at.Top, at.Width, at.Height)) : null;
+    }
+
     // ui-overhaul.md section 6: where the live HUD's re-placed entries go (slice C: on the human HUD the hands; package 3: the bar's cells; slice 4A:
     // the Tab inventory; slice D: the vitals, the alert chips and the hint strip; slice E: the vitals bare, tg's combat toggle in the corner), what
     // its view draws, and where what stands left of them must end.
@@ -688,7 +722,9 @@ void fragment() {
         bool selfDrag = SelfDrag && !CursorMode;
         string heldName = selfDrag ? Shared.SelfDrag.HintName : leftActive ? Hotbar?.LeftHand : rightActive ? Hotbar?.RightHand : null;
         float named = 0f, hint = human ? HintNatural(UiTokens.BarUnit(metrics), heldName, selfDrag, out named) : 0f;
-        _hands = LiveHud.Hands(metrics, leftActive, rightActive, human ? _layout : default, hint, named, CursorMode);
+        _hands = LiveHud.Hands(metrics, leftActive, rightActive, human ? _layout : default, hint, named, CursorMode, _options.Hud.Hands, _options.Hud.StorageSlots); // DV780
+        _worn = _options.Hud.WornTab && human && !InventoryOpen && _root.Visible ? WornBlock.Places(metrics, _options.Hud.WornOpen) : default; // DV789
+        _view.WornTab = WornTabPicture();
         UpdatePanel(metrics, human);
         UpdateColumn(human);
         UpdateStrip();
@@ -864,6 +900,7 @@ void fragment() {
         ShowOne(_view.StripCells, strip?.Clip ?? default, _stripCells, unit);
         HudRect line = _column.Line;
         _view.Line.Visible = line.Width > 0f && line.Height > 0f;
+        _view.Line.Color = ChatLines.Rgba(HudChrome.StorageLine); // DV740: the interface theme's
         (_view.Line.Position, _view.Line.Size) = (new Vector2(line.Left, line.Top), new Vector2(line.Width, line.Height));
         foreach (Counts c in new[] { _ownTexts, _pinnedTexts, _stripTexts })
             c.End();
@@ -975,28 +1012,29 @@ void fragment() {
         }
         ChatDock = TabInventory.ChatDock(InventoryOpen, human, _panel);
         _panelCells.Clear();
-        if (!_panel.Shown || !_root.Visible)
+        // section 16: tg's slot picture fills the cell, the worn item stays in the cell's picture square (where the HUD pick finds it); DV780: with
+        // the panel closed, the worn slots the hands' row shows at its ends
+        foreach (Item item in _root.Visible ? _wornSlots : Enumerable.Empty<Item>())
         {
-            _view.ShowPanel(_panelCells, 0f, null, default, default, default);
-            return;
-        }
-        // section 16: tg's slot picture fills the cell, the worn item stays in the cell's picture square (where the HUD pick finds it)
-        foreach (Item item in _wornSlots)
-        {
-            if (item.Cell < 0)
+            HudRect rect = WornRect(item);
+            if (rect.Width <= 0f)
                 continue;
             if (_panelCells.Count == _panelScenes.Count)
                 _panelScenes.Add(new LiveHudView.CellScene());
             LiveHudView.CellScene cell = _panelScenes[_panelCells.Count];
-            HudRect rect = _panel.Cells[item.Cell];
             cell.Rect = rect;
-            HudRect art = LiveHud.SlotArtSquare(rect), square = LiveHud.HandPicture(rect, _panel.CellUnit);
+            HudRect art = LiveHud.SlotArtSquare(rect), square = LiveHud.HandPicture(rect, WornUnit(item));
             SlotPictures(item, art, cell.Art, active: false);
             Pictures(item, square, cell.Pictures);
             Overlays(item, art, square, cell.Overlays);
             long worn = InventoryRules.ItemIn(item.Entry); // slice 4B-2: a refused move's blink, a drag's rim
             cell.Look = cell.Look with { Rim = RimOf(worn, new InvPlace(InvKind.Slot, worn, (int)item.Entry.SlotId)) };
             _panelCells.Add(cell);
+        }
+        if (!_panel.Shown || !_root.Visible)
+        {
+            _view.ShowPanel(_panelCells, _panelCells.Count > 0 ? _hands.Unit : 0f, null, default, default, default);
+            return;
         }
         if (SquarePicture(_replica.OwnEntity, _panel.Sprite, out TableRef look, out ComposedRaster raster, out Texture2D sprite, out Rect2 shown, out Rect2 source))
         {
@@ -1230,6 +1268,13 @@ void fragment() {
 
     private static readonly Dictionary<(string Icon, string State), Texture2D> StatePictures = new();
 
+    /// <summary>DV741: drops the slot and item pictures made so far, which are drawn again from the sheets now in use (the HUD art's theme changed).</summary>
+    public void ForgetArt()
+    {
+        StatePictures.Clear();
+        _itemIcons.Clear();
+    }
+
     // An icon state's first picture facing south (a slot's picture is one frame, one direction), made once; null while its icon file is loading or
     // when it has no such state.
     private Texture2D StatePicture((string Icon, string State)? art)
@@ -1427,8 +1472,9 @@ void fragment() {
         // tg's zone selector only while the cursor is free, slice E's hidden buttons never (LiveHud.Shown): hidden, Collect leaves it out too
         // slice E: an entry drawn as a chip draws nothing while it has none (tg fading its hunger bar out: the chip follows the fade's target)
         // slice 4A: a worn slot only in its cell of the character panel (none without the panel, or for a slot the panel does not show)
-        item.Container.Visible = LiveHud.Shown(RoleNow(item), CursorMode) && !(RoleNow(item) == LiveHudRole.Alert && item.Cell >= _chips.Count)
-            && !(RoleNow(item) == LiveHudRole.WornSlot && _panel.CellAt(item.Cell).Width <= 0f);
+        // DV780: the hands' row's worn slots in first person too
+        item.Container.Visible = (LiveHud.Shown(RoleNow(item), CursorMode) || RoleNow(item) == LiveHudRole.WornSlot) && !(RoleNow(item) == LiveHudRole.Alert && item.Cell >= _chips.Count)
+            && !(RoleNow(item) == LiveHudRole.WornSlot && WornRect(item).Width <= 0f);
         if (!item.Container.Visible)
             return;
         float pixelScale = metrics.PixelScale;
@@ -1622,6 +1668,7 @@ void fragment() {
         int actionSlot = ActionSlotOf(item); // section 15: a slotted action button's count in its slot's square
         HudRect? square = actionSlot > 0 && actionSlot <= _actionRow.Length ? _actionRow[actionSlot - 1]
             : role == LiveHudRole.Alert && item.Cell < _chips.Count ? LiveHud.AlertPicture(_chips[item.Cell])
+            : role == LiveHudRole.WornSlot && !_panel.Shown ? LiveHud.HandPicture(WornRect(item), WornUnit(item)) // DV780, DV789: the row's or the worn block's slot
             : LiveHud.VitalSquare(role, _layout) ?? LiveHud.MaptextSquare(role, _hands, _panel, item.Cell);
         HudRect tile = square ?? Place(item, metrics, 32, 32, 0, 0, out _);
         item.Text.Modulate = item.Whole != null && !IsHand(role) ? item.Whole.Modulate : Colors.White;

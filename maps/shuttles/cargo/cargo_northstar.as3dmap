@@ -1,0 +1,64 @@
+anomaly-map 1
+source _maps/shuttles/cargo/cargo_northstar.dmm tg 1d99bd7f
+size 6 11 1
+chunk 32
+default /turf/closed/wall/mineral/plastitanium/survival | /area/shuttle/supply
+
+[chunk 1 1 1]
+1,11: /turf/closed/wall/mineral/plastitanium/survival/nodiagonal | /area/shuttle/supply
+2,11: /turf/closed/wall/mineral/plastitanium/survival/nodiagonal | /area/shuttle/supply
+3,11: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/supply
+4,11: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/supply
+5,11: /turf/closed/wall/mineral/plastitanium/survival/nodiagonal | /area/shuttle/supply
+6,11: /turf/closed/wall/mineral/plastitanium/survival/nodiagonal | /area/shuttle/supply
+1,10: /turf/closed/wall/mineral/plastitanium/survival/nodiagonal | /area/shuttle/supply
+2,10: /obj/machinery/conveyor{dir = 5; id = "QMLoad"} | /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+3,10: /obj/machinery/conveyor{dir = 4; id = "QMLoad"} | /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+4,10: /obj/machinery/conveyor{dir = 4; id = "QMLoad"} | /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+5,10: /obj/machinery/conveyor{dir = 4; id = "QMLoad"} | /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+6,10: /obj/machinery/door/poddoor{id = "QMLoaddoor2"; name = "Supply Dock Loading Door"} | /obj/machinery/conveyor{dir = 4; id = "QMLoad"} | /obj/effect/landmark/flaps_install | /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+2,9: /obj/machinery/conveyor{dir = 9; id = "QMLoad"} | /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+3,9: /obj/machinery/conveyor{dir = 8; id = "QMLoad"} | /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+4,9: /obj/machinery/conveyor{dir = 8; id = "QMLoad"} | /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+5,9: /obj/machinery/conveyor{dir = 8; id = "QMLoad"} | /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+6,9: /obj/machinery/conveyor{dir = 8; id = "QMLoad"} | /obj/machinery/door/poddoor{id = "QMLoaddoor"; name = "Supply Dock Loading Door"} | /obj/effect/landmark/flaps_install | /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+2,8: /obj/effect/turf_decal/tile/brown{dir = 4} | /obj/effect/turf_decal/tile/yellow{dir = 1} | /obj/effect/turf_decal/tile/brown{dir = 8} | /obj/machinery/light/red/directional/west | /turf/open/floor/iron/smooth | /area/shuttle/supply
+3,8: /obj/effect/turf_decal/tile/brown{dir = 4} | /obj/effect/turf_decal/tile/yellow{dir = 1} | /turf/open/floor/iron/smooth | /area/shuttle/supply
+4,8: /obj/effect/turf_decal/tile/brown{dir = 4} | /obj/effect/turf_decal/tile/yellow{dir = 1} | /turf/open/floor/iron/smooth | /area/shuttle/supply
+5,8: /obj/machinery/button/door/directional/east{id = "QMLoaddoor"; name = "Loading Doors"; pixel_y = -8} | /obj/machinery/button/door/directional/east{id = "QMLoaddoor2"; name = "Loading Doors"; pixel_y = 8} | /obj/effect/turf_decal/tile/yellow | /obj/effect/turf_decal/tile/brown{dir = 4} | /obj/effect/turf_decal/tile/yellow{dir = 1} | /obj/machinery/conveyor_switch/oneway{id = "QMLoad"} | /turf/open/floor/iron/smooth | /area/shuttle/supply
+6,8: /turf/closed/wall/mineral/plastitanium/survival/nodiagonal | /area/shuttle/supply
+2,7: /obj/effect/turf_decal/tile/brown{dir = 8} | /obj/effect/turf_decal/tile/yellow{dir = 1} | /turf/open/floor/iron/smooth | /area/shuttle/supply
+3,7: /obj/effect/turf_decal/bot | /turf/open/floor/iron/smooth | /area/shuttle/supply
+4,7: /obj/effect/turf_decal/delivery | /turf/open/floor/iron/smooth | /area/shuttle/supply
+5,7: /obj/effect/turf_decal/tile/yellow | /obj/effect/turf_decal/tile/brown{dir = 4} | /turf/open/floor/iron/smooth | /area/shuttle/supply
+6,7: /obj/effect/mapping_helpers/airlock/access/all/supply/general | /obj/machinery/door/airlock/survival_pod/glass{name = "Supply Shuttle Airlock"} | /obj/docking_port/mobile/supply | /turf/open/floor/catwalk_floor/iron | /area/shuttle/supply
+2,6: /obj/effect/turf_decal/tile/brown{dir = 8} | /obj/effect/turf_decal/tile/yellow{dir = 1} | /turf/open/floor/iron/smooth | /area/shuttle/supply
+3,6: /obj/effect/turf_decal/delivery | /turf/open/floor/iron/smooth | /area/shuttle/supply
+4,6: /obj/effect/turf_decal/bot | /turf/open/floor/iron/smooth | /area/shuttle/supply
+5,6: /obj/effect/turf_decal/tile/yellow | /obj/effect/turf_decal/tile/brown{dir = 4} | /turf/open/floor/iron/smooth | /area/shuttle/supply
+6,6: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/supply
+2,5: /obj/effect/turf_decal/tile/brown{dir = 8} | /obj/effect/turf_decal/tile/yellow{dir = 1} | /obj/machinery/light/red/directional/west | /turf/open/floor/iron/smooth | /area/shuttle/supply
+3,5: /obj/effect/turf_decal/bot | /turf/open/floor/iron/smooth | /area/shuttle/supply
+4,5: /obj/effect/turf_decal/delivery | /turf/open/floor/iron/smooth | /area/shuttle/supply
+5,5: /obj/effect/turf_decal/tile/yellow | /obj/effect/turf_decal/tile/brown{dir = 4} | /turf/open/floor/iron/smooth | /area/shuttle/supply
+6,5: /obj/effect/spawner/structure/window/survival_pod | /turf/open/floor/plating | /area/shuttle/supply
+2,4: /obj/effect/turf_decal/tile/brown{dir = 8} | /obj/effect/turf_decal/tile/yellow | /obj/effect/turf_decal/tile/yellow{dir = 1} | /turf/open/floor/iron/smooth | /area/shuttle/supply
+3,4: /obj/effect/turf_decal/tile/brown{dir = 8} | /obj/effect/turf_decal/tile/yellow | /turf/open/floor/iron/smooth | /area/shuttle/supply
+4,4: /obj/effect/turf_decal/tile/brown{dir = 8} | /obj/effect/turf_decal/tile/yellow | /turf/open/floor/iron/smooth | /area/shuttle/supply
+5,4: /obj/effect/turf_decal/tile/yellow | /obj/effect/turf_decal/tile/brown{dir = 4} | /obj/effect/turf_decal/tile/brown{dir = 8} | /turf/open/floor/iron/smooth | /area/shuttle/supply
+6,4: /turf/closed/wall/mineral/plastitanium/survival/nodiagonal | /area/shuttle/supply
+2,3: /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+3,3: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/survival_pod/spawner/directional/west | /obj/structure/window/reinforced/survival_pod/spawner/directional/north | /turf/open/floor/plating/airless | /area/shuttle/supply
+4,3: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/survival_pod/spawner/directional/east | /obj/structure/window/reinforced/survival_pod/spawner/directional/north | /turf/open/floor/plating/airless | /area/shuttle/supply
+5,3: /turf/open/floor/catwalk_floor/iron_smooth | /area/shuttle/supply
+6,3: /turf/closed/wall/mineral/plastitanium/survival/nodiagonal | /area/shuttle/supply
+2,2: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/survival_pod/spawner/directional/north | /turf/open/floor/plating/airless | /area/shuttle/supply
+3,2: /obj/machinery/power/shuttle_engine/heater{icon_state = "router"} | /turf/open/floor/plating/airless | /area/shuttle/supply
+4,2: /obj/machinery/power/shuttle_engine/heater{icon_state = "router"} | /turf/open/floor/plating/airless | /area/shuttle/supply
+5,2: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/survival_pod/spawner/directional/north | /turf/open/floor/plating/airless | /area/shuttle/supply
+1,1: /turf/template_noop | /area/template_noop
+2,1: /obj/machinery/power/shuttle_engine/propulsion/burst/left | /turf/open/floor/plating/airless | /area/shuttle/supply
+3,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/supply
+4,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/supply
+5,1: /obj/machinery/power/shuttle_engine/propulsion/burst/right | /turf/open/floor/plating/airless | /area/shuttle/supply
+6,1: /turf/template_noop | /area/template_noop

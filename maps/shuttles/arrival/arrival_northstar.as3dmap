@@ -1,0 +1,52 @@
+anomaly-map 1
+source _maps/shuttles/arrival/arrival_northstar.dmm tg 1d99bd7f
+size 11 6 1
+chunk 32
+default /turf/closed/wall/mineral/plastitanium/survival | /area/shuttle/arrival
+
+[chunk 1 1 1]
+1,6: /turf/template_noop | /area/template_noop
+3,5: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/storage/medkit/o2 | /obj/item/clothing/mask/breath | /obj/item/clothing/mask/breath | /obj/item/tank/internals/emergency_oxygen | /obj/item/tank/internals/emergency_oxygen | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+4,5: /obj/structure/chair/comfy/shuttle | /obj/machinery/light/red/directional/north | /turf/open/floor/catwalk_floor/iron_dark | /area/shuttle/arrival
+5,5: /obj/structure/chair/comfy/shuttle | /turf/open/floor/catwalk_floor/iron_dark | /area/shuttle/arrival
+6,5: /obj/machinery/requests_console/directional/north{department = "Arrivals shuttle"; name = "Arrival Shuttle Requests Console"} | /obj/structure/table/reinforced/plastitaniumglass | /obj/item/storage/medkit/regular{pixel_y = 4} | /obj/item/storage/toolbox/emergency | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+7,5: /obj/structure/chair/comfy/shuttle | /turf/open/floor/catwalk_floor/iron_dark | /area/shuttle/arrival
+8,5: /obj/structure/chair/comfy/shuttle | /obj/item/radio/intercom/directional/north | /turf/open/floor/catwalk_floor/iron_dark | /area/shuttle/arrival
+9,5: /obj/structure/closet/firecloset/full | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+10,5: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/structure/window/reinforced/survival_pod/spawner/directional/west | /turf/open/floor/plating/airless | /area/shuttle/arrival
+11,5: /obj/machinery/power/shuttle_engine/propulsion/burst/right{dir = 4} | /turf/open/floor/plating/airless | /area/shuttle/arrival
+1,4: /obj/effect/spawner/structure/window/survival_pod | /obj/structure/fans/tiny/invisible | /turf/open/floor/plating | /area/shuttle/arrival
+2,4: /obj/structure/closet/wardrobe/mixed | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+3,4: /obj/effect/turf_decal/trimline/red/corner | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+4,4: /obj/effect/turf_decal/trimline/red/warning | /turf/open/floor/mineral/plastitanium/pod | /area/shuttle/arrival
+5,4: /obj/effect/turf_decal/trimline/red/warning | /turf/open/floor/mineral/plastitanium/pod | /area/shuttle/arrival
+6,4: /obj/effect/turf_decal/trimline/red/corner | /obj/effect/turf_decal/trimline/red/corner{dir = 8} | /turf/open/floor/mineral/plastitanium/pod | /area/shuttle/arrival
+7,4: /obj/effect/turf_decal/trimline/red/warning | /turf/open/floor/mineral/plastitanium/pod | /area/shuttle/arrival
+8,4: /obj/effect/turf_decal/trimline/red/warning | /turf/open/floor/mineral/plastitanium/pod | /area/shuttle/arrival
+9,4: /obj/effect/turf_decal/trimline/red/corner{dir = 8} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+10,4: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/structure/window/reinforced/survival_pod/spawner/directional/west | /turf/open/floor/plating/airless | /area/shuttle/arrival
+11,4: /obj/machinery/power/shuttle_engine/propulsion{dir = 4} | /obj/docking_port/mobile/arrivals{name = "northstar arrivals shuttle"} | /turf/open/floor/plating/airless | /area/shuttle/arrival
+1,3: /obj/effect/spawner/structure/window/survival_pod | /obj/structure/fans/tiny/invisible | /turf/open/floor/plating | /area/shuttle/arrival
+2,3: /obj/structure/closet/wardrobe/grey | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+3,3: /obj/effect/turf_decal/trimline/red/warning{dir = 4} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+4,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/catwalk_floor/iron_dark | /area/shuttle/arrival
+5,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/catwalk_floor/iron_dark | /area/shuttle/arrival
+6,3: /obj/effect/turf_decal/trimline/red/warning{dir = 8} | /obj/effect/turf_decal/trimline/red/warning{dir = 4} | /turf/open/floor/mineral/plastitanium/pod | /area/shuttle/arrival
+7,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/catwalk_floor/iron_dark | /area/shuttle/arrival
+8,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/catwalk_floor/iron_dark | /area/shuttle/arrival
+9,3: /obj/effect/turf_decal/trimline/red/warning{dir = 8} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+10,3: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/structure/window/reinforced/survival_pod/spawner/directional/west | /turf/open/floor/plating/airless | /area/shuttle/arrival
+11,3: /obj/machinery/power/shuttle_engine/propulsion{dir = 4} | /turf/open/floor/plating/airless | /area/shuttle/arrival
+3,2: /obj/effect/turf_decal/trimline/red/corner{dir = 4} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+4,2: /obj/structure/extinguisher_cabinet/directional/south | /obj/effect/turf_decal/trimline/red/warning{dir = 1} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+5,2: /obj/effect/turf_decal/trimline/red/warning{dir = 1} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+6,2: /obj/effect/turf_decal/trimline/red/corner{dir = 4} | /obj/effect/turf_decal/trimline/red/corner{dir = 1} | /turf/open/floor/mineral/plastitanium/pod | /area/shuttle/arrival
+7,2: /obj/effect/turf_decal/trimline/red/warning{dir = 1} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+8,2: /obj/effect/turf_decal/trimline/red/warning{dir = 1} | /obj/machinery/light/red/directional/south | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+9,2: /obj/effect/turf_decal/trimline/red/corner{dir = 1} | /turf/open/floor/mineral/plastitanium/pod/dark | /area/shuttle/arrival
+10,2: /obj/machinery/power/shuttle_engine/heater{dir = 4} | /obj/structure/window/reinforced/survival_pod/spawner/directional/west | /turf/open/floor/plating/airless | /area/shuttle/arrival
+11,2: /obj/machinery/power/shuttle_engine/propulsion/burst/left{dir = 4} | /turf/open/floor/plating/airless | /area/shuttle/arrival
+1,1: /turf/template_noop | /area/template_noop
+5,1: /obj/effect/spawner/structure/window/survival_pod | /obj/structure/fans/tiny/invisible | /turf/open/floor/plating | /area/shuttle/arrival
+6,1: /obj/machinery/door/airlock/survival_pod/glass{name = "Arrivals Shuttle Airlock"} | /obj/structure/fans/tiny | /turf/open/floor/mineral/plastitanium/pod | /area/shuttle/arrival
+7,1: /obj/effect/spawner/structure/window/survival_pod | /obj/structure/fans/tiny/invisible | /turf/open/floor/plating | /area/shuttle/arrival

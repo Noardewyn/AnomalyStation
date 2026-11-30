@@ -864,6 +864,7 @@ void fragment() {
         ShowOne(_view.StripCells, strip?.Clip ?? default, _stripCells, unit);
         HudRect line = _column.Line;
         _view.Line.Visible = line.Width > 0f && line.Height > 0f;
+        _view.Line.Color = ChatLines.Rgba(HudChrome.StorageLine); // DV740: the interface theme's
         (_view.Line.Position, _view.Line.Size) = (new Vector2(line.Left, line.Top), new Vector2(line.Width, line.Height));
         foreach (Counts c in new[] { _ownTexts, _pinnedTexts, _stripTexts })
             c.End();
@@ -1229,6 +1230,13 @@ void fragment() {
     }
 
     private static readonly Dictionary<(string Icon, string State), Texture2D> StatePictures = new();
+
+    /// <summary>DV741: drops the slot and item pictures made so far, which are drawn again from the sheets now in use (the HUD art's theme changed).</summary>
+    public void ForgetArt()
+    {
+        StatePictures.Clear();
+        _itemIcons.Clear();
+    }
 
     // An icon state's first picture facing south (a slot's picture is one frame, one direction), made once; null while its icon file is loading or
     // when it has no such state.

@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Settings > Interface: themes recolour the HUD, windows and chat, and draw /tg/ sprites across 9 HUD styles, unchanged. Classic is as before.
 - A bindable Point key (on middle click it replaces swap hands; X still swaps), a Classic TG key preset, and hold Tab for a free cursor.
 - Ash can be scooped into a container with space, full containers deny more scooping than their fill limit.
 - Blood can be scooped from the floor and carries its DNA.

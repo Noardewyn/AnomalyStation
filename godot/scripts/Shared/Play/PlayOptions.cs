@@ -1052,6 +1052,9 @@ public sealed class PlayOptions
     /// </summary>
     public float ItemScale { get; set; } = WorldScale.DefaultItemScale;
 
+    /// <summary>DV740: the interface theme; Classic (the default) changes nothing.</summary>
+    public UiTheme Theme { get; set; }
+
     /// <summary>The key bindings.</summary>
     public KeyBindings Bindings
     {
@@ -1286,6 +1289,8 @@ public sealed class PlayOptions
         sb.Append("hud_stats_scale=").Append(StatsScalePercent.ToString(c)).Append('\n');
         sb.Append("hud_tooltip_scale=").Append(TipScalePercent.ToString(c)).Append('\n');
         sb.Append("window_scale=").Append(WindowScalePercent.ToString(c)).Append('\n');
+        if (Theme != UiTheme.Classic)
+            sb.Append("ui_theme=").Append(InterfaceColors.IdOf(Theme)).Append('\n'); // DV740: the default writes no line
         sb.Append("chat_scale=").Append(ChatScalePercent.ToString(c)).Append('\n');
         sb.Append("chat_lines_scale=").Append(ChatLinesScalePercent.ToString(c)).Append('\n');
         sb.Append("window_opacity=").Append(WindowOpacityPercent.ToString(c)).Append('\n');
@@ -1503,6 +1508,17 @@ public sealed class PlayOptions
                     return true;
                 }
                 problem = $"expected {MinWindowScale} to {MaxWindowScale}";
+                return false;
+            case "ui_theme":
+                foreach (UiTheme theme in Enum.GetValues<UiTheme>())
+                {
+                    if (InterfaceColors.IdOf(theme) == value)
+                    {
+                        Theme = theme;
+                        return true;
+                    }
+                }
+                problem = "expected one of " + string.Join(", ", Enum.GetValues<UiTheme>().Select(InterfaceColors.IdOf));
                 return false;
             case "chat_scale":
                 if (int.TryParse(value, NumberStyles.None, c, out int chatScale) && chatScale >= MinWindowScale && chatScale <= MaxWindowScale)

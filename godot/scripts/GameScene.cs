@@ -354,6 +354,13 @@ public partial class GameScene : Node3D
         // tg's sprites through the same atlas that draws the pictures; without converted icons the flat stand-in shapes.
         IAppearanceTextures textures = app.Textures ?? (IconPaths.Exists && _entities.Textures != null ? _entities.Textures : new PlaceholderTextures());
         _hudLayer.Bind(_feed.Replica, textures, _options);
+        // DV741: the HUD's art follows the interface theme, at once when the theme changes
+        if (textures is AppearanceTextures themed)
+        {
+            themed.Library.SheetAlias = HudArt.Sheet;
+            _themedTextures = themed;
+            InterfaceThemes.Changed += ForgetHudArt;
+        }
         _hudLayer.DamageTaken += () =>
         {
             _session.Camera.AddShake(0.035f, 0.25f);
@@ -397,6 +404,7 @@ public partial class GameScene : Node3D
         ui.AddChild(_optionsPanel);
         _optionsPanel.Bind(_options, new WindowChrome(_optionsPanel, "settings", _options, SaveOptions));
         _optionsPanel.Changed += OnOptionsChanged;
+        InterfaceThemes.Current = _options.Theme; // DV740: the saved theme, for every surface that follows it
         ApplyDevUiScale();
         BuildInteractionUi(ui, textures);
         BuildSpeechUi(ui, (textures as AppearanceTextures)?.Library);
@@ -470,8 +478,21 @@ public partial class GameScene : Node3D
             Input.MouseMode = want;
     }
 
+    // DV741: the pictures drawn from the old sheets go, and the next frame draws them from the theme's
+    private AppearanceTextures _themedTextures;
+
+    private void ForgetHudArt()
+    {
+        _themedTextures?.Clear();
+        _hudLayer?.ForgetArt();
+        _tguiHost?.ForgetIcons();
+    }
+
     public override void _ExitTree()
     {
+        InterfaceThemes.Changed -= ForgetHudArt;
+        if (_themedTextures != null)
+            _themedTextures.Library.SheetAlias = null; // the app's shared textures read every sheet as named outside a round
         App.Instance.HudTextScale = null; // the version tag goes back to the screen's own size
         _playJoining?.Dispose(); // a round the map editor was starting
         _playStarting?.Dispose();
@@ -1205,6 +1226,7 @@ public partial class GameScene : Node3D
 
     private void OnOptionsChanged()
     {
+        InterfaceThemes.Current = _options.Theme; // DV740: the surfaces that follow it retint at once
         ApplyQuality(_options.Graphics);
         ApplyLook();
         ApplyFullscreenResolution();

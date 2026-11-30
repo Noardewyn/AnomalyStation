@@ -289,6 +289,18 @@ public partial class ConsoleLineEdit : LineEdit
 /// <summary>The dark, nearly opaque background of the HUD's panels.</summary>
 internal static class PanelStyle
 {
+    /// <summary>DV740: <see cref="Dark(float)"/> in an interface theme's colours (Classic: the dark panel as it is).</summary>
+    public static StyleBoxFlat Dark(float scale, UiTheme theme)
+    {
+        StyleBoxFlat box = Dark(scale);
+        if (UiPresentationPalette.For(theme) is { } palette)
+        {
+            box.BgColor = palette.Surface with { A = box.BgColor.A };
+            box.BorderColor = palette.Accent with { A = box.BorderColor.A };
+        }
+        return box;
+    }
+
     public static StyleBoxFlat Dark(float scale = 1f) => new()
     {
         BgColor = new Color(0.07f, 0.08f, 0.11f, 0.94f),

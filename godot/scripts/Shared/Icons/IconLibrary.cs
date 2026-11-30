@@ -70,6 +70,30 @@ public sealed class IconLibrary
 
     public IconLibrary(IIconFiles files) => _files = files;
 
+    /// <summary>
+    /// DEVIATION(DV741): the resource to read in place of the one asked for (<see cref="HudArt.SheetFor"/>: the HUD's art following the interface
+    /// theme); null, the default, reads every resource as named. Each sheet is still loaded and cached under its own name; the one handed out
+    /// draws a state its sheet lacks from the sheet asked for, and is either sheet alone when the other is missing.
+    /// </summary>
+    public Func<string, string> SheetAlias { get; set; }
+
+    // DV741: the icon handed out for a resource the alias draws from another sheet; false with pending while either sheet is loading
+    private bool TryGetAliased(string resource, string drawn, bool now, out IIcon icon, out bool pending)
+    {
+        string key = drawn + "\n" + resource;
+        pending = false;
+        if (_icons.TryGetValue(key, out icon))
+            return icon != null;
+        bool drawnPending = false, askedPending = false;
+        bool hasDrawn = now ? TryGetRawNow(drawn, out IIcon theirs, out drawnPending) : TryGetIconAsNamed(drawn, out theirs);
+        bool hasAsked = now ? TryGetRawNow(resource, out IIcon asked, out askedPending) : TryGetIconAsNamed(resource, out asked);
+        if (pending = drawnPending || askedPending)
+            return false;
+        icon = _icons[key] = hasDrawn && theirs is IconSheet sheet && hasAsked && asked is IconSheet fallback ? sheet.WithFallback(fallback)
+            : hasDrawn ? theirs : hasAsked ? asked : null;
+        return icon != null;
+    }
+
     /// <summary>On: <see cref="TryGetIconNow"/> and <see cref="Prefetch"/> load sheets on worker threads. Off (the default): every load blocks.</summary>
     public bool Background { get; set; }
 
@@ -117,6 +141,12 @@ public sealed class IconLibrary
     /// <summary>The icon of a resource string; false when its file is missing or unreadable.</summary>
     public bool TryGetIcon(string resource, out IIcon icon)
     {
+        string drawn = string.IsNullOrEmpty(resource) ? resource : SheetAlias?.Invoke(resource);
+        return drawn != null && drawn != resource ? TryGetAliased(resource, drawn, false, out icon, out _) : TryGetIconAsNamed(resource, out icon);
+    }
+
+    private bool TryGetIconAsNamed(string resource, out IIcon icon)
+    {
         icon = null;
         if (string.IsNullOrEmpty(resource))
             return false;
@@ -143,6 +173,12 @@ public sealed class IconLibrary
     /// </summary>
     public bool TryGetIconNow(string resource, out IIcon icon, out bool pending)
     {
+        string drawn = string.IsNullOrEmpty(resource) ? resource : SheetAlias?.Invoke(resource);
+        return drawn != null && drawn != resource ? TryGetAliased(resource, drawn, true, out icon, out pending) : TryGetRawNow(resource, out icon, out pending);
+    }
+
+    private bool TryGetRawNow(string resource, out IIcon icon, out bool pending)
+    {
         pending = false;
         icon = null;
         if (string.IsNullOrEmpty(resource))
@@ -150,7 +186,7 @@ public sealed class IconLibrary
         if (_icons.TryGetValue(resource, out icon))
             return icon != null;
         if (!Background || !IsSheet(resource))
-            return TryGetIcon(resource, out icon);
+            return TryGetIconAsNamed(resource, out icon);
         if (!_loading.TryGetValue(resource, out Task<(IIcon Icon, string Problem)> task))
             _loading[resource] = task = StartLoad(resource);
         // a sheet wanted for drawing whose load no worker has picked up within a quarter of a second is read here (tens of ms): behind a long
@@ -188,7 +224,10 @@ public sealed class IconLibrary
     /// </summary>
     public void Prefetch(string resource)
     {
-        if (string.IsNullOrEmpty(resource) || !IsSheet(resource) || _icons.ContainsKey(resource) || _loading.ContainsKey(resource))
+        if (string.IsNullOrEmpty(resource))
+            return;
+        resource = SheetAlias?.Invoke(resource) ?? resource;
+        if (!IsSheet(resource) || _icons.ContainsKey(resource) || _loading.ContainsKey(resource))
             return;
         _loading[resource] = StartLoad(resource);
     }

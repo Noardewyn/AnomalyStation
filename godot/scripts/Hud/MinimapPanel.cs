@@ -29,6 +29,14 @@ public partial class MinimapPanel : Control
     private static readonly Color PlayerDot = new(0.25f, 0.9f, 0.35f);
     private static readonly Color MobDot = new(1f, 0.3f, 0.25f);
 
+    // DV740: the backing and the frame in the interface theme's role at the panel's own alpha; its own colours exactly under Classic
+    private static Color Themed(Color classic, Func<InterfaceColors, string> role)
+        => InterfaceThemes.Colors is InterfaceColors c ? Color.FromHtml(role(c)) with { A = classic.A } : classic;
+
+    public override void _EnterTree() => InterfaceThemes.Changed += QueueRedraw;
+
+    public override void _ExitTree() => InterfaceThemes.Changed -= QueueRedraw;
+
     private PlayOptions _options;
     private Action _saved;
     private readonly Dictionary<int, (MinimapLayout Layout, ImageTexture Texture)> _levels = new();
@@ -136,7 +144,7 @@ public partial class MinimapPanel : Control
 
     public override void _Draw()
     {
-        DrawRect(new Rect2(Vector2.Zero, Size), Background);
+        DrawRect(new Rect2(Vector2.Zero, Size), Themed(Background, c => c.PanelBackground));
         MinimapLayout layout = _shown.Layout;
         if (layout != null)
         {
@@ -151,8 +159,8 @@ public partial class MinimapPanel : Control
             DrawArrow();
             DrawHover(layout, ppt);
         }
-        DrawRect(new Rect2(Vector2.Zero, Size), Edge, false, EdgeBand); // the frame that moves the panel
-        DrawRect(new Rect2(Vector2.Zero, Size), Border, false, 1f);
+        DrawRect(new Rect2(Vector2.Zero, Size), Themed(Edge, c => c.PanelBorder), false, EdgeBand); // the frame that moves the panel
+        DrawRect(new Rect2(Vector2.Zero, Size), Themed(Border, c => c.PanelBorder), false, 1f);
     }
 
     private void DrawLabels(MinimapLayout layout, float ppt)

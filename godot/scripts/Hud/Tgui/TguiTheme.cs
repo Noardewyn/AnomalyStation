@@ -55,6 +55,23 @@ public static class TguiTheme
     /// <summary>The palette of a tgui window theme (null or unknown: the default).</summary>
     public static Palette Of(string theme) => theme != null && Themes.TryGetValue(theme, out Palette p) ? p : Nanotrasen;
 
+    /// <summary>DEVIATION(DV740): the default palette in an interface theme's colours; the status colours (good, average, bad) stay tg's.</summary>
+    internal static Palette OfPresentation(UiPresentationPalette palette) => Nanotrasen with
+    {
+        WindowBg = palette.Surface,
+        WindowBgEnd = palette.Surface,
+        TitleBarBg = palette.Control,
+        TitleText = palette.Text,
+        SectionRule = palette.Accent,
+        Text = palette.Text,
+        Label = palette.Disabled,
+        InputBg = palette.Control,
+        InputBorder = palette.Accent,
+        Divider = palette.Disabled with { A = 0.25f },
+        ButtonDefault = palette.Control,
+        TransparentText = palette.Text,
+    };
+
     /// <summary>The palette the controls being built or drawn use (<see cref="Use"/>); the default outside a window.</summary>
     public static Palette Current { get; private set; } = Nanotrasen;
 

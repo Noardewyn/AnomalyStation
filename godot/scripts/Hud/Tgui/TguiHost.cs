@@ -1,6 +1,7 @@
 using System.Linq;
 using Godot;
 using Anomaly.Client.Render;
+using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Tgui;
 using Anomaly.Protocol;
@@ -25,6 +26,7 @@ public partial class TguiHost : Control
     {
         public TguiWindow Window; // the window its handlers act on
         public float ButtonOpacity = -1f; // TguiHost.Opacity its buttons were built with
+        public UiTheme Theme; // DV740: the interface theme it was built in
         public PanelContainer Root;
         public StyleBoxFlat Background;
         public PanelContainer Bar;
@@ -42,6 +44,10 @@ public partial class TguiHost : Control
     private TguiWindows _windows;
     private IAppearanceTextures _textures;
     private readonly Dictionary<(string, string), Texture2D> _icons = new();
+
+    /// <summary>DV741: drops the icon pictures made so far, which are drawn again from the sheets now in use (the HUD art's theme changed).</summary>
+    public void ForgetIcons() => _icons.Clear();
+
     private TguiWindow _dragging;
     private ReplicaWorld _replica;
     private Vector2 _dragLast;
@@ -171,9 +177,10 @@ public partial class TguiHost : Control
                 frame = MakeFrame(window);
                 _frames[window.Index] = frame;
             }
-            if (frame.Version != window.Version || frame.ButtonOpacity != Opacity)
+            if (frame.Version != window.Version || frame.ButtonOpacity != Opacity || frame.Theme != InterfaceThemes.Current)
             {
                 frame.ButtonOpacity = TguiRender.ButtonOpacity = Opacity;
+                frame.Theme = InterfaceThemes.Current; // DV740: a change in Settings redraws the open windows
                 Rebuild(window, frame);
                 TguiRender.ButtonOpacity = 1f;
             }
@@ -370,8 +377,13 @@ public partial class TguiHost : Control
         var usedViews = new HashSet<string>(StringComparer.Ordinal);
         frame.Env = new TguiRenderEnv { Icon = IconTexture, Local = window.Local, MapView = node => MapViewFor(frame, node, usedViews), AfterLayout = _afterLayout };
         // the window's theme (tgui's Window theme prop, M9 slice E: an NtOS device's theme): its frame and its controls' colours
-        // the changelog is in the Esc menu's look (the owner, 2026-10-28; MakeFrame sets its fonts)
-        TguiTheme.Palette palette = InMenuStyle(window) ? MenuStyle.Palette : TguiTheme.Of(window.Context?.WindowTheme);
+        // the changelog is in the Esc menu's look (the owner, 2026-10-28; MakeFrame sets its fonts); DV740: in the interface theme's colours
+        TguiTheme.Palette palette = InMenuStyle(window) ? MenuStyle.PaletteFor(frame.Theme) : TguiTheme.Of(window.Context?.WindowTheme);
+        if (InMenuStyle(window))
+            frame.Root.Theme = MenuStyle.ThemeFor(frame.Theme);
+        // DV740: a window in tg's default theme takes the interface theme; one with a theme of its own (an NtOS device, an uplink) keeps it
+        if (InterfaceThemes.RecoloursWindow(window.Context?.WindowTheme, InMenuStyle(window)) && UiPresentationPalette.For(frame.Theme) is { } presentation)
+            palette = TguiTheme.OfPresentation(presentation);
         using var themed = TguiTheme.Use(palette);
         frame.Background.BgColor = palette.WindowBg;
         frame.Bar.AddThemeStyleboxOverride("panel", TguiRender.Flat(palette.TitleBarBg, 0));

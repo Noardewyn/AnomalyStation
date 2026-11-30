@@ -36,6 +36,68 @@ public class FoodLeftTests
     }
 
     [Fact]
+    public void Food_left_on_the_floor_goes_stale_then_moldy_in_ten_minutes()
+    {
+        // decomposition.dm: the germs reach it after 5 s on the floor (germ_sensitive.dm:92), then DECOMPOSITION_TIME runs
+        var (r, feed, bob) = Room(14240);
+        var slice = r.In(() => Dm.@new<obj_item_food_breadslice_plain>(locate(6, 4, 1)));
+        var decay = r.In(() => slice.GetComponent(typeof(datum_component_decomposition)) as datum_component_decomposition);
+        Assert.NotNull(decay);
+        Assert.Equal(10 * MINUTES, r.In(() => decay.original_time));
+        List<string> Look() => r.In(() => Dm.each_cast<object>(Waiting.NoSleep(slice.examine(bob)) as DmList).Select(Dm.str).ToList());
+        bool Says(string text) => Look().Any(line => line.Contains(text, StringComparison.Ordinal));
+
+        r.Step(6 * Second);
+        Assert.True(r.In(() => Dm.truthy(decay.decomp_timerid)), "the germs started the timer");
+        Assert.False(Says("stale.") || Says("pretty gross.") || Says("barely looks edible."), string.Join(" | ", Look()));
+        r.Step((int)(3 * MINUTES * Second / 10)); // 7 of 10 minutes left
+        Assert.True(Says("looks kinda stale."), string.Join(" | ", Look()));
+        r.Step((int)(3 * MINUTES * Second / 10)); // 4 left
+        Assert.True(Says("is starting to look pretty gross."), string.Join(" | ", Look()));
+        r.Step((int)(3 * MINUTES * Second / 10)); // 1 left
+        Assert.True(Says("barely looks edible."), string.Join(" | ", Look()));
+        r.Step((int)(MINUTES * Second / 10 + Second));
+        Assert.True(r.In(() => QDELETED(slice)), "the slice rotted away");
+        r.In(() => Assert.NotNull(Dm.locate<obj_item_food_breadslice_moldy>(locate(6, 4, 1))));
+        Assert.True(feed.Any("gets overtaken by mold! Gross!"), string.Join(" | ", feed.Chat.Select(c => c.Html)));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void Food_in_a_hand_does_not_decompose_and_resumes_where_it_stopped()
+    {
+        var (r, _, bob) = Room(14241);
+        var slice = r.In(() => Dm.@new<obj_item_food_breadslice_plain>(bob.loc));
+        var decay = r.In(() => slice.GetComponent(typeof(datum_component_decomposition)) as datum_component_decomposition);
+        r.Step((int)(6 * Second + MINUTES * Second / 10));
+        r.In(() => Assert.True(Dm.truthy(Waiting.NoSleep(bob.put_in_hands(slice)))));
+        r.Step(2);
+        float left = r.In(() => decay.time_remaining);
+        Assert.InRange(left, 9 * MINUTES - 2 * SECONDS, 9 * MINUTES + 2 * SECONDS); // remove_timer kept the time left (decomposition.dm:97)
+        Assert.False(r.In(() => Dm.truthy(decay.decomp_timerid)));
+        r.Step((int)(MINUTES * Second / 10));
+        Assert.Equal(left, r.In(() => decay.time_remaining));
+        Assert.False(r.In(() => Dm.truthy(decay.decomp_timerid)), "held, it does not decompose");
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void The_decomposition_look_divides_by_its_time_as_dm_does()
+    {
+        // examine's time_d / original_time (decomposition.dm:133) is DM's division: by zero it is a runtime, not a silent infinity
+        var (r, _, bob) = Room(14242);
+        var slice = r.In(() => Dm.@new<obj_item_food_breadslice_plain>(locate(6, 4, 1)));
+        var decay = r.In(() => slice.GetComponent(typeof(datum_component_decomposition)) as datum_component_decomposition);
+        Exception e = r.In(() =>
+        {
+            decay.original_time = 0;
+            return Record.Exception(() => decay.examine(slice, bob, Dm.list()));
+        });
+        Assert.IsType<DmRuntimeException>(e);
+        Assert.Contains("Division by zero", e.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void The_bronx_bar_shows_its_real_name_on_the_first_look()
     {
         var (r, feed, bob) = Room(14231);

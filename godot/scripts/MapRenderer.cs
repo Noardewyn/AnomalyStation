@@ -1575,7 +1575,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         // D147: a full-tile window stands on its base, drawn in the window frame's steel.
         if (p.Shape == RenderKind.FullWindow)
             parts = parts.Append(PieceParts.WindowBase);
-        // A pod door or shutters with its twin straight above (a two-level station's tall doorway or window, DV723) rolls all the way up into the
+        // A pod door or shutters with its twin straight above (a two-level station's tall doorway or window, DV797) rolls all the way up into the
         // level above: only the upper one hangs its lip, under the top ceiling.
         int rollsUp = p.Shape == RenderKind.PodDoor && PodDoorStacked(p.X, p.Y, p.Z) ? PodDoorRollsUp : 0;
         foreach (int part in parts)

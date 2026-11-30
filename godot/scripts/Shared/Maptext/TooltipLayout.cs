@@ -62,6 +62,9 @@ public static class TooltipThemes
 
     /// <summary>Every theme's name.</summary>
     public static IEnumerable<string> Names => All.Keys;
+
+    /// <summary>The themes of tg's nine HUD styles (ScreenUI), each a player's ui_style lowercased.</summary>
+    public static readonly IReadOnlyList<string> HudStyles = new[] { "midnight", "plasmafire", "retro", "slimecore", "operative", "clockwork", "glass", "trasen-knox", "detective" };
 }
 
 /// <summary>A laid out tooltip box (CSS pixels at scale 1, from the box's top left).</summary>

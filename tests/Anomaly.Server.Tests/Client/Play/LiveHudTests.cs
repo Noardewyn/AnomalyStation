@@ -523,9 +523,16 @@ public class LiveHudTests
     [MemberData(nameof(HandScreens))]
     public void TheHandsTheBarTheVitalsAndTheStripAreOnTheScreenAndClearOfEachOtherAndOfTgsHud(int width, int height, float scale)
     {
+        // DV760: in All the prompt block can have twelve lines, and the strip and the chips keep clear of that taller block too
+        foreach (int promptLines in new[] { KeyChips.MaxPromptLines, KeyChips.MaxAllLines })
+            HandsBarVitalsAndStrip(width, height, scale, promptLines);
+    }
+
+    private static void HandsBarVitalsAndStrip(int width, int height, float scale, int promptLines)
+    {
         // the chat window does not move the row (a window over it covers it as it covers tg's HUD), so the row depends on the screen, the scale and
         // the active hand alone
-        var metrics = new HudMetrics(width, height, scale);
+        var metrics = new HudMetrics(width, height, scale) { PromptLines = promptLines };
         var screen = new HudRect(0, 0, width, height);
         LiveHudLayout layout = LiveHud.Layout(metrics, human: true);
         // the arrangement depends on the screen and the scale alone
@@ -535,7 +542,7 @@ public class LiveHudTests
         List<HudRect> chips = LiveHud.AlertStack(metrics, LiveHud.MaxChips, layout);
         // a hint strip of about the natural width of the default keys' entries (Z Use, Q Drop, Ctrl+Q Throw: about 300 reference pixels)
         float hint = 300f * u;
-        HudRect prompt = KeyChips.PromptBlock(metrics, KeyChips.MaxPromptLines, UiTokens.PromptMaxWidth * u, width / 2f, height / 2f,
+        HudRect prompt = KeyChips.PromptBlock(metrics, promptLines, UiTokens.PromptMaxWidth * u, width / 2f, height / 2f,
             KeyChips.SightReach(false, 0f, 70f, height, 1f), Math.Min(LiveHud.LeftOfVitals(layout, metrics), LiveHud.LeftOfAlerts(chips, metrics)));
         var vitals = new List<(string Name, HudRect Rect)> { ("doll", layout.Doll) };
         if (layout.Vitals)
@@ -553,7 +560,7 @@ public class LiveHudTests
             var ours = new List<(string Name, HudRect Rect)> { row[0], row[1] }.Concat(cells).Concat(vitals).ToList();
             if (hands.Hint.Width > 0)
                 ours.Add(("hint strip", hands.Hint));
-            string at = $"{width}x{height} at {scale}, {(tab ? "Tab" : "first person")}, active {(leftActive ? "left" : rightActive ? "right" : "neither")}, {(layout.Vitals ? "full" : "reduced")}";
+            string at = $"{width}x{height} at {scale}, {promptLines} prompt lines, {(tab ? "Tab" : "first person")}, active {(leftActive ? "left" : rightActive ? "right" : "neither")}, {(layout.Vitals ? "full" : "reduced")}";
             Assert.True(!tab || hands.Hint.Width == 0, $"{at}: a hint strip under Tab");
             foreach ((string name, HudRect rect) in ours)
             {

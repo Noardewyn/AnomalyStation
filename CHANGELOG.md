@@ -16,6 +16,15 @@ client's top-right corner, in its window title and in the first line of the serv
 - A bindable Point key (on middle click it replaces swap hands; X still swaps), a Classic TG key preset, and hold Tab for a free cursor.
 - Ash can be scooped into a container with space, full containers deny more scooping than their fill limit.
 - Blood can be scooped from the floor and carries its DNA.
+- Hints: see the keys and uses for what you look at. Basic or All show more, and hints can be hidden, faded or shown as text only.
+- SS14-style keys, Z eats, drinks or opens what you hold, Alt+Z puts a cigarette in your mouth, E or a click sits in a seat. Off in Classic TG.
+- Hints: a case-by-case list names clicks tg left unnamed ("Spin chamber", "Eject magazine", "Browse"), with no new network messages.
+- Hints: more written names, for parts held to a gun ("Attach suppressor", "Load magazine", "Load bullets").
+- Screentips: doors, fire and blast doors, atmos pumps, valves, filters and mixers, and tracking beacons name their actions. /tg/ faithful.
+
+### Changed
+
+- Settings: rows are grouped for easier navigation and a less overwhelming first look; the window remembers which groups were open.
 
 ### Fixed
 

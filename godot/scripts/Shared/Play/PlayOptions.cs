@@ -841,6 +841,7 @@ public sealed class PlayOptions
         CornerScale = Part(CornerScalePercent),
         AlertsScale = Part(AlertsScalePercent),
         TipScale = Part(TipScalePercent),
+        PromptLines = Hints == HintMode.All ? KeyChips.MaxAllLines : KeyChips.MaxPromptLines, // DV760
         StatsScale = Part(StatsScalePercent),
     };
 
@@ -982,6 +983,30 @@ public sealed class PlayOptions
     /// <summary><see cref="RadialOpacityPercent"/> as a factor.</summary>
     public float RadialOpacity => Math.Clamp(RadialOpacityPercent, 10, 100) / 100f;
 
+    /// <summary>DV760: the mode the hints start in, one constant: Classic, upstream's hints, until a player picks another.</summary>
+    public const HintMode DefaultHintMode = HintMode.Classic;
+
+    /// <summary>DV760: which actions the prompt beside the crosshair lists (<see cref="KeyChips.Prompts"/>).</summary>
+    public HintMode Hints { get; set; } = DefaultHintMode;
+
+    /// <summary>DV760: the prompt beside the crosshair (the hovered thing's name and its actions) is drawn.</summary>
+    public bool CrosshairHints { get; set; } = true;
+
+    /// <summary>DV760: the held item's hint strip over the hands is drawn.</summary>
+    public bool HeldStrip { get; set; } = true;
+
+    /// <summary>DV760: the hints show each action's key.</summary>
+    public bool HintKeys { get; set; } = true;
+
+    /// <summary>DV760: the hints are text only: the keys as plain text, no chips, boxes or the strip's fill.</summary>
+    public bool HintTextOnly { get; set; }
+
+    /// <summary>DV760: how opaque the hints are (both the prompt and the strip), 10 to 100 per cent of their own look.</summary>
+    public int HintOpacityPercent { get; set; } = 100;
+
+    /// <summary><see cref="HintOpacityPercent"/> as a factor.</summary>
+    public float HintOpacity => Math.Clamp(HintOpacityPercent, 10, 100) / 100f;
+
     /// <summary>The dev windows' scale (the console, the analyzer, the debug HUD's text), 50 to 400 per cent of their M1 size.</summary>
     public int DevUiScalePercent { get; set; } = 120;
 
@@ -997,23 +1022,66 @@ public sealed class PlayOptions
     /// <summary>DEVIATION(DV721): the cursor-mode key frees the pointer only while it is held; off (the default), the key toggles cursor mode.</summary>
     public bool FreeCursorHold { get; set; }
 
+    /// <summary>
+    /// DV723: the use-in-hand key sends the SS14-style use in hand (<see cref="UseHeldVerb"/>), which the server decides on the
+    /// held item: food and cups eaten and drunk from (tg's click on oneself), a held container opened where tg's use in hand does nothing for it
+    /// (tg's Alt-click), tg's use in hand otherwise; off, it is tg's use in hand (<c>attack_self</c>) on every item.
+    /// </summary>
+    public bool UseInHandOnSelf
+    {
+        get => _useInHand;
+        set => (_useInHand, _useInHandByHand) = (value, true);
+    }
+
+    // DV723, DV724: the switches' values, and whether the player set them by hand (then a preset no longer sets them, and the file keeps them)
+    private bool _useInHand = Ss14FillInsByDefault, _interactToSit = Ss14FillInsByDefault, _useInHandByHand, _interactToSitByHand;
+
+    /// <summary>
+    /// DV723, DV724: whether the SS14-style preset's fill-ins (use in hand that eats and drinks, interact to sit) are on with that preset, and so for
+    /// a player who never chose one. They act where tg's own click would do nothing, except on a drink (a glass, a drink bottle, a can), where Z
+    /// drinks instead of tg's transfer-amount cycle (still a click on the drink in its hand box), and they skip no check; false turns them off by default, and the
+    /// switches stay for players to turn on.
+    /// </summary>
+    public const bool Ss14FillInsByDefault = true;
+
+    /// <summary>DV724: the world interact key, or an empty-hand click out of combat mode, on a seat buckles one to it, as the wheel's Buckle does (<see cref="InteractToSit"/>).</summary>
+    public bool InteractToSit
+    {
+        get => _interactToSit;
+        set => (_interactToSit, _interactToSitByHand) = (value, true);
+    }
+
+    /// <summary>DV723: the verb path of the server's SS14-style use in hand (the core's <c>ClientSeam.UseHeldVerb</c>; a test keeps the two equal).</summary>
+    public const string UseHeldVerb = "/mob/proc/use_held";
+
+    /// <summary>DV723: the verb path of the server's SS14-style alt use in hand (the core's <c>ClientSeam.AltUseHeldVerb</c>; a test keeps the two equal).</summary>
+    public const string AltUseHeldVerb = "/mob/proc/alt_use_held";
+
     /// <summary>DV720: the preset in use; <see cref="Bindings"/> is its layout, with the player's own changes.</summary>
     public ControlPreset ControlPreset { get; private set; }
 
     /// <summary>
     /// DV720: switches to a preset's own layout, as the player left it (its stock keys the first time it is chosen), keeping the other preset's
-    /// layout for switching back; only "Default keys" puts a preset's stock keys back.
+    /// layout for switching back; only "Default keys" puts a preset's stock keys back. The fill-ins (DV723, DV724) take the preset's values unless the
+    /// player set them by hand.
     /// </summary>
     public void LoadControlPreset(ControlPreset preset)
     {
         ControlPreset = preset;
         if (preset == ControlPreset.ClassicTg)
             _classicKeys ??= KeyBindings.ClassicTg();
+        if (!_useInHandByHand)
+            _useInHand = FillInsOf(preset);
+        if (!_interactToSitByHand)
+            _interactToSit = FillInsOf(preset);
     }
 
     // DV720: each preset's layout: the default one is the file's bind.* lines, as before the presets; Classic TG's its classic_tg_bind.* lines,
     // made from its stock keys the first time it is chosen
     private KeyBindings _defaultKeys = KeyBindings.Defaults(), _classicKeys;
+
+    /// <summary>DV723, DV724: whether a preset turns its fill-ins on.</summary>
+    public static bool FillInsOf(ControlPreset preset) => preset == ControlPreset.Default && Ss14FillInsByDefault;
 
     /// <summary>The words of a control preset in the file.</summary>
     public static string ControlPresetId(ControlPreset preset) => preset == ControlPreset.ClassicTg ? "classic_tg" : "default";
@@ -1107,6 +1175,12 @@ public sealed class PlayOptions
 
     /// <summary>D282: the scale the player gave a window drawn as cells (the storage, the inventory), percent, saved as <c>window_scale.NAME=p</c>.</summary>
     public Dictionary<string, int> WindowScales { get; } = new(StringComparer.Ordinal);
+
+    /// <summary>
+    /// The Settings window's groups the player opened (true) or folded (false) against how each starts, by the group's id, saved as
+    /// <c>settings_groups=+opened.id,-folded.id</c> and only when there is one. An id this build has no group for is kept and ignored.
+    /// </summary>
+    public Dictionary<string, bool> GroupsOpen { get; } = new(StringComparer.Ordinal);
 
     /// <summary>The fullscreen limit as a factor, 0 to 1.</summary>
     public float FullscreenStrength => Math.Clamp(FullscreenStrengthPercent, 0, 100) / 100f;
@@ -1263,6 +1337,11 @@ public sealed class PlayOptions
             sb.Append("control_preset=").Append(ControlPresetId(ControlPreset)).Append('\n');
         if (FreeCursorHold)
             sb.Append("free_cursor=hold\n"); // DV721: no line for the default, toggle
+        // DV723, DV724: written once the player set them by hand; otherwise they follow the preset
+        if (_useInHandByHand)
+            sb.Append("use_in_hand=").Append(_useInHand ? "self" : "item").Append('\n');
+        if (_interactToSitByHand)
+            sb.Append("interact_to_sit=").Append(_interactToSit ? "true" : "false").Append('\n');
         sb.Append("head_bob=").Append(HeadBob ? "true" : "false").Append('\n');
         sb.Append("player_names=").Append(PlayerNames ? "true" : "false").Append('\n');
         sb.Append("show_stats=").Append(ShowStats ? "true" : "false").Append('\n');
@@ -1299,6 +1378,12 @@ public sealed class PlayOptions
         sb.Append("window_opacity=").Append(WindowOpacityPercent.ToString(c)).Append('\n');
         sb.Append("hud_text_opacity=").Append(HudTextOpacityPercent.ToString(c)).Append('\n');
         sb.Append("radial_opacity=").Append(RadialOpacityPercent.ToString(c)).Append('\n');
+        sb.Append("hints=").Append(Hints.ToString().ToLowerInvariant()).Append('\n');
+        sb.Append("crosshair_hints=").Append(CrosshairHints ? "true" : "false").Append('\n');
+        sb.Append("held_strip=").Append(HeldStrip ? "true" : "false").Append('\n');
+        sb.Append("hint_keys=").Append(HintKeys ? "true" : "false").Append('\n');
+        sb.Append("hint_text_only=").Append(HintTextOnly ? "true" : "false").Append('\n');
+        sb.Append("hint_opacity=").Append(HintOpacityPercent.ToString(c)).Append('\n');
         sb.Append("master_volume=").Append(MasterVolumePercent.ToString(c)).Append('\n');
         sb.Append("effects_volume=").Append(EffectsVolumePercent.ToString(c)).Append('\n');
         sb.Append("music_volume=").Append(MusicVolumePercent.ToString(c)).Append('\n');
@@ -1349,6 +1434,8 @@ public sealed class PlayOptions
             sb.Append("window_size.").Append(window.Key).Append('=').Append(window.Value.Width.ToString(c)).Append(',').Append(window.Value.Height.ToString(c)).Append('\n');
         foreach (KeyValuePair<string, int> window in WindowScales.OrderBy(w => w.Key, StringComparer.Ordinal))
             sb.Append("window_scale.").Append(window.Key).Append('=').Append(window.Value.ToString(c)).Append('\n');
+        if (GroupsOpen.Count > 0)
+            sb.Append("settings_groups=").Append(string.Join(',', GroupsOpen.OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => (g.Value ? "+" : "-") + g.Key))).Append('\n');
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
             sb.Append("bind.").Append(KeyBindings.IdOf(action)).Append('=').Append(string.Join(',', _defaultKeys.KeysOf(action))).Append('\n');
         if (_classicKeys != null) // DV720: Classic TG's layout, once it was chosen
@@ -1460,6 +1547,26 @@ public sealed class PlayOptions
                 return TryZeroGLevel(value, v => ZeroGRoll = v, out problem);
             case "zone_labels":
                 return TryBool(value, v => ZoneLabels = v, out problem);
+            case "hints":
+                if (Enum.TryParse(value, true, out HintMode hints) && Enum.IsDefined(hints) && !char.IsAsciiDigit(value[0]))
+                {
+                    Hints = hints;
+                    return true;
+                }
+                problem = "expected off, classic, basic or all";
+                return false;
+            case "crosshair_hints":
+                return TryBool(value, v => CrosshairHints = v, out problem);
+            case "held_strip":
+                return TryBool(value, v => HeldStrip = v, out problem);
+            case "hint_keys":
+                return TryBool(value, v => HintKeys = v, out problem);
+            case "hint_text_only":
+                return TryBool(value, v => HintTextOnly = v, out problem);
+            case "hint_opacity":
+                return TryRange(value, 10, 100, v => HintOpacityPercent = v, out problem);
+            case "hint_scale":
+                return true; // an earlier build's own size for the prompt beside the crosshair, which the tooltip's scale sizes: an older file's line is ignored
             case "hatch_cues":
                 return TryBool(value, v => HatchCues = v, out problem);
             case "block_windows":
@@ -1661,6 +1768,15 @@ public sealed class PlayOptions
                 }
                 problem = "expected 10 to 100";
                 return false;
+            case "settings_groups":
+                // read tolerantly: a word that is not +id or -id is skipped, so a hand edit never costs the rest of the file
+                GroupsOpen.Clear();
+                foreach (string word in value.Split(',', StringSplitOptions.TrimEntries))
+                {
+                    if (word.Length > 1 && word[0] is '+' or '-' && word.Skip(1).All(ch => ch is >= 'a' and <= 'z' or >= '0' and <= '9' or '_' or '.'))
+                        GroupsOpen[word.Substring(1)] = word[0] == '+';
+                }
+                return true;
             case "window_screen":
                 string[] screen = value.Split(',');
                 if (screen.Length == 2 && int.TryParse(screen[0].Trim(), NumberStyles.None, c, out int screenW) && int.TryParse(screen[1].Trim(), NumberStyles.None, c, out int screenH)
@@ -1756,6 +1872,22 @@ public sealed class PlayOptions
                     }
                 }
                 problem = "expected default or classic_tg";
+                return false;
+            case "interact_to_sit":
+                if (value is "true" or "false")
+                {
+                    InteractToSit = value == "true";
+                    return true;
+                }
+                problem = "expected true or false";
+                return false;
+            case "use_in_hand":
+                if (value is "item" or "self")
+                {
+                    UseInHandOnSelf = value == "self";
+                    return true;
+                }
+                problem = "expected item or self";
                 return false;
             case "free_cursor":
                 if (value is "toggle" or "hold")

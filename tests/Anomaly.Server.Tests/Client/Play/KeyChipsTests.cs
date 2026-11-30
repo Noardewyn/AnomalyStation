@@ -309,7 +309,8 @@ public class KeyChipsTests
         var metrics = new HudMetrics(1920, 1080, 1f);
         Assert.Equal(300f, KeyChips.PromptBlock(metrics, 2, 300f, 960, 540, 34f).Width);
         Assert.True(KeyChips.PromptBlock(metrics, 4, 300f, 960, 540, 34f).Height > KeyChips.PromptBlock(metrics, 3, 300f, 960, 540, 34f).Height);
-        Assert.Equal(KeyChips.PromptBlock(metrics, KeyChips.MaxPromptLines, 300f, 960, 540, 34f).Height, KeyChips.PromptBlock(metrics, 9, 300f, 960, 540, 34f).Height);
+        // the block grows up to the All mode's line limit (DV760); Classic's own lines never exceed MaxPromptLines
+        Assert.Equal(KeyChips.PromptBlock(metrics, KeyChips.MaxAllLines, 300f, 960, 540, 34f).Height, KeyChips.PromptBlock(metrics, KeyChips.MaxAllLines + 5, 300f, 960, 540, 34f).Height);
         Assert.Equal(KeyChips.PromptBlock(metrics, 1, 300f, 960, 540, 0f).Left + 34f, KeyChips.PromptBlock(metrics, 1, 300f, 960, 540, 34f).Left);
     }
 

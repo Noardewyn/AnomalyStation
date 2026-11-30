@@ -18,6 +18,18 @@ internal static class MenuStyle
     public static readonly Color Dim = new(0.65f, 0.65f, 0.65f);
     public static readonly Color Disabled = new(0.4f, 0.4f, 0.4f);
     public static readonly Color TitleBar = new(0.11f, 0.13f, 0.18f);
+    public static readonly Color Heading = new(0.75f, 0.9f, 1f);
+    public static readonly Color FrameFill = new(1, 1, 1, 0.04f);
+    public static readonly Color FrameBorder = new(1, 1, 1, 0.18f);
+
+    /// <summary>The faint frame around a group of rows in Settings.</summary>
+    public static StyleBoxFlat Frame()
+    {
+        var box = new StyleBoxFlat { BgColor = FrameFill, BorderColor = FrameBorder, ContentMarginLeft = 8, ContentMarginTop = 6, ContentMarginRight = 8, ContentMarginBottom = 8 };
+        box.SetBorderWidthAll(1);
+        box.SetCornerRadiusAll(4);
+        return box;
+    }
 
     private static Font _title, _text;
     private static readonly System.Collections.Generic.Dictionary<UiTheme, Theme> Themes = new();

@@ -41,7 +41,7 @@ public partial class obj_machinery_atmospherics_components_unary_thermomachine :
     public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
     {
         object dot = base.add_context(source, context, held_item, user);
-        context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("Turn [on ? \"off\" : \"on\"]", Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = Dm.text("Turn []", Dm.truthy(on) ? "off" : "on");
         context[SCREENTIP_CONTEXT_ALT_LMB] = "Cycle temperature";
         if (held_item == null)
             return CONTEXTUAL_SCREENTIP_SET;

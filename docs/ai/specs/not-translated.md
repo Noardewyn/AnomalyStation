@@ -367,7 +367,6 @@ Template for a new row:
 | `code/datums/status_effects/debuffs/fire_stacks.dm:299` | `add_fire_overlay`: `make_fire_emissive`, the fire's emissive overlay | a burning mob's `update_overlays` | D24 (the client's light has no emissive plane) | `datums/status_effects/debuffs/fire_stacks.cs` |
 | `code/datums/status_effects/debuffs/fire_stacks.dm:355` | wet stacks `cache_stacks`: the droplet particles | wet stacks | particles (a client visual) | `datums/status_effects/debuffs/fire_stacks.cs` |
 | `code/modules/mob/living/living.dm:1930` | `make_fire_emissive`: `emissive_appearance` | not called (its caller is the deferred `add_fire_overlay` line) | D24 | `modules/mob/living/living.cs` |
-| `code/game/turfs/open/_open.dm:537` | `water_vapor_gas_act`: `wash(CLEAN_WASH \| CLEAN_RAD, TRUE)`, the condensation's cleaning of the tile and what is on it | the water vapour reaction | M5 (the cleaning code) | `game/turfs/open/_open.cs` |
 | `code/modules/mob/mob_movement.dm:387` | `/mob/living/slip`: `add_personality_mood_to_viewers`, the onlookers' moods | a slip | M9 (moods and personalities) | `modules/mob/mob_movement.cs` |
 | `code/game/machinery/buttons.dm:118` | `/obj/machinery/button/update_overlays`: `emissive_appearance` of the light mask (DEVIATION DV12) | a powered button's appearance | never as such (DV12: no emissive plane) | `game/machinery/buttons.cs` |
 | `code/modules/clothing/spacesuits/_spacesuits.dm:50` | `/obj/item/clothing/head/helmet/space/Initialize`: `AddComponent(/datum/component/clothing_dirt, visor_dirt)`, the visor dirtied by pepper spray | every space helmet's init | M8 (chemistry) | `modules/clothing/spacesuits/_spacesuits.cs` |
@@ -636,7 +635,6 @@ the bloodied clothing, bloody hands, the attack's blood (`attack_effects`) and t
 | `code/datums/elements/decals/blood.dm:40` | `generate_appearance`: the emissive stain of glowing blood (`Dm.Deferred`) | blood on an item whose blood glows | D24 (emissives) | `datums/elements/decals/blood.cs` |
 | `code/game/objects/effects/decals/cleanable/blood.dm:122`, `:743`, `:758` | `update_overlays`: the emissive overlay of a glowing blood decal and footprint (`Dm.Deferred`) | glowing blood on the floor | D24 (emissives) | `game/objects/effects/decals/cleanable/blood.cs` |
 | `code/modules/clothing/clothing.dm:669` | `get_blood_overlay`: the emissive overlay of glowing blood on worn clothing (`Dm.Deferred`) | bloodied clothing whose blood glows | D24 (emissives) | `modules/clothing/clothing.cs` |
-| `code/game/objects/effects/decals/cleanable/blood.dm:139`, `code/modules/mob/living/blood_types.dm:94` | `lazy_init_reagents`, `set_up_blood`: the blood reagents in the decal's holder (`Dm.Deferred`) | mopping or scooping a blood decal | M8 (reagents) | `game/objects/effects/decals/cleanable/blood.cs`, `modules/mob/living/blood_types.cs` |
 | `code/game/objects/effects/decals/cleanable/blood.dm:773` | footprints' `examine`: `icon2html` of the shoe in the chat line (`Dm.Deferred`) | examining footprints | the chat icons (later, by the owner: row in section 76) | `game/objects/effects/decals/cleanable/blood.cs` |
 | `code/datums/components/bloodysoles.dm:355` | the `bot` subtype: translated; its callers (bots, drones, cyborgs) are not | a bot walking through blood | M10+ (silicons and bots) | `datums/components/bloodysoles.cs` |
 
@@ -1040,7 +1038,6 @@ The wall light switch (`lightswitch.dm`), the light fixture frame and its wall f
 |---|---|---|---|---|
 | `code/game/machinery/lightswitch.dm:28` | `Initialize`: `AddComponent(/datum/component/redirect_attack_hand_from_turf)` (a click on the floor below the switch, `Dm.Deferred`; the USB port came with gaps CI3) | every switch's init | M4a (clicks on the floor below) | `game/machinery/lightswitch.cs` |
 | `code/game/machinery/lightswitch.dm:71` | `update_overlays`: `emissive_appearance` of the switch's glow (`Dm.Deferred`, DEVIATION DV12) | a powered switch's appearance | never as such (DV12: no emissive plane) | `game/machinery/lightswitch.cs` |
-| `code/game/objects/items/devices/flashlight.dm:906` | `/obj/item/flashlight/glowstick/Initialize`: `AddComponentFrom(SOURCE_EDIBLE_INNATE, /datum/component/edible, ...)`, eating a glowstick (`Dm.Deferred`) | a glowstick's init | M8 (food) | `game/objects/items/devices/flashlight.cs` |
 | `code/game/objects/items/devices/flashlight.dm:1100-1128`, `:1059-1098`, `:799-868`, `:1130-` | `/obj/item/flashlight/eyelight`, `eyelight/glow`, `spotlight`, `flashdark`, `slime`, `emp` and `lamp/space_bubble`: inert, unchanged (none is reached by a thing translated here but the eyelight through the fluid's metabolism above) | | with their users (M8, M10+) | (generated, inert) |
 | `code/modules/power/lighting/light_construct.dm:74` | `attack_tk` (the telekinesis mutation takes the cell out): a live-partial stub, it ends in the cell's `attack_tk`, the `/obj/item` root of telekinesis | | M10+ (telekinesis) | (generated stubs) |
 | `code/modules/power/lighting/light_wallframes.dm:25` | `try_build` is defined twice at the tube frame; the earlier body is `try_build__d0` (rules 2.5) and the later one calls it | | (none) | `modules/power/lighting/light_wallframes.cs` |
@@ -1330,7 +1327,6 @@ the living's container flags, the item's `doMove` out of an inventory (`items.dm
 |---|---|---|---|---|
 | `code/modules/reagents/reagent_containers.dm` (`apply_fantasy_bonuses`, `remove_fantasy_bonuses`; the syringe gun's came with gaps GU1) | fantasy affixes (live-partial stubs) | a fantasy affix | M10 | (generated) |
 | `code/modules/reagents/reagent_containers/syringes.dm:29` | `Initialize`: the `dart_insert` component (`Dm.Deferred`) | a syringe in a foam dart | toys, later | `syringes.cs:26` |
-| `code/modules/reagents/reagent_containers/pill.dm:156` | `on_accidental_consumption`: the eater's taste reaction to the food the pill hid in (`Dm.Deferred`) | a pill hidden in food | food (D188, D194) | `pill.cs:217` |
 | `code/modules/reagents/reagent_containers/pill.dm:401` | `on_consumption`: the maintenance pill score (`Dm.Deferred`) | a maintenance pill swallowed | M10 (achievements) | `pill.cs:276` |
 | `code/modules/reagents/reagent_containers/spray.dm:144`, `:147` | the Empty Spray Bottle verb and its `tgui_alert` (`Dm.NotTranslated`) | the verb | M9 (verbs) | `spray.cs:185`, `:194` |
 | `effects_chemspray.dm` (`blob_act`), the `suicide_act` of the medipen, the cleaner, the pepper spray, the medkits and the pill bottle, `crate/freezer` `process_internal_air`, `gun/syringe/dna` (`Initialize`, `item_interaction`), phlogiston's `on_spark_act` | live-partial stubs (`docs/ai/specs/live-partial.txt`, M8 slice C; the cyborgs' self-filling sprays came with silicons SI2) | blobs, the suicide verb, a freezer's air, genetics, a spark in a container | M9 to M10+ | (generated) |
@@ -2115,7 +2111,7 @@ is live since gaps MS1 (section 227).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/food_and_drinks/food/_food.dm:227` | `make_germ_sensitive`: the decomposition of food left on the floor (`Dm.Deferred`; `decomposition.dm` is inert: the mold, the ants and the stink particles; the germs came with gaps VI1, section 228) | every unwrapped food's init | the food decomposition | `modules/food_and_drinks/food/_food.cs` |
+| `code/datums/components/food/decomposition.dm:112` | `stink_up`: the stink lines over food half way to rotting (`add_shared_particles`, `Dm.Deferred`; its `remove_shared_particles` in `Destroy` is a comment) | unwrapped food left on the floor | M10+ (particles, a client visual) | `datums/components/food/decomposition.cs` |
 | `code/datums/components/food/edible.dm:538` | `check_materials`: the golem food buffs of `GLOB.golem_stack_food_directory` (`Dm.Deferred`) | a rock eater eating a material | M10+ (golems) | `datums/components/food/edible.cs` |
 | `code/modules/reagents/reagent_containers/cups/drinks.dm`, `drinkingglass.dm`, `glassbottle.dm` | the drinking glasses, mugs and bottles of `/obj/item/reagent_containers/cup/glass` stay inert: their smash needs the broken bottle's icon mimicry (`icon.SwapColor`, not in the shim) and the glass's look the glass styles (`takes_reagent_appearance`); the live cups (beakers, chemistry bottles, buckets) are drunk from | Meta's bar and kitchen glasses | a later package (the bar's glasses and bottles) | (generated, inert) |
 
@@ -2402,7 +2398,6 @@ honeycomb raid and nutriment's grown tastes. The deferred leaves and what stays 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `grown/replicapod.dm:179` | the pod person (`Dm.Deferred`): `/datum/species/pod` and the random chemical blood type are inert; the harvest makes the seeds only | a replica pod with a blood sample and a mind | the pod species | `modules/hydroponics/grown/replicapod.cs` |
-| `grown/banana.dm:218` | the Gros Michel peel's rotting (`Dm.Deferred`; the decomposition component is inert) | a Gros Michel peel | the food decomposition | `modules/hydroponics/grown/banana.cs` |
 | `_bee.dm:67` | the bee's clickbox (`Dm.Deferred`): a bigger 2D click target | always | never as such (3D clicks) | `modules/mob/living/basic/farm_animals/bee/_bee.cs` |
 | `effects/glowshroom.dm:263` | a glowshroom melting in acid: the acid root `/atom/proc/acid_act` comes with chemistry's acid (a live-partial row) | acid on a glowshroom | chemistry (M8) | (stub) |
 | `hydroponics.dm` (pollen), `beekeeping/bee_smoker.dm` (bee smoke) | the pollen of a pollinating tray and the smoker's smoke: `/particles` are not ported (comments) | cross-pollination, a lit smoker | M10+ (particles) | `modules/hydroponics/hydroponics.cs`, `beekeeping/bee_smoker.cs` |
@@ -3943,7 +3938,6 @@ slices.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `food/_food.dm:228`, `decomposition.dm` | the decomposition of food left on the floor (the germs came with gaps VI1) | food on the floor | the food decomposition | `food/_food.cs` |
 | `machinery/stove_component.dm:269`, `coffeemaker.dm:418`, `:670` | the steam particles' position over a pot (BYOND's `/particles` vars are not declared; particles are not drawn) | cooking soup, brewing coffee | the particles | `stove_component.cs`, `coffeemaker.cs` |
 | `components/ingredients_holder.dm:143` | the custom food's filling colour, read from the ingredient's sprite (`icon.GetPixel`; the server reads no tg icon, D104): the filling overlay is not drawn | putting an ingredient on bread, a bun, a pizza base | the client's icons (D104) | `components/ingredients_holder.cs` |
 

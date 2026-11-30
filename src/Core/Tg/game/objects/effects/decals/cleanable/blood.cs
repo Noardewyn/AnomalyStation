@@ -12,9 +12,8 @@ namespace Anomaly.Core.Tg;
 // M6 slice 1 (blood in the world): the blood decal (its blood DNA and colour, its drying on SSblood_drying and the drying
 // colour, its merging, stepping into it), the old blood, the splatter and the splatter over a window, the wheel tracks, the
 // trail holder and its trail pieces, the drip, the footprints and the hit splatter that flies from a wound; M6 slice 5
-// (gibbing): the gibs and the old gibs (:514-665). Not here: the rot of dried gibs (diseases), the reagents of a
-// decal (lazy_init_reagents fills a holder whose add_reagent is M8's, the cleanable base's deferred leaf), the emissive
-// glow of glowing blood (lighting, D24). The splattered-with-blood mood since gaps MS1. The var blocks are generated (D111).
+// (gibbing): the gibs and the old gibs (:514-665); the blood reagents of a decal, with their DNA, in its lazily made holder.
+// Not here: the rot of dried gibs (diseases), the emissive glow of glowing blood (lighting, D24). The splattered-with-blood mood since gaps MS1. The var blocks are generated (D111).
 
 // tg: code/game/objects/effects/decals/cleanable/blood.dm:1
 [DmPath("/obj/effect/decal/cleanable/blood")]
@@ -165,9 +164,13 @@ public partial class obj_effect_decal_cleanable_blood : obj_effect_decal_cleanab
         }
 
         create_reagents(round(bloodiness * BLOOD_TO_UNITS_MULTIPLIER, CHEMICAL_VOLUME_ROUNDING));
-        // reagents.add_reagent(reagent_type, amount, data = list(BLOOD_DATA_DNA = pick(blood_DNA))) for each blood type
-        // (:139-143): the holder's add_reagent is not in the port (reagents, M8)
-        Dm.Deferred("code/game/objects/effects/decals/cleanable/blood.dm:139", "lazy_init_reagents: the blood reagents of the decal in its holder (reagents, M8)");
+        float num_reagents = Dm.length(reagents_to_add);
+        foreach (object reagent_type in Dm.each(reagents_to_add))
+        {
+            await ((datum_reagents)reagents).add_reagent(reagent_type: reagent_type,
+                                amount: round(Dm.div(bloodiness * BLOOD_TO_UNITS_MULTIPLIER, num_reagents), CHEMICAL_VOLUME_ROUNDING),
+                                data: ispath(reagent_type, typeof(datum_reagent_blood)) ? Dm.list(Dm.kv(BLOOD_DATA_DNA, pick(blood_DNA))) : null);
+        }
         return reagents;
     }
 

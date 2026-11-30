@@ -20724,17 +20724,17 @@ proc	/datum/component/fearful	on_examine	code/datums/components/fearful/fearful.
 proc	/datum/component/fearful	comfort_owner	code/datums/components/fearful/fearful.dm:145	source,hugger	yes	full	proc root
 proc	/datum/component/fearful	fearless_added	code/datums/components/fearful/fearful.dm:193	source	yes	full	proc root
 proc	/datum/component/fearful	on_mood_check	code/datums/components/fearful/fearful.dm:197	source,mood_list	yes	full	proc root
-type	/datum/component/decomposition	/datum/component	code/datums/components/food/decomposition.dm:9	inert	datum_component_decomposition	0	0
-proc	/datum/component/decomposition	Initialize	code/datums/components/food/decomposition.dm:31	mapload,decomp_req_handle,decomp_flags,decomp_result,ant_attracting,custom_time,stink_particles	no	-	proc
-proc	/datum/component/decomposition	Destroy	code/datums/components/food/decomposition.dm:52		no	-	proc
-proc	/datum/component/decomposition	RegisterWithParent	code/datums/components/food/decomposition.dm:59		no	-	proc
-proc	/datum/component/decomposition	UnregisterFromParent	code/datums/components/food/decomposition.dm:64		no	-	proc
-proc	/datum/component/decomposition	start_timer	code/datums/components/food/decomposition.dm:71		no	-	proc root
-proc	/datum/component/decomposition	get_time	code/datums/components/food/decomposition.dm:89		no	-	proc root
-proc	/datum/component/decomposition	remove_timer	code/datums/components/food/decomposition.dm:94		no	-	proc root
-proc	/datum/component/decomposition	stink_up	code/datums/components/food/decomposition.dm:105		no	-	proc root
-proc	/datum/component/decomposition	decompose	code/datums/components/food/decomposition.dm:114		no	-	proc root
-proc	/datum/component/decomposition	examine	code/datums/components/food/decomposition.dm:130	source,user,examine_list	no	-	proc root
+type	/datum/component/decomposition	/datum/component	code/datums/components/food/decomposition.dm:9	live	datum_component_decomposition	1	0
+proc	/datum/component/decomposition	Initialize	code/datums/components/food/decomposition.dm:31	mapload,decomp_req_handle,decomp_flags,decomp_result,ant_attracting,custom_time,stink_particles	yes	full	proc
+proc	/datum/component/decomposition	Destroy	code/datums/components/food/decomposition.dm:52		yes	full	proc
+proc	/datum/component/decomposition	RegisterWithParent	code/datums/components/food/decomposition.dm:59		yes	full	proc
+proc	/datum/component/decomposition	UnregisterFromParent	code/datums/components/food/decomposition.dm:64		yes	full	proc
+proc	/datum/component/decomposition	start_timer	code/datums/components/food/decomposition.dm:71		yes	full	proc root
+proc	/datum/component/decomposition	get_time	code/datums/components/food/decomposition.dm:89		yes	full	proc root
+proc	/datum/component/decomposition	remove_timer	code/datums/components/food/decomposition.dm:94		yes	full	proc root
+proc	/datum/component/decomposition	stink_up	code/datums/components/food/decomposition.dm:105		yes	deferred	proc root
+proc	/datum/component/decomposition	decompose	code/datums/components/food/decomposition.dm:114		yes	full	proc root
+proc	/datum/component/decomposition	examine	code/datums/components/food/decomposition.dm:130	source,user,examine_list	yes	full	proc root
 type	/datum/component/edible	/datum/component	code/datums/components/food/edible.dm:18	live	datum_component_edible	1	0
 proc	/datum/component/edible	Initialize	code/datums/components/food/edible.dm:50	initial_reagents,food_flags,foodtypes,volume,eat_time,tastes,eatverbs,bite_consumption,junkiness,after_eat,on_consume,check_liked,reagent_purity,handmade_complexity	yes	full	proc
 proc	/datum/component/edible	RegisterWithParent	code/datums/components/food/edible.dm:80		yes	full	proc
@@ -96371,7 +96371,7 @@ proc	/obj/effect/decal/cleanable	wash	code/game/objects/effects/decals/cleanable
 proc	/obj/effect/decal/cleanable	handle_merge_decal	code/game/objects/effects/decals/cleanable.dm:69	merger	yes	full	proc root
 proc	/obj/effect/decal/cleanable	lazy_init_reagents	code/game/objects/effects/decals/cleanable.dm:81		yes	full	proc root
 proc	/obj/effect/decal/cleanable	init_reagents	code/game/objects/effects/decals/cleanable.dm:87	reagent,amount	yes	full	proc root
-proc	/obj/effect/decal/cleanable	item_interaction	code/game/objects/effects/decals/cleanable.dm:97	user,tool,modifiers	stub	deferred	proc
+proc	/obj/effect/decal/cleanable	item_interaction	code/game/objects/effects/decals/cleanable.dm:97	user,tool,modifiers	yes	full	proc
 proc	/obj/effect/decal/cleanable	can_bloodcrawl_in	code/game/objects/effects/decals/cleanable.dm:116		yes	full	proc root
 proc	/obj/effect/decal/cleanable	attackby	code/game/objects/effects/decals/cleanable.dm:126	weapon,user,modifiers,attack_modifiers	stub	deferred	proc
 type	/obj/effect/decal/cleanable/crayon	/obj/effect/decal/cleanable	code/game/objects/effects/decals/crayon.dm:2	live	obj_effect_decal_cleanable_crayon	1	0
@@ -108608,7 +108608,7 @@ proc	/turf/open	GetHeatCapacity	code/game/turfs/open/_open.dm:510		yes	full	proc
 proc	/turf/open	GetTemperature	code/game/turfs/open/_open.dm:513		yes	full	proc
 proc	/turf/open	TakeTemperature	code/game/turfs/open/_open.dm:516	temp	yes	full	proc
 proc	/turf/open	freeze_turf	code/game/turfs/open/_open.dm:520		yes	full	proc root
-proc	/turf/open	water_vapor_gas_act	code/game/turfs/open/_open.dm:531		yes	partial	proc root
+proc	/turf/open	water_vapor_gas_act	code/game/turfs/open/_open.dm:531		yes	full	proc root
 proc	/turf/open	handle_slip	code/game/turfs/open/_open.dm:540	slipper,knockdown_amount,slippable,lube,paralyze_amount,daze_amount,force_drop	yes	full	proc
 proc	/turf/open	MakeSlippery	code/game/turfs/open/_open.dm:610	wet_setting,min_wet_time,wet_time_to_add,max_wet_time,permanent,should_display_overlay	yes	full	proc root
 proc	/turf/open	MakeDry	code/game/turfs/open/_open.dm:613	wet_setting,immediate,amount	yes	full	proc root

@@ -49,7 +49,7 @@ public class InventoryRulesTests
         // the same place empty: nothing opens (tg's own right click on an empty hand box or slot; nothing at all on our empty cells)
         Assert.Equal(0, InventoryRules.MenuItem(at with { Item = 0 }, ClickModifiers.None));
         // the left click, the Shift+click, the quick transfer and the drags are those of slice 4B-2 still
-        Assert.Equal(at.Kind == InvKind.Cell ? InvSend.Move(at.Item, InventoryTarget.Hand, 0, Active) : null, InventoryRules.Click(at, ClickModifiers.None, Active, 11));
+        Assert.Equal(at.Kind == InvKind.Cell ? new InvSend(InvSendKind.StoredClick, at.Item) : null, InventoryRules.Click(at, ClickModifiers.None, Active, 11)); // an item held: tg's click on the stored item with it
         Assert.Equal(at.Kind == InvKind.Cell ? new InvSend(InvSendKind.Examine, at.Item) : null, InventoryRules.Click(at, ClickModifiers.Shift, Active, 11));
         Assert.NotNull(InventoryRules.QuickTransfer(at, Active, 100));
         Assert.Equal(InvSendKind.Move, InventoryRules.Drop(at, new InvPlace(InvKind.Floor), Active).Kind);
@@ -171,9 +171,10 @@ public class InventoryRulesTests
     [Fact]
     public void AClickOnAPanelTakesItsItemToTheActiveHandOrPutsTheHeldOneIn()
     {
-        // on an item: the move to the active hand (whatever the hand holds; the server refuses a full hand)
+        // on an item: with the active hand empty the move to that hand; with an item held tg's click on it with that item (the held item used on it)
         Assert.Equal(InvSend.Move(102, InventoryTarget.Hand, 0, Active), InventoryRules.Click(PanelCell, ClickModifiers.None, Active, held: 0));
-        Assert.Equal(InvSend.Move(102, InventoryTarget.Hand, 0, Other), InventoryRules.Click(PanelCell, ClickModifiers.None, Other, held: 11));
+        Assert.Equal(InvSend.Move(102, InventoryTarget.Hand, 0, Other), InventoryRules.Click(PanelCell, ClickModifiers.None, Other, held: 0));
+        Assert.Equal(new InvSend(InvSendKind.StoredClick, 102), InventoryRules.Click(PanelCell, ClickModifiers.None, Active, held: 11));
         // on an empty cell or the header with an item in the active hand: it goes in; with an empty hand nothing
         var emptyCell = new InvPlace(InvKind.Cell, 0, 7, 100, 0);
         Assert.Equal(InvSend.Move(11, InventoryTarget.Storage, 100, 0), InventoryRules.Click(emptyCell, ClickModifiers.None, Active, held: 11));

@@ -1061,6 +1061,10 @@ public partial class GameScene
                 // tg's Shift+click on a stored item: the server takes it for an item its own carried storages show (DV696)
                 SendClick(new ClickTarget(TargetKind.Screen, send.Item, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.Shift);
                 break;
+            case InvSendKind.StoredClick:
+                // tg's click on a stored item with the held item (the server takes the screen target for an item its own carried storages show)
+                SendClick(new ClickTarget(TargetKind.Screen, send.Item, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None);
+                break;
             case InvSendKind.WorldClick:
                 // slice 4C-2: an item of the Nearby strip: tg's click on it where it lies, as the world's click on it (tg decides reach)
                 SendClick(new ClickTarget(TargetKind.Entity, send.Item, 0, 0, 0, 16, 16), ClickButton.Left, send.Modifiers);

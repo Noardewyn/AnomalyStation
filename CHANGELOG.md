@@ -10,6 +10,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - A click on an item that wobbles past the drag threshold and is let go on the same place counts as the click again. /tg/ faithful.
+- Clicking an item in a bag while holding something uses the held item on it (a lighter lights a stored cigarette). /tg/ faithful.
 
 ## [1.19.0-pre-alpha] - 2026-11-29
 

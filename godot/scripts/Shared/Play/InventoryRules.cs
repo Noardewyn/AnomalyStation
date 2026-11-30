@@ -99,6 +99,9 @@ public enum InvSendKind : byte
 
     /// <summary>Slice 4D-1: the world's Shift+click on the strip target (its examine).</summary>
     StripExamine,
+
+    /// <summary>tg's plain click on a stored item with an item in the active hand (the held item used on it): a click on the item's entity as a screen target.</summary>
+    StoredClick,
 }
 
 /// <summary>What one drag, click or quick transfer sends.</summary>
@@ -282,7 +285,8 @@ public static class InventoryRules
 
     /// <summary>
     /// What a click (no drag) at <paramref name="at"/> sends, null where the click stays what it was before this slice (tg's click on a hand box or a
-    /// slot, a belt cell's press): on a panel's item, the move to the active hand (as tg's click on it in tg's storage window); on an empty cell, or
+    /// slot, a belt cell's press): on a panel's item, with the active hand empty the move to that hand (as tg's click on it in tg's storage window),
+    /// with an item held tg's click on it with that item (<see cref="InvSendKind.StoredClick"/>); on an empty cell, or
     /// a header or backing, with an item <paramref name="held"/> in the active hand, that item into the storage there (an empty cell: simply in);
     /// Shift alone on a panel's item tg's Shift+click on it (its examine); any other click on a panel (another modifier held, an empty hand on an
     /// empty cell) nothing. Slice 4C-2: on an item of the Nearby strip a plain click or Shift+click is tg's click on that item where it lies (picked up
@@ -313,8 +317,11 @@ public static class InventoryRules
             return new InvSend(InvSendKind.Examine, at.Item);
         if (modifiers != ClickModifiers.None)
             return InvSend.Nothing;
+        // tg's click on a stored item (ClickOn reaching inside a storage: code/_onclick/click.dm:170-177): with an empty active hand it is taken into the
+        // hand, with an item there that item is used on it (melee_attack_chain: a lighter lights a stored cigarette, a stack merges into its kind)
         if (at.Kind == InvKind.Cell && at.Item != 0)
-            return activeHand > 0 ? InvSend.Move(at.Item, InventoryTarget.Hand, 0, activeHand) : InvSend.Nothing;
+            return held != 0 ? new InvSend(InvSendKind.StoredClick, at.Item)
+                : activeHand > 0 ? InvSend.Move(at.Item, InventoryTarget.Hand, 0, activeHand) : InvSend.Nothing;
         // a held storage clicked on its own panel's empty cell or header: never into itself
         return held != 0 && held != at.Storage ? InvSend.Move(held, InventoryTarget.Storage, at.Storage, 0) : InvSend.Nothing;
     }

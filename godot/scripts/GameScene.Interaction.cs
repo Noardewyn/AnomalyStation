@@ -987,6 +987,9 @@ public partial class GameScene
         _hudLayer.DragOver = default;
         DragOutcome outcome = _drag.Release(over, App.NowSeconds, out DragRelease release);
         _dragIcon.Visible = false;
+        // tg: code/_onclick/drag_drop.dm:99-101 (is_drag_clickable): an inventory item's drag let go on its own place is its click
+        if (dragged && DragModel.ClicksOnItsOwnPlace(from, _hudLayer.PlaceOf(over)))
+            (dragged, outcome, release) = (false, DragOutcome.Click, DragModel.AsClick(release));
         // slice 4B-2: a drag of an item of the Tab inventory, released over anything (nothing at all is the floor): one move, tg's drop, a use on oneself or nothing
         if (dragged && from.Item != 0)
         {

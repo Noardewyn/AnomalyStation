@@ -12,6 +12,31 @@ namespace Anomaly.Server.Tests.Client.Interaction;
 /// </summary>
 public class DragModelTests
 {
+    // tg's drag let go on the thing it started from is its click (drag_drop.dm:99-101): an inventory item's press that wobbled past the threshold
+    // and came back to its own place is its click, however long it was held; let go anywhere else it stays a drop
+    [Fact]
+    public void AnInventoryDragLetGoOnItsOwnPlaceIsItsClickAndAnywhereElseADrop()
+    {
+        var cell = new InvPlace(InvKind.Cell, Item: 7, Index: 2, Storage: 40);
+        var model = new DragModel();
+        var press = new ClickTarget(TargetKind.Screen, 7, 0, 0, 0);
+        Assert.True(model.Press(press, ClickButton.Left, ClickModifiers.None, 100, 100, 1.0));
+        Assert.True(model.Move(110, 100)); // past the threshold: a drag
+        Assert.Equal(DragOutcome.Drop, model.Release(press, 3.0, out DragRelease drop)); // two seconds later, back on the same item
+
+        Assert.True(DragModel.ClicksOnItsOwnPlace(cell, cell));
+        Assert.True(DragModel.ClicksOnItsOwnPlace(cell, cell with { Item = 9 })); // the same cell, whatever it shows now
+        DragRelease click = DragModel.AsClick(drop);
+        Assert.Equal((press, press, ClickButton.Left), (click.Source, click.Over, click.Button));
+
+        Assert.False(DragModel.ClicksOnItsOwnPlace(cell, cell with { Index = 3 })); // the next cell: a drop there
+        Assert.False(DragModel.ClicksOnItsOwnPlace(cell, cell with { Storage = 41 })); // another bag
+        Assert.False(DragModel.ClicksOnItsOwnPlace(cell, new InvPlace(InvKind.Floor))); // the floor
+        Assert.False(DragModel.ClicksOnItsOwnPlace(new InvPlace(InvKind.Cell, Index: 2, Storage: 40), new InvPlace(InvKind.Cell, Index: 2, Storage: 40))); // no item pressed
+        var hand = new InvPlace(InvKind.Hand, Item: 5, Index: 1);
+        Assert.True(DragModel.ClicksOnItsOwnPlace(hand, hand));
+        Assert.False(DragModel.ClicksOnItsOwnPlace(hand, hand with { Index = 2 })); // the other hand
+    }
     [Fact]
     public void APressWithoutAMoveIsTheClickAndAMovePastTheThresholdIsADrop()
     {

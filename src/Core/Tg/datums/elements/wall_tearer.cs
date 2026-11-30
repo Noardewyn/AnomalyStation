@@ -77,11 +77,13 @@ public partial class datum_element_wall_tearer : datum_element
             }
         }
         // Might have been replaced, removed, or reinforced during our do_after
+        target = turf.dm_identity(target) as atom; // TURF-IDENTITY: tg's target names the cell, whose turf may have been replaced meanwhile
         float is_valid = validate_target(target, tearer);
         if (is_valid != WALL_TEAR_ALLOWED)
             return;
         await tearer.do_attack_animation(target);
         await target.AddComponent(typeof(datum_component_torn_wall));
+        target = turf.dm_identity(target) as atom; // TURF-IDENTITY: tg's target names the cell, the floor a torn-down wall left from here on
         is_valid = validate_target(target, tearer); // And now we might have just destroyed it
         if (is_valid == WALL_TEAR_ALLOWED)
             await tearer.UnarmedAttack(target, TRUE);

@@ -397,7 +397,7 @@ public partial class GameScene : Node3D
         minimapChrome.Place(new Vector2(0.25f, 1.4f) * tile, Vector2.One * MinimapPanel.Side);
         _console = new DevConsolePanel();
         ui.AddChild(_console);
-        _console.Bind(_consoleModel, _options.Bindings, new WindowChrome(_console, "dev_console", _options, SaveOptions));
+        _console.Bind(_consoleModel, () => _options.Bindings, new WindowChrome(_console, "dev_console", _options, SaveOptions));
         _console.Submitted += OnConsoleSubmitted;
         _consoleModel.Interface = InterfaceCommand;
         _optionsPanel = new OptionsPanel();
@@ -1619,10 +1619,8 @@ public partial class GameScene : Node3D
         ChatFeed.Line feedLine = _chat.Add(styled, App.NowSeconds, links, spans, box);
         TranslateChat(entry, feedLine); // D319
         PingOoc(entry);
-        _lastServerText = plain.Replace('\n', ' ');
-        if (_lastServerText.Length > 120)
-            _lastServerText = _lastServerText.Substring(0, 120);
-        GD.Print($"[anomaly] server: {_lastServerText}");
+        _lastServerText = ServerTextLog.OneLine(plain);
+        GD.Print(ServerTextLog.LineOf(plain)); // the whole text: a long chat line or note is in the log as it came
     }
 
     private string Summary()

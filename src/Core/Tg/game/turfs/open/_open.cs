@@ -964,14 +964,9 @@ public partial class turf_open : turf
         await MakeSlippery(TURF_WET_WATER, min_wet_time: 100, wet_time_to_add: 50);
 
         foreach (mob_living_basic_slime M in Dm.each<mob_living_basic_slime>(contents))
-        {
-            // M.apply_water(): slimes (xenobiology, a later milestone)
-            Dm.NotTranslated("code/game/turfs/open/_open.dm:535", "water_vapor_gas_act: a slime's apply_water (slimes, a later milestone)");
-        }
+            await M.apply_water();
 
-        // wash(CLEAN_WASH | CLEAN_RAD, TRUE): the cleaning of the tile and everything on it (the cleaning code, M5); nothing in
-        // M4 reads what it cleans.
-        Dm.Deferred("code/game/turfs/open/_open.dm:537", "water_vapor_gas_act: wash(CLEAN_WASH | CLEAN_RAD, TRUE) (the cleaning code, M5)");
+        await wash(CLEAN_WASH | CLEAN_RAD, TRUE);
         return TRUE;
     }
 

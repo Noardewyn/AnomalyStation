@@ -46,6 +46,23 @@ public class WetFloorTests
     }
 
     [Fact]
+    public void CondensingVapourWashesTheTileAndHurtsASlimeOnIt()
+    {
+        // _open.dm:531-538: the slime's apply_water and wash(CLEAN_WASH | CLEAN_RAD, TRUE) after the wetting
+        var r = new T2Room(4407);
+        var (dirt, slime) = r.In(() => (Dm.@new<obj_effect_decal_cleanable_dirt>(locate(8, 8, 1)), Dm.@new<mob_living_basic_slime>(locate(8, 8, 1))));
+        r.Step(2);
+        r.In(() =>
+        {
+            Assert.Equal(0f, Dm.num(slime.get_brute_loss()));
+            Assert.Equal(TRUE, Waiting.NoSleep(((turf_open)locate(8, 8, 1)).water_vapor_gas_act()));
+            Assert.True(QDELETED(dirt), "the dirt is washed away");
+            Assert.InRange(Dm.num(slime.get_brute_loss()), 15f, 20f); // rand(15, 20), basic/slime/defense.dm:106
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void ARunningHumanSlipsOnTheWetFloorAndAWalkingOneDoesNot()
     {
         var r = new T2Room(4402);

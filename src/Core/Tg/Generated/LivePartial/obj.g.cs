@@ -3039,15 +3039,6 @@ public partial class obj_effect_decal_chempuff
 // tg: code/game/objects/effects/decals/cleanable.dm:2
 public partial class obj_effect_decal_cleanable
 {
-    // tg: code/game/objects/effects/decals/cleanable.dm:97
-    // STUB(M8): docs/ai/specs/live-partial.txt, section I1
-    [DmGeneratedStub]
-    public override DmTask<object> item_interaction(mob_living user = null, obj_item tool = null, DmList modifiers = null, params object[] __extra)
-    {
-        Dm.Deferred("code/game/objects/effects/decals/cleanable.dm:97", "item_interaction: scooping the decal's reagents into a cup (hands M4a, reagents M8) (M8)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/game/objects/effects/decals/cleanable.dm:126
     // STUB(M8): docs/ai/specs/live-partial.txt, section I1
     [DmGeneratedStub]

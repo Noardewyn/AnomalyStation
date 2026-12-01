@@ -95,8 +95,6 @@ public static partial class GlobalProcs
         // the kits of uplink_kits.dm are live (G3), but these hold items of later packages
         [typeof(datum_uplink_item_bundles_tc_bundle_a)] = "the silicons and later milestones: the syndi-kit's contents (the AI law modules, the portal gun)",
         [typeof(datum_uplink_item_bundles_tc_bundle_b)] = "the silicons and later milestones: the syndi-kit's contents (the AI law modules, the portal gun)",
-        // the romerol kit's reagent and the zombie species are not ported (not-translated.md section 136)
-        [typeof(datum_uplink_item_stealthy_weapons_romerol_kit)] = "the zombies: romerol and the zombie species",
     });
 }
 

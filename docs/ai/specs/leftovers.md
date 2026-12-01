@@ -66,7 +66,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO5 | Clothing and inventory elements (**done**, section 8) | 33 | 4 h | yes |
 | LO6 | Structure and turf elements, wall clicks, falling tools, water (**done**, section 8) | 38 | 4 h | yes |
 | LO7 | Atmospherics and engineering machines: pipe gas colours, canisters, the suit storage unit, wires, headsets | 29 | 4 h | yes |
-| LO8 | Medicine and chemistry: romerol, the inert reagents, the analyzer, the eyes, the brain | 31 | 4 h | yes |
+| LO8 | Medicine and chemistry: romerol, the inert reagents, the analyzer, the eyes, the brain (**done**, section 8) | 31 | 4 h | yes |
 | LO9 | Suicide: every item's `suicide_act` | 45 | 3 h | yes |
 | LO10 | Cuffable items: cuffing an item to the wrist | 26 | 3 h | yes |
 | LO11 | The chaplain: the null rods' forms and the psyker's wall | 23 | 3 h | yes |
@@ -810,3 +810,27 @@ artificer's wall (cult, group 4); the inventory lost its LO6 items and their SIT
 `FallingToolTests`, `WaterTests`, `TurfElementSweepTests` (and the door click of `PortedTgTests` completed); server
 `StructureAndWaterGameplayTests` (a light switch flipped by a click on its wall, a wrench put down over the open space onto a head, a
 player swimming in deep water, drawn sunk to another and tired). One pin moved: `BucklingTests`' operating table now elevates its turf.
+
+**LO8, medicine and chemistry (2026-12-01).** Romerol is live (`expose_mob`, `can_infect`): any dose by injection, ingestion, a
+patch or a breath, or a touch of a unit or more, plants the dormant `zombie_infection/nodamage` tumour that raises its dead host
+as a zombie (the zombified status of SP3); the Romerol surgery grows the tumour and the uplink's Romerol kit is sold (its
+`UplinkWaits` entry is gone). The mutation toxins lost their inert-species guard (every species is live, D349): the moth, ethereal,
+pod, jelly, golem and the rest transform. The health analyzer reads the husk causes (desiccation, flesh loss, zombification,
+mysterious causes, burns, with tg's tooltips) and "Subject died ... ago" (`DisplayTimeText`); the sequence scanner saves a body's
+mutations and names them (`gene_scan`, `get_display_name`) and links to the DNA console's research and makeup buffer. A brain hit
+by a forceful item fails (`attackby`), feels for its damage, and goes into an empty head (`attack`); the brain mob's emotes in a
+processor are live. The cigarette swallowed on a heavy hit chokes (`status_effects/debuffs/choke.dm` whole: mute, breath loss,
+the cough loop, the shaking view as a camera shake (DV96), the mood, the flaming ash, the Heimlich and its broken ribs, the
+vomit that throws it up); the commoner's art's moods; the lungs throw the bronchodilation alerts; a disabled hand drops what it
+holds; fire spreads on a capsule contact; oil blood and every `easy_ignite` holder burn up under a hot tool, a burning shot
+or a welder (a decal's own `fire_act` deletes it without the signal, as in tg); the pest killer and the bug spray hurt bugs and kill a small one with a spasm (`bugkiller_reagent`,
+`bugkiller_death`); the backpack chemical injector injects its wearer; water wets a hairless hide; the carnivorous blood keeps
+the DNA it is mixed with; the CMO's hypospray is live and a steal target. Found done or stale: eye damage into nearsightedness and
+blindness, the eye blur (drawn by the game plane's blur) and the face wash were translated already (section 77's vision row kept
+only the field of view, C); the lost crew's ethereal, moth and pod corpses roll again by themselves since the species are live
+(DV561 narrowed to the quirks and the heretic); the carbon `check_breath` (`carbon/life.dm:145-399`) is dead code in tg (every
+carbon is a human or an alien, and both override it): never. Left (not-translated.md section 266): polyjuice's `wabbajack` (the
+random transformation, 268 lines shared with the wizard's staff of change) and the Heimlich's samaritan achievement. Tests: core
+`MedicineLeftoversTests`; server `EyesAndRomerolGameplayTests` (a hard flash blurs a joined player's view and impairs it; a body
+dosed with romerol rises as a zombie in front of another player).
+

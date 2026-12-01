@@ -213,7 +213,7 @@ public partial class mob_living : mob
             M._SendSignal(COMSIG_LIVING_MOB_BUMPED, Dm.list(M, this));
         //Even if we don't push/swap places, we "touched" them, so spread fire
         // tg: :187  spreadFire(M)
-        Dm.Deferred("code/modules/mob/living/living.dm:187", "MobBump: spreadFire(M), fire spreading on contact (fire stacks, M4b)");
+        Waiting.NoSleep(spreadFire(M as mob_living));
 
         // tg: :189
         if (Dm.truthy(now_pushing))

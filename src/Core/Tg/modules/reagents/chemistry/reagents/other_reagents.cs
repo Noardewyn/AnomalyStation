@@ -203,9 +203,9 @@ public partial class datum_reagent_water : datum_reagent
 
         else if (istype(exposed_obj, typeof(obj_item_stack_sheet_hairlesshide)))
         {
-            // new /obj/item/stack/sheet/wethide(get_turf(HH), HH.amount); qdel(HH): tanning hides (leather crafting, M5)
-            Dm.NotTranslated("code/modules/reagents/chemistry/reagents/other_reagents.dm:184", "expose_obj: a hairless hide made wet (leather crafting, M5)");
-            return null;
+            obj_item_stack_sheet_hairlesshide HH = (obj_item_stack_sheet_hairlesshide)exposed_obj;
+            Dm.@new<obj_item_stack_sheet_wethide>(get_turf(HH), HH.amount);
+            qdel(HH);
         }
         return dot;
     }
@@ -876,8 +876,7 @@ public partial class datum_wound_burn_flesh : datum_wound_burn
 }
 
 // Gaps RG3 (D339): the rest of the file. The diseases' reagents (the vaccines, the transformation toxins, the spores, Agent-S,
-// Tranquility) came with VI1's diseases (wired in gaps train 12), romerol (the zombies) stays with
-// its row in not-translated.md section 226 (the concrete, poured into its walls and floors, came with the MetaStation leftovers); the moods are MS1's (live since gaps train 11). Space lube and growth serum fed to a
+// Tranquility) came with VI1's diseases (wired in gaps train 12), romerol plants the zombie infection (the concrete, poured into its walls and floors, came with the MetaStation leftovers); the moods are MS1's (live since gaps train 11). Space lube and growth serum fed to a
 // fish came with the fish.
 
 // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:80 (gaps VI1's diseases, wired in gaps train 12)
@@ -1345,11 +1344,6 @@ public partial class datum_reagent_mutationtoxin : datum_reagent
         if (current_cycle >= CYCLES_TO_TURN)
         {
             Type species_type = race;
-            // GAP(D338): the species not ported yet (moth, ethereal, pod, jelly, golem, abductor, skeleton, zombie, spirit, plasmaman, the
-            // cerulean) are inert; tg turns the drinker into one, the port leaves the drinker as they are until the species is ported
-            // (not-translated.md section 226). The human, felinid, lizard, ashwalker, fly, android and shadow toxins transform.
-            if (InertSeam.IsInertType(species_type))
-                return dot;
             affected_human.set_species(species_type);
             await holder.del_reagent(type);
             to_chat(affected_human, span_warning(I18n.T("You've become \\a []!", LOWER_TEXT(Dm.initial(species_type, (datum_species s) => s.name)))));
@@ -1372,9 +1366,6 @@ public partial class datum_reagent_mutationtoxin_jelly : datum_reagent_mutationt
         if (Dm.truthy(Dm.bitand(affected_human.mob_biotypes, MOB_SLIME)))
         {
             Type species_type = (Type)pick(subtypesof(race));
-            // GAP(D338, XB1-2): the jellypeople are not ported (their species are inert); see the parent's GAP.
-            if (InertSeam.IsInertType(species_type))
-                return null;
             affected_human.set_species(species_type);
             await holder.del_reagent(type);
             to_chat(affected_human, span_warning(I18n.T("Your jelly shifts and morphs, turning you into another subspecies!")));
@@ -1383,9 +1374,6 @@ public partial class datum_reagent_mutationtoxin_jelly : datum_reagent_mutationt
         if (current_cycle < CYCLES_TO_TURN) //overwrite since we want subtypes of jelly
             return await base.on_mob_life(affected_mob, seconds_per_tick, metabolization_ratio);
         Type species_type__1 = (Type)pick(subtypesof(race));
-        // GAP(D338, XB1-2): the jellypeople are not ported (their species are inert); see the parent's GAP.
-        if (InertSeam.IsInertType(species_type__1))
-            return null;
         affected_human.set_species(species_type__1);
         await holder.del_reagent(type);
         to_chat(affected_human, span_warning(I18n.T("You've become \\a []!", Dm.initial(species_type__1, (datum_species s) => s.name))));
@@ -2220,6 +2208,40 @@ public partial class datum_reagent_royal_bee_jelly : datum_reagent
         if (SPT_PROB(1, seconds_per_tick))
             await mob.say(pick("Bzzz...", "BZZ BZZ", "Bzzzzzzzzzzz..."), forced: "royal bee jelly");
         return dot;
+    }
+}
+
+// tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2679
+public partial class datum_reagent_romerol : datum_reagent
+{
+    // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2691
+    public override async DmTask expose_mob(mob_living exposed_mob = null, float? methods = null, object reac_volume = null, float? show_message = null, float? touch_protection = null, params object[] __extra)
+    {
+        methods ??= TOUCH;
+        show_message ??= TRUE;
+        touch_protection ??= 0;
+        await base.expose_mob(exposed_mob, methods, reac_volume, show_message, touch_protection, __extra);
+        // Silently add the zombie infection organ to be activated upon death
+        // tg types the mob as a human (and would runtime in Insert on anything that is not a carbon); the port infects humans only.
+        if (exposed_mob is mob_living_carbon_human human && Dm.truthy(can_infect(human, Dm.num(reac_volume), methods)))
+        {
+            var zombie_infection = Dm.@new<obj_item_organ_zombie_infection_nodamage>();
+            await zombie_infection.Insert(human);
+        }
+    }
+
+    // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2698
+    public virtual object can_infect(mob_living_carbon_human exposed_mob = null, float? reac_volume = null, float? methods = null)
+    {
+        reac_volume ??= 5;
+        methods ??= INGEST;
+        if (Dm.truthy(exposed_mob.get_organ_slot(ORGAN_SLOT_ZOMBIE)))
+            return FALSE;
+        if (Dm.truthy(Dm.bitand(methods, Dm.bitor(Dm.bitor(PATCH, INGEST), Dm.bitor(INJECT, INHALE)))))
+            return TRUE;
+        if (reac_volume >= 1)
+            return TRUE;
+        return FALSE;
     }
 }
 

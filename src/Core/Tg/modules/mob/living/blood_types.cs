@@ -581,10 +581,7 @@ public partial class datum_blood_type_oil : datum_blood_type
 
         // Oily guts are not converted to robotic ones, so you can still have your biomechanical abominations >X)
         if (!(blood is obj_effect_decal_cleanable_blood_gibs))
-        {
-            // blood.AddElement(/datum/element/easy_ignite): the easy ignite element comes with its other users (fire, a later milestone)
-            Dm.Deferred("code/modules/mob/living/blood_types.dm:311", "set_up_blood: AddElement(/datum/element/easy_ignite), the oil that a flame lights (the easy ignite element)");
-        }
+            await blood.AddElement(typeof(datum_element_easy_ignite));
 
         // Replace only the default description
         if (Dm.eq(blood.desc, Dm.initial(typeof(obj_effect_decal_cleanable_blood), (obj_effect_decal_cleanable_blood p) => p.desc)))

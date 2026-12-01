@@ -49,9 +49,9 @@ public partial class datum_status_effect_hazard_area : datum_status_effect
     }
 }
 
-// tg: code/datums/elements/bugkiller_reagent.dm:49
-[DmPath("/datum/status_effect/bugkiller_death"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_bugkiller_death : datum_status_effect
+// tg: code/datums/elements/bugkiller_reagent.dm:49 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/bugkiller_death")]
+public partial class datum_status_effect_bugkiller_death
 {
     public float spasm_loops = 0; // tg: code/datums/elements/bugkiller_reagent.dm:52
 
@@ -2311,9 +2311,9 @@ public partial class datum_status_effect_food_speech_french
     }
 }
 
-// tg: code/datums/status_effects/debuffs/choke.dm:3
-[DmPath("/datum/status_effect/choke"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_choke : datum_status_effect
+// tg: code/datums/status_effects/debuffs/choke.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/choke")]
+public partial class datum_status_effect_choke
 {
     public datum_weakref choking_on_ref; // tg: code/datums/status_effects/debuffs/choke.dm:8
     public object flaming; // tg: code/datums/status_effects/debuffs/choke.dm:10

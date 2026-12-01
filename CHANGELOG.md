@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Romerol raises the dead as zombies; cigarettes can choke you; the analyzer shows time of death; pest killer kills bugs; the chemical backpack injects.
 - Water wets you, deep water makes you swim, tire and drown; hot springs; tools fall on heads; a click on its wall works a light switch.
 - Settings > Interface: themes recolour the HUD, windows and chat, and draw /tg/ sprites across 9 HUD styles, unchanged. Classic is as before.
 - HUD options: show backpack, belt, suit storage and worn slots without opening the inventory, a hands together/apart toggle, and nine action slots.

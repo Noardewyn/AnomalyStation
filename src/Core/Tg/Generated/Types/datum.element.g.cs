@@ -122,9 +122,9 @@ public partial class datum_element_art
 [DmPath("/datum/element/art/rev")]
 public partial class datum_element_art_rev { }
 
-// tg: code/datums/elements/art.dm:70
-[DmPath("/datum/element/art/commoner"), DmGeneratedOnly, DmInert]
-public partial class datum_element_art_commoner : datum_element_art { }
+// tg: code/datums/elements/art.dm:70 (the var block of a hand-written class)
+[DmPath("/datum/element/art/commoner")]
+public partial class datum_element_art_commoner { }
 
 // tg: code/datums/elements/atmos_requirements.dm:7 (the var block of a hand-written class)
 [DmPath("/datum/element/atmos_requirements")]
@@ -383,9 +383,9 @@ public partial class datum_element_bonus_damage : datum_element
 [DmPath("/datum/element/bsa_blocker")]
 public partial class datum_element_bsa_blocker { }
 
-// tg: code/datums/elements/bugkiller_reagent.dm:6
-[DmPath("/datum/element/bugkiller_reagent"), DmGeneratedOnly, DmInert]
-public partial class datum_element_bugkiller_reagent : datum_element { }
+// tg: code/datums/elements/bugkiller_reagent.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/element/bugkiller_reagent")]
+public partial class datum_element_bugkiller_reagent { }
 
 // tg: code/datums/elements/bump_click.dm:7
 [DmPath("/datum/element/bump_click"), DmGeneratedOnly, DmInert]
@@ -880,9 +880,9 @@ public partial class datum_element_easily_fragmented : datum_element
     }
 }
 
-// tg: code/datums/elements/easy_ignite.dm:3
-[DmPath("/datum/element/easy_ignite"), DmGeneratedOnly, DmInert]
-public partial class datum_element_easy_ignite : datum_element
+// tg: code/datums/elements/easy_ignite.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/easy_ignite")]
+public partial class datum_element_easy_ignite
 {
     public float required_temp = 480; // tg: code/datums/elements/easy_ignite.dm:6
 

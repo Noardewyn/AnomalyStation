@@ -342,11 +342,7 @@ public partial class obj_item_bodypart_arm : obj_item_bodypart
                 if (!IS_UNCONSCIOUS(owner))
                     to_chat(owner, span_userdanger(I18n.T("You lose control of your []!", plaintext_zone)));
                 if (Dm.truthy(held_index))
-                {
-                    // owner.dropItemToGround(owner.get_item_for_held_index(held_index)): GAP(P1): the inventory roots
-                    // (inventory.dm) are not declared; items in hands are M4a and an M2 hand holds nothing.
-                    Dm.Deferred("code/modules/surgery/bodyparts/default_parts.dm:202", "set_disabled: owner.dropItemToGround(owner.get_item_for_held_index(held_index)): dropping what the disabled hand holds (items in hands, M4a)");
-                }
+                    await owner.dropItemToGround(owner.get_item_for_held_index(held_index) as obj_item);
             }
         }
         else if (!Dm.truthy(bodypart_disabled))

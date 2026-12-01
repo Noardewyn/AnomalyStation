@@ -10441,13 +10441,13 @@ type	/datum/emote/lizard	/datum/emote	code/modules/mob/living/basic/vermin/lizar
 type	/datum/emote/lizard/whicker	/datum/emote/lizard	code/modules/mob/living/basic/vermin/lizard.dm:54	live	datum_emote_lizard_whicker	0	0
 type	/datum/emote/mouse	/datum/emote	code/modules/mob/living/basic/vermin/mouse.dm:45	live	datum_emote_mouse	0	0
 type	/datum/emote/mouse/squeak	/datum/emote/mouse	code/modules/mob/living/basic/vermin/mouse.dm:50	live	datum_emote_mouse_squeak	0	0
-type	/datum/emote/brain	/datum/emote	code/modules/mob/living/brain/emote.dm:2	inert	datum_emote_brain	0	0
-proc	/datum/emote/brain	can_run_emote	code/modules/mob/living/brain/emote.dm:7	user,status_check,intentional,params	no	-	proc
-type	/datum/emote/brain/alarm	/datum/emote/brain	code/modules/mob/living/brain/emote.dm:14	inert	datum_emote_brain_alarm	0	0
-type	/datum/emote/brain/alert	/datum/emote/brain	code/modules/mob/living/brain/emote.dm:18	inert	datum_emote_brain_alert	0	0
-type	/datum/emote/brain/flash	/datum/emote/brain	code/modules/mob/living/brain/emote.dm:22	inert	datum_emote_brain_flash	0	0
-type	/datum/emote/brain/notice	/datum/emote/brain	code/modules/mob/living/brain/emote.dm:27	inert	datum_emote_brain_notice	0	0
-type	/datum/emote/brain/whistle	/datum/emote/brain	code/modules/mob/living/brain/emote.dm:31	inert	datum_emote_brain_whistle	0	0
+type	/datum/emote/brain	/datum/emote	code/modules/mob/living/brain/emote.dm:2	live	datum_emote_brain	1	0
+proc	/datum/emote/brain	can_run_emote	code/modules/mob/living/brain/emote.dm:7	user,status_check,intentional,params	yes	full	proc
+type	/datum/emote/brain/alarm	/datum/emote/brain	code/modules/mob/living/brain/emote.dm:14	live	datum_emote_brain_alarm	0	0
+type	/datum/emote/brain/alert	/datum/emote/brain	code/modules/mob/living/brain/emote.dm:18	live	datum_emote_brain_alert	0	0
+type	/datum/emote/brain/flash	/datum/emote/brain	code/modules/mob/living/brain/emote.dm:22	live	datum_emote_brain_flash	0	0
+type	/datum/emote/brain/notice	/datum/emote/brain	code/modules/mob/living/brain/emote.dm:27	live	datum_emote_brain_notice	0	0
+type	/datum/emote/brain/whistle	/datum/emote/brain	code/modules/mob/living/brain/emote.dm:31	live	datum_emote_brain_whistle	0	0
 type	/datum/emote/ai	/datum/emote	code/modules/mob/living/silicon/ai/emote.dm:2	live	datum_emote_ai	0	0
 type	/datum/emote/ai/emotion_display	/datum/emote/ai	code/modules/mob/living/silicon/ai/emote.dm:8	live	datum_emote_ai_emotion_display	1	0
 proc	/datum/emote/ai/emotion_display	run_emote	code/modules/mob/living/silicon/ai/emote.dm:11	user,params,type_override,intentional	yes	full	proc
@@ -12565,10 +12565,10 @@ proc	/datum/status_effect/hazard_area	nextmove_modifier	code/datums/components/h
 proc	/datum/status_effect/hazard_area	on_apply	code/datums/components/hazard_area.dm:156		no	-	proc
 proc	/datum/status_effect/hazard_area	on_remove	code/datums/components/hazard_area.dm:161		no	-	proc
 proc	/datum/status_effect/hazard_area	get_examine_text	code/datums/components/hazard_area.dm:166	examiner	no	-	proc
-type	/datum/status_effect/bugkiller_death	/datum/status_effect	code/datums/elements/bugkiller_reagent.dm:49	inert	datum_status_effect_bugkiller_death	0	0
-proc	/datum/status_effect/bugkiller_death	on_creation	code/datums/elements/bugkiller_reagent.dm:54	new_other,duration	no	-	proc
-proc	/datum/status_effect/bugkiller_death	on_apply	code/datums/elements/bugkiller_reagent.dm:59		no	-	proc
-proc	/datum/status_effect/bugkiller_death	on_remove	code/datums/elements/bugkiller_reagent.dm:68		no	-	proc
+type	/datum/status_effect/bugkiller_death	/datum/status_effect	code/datums/elements/bugkiller_reagent.dm:49	live	datum_status_effect_bugkiller_death	1	0
+proc	/datum/status_effect/bugkiller_death	on_creation	code/datums/elements/bugkiller_reagent.dm:54	new_other,duration	yes	full	proc
+proc	/datum/status_effect/bugkiller_death	on_apply	code/datums/elements/bugkiller_reagent.dm:59		yes	full	proc
+proc	/datum/status_effect/bugkiller_death	on_remove	code/datums/elements/bugkiller_reagent.dm:68		yes	full	proc
 type	/datum/status_effect/organ_set_bonus	/datum/status_effect	code/datums/elements/organ_set_bonus.dm:46	live	datum_status_effect_organ_set_bonus	1	0
 proc	/datum/status_effect/organ_set_bonus	set_organs	code/datums/elements/organ_set_bonus.dm:71	new_value,organ,visuals_only	yes	full	proc root
 proc	/datum/status_effect/organ_set_bonus	enable_bonus	code/datums/elements/organ_set_bonus.dm:81	inserted_organ,visuals_only	yes	full	proc root
@@ -13199,33 +13199,33 @@ proc	/datum/status_effect/food/speech/italian	on_remove	code/datums/status_effec
 type	/datum/status_effect/food/speech/french	/datum/status_effect/food/speech	code/datums/status_effects/buffs/food/speech.dm:35	live	datum_status_effect_food_speech_french	1	0
 proc	/datum/status_effect/food/speech/french	on_apply	code/datums/status_effects/buffs/food/speech.dm:40		yes	full	proc
 proc	/datum/status_effect/food/speech/french	on_remove	code/datums/status_effects/buffs/food/speech.dm:53		yes	full	proc
-type	/datum/status_effect/choke	/datum/status_effect	code/datums/status_effects/debuffs/choke.dm:3	inert	datum_status_effect_choke	0	0
-proc	/datum/status_effect/choke	on_creation	code/datums/status_effects/debuffs/choke.dm:21	new_owner,choke_on,flaming,vomit_delay	no	-	proc
-proc	/datum/status_effect/choke	on_apply	code/datums/status_effects/debuffs/choke.dm:27		no	-	proc
-proc	/datum/status_effect/choke	should_do_effects	code/datums/status_effects/debuffs/choke.dm:74		no	-	proc root
-proc	/datum/status_effect/choke	check_audio_state	code/datums/status_effects/debuffs/choke.dm:77		no	-	proc root
-proc	/datum/status_effect/choke	on_remove	code/datums/status_effects/debuffs/choke.dm:83		no	-	proc
-proc	/datum/status_effect/choke	clean_client	code/datums/status_effects/debuffs/choke.dm:93		no	-	proc root
-proc	/datum/status_effect/choke	clear_flame	code/datums/status_effects/debuffs/choke.dm:103		no	-	proc root
-proc	/datum/status_effect/choke	vomit_up	code/datums/status_effects/debuffs/choke.dm:108		no	-	proc root
-proc	/datum/status_effect/choke	on_vomit	code/datums/status_effects/debuffs/choke.dm:115	source,distance,force	no	-	proc root
-proc	/datum/status_effect/choke	get_examine_text	code/datums/status_effects/debuffs/choke.dm:124	examiner	no	-	proc
-proc	/datum/status_effect/choke	remove_choke	code/datums/status_effects/debuffs/choke.dm:127	source	no	-	proc root
-proc	/datum/status_effect/choke	hazard_moved	code/datums/status_effects/debuffs/choke.dm:132	source	no	-	proc root
-proc	/datum/status_effect/choke	no_breathing	code/datums/status_effects/debuffs/choke.dm:139	source	no	-	proc root
-proc	/datum/status_effect/choke	on_breathable	code/datums/status_effects/debuffs/choke.dm:144	source	no	-	proc root
-proc	/datum/status_effect/choke	on_logout	code/datums/status_effects/debuffs/choke.dm:149	source	no	-	proc root
-proc	/datum/status_effect/choke	on_death	code/datums/status_effects/debuffs/choke.dm:153	source	no	-	proc root
-proc	/datum/status_effect/choke	on_revive	code/datums/status_effects/debuffs/choke.dm:158	source	no	-	proc root
-proc	/datum/status_effect/choke	attempt_eat	code/datums/status_effects/debuffs/choke.dm:163	source,eating	no	-	proc root
-proc	/datum/status_effect/choke	helped	code/datums/status_effects/debuffs/choke.dm:168	source,helping	no	-	proc root
-proc	/datum/status_effect/choke	shook	code/datums/status_effects/debuffs/choke.dm:173	source,helping	no	-	proc root
-proc	/datum/status_effect/choke	heimlich	code/datums/status_effects/debuffs/choke.dm:178	victim,aggressor	no	-	proc root
-proc	/datum/status_effect/choke	mirror_dir	code/datums/status_effects/debuffs/choke.dm:225	source,old_dir,new_dir	no	-	proc root
-proc	/datum/status_effect/choke	thrusting_continues	code/datums/status_effects/debuffs/choke.dm:229	victim,aggressor,before_work	no	-	proc root
-proc	/datum/status_effect/choke	tick	code/datums/status_effects/debuffs/choke.dm:272	seconds_between_ticks	no	-	proc
-proc	/datum/status_effect/choke	deal_damage	code/datums/status_effects/debuffs/choke.dm:282	seconds_between_ticks	no	-	proc root
-proc	/datum/status_effect/choke	do_vfx	code/datums/status_effects/debuffs/choke.dm:288	vfx_on	no	-	proc root
+type	/datum/status_effect/choke	/datum/status_effect	code/datums/status_effects/debuffs/choke.dm:3	live	datum_status_effect_choke	1	0
+proc	/datum/status_effect/choke	on_creation	code/datums/status_effects/debuffs/choke.dm:21	new_owner,choke_on,flaming,vomit_delay	yes	full	proc
+proc	/datum/status_effect/choke	on_apply	code/datums/status_effects/debuffs/choke.dm:27		yes	full	proc
+proc	/datum/status_effect/choke	should_do_effects	code/datums/status_effects/debuffs/choke.dm:74		yes	full	proc root
+proc	/datum/status_effect/choke	check_audio_state	code/datums/status_effects/debuffs/choke.dm:77		yes	full	proc root
+proc	/datum/status_effect/choke	on_remove	code/datums/status_effects/debuffs/choke.dm:83		yes	full	proc
+proc	/datum/status_effect/choke	clean_client	code/datums/status_effects/debuffs/choke.dm:93		yes	full	proc root
+proc	/datum/status_effect/choke	clear_flame	code/datums/status_effects/debuffs/choke.dm:103		yes	full	proc root
+proc	/datum/status_effect/choke	vomit_up	code/datums/status_effects/debuffs/choke.dm:108		yes	full	proc root
+proc	/datum/status_effect/choke	on_vomit	code/datums/status_effects/debuffs/choke.dm:115	source,distance,force	yes	full	proc root
+proc	/datum/status_effect/choke	get_examine_text	code/datums/status_effects/debuffs/choke.dm:124	examiner	yes	full	proc
+proc	/datum/status_effect/choke	remove_choke	code/datums/status_effects/debuffs/choke.dm:127	source	yes	full	proc root
+proc	/datum/status_effect/choke	hazard_moved	code/datums/status_effects/debuffs/choke.dm:132	source	yes	full	proc root
+proc	/datum/status_effect/choke	no_breathing	code/datums/status_effects/debuffs/choke.dm:139	source	yes	full	proc root
+proc	/datum/status_effect/choke	on_breathable	code/datums/status_effects/debuffs/choke.dm:144	source	yes	full	proc root
+proc	/datum/status_effect/choke	on_logout	code/datums/status_effects/debuffs/choke.dm:149	source	yes	full	proc root
+proc	/datum/status_effect/choke	on_death	code/datums/status_effects/debuffs/choke.dm:153	source	yes	full	proc root
+proc	/datum/status_effect/choke	on_revive	code/datums/status_effects/debuffs/choke.dm:158	source	yes	full	proc root
+proc	/datum/status_effect/choke	attempt_eat	code/datums/status_effects/debuffs/choke.dm:163	source,eating	yes	full	proc root
+proc	/datum/status_effect/choke	helped	code/datums/status_effects/debuffs/choke.dm:168	source,helping	yes	full	proc root
+proc	/datum/status_effect/choke	shook	code/datums/status_effects/debuffs/choke.dm:173	source,helping	yes	full	proc root
+proc	/datum/status_effect/choke	heimlich	code/datums/status_effects/debuffs/choke.dm:178	victim,aggressor	yes	full	proc root
+proc	/datum/status_effect/choke	mirror_dir	code/datums/status_effects/debuffs/choke.dm:225	source,old_dir,new_dir	yes	full	proc root
+proc	/datum/status_effect/choke	thrusting_continues	code/datums/status_effects/debuffs/choke.dm:229	victim,aggressor,before_work	yes	full	proc root
+proc	/datum/status_effect/choke	tick	code/datums/status_effects/debuffs/choke.dm:272	seconds_between_ticks	yes	full	proc
+proc	/datum/status_effect/choke	deal_damage	code/datums/status_effects/debuffs/choke.dm:282	seconds_between_ticks	yes	full	proc root
+proc	/datum/status_effect/choke	do_vfx	code/datums/status_effects/debuffs/choke.dm:288	vfx_on	yes	full	proc root
 type	/datum/status_effect/confusion	/datum/status_effect	code/datums/status_effects/debuffs/confusion.dm:10	live	datum_status_effect_confusion	1	0
 proc	/datum/status_effect/confusion	on_creation	code/datums/status_effects/debuffs/confusion.dm:14	new_owner,duration	yes	full	proc
 proc	/datum/status_effect/confusion	on_apply	code/datums/status_effects/debuffs/confusion.dm:18		yes	full	proc
@@ -23701,8 +23701,8 @@ proc	/datum/element/art	on_examine	code/datums/elements/art.dm:38	source,user,ex
 proc	/datum/element/art	appraise	code/datums/elements/art.dm:45	source,user	yes	full	proc root
 type	/datum/element/art/rev	/datum/element/art	code/datums/elements/art.dm:56	live	datum_element_art_rev	1	0
 proc	/datum/element/art/rev	apply_moodlet	code/datums/elements/art.dm:56	source,user,impress	yes	full	proc
-type	/datum/element/art/commoner	/datum/element/art	code/datums/elements/art.dm:70	inert	datum_element_art_commoner	0	0
-proc	/datum/element/art/commoner	apply_moodlet	code/datums/elements/art.dm:70	source,user,impress	no	-	proc
+type	/datum/element/art/commoner	/datum/element/art	code/datums/elements/art.dm:70	live	datum_element_art_commoner	1	0
+proc	/datum/element/art/commoner	apply_moodlet	code/datums/elements/art.dm:70	source,user,impress	yes	full	proc
 type	/datum/element/atmos_requirements	/datum/element	code/datums/elements/atmos_requirements.dm:7	live	datum_element_atmos_requirements	1	0
 proc	/datum/element/atmos_requirements	Attach	code/datums/elements/atmos_requirements.dm:15	target,atmos_requirements,unsuitable_atmos_damage,mapload	yes	full	proc
 proc	/datum/element/atmos_requirements	Detach	code/datums/elements/atmos_requirements.dm:32	target	yes	full	proc
@@ -23817,10 +23817,10 @@ proc	/datum/element/bonus_damage	attack_target	code/datums/elements/bonus_damage
 type	/datum/element/bsa_blocker	/datum/element	code/datums/elements/bsa_blocker.dm:3	live	datum_element_bsa_blocker	1	0
 proc	/datum/element/bsa_blocker	Attach	code/datums/elements/bsa_blocker.dm:3	target	yes	full	proc
 proc	/datum/element/bsa_blocker	block_bsa	code/datums/elements/bsa_blocker.dm:9		yes	full	proc root
-type	/datum/element/bugkiller_reagent	/datum/element	code/datums/elements/bugkiller_reagent.dm:6	inert	datum_element_bugkiller_reagent	0	0
-proc	/datum/element/bugkiller_reagent	Attach	code/datums/elements/bugkiller_reagent.dm:6	target	no	-	proc
-proc	/datum/element/bugkiller_reagent	Detach	code/datums/elements/bugkiller_reagent.dm:13	source	no	-	proc
-proc	/datum/element/bugkiller_reagent	on_expose	code/datums/elements/bugkiller_reagent.dm:17	source,exposed_mob,methods,reac_volume,show_message,touch_protection	no	-	proc root
+type	/datum/element/bugkiller_reagent	/datum/element	code/datums/elements/bugkiller_reagent.dm:6	live	datum_element_bugkiller_reagent	1	0
+proc	/datum/element/bugkiller_reagent	Attach	code/datums/elements/bugkiller_reagent.dm:6	target	yes	full	proc
+proc	/datum/element/bugkiller_reagent	Detach	code/datums/elements/bugkiller_reagent.dm:13	source	yes	full	proc
+proc	/datum/element/bugkiller_reagent	on_expose	code/datums/elements/bugkiller_reagent.dm:17	source,exposed_mob,methods,reac_volume,show_message,touch_protection	yes	full	proc root
 type	/datum/element/bump_click	/datum/element	code/datums/elements/bump_click.dm:7	inert	datum_element_bump_click	0	0
 proc	/datum/element/bump_click	Attach	code/datums/elements/bump_click.dm:20	target,tool_behaviours,tool_types,allow_unarmed,allow_combat,allow_any	no	-	proc
 proc	/datum/element/bump_click	Detach	code/datums/elements/bump_click.dm:35	target	no	-	proc
@@ -24046,16 +24046,16 @@ proc	/datum/element/easily_fragmented	Detach	code/datums/elements/easily_fragmen
 proc	/datum/element/easily_fragmented	on_afterattack	code/datums/elements/easily_fragmented.dm:26	source,target,user,modifiers	no	-	proc root
 proc	/datum/element/easily_fragmented	on_tool_use	code/datums/elements/easily_fragmented.dm:30	source,target,user,tool_type,result	no	-	proc root
 proc	/datum/element/easily_fragmented	try_break	code/datums/elements/easily_fragmented.dm:34	source,user	no	-	proc root
-type	/datum/element/easy_ignite	/datum/element	code/datums/elements/easy_ignite.dm:3	inert	datum_element_easy_ignite	0	0
-proc	/datum/element/easy_ignite	Attach	code/datums/elements/easy_ignite.dm:8	target,required_temp	no	-	proc
-proc	/datum/element/easy_ignite	Detach	code/datums/elements/easy_ignite.dm:21	source	no	-	proc
-proc	/datum/element/easy_ignite	ignite	code/datums/elements/easy_ignite.dm:30	igniting,user	no	-	proc root
-proc	/datum/element/easy_ignite	flame_react	code/datums/elements/easy_ignite.dm:53	source,exposed_temperature,exposed_volume	no	-	proc root
-proc	/datum/element/easy_ignite	hotspots_react	code/datums/elements/easy_ignite.dm:59	source,air,exposed_temperature	no	-	proc root
-proc	/datum/element/easy_ignite	attackby_react	code/datums/elements/easy_ignite.dm:65	source,user,tool,modifiers	no	-	proc root
-proc	/datum/element/easy_ignite	projectile_react	code/datums/elements/easy_ignite.dm:77	source,shot	no	-	proc root
-proc	/datum/element/easy_ignite	welder_react	code/datums/elements/easy_ignite.dm:83	source,user,tool	no	-	proc root
-proc	/datum/element/easy_ignite	item_ignition	code/datums/elements/easy_ignite.dm:93	source,tool,user	no	-	proc root
+type	/datum/element/easy_ignite	/datum/element	code/datums/elements/easy_ignite.dm:3	live	datum_element_easy_ignite	1	0
+proc	/datum/element/easy_ignite	Attach	code/datums/elements/easy_ignite.dm:8	target,required_temp	yes	full	proc
+proc	/datum/element/easy_ignite	Detach	code/datums/elements/easy_ignite.dm:21	source	yes	full	proc
+proc	/datum/element/easy_ignite	ignite	code/datums/elements/easy_ignite.dm:30	igniting,user	yes	full	proc root
+proc	/datum/element/easy_ignite	flame_react	code/datums/elements/easy_ignite.dm:53	source,exposed_temperature,exposed_volume	yes	full	proc root
+proc	/datum/element/easy_ignite	hotspots_react	code/datums/elements/easy_ignite.dm:59	source,air,exposed_temperature	yes	full	proc root
+proc	/datum/element/easy_ignite	attackby_react	code/datums/elements/easy_ignite.dm:65	source,user,tool,modifiers	yes	full	proc root
+proc	/datum/element/easy_ignite	projectile_react	code/datums/elements/easy_ignite.dm:77	source,shot	yes	full	proc root
+proc	/datum/element/easy_ignite	welder_react	code/datums/elements/easy_ignite.dm:83	source,user,tool	yes	full	proc root
+proc	/datum/element/easy_ignite	item_ignition	code/datums/elements/easy_ignite.dm:93	source,tool,user	yes	full	proc root
 type	/datum/element/effect_trail	/datum/element	code/datums/elements/effect_trail.dm:6	live	datum_element_effect_trail	1	0
 proc	/datum/element/effect_trail	Attach	code/datums/elements/effect_trail.dm:11	target,chosen_effect	yes	full	proc
 proc	/datum/element/effect_trail	Detach	code/datums/elements/effect_trail.dm:18	target	yes	full	proc
@@ -35633,7 +35633,7 @@ type	/datum/reagent/vaccine/fungal_tb	/datum/reagent/vaccine	code/modules/reagen
 proc	/datum/reagent/vaccine/fungal_tb	New	code/modules/reagents/chemistry/reagents/other_reagents.dm:104	data	yes	full	proc
 type	/datum/reagent/water	/datum/reagent	code/modules/reagents/chemistry/reagents/other_reagents.dm:115	live	datum_reagent_water	1	0
 proc	/datum/reagent/water	expose_turf	code/modules/reagents/chemistry/reagents/other_reagents.dm:138	exposed_turf,reac_volume	yes	full	proc
-proc	/datum/reagent/water	expose_obj	code/modules/reagents/chemistry/reagents/other_reagents.dm:168	exposed_obj,reac_volume,methods,show_message	yes	partial	proc
+proc	/datum/reagent/water	expose_obj	code/modules/reagents/chemistry/reagents/other_reagents.dm:168	exposed_obj,reac_volume,methods,show_message	yes	full	proc
 proc	/datum/reagent/water	expose_mob	code/modules/reagents/chemistry/reagents/other_reagents.dm:197	exposed_mob,methods,reac_volume	yes	full	proc
 proc	/datum/reagent/water	on_mob_life	code/modules/reagents/chemistry/reagents/other_reagents.dm:229	affected_mob,seconds_per_tick,metabolization_ratio	yes	full	proc
 proc	/datum/reagent/water	on_hydroponics_apply	code/modules/reagents/chemistry/reagents/other_reagents.dm:250	mytray,user	yes	full	proc
@@ -35879,9 +35879,9 @@ proc	/datum/reagent/drying_agent	expose_obj	code/modules/reagents/chemistry/reag
 type	/datum/reagent/wittelvirusfood	/datum/reagent	code/modules/reagents/chemistry/reagents/other_reagents.dm:2655	live	datum_reagent_wittelvirusfood	0	0
 type	/datum/reagent/royal_bee_jelly	/datum/reagent	code/modules/reagents/chemistry/reagents/other_reagents.dm:2664	live	datum_reagent_royal_bee_jelly	1	0
 proc	/datum/reagent/royal_bee_jelly	on_mob_life	code/modules/reagents/chemistry/reagents/other_reagents.dm:2672	affected_mob,seconds_per_tick,metabolization_ratio	yes	full	proc
-type	/datum/reagent/romerol	/datum/reagent	code/modules/reagents/chemistry/reagents/other_reagents.dm:2680	inert	datum_reagent_romerol	0	0
-proc	/datum/reagent/romerol	expose_mob	code/modules/reagents/chemistry/reagents/other_reagents.dm:2692	exposed_mob,methods,reac_volume,show_message,touch_protection	no	-	proc
-proc	/datum/reagent/romerol	can_infect	code/modules/reagents/chemistry/reagents/other_reagents.dm:2699	exposed_mob,reac_volume,methods	no	-	proc root
+type	/datum/reagent/romerol	/datum/reagent	code/modules/reagents/chemistry/reagents/other_reagents.dm:2680	live	datum_reagent_romerol	1	0
+proc	/datum/reagent/romerol	expose_mob	code/modules/reagents/chemistry/reagents/other_reagents.dm:2692	exposed_mob,methods,reac_volume,show_message,touch_protection	yes	full	proc
+proc	/datum/reagent/romerol	can_infect	code/modules/reagents/chemistry/reagents/other_reagents.dm:2699	exposed_mob,reac_volume,methods	yes	full	proc root
 type	/datum/reagent/magillitis	/datum/reagent	code/modules/reagents/chemistry/reagents/other_reagents.dm:2709	live	datum_reagent_magillitis	1	0
 proc	/datum/reagent/magillitis	on_mob_life	code/modules/reagents/chemistry/reagents/other_reagents.dm:2715	affected_mob,seconds_per_tick,metabolization_ratio	yes	full	proc
 type	/datum/reagent/growthserum	/datum/reagent	code/modules/reagents/chemistry/reagents/other_reagents.dm:2722	live	datum_reagent_growthserum	1	0
@@ -68502,8 +68502,8 @@ proc	/obj/item/reagent_containers/hypospray	attack_paw	code/modules/reagents/rea
 proc	/obj/item/reagent_containers/hypospray	interact_with_atom	code/modules/reagents/reagent_containers/hypospray.dm:26	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/reagent_containers/hypospray	interact_with_atom_secondary	code/modules/reagents/reagent_containers/hypospray.dm:31	target,user,modifiers	yes	full	proc
 proc	/obj/item/reagent_containers/hypospray	inject	code/modules/reagents/reagent_containers/hypospray.dm:57	affected_mob,user	yes	full	proc root
-type	/obj/item/reagent_containers/hypospray/cmo	/obj/item/reagent_containers/hypospray	code/modules/reagents/reagent_containers/hypospray.dm:94	inert	obj_item_reagent_containers_hypospray_cmo	0	0
-proc	/obj/item/reagent_containers/hypospray/cmo	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:450		no	-	proc
+type	/obj/item/reagent_containers/hypospray/cmo	/obj/item/reagent_containers/hypospray	code/modules/reagents/reagent_containers/hypospray.dm:94	live	obj_item_reagent_containers_hypospray_cmo	1	0
+proc	/obj/item/reagent_containers/hypospray/cmo	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:450		yes	full	proc
 type	/obj/item/reagent_containers/hypospray/medipen	/obj/item/reagent_containers/hypospray	code/modules/reagents/reagent_containers/hypospray.dm:141	live	obj_item_reagent_containers_hypospray_medipen	1	1
 proc	/obj/item/reagent_containers/hypospray/medipen	suicide_act	code/modules/reagents/reagent_containers/hypospray.dm:161	user	stub	deferred	proc
 proc	/obj/item/reagent_containers/hypospray/medipen	inject	code/modules/reagents/reagent_containers/hypospray.dm:165	affected_mob,user	yes	full	proc
@@ -69159,13 +69159,13 @@ proc	/obj/item/reagent_containers/spray/syndicate	Initialize	code/modules/reagen
 type	/obj/item/reagent_containers/spray/medical	/obj/item/reagent_containers/spray	code/modules/reagents/reagent_containers/spray.dm:445	live	obj_item_reagent_containers_spray_medical	1	0
 proc	/obj/item/reagent_containers/spray/medical	setup_reskins	code/modules/reagents/reagent_containers/spray.dm:454		yes	full	proc
 type	/obj/item/reagent_containers/spray/hercuri	/obj/item/reagent_containers/spray	code/modules/reagents/reagent_containers/spray.dm:458	live	obj_item_reagent_containers_spray_hercuri	0	0
-type	/obj/item/reagent_containers/chemtank	/obj/item/reagent_containers	code/game/objects/items/tanks/watertank.dm:372	inert	obj_item_reagent_containers_chemtank	0	0
-proc	/obj/item/reagent_containers/chemtank	ui_action_click	code/game/objects/items/tanks/watertank.dm:395		no	-	proc
-proc	/obj/item/reagent_containers/chemtank	toggle_injection	code/game/objects/items/tanks/watertank.dm:398		no	-	proc root
-proc	/obj/item/reagent_containers/chemtank	worn_overlays	code/game/objects/items/tanks/watertank.dm:411	standing,isinhands,icon_file,bodyshape	no	-	proc
-proc	/obj/item/reagent_containers/chemtank	turn_on	code/game/objects/items/tanks/watertank.dm:430		no	-	proc root
-proc	/obj/item/reagent_containers/chemtank	turn_off	code/game/objects/items/tanks/watertank.dm:436		no	-	proc root
-proc	/obj/item/reagent_containers/chemtank	process	code/game/objects/items/tanks/watertank.dm:442	seconds_per_tick	no	-	proc
+type	/obj/item/reagent_containers/chemtank	/obj/item/reagent_containers	code/game/objects/items/tanks/watertank.dm:372	live	obj_item_reagent_containers_chemtank	1	0
+proc	/obj/item/reagent_containers/chemtank	ui_action_click	code/game/objects/items/tanks/watertank.dm:395		yes	full	proc
+proc	/obj/item/reagent_containers/chemtank	toggle_injection	code/game/objects/items/tanks/watertank.dm:398		yes	full	proc root
+proc	/obj/item/reagent_containers/chemtank	worn_overlays	code/game/objects/items/tanks/watertank.dm:411	standing,isinhands,icon_file,bodyshape	yes	full	proc
+proc	/obj/item/reagent_containers/chemtank	turn_on	code/game/objects/items/tanks/watertank.dm:430		yes	full	proc root
+proc	/obj/item/reagent_containers/chemtank	turn_off	code/game/objects/items/tanks/watertank.dm:436		yes	full	proc root
+proc	/obj/item/reagent_containers/chemtank	process	code/game/objects/items/tanks/watertank.dm:442	seconds_per_tick	yes	full	proc
 type	/obj/item/reagent_containers/condiment	/obj/item/reagent_containers	code/modules/reagents/reagent_containers/condiment.dm:9	live	obj_item_reagent_containers_condiment	1	1
 proc	/obj/item/reagent_containers/condiment	update_icon_state	code/modules/reagents/reagent_containers/condiment.dm:26		yes	full	proc
 proc	/obj/item/reagent_containers/condiment	suicide_act	code/modules/reagents/reagent_containers/condiment.dm:39	user	stub	deferred	proc
@@ -73625,13 +73625,13 @@ proc	/obj/item/organ/brain	on_mob_remove	code/modules/mob/living/brain/brain_ite
 proc	/obj/item/organ/brain	update_icon_state	code/modules/mob/living/brain/brain_item.dm:136		no	-	proc
 proc	/obj/item/organ/brain	transfer_identity	code/modules/mob/living/brain/brain_item.dm:140	L	yes	full	proc root
 proc	/obj/item/organ/brain	item_interaction	code/modules/mob/living/brain/brain_item.dm:172	user,tool,modifiers	yes	full	proc
-proc	/obj/item/organ/brain	attackby	code/modules/mob/living/brain/brain_item.dm:204	item,user,modifiers,attack_modifiers	no	-	proc
+proc	/obj/item/organ/brain	attackby	code/modules/mob/living/brain/brain_item.dm:204	item,user,modifiers,attack_modifiers	yes	full	proc
 proc	/obj/item/organ/brain	check_for_repair	code/modules/mob/living/brain/brain_item.dm:217	item,user	yes	full	proc root
 proc	/obj/item/organ/brain	examine	code/modules/mob/living/brain/brain_item.dm:236	user	yes	full	proc
 proc	/obj/item/organ/brain	brain_damage_examine	code/modules/mob/living/brain/brain_item.dm:249		yes	full	proc root
 proc	/obj/item/organ/brain	get_status_appendix	code/modules/mob/living/brain/brain_item.dm:262	scanpower,add_tooltips	no	-	proc
-proc	/obj/item/organ/brain	feel_for_damage	code/modules/mob/living/brain/brain_item.dm:284	self_aware	no	-	proc
-proc	/obj/item/organ/brain	attack	code/modules/mob/living/brain/brain_item.dm:295	C,user	no	-	proc
+proc	/obj/item/organ/brain	feel_for_damage	code/modules/mob/living/brain/brain_item.dm:284	self_aware	yes	full	proc
+proc	/obj/item/organ/brain	attack	code/modules/mob/living/brain/brain_item.dm:295	C,user	yes	full	proc
 proc	/obj/item/organ/brain	Destroy	code/modules/mob/living/brain/brain_item.dm:332		yes	full	proc
 proc	/obj/item/organ/brain	on_life	code/modules/mob/living/brain/brain_item.dm:340	seconds_per_tick	yes	full	proc
 proc	/obj/item/organ/brain	on_bodypart_insert	code/modules/mob/living/brain/brain_item.dm:350	limb	yes	full	proc

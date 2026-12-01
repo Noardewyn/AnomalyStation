@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: healthscan (M2 P3, the dev analyzer; M8 slice D: its organ table), the analyzer's item procs (modes, the scan with
 // its flick and sound, the wound scan, the chemical scan), chemscan, woundscan and the simple (wound) analyzer (M8 slice D).
 // The readout report's printing came with the paperwork (gaps S3); diseasescan and the disease analyzer with gaps DV2 (D333);
-// the report's disease lines with the diseases (gaps VI1). The report's lines of later milestones are Dm.Deferred at the statement
-// (husks M6, quirks M9, the death time's DisplayTimeText).
+// the report's disease lines with the diseases (gaps VI1); the husk lines and the time since death run. The quirk lines are
+// Dm.Deferred at the statement.
 
 // tg: code/game/objects/items/devices/scanners/health_analyzer.dm:6
 [DmPath("/obj/item/healthanalyzer")]
@@ -322,9 +322,22 @@ public static partial class GlobalProcs
         // Husk detection
         if (HAS_TRAIT(target, TRAIT_HUSK))
         {
-            // the husk lines (:181-195): their causes need /datum/status_effect/zombie and the husking sources (husks M6,
-            // zombies M10); no M2 body is husked.
-            Dm.Deferred("code/game/objects/items/devices/scanners/health_analyzer.dm:181", "healthscan: the husk lines (husks, M6)");
+            // conditional_tooltip(normal_text, tooltip_text, condition) (__DEFINES/chat.dm:58), inline
+            if (Dm.num(scanpower) >= SCANPOWER_ADVANCED)
+            {
+                if (HAS_TRAIT_FROM(target, TRAIT_HUSK, CHANGELING_DRAIN))
+                    Dm.append(ref render_list, I18n.T("<span class='alert ml-1'>Subject has been husked by [].</span><br>", Dm.truthy(tochat) ? span_tooltip(I18n.T("Irreparable. Under normal circumstances, revival can only proceed via brain transplant."), I18n.T("desiccation")) : I18n.T("desiccation")));
+                else if (HAS_TRAIT_FROM(target, TRAIT_HUSK, SKELETON_TRAIT))
+                    Dm.append(ref render_list, I18n.T("<span class='alert ml-1'>Subject has been husked due to severe flesh loss.</span><br>"));
+                else if (HAS_TRAIT_FROM(target, TRAIT_HUSK, Dm.initial(typeof(datum_status_effect_zombie), (datum_status_effect_zombie p) => p.id)))
+                    Dm.append(ref render_list, I18n.T("<span class='alert ml-1'>Subject has been husked by [].</span><br>", Dm.truthy(tochat) ? span_tooltip(I18n.T("Surgically remove the source of the infection, typically located in the head. If no source is found, it is otherwise irreparable."), I18n.T("zombification")) : I18n.T("zombification")));
+                else if (!HAS_TRAIT_FROM(target, TRAIT_HUSK, BURN)) // prioritize showing unknown causes over burns
+                    Dm.append(ref render_list, I18n.T("<span class='alert ml-1'>Subject has been husked by mysterious causes.</span><br>"));
+                else
+                    Dm.append(ref render_list, I18n.T("<span class='alert ml-1'>Subject has been husked by [].</span><br>", Dm.truthy(tochat) ? span_tooltip(I18n.T("Tend burns and apply a de-husking agent, such as [].", Dm.initial(typeof(datum_reagent_medicine_c2_synthflesh), (datum_reagent_medicine_c2_synthflesh r) => r.name)), I18n.T("severe burns")) : I18n.T("severe burns")));
+            }
+            else
+                Dm.append(ref render_list, I18n.T("<span class='alert ml-1'>Subject has been husked.</span><br>"));
         }
 
         if (Dm.truthy(target.get_stamina_loss()))
@@ -658,9 +671,7 @@ public static partial class GlobalProcs
         {
             Dm.append(ref render_list, "<hr>");
             Dm.append(ref render_list, I18n.T("<span class='info ml-1'>Time of Death: []</span><br>", target.station_timestamp_timeofdeath));
-            // "Subject died [DisplayTimeText(round(world.time - target.timeofdeath))] ago." (:472): GAP(lead, __HELPERS/time.cs):
-            // DisplayTimeText (__HELPERS/time.dm:79) has no mirror yet.
-            Dm.Deferred("code/game/objects/items/devices/scanners/health_analyzer.dm:472", "healthscan: \"Subject died ... ago\" (DisplayTimeText has no mirror yet; examine texts, M10+)");
+            Dm.append(ref render_list, I18n.T("<span class='alert ml-1'><b>Subject died [] ago.</b></span><br>", DisplayTimeText(round(Dm.num(Dm.world.time) - Dm.num(target.timeofdeath)))));
         }
 
         dot = jointext(render_list, "");

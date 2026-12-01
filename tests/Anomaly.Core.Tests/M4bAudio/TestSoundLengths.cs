@@ -259,6 +259,11 @@ internal static class TestSoundLengths
         ["sound/music/boombox/frankyboomer-jazz.ogg"] = 583.3063f,
         ["sound/music/boombox/bubblegum-pop.ogg"] = 1170.0041f,
         ["sound/music/elevator/robocop-short.ogg"] = 609.9592f,
+        ["sound/mobs/humanoids/human/gag_vomit/gag1.ogg"] = 10.1088f, // the choking loop (looping_sounds/choking.dm)
+        ["sound/mobs/humanoids/human/gag_vomit/gag2.ogg"] = 1.9129f, // the choking loop (looping_sounds/choking.dm)
+        ["sound/mobs/humanoids/human/gag_vomit/gag3.ogg"] = 4.1569f, // the choking loop (looping_sounds/choking.dm)
+        ["sound/mobs/humanoids/human/gag_vomit/gag4.ogg"] = 2.5508f, // the choking loop (looping_sounds/choking.dm)
+        ["sound/mobs/humanoids/human/gag_vomit/gag5.ogg"] = 3.4719f, // the choking loop (looping_sounds/choking.dm)
     };
 
     public static void Install(World world) => SoundLengths.Install(world, Lengths);

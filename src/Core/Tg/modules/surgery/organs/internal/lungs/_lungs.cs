@@ -1322,21 +1322,11 @@ public partial class obj_item_organ_lungs : obj_item_organ
         bool constricted = (received_pressure_mult < (initial_value - LUNG_CAPACITY_ALERT_BUFFER));
 
         if (dilated)
-        {
-            // owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchodilated): GAP(P3): the alert type /atom/movable/screen/alert/bronchodilated (_onclick/hud/screen_objects/alert.dm) is not declared in
-            // this branch; the integration restores the call when P3 declares it.
-            Dm.Deferred("code/modules/surgery/organs/internal/lungs/_lungs.dm:1142", "update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchodilated) (screen alerts, M2 P3)");
-        }
+            owner.throw_alert(ALERT_BRONCHODILATION, typeof(atom_movable_screen_alert_bronchodilated));
         else if (constricted)
-        {
-            // owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchoconstricted): GAP(P3): the alert type /atom/movable/screen/alert/bronchoconstricted (_onclick/hud/screen_objects/alert.dm) is not declared in
-            // this branch; the integration restores the call when P3 declares it.
-            Dm.Deferred("code/modules/surgery/organs/internal/lungs/_lungs.dm:1144", "update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchoconstricted) (screen alerts, M2 P3)");
-        }
+            owner.throw_alert(ALERT_BRONCHODILATION, typeof(atom_movable_screen_alert_bronchoconstricted));
         else
-        {
             owner.clear_alert(ALERT_BRONCHODILATION);
-        }
     }
 }
 

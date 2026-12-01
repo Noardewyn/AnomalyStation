@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps J5, D298): the scanner as an item: its examine, the genetic makeup scan, the sequence display and its recharge. Reading a target's mutations
-// (gene_scan, get_display_name) and the DNA console's database are P3's (live-partial rows).
+// The whole file (gaps J5, D298): the scanner as an item, reading a target's mutations, the genetic makeup scan, the sequence
+// display and its recharge, and the DNA console's research database and makeup buffer.
 
 // tg: code/game/objects/items/devices/scanners/sequence_scanner.dm:1
 public partial class obj_item_sequence_scanner : obj_item
@@ -28,7 +28,18 @@ public partial class obj_item_sequence_scanner : obj_item
     // tg: code/game/objects/items/devices/scanners/sequence_scanner.dm:36
     public override async DmTask<object> interact_with_atom(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
     {
-        // tg: the /obj/machinery/computer/dna_console branch (:37-:43): the console's research database is P3's
+        if (interacting_with is obj_machinery_computer_dna_console console)
+        {
+            if (console.stored_research != null)
+            {
+                to_chat(user, span_notice(I18n.T("[] linked to central research database.", name)));
+                discovered = console.stored_research.discovered_mutations;
+            }
+            else
+                to_chat(user, span_warning(I18n.T("No database to update from.")));
+            return ITEM_INTERACT_SUCCESS;
+        }
+
         if (!isliving(interacting_with))
             return NONE;
 
@@ -51,7 +62,13 @@ public partial class obj_item_sequence_scanner : obj_item
     // tg: code/game/objects/items/devices/scanners/sequence_scanner.dm:59
     public override async DmTask<object> interact_with_atom_secondary(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
     {
-        // tg: the /obj/machinery/computer/dna_console branch (:60-:64): exporting to the console's buffer is P3's
+        if (interacting_with is obj_machinery_computer_dna_console console)
+        {
+            object buffer_index = await tgui_input_number(user, I18n.T("Slot:"), I18n.T("Which slot to export:"), 1, LAZYLEN(console.genetic_makeup_buffer), 1);
+            console.genetic_makeup_buffer[buffer_index] = genetic_makeup_buffer;
+            return ITEM_INTERACT_SUCCESS;
+        }
+
         if (!isliving(interacting_with))
             return NONE;
 
@@ -92,14 +109,38 @@ public partial class obj_item_sequence_scanner : obj_item
     {
         if (target == null || !Dm.truthy(target.has_dna()))
             return;
-        Dm.Deferred("code/game/objects/items/devices/scanners/sequence_scanner.dm:96", "gene_scan: the target's mutation_index and mutations (P3, DNA and genetics)");
+
+        //add target mutations to list as well as extra mutations.
+        //dupe list as scanner could modify target data
+        buffer = LAZYLISTDUPLICATE(target.dna.mutation_index);
+        DmList active_mutations = Dm.list();
+        foreach (datum_mutation mutation in Dm.each<datum_mutation>(target.dna.mutations))
+        {
+            LAZYSET(ref buffer, mutation.type, GET_SEQUENCE(mutation.type));
+            active_mutations.Add(mutation.type);
+        }
+
+        to_chat(user, span_notice(I18n.T("Subject []'s DNA sequence has been saved to buffer.", target.name)));
+        foreach (object mutation in Dm.each(buffer))
+        {
+            //highlight activated mutations
+            if (Dm.truthy(LAZYFIND(active_mutations, mutation)))
+                to_chat(user, span_boldnotice(Dm.str(get_display_name(mutation))));
+            else
+                to_chat(user, span_notice(Dm.str(get_display_name(mutation))));
+        }
     }
 
     // tg: code/game/objects/items/devices/scanners/sequence_scanner.dm:162
     public virtual object get_display_name(object mutation = null)
     {
-        // GET_INITIALIZED_MUTATION: the mutations are P3's; with none initialized tg's branch is "ERROR"
-        return "ERROR";
+        datum_mutation mutation_instance = GET_INITIALIZED_MUTATION(mutation) as datum_mutation;
+        if (mutation_instance == null)
+            return "ERROR";
+        if (Dm.@in(mutation, discovered))
+            return Dm.text("[] ([])", mutation_instance.name, mutation_instance.alias);
+        else
+            return mutation_instance.alias;
     }
 
     ///proc for scanning someone's genetic makeup

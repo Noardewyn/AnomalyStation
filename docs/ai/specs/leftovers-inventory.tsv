@@ -56,7 +56,6 @@ Dm.Deferred	76	code/game/objects/items/charter.dm:60	B	2: admin: the charter's R
 Dm.Deferred	77	code/game/objects/items/plushes.dm:51	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/game/objects/items/plushes.cs:31	LO10
 Dm.Deferred	78	code/game/objects/items/plushes.dm:237	B	2: interface: achievements (SSachievements and its window; allowed by D359)		love: user.client.give_award(/datum/award/achievement/misc/rule8, user) (the achievements)	src/Core/Tg/game/objects/items/plushes.cs:273	
 Dm.Deferred	79	code/game/objects/items/cigarettes.dm:291	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_consume: cigarette_eaters and the achievement of 500 eaten cigarettes (awards not ported)	src/Core/Tg/game/objects/items/cigarettes.cs:294	
-Dm.Deferred	80	code/game/objects/items/cigarettes.dm:320	A	the choke status effect (cigarette on forcesay)	status effects	on_forcesay: apply_status_effect(/datum/status_effect/choke, ...): choking on a cigarette when hit (the choke status effect, datums/status_effects/debuffs/choke.dm, not p	src/Core/Tg/game/objects/items/cigarettes.cs:336	LO8
 Dm.Deferred	82	code/game/objects/items/puzzle_pieces.dm:266	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of a lit light (DEVIATION DV12)	src/Core/Tg/game/objects/items/puzzle_pieces.cs:248	
 Dm.Deferred	84	code/game/objects/items/crayons.dm:867	A	face_decal is live: the crayon's sprayed face	crayon leftovers	suicide_act: AddComponent(/datum/component/face_decal, ...): the sprayed face's overlay (the face decal component)	src/Core/Tg/game/objects/items/crayons.cs:725	LO13
 Dm.Deferred	85	code/game/objects/items/crayons.dm:925	A	face_decal is live: the crayon's sprayed face	crayon leftovers	use_on: AddComponent(/datum/component/face_decal, ...): the sprayed face's overlay (the face decal component)	src/Core/Tg/game/objects/items/crayons.cs:803	LO13
@@ -104,10 +103,7 @@ Dm.Deferred	140	code/game/objects/items/devices/radio/headset.dm:353	A	the callo
 Dm.Deferred	141	code/game/objects/items/devices/radio/headset.dm:396	A	earprotection is live: the bowman headsets	headsets	Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)	src/Core/Tg/game/objects/items/devices/radio/headset.cs:420	LO7
 Dm.Deferred	143	code/game/objects/items/devices/laserpointer.dm:112	A	do_teleport (teleporters are live, TP1): the jammed laser pointer	teleport helpers	item_interaction: do_teleport, the jammed lens's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)	src/Core/Tg/game/objects/items/devices/laserpointer.cs:103	LO19
 Dm.Deferred	144	code/game/objects/items/devices/laserpointer.dm:143	A	do_teleport: the jammed laser pointer	teleport helpers	item_interaction: do_teleport, the jammed crystal's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)	src/Core/Tg/game/objects/items/devices/laserpointer.cs:145	LO19
-Dm.Deferred	145	code/game/objects/items/devices/scanners/health_analyzer.dm:181	A	husks are live (M6): the analyzer's husk lines	health analyzer	healthscan: the husk lines (husks, M6)	src/Core/Tg/game/objects/items/devices/scanners/health_analyzer.cs:327	LO8
 Dm.Deferred	146	code/game/objects/items/devices/scanners/health_analyzer.dm:215	B	3: quirks: the analyzer's quirk lines		healthscan: the quirk lines (quirks, M10+)	src/Core/Tg/game/objects/items/devices/scanners/health_analyzer.cs:358	
-Dm.Deferred	147	code/game/objects/items/devices/scanners/health_analyzer.dm:472	A	DisplayTimeText: the analyzer's time of death	health analyzer	healthscan: \"Subject died ... ago\" (DisplayTimeText has no mirror yet; examine texts, M10+)	src/Core/Tg/game/objects/items/devices/scanners/health_analyzer.cs:663	LO8
-Dm.Deferred	148	code/game/objects/items/devices/scanners/sequence_scanner.dm:96	A	genetics is live (P3): the sequence scanner's mutation lines	health analyzer	gene_scan: the target's mutation_index and mutations (P3, DNA and genetics)	src/Core/Tg/game/objects/items/devices/scanners/sequence_scanner.cs:95	LO8
 Dm.Deferred	149	code/game/objects/items/devices/radio/radio.dm:200	A	wires are live: the radio's wires window	wires leftovers	interact: wires.interact(user), the unscrewed radio's wires window (the hacking interface, D162)	src/Core/Tg/game/objects/items/devices/radio/radio.cs:212	LO7
 Dm.Deferred	150	code/game/objects/items/devices/scanners/gas_analyzer.dm:222	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		atmos_scan: icon2html(icon, ...), the target's icon in the chat line (chat icons, M10+)	src/Core/Tg/game/objects/items/devices/scanners/gas_analyzer.cs:306	
 Dm.Deferred	151	code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:446	A	the light floor is live: the disco floor colour	anomaly leftovers	transform_floor: the disco floor's random colour (the light floor, light_floor.dm, is not translated; M10+)	src/Core/Tg/game/objects/effects/anomalies/anomalies_dimensional_themes.cs:350	LO20
@@ -247,20 +243,16 @@ Dm.Deferred	322	code/modules/admin/greyscale_modify_menu.dm:190	C	DV686: the unl
 Dm.Deferred	323	code/modules/admin/greyscale_modify_menu.dm:208	C	DV686		ui_act: save_dmi, the unlocked menu's icon saved to tmp/ (an admin's view-variables menu, owner-deferred; DV686)	src/Core/Tg/modules/admin/greyscale_modify_menu.cs:269	
 Dm.Deferred	324	code/modules/admin/greyscale_modify_menu.dm:217	C	DV686		ui_act: toggle_mass_refresh, the unlocked menu's auto-refresh of the configurations (an admin's view-variables menu, owner-deferred; DV686)	src/Core/Tg/modules/admin/greyscale_modify_menu.cs:280	
 Dm.Deferred	325	code/modules/mafia/controller.dm:404	B	2: interface: achievements (SSachievements and its window; allowed by D359)		award_role: client.give_award (the achievements, M10)	src/Core/Tg/modules/mafia/controller.cs:438	
-Dm.Deferred	329	code/modules/surgery/organs/internal/lungs/_lungs.dm:1142	A	screen alerts are live: the bronchodilation alerts	status effects	update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchodilated) (screen alerts, M2 P3)	src/Core/Tg/modules/surgery/organs/internal/lungs/_lungs.cs:1291	LO8
-Dm.Deferred	330	code/modules/surgery/organs/internal/lungs/_lungs.dm:1144	A	screen alerts are live: the bronchodilation alerts	status effects	update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchoconstricted) (screen alerts, M2 P3)	src/Core/Tg/modules/surgery/organs/internal/lungs/_lungs.cs:1297	LO8
 Dm.Deferred	331	code/modules/surgery/organs/internal/eyes/_eyes.dm:130	C	2D field of view: the first-person view is its own FOV (presentation)		refresh: affected_human.add_fov_trait(type, native_fov): the 2D field of view	src/Core/Tg/modules/surgery/organs/internal/eyes/_eyes.cs:205	
 Dm.Deferred	332	code/modules/surgery/organs/internal/eyes/_eyes.dm:146	C	2D field of view: the first-person view is its own FOV (presentation)		on_mob_remove: organ_owner.remove_fov_trait(type): the 2D field of view	src/Core/Tg/modules/surgery/organs/internal/eyes/_eyes.cs:697	
 Dm.Deferred	333	code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:73	C	DV12: emissives are the client's lighting (D24)		get_overlay: the augment's emissive appearance (emissives, DV12)	src/Core/Tg/modules/surgery/organs/internal/cyberimp/augments_internal.cs:100	
 Dm.Deferred	334	code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:439	B	4: antag: heretic (forced combat)		emp_act: owner.apply_status_effect(/datum/status_effect/forced_combat, ...) (the heretic's forced combat status effect is inert)	src/Core/Tg/modules/surgery/organs/internal/cyberimp/augments_internal.cs:585	
 Dm.Deferred	335	code/modules/surgery/operations/_operation.dm:921	B	2: interface: achievements (SSachievements and its window; allowed by D359)		try_perform: surgeon.client?.give_award(/datum/award/achievement/jobs/sandman, surgeon) (achievements, M10+)	src/Core/Tg/modules/surgery/operations/_operation.cs:1075	
 Dm.Deferred	336	code/modules/surgery/operations/operation_brainwash.dm:61	B	4: antag: brainwashed (brainwashing)		on_brainwash: brainwash(brainwashed, objective), the brainwashed antagonist datum and its objective (the antagonists)	src/Core/Tg/modules/surgery/operations/operation_brainwash.cs:79	
-Dm.Deferred	337	code/modules/surgery/operations/operation_zombie.dm:71	A	the zombie infection organ is live: the Romerol surgery	zombie reagent	on_success: new /obj/item/organ/zombie_infection().Insert(limb.owner), the Romerol tumor (the zombies)	src/Core/Tg/modules/surgery/operations/operation_zombie.cs:100	LO8
 Dm.Deferred	338	code/modules/surgery/operations/operation_asthma.dm:43	B	3: quirks: asthma		on_success: asthma.adjust_inflammation(-inflammation_reduction) (the asthma quirk)	src/Core/Tg/modules/surgery/operations/operation_asthma.cs:54	
 Dm.Deferred	339	code/modules/surgery/operations/operation_asthma.dm:57	B	3: quirks: asthma		on_failure: asthma.adjust_inflammation(-inflammation_reduction) (the asthma quirk)	src/Core/Tg/modules/surgery/operations/operation_asthma.cs:73	
 Dm.Deferred	340	code/modules/surgery/operations/operation_lobotomy.dm:52	B	4: antag: brainwashed		on_success: mind?.remove_antag_datum(/datum/antagonist/brainwashed), the lobotomy clearing a brainwashing (the antagonists)	src/Core/Tg/modules/surgery/operations/operation_lobotomy.cs:58	
 Dm.Deferred	341	code/modules/surgery/operations/operation_organ_repair.dm:489	B	4: antag: brainwashed		on_success: mind?.remove_antag_datum(/datum/antagonist/brainwashed), the brain surgery clearing a brainwashing (the antagonists)	src/Core/Tg/modules/surgery/operations/operation_organ_repair.cs:470	
-Dm.Deferred	342	code/modules/surgery/bodyparts/default_parts.dm:202	A	a disabled hand drops what it holds	limb leftovers	set_disabled: owner.dropItemToGround(owner.get_item_for_held_index(held_index)): dropping what the disabled hand holds (items in hands, M4a)	src/Core/Tg/modules/surgery/bodyparts/default_parts.cs:348	LO8
 Dm.Deferred	343	code/modules/surgery/bodyparts/_bodyparts.dm:451	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		check_for_injuries: icon2html of an embedded object, its picture in the chat line (chat icons, M10+)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.cs:662	
 Dm.Deferred	344	code/modules/surgery/bodyparts/_bodyparts.dm:457	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		check_for_injuries: icon2html of the tourniquet, its picture in the chat line (chat icons, M10+)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.cs:675	
 Dm.Deferred	345	code/modules/surgery/bodyparts/_bodyparts.dm:464	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		check_for_injuries: icon2html of the gauze, its picture in the chat line (chat icons, M10+)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.cs:686	
@@ -348,9 +340,7 @@ Dm.Deferred	437	code/modules/mob/living/living.dm:1930	C	DV12: emissives are the
 Dm.Deferred	438	code/modules/mob/living/ventcrawling.dm:139	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		update_pipe_vision: the ventcrawler's pipe images and plane masters (ventcrawling)	src/Core/Tg/modules/mob/living/living.cs:2449	
 Dm.Deferred	439	code/modules/mob/living/living.dm:3169	B	2: interface: verbs (the Pull verb)		pull_force_change: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)	src/Core/Tg/modules/mob/living/living.cs:3283	
 Dm.Deferred	440	code/modules/mob/living/living.dm:3171	B	2: interface: verbs (the Pull verb)		pull_force_change: add_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)	src/Core/Tg/modules/mob/living/living.cs:3286	
-Dm.Deferred	441	code/modules/mob/living/living.dm:187	A	fire stacks are live: spreading fire on contact	fire spread	MobBump: spreadFire(M), fire spreading on contact (fire stacks, M4b)	src/Core/Tg/modules/mob/mob_movement.capsule.cs:216	LO8
 Dm.Deferred	442	code/modules/mob/dead/new_player/new_player.dm:247	B	3: quirks		AttemptLateSpawn: SSquirks.AssignQuirks (the quirks)	src/Core/Tg/modules/mob/dead/new_player/new_player.cs:285	
-Dm.Deferred	443	code/modules/mob/living/blood_types.dm:311	A	the easy_ignite element: oil blood	fire spread	set_up_blood: AddElement(/datum/element/easy_ignite), the oil that a flame lights (the easy ignite element)	src/Core/Tg/modules/mob/living/blood_types.cs:586	LO8
 Dm.Deferred	444	code/modules/mob/dead/observer/observer.dm:378	B	2: admin: SSlag_switch		reenter_corpse: the lag switch's disabled dead keyloop notice (SSlag_switch, M10+)	src/Core/Tg/modules/mob/dead/observer/observer.cs:456	
 Dm.Deferred	445	code/modules/mob/dead/observer/observer.dm:417	C	the BYOND skin and hub (rules 13)		send_revival_notification: window_flash(client), the game window's taskbar flash (the client window, M10+)	src/Core/Tg/modules/mob/dead/observer/observer.cs:486	
 Dm.Deferred	448	code/modules/mob/living/login.dm:21	C	2D field of view: the first-person view is its own FOV (presentation)		Login: update_fov_client (the 2D field of view)	src/Core/Tg/modules/mob/living/login.cs:43	
@@ -413,12 +403,11 @@ Dm.Deferred	508	code/modules/mob/living/simple_animal/hostile/megafauna/legion.d
 Dm.Deferred	509	code/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.dm:158	B	2: interface: achievements (SSachievements and its window; allowed by D359)		attackby: user.client?.give_award(/datum/award/achievement/jobs/frenching, user) (the achievements are not ported)	src/Core/Tg/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.cs:136	
 Dm.Deferred	510	code/modules/mob/living/silicon/ai/ai.dm:476	A	mechs are live: the AI's mech domination	mech leftovers	Topic ai_take_control: the AI's mech domination (the mechs are not ported)	src/Core/Tg/modules/mob/living/silicon/ai/ai.cs:668	LO17
 Dm.Deferred	512	code/modules/reagents/chemistry/equilibrium.dm:383	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		react_timestep: icon2html of the container in the chat line (the 3D client's chat is text: the chat icons)	src/Core/Tg/modules/reagents/chemistry/equilibrium.cs:447	
-Dm.Deferred	513	code/modules/reagents/chemistry/recipes/others.dm:1158	A	the carnivorous blood reaction's DNA list	reagent leftovers	pair_carnivorous_blood on_reaction: the carnivorous blood's feed_dna_list (an inert toxin reagent)	src/Core/Tg/modules/reagents/chemistry/recipes/others.cs:701	LO8
 Dm.Deferred	514	code/modules/reagents/chemistry/holder/reactions.dm:143	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		process: icon2html of the reacting container in the chat line (the 3D client's chat is text: the chat icons)	src/Core/Tg/modules/reagents/chemistry/holder/reactions.cs:211	
 Dm.Deferred	515	code/modules/reagents/chemistry/holder/reactions.dm:204	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		force_stop_reacting: icon2html of the container in the chat line (the 3D client's chat is text: the chat icons)	src/Core/Tg/modules/reagents/chemistry/holder/reactions.cs:286	
 Dm.Deferred	516	code/modules/reagents/chemistry/holder/reactions.dm:241	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		instant_react: icon2html of the container in the chat line (the 3D client's chat is text: the chat icons)	src/Core/Tg/modules/reagents/chemistry/holder/reactions.cs:338	
 Dm.Deferred	517	code/modules/reagents/chemistry/reagents/other_reagents.dm:376	B	4: antag: heretic		holy water on_mob_life: the heretic's spells drained (the heretic, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/other_reagents.cs:1003	
-Dm.Deferred	518	code/modules/reagents/chemistry/reagents/other_reagents.dm:3611	A	wabbajack is live: polyjuice's transformation	reagent leftovers	polyjuice on_mob_life: affected_mob.wabbajack() (the random transformation, M10+)	src/Core/Tg/modules/reagents/chemistry/reagents/other_reagents.cs:3033	LO8
+Dm.Deferred	518	code/modules/reagents/chemistry/reagents/other_reagents.dm:3611	B	4: the wizard (D333): /mob/living/proc/wabbajack (living.dm:1489, 268 lines, the staff of change's random transformation) is not translated; not-translated.md section 266	reagent leftovers	polyjuice on_mob_life: affected_mob.wabbajack() (the random transformation, M10+)	src/Core/Tg/modules/reagents/chemistry/reagents/other_reagents.cs:3033	
 Dm.Deferred	519	code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1792	B	4: antag: spiders		spider_serum on_mob_life: affected_mob.mind?.add_antag_datum(/datum/antagonist/spider): the spider antagonist (antagonist-only, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/toxin_reagents.cs:1935	
 Dm.Deferred	520	code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.dm:80	B	2: interface: achievements (SSachievements and its window; allowed by D359)		helbital on_mob_life: affected_mob.client.give_award(/datum/award/achievement/jobs/helbitaljanken, affected_mob): the achievements (D332)	src/Core/Tg/modules/reagents/chemistry/reagents/cat2_medicine_reagents.cs:90	
 Dm.Deferred	521	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1091	B	4: antag: slaughter demon (blood crawl)		on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:845	
@@ -1033,7 +1022,6 @@ not-translated s1	line 234	code/datums/materials/_material.dm:265	SITE	the regis
 not-translated s1	line 235	code/game/objects/items/stacks/sheets/sheet_types.dm:190`, `rods.dm:64`, `tiles/tile_iron.dm:111	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 236	code/game/objects/items/stacks/stack_recipe.dm:67	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 239	code/game/objects/items/weaponry/ranged/flamethrower.dm:243	SITE	the register row of a current Dm.Deferred site				
-not-translated s5		`code/modules/reagents/chemistry/reagents/other_reagents.dm:180`, `:184`	A	water expose_obj: hairless hide -> wethide (wethide live); carp part done	wet hide		other_reagents.dm:184; modules/reagents/chemistry/reagents/other_reagents.cs	LO8
 not-translated s6		`code/modules/mob/living/carbon/human/human.dm:874`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
 not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	3/4: per-type receivers (sleeper inert, others per milestone); DNA scanner, implant chair, pet carrier live				
 not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	3/4: duplicate of the row above (per-type receivers)				
@@ -1170,11 +1158,10 @@ not-translated s54		`code/modules/reagents/reagent_containers.dm` (`apply_fantas
 not-translated s54		`code/modules/reagents/reagent_containers/syringes.dm:29`	SITE	syringes.dm:29 site (dart_insert)				
 not-translated s54		`code/modules/reagents/reagent_containers/pill.dm:401`	SITE	pill.dm:401 site (maintenance pill score)				
 not-translated s54		`code/modules/reagents/reagent_containers/spray.dm:144`, `:147`	B	2: verb panel/right-click verb menu (Empty Spray Bottle verb; spray empty proc translated)				
-not-translated s54		`effects_chemspray.dm` (`blob_act`), the `suicide_act` of the medipen, the clean	A	live-partial stubs: suicide_acts (suicide is live), freezer crate air, DNA syringe gun; blob_act waits for 4: blob	container stubs		effects_chemspray.dm, medipen/spray/medkit suicide_act, crate/freezer; Generated/LivePartial	LO8
+not-translated s54		`effects_chemspray.dm` (`blob_act`), the `suicide_act` of the medipen, the clean	B	4: blob (the chem puff's blob_act); the medipen, cleaner, pepper spray, medkit and pill bottle suicide_acts are LO9's rows; the freezer air, the DNA syringe gun and phlogiston's spark are live (no live-partial rows left)	container stubs		effects_chemspray.dm, medipen/spray/medkit suicide_act, crate/freezer; Generated/LivePartial	
 not-translated s54		`code/game/objects/items/storage/medkit.dm:32`	SITE	medkit.dm:32 site (cuffable_item)				
 not-translated s54		`code/modules/projectiles/ammunition/special/syringe.dm:35`	A	mech syringe gun ready_proj still NotTranslated; mechs ported	mech syringe gun		ammunition/special/syringe.dm:35; modules/projectiles/ammunition/special/syringe.cs	LO17
 not-translated s55		`code/game/data_huds.dm:490-513`	C	no caller: the /image procs serve only a human's wide sprites (human_update_icons.dm:980, a C row); the atom's read IconSizes since LO1	image visual size		data_huds.dm:490-513; game/data_huds.cs	
-not-translated s55		`code/modules/mob/living/brain/brain_item.dm:204-300`	A	brain item attackby, feel_for_damage, attack still not declared (examine done); surgery ported	brain item use		brain_item.dm:204,:284,:295; modules/mob/living/brain/brain_item.cs	LO8
 not-translated s55		the tests	B	4: antagonists' and event outfits in outfit_sanity (tests)				
 not-translated s56		`__HELPERS/hallucinations.dm:172`, `:225`, `:238`	B	2: admin tooling (hallucination debug pickers, tgui)				
 not-translated s56		`modules/hallucination/station_message.dm:32`, `:85`	SITE	station_message.dm:32, :85 sites				
@@ -1208,7 +1195,7 @@ not-translated s70		`code/datums/status_effects/debuffs/speech_debuffs.dm:113`	B
 not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
 not-translated s71		`code/modules/mob/living/carbon/human/emote.dm:207`, `:284`, `:300`, `:317`	A	wing emote still inert (moth live); glow live	wing emote		human/emote.dm:207; modules/mob/living/carbon/human/emote.cs	LO16
-not-translated s71		the emotes of the silicons, the slimes, the brain and the animals (the imaginary	A	brain mob emotes inert (silicon and slime emotes live)	brain emotes		modules/mob/living/brain/emote.dm; Generated/Types	LO16
+not-translated s71		the emotes of the silicons, the slimes, the brain and the animals (the imaginary	D	stale: the brain mob's emotes came with LO8 (modules/mob/living/brain/emote.cs); the silicon and slime emotes were live	brain emotes		modules/mob/living/brain/emote.dm; Generated/Types	
 not-translated s71		`code/_globalvars/lists/keybindings.dm:24`	B	2: hotkeys/keybinding preferences (init_emote_keybinds not declared)				
 not-translated s71		`code/modules/mob/living/emote.dm:756-763`, `:773-801`	B	2: admin mutes and bans; chat word filter config				
 not-translated s72		`tgui-panel/chat/ChatPageSettings.tsx`, `use-chat-pages.ts` (add, remove, rename	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel ChatPageSettings.tsx; godot/scripts/Shared/Play/ChatLog.cs	
@@ -1247,7 +1234,7 @@ not-translated s77		client preferences, key bindings, the savefile, the lobby mu
 not-translated s77		verbs and the stat panel (the Pull, Sleep, Toggle Open, Invert Pipe, magboots, s	B	2: stat panel and verb menu				
 not-translated s77		leaning (the leanable component), the table slam, the fireman carry, the piggyba	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
 not-translated s77		chat icons (`icon2html`)	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
-not-translated s77		vision (eye damage into nearsightedness and blindness, the eye blur, washing the	A	eye damage into nearsightedness/blindness, eye blur, washing eyes (FOV is C)	eye damage vision		_eyes.cs, living.cs	LO8
+not-translated s77		vision (eye damage into nearsightedness and blindness, the eye blur, washing the	C	the 2D field of view only (FOV is C): eye damage into nearsightedness and blindness, the eye blur and the face wash are live (_eyes.cs, screen_blur.cs; LO8 found them done)	eye damage vision		_eyes.cs, living.cs	
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				
 not-translated s77		the word filter (configuration's IC/OOC filters; tg's config has none)	C	config: tg's config ships no word filter (rules 13 config)				
 not-translated s77		the rest: stripping a worn storage, attack_equip, the cuffable item, hats on hel	A	mixed rest (strip storage, attack_equip, cuffable items, hats on helmets, bag collection...): per-item sweep	mixed M10+ rest		the files grep "M10+" lists	LO24
@@ -1405,7 +1392,6 @@ not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp 
 not-translated s106		`tgui/.../MarkdownViewer.tsx`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui MarkdownViewer.tsx; godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs	
 not-translated s106		`code/modules/jobs/job_types/_job.dm:465`	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s114		`code/game/objects/items/devices/scanners/sequence_scanner.dm:37`, `:60`, `:92`,	SITE	sequence_scanner.dm:96 site; gene_scan and get_display_name translated				
-not-translated s114		`code/game/objects/items/tanks/watertank.dm:370`	A	/obj/item/reagent_containers/chemtank still inert; chemistry and the watertank ported	chemtank		tanks/watertank.dm:370; (none)	LO8
 not-translated s114		`code/game/objects/items/storage/lockbox.dm:25`, `code/game/objects/items/pet_ca	SITE	lockbox.dm:25 and pet_carrier cuffable_item sites				
 not-translated s114		`code/modules/clothing/masks/bandana.dm:62`	C	3D client billboards: the neckerchief's sprite widening transform				
 not-translated s114		`code/game/objects/items/wiki_manuals.dm:43`	C	no web view in the client (wiki manual display_content)				
@@ -1426,7 +1412,6 @@ not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)
 not-translated s119		`effects/glowshroom.dm:263`	A	glowshroom acid_act still a live-partial stub; /atom acid_act translated	glowshroom acid		effects/glowshroom.dm:263; Generated/LivePartial	LO13
 not-translated s119		`hydroponics.dm:494-513`, `biogenerator.dm:184-191`	C	DV12: tray and biogenerator emissive twins				
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
-not-translated s119		`germ_sensitive` (germs), `bugkiller_reagent`	A	bugkiller_reagent element still inert; germ_sensitive live (the beekeeper suit's bodypart texture came with LO5)	bugkiller element		elements/bugkiller_reagent.dm; (inert)	LO8
 not-translated s119		the products of the genes and mutations that are other packages' types	A	plant mutation products of other packages (walking tree, spiderlings, worms...): per-item sweep	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	LO13
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
@@ -1490,7 +1475,6 @@ not-translated spower-leftovers		code/modules/antagonists/cult/	B	4: antag: cult
 not-translated s133		brother.dm:136	SITE					
 not-translated s136		modules/cards/deck/cas.dm (Cards Against Spess, its card texts strings/cas_black	C	D343: Cards Against Spess taken out (license)				
 not-translated s136		stealth_box.dm:58	SITE					
-not-translated s136		uplink_kits.dm:578	A	the zombie species is live (SP3); romerol inert, so the Romerol kit waits	romerol zombies		uplink_kits.dm:578; uplink_kits.cs	LO8
 not-translated s136		cosmetics.dm:26	B	2: admin VV (lipstick vv_edit_var); /obj/item/razor is live				
 not-translated s136		cardboard_cutouts.dm:40, :120	SITE					
 not-translated s136		xenobiology.dm:826	SITE					
@@ -1510,7 +1494,7 @@ not-translated s120		holder/ui_data.dm:300 (search_recipe)	C	DV217: input() is t
 not-translated s120		persistence/recipes.dm:2 (save_randomized_recipes)	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s120		special.dm:230-311 (/obj/item/paper/secretrecipe, gorgium, metalgen)	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s120		chem_recipe_debug.dm (/obj/machinery/chem_recipe_debug, ChemRecipeDebug.tsx)	B	2: debug windows (ChemRecipeDebug)				
-not-translated s120		the reagents' own procs (chemistry/reagents/*.dm: the few inert ones left are ro	A	chemistry ported; the inert reagents' own effects are leftovers (rows of section 226)	reagent effects		chemistry/reagents/*.dm; Generated	LO8
+not-translated s120		the reagents' own procs (chemistry/reagents/*.dm: the few inert ones left are ro	B	4: the blob's reagents (blob) and heretic_rust (the heretic, D333) are the only inert reagents left; romerol came with LO8	reagent effects		chemistry/reagents/*.dm; Generated	
 not-translated s120		ui_data.dm window (Reagents/index.tsx)	C	BYOND verb (wiki button); window state by design				
 not-translated s120		Thermometer.jsx	C	BYOND winset (window transparency)				
 not-translated s140		mecha_ai_interaction.dm (attack_ai, transfer_ai, ai_enter_mech), mecha_wreckage.	A	mechs and the AI are live; attack_ai, transfer_ai, ai_enter_mech are live-partial stubs	mech AI control		mecha_ai_interaction.dm:1-111, mecha_wreckage.dm:103; Generated/LivePartial	LO17
@@ -1798,14 +1782,12 @@ not-translated s221		human.dm:898, :931	A	the fireman carry and the piggyback (a
 not-translated s221		deathmatch_modifier.dm:600	B	2: minigames: deathmatch				
 not-translated s222		modules_maint.dm:89	SITE					
 not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim				
-not-translated s223		reagents/other_reagents.dm:695-760	A	species live now; mutation toxins whose species was inert (GAP(D338))	mutation toxins		other_reagents.dm:695-760; reagents/other_reagents.cs	LO8
 not-translated s223		_species.dm family_heirlooms, admin/topic.dm:824 species_cookie	B	3: quirks (family heirloom); 2: admin topics (species cookie)				
 not-translated s223		antagonists/pirate/ silverscales, deathmatch/deathmatch_loadouts.dm:779, :885, e	B	4: antag: pirates (silverscales); 2: minigames: deathmatch; 4: experimental cloner				
 not-translated s223		_species.dm:1975	C	DV7: SSgarbage hard deletes not ported				
 not-translated s224		drunk.dm:122, :169	B	3: personalities				
 not-translated s224		alcohol_reagents.dm:1091, :1096	SITE					
 not-translated s224		alcohol_reagents.dm:3457	SITE					
-not-translated s224		alcohol_reagents.dm:2227	A	bugkiller_reagent element inert (toxins ported)	bugkiller reagent		alcohol_reagents.dm:2227, elements/bugkiller_reagent.dm; alcohol_reagents.cs	LO8
 not-translated s224		game/objects/effects/decals/cleanable/food.dm	B	4: antag: slaughter demon (can_bloodcrawl_in)				
 not-translated s225		toxin_reagents.dm:1227-1243	C	presentation: plane master transforms (2D)				
 not-translated s225		generic_addictions.dm:85-97	C	presentation: plane filters (2D)				
@@ -1818,8 +1800,6 @@ not-translated s226		drug_reagents.dm:568-579, :632-643, :755-765	C	DV553: game 
 not-translated s226		neutral.dm:565	SITE					
 not-translated s226		other_reagents.dm:376	SITE					
 not-translated s226		elements/rust.dm:97-139	B	4: antag: heretic (rust)				
-not-translated s226		other_reagents.dm:695-760	A	species live now; mutation toxins whose species was inert (GAP(D338))	mutation toxins		other_reagents.dm:695-760; other_reagents.cs	LO8
-not-translated s226		other_reagents.dm:2679-2720	A	the zombie species is live (SP3); romerol and its zombie infection organ inert	romerol zombies		other_reagents.dm:2679-2720, zombie/organs.dm; other_reagents.cs	LO8
 not-translated s226		other_reagents.dm:3611	SITE					
 not-translated s227		datums/personality/ (every file), status_effects/neutral.dm:848-895 (moodlet_in_	B	3: personalities				
 not-translated s227		modules/unit_tests/antag_moodlets.dm	B	4: antag: heretic (test)				
@@ -1828,10 +1808,8 @@ not-translated s227		modules/antagonists/nightmare/nightmare.dm	B	4: antag: nigh
 not-translated s227		antagonists/wizard/equipment/artefact.dm, grand_ritual/finales/cheese.dm, projec	B	4: antag: wizard (moods)				
 not-translated s227		antagonists/pirate/pirate_roles.dm, antagonists/survivalist/survivalist.dm, anta	B	4: antags: pirates, survivalists, blood worm, abductors (moods)				
 not-translated s227		jobs/job_types/chaplain/chaplain_vorpal_scythe.dm	A	chapel ported (CH1); the vorpal scythe and its moods inert	vorpal scythe		chaplain_vorpal_scythe.dm; (not translated)	LO11
-not-translated s227		status_effects/debuffs/choke.dm, elements/art.dm:70-86 (the commoner's art, inert)	A	choking and the proletarian art's moods (the pearl necklace's came with LO5)	moods leftovers		status_effects/debuffs/choke.dm, elements/art.dm:70-86; (not translated)	LO8
-not-translated s227		clothing/suits/reactive_armour.dm, status_effects/debuffs/choke.dm, elements/art.	A	duplicate of the previous row (the reactive armour's came with gaps OR2)	moods leftovers		status_effects/debuffs/choke.dm, elements/art.dm:70-86; (not translated)	LO8
 not-translated s227		modules/mob/living/living.dm:2248	B	2: admin VV (Add Mood Event)				
-not-translated s227		carbon/life.dm:322-391	A	/mob/living/carbon check_breath is a skeleton (the human's is full)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	LO8
+not-translated s227		carbon/life.dm:322-391	C	never: dead code in tg: every carbon is a human or an alien and both override check_breath (human/life.dm:79, alien/life.dm:7)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	
 not-translated s228		datums/quirks/negative_quirks/chronic_illness.dm	B	3: quirks (chronic illness)				
 not-translated s228		transformation.dm:299 (/datum/disease/transformation/morph)	B	3: creatures: morph (/mob/living/basic/morph inert)				
 not-translated s228		wizarditis.dm:61, :96, :101	SITE					
@@ -1843,7 +1821,7 @@ not-translated s228		wands/wand_plague.dm	B	4: antag: wizard
 not-translated s228		spacesuits/_spacesuits.dm:393	A	the suicide verb is ported (/mob/living can_suicide full); the space helmet's suicide	suicide verb		spacesuits/_spacesuits.dm:393; _spacesuits.cs	LO9
 not-translated s228		items/dice.dm:384	B	4: antag: wizard (Die of Fate)				
 not-translated s228		modules/antagonists/disease	C	not in the snapshot (sentient disease)				
-not-translated s229		lost_crew/character/_character.dm:13-16, scenarios.dm:56, flavor.dm:13, damages/	A	ethereal, moth, pod species live now (DV561 left them out); quirk flavour is 3, heretic blades 4	lost crew rolls		lost_crew/character/_character.dm:13-16, scenarios.dm:56, flavor.dm:13; lost_crew/	LO8
+not-translated s229		lost_crew/character/_character.dm:13-16, scenarios.dm:56, flavor.dm:13, damages/	D	stale: the species are live (D349) and DV561's check reads the inert marks, so the ethereal, moth and pod corpses roll again; the quirk flavour and the heretic's blades stay out (DV561, quirks and the heretic, D333)	lost crew rolls		lost_crew/character/_character.dm:13-16, scenarios.dm:56, flavor.dm:13; lost_crew/	
 not-translated s229		lost_crew/character/flavor.dm:11	B	3: quirks (add_quirk)				
 not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	A	species live now (cerulean, mushpeople...); recount the species' organs; antagonists' organs are 4, Lavaland's 3	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
 not-translated s229		implants/implant_abductor.dm, implant_tacmap.dm, implant_battle_royale.dm	B	4: antag: abductors; 2: minimap; 2: admin battle royale				
@@ -1981,9 +1959,6 @@ not-translated s258		greyscale_modify_menu.dm:190, :208, :217	SITE
 not-translated s258		greyscale_modify_menu.dm:299-316	C	D104, DV686				
 not-translated s258		(client)	C	DV687: deliberate subset of BYOND particles				
 not-translated s258		concrete_walls.dm:118	B	4: antag: heretic (rust_turf stubs)				
-PORT-CHECKLIST/types		/datum/reagent/romerol (reagents/other_reagents.dm; PORT-CHECKLIST 5.2)	A	the zombie infection organ and the zombie species are live	zombie reagent		modules/reagents/chemistry/reagents/other_reagents.cs	LO8
-PORT-CHECKLIST/types		/obj/item/reagent_containers/hypospray/cmo (hypospray.dm:93; the CMO's locker)	A	inert type: its own procs; hyposprays are live	reagent containers		modules/reagents/reagent_containers/hypospray.cs	LO8
-PORT-CHECKLIST/types		/obj/item/reagent_containers/chemtank (tanks/watertank.dm:371)	A	inert type; the backpack tanks are live (J5)	reagent containers		game/objects/items/tanks/watertank.cs	LO8
 PORT-CHECKLIST/types		/obj/item/toy/plush/carpplushie/nullrod (the null rod's carp form)	A	inert type; plushies and the null rod are live	null rods		game/objects/items/plushes.cs	LO11
 PORT-CHECKLIST/types		/obj/item/toy/cards/deck/cas, /black (Cards Against Spess)	C	D343: Cards Against Spess taken out (licence)				
 PORT-CHECKLIST/types		/obj/machinery/flatpacker (Meta 2; win: Flatpacker; PORT-CHECKLIST 5.3)	A	inert machine; flatpacks are live (OD2)	flatpacker		game/machinery/flatpacker.cs	LO14

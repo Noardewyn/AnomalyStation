@@ -4621,9 +4621,9 @@ public partial class datum_reagent_royal_bee_jelly
     }
 }
 
-// tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2680
-[DmPath("/datum/reagent/romerol"), DmGeneratedOnly, DmInert]
-public partial class datum_reagent_romerol : datum_reagent
+// tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2680 (the var block of a hand-written class)
+[DmPath("/datum/reagent/romerol")]
+public partial class datum_reagent_romerol
 {
     // tg: code/modules/reagents/chemistry/reagents/other_reagents.dm:2680
     public datum_reagent_romerol()

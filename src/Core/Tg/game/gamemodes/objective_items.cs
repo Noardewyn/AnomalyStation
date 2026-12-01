@@ -448,6 +448,16 @@ public partial class obj_item_clothing_accessory_medal_gold_captain : obj_item_c
     }
 }
 
+// tg: code/game/gamemodes/objective_items.dm:450
+public partial class obj_item_reagent_containers_hypospray_cmo : obj_item_reagent_containers_hypospray
+{
+    // tg: code/game/gamemodes/objective_items.dm:450
+    public override object add_stealing_item_objective()
+    {
+        return add_item_to_steal(this, typeof(obj_item_reagent_containers_hypospray_cmo));
+    }
+}
+
 // tg: code/game/gamemodes/objective_items.dm:476
 public partial class obj_item_clothing_suit_hooded_ablative : obj_item_clothing_suit_hooded
 {

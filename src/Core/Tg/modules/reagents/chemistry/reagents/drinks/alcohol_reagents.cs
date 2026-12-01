@@ -1705,7 +1705,7 @@ public partial class datum_reagent_consumable_ethanol_bug_spray : datum_reagent_
     public override async DmTask on_new(object data = null)
     {
         await base.on_new(data);
-        await AddElement(typeof(datum_element_bugkiller_reagent)); // inert until its package: the reagent's bug-killing exposure
+        await AddElement(typeof(datum_element_bugkiller_reagent));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:2231

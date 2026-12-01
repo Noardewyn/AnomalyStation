@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: M8 slice C: the medkits (their contents, the medibot skins). Deferred leaves: the handcuffable handle (the
 // cuffable_item element is not translated); not translated: building a medibot from a medkit (medibots, D188). The
-// suicides are live-partial rows (M10). Gaps SR1 (D333): the organ transport box (its coolant keeps what it holds frozen, its
+// suicides are translated. Gaps SR1 (D333): the organ transport box (its coolant keeps what it holds frozen, its
 // working light) and the test tube rack (its sprite counts the tubes). The var blocks are generated.
 
 // tg: code/game/objects/items/storage/medkit.dm:11
@@ -63,6 +63,13 @@ public partial class obj_item_storage_medkit : obj_item_storage
 // tg: code/game/objects/items/storage/medkit.dm:34
 public partial class obj_item_storage_medkit_regular : obj_item_storage_medkit
 {
+    // tg: code/game/objects/items/storage/medkit.dm:38
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] begins giving []self aids with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        return BRUTELOSS;
+    }
+
     // tg: code/game/objects/items/storage/medkit.dm:42
     public override async DmTask PopulateContents()
     {
@@ -197,6 +204,13 @@ public partial class obj_item_storage_medkit_ancient : obj_item_storage_medkit
 // tg: code/game/objects/items/storage/medkit.dm:159
 public partial class obj_item_storage_medkit_fire : obj_item_storage_medkit
 {
+    // tg: code/game/objects/items/storage/medkit.dm:169
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] begins rubbing \\the [] against []self! It looks like [] trying to start a fire!", user, this, user.p_them(), user.p_theyre())));
+        return FIRELOSS;
+    }
+
     // tg: code/game/objects/items/storage/medkit.dm:166
     public override object get_medbot_skin()
     {
@@ -221,6 +235,13 @@ public partial class obj_item_storage_medkit_fire : obj_item_storage_medkit
 // tg: code/game/objects/items/storage/medkit.dm:183
 public partial class obj_item_storage_medkit_toxin : obj_item_storage_medkit
 {
+    // tg: code/game/objects/items/storage/medkit.dm:193
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] begins licking the lead paint off \\the []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        return TOXLOSS;
+    }
+
     // tg: code/game/objects/items/storage/medkit.dm:190
     public override object get_medbot_skin()
     {
@@ -246,6 +267,13 @@ public partial class obj_item_storage_medkit_toxin : obj_item_storage_medkit
 // tg: code/game/objects/items/storage/medkit.dm:210
 public partial class obj_item_storage_medkit_o2 : obj_item_storage_medkit
 {
+    // tg: code/game/objects/items/storage/medkit.dm:220
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] begins hitting [] neck with \\the []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        return OXYLOSS;
+    }
+
     // tg: code/game/objects/items/storage/medkit.dm:217
     public override object get_medbot_skin()
     {
@@ -270,6 +298,13 @@ public partial class obj_item_storage_medkit_o2 : obj_item_storage_medkit
 // tg: code/game/objects/items/storage/medkit.dm:234
 public partial class obj_item_storage_medkit_brute : obj_item_storage_medkit
 {
+    // tg: code/game/objects/items/storage/medkit.dm:244
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] begins beating []self over the head with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        return BRUTELOSS;
+    }
+
     // tg: code/game/objects/items/storage/medkit.dm:241
     public override object get_medbot_skin()
     {

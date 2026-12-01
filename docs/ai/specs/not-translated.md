@@ -137,7 +137,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/mob/living/death.dm:242` | death: the lag switch's disabled dead keyloop (SSlag_switch, M10) | `death` | M10 | `modules/mob/living/death.cs` |
 | `code/modules/mob/living/living.dm:17` | Initialize: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M9-M10) | `Initialize` | M9, M10 | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/living.dm:20` | Initialize: update_fov(), the field of view cone (living_fov.dm, M9) | `Initialize` | M9 | `modules/mob/living/living.cs` |
-| `code/modules/mob/living/living.dm:903` | revive: set_suicide(FALSE), the suicide flag (suicide, M10) | `revive` | M10 | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/living.dm:3169` | pull_force_change: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M9-M10) | `pull_force_change` | M9, M10 | `modules/mob/living/living.cs` |
 | `code/modules/mob/living/living.dm:3171` | pull_force_change: add_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M9-M10) | `pull_force_change` | M9, M10 | `modules/mob/living/living.cs` |
 | `code/modules/surgery/organs/internal/eyes/_eyes.dm:146` | on_mob_remove: organ_owner.remove_fov_trait(type): the 2D field of view | `on_mob_remove` | later | `modules/surgery/organs/internal/eyes/_eyes.cs` |
@@ -438,7 +437,7 @@ player's brain keeps their mind in tg's brain mob: `transfer_identity` whole, th
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/datums/mind/_mind.dm:220` | `transfer_to`: `client.init_verbs()`, the character's verbs (`Dm.Deferred`) | a mind with a client moved | M9 (verbs) | `datums/mind/_mind.cs` |
-| `code/modules/mob/living/brain/brain.dm:43-50`, `:55`, `:94`, `:104` | the brain mob's suicide procs, `blob_act`, its mouse pointer in a mech and its policy keywords (not declared) | the suicide verb, blobs, mechs, the policy config | M10, M10+ | (not declared) |
+| `code/modules/mob/living/brain/brain.dm:55`, `:94`, `:104` | the brain mob's `blob_act`, its mouse pointer in a mech and its policy keywords (not declared; its suicide procs are translated) | blobs, mechs, the policy config | M10+ | (not declared) |
 
 ## 23. Plumbing left out by the fluid ducts (2026-10-17)
 
@@ -951,7 +950,7 @@ the living's container flags, the item's `doMove` out of an inventory (`items.dm
 | `code/modules/reagents/reagent_containers/syringes.dm:29` | `Initialize`: the `dart_insert` component (`Dm.Deferred`) | a syringe in a foam dart | toys, later | `syringes.cs:26` |
 | `code/modules/reagents/reagent_containers/pill.dm:401` | `on_consumption`: the maintenance pill score (`Dm.Deferred`) | a maintenance pill swallowed | M10 (achievements) | `pill.cs:276` |
 | `code/modules/reagents/reagent_containers/spray.dm:144`, `:147` | the Empty Spray Bottle verb and its `tgui_alert` (`Dm.NotTranslated`) | the verb | M9 (verbs) | `spray.cs:185`, `:194` |
-| `effects_chemspray.dm` (`blob_act`), the `suicide_act` of the medipen, the cleaner, the pepper spray, the medkits and the pill bottle, `crate/freezer` `process_internal_air`, `gun/syringe/dna` (`Initialize`, `item_interaction`), phlogiston's `on_spark_act` | live-partial stubs (`docs/ai/specs/live-partial.txt`, M8 slice C; the cyborgs' self-filling sprays came with silicons SI2) | blobs, the suicide verb, a freezer's air, genetics, a spark in a container | M9 to M10+ | (generated) |
+| `effects_chemspray.dm` (`blob_act`), `crate/freezer` `process_internal_air`, `gun/syringe/dna` (`Initialize`, `item_interaction`), phlogiston's `on_spark_act` | live-partial stubs (`docs/ai/specs/live-partial.txt`, M8 slice C; the cyborgs' self-filling sprays came with silicons SI2) | blobs, the suicide verb, a freezer's air, genetics, a spark in a container | M9 to M10+ | (generated) |
 | `code/game/objects/items/storage/medkit.dm:32` | `Initialize`: the `cuffable_item` element (`Dm.Deferred`) | a medkit made | later (the element) | `game/objects/items/storage/medkit.cs:25` |
 | `code/modules/projectiles/ammunition/special/syringe.dm:35` | `ready_proj`: the mech syringe gun's dart (`Dm.NotTranslated`) | a mech's syringe gun | mechs, after the core version | `modules/projectiles/ammunition/special/syringe.cs:56` |
 
@@ -1161,7 +1160,7 @@ and `convert_integer_to_words` (`__HELPERS/text.dm`), `_globalvars/lists/strings
 | the blackbox's broadcast count | `SSblackbox.LogBroadcast(frequency)` of a broadcast (`broadcasting.dm:201`, the statistics; the telecomms and announcement game logs are written, gaps A1b) | a broadcast | M10 | `game/machinery/telecomms/broadcasting.cs` |
 | `__HELPERS/priority_announce.dm:119` | the command report's printout at the communications consoles (the announcements' newscaster articles came with silicons SI6b) | a command report | M10 (the communications console) | `__HELPERS/priority_announce.cs` |
 | `controllers/subsystem/processing/station.dm:29` | the parallax layer's global effects (`SSparallax.post_station_setup`: the radioactive nebula's green starlight; the station traits came with gaps R2) | the round start | the 3D space view (no parallax) | `controllers/subsystem/processing/station.cs` |
-| `modules/assembly/signaler.dm:32`, `:40`, `:189`, `:177` | the signaler's suicide (the suicide verb), the traitor mail's press, the beep line's chat icon (`icon2html`) | the suicide verb, the traitor mail | M10 (the suicide verb), M10+ (the mail), the chat icons | `modules/assembly/signaler.cs` |
+| `modules/assembly/signaler.dm:177` | the beep line's chat icon (`icon2html`; the suicide and the traitor mail's press are translated) | the chat icons | the chat icons (section 76) | `modules/assembly/signaler.cs` |
 
 ## 74. The PDA, NtOS and the messenger (M9 slice E, D262)
 
@@ -1378,7 +1377,6 @@ What is left, by topic (about the number of sites):
 | Topic | Sites | Milestone | Where |
 |---|---|---|---|
 | admin tooling: view variables and map saving, the admin verbs and panels, debug items | 226 | M10+ (section 83: the console commands stand in) | the machines' and items' files, `Generated/LivePartial/*.g.cs` |
-| suicides (the suicide verb, `suicide_act`) | 44 | M10+ | the items' files |
 | antagonists, objectives, the uplink, the blob, the wizard | 27 | the alpha (ROADMAP section 9) | their sites |
 | fantasy affixes | 16 | M10+ | the items' rows |
 | station life: holidays, station traits, the round-start command report (the RETA grants translated, gaps SC1) | 7 | M10+ (M9x, D249; the threat report with the antagonists) | `priority_announce.cs`, `events.cs`, `station.cs`, `job.cs`, `communications` rows |
@@ -1503,7 +1501,6 @@ Package E14 translates `blueprints.dm`, `airlock_painter.dm`, `decal_painter.dm`
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/game/objects/items/tools/engineering/painter/paintable_decals.dm:39`, `:54`, `:63`, `:204`, `:271` | the decal painter's sprite sheet: the categories' `generate_*_spritesheet_icon` procs (`live-partial.txt` E14) and the asset `/datum/asset/spritesheet_batched/decals` (inert); the server sends no assets and the client draws the sheet's classes from its own .dmi files (`TguiSpritesheets.TryDrawDecal`, DV44) | the DecalPainter window's previews | never as such (DV44) | `Generated/LivePartial/datum.g.cs` |
-| `code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73`, `:120`, `code/game/gamemodes/objective_items.dm:592` | the airlock painter's `suicide_act` and examine (the ink level), the blueprints' stealing objective (`live-partial.txt` E14) | the suicide verb, an examine, a traitor's objectives | M10+ (examines not now: D264; antagonists) | `Generated/LivePartial/obj.g.cs` |
 
 ## 94. The big manipulator, the manufacturing machines, the portable gravity unit and the weather monitors (E16, D287)
 
@@ -2081,7 +2078,6 @@ and `ghost_direct_control`'s `request_ghost_control` (section 109). `healing_tou
 | `polling.dm:330` | the subsystem's stat line | the MC panel | rules 13 | `polling.cs` |
 | `polling.dm:298-300` the role bans | `is_banned_from` answers no (DV194), so a role-banned ghost is polled | every poll with `check_jobban` | the role bans (not ported) | (`sql_ban_system.cs`) |
 | `alert.dm:1098` | tg's `update_stacks_overlay` never adds the stacks overlay ("2x"): kept | identical polls at once | tg's bug | `alert.cs` |
-| `guardian.dm:377` | `can_suicide` (the suicide verbs' check; `/mob/living/can_suicide` is not translated) | the suicide verb | M10+ | live-partial row |
 | `leash.dm:182` | the blackbox tally of a forced leash teleport (`SSblackbox.record_feedback`; `Dm.Deferred`) | a forced leash teleport | statistics (M10+) | `leash.cs` |
 | `guardian_creator.dm:184` | the wizard's creator giving its guardian the wizard's team and minion datum (`Dm.NotTranslated`: nobody is a wizard; the deck works for anyone else) | a wizard's tarot deck | the wizard (no package) | `guardian_creator.cs` |
 | `guardian.dm:255-259` | the time stop's signals are registered as tg's; the time stop spell is the wizard's | a summoner casting time stop | the wizard (no package) | `guardian.cs` |
@@ -4083,7 +4079,6 @@ type. Left:
 | `abductor/equipment/glands/heal.dm`, `viral.dm` | the abductor glands' cure and random virus | an abductee | the abductors (D333) | (inert) |
 | `revenant/revenant_abilities.dm:371-376` | the revenant's blight ability (the blight is live) | a revenant | the revenant (D333) | (inert) |
 | `wands/wand_plague.dm` | the wand of plague's verminous plague (the plague is live) | the wizard | the wizard (D333) | (inert) |
-| `spacesuits/_spacesuits.dm:393` | the space helmet suicide's advanced cold | a suicide | the suicides (M10) | `modules/clothing/spacesuits/_spacesuits.cs` (live-partial.txt) |
 | `items/dice.dm:384` | the Die of Fate's cold | the Die of Fate | the wizard (D333) | `game/objects/items/dice.cs` (inert type) |
 | `modules/antagonists/disease` | the sentient disease: not in the snapshot (D333) | | | |
 
@@ -4771,7 +4766,6 @@ dispenser list repeats a key, so one of its two kinds is lost (`giz_filler.dm`),
 thrower passes `GLOB.alldirs` as the direction when nothing is in reach (a runtime in tg too); the moo gizmo's loot table reads a
 list's initial value, which is null (`gizcode.dm`); the copier's scan plays its sound on a datum, which plays nothing.
 | `effects/anomalies/_anomalies.dm:102` | the blackbox tally of neutralized anomalies (`Dm.Deferred`) | a neutralized anomaly | M10+ (the round statistics) | `game/objects/effects/anomalies/_anomalies.cs` |
-| `research/anomaly/anomaly_core.dm:27` | the core's `manual_suicide` (gibbing the suicider whose core gets its signal; a live-partial row, as the signaler's) | a suicide with a signaler core | M10+ (the suicide verb) | `modules/research/anomaly/anomaly_core.cs` |
 | `suits/reactive_armour.dm` (`/psykerboost`) | the psyker reactive armour stays inert | the fugitive hunters' psyker | the fugitive hunters (antagonists, D333) | (inert) |
 | the 3D models | the refinery, the cores and raw cores, the quantum pad, the orbital pad, the sniffer, the gizmos, the reactive armours, the belt and the helm are tg's sprites (`required-models.md`) | always | the models | `godot/assets/models/models.json` |
 
@@ -4852,7 +4846,6 @@ pump's multitool overclock.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `tools/engineering/wrench.dm:70` | the medical wrench's `suicide_act` (the prayer, the light and the servitude overlay; a live-partial row, as the other suicide acts) | the suicide verb | M10+ (the suicide verb) | `game/objects/items/tools/engineering/wrench.cs` |
 | `effects/landmarks.dm:621-635` | the navigate destinations (52 on MetaStation, `/obj/effect/landmark/navigate_destination` and its subtypes) stay inert: they only fill `GLOB.navigate_destinations` for the Navigate verb and the HUD's navigate button, which are not ported (`mob/living/navigation.dm`; the HUDs' navigate buttons are deferred leaves too) | the Navigate verb | with the verbs (M10+) | (generated, inert) |
 
 ## 256. MetaStation's machines with windows (gaps MT2, the 2026-11-26 audit)

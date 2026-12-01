@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: the base welder (M4a P4a): its fuel, lighting, burning, the tool checks and the appearance, and the
 // subtypes' procs (the experimental and the abductor's welder refuel in process). The procs of a later
 // milestone are stubs: the declared roots below (healing robotic limbs M6) and the rows of
-// docs/ai/specs/live-partial.txt "## P4 (M4a)" for the overrides (suicide_act M10,
+// docs/ai/specs/live-partial.txt "## P4 (M4a)" for the overrides (suicide_act is translated,
 // cyborg_unequip since silicons SI2, interact_with_atom M6, afterattack M4b; ignition_effect is translated, M7 lighting slice L1). The var block is
 // generated (D111). M5 slice 10: the flamethrower assembly (the screwdriver that opens the fuel tank, the rods that start a
 // flamethrower; the industrial and emergency welders refuse the screwdriver).
@@ -118,7 +118,12 @@ public partial class obj_item_weldingtool : obj_item
         return null;
     }
 
-    // tg: code/game/objects/items/tools/engineering/weldingtool.dm:117  suicide_act: live-partial (M10).
+    // tg: code/game/objects/items/tools/engineering/weldingtool.dm:117
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] welds [] every orifice closed! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+        return FIRELOSS;
+    }
     // tg: code/game/objects/items/tools/engineering/weldingtool.dm:119
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {

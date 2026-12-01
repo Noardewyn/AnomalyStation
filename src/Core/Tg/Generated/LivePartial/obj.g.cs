@@ -55,19 +55,6 @@ public partial class obj_item_clothing_gloves_color_yellow
     }
 }
 
-// tg: code/modules/clothing/spacesuits/_spacesuits.dm:7
-public partial class obj_item_clothing_head_helmet_space
-{
-    // tg: code/modules/clothing/spacesuits/_spacesuits.dm:380
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4c
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/modules/clothing/spacesuits/_spacesuits.dm:380", "suicide_act: the helmet-off-in-space suicide (suicides) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/clothing/head/hardhat.dm:207
 public partial class obj_item_clothing_head_utility_hardhat_welding_atmos
 {
@@ -255,76 +242,6 @@ public partial class obj_item_assembly_control_flasher
     }
 }
 
-// tg: code/modules/assembly/igniter.dm:7
-public partial class obj_item_assembly_igniter
-{
-    // tg: code/modules/assembly/igniter.dm:17
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/modules/assembly/igniter.dm:17", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/assembly/signaler.dm:2
-public partial class obj_item_assembly_signaler
-{
-    // tg: code/modules/assembly/signaler.dm:32
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M9
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/modules/assembly/signaler.dm:32", "suicide_act: the suicide verb (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/modules/assembly/signaler.dm:40
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M9
-    [DmGeneratedStub]
-    public virtual DmTask manual_suicide(params object[] __extra)
-    {
-        Dm.Deferred("code/modules/assembly/signaler.dm:40", "manual_suicide: the suicide verb (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/modules/research/anomaly/anomaly_core.dm:3
-public partial class obj_item_assembly_signaler_anomaly
-{
-    // tg: code/modules/research/anomaly/anomaly_core.dm:27
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask manual_suicide(params object[] __extra)
-    {
-        Dm.Deferred("code/modules/research/anomaly/anomaly_core.dm:27", "manual_suicide: the suicide verb (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/modules/assembly/timer.dm:2
-public partial class obj_item_assembly_timer
-{
-    // tg: code/modules/assembly/timer.dm:16
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/modules/assembly/timer.dm:16", "suicide_act: the suicide verb (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/modules/assembly/timer.dm:22
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask manual_suicide(mob_living user = null)
-    {
-        Dm.Deferred("code/modules/assembly/timer.dm:22", "manual_suicide: the suicide verb (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/game/objects/items/storage/storage.dm:2
 public partial class obj_item_storage
 {
@@ -344,162 +261,6 @@ public partial class obj_item_storage
     {
         Dm.Deferred("code/game/objects/items/storage/storage.dm:82", "remove_fantasy_bonuses: fantasy affixes (M10+) (M10+)");
         return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/game/objects/items/storage/belt.dm:2
-public partial class obj_item_storage_belt
-{
-    // tg: code/game/objects/items/storage/belt.dm:19
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/belt.dm:19", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/storage/boxes/_boxes.dm:3
-public partial class obj_item_storage_box
-{
-    // tg: code/game/objects/items/storage/boxes/_boxes.dm:26
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/boxes/_boxes.dm:26", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/storage/medkit.dm:35
-public partial class obj_item_storage_medkit_regular
-{
-    // tg: code/game/objects/items/storage/medkit.dm:38
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/medkit.dm:38", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/storage/medkit.dm:160
-public partial class obj_item_storage_medkit_fire
-{
-    // tg: code/game/objects/items/storage/medkit.dm:169
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/medkit.dm:169", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/storage/medkit.dm:184
-public partial class obj_item_storage_medkit_toxin
-{
-    // tg: code/game/objects/items/storage/medkit.dm:193
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/medkit.dm:193", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/storage/medkit.dm:211
-public partial class obj_item_storage_medkit_o2
-{
-    // tg: code/game/objects/items/storage/medkit.dm:220
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/medkit.dm:220", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/storage/medkit.dm:235
-public partial class obj_item_storage_medkit_brute
-{
-    // tg: code/game/objects/items/storage/medkit.dm:244
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/medkit.dm:244", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/storage/pillbottles.dm:6
-public partial class obj_item_storage_pill_bottle
-{
-    // tg: code/game/objects/items/storage/pillbottles.dm:25
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/pillbottles.dm:25", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/storage/toolboxes/_toolbox.dm:2
-public partial class obj_item_storage_toolbox
-{
-    // tg: code/game/objects/items/storage/toolboxes/_toolbox.dm:122
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/toolboxes/_toolbox.dm:122", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/tools/engineering/crowbar.dm:2
-public partial class obj_item_crowbar
-{
-    // tg: code/game/objects/items/tools/engineering/crowbar.dm:37
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/tools/engineering/crowbar.dm:37", "suicide_act: suicides (the suicide verb, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/tanks/tanks.dm:15
-public partial class obj_item_tank
-{
-    // tg: code/game/objects/items/tanks/tanks.dm:189
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4c
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/tanks/tanks.dm:189", "suicide_act: the valve-to-lips suicide (suicides) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/tanks/jetpack.dm:2
-public partial class obj_item_tank_jetpack
-{
-    // tg: code/game/objects/items/tanks/jetpack.dm:151
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4c
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/tanks/jetpack.dm:151", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -525,71 +286,6 @@ public partial class obj_item_reagent_containers
     }
 }
 
-// tg: code/modules/reagents/reagent_containers/hypospray.dm:141
-public partial class obj_item_reagent_containers_hypospray_medipen
-{
-    // tg: code/modules/reagents/reagent_containers/hypospray.dm:161
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/modules/reagents/reagent_containers/hypospray.dm:161", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/reagents/reagent_containers/spray.dm:185
-public partial class obj_item_reagent_containers_spray_cleaner
-{
-    // tg: code/modules/reagents/reagent_containers/spray.dm:193
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/modules/reagents/reagent_containers/spray.dm:193", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/reagents/reagent_containers/spray.dm:217
-public partial class obj_item_reagent_containers_spray_pepper
-{
-    // tg: code/modules/reagents/reagent_containers/spray.dm:235
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/modules/reagents/reagent_containers/spray.dm:235", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/reagents/reagent_containers/condiment.dm:9
-public partial class obj_item_reagent_containers_condiment
-{
-    // tg: code/modules/reagents/reagent_containers/condiment.dm:39
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/modules/reagents/reagent_containers/condiment.dm:39", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/reagents/reagent_containers/condiment.dm:137
-public partial class obj_item_reagent_containers_condiment_saltshaker
-{
-    // tg: code/modules/reagents/reagent_containers/condiment.dm:148
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/modules/reagents/reagent_containers/condiment.dm:148", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/game/objects/items/wiki_manuals.dm:43
 public partial class obj_item_book_manual_wiki
 {
@@ -606,15 +302,6 @@ public partial class obj_item_book_manual_wiki
 // tg: code/game/objects/items/grenades/_grenade.dm:5
 public partial class obj_item_grenade
 {
-    // tg: code/game/objects/items/grenades/_grenade.dm:67
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/_grenade.dm:67", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/game/objects/items/grenades/_grenade.dm:79
     // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
     [DmGeneratedStub]
@@ -757,24 +444,6 @@ public partial class obj_item_grenade_c4
     {
         Dm.Deferred("code/game/objects/items/grenades/plastic.dm:42", "remove_grenade_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
     }
-
-    // tg: code/game/objects/items/grenades/plastic.dm:157
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public virtual DmTask shout_syndicate_crap(mob player = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/plastic.dm:157", "shout_syndicate_crap: the suicide's antagonist cry (suicides and antagonists, M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/game/objects/items/grenades/plastic.dm:172
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/plastic.dm:172", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
 }
 
 // tg: code/game/objects/items/weaponry/melee/knives.dm:91
@@ -790,31 +459,9 @@ public partial class obj_item_knife_bloodletter
     }
 }
 
-// tg: code/game/machinery/newscaster/newspaper.dm:7
-public partial class obj_item_newspaper
-{
-    // tg: code/game/machinery/newscaster/newspaper.dm:73
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Silicons
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/machinery/newscaster/newspaper.dm:73", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/game/machinery/pipe/construction.dm:11
 public partial class obj_item_pipe
 {
-    // tg: code/game/machinery/pipe/construction.dm:421
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/machinery/pipe/construction.dm:421", "suicide_act: the suicide verb (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/modules/admin/verbs/map_export.dm:139
     // STUB(M10+): docs/ai/specs/live-partial.txt, section M5
     [DmGeneratedStub]
@@ -939,97 +586,6 @@ public partial class obj_item_lightreplacer
     public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
     {
         Dm.Deferred("code/game/objects/items/devices/lightreplacer.dm:188", "vv_edit_var: admin variable editing and map saving (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/tools/extinguisher.dm:2
-public partial class obj_item_extinguisher
-{
-    // tg: code/game/objects/items/tools/extinguisher.dm:216
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b:
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/tools/extinguisher.dm:216", "suicide_act: the nozzle-in-the-mouth suicide (suicides) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/tools/engineering/screwdriver.dm:2
-public partial class obj_item_screwdriver
-{
-    // tg: code/game/objects/items/tools/engineering/screwdriver.dm:55
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/tools/engineering/screwdriver.dm:55", "suicide_act: suicides (the suicide verb, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/tools/engineering/weldingtool.dm:2
-public partial class obj_item_weldingtool
-{
-    // tg: code/game/objects/items/tools/engineering/weldingtool.dm:117
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/tools/engineering/weldingtool.dm:117", "suicide_act: suicides (the suicide verb, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/tools/engineering/wirecutters.dm:2
-public partial class obj_item_wirecutters
-{
-    // tg: code/game/objects/items/tools/engineering/wirecutters.dm:62
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/tools/engineering/wirecutters.dm:62", "suicide_act: suicides (the suicide verb, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/tools/engineering/wrench.dm:2
-public partial class obj_item_wrench
-{
-    // tg: code/game/objects/items/tools/engineering/wrench.dm:37
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/tools/engineering/wrench.dm:37", "suicide_act: suicides (the suicide verb, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/tools/engineering/wrench.dm:54
-public partial class obj_item_wrench_medical
-{
-    // tg: code/game/objects/items/tools/engineering/wrench.dm:70
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/tools/engineering/wrench.dm:70", "suicide_act: suicides (the suicide verb, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/tools/engineering/painter/airlock_painter.dm:2
-public partial class obj_item_airlock_painter
-{
-    // tg: code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Engineering
-    [DmGeneratedStub]
-    public override DmTask<object> suicide_act(mob_living user = null)
-    {
-        Dm.Deferred("code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73", "suicide_act: the suicide verb (M10+) (M10+)");
         return DmTask<object>.FromResult(default);
     }
 }

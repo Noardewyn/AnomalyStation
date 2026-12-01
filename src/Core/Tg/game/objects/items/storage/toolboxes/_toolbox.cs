@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M4a P3: the toolbox base (docs/ai/specs/m4a-ownership.md, P3's list): Initialize, the latches' overlay, the toolbox's own
-// chain overrides (interact_with_atom's quick tool use and use_tool_on) and tool_act. Later: suicide_act (M10, a
-// live-partial row). The quick tool use shows tg's radial of the toolbox's tools (show_radial_menu, M4c slice 4: drawn by the
+// chain overrides (interact_with_atom's quick tool use and use_tool_on), tool_act and suicide_act. The quick tool use shows tg's radial of the toolbox's tools (show_radial_menu, M4c slice 4: drawn by the
 // client, DV40), and the falling-hazard element (a toolbox dropped down an open space hits a head); the cuffable element is a
 // deferred leaf (restraints M9); the repairbot assembly is the bots' (after the core version).
 
@@ -132,6 +131,13 @@ public partial class obj_item_storage_toolbox : obj_item_storage
         if (Dm.truthy(has_latches))
             Dm.append(ref dot, latches);
         return dot;
+    }
+
+    // tg: code/game/objects/items/storage/toolboxes/_toolbox.dm:122
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] robusts []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        return BRUTELOSS;
     }
 
     //repairbot assembly

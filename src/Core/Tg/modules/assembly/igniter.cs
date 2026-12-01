@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (M5 slice 10, the flamethrower): the igniter (its sparks, activate: the hotspot at its turf, the holder's signal and
 // the sparks; attack_self and ignition_effect) and the condenser's activate (the turf's air cooled). The flamethrower's two
 // igniter procs (flamethrower_process, ignite_turf) are in game/objects/items/weaponry/ranged/flamethrower.cs, as in tg.
-// suicide_act (M10) is a generated live-partial stub. The var blocks are generated.
+// suicide_act is translated. The var blocks are generated.
 
 // tg: code/modules/assembly/igniter.dm:6
 public partial class obj_item_assembly_igniter : obj_item_assembly
@@ -25,6 +25,14 @@ public partial class obj_item_assembly_igniter : obj_item_assembly
     protected const int MIN_FREEZE_TEMP = 50;
     // tg: code/modules/assembly/igniter.dm:4  #define MAX_FREEZE_TEMP 1000000 (file-local, #undef at :76)
     protected const int MAX_FREEZE_TEMP = 1000000;
+
+    // tg: code/modules/assembly/igniter.dm:17
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] is trying to ignite []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        user.ignite_mob();
+        return FIRELOSS;
+    }
 
     // tg: code/modules/assembly/igniter.dm:22
     [DmParams("mapload")]

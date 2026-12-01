@@ -314,7 +314,6 @@ Dm.Deferred	431	code/modules/vending/vendor/tilting.dm:234	B	2: interface: achie
 Dm.Deferred	432	code/modules/mob/dead/observer/observer_say.dm:42	B	2: admin: asay, dsay and puppet keys		say: a ghost admin's asay, dsay and puppet keys (the admin tools, M10+)	src/Core/Tg/modules/mob/dead/observer/observer_say.cs:52	
 Dm.Deferred	433	code/modules/mob/living/living.dm:17	B	2: interface: verbs (the Pull verb)		Initialize: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)	src/Core/Tg/modules/mob/living/living.cs:102	
 Dm.Deferred	434	code/modules/mob/living/living.dm:20	C	2D field of view: the first-person view is its own FOV (presentation)		Initialize: update_fov(), the field of view cone (living_fov.dm, M10+)	src/Core/Tg/modules/mob/living/living.cs:107	
-Dm.Deferred	436	code/modules/mob/living/living.dm:903	A	the suicide verb is live: the revive's suicide flag	suicide	revive: set_suicide(FALSE), the suicide flag (suicide, M10+)	src/Core/Tg/modules/mob/living/living.cs:1267	LO9
 Dm.Deferred	437	code/modules/mob/living/living.dm:1930	C	DV12: emissives are the client's lighting (D24)		make_fire_emissive: emissive_appearance (the emissive plane, D24)	src/Core/Tg/modules/mob/living/living.cs:2117	
 Dm.Deferred	438	code/modules/mob/living/ventcrawling.dm:139	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		update_pipe_vision: the ventcrawler's pipe images and plane masters (ventcrawling)	src/Core/Tg/modules/mob/living/living.cs:2449	
 Dm.Deferred	439	code/modules/mob/living/living.dm:3169	B	2: interface: verbs (the Pull verb)		pull_force_change: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M10+)	src/Core/Tg/modules/mob/living/living.cs:3283	
@@ -577,30 +576,16 @@ live-partial	36	/obj/machinery/portable_atmospherics get_save_vars	B	2: admin: m
 live-partial	38	/obj/machinery/portable_atmospherics/canister get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	40	/obj/item/storage apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	41	/obj/item/storage remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	42	/obj/item/storage/toolbox suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	43	/obj/item/storage/box suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	44	/obj/item/weldingtool suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	suicides (the suicide verb, M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	45	/obj/item/wrench suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	suicides (the suicide verb, M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	46	/obj/item/screwdriver suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	suicides (the suicide verb, M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	47	/obj/item/crowbar suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	suicides (the suicide verb, M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	48	/obj/item/wirecutters suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	suicides (the suicide verb, M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	49	/obj/machinery/door/airlock attack_animal	A	basic mobs are live: an animal attacking an airlock	paw attacks	attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version)	src/Core/Tg/Generated/LivePartial	LO15
 live-partial	50	/obj/machinery/door/airlock attack_paw	A	monkeys are live: a paw on an airlock	paw attacks	attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version)	src/Core/Tg/Generated/LivePartial	LO15
 live-partial	51	/obj/machinery/button get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	52	/obj/machinery/button ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
 live-partial	53	/obj/item/assembly/control/flasher activate	A	the flasher button controller (flashes are live)	assemblies	the flasher controller (after the core version)	src/Core/Tg/Generated/LivePartial	LO19
-live-partial	54	/obj/item/tank suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the valve-to-lips suicide (suicides)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	55	/obj/item/clothing/head/helmet/space suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the helmet-off-in-space suicide (suicides)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	56	/obj/item/stock_parts/power_store/cell ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	57	/obj/item/stock_parts/power_store/cell ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	58	/datum/action/item_action vv_edit_var	B	2: admin: view variables		admin variable editing (the button icon component follows a VV edit)	src/Core/Tg/Generated/LivePartial	
-live-partial	59	/obj/item/extinguisher suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the nozzle-in-the-mouth suicide (suicides)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	60	/obj/item/tank/jetpack suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	61	/obj/item/pipe suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	62	/obj/item/pipe get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
-live-partial	63	/obj/item/assembly/igniter suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	64	/obj/structure/reagent_dispensers/fueltank blob_act	B	4: antag: blob		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	65	/obj/item/grenade suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	66	/obj/item/grenade apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	67	/obj/item/grenade remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	68	/obj/item/grenade apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
@@ -608,8 +593,6 @@ live-partial	69	/obj/item/grenade remove_grenade_fantasy_bonuses	A	the fantasy c
 live-partial	70	/obj/item/grenade hit_reaction	A	a projectile setting off a held grenade	projectile components	a projectile setting off a held grenade (the guns and grenades, after the core version; the projectile base is M7, D165)	src/Core/Tg/Generated/LivePartial	LO19
 live-partial	71	/obj/item/grenade/c4 apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	72	/obj/item/grenade/c4 remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	73	/obj/item/grenade/c4 shout_syndicate_crap	B	4: antag: the C4 suicide's syndicate cry		the suicide's antagonist cry (suicides and antagonists, M10+)	src/Core/Tg/Generated/LivePartial	
-live-partial	74	/obj/item/grenade/c4 suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	75	/mob/dead/observer CtrlClickOn	B	2: admin: the admin ghost's hotkeys		an admin observer's control click (the admin spawn hotkeys, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	76	/mob/dead/observer CtrlShiftClickOn	B	2: admin: the admin ghost's hotkeys		an admin observer's control shift click (the admin spawn hotkeys and the admin's ghost interaction, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	77	/mob/dead/observer AltClickSecondaryOn	B	2: admin: the admin ghost's alt right click		an admin observer's alt right click (admin tooling)	src/Core/Tg/Generated/LivePartial	
@@ -624,7 +607,6 @@ live-partial	85	/obj/item/clothing/gloves apply_fantasy_bonuses	A	the fantasy co
 live-partial	86	/obj/item/clothing/gloves remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	87	/obj/item/clothing/gloves/color/yellow apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	88	/obj/item/clothing/gloves/color/yellow remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	89	/obj/item/storage/belt suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	90	/obj/projectile vv_edit_var	B	2: admin: view variables		the admins' variable editor turning a projectile (admin tooling, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	91	/obj/item/lightreplacer vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	92	/obj/effect/anomaly vv_edit_var	B	2: admin: view variables		the admins' variable editor making an anomaly immortal stops its countdown (admin tooling, M10+)	src/Core/Tg/Generated/LivePartial	
@@ -646,20 +628,9 @@ live-partial	107	/atom/movable/screen/fullscreen/cursor_catcher/scope Click	C	DV
 live-partial	108	/atom/movable/screen/fullscreen/cursor_catcher/scope calculate_params	C	DV98		the cursor's pixel to a turf, scaled by the range modifier (DV98)	src/Core/Tg/Generated/LivePartial	
 live-partial	109	/obj/item/reagent_containers apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	110	/obj/item/reagent_containers remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	111	/obj/item/reagent_containers/hypospray/medipen suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	112	/obj/item/reagent_containers/spray/cleaner suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	113	/obj/item/reagent_containers/spray/pepper suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	114	/obj/effect/decal/chempuff blob_act	B	4: antag: blob		blobs (M10+)	src/Core/Tg/Generated/LivePartial	
-live-partial	115	/obj/item/storage/medkit/regular suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	116	/obj/item/storage/medkit/fire suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	117	/obj/item/storage/medkit/toxin suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	118	/obj/item/storage/medkit/o2 suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	119	/obj/item/storage/medkit/brute suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	120	/obj/item/storage/pill_bottle suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	121	/obj/machinery/cryo_cell contents_explosion	A	explosions are live: the cryo cell's beaker	cryo leftovers	the beaker inside a cryo cell taking its share of an explosion (D205: explosions out of M8x)	src/Core/Tg/Generated/LivePartial	LO20
 live-partial	122	/obj/machinery/cryo_cell on_changed_z_level	A	multi-z is live: the cryo occupant on a z change	cryo leftovers	the occupant visual's plane on a z-level change (one station z in the core version, D205)	src/Core/Tg/Generated/LivePartial	LO20
-live-partial	124	/obj/item/assembly/signaler suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	125	/obj/item/assembly/signaler manual_suicide	A	the suicide verb is live	suicide	the suicide verb	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	126	/datum/computer_file/program/filemanager try_print	A	NtOS printing from the file manager	ntos image files	printing from NtOS (the parity tier after M10)	src/Core/Tg/Generated/LivePartial	LO12
 live-partial	127	/datum/controller/subsystem/shuttle registerTradeBlockade	A	the trade blockades of the cargo shuttle	shuttle leftovers	the cargo shuttle's trade blockades (the cargo console, after M10)	src/Core/Tg/Generated/LivePartial	LO20
 live-partial	128	/datum/controller/subsystem/shuttle clearTradeBlockade	A	the trade blockades	shuttle leftovers	the cargo shuttle's trade blockades (the cargo console, after M10)	src/Core/Tg/Generated/LivePartial	LO20
@@ -683,7 +654,6 @@ live-partial	145	/datum/admin_rank vv_edit_var	B	2: admin: view variables		the a
 live-partial	146	/datum/admin_rank allow_mark_datum	B	2: admin: view variables (marking)		the admins' variable editor's datum marking (admin tools, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	147	/datum/admin_rank can_vv_mark	B	2: admin: view variables (marking)		the admins' variable editor's datum marking (admin tools, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	148	/datum/admin_rank pretty_print_source	B	2: admin: the permissions panel		the permissions panel's rank source (admin tools, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	153	/obj/item/airlock_painter suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	154	/datum/paintable_decal_category generate_all_spritesheet_icons	C	D104/DV44: the client draws the decal sheet from its .dmi files		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	155	/datum/paintable_decal_category generate_independent_decal_spritesheet_icons	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	156	/datum/paintable_decal_category generate_colored_decal_spritesheet_icon	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
@@ -767,9 +737,6 @@ live-partial	287	/datum/dynamic_ruleset vv_edit_var	B	2: admin: view variables		
 live-partial	288	/datum/dynamic_ruleset/latejoin vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	289	/datum/dynamic_tier vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	290	/datum/ui_state/admin_state vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
-live-partial	292	/mob/living/basic/guardian can_suicide	A	the suicide verb is live: the guardian's check	suicide	the suicide verbs' check (the suicide verbs are M10+: /mob/living/can_suicide is not translated)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	300	/obj/item/reagent_containers/condiment suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	301	/obj/item/reagent_containers/condiment/saltshaker suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	307	/obj/item/gun/magic apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	308	/obj/item/gun/magic remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	309	/obj/item/gun/magic vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
@@ -797,7 +764,6 @@ live-partial	341	/obj/item/pai_card vv_edit_var	B	2: admin: view variables		admi
 live-partial	342	/datum/song vv_edit_var	B	2: admin: view variables		admin variable editing (the volume and sustain setters on a VV edit, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	343	/datum/transport_controller/linear/tram vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	353	/obj/machinery/computer/tram_controls ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	356	/obj/item/newspaper suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	357	/datum/component/deadchat_control handle_vv_topic	B	2: admin: view variables		the admins' removal from the variable editor's dropdown (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	358	/datum/component/deadchat_control async_handle_vv_topic	B	2: admin: view variables		the admins' removal from the variable editor's dropdown (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	359	/datum/spacevine_controller vv_get_dropdown	B	2: admin: view variables		the Delete Vines option of the view variables menu (admin tooling)	src/Core/Tg/Generated/LivePartial	
@@ -810,13 +776,10 @@ live-partial	365	/obj/machinery/rnd/server/master ninjadrain_charge	B	4: antag: 
 live-partial	366	/obj/machinery/computer/records/security ninjadrain_act	B	4: antag: ninja		the space ninja's hack of the security records (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	367	/obj/machinery/computer/records/security ninjadrain_charge	B	4: antag: ninja		the space ninja's hack of the security records (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	368	/obj/machinery/computer/records/security can_hack	B	4: antag: ninja		the space ninja's hack of the security records (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
-live-partial	369	/obj/item/assembly/timer suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	370	/obj/item/assembly/timer manual_suicide	A	the suicide verb is live	suicide	the suicide verb	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	377	/obj/item/soulstone corrupt	B	4: antag: cult		the cult's corruption of a soulstone and its shade (the cult, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	378	/obj/item/soulstone transfer_to_construct	B	4: antag: cult and wizard constructs		a shade put into a construct shell becomes a construct (the cult's and the wizard's constructs, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	379	/obj/item/soulstone check_menu	B	4: antag: cult and wizard constructs		the construct shell's radial menu check (the cult's and the wizard's constructs, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	380	/datum/religion_sect/dreams vv_edit_var	B	2: admin: view variables		the admin's variable editor (admin tooling)	src/Core/Tg/Generated/LivePartial	
-live-partial	382	/obj/item/assembly/signaler/anomaly manual_suicide	A	the suicide verb is live	suicide	the suicide verb	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	383	/datum/fish_source generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	384	/datum/fish_source/holographic generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	385	/datum/fish_source/hydro_tray generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
@@ -826,7 +789,6 @@ live-partial	388	/datum/fish_source/surgery generate_wiki_contents	C	the wiki ge
 live-partial	392	/obj/item/clothing/under/plasmaman/clown/magic Initialize	B	4: antag: wizard		the wizard's enchanted clown suit adds the clown pockets spell (a wizard item, antagonist code not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	393	/datum/golem_food_buff/gibtonite apply_effects	A	the golem's gibtonite hand item (golems are live)	species leftovers	the gibtonite_hand launcher item is not translated (mining items); a golem still eats gibtonite for its nutrition	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	394	/datum/golem_food_buff/bluespace apply_effects	A	the golem's bluespace finger item	species leftovers	the bluespace_finger teleport item is not translated (mining items); a golem still eats bluespace crystals for its nutrition	src/Core/Tg/Generated/LivePartial	LO16
-live-partial	395	/obj/item/wrench/medical suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	suicides (the suicide verb, M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 not-translated s1	line 27	code/controllers/subsystem/blackbox.dm:231	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 28	code/controllers/master.dm:251	SITE	the register row of a current Dm.Deferred site				
@@ -1028,7 +990,7 @@ not-translated s20		`code/modules/client/client_procs.dm:37-160`	C	tg /client/To
 not-translated s21		`code/modules/mob/inventory.dm:671`; `code/modules/mob/living/carbon/human/inven	B	2: minigames deathmatch modifier; 4: antag: wizard extra hands (human override not declared)				
 not-translated s21		`code/modules/mob/living/carbon/carbon.dm:955`, `:972`	B	2: admin VV (carbon vv_do_topic not declared)				
 not-translated s22		`code/datums/mind/_mind.dm:220`	SITE	_mind.dm:220 site (init_verbs)				
-not-translated s22		`code/modules/mob/living/brain/brain.dm:43-50`, `:55`, `:94`, `:104`	A	brain suicide procs not declared (suicide is live); blob_act waits for 4: blob	brain mob suicide		brain.dm:43-50,:55; modules/mob/living/brain/brain.cs	LO9
+not-translated s22		`code/modules/mob/living/brain/brain.dm:55`, `:94`, `:104`	B	4: blob (blob_act); the mouse pointer in a mech is the 2D client's cursor and the policy keywords the server's policy config (2: admin); the suicide procs are translated (LO9)	brain mob suicide		brain.dm:43-50,:55; modules/mob/living/brain/brain.cs	
 not-translated s23		`code/modules/plumbing/ducts.dm:21`	C	mapping-test overlap log under PERFORM_ALL_TESTS (logs; never in production)				
 not-translated s24		(client)	C	plane master filters: the 3D client draws no planes (D24, rules 13)				
 not-translated s24		(client)	C	3D client: batched map decals keep one picture; no ported caller animates one				
@@ -1118,7 +1080,7 @@ not-translated s54		`code/modules/reagents/reagent_containers.dm` (`apply_fantas
 not-translated s54		`code/modules/reagents/reagent_containers/syringes.dm:29`	SITE	syringes.dm:29 site (dart_insert)				
 not-translated s54		`code/modules/reagents/reagent_containers/pill.dm:401`	SITE	pill.dm:401 site (maintenance pill score)				
 not-translated s54		`code/modules/reagents/reagent_containers/spray.dm:144`, `:147`	B	2: verb panel/right-click verb menu (Empty Spray Bottle verb; spray empty proc translated)				
-not-translated s54		`effects_chemspray.dm` (`blob_act`), the `suicide_act` of the medipen, the clean	B	4: blob (the chem puff's blob_act); the medipen, cleaner, pepper spray, medkit and pill bottle suicide_acts are LO9's rows; the freezer air, the DNA syringe gun and phlogiston's spark are live (no live-partial rows left)	container stubs		effects_chemspray.dm, medipen/spray/medkit suicide_act, crate/freezer; Generated/LivePartial	
+not-translated s54		`effects_chemspray.dm` (`blob_act`)	B	4: blob (the chem puff's blob_act); the suicide_acts are translated (LO9); the freezer air, the DNA syringe gun and phlogiston's spark are live				
 not-translated s54		`code/game/objects/items/storage/medkit.dm:32`	SITE	medkit.dm:32 site (cuffable_item)				
 not-translated s54		`code/modules/projectiles/ammunition/special/syringe.dm:35`	A	mech syringe gun ready_proj still NotTranslated; mechs ported	mech syringe gun		ammunition/special/syringe.dm:35; modules/projectiles/ammunition/special/syringe.cs	LO17
 not-translated s55		`code/game/data_huds.dm:490-513`	C	no caller: the /image procs serve only a human's wide sprites (human_update_icons.dm:980, a C row); the atom's read IconSizes since LO1	image visual size		data_huds.dm:490-513; game/data_huds.cs	
@@ -1168,7 +1130,7 @@ not-translated s72		tgui-core `Icon` (outline names, `-o`: Font Awesome's regula
 not-translated s73		the blackbox's broadcast count	C	blackbox statistics (LogBroadcast)				
 not-translated s73		`__HELPERS/priority_announce.dm:119`	A	command report printout at the comms consoles left out (priority_announce.cs:13); consoles live	command report printout		__HELPERS/priority_announce.dm:119; __HELPERS/priority_announce.cs	LO12
 not-translated s73		`controllers/subsystem/processing/station.dm:29`	SITE	station.dm:29 site (parallax)				
-not-translated s73		`modules/assembly/signaler.dm:32`, `:40`, `:189`, `:177`	A	signaler suicide_act still a stub (suicide live); mail translated; chat icon owner later	item suicide acts		signaler.dm:32; modules/assembly/signaler.cs	LO9
+not-translated s73		`modules/assembly/signaler.dm:177`	C	the beep line's chat icon (icon2html: the chat icons, as at the other icon2html sites); the suicide (LO9) and the mail press are translated	item suicide acts		signaler.dm:32; modules/assembly/signaler.cs	
 not-translated s73		`code/modules/mob/living/blood_types.dm:311`	SITE	blood_types.dm:311 site (easy_ignite)				
 not-translated s74		the other `file_system/programs/*.dm`	A	66 NtOS programs live; betting, nanopaint, restock tracker, maintenance camera still inert	NtOS remaining apps		modular_computers/file_system/programs; (generated)	LO12
 not-translated s74		`computer.dm:935`, `:949`, `:1087`, `computer_files.dm:88`, `:108`, `:128`, `pro	A	photo scan-in and computer disk file ops still NotTranslated; disks live	NtOS disks		computer.dm:935,:949,:1087, file_browser.dm; modular_computers/**	LO12
@@ -1219,7 +1181,6 @@ not-translated s83		the database's admin tables, their sync and backup, the 2FA 
 not-translated s83		role bans, sticky bans, the panic bunker, the whitelist, the population cap, the	C	SQL: bans, panic bunker, whitelist (DV194)				
 not-translated s83		the talk logs (log_talk), the blackbox statistics, the round's data and log file	C	logs, blackbox, round data files, TGS relays				
 not-translated s84		admin tooling: view variables and map saving, the admin verbs and panels, debug 	B	2: admin VV, map saving, admin verbs and panels, debug items (226 sites)				
-not-translated s84		suicides (the suicide verb, `suicide_act`)	A	item suicide_acts (44 stubs); the suicide verb is live	item suicide acts		suicide_act stubs across items; Generated/LivePartial, the items' files	LO9
 not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink, blob, wizard				
 not-translated s84		fantasy affixes	A	fantasy affixes (16 stubs); /datum/component/fantasy inert	fantasy affixes		the items' fantasy bonus stubs; Generated/LivePartial	LO25
 not-translated s84		station life: holidays, station traits, the round-start command report (the RETA	A	station life leftovers (7 sites): holidays and traits live; the command report bits left	station life leftovers		priority_announce.cs, events.cs, station.cs, communications.cs	LO14
@@ -1239,7 +1200,6 @@ not-translated s91		`code/game/objects/items/rcd/RHD.dm:55`, `:126`, `:79`, `:20
 not-translated s92		`code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm:67`, `:135`	C	DV12: HFR parts emissives				
 not-translated s92		`tgui/packages/tgui/interfaces/Hypertorus/index.tsx:146`, `Temperatures.tsx`, `R	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			Hypertorus/index.tsx:146; godot/scripts/Shared/Tgui/Interfaces/Hypertorus.cs	
 not-translated s93		`code/game/objects/items/tools/engineering/painter/paintable_decals.dm:39`, `:54	C	DV44: decal painter sprite sheet assets (the server sends no assets)				
-not-translated s93		`code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73`, `:120	A	airlock painter suicide_act still a stub; its examine and the blueprints objective translated	item suicide acts		airlock_painter.dm:73; Generated/LivePartial	LO9
 not-translated s94		`mining_weather_monitor.dm:77`, `:303`	SITE	mining_weather_monitor.dm:77 site (GPS, ghost notice)				
 not-translated s94		`_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_weather_monitor.dm:24`,	SITE	_manufacturing.dm:76, gravity.dm:109, mining_weather_monitor.dm:24 sites (emissive DV12)				
 not-translated s95		`code/game/turfs/open/_open.dm:143`	SITE	_open.dm:143 site (icon2html)				
@@ -1416,7 +1376,6 @@ not-translated s139		polling.dm:182	SITE
 not-translated s139		polling.dm:330	B	2: the stat panel (subsystem stat line)				
 not-translated s139		polling.dm:298-300 the role bans	C	DV194: role bans (SQL) not ported				
 not-translated s139		alert.dm:1098	C	tg's own behaviour (bug) kept				
-not-translated s139		guardian.dm:377	A	the suicide verb is ported (/mob/living can_suicide full); the guardian's is a live-partial stub	suicide verb		guardian.dm:377; Generated/LivePartial	LO9
 not-translated s139		leash.dm:182	SITE					
 not-translated s139		guardian_creator.dm:184	B	4: antag: wizard				
 not-translated s139		guardian.dm:255-259	B	4: antag: wizard (time stop)				
@@ -1774,7 +1733,6 @@ not-translated s228		events/disease_outbreak.dm:73-247	B	2: admin verbs (forced 
 not-translated s228		abductor/equipment/glands/heal.dm, viral.dm	B	4: antag: abductors				
 not-translated s228		revenant/revenant_abilities.dm:371-376	B	4: antag: revenant				
 not-translated s228		wands/wand_plague.dm	B	4: antag: wizard				
-not-translated s228		spacesuits/_spacesuits.dm:393	A	the suicide verb is ported (/mob/living can_suicide full); the space helmet's suicide	suicide verb		spacesuits/_spacesuits.dm:393; _spacesuits.cs	LO9
 not-translated s228		items/dice.dm:384	B	4: antag: wizard (Die of Fate)				
 not-translated s228		modules/antagonists/disease	C	not in the snapshot (sentient disease)				
 not-translated s229		lost_crew/character/flavor.dm:11	B	3: quirks (add_quirk)				
@@ -1893,7 +1851,6 @@ not-translated s250		fish_mount.dm:56, :80, :137	SITE
 not-translated s250		types/rift.dm:545	C	DV675: deliberate deviation				
 not-translated s250		types/air_space.dm, types/rift.dm:71	C	DV12: emissives				
 not-translated s250		the fish's 3D models	C	models: required-models.md (fish)				
-not-translated s254		research/anomaly/anomaly_core.dm:27	A	the suicide verb is ported; the anomaly core's manual_suicide stub	suicide verb		anomaly_core.dm:27; Generated/LivePartial	LO9
 not-translated s254		suits/reactive_armour.dm (/psykerboost)	B	4: antag: fugitive hunters (psyker reactive armour)				
 not-translated s254		the 3D models	C	models: required-models.md (anomaly cores, gizmos)				
 not-translated s251		sources/_fish_source.dm:603, structures.dm:55, :106, :242, :265, surgery.dm:43	C	tg's wiki generator (autowiki) not ported				
@@ -1904,7 +1861,6 @@ not-translated s252		components/aquarium_content.dm:87	B	2: interface: the tgui 
 not-translated s252		fish_analyzer.dm:63	C	DV12: emissives				
 not-translated s252		mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm	B	3: offstation: space ruins (haunted trading post)				
 not-translated s252		the aquariums' 3D models	C	models: required-models.md (aquariums)				
-not-translated s255		tools/engineering/wrench.dm:70	A	the suicide verb is ported; the medical wrench's suicide_act stub	suicide verb		wrench.dm:70; Generated/LivePartial	LO9
 not-translated s255		effects/landmarks.dm:621-635	B	2: navigate verb and HUD button				
 not-translated s256		awaymissions/gateway.dm:239	C	DV12: emissives				
 not-translated s257		camera_image_capturing.dm:18	SITE					

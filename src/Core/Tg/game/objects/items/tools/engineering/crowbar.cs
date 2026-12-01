@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the base crowbar's and the old crowbar's Initialize (M4a P4a); suicide_act is a live-partial stub (M10);
+// PARTIAL: the base crowbar's and the old crowbar's Initialize (M4a P4a) and suicide_act;
 // the hammer comes after the core version; the jaws of life are gaps J5's.
 
 // tg: code/game/objects/items/tools/engineering/crowbar.dm:1
@@ -23,7 +23,13 @@ public partial class obj_item_crowbar : obj_item
         return dot;
     }
 
-    // tg: code/game/objects/items/tools/engineering/crowbar.dm:37  suicide_act: live-partial (M10).
+    // tg: code/game/objects/items/tools/engineering/crowbar.dm:37
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] is beating []self to death with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        playsound(loc, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE, -1);
+        return BRUTELOSS;
+    }
 }
 
 // tg: code/game/objects/items/tools/engineering/crowbar.dm:104

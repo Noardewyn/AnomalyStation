@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M4c slice 2: the space helmet and the space suit (pressure and cold protection by their flags, the suit's thermal
 // regulator on a cell, its cell cover, the spacesuit HUD display, the helmet's visor). Left to their milestones in
-// docs/ai/specs/live-partial.txt: the helmet's suicide_act (suicides, M10); emp_act is translated (M7 EMP), emag_act (G1a, D316). The visor dirt (clothing_dirt: pepper spray and spray paint tint it), the hat
+// docs/ai/specs/live-partial.txt: none; the helmet's suicide_act is translated; emp_act is translated (M7 EMP), emag_act (G1a, D316). The visor dirt (clothing_dirt: pepper spray and spray paint tint it), the hat
 // stabilizer (a hat worn on the helmet) and the mesh texture on the wearer's limbs (equipment_bodypart_texture) are live. The item action buttons
 // (toggle_spacesuit, adjust_visor) came with M4c slice 3 (add_item_action). The var blocks are generated.
 //
@@ -76,6 +76,27 @@ public partial class obj_item_clothing_head_helmet_space : obj_item_clothing_hea
         dot = await base.update_icon_state(__extra);
         icon_state = Dm.text("[][]", Dm.initial(this, (obj_item_clothing_head_helmet_space p) => p.icon_state), Dm.truthy(up) ? "-novisor" : "");
         return dot;
+    }
+
+    // tg: code/modules/clothing/spacesuits/_spacesuits.dm:380
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        datum_gas_mixture environment = await user.loc.return_air() as datum_gas_mixture;
+        if (HAS_TRAIT(user, TRAIT_RESISTCOLD) || environment == null || Dm.num(environment.return_temperature()) >= Dm.num(user.get_body_temp_cold_damage_limit()))
+        {
+            user.visible_message(span_suicide(I18n.T("[] is beating []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            return BRUTELOSS;
+        }
+        await user.say(I18n.T("You want proof? I'll give you proof! Here's proof of what'll happen to you if you stay here with your stuff!"), forced: "space helmet suicide");
+        user.visible_message(span_suicide(I18n.T("[] is removing [] helmet to make a point! Yo, holy shit, [] dead!", user, user.p_their(), user.p_they()))); //the use of p_they() instead of p_their() here is intentional
+        user.adjust_bodytemperature(-300);
+        await user.apply_status_effect(typeof(datum_status_effect_freon));
+        if (!ishuman(user))
+            return FIRELOSS;
+        mob_living_carbon_human humanafterall = (mob_living_carbon_human)user;
+        datum_disease_advance_cold pun = Dm.@new<datum_disease_advance_cold>(); //in the show, arnold survives his stunt, but catches a cold because of it
+        await humanafterall.ForceContractDisease(pun, FALSE, TRUE); //this'll show up on health analyzers and the like
+        return FIRELOSS;
     }
 }
 

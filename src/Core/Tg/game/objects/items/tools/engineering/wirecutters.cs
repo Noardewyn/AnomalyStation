@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the base wirecutters' Initialize (M4a P4a); suicide_act is a live-partial stub (M10); the abductor's and power
+// PARTIAL: the base wirecutters' Initialize (M4a P4a) and suicide_act; the abductor's and power
 // wirecutters come after the core version (the cyborg's are var-only).
 
 // tg: code/game/objects/items/tools/engineering/wirecutters.dm:1
@@ -38,7 +38,13 @@ public partial class obj_item_wirecutters : obj_item
         return base.Initialize(mapload, __extra);
     }
 
-    // tg: code/game/objects/items/tools/engineering/wirecutters.dm:62  suicide_act: live-partial (M10).
+    // tg: code/game/objects/items/tools/engineering/wirecutters.dm:62
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] is cutting at [] arteries with []! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+        playsound(loc, usesound, 50, TRUE, -1);
+        return BRUTELOSS;
+    }
 }
 
 // tg: code/game/objects/items/tools/engineering/wirecutters.dm:36  var/static/list/wirecutter_colors (rules 10.6)

@@ -116,19 +116,6 @@ public partial class mob_living_basic_sheep
     }
 }
 
-// tg: code/modules/mob/living/basic/guardian/guardian.dm:6
-public partial class mob_living_basic_guardian
-{
-    // tg: code/modules/mob/living/basic/guardian/guardian.dm:377
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override object can_suicide()
-    {
-        Dm.Deferred("code/modules/mob/living/basic/guardian/guardian.dm:377", "can_suicide: the suicide verbs' check (the suicide verbs are M10+: /mob/living/can_suicide is not translated) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/modules/mob/living/basic/pets/parrot/_parrot.dm:11
 public partial class mob_living_basic_parrot
 {

@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M6 slice 5, gibbing: a gibbed player's brain keeps their mind in tg's brain mob, transfer_identity): the brain mob
-// whole but the suicide's procs (send_applicable_messages, get_visible_suicide_message, apply_suicide_damage: the suicide
-// verb, M10), blob_act (blobs, M10+: the atom's blob_act is not declared), the mouse pointer of a brain in a mech (mechs, M10+)
+// whole (its suicide's messages and damage too) but blob_act (blobs, M10+: the atom's blob_act is not declared), the mouse pointer of a brain in a mech (mechs, M10+)
 // and the policy keywords (the server's policy config, M10).
 // The var block is generated (D111); the [DmPath] is in _onclick/other_mobs.cs (rules 2.3).
 
@@ -71,6 +70,27 @@ public partial class mob_living_brain : mob_living
         container = null;
         QDEL_NULL(ref stored_dna);
         return base.Destroy(force);
+    }
+
+    /// Override parent here because... the blind message doesn't really work given what's happen when a brain suicides. Can't hear a brain going grey. So, we omit the "blind" message.
+    // tg: code/modules/mob/living/brain/brain.dm:43
+    public override void send_applicable_messages(object message_type = null)
+    {
+        visible_message(span_danger(Dm.str(get_visible_suicide_message())), span_userdanger(Dm.str(get_visible_suicide_message())));
+    }
+
+    // tg: code/modules/mob/living/brain/brain.dm:46
+    public override object get_visible_suicide_message()
+    {
+        return I18n.T("[]'s brain is growing dull and lifeless. [] look[] like [] lost the will to live.", this, p_They(), p_s(), p_theyve());
+    }
+
+    // we don't really care about applying damage to the brain mob and is just needless work.
+    // tg: code/modules/mob/living/brain/brain.dm:49
+    public override async DmTask<object> apply_suicide_damage(obj_item suicide_tool = null, object damage_type = null)
+    {
+        await DmTask.CompletedTask;
+        return FALSE;
     }
 
     //you cant blow up brainmobs because it makes transfer_to() freak out when borgs blow up.

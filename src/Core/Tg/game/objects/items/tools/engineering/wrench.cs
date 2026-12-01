@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: the base wrench's Initialize (M4a P4a), the medical wrench's examine and the combat wrench (syndicate G4d, D316: the
-// sentry gun's); the suicide acts are live-partial stubs (the suicide verb, M10+); the power and bolter wrenches come after the
-// core version.
+// sentry gun's), the suicide acts; the power and bolter wrenches come after the core version.
 
 // tg: code/game/objects/items/tools/engineering/wrench.dm:1
 public partial class obj_item_wrench : obj_item
@@ -24,7 +23,13 @@ public partial class obj_item_wrench : obj_item
         return dot;
     }
 
-    // tg: code/game/objects/items/tools/engineering/wrench.dm:37  suicide_act: live-partial (M10).
+    // tg: code/game/objects/items/tools/engineering/wrench.dm:37
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] is beating []self to death with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        playsound(loc, Dm.resource("sound/items/weapons/genhit.ogg"), 50, TRUE, -1);
+        return BRUTELOSS;
+    }
 }
 
 // tg: code/game/objects/items/tools/engineering/wrench.dm:53
@@ -39,7 +44,27 @@ public partial class obj_item_wrench_medical : obj_item_wrench
         return dot;
     }
 
-    // tg: code/game/objects/items/tools/engineering/wrench.dm:70  suicide_act: live-partial (the suicide verb, M10+).
+    // tg: code/game/objects/items/tools/engineering/wrench.dm:70
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] is praying to the medical wrench to take [] soul. It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+        await user.Stun(100, ignore_canstun: TRUE); // Stun stops them from wandering off
+        user.set_light_color(COLOR_VERY_SOFT_YELLOW);
+        await user.set_light(2);
+        user.add_overlay(mutable_appearance(Dm.resource("icons/mob/effects/genetics.dmi"), "servitude", -MUTATIONS_LAYER));
+        playsound(loc, Dm.resource("sound/effects/pray.ogg"), 50, TRUE, -1);
+
+        // Let the sound effect finish playing
+        add_fingerprint(user);
+        await sleep(2 * SECONDS);
+        if (!Dm.truthy(user))
+            return null;
+        foreach (obj_item suicide_wrench in Dm.each<obj_item>(user.contents))
+            await user.dropItemToGround(suicide_wrench);
+        suicider = user.real_name;
+        await user.dust();
+        return OXYLOSS;
+    }
 }
 
 // tg: code/game/objects/items/tools/engineering/wrench.dm:97

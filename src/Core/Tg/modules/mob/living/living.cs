@@ -1259,10 +1259,7 @@ public partial class mob_living : mob
         if (stat == DEAD && Dm.truthy(can_be_revived())) //in some cases you can't revive (e.g. no brain)
         {
             REMOVE_TRAIT(this, TRAIT_DISSECTED, AUTOPSY_TRAIT);
-            // tg: :903  set_suicide(FALSE)
-            // GAP(lead): /mob/living/proc/set_suicide (modules/client/verbs/suicide.dm:34) is not declared; suicide is M10
-            // (it only clears TRAIT_SUICIDED from the mob and its brain, which nothing in M2 sets).
-            Dm.Deferred("code/modules/mob/living/living.dm:903", "revive: set_suicide(FALSE), the suicide flag (suicide, M10+)");
+            set_suicide(FALSE);
             await set_stat(HARD_CRIT); //the mob starts unconscious,
             await updatehealth(); //then we check if the mob should wake up.
             if (Dm.truthy(Dm.bitand(full_heal_flags, HEAL_ADMIN)))

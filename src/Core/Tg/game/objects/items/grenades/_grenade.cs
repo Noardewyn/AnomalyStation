@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M5x slice 4 (D149: C4, the one explosive of M5x, is a grenade): the grenade base. Left in docs/ai/specs/live-partial.txt: the
-// suicide (M10), the fantasy bonuses (M10) and the projectile that sets off a held grenade (hit_reaction: projectiles, M6). The
+// M5x slice 4 (D149: C4, the one explosive of M5x, is a grenade): the grenade base. The suicide is translated; left in docs/ai/specs/live-partial.txt: the
+// fantasy bonuses (M10) and the projectile that sets off a held grenade (hit_reaction: projectiles, M6). The
 // grenade subtypes (flashbangs, chem and frag grenades, ...) stay inert with their own procs. The var block is generated.
 
 /**
@@ -27,6 +27,17 @@ public partial class obj_item_grenade : obj_item
         ADD_TRAIT(this, TRAIT_ODD_CUSTOMIZABLE_FOOD_INGREDIENT, type);
         RegisterSignal(this, COMSIG_ITEM_USED_AS_INGREDIENT, nameof(on_used_as_ingredient));
         return dot;
+    }
+
+    // tg: code/game/objects/items/grenades/_grenade.dm:67
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] primes [], then eats it! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        playsound(this, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE);
+        await arm_grenade(user, det_time);
+        await user.transferItemToLoc(this, user, TRUE); //>eat a grenade set to 5 seconds >rush captain
+        await sleep(det_time); //so you don't die instantly
+        return Dm.truthy(dud_flags) ? SHAME : BRUTELOSS;
     }
 
     // tg: code/game/objects/items/grenades/_grenade.dm:75

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M4b (the owner, 2026-10-15: put out the demo's plasma fire): the whole file. Left for their milestones (rows in
-// docs/ai/specs/live-partial.txt): suicide_act (M10), the ghetto jetpack's
+// docs/ai/specs/live-partial.txt): the ghetto jetpack's
 // slapcrafting element came with the crafting menu (M5 slice 8), the head bash (attack_secondary) with the wounds (M6 slice 3).
 // The var blocks are generated (D111).
 
@@ -132,7 +132,26 @@ public partial class obj_item_extinguisher : obj_item
         return dot;
     }
 
-    // tg: code/game/objects/items/tools/extinguisher.dm:216  suicide_act: live-partial (suicides, M10).
+    // tg: code/game/objects/items/tools/extinguisher.dm:216
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        if (!Dm.truthy(safety) && Dm.num(((datum_reagents)reagents).total_volume) >= 1)
+        {
+            user.visible_message(span_suicide(I18n.T("[] puts the nozzle to [] mouth. It looks like [] trying to extinguish the spark of life!", user, user.p_their(), user.p_theyre())));
+            await interact_with_atom(user, user);
+            return OXYLOSS;
+        }
+        else if (Dm.truthy(safety) && Dm.num(((datum_reagents)reagents).total_volume) >= 1)
+        {
+            user.visible_message(span_warning(I18n.T("[] puts the nozzle to [] mouth... The safety's still on!", user, user.p_their())));
+            return SHAME;
+        }
+        else
+        {
+            user.visible_message(span_warning(I18n.T("[] puts the nozzle to [] mouth... [] is empty!", user, user.p_their(), this)));
+            return SHAME;
+        }
+    }
 
     // tg: code/game/objects/items/tools/extinguisher.dm:228
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)

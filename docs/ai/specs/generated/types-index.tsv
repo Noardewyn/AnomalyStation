@@ -52348,8 +52348,8 @@ proc	/mob/living/carbon	gib	code/modules/mob/living/carbon/death.dm:18	drop_bitf
 proc	/mob/living/carbon	get_gibs_type	code/modules/mob/living/carbon/death.dm:30	drop_bitflags	yes	full	proc
 proc	/mob/living/carbon	spill_organs	code/modules/mob/living/carbon/death.dm:52	drop_bitflags	yes	full	proc
 proc	/mob/living/carbon	spread_bodyparts	code/modules/mob/living/carbon/death.dm:76	drop_bitflags,gibbed	yes	full	proc
-proc	/mob/living/carbon	set_suicide	code/modules/mob/living/carbon/death.dm:98	suicide_state	no	-	proc
-proc	/mob/living/carbon	can_suicide	code/modules/mob/living/carbon/death.dm:104		no	-	proc
+proc	/mob/living/carbon	set_suicide	code/modules/mob/living/carbon/death.dm:98	suicide_state	yes	full	proc
+proc	/mob/living/carbon	can_suicide	code/modules/mob/living/carbon/death.dm:104		yes	full	proc
 proc	/mob/living/carbon	examine	code/modules/mob/living/carbon/examine.dm:7	user	yes	full	proc
 proc	/mob/living/carbon	examine_more	code/modules/mob/living/carbon/examine.dm:303	user	yes	full	proc
 proc	/mob/living/carbon	generate_death_examine_text	code/modules/mob/living/carbon/examine.dm:330		yes	full	proc root
@@ -54908,7 +54908,7 @@ proc	/mob/living/basic/guardian	on_summoner_timestop	code/modules/mob/living/bas
 proc	/mob/living/basic/guardian	on_summoner_timestop_immune_gained	code/modules/mob/living/basic/guardian/guardian.dm:365	source	yes	full	proc root
 proc	/mob/living/basic/guardian	on_summoner_timestop_immune_removed	code/modules/mob/living/basic/guardian/guardian.dm:370	source	yes	full	proc root
 proc	/mob/living/basic/guardian	wabbajack	code/modules/mob/living/basic/guardian/guardian.dm:374	what_to_randomize,change_flags	yes	full	proc
-proc	/mob/living/basic/guardian	can_suicide	code/modules/mob/living/basic/guardian/guardian.dm:377		stub	deferred	proc
+proc	/mob/living/basic/guardian	can_suicide	code/modules/mob/living/basic/guardian/guardian.dm:377		yes	full	proc
 proc	/mob/living/basic/guardian	is_deployed	code/modules/mob/living/basic/guardian/guardian.dm:381		yes	full	proc root
 proc	/mob/living/basic/guardian	shares_summoner	code/modules/mob/living/basic/guardian/guardian_helpers.dm:12	other_guardian	yes	full	proc root
 proc	/mob/living/basic/guardian	manifest	code/modules/mob/living/basic/guardian/guardian_verbs.dm:2	forced	yes	full	proc root
@@ -55861,9 +55861,9 @@ proc	/mob/living/brain	Initialize	code/modules/mob/living/brain/brain.dm:9	maplo
 proc	/mob/living/brain	on_changed_z_level	code/modules/mob/living/brain/brain.dm:19	old_turf,new_turf,same_z_layer,notify_contents	yes	full	proc
 proc	/mob/living/brain	create_dna	code/modules/mob/living/brain/brain.dm:25		yes	full	proc root
 proc	/mob/living/brain	Destroy	code/modules/mob/living/brain/brain.dm:31		yes	full	proc
-proc	/mob/living/brain	send_applicable_messages	code/modules/mob/living/brain/brain.dm:43		no	-	proc
-proc	/mob/living/brain	get_visible_suicide_message	code/modules/mob/living/brain/brain.dm:46		no	-	proc
-proc	/mob/living/brain	apply_suicide_damage	code/modules/mob/living/brain/brain.dm:49	suicide_tool,damage_type	no	-	proc
+proc	/mob/living/brain	send_applicable_messages	code/modules/mob/living/brain/brain.dm:43		yes	full	proc
+proc	/mob/living/brain	get_visible_suicide_message	code/modules/mob/living/brain/brain.dm:46		yes	full	proc
+proc	/mob/living/brain	apply_suicide_damage	code/modules/mob/living/brain/brain.dm:49	suicide_tool,damage_type	yes	full	proc
 proc	/mob/living/brain	ex_act	code/modules/mob/living/brain/brain.dm:52		yes	full	proc
 proc	/mob/living/brain	blob_act	code/modules/mob/living/brain/brain.dm:55	B	no	-	proc
 proc	/mob/living/brain	get_eye_protection	code/modules/mob/living/brain/brain.dm:58		yes	full	proc
@@ -57279,7 +57279,7 @@ proc	/obj/item/clothing/head/helmet/space	add_stabilizer	code/modules/clothing/s
 proc	/obj/item/clothing/head/helmet/space	attack_self	code/modules/clothing/spacesuits/_spacesuits.dm:59	user	yes	full	proc
 proc	/obj/item/clothing/head/helmet/space	click_alt	code/modules/clothing/spacesuits/_spacesuits.dm:66	user	yes	full	proc
 proc	/obj/item/clothing/head/helmet/space	update_icon_state	code/modules/clothing/spacesuits/_spacesuits.dm:72		yes	full	proc
-proc	/obj/item/clothing/head/helmet/space	suicide_act	code/modules/clothing/spacesuits/_spacesuits.dm:380	user	stub	deferred	proc
+proc	/obj/item/clothing/head/helmet/space	suicide_act	code/modules/clothing/spacesuits/_spacesuits.dm:380	user	yes	full	proc
 type	/obj/item/clothing/head/helmet/space/freedom	/obj/item/clothing/head/helmet/space	code/modules/clothing/spacesuits/freedom.dm:2	live	obj_item_clothing_head_helmet_space_freedom	0	0
 type	/obj/item/clothing/head/helmet/space/pirate	/obj/item/clothing/head/helmet/space	code/modules/clothing/spacesuits/pirate.dm:2	live	obj_item_clothing_head_helmet_space_pirate	0	0
 type	/obj/item/clothing/head/helmet/space/pirate/bandana	/obj/item/clothing/head/helmet/space/pirate	code/modules/clothing/spacesuits/pirate.dm:24	live	obj_item_clothing_head_helmet_space_pirate_bandana	0	0
@@ -62174,7 +62174,7 @@ proc	/obj/item/assembly/control/transport/remote	link_tram	code/modules/transpor
 type	/obj/item/assembly/igniter	/obj/item/assembly	code/modules/assembly/igniter.dm:7	live	obj_item_assembly_igniter	1	1
 proc	/obj/item/assembly/igniter	flamethrower_process	code/game/objects/items/weaponry/ranged/flamethrower.dm:281	location	yes	full	proc root
 proc	/obj/item/assembly/igniter	ignite_turf	code/game/objects/items/weaponry/ranged/flamethrower.dm:284	F,location,release_amount	yes	full	proc root
-proc	/obj/item/assembly/igniter	suicide_act	code/modules/assembly/igniter.dm:17	user	stub	deferred	proc
+proc	/obj/item/assembly/igniter	suicide_act	code/modules/assembly/igniter.dm:17	user	yes	full	proc
 proc	/obj/item/assembly/igniter	Initialize	code/modules/assembly/igniter.dm:22	mapload	yes	full	proc
 proc	/obj/item/assembly/igniter	Destroy	code/modules/assembly/igniter.dm:27		yes	full	proc
 proc	/obj/item/assembly/igniter	activate	code/modules/assembly/igniter.dm:31		yes	full	proc
@@ -62304,8 +62304,8 @@ proc	/obj/item/assembly/shock_kit	Initialize	code/modules/assembly/shock_kit.dm:
 proc	/obj/item/assembly/shock_kit	wrench_act	code/modules/assembly/shock_kit.dm:25	user,I	yes	full	proc
 proc	/obj/item/assembly/shock_kit	attack_self	code/modules/assembly/shock_kit.dm:39	user	yes	full	proc
 type	/obj/item/assembly/signaler	/obj/item/assembly	code/modules/assembly/signaler.dm:2	live	obj_item_assembly_signaler	1	1
-proc	/obj/item/assembly/signaler	suicide_act	code/modules/assembly/signaler.dm:32	user	stub	deferred	proc
-proc	/obj/item/assembly/signaler	manual_suicide	code/modules/assembly/signaler.dm:40		stub	deferred	proc root
+proc	/obj/item/assembly/signaler	suicide_act	code/modules/assembly/signaler.dm:32	user	yes	full	proc
+proc	/obj/item/assembly/signaler	manual_suicide	code/modules/assembly/signaler.dm:40		yes	full	proc root
 proc	/obj/item/assembly/signaler	Initialize	code/modules/assembly/signaler.dm:53	mapload	yes	full	proc
 proc	/obj/item/assembly/signaler	Destroy	code/modules/assembly/signaler.dm:58		yes	full	proc
 proc	/obj/item/assembly/signaler	activate	code/modules/assembly/signaler.dm:63		yes	full	proc
@@ -62331,7 +62331,7 @@ proc	/obj/item/assembly/signaler/internal	can_interact	code/modules/assembly/sig
 type	/obj/item/assembly/signaler/low_range	/obj/item/assembly/signaler	code/modules/assembly/signaler.dm:221	live	obj_item_assembly_signaler_low_range	0	0
 type	/obj/item/assembly/signaler/anomaly	/obj/item/assembly/signaler	code/modules/research/anomaly/anomaly_core.dm:3	live	obj_item_assembly_signaler_anomaly	1	0
 proc	/obj/item/assembly/signaler/anomaly	receive_signal	code/modules/research/anomaly/anomaly_core.dm:16	signal	yes	full	proc
-proc	/obj/item/assembly/signaler/anomaly	manual_suicide	code/modules/research/anomaly/anomaly_core.dm:27	suicidee	stub	deferred	proc
+proc	/obj/item/assembly/signaler/anomaly	manual_suicide	code/modules/research/anomaly/anomaly_core.dm:27	suicidee	yes	full	proc
 proc	/obj/item/assembly/signaler/anomaly	attack_self	code/modules/research/anomaly/anomaly_core.dm:33		yes	full	proc
 proc	/obj/item/assembly/signaler/anomaly	analyzer_act	code/modules/research/anomaly/anomaly_core.dm:36	user,tool	yes	full	proc
 proc	/obj/item/assembly/signaler/anomaly	on_mail_unwrap	code/modules/research/anomaly/anomaly_core.dm:40	source,user,letter	yes	full	proc
@@ -62358,8 +62358,8 @@ type	/obj/item/assembly/signaler/anomaly/weather	/obj/item/assembly/signaler/ano
 proc	/obj/item/assembly/signaler/anomaly/weather	signal	code/modules/research/anomaly/anomaly_core.dm:210		yes	full	proc
 proc	/obj/item/assembly/signaler/anomaly/weather	strike	code/modules/research/anomaly/anomaly_core.dm:224	target	yes	full	proc root
 type	/obj/item/assembly/timer	/obj/item/assembly	code/modules/assembly/timer.dm:2	live	obj_item_assembly_timer	1	1
-proc	/obj/item/assembly/timer	suicide_act	code/modules/assembly/timer.dm:16	user	stub	deferred	proc
-proc	/obj/item/assembly/timer	manual_suicide	code/modules/assembly/timer.dm:22	user	stub	deferred	proc root
+proc	/obj/item/assembly/timer	suicide_act	code/modules/assembly/timer.dm:16	user	yes	full	proc
+proc	/obj/item/assembly/timer	manual_suicide	code/modules/assembly/timer.dm:22	user	yes	full	proc root
 proc	/obj/item/assembly/timer	Initialize	code/modules/assembly/timer.dm:27	mapload	yes	full	proc
 proc	/obj/item/assembly/timer	Destroy	code/modules/assembly/timer.dm:31		yes	full	proc
 proc	/obj/item/assembly/timer	examine	code/modules/assembly/timer.dm:35	user	yes	full	proc
@@ -64454,7 +64454,7 @@ proc	/obj/item/storage	get_types_to_preload	code/game/objects/items/storage/stor
 proc	/obj/item/storage	used_in_craft	code/game/objects/items/storage/storage.dm:100	result,current_recipe	yes	full	proc
 proc	/obj/item/storage	quick_remove_item	code/game/objects/items/storage/storage.dm:107	grabbies,user,equip_to_mouth	yes	full	proc root
 type	/obj/item/storage/belt	/obj/item/storage	code/game/objects/items/storage/belt.dm:2	live	obj_item_storage_belt	1	1
-proc	/obj/item/storage/belt	suicide_act	code/game/objects/items/storage/belt.dm:19	user	stub	deferred	proc
+proc	/obj/item/storage/belt	suicide_act	code/game/objects/items/storage/belt.dm:19	user	yes	full	proc
 proc	/obj/item/storage/belt	update_overlays	code/game/objects/items/storage/belt.dm:23		yes	full	proc
 proc	/obj/item/storage/belt	Initialize	code/game/objects/items/storage/belt.dm:30	mapload	yes	full	proc
 type	/obj/item/storage/belt/champion	/obj/item/storage/belt	code/game/objects/items/storage/belt.dm:337	live	obj_item_storage_belt_champion	1	0
@@ -64618,7 +64618,7 @@ proc	/obj/item/storage/belt/chameleon/broken	Initialize	code/modules/clothing/ch
 type	/obj/item/storage/box	/obj/item/storage	code/game/objects/items/storage/boxes/_boxes.dm:3	base	obj_item_storage_box	1	1
 proc	/obj/item/storage/box	can_be_package_wrapped	code/game/objects/items/stacks/wrap.dm:121		yes	full	proc
 proc	/obj/item/storage/box	Initialize	code/game/objects/items/storage/boxes/_boxes.dm:20	mapload	yes	full	proc
-proc	/obj/item/storage/box	suicide_act	code/game/objects/items/storage/boxes/_boxes.dm:26	user	stub	deferred	proc
+proc	/obj/item/storage/box	suicide_act	code/game/objects/items/storage/boxes/_boxes.dm:26	user	yes	full	proc
 proc	/obj/item/storage/box	update_overlays	code/game/objects/items/storage/boxes/_boxes.dm:37		yes	full	proc
 proc	/obj/item/storage/box	attack_self	code/game/objects/items/storage/boxes/_boxes.dm:42	user	yes	full	proc
 proc	/obj/item/storage/box	flatten_box	code/game/objects/items/storage/boxes/flat_boxes.dm:12		yes	full	proc root
@@ -65586,7 +65586,7 @@ proc	/obj/item/storage/medkit	Initialize	code/game/objects/items/storage/medkit.
 proc	/obj/item/storage/medkit	tool_act	code/game/objects/items/storage/medkit.dm:387	user,tool,modifiers	yes	full	proc
 proc	/obj/item/storage/medkit	get_medbot_skin	code/game/objects/items/storage/medkit.dm:408		yes	full	proc root
 type	/obj/item/storage/medkit/regular	/obj/item/storage/medkit	code/game/objects/items/storage/medkit.dm:35	live	obj_item_storage_medkit_regular	1	1
-proc	/obj/item/storage/medkit/regular	suicide_act	code/game/objects/items/storage/medkit.dm:38	user	stub	deferred	proc
+proc	/obj/item/storage/medkit/regular	suicide_act	code/game/objects/items/storage/medkit.dm:38	user	yes	full	proc
 proc	/obj/item/storage/medkit/regular	PopulateContents	code/game/objects/items/storage/medkit.dm:42		yes	full	proc
 type	/obj/item/storage/medkit/emergency	/obj/item/storage/medkit	code/game/objects/items/storage/medkit.dm:55	live	obj_item_storage_medkit_emergency	1	0
 proc	/obj/item/storage/medkit/emergency	PopulateContents	code/game/objects/items/storage/medkit.dm:60		yes	full	proc
@@ -65602,19 +65602,19 @@ proc	/obj/item/storage/medkit/ancient	PopulateContents	code/game/objects/items/s
 type	/obj/item/storage/medkit/ancient/heirloom	/obj/item/storage/medkit/ancient	code/game/objects/items/storage/medkit.dm:156	live	obj_item_storage_medkit_ancient_heirloom	0	0
 type	/obj/item/storage/medkit/fire	/obj/item/storage/medkit	code/game/objects/items/storage/medkit.dm:160	live	obj_item_storage_medkit_fire	1	1
 proc	/obj/item/storage/medkit/fire	get_medbot_skin	code/game/objects/items/storage/medkit.dm:166		yes	full	proc
-proc	/obj/item/storage/medkit/fire	suicide_act	code/game/objects/items/storage/medkit.dm:169	user	stub	deferred	proc
+proc	/obj/item/storage/medkit/fire	suicide_act	code/game/objects/items/storage/medkit.dm:169	user	yes	full	proc
 proc	/obj/item/storage/medkit/fire	PopulateContents	code/game/objects/items/storage/medkit.dm:173		yes	full	proc
 type	/obj/item/storage/medkit/toxin	/obj/item/storage/medkit	code/game/objects/items/storage/medkit.dm:184	live	obj_item_storage_medkit_toxin	1	1
 proc	/obj/item/storage/medkit/toxin	get_medbot_skin	code/game/objects/items/storage/medkit.dm:190		yes	full	proc
-proc	/obj/item/storage/medkit/toxin	suicide_act	code/game/objects/items/storage/medkit.dm:193	user	stub	deferred	proc
+proc	/obj/item/storage/medkit/toxin	suicide_act	code/game/objects/items/storage/medkit.dm:193	user	yes	full	proc
 proc	/obj/item/storage/medkit/toxin	PopulateContents	code/game/objects/items/storage/medkit.dm:198		yes	full	proc
 type	/obj/item/storage/medkit/o2	/obj/item/storage/medkit	code/game/objects/items/storage/medkit.dm:211	live	obj_item_storage_medkit_o2	1	1
 proc	/obj/item/storage/medkit/o2	get_medbot_skin	code/game/objects/items/storage/medkit.dm:217		yes	full	proc
-proc	/obj/item/storage/medkit/o2	suicide_act	code/game/objects/items/storage/medkit.dm:220	user	stub	deferred	proc
+proc	/obj/item/storage/medkit/o2	suicide_act	code/game/objects/items/storage/medkit.dm:220	user	yes	full	proc
 proc	/obj/item/storage/medkit/o2	PopulateContents	code/game/objects/items/storage/medkit.dm:224		yes	full	proc
 type	/obj/item/storage/medkit/brute	/obj/item/storage/medkit	code/game/objects/items/storage/medkit.dm:235	live	obj_item_storage_medkit_brute	1	1
 proc	/obj/item/storage/medkit/brute	get_medbot_skin	code/game/objects/items/storage/medkit.dm:241		yes	full	proc
-proc	/obj/item/storage/medkit/brute	suicide_act	code/game/objects/items/storage/medkit.dm:244	user	stub	deferred	proc
+proc	/obj/item/storage/medkit/brute	suicide_act	code/game/objects/items/storage/medkit.dm:244	user	yes	full	proc
 proc	/obj/item/storage/medkit/brute	PopulateContents	code/game/objects/items/storage/medkit.dm:248		yes	full	proc
 type	/obj/item/storage/medkit/advanced	/obj/item/storage/medkit	code/game/objects/items/storage/medkit.dm:261	live	obj_item_storage_medkit_advanced	1	0
 proc	/obj/item/storage/medkit/advanced	get_medbot_skin	code/game/objects/items/storage/medkit.dm:268		yes	full	proc
@@ -65644,7 +65644,7 @@ proc	/obj/item/storage/test_tube_rack	update_icon_state	code/game/objects/items/
 type	/obj/item/storage/test_tube_rack/full	/obj/item/storage/test_tube_rack	code/game/objects/items/storage/medkit.dm:525	live	obj_item_storage_test_tube_rack_full	1	1
 proc	/obj/item/storage/test_tube_rack/full	PopulateContents	code/game/objects/items/storage/medkit.dm:525		yes	full	proc
 type	/obj/item/storage/pill_bottle	/obj/item/storage	code/game/objects/items/storage/pillbottles.dm:6	live	obj_item_storage_pill_bottle	1	1
-proc	/obj/item/storage/pill_bottle	suicide_act	code/game/objects/items/storage/pillbottles.dm:25	user	stub	deferred	proc
+proc	/obj/item/storage/pill_bottle	suicide_act	code/game/objects/items/storage/pillbottles.dm:25	user	yes	full	proc
 proc	/obj/item/storage/pill_bottle	PopulateContents	code/game/objects/items/storage/pillbottles.dm:29		yes	full	proc
 type	/obj/item/storage/pill_bottle/multiver	/obj/item/storage/pill_bottle	code/game/objects/items/storage/pillbottles.dm:39	live	obj_item_storage_pill_bottle_multiver	0	0
 type	/obj/item/storage/pill_bottle/multiver/less	/obj/item/storage/pill_bottle/multiver	code/game/objects/items/storage/pillbottles.dm:45	live	obj_item_storage_pill_bottle_multiver_less	0	0
@@ -65693,7 +65693,7 @@ proc	/obj/item/storage/toolbox	Initialize	code/game/objects/items/storage/toolbo
 proc	/obj/item/storage/toolbox	interact_with_atom	code/game/objects/items/storage/toolboxes/_toolbox.dm:51	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/storage/toolbox	use_tool_on	code/game/objects/items/storage/toolboxes/_toolbox.dm:98	interacting_with,user,modifiers,picked_tool	yes	full	proc root
 proc	/obj/item/storage/toolbox	update_overlays	code/game/objects/items/storage/toolboxes/_toolbox.dm:117		yes	full	proc
-proc	/obj/item/storage/toolbox	suicide_act	code/game/objects/items/storage/toolboxes/_toolbox.dm:122	user	stub	deferred	proc
+proc	/obj/item/storage/toolbox	suicide_act	code/game/objects/items/storage/toolboxes/_toolbox.dm:122	user	yes	full	proc
 proc	/obj/item/storage/toolbox	tool_act	code/game/objects/items/storage/toolboxes/_toolbox.dm:127	user,tool,modifiers	yes	full	proc
 type	/obj/item/storage/toolbox/emergency	/obj/item/storage/toolbox	code/game/objects/items/storage/toolboxes/emergency.dm:2	live	obj_item_storage_toolbox_emergency	1	1
 proc	/obj/item/storage/toolbox/emergency	PopulateContents	code/game/objects/items/storage/toolboxes/emergency.dm:8		yes	full	proc
@@ -67258,7 +67258,7 @@ type	/obj/item/fireaxe/metal_h2_axe	/obj/item/fireaxe	code/game/objects/items/we
 type	/obj/item/fireaxe/boardingaxe	/obj/item/fireaxe	code/game/objects/items/weaponry/melee/fireaxe.dm:111	live	obj_item_fireaxe_boardingaxe	0	0
 type	/obj/item/crowbar	/obj/item	code/game/objects/items/tools/engineering/crowbar.dm:2	live	obj_item_crowbar	1	1
 proc	/obj/item/crowbar	Initialize	code/game/objects/items/tools/engineering/crowbar.dm:33	mapload	yes	full	proc
-proc	/obj/item/crowbar	suicide_act	code/game/objects/items/tools/engineering/crowbar.dm:37	user	stub	deferred	proc
+proc	/obj/item/crowbar	suicide_act	code/game/objects/items/tools/engineering/crowbar.dm:37	user	yes	full	proc
 type	/obj/item/crowbar/mechremoval	/obj/item/crowbar	code/game/objects/items/tools/engineering/crowbar.dm:354	live	obj_item_crowbar_mechremoval	1	0
 proc	/obj/item/crowbar/mechremoval	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:181		yes	full	proc
 proc	/obj/item/crowbar/mechremoval	Initialize	code/game/objects/items/tools/engineering/crowbar.dm:373	mapload	yes	full	proc
@@ -68358,7 +68358,7 @@ proc	/obj/item/tank	Destroy	code/game/objects/items/tanks/tanks.dm:135		yes	full
 proc	/obj/item/tank	update_overlays	code/game/objects/items/tanks/tanks.dm:142		yes	full	proc
 proc	/obj/item/tank	examine	code/game/objects/items/tanks/tanks.dm:149	user	yes	full	proc
 proc	/obj/item/tank	atom_deconstruct	code/game/objects/items/tanks/tanks.dm:182	disassembled	yes	full	proc
-proc	/obj/item/tank	suicide_act	code/game/objects/items/tanks/tanks.dm:189	user	stub	deferred	proc
+proc	/obj/item/tank	suicide_act	code/game/objects/items/tanks/tanks.dm:189	user	yes	full	proc
 proc	/obj/item/tank	item_interaction	code/game/objects/items/tanks/tanks.dm:202	user,tool,modifiers	yes	full	proc
 proc	/obj/item/tank	wrench_act	code/game/objects/items/tanks/tanks.dm:212	user,tool	yes	full	proc
 proc	/obj/item/tank	welder_act	code/game/objects/items/tanks/tanks.dm:219	user,tool	yes	full	proc
@@ -68403,7 +68403,7 @@ proc	/obj/item/tank/jetpack	update_icon_state	code/game/objects/items/tanks/jetp
 proc	/obj/item/tank/jetpack	turn_on	code/game/objects/items/tanks/jetpack.dm:108	user	yes	full	proc root
 proc	/obj/item/tank/jetpack	turn_off	code/game/objects/items/tanks/jetpack.dm:121	user	yes	full	proc root
 proc	/obj/item/tank/jetpack	allow_thrust	code/game/objects/items/tanks/jetpack.dm:129	num,use_fuel	yes	full	proc root
-proc	/obj/item/tank/jetpack	suicide_act	code/game/objects/items/tanks/jetpack.dm:151	user	stub	deferred	proc
+proc	/obj/item/tank/jetpack	suicide_act	code/game/objects/items/tanks/jetpack.dm:151	user	yes	full	proc
 proc	/obj/item/tank/jetpack	emp_act	code/game/objects/items/tanks/jetpack.dm:159	severity	yes	full	proc
 proc	/obj/item/tank/jetpack	remove_emp	code/game/objects/items/tanks/jetpack.dm:173		yes	full	proc root
 type	/obj/item/tank/jetpack/captain	/obj/item/tank/jetpack	code/game/objects/items/tanks/jetpack.dm:216	live	obj_item_tank_jetpack_captain	1	0
@@ -68505,7 +68505,7 @@ proc	/obj/item/reagent_containers/hypospray	inject	code/modules/reagents/reagent
 type	/obj/item/reagent_containers/hypospray/cmo	/obj/item/reagent_containers/hypospray	code/modules/reagents/reagent_containers/hypospray.dm:94	live	obj_item_reagent_containers_hypospray_cmo	1	0
 proc	/obj/item/reagent_containers/hypospray/cmo	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:450		yes	full	proc
 type	/obj/item/reagent_containers/hypospray/medipen	/obj/item/reagent_containers/hypospray	code/modules/reagents/reagent_containers/hypospray.dm:141	live	obj_item_reagent_containers_hypospray_medipen	1	1
-proc	/obj/item/reagent_containers/hypospray/medipen	suicide_act	code/modules/reagents/reagent_containers/hypospray.dm:161	user	stub	deferred	proc
+proc	/obj/item/reagent_containers/hypospray/medipen	suicide_act	code/modules/reagents/reagent_containers/hypospray.dm:161	user	yes	full	proc
 proc	/obj/item/reagent_containers/hypospray/medipen	inject	code/modules/reagents/reagent_containers/hypospray.dm:165	affected_mob,user	yes	full	proc
 proc	/obj/item/reagent_containers/hypospray/medipen	attack_self	code/modules/reagents/reagent_containers/hypospray.dm:172	user	yes	full	proc
 proc	/obj/item/reagent_containers/hypospray/medipen	update_icon_state	code/modules/reagents/reagent_containers/hypospray.dm:176		yes	full	proc
@@ -69138,11 +69138,11 @@ type	/obj/item/reagent_containers/spray/pestspray	/obj/item/reagent_containers/s
 proc	/obj/item/reagent_containers/spray/pestspray	suicide_act	code/modules/hydroponics/hydroponics_items.dm:33	user	yes	full	proc
 type	/obj/item/reagent_containers/spray/cyborg_drying	/obj/item/reagent_containers/spray	code/modules/mob/living/silicon/robot/robot_model.dm:692	live	obj_item_reagent_containers_spray_cyborg_drying	0	0
 type	/obj/item/reagent_containers/spray/cyborg_lube	/obj/item/reagent_containers/spray	code/modules/mob/living/silicon/robot/robot_model.dm:697	live	obj_item_reagent_containers_spray_cyborg_lube	0	0
-type	/obj/item/reagent_containers/spray/cleaner	/obj/item/reagent_containers/spray	code/modules/reagents/reagent_containers/spray.dm:185	live	obj_item_reagent_containers_spray_cleaner	0	1
-proc	/obj/item/reagent_containers/spray/cleaner	suicide_act	code/modules/reagents/reagent_containers/spray.dm:193	user	stub	deferred	proc
+type	/obj/item/reagent_containers/spray/cleaner	/obj/item/reagent_containers/spray	code/modules/reagents/reagent_containers/spray.dm:185	live	obj_item_reagent_containers_spray_cleaner	1	1
+proc	/obj/item/reagent_containers/spray/cleaner	suicide_act	code/modules/reagents/reagent_containers/spray.dm:193	user	yes	full	proc
 type	/obj/item/reagent_containers/spray/spraytan	/obj/item/reagent_containers/spray	code/modules/reagents/reagent_containers/spray.dm:209	live	obj_item_reagent_containers_spray_spraytan	0	0
-type	/obj/item/reagent_containers/spray/pepper	/obj/item/reagent_containers/spray	code/modules/reagents/reagent_containers/spray.dm:217	live	obj_item_reagent_containers_spray_pepper	0	1
-proc	/obj/item/reagent_containers/spray/pepper	suicide_act	code/modules/reagents/reagent_containers/spray.dm:235	user	stub	deferred	proc
+type	/obj/item/reagent_containers/spray/pepper	/obj/item/reagent_containers/spray	code/modules/reagents/reagent_containers/spray.dm:217	live	obj_item_reagent_containers_spray_pepper	1	1
+proc	/obj/item/reagent_containers/spray/pepper	suicide_act	code/modules/reagents/reagent_containers/spray.dm:235	user	yes	full	proc
 type	/obj/item/reagent_containers/spray/pepper/empty	/obj/item/reagent_containers/spray/pepper	code/modules/reagents/reagent_containers/spray.dm:233	live	obj_item_reagent_containers_spray_pepper_empty	0	0
 type	/obj/item/reagent_containers/spray/chemsprayer	/obj/item/reagent_containers/spray	code/modules/reagents/reagent_containers/spray.dm:310	live	obj_item_reagent_containers_spray_chemsprayer	1	0
 proc	/obj/item/reagent_containers/spray/chemsprayer	spray	code/modules/reagents/reagent_containers/spray.dm:326	A,user	yes	full	proc
@@ -69168,7 +69168,7 @@ proc	/obj/item/reagent_containers/chemtank	turn_off	code/game/objects/items/tank
 proc	/obj/item/reagent_containers/chemtank	process	code/game/objects/items/tanks/watertank.dm:442	seconds_per_tick	yes	full	proc
 type	/obj/item/reagent_containers/condiment	/obj/item/reagent_containers	code/modules/reagents/reagent_containers/condiment.dm:9	live	obj_item_reagent_containers_condiment	1	1
 proc	/obj/item/reagent_containers/condiment	update_icon_state	code/modules/reagents/reagent_containers/condiment.dm:26		yes	full	proc
-proc	/obj/item/reagent_containers/condiment	suicide_act	code/modules/reagents/reagent_containers/condiment.dm:39	user	stub	deferred	proc
+proc	/obj/item/reagent_containers/condiment	suicide_act	code/modules/reagents/reagent_containers/condiment.dm:39	user	yes	full	proc
 proc	/obj/item/reagent_containers/condiment	try_eat	code/modules/reagents/reagent_containers/condiment.dm:43	target,user	yes	full	proc root
 proc	/obj/item/reagent_containers/condiment	interact_with_atom	code/modules/reagents/reagent_containers/condiment.dm:71	target,user,modifiers	yes	full	proc
 proc	/obj/item/reagent_containers/condiment	interact_with_atom_secondary	code/modules/reagents/reagent_containers/condiment.dm:88	target,user,modifiers	yes	full	proc
@@ -69180,7 +69180,7 @@ proc	/obj/item/reagent_containers/condiment/enzyme	examine	code/modules/reagents
 type	/obj/item/reagent_containers/condiment/sugar	/obj/item/reagent_containers/condiment	code/modules/reagents/reagent_containers/condiment.dm:116	live	obj_item_reagent_containers_condiment_sugar	1	1
 proc	/obj/item/reagent_containers/condiment/sugar	examine	code/modules/reagents/reagent_containers/condiment.dm:125	user	yes	full	proc
 type	/obj/item/reagent_containers/condiment/saltshaker	/obj/item/reagent_containers/condiment	code/modules/reagents/reagent_containers/condiment.dm:137	live	obj_item_reagent_containers_condiment_saltshaker	1	1
-proc	/obj/item/reagent_containers/condiment/saltshaker	suicide_act	code/modules/reagents/reagent_containers/condiment.dm:148	user	stub	deferred	proc
+proc	/obj/item/reagent_containers/condiment/saltshaker	suicide_act	code/modules/reagents/reagent_containers/condiment.dm:148	user	yes	full	proc
 proc	/obj/item/reagent_containers/condiment/saltshaker	interact_with_atom	code/modules/reagents/reagent_containers/condiment.dm:157	target,user,modifiers	yes	full	proc
 type	/obj/item/reagent_containers/condiment/peppermill	/obj/item/reagent_containers/condiment	code/modules/reagents/reagent_containers/condiment.dm:172	live	obj_item_reagent_containers_condiment_peppermill	0	1
 type	/obj/item/reagent_containers/condiment/milk	/obj/item/reagent_containers/condiment	code/modules/reagents/reagent_containers/condiment.dm:184	live	obj_item_reagent_containers_condiment_milk	1	1
@@ -70350,7 +70350,7 @@ type	/obj/item/wallframe/indicator_display	/obj/item/wallframe	code/modules/tran
 type	/obj/item/wallframe/circuit	/obj/item/wallframe	code/modules/wiremod/shell/wallmount.dm:28	live	obj_item_wallframe_circuit	0	0
 type	/obj/item/grenade	/obj/item	code/game/objects/items/grenades/_grenade.dm:5	live	obj_item_grenade	1	1
 proc	/obj/item/grenade	Initialize	code/game/objects/items/grenades/_grenade.dm:62	mapload	yes	full	proc
-proc	/obj/item/grenade	suicide_act	code/game/objects/items/grenades/_grenade.dm:67	user	stub	deferred	proc
+proc	/obj/item/grenade	suicide_act	code/game/objects/items/grenades/_grenade.dm:67	user	yes	full	proc
 proc	/obj/item/grenade	atom_deconstruct	code/game/objects/items/grenades/_grenade.dm:75	disassembled	yes	full	proc
 proc	/obj/item/grenade	apply_fantasy_bonuses	code/game/objects/items/grenades/_grenade.dm:79	bonus	stub	deferred	proc
 proc	/obj/item/grenade	remove_fantasy_bonuses	code/game/objects/items/grenades/_grenade.dm:83	bonus	stub	deferred	proc
@@ -70537,8 +70537,8 @@ proc	/obj/item/grenade/c4	receive_signal	code/game/objects/items/grenades/plasti
 proc	/obj/item/grenade/c4	attack_self	code/game/objects/items/grenades/plastic.dm:99	user	yes	full	proc
 proc	/obj/item/grenade/c4	interact_with_atom	code/game/objects/items/grenades/plastic.dm:106	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/grenade/c4	plant_c4	code/game/objects/items/grenades/plastic.dm:113	bomb_target,user	yes	full	proc root
-proc	/obj/item/grenade/c4	shout_syndicate_crap	code/game/objects/items/grenades/plastic.dm:157	player	stub	deferred	proc root
-proc	/obj/item/grenade/c4	suicide_act	code/game/objects/items/grenades/plastic.dm:172	user	stub	deferred	proc
+proc	/obj/item/grenade/c4	shout_syndicate_crap	code/game/objects/items/grenades/plastic.dm:157	player	yes	full	proc root
+proc	/obj/item/grenade/c4	suicide_act	code/game/objects/items/grenades/plastic.dm:172	user	yes	full	proc
 type	/obj/item/grenade/c4/x4	/obj/item/grenade/c4	code/game/objects/items/grenades/plastic.dm:187	live	obj_item_grenade_c4_x4	0	0
 type	/obj/item/grenade/c4/ninja	/obj/item/grenade/c4	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:10	inert	obj_item_grenade_c4_ninja	0	0
 proc	/obj/item/grenade/c4/ninja	Destroy	code/modules/antagonists/space_ninja/equipment/ninja_explosive.dm:20		no	-	proc
@@ -74729,7 +74729,7 @@ type	/obj/item/newspaper	/obj/item	code/game/machinery/newscaster/newspaper.dm:7
 proc	/obj/item/newspaper	Initialize	code/game/machinery/newscaster/newspaper.dm:39	mapload	yes	full	proc
 proc	/obj/item/newspaper	add_context	code/game/machinery/newscaster/newspaper.dm:60	source,context,held_item,user	yes	full	proc
 proc	/obj/item/newspaper	close_paper_ui	code/game/machinery/newscaster/newspaper.dm:69		yes	full	proc root
-proc	/obj/item/newspaper	suicide_act	code/game/machinery/newscaster/newspaper.dm:73	user	stub	deferred	proc
+proc	/obj/item/newspaper	suicide_act	code/game/machinery/newscaster/newspaper.dm:73	user	yes	full	proc
 proc	/obj/item/newspaper	item_interaction	code/game/machinery/newscaster/newspaper.dm:85	user,tool,modifiers	yes	full	proc
 proc	/obj/item/newspaper	censored_check	code/game/machinery/newscaster/newspaper.dm:133	times_censored	yes	full	proc root
 proc	/obj/item/newspaper	on_wielded	code/game/machinery/newscaster/newspaper.dm:148	source,user	yes	full	proc root
@@ -74759,7 +74759,7 @@ proc	/obj/item/pipe	wrench_act	code/game/machinery/pipe/construction.dm:268	user
 proc	/obj/item/pipe	welder_act	code/game/machinery/pipe/construction.dm:314	user,welder	yes	full	proc
 proc	/obj/item/pipe	try_smart_reconfiguration	code/game/machinery/pipe/construction.dm:339	machine,our_init_dirs,user	yes	full	proc root
 proc	/obj/item/pipe	build_pipe	code/game/machinery/pipe/construction.dm:408	A	yes	full	proc root
-proc	/obj/item/pipe	suicide_act	code/game/machinery/pipe/construction.dm:421	user	stub	deferred	proc
+proc	/obj/item/pipe	suicide_act	code/game/machinery/pipe/construction.dm:421	user	yes	full	proc
 proc	/obj/item/pipe	examine	code/game/machinery/pipe/construction.dm:433	user	yes	full	proc
 proc	/obj/item/pipe	attack_hand_secondary	code/game/machinery/pipe/construction.dm:438	user,modifiers	yes	full	proc
 proc	/obj/item/pipe	get_save_vars	code/modules/admin/verbs/map_export.dm:139		stub	deferred	proc
@@ -78867,7 +78867,7 @@ proc	/obj/item/extinguisher	equipped	code/game/objects/items/tools/extinguisher.
 proc	/obj/item/extinguisher	attack_secondary	code/game/objects/items/tools/extinguisher.dm:86	victim,user,params	yes	full	proc
 proc	/obj/item/extinguisher	refill	code/game/objects/items/tools/extinguisher.dm:178		yes	full	proc root
 proc	/obj/item/extinguisher	Initialize	code/game/objects/items/tools/extinguisher.dm:184	mapload	yes	full	proc
-proc	/obj/item/extinguisher	suicide_act	code/game/objects/items/tools/extinguisher.dm:216	user	stub	deferred	proc
+proc	/obj/item/extinguisher	suicide_act	code/game/objects/items/tools/extinguisher.dm:216	user	yes	full	proc
 proc	/obj/item/extinguisher	attack_self	code/game/objects/items/tools/extinguisher.dm:228	user	yes	full	proc
 proc	/obj/item/extinguisher	attack	code/game/objects/items/tools/extinguisher.dm:234	M,user	yes	full	proc
 proc	/obj/item/extinguisher	attack_atom	code/game/objects/items/tools/extinguisher.dm:240	attacked_obj,user,modifiers,attack_modifiers	yes	full	proc
@@ -79031,7 +79031,7 @@ proc	/obj/item/nuke_core_container/supermatter	Destroy	code/game/objects/items/t
 proc	/obj/item/nuke_core_container/supermatter	load	code/game/objects/items/tools/theft_tools.dm:248	T,user	no	-	proc
 proc	/obj/item/nuke_core_container/supermatter	seal	code/game/objects/items/tools/theft_tools.dm:260		no	-	proc
 type	/obj/item/screwdriver	/obj/item	code/game/objects/items/tools/engineering/screwdriver.dm:2	live	obj_item_screwdriver	1	1
-proc	/obj/item/screwdriver	suicide_act	code/game/objects/items/tools/engineering/screwdriver.dm:55	user	stub	deferred	proc
+proc	/obj/item/screwdriver	suicide_act	code/game/objects/items/tools/engineering/screwdriver.dm:55	user	yes	full	proc
 proc	/obj/item/screwdriver	Initialize	code/game/objects/items/tools/engineering/screwdriver.dm:59	mapload	yes	full	proc
 type	/obj/item/screwdriver/nuke	/obj/item/screwdriver	code/game/objects/items/tools/theft_tools.dm:89	live	obj_item_screwdriver_nuke	1	0
 proc	/obj/item/screwdriver/nuke	get_belt_overlay	code/game/objects/items/tools/theft_tools.dm:101		yes	full	proc
@@ -79085,7 +79085,7 @@ proc	/obj/item/weldingtool	Destroy	code/game/objects/items/tools/engineering/wel
 proc	/obj/item/weldingtool	update_icon_state	code/game/objects/items/tools/engineering/weldingtool.dm:77		yes	full	proc
 proc	/obj/item/weldingtool	update_overlays	code/game/objects/items/tools/engineering/weldingtool.dm:85		yes	full	proc
 proc	/obj/item/weldingtool	process	code/game/objects/items/tools/engineering/weldingtool.dm:95	seconds_per_tick	yes	full	proc
-proc	/obj/item/weldingtool	suicide_act	code/game/objects/items/tools/engineering/weldingtool.dm:117	user	stub	deferred	proc
+proc	/obj/item/weldingtool	suicide_act	code/game/objects/items/tools/engineering/weldingtool.dm:117	user	yes	full	proc
 proc	/obj/item/weldingtool	screwdriver_act	code/game/objects/items/tools/engineering/weldingtool.dm:121	user,tool	yes	full	proc
 proc	/obj/item/weldingtool	item_interaction	code/game/objects/items/tools/engineering/weldingtool.dm:125	user,tool,modifiers	yes	full	proc
 proc	/obj/item/weldingtool	cyborg_unequip	code/game/objects/items/tools/engineering/weldingtool.dm:132	user	yes	full	proc
@@ -79126,18 +79126,18 @@ type	/obj/item/weldingtool/drone	/obj/item/weldingtool	code/modules/mob/living/b
 type	/obj/item/wirebrush	/obj/item	code/game/objects/items/tools/engineering/wirebrush.dm:6	live	obj_item_wirebrush	0	0
 type	/obj/item/wirecutters	/obj/item	code/game/objects/items/tools/engineering/wirecutters.dm:2	live	obj_item_wirecutters	1	1
 proc	/obj/item/wirecutters	Initialize	code/game/objects/items/tools/engineering/wirecutters.dm:54	mapload	yes	full	proc
-proc	/obj/item/wirecutters	suicide_act	code/game/objects/items/tools/engineering/wirecutters.dm:62	user	stub	deferred	proc
+proc	/obj/item/wirecutters	suicide_act	code/game/objects/items/tools/engineering/wirecutters.dm:62	user	yes	full	proc
 type	/obj/item/wirecutters/abductor	/obj/item/wirecutters	code/game/objects/items/tools/engineering/wirecutters.dm:68	live	obj_item_wirecutters_abductor	0	0
 type	/obj/item/wirecutters/cyborg	/obj/item/wirecutters	code/game/objects/items/tools/engineering/wirecutters.dm:82	live	obj_item_wirecutters_cyborg	0	0
 type	/obj/item/wirecutters/caravan	/obj/item/wirecutters	code/modules/mapfluff/ruins/spaceruin_code/caravanambush.dm:22	live	obj_item_wirecutters_caravan	0	0
 type	/obj/item/wirecutters/drone	/obj/item/wirecutters	code/modules/mob/living/basic/drone/drone_tools.dm:75	live	obj_item_wirecutters_drone	0	0
 type	/obj/item/wrench	/obj/item	code/game/objects/items/tools/engineering/wrench.dm:2	live	obj_item_wrench	1	1
 proc	/obj/item/wrench	Initialize	code/game/objects/items/tools/engineering/wrench.dm:33	mapload	yes	full	proc
-proc	/obj/item/wrench	suicide_act	code/game/objects/items/tools/engineering/wrench.dm:37	user	stub	deferred	proc
+proc	/obj/item/wrench	suicide_act	code/game/objects/items/tools/engineering/wrench.dm:37	user	yes	full	proc
 type	/obj/item/wrench/abductor	/obj/item/wrench	code/game/objects/items/tools/engineering/wrench.dm:43	live	obj_item_wrench_abductor	0	0
 type	/obj/item/wrench/medical	/obj/item/wrench	code/game/objects/items/tools/engineering/wrench.dm:54	live	obj_item_wrench_medical	1	1
 proc	/obj/item/wrench/medical	examine	code/game/objects/items/tools/engineering/wrench.dm:65	user	yes	full	proc
-proc	/obj/item/wrench/medical	suicide_act	code/game/objects/items/tools/engineering/wrench.dm:70	user	stub	deferred	proc
+proc	/obj/item/wrench/medical	suicide_act	code/game/objects/items/tools/engineering/wrench.dm:70	user	yes	full	proc
 type	/obj/item/wrench/cyborg	/obj/item/wrench	code/game/objects/items/tools/engineering/wrench.dm:90	live	obj_item_wrench_cyborg	0	0
 type	/obj/item/wrench/combat	/obj/item/wrench	code/game/objects/items/tools/engineering/wrench.dm:98	live	obj_item_wrench_combat	1	0
 proc	/obj/item/wrench/combat	Initialize	code/game/objects/items/tools/engineering/wrench.dm:108	mapload	yes	full	proc
@@ -79150,7 +79150,7 @@ proc	/obj/item/airlock_painter	Initialize	code/game/objects/items/tools/engineer
 proc	/obj/item/airlock_painter	Destroy	code/game/objects/items/tools/engineering/painter/airlock_painter.dm:46	force	yes	full	proc
 proc	/obj/item/airlock_painter	use_paint	code/game/objects/items/tools/engineering/painter/airlock_painter.dm:52	user	yes	full	proc root
 proc	/obj/item/airlock_painter	can_use	code/game/objects/items/tools/engineering/painter/airlock_painter.dm:63	user	yes	full	proc root
-proc	/obj/item/airlock_painter	suicide_act	code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73	user	stub	deferred	proc
+proc	/obj/item/airlock_painter	suicide_act	code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73	user	yes	full	proc
 proc	/obj/item/airlock_painter	examine	code/game/objects/items/tools/engineering/painter/airlock_painter.dm:120	user	yes	full	proc
 proc	/obj/item/airlock_painter	item_interaction	code/game/objects/items/tools/engineering/painter/airlock_painter.dm:134	user,tool,modifiers	yes	full	proc
 proc	/obj/item/airlock_painter	click_alt	code/game/objects/items/tools/engineering/painter/airlock_painter.dm:150	user	yes	full	proc

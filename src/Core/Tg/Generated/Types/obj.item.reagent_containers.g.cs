@@ -7609,9 +7609,9 @@ public partial class obj_item_reagent_containers_spray_cyborg_lube : obj_item_re
     }
 }
 
-// tg: code/modules/reagents/reagent_containers/spray.dm:185
-[DmPath("/obj/item/reagent_containers/spray/cleaner"), DmGeneratedOnly]
-public partial class obj_item_reagent_containers_spray_cleaner : obj_item_reagent_containers_spray
+// tg: code/modules/reagents/reagent_containers/spray.dm:185 (the var block of a hand-written class)
+[DmPath("/obj/item/reagent_containers/spray/cleaner")]
+public partial class obj_item_reagent_containers_spray_cleaner
 {
     // tg: code/modules/reagents/reagent_containers/spray.dm:185
     public obj_item_reagent_containers_spray_cleaner()
@@ -7652,9 +7652,9 @@ public partial class obj_item_reagent_containers_spray_spraytan : obj_item_reage
     }
 }
 
-// tg: code/modules/reagents/reagent_containers/spray.dm:217
-[DmPath("/obj/item/reagent_containers/spray/pepper"), DmGeneratedOnly]
-public partial class obj_item_reagent_containers_spray_pepper : obj_item_reagent_containers_spray
+// tg: code/modules/reagents/reagent_containers/spray.dm:217 (the var block of a hand-written class)
+[DmPath("/obj/item/reagent_containers/spray/pepper")]
+public partial class obj_item_reagent_containers_spray_pepper
 {
     // tg: code/modules/reagents/reagent_containers/spray.dm:217
     public obj_item_reagent_containers_spray_pepper()

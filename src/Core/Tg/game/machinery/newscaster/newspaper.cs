@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // moment of printing (the censorship by its times), its Newspaper window's pages, a scribble on a page, peek holes cut with something
 // sharp, and reading it with both hands hides the reader's face and name behind it. The field of view cone the read paper narrows
 // (`add_fov_trait`, living_fov.dm) is the 2D client's: the 3D view is the client's (as the panic attack's, not-translated section 150).
-// Its screentips; the suicide is a live-partial row. The var block is generated (D111).
+// Its screentips and its suicide. The var block is generated (D111).
 
 /**
  * Newspapers
@@ -23,6 +23,20 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/machinery/newscaster/newspaper.dm:6
 public partial class obj_item_newspaper : obj_item
 {
+    // tg: code/game/machinery/newscaster/newspaper.dm:73
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(
+            I18n.T("[] is focusing intently on []! It looks like [] trying to commit sudoku... until [] eyes light up with realization!", user, this, user.p_theyre(), user.p_their())
+        ));
+        await user.say(I18n.T(";JOURNALISM IS MY CALLING! EVERYBODY APPRECIATES UNBIASED REPORTI-GLORF"), forced: "newspaper suicide");
+        obj_item_reagent_containers_cup_glass_bottle_whiskey last_drink = Dm.@new<obj_item_reagent_containers_cup_glass_bottle_whiskey>(user.loc);
+        playsound(user, Dm.resource("sound/items/drink.ogg"), vol: rand(10, 50), vary: TRUE);
+        await ((datum_reagents)last_drink.reagents).trans_to(user, Dm.num(((datum_reagents)last_drink.reagents).total_volume), transferred_by: user);
+        user.visible_message(span_suicide(I18n.T("[] downs the contents of [] in one gulp! Shoulda stuck to sudoku!", user, last_drink.name)));
+        return TOXLOSS;
+    }
+
     // tg: code/game/machinery/newscaster/newspaper.dm:39
     public override object Initialize(object mapload = null, params object[] __extra)
     {

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M8 slice C: the whole file but the suicide (a live-partial row, M10): the pill bottles fill with spawn_count pills of
+// M8 slice C: the whole file: the suicide, the pill bottles fill with spawn_count pills of
 // spawn_type (the subtypes are var blocks, generated), the maintenance pill bottle names itself after its pills.
 
 /*
@@ -18,6 +18,13 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/objects/items/storage/pillbottles.dm:4
 public partial class obj_item_storage_pill_bottle : obj_item_storage
 {
+    // tg: code/game/objects/items/storage/pillbottles.dm:25
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] is trying to get the cap off []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        return TOXLOSS;
+    }
+
     // tg: code/game/objects/items/storage/pillbottles.dm:29
     public override async DmTask PopulateContents()
     {

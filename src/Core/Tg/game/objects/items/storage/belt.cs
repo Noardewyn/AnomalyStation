@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: M7 slice T1 (D164): the base belt (:2-35, suicide_act is a live-partial stub, M10) and the utility belts
+// PARTIAL: M7 slice T1 (D164): the base belt (:2-35) and the utility belts
 // (:37-190) with their PopulateContents and get_types_to_preload; M8 slice C: the EMT and ERT medical belts (:202-254); gaps SR1
 // (D333): the rest of the file but the healing mining belt (its legion cores wait on mining, not-translated.md section 208): the
 // mining vendor's, soulstone, abductor, assault, janitor and fannypack contents, the champion's belt, the snack rigs, the wand belts
@@ -22,7 +22,12 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/objects/items/storage/belt.dm:2
 public partial class obj_item_storage_belt : obj_item_storage
 {
-    // tg: code/game/objects/items/storage/belt.dm:19  suicide_act: live-partial (M10).
+    // tg: code/game/objects/items/storage/belt.dm:19
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] begins belting []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        return BRUTELOSS;
+    }
 
     // tg: code/game/objects/items/storage/belt.dm:23
     public override async DmTask<object> update_overlays(params object[] __extra)

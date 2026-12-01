@@ -91,19 +91,12 @@
 # M4a P3: rows for Meta's closet, crate and storage item types (deconstruction M5, air M4b, resisting M9, admin M10; EMP translated in M7).
 /obj/item/storage	apply_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
 /obj/item/storage	remove_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
-/obj/item/storage/toolbox	suicide_act	M10+	deferred	the suicide verb (M10+)
-/obj/item/storage/box	suicide_act	M10+	deferred	the suicide verb (M10+)
 
 ## P4 (M4a): tools, welder fuel, door, table and button acts
 # M4a P4: rows for the welder, the tools, the buttons and the assemblies (flamethrower M5, healing M6, igniting M4b,
 # construction M5). The door family's M4a rows of "## P3 (M3)" move here when P4 translates them (the lead moves them).
 # M4a P4a: the welder's and the base tools' later procs (the welder, the wrench, the screwdriver, the crowbar and the
 # wirecutters are live).
-/obj/item/weldingtool	suicide_act	M10+	deferred	suicides (the suicide verb, M10+)
-/obj/item/wrench	suicide_act	M10+	deferred	suicides (the suicide verb, M10+)
-/obj/item/screwdriver	suicide_act	M10+	deferred	suicides (the suicide verb, M10+)
-/obj/item/crowbar	suicide_act	M10+	deferred	suicides (the suicide verb, M10+)
-/obj/item/wirecutters	suicide_act	M10+	deferred	suicides (the suicide verb, M10+)
 /obj/machinery/door/airlock	attack_animal	M10+	deferred	attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version)
 /obj/machinery/door/airlock	attack_paw	M10+	deferred	attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version)
 # M4a P4b: the buttons, the assemblies and the door controllers (construction M5, tgui M9, the AI and shuttles later).
@@ -117,12 +110,10 @@
 
 ## M4c slice 1: tanks and internals
 # The gas tanks, the internals tanks, the breath masks and the tank dispenser are live; the procs they leave out:
-/obj/item/tank	suicide_act	M10+	deferred	the valve-to-lips suicide (suicides)
 
 ## M4c slice 2: space suits, helmets and magboots
 # The space helmet and suit (and their var-only subtypes: the EVA and NASA suits and helmets), the magboots, the helmet and
 # head bases, the stock parts, the power store and the power cell are live; the procs they leave out:
-/obj/item/clothing/head/helmet/space	suicide_act	M10+	deferred	the helmet-off-in-space suicide (suicides)
 /obj/item/stock_parts/power_store/cell	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/item/stock_parts/power_store/cell	ninjadrain_charge	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
@@ -135,12 +126,10 @@
 # The extinguisher (and its var-only subtypes), the crafted cooling spray, the water particles, the steam, the extinguisher
 # cabinet, the reagent dispenser base (the water, foam and cooking oil tanks) and the water, foam and welding fuel reagents
 # are live; the procs they leave out:
-/obj/item/extinguisher	suicide_act	M10+	deferred	the nozzle-in-the-mouth suicide (suicides)
 
 ## M4c slice 6: the jetpack and the ion trail
 # The jetpack (jetpack.dm) and its component, the effect systems (effect_system.dm, effects_trail.dm) are live; the procs
 # they leave out:
-/obj/item/tank/jetpack	suicide_act	M10+	deferred	the suicide verb (M10+)
 
 
 ## M5 slice 5: windows, grilles, the fire axe
@@ -155,7 +144,6 @@
 # The table frame, the rack and its parts, the chair (with the stool, the bar stool, the office chair and the comfy chairs)
 # and the chair item made live by M5 slice 7 (game/objects/structures/table_frames.cs, tables_racks.cs,
 # beds_chairs/chair.cs): the procs left for their milestones.
-/obj/item/pipe	suicide_act	M10+	deferred	the suicide verb (M10+)
 /obj/item/pipe	get_save_vars	M10+	deferred	admin variable editing and map saving
 # The machine frames (D148): the construction frame, the machine frame, the circuit boards and the stock part datums made live
 # by M5 slice 7 (game/machinery/constructable_frame.cs, machine_frame.cs, game/objects/items/circuitboards/circuitboard.cs,
@@ -165,7 +153,6 @@
 ## M5 slice 10: the rows left labelled M5 (2026-10-15)
 # The firelock frame made live (game/machinery/doors/firedoor.cs).
 # The flamethrower and the igniter made live (game/objects/items/weaponry/ranged/flamethrower.cs, modules/assembly/igniter.cs).
-/obj/item/assembly/igniter	suicide_act	M10+	deferred	the suicide verb (M10+)
 
 ## M5x slice 3: people and chained objects in blasts
 # The fuel tank made live (modules/reagents/reagent_dispenser.cs): a blast, a fire and a refill with a lit tool set it off.
@@ -173,7 +160,6 @@
 
 ## M5x slice 4: C4, the grenade base, the explosive wires and the list input
 # The grenade base and C4 made live (game/objects/items/grenades/_grenade.cs, plastic.cs); the explosive wires (datums/wires/explosive.cs).
-/obj/item/grenade	suicide_act	M10+	deferred	the suicide verb (M10+)
 /obj/item/grenade	apply_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 /obj/item/grenade	remove_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 /obj/item/grenade	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
@@ -181,8 +167,6 @@
 /obj/item/grenade	hit_reaction	M10+	deferred	a projectile setting off a held grenade (the guns and grenades, after the core version; the projectile base is M7, D165)
 /obj/item/grenade/c4	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 /obj/item/grenade/c4	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
-/obj/item/grenade/c4	shout_syndicate_crap	M10+	deferred	the suicide's antagonist cry (suicides and antagonists, M10+)
-/obj/item/grenade/c4	suicide_act	M10+	deferred	the suicide verb (M10+)
 
 ## M5x slice 5: the singularity
 # The singularity made live (modules/power/singularity/singularity.cs, datums/components/singularity.cs, SSsinguloprocess).
@@ -218,7 +202,6 @@
 /obj/item/clothing/gloves/color/yellow	remove_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
 
 ## M7 slice T1 (the electrical tool kit)
-/obj/item/storage/belt	suicide_act	M10+	deferred	the suicide verb (M10+)
 
 ## M7 projectiles slice (2026-10-20, D165): the projectile base, the emitter beam and the tracer, muzzle and impact effects turn live
 /obj/projectile	vv_edit_var	M10+	deferred	the admins' variable editor turning a projectile (admin tooling, M10+)
@@ -257,16 +240,7 @@
 ## M8 slice C (reagent containers, syringes, pills, patches, medipens, sprays, medkits, blood packs, the IV drip, the syringe gun)
 /obj/item/reagent_containers	apply_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
 /obj/item/reagent_containers	remove_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
-/obj/item/reagent_containers/hypospray/medipen	suicide_act	M10+	deferred	the suicide verb (M10+)
-/obj/item/reagent_containers/spray/cleaner	suicide_act	M10+	deferred	the suicide verb (M10+)
-/obj/item/reagent_containers/spray/pepper	suicide_act	M10+	deferred	the suicide verb (M10+)
 /obj/effect/decal/chempuff	blob_act	M10+	deferred	blobs (M10+)
-/obj/item/storage/medkit/regular	suicide_act	M10+	deferred	the suicide verb (M10+)
-/obj/item/storage/medkit/fire	suicide_act	M10+	deferred	the suicide verb (M10+)
-/obj/item/storage/medkit/toxin	suicide_act	M10+	deferred	the suicide verb (M10+)
-/obj/item/storage/medkit/o2	suicide_act	M10+	deferred	the suicide verb (M10+)
-/obj/item/storage/medkit/brute	suicide_act	M10+	deferred	the suicide verb (M10+)
-/obj/item/storage/pill_bottle	suicide_act	M10+	deferred	the suicide verb (M10+)
 
 ## M8x slice A (the cryo cell, its connector, cryoxadone and pyroxadone)
 /obj/machinery/cryo_cell	contents_explosion	M10+	deferred	the beaker inside a cryo cell taking its share of an explosion (D205: explosions out of M8x)
@@ -279,8 +253,6 @@
 ## M9 slice D (radio and telecomms)
 # The radios, headsets, intercoms, encryption keys, the radio wires and the telecomms machines made live (radio.cs, headset.cs,
 # intercom.cs, encryptionkey.cs, wires/radio.cs, telecomms/**): the procs left for their milestones.
-/obj/item/assembly/signaler	suicide_act	M10+	deferred	the suicide verb
-/obj/item/assembly/signaler	manual_suicide	M10+	deferred	the suicide verb
 
 ## M9 slice E (PDA, NtOS, messenger, crew manifest, message server)
 # The modular computers, PDAs, their programs, the message server and its monitor made live: the procs left for later.
@@ -330,7 +302,6 @@
 
 
 ## Engineering E14 (D287): the station blueprints, the airlock and decal painters
-/obj/item/airlock_painter	suicide_act	M10+	deferred	the suicide verb (M10+)
 /datum/paintable_decal_category	generate_all_spritesheet_icons	M10+	deferred	the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)
 /datum/paintable_decal_category	generate_independent_decal_spritesheet_icons	M10+	deferred	the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)
 /datum/paintable_decal_category	generate_colored_decal_spritesheet_icon	M10+	deferred	the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)
@@ -476,11 +447,8 @@
 /datum/ui_state/admin_state	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 
 ## Syndicate X2 (D316): the holoparasites and the ghosts' polls; not-translated.md section 139.
-/mob/living/basic/guardian	can_suicide	M10+	deferred	the suicide verbs' check (the suicide verbs are M10+: /mob/living/can_suicide is not translated)
 
 ## Gaps P5 (D298): the chemistry machines and reactions; not-translated.md section 120.
-/obj/item/reagent_containers/condiment	suicide_act	M10+	deferred	the suicide verb (M10+)
-/obj/item/reagent_containers/condiment/saltshaker	suicide_act	M10+	deferred	the suicide verb (M10+)
 
 ## Syndicate G3c (D316): the small syndicate items' systems (posters, bedsheets, the intelligence potion); not-translated.md section 136.
 
@@ -552,7 +520,6 @@
 ## Gaps P4d (D298): the rest of cargo (the express console, the markets, the order consoles, the department orders)
 
 ## Silicons SI6b (D326): the newscaster
-/obj/item/newspaper	suicide_act	M10+	deferred	the suicide verb (M10+)
 
 ## Gaps E1a (D327): the anomaly events, the vent clogs
 /datum/component/deadchat_control	handle_vv_topic	M10+	deferred	the admins' removal from the variable editor's dropdown (view variables, admin tooling)
@@ -578,8 +545,6 @@
 
 
 ## Gaps AS1 (D333): the assemblies, not-translated.md section 205
-/obj/item/assembly/timer	suicide_act	M10+	deferred	the suicide verb
-/obj/item/assembly/timer	manual_suicide	M10+	deferred	the suicide verb
 
 ## Gaps CL1 (D333): the clothing leftovers, not-translated.md section 209
 
@@ -598,7 +563,6 @@
 ## Gaps KT1 (D339): the restaurant and the food left, not-translated.md section 246
 
 ## Gaps OR2 (D339): the anomaly cores, the gizmos and the pads, not-translated.md section 254
-/obj/item/assembly/signaler/anomaly	manual_suicide	M10+	deferred	the suicide verb
 ## Gaps FI2 (D339): fishing, not-translated.md section 251
 /datum/fish_source	generate_wiki_contents	M10+	not_translated	the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)
 /datum/fish_source/holographic	generate_wiki_contents	M10+	not_translated	the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)
@@ -615,7 +579,6 @@
 # No rows: every proc of the abductor, dullahan, vampire, spirit/ghost and nightmare species is translated. Left out whole (their types stay inert): the abductor baton recall (summonitem/abductor, abductor gear), the nightmare antagonist's terrorize spell and the shadow cloak (heretic).
 
 ## The MetaStation leftovers (gaps MT1)
-/obj/item/wrench/medical	suicide_act	M10+	deferred	suicides (the suicide verb, M10+)
 
 ## The MetaStation leftovers' machines (gaps MT2)
 

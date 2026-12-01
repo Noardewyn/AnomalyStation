@@ -67,7 +67,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO5 | Clothing and inventory elements (**done**, section 8) | 33 | 4 h | yes |
 | LO6 | Structure and turf elements, wall clicks, falling tools, water (**done**, section 8) | 38 | 4 h | yes |
 | LO8 | Medicine and chemistry: romerol, the inert reagents, the analyzer, the eyes, the brain (**done**, section 8) | 31 | 4 h | yes |
-| LO9 | Suicide: every item's `suicide_act` | 45 | 3 h | yes |
+| LO9 | Suicide: every item's `suicide_act` (**done**, section 8) | 45 | 3 h | yes |
 | LO10 | Cuffable items: cuffing an item to the wrist | 26 | 3 h | yes |
 | LO11 | The chaplain: the null rods' forms and the psyker's wall | 23 | 3 h | yes |
 | LO12 | NtOS and photos: image files, printing, disks, the apps left | 18 | 4 h | yes |
@@ -855,3 +855,22 @@ random transformation, 268 lines shared with the wizard's staff of change) and t
 `MedicineLeftoversTests`; server `EyesAndRomerolGameplayTests` (a hard flash blurs a joined player's view and impairs it; a body
 dosed with romerol rises as a zombie in front of another player).
 
+**LO9, the items' suicide acts (2026-12-01).** Every `suicide_act` the inventory named is translated statement for statement
+with its message, sound, effect and returned damage type: the toolbox, the box (the head shut in it), the belt, the welder, the
+wrench, the screwdriver, the crowbar, the wirecutters, the gas tank (a full one inflates and gibs its holder), the jetpack, the
+space helmet (cold air: the freon and a cold), the extinguisher, the pipe fitting (twenty bloody retches), the igniter, the
+grenade (eaten, armed), the C4 (with its syndicate cry, `shout_syndicate_crap`, a B row found portable: no antagonist datum
+gives "FOR NO RAISIN!!"), the medipen, the cleaner and pepper sprays, the five medkits, the pill bottle, the condiment and the
+salt shaker (the name swap), the newspaper (the whiskey), the airlock painter (the lungs thrown up, coloured; tg's call of the
+item's generic `use()` that spends no toner is kept), the signaler and the anomaly core (eaten; the signal kills or gibs the
+eater), the timer (the holder dies when it runs out) and the medical wrench (the prayer, the light, the servitude overlay, the
+dust and the name it remembers). The guardian cannot suicide; the brain mob's suicide messages and its no-damage
+`apply_suicide_damage`; `revive` clears the suicide flag (`living.dm:903`). Found missing and translated: the carbon's
+`set_suicide` (the brain keeps the flag, which the defibrillator and the head's examine read) and `can_suicide` (no suicide while
+immobile), `carbon/death.dm:98-111`. The verb had no way in from the client: the escape menu's leave-body page now has tg's
+Suicide button beside Ghost (its server action calls the verb, as tg's; the clown icon over the button is not drawn). Left: the
+brain mob's `blob_act`, mech mouse pointer and policy keywords (B, reclassified) and the signaler's beep chat icon (C). Tests:
+core `ItemSuicideTests` (a sweep over the 34 translated acts, the wrench, the welder, the signaler, the timer, the medical wrench,
+the extinguisher, the guardian and the immobile body, the brain flag and the revival, the brain mob); server
+`SuicideGameplayTests` (a joined player with a wrench suicides by the escape menu: a bystander reads the wrench's line and the
+body dies).

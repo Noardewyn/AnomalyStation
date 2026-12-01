@@ -118,9 +118,9 @@ public partial class datum_communciations_controller : datum
         }
 
         string dot = "";
-        // . += "<center><img src='[SSassets.transport.get_asset_url("nanotrasen-logo")]' width='50%'></center><hr>" (:83): the asset
-        // transport is the client's (DV44), which draws no web picture in the paper
-        Dm.Deferred("code/datums/communications.dm:83", "send_roundstart_report: the Nanotrasen logo picture of the report (the asset transport, DV44)");
+        // DEVIATION(DV845): tg's asset url of "nanotrasen-logo" is the picture's own path in the client's copy of tg's icons (the asset
+        // transport is the client's, DV44), which the paper draws
+        dot += "<center><img src='icons/ui/logos/nanotrasen-logo.png' width='50%'></center><hr>";
         dot += Dm.text("<center><h2>[], TCD [] []</h2></center><hr>", command_name(), time2text(world.realtime, "DDD, MMM DD"), CURRENT_STATION_YEAR);
         dot += Dm.truthy(command_report_main_content) ? command_report_main_content : Dm.str(get_main_report_content());
         if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_no_dynamic_report)))) // CONFIG_GET(flag/no_dynamic_report)

@@ -669,7 +669,7 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         }
         if (Dm.truthy(href_list["show_paper_note"]))
         {
-            obj_item_paper paper_note = Dm.locate<obj_item_paper>(href_list["show_paper_note"]);
+            obj_item_paper paper_note = Dm.locate_ref(href_list["show_paper_note"]) as obj_item_paper;
             if (paper_note == null)
                 return null;
 

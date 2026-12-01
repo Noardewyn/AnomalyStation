@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 98 | 226 | 191 | 0 | 0 | 5 | 520 |
-| `live-partial.txt` rows | 62 | 155 | 29 | 0 | 0 | 0 | 246 |
-| `not-translated.md` rows | 143 | 374 | 178 | 0 | 371 | 0 | 1066 |
-| inert types of PORT-CHECKLIST rows, D356's items | 6 | 7 | 1 | 0 | 0 | 0 | 14 |
-| All | 309 | 762 | 399 | 0 | 371 | 5 | 1846 |
+| `Dm.Deferred` sites | 77 | 226 | 190 | 0 | 0 | 5 | 498 |
+| `live-partial.txt` rows | 60 | 155 | 29 | 0 | 0 | 0 | 244 |
+| `not-translated.md` rows | 127 | 374 | 178 | 0 | 371 | 0 | 1050 |
+| inert types of PORT-CHECKLIST rows, D356's items | 5 | 7 | 1 | 0 | 0 | 0 | 13 |
+| All | 269 | 762 | 398 | 0 | 371 | 5 | 1805 |
 
-Counted after LO1 to LO10 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO12 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO11 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO13 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -70,7 +70,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO9 | Suicide: every item's `suicide_act` (**done**, section 8) | 45 | 3 h | yes |
 | LO10 | Cuffable items: cuffing an item to the wrist (**done**, section 8) | 26 | 3 h | yes |
 | LO11 | The chaplain: the null rods' forms and the psyker's wall (**done**, section 8) | 23 | 3 h | yes |
-| LO12 | NtOS and photos: image files, printing, disks, the apps left | 18 | 4 h | yes |
+| LO12 | NtOS and photos: image files, printing, disks, the apps left (**done**, section 8) | 18 | 4 h | yes |
 | LO13 | Service: the holodeck, the holidays, crayons, toys, botany, the custom vendor, the tattoo kit | 19 | 4 h | yes |
 | LO14 | Station life and cargo: station traits, SSwardrobe, the flatpacker and mail sorter, the cargo packs | 20 | 4 h | yes |
 | LO15 | The creatures and their AI | 21 | 4 h | yes |
@@ -912,3 +912,31 @@ of a mindless victim, the morbid reaper's mood; `chaplain_vorpal_scythe.dm` whol
 skateboard that waits for the skateboards and their riding (LO18). Tests: core `NullRodFormsTests`; server `NullRodGameplayTests`
 (a joined chaplain picks the possessed blade from the radial, an observer becomes its spirit and speaks to him, he cuts a dummy,
 then picks the war hammer from a second null rod and hits with it).
+
+**LO12, NtOS and photos (2026-12-01).** NtOS's PNG files are live (`file_system/image_file.dm` whole): a photo clicked on a PDA is
+scanned into one (`computer.dm:985` `photo_act`), the PDA's Camera app takes, names, saves and prints a picture
+(`programs/maintenance/camera.dm` whole, its NtosCamera window and the circuit component of `wiremod/components/action/camera.dm`),
+the virtual pet's photos and the portrait printer's paintings become image files, and the file manager copies them to and from a
+disk and prints them (`file_browser.dm` whole: `GLOB.print_types`, the photo paper sizes and the canvases, `try_print`, its print
+dialog in NtosFileManager): printed whole, the photo is the source's own picture; otherwise a white printout with the image laid on
+at the chosen offset. NanoPaint (`programs/nanopaint.dm`, `data.dm`'s paint project, the workspace's `to_icon`) opens, edits and saves
+projects and PNGs in its NtosNanopaint window (the layers laid over each other, the pencil, eraser, bucket and eyedropper, undo and
+redo, the New, Open, Save As, confirm and error dialogs). The restock tracker (`restock_tracker.dm`, NtosRestock), space betting
+(`betting.dm` with `/datum/active_bet`, NtosSpaceBetting) and the flashlight's colour picker (`computer_ui.dm:172`) are live. The
+messenger attaches a stored photo, shows a message's photo and previews it (tg's ChatScreen photo parts; the image files' asset name
+leads to the image's resource). The detective board shows its evidence photos; a record made from a photo shows the photo in the
+records console's preview; a person watching a security camera reads a paper held up to it (`carbon.dm:141`; the AI's link of
+`ai.dm:501` located nothing before and works now too); the round-start command report's paper shows tg's Nanotrasen logo (the icon
+converter copies `icons/ui/logos/nanotrasen-logo.png`; the paper's page and browse pages draw an `<img>` of a plain icon PNG).
+Deviations DV842 (the photo paper at 64 pixels a metre, the server-drawn printout, the records' preview scaled to a tile), DV843
+(an image file waits for a photo's image still being rendered; a picture's asset is its resource), DV844 (`to_icon` as a server
+PNG) and DV845 (the logo's path). The command report's printout row (section 73) was stale: `send_message` already printed it.
+Kept from tg: the camera app commits an edited name only when its file could not be stored (`camera.dm:160`), so a saved file keeps
+the picture's own name and the edit waits for the print. Left: nothing of LO12's rows; a silicon's photo attachment
+(`messenger_program.dm:324`) stays with the silicons' camera. `not-translated.md` lost 13 rows (sections 20, 73, 74 four, 80, 103,
+136, 164, 170, 198, 233); the inventory lost its 17 other LO12 items and the logo's Deferred site, and section 73's row is marked
+stale. No converter change. Tests: core `NtosImageFileTests` (a scanned photo waiting for its image, the disk copy and the prints,
+the printout's pixels, the camera app, the messenger's photo, the records' preview, the restock data, a sweep over the types made
+live) and `PaperThroughCameraTests`; server `NtosPhotoGameplayTests` (a joined player scans a photo into his PDA and prints it from
+the file manager's window; the restock tracker's window lists a half-empty vendor) and the client's `NtosWindowsTests` (the
+messenger's photos, NanoPaint) and `PhotoClientTests` (a page's logo picture).

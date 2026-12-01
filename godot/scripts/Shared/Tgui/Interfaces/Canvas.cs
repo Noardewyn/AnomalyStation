@@ -103,7 +103,7 @@ public static class Canvas
     }
 
     // tg: SpriteEditor/index.tsx Palette: the implement's colours, a click picks one, the bin removes it, the plus adds the current colour
-    private static UiNode Palette(TguiContext c, UiValue editor, string selected, int maxColors)
+    internal static UiNode Palette(TguiContext c, UiValue editor, string selected, int maxColors)
     {
         IReadOnlyList<UiValue> colours = editor.Arr("serverPalette");
         var list = new UiNode(UiKind.Section) { Title = "Palette", Fill = true };
@@ -183,7 +183,7 @@ public static class Canvas
         return new UiPixels(width, height, rgba);
     }
 
-    private static uint Rgba(string colour)
+    internal static uint Rgba(string colour)
     {
         if (string.IsNullOrEmpty(colour) || colour[0] != '#' || !uint.TryParse(colour.AsSpan(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint value))
             return 0;

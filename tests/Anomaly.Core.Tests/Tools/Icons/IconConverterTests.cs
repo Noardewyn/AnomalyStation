@@ -138,7 +138,9 @@ public class IconConverterTests : IDisposable
         int adventure = Directory.EnumerateFiles(Path.Combine(TgClone.Root, "icons", "ui", "adventure"), "*.png").Count();
         Assert.Equal(4, adventure);
         Assert.Equal(adventure, Directory.EnumerateFiles(Path.Combine(output, "icons", "ui", "adventure"), "*.png").Count());
-        Assert.Equal(dmis + inventory + programs + lobby + adventure + 2 + 3 + 2, Directory.EnumerateFiles(Path.Combine(output, "icons"), "*.png", SearchOption.AllDirectories).Count());
+        // the command report's logo (icons/ui/logos/nanotrasen-logo.png, tg's asset/simple/logos) is copied unchanged too
+        Assert.True(File.Exists(Path.Combine(output, "icons", "ui", "logos", "nanotrasen-logo.png")));
+        Assert.Equal(dmis + inventory + programs + lobby + adventure + 2 + 3 + 2 + 1, Directory.EnumerateFiles(Path.Combine(output, "icons"), "*.png", SearchOption.AllDirectories).Count());
         Assert.Equal(dmis + programs + 1, Directory.EnumerateFiles(Path.Combine(output, "icons"), "*.json", SearchOption.AllDirectories).Count());
         using JsonDocument worn = JsonDocument.Parse(File.ReadAllText(Path.Combine(output, "gags/jumpsuit/worn.json")));
         Assert.Equal("icons/mob/clothing/under/color.dmi", worn.RootElement.GetProperty("icon_file").GetString());

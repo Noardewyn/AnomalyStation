@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- PDA photos: the camera app, scanning and printing photos, NanoPaint, photo attachments in messages; the restock tracker and space betting apps.
 - Null rod forms work whole: right-click stabs, butchering, walking staves, the chainsaw hand, the possessed blade's ghost, the vorpal scythe.
 - Handcuffs bind a briefcase, toolbox, medkit, cane, sword or drink to your wrist: a dropped one stays chained to you; the alert takes the cuffs off.
 - Suicide from the escape menu: a held wrench, welder, signaler, timer, medkit, tank or other tool has its own suicide message, sound and effect.

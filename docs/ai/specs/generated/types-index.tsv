@@ -274,8 +274,8 @@ proc	/	chatter_speak_word	code/modules/chatter/chatter.dm:52	speaker,letter_coun
 proc	/	check_asay_links	code/modules/admin/verbs/adminhelp.dm:1074	msg	no	-	global
 proc	/	check_atom_crushable	code/modules/vending/vendor/tilting.dm:7	atom_target	yes	full	global
 proc	/	check_behind	code/__HELPERS/game.dm:280	source,target	yes	full	global
-proc	/	check_can_print_canvas	code/modules/modular_computers/file_system/programs/file_browser.dm:30	_typepath,_image_file,computer,user	no	-	global
-proc	/	check_can_print_photo	code/modules/modular_computers/file_system/programs/file_browser.dm:60	_typepath,_image_file,computer,user	no	-	global
+proc	/	check_can_print_canvas	code/modules/modular_computers/file_system/programs/file_browser.dm:30	_typepath,_image_file,computer,user	yes	full	global
+proc	/	check_can_print_photo	code/modules/modular_computers/file_system/programs/file_browser.dm:60	_typepath,_image_file,computer,user	yes	full	global
 proc	/	check_holidays	code/controllers/subsystem/events.dm:174	holiday_to_find	yes	full	global
 proc	/	check_if_greater_rights_than	code/modules/admin/holder2.dm:485	other	no	-	global
 proc	/	check_pda_message_against_filter	code/__HELPERS/chat_filter.dm:49	message,user	yes	full	global
@@ -538,7 +538,7 @@ proc	/	faction_check	code/game/atoms_movable.dm:1865	faction_A,faction_B,allies_
 proc	/	failed_narsie_summon	code/modules/antagonists/cult/runes.dm:642		no	-	global
 proc	/	fast_emissive_blocker	code/__HELPERS/lighting.dm:36	make_blocker	no	-	global
 proc	/	fast_split_stack	code/__HELPERS/construction.dm:54	target,amount	yes	full	global
-proc	/	fill_grid_from_icon	code/__HELPERS/icons.dm:1421	grid,I	no	-	global
+proc	/	fill_grid_from_icon	code/__HELPERS/icons.dm:1421	grid,I	yes	full	global
 proc	/	fill_holidays	code/controllers/subsystem/events.dm:186		yes	full	global
 proc	/	fill_with_ones	code/__HELPERS/_lists.dm:587	list_to_pad	yes	full	global
 proc	/	filter_appearance_recursive	code/__HELPERS/colors.dm:250	filter,filter_to_apply	yes	full	global
@@ -905,7 +905,7 @@ proc	/	init_plant_traits	code/__HELPERS/global_lists.dm:208		yes	full	global
 proc	/	init_poll_ignore	code/_globalvars/lists/poll_ignore.dm:91		yes	full	global
 proc	/	init_preference_entries	code/modules/client/preferences/_preference.dm:54		yes	full	global
 proc	/	init_preference_entries_by_key	code/modules/client/preferences/_preference.dm:60		yes	full	global
-proc	/	init_print_types	code/modules/modular_computers/file_system/programs/file_browser.dm:3		no	-	global
+proc	/	init_print_types	code/modules/modular_computers/file_system/programs/file_browser.dm:3		yes	full	global
 proc	/	init_prisoner_crimes	code/modules/client/preferences/prisoner_crime.dm:24		yes	full	global
 proc	/	init_raptor_colors	code/modules/mob/living/basic/lavaland/raptor/raptor_color.dm:3		yes	full	global
 proc	/	init_scan_conditions	code/modules/explorer_drone/scanner_array.dm:10		yes	full	global
@@ -1196,11 +1196,11 @@ proc	/	power_restore	code/game/gamemodes/events.dm:47		yes	full	global
 proc	/	power_restore_quick	code/game/gamemodes/events.dm:83		yes	full	global
 proc	/	power_to_energy	code/__HELPERS/maths.dm:195	watts,scheduler	yes	full	global
 proc	/	prefix_zeros_to_number	code/__HELPERS/maths.dm:246	number,max_zeros	no	-	global
-proc	/	prepare_canvas_from_file	code/modules/modular_computers/file_system/programs/file_browser.dm:39	canvas,image_file,computer,width,height,x,y	no	-	global
+proc	/	prepare_canvas_from_file	code/modules/modular_computers/file_system/programs/file_browser.dm:39	canvas,image_file,computer,width,height,x,y	yes	full	global
 proc	/	prepare_explosion_turfs	code/controllers/subsystem/explosions.dm:590	range,epicenter,protect_epicenter,explosion_direction,explosion_arc	yes	full	global
 proc	/	prepare_infuser_entries	code/game/machinery/dna_infuser/infuser_entry.dm:5		yes	full	global
 proc	/	prepare_lua_editor_list	code/__HELPERS/_lists.dm:1063	target_list,visited	yes	skeleton	global
-proc	/	prepare_photo_from_file	code/modules/modular_computers/file_system/programs/file_browser.dm:66	photo,image_file,computer,width,height,x,y	no	-	global
+proc	/	prepare_photo_from_file	code/modules/modular_computers/file_system/programs/file_browser.dm:66	photo,image_file,computer,width,height,x,y	yes	full	global
 proc	/	prepare_screentip_context_icons	code/datums/screentips/screentips.dm:6		yes	full	global
 proc	/	present_picker	code/datums/browser.dm:323	user,message,title,button_1,button_2,button_3,steal_focus,timeout,values,input_type,width,height,slide_color	no	-	global
 proc	/	present_pref_like_picker	code/datums/browser.dm:448	user,message,title,steal_focus,timeout,settings,width,height	no	-	global
@@ -2834,14 +2834,14 @@ proc	/datum/controller/global_vars	InitGlobalai_camera_room_landmark	code/module
 proc	/datum/controller/global_vars	InitGlobalvox_sounds	code/modules/mob/living/silicon/ai/vox_sounds.dm:10		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalblacklisted_borg_hats	code/modules/mob/living/silicon/robot/robot_defense.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalfrost_miner_prisms	code/modules/mob/living/simple_animal/hostile/megafauna/demonic_frost_miner.dm:2		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalactive_bets	code/modules/modular_computers/file_system/programs/betting.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalactive_bets	code/modules/modular_computers/file_system/programs/betting.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaldepartment_cd_override	code/modules/modular_computers/file_system/programs/dept_order.dm:2		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalprint_types	code/modules/modular_computers/file_system/programs/file_browser.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalprint_types	code/modules/modular_computers/file_system/programs/file_browser.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaltime_last_changed_position	code/modules/modular_computers/file_system/programs/jobmanagement.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpda_messengers	code/modules/modular_computers/file_system/programs/messenger/messenger_data.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpda_messengers_by_job	code/modules/modular_computers/file_system/programs/messenger/messenger_data.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpda_messengers_by_name	code/modules/modular_computers/file_system/programs/messenger/messenger_data.dm:6		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalnanopaint_supported_filetypes	code/modules/modular_computers/file_system/programs/nanopaint.dm:4		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalnanopaint_supported_filetypes	code/modules/modular_computers/file_system/programs/nanopaint.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalglobal_pet_updates	code/modules/modular_computers/file_system/programs/virtual_pet.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalvirtual_pets_list	code/modules/modular_computers/file_system/programs/virtual_pet.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmovespeed_modification_cache	code/modules/movespeed/_movespeed_modifier.dm:62		yes	full	proc root
@@ -46015,12 +46015,12 @@ proc	/datum/computer_file/program/atmosscan	on_analyze	code/modules/modular_comp
 proc	/datum/computer_file/program/atmosscan	ui_static_data	code/modules/modular_computers/file_system/programs/atmosscan.dm:53	user	yes	full	proc
 proc	/datum/computer_file/program/atmosscan	ui_data	code/modules/modular_computers/file_system/programs/atmosscan.dm:56	user	yes	full	proc
 proc	/datum/computer_file/program/atmosscan	ui_act	code/modules/modular_computers/file_system/programs/atmosscan.dm:69	action,params,ui,state	yes	full	proc
-type	/datum/computer_file/program/betting	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/betting.dm:9	inert	datum_computer_file_program_betting	0	0
-proc	/datum/computer_file/program/betting	New	code/modules/modular_computers/file_system/programs/betting.dm:23		no	-	proc
-proc	/datum/computer_file/program/betting	on_delete	code/modules/modular_computers/file_system/programs/betting.dm:28	source,computer_uninstalling	no	-	proc root
-proc	/datum/computer_file/program/betting	ui_data	code/modules/modular_computers/file_system/programs/betting.dm:34	user	no	-	proc
-proc	/datum/computer_file/program/betting	ui_static_data	code/modules/modular_computers/file_system/programs/betting.dm:57	user	no	-	proc
-proc	/datum/computer_file/program/betting	ui_act	code/modules/modular_computers/file_system/programs/betting.dm:63	action,params,ui,state	no	-	proc
+type	/datum/computer_file/program/betting	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/betting.dm:9	live	datum_computer_file_program_betting	1	0
+proc	/datum/computer_file/program/betting	New	code/modules/modular_computers/file_system/programs/betting.dm:23		yes	full	proc
+proc	/datum/computer_file/program/betting	on_delete	code/modules/modular_computers/file_system/programs/betting.dm:28	source,computer_uninstalling	yes	full	proc root
+proc	/datum/computer_file/program/betting	ui_data	code/modules/modular_computers/file_system/programs/betting.dm:34	user	yes	full	proc
+proc	/datum/computer_file/program/betting	ui_static_data	code/modules/modular_computers/file_system/programs/betting.dm:57	user	yes	full	proc
+proc	/datum/computer_file/program/betting	ui_act	code/modules/modular_computers/file_system/programs/betting.dm:63	action,params,ui,state	yes	full	proc
 type	/datum/computer_file/program/borg_monitor	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/borg_monitor.dm:2	live	datum_computer_file_program_borg_monitor	1	0
 proc	/datum/computer_file/program/borg_monitor	Destroy	code/modules/modular_computers/file_system/programs/borg_monitor.dm:18		yes	full	proc
 proc	/datum/computer_file/program/borg_monitor	kill_program	code/modules/modular_computers/file_system/programs/borg_monitor.dm:23	user	yes	full	proc
@@ -46099,8 +46099,8 @@ proc	/datum/computer_file/program/faxbond	tap	code/modules/modular_computers/fil
 proc	/datum/computer_file/program/faxbond	ui_data	code/modules/modular_computers/file_system/programs/faxnotif.dm:65	user	yes	full	proc
 proc	/datum/computer_file/program/faxbond	ui_act	code/modules/modular_computers/file_system/programs/faxnotif.dm:80	action,params,ui,state	yes	full	proc
 type	/datum/computer_file/program/filemanager	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/file_browser.dm:88	live	datum_computer_file_program_filemanager	1	0
-proc	/datum/computer_file/program/filemanager	ui_act	code/modules/modular_computers/file_system/programs/file_browser.dm:101	action,params,ui,state	yes	partial	proc
-proc	/datum/computer_file/program/filemanager	try_print	code/modules/modular_computers/file_system/programs/file_browser.dm:180	picture,width,height,offset_x,offset_y,typepath,user	stub	deferred	proc root
+proc	/datum/computer_file/program/filemanager	ui_act	code/modules/modular_computers/file_system/programs/file_browser.dm:101	action,params,ui,state	yes	full	proc
+proc	/datum/computer_file/program/filemanager	try_print	code/modules/modular_computers/file_system/programs/file_browser.dm:180	picture,width,height,offset_x,offset_y,typepath,user	yes	full	proc root
 proc	/datum/computer_file/program/filemanager	ui_static_data	code/modules/modular_computers/file_system/programs/file_browser.dm:202	user	yes	full	proc
 proc	/datum/computer_file/program/filemanager	ui_data	code/modules/modular_computers/file_system/programs/file_browser.dm:216	user	yes	full	proc
 type	/datum/computer_file/program/scipaper_program	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/frontier.dm:2	live	datum_computer_file_program_scipaper_program	1	0
@@ -46128,17 +46128,17 @@ proc	/datum/computer_file/program/mafia	ui_assets	code/modules/modular_computers
 proc	/datum/computer_file/program/mafia	ui_act	code/modules/modular_computers/file_system/programs/mafia_ntos.dm:52	user,params,ui,state	yes	full	proc
 proc	/datum/computer_file/program/mafia	on_game_start	code/modules/modular_computers/file_system/programs/mafia_ntos.dm:60	source,game	yes	full	proc root
 proc	/datum/computer_file/program/mafia	on_game_end	code/modules/modular_computers/file_system/programs/mafia_ntos.dm:69	game	yes	full	proc root
-type	/datum/computer_file/program/nanopaint	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/nanopaint.dm:10	inert	datum_computer_file_program_nanopaint	0	0
-proc	/datum/computer_file/program/nanopaint	ui_static_data	code/modules/modular_computers/file_system/programs/nanopaint.dm:37	user	no	-	proc
-proc	/datum/computer_file/program/nanopaint	ui_data	code/modules/modular_computers/file_system/programs/nanopaint.dm:56	user	no	-	proc
-proc	/datum/computer_file/program/nanopaint	check_dialog	code/modules/modular_computers/file_system/programs/nanopaint.dm:87	act,modal_type	no	-	proc root
-proc	/datum/computer_file/program/nanopaint	ui_act	code/modules/modular_computers/file_system/programs/nanopaint.dm:90	action,params,ui,state	no	-	proc
-proc	/datum/computer_file/program/nanopaint	new_workspace	code/modules/modular_computers/file_system/programs/nanopaint.dm:223	width,height	no	-	proc root
-proc	/datum/computer_file/program/nanopaint	open_file	code/modules/modular_computers/file_system/programs/nanopaint.dm:226	user,uid,on_disk,file_name,file_type	no	-	proc root
-proc	/datum/computer_file/program/nanopaint	write_to_file	code/modules/modular_computers/file_system/programs/nanopaint.dm:273	user,file	no	-	proc root
-proc	/datum/computer_file/program/nanopaint	save_file	code/modules/modular_computers/file_system/programs/nanopaint.dm:293	user,name,file_type,target_disk	no	-	proc root
-proc	/datum/computer_file/program/nanopaint	close_workspace	code/modules/modular_computers/file_system/programs/nanopaint.dm:307		no	-	proc root
-proc	/datum/computer_file/program/nanopaint	kill_program	code/modules/modular_computers/file_system/programs/nanopaint.dm:317	user	no	-	proc
+type	/datum/computer_file/program/nanopaint	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/nanopaint.dm:10	live	datum_computer_file_program_nanopaint	1	0
+proc	/datum/computer_file/program/nanopaint	ui_static_data	code/modules/modular_computers/file_system/programs/nanopaint.dm:37	user	yes	full	proc
+proc	/datum/computer_file/program/nanopaint	ui_data	code/modules/modular_computers/file_system/programs/nanopaint.dm:56	user	yes	full	proc
+proc	/datum/computer_file/program/nanopaint	check_dialog	code/modules/modular_computers/file_system/programs/nanopaint.dm:87	act,modal_type	yes	full	proc root
+proc	/datum/computer_file/program/nanopaint	ui_act	code/modules/modular_computers/file_system/programs/nanopaint.dm:90	action,params,ui,state	yes	full	proc
+proc	/datum/computer_file/program/nanopaint	new_workspace	code/modules/modular_computers/file_system/programs/nanopaint.dm:223	width,height	yes	full	proc root
+proc	/datum/computer_file/program/nanopaint	open_file	code/modules/modular_computers/file_system/programs/nanopaint.dm:226	user,uid,on_disk,file_name,file_type	yes	full	proc root
+proc	/datum/computer_file/program/nanopaint	write_to_file	code/modules/modular_computers/file_system/programs/nanopaint.dm:273	user,file	yes	full	proc root
+proc	/datum/computer_file/program/nanopaint	save_file	code/modules/modular_computers/file_system/programs/nanopaint.dm:293	user,name,file_type,target_disk	yes	full	proc root
+proc	/datum/computer_file/program/nanopaint	close_workspace	code/modules/modular_computers/file_system/programs/nanopaint.dm:307		yes	full	proc root
+proc	/datum/computer_file/program/nanopaint	kill_program	code/modules/modular_computers/file_system/programs/nanopaint.dm:317	user	yes	full	proc
 type	/datum/computer_file/program/newscaster	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/newscasterapp.dm:2	live	datum_computer_file_program_newscaster	1	0
 proc	/datum/computer_file/program/newscaster	New	code/modules/modular_computers/file_system/programs/newscasterapp.dm:15		yes	full	proc
 proc	/datum/computer_file/program/newscaster	Destroy	code/modules/modular_computers/file_system/programs/newscasterapp.dm:19		yes	full	proc
@@ -46174,7 +46174,7 @@ proc	/datum/computer_file/program/portrait_printer	ui_assets	code/modules/modula
 proc	/datum/computer_file/program/portrait_printer	ui_act	code/modules/modular_computers/file_system/programs/portrait_printer.dm:43	action,params,ui,state	yes	full	proc
 proc	/datum/computer_file/program/portrait_printer	generate_matching_paintings_list	code/modules/modular_computers/file_system/programs/portrait_printer.dm:60		yes	full	proc root
 proc	/datum/computer_file/program/portrait_printer	print_painting	code/modules/modular_computers/file_system/programs/portrait_printer.dm:66	selected_painting	yes	full	proc root
-proc	/datum/computer_file/program/portrait_printer	download_painting	code/modules/modular_computers/file_system/programs/portrait_printer.dm:84	selected_painting	yes	deferred	proc root
+proc	/datum/computer_file/program/portrait_printer	download_painting	code/modules/modular_computers/file_system/programs/portrait_printer.dm:84	selected_painting	yes	full	proc root
 type	/datum/computer_file/program/power_monitor	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/powermonitor.dm:4	live	datum_computer_file_program_power_monitor	1	0
 proc	/datum/computer_file/program/power_monitor	on_start	code/modules/modular_computers/file_system/programs/powermonitor.dm:27	user	yes	full	proc
 proc	/datum/computer_file/program/power_monitor	process_tick	code/modules/modular_computers/file_system/programs/powermonitor.dm:34	seconds_per_tick	yes	full	proc
@@ -46223,8 +46223,8 @@ proc	/datum/computer_file/program/records	GetRecordsReadable	code/modules/modula
 proc	/datum/computer_file/program/records	ui_static_data	code/modules/modular_computers/file_system/programs/records.dm:71	user	yes	full	proc
 type	/datum/computer_file/program/records/medical	/datum/computer_file/program/records	code/modules/modular_computers/file_system/programs/records.dm:17	live	datum_computer_file_program_records_medical	0	0
 type	/datum/computer_file/program/records/security	/datum/computer_file/program/records	code/modules/modular_computers/file_system/programs/records.dm:26	live	datum_computer_file_program_records_security	0	0
-type	/datum/computer_file/program/restock_tracker	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/restock_tracker.dm:2	inert	datum_computer_file_program_restock_tracker	0	0
-proc	/datum/computer_file/program/restock_tracker	ui_data	code/modules/modular_computers/file_system/programs/restock_tracker.dm:13		no	-	proc
+type	/datum/computer_file/program/restock_tracker	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/restock_tracker.dm:2	live	datum_computer_file_program_restock_tracker	1	0
+proc	/datum/computer_file/program/restock_tracker	ui_data	code/modules/modular_computers/file_system/programs/restock_tracker.dm:13		yes	full	proc
 type	/datum/computer_file/program/robocontrol	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/robocontrol.dm:3	live	datum_computer_file_program_robocontrol	1	0
 proc	/datum/computer_file/program/robocontrol	ui_data	code/modules/modular_computers/file_system/programs/robocontrol.dm:24	user	yes	full	proc
 proc	/datum/computer_file/program/robocontrol	ui_act	code/modules/modular_computers/file_system/programs/robocontrol.dm:86	action,params,ui,state	yes	full	proc
@@ -46303,7 +46303,7 @@ proc	/datum/computer_file/program/virtual_pet	pet_pre_clean	code/modules/modular
 proc	/datum/computer_file/program/virtual_pet	on_playmate_find	code/modules/modular_computers/file_system/programs/virtual_pet.dm:169	source	yes	full	proc root
 proc	/datum/computer_file/program/virtual_pet	post_cleaned	code/modules/modular_computers/file_system/programs/virtual_pet.dm:175	source,user	yes	full	proc root
 proc	/datum/computer_file/program/virtual_pet	on_change_dir	code/modules/modular_computers/file_system/programs/virtual_pet.dm:186	source,old_dir,new_dir	yes	full	proc root
-proc	/datum/computer_file/program/virtual_pet	on_photo_captured	code/modules/modular_computers/file_system/programs/virtual_pet.dm:193	source,target,user,photo	yes	deferred	proc root
+proc	/datum/computer_file/program/virtual_pet	on_photo_captured	code/modules/modular_computers/file_system/programs/virtual_pet.dm:193	source,target,user,photo	yes	full	proc root
 proc	/datum/computer_file/program/virtual_pet	set_hat_offsets	code/modules/modular_computers/file_system/programs/virtual_pet.dm:200	new_dir	yes	full	proc root
 proc	/datum/computer_file/program/virtual_pet	on_overlays_updated	code/modules/modular_computers/file_system/programs/virtual_pet.dm:210	source,overlays	yes	full	proc root
 proc	/datum/computer_file/program/virtual_pet	alter_profile_picture	code/modules/modular_computers/file_system/programs/virtual_pet.dm:217		yes	full	proc root
@@ -46358,20 +46358,20 @@ proc	/datum/computer_file/program/chatclient	get_numerical_status	code/modules/m
 proc	/datum/computer_file/program/chatclient	ui_static_data	code/modules/modular_computers/file_system/programs/chatroom/ntnrc_client.dm:238	user	yes	full	proc
 proc	/datum/computer_file/program/chatclient	ui_data	code/modules/modular_computers/file_system/programs/chatroom/ntnrc_client.dm:243	user	yes	full	proc
 type	/datum/computer_file/program/maintenance	/datum/computer_file/program	code/modules/modular_computers/file_system/programs/maintenance/_maintenance_program.dm:8	live	datum_computer_file_program_maintenance	0	0
-type	/datum/computer_file/program/maintenance/camera	/datum/computer_file/program/maintenance	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:2	inert	datum_computer_file_program_maintenance_camera	0	0
-proc	/datum/computer_file/program/maintenance/camera	on_install	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:36	source,computer_installing,user	no	-	proc
-proc	/datum/computer_file/program/maintenance/camera	Destroy	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:41		no	-	proc
-proc	/datum/computer_file/program/maintenance/camera	tap	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:46	tapped_atom,user,modifiers	no	-	proc
-proc	/datum/computer_file/program/maintenance/camera	on_made_active_program	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:50	user	no	-	proc
-proc	/datum/computer_file/program/maintenance/camera	kill_program	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:53	user	no	-	proc
-proc	/datum/computer_file/program/maintenance/camera	background_program	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:58	user	no	-	proc
-proc	/datum/computer_file/program/maintenance/camera	on_computer_ranged_interact	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:62	_source,user,target,modifiers	no	-	proc root
-proc	/datum/computer_file/program/maintenance/camera	take_picture	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:66	user,target	no	-	proc root
-proc	/datum/computer_file/program/maintenance/camera	on_image_captured	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:70	cam,target,user,picture	no	-	proc root
-proc	/datum/computer_file/program/maintenance/camera	commit_metadata	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:82		no	-	proc root
-proc	/datum/computer_file/program/maintenance/camera	ui_static_data	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:89	user	no	-	proc
-proc	/datum/computer_file/program/maintenance/camera	ui_data	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:99	user	no	-	proc
-proc	/datum/computer_file/program/maintenance/camera	ui_act	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:116	action,params,ui,state	no	-	proc
+type	/datum/computer_file/program/maintenance/camera	/datum/computer_file/program/maintenance	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:2	live	datum_computer_file_program_maintenance_camera	1	0
+proc	/datum/computer_file/program/maintenance/camera	on_install	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:36	source,computer_installing,user	yes	full	proc
+proc	/datum/computer_file/program/maintenance/camera	Destroy	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:41		yes	full	proc
+proc	/datum/computer_file/program/maintenance/camera	tap	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:46	tapped_atom,user,modifiers	yes	full	proc
+proc	/datum/computer_file/program/maintenance/camera	on_made_active_program	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:50	user	yes	full	proc
+proc	/datum/computer_file/program/maintenance/camera	kill_program	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:53	user	yes	full	proc
+proc	/datum/computer_file/program/maintenance/camera	background_program	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:58	user	yes	full	proc
+proc	/datum/computer_file/program/maintenance/camera	on_computer_ranged_interact	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:62	_source,user,target,modifiers	yes	full	proc root
+proc	/datum/computer_file/program/maintenance/camera	take_picture	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:66	user,target	yes	full	proc root
+proc	/datum/computer_file/program/maintenance/camera	on_image_captured	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:70	cam,target,user,picture	yes	full	proc root
+proc	/datum/computer_file/program/maintenance/camera	commit_metadata	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:82		yes	full	proc root
+proc	/datum/computer_file/program/maintenance/camera	ui_static_data	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:89	user	yes	full	proc
+proc	/datum/computer_file/program/maintenance/camera	ui_data	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:99	user	yes	full	proc
+proc	/datum/computer_file/program/maintenance/camera	ui_act	code/modules/modular_computers/file_system/programs/maintenance/camera.dm:116	action,params,ui,state	yes	full	proc
 type	/datum/computer_file/program/maintenance/cool_sword	/datum/computer_file/program/maintenance	code/modules/modular_computers/file_system/programs/maintenance/cool_sword.dm:2	live	datum_computer_file_program_maintenance_cool_sword	1	0
 proc	/datum/computer_file/program/maintenance/cool_sword	New	code/modules/modular_computers/file_system/programs/maintenance/cool_sword.dm:16		yes	full	proc
 proc	/datum/computer_file/program/maintenance/cool_sword	on_install	code/modules/modular_computers/file_system/programs/maintenance/cool_sword.dm:20	source,computer_installing,user	yes	full	proc
@@ -46453,29 +46453,29 @@ proc	/datum/computer_file/data/ordnance/explosive	clone	code/modules/modular_com
 type	/datum/computer_file/data/ordnance/gaseous	/datum/computer_file/data/ordnance	code/modules/modular_computers/file_system/data.dm:77	live	datum_computer_file_data_ordnance_gaseous	1	0
 proc	/datum/computer_file/data/ordnance/gaseous	return_data	code/modules/modular_computers/file_system/data.dm:81		yes	full	proc
 proc	/datum/computer_file/data/ordnance/gaseous	clone	code/modules/modular_computers/file_system/data.dm:84		yes	full	proc
-type	/datum/computer_file/data/paint_project	/datum/computer_file/data	code/modules/modular_computers/file_system/data.dm:90	inert	datum_computer_file_data_paint_project	0	0
-proc	/datum/computer_file/data/paint_project	New	code/modules/modular_computers/file_system/data.dm:96	workspace,source_photo_or_painting	no	-	proc
-proc	/datum/computer_file/data/paint_project	Destroy	code/modules/modular_computers/file_system/data.dm:101	force	no	-	proc
-proc	/datum/computer_file/data/paint_project	clone	code/modules/modular_computers/file_system/data.dm:105	rename	no	-	proc
-proc	/datum/computer_file/data/paint_project	set_source	code/modules/modular_computers/file_system/data.dm:112	new_source	no	-	proc root
-type	/datum/computer_file/image	/datum/computer_file	code/modules/modular_computers/file_system/image_file.dm:6	inert	datum_computer_file_image	0	0
-proc	/datum/computer_file/image	New	code/modules/modular_computers/file_system/image_file.dm:21	stored_icon,image_name,display_name,source_photo_or_painting	no	-	proc
-proc	/datum/computer_file/image	Destroy	code/modules/modular_computers/file_system/image_file.dm:30	force	no	-	proc
-proc	/datum/computer_file/image	on_install	code/modules/modular_computers/file_system/image_file.dm:34	source,computer_installing	no	-	proc
-proc	/datum/computer_file/image	assign_path	code/modules/modular_computers/file_system/image_file.dm:40		no	-	proc root
-proc	/datum/computer_file/image	assign_ref_appearance	code/modules/modular_computers/file_system/image_file.dm:48		no	-	proc root
-proc	/datum/computer_file/image	get_image_ref	code/modules/modular_computers/file_system/image_file.dm:53		no	-	proc root
-proc	/datum/computer_file/image	clone	code/modules/modular_computers/file_system/image_file.dm:56	rename	no	-	proc
-proc	/datum/computer_file/image	set_source	code/modules/modular_computers/file_system/image_file.dm:66	new_source	no	-	proc root
-type	/datum/active_bet	/datum	code/modules/modular_computers/file_system/programs/betting.dm:139	inert	datum_active_bet	0	0
-proc	/datum/active_bet	New	code/modules/modular_computers/file_system/programs/betting.dm:164	creator,name,description,options	no	-	proc
-proc	/datum/active_bet	Destroy	code/modules/modular_computers/file_system/programs/betting.dm:175	force	no	-	proc
-proc	/datum/active_bet	advertise_bet	code/modules/modular_computers/file_system/programs/betting.dm:181		no	-	proc root
-proc	/datum/active_bet	reply_to_feed	code/modules/modular_computers/file_system/programs/betting.dm:190	winning_option	no	-	proc root
-proc	/datum/active_bet	get_bets	code/modules/modular_computers/file_system/programs/betting.dm:200	user_account	no	-	proc root
-proc	/datum/active_bet	payout	code/modules/modular_computers/file_system/programs/betting.dm:214	winning_option	no	-	proc root
-proc	/datum/active_bet	bet_money	code/modules/modular_computers/file_system/programs/betting.dm:240	better,money_betting,option_betting	no	-	proc root
-proc	/datum/active_bet	cancel_bet	code/modules/modular_computers/file_system/programs/betting.dm:286	better	no	-	proc root
+type	/datum/computer_file/data/paint_project	/datum/computer_file/data	code/modules/modular_computers/file_system/data.dm:90	live	datum_computer_file_data_paint_project	1	0
+proc	/datum/computer_file/data/paint_project	New	code/modules/modular_computers/file_system/data.dm:96	workspace,source_photo_or_painting	yes	full	proc
+proc	/datum/computer_file/data/paint_project	Destroy	code/modules/modular_computers/file_system/data.dm:101	force	yes	full	proc
+proc	/datum/computer_file/data/paint_project	clone	code/modules/modular_computers/file_system/data.dm:105	rename	yes	full	proc
+proc	/datum/computer_file/data/paint_project	set_source	code/modules/modular_computers/file_system/data.dm:112	new_source	yes	full	proc root
+type	/datum/computer_file/image	/datum/computer_file	code/modules/modular_computers/file_system/image_file.dm:6	live	datum_computer_file_image	1	0
+proc	/datum/computer_file/image	New	code/modules/modular_computers/file_system/image_file.dm:21	stored_icon,image_name,display_name,source_photo_or_painting	yes	full	proc
+proc	/datum/computer_file/image	Destroy	code/modules/modular_computers/file_system/image_file.dm:30	force	yes	full	proc
+proc	/datum/computer_file/image	on_install	code/modules/modular_computers/file_system/image_file.dm:34	source,computer_installing	yes	full	proc
+proc	/datum/computer_file/image	assign_path	code/modules/modular_computers/file_system/image_file.dm:40		yes	full	proc root
+proc	/datum/computer_file/image	assign_ref_appearance	code/modules/modular_computers/file_system/image_file.dm:48		yes	full	proc root
+proc	/datum/computer_file/image	get_image_ref	code/modules/modular_computers/file_system/image_file.dm:53		yes	full	proc root
+proc	/datum/computer_file/image	clone	code/modules/modular_computers/file_system/image_file.dm:56	rename	yes	full	proc
+proc	/datum/computer_file/image	set_source	code/modules/modular_computers/file_system/image_file.dm:66	new_source	yes	full	proc root
+type	/datum/active_bet	/datum	code/modules/modular_computers/file_system/programs/betting.dm:139	live	datum_active_bet	1	0
+proc	/datum/active_bet	New	code/modules/modular_computers/file_system/programs/betting.dm:164	creator,name,description,options	yes	full	proc
+proc	/datum/active_bet	Destroy	code/modules/modular_computers/file_system/programs/betting.dm:175	force	yes	full	proc
+proc	/datum/active_bet	advertise_bet	code/modules/modular_computers/file_system/programs/betting.dm:181		yes	full	proc root
+proc	/datum/active_bet	reply_to_feed	code/modules/modular_computers/file_system/programs/betting.dm:190	winning_option	yes	full	proc root
+proc	/datum/active_bet	get_bets	code/modules/modular_computers/file_system/programs/betting.dm:200	user_account	yes	full	proc root
+proc	/datum/active_bet	payout	code/modules/modular_computers/file_system/programs/betting.dm:214	winning_option	yes	full	proc root
+proc	/datum/active_bet	bet_money	code/modules/modular_computers/file_system/programs/betting.dm:240	better,money_betting,option_betting	yes	full	proc root
+proc	/datum/active_bet	cancel_bet	code/modules/modular_computers/file_system/programs/betting.dm:286	better	yes	full	proc root
 type	/datum/ntnet_conversation	/datum	code/modules/modular_computers/file_system/programs/chatroom/conversation.dm:5	live	datum_ntnet_conversation	1	0
 proc	/datum/ntnet_conversation	New	code/modules/modular_computers/file_system/programs/chatroom/conversation.dm:30	title,strong	yes	full	proc
 proc	/datum/ntnet_conversation	Destroy	code/modules/modular_computers/file_system/programs/chatroom/conversation.dm:42		yes	full	proc
@@ -47581,7 +47581,7 @@ proc	/datum/sprite_editor_workspace	transact	code/modules/sprite_editing/workspa
 proc	/datum/sprite_editor_workspace	reverse_transact	code/modules/sprite_editing/workspace.dm:215	transaction	yes	full	proc root
 proc	/datum/sprite_editor_workspace	sprite_editor_ui_data	code/modules/sprite_editing/workspace.dm:252		yes	full	proc root
 proc	/datum/sprite_editor_workspace	get_first_layer_pixel_data	code/modules/sprite_editing/workspace.dm:268	dir	yes	full	proc root
-proc	/datum/sprite_editor_workspace	to_icon	code/modules/sprite_editing/workspace.dm:271		stub	deferred	proc root
+proc	/datum/sprite_editor_workspace	to_icon	code/modules/sprite_editing/workspace.dm:271		yes	full	proc root
 type	/datum/station_goal	/datum	code/modules/station_goals/station_goal.dm:2	live	datum_station_goal	1	0
 proc	/datum/station_goal	send_report	code/modules/station_goals/station_goal.dm:9		yes	full	proc root
 proc	/datum/station_goal	on_report	code/modules/station_goals/station_goal.dm:14		yes	full	proc root
@@ -52195,7 +52195,7 @@ proc	/mob/living/carbon	Destroy	code/modules/mob/living/carbon/carbon.dm:14		yes
 proc	/mob/living/carbon	throw_impact	code/modules/mob/living/carbon/carbon.dm:33	hit_atom,throwingdatum	yes	full	proc
 proc	/mob/living/carbon	canBeHandcuffed	code/modules/mob/living/carbon/carbon.dm:94		yes	full	proc root
 proc	/mob/living/carbon	create_carbon_reagents	code/modules/mob/living/carbon/carbon.dm:97		yes	full	proc root
-proc	/mob/living/carbon	Topic	code/modules/mob/living/carbon/carbon.dm:103	href,href_list	yes	partial	proc
+proc	/mob/living/carbon	Topic	code/modules/mob/living/carbon/carbon.dm:103	href,href_list	yes	full	proc
 proc	/mob/living/carbon	on_fall	code/modules/mob/living/carbon/carbon.dm:148		yes	full	proc
 proc	/mob/living/carbon	resist_buckle	code/modules/mob/living/carbon/carbon.dm:152		yes	full	proc
 proc	/mob/living/carbon	resist_fire	code/modules/mob/living/carbon/carbon.dm:178		yes	full	proc
@@ -70962,12 +70962,12 @@ proc	/obj/item/circuit_component/mod_program/messenger	message_received	code/mod
 proc	/obj/item/circuit_component/mod_program/messenger	message_sent	code/modules/modular_computers/file_system/programs/messenger/messenger_circuit.dm:97	source,origin,signal	yes	full	proc root
 proc	/obj/item/circuit_component/mod_program/messenger	set_ringtone	code/modules/modular_computers/file_system/programs/messenger/messenger_circuit.dm:106	port	yes	full	proc root
 proc	/obj/item/circuit_component/mod_program/messenger	play_ringtone	code/modules/modular_computers/file_system/programs/messenger/messenger_circuit.dm:110	port	yes	full	proc root
-type	/obj/item/circuit_component/mod_program/camera	/obj/item/circuit_component/mod_program	code/modules/wiremod/components/action/camera.dm:62	inert	obj_item_circuit_component_mod_program_camera	0	0
-proc	/obj/item/circuit_component/mod_program/camera	populate_ports	code/modules/wiremod/components/action/camera.dm:78		no	-	proc
-proc	/obj/item/circuit_component/mod_program/camera	register_shell	code/modules/wiremod/components/action/camera.dm:85	shell	no	-	proc
-proc	/obj/item/circuit_component/mod_program/camera	unregister_shell	code/modules/wiremod/components/action/camera.dm:90		no	-	proc
-proc	/obj/item/circuit_component/mod_program/camera	input_received	code/modules/wiremod/components/action/camera.dm:95	port	no	-	proc
-proc	/obj/item/circuit_component/mod_program/camera	on_image_captured	code/modules/wiremod/components/action/camera.dm:107	source,target,user	no	-	proc root
+type	/obj/item/circuit_component/mod_program/camera	/obj/item/circuit_component/mod_program	code/modules/wiremod/components/action/camera.dm:62	live	obj_item_circuit_component_mod_program_camera	1	0
+proc	/obj/item/circuit_component/mod_program/camera	populate_ports	code/modules/wiremod/components/action/camera.dm:78		yes	full	proc
+proc	/obj/item/circuit_component/mod_program/camera	register_shell	code/modules/wiremod/components/action/camera.dm:85	shell	yes	full	proc
+proc	/obj/item/circuit_component/mod_program/camera	unregister_shell	code/modules/wiremod/components/action/camera.dm:90		yes	full	proc
+proc	/obj/item/circuit_component/mod_program/camera	input_received	code/modules/wiremod/components/action/camera.dm:95	port	yes	full	proc
+proc	/obj/item/circuit_component/mod_program/camera	on_image_captured	code/modules/wiremod/components/action/camera.dm:107	source,target,user	yes	full	proc root
 type	/obj/item/circuit_component/conveyor_switch	/obj/item/circuit_component	code/modules/recycling/conveyor.dm:714	live	obj_item_circuit_component_conveyor_switch	1	0
 proc	/obj/item/circuit_component/conveyor_switch	populate_ports	code/modules/recycling/conveyor.dm:726		yes	full	proc
 proc	/obj/item/circuit_component/conveyor_switch	get_ui_notices	code/modules/recycling/conveyor.dm:731		yes	full	proc
@@ -80648,11 +80648,11 @@ proc	/obj/item/modular_computer	screwdriver_act_secondary	code/modules/modular_c
 proc	/obj/item/modular_computer	wrench_act_secondary	code/modules/modular_computers/computers/item/computer.dm:889	user,tool	yes	full	proc
 proc	/obj/item/modular_computer	welder_act	code/modules/modular_computers/computers/item/computer.dm:898	user,tool	yes	full	proc
 proc	/obj/item/modular_computer	item_interaction_secondary	code/modules/modular_computers/computers/item/computer.dm:915	user,tool,modifiers	yes	full	proc
-proc	/obj/item/modular_computer	item_interaction	code/modules/modular_computers/computers/item/computer.dm:921	user,tool,modifiers	yes	partial	proc
+proc	/obj/item/modular_computer	item_interaction	code/modules/modular_computers/computers/item/computer.dm:921	user,tool,modifiers	yes	full	proc
 proc	/obj/item/modular_computer	money_act	code/modules/modular_computers/computers/item/computer.dm:954	user,money	yes	full	proc root
 proc	/obj/item/modular_computer	pai_act	code/modules/modular_computers/computers/item/computer.dm:961	user,card	yes	full	proc root
 proc	/obj/item/modular_computer	cell_act	code/modules/modular_computers/computers/item/computer.dm:973	user,new_cell	yes	full	proc root
-proc	/obj/item/modular_computer	photo_act	code/modules/modular_computers/computers/item/computer.dm:985	user,scanned_photo	no	-	proc root
+proc	/obj/item/modular_computer	photo_act	code/modules/modular_computers/computers/item/computer.dm:985	user,scanned_photo	yes	full	proc root
 proc	/obj/item/modular_computer	paper_act	code/modules/modular_computers/computers/item/computer.dm:994	user,new_paper	yes	full	proc root
 proc	/obj/item/modular_computer	paper_bin_act	code/modules/modular_computers/computers/item/computer.dm:1006	user,bin	yes	full	proc root
 proc	/obj/item/modular_computer	computer_disk_act	code/modules/modular_computers/computers/item/computer.dm:1023	user,disk	yes	full	proc root
@@ -80682,7 +80682,7 @@ proc	/obj/item/modular_computer	ui_interact	code/modules/modular_computers/compu
 proc	/obj/item/modular_computer	ui_assets	code/modules/modular_computers/computers/item/computer_ui.dm:67	user	yes	full	proc
 proc	/obj/item/modular_computer	ui_static_data	code/modules/modular_computers/computers/item/computer_ui.dm:74	user	yes	full	proc
 proc	/obj/item/modular_computer	ui_data	code/modules/modular_computers/computers/item/computer_ui.dm:83	user	yes	full	proc
-proc	/obj/item/modular_computer	ui_act	code/modules/modular_computers/computers/item/computer_ui.dm:130	action,params,ui,state	yes	partial	proc
+proc	/obj/item/modular_computer	ui_act	code/modules/modular_computers/computers/item/computer_ui.dm:130	action,params,ui,state	yes	full	proc
 proc	/obj/item/modular_computer	ui_host	code/modules/modular_computers/computers/item/computer_ui.dm:236		yes	full	proc
 proc	/obj/item/modular_computer	ui_close	code/modules/modular_computers/computers/item/computer_ui.dm:241	user	yes	full	proc
 type	/obj/item/modular_computer/laptop	/obj/item/modular_computer	code/modules/modular_computers/computers/item/laptop.dm:2	live	obj_item_modular_computer_laptop	1	1

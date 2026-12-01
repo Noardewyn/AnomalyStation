@@ -39862,6 +39862,19 @@ public static partial class TypeOrder
 19255	sspectre_meter
 19256	stheme
 19263	snt_messenger
+#filetype
+19192	sXXX
+19193	sPRG
+19197	sMNT
+19250	sMNT
+19264	sDAT
+19265	sTXT
+19266	sLOG
+19267	sORD
+19268	sDOP
+19269	sCOM
+19270	sNPNT
+19271	sPNG
 #fin_mask
 39722	stopfin
 #finish_name

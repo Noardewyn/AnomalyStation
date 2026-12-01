@@ -10,9 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (M9 slice E: NtOS's window): the computer's tgui window, which shows NtOS's main screen ("NtosMain") or the active
-// program's interface, and its PC_ actions. Left out as marked leaves: the flashlight's colour (PC_light_color: tgui_color_picker,
-// the colour input, with the spray cans and paint; D261 keeps it out of M9), the removable media's disk and intelliCard (the
-// computer disks, the AI) and the pAI's interact and eject (pAIs). The header images (ui_assets: /datum/asset/simple/headers) are
+// program's interface, and its PC_ actions, the flashlight's colour picker among them. Left out as marked leaves: the removable
+// media's intelliCard (the AI) and the pAI's interact and eject (pAIs). The header images (ui_assets: /datum/asset/simple/headers) are
 // the client's (DV44).
 
 // tg: code/modules/modular_computers/computers/item/computer_ui.dm:1 (interleaved types, rules 1.9)
@@ -249,9 +248,20 @@ public partial class obj_item_modular_computer : obj_item
 
         if (Dm.eq(action, "PC_light_color"))
         {
-            // tgui_color_picker(user, "Choose a new color for [src]'s flashlight.", ...), rejecting colours too dark (is_color_dark), then
-            // set_flashlight_color: the colour input (D261: with the spray cans and paint)
-            Dm.NotTranslated("code/modules/modular_computers/computers/item/computer_ui.dm:172", "ui_act: PC_light_color, the flashlight's colour picker (tgui_color_picker, the colour input, D261)");
+            mob user = usr;
+            object new_color = null;
+            while (!Dm.truthy(new_color))
+            {
+                new_color = await tgui_color_picker(user, I18n.T("Choose a new color for []'s flashlight.", this), I18n.T("Light Color"), light_color);
+                if (!Dm.truthy(new_color))
+                    return null;
+                if (Dm.truthy(is_color_dark(new_color, 50))) //Colors too dark are rejected
+                {
+                    to_chat(user, span_warning(I18n.T("That color is too dark! Choose a lighter one.")));
+                    new_color = null;
+                }
+            }
+            set_flashlight_color(new_color);
             return TRUE;
         }
 

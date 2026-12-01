@@ -717,19 +717,6 @@ public partial class datum_parsed_map
     }
 }
 
-// tg: code/modules/modular_computers/file_system/programs/file_browser.dm:88
-public partial class datum_computer_file_program_filemanager
-{
-    // tg: code/modules/modular_computers/file_system/programs/file_browser.dm:180
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M9
-    [DmGeneratedStub]
-    public virtual DmTask try_print(datum_computer_file_image picture = null, object width = null, object height = null, object offset_x = null, object offset_y = null, object typepath = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/modular_computers/file_system/programs/file_browser.dm:180", "try_print: printing from NtOS (the parity tier after M10) (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/modules/photography/_pictures.dm:2
 public partial class datum_picture
 {
@@ -770,19 +757,6 @@ public partial class datum_religion_sect_dreams
     {
         Dm.Deferred("code/modules/religion/religion_sects.dm:660", "vv_edit_var: the admin's variable editor (admin tooling) (M10+)");
         return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/sprite_editing/workspace.dm:2
-public partial class datum_sprite_editor_workspace
-{
-    // tg: code/modules/sprite_editing/workspace.dm:271
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Silicons
-    [DmGeneratedStub]
-    public virtual object to_icon()
-    {
-        Dm.Deferred("code/modules/sprite_editing/workspace.dm:271", "to_icon: the NanoPaint program's image files (a workspace as an icon: the modular computers' image data is not ported) (M10+)");
-        return default;
     }
 }
 

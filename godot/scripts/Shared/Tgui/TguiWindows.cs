@@ -189,6 +189,10 @@ public static class TguiInterfaces
         ["NtosRadar"] = NtosRadar.Render, // syndicate N1b
         ["NtosRadarSyndicate"] = NtosRadar.RenderSyndicate, // syndicate N1b: the Fission360
         ["NtosFileManager"] = NtosFileManager.Render, // M9 slice E
+        ["NtosCamera"] = NtosCamera.Render,
+        ["NtosNanopaint"] = NtosNanopaint.Render,
+        ["NtosRestock"] = NtosRestock.Render,
+        ["NtosSpaceBetting"] = NtosSpaceBetting.Render,
         ["NtosNetDownloader"] = NtosNetDownloader.Render, // M9 slice E
         ["NtosThemeConfigure"] = NtosThemeConfigure.Render, // M9 slice E
         ["CrewManifest"] = CrewManifest.Render, // M9 slice E

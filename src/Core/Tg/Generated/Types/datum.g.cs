@@ -50130,9 +50130,9 @@ public partial class datum_mod_part
     public obj_item overslotting; // tg: code/modules/mod/mod_part.dm:16
 }
 
-// tg: code/modules/modular_computers/file_system/programs/betting.dm:139
-[DmPath("/datum/active_bet"), DmGeneratedOnly, DmInert]
-public partial class datum_active_bet : datum
+// tg: code/modules/modular_computers/file_system/programs/betting.dm:139 (the var block of a hand-written class)
+[DmPath("/datum/active_bet")]
+public partial class datum_active_bet
 {
     public object bet_owner; // tg: code/modules/modular_computers/file_system/programs/betting.dm:139
     public object name; // tg: code/modules/modular_computers/file_system/programs/betting.dm:141

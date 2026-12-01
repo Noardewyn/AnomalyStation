@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // fully_replace_character_name). The HUD procs
 // (update_damage_hud, update_health_hud, carbon.dm:480-598) are M2 P3's partial; throw_impact, cuffs, vomit,
 // VV come with M4a and M9 (their roots below stay Dm.NotTranslated; gaps SP1: tail wagging); M6 slice 2: the
-// wounds of fully_heal and generate_fake_scars; M6 slice 3b: Topic (D154) but its paper note; M8 slice E: can_defib and
+// wounds of fully_heal and generate_fake_scars; M6 slice 3b: Topic (D154); M8 slice E: can_defib and
 // its heart, brain and client checks. Gaps RG2: spew_organ (spewium), itch (itching powder) and the addictions in fully_heal.
 
 // tg: code/modules/mob/living/carbon/carbon.dm:1
@@ -134,8 +134,11 @@ public partial class mob_living_carbon : mob_living
 
         if (Dm.truthy(href_list["show_paper_note"]))
         {
-            // paper_note.show_through_camera(usr): paper (its UI) comes with its module (M9); the port's chat never carries this link
-            Dm.NotTranslated("code/modules/mob/living/carbon/carbon.dm:141", "Topic: show_paper_note, the paper's show_through_camera (paper, M10+)");
+            obj_item_paper paper_note = Dm.locate_ref(href_list["show_paper_note"]) as obj_item_paper;
+            if (paper_note == null)
+                return null;
+
+            await paper_note.show_through_camera(usr as mob_living);
         }
         return null;
     }

@@ -6,11 +6,10 @@ in section 12; they will most likely not be ported.
 
 Sources:
 - tg's snapshot `1d99bd7f` (2026-10-04) in `../tgstation/`;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-01): 46,051 tg types, of them 41,413
-  live and 4,628 inert; 65,645 tg procs, of them 53,254 translated (81%) and 249 stubbed;
-  live and 4,628 inert; 65,645 tg procs, of them 53,210 translated (81%) and 286 stubbed;
+- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-01): 46,051 tg types, of them 41,427
+  live and 4,614 inert; 65,645 tg procs, of them 53,353 translated (81%) and 247 stubbed;
 - MetaStation's map (`_maps/map_files/MetaStation/MetaStation.dmm`): how many of each type it places;
-- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 350 of tg's 444 interfaces;
+- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 354 of tg's 444 interfaces;
 - `docs/ROADMAP.md`, `docs/ai/DECISIONS.md`, `docs/ai/specs/not-translated.md` for what is planned, deferred or cut by the owner.
 
 How to read a row:
@@ -31,13 +30,13 @@ How to read a row:
 ## 0. Overview by tg area
 
 Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-01 by
-`tools/checklist/refresh-port-checklist.py`. All of `code/`: 53,503/65,645 (81%). An area at 100% can still have leaves in
+`tools/checklist/refresh-port-checklist.py`. All of `code/`: 53,600/65,645 (81%). An area at 100% can still have leaves in
 `not-translated.md`; the rows below say what of it runs.
 
 | State | Areas (procs declared / tg procs) |
 |---|---|
 | Done (100%) | art 98/98, brain traumas 216/216, detective work 36/36, dna 104/104, dna infuser 174/174, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, hydroponics 529/529, instruments 97/97, library 228/228, lost crew 38/38, mafia 124/124, materials 197/197, meteors 78/78, mining 947/947, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, skills 13/13, species (`carbon/human/species_types`) 273/273, station goals 94/94, TCG 67/67, telecomms 123/123, transit tubes 74/74, water structures 60/60, weather 66/66, wounds 182/182 |
-| Mostly ported (70-99%) | fishing 785/787, transport 366/368, computers 522/525, explorer drones 205/207, bitrunning 274/277, structures 1,368/1,383, reagents 2,018/2,041, station traits 136/138, holodeck 64/65, language 64/65, pai 121/123, surgery dir (bodyparts, organs) 1,588/1,616, manufactorio 95/97, atmospherics 1,151/1,178, wiremod 1,037/1,063, memory 183/188, doors 362/372, weaponry 414/426, diseases 299/308, stacks 386/398, items 1,239/1,280, cards 59/61, movespeed and actionspeed 27/28, devices 698/724, storage 209/217, photography 102/106, wires 187/195, clothing 1,121/1,173, carbon 1,122/1,182, uplink 55/58, `mob/living` base 596/631, tgui 136/144, machinery 1,597/1,715, AI modules 66/71, MODsuits 817/882, turfs 703/761, modular computers 691/751, simple animals 408/448, AI controllers 775/853, status effects 682/755, actions 222/246, tools 229/259, martial arts 143/164, cargo 347/398, mapping 337/393, elements 1,014/1,200, lobby menu 26/31, effects 722/876, implants 131/160, projectiles 943/1,153, basic mobs 2,150/2,756, jobs 195/251, components 2,747/3,579, vehicles and mechs 659/876, `__HELPERS` 822/1,108, `_onclick` 678/935, subsystems 1,126/1,578, events 398/564, shuttles 281/401 |
+| Mostly ported (70-99%) | fishing 785/787, modular computers 749/751, transport 366/368, computers 522/525, explorer drones 205/207, bitrunning 274/277, structures 1,368/1,383, reagents 2,018/2,041, station traits 136/138, holodeck 64/65, language 64/65, pai 121/123, surgery dir (bodyparts, organs) 1,588/1,616, wiremod 1,042/1,063, manufactorio 95/97, atmospherics 1,151/1,178, memory 183/188, doors 362/372, weaponry 414/426, diseases 299/308, stacks 386/398, items 1,239/1,280, cards 59/61, movespeed and actionspeed 27/28, devices 698/724, storage 209/217, photography 102/106, wires 187/195, clothing 1,121/1,173, carbon 1,122/1,182, uplink 55/58, `mob/living` base 596/631, tgui 136/144, machinery 1,597/1,715, AI modules 66/71, MODsuits 817/882, turfs 703/761, simple animals 408/448, AI controllers 775/853, status effects 682/755, actions 222/246, tools 229/259, martial arts 143/164, cargo 347/398, mapping 337/393, elements 1,018/1,200, lobby menu 26/31, effects 722/876, implants 131/160, projectiles 943/1,153, jobs 205/251, basic mobs 2,150/2,756, components 2,766/3,579, vehicles and mechs 659/876, `__HELPERS` 823/1,108, `_onclick` 678/935, subsystems 1,126/1,578, events 398/564, shuttles 281/401 |
 | Partly (2-69%) | vending 97/148, mob spawners 69/116, basketball 29/51, awaymissions 71/136, client 384/737, spells 203/426, mapfluff 126/268, keybindings 28/71, antagonists 941/3,715, admin 196/1,643, admin verbs 86/975, quirks 10/287 |
 | Not started (0-1%) | achievements 1/72, minimap 1/127, buildmode 0/102, CTF 0/101, deathmatch 0/113, tutorials 0/48 |
 
@@ -58,7 +57,7 @@ Live mechanics that still miss a window, a leaf or a piece the owner put off.
 - [x] Memory panel (gaps G4: the 54 memories and the HUD button; win: MemoryPanel; DV191 retired by gaps S3: the captain's code folder). Left: the tattoo kit and the engravings (with the art), the memories of callers not yet live
 - [x] Floors with their own procs (gaps G2; the engine floor family, 35 types, Meta 496 tiles: engineering E4): wood (Meta 480), carpet (223), grass (68), large, circuit, the reinforced plating (`plating/reinforced`) and others (Meta's 24 floor types, 1,045 tiles); volcanic mineral turfs (9), plastitanium walls (5). Left inert, none on Meta: the tram's high-traction floor, the rusted and meat platings, the random, ore, gibtonite and biome rocks, the explosive plastitanium wall, snow, ice and lavaland floors
 - [x] Meta's untranslated mapping helpers and spawners (gaps G3; the dead body placer's cadavers came with gaps OG1; left: the holidays wait for `check_holidays`) (ROADMAP 3, M4 follow-up): request console helpers (Meta 64), mail sorting, `dead_body_placer`, Ian's birthday and new year, `turn_off_lights_with_lightswitch`, xmas trees, costumes, maintenance MOD, `round_default_module`
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (249 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (246 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
+- [ ] The deferred leaves of ported mechanics: `not-translated.md` (250 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (244 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
 - [ ] Owner-deferred pieces of ported milestones: screentips (M9 G, owner; the object examines and `examine_more` are done, D288: X1, X2, X3; the doors' and atmos devices' done, PR #18; the world's machines, structures, turfs and components done, leftovers LO2; the items' done, leftovers LO3); chat icons, icon2html (owner: later); the fireman carry and piggyback (M9 F, owner); leaning on walls, the table slam and the table flip (done, gaps L1); the hand-item emotes' leftovers
 - [x] M10x's slices (D281, D282, `docs/ai/specs/lobby.md`; done, released in 1.1.0-pre-alpha): G the Esc menu, bug reports and tg's admin help, D the character's looks, E the preview, I the closing; not now (owner): tg's server game preferences (stashed, D282), the Quirks, Loadout and Personality tabs, the polls (the Antagonists tab: syndicate A3, D316)
 - [x] M9x station life (D228, D249): eating, drinking and hunger with the nutrition HUD (done, gaps S1), vending machines (done, gaps S2: free until the economy, DV225), paper, pens, clipboards and the hand labeler (done, gaps S3), the PDA's job apps (done, gaps S4; the cargo apps, the budget orders, shipping and bounty board: gaps P4)
@@ -227,7 +226,7 @@ scanner's mutations, eye damage, the brain item, the choke, the bronchodilation 
 - [x] Ordnance: tank transfer valves (Meta 5; win: TransferValve; done, syndicate G4b), the tank compressor (Meta 1; win: TankCompressor; done, gaps OR1), the burn and freezer chambers (section 5.1), the doppler array (Meta 1; win: DopplerArray; done, gaps OR1), the mass drivers to the testing range and their controllers (Meta 4; win: MassDriverControl; done, gaps OR1), bomb cores, ordnance disks (Meta 4)
 - [x] Xenobiology (gaps C4: the slime itself is live; gaps XB1: the extracts with their reactions, the potions, the console with its eye, actions and hotkeys, cytology; gaps XB2: the crossbreeds, every family and colour with their cookies, potions, gear and status effects; left: a luminescent's activation of an extract and the crossbreeds' jellyperson and golem changes, gaps SP3, and the client checks of not-translated.md section 243): slimes (Meta 3; `basic/slime` 5/5) and their feeding, growth and splitting, slime extracts (`/obj/item/slime_extract` 23/23) and their reactions, the crossbreeds (`/obj/item/slimecross` 254/254), the slime management console with its camera (Meta 2), the slime processor (Meta 1), the monkey recycler (Meta 1), the pens' shield wall generators (Meta 2), cell lines and the growing vat (Meta 1), the biopsy tool and the microscope (Meta 1+1; win: Microscope)
 - [ ] Robotics: mechs (`/obj/vehicle/sealed/mecha` 28/28: Ripley, Clarke, Odysseus, Gygax, Durand, H.O.N.K., Phazon, Savannah-Ivanov, Reticence, Marauder, Vim; Meta 2 and a wreckage) with their 133 parts and equipment (win: Mecha), the mech bay recharge ports and consoles (Meta 6+5; win: MechBayPowerConsole), the mech pad and its console (Meta 1+1; win: MechpadConsole; done, gaps OR2), the exosuit control consoles (Meta 2; win: ExosuitControlConsole), building cyborgs (section 6), robotic limbs (Meta 4)
-- [x] Circuits (wiremod; `modules/wiremod` 1,037/1,063, 191 components): integrated circuits (Meta 4), shells, USB ports, the component printer and the module duplicator (Meta 2+2; win: ComponentPrinter), the BCI implanter (Meta 2), the circuit multitool (Meta 6) (win: IntegratedCircuit, CircuitModule, CircuitAccessChecker, CircuitSignalHandler, ProcCallMenu) (gaps CI1: the core with the integrated circuit, ports, datatypes, variables, the circuit multitool, the USB cable, the component printer, the module duplicator and the save and load, the shell component, the math, list, string, table, variable, utility and module components, the compact remote (Meta 4) and the controller (Meta 3), the IntegratedCircuit editor (DV571), ComponentPrinter, CircuitModule and CircuitAdminPanel; gaps CI2: the action, entity, ID, NTNet, sensor, wirenet and admin components with CircuitAccessChecker and CircuitSignalHandler, the BORIS container, the bot, money bot, drone, server, airlock, dispenser, scanner gate, gun, keyboard, scanner, MOD module, assembly, undertile and wallmount shells and their assemblies, Meta's loaded circuits (hello world and speech relay, Meta 2+2); gaps CI3: the BCI with its components and overlays and the BCI implanter (Meta 2), the circuit implant, the USB port with the USB components and every machine's and computer program's circuit component, the computers as shells; left: the quantum pad's and the launchpad console's components (gaps OR1), the camera app's component (NtOS image files), the proc call and SDQL components with ProcCallMenu, the admin tools)
+- [x] Circuits (wiremod; `modules/wiremod` 1,042/1,063, 191 components): integrated circuits (Meta 4), shells, USB ports, the component printer and the module duplicator (Meta 2+2; win: ComponentPrinter), the BCI implanter (Meta 2), the circuit multitool (Meta 6) (win: IntegratedCircuit, CircuitModule, CircuitAccessChecker, CircuitSignalHandler, ProcCallMenu) (gaps CI1: the core with the integrated circuit, ports, datatypes, variables, the circuit multitool, the USB cable, the component printer, the module duplicator and the save and load, the shell component, the math, list, string, table, variable, utility and module components, the compact remote (Meta 4) and the controller (Meta 3), the IntegratedCircuit editor (DV571), ComponentPrinter, CircuitModule and CircuitAdminPanel; gaps CI2: the action, entity, ID, NTNet, sensor, wirenet and admin components with CircuitAccessChecker and CircuitSignalHandler, the BORIS container, the bot, money bot, drone, server, airlock, dispenser, scanner gate, gun, keyboard, scanner, MOD module, assembly, undertile and wallmount shells and their assemblies, Meta's loaded circuits (hello world and speech relay, Meta 2+2); gaps CI3: the BCI with its components and overlays and the BCI implanter (Meta 2), the circuit implant, the USB port with the USB components and every machine's and computer program's circuit component, the computers as shells; left: the quantum pad's and the launchpad console's components (gaps OR1), the proc call and SDQL components with ProcCallMenu, the admin tools)
 - [x] Anomaly research: raw anomaly cores (Meta 3; done, gaps OR2), the anomaly refinery (Meta 1; win: AnomalyRefinery; done, gaps OR2), refined cores and their artefacts (the anomalies are live, D166; the cores' signals, the reactive armours, the polymorph belt and the perceptomatrix: done, gaps OR2; the wormhole projector, the gravity gun, the anomalock heart, the Atlas spine, the MOD anomaly-locked modules, the dimensional bomb core, the weather tower and the anomaly releaser get their cores; left: the psyker reactive armour, D333, not-translated.md 254)
 - [x] Exploration drones (`modules/explorer_drone` 205/207; gaps EX1): the launcher and drones (Meta 2+2; done: the fuel, travel, tools, cargo, events, adventures and loot), the exoscanner and its console (Meta 1+1; done: the wide, point and deep scans; win: ExodroneConsole, ExoscannerConsole, AdventureBrowser; the admins' adventure manager runs from the server console's `adventures`, not-translated.md 249)
 - [x] The gizmo machines (new in this snapshot; the "tucker tubes" gizmo, Meta 1, and the gizmo spawner, Meta 1; `research/gizmo` whole: done, gaps OR2)
@@ -246,11 +245,11 @@ scanner's mutations, eye damage, the brain item, the choke, the bronchodilation 
 - [x] **Library and curator** (`modules/library` 228/228; gaps LB1): books (Meta 58), bookcases (Meta 15; done with the library subsystem, gaps ST2), the library console and the book management consoles (Meta 1+2; win: LibraryConsole, LibraryVisitor, LibraryAdmin, AdminBookViewer; done, gaps LB1: the archive is tg's database, which the port has not, so the consoles take tg's no-connection paths, not-translated.md 245), the library scanner (Meta 1; win: LibraryScanner; done), the bookbinder (Meta 1; done), the barcode scanner's scans (done), the tgui books (the DSM, the IDC, the infuser book; Meta 8; win: DSMBook, IDCBook, InfuserBook; done), display and trophy cases (Meta 9; win: Trophycase, Vendatray; done, gaps ST2)
 - [x] **Theatre**: the clown's and the mime's kit and powers (mime spells, the invisible wall; done, gaps J2; the advanced guides' invisible blockade and finger guns, gaps LB1), costumes (the costume spawners), the theatre's curtains (Meta 8; done with the curtain button, gaps ST2)
 - [x] **Washing and household** (gaps H1; the toilet's fish kept alive and the puddle's tadpoles since gaps FI1; the toilet's fishing spot since gaps FI2): sinks (Meta 32), showers (Meta 31), toilets (14) and urinals (5), puddles (3), washing machines (Meta 4), bedsheets (13) and their bins (2) (done, syndicate G3c), dressers (6), mirrors (13) and razors (3) for hair and beards
-- [x] **Vending machines** (gaps S2; `modules/vending` 97/148; 78 of 85 types live; all of Meta's 92 machines; win: Vending): products, restocking (refills Meta 3), wires, tilting and crushing, the prices and payment (gaps P4a). Left: NtosRestock (the PDA app, S4; NtosCouponMaster with gaps P4b), the custom, runic and museum vendors (the labor camp's, paid in labour points: gaps LV1)
 - [ ] **Recreation**: the holodeck (its computer Meta 1; win: Holodeck; done, gaps RC1, with its 29 programs; the skate park's board waits for the skateboards), the arcade (Orion Trail Meta 1, the battle arcade, the amputation arcade; win: OrionGame, BattleArcade; done, gaps RC1), slot machines and the roulette (win: SlotMachine, Roulette; done, gaps RC1), playing cards (done, syndicate G3d), dice (Meta 2), the trading card game (done, gaps RC1, with SStrading_card_game and the card holders), toys (`/obj/item/toy` 195/197; Meta 40) and plushies (done, syndicate G3c), crayons and spray cans (graffiti; win: Crayon), the gym's punching bags, weight machines and training machine (Meta 3, 5, 3; win: TrainingMachine; done, gaps ST4, with the training toolbox; the athletics experience and the exercised status came with gaps SL1)
+- [x] **Vending machines** (gaps S2; `modules/vending` 97/148; 78 of 85 types live; all of Meta's 92 machines; win: Vending): products, restocking (refills Meta 3), wires, tilting and crushing, the prices and payment (gaps P4a). NtosRestock (the restock tracker app, LO12; NtosCouponMaster with gaps P4b). Left: the custom, runic and museum vendors (the labor camp's, paid in labour points: gaps LV1)
 - [x] **Music** (silicons SI6c; the legacy MIDI instruments' notes silent, DV391; the synthesizer's circuit shell, gaps CI3): instruments (26 types; Meta 4) and the piano and other musician structures, songs and the instrument editor (win: InstrumentEditor)
 - [x] **Art** (silicons SI4d: canvases, easels, paintings and frames, the portrait printer; sculpting came with silicons SI2; the PDA painter: gaps MT2): canvases and easels (Meta 15+7; win: Canvas), paintings and frames (Meta 13; persistence), sculpting (carving blocks, the chisel), the portrait printer (win: NtosPortraitPrinter), the PDA painter (Meta 6; win: PaintingMachine). Left: the paintings' persistence, with Persistence above (D332)
-- [x] **Photography** (gaps J3: cameras and photos; gaps MT3: the photo's picture as the photographer's client's 3D render, DV685, the booths, the frames; `modules/photography` 102/106 before it): cameras (Meta 4) and photos with their pictures, picture frames (Meta 5), photo albums (their keeping between rounds: D332), the photo booths and their button (Meta 2+1) (the greenscreen camera is done, 5.7)
+- [x] **Photography** (gaps J3: cameras and photos; gaps MT3: the photo's picture as the photographer's client's 3D render, DV685, the booths, the frames; `modules/photography` 102/106 before it): cameras (Meta 4) and photos with their pictures, picture frames (Meta 5), photo albums (their keeping between rounds: D332), the photo booths and their button (Meta 2+1) (the greenscreen camera is done, 5.7); NtOS's image files (LO12: the PDA camera app and its circuit component, a photo scanned into a PDA, the file manager's copies to a disk and prints on photo paper or a canvas, NanoPaint with its window, the virtual pet's and the portrait printer's pictures, the messenger's photo attachments; win: NtosCamera, NtosNanopaint), the detective board's photos and a record made from a photo in the records' preview (LO12)
 - [x] **Fishing** (`modules/fishing` 785/787): rods and baits (done, gaps FI2: the rods, lines, hooks, lures and bait, the cast and the line, the minigame with its HUD; win: FishingRod), fish and their traits (done, gaps FI1: every fish with its life, feeding, growth, breeding, evolutions, butchering and eating, the fish cases, SSfishing's caches), fishing spots (done, gaps FI2: water, lava, sand, ice holes, toilets, moisture traps, trays, vendors, fryers, chasms, opened bodies, holodeck water, the oil well; the fishing capsules' templates left), the fishing portal generator (Meta 1; done, gaps FI2), aquariums and fish tanks (Meta 1+1; done, gaps FI3: the aquariums with their fluid, temperature, modes, feeding, breeding, the fish swimming in them, the fish tanks, the upgrade kits and the bioelectricity generator, the props; win: Aquarium), the fish mount (Meta 1; done, gaps FI1), the fishing toolboxes (Meta 2; done), the fishing calculator (done, gaps FI2; win: FishingCalculator), the fish analyzer and catalog (the catalog done, gaps FI1, the analyzer gaps FI3; win: FishAnalyzer, FishCatalog), the athletic fishing gloves and the fishing boxes (done, gaps FI3). Left (not-translated.md 251, 252): the autowiki tables, the screentips, a fish tank in hand drawn without its fish
 
 ### 5.5 Cargo, economy and mining
@@ -395,7 +394,7 @@ ruins, the CentCom level and the transit and reserved levels. The port runs the 
 
 ### 11.1 Interface and HUD
 
-- [ ] The tgui windows the client does not draw: 94 of tg's 444; the full index is section 13
+- [ ] The tgui windows the client does not draw: 90 of tg's 444; the full index is section 13
 - [ ] The HUDs of other mobs (`/datum/hud`: pAI (done, silicons SI6), alien and larva (done, gaps X5), blob overmind, revenant, guardian and dextrous (done, syndicate X2), soulscythe); the human and ghost HUDs are live (the robot's: silicons SI2, the AI's: SI4)
 - [ ] Action buttons: item actions (`/datum/action/item_action` 116/125 live); spells (226), innate actions (`/datum/action/innate` 114/162) and vehicle actions (`/datum/action/vehicle` 30/43) come with their owners
 - [ ] The remaining screen alerts (`/atom/movable/screen/alert` 192/201 live)
@@ -424,7 +423,7 @@ Already ported (M10 I, D275): kick, local bans and notes in SQLite, the dev comm
 - [ ] Capture the flag (`modules/capture_the_flag` 0/101; win: CTFPanel)
 - [x] Mafia (gaps S4d; `modules/mafia`, the ghosts' minigames menu; win: MafiaPanel, NtosMafiaPanel)
 - [ ] Basketball (`modules/basketball` 29/51; win: BasketballPanel) (the hoop and the ball: gaps ST2; the minigame: not-translated.md 204)
-- [ ] The PDA's games and toys: the arcade, the virtual pet, space betting, the emojipedia (the arcade, the pet and the emojipedia done, gaps S4c-S4d; space betting comes with P4; win: NtosArcade, NtosVirtualPet, NtosSpaceBetting, NtosEmojipedia)
+- [x] The PDA's games and toys: the arcade, the virtual pet, space betting, the emojipedia (the arcade, the pet and the emojipedia done, gaps S4c-S4d; space betting done, LO12; win: NtosArcade, NtosVirtualPet, NtosSpaceBetting, NtosEmojipedia)
 
 ---
 
@@ -477,7 +476,7 @@ Well-known SS13 mechanics that are not in tg any more; nothing to port. Checked 
 
 ## 13. Index of the tgui windows not drawn yet
 
-396 of tg's 444 windows (the client drew 48 when this index was made); 304 of the 396 are ticked now. One row per
+396 of tg's 444 windows (the client drew 48 when this index was made); 308 of the 396 are ticked now. One row per
 window, grouped by where its mechanic sits above; tick it when the client draws it (a registration in TguiWindows.cs), in the
 package that draws it. Windows of section 12 are listed for completeness.
 
@@ -787,13 +786,13 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] RadioactiveMicrolaser (syndicate G2)
 - [x] Thermometer
 
-### NtOS (PDA and laptop) apps: 48 (43 drawn)
+### NtOS (PDA and laptop) apps: 48 (47 drawn)
 
 - [x] NtosAiRestorer (silicons SI4)
 - [x] NtosArcade
 - [x] NtosBotanicalEncyclopedia
 - [x] NtosBountyBoard
-- [ ] NtosCamera
+- [x] NtosCamera (LO12)
 - [x] NtosCard
 - [x] NtosCargo
 - [x] NtosCivCargoHoldTerminal
@@ -807,7 +806,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] NtosJobManager
 - [x] NtosMODsuit (gaps MO1)
 - [x] NtosMafiaPanel
-- [ ] NtosNanopaint
+- [x] NtosNanopaint (LO12)
 - [x] NtosNetChat
 - [x] NtosNetDos
 - [x] NtosNetMonitor
@@ -819,7 +818,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] NtosRadar (syndicate N1b)
 - [x] NtosRadarSyndicate (syndicate N1b)
 - [x] NtosRecords
-- [ ] NtosRestock
+- [x] NtosRestock (LO12)
 - [x] NtosRevelation
 - [x] NtosRoboControl
 - [x] NtosRobotact (silicons SI2)
@@ -828,7 +827,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] NtosShipping
 - [x] NtosSignaler
 - [x] NtosSkillTracker (gaps SL1)
-- [ ] NtosSpaceBetting
+- [x] NtosSpaceBetting (LO12)
 - [x] NtosSpectreMeter
 - [x] NtosStationAlertConsole (E6)
 - [x] NtosStatus

@@ -78,6 +78,12 @@ public static class IconConverter
         if (File.Exists(dialPicture))
             WriteIfChanged(Path.Combine(options.OutputDirectory, "icons", "ui", "safe", "safe_dial.png"), File.ReadAllBytes(dialPicture));
 
+        // The command report's logo (tg's asset/simple/logos, code/modules/asset_cache/assets/paper.dm:23) is a plain PNG, copied unchanged; a
+        // paper's page draws the report's <img> of it from icons/ui/logos/.
+        string logoPicture = Path.Combine(iconsRoot, "ui", "logos", "nanotrasen-logo.png");
+        if (File.Exists(logoPicture))
+            WriteIfChanged(Path.Combine(options.OutputDirectory, "icons", "ui", "logos", "nanotrasen-logo.png"), File.ReadAllBytes(logoPicture));
+
         // Syndicate N1b (D316): the NTOS radar's pictures (tg's asset/simple/radar_assets, code/modules/asset_cache/assets/radar.dm) are plain
         // PNGs, copied unchanged; the client's NtosRadar windows draw them from icons/ui/tgui/.
         foreach (string radarPicture in new[] { "ntosradar_background.png", "ntosradar_pointer.png", "ntosradar_pointer_S.png" })

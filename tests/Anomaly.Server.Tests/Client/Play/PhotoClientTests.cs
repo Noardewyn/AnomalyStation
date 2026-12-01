@@ -44,5 +44,10 @@ public class PhotoClientTests
 
         Assert.Single(HtmlImages.Split("no pictures"));
         Assert.Equal(new HtmlPiece(null, "iconops:a|b|0", 0, 32), Assert.Single(HtmlImages.Split("<IMG height=\"32\" src=\"iconops:a|b|0\">")));
+
+        // the command report's logo: a plain PNG of tg's icons at half the page's width; a path out of the icons is not drawn
+        List<HtmlPiece> report = HtmlImages.Split("<center><img src='icons/ui/logos/nanotrasen-logo.png' width='50%'></center><hr>");
+        Assert.Equal(new HtmlPiece(null, "icons/ui/logos/nanotrasen-logo.png", 0, 0, 50), report[1]);
+        Assert.Single(HtmlImages.Split("<img src='icons/../secret.png'>"));
     }
 }

@@ -40,7 +40,6 @@ Dm.Deferred	47	code/game/objects/structures/mirror.dm:68	B	4: antag: revenant		A
 Dm.Deferred	48	code/game/objects/structures/flora.dm:318	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the tree's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/flora.cs:364	
 Dm.Deferred	49	code/game/objects/structures/flora.dm:1122	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the siderite growth's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/flora.cs:1027	
 Dm.Deferred	50	code/game/objects/structures/flora.dm:1144	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the volcanic pore's lava (DEVIATION DV12)	src/Core/Tg/game/objects/structures/flora.cs:1055	
-Dm.Deferred	59	code/game/objects/structures/detectiveboard.dm:107	A	DV685: photos have pictures now: the detective board's photo	photo leftovers	ui_data: the evidence photo's picture (the camera's picture has no image, section 107)	src/Core/Tg/game/objects/structures/detectiveboard.cs:144	LO12
 Dm.Deferred	60	code/game/objects/structures/signboards/holosign.dm:60	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"holographic_sign_e\", src), the text's glow in the dark (DEVIATION DV12)	src/Core/Tg/game/objects/structures/signboards/holosign.cs:82	
 Dm.Deferred	62	code/game/objects/structures/crates_lockers/closets.dm:262	C	DV12: emissives are the client's lighting (D24)		closet_update_overlays: emissive_blocker over the open door overlay (DEVIATION DV12)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:248	
 Dm.Deferred	63	code/game/objects/structures/crates_lockers/closets.dm:275	C	DV12: emissives are the client's lighting (D24)		closet_update_overlays: emissive_appearance of the broken lock (DEVIATION DV12)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:267	
@@ -200,8 +199,6 @@ Dm.Deferred	288	code/modules/clothing/clothing.dm:669	C	DV12: emissives are the 
 Dm.Deferred	293	code/modules/clothing/suits/jobs.dm:471	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the atmospherics overalls' lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/jobs.cs:114	
 Dm.Deferred	294	code/modules/clothing/suits/wintercoats.dm:551	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the engineering coat's lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/wintercoats.cs:282	
 Dm.Deferred	295	code/modules/clothing/suits/wintercoats.dm:564	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the engineering hood's lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/wintercoats.cs:300	
-Dm.Deferred	309	code/modules/modular_computers/file_system/programs/virtual_pet.dm:197	A	NtOS image files (virtual pet photo)	ntos image files	on_photo_captured: the photo as an image file (NtOS's image files)	src/Core/Tg/modules/modular_computers/file_system/programs/virtual_pet.cs:215	LO12
-Dm.Deferred	310	code/modules/modular_computers/file_system/programs/portrait_printer.dm:83	A	NtOS image files (NanoPaint download)	ntos image files	download_painting: a painting as an image file (the NanoPaint image files, not ported)	src/Core/Tg/modules/modular_computers/file_system/programs/portrait_printer.cs:120	LO12
 Dm.Deferred	311	code/modules/photography/camera/other.dm:12	B	4: antag: revenant		steal_souls: the revenant's revealed and paralyzed statuses (the revenant, antagonists)	src/Core/Tg/modules/photography/camera/other.cs:28	
 Dm.Deferred	312	code/modules/photography/photos/frame.dm:80	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: LAZYADD(SSpersistence.queued_photo_frames, src), the framed photo loaded from the last round (persistence is owner-deferred, D332)	src/Core/Tg/modules/photography/photos/frame.cs:110	
 Dm.Deferred	313	code/modules/photography/photos/frame.dm:93	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		persistence_load: SSpersistence.photo_frames_database, the photo kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/photography/photos/frame.cs:133	
@@ -440,7 +437,6 @@ Dm.Deferred	612	code/datums/minigames_menu.dm:52	B	2: minigames: CTF		ctf: the c
 Dm.Deferred	613	code/datums/minigames_menu.dm:58	B	2: minigames: basketball		basketball: the basketball minigame's panel (basketball, not ported)	src/Core/Tg/datums/minigames_menu.cs:101	
 Dm.Deferred	614	code/datums/minigames_menu.dm:64	B	2: minigames: deathmatch		deathmatch: the deathmatch lobby (deathmatch, not ported)	src/Core/Tg/datums/minigames_menu.cs:108	
 Dm.Deferred	615	code/controllers/subsystem/movement/newtonian_movement.dm:11	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/movement/newtonian_movement.cs:40	
-Dm.Deferred	616	code/datums/communications.dm:83	C	DV44: the asset transport (the report's logo)		send_roundstart_report: the Nanotrasen logo picture of the report (the asset transport, DV44)	src/Core/Tg/datums/communications.cs:123	
 Dm.Deferred	617	code/datums/chatmessage.dm:177	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		generate_image: the language's icon over the speaker's head (the chat spritesheet, section 76)	src/Core/Tg/datums/chatmessage.cs:135	
 Dm.Deferred	618	code/datums/martial/_martial.dm:46	B	2: admin: datum serialization		serialize_list: the datum serialization (datum.cs) (M10+)	src/Core/Tg/datums/martial/_martial.cs:24	
 Dm.Deferred	619	code/datums/martial/plasma_fist.dm:109	A	the plasmaman species is live: plasma fist's apotheosis	species leftovers	Apotheosis: set_species(/datum/species/plasmaman), the plasmaman body before the blast (the plasmaman species is not ported)	src/Core/Tg/datums/martial/plasma_fist.cs:147	LO16
@@ -591,7 +587,6 @@ live-partial	110	/obj/item/reagent_containers remove_fantasy_bonuses	A	the fanta
 live-partial	114	/obj/effect/decal/chempuff blob_act	B	4: antag: blob		blobs (M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	121	/obj/machinery/cryo_cell contents_explosion	A	explosions are live: the cryo cell's beaker	cryo leftovers	the beaker inside a cryo cell taking its share of an explosion (D205: explosions out of M8x)	src/Core/Tg/Generated/LivePartial	LO20
 live-partial	122	/obj/machinery/cryo_cell on_changed_z_level	A	multi-z is live: the cryo occupant on a z change	cryo leftovers	the occupant visual's plane on a z-level change (one station z in the core version, D205)	src/Core/Tg/Generated/LivePartial	LO20
-live-partial	126	/datum/computer_file/program/filemanager try_print	A	NtOS printing from the file manager	ntos image files	printing from NtOS (the parity tier after M10)	src/Core/Tg/Generated/LivePartial	LO12
 live-partial	127	/datum/controller/subsystem/shuttle registerTradeBlockade	A	the trade blockades of the cargo shuttle	shuttle leftovers	the cargo shuttle's trade blockades (the cargo console, after M10)	src/Core/Tg/Generated/LivePartial	LO20
 live-partial	128	/datum/controller/subsystem/shuttle clearTradeBlockade	A	the trade blockades	shuttle leftovers	the cargo shuttle's trade blockades (the cargo console, after M10)	src/Core/Tg/Generated/LivePartial	LO20
 live-partial	129	/datum/controller/subsystem/shuttle checkTradeBlockade	A	the trade blockades	shuttle leftovers	the cargo shuttle's trade blockades (the cargo console, after M10)	src/Core/Tg/Generated/LivePartial	LO20
@@ -719,7 +714,6 @@ live-partial	335	/mob/living/silicon/robot ninjadrain_act	B	4: antag: ninja		the
 live-partial	336	/mob/living/silicon/robot ninjadrain_charge	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
 live-partial	337	/mob/living/silicon/robot make_scottish	B	2: admin: the highlander event		the admins' highlander event (its claymore comes with the syndicate cyborgs' items, silicons SI9)	src/Core/Tg/Generated/LivePartial	
 live-partial	339	/datum/controller/subsystem/verbs serialize_verb	B	2: tg's stat panel (verbs)		the tgui panel's entry of a verb (the port's stat panel is the replicated command verb list, ClientSeam.Verbs.cs)	src/Core/Tg/Generated/LivePartial	
-live-partial	340	/datum/sprite_editor_workspace to_icon	A	NtOS image files (NanoPaint)	ntos image files	the NanoPaint program's image files (a workspace as an icon: the modular computers' image data is not ported)	src/Core/Tg/Generated/LivePartial	LO12
 live-partial	341	/obj/item/pai_card vv_edit_var	B	2: admin: view variables		admin variable editing (a screen image set by VV redraws the card, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	342	/datum/song vv_edit_var	B	2: admin: view variables		admin variable editing (the volume and sustain setters on a VV edit, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	343	/datum/transport_controller/linear/tram vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
@@ -944,7 +938,6 @@ not-translated s17		`code/modules/clothing/clothing.dm:669`	SITE	clothing.dm:669
 not-translated s17		`code/game/objects/effects/decals/cleanable/blood.dm:773`	SITE	cleanable/blood.dm:773 site (icon2html)				
 not-translated s18		`code/modules/surgery/bodyparts/_bodyparts.dm:457`, `:464`	SITE	_bodyparts.dm:457, :464 sites (icon2html)				
 not-translated s20		`code/modules/surgery/bodyparts/_bodyparts.dm:451`; `code/modules/mob/living/car	SITE	_bodyparts.dm:451, carbon_defense.dm:425 sites (icon2html)				
-not-translated s20		`code/modules/mob/living/carbon/carbon.dm:141`	A	carbon Topic show_paper_note still NotTranslated; paper and AI cameras live	paper through camera		carbon.dm:141; modules/mob/living/carbon/carbon.cs	LO12
 not-translated s20		`code/modules/client/client_procs.dm:37-160`	C	tg /client/Topic replaced by ClientSeam.Topic (rules 13, D154, DV59)				
 not-translated s21		`code/modules/mob/inventory.dm:671`; `code/modules/mob/living/carbon/human/inven	B	2: minigames deathmatch modifier; 4: antag: wizard extra hands (human override not declared)				
 not-translated s21		`code/modules/mob/living/carbon/carbon.dm:955`, `:972`	B	2: admin VV (carbon vv_do_topic not declared)				
@@ -1084,15 +1077,10 @@ not-translated s72		`tgui-panel/verbs/CommandBar.tsx`, `ping`, `audio` (Now Play
 not-translated s72		chat.md 3's Radio list and Message button	B	2: interface: the chat window's leftovers (was LO21; D359)			chat.md 3; godot/scripts/Hud/ChatWindow.cs	
 not-translated s72		tgui-core `Icon` (outline names, `-o`: Font Awesome's regular face; tg's `tg-` i	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui-core Icon; godot/scripts/Hud/Tgui/TguiTheme.cs	
 not-translated s73		the blackbox's broadcast count	C	blackbox statistics (LogBroadcast)				
-not-translated s73		`__HELPERS/priority_announce.dm:119`	A	command report printout at the comms consoles left out (priority_announce.cs:13); consoles live	command report printout		__HELPERS/priority_announce.dm:119; __HELPERS/priority_announce.cs	LO12
 not-translated s73		`controllers/subsystem/processing/station.dm:29`	SITE	station.dm:29 site (parallax)				
 not-translated s73		`modules/assembly/signaler.dm:177`	C	the beep line's chat icon (icon2html: the chat icons, as at the other icon2html sites); the suicide (LO9) and the mail press are translated	item suicide acts		signaler.dm:32; modules/assembly/signaler.cs	
 not-translated s73		`code/modules/mob/living/blood_types.dm:311`	SITE	blood_types.dm:311 site (easy_ignite)				
-not-translated s74		the other `file_system/programs/*.dm`	A	66 NtOS programs live; betting, nanopaint, restock tracker, maintenance camera still inert	NtOS remaining apps		modular_computers/file_system/programs; (generated)	LO12
-not-translated s74		`computer.dm:935`, `:949`, `:1087`, `computer_files.dm:88`, `:108`, `:128`, `pro	A	photo scan-in and computer disk file ops still NotTranslated; disks live	NtOS disks		computer.dm:935,:949,:1087, file_browser.dm; modular_computers/**	LO12
-not-translated s74		`computer_ui.dm:172`	A	NtOS flashlight colour still NotTranslated; tgui_color_picker translated now	NtOS flashlight colour		computer_ui.dm:172; computer_ui.cs	LO12
 not-translated s74		`pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, 	B	4: antag: detomatix virus disks, rigged PDA; silicon camera picture				
-not-translated s74		`file_browser.dm` `try_print`	A	NtOS try_print still NotTranslated; the printer and paper live (gaps S3)	NtOS printing		file_browser.dm try_print; modular_computers.cs	LO12
 not-translated s74		`__HELPERS/chat_filter.dm:67`, `:79`	B	2: chat word filter config (LoadChatFilter, /regex)				
 not-translated s74		`modules/emoji/emoji_parse.dm:7`, `:39`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s75		`carbon/human/human.dm:871-891`, `datums/components/riding/riding_mob.dm`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
@@ -1120,7 +1108,6 @@ not-translated s79		the polls, the interview (observing from the lobby: M10x sli
 not-translated s79		the other species features (the hair, facial hair, underwear and eyes, the chara	B	3: character: species features page (lizard, felinid features)				
 not-translated s79		the persistent scars (BYOND's `/savefile`), the service awards (the bank account	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s79		the title screens of the config (SStitle; the default title is drawn) and the lo	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			SStitle; lobby_menu.cs, the sound tool	
-not-translated s80		the round-start command report's logo picture (the report itself with SSdynamic'	A	round-start command report's logo picture	command report logo		datums/communications.dm; datums/communications.cs	LO12
 not-translated s80		the shuttle manipulator (the shuttle purchases came with gaps CM1, section 200; 	B	2: admin shuttle manipulator				
 not-translated s80		the console's ninja drain and battlecruiser card, the cross-server messages (the	B	4: antag: ninja drain, nukies' battlecruiser card; cross-server messages (C)				
 not-translated s80		the talk logs, the admins' links and the requests manager of the console and the	B	2: admin logs, links and requests manager				
@@ -1182,7 +1169,6 @@ not-translated s103		`code/modules/vending/vendor/tilting.dm:234`	SITE	tilting.d
 not-translated s103		`code/modules/asset_cache/assets/vending.dm`	C	DV44: vending sprite sheet				
 not-translated s103		`code/modules/vending/wardrobes.dm:37`	SITE	wardrobes.dm:37 site (mothroach AI; mothroach live now)				
 not-translated s103		`code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/rui	A	custom vendor (players' stock and prices) still inert; economy ported. Runic vendor waits for 4: wizard	custom vendor		vending/custom.dm; (inert)	LO13
-not-translated s103		`modules/modular_computers/file_system/programs/restock_tracker.dm`	A	NtosRestock program still inert	NtOS remaining apps		programs/restock_tracker.dm; (inert)	LO12
 not-translated s105		`code/modules/clothing/suits/wintercoats.dm:551`, `:564`, `suits/jobs.dm:471`	SITE	wintercoats.dm:551, :564, suits/jobs.dm:471 sites (emissive DV12)				
 not-translated s105		`code/modules/clothing/head/soft_caps.dm:24`	B	2: verb menu (Flip cap verb; the alt-click flip translated)				
 not-translated s105		`code/game/gamemodes/objective_items.dm:267`, `:437`	B	4: antag: traitor stealing objectives (lawyer's badge, captain's medal)				
@@ -1349,7 +1335,6 @@ not-translated s136		plushes.dm:237	SITE
 not-translated s136		edit_complainer.dm:19	B	2: admin VV (COMSIG_GLOB_VAR_EDIT)				
 not-translated s136		alternate_appearance.dm:126	SITE					
 not-translated s136		pda.dm:209-224	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
-not-translated s136		file_browser.dm:178	A	photography ported (DV685, PNG pictures); PRG_usbprint/PRG_print NotTranslated, /datum/computer_file/image inert	NtOS image files		file_browser.dm:177-178; programs/file_browser.cs	LO12
 not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s120		others.dm:1158	SITE					
 not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST)				
@@ -1449,7 +1434,6 @@ not-translated s163		code/modules/transport/tram/tram_controller.dm:765	C	3D sou
 not-translated s163		code/modules/transport/admin.dm	B	2: admin verbs (tram reset)				
 not-translated s163		the emissive overlays of the cabinet, the rectifier, the controls, the signs, th	C	DV12: emissives				
 not-translated s164		maintenance/themes.dm:44	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
-not-translated s164		maintenance/camera.dm, nanopaint.dm, file_system/image_file.dm	A	photography ported (DV685); camera app and NanoPaint image files (computer_file/image, camera, nanopaint inert)	NtOS image files		maintenance/camera.dm, nanopaint.dm, file_system/image_file.dm; (inert)	LO12
 not-translated s164		virtual_pet.dm:193-198	SITE					
 not-translated s164		virtual_pet.dm:453, :505-507	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s164		mafia/controller.dm:403-409	SITE					
@@ -1474,7 +1458,6 @@ not-translated s170		market_telepad.dm:275	B	2: admin ghost AI (isAdminGhostAI)
 not-translated s170		spy_bounty.dm:228	B	4: antag: spy				
 not-translated s170		events/market_crash.dm, admin_verbs new_blackmarket_item	B	2: admin verbs (new black market item); /datum/round_event/market_crash is live				
 not-translated s170		crafting/recipes/radio_containing.dm (the black market uplink), disk/computer/bl	A	black market disk live; the uplink's crafting recipe (radio_containing.dm) not ported	black market uplink recipe		crafting/recipes/radio_containing.dm; (inert)	LO23
-not-translated s170		restock_tracker.dm	A	cargo and vending ported; restock tracker app (ui_data not declared)	restock tracker		restock_tracker.dm:13; (none)	LO12
 not-translated s171		newscaster_data.dm:275, the windows' <Image>	SITE					
 not-translated s171		newscaster_data.dm:193-199, :229-235, newscaster_machine.dm:687-707, :717-735	C	one server: no linked servers (send2otherserver) and admin links never				
 not-translated s171		newspaper.dm:105, :154, :165	C	FOV cone (2D presentation)				
@@ -1557,7 +1540,6 @@ not-translated s198		security.dm:228, :240, :258, :265, warrant.dm:132, carbon/h
 not-translated s198		computer/records/records.dm:11	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s198		effects/wanted_poster.dm:71 (DV498)	A	the wanted poster's picture size (DV498; allowed by D359)	wanted poster			LO29
 not-translated s198		effects/wanted_poster.dm:76-78	C	D104: the port's /icon holds one state				
-not-translated s198		computer/records/records.dm:137-160	A	photos are PNG pictures (DV685); the records window, photos and poster mugshot still draw a mob appearance	photo records preview		records.dm:137-160; records.cs, client MapPicture	LO12
 not-translated s198		modules_ninja.dm:222, :232, :246	B	4: antag: ninja				
 not-translated s199		machinery/teleporter.dm:87-88	A	/datum/species/moth is live and holidays are on: the Moth Week jump can make a moth	holiday reads		teleporter.dm:87-88; game/machinery/teleporter.cs	LO13
 not-translated s201		antagonists/blood_worm/blood_worm_mob.dm:285	B	4: antag: blood worms				
@@ -1702,7 +1684,6 @@ not-translated s232		wiremod/components/admin/proccall.dm	B	2: admin proc call
 not-translated s232		wiremod/components/admin/sdql.dm	C	SDQL2 not ported (admin query language)				
 not-translated s232		wiremod/shell/airlock.dm:43 (isAdminGhostAI)	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s232		the shells' 3D models	C	models: required-models.md (circuit shells)				
-not-translated s233		wiremod/components/action/camera.dm:62-120 (circuit_component/mod_program/camera	A	photography ported (DV685); the camera app's circuit component waits for NtOS image files	NtOS image files		wiremod/components/action/camera.dm:62-120; (inert)	LO12
 not-translated s233		messenger_program.dm:633-636	C	logs (talk log)				
 not-translated s233		the BCI's and the circuit implant's 3D model	C	models: required-models.md (BCI chip)				
 not-translated s234		kheiral_cuffs.dm:103-110	C	DV12: emissives				

@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // The whole file (M9 slice E: the PDA messenger): the messenger app, its contacts by job or name, its chats, its NtosMessenger
 // window, sending a message through telecomms (the message server), receiving it with the PDA's ring and the chat line with its
 // (Reply) link, the quick reply and the mass message of the captain's and the lawyer's PDAs. Left out with a comment or a marked
-// leaf: the photos (the image files and their assets: the camera), the silicons' photo and their AI tracking link, the talk log
+// leaf: the silicons' photo (their camera's picture) and their AI tracking link, the talk log
 // and the bomber log with the shell circuit's sender in its tag (the logs, M10). The virus disks' send and the rigged messages (the
 // Detomatix disk, its explode choice) came with syndicate G3d (D316). The var block is generated (D111).
 
@@ -147,7 +147,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
     public virtual void update_pictures_for_all()
     {
         // SSassets.transport.send_assets(window.user, get_picture_assets()) for each open window: the asset transport is the client's
-        // (DV44), and no photo exists (the camera)
+        // (DV44), which is sent each picture's image as the world makes it
     }
 
     /// Set the ringtone if possible. Also handles encoding.
@@ -435,10 +435,15 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
         if (!issilicon(user))
         {
             DmList stored_photos = Dm.list();
-            // for(var/datum/computer_file/image/image_file in computer.stored_files) ... (:370-374): the image files (the camera): none
+            foreach (datum_computer_file_image image_file in Dm.each<datum_computer_file_image>(computer.stored_files))
+            {
+                Dm.append(ref stored_photos, Dm.list(Dm.list(
+                    Dm.kv("uid", image_file.uid),
+                    Dm.kv("path", datum_computer_file_image.dm_picture_asset_url(image_file.image_name)))));
+            }
             data["stored_photos"] = stored_photos;
         }
-        data["selected_photo_path"] = null; // selected_image's asset url: the photos (the camera)
+        data["selected_photo_path"] = selected_image != null ? datum_computer_file_image.dm_picture_asset_url(selected_image) : null;
         data["on_spam_cooldown"] = !can_send_everyone_message() ? TRUE : FALSE;
 
         if (computer.inserted_disk is obj_item_disk_computer_virus)

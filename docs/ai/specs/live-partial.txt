@@ -256,7 +256,6 @@
 
 ## M9 slice E (PDA, NtOS, messenger, crew manifest, message server)
 # The modular computers, PDAs, their programs, the message server and its monitor made live: the procs left for later.
-/datum/computer_file/program/filemanager	try_print	M10+	deferred	printing from NtOS (the parity tier after M10)
 
 
 ## M10 slice G (D272): shuttles
@@ -505,7 +504,6 @@
 /datum/controller/subsystem/verbs	serialize_verb	M10+	deferred	the tgui panel's entry of a verb (the port's stat panel is the replicated command verb list, ClientSeam.Verbs.cs)
 
 ## Silicons SI4d (D326): the paintings, the canvases and the AI portrait picker.
-/datum/sprite_editor_workspace	to_icon	M10+	deferred	the NanoPaint program's image files (a workspace as an icon: the modular computers' image data is not ported)
 
 ## Silicons SI6 (D326): the pAI, its card and the ghost menu.
 /obj/item/pai_card	vv_edit_var	M10+	deferred	admin variable editing (a screen image set by VV redraws the card, M10+)

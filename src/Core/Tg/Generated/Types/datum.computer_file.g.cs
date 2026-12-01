@@ -177,9 +177,9 @@ public partial class datum_computer_file_program_atmosscan
     }
 }
 
-// tg: code/modules/modular_computers/file_system/programs/betting.dm:9
-[DmPath("/datum/computer_file/program/betting"), DmGeneratedOnly, DmInert]
-public partial class datum_computer_file_program_betting : datum_computer_file_program
+// tg: code/modules/modular_computers/file_system/programs/betting.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/computer_file/program/betting")]
+public partial class datum_computer_file_program_betting
 {
     public datum_active_bet created_bet; // tg: code/modules/modular_computers/file_system/programs/betting.dm:21
 
@@ -606,9 +606,9 @@ public partial class datum_computer_file_program_mafia
     }
 }
 
-// tg: code/modules/modular_computers/file_system/programs/nanopaint.dm:10
-[DmPath("/datum/computer_file/program/nanopaint"), DmGeneratedOnly, DmInert]
-public partial class datum_computer_file_program_nanopaint : datum_computer_file_program
+// tg: code/modules/modular_computers/file_system/programs/nanopaint.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/computer_file/program/nanopaint")]
+public partial class datum_computer_file_program_nanopaint
 {
     public datum_weakref backing_file; // tg: code/modules/modular_computers/file_system/programs/nanopaint.dm:20
     public object opened_file_name; // tg: code/modules/modular_computers/file_system/programs/nanopaint.dm:22
@@ -995,9 +995,9 @@ public partial class datum_computer_file_program_records_security : datum_comput
     }
 }
 
-// tg: code/modules/modular_computers/file_system/programs/restock_tracker.dm:2
-[DmPath("/datum/computer_file/program/restock_tracker"), DmGeneratedOnly, DmInert]
-public partial class datum_computer_file_program_restock_tracker : datum_computer_file_program
+// tg: code/modules/modular_computers/file_system/programs/restock_tracker.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/computer_file/program/restock_tracker")]
+public partial class datum_computer_file_program_restock_tracker
 {
     // tg: code/modules/modular_computers/file_system/programs/restock_tracker.dm:2
     public datum_computer_file_program_restock_tracker()
@@ -1500,9 +1500,9 @@ public partial class datum_computer_file_program_maintenance : datum_computer_fi
     }
 }
 
-// tg: code/modules/modular_computers/file_system/programs/maintenance/camera.dm:2
-[DmPath("/datum/computer_file/program/maintenance/camera"), DmGeneratedOnly, DmInert]
-public partial class datum_computer_file_program_maintenance_camera : datum_computer_file_program_maintenance
+// tg: code/modules/modular_computers/file_system/programs/maintenance/camera.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/computer_file/program/maintenance/camera")]
+public partial class datum_computer_file_program_maintenance_camera
 {
     public obj_item_camera_app internal_camera; // tg: code/modules/modular_computers/file_system/programs/maintenance/camera.dm:14
     public datum_picture internal_picture; // tg: code/modules/modular_computers/file_system/programs/maintenance/camera.dm:16
@@ -1827,9 +1827,9 @@ public partial class datum_computer_file_data_ordnance_gaseous
     }
 }
 
-// tg: code/modules/modular_computers/file_system/data.dm:90
-[DmPath("/datum/computer_file/data/paint_project"), DmGeneratedOnly, DmInert]
-public partial class datum_computer_file_data_paint_project : datum_computer_file_data
+// tg: code/modules/modular_computers/file_system/data.dm:90 (the var block of a hand-written class)
+[DmPath("/datum/computer_file/data/paint_project")]
+public partial class datum_computer_file_data_paint_project
 {
     public datum_sprite_editor_workspace workspace; // tg: code/modules/modular_computers/file_system/data.dm:92
     public object source_photo_or_painting; // tg: code/modules/modular_computers/file_system/data.dm:94
@@ -1841,9 +1841,9 @@ public partial class datum_computer_file_data_paint_project : datum_computer_fil
     }
 }
 
-// tg: code/modules/modular_computers/file_system/image_file.dm:6
-[DmPath("/datum/computer_file/image"), DmGeneratedOnly, DmInert]
-public partial class datum_computer_file_image : datum_computer_file
+// tg: code/modules/modular_computers/file_system/image_file.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/computer_file/image")]
+public partial class datum_computer_file_image
 {
     public icon stored_icon; // tg: code/modules/modular_computers/file_system/image_file.dm:9
     public mutable_appearance ref_appearance; // tg: code/modules/modular_computers/file_system/image_file.dm:12

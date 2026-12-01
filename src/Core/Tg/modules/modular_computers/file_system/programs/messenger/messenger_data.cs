@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (M9 slice E: the PDA messenger): the registered messengers sorted by job and by name, a chat and a message. A
-// message's photo (photo_name) is always null: the camera's photos are not ported. The var blocks are generated (D111).
+// The whole file (M9 slice E: the PDA messenger): the registered messengers sorted by job and by name, a chat and a message with its
+// photo (an NtOS picture's asset name). The var blocks are generated (D111).
 
 public partial class datum_controller_global_vars
 {
@@ -229,8 +229,7 @@ public partial class datum_pda_message : datum
         DmList data = Dm.list();
         data["message"] = message;
         data["outgoing"] = outgoing;
-        // photo_name ? SSassets.transport.get_asset_url(photo_name) : null: the photos (the camera) are not ported, so a message has none
-        data["photo_path"] = null;
+        data["photo_path"] = photo_name != null ? datum_computer_file_image.dm_picture_asset_url(photo_name) : null; // SSassets.transport.get_asset_url
         data["everyone"] = everyone;
         data["timestamp"] = timestamp;
         return data;

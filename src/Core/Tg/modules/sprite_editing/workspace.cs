@@ -9,8 +9,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Silicons SI4d (D326): the whole file but to_icon (the NanoPaint program's image files, a live-partial row: the modular computers' image
-// data is not ported). The var block is generated.
+// Silicons SI4d (D326): the whole file, with to_icon (NanoPaint's PNG files). The var block is generated.
+// DEVIATION(DV844): to_icon draws the workspace's picture on the server, its layers laid over each other in a PNG the world keeps (tg:
+// rust-g writes each layer's frames into a DMI grid and universal icons blend them); the port's runtime images are single pictures, so a
+// workspace of more than one direction gives its south frame (NanoPaint's, the only caller, have one).
 
 // tg: code/modules/sprite_editing/workspace.dm:1
 public partial class datum_sprite_editor_workspace : datum
@@ -380,5 +382,55 @@ public partial class datum_sprite_editor_workspace : datum
     {
         dir ??= SOUTH;
         return ((DmList)((DmList)layers[1])["data"])[Dm.text("[]", dir)] as DmList;
+    }
+
+    // tg: code/modules/sprite_editing/workspace.dm:271
+    public virtual object to_icon()
+    {
+        int w = (int)Dm.num(width), h = (int)Dm.num(height);
+        var rgba = new uint[w * h];
+        foreach (DmList layer in Dm.each<DmList>(layers))
+        {
+            if (((DmList)layer["data"])[Dm.text("[]", SOUTH)] is not DmList frame) // DV844: the south frame
+                continue;
+            for (int y = 1; y <= h; y++) // row 1 is the top
+            {
+                if (frame[y] is not DmList row)
+                    continue;
+                for (int x = 1; x <= w; x++)
+                {
+                    uint top = Rgba(row[x]);
+                    int i = (y - 1) * w + x - 1;
+                    rgba[i] = Over(top, rgba[i]);
+                }
+            }
+        }
+        byte[] png = DmPng.Encode(w, h, rgba);
+        string key = DmShim.icon.RuntimePrefix + Convert.ToHexString(System.Security.Cryptography.MD5.HashData(png)).ToLowerInvariant() + ".png";
+        DmWorldState.Current.AddRuntimeResource(key, png);
+        return Dm.icon(Dm.resource(key));
+    }
+
+    // A "#rrggbb" or "#rrggbbaa" colour as RGBA, 8 bits each; anything else is transparent
+    private static uint Rgba(object color)
+    {
+        string c = color as string;
+        if (c == null || c.Length is not (7 or 9) || c[0] != '#'
+            || !uint.TryParse(c.AsSpan(1), System.Globalization.NumberStyles.HexNumber, System.Globalization.CultureInfo.InvariantCulture, out uint value))
+            return 0;
+        return c.Length == 7 ? value << 8 | 0xFF : value;
+    }
+
+    // ICON_OVERLAY of one pixel over another (straight alpha)
+    private static uint Over(uint top, uint under)
+    {
+        uint ta = top & 0xFF, ua = under & 0xFF;
+        if (ta == 255 || ua == 0)
+            return top;
+        if (ta == 0)
+            return under;
+        uint oa = ta + ua * (255 - ta) / 255;
+        uint Mix(int shift) => ((((top >> shift) & 0xFF) * ta + ((under >> shift) & 0xFF) * ua * (255 - ta) / 255) + oa / 2) / oa;
+        return Mix(24) << 24 | Mix(16) << 16 | Mix(8) << 8 | oa;
     }
 }

@@ -402,7 +402,6 @@ C4's embed chance), and tg's chat links reach `Topic` (D154, protocol version 24
 | Where (tg) | What | Called from | Milestone that translates it | Port file |
 |---|---|---|---|---|
 | `code/modules/surgery/bodyparts/_bodyparts.dm:451`; `code/modules/mob/living/carbon/carbon_defense.dm:425` | `icon2html` of an embedded object in the self-check's line (`Dm.Deferred`; the chat is text) | the self-check of a limb with an embedded object | M9 (chat icons) | `modules/surgery/bodyparts/_bodyparts.cs`, `modules/mob/living/carbon/carbon_defense.cs` |
-| `code/modules/mob/living/carbon/carbon.dm:141` | the carbon's `Topic` key `show_paper_note` (the paper's `show_through_camera`; `Dm.NotTranslated`) | a paper note shown through a camera, which the port does not send | the AI and the cameras (paper itself is live since gaps S3) | `modules/mob/living/carbon/carbon.cs` |
 | `code/modules/client/client_procs.dm:37-160` | tg's `/client/Topic` itself: its per-minute and per-second topic limits (the click bucket instead, DV59), its asset cache, tgui (D148's own action), admin PM, ticket, message, command bar and VV keys (the transports and tools the port replaces, rules 13) | a chat link (`ClientSeam.Topic` runs its `usr` check, its `_src_=usr` and the `src` datum's `Topic`) | not translated (rules 13, D154) | `Infrastructure/ClientSeam.Topic.cs` |
 
 ## 21. Dismemberment left for later (M6 slice 4, 2026-10-17)
@@ -1155,7 +1154,6 @@ and `convert_integer_to_words` (`__HELPERS/text.dm`), `_globalvars/lists/strings
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | the blackbox's broadcast count | `SSblackbox.LogBroadcast(frequency)` of a broadcast (`broadcasting.dm:201`, the statistics; the telecomms and announcement game logs are written, gaps A1b) | a broadcast | M10 | `game/machinery/telecomms/broadcasting.cs` |
-| `__HELPERS/priority_announce.dm:119` | the command report's printout at the communications consoles (the announcements' newscaster articles came with silicons SI6b) | a command report | M10 (the communications console) | `__HELPERS/priority_announce.cs` |
 | `controllers/subsystem/processing/station.dm:29` | the parallax layer's global effects (`SSparallax.post_station_setup`: the radioactive nebula's green starlight; the station traits came with gaps R2) | the round start | the 3D space view (no parallax) | `controllers/subsystem/processing/station.cs` |
 | `modules/assembly/signaler.dm:177` | the beep line's chat icon (`icon2html`; the suicide and the traitor mail's press are translated) | the chat icons | the chat icons (section 76) | `modules/assembly/signaler.cs` |
 
@@ -1171,11 +1169,7 @@ the PDA presets (`role_tablet_presets.dm`), `file_system/computer_file.dm`, `pro
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| the other `file_system/programs/*.dm` | the apps a PDA or computer installs beyond the six above and the job apps of gaps S4 (section 164) (NT Pay, D255; robot control, the maintenance and antagonist apps): generated-only and inert; running one shows the client's placeholder for an untranslated window | NtOS's program list | with their machines and systems (M10+) | (none) |
-| `computer.dm:935`, `:949`, `:1087`, `computer_files.dm:88`, `:108`, `:128`, `program.dm:97`, `file_browser.dm:121`, `:177`, `:259`, `role_tablet_presets.dm:415` | a photo scanned in, the computer disks and their files (`Dm.NotTranslated`; the printer and its paper came with gaps S3) | a PDA's item interaction, the file manager | after the core version (the camera, the disks) | `modular_computers/**` |
-| `computer_ui.dm:172` | the flashlight's colour (`tgui_color_picker`) | NtOS's main menu | with the colour input (D261) | `computer_ui.cs` |
 | `pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, `message.dm` `emag_act` | the detomatix and other virus disks, a rigged PDA's explosion, a silicon's camera picture, the message monitor's emag | antagonists, silicons | M10+ | `pda.cs`, `messenger_program.cs`, `message.cs` |
-| `file_browser.dm` `try_print` | printing from NtOS | the file manager | M10, after the core version | `modular_computers.cs` |
 | `__HELPERS/chat_filter.dm:67`, `:79` | the PDA word filter's regexes (the filter config is not loaded) | a PDA message | with the config's filters | `__HELPERS/chat_filter.cs` |
 | `modules/emoji/emoji_parse.dm:7`, `:39` | emoji in a PDA message (the chat's emoji sprite sheet) | a message with `:emoji:` | with the chat icons (later, by the owner) | `modules/emoji/emoji_parse.cs` |
 
@@ -1299,7 +1293,6 @@ Not translated, each recorded at its site:
 
 | What | When | Where |
 |---|---|---|
-| the round-start command report's logo picture (the report itself with SSdynamic's threat advisory: syndicate A3, section 132; its station goals: gaps R1, section 182; its station traits: gaps R2, section 184) | M10 | `datums/communications.cs` |
 | the shuttle manipulator (the shuttle purchases came with gaps CM1, section 200; the navigation computers' dock overlap and hidden turfs with syndicate N1c) | after M10 | `shuttle.cs` |
 | the console's ninja drain and battlecruiser card, the cross-server messages (the emag came with G1a; the hacks, the syndicate console, the nuke codes and the spare ID safe codes with gaps CM1: section 200 lists what is left) | after M10 (antagonists, other servers) | `communications.cs` (live-partial stubs) |
 | the talk logs, the admins' links and the requests manager of the console and the shuttle calls | M10+ (the admin logs and panels, section 83) | `communications.cs`, `datums/communications.cs`, `pray.cs`, `supply.cs` |
@@ -1664,7 +1657,6 @@ vendor of Meta, 92 machines), 7 left inert. The live-partial rows are in `live-p
 | `code/modules/asset_cache/assets/vending.dm` | the vending sprite sheet (DEVIATION DV44): `collect_records_for_static_data` gives a GAGS product its client-composed GAGS name (DV19) and tg's preview state, and a coloured icon its icon and state, drawn without the colour | the Vending window | (DV44) | `modules/vending/vendor/ui_data.cs` |
 | `code/modules/vending/wardrobes.dm:37` | `take_damage`: the mothroaches flee through their AI's blackboard (`Dm.Deferred`; the mothroach is inert, the creatures' AI is C1); they still leave the wardrobe | a damaged wardrobe with mothroaches (5% of rounds, one wardrobe) | C1 | `modules/vending/wardrobes.cs` |
 | `code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/ruins/objects_and_mobs/museum.dm:162` | inert types, none on Meta: the custom vendor and its greed and unbreakable subtypes (players' own stock and prices; the economy came with gaps P4a, the vendor waits for its own package), the runic vendor (the wizard), the subtype vendor (admin), the museum's hotdog vendor | an admin spawn | their own package, the antagonists, the gulag | (inert) |
-| `modules/modular_computers/file_system/programs/restock_tracker.dm` | the NtosRestock program (the vendors' restock tracker; the Coupon Master came with gaps P4b) | a PDA, the cargo interfacing console | the PDA's apps | (inert) |
 
 ## 105. The clothing every job starts in (J1, D298)
 
@@ -2146,7 +2138,6 @@ blood-red sneaksuit of `under/syndicate.dm`. Stage G3d: `modules/cards` whole (t
 | `edit_complainer.dm:19` | the awakened plushie listens for `COMSIG_GLOB_VAR_EDIT`, which only the admins' variable editor sends (not ported): it says nothing yet | an admin's var edit | the admin tools (M10+) | `edit_complainer.cs` |
 | `alternate_appearance.dm:126` | the ghost version of the `basic/everyone` appearance (the cutout's disguise): ghosts see the holder (section 56's leaf) | a ghost near a disguised holder | M10+ | `alternate_appearance.cs` |
 | `pda.dm:209-224` | the target's clickbait achievement (comments) | a rigged PDA opened | the achievements (M10+) | `pda.cs` |
-| `file_browser.dm:178` | printing an image file from a data disk (`PRG_usbprint`; `Dm.NotTranslated`): no image file exists | a photo on a data disk | the camera (M10+) | `file_browser.cs` |
 
 ## 121. The cybernetic implants (P6, D298)
 
@@ -2791,7 +2782,6 @@ Translated (S4d, Mafia): `modules/mafia` whole (the controller with its phases, 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `maintenance/themes.dm:44` | the PDA theme's progress award, which keeps a found theme for later rounds (`give_award`, a comment) | installing a maintenance theme | the achievements (M10) | `maintenance/themes.cs` |
-| `maintenance/camera.dm`, `nanopaint.dm`, `file_system/image_file.dm` | the camera app and NanoPaint: a photo or painting as an image file (`icon2base64`: the server reads no .dmi, D104) | a maintenance disk's camera, NanoPaint | with NtOS's image files | (inert) |
 | `virtual_pet.dm:193-198` | a photo the pet takes saved as the PDA's image file (`on_photo_captured`, a `Dm.Deferred` leaf: NtOS's image files, `icon2base64`) | the Orbie's take-photo command at level 3 | with NtOS's image files | `programs/virtual_pet.cs` |
 | `virtual_pet.dm:453`, `:505-507` | the hats locked behind achievements (`SSachievements`, `get_award_status`) | a hat chosen | the achievements (M10) | `programs/virtual_pet.cs` |
 | `mafia/controller.dm:403-409` | the achievements a role wins (`award_role`: `give_award`, a `Dm.Deferred` leaf) | a game won | the achievements (M10) | `modules/mafia/controller.cs` |
@@ -2903,7 +2893,6 @@ windows. DV419.
 | `spy_bounty.dm:228` | the spies' fenced goods: `/datum/market_item/stolen_good` is translated, but no spy steals one | a spy's bounty | the spy (antagonists) | `modules/cargo/markets/market_items/stolen_goods.cs` |
 | `events/market_crash.dm`, `admin_verbs` `new_blackmarket_item` | the market crash event and the admin's new black market item | the random events, an admin | the random events, admin tooling | (inert) |
 | `crafting/recipes/radio_containing.dm` (the black market uplink), `disk/computer/black_market` | the uplink's crafting recipe and the black market app disk | crafting, a black market disk | crafting, the PDA apps | (inert) |
-| `restock_tracker.dm` | the cargo console's restock tracker app (stored, generated-only; the bounty board came with silicons SI6b) | the cargo interfacing console | the vending restock | (none) |
 
 ## 171. The newscaster (silicons SI6b, D326)
 
@@ -3414,7 +3403,6 @@ pictures; the list defines `PHYSICAL_STATUSES`, `MENTAL_STATUSES` and `WANTED_ST
 | `computer/records/records.dm:11` | `isAdminGhostAI`: an admin ghost or AI's view of a console it is not logged in to | an admin observing | with the admin tools | `game/machinery/computer/records/records.cs` |
 | `effects/wanted_poster.dm:71` (DV498) | the mugshot on a hung wanted or missing poster: its overlay's recipe, a dressed human's flat picture shifted and cropped, is longer than a resource (512 bytes, `Limits.MaxResourceBytes`), so the poster shows its paper and header only (the rolled poster is tg's sprite) | hanging a printed poster | the owner's choice: a larger resource cap or flat pictures carried another way | `game/objects/effects/wanted_poster.cs` |
 | `effects/wanted_poster.dm:76-78` | the poster's own `wanted`, `poster_being_set` and `poster_ripped` states (`Insert`): the port's `/icon` holds one state (D104), so the hanging flick of a printed poster shows nothing | hanging or ripping a printed poster | with icon states in the recipes (D104) | `game/objects/effects/wanted_poster.cs` |
-| `computer/records/records.dm:137-160` | a record made from a photo: translated; the record's `character_appearance` is the photo's image (DV685, section 257), but the records window's preview, photos and poster mugshot draw a mob's appearance (the client's MapPicture), not a picture, so they stay blank | a photo given to a records console | with the camera's image | `game/machinery/computer/records/records.cs` |
 | `modules_ninja.dm:222`, `:232`, `:246` | the space ninja's drain and hack of the security records (live-partial rows of section "Gaps SC2") | a ninja's hacker module on the console | M10+ (antagonists, D333) | (generated stubs) |
 
 ## 199. The teleporter (gaps TP1, D333)
@@ -4235,7 +4223,6 @@ receiving computer, not the sender's, for a messenger's device; the radar compon
 the implanter's `close_machine` takes the user as its density. No new adaptation. Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `wiremod/components/action/camera.dm:62-120` (`circuit_component/mod_program/camera`) | the camera app's circuit component: the app (`programs/maintenance/camera.dm`) waits for NtOS's image files (section 164) | a circuit in a computer with the camera app | with NtOS's image files | (inert) |
 | `messenger_program.dm:633-636` | the circuit sender's creator in the PDA message's talk log tag (`shell_addendum`): the talk log | a circuit's PDA message | the logs (M10) | `programs/messenger/messenger_program.cs` |
 | the BCI's and the circuit implant's 3D model | the chip keeps tg's sprite (`circuits.dmi` state `bci`) until its model is made (required-models.md); the implanter has its model (`machines/medical_wave/bci_implanter.glb`) | a BCI in hand or on the floor | the 3D models | — |
 ## 234. The Lavaland shuttles' flights and the mining gear (gaps LV1, D339, D353)

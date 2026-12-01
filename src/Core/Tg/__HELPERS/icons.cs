@@ -9,13 +9,33 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only center_image (M7x slice D: the shotguns' 64x64 inhands), GrayScale and ColorTone (M7 husks: the husk's limbs, _bodyparts.dm:1488), icon_exists and BlendRGB (M5 slice 2: the materials' colours; its rgb_gradient is not in the shim) and get_icon_dimensions (M8y slice A: the buckled alert's icon), generate_icon_alpha_mask and copy_appearance_filter_overlays (syndicate campaign D316: the greenscreen display) and get_small_overlay (silicons SI2) and get_flat_human_icon (gaps B1: the imaginary friend's picture, DV440) and GetColors (gaps H2: the custom food's filling colour) translated (M2 F1: update_worn_undersuit asks whether a species' uniform file has the
+// PARTIAL: only center_image (M7x slice D: the shotguns' 64x64 inhands), GrayScale and ColorTone (M7 husks: the husk's limbs, _bodyparts.dm:1488), icon_exists and BlendRGB (M5 slice 2: the materials' colours; its rgb_gradient is not in the shim) and get_icon_dimensions (M8y slice A: the buckled alert's icon), generate_icon_alpha_mask and copy_appearance_filter_overlays (syndicate campaign D316: the greenscreen display) and get_small_overlay (silicons SI2) and get_flat_human_icon (gaps B1: the imaginary friend's picture, DV440) and GetColors (gaps H2: the custom food's filling colour) and fill_grid_from_icon (NanoPaint's PNG files, of the world's own PNGs) translated (M2 F1: update_worn_undersuit asks whether a species' uniform file has the
 // jumpsuit's state). The icon procs of the file (blending, colouring, flattening, the icon state caches,
 // the dimension lookups) render icons on the server, which the port leaves to the client (D104): they come with the
 // presentation work that needs them, or not at all.
 
 public static partial class GlobalProcs
 {
+    /**
+     * Copies the pixel colors from the passed in icon `I` to the 2d list `grid`
+     */
+    // tg: code/__HELPERS/icons.dm:1421
+    public static void fill_grid_from_icon(DmList grid, icon I)
+    {
+        float width = I.Width();
+        float height = I.Height();
+        for (int x = 1; x <= width; x++)
+        {
+            for (int y = 1; y <= height; y++)
+            {
+                object pixel = I.GetPixel(x, height + 1 - y);
+                if (Dm.length(pixel) == 7)
+                    pixel = Dm.str(pixel) + "ff";
+                ((DmList)grid[y])[x] = pixel;
+            }
+        }
+    }
+
     /**
      * Centers a (usually larger) image around the middle of the tile: offsets it so that its bottom left corner is shifted by half of the
      * size it has over a tile, so an inhand sprite of 64x64 or 96x96 stands on the holder's middle.

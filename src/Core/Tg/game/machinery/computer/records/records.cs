@@ -167,7 +167,7 @@ public partial class obj_machinery_computer_records : obj_machinery_computer
     // tg: code/game/machinery/computer/records/records.dm:120
     public virtual async DmTask update_preview(mob user = null, object assigned_view = null, datum_record_crew target = null, datum_tgui_window window = null)
     {
-        mutable_appearance preview = Dm.@new<mutable_appearance>(target.character_appearance);
+        mutable_appearance preview = Dm.@new<mutable_appearance>(dm_preview_look(target.character_appearance));
         Dm.append(ref preview.underlays, mutable_appearance(Dm.resource("icons/effects/effects.dmi"), "static_base", alpha: 20));
         // preview.add_overlay(...): /image/proc/add_overlay(x) is `overlays |= x` (controllers/subsystem/overlays.dm:113)
         Dm.combine(ref preview.overlays, mutable_appearance(generate_icon_alpha_mask(Dm.resource("icons/effects/effects.dmi"), "scanline"), alpha: 20));
@@ -180,6 +180,20 @@ public partial class obj_machinery_computer_records : obj_machinery_computer
         }
 
         old_view.appearance = preview.appearance;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV842): a record made from a photo has the photo's image as its appearance (insert_new_record), which is drawn at 64
+    /// pixels a tile (DV685); the preview shows it at the tile's 32 pixels, as tg's 32 x 32 photo fills the preview's tile. A mob's
+    /// appearance is the preview as it is.
+    /// </summary>
+    public static object dm_preview_look(object character_appearance)
+    {
+        if (character_appearance is not icon photo_image || (photo_image.Width() <= ICON_SIZE_X && photo_image.Height() <= ICON_SIZE_Y))
+            return character_appearance;
+        icon small = Dm.icon(photo_image);
+        small.Scale(ICON_SIZE_X, ICON_SIZE_Y);
+        return small;
     }
 
     /// Expunges info from a record.

@@ -12,11 +12,31 @@ Prefer **low-poly geometry**. Use as few polygons as will preserve the silhouett
 - **The game**, downloaded and unpacked. Its folder holds every original sprite you will texture with (see below), and you will use the game to look at the objects you model.
 - **A place to talk to us:** the `#contribution` channel on our [Discord](https://discord.com/invite/3QYKDaWVX3). Say which object you want to model before you start, so two people don't make the same one, and ask there whenever something in this guide is unclear.
 
+## Get into the game
+
+The easiest way to walk around the station on your own, with no server to set up, is the map editor that comes with the game. It starts a game on any map with one button, and in that game every tool in this guide works.
+
+1. **Start the editor.** In the game's folder, open the `editor` folder and run `AnomalyEditor.exe` (on Linux `AnomalyEditor.x86_64`, on a Mac `Anomaly Editor.app`).
+2. **Open a station.** Choose **File → Open...** and, in the game's folder, open `maps/map_files/MetaStation/MetaStation.as3dmap`. The station takes up to a minute to appear.
+
+   ![The map editor's File menu, with File marked 1 and Open... marked 2](images/editor/editor-open.png)
+
+3. **Choose where to start.** Click a floor tile of the station, for example a corridor: you will start the game standing there.
+4. **Press Play** (or F5). The list beside the button says where you start: **On the tile** you clicked, or **As an arrival**, on the arrivals shuttle. The round takes a minute or two to start; the button counts the seconds.
+
+   ![MetaStation open in the editor: the clicked floor tile marked 1, the Play button marked 2 and the start choice marked 3](images/editor/editor-play.png)
+
+5. **Play.** You walk the station as an admin. Press **F8**, or choose **Back to the editor** in the Esc menu, to stop and return to the editor. Nothing you do in the game changes the map.
+
+![The map editor opening MetaStation, a floor tile being clicked, Play starting the round, the loading screen, and the player standing on the station's bridge](images/editor/editor-play.gif)
+
+To see many objects side by side, open `maps/map_files/Showroom/Showroom.as3dmap` instead: a map with every object of MetaStation set out in rows ([showroom.md](showroom.md)). The [mapping guide](mapping-guide.md) tells the rest of what the editor can do.
+
 ## Find the object's sprite
 
 Every object in the station is drawn from a **sprite sheet**: a PNG picture holding many small pixel images side by side. Your model uses that same PNG as its texture. To find it:
 
-1. **Start the game** and walk up to the object you want to model.
+1. **Start the game** as [Get into the game](#get-into-the-game) shows, and walk up to the object you want to model.
 2. **Open Settings → Developer** and tick **Port status: what you aim at (type, sprite)**. A small **Port status** window appears in the top left corner.
 3. **Aim the crosshair at the object.** The window's first two lines tell you everything you need. For example, aiming at a bible shows:
 
@@ -177,7 +197,7 @@ Developers connect handed-in models as [adding-a-model.md](adding-a-model.md) de
 
 ## Check and adjust your model in the game
 
-Once your model is connected, you can check it and fine-tune its size and position yourself, in the game, without editing any files. Do it in a game that runs on your own computer: start the map editor that comes with the game (`AnomalyEditor.exe`), open a map and press **Play** (F5). On a public server the tools that change the world (spawn, delete, rotate, mount) are refused; changing a model's size and position works everywhere, because it only changes what your own game shows.
+Once your model is connected, you can check it and fine-tune its size and position yourself, in the game, without editing any files. Do it in a game started from the map editor, as [Get into the game](#get-into-the-game) shows. On a public server the tools that change the world (spawn, delete, rotate, mount) are refused; changing a model's size and position works everywhere, because it only changes what your own game shows.
 
 ### Change a model's size and position
 

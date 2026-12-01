@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // Gaps P4d (D298): the whole file, the Long-To-Short-Range Bluespace Transceiver (its LTSRBT window): it receives the black market's
 // LTSRBT orders and sends them to the buyer's uplink, takes money to restock the markets, and puts a loaded item on the local market.
-// The loaded item's picture (tg's icon2base64(getFlatIcon(occupant))) is not made: the server renders no icons (D104). The screentips
-// (add_context) are a row (D264). The var blocks are generated (D111).
+// The loaded item's picture (tg's icon2base64(getFlatIcon(occupant))) is not made: the server renders no icons (D104).
+// The var blocks are generated (D111).
 
 // tg: code/modules/cargo/markets/market_telepad.dm:15
 public partial class obj_machinery_ltsrbt : obj_machinery
@@ -40,12 +40,40 @@ public partial class obj_machinery_ltsrbt : obj_machinery
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_context(): the screentips (D264)
+        register_context();
         if (SSmarket != null) // a harness world without the Master (rules 10.6)
             Dm.append(ref SSmarket.telepads, this);
         ADD_TRAIT(this, TRAIT_SECLUDED_LOCATION, INNATE_TRAIT); //you cannot sell disky, boss.
         update_appearance();
         return dot;
+    }
+
+    // tg: code/modules/cargo/markets/market_telepad.dm:75
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item != null)
+        {
+            if (Dm.truthy(state_open))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Insert";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            if (Dm.truthy(held_item.get_item_credit_value()) && !Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Restock";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            return NONE;
+        }
+        if (Dm.truthy(state_open))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Close";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        context[SCREENTIP_CONTEXT_LMB] = "Open";
+        if (occupant != null && !Dm.truthy(Dm.bitand(machine_stat, NOPOWER)))
+            context[SCREENTIP_CONTEXT_RMB] = "Place on market";
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/cargo/markets/market_telepad.dm:62

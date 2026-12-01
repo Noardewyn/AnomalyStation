@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps P2 (D298): the whole file: seedify, the seed extractor and its SeedExtractor window. add_context is a live-partial row (D264).
+// Gaps P2 (D298): the whole file: seedify, the seed extractor, its SeedExtractor window and its screentips.
 
 public static partial class GlobalProcs
 {
@@ -75,6 +75,25 @@ public partial class obj_machinery_seed_extractor : obj_machinery
         object dot = base.Initialize(mapload, __extra);
         register_context();
         return dot;
+    }
+
+    // tg: code/modules/hydroponics/seed_extractor.dm:62
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (Dm.truthy(held_item?.get_plant_seed()))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Make seeds";
+            context[SCREENTIP_CONTEXT_RMB] = "Make & Store seeds";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (istype(held_item, typeof(obj_item_storage_bag_plants)) && Dm.locate<obj_item_seeds>(held_item.contents) != null)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Store seeds";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
     }
 
     // tg: code/modules/hydroponics/seed_extractor.dm:80

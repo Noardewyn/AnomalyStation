@@ -225,7 +225,7 @@ public partial class obj_machinery_restaurant_portal : obj_machinery
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_context(): the context tips (D291)
+        register_context();
         if (!Dm.truthy(linked_venue))
             return dot;
         obj_item_circuitboard_machine_restaurant_portal board = circuit_value as obj_item_circuitboard_machine_restaurant_portal;
@@ -364,7 +364,38 @@ public partial class obj_machinery_restaurant_portal : obj_machinery
         return ITEM_INTERACT_BLOCKING;
     }
 
-    // tg: code/modules/food_and_drinks/restaurant/_venue.dm:285  add_context: the context tips (D291, a live-partial stub)
+    // tg: code/modules/food_and_drinks/restaurant/_venue.dm:285
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = NONE;
+        if (held_item == null)
+            return dot;
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] Panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unsecure" : "Secure";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (isidcard(held_item))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Change Venue";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
 }
 
 // tg: code/modules/food_and_drinks/restaurant/_venue.dm:306

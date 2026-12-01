@@ -1125,19 +1125,6 @@ public partial class obj_item_stack_ducts
     }
 }
 
-// tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:166
-public partial class obj_item_air_sensor
-{
-    // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:176
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Engineering
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/machinery/computer/atmos_computers/_air_sensor.dm:176", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/game/objects/items/weaponry/melee/knives.dm:91
 public partial class obj_item_knife_bloodletter
 {
@@ -1839,19 +1826,6 @@ public partial class obj_item_photo
     }
 }
 
-// tg: code/modules/surgery/surgery_tray.dm:8
-public partial class obj_item_surgery_tray
-{
-    // tg: code/modules/surgery/surgery_tray.dm:39
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/surgery/surgery_tray.dm:39", "add_context: screentips, not now (D264) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/game/machinery/airlock_control.dm:3
 public partial class obj_machinery_door_airlock
 {
@@ -2031,15 +2005,6 @@ public partial class obj_machinery_vending
         return DmTask<object>.FromResult(default);
     }
 
-    // tg: code/modules/vending/vendor/_vending.dm:315
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/vending/vendor/_vending.dm:315", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-
     // tg: code/modules/vending/vendor/_vending.dm:403
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
     [DmGeneratedStub]
@@ -2047,19 +2012,6 @@ public partial class obj_machinery_vending
     {
         Dm.Deferred("code/modules/vending/vendor/_vending.dm:403", "vv_edit_var: admin variable editing and map saving (M10+)");
         return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/machinery/atmos_field_gen.dm:9
-public partial class obj_machinery_atmos_shield_gen
-{
-    // tg: code/game/machinery/atmos_field_gen.dm:58
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Engineering
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/machinery/atmos_field_gen.dm:58", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
     }
 }
 
@@ -2073,19 +2025,6 @@ public partial class obj_machinery_computer
     {
         Dm.Deferred("code/game/machinery/computer/_computer.dm:121", "imprint_gps: the GPS tag of the circuit board (the GPS component, M10+; only the upload computers and the communications console call it) (M10+)");
         return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/modules/research/xenobiology/xenobio_camera.dm:29
-public partial class obj_machinery_computer_camera_advanced_xenobio
-{
-    // tg: code/modules/research/xenobiology/xenobio_camera.dm:79
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/research/xenobiology/xenobio_camera.dm:79", "add_context: the context tips (screentips, not now: D291 keeps them deferred) (M10+)");
-        return default;
     }
 }
 
@@ -2204,58 +2143,6 @@ public partial class obj_machinery_button
     }
 }
 
-// tg: code/modules/plumbing/plumbers/iv_drip.dm:3
-public partial class obj_machinery_iv_drip_plumbing
-{
-    // tg: code/modules/plumbing/plumbers/iv_drip.dm:25
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Engineering
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/plumbing/plumbers/iv_drip.dm:25", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/machinery/medipen_refiller.dm:2
-public partial class obj_machinery_medipen_refiller
-{
-    // tg: code/game/machinery/medipen_refiller.dm:32
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/machinery/medipen_refiller.dm:32", "add_context: screentips (D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/machinery/PDApainter.dm:3
-public partial class obj_machinery_pdapainter
-{
-    // tg: code/game/machinery/PDApainter.dm:100
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/machinery/PDApainter.dm:100", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/machinery/photobooth.dm:8
-public partial class obj_machinery_photobooth
-{
-    // tg: code/game/machinery/photobooth.dm:69
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section The
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/machinery/photobooth.dm:69", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/game/machinery/recycler.dm:4
 public partial class obj_machinery_recycler
 {
@@ -2272,15 +2159,6 @@ public partial class obj_machinery_recycler
 // tg: code/game/machinery/ai_core/law.dm:22
 public partial class obj_machinery_ai_law_rack
 {
-    // tg: code/game/machinery/ai_core/law.dm:66
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Silicons
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/machinery/ai_core/law.dm:66", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-
     // tg: code/game/machinery/ai_core/law.dm:198
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Silicons
     [DmGeneratedStub]
@@ -2288,19 +2166,6 @@ public partial class obj_machinery_ai_law_rack
     {
         Dm.Deferred("code/game/machinery/ai_core/law.dm:198", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
         return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/machinery/big_manipulator/big_manipulator.dm:2
-public partial class obj_machinery_big_manipulator
-{
-    // tg: code/game/machinery/big_manipulator/big_manipulator.dm:178
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Engineering
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/machinery/big_manipulator/big_manipulator.dm:178", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
     }
 }
 
@@ -2339,32 +2204,6 @@ public partial class obj_machinery_atmospherics_components
     }
 }
 
-// tg: code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:2
-public partial class obj_machinery_atmospherics_components_unary_outlet_injector
-{
-    // tg: code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:36
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:36", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:7
-public partial class obj_machinery_atmospherics_components_binary_crystallizer
-{
-    // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:49
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Engineering
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:49", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/modules/mining/machine_silo.dm:27
 public partial class obj_machinery_ore_silo
 {
@@ -2387,28 +2226,6 @@ public partial class obj_machinery_airalarm
     public override object get_save_vars()
     {
         Dm.Deferred("code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:90", "get_save_vars: admin variable editing and map saving (M10+)");
-        return default;
-    }
-
-    // tg: code/modules/atmospherics/machinery/air_alarm/air_alarm_contextual_tips.dm:1
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/air_alarm/air_alarm_contextual_tips.dm:1", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:5
-public partial class obj_machinery_electrolyzer
-{
-    // tg: code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:43
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Engineering
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:43", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
         return default;
     }
 }
@@ -2446,15 +2263,6 @@ public partial class obj_machinery_portable_atmospherics
         Dm.Deferred("code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:47", "get_save_vars: admin variable editing and map saving (M10+)");
         return default;
     }
-
-    // tg: code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:125
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:125", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
 }
 
 // tg: code/modules/atmospherics/machinery/portable/canister.dm:7
@@ -2468,120 +2276,11 @@ public partial class obj_machinery_portable_atmospherics_canister
         Dm.Deferred("code/modules/atmospherics/machinery/portable/canister.dm:53", "get_save_vars: admin variable editing and map saving (M10+)");
         return default;
     }
-
-    // tg: code/modules/atmospherics/machinery/portable/canister.dm:88
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4b
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/portable/canister.dm:88", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/transport/_transport_machinery.dm:2
-public partial class obj_machinery_transport
-{
-    // tg: code/modules/transport/_transport_machinery.dm:36
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Trams
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/transport/_transport_machinery.dm:36", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/transport/tram/tram_controller.dm:808
-public partial class obj_machinery_transport_tram_controller
-{
-    // tg: code/modules/transport/tram/tram_controller.dm:856
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Trams
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/transport/tram/tram_controller.dm:856", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/transport/tram/tram_displays.dm:27
-public partial class obj_machinery_transport_destination_sign_indicator
-{
-    // tg: code/modules/transport/tram/tram_displays.dm:67
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Trams
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/transport/tram/tram_displays.dm:67", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/transport/tram/tram_signals.dm:3
-public partial class obj_machinery_transport_crossing_signal
-{
-    // tg: code/modules/transport/tram/tram_signals.dm:126
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Trams
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/transport/tram/tram_signals.dm:126", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/transport/tram/tram_signals.dm:465
-public partial class obj_machinery_transport_guideway_sensor
-{
-    // tg: code/modules/transport/tram/tram_signals.dm:487
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Trams
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/transport/tram/tram_signals.dm:487", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/cargo/markets/market_telepad.dm:16
-public partial class obj_machinery_ltsrbt
-{
-    // tg: code/modules/cargo/markets/market_telepad.dm:75
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/cargo/markets/market_telepad.dm:75", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/food_and_drinks/restaurant/_venue.dm:162
-public partial class obj_machinery_restaurant_portal
-{
-    // tg: code/modules/food_and_drinks/restaurant/_venue.dm:285
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/food_and_drinks/restaurant/_venue.dm:285", "add_context: the context tips (screentips, not now: D291 keeps them deferred) (M10+)");
-        return default;
-    }
 }
 
 // tg: code/modules/recycling/conveyor.dm:12
 public partial class obj_machinery_conveyor
 {
-    // tg: code/modules/recycling/conveyor.dm:84
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Conveyors
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/recycling/conveyor.dm:84", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-
     // tg: code/modules/recycling/conveyor.dm:143
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Conveyors
     [DmGeneratedStub]
@@ -2589,45 +2288,6 @@ public partial class obj_machinery_conveyor
     {
         Dm.Deferred("code/modules/recycling/conveyor.dm:143", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
         return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/hydroponics/hydroponics.dm:2
-public partial class obj_machinery_hydroponics
-{
-    // tg: code/modules/hydroponics/hydroponics.dm:94
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/hydroponics/hydroponics.dm:94", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/hydroponics/hydroponics.dm:166
-public partial class obj_machinery_hydroponics_constructable
-{
-    // tg: code/modules/hydroponics/hydroponics.dm:223
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/hydroponics/hydroponics.dm:223", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/hydroponics/seed_extractor.dm:45
-public partial class obj_machinery_seed_extractor
-{
-    // tg: code/modules/hydroponics/seed_extractor.dm:62
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/hydroponics/seed_extractor.dm:62", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
     }
 }
 
@@ -2688,19 +2348,6 @@ public partial class obj_machinery_elevator_control_panel
     }
 }
 
-// tg: code/modules/paperwork/fax.dm:5
-public partial class obj_machinery_fax
-{
-    // tg: code/modules/paperwork/fax.dm:580
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/paperwork/fax.dm:580", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/modules/paperwork/photocopier.dm:61
 public partial class obj_machinery_photocopier
 {
@@ -2714,122 +2361,9 @@ public partial class obj_machinery_photocopier
     }
 }
 
-// tg: code/modules/plumbing/plumbers/_plumb_machinery.dm:7
-public partial class obj_machinery_plumbing
-{
-    // tg: code/modules/plumbing/plumbers/_plumb_machinery.dm:37
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Engineering
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/plumbing/plumbers/_plumb_machinery.dm:37", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/plumbing/plumbers/destroyer.dm:5
-public partial class obj_machinery_plumbing_disposer
-{
-    // tg: code/modules/plumbing/plumbers/destroyer.dm:27
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Engineering
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/plumbing/plumbers/destroyer.dm:27", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/plumbing/plumbers/plumbing_buffer.dm:2
-public partial class obj_machinery_plumbing_buffer
-{
-    // tg: code/modules/plumbing/plumbers/plumbing_buffer.dm:35
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Engineering
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/plumbing/plumbers/plumbing_buffer.dm:35", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/reagents/chemistry/machinery/chem_heater.dm:2
-public partial class obj_machinery_chem_heater
-{
-    // tg: code/modules/reagents/chemistry/machinery/chem_heater.dm:41
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/reagents/chemistry/machinery/chem_heater.dm:41", "add_context: screentips (D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:2
-public partial class obj_machinery_chem_mass_spec
-{
-    // tg: code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:51
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:51", "add_context: screentips (D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/reagents/chemistry/machinery/chem_master.dm:4
-public partial class obj_machinery_chem_master
-{
-    // tg: code/modules/reagents/chemistry/machinery/chem_master.dm:58
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/reagents/chemistry/machinery/chem_master.dm:58", "add_context: screentips (D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/reagents/chemistry/machinery/reagentgrinder.dm:3
-public partial class obj_machinery_reagentgrinder
-{
-    // tg: code/modules/reagents/chemistry/machinery/reagentgrinder.dm:50
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/reagents/chemistry/machinery/reagentgrinder.dm:50", "add_context: screentips (D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/reagents/chemistry/machinery/smoke_machine.dm:5
-public partial class obj_machinery_smoke_machine
-{
-    // tg: code/modules/reagents/chemistry/machinery/smoke_machine.dm:47
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/reagents/chemistry/machinery/smoke_machine.dm:47", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/modules/recycling/conveyor.dm:427
 public partial class obj_machinery_conveyor_switch
 {
-    // tg: code/modules/recycling/conveyor.dm:479
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Conveyors
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/recycling/conveyor.dm:479", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-
     // tg: code/modules/recycling/conveyor.dm:460
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Conveyors
     [DmGeneratedStub]
@@ -2918,97 +2452,6 @@ public partial class obj_effect_decal_cleanable_ants
     }
 }
 
-// tg: code/game/objects/effects/decals/turfdecal/weakpoint.dm:10
-public partial class obj_effect_weakpoint
-{
-    // tg: code/game/objects/effects/decals/turfdecal/weakpoint.dm:89
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/objects/effects/decals/turfdecal/weakpoint.dm:89", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:133
-public partial class obj_structure_closet_crate_grave
-{
-    // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:163
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:163", "add_context: screentips (D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:2
-public partial class obj_structure_closet_body_bag
-{
-    // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:175
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/objects/structures/crates_lockers/closets/bodybag.dm:175", "add_context: screentips, not now (D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/objects/effects/posters/poster.dm:140
-public partial class obj_structure_sign_poster
-{
-    // tg: code/game/objects/effects/posters/poster.dm:174
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section I1
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/objects/effects/posters/poster.dm:174", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/objects/structures/signs/signs_misc.dm:34
-public partial class obj_structure_sign_tram_plate
-{
-    // tg: code/game/objects/structures/signs/signs_misc.dm:54
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Trams
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/objects/structures/signs/signs_misc.dm:54", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/objects/structures/bedsheet_bin.dm:576
-public partial class obj_structure_bedsheetbin
-{
-    // tg: code/game/objects/structures/bedsheet_bin.dm:613
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/objects/structures/bedsheet_bin.dm:613", "add_context: the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/objects/structures/grille.dm:5
-public partial class obj_structure_grille
-{
-    // tg: code/game/objects/structures/grille.dm:67
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/objects/structures/grille.dm:67", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/game/objects/structures/noticeboard.dm:4
 public partial class obj_structure_noticeboard
 {
@@ -3018,32 +2461,6 @@ public partial class obj_structure_noticeboard
     public virtual object on_object_saved()
     {
         Dm.Deferred("code/game/objects/structures/noticeboard.dm:16", "on_object_saved: the admin map export (the pinned papers written as map text) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/objects/structures/tables_racks.dm:745
-public partial class obj_structure_table_reinforced
-{
-    // tg: code/game/objects/structures/tables_racks.dm:766
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/objects/structures/tables_racks.dm:766", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/hydroponics/fermenting_barrel.dm:2
-public partial class obj_structure_fermenting_barrel
-{
-    // tg: code/modules/hydroponics/fermenting_barrel.dm:131
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/hydroponics/fermenting_barrel.dm:131", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
         return default;
     }
 }
@@ -3067,19 +2484,6 @@ public partial class obj_structure_cable
     {
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:435", "ninjadrain_charge: antagonist, engine, mech and other parity-tier interactions (M10+)");
         return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/modules/paperwork/desk_bell.dm:4
-public partial class obj_structure_desk_bell
-{
-    // tg: code/modules/paperwork/desk_bell.dm:30
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/paperwork/desk_bell.dm:30", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
     }
 }
 
@@ -3141,45 +2545,6 @@ public partial class obj_structure_reagent_dispensers_fueltank
     {
         Dm.Deferred("code/modules/reagents/reagent_dispenser.dm:270", "blob_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
         return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/reagents/chemistry/machinery/chem_separator.dm:5
-public partial class obj_structure_chem_separator
-{
-    // tg: code/modules/reagents/chemistry/machinery/chem_separator.dm:71
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/reagents/chemistry/machinery/chem_separator.dm:71", "add_context: screentips (D264) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/transport/tram/tram_structures.dm:23
-public partial class obj_structure_tram
-{
-    // tg: code/modules/transport/tram/tram_structures.dm:91
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Trams
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/transport/tram/tram_structures.dm:91", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/transport/tram/tram_structures.dm:460
-public partial class obj_structure_tram_spoiler
-{
-    // tg: code/modules/transport/tram/tram_structures.dm:487
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Trams
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/transport/tram/tram_structures.dm:487", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
     }
 }
 

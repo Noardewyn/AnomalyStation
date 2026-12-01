@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps P5, the chemistry machines' row): the medipen refiller. Its screentips (add_context) are a live-partial row
-// (D264); the plunger is inert, so plunger_act is reached by no player yet. The var block is generated but allowed_pens (a
+// The whole file (gaps P5, the chemistry machines' row): the medipen refiller and its screentips; the
+// plunger is inert, so plunger_act is reached by no player yet. The var block is generated but allowed_pens (a
 // var/static, TgState).
 
 // tg: code/game/machinery/medipen_refiller.dm:1
@@ -27,6 +27,46 @@ public partial class obj_machinery_medipen_refiller : obj_machinery
         Waiting.NoSleep(AddComponent(typeof(datum_component_plumbing_simple_demand)));
         Waiting.NoSleep(AddElement(typeof(datum_element_simple_rotation)));
         register_context();
+        return dot;
+    }
+
+    // tg: code/game/machinery/medipen_refiller.dm:32
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (held_item == null)
+            return NONE;
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unsecure" : "Secure";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? "Close panel" : "Open panel";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (is_reagent_container(held_item) && Dm.truthy(held_item.is_open_container()))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Refill machine";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (istype(held_item, typeof(obj_item_reagent_containers_hypospray_medipen)) && Dm.truthy(((datum_reagents)reagents).has_reagent(allowed_pens[held_item.type])))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Refill medipen";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (istype(held_item, typeof(obj_item_plunger)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Plunge machine";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
         return dot;
     }
 

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps P5): the ChemMaster 3000 and the CondiMaster 3000 with their buffer, the tubes, pills, patches, bottles
-// and condiments they print, and the ChemMaster window. Its screentips (add_context) are a live-partial row (D264); the
+// and condiments they print, the ChemMaster window and its screentips; the
 // lightmask's glow is DV12's (emissive_appearance). The var block is generated but selected_container (V2 typed it as the
 // container class: tg stores the selected container's typepath there).
 
@@ -67,6 +67,47 @@ public partial class obj_machinery_chem_master : obj_machinery
     {
         QDEL_NULL(ref beaker);
         return base.Destroy(force);
+    }
+
+    // tg: code/modules/reagents/chemistry/machinery/chem_master.dm:58
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = NONE;
+        if (held_item == null || Dm.truthy(Dm.bitand(held_item.item_flags, ABSTRACT)) || Dm.truthy(Dm.bitand(held_item.flags_1, HOLOGRAM_1)))
+        {
+            if (held_item == null)
+            {
+                context[SCREENTIP_CONTEXT_RMB] = "Remove beaker";
+                dot = CONTEXTUAL_SCREENTIP_SET;
+            }
+            return dot;
+        }
+
+        if (Dm.truthy(held_item.is_chem_container()))
+        {
+            if (!QDELETED(beaker))
+                context[SCREENTIP_CONTEXT_LMB] = "Replace beaker";
+            else
+                context[SCREENTIP_CONTEXT_LMB] = "Insert beaker";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
     }
 
     // tg: code/modules/reagents/chemistry/machinery/chem_master.dm:83

@@ -25,6 +25,32 @@ public partial class obj_structure_desk_bell : obj_structure
         return dot;
     }
 
+    // tg: code/modules/paperwork/desk_bell.dm:30
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = "Disassemble";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(broken_ringer))
+        {
+            if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
+                context[SCREENTIP_CONTEXT_LMB] = "Fix";
+        }
+        else
+        {
+            string click_context = "Ring";
+            if (prob(1))
+                click_context = "Annoy";
+            context[SCREENTIP_CONTEXT_LMB] = click_context;
+        }
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/paperwork/desk_bell.dm:47
     public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
     {

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the screentips (add_context: a live-partial row, D264), gaps S3 (D298). A fax sent to CentCom or the Syndicate
+// The whole file, gaps S3 (D298). A fax sent to CentCom or the Syndicate
 // leaves the machine as tg's does; the admins' request manager and their notification of it are Deferred leaves (admin tooling). A
 // forced fax to an area without a fax machine drops one in a supply pod (gaps P4d). The var blocks are generated; the type-level static
 // type lists are in the TgState part below.
@@ -655,6 +655,85 @@ public partial class obj_machinery_fax : obj_machinery
             return FALSE;
         // tg's isnull(siemens_coeff) check: never true after the default (an explicit null takes the default in DM)
         return await base.shock__proc(shocking, chance, shock_source, siemens_coeff);
+    }
+
+    // tg: code/modules/paperwork/fax.dm:580
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (held_item == null)
+        {
+            if (!Dm.truthy(panel_open))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Open interface";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            context[SCREENTIP_CONTEXT_LMB] = "Manipulate wires";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        object sw = held_item.tool_behaviour;
+        if (Dm.eq(sw, TOOL_SCREWDRIVER))
+        {
+            if (Dm.truthy(panel_open))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Close maintenance panel";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            context[SCREENTIP_CONTEXT_LMB] = "Open maintenance panel";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(sw, TOOL_WRENCH))
+        {
+            if (Dm.truthy(anchored))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Unsecure";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            context[SCREENTIP_CONTEXT_LMB] = "Secure";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(sw, TOOL_MULTITOOL))
+        {
+            if (Dm.truthy(panel_open))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Pulse wires";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            context[SCREENTIP_CONTEXT_LMB] = "Rename in network";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(sw, TOOL_WIRECUTTER))
+        {
+            if (!Dm.truthy(panel_open))
+                return dot;
+            context[SCREENTIP_CONTEXT_LMB] = "Manipulate wires";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(jammed) && Dm.truthy(is_type_in_list(held_item, Dm.list(typeof(obj_item_reagent_containers_spray), typeof(obj_item_soap), typeof(obj_item_rag)))))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Clean output tray";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(panel_open))
+        {
+            if (istype(held_item, typeof(obj_item_card_emag)))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Remove network safeties";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            return dot;
+        }
+
+        if (Dm.truthy(is_allowed_type(held_item)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Insert into fax machine";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return dot;
     }
 }
 

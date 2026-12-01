@@ -11,19 +11,6 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/_onclick/hud/screen_objects/alert.dm:954
-public partial class atom_movable_screen_alert_poll_alert
-{
-    // tg: code/_onclick/hud/screen_objects/alert.dm:999
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/_onclick/hud/screen_objects/alert.dm:999", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/game/objects/effects/cursor_catcher.dm:3
 public partial class atom_movable_screen_fullscreen_cursor_catcher
 {

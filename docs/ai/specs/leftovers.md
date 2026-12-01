@@ -39,15 +39,16 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 345 | 225 | 188 | 0 | 0 | 5 | 763 |
-| `live-partial.txt` rows | 214 | 156 | 29 | 0 | 0 | 0 | 399 |
-| `not-translated.md` rows | 229 | 369 | 173 | 0 | 475 | 0 | 1246 |
+| `Dm.Deferred` sites | 324 | 225 | 191 | 0 | 0 | 5 | 745 |
+| `live-partial.txt` rows | 157 | 156 | 29 | 0 | 0 | 0 | 342 |
+| `not-translated.md` rows | 221 | 370 | 173 | 0 | 459 | 0 | 1223 |
 | inert types of PORT-CHECKLIST rows, D356's items | 9 | 7 | 1 | 0 | 0 | 0 | 17 |
-| All | 797 | 757 | 391 | 0 | 475 | 5 | 2425 |
+| All | 711 | 758 | 394 | 0 | 459 | 5 | 2327 |
 
-Counted after LO0 (section 8): it removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
-LO23). A `not-translated.md` row is counted once even when it names several sites; a live-partial row is one proc. The A
-items are 797 in all, in 28 packages (LO0 to LO29; LO21 and LO22 moved to group 2 by D359, section 4).
+Counted after LO2 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+LO23); before LO2 the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
+even when it names several sites; a live-partial row is one proc. The A items left are in LO1 and LO3 to LO29 (LO21 and LO22 moved to
+group 2 by D359, section 4).
 
 ## 3. The packages (in order)
 
@@ -59,7 +60,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 |---|---|---|---|---|
 | LO0 | The register cleanup: the stale rows (D) and the drifted lines (**done**, section 8) | 408 rows | 2 h | no |
 | LO1 | The data HUDs, the cameras' visibility and the ghosts' leftovers | 19 | 3 h | yes |
-| LO2 | Screentips of the world: machines, structures, turfs, components | 77 | 4 h | yes |
+| LO2 | Screentips of the world: machines, structures, turfs, components (**done**, section 8) | 77 | 4 h | yes |
 | LO3 | Screentips of the items | 92 | 4 h | yes |
 | LO4 | Particles: `generator()` and the deferred particle holders | 98 | 4 h | yes |
 | LO5 | Clothing and inventory elements | 33 | 4 h | yes |
@@ -657,3 +658,29 @@ left). Two rows were only partly stale: narrowed to what is left and reclassifie
 (LO19) and section 152's infected AI module (LO23). The inventory lost its 406 D rows (one of them was section 1's row template,
 `code/path.dm:123`, not a row), and the ids of section 1's 212 SITE rows now give their rows' new lines. The register keeps 1,305
 table rows (it had 1,710); the inventory 2,424 items.
+
+**LO2, the world's screentips (2026-12-01).** tg's `add_context` is translated, statement for statement, for the 55 world rows of
+`live-partial.txt` (the grille, the wall, the reinforced table, the poster, the outlet injector, the air alarm in its own mirror file
+`air_alarm_contextual_tips.cs`, the portable atmospherics and the canister, the shield generator, the crystallizer, the electrolyzer,
+the big manipulator, the plumbing machines and the plumbing IV drip, the vendors, the desk bell, the body bag, the grave, the smoke
+machine, the hydroponics trays, the seed extractor, the fermenting barrel, the fax, the weakpoint, the poll alert, the five chemistry
+machines and the medipen refiller, the linen bin, the conveyor and its switch, the law rack, the tram's machines, structures and
+plate, the LTSRBT, the xenobiology console, the restaurant portal, the PDA painter and the photobooth) and for the item contexts of
+the butchering, effect remover and disarm-attack components and the toggle-icon component, whose signals are now registered as tg
+registers them. LO2's 18 translated deferred sites registered them: `register_context` on the wall, grille, table, PDA painter,
+photobooth, air alarm, outlet injector (with its tools element), air sensor item and surgery tray, and the tool and bare-hand
+elements of the table (Flip), railing, safe, portagrav, wooden barricade, space heater, light, vent pump and air sensor. The fire
+alarm's and the portable atmospherics' `register_context` were split from their deferred neighbours, which stay (the fire alarm's
+floor redirect is LO6's wall clicks, the portable machines' elevation LO6's structure elements), and the hydroponics tray's
+item-typecheck element, a comment only, is added. Four more registrations that had only a comment (the linen
+bin, the LTSRBT, the xenobiology console, the restaurant portal) are translated. The air sensor item's and the surgery tray's
+`add_context` (LO3's rows) went with their LO2 register sites. No converter change; the regen removed the 57 stubs and moved the
+procs to translated in `types-index.tsv`. Reclassified: `_atom.dm:979` (`set_hover_maptext`) and `screentips.dm:8`, `:30` (the
+cursor-hint icons) to C, presentation the 3D client draws itself (DV28; the hints' key chips); the fire alarm's site to LO6. Kept
+from tg: the desk bell rolls `prob(1)` for "Annoy" on every hover; the guideway sensor's and the destination sign's `add_context`
+are translated but, as in tg, never registered; the air alarm's "Detatch Alarm". `not-translated.md` lost the 24 rows of these
+sites and narrowed 11 shared rows to what is left (the items' screentips, LO3); the inventory lost 98 items. Tests: core
+`WorldScreentipsTests` (a sweep over the 55 types for an empty hand and seven tools, and tg's labels); server
+`WorldScreentipsGameplayTests` (a conveyor switch, a ChemMaster, a wall and a table over a real server). Two pins of the old state
+moved: the world wheel's grinder now offers tg's "Remove beaker" for its right click (`WorldWheelRadialGameplayTests`), and the port
+status's example of a type with a deferred stub is the bedsheet, the linen bin's stub being gone (`PortStatusTests`).

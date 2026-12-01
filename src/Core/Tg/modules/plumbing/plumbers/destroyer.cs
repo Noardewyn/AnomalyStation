@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Engineering E15 (plumbing): the whole file but add_context (live-partial, screentips). The var block is generated (D111).
+// Engineering E15 (plumbing): the whole file. The var block is generated (D111).
 
 // tg: code/modules/plumbing/plumbers/destroyer.dm:4
 public partial class obj_machinery_plumbing_disposer : obj_machinery_plumbing
@@ -38,7 +38,17 @@ public partial class obj_machinery_plumbing_disposer : obj_machinery_plumbing
         return dot;
     }
 
-    // tg: code/modules/plumbing/plumbers/destroyer.dm:27  add_context: live-partial (screentips).
+    // tg: code/modules/plumbing/plumbers/destroyer.dm:27
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Set transfer rate";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return base.add_context(source, context, held_item, user);
+    }
 
     // tg: code/modules/plumbing/plumbers/destroyer.dm:34
     [SignalHandler]

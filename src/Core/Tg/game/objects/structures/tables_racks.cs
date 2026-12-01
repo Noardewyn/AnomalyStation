@@ -46,10 +46,14 @@ public partial class obj_structure_table : obj_structure
         on_init_smoothed_vars = Dm.list(smoothing_groups, canSmoothWith);
 
         Waiting.NoSleep(AddElement(typeof(datum_element_connect_loc), Initialize__loc_connections));
-        Dm.Deferred("code/game/objects/structures/tables_racks.dm:80", "Initialize: register_context(): screentip contexts (M10+)");
+        register_context();
 
         if (Dm.truthy(can_flip))
-            Dm.Deferred("code/game/objects/structures/tables_racks.dm:83", "Initialize: AddElement(/datum/element/contextual_screentip_bare_hands, rmb_text = \"Flip\"): screentips (M10+)");
+        {
+            Waiting.NoSleep(AddElement(
+                typeof(datum_element_contextual_screentip_bare_hands),
+                Dm.named("rmb_text", "Flip")));
+        }
 
         ADD_TRAIT(this, TRAIT_COMBAT_MODE_SKIP_INTERACTION, INNATE_TRAIT);
 
@@ -804,6 +808,23 @@ public partial class obj_structure_table_wood_poker : obj_structure_table_wood
 // tg: code/game/objects/structures/tables_racks.dm:744
 public partial class obj_structure_table_reinforced : obj_structure_table
 {
+    // tg: code/game/objects/structures/tables_racks.dm:766
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (held_item == null)
+            return NONE;
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(deconstruction_ready) ? "Strengthen" : "Weaken";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return Dm.truthy(dot) ? dot : NONE;
+    }
+
     // tg: code/game/objects/structures/tables_racks.dm:778
     public override object deconstruction_hints(mob user = null)
     {

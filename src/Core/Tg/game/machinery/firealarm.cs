@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // pictures and the light, alarm and reset (pulling the alarm closes the area's firelocks, the right click cracks them
 // open), the hand clicks, and the thermal sensor toggles, the EMP (M7); the siren (/datum/looping_sound/firealarm, M4b audio slice 5). Deferred
 // leaves: the wires (/datum/wires/firealarm: hacking, M7), the turf's hand
-// redirect and the screentips (M4a, M9), the emissives (DEVIATION DV12) and the game log lines (M10). M5 slice 7 (D148): add_context,
+// redirect (M4a), the emissives (DEVIATION DV12) and the game log lines (M10). M5 slice 7 (D148): add_context,
 // the construction states and tool acts (the wires window a not-translated leaf, M7), the repair, the damage, the break
 // and the deconstruction; the wall frame (/obj/item/wallframe/firealarm) and its electronics are live. Generated
 // live-partial stubs: the AI and cyborg clicks (M10+; the pseudocircuit since silicons SI2) (E13: the RCD's procs),
@@ -52,8 +52,10 @@ public partial class obj_machinery_firealarm : obj_machinery
         Waiting.NoSleep(AddComponent(typeof(datum_component_usb_port), typecacheof(Dm.list(typeof(obj_item_circuit_component_firealarm)), only_root_path: TRUE)));
 
         // AddComponent(/datum/component/redirect_attack_hand_from_turf, screentip_texts = list(lmb_text = "Turn on alarm",
-        // rmb_text = "Turn off alarm")): clicking the wall below (clicks, M4a); register_context(): screentips (M9)
-        Dm.Deferred("code/game/machinery/firealarm.dm:77", "Initialize: redirect_attack_hand_from_turf (clicks, M4a) and register_context (screentips, M10+)");
+        // rmb_text = "Turn off alarm")): clicking the wall below (the wall clicks)
+        Dm.Deferred("code/game/machinery/firealarm.dm:77", "Initialize: redirect_attack_hand_from_turf (clicking the alarm from the floor below, with its screentip texts)");
+        // tg: code/game/machinery/firealarm.dm:85
+        register_context();
         if (Dm.truthy(mapload))
             Waiting.NoSleep(find_and_mount_on_atom());
         update_appearance();

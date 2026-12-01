@@ -41,8 +41,9 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
         SSair.start_processing_machine(this);
         Waiting.NoSleep(AddElement(typeof(datum_element_climbable), Dm.named("climb_time", 3 * SECONDS), Dm.named("climb_stun", 3 * SECONDS)));
         // AddElement(/datum/element/elevation, pixel_shift = 8): standing on it (D239: the client's structure top)
-        // register_context() (datums/screentips/atom_context.dm:5): the screentip context (M9)
-        Dm.Deferred("code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:64", "Initialize: AddElement(/datum/element/elevation, pixel_shift = 8) (the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154)) and register_context (screentips, M10+)");
+        Dm.Deferred("code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:64", "Initialize: AddElement(/datum/element/elevation, pixel_shift = 8) (the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154))");
+        // tg: code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:65
+        register_context();
         return dot;
     }
 
@@ -108,6 +109,20 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
         }
 
         return ITEM_INTERACT_SUCCESS;
+    }
+
+    // tg: code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:125
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (!isliving(user) || !Dm.truthy(Waiting.NoSleep(Adjacent(user))))
+            return dot;
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Repair";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
     }
 
     // tg: code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:136

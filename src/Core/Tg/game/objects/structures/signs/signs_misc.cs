@@ -9,13 +9,25 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (the tram port, 2026-11-12): the tram information plate (signs_misc.dm:31-111) but add_context (the screentips stay
-// deferred, live-partial.txt). The other signs of the file are var-only.
+// PARTIAL (the tram port, 2026-11-12): the tram information plate (signs_misc.dm:31-111). The other signs of the file are
+// var-only.
 
 // Tram-mounted statistics plate
 // tg: code/game/objects/structures/signs/signs_misc.dm:31
 public partial class obj_structure_sign_tram_plate : obj_structure_sign
 {
+    // tg: code/game/objects/structures/signs/signs_misc.dm:54
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (held_item == null)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "View details";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
+
     // tg: code/game/objects/structures/signs/signs_misc.dm:45
     public override object Initialize(object mapload = null, params object[] __extra)
     {

@@ -45,6 +45,7 @@ public partial class datum_component_butchering : datum_component
         item_parent.item_flags = Dm.num(Dm.bitor(item_parent.item_flags, ITEM_HAS_CONTEXTUAL_SCREENTIPS));
         RegisterSignal(parent, COMSIG_ITEM_ATTACK, nameof(on_item_attack));
         RegisterSignal(parent, COMSIG_ITEM_INTERACTING_WITH_ATOM, nameof(on_item_interaction));
+        RegisterSignal(parent, COMSIG_ITEM_REQUESTING_CONTEXT_FOR_TARGET, nameof(add_item_context));
     }
 
     // tg: code/datums/components/butchering.dm:50
@@ -113,6 +114,41 @@ public partial class datum_component_butchering : datum_component
     }
 
     // Severed limbs and people butchered for meat (get_butcher_drops, drop_organs, the replacement limbs and the fat) wait for the surgery states to expose them (a row).
+    // tg: code/datums/components/butchering.dm:99
+    [SignalHandler]
+    public virtual object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (!Dm.truthy(source.get_sharpness()) && !Dm.truthy(can_be_blunt))
+            return NONE;
+
+        if (!Dm.truthy(butchering_enabled))
+            return NONE;
+
+        if (isbodypart(target))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "(Combat Mode) Butcher limb";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (!isliving(target))
+            return NONE;
+
+        mob_living victim = (mob_living)target;
+        if (!Dm.eq(victim.stat, DEAD) && (Dm.truthy(victim.butcher_results) || Dm.truthy(victim.guaranteed_butcher_results)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "(Combat Mode) Butcher";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (ishuman(victim))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = "(Combat Mode) Butcher";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
+    }
+
     // tg: code/datums/components/butchering.dm:128
     public virtual async DmTask butcher_limb(obj_item source = null, obj_item_bodypart target = null, mob_living user = null)
     {

@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps P5): the high-performance liquid chromatography machine (the mass spectrometer) with its MassSpec window.
-// Its screentips (add_context) are a live-partial row (D264). An inverted reagent's mass is read from GLOB.chemical_reagents_list,
+// The whole file (gaps P5): the high-performance liquid chromatography machine (the mass spectrometer) with its MassSpec window
+// and its screentips. An inverted reagent's mass is read from GLOB.chemical_reagents_list,
 // built at its first read (DV309); the var block is generated.
 
 // tg: code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:1
@@ -48,6 +48,58 @@ public partial class obj_machinery_chem_mass_spec : obj_machinery
         if (beaker2 != null)
             await beaker2.forceMove(location);
         return null;
+    }
+
+    // tg: code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:51
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = NONE;
+
+        if (!QDELETED(beaker1))
+        {
+            context[SCREENTIP_CONTEXT_ALT_LMB] = "Eject input beaker";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (!QDELETED(beaker2))
+        {
+            context[SCREENTIP_CONTEXT_ALT_RMB] = "Eject output beaker";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item == null || Dm.truthy(Dm.bitand(held_item.item_flags, ABSTRACT)) || Dm.truthy(Dm.bitand(held_item.flags_1, HOLOGRAM_1)))
+            return dot;
+
+        if (Dm.truthy(held_item.is_chem_container()))
+        {
+            if (QDELETED(beaker1))
+                context[SCREENTIP_CONTEXT_LMB] = "Insert input beaker";
+            else
+                context[SCREENTIP_CONTEXT_LMB] = "Replace input beaker";
+
+            if (QDELETED(beaker2))
+                context[SCREENTIP_CONTEXT_RMB] = "Insert output beaker";
+            else
+                context[SCREENTIP_CONTEXT_RMB] = "Replace output beaker";
+
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
     }
 
     // tg: code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:87

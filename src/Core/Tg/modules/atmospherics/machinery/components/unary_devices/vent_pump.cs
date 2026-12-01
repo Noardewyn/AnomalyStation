@@ -23,6 +23,11 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:3
 public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj_machinery_atmospherics_components_unary
 {
+    // tg: code/modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:53 (Initialize's var/static/list/tool_screentips)
+    private static DmList tool_screentips => TgState.Current.obj_machinery_atmospherics_components_unary_vent_pump__tool_screentips ??= Dm.list(
+        Dm.kv(TOOL_MULTITOOL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Log to link later with air sensor"))),
+        Dm.kv(TOOL_SCREWDRIVER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Repair"))));
+
     // tg: code/modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:50
     [DmParams("mapload")]
     public override object Initialize(object mapload = null, params object[] __extra)
@@ -30,9 +35,7 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj
         if (!Dm.truthy(id_tag))
         {
             id_tag = assign_random_name();
-            // var/static/list/tool_screentips (TOOL_MULTITOOL "Log to link later with air sensor", TOOL_SCREWDRIVER
-            // "Repair") and AddElement(/datum/element/contextual_screentip_tools, tool_screentips): screentips (M9)
-            Dm.Deferred("code/modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:53", "Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_screentips): screentips (M10+)");
+            Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), tool_screentips));
         }
         object dot = base.Initialize(mapload, __extra);
         sound_loop = Dm.@new<datum_looping_sound_vent_pump_overclock>(this);
@@ -490,4 +493,9 @@ public partial class obj_machinery_atmospherics_components_unary_vent_pump : obj
         playsound(loc, Dm.resource("sound/items/weapons/bladeslice.ogg"), 100, TRUE);
         return null;
     }
+}
+
+public sealed partial class TgState
+{
+    internal DmList obj_machinery_atmospherics_components_unary_vent_pump__tool_screentips;
 }

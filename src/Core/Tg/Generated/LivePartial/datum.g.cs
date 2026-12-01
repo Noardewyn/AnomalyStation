@@ -362,15 +362,6 @@ public partial class datum_ai_controller
 // tg: code/datums/components/butchering.dm:3
 public partial class datum_component_butchering
 {
-    // tg: code/datums/components/butchering.dm:99
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
-    {
-        Dm.Deferred("code/datums/components/butchering.dm:99", "add_item_context: the screentip of a butchering tool (M10+)");
-        return default;
-    }
-
     // tg: code/datums/components/butchering.dm:312
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
     [DmGeneratedStub]
@@ -403,19 +394,6 @@ public partial class datum_component_deadchat_control
     }
 }
 
-// tg: code/datums/components/effect_remover.dm:6
-public partial class datum_component_effect_remover
-{
-    // tg: code/datums/components/effect_remover.dm:101
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
-    {
-        Dm.Deferred("code/datums/components/effect_remover.dm:101", "add_item_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/datums/components/mob_harvest.dm:8
 public partial class datum_component_mob_harvest
 {
@@ -438,32 +416,6 @@ public partial class datum_component_scope
     public override object process(object seconds_per_tick = null, params object[] __extra)
     {
         Dm.Deferred("code/datums/components/scope.dm:59", "process: the 2D view's panning to the cursor (DV98: the first-person camera zooms by the field of view instead) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/datums/components/toggle_suit.dm:7
-public partial class datum_component_toggle_icon
-{
-    // tg: code/datums/components/toggle_suit.dm:74
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object on_adding_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/datums/components/toggle_suit.dm:74", "on_adding_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/datums/elements/disarm_attack.dm:4
-public partial class datum_element_disarm_attack
-{
-    // tg: code/datums/elements/disarm_attack.dm:19
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
-    {
-        Dm.Deferred("code/datums/elements/disarm_attack.dm:19", "add_item_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
         return default;
     }
 }

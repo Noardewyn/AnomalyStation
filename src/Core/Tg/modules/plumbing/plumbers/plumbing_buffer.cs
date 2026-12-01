@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Engineering E15 (plumbing): the whole file but add_context (live-partial, screentips). The var block is generated (D111).
+// Engineering E15 (plumbing): the whole file. The var block is generated (D111).
 
 // tg: code/modules/plumbing/plumbers/plumbing_buffer.dm:1
 public partial class obj_machinery_plumbing_buffer : obj_machinery_plumbing
@@ -45,7 +45,17 @@ public partial class obj_machinery_plumbing_buffer : obj_machinery_plumbing
         return base.Destroy(force);
     }
 
-    // tg: code/modules/plumbing/plumbers/plumbing_buffer.dm:35  add_context: live-partial (screentips).
+    // tg: code/modules/plumbing/plumbers/plumbing_buffer.dm:35
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Reset connections";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return base.add_context(source, context, held_item, user);
+    }
 
     // tg: code/modules/plumbing/plumbers/plumbing_buffer.dm:42
     public override async DmTask<object> examine(mob user = null, params object[] __extra)

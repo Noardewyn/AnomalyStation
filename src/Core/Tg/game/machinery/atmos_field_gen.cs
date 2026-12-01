@@ -62,6 +62,40 @@ public partial class obj_machinery_atmos_shield_gen : obj_machinery
         return base.Destroy(force);
     }
 
+    // tg: code/game/machinery/atmos_field_gen.dm:58
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = NONE;
+
+        if (held_item != null)
+        {
+            if (istype(held_item, typeof(obj_item_card_id)))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(locked) ? "Unlock" : "Lock";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            if (Dm.truthy(locked))
+                return dot;
+            if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+        else
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Toggle";
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(locked) ? "Unlock" : "Lock";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
+
     // tg: code/game/machinery/atmos_field_gen.dm:78
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {

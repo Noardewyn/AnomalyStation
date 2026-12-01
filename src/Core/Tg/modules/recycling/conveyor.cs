@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The conveyors (the owner, 2026-11-04): the whole file with the switch's USB port and its circuit component, but the screentips
-// (add_context, deferred by the owner's rule of 2026-10-29) and
+// The conveyors (the owner, 2026-11-04): the whole file with the switch's USB port, its circuit component and the screentips, but
 // the variable editor's hooks (vv_edit_var, D275); live-partial.txt lists them. A belt moves what lies on it through its
 // convey component's move loop on SSconveyors (conveyor_movement.dm); a switch (or several with one id) sets every belt of
 // its id going forward, backward or off; a crowbar lifts a belt into a belt stack and a switch into a switch assembly, which
@@ -81,6 +80,35 @@ public partial class obj_machinery_conveyor : obj_machinery
             if (!Dm.truthy(Dm.length(members)))
                 GLOB.conveyors_by_id[key] = null;
         }
+    }
+
+    // tg: code/modules/recycling/conveyor.dm:84
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (istype(held_item, typeof(obj_item_stack_conveyor)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Extend current conveyor belt";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Rotate conveyor belt clockwise";
+            context[SCREENTIP_CONTEXT_RMB] = "Rotate conveyor belt counterclockwise";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Invert conveyor belt";
+            context[SCREENTIP_CONTEXT_RMB] = "Flip conveyor belt";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_MULTITOOL))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Toggle conveyor belt wire mode";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
     }
 
     // tg: code/modules/recycling/conveyor.dm:73
@@ -593,6 +621,41 @@ public partial class obj_machinery_conveyor_switch : obj_machinery
     {
         obj_machinery_conveyor.conveyors_by_id_remove(id, this);
         return base.Destroy(force);
+    }
+
+    // tg: code/modules/recycling/conveyor.dm:479
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (held_item == null)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Toggle forwards";
+            if (!Dm.truthy(oneway))
+                context[SCREENTIP_CONTEXT_RMB] = "Toggle backwards";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.eq(held_item.tool_behaviour, TOOL_MULTITOOL))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Set speed";
+            context[SCREENTIP_CONTEXT_RMB] = "View wires";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Toggle oneway";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Detach";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Invert";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
     }
 
     // update the icon depending on the position

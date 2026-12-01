@@ -14,15 +14,6 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/turfs/closed/walls.dm:2
 public partial class turf_closed_wall
 {
-    // tg: code/game/turfs/closed/walls.dm:63
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/walls.dm:63", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-
     // tg: code/game/turfs/closed/walls.dm:95
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
     [DmGeneratedStub]

@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The syndicate campaign G2 (D316): the weakpoint cracks the earthcracker leaves: an explosion strong enough cracks the floor
-// along a meandering chain and spawns new cracks; a welder or duct tape seals one. The screentip and the admin message are
-// rows.
+// along a meandering chain and spawns new cracks; a welder or duct tape seals one. The admin message is a
+// row.
 
 // tg: code/game/objects/effects/decals/turfdecal/weakpoint.dm:6  GLOBAL_LIST_EMPTY(weakpoints_spawned)
 public partial class datum_controller_global_vars
@@ -117,6 +117,18 @@ public partial class obj_effect_weakpoint : obj_effect
             return ITEM_INTERACT_SUCCESS;
         }
         return await base.item_interaction(user, tool, modifiers, __extra);
+    }
+
+    // tg: code/game/objects/effects/decals/turfdecal/weakpoint.dm:89
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Repair weakpoint";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
     }
 
     // tg: code/game/objects/effects/decals/turfdecal/weakpoint.dm:96

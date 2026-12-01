@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Package E9 (docs/ai/specs/engineering.md): the whole file, the space heater and the improvised chem heater. The examines (examine and heating_examine of both) are translated (X1). Deferred leaves: the
-// screentips of the heater's Initialize (not-translated.md),
-// the emissive overlays (DEVIATION DV12, as the other machines') and the beaker's reactions: the improvised heater's handle_reactions
+// Package E9 (docs/ai/specs/engineering.md): the whole file, the space heater and the improvised chem heater. The examines (examine and heating_examine of both) are translated (X1), and the
+// screentips of the heater's Initialize. Deferred leaves: the emissive overlays (DEVIATION DV12, as the other machines') and the beaker's reactions: the improvised heater's handle_reactions
 // is the holder's own, whose reaction lookup is a deferred leaf (chemistry, 0/717 reactions). The var blocks are generated.
 //
 // GAP(types): tg's `var/obj/item/stock_parts/power_store/cell/cell = /obj/item/...` (:23) is generated as a Type (rules 3.2 V3: other
@@ -41,6 +40,11 @@ public partial class obj_machinery_space_heater : obj_machinery
         return cell_value;
     }
 
+    // tg: code/game/machinery/spaceheater.dm:64 (Initialize's var/static/list/tool_behaviors)
+    private static DmList tool_behaviors => TgState.Current.obj_machinery_space_heater__tool_behaviors ??= Dm.list(
+        Dm.kv(TOOL_SCREWDRIVER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Open hatch"))),
+        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Anchor"))));
+
     // tg: code/game/machinery/spaceheater.dm:52
     public override object Initialize(object mapload = null, params object[] __extra)
     {
@@ -50,9 +54,11 @@ public partial class obj_machinery_space_heater : obj_machinery
         update_appearance();
         SSair.start_processing_machine(this);
 
-        // AddElement(/datum/element/contextual_screentip_bare_hands, rmb_text = "Toggle power") and
-        // AddElement(/datum/element/contextual_screentip_tools, tool_behaviors) (screwdriver: "Open hatch", wrench: "Anchor"): screentips (D264)
-        Dm.Deferred("code/game/machinery/spaceheater.dm:59", "Initialize: AddElement(/datum/element/contextual_screentip_bare_hands) and AddElement(/datum/element/contextual_screentip_tools): screentips (not now, by the owner: D264)");
+        Waiting.NoSleep(AddElement(
+            typeof(datum_element_contextual_screentip_bare_hands),
+            Dm.named("rmb_text", "Toggle power")));
+
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), tool_behaviors));
 
         Waiting.NoSleep(AddElement(typeof(datum_element_climbable)));
         Waiting.NoSleep(AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 8)));
@@ -724,4 +730,9 @@ public partial class obj_machinery_space_heater_improvised_chem_heater : obj_mac
         beaker_conduction_power = min((capacitors_rating + 1) * 0.5f * Dm.initial(this, (obj_machinery_space_heater_improvised_chem_heater p) => p.beaker_conduction_power), (1 * SECONDS) / Dm.num(our_subsystem_value.wait));
         return dot;
     }
+}
+
+public sealed partial class TgState
+{
+    internal DmList obj_machinery_space_heater__tool_behaviors;
 }

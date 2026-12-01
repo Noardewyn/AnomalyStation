@@ -37,8 +37,6 @@
 ## P4 (M3): turfs, structures, smoothing, spawners, decals, undertile
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
-/obj/structure/grille	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
-/turf/closed/wall	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 /turf/closed/wall	attack_tk	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/closed/wall	blob_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/closed/wall	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
@@ -48,7 +46,6 @@
 /turf/open/floor	attack_paw	M10+	deferred	attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version)
 /turf/open/floor	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/open/floor	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/structure/table/reinforced	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 # M3 P4: the hidden infrastructure (pipes, cables, disposal pipes) is live for its undertile lines; the rest of their procs:
 /obj/machinery/atmospherics	get_save_vars	M10+	deferred	admin variable editing and map saving
 /obj/machinery/atmospherics	vv_edit_var	M10+	deferred	admin variable editing and map saving
@@ -57,7 +54,6 @@
 
 ## I1 (M3): integration
 # I1a: the sign base and the poster structure (signs/_signs.dm, effects/posters/poster.dm), live so that random posters pick a poster at init
-/obj/structure/sign/poster	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 # I1a: the maintenance loot spawners (effects/spawners/random/maintenance.dm)
 # I1a: the decal base and the cleanable decals (effects/decals/decal.dm, cleanable.dm)
 /obj/effect/decal	blob_act	M10+	deferred	a blob covering the decal deletes it (the blob, M10+)
@@ -72,7 +68,6 @@
 ## M4b slice 2: pipenets, air vents and scrubbers
 # The atmospherics device base, the unary devices, the air vents and the air scrubbers are live; the procs they leave out:
 /obj/machinery/atmospherics/components	get_save_vars	M10+	deferred	admin variable editing and map saving
-/obj/machinery/atmospherics/components/unary/outlet_injector	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 ## M4b slice 2: firelocks and fire alarms
 # The firelocks and the fire alarms are live; the procs they leave out:
@@ -81,14 +76,11 @@
 ## M4b slice 2: air alarms
 # The air alarms are live; the procs they leave out:
 /obj/machinery/airalarm	get_save_vars	M10+	deferred	admin variable editing and map saving
-/obj/machinery/airalarm	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 ## M4b slice 2: canisters and portable machines
 # The canisters, portable pumps and scrubbers and the pipe scrubber are live; the procs they leave out:
 /obj/machinery/portable_atmospherics	get_save_vars	M10+	deferred	admin variable editing and map saving
-/obj/machinery/portable_atmospherics	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 /obj/machinery/portable_atmospherics/canister	get_save_vars	M10+	deferred	admin variable editing and map saving
-/obj/machinery/portable_atmospherics/canister	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 ## P1 (M4a): the click and item chain, screentips, examine, the inert guard
 # M4a P1 (docs/ai/specs/m4a-ownership.md): rows for the types P1 makes live with procs of a later milestone.
@@ -325,7 +317,6 @@
 
 
 ## Engineering E5 (D287): the atmospherics control consoles and air sensors
-/obj/item/air_sensor	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 
 
@@ -333,11 +324,8 @@
 
 
 ## Engineering E10 (D287): the shield generators
-/obj/machinery/atmos_shield_gen	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 ## Engineering E12a (D287): the crystallizer and the electrolyzer
-/obj/machinery/atmospherics/components/binary/crystallizer	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
-/obj/machinery/electrolyzer	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 ## Engineering E13 (D287): the RCD family (the RCD, the RLD, the RTD, the RDD and its decorations)
 # (its four examine rows are translated: E15, D291)
@@ -351,14 +339,9 @@
 /datum/paintable_decal_category/warning	generate_colored_decal_spritesheet_icon	M10+	deferred	the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)
 
 ## Engineering E16 (D287): the big manipulator, the manufacturing machines, the portable gravity unit, the weather monitors
-/obj/machinery/big_manipulator	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 # (E15 translated this section's examines, the owner's rule of 2026-10-29: no rows left)
 
 ## Engineering E15 (D287): plumbing (the plumbing machines, the plumbed tanks, the ducts and their stack, the plumbing constructor)
-/obj/machinery/plumbing	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/plumbing/buffer	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/plumbing/disposer	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/iv_drip/plumbing	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/stack/ducts	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/stack/ducts	add_item_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 
@@ -378,11 +361,9 @@
 
 ## Gaps S2 (D291): the vending machines
 /obj/machinery/vending	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/obj/machinery/vending	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/machinery/vending	vv_edit_var	M10+	deferred	admin variable editing and map saving
 
 ## Gaps J1 (D298): the clothing every job starts in
-/datum/component/toggle_icon	on_adding_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/clothing/accessory	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/clothing/head/fedora/det_hat	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/clothing/head/soft	flipcap	M10+	deferred	the Flip cap verb (verbs, M10+); the alt-click flips the cap
@@ -439,14 +420,12 @@
 
 ## Gaps C4 (D298): vermin, space fauna and farm animals
 /obj/item/knife/bloodletter	afterattack	the cult	deferred	the bloodletter's saw_bleed stacks (the status effect stays inert)
-/datum/component/butchering	add_item_context	M10+	deferred	the screentip of a butchering tool
 /datum/component/butchering	create_replacement_limb	M10+	deferred	butchering a person's limb (butcher_limb's replacement)
 /datum/component/mob_harvest	vv_edit_var	M10+	deferred	admin variable editing
 /mob/living/basic/sheep	vv_edit_var	M10+	deferred	admin variable editing
 /mob/living/basic/bear/butter	on_craft_completion	M10+	deferred	the crafted butter bear's brain and player
 
 ## Gaps C5 (the monkeys and Pun Pun, D298)
-/obj/structure/desk_bell	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/inhand_desk_bell	add_item_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/effect/decal/cleanable/ants	vv_edit_var	M10+	deferred	admin variable editing and map saving
 /obj/effect/dummy/phased_mob	can_blob_attack	M10+	deferred	the blob (not ported)
@@ -460,12 +439,10 @@
 /obj/item/card/id/advanced/prisoner	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/card/id/advanced/plainclothes	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/storage/lockbox	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/datum/element/disarm_attack	add_item_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/grenade/flashbang	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
 /obj/item/grenade/flashbang	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
 #
 # Gaps J5 (D298): the job gear of medical, science and engineering; not-translated.md section 114.
-/obj/structure/closet/body_bag	add_context	M10+	deferred	screentips, not now (D264)
 /obj/item/pet_carrier	add_context	M10+	deferred	screentips, not now (D264)
 /obj/item/clothing/suit/utility/fire	worn_overlays	M10+	deferred	the emissive stripe (DV12)
 /obj/item/clothing/head/utility/hardhat/welding/atmos	worn_overlays	M10+	deferred	the emissive stripe (DV12)
@@ -474,13 +451,11 @@
 
 ## Gaps J6 (D298): the mining and cargo gear
 /obj/item/universal_scanner	add_context	M10+	deferred	screentips (D264)
-/obj/structure/closet/crate/grave	add_context	M10+	deferred	screentips (D264)
 
 ## Gaps F1 (D298): chem smoke and foam
 # The reaction engine (the holder's reactions, the equilibria, the reaction datum, SSreagents), the foam fluids and do_foam, the
 # foam and smoke powder reactions, chem_splash, the smoke machine, the chem grenades, the clusterbusters and the gas crystals are
 # live; the procs they leave out:
-/obj/machinery/smoke_machine	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 /obj/item/grenade/chem_grenade	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
 /obj/item/grenade/chem_grenade	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
 /obj/item/grenade/clusterbuster	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
@@ -497,15 +472,10 @@
 /datum/controller/subsystem/tts	Shutdown	M10+	deferred	the HTTP requests in flight: none (DV262)
 /datum/controller/subsystem/tts	fire	M10+	deferred	polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio
 ## Gaps P2 (D298): hydroponics
-/obj/machinery/hydroponics	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/hydroponics/constructable	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/seed_extractor	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/structure/fermenting_barrel	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/grown/log	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/storage/bag/plants/portaseeder	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 
 ## Gaps P1 (D298): the surgery department; not-translated.md section 118.
-/obj/item/surgery_tray	add_context	M10+	deferred	screentips, not now (D264)
 
 ## Gaps S3 (D298): the paperwork
 # Paper with writing and stamping, pens, bins, folders, clipboards, the labeler, the cutter, planes, carbon paper, filing cabinets,
@@ -515,7 +485,6 @@
 /obj/item/folder/biscuit	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/folder/biscuit/unsealed	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/papercutter	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/fax	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/label	vv_edit_var	M10+	deferred	admin variable editing (view variables, admin tooling)
 /obj/structure/filingcabinet	attack_tk	M10+	deferred	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)
 /obj/structure/filingcabinet	attack_self_tk	M10+	deferred	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)
@@ -533,7 +502,6 @@
 /obj/item/food/pizza	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/pizzabox	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/earthcracker	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/effect/weakpoint	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/jammer	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 
 
@@ -544,26 +512,17 @@
 /datum/ui_state/admin_state	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 
 ## Syndicate X2 (D316): the holoparasites and the ghosts' polls; not-translated.md section 139.
-/atom/movable/screen/alert/poll_alert	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /mob/living/basic/guardian	can_suicide	M10+	deferred	the suicide verbs' check (the suicide verbs are M10+: /mob/living/can_suicide is not translated)
 
 ## Gaps P5 (D298): the chemistry machines and reactions; not-translated.md section 120.
-/obj/machinery/chem_heater	add_context	M10+	deferred	screentips (D264)
-/obj/machinery/chem_mass_spec	add_context	M10+	deferred	screentips (D264)
-/obj/machinery/chem_master	add_context	M10+	deferred	screentips (D264)
-/obj/machinery/reagentgrinder	add_context	M10+	deferred	screentips (D264)
-/obj/structure/chem_separator	add_context	M10+	deferred	screentips (D264)
 /obj/item/storage/portable_chem_mixer	add_context	M10+	deferred	screentips (D264)
-/obj/machinery/medipen_refiller	add_context	M10+	deferred	screentips (D264)
 /obj/item/reagent_containers/condiment	suicide_act	M10+	deferred	the suicide verb (M10+)
 /obj/item/reagent_containers/condiment/saltshaker	suicide_act	M10+	deferred	the suicide verb (M10+)
-/datum/component/effect_remover	add_item_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 
 ## Syndicate G3c (D316): the small syndicate items' systems (posters, bedsheets, the intelligence potion); not-translated.md section 136.
 /obj/item/bedsheet	add_context	M10+	deferred	the context tips (not now, by the owner: D264)
 /obj/item/bedsheet	add_item_context	M10+	deferred	the context tips (not now, by the owner: D264)
 /obj/item/slimepotion/sentience	add_context	M10+	deferred	the context tips (not now, by the owner: D264)
-/obj/structure/bedsheetbin	add_context	M10+	deferred	the context tips (not now, by the owner: D264)
 
 ## Syndicate G4b (D316): the guns; not-translated.md section 137.
 /obj/item/gun/magic	apply_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
@@ -582,9 +541,7 @@
 /obj/item/toy/cards/cardhand	add_context	M10+	deferred	the context tips (not now, by the owner: D264)
 
 ## Conveyors (the owner, 2026-11-04)
-/obj/machinery/conveyor	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/machinery/conveyor	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
-/obj/machinery/conveyor_switch	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/machinery/conveyor_switch	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 
 ## The rest of modules/power (2026-11-05): what it calls of systems not ported yet
@@ -615,7 +572,6 @@
 
 
 ## Silicons SI1 (D326): the silicon base, laws, the law rack and the law modules.
-/obj/machinery/ai_law_rack	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/machinery/ai_law_rack	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 
 ## Silicons SI2 (D326): cyborgs.
@@ -639,19 +595,10 @@
 
 ## Trams (the tram port, 2026-11-12): not-translated.md section 163
 /datum/transport_controller/linear/tram	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
-/obj/machinery/transport	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/transport/tram_controller	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/transport/destination_sign/indicator	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/transport/crossing_signal	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/transport/guideway_sensor	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/structure/tram	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/structure/tram/spoiler	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/assembly/control/transport/remote	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/structure/sign/tram_plate	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/machinery/computer/tram_controls	ninjadrain_act	M10+	deferred	the ninja's hack (the ninja, not ported)
 
 ## Gaps P4d (D298): the rest of cargo (the express console, the markets, the order consoles, the department orders)
-/obj/machinery/ltsrbt	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 
 ## Silicons SI6b (D326): the newscaster
 /obj/item/newspaper	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
@@ -696,7 +643,6 @@
 
 
 ## Gaps XB1 (D339): xenobiology and cytology, not-translated.md section 242
-/obj/machinery/computer/camera_advanced/xenobio	add_context	M10+	deferred	the context tips (screentips, not now: D291 keeps them deferred)
 
 ## Gaps CH1 (D339): the chapel, not-translated.md section 244
 /obj/item/soulstone	corrupt	M10+	not_translated	the cult's corruption of a soulstone and its shade (the cult, D333)
@@ -705,7 +651,6 @@
 /datum/religion_sect/dreams	vv_edit_var	M10+	deferred	the admin's variable editor (admin tooling)
 
 ## Gaps KT1 (D339): the restaurant and the food left, not-translated.md section 246
-/obj/machinery/restaurant_portal	add_context	M10+	deferred	the context tips (screentips, not now: D291 keeps them deferred)
 
 ## Gaps OR2 (D339): the anomaly cores, the gizmos and the pads, not-translated.md section 254
 /obj/item/assembly/signaler/anomaly	manual_suicide	M10+	deferred	the suicide verb
@@ -731,11 +676,9 @@
 /obj/item/wrench/medical	suicide_act	M10+	deferred	suicides (the suicide verb, M10+)
 
 ## The MetaStation leftovers' machines (gaps MT2)
-/obj/machinery/pdapainter	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 /obj/item/modular_computer/laptop	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 ## The MetaStation leftovers' photography (gaps MT3)
-/obj/machinery/photobooth	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 
 ## The MetaStation leftovers' small mechanics (gaps MT5)
 /turf/closed/wall/concrete/reinforced	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions

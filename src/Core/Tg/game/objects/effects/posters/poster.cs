@@ -267,7 +267,30 @@ public partial class obj_structure_sign_poster : obj_structure_sign
         icon_state = holi_data.poster_icon;
     }
 
-    // tg: code/game/objects/effects/posters/poster.dm:174  add_context: the context tips (D264)
+    // tg: code/game/objects/effects/posters/poster.dm:174
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = null;
+        if (held_item == null)
+        {
+            if (Dm.truthy(ruined))
+                return dot;
+            context[SCREENTIP_CONTEXT_LMB] = "Rip up poster";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER))
+        {
+            if (Dm.truthy(ruined))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Clean up remnants";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            context[SCREENTIP_CONTEXT_LMB] = "Take down poster";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
 
     // tg: code/game/objects/effects/posters/poster.dm:228
     public override async DmTask<object> wirecutter_act(mob_living user = null, obj_item tool = null)

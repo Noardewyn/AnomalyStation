@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate G3c, D316: the uplink's syndicate bedsheet): the bedsheets and the linen bins. The context tips are not
-// ported (D264). The var blocks are generated (D111).
+// The whole file (syndicate G3c, D316: the uplink's syndicate bedsheet): the bedsheets and the linen bins. The bedsheets' own
+// context tips are not ported (D264); the linen bin's are. The var blocks are generated (D111).
 
 /*
 CONTAINS:
@@ -183,7 +183,7 @@ public partial class obj_structure_bedsheetbin : obj_structure
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_context(): the context tips (D264)
+        register_context();
         return dot;
     }
 
@@ -200,7 +200,44 @@ public partial class obj_structure_bedsheetbin : obj_structure
         return dot;
     }
 
-    // tg: code/game/objects/structures/bedsheet_bin.dm:613  add_context: the context tips (D264)
+    // tg: code/game/objects/structures/bedsheet_bin.dm:613
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = null;
+        if (held_item == null)
+        {
+            if (Dm.truthy(amount))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Take bedsheet";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            return dot;
+        }
+
+        if (istype(held_item, typeof(obj_item_bedsheet)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Put in";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = "Disassemble";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(amount) && held_item.w_class < WEIGHT_CLASS_BULKY)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Hide item in";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
 
     // tg: code/game/objects/structures/bedsheet_bin.dm:636
     public override DmTask<object> update_icon_state(params object[] __extra)

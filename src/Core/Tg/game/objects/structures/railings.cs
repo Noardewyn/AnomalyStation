@@ -16,6 +16,12 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/objects/structures/railings.dm:1
 public partial class obj_structure_railing : obj_structure
 {
+    // tg: code/game/objects/structures/railings.dm:63 (Initialize's var/static/list/tool_behaviors)
+    private static DmList tool_behaviors => TgState.Current.obj_structure_railing__tool_behaviors ??= Dm.list(
+        Dm.kv(TOOL_WELDER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Repair"))),
+        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Anchor/Unanchor"))),
+        Dm.kv(TOOL_WIRECUTTER, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Deconstruct"))));
+
     // tg: code/game/objects/structures/railings.dm:52
     public override object Initialize(object mapload = null, params object[] __extra)
     {
@@ -27,7 +33,7 @@ public partial class obj_structure_railing : obj_structure
         if (Dm.truthy(density) && Dm.truthy(Dm.bitand(flags_1, ON_BORDER_1))) // blocks normal movement from and to the direction it's facing.
             Waiting.NoSleep(AddElement(typeof(datum_element_connect_loc), Initialize__loc_connections));
 
-        Dm.Deferred("code/game/objects/structures/railings.dm:75", "Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), tool_behaviors));
 
         Waiting.NoSleep(AddElement(typeof(datum_element_simple_rotation), ROTATION_NEEDS_ROOM)); // M5 slice 5: the element is translated
         return dot;
@@ -212,4 +218,9 @@ public partial class obj_structure_railing : obj_structure
             return TRUE;
         return base.CanAStarPass(to_dir, pass_info);
     }
+}
+
+public sealed partial class TgState
+{
+    internal DmList obj_structure_railing__tool_behaviors;
 }

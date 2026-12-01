@@ -32,10 +32,8 @@ Dm.Deferred	27	code/game/turfs/change_turf.dm:203	C	2D render planes, parallax a
 Dm.Deferred	28	code/game/turfs/open/water.dm:48	A	water turfs: the wetting element	water turfs	Initialize: AddElement(/datum/element/watery_tile), the water's wetting (the water package)	src/Core/Tg/game/turfs/open/water.cs:26	LO6
 Dm.Deferred	29	code/game/turfs/open/water.dm:53	A	water turfs: scooping water	water turfs	Initialize: AddElement(/datum/element/reagent_scoopable_atom, reagent_to_extract), scooping the water (the water package)	src/Core/Tg/game/turfs/open/water.cs:31	LO6
 Dm.Deferred	30	code/game/turfs/open/water.dm:76	A	water turfs: swimming and drowning	water turfs	make_immersed: AddElement(/datum/element/swimming_tile, ...), the deep water's swimming and drowning (the water package)	src/Core/Tg/game/turfs/open/water.cs:69	LO6
-Dm.Deferred	31	code/game/turfs/closed/walls.dm:62	A	screentips are live (atom_context, the hints)	screentips world	Initialize: register_context(): screentip contexts (M10+)	src/Core/Tg/game/turfs/closed/walls.cs:57	LO2
 Dm.Deferred	32	code/game/turfs/open/floor/fancy_floor.dm:550	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the test floor (DEVIATION DV12)	src/Core/Tg/game/turfs/open/floor/fancy_floor.cs:353	
 Dm.Deferred	33	code/game/turfs/open/floor/fancy_floor.dm:579	C	DV12: emissives are the client's lighting (D24)		Initialize: the neon carpet's emissive decal (DEVIATION DV12)	src/Core/Tg/game/turfs/open/floor/fancy_floor.cs:367	
-Dm.Deferred	34	code/game/atom/_atom.dm:979	A	screentips are live (atom_context, the hints)	screentips world	set_hover_maptext: the screentip maptext measured on the client (client.MeasureText, maptext_y; presentation, DV28)	src/Core/Tg/game/atom/_atom.cs:1366	LO2
 Dm.Deferred	35	code/game/objects/objs.dm:70	A	SScameras is live: an opaque obj's camera visibility	cameras	Initialize: SScameras.update_visibility(src) (security cameras and their visibility are translated in M10+)	src/Core/Tg/game/objects/objs.cs:129	LO1
 Dm.Deferred	36	code/game/objects/objs.dm:76	A	SScameras is live: an opaque obj's camera visibility	cameras	Destroy: SScameras.update_visibility(src) (security cameras and their visibility are translated in M10+)	src/Core/Tg/game/objects/objs.cs:140	LO1
 Dm.Deferred	37	code/game/atom/alternate_appearance.dm:117	A	alternate appearances' overlay copy (the image's overlays are replicated)	alternate appearances	New: I.copy_overlays(target), the copy of the target's overlays (AA_MATCH_TARGET_OVERLAYS; the alternate appearance's overlay copy, M10+)	src/Core/Tg/game/atom/alternate_appearance.cs:213	LO20
@@ -45,16 +43,11 @@ Dm.Deferred	40	code/game/objects/items.dm:1167	C	the 2D hover outline filter (th
 Dm.Deferred	41	code/game/atom/atom_examine.dm:202	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html(src, user), the atom's icon in the chat line (__HELPERS/icons.dm, not declared; the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/atom/atom_examine.cs:294	
 Dm.Deferred	42	code/game/objects/structures/containers.dm:17	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the shipping container's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/containers.cs:24	
 Dm.Deferred	43	code/game/objects/structures/billboard.dm:16	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the billboard's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/billboard.cs:24	
-Dm.Deferred	44	code/game/objects/structures/railings.dm:75	A	screentips are live (atom_context, the hints)	screentips world	Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)	src/Core/Tg/game/objects/structures/railings.cs:30	LO2
-Dm.Deferred	45	code/game/objects/structures/safe.dm:53	A	screentips are live (atom_context, the hints)	screentips world	Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)	src/Core/Tg/game/objects/structures/safe.cs:33	LO2
 Dm.Deferred	46	code/game/objects/structures/safe.dm:65	A	the element's traits (lava, foam, swimming read them); DV154 keeps the drawing	structure elements	Initialize: AddElement(/datum/element/elevation, pixel_shift = 22): the raised position of what stands on it: the client draws a standing mob on the structure's top inste	src/Core/Tg/game/objects/structures/safe.cs:42	LO6
 Dm.Deferred	47	code/game/objects/structures/mirror.dm:68	B	4: antag: revenant		AddComponent(/datum/component/revenant_prison, create_on_release = TRUE): the revenant (antagonists, D333)	src/Core/Tg/game/objects/structures/mirror.cs:68	
 Dm.Deferred	48	code/game/objects/structures/flora.dm:318	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the tree's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/flora.cs:364	
 Dm.Deferred	49	code/game/objects/structures/flora.dm:1122	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the siderite growth's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/flora.cs:1027	
 Dm.Deferred	50	code/game/objects/structures/flora.dm:1144	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the volcanic pore's lava (DEVIATION DV12)	src/Core/Tg/game/objects/structures/flora.cs:1055	
-Dm.Deferred	51	code/game/objects/structures/grille.dm:34	A	screentips are live (atom_context, the hints)	screentips world	Initialize: register_context(): screentip contexts (M10+)	src/Core/Tg/game/objects/structures/grille.cs:63	LO2
-Dm.Deferred	52	code/game/objects/structures/tables_racks.dm:80	A	screentips are live (atom_context, the hints)	screentips world	Initialize: register_context(): screentip contexts (M10+)	src/Core/Tg/game/objects/structures/tables_racks.cs:49	LO2
-Dm.Deferred	53	code/game/objects/structures/tables_racks.dm:83	A	screentips are live (atom_context, the hints)	screentips world	Initialize: AddElement(/datum/element/contextual_screentip_bare_hands, rmb_text = \"Flip\"): screentips (M10+)	src/Core/Tg/game/objects/structures/tables_racks.cs:52	LO2
 Dm.Deferred	54	code/game/objects/structures/tables_racks.dm:96	A	give_turf_traits is live: the table's turf traits	structure elements	Initialize: AddElement(/datum/element/give_turf_traits, turf_traits): the traits a table gives its turf (slowdown, slipping, immersion; M4a)	src/Core/Tg/game/objects/structures/tables_racks.cs:63	LO6
 Dm.Deferred	55	code/game/objects/structures/tables_racks.dm:110	A	the element's traits (lava, foam, swimming read them); DV154 keeps the drawing	structure elements	make_climbable: AddElement(/datum/element/elevation, pixel_shift = 12): the raised position of what stands on it: the client draws a standing mob on the structure's top i	src/Core/Tg/game/objects/structures/tables_racks.cs:145	LO6
 Dm.Deferred	56	code/game/objects/structures/tables_racks.dm:552	A	give_turf_traits is live: the AI pathing's avoid trait	structure elements	Initialize: AddElement(/datum/element/give_turf_traits, string_list(list(TRAIT_AI_AVOID_TURF))): the AI's pathing (M10+)	src/Core/Tg/game/objects/structures/tables_racks.cs:696	LO6
@@ -170,12 +163,7 @@ Dm.Deferred	165	code/game/objects/effects/decals/cleanable/toxic.dm:50	A	particl
 Dm.Deferred	166	code/game/gamemodes/objective.dm:665	B	2: admin: the type picker (pick_closest_path)		admin_edit: a custom steal target by type search (pick_closest_path, the admin type picker, D275)	src/Core/Tg/game/gamemodes/objective.cs:890	
 Dm.Deferred	167	code/game/machinery/lightswitch.dm:28	A	redirect_attack_hand_from_turf: clicking a wall device from the floor below	wall clicks	Initialize: redirect_attack_hand_from_turf (clicking the wall below, M4a)	src/Core/Tg/game/machinery/lightswitch.cs:29	LO6
 Dm.Deferred	168	code/game/machinery/lightswitch.dm:71	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the switch's glow (DEVIATION DV12)	src/Core/Tg/game/machinery/lightswitch.cs:94	
-Dm.Deferred	169	code/game/machinery/PDApainter.dm:40	A	screentips are live (atom_context, the hints)	screentips world	Initialize: register_context(): screentip contexts (M10+)	src/Core/Tg/game/machinery/PDApainter.cs:48	LO2
-Dm.Deferred	170	code/game/machinery/portagrav.dm:53	A	screentips are live (atom_context, the hints)	screentips world	Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)	src/Core/Tg/game/machinery/portagrav.cs:66	LO2
-Dm.Deferred	171	code/game/machinery/deployable.dm:81	A	screentips are live (atom_context, the hints)	screentips world	Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)	src/Core/Tg/game/machinery/deployable.cs:95	LO2
 Dm.Deferred	172	code/game/machinery/autolathe.dm:352	B	2: interface: achievements (SSachievements and its window; allowed by D359)		ui_act: ui.user.client.give_award(/datum/award/achievement/misc/getting_an_upgrade, ui.user): the achievements (D332)	src/Core/Tg/game/machinery/autolathe.cs:450	
-Dm.Deferred	173	code/game/machinery/photobooth.dm:45	A	screentips are live (atom_context, the hints)	screentips world	Initialize: register_context(): screentip contexts (M10+)	src/Core/Tg/game/machinery/photobooth.cs:27	LO2
-Dm.Deferred	174	code/game/machinery/spaceheater.dm:59	A	screentips are live (atom_context, the hints)	screentips world	Initialize: AddElement(/datum/element/contextual_screentip_bare_hands) and AddElement(/datum/element/contextual_screentip_tools): screentips (not now, by the owner: D264)	src/Core/Tg/game/machinery/spaceheater.cs:55	LO2
 Dm.Deferred	175	code/game/machinery/suit_storage_unit.dm:185	A	the suit storage unit's wires (hacking is live)	suit storage unit	Initialize: set_wires(new /datum/wires/suit_storage_unit(src)): the unit's wires (hacking: uv_super, the safeties, the zap; M7)	src/Core/Tg/game/machinery/suit_storage_unit.cs:74	LO7
 Dm.Deferred	176	code/game/machinery/suit_storage_unit.dm:517	A	the suit storage unit's wires	suit storage unit	cook: wires.cut_all(), the unit's wires (hacking, M7)	src/Core/Tg/game/machinery/suit_storage_unit.cs:553	LO7
 Dm.Deferred	177	code/game/machinery/suit_storage_unit.dm:566	A	power is live: charging a stored suit's cell	suit storage unit	process: charge_cell(charge_per_item, cell, grid_only = TRUE), charging a stored suit's cell from the grid (power, M7)	src/Core/Tg/game/machinery/suit_storage_unit.cs:629	LO7
@@ -187,7 +175,6 @@ Dm.Deferred	182	code/game/machinery/mining_weather_monitor.dm:24	C	DV12: emissiv
 Dm.Deferred	183	code/game/machinery/mining_weather_monitor.dm:77	A	gps is live: the radar tower	mining leftovers	Initialize: AddComponent(/datum/component/gps, \"Radar Tower\"): the GPS (mining, not ported)	src/Core/Tg/game/machinery/mining_weather_monitor.cs:80	LO20
 Dm.Deferred	184	code/game/machinery/launch_pad.dm:39	A	the diagnostic HUD is live (silicons): the launch pad's indicator	data huds	Initialize: prepare_huds() and the diagnostic HUD (the target indicator, M10+ with the diagnostic HUD)	src/Core/Tg/game/machinery/launch_pad.cs:28	LO1
 Dm.Deferred	185	code/game/machinery/launch_pad.dm:59	A	the diagnostic HUD	data huds	Destroy: the diagnostic HUD (M10+ with the diagnostic HUD)	src/Core/Tg/game/machinery/launch_pad.cs:58	LO1
-Dm.Deferred	186	code/game/machinery/firealarm.dm:77	A	screentips are live (atom_context, the hints)	screentips world	Initialize: redirect_attack_hand_from_turf (clicks, M4a) and register_context (screentips, M10+)	src/Core/Tg/game/machinery/firealarm.cs:56	LO2
 Dm.Deferred	187	code/game/machinery/telecomms/machines/allinone.dm:70	A	tool_blocker is live: the all-in-one mainframe	structure elements	Initialize: AddElement(/datum/element/tool_blocker), the indestructible mainframe's blocked screwdriver and crowbar (the away sites)	src/Core/Tg/game/machinery/telecomms/machines/allinone.cs:87	LO6
 Dm.Deferred	188	code/game/machinery/doors/door.dm:382	C	logs, statistics and profiling (rules 13)		attempt_delayed_unres_open: SSblackbox.record_feedback(\"tally\", \"unrestricted_airlock_usage\", ...), round statistics (M10+)	src/Core/Tg/game/machinery/doors/door.cs:419	
 Dm.Deferred	189	code/game/machinery/doors/door.dm:391	C	logs, statistics and profiling (rules 13)		attempt_delayed_unres_open: SSblackbox.record_feedback of the success, round statistics (M10+)	src/Core/Tg/game/machinery/doors/door.cs:429	
@@ -198,8 +185,6 @@ Dm.Deferred	193	code/game/machinery/doors/airlock.dm:187	A	redirect_attack_hand_
 Dm.Deferred	194	code/game/machinery/computer/_computer.dm:84	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the screen (DEVIATION DV12)	src/Core/Tg/game/machinery/computer/_computer.cs:103	
 Dm.Deferred	195	code/game/machinery/computer/communications.dm:331	C	cross-server messages: one server (rules 13)		ui_act sendToOtherSector: the cross-server messages (other servers)	src/Core/Tg/game/machinery/computer/communications.cs:365	
 Dm.Deferred	196	code/game/machinery/computer/arcade/_arcade.dm:90	B	2: interface: achievements (SSachievements and its window; allowed by D359)		prizevend: user.client.give_award(/datum/award/achievement/misc/pulse, user) (the achievements)	src/Core/Tg/game/machinery/computer/arcade/_arcade.cs:126	
-Dm.Deferred	197	code/game/machinery/computer/atmos_computers/_air_sensor.dm:30	A	screentips are live (atom_context, the hints)	screentips world	Initialize: AddElement(/datum/element/contextual_screentip_tools, multitool_tips): screentips (not now, by the owner: D264)	src/Core/Tg/game/machinery/computer/atmos_computers/_air_sensor.cs:36	LO2
-Dm.Deferred	198	code/game/machinery/computer/atmos_computers/_air_sensor.dm:174	A	screentips are live (atom_context, the hints)	screentips world	Initialize: register_context(): screentip contexts (not now, by the owner: D264)	src/Core/Tg/game/machinery/computer/atmos_computers/_air_sensor.cs:231	LO2
 Dm.Deferred	199	code/game/machinery/newscaster/newscaster_data.dm:275	C	D104: the photo's PNG in the round's log folder		save_photo: the photo's PNG in the round's log folder (the server renders no icons, D104)	src/Core/Tg/game/machinery/newscaster/newscaster_data.cs:291	
 Dm.Deferred	200	code/game/machinery/computer/arcade/orion.dm:132	B	2: interface: achievements (SSachievements and its window; allowed by D359)		report_player: gamer.client.give_award(/datum/award/achievement/misc/gamer, gamer) (the achievements)	src/Core/Tg/game/machinery/computer/arcade/orion.cs:117	
 Dm.Deferred	201	code/_onclick/item_attack.dm:79	B	2: tutorials (SStutorials)		melee_attack_chain: SStutorials.suggest_tutorial (the switch_hands and drop tutorials; SStutorials is not declared; tutorials, M10+)	src/Core/Tg/_onclick/item_attack.cs:120	
@@ -256,7 +241,6 @@ Dm.Deferred	251	code/modules/power/apc/apc_appearance.dm:52	C	DV12: emissives ar
 Dm.Deferred	252	code/modules/power/apc/apc_appearance.dm:57	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the equipment light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:100	
 Dm.Deferred	253	code/modules/power/apc/apc_appearance.dm:59	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the lighting light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:103	
 Dm.Deferred	254	code/modules/power/apc/apc_appearance.dm:61	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the environment light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:106	
-Dm.Deferred	255	code/modules/power/lighting/light.dm:117	A	screentips are live (atom_context, the hints)	screentips world	Initialize: AddElement(/datum/element/contextual_screentip_bare_hands, rmb_text = \"Remove bulb\"): the screentips (M10+)	src/Core/Tg/modules/power/lighting/light.cs:83	LO2
 Dm.Deferred	256	code/modules/power/lighting/light.dm:194	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(overlay_icon, base_state, src, alpha), the fixture's emissive glow (DEVIATION DV12)	src/Core/Tg/modules/power/lighting/light.cs:205	
 Dm.Deferred	257	code/modules/power/supermatter/supermatter.dm:367	B	2: interface: achievements (SSachievements and its window; allowed by D359)		process_atmos: the theoretical_limits achievement of the engineers who turned a cascade around (achievements, M10+)	src/Core/Tg/modules/power/supermatter/supermatter.cs:274	
 Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160	B	3: offstation: the CentCom level (D108)		consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)	src/Core/Tg/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs:199	
@@ -327,7 +311,6 @@ Dm.Deferred	322	code/modules/admin/greyscale_modify_menu.dm:190	C	DV686: the unl
 Dm.Deferred	323	code/modules/admin/greyscale_modify_menu.dm:208	C	DV686		ui_act: save_dmi, the unlocked menu's icon saved to tmp/ (an admin's view-variables menu, owner-deferred; DV686)	src/Core/Tg/modules/admin/greyscale_modify_menu.cs:269	
 Dm.Deferred	324	code/modules/admin/greyscale_modify_menu.dm:217	C	DV686		ui_act: toggle_mass_refresh, the unlocked menu's auto-refresh of the configurations (an admin's view-variables menu, owner-deferred; DV686)	src/Core/Tg/modules/admin/greyscale_modify_menu.cs:280	
 Dm.Deferred	325	code/modules/mafia/controller.dm:404	B	2: interface: achievements (SSachievements and its window; allowed by D359)		award_role: client.give_award (the achievements, M10)	src/Core/Tg/modules/mafia/controller.cs:438	
-Dm.Deferred	326	code/modules/surgery/surgery_tray.dm:36	A	screentips are live (atom_context, the hints)	screentips world	Initialize: register_context(): screentip contexts (M10+)	src/Core/Tg/modules/surgery/surgery_tray.cs:43	LO2
 Dm.Deferred	327	code/modules/surgery/organs/internal/lungs/_lungs.dm:830	A	particles are drawn (DV687); generator() and holders left	particles	handle_breath_temperature: emit_breath_particle(breather, /particles/fog/breath) (visuals, M4b)	src/Core/Tg/modules/surgery/organs/internal/lungs/_lungs.cs:1181	LO4
 Dm.Deferred	328	code/modules/surgery/organs/internal/lungs/_lungs.dm:850	A	particles are drawn (DV687); generator() and holders left	particles	emit_breath_particle: the breath fog particles (visuals, M4b)	src/Core/Tg/modules/surgery/organs/internal/lungs/_lungs.cs:1222	LO4
 Dm.Deferred	329	code/modules/surgery/organs/internal/lungs/_lungs.dm:1142	A	screen alerts are live: the bronchodilation alerts	status effects	update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchodilated) (screen alerts, M2 P3)	src/Core/Tg/modules/surgery/organs/internal/lungs/_lungs.cs:1291	LO8
@@ -388,10 +371,7 @@ Dm.Deferred	383	code/modules/atmospherics/machinery/datum_pipeline.dm:325	A	the 
 Dm.Deferred	384	code/modules/atmospherics/machinery/other/meter.dm:153	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the pressure bars and the buttons (DEVIATION DV12)	src/Core/Tg/modules/atmospherics/machinery/other/meter.cs:217	
 Dm.Deferred	385	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:64	A	the element's traits (lava, foam, swimming read them); DV154 keeps the drawing	structure elements	Initialize: AddElement(/datum/element/elevation, pixel_shift = 8) (the raised position of what stands on it: the client draws a standing mob on the structure's top instea	src/Core/Tg/modules/atmospherics/machinery/portable/portable_atmospherics.cs:45	LO6
 Dm.Deferred	386	code/modules/atmospherics/machinery/components/components_base.dm:70	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_state]-emissive\", src), the device's emissive glow (DEVIATION DV12)	src/Core/Tg/modules/atmospherics/machinery/components/components_base.cs:79	
-Dm.Deferred	387	code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:24	A	screentips are live (atom_context, the hints)	screentips world	Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_screentips) and register_context(): screentips (M10+)	src/Core/Tg/modules/atmospherics/machinery/components/unary_devices/outlet_injector.cs:29	LO2
-Dm.Deferred	388	code/modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:53	A	screentips are live (atom_context, the hints)	screentips world	Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_screentips): screentips (M10+)	src/Core/Tg/modules/atmospherics/machinery/components/unary_devices/vent_pump.cs:35	LO2
 Dm.Deferred	389	code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:138	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the lit screen (DEVIATION DV12)	src/Core/Tg/modules/atmospherics/machinery/components/unary_devices/thermomachine.cs:163	
-Dm.Deferred	390	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:135	A	screentips are live (atom_context, the hints)	screentips world	Initialize: register_context(): screentip contexts (M10+)	src/Core/Tg/modules/atmospherics/machinery/air_alarm/_air_alarm.cs:85	LO2
 Dm.Deferred	391	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:570	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the alarm's screen (DEVIATION DV12)	src/Core/Tg/modules/atmospherics/machinery/air_alarm/_air_alarm.cs:671	
 Dm.Deferred	392	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722	C	logs, statistics and profiling (rules 13)		setup_chamber_link: the mapping log of a missing sensor (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/air_alarm/_air_alarm.cs:898	
 Dm.Deferred	393	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725	C	logs, statistics and profiling (rules 13)		setup_chamber_link: the mapping log of a second sensor (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/air_alarm/_air_alarm.cs:904	
@@ -633,8 +613,6 @@ Dm.Deferred	628	code/datums/achievements/_achievement_data.dm:14	B	2: interface:
 Dm.Deferred	629	code/datums/mutations/farsight.dm:45	A	the view size datum: farsight	view size	farsight: client.view_size.setTo (the client's view size)	src/Core/Tg/datums/mutations/farsight.cs:99	LO20
 Dm.Deferred	630	code/datums/mutations/farsight.dm:50	A	the view size datum: farsight	view size	farsight: client.view_size.resetToDefault (the client's view size)	src/Core/Tg/datums/mutations/farsight.cs:105	LO20
 Dm.Deferred	631	code/datums/storage/subtypes/others/bag_of_holding.dm:48	B	2: interface: achievements (SSachievements and its window; allowed by D359)		create_rift: user.client?.give_award(/datum/award/achievement/jobs/bag_of_holding, user): the achievements (D332)	src/Core/Tg/datums/storage/subtypes/others/bag_of_holding.cs:76	
-Dm.Deferred	632	code/datums/screentips/screentips.dm:8	A	screentips are live (atom_context, the hints)	screentips world	prepare_screentip_context_icons: the cursor hint images of " + HINT_ICON_FILE + " (icon_states reads the .dmi; presentation: the 3D client draws the mouse buttons, DV28)	src/Core/Tg/datums/screentips/screentips.cs:27	LO2
-Dm.Deferred	633	code/datums/screentips/screentips.dm:30	A	screentips are live (atom_context, the hints)	screentips world	build_context: the \\icon of the mouse button's cursor hint (GLOB.screentip_context_icons is not declared; presentation: the 3D client draws the buttons, DV28)	src/Core/Tg/datums/screentips/screentips.cs:52	LO2
 Dm.Deferred	634	code/datums/components/butchering.dm:128	A	butchering a person's limb	butchering	butcher_limb: cutting the meat off a person's limb	src/Core/Tg/datums/components/butchering.cs:119	LO16
 Dm.Deferred	635	code/datums/components/butchering.dm:305	A	the neck_slice status effect	butchering	start_neck_slice: slitting a pinned victim's throat (the neck_slice status effect stays inert)	src/Core/Tg/datums/components/butchering.cs:171	LO16
 Dm.Deferred	636	code/datums/components/pellet_cloud.dm:407	B	2: interface: achievements (SSachievements and its window; allowed by D359)		finalize: client.give_award(/datum/award/achievement/misc/lookoutsir), the grenade martyr's achievement (achievements, M10+)	src/Core/Tg/datums/components/pellet_cloud.cs:290	
@@ -776,8 +754,6 @@ live-partial	8	/obj/machinery/door/window narsie_act	B	4: antag: cult		antagonis
 live-partial	9	/obj/machinery/door/window rust_heretic_act	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	10	/obj/machinery/door/window ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	11	/obj/machinery/door/poddoor get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
-live-partial	12	/obj/structure/grille add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	13	/turf/closed/wall add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	14	/turf/closed/wall attack_tk	A	telekinesis is live: a wall hit by TK	telekinesis	antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	15	/turf/closed/wall blob_act	B	4: antag: blob		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	16	/turf/closed/wall narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
@@ -787,23 +763,17 @@ live-partial	19	/turf/open/floor blob_act	B	4: antag: blob		antagonist, engine, 
 live-partial	20	/turf/open/floor attack_paw	A	monkeys and aliens are live: a paw on a floor	paw attacks	attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version)	src/Core/Tg/Generated/LivePartial	LO15
 live-partial	21	/turf/open/floor narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	22	/turf/open/floor rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	23	/obj/structure/table/reinforced add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	24	/obj/machinery/atmospherics get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	25	/obj/machinery/atmospherics vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	26	/obj/structure/cable ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	27	/obj/structure/cable ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	28	/obj/structure/sign/poster add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	29	/obj/effect/decal blob_act	B	4: antag: blob		a blob covering the decal deletes it (the blob, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	30	/obj/effect/decal/cleanable attackby	A	cleaning is live: an item hitting a mess	cleaning	a hit with an item on a mess (cleaning, with the chemistry of mops and sprays)	src/Core/Tg/Generated/LivePartial	LO19
 live-partial	31	/obj/machinery/atmospherics/components get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
-live-partial	32	/obj/machinery/atmospherics/components/unary/outlet_injector add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	33	/obj/machinery/door/firedoor ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	34	/obj/machinery/airalarm get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
-live-partial	35	/obj/machinery/airalarm add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	36	/obj/machinery/portable_atmospherics get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
-live-partial	37	/obj/machinery/portable_atmospherics add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	38	/obj/machinery/portable_atmospherics/canister get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
-live-partial	39	/obj/machinery/portable_atmospherics/canister add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	40	/obj/item/storage apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	41	/obj/item/storage remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	42	/obj/item/storage/toolbox suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
@@ -913,20 +883,11 @@ live-partial	145	/datum/admin_rank vv_edit_var	B	2: admin: view variables		the a
 live-partial	146	/datum/admin_rank allow_mark_datum	B	2: admin: view variables (marking)		the admins' variable editor's datum marking (admin tools, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	147	/datum/admin_rank can_vv_mark	B	2: admin: view variables (marking)		the admins' variable editor's datum marking (admin tools, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	148	/datum/admin_rank pretty_print_source	B	2: admin: the permissions panel		the permissions panel's rank source (admin tools, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	149	/obj/item/air_sensor add_context	A	screentips are live	screentips	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	150	/obj/machinery/atmos_shield_gen add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	151	/obj/machinery/atmospherics/components/binary/crystallizer add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	152	/obj/machinery/electrolyzer add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	153	/obj/item/airlock_painter suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	154	/datum/paintable_decal_category generate_all_spritesheet_icons	C	D104/DV44: the client draws the decal sheet from its .dmi files		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	155	/datum/paintable_decal_category generate_independent_decal_spritesheet_icons	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	156	/datum/paintable_decal_category generate_colored_decal_spritesheet_icon	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	157	/datum/paintable_decal_category/warning generate_colored_decal_spritesheet_icon	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
-live-partial	158	/obj/machinery/big_manipulator add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	159	/obj/machinery/plumbing add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	160	/obj/machinery/plumbing/buffer add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	161	/obj/machinery/plumbing/disposer add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	162	/obj/machinery/iv_drip/plumbing add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	163	/obj/item/stack/ducts add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	164	/obj/item/stack/ducts add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	165	/turf/open/floor/carpet narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
@@ -935,9 +896,7 @@ live-partial	167	/turf/open/misc blob_act	B	4: antag: blob		antagonist, engine, 
 live-partial	168	/turf/closed/wall/mineral/plastitanium rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	169	/datum/memory serialize_list	B	2: admin: datum serialization		the datum serialization (the persistence of engravings and the logs; /datum/serialize_list is not translated, datum.cs)	src/Core/Tg/Generated/LivePartial	
 live-partial	170	/obj/machinery/vending ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	171	/obj/machinery/vending add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	172	/obj/machinery/vending vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
-live-partial	173	/datum/component/toggle_icon on_adding_context	A	screentips: the toggle icon's context	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	174	/obj/item/clothing/accessory add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	175	/obj/item/clothing/head/fedora/det_hat add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	176	/obj/item/clothing/head/soft flipcap	B	2: interface: verbs (Flip cap)		the Flip cap verb (verbs, M10+); the alt-click flips the cap	src/Core/Tg/Generated/LivePartial	
@@ -984,12 +943,10 @@ live-partial	216	/mob/living/basic/bot/medbot ninjadrain_act	B	4: antag: ninja		
 live-partial	217	/obj/item/mop apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the enchanting's fantasy component (not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	218	/obj/item/mop remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the enchanting's fantasy component (not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	219	/obj/item/knife/bloodletter afterattack	A	the saw_bleed status effect: the bloodletter	butchering	the bloodletter's saw_bleed stacks (the status effect stays inert)	src/Core/Tg/Generated/LivePartial	LO16
-live-partial	220	/datum/component/butchering add_item_context	A	screentips are live	screentips world	the screentip of a butchering tool	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	221	/datum/component/butchering create_replacement_limb	A	butchering a person's limb	butchering	butchering a person's limb (butcher_limb's replacement)	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	222	/datum/component/mob_harvest vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	223	/mob/living/basic/sheep vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	224	/mob/living/basic/bear/butter on_craft_completion	A	the butter bear's brain and player	creature leftovers	the crafted butter bear's brain and player	src/Core/Tg/Generated/LivePartial	LO15
-live-partial	225	/obj/structure/desk_bell add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	226	/obj/item/inhand_desk_bell add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	227	/obj/effect/decal/cleanable/ants vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	228	/obj/effect/dummy/phased_mob can_blob_attack	B	4: antag: blob		the blob (not ported)	src/Core/Tg/Generated/LivePartial	
@@ -999,18 +956,14 @@ live-partial	231	/obj/item/book add_context	A	screentips are live	screentips	the
 live-partial	232	/obj/item/card/id/advanced/prisoner add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	233	/obj/item/card/id/advanced/plainclothes add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	234	/obj/item/storage/lockbox add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	235	/datum/element/disarm_attack add_item_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	236	/obj/item/grenade/flashbang apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	237	/obj/item/grenade/flashbang remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	238	/obj/structure/closet/body_bag add_context	A	screentips are live	screentips world	screentips, not now (D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	239	/obj/item/pet_carrier add_context	A	screentips are live	screentips	screentips, not now (D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	240	/obj/item/clothing/suit/utility/fire worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
 live-partial	241	/obj/item/clothing/head/utility/hardhat/welding/atmos worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
 live-partial	242	/obj/item/clothing/suit/hazardvest worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
 live-partial	243	/obj/item/book/manual/wiki display_content	C	the wiki in a browser: no web view, no wikiurl (rules 13)		the wiki page in a browser window; the client has no web view (no wikiurl is configured either)	src/Core/Tg/Generated/LivePartial	
 live-partial	244	/obj/item/universal_scanner add_context	A	screentips are live	screentips	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	245	/obj/structure/closet/crate/grave add_context	A	screentips are live	screentips world	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	246	/obj/machinery/smoke_machine add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	247	/obj/item/grenade/chem_grenade apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	248	/obj/item/grenade/chem_grenade remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	249	/obj/item/grenade/clusterbuster apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
@@ -1022,19 +975,13 @@ live-partial	254	/datum/controller/subsystem/tts stat_entry	B	2: tg's stat panel
 live-partial	255	/datum/controller/subsystem/tts establish_connection_to_tts	C	DV262: the clients synthesize speech		the TTS server's voices: the clients synthesize (DV262), Initialize sets the port's voices	src/Core/Tg/Generated/LivePartial	
 live-partial	256	/datum/controller/subsystem/tts Shutdown	C	DV262		the HTTP requests in flight: none (DV262)	src/Core/Tg/Generated/LivePartial	
 live-partial	257	/datum/controller/subsystem/tts fire	C	DV262		polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio	src/Core/Tg/Generated/LivePartial	
-live-partial	258	/obj/machinery/hydroponics add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	259	/obj/machinery/hydroponics/constructable add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	260	/obj/machinery/seed_extractor add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	261	/obj/structure/fermenting_barrel add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	262	/obj/item/grown/log add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	263	/obj/item/storage/bag/plants/portaseeder add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	264	/obj/item/surgery_tray add_context	A	screentips are live	screentips	screentips, not now (D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	265	/obj/item/folder add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	266	/obj/item/folder add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	267	/obj/item/folder/biscuit add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	268	/obj/item/folder/biscuit/unsealed add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	269	/obj/item/papercutter add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	270	/obj/machinery/fax add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	271	/obj/item/label vv_edit_var	B	2: admin: view variables		admin variable editing (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	272	/obj/structure/filingcabinet attack_tk	A	telekinesis is live: the filing cabinets	telekinesis	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	273	/obj/structure/filingcabinet attack_self_tk	A	telekinesis is live	telekinesis	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)	src/Core/Tg/Generated/LivePartial	LO16
@@ -1049,28 +996,18 @@ live-partial	281	/obj/item/grenade/hypnotic remove_grenade_fantasy_bonuses	A	the
 live-partial	282	/obj/item/food/pizza add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	283	/obj/item/pizzabox add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	284	/obj/item/earthcracker add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	285	/obj/effect/weakpoint add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	286	/obj/item/jammer add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	287	/datum/dynamic_ruleset vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	288	/datum/dynamic_ruleset/latejoin vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	289	/datum/dynamic_tier vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	290	/datum/ui_state/admin_state vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
-live-partial	291	/atom/movable/screen/alert/poll_alert add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	292	/mob/living/basic/guardian can_suicide	A	the suicide verb is live: the guardian's check	suicide	the suicide verbs' check (the suicide verbs are M10+: /mob/living/can_suicide is not translated)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	293	/obj/machinery/chem_heater add_context	A	screentips are live	screentips world	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	294	/obj/machinery/chem_mass_spec add_context	A	screentips are live	screentips world	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	295	/obj/machinery/chem_master add_context	A	screentips are live	screentips world	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	296	/obj/machinery/reagentgrinder add_context	A	screentips are live	screentips world	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	297	/obj/structure/chem_separator add_context	A	screentips are live	screentips world	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	298	/obj/item/storage/portable_chem_mixer add_context	A	screentips are live	screentips	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	299	/obj/machinery/medipen_refiller add_context	A	screentips are live	screentips world	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	300	/obj/item/reagent_containers/condiment suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	301	/obj/item/reagent_containers/condiment/saltshaker suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	302	/datum/component/effect_remover add_item_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	303	/obj/item/bedsheet add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	304	/obj/item/bedsheet add_item_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	305	/obj/item/slimepotion/sentience add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	306	/obj/structure/bedsheetbin add_context	A	screentips are live	screentips world	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	307	/obj/item/gun/magic apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	308	/obj/item/gun/magic remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	309	/obj/item/gun/magic vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
@@ -1081,9 +1018,7 @@ live-partial	313	/obj/item/dnainjector vv_edit_var	B	2: admin: view variables		a
 live-partial	314	/obj/item/toy/singlecard add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	315	/obj/item/toy/cards/deck add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	316	/obj/item/toy/cards/cardhand add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	317	/obj/machinery/conveyor add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	318	/obj/machinery/conveyor vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
-live-partial	319	/obj/machinery/conveyor_switch add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	320	/obj/machinery/conveyor_switch vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	321	/datum/team/cult set_blood_target	B	4: antag: cult		the blood cult's target (the cult, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	322	/obj/vehicle/sealed/mecha ninjadrain_act	B	4: antag: ninja		the ninja's drain (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
@@ -1097,7 +1032,6 @@ live-partial	329	/obj/vehicle/sealed/mecha/odysseus mmi_moved_inside	A	the MMI p
 live-partial	330	/obj/structure/mecha_wreckage transfer_ai	A	the AI is live: recovering it from a wreck	mech leftovers	an AI's recovery from the wreck (the AI, not ported)	src/Core/Tg/Generated/LivePartial	LO17
 live-partial	331	/obj/machinery/elevator_control_panel ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	332	/obj/item/syndicrate_key add_item_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	333	/obj/machinery/ai_law_rack add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	334	/obj/machinery/ai_law_rack vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	335	/mob/living/silicon/robot ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
 live-partial	336	/mob/living/silicon/robot ninjadrain_charge	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
@@ -1108,17 +1042,8 @@ live-partial	340	/datum/sprite_editor_workspace to_icon	A	NtOS image files (Nano
 live-partial	341	/obj/item/pai_card vv_edit_var	B	2: admin: view variables		admin variable editing (a screen image set by VV redraws the card, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	342	/datum/song vv_edit_var	B	2: admin: view variables		admin variable editing (the volume and sustain setters on a VV edit, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	343	/datum/transport_controller/linear/tram vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
-live-partial	344	/obj/machinery/transport add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	345	/obj/machinery/transport/tram_controller add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	346	/obj/machinery/transport/destination_sign/indicator add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	347	/obj/machinery/transport/crossing_signal add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	348	/obj/machinery/transport/guideway_sensor add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	349	/obj/structure/tram add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
-live-partial	350	/obj/structure/tram/spoiler add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	351	/obj/item/assembly/control/transport/remote add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	352	/obj/structure/sign/tram_plate add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	353	/obj/machinery/computer/tram_controls ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	354	/obj/machinery/ltsrbt add_context	A	screentips are live	screentips world	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	355	/obj/item/newspaper add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	356	/obj/item/newspaper suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	357	/datum/component/deadchat_control handle_vv_topic	B	2: admin: view variables		the admins' removal from the variable editor's dropdown (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	
@@ -1140,12 +1065,10 @@ live-partial	372	/obj/item/clothing/under add_context	A	screentips are live	scre
 live-partial	373	/obj/item/boombox add_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	374	/obj/item/vaporizer add_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	375	/obj/item/machine_remote add_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	376	/obj/machinery/computer/camera_advanced/xenobio add_context	A	screentips are live	screentips world	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	377	/obj/item/soulstone corrupt	B	4: antag: cult		the cult's corruption of a soulstone and its shade (the cult, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	378	/obj/item/soulstone transfer_to_construct	B	4: antag: cult and wizard constructs		a shade put into a construct shell becomes a construct (the cult's and the wizard's constructs, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	379	/obj/item/soulstone check_menu	B	4: antag: cult and wizard constructs		the construct shell's radial menu check (the cult's and the wizard's constructs, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	380	/datum/religion_sect/dreams vv_edit_var	B	2: admin: view variables		the admin's variable editor (admin tooling)	src/Core/Tg/Generated/LivePartial	
-live-partial	381	/obj/machinery/restaurant_portal add_context	A	screentips are live	screentips world	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	382	/obj/item/assembly/signaler/anomaly manual_suicide	A	the suicide verb is live	suicide	the suicide verb	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	383	/datum/fish_source generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	384	/datum/fish_source/holographic generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
@@ -1160,9 +1083,7 @@ live-partial	392	/obj/item/clothing/under/plasmaman/clown/magic Initialize	B	4: 
 live-partial	393	/datum/golem_food_buff/gibtonite apply_effects	A	the golem's gibtonite hand item (golems are live)	species leftovers	the gibtonite_hand launcher item is not translated (mining items); a golem still eats gibtonite for its nutrition	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	394	/datum/golem_food_buff/bluespace apply_effects	A	the golem's bluespace finger item	species leftovers	the bluespace_finger teleport item is not translated (mining items); a golem still eats bluespace crystals for its nutrition	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	395	/obj/item/wrench/medical suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	suicides (the suicide verb, M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	396	/obj/machinery/pdapainter add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	397	/obj/item/modular_computer/laptop add_context	A	screentips are live	screentips	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	398	/obj/machinery/photobooth add_context	A	screentips are live	screentips world	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO2
 live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 not-translated s1	line 27	code/controllers/subsystem/blackbox.dm:231	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 28	code/controllers/master.dm:251	SITE	the register row of a current Dm.Deferred site				
@@ -1183,199 +1104,6 @@ not-translated s1	line 42	code/controllers/subsystem/air.dm:456	SITE	the registe
 not-translated s1	line 43	code/controllers/subsystem/air.dm:609	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 44	code/controllers/subsystem/air.dm:728	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 45	code/modules/atmospherics/machinery/components/components_base.dm:70	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 46	code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:24	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 47	code/modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:53	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 48	code/datums/cogbar.dm:24	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 49	code/game/objects/objs.dm:70	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 50	code/game/objects/objs.dm:76	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 51	code/game/turfs/turf.dm:176	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 52	code/game/turfs/open/space/space_EXPENSIVE.dm:31	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 53	code/modules/lighting/lighting_area.dm:39	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 54	code/controllers/subsystem/overlays.dm:67	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 55	code/controllers/subsystem/overlays.dm:76	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 56	code/controllers/subsystem/overlays.dm:86	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 57	code/game/atom/_atom.dm:979	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 58	code/game/atom/atom_examine.dm:202	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 59	code/game/atoms_movable.dm:172	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 60	code/game/atoms_movable.dm:183	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 61	code/game/atoms_movable.dm:284	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 62	code/game/atoms_movable.dm:293	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 63	code/game/atoms_movable.dm:302	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 64	code/modules/client/client_procs.dm:274	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 65	code/modules/client/client_procs.dm:288	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 66	code/modules/client/client_procs.dm:303	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 67	code/modules/client/client_procs.dm:395	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 68	code/modules/client/client_procs.dm:423	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 69	code/modules/client/client_procs.dm:462	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 70	code/modules/client/client_procs.dm:526	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 71	code/modules/client/client_procs.dm:529	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 72	code/modules/client/client_procs.dm:538	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 73	code/modules/client/client_procs.dm:565	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 74	code/modules/client/client_procs.dm:569	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 75	code/modules/client/client_procs.dm:572	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 76	code/modules/client/client_procs.dm:574	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 77	code/modules/client/client_procs.dm:581	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 78	code/modules/client/client_procs.dm:586	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 79	code/modules/client/client_procs.dm:589	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 80	code/modules/client/client_procs.dm:593	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 81	code/modules/client/client_procs.dm:589	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 82	code/modules/client/client_procs.dm:610	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 83	code/modules/client/client_procs.dm:633	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 84	code/modules/client/client_procs.dm:647	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 85	code/modules/client/client_procs.dm:1024	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 86	code/modules/client/client_procs.dm:1132	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 87	code/modules/client/client_procs.dm:1181	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 88	code/modules/keybindings/bindings_client.dm:70	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 89	code/modules/keybindings/bindings_client.dm:100	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 90	code/modules/keybindings/setup.dm:14	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 91	code/modules/keybindings/setup.dm:34	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 92	code/modules/mob/login.dm:45	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 93	code/modules/mob/login.dm:94	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 94	code/modules/mob/login.dm:129	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 95	code/modules/mob/login.dm:132	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 96	code/game/world.dm:393	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 97	code/datums/achievements/_achievement_data.dm:14	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 98	code/modules/mapping/space_management/traits.dm:5	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 99	code/controllers/subsystem/mapping.dm:108	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 100	code/controllers/subsystem/mapping.dm:113	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 101	code/game/turfs/change_turf.dm:127	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 102	code/game/turfs/change_turf.dm:198	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 103	code/game/turfs/change_turf.dm:203	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 104	code/modules/mapping/reader.dm:526	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 105	code/modules/mapping/space_management/space_transition.dm:8	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 106	code/modules/mob/living/living.dm:187	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 107	code/modules/client/client_procs.dm:937	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 108	code/modules/client/client_procs.dm:939	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 109	code/game/atoms_movable.dm:1450	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 110	code/game/atoms_movable.dm:1568	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 111	code/datums/elements/footstep.dm:242	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 112	code/_onclick/hud/hud.dm:96	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 113	code/_onclick/hud/hud.dm:109	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 114	code/_onclick/hud/hud.dm:113	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 115	code/_onclick/hud/hud.dm:261	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 116	code/_onclick/hud/hud.dm:307	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 117	code/_onclick/hud/hud.dm:308	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 118	code/_onclick/hud/hud.dm:620	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 119	code/datums/actions/action.dm:449	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 120	code/_onclick/hud/human.dm:9`, `:12	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 121	code/_onclick/hud/human.dm:12	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 122	code/_onclick/hud/living.dm:4	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 123	code/_onclick/hud/living.dm:6	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 124	code/_onclick/hud/screen_objects/screen_objects.dm:829	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 125	code/_onclick/item_attack.dm:79	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 126	code/_onclick/item_attack.dm:252	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 127	code/game/objects/items/devices/scanners/health_analyzer.dm:181	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 128	code/game/objects/items/devices/scanners/health_analyzer.dm:215	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 129	code/game/objects/items/devices/scanners/health_analyzer.dm:472	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 130	code/game/objects/items/storage/backpack.dm:33	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 131	code/game/objects/items/storage/toolboxes/_toolbox.dm:48	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 132	code/game/objects/items/storage/toolboxes/_toolbox.dm:49	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 133	code/game/machinery/suit_storage_unit.dm:185	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 134	code/game/machinery/suit_storage_unit.dm:517	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 135	code/game/machinery/suit_storage_unit.dm:566	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 136	code/game/machinery/suit_storage_unit.dm:664	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 137	code/game/machinery/suit_storage_unit.dm:693	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 138	code/modules/mob/living/carbon/carbon_update_icons.dm:343	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 139	code/modules/mob/living/carbon/carbon_update_icons.dm:360	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 140	code/modules/mob/living/carbon/human/human_update_icons.dm:980	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 141	code/modules/surgery/bodyparts/_bodyparts.dm:1363	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 142	code/modules/surgery/bodyparts/_bodyparts.dm:1386	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 143	code/modules/surgery/bodyparts/_bodyparts.dm:1398	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 144	code/modules/surgery/bodyparts/_bodyparts.dm:1513	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 145	code/modules/surgery/bodyparts/_bodyparts.dm:1832	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 146	code/game/objects/items.dm:1167	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 147	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:545	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 148	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:555	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 149	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:562	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 150	code/modules/mob/living/carbon/human/death.dm:33	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 151	code/modules/mob/living/carbon/human/death.dm:44	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 152	code/modules/mob/living/carbon/human/dummy.dm:141	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 153	code/modules/mob/living/carbon/human/human.dm:27	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 154	code/modules/mob/living/death.dm:242	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 155	code/modules/mob/living/living.dm:17	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 156	code/modules/mob/living/living.dm:20	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 157	code/modules/mob/living/living.dm:832	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 158	code/modules/mob/living/living.dm:903	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 159	code/modules/mob/living/living.dm:3169	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 160	code/modules/mob/living/living.dm:3171	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 161	code/modules/surgery/bodyparts/default_parts.dm:202	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 162	code/modules/surgery/organs/internal/eyes/_eyes.dm:146	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 163	code/modules/surgery/organs/internal/lungs/_lungs.dm:830	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 164	code/modules/surgery/organs/internal/lungs/_lungs.dm:850	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 165	code/modules/surgery/organs/internal/lungs/_lungs.dm:1142	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 166	code/modules/surgery/organs/internal/lungs/_lungs.dm:1144	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 167	code/game/objects/items/tools/engineering/weldingtool.dm:64	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 168	code/game/objects/items/tools/engineering/weldingtool.dm:66	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 169	code/game/objects/items/tools/engineering/weldingtool.dm:201	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 170	code/game/objects/items/tools/engineering/wrench.dm:35	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 171	code/game/objects/items/tools/engineering/screwdriver.dm:64	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 172	code/game/objects/items/tools/engineering/crowbar.dm:35	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 173	code/game/objects/items/tools/engineering/wirecutters.dm:58	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 175	code/modules/clothing/clothing.dm:77	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 176	code/modules/clothing/under/_under.dm:58	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 177	code/modules/clothing/under/_under.dm:59	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 178	code/modules/jobs/job_types/_job.dm:388	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 179	code/modules/mob/living/carbon/human/human_update_icons.dm:441	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 180	code/game/turfs/closed/walls.dm:62	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 181	code/game/objects/structures/grille.dm:34	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 182	code/game/objects/structures/railings.dm:75	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 183	code/game/objects/structures/tables_racks.dm:80	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 184	code/game/objects/structures/tables_racks.dm:83	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 185	code/game/objects/structures/tables_racks.dm:96	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 186	code/game/objects/structures/tables_racks.dm:110	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 187	code/game/objects/structures/tables_racks.dm:552	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 188	code/datums/screentips/screentips.dm:8	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 189	code/datums/screentips/screentips.dm:30	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 190	code/game/machinery/doors/airlock.dm:34	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 191	code/game/machinery/doors/airlock.dm:187	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 192	code/game/machinery/doors/door.dm:382	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 193	code/game/machinery/doors/door.dm:391	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 194	code/game/machinery/doors/door.dm:710	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 195	code/game/machinery/doors/firedoor.dm:662	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 196	code/game/machinery/firealarm.dm:77	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 197	code/modules/lighting/lighting_atom.dm:88	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 198	code/modules/power/lighting/light.dm:117	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 199	code/modules/power/lighting/light.dm:194	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 200	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:135	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 201	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:570	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 202	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 203	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 204	code/modules/atmospherics/machinery/datum_pipeline.dm:107	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 205	code/modules/atmospherics/machinery/datum_pipeline.dm:307	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 206	code/modules/atmospherics/machinery/datum_pipeline.dm:319	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 207	code/modules/atmospherics/machinery/datum_pipeline.dm:325	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 208	code/modules/atmospherics/machinery/portable/canister.dm:63	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 209	code/modules/atmospherics/machinery/portable/canister.dm:79	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 210	code/modules/atmospherics/machinery/portable/canister.dm:115	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 211	code/modules/atmospherics/machinery/portable/canister.dm:419	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 212	code/modules/atmospherics/machinery/portable/canister.dm:83	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 213	code/game/objects/structures/crates_lockers/closets.dm:165	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 214	code/game/objects/structures/crates_lockers/closets.dm:262	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 215	code/game/objects/structures/crates_lockers/closets.dm:275	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 216	code/game/objects/structures/crates_lockers/closets.dm:282	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 217	code/game/objects/structures/crates_lockers/closets.dm:314	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 218	code/game/objects/structures/crates_lockers/crates.dm:66	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 219	code/game/objects/effects/spawners/random/structure.dm:138	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 220	code/controllers/subsystem/movement/movement.dm:22	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 221	code/controllers/subsystem/movement/newtonian_movement.dm:11	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 222	code/controllers/subsystem/throwing.dm:14	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 223	code/game/objects/effects/decals/decal.dm:16	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 232	code/modules/atmospherics/gasmixtures/reactions.dm:1196	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 233	code/game/objects/effects/effect_system/effects_sparks.dm:33	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 234	code/game/objects/effects/effect_system/effects_sparks.dm:58	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 235	code/datums/components/burning.dm:34`, `:37	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 236	code/datums/status_effects/debuffs/fire_stacks.dm:299	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 237	code/datums/status_effects/debuffs/fire_stacks.dm:355	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 238	code/modules/mob/living/living.dm:1930	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 239	code/game/machinery/buttons.dm:118	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 240	code/modules/clothing/spacesuits/_spacesuits.dm:50	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 241	code/modules/clothing/spacesuits/_spacesuits.dm:54	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 242	code/modules/clothing/spacesuits/_spacesuits.dm:136	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 243	code/datums/materials/_material.dm:265	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 244	code/game/objects/items/stacks/sheets/sheet_types.dm:190`, `rods.dm:64`, `tiles/tile_iron.dm:111	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 245	code/game/objects/items/stacks/stack_recipe.dm:67	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 246	code/modules/power/cable.dm:654	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 248	code/game/objects/items/weaponry/ranged/flamethrower.dm:243	SITE	the register row of a current Dm.Deferred site				
 not-translated s5		`code/modules/reagents/chemistry/reagents/other_reagents.dm:180`, `:184`	A	water expose_obj: hairless hide -> wethide (wethide live); carp part done	wet hide		other_reagents.dm:184; modules/reagents/chemistry/reagents/other_reagents.cs	LO8
 not-translated s6		`code/modules/mob/living/carbon/human/human.dm:874`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
 not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	3/4: per-type receivers (sleeper inert, others per milestone); DNA scanner, implant chair, pet carrier live				
@@ -1444,8 +1172,6 @@ not-translated s29		`code/modules/clothing/suits/utility.dm:206`	SITE	utility.dm
 not-translated s29		`code/modules/clothing/suits/utility.dm:207`, `:239`	SITE	utility.dm:207, :239 sites (bodypart texture)				
 not-translated s30		`code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:1	SITE	thermomachine.dm:138 site (emissive DV12)				
 not-translated s30		`code/modules/atmospherics/machinery/other/meter.dm:153`	SITE	meter.dm:153 site (emissive DV12)				
-not-translated s30		`code/game/machinery/computer/atmos_computers/_air_sensor.dm:30`	SITE	_air_sensor.dm:30 site (screentips)				
-not-translated s30		`code/game/machinery/computer/atmos_computers/_air_sensor.dm:174`	SITE	_air_sensor.dm:174 site (screentips)				
 not-translated s31		`code/modules/mob/living/living_defense.dm:631`	SITE	living_defense.dm:631 site (burning particles)				
 not-translated s31		`code/modules/unit_tests/mouse_bite_cable.dm`	A	mice and their cable chewing live (mouse.cs); tg's unit test not ported	mouse cable test		unit_tests/mouse_bite_cable.dm; tests (none), modules/mob/living/basic/vermin/mouse.cs	LO20
 not-translated s32		`code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living	B	2: debug tools (field debug multitool inert); drone and uplink multitools are live				
@@ -1650,25 +1376,20 @@ not-translated s85		`incident_display.dm:102`	A	incident display tram collision 
 not-translated s85		`incident_display.dm:277`, `:288` and the other `emissive_appearance` sites	C	DV12: incident displays' emissive glow				
 not-translated s85		the inert types' own `attack_ghost` (portals, ladders, the gateway, the spawners	B	3/4: per inert type (gateway, portals, spawners) attack_ghost; live types already route it				
 not-translated s86		`code/modules/power/apc/apc_main.dm:446`, `:463`	SITE	apc_main.dm:446, :463 sites (icon2html)				
-not-translated s87		`code/game/machinery/spaceheater.dm:59-73`	SITE	spaceheater.dm:59 site (screentips)				
 not-translated s87		`code/game/machinery/spaceheater.dm:123`, `:126`, `:516`	C	DV12: space heater emissives and blockers				
 not-translated s88		`turbine.dm:60`, `:422`	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s88		`turbine.dm:445`, `circulator.dm:76`	C	DV12: turbine rotor and circulator emissives				
 not-translated s89		`shieldgen.dm:80-137`	B	4: antag: cult barriers (emergency_shield/cult inert)				
-not-translated s89		`atmos_field_gen.dm:58`	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s89		`shieldgen.dm:581`, `atmos_field_gen.dm:106`, `:304`	C	DV12: shield wall, generator, holofield emissives				
 not-translated s91		`code/game/objects/items/rcd/RHD.dm:55`, `:126`, `:79`, `:203`, `:240`	SITE	RHD.dm:55, :126 sites (silo link; :79, :203, :240 NotTranslated follow them)				
 not-translated s92		`code/modules/atmospherics/machinery/components/fusion/hfr_parts.dm:67`, `:135`	C	DV12: HFR parts emissives				
 not-translated s92		`tgui/packages/tgui/interfaces/Hypertorus/index.tsx:146`, `Temperatures.tsx`, `R	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			Hypertorus/index.tsx:146; godot/scripts/Shared/Tgui/Interfaces/Hypertorus.cs	
 not-translated s93		`code/game/objects/items/tools/engineering/painter/paintable_decals.dm:39`, `:54	C	DV44: decal painter sprite sheet assets (the server sends no assets)				
 not-translated s93		`code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73`, `:120	A	airlock painter suicide_act still a stub; its examine and the blueprints objective translated	item suicide acts		airlock_painter.dm:73; Generated/LivePartial	LO9
-not-translated s94		`big_manipulator.dm:179`	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s94		`mining_weather_monitor.dm:77`, `:303`	SITE	mining_weather_monitor.dm:77 site (GPS, ghost notice)				
 not-translated s94		`fields/gravity.dm:95`, `:103`	SITE	fields/gravity.dm:95, :103 sites (particles)				
 not-translated s94		`_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_weather_monitor.dm:24`,	SITE	_manufacturing.dm:76, gravity.dm:109, mining_weather_monitor.dm:24 sites (emissive DV12)				
-not-translated s94		`portagrav.dm:53`	SITE	portagrav.dm:53 site (screentips)				
 not-translated s95		`code/game/turfs/open/_open.dm:143`	SITE	_open.dm:143 site (icon2html)				
-not-translated s96		`code/modules/plumbing/plumbers/_plumb_machinery.dm:37`, `destroyer.dm:27`, `plu	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s96		`code/modules/plumbing/plumbers/pumps.dm`, `code/game/objects/items/plunger.dm`	B	3: offstation: Lavaland geysers (inert); the plunger is live				
 not-translated s96		`code/modules/asset_cache/assets/chemmaster.dm`, `plumbing.dm`	C	DV44: chemmaster and plumbing sprite sheets (no assets sent)				
 not-translated s97		`code/game/objects/items/cards_ids.dm:271`, `:274`	SITE	cards_ids.dm:271, :274 sites (icon2html)				
@@ -1677,7 +1398,6 @@ not-translated s98		`code/modules/lootpanel/_lootpanel.dm:85`	A	lootpanel teleki
 not-translated s98		`code/modules/lootpanel/misc.dm:9`	C	BYOND client version notice: the 3D client is no BYOND client				
 not-translated s98		`code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:182`	B	4: antag: revenant (loot panel on its alt click)				
 not-translated s98		`code/modules/mob/dead/observer/observer.dm:926`	C	tg's own gap (observer ClickOn sends alt-click to base_click_alt)				
-not-translated s98		`code/game/objects/structures/safe.dm:53`	SITE	safe.dm:53 site (screentips)				
 not-translated s98		`code/modules/asset_cache/assets/safe.dm`	C	DV44: safe dial asset				
 not-translated s98		`code/game/objects/structures/safe.dm:190`	C	DV150: browse_rsc of the jewel icon				
 not-translated s99		`code/game/turfs/open/floor/fancy_floor.dm:550`	SITE	fancy_floor.dm:550 site (emissive DV12)				
@@ -1696,7 +1416,6 @@ not-translated s103		`code/modules/vending/wardrobes.dm:37`	SITE	wardrobes.dm:37
 not-translated s103		`code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/rui	A	custom vendor (players' stock and prices) still inert; economy ported. Runic vendor waits for 4: wizard	custom vendor		vending/custom.dm; (inert)	LO13
 not-translated s103		`modules/modular_computers/file_system/programs/restock_tracker.dm`	A	NtosRestock program still inert	NtOS remaining apps		programs/restock_tracker.dm; (inert)	LO12
 not-translated s105		`code/modules/clothing/suits/wintercoats.dm:551`, `:564`, `suits/jobs.dm:471`	SITE	wintercoats.dm:551, :564, suits/jobs.dm:471 sites (emissive DV12)				
-not-translated s105		`code/datums/components/toggle_suit.dm:74`	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s105		`code/modules/clothing/under/accessories/_accessories.dm:216`, `head/jobs.dm:222	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s105		`code/modules/clothing/head/soft_caps.dm:24`	B	2: verb menu (Flip cap verb; the alt-click flip translated)				
 not-translated s105		`code/game/gamemodes/objective_items.dm:267`, `:437`	B	4: antag: traitor stealing objectives (lawyer's badge, captain's medal)				
@@ -1797,7 +1516,6 @@ not-translated s115		`minerals.dm` gibtonite's overlays on the rock, `flick_over
 not-translated s115		`emissive_appearance` on the beacons and the radio	C	DV12: beacons' and radio's emissive glow				
 not-translated s115		`album.dm` persistence_load, populate_from_id_list, the storage's save_everythin	SITE	album.dm:20-75 sites (persistence)				
 not-translated s116		`holder/reactions.dm:143`, `:204`, `:241`, `equilibrium.dm:383`	SITE	reactions.dm:143, :204, :241, equilibrium.dm:383 sites (icon2html)				
-not-translated s116		`smoke_machine.dm:47` (`add_context`)	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s116		`heretic_grenade.dm` (`rust_sower`), `clown_weapons.dm:216` (`teargas/moustache`	B	4: antag: heretic rust sower, clown ops' moustache grenade				
 not-translated s116		`wizard` colourful smoke, `blob` foam, foam darts, Foam Force toys	B	4: antag: wizard smoke, blob foam; foam darts with the toys				
 not-translated s116		`effects_foam.dm`, the foamed metal	C	DV247: foam drawn as a 3D volume				
@@ -1817,7 +1535,6 @@ not-translated s118		`operation_brainwash.dm:61`	SITE	operation_brainwash.dm:61 
 not-translated s118		`operation_lobotomy.dm:52`, `operation_organ_repair.dm:489`	SITE	operation_lobotomy.dm:52, operation_organ_repair.dm:489 sites				
 not-translated s118		`operation_zombie.dm:71`	SITE	operation_zombie.dm:71 site				
 not-translated s118		`operation_asthma.dm:43`, `:57`	SITE	operation_asthma.dm:43, :57 sites				
-not-translated s118		`surgery_tray.dm:36`, `:39`	SITE	surgery_tray.dm:36 site (screentips)				
 not-translated s118		`cyberimp/augments_internal.dm:73`, `:431`, `:439`	SITE	augments_internal.dm:73, :439 sites				
 not-translated s118		`OperatingComputer.tsx` (the operations' search)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			OperatingComputer.tsx; godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs	
 not-translated s117		`paper.dm:83`, `:91`	SITE	paper.dm:83 site (message bottle queue)				
@@ -1859,7 +1576,6 @@ not-translated s139		polling.dm:98	SITE
 not-translated s139		polling.dm:182	SITE					
 not-translated s139		polling.dm:330	B	2: the stat panel (subsystem stat line)				
 not-translated s139		polling.dm:298-300 the role bans	C	DV194: role bans (SQL) not ported				
-not-translated s139		alert.dm:999	A	screentips system ported; poll alert add_context stub	screentips		alert.dm:999; Generated/LivePartial	LO3
 not-translated s139		alert.dm:1098	C	tg's own behaviour (bug) kept				
 not-translated s139		guardian.dm:377	A	the suicide verb is ported (/mob/living can_suicide full); the guardian's is a live-partial stub	suicide verb		guardian.dm:377; Generated/LivePartial	LO9
 not-translated s139		leash.dm:182	SITE					
@@ -1967,7 +1683,6 @@ not-translated s150		fearful.dm:88	B	3: personalities
 not-translated s150		_sources.dm:43-209	B	3: quirks (phobias)				
 not-translated s152		ion.dm:51	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s152		`code/game/objects/items/AI_modules/hacked.dm:27-110`	A	partly stale (LO0): the upgrade, combat and hacked law modules are live; the infected AI module (/obj/item/malf_board) stays inert (types-index)	infected AI module		AI_modules/hacked.dm:27-110; Generated/Types (inert)	LO23
-not-translated s152		ai_core/law.dm:66, :198	A	screentips of the law rack (its VV part: 2: admin VV)	screentips		ai_core/law.dm:66; Generated/LivePartial	LO3
 not-translated s153		components/acid.dm:77, :82, cleanable/toxic.dm:32, :50, :65	SITE					
 not-translated s154		robot/robot_model.dm:935, :974, :1012, admin/verbs/highlander_datum.dm:99	B	2: minimap (syndicate models' blip), admin highlander				
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
@@ -1993,7 +1708,6 @@ not-translated s162		malf_ai_module_picker.dm:113	C	statistics: SSblackbox
 not-translated s162		malf_ai_modules.dm:924	A	mechs and malf AI live; mech domination (can_dominate_mechs, ai_enter_mech stubs)	mech AI control		malf_ai_modules.dm:924, mecha_ai_interaction.dm:111; Generated/LivePartial	LO17
 not-translated s163		code/modules/transport/tram/tram_controller.dm:765	C	3D sound placed by the client (threed_sound not needed)				
 not-translated s163		code/modules/transport/admin.dm	B	2: admin verbs (tram reset)				
-not-translated s163		the add_context of the tram's machines, structures, remote and plate and the con	A	screentips of the tram's machines (the controller's VV: 2: admin VV)	screentips		transport/tram add_context; Generated/LivePartial	LO3
 not-translated s163		the emissive overlays of the cabinet, the rectifier, the controls, the signs, th	C	DV12: emissives				
 not-translated s164		maintenance/themes.dm:44	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s164		maintenance/camera.dm, nanopaint.dm, file_system/image_file.dm	A	photography ported (DV685); camera app and NanoPaint image files (computer_file/image, camera, nanopaint inert)	NtOS image files		maintenance/camera.dm, nanopaint.dm, file_system/image_file.dm; (inert)	LO12
@@ -2017,7 +1731,6 @@ not-translated s168		livestock.dm, imports.dm:92, :138, :380, costumes_toys.dm:2
 not-translated s168		budgetordering.dm:48	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s169		pirate_shuttle_equipment.dm:1-171, :423-end	B	4: antag: pirates				
 not-translated s170		market_item.dm:61, market_telepad.dm:230	C	D104: the server renders no icons (market item pictures)				
-not-translated s170		market_telepad.dm:75	A	screentips of the LTSRBT	screentips		market_telepad.dm:75; Generated/LivePartial/obj.g.cs	LO3
 not-translated s170		market_telepad.dm:275	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s170		spy_bounty.dm:228	B	4: antag: spy				
 not-translated s170		events/market_crash.dm, admin_verbs new_blackmarket_item	B	2: admin verbs (new black market item); /datum/round_event/market_crash is live				
@@ -2319,7 +2032,6 @@ not-translated s237		megafauna/legion.dm:114	SITE
 not-translated s237		create_legion_turrets.dm:81	C	DV623: deliberate fix of a tg bug				
 not-translated s237		mining_loot/megafauna/the_thing.dm:129, :165	C	DV624: deliberate deviation				
 not-translated s237		the megafauna's 3D models	C	models: required-models.md (megafauna)				
-not-translated s242		xenobio_camera.dm:79	A	screentips of the xenobiology console	screentips		xenobio_camera.dm:79; live-partial	LO3
 not-translated s242		minebots/minebot_upgrades.dm:40	A	minebots and Lavaland gear ported (LV1); the minebot's sentience potion upgrade	minebot sentience		minebots/minebot_upgrades.dm:40; (generated)	LO15
 not-translated s242		cell_lines/common.dm blob spore, blobbernaut	B	4: antag: blob				
 not-translated s242		cell_lines/common.dm gelatinous and grape oozes	A	cytology ported; the oozes inert	oozes		simple_animal/hostile/ooze.dm; (generated)	LO16
@@ -2399,11 +2111,9 @@ not-translated s252		mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm	B	3: of
 not-translated s252		the aquariums' 3D models	C	models: required-models.md (aquariums)				
 not-translated s255		tools/engineering/wrench.dm:70	A	the suicide verb is ported; the medical wrench's suicide_act stub	suicide verb		wrench.dm:70; Generated/LivePartial	LO9
 not-translated s255		effects/landmarks.dm:621-635	B	2: navigate verb and HUD button				
-not-translated s256		machinery/PDApainter.dm:100, computers/item/laptop.dm:40	A	screentips of the PDA painter and laptop	screentips		PDApainter.dm:100, computers/item/laptop.dm:40; Generated/LivePartial	LO3
 not-translated s256		awaymissions/gateway.dm:239	C	DV12: emissives				
 not-translated s257		camera_image_capturing.dm:18	SITE					
 not-translated s257		frame.dm:80, :93, :98, :113, camera.dm:386	SITE					
-not-translated s257		machinery/photobooth.dm:45, :69	SITE					
 not-translated s257		(client)	C	DV683: deliberate deviation				
 not-translated s258		greyscale_modify_menu.dm:190, :208, :217	SITE					
 not-translated s258		greyscale_modify_menu.dm:299-316	C	D104, DV686				
@@ -2427,3 +2137,195 @@ PORT-CHECKLIST/types		/obj/item/reagent_containers/cup/phylactery (eldritch flas
 PORT-CHECKLIST/types		/obj/item/food/grown/flower/poppy/blessed	B	4: antag: heretic				
 PORT-CHECKLIST/types		/obj/item/food/pie/cream/magical	B	4: antag: wizard				
 D356 (1)		code/datums/components/riding/riding_minigame.dm:44-61	A	the riding minigame's arrows and hearts for the rider (D356 (1); allowed by D359; a 3D design choice)	riding minigame		datums/components/riding/riding_minigame.cs	LO28
+Dm.Deferred	34	code/game/atom/_atom.dm:979	C	presentation: the 3D client draws the screentip and its mouse-button chips itself (DV28, the hints: KeyChips); a 2D maptext leaf		set_hover_maptext: the screentip maptext measured on the client (client.MeasureText, maptext_y; presentation, DV28)	src/Core/Tg/game/atom/_atom.cs:1366	
+Dm.Deferred	186	code/game/machinery/firealarm.dm:77	A	redirect_attack_hand_from_turf: the fire alarm clicked from the floor below (its register_context is translated, LO2)	wall clicks	Initialize: redirect_attack_hand_from_turf (clicking the alarm from the floor below, with its screentip texts)	src/Core/Tg/game/machinery/firealarm.cs:56	LO6
+Dm.Deferred	632	code/datums/screentips/screentips.dm:8	C	presentation: the 3D client draws the screentip and its mouse-button chips itself (DV28, the hints: KeyChips); a 2D maptext leaf		prepare_screentip_context_icons: the cursor hint images of " + HINT_ICON_FILE + " (icon_states reads the .dmi; presentation: the 3D client draws the mouse buttons, DV28)	src/Core/Tg/datums/screentips/screentips.cs:27	
+Dm.Deferred	633	code/datums/screentips/screentips.dm:30	C	presentation: the 3D client draws the screentip and its mouse-button chips itself (DV28, the hints: KeyChips); a 2D maptext leaf		build_context: the \\icon of the mouse button's cursor hint (GLOB.screentip_context_icons is not declared; presentation: the 3D client draws the buttons, DV28)	src/Core/Tg/datums/screentips/screentips.cs:52	
+not-translated s1	line 46	code/datums/cogbar.dm:24	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 47	code/game/objects/objs.dm:70	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 48	code/game/objects/objs.dm:76	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 49	code/game/turfs/turf.dm:176	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 50	code/game/turfs/open/space/space_EXPENSIVE.dm:31	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 51	code/modules/lighting/lighting_area.dm:39	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 52	code/controllers/subsystem/overlays.dm:67	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 53	code/controllers/subsystem/overlays.dm:76	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 54	code/controllers/subsystem/overlays.dm:86	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 55	code/game/atom/_atom.dm:979	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 56	code/game/atom/atom_examine.dm:202	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 57	code/game/atoms_movable.dm:172	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 58	code/game/atoms_movable.dm:183	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 59	code/game/atoms_movable.dm:284	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 60	code/game/atoms_movable.dm:293	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 61	code/game/atoms_movable.dm:302	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 62	code/modules/client/client_procs.dm:274	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 63	code/modules/client/client_procs.dm:288	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 64	code/modules/client/client_procs.dm:303	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 65	code/modules/client/client_procs.dm:395	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 66	code/modules/client/client_procs.dm:423	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 67	code/modules/client/client_procs.dm:462	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 68	code/modules/client/client_procs.dm:526	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 69	code/modules/client/client_procs.dm:529	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 70	code/modules/client/client_procs.dm:538	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 71	code/modules/client/client_procs.dm:565	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 72	code/modules/client/client_procs.dm:569	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 73	code/modules/client/client_procs.dm:572	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 74	code/modules/client/client_procs.dm:574	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 75	code/modules/client/client_procs.dm:581	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 76	code/modules/client/client_procs.dm:586	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 77	code/modules/client/client_procs.dm:589	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 78	code/modules/client/client_procs.dm:593	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 79	code/modules/client/client_procs.dm:589	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 80	code/modules/client/client_procs.dm:610	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 81	code/modules/client/client_procs.dm:633	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 82	code/modules/client/client_procs.dm:647	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 83	code/modules/client/client_procs.dm:1024	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 84	code/modules/client/client_procs.dm:1132	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 85	code/modules/client/client_procs.dm:1181	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 86	code/modules/keybindings/bindings_client.dm:70	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 87	code/modules/keybindings/bindings_client.dm:100	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 88	code/modules/keybindings/setup.dm:14	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 89	code/modules/keybindings/setup.dm:34	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 90	code/modules/mob/login.dm:45	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 91	code/modules/mob/login.dm:94	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 92	code/modules/mob/login.dm:129	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 93	code/modules/mob/login.dm:132	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 94	code/game/world.dm:393	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 95	code/datums/achievements/_achievement_data.dm:14	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 96	code/modules/mapping/space_management/traits.dm:5	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 97	code/controllers/subsystem/mapping.dm:108	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 98	code/controllers/subsystem/mapping.dm:113	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 99	code/game/turfs/change_turf.dm:127	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 100	code/game/turfs/change_turf.dm:198	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 101	code/game/turfs/change_turf.dm:203	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 102	code/modules/mapping/reader.dm:526	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 103	code/modules/mapping/space_management/space_transition.dm:8	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 104	code/modules/mob/living/living.dm:187	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 105	code/modules/client/client_procs.dm:937	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 106	code/modules/client/client_procs.dm:939	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 107	code/game/atoms_movable.dm:1450	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 108	code/game/atoms_movable.dm:1568	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 109	code/datums/elements/footstep.dm:242	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 110	code/_onclick/hud/hud.dm:96	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 111	code/_onclick/hud/hud.dm:109	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 112	code/_onclick/hud/hud.dm:113	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 113	code/_onclick/hud/hud.dm:261	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 114	code/_onclick/hud/hud.dm:307	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 115	code/_onclick/hud/hud.dm:308	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 116	code/_onclick/hud/hud.dm:620	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 117	code/datums/actions/action.dm:449	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 118	code/_onclick/hud/human.dm:9`, `:12	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 119	code/_onclick/hud/human.dm:12	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 120	code/_onclick/hud/living.dm:4	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 121	code/_onclick/hud/living.dm:6	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 122	code/_onclick/hud/screen_objects/screen_objects.dm:829	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 123	code/_onclick/item_attack.dm:79	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 124	code/_onclick/item_attack.dm:252	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 125	code/game/objects/items/devices/scanners/health_analyzer.dm:181	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 126	code/game/objects/items/devices/scanners/health_analyzer.dm:215	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 127	code/game/objects/items/devices/scanners/health_analyzer.dm:472	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 128	code/game/objects/items/storage/backpack.dm:33	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 129	code/game/objects/items/storage/toolboxes/_toolbox.dm:48	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 130	code/game/objects/items/storage/toolboxes/_toolbox.dm:49	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 131	code/game/machinery/suit_storage_unit.dm:185	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 132	code/game/machinery/suit_storage_unit.dm:517	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 133	code/game/machinery/suit_storage_unit.dm:566	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 134	code/game/machinery/suit_storage_unit.dm:664	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 135	code/game/machinery/suit_storage_unit.dm:693	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 136	code/modules/mob/living/carbon/carbon_update_icons.dm:343	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 137	code/modules/mob/living/carbon/carbon_update_icons.dm:360	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 138	code/modules/mob/living/carbon/human/human_update_icons.dm:980	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 139	code/modules/surgery/bodyparts/_bodyparts.dm:1363	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 140	code/modules/surgery/bodyparts/_bodyparts.dm:1386	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 141	code/modules/surgery/bodyparts/_bodyparts.dm:1398	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 142	code/modules/surgery/bodyparts/_bodyparts.dm:1513	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 143	code/modules/surgery/bodyparts/_bodyparts.dm:1832	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 144	code/game/objects/items.dm:1167	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 145	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:545	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 146	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:555	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 147	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:562	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 148	code/modules/mob/living/carbon/human/death.dm:33	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 149	code/modules/mob/living/carbon/human/death.dm:44	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 150	code/modules/mob/living/carbon/human/dummy.dm:141	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 151	code/modules/mob/living/carbon/human/human.dm:27	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 152	code/modules/mob/living/death.dm:242	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 153	code/modules/mob/living/living.dm:17	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 154	code/modules/mob/living/living.dm:20	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 155	code/modules/mob/living/living.dm:832	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 156	code/modules/mob/living/living.dm:903	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 157	code/modules/mob/living/living.dm:3169	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 158	code/modules/mob/living/living.dm:3171	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 159	code/modules/surgery/bodyparts/default_parts.dm:202	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 160	code/modules/surgery/organs/internal/eyes/_eyes.dm:146	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 161	code/modules/surgery/organs/internal/lungs/_lungs.dm:830	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 162	code/modules/surgery/organs/internal/lungs/_lungs.dm:850	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 163	code/modules/surgery/organs/internal/lungs/_lungs.dm:1142	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 164	code/modules/surgery/organs/internal/lungs/_lungs.dm:1144	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 165	code/game/objects/items/tools/engineering/weldingtool.dm:64	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 166	code/game/objects/items/tools/engineering/weldingtool.dm:66	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 167	code/game/objects/items/tools/engineering/weldingtool.dm:201	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 168	code/game/objects/items/tools/engineering/wrench.dm:35	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 169	code/game/objects/items/tools/engineering/screwdriver.dm:64	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 170	code/game/objects/items/tools/engineering/crowbar.dm:35	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 171	code/game/objects/items/tools/engineering/wirecutters.dm:58	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 173	code/modules/clothing/clothing.dm:77	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 174	code/modules/clothing/under/_under.dm:58	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 175	code/modules/clothing/under/_under.dm:59	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 176	code/modules/jobs/job_types/_job.dm:388	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 177	code/modules/mob/living/carbon/human/human_update_icons.dm:441	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 178	code/game/objects/structures/tables_racks.dm:96	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 179	code/game/objects/structures/tables_racks.dm:110	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 180	code/game/objects/structures/tables_racks.dm:552	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 181	code/datums/screentips/screentips.dm:8	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 182	code/datums/screentips/screentips.dm:30	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 183	code/game/machinery/doors/airlock.dm:34	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 184	code/game/machinery/doors/airlock.dm:187	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 185	code/game/machinery/doors/door.dm:382	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 186	code/game/machinery/doors/door.dm:391	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 187	code/game/machinery/doors/door.dm:710	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 188	code/game/machinery/doors/firedoor.dm:662	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 189	code/game/machinery/firealarm.dm:77	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 190	code/modules/lighting/lighting_atom.dm:88	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 191	code/modules/power/lighting/light.dm:194	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 192	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:570	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 193	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 194	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 195	code/modules/atmospherics/machinery/datum_pipeline.dm:107	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 196	code/modules/atmospherics/machinery/datum_pipeline.dm:307	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 197	code/modules/atmospherics/machinery/datum_pipeline.dm:319	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 198	code/modules/atmospherics/machinery/datum_pipeline.dm:325	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 199	code/modules/atmospherics/machinery/portable/canister.dm:63	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 200	code/modules/atmospherics/machinery/portable/canister.dm:79	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 201	code/modules/atmospherics/machinery/portable/canister.dm:115	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 202	code/modules/atmospherics/machinery/portable/canister.dm:419	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 203	code/modules/atmospherics/machinery/portable/canister.dm:83	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 204	code/game/objects/structures/crates_lockers/closets.dm:165	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 205	code/game/objects/structures/crates_lockers/closets.dm:262	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 206	code/game/objects/structures/crates_lockers/closets.dm:275	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 207	code/game/objects/structures/crates_lockers/closets.dm:282	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 208	code/game/objects/structures/crates_lockers/closets.dm:314	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 209	code/game/objects/structures/crates_lockers/crates.dm:66	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 210	code/game/objects/effects/spawners/random/structure.dm:138	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 211	code/controllers/subsystem/movement/movement.dm:22	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 212	code/controllers/subsystem/movement/newtonian_movement.dm:11	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 213	code/controllers/subsystem/throwing.dm:14	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 214	code/game/objects/effects/decals/decal.dm:16	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 223	code/modules/atmospherics/gasmixtures/reactions.dm:1196	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 224	code/game/objects/effects/effect_system/effects_sparks.dm:33	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 225	code/game/objects/effects/effect_system/effects_sparks.dm:58	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 226	code/datums/components/burning.dm:34`, `:37	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 227	code/datums/status_effects/debuffs/fire_stacks.dm:299	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 228	code/datums/status_effects/debuffs/fire_stacks.dm:355	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 229	code/modules/mob/living/living.dm:1930	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 230	code/game/machinery/buttons.dm:118	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 231	code/modules/clothing/spacesuits/_spacesuits.dm:50	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 232	code/modules/clothing/spacesuits/_spacesuits.dm:54	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 233	code/modules/clothing/spacesuits/_spacesuits.dm:136	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 234	code/datums/materials/_material.dm:265	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 235	code/game/objects/items/stacks/sheets/sheet_types.dm:190`, `rods.dm:64`, `tiles/tile_iron.dm:111	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 236	code/game/objects/items/stacks/stack_recipe.dm:67	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 237	code/modules/power/cable.dm:654	SITE	the register row of a current Dm.Deferred site				
+not-translated s1	line 239	code/game/objects/items/weaponry/ranged/flamethrower.dm:243	SITE	the register row of a current Dm.Deferred site				
+not-translated s96		`code/modules/plumbing/ducts.dm:287`, `:293`	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
+not-translated s152		ai_core/law.dm:198	B	2: admin VV (the rack's vv_edit_var; its screentips are translated, LO2)				
+not-translated s163		the add_context of the tram's remote and the controller's vv_edit_var	A	screentips of the tram's machines (the controller's VV: 2: admin VV)	screentips		transport/tram add_context; Generated/LivePartial	LO3
+not-translated s256		computers/item/laptop.dm:40	A	screentips of the laptop (the PDA painter's are translated, LO2)	screentips		computers/item/laptop.dm:40; Generated/LivePartial	LO3

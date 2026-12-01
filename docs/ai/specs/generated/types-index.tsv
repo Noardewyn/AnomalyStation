@@ -17989,7 +17989,7 @@ proc	/datum/component/butchering	RegisterWithParent	code/datums/components/butch
 proc	/datum/component/butchering	UnregisterFromParent	code/datums/components/butchering.dm:48		yes	full	proc
 proc	/datum/component/butchering	on_item_attack	code/datums/components/butchering.dm:51	source,victim,user,modifiers	yes	full	proc root
 proc	/datum/component/butchering	on_item_interaction	code/datums/components/butchering.dm:86	source,user,target	yes	full	proc root
-proc	/datum/component/butchering	add_item_context	code/datums/components/butchering.dm:99	source,context,target,user	stub	deferred	proc root
+proc	/datum/component/butchering	add_item_context	code/datums/components/butchering.dm:99	source,context,target,user	yes	full	proc root
 proc	/datum/component/butchering	butcher_limb	code/datums/components/butchering.dm:126	source,target,user	yes	deferred	proc root
 proc	/datum/component/butchering	create_replacement_limb	code/datums/components/butchering.dm:312	target,drop_loc	stub	deferred	proc root
 proc	/datum/component/butchering	start_butcher	code/datums/components/butchering.dm:327	source,target,user	yes	full	proc root
@@ -18479,7 +18479,7 @@ proc	/datum/component/effect_remover	RegisterWithParent	code/datums/components/e
 proc	/datum/component/effect_remover	UnregisterFromParent	code/datums/components/effect_remover.dm:56		yes	full	proc
 proc	/datum/component/effect_remover	try_remove_effect	code/datums/components/effect_remover.dm:63	source,user,target,params	yes	full	proc root
 proc	/datum/component/effect_remover	do_remove_effect	code/datums/components/effect_remover.dm:80	target,user	yes	full	proc root
-proc	/datum/component/effect_remover	add_item_context	code/datums/components/effect_remover.dm:101	source,context,target,user	stub	deferred	proc root
+proc	/datum/component/effect_remover	add_item_context	code/datums/components/effect_remover.dm:101	source,context,target,user	yes	full	proc root
 type	/datum/component/egg_layer	/datum/component	code/datums/components/egg_layer.dm:10	live	datum_component_egg_layer	1	0
 proc	/datum/component/egg_layer	Initialize	code/datums/components/egg_layer.dm:26	egg_type,food_types,feed_messages,lay_messages,eggs_left,eggs_added_from_eating,max_eggs_held,egg_laid_callback	yes	full	proc
 proc	/datum/component/egg_layer	RegisterWithParent	code/datums/components/egg_layer.dm:42		yes	full	proc
@@ -20420,7 +20420,7 @@ proc	/datum/component/toggle_icon	RegisterWithParent	code/datums/components/togg
 proc	/datum/component/toggle_icon	UnregisterFromParent	code/datums/components/toggle_suit.dm:28		yes	full	proc
 proc	/datum/component/toggle_icon	on_click_alt	code/datums/components/toggle_suit.dm:39	source,living_user	yes	full	proc root
 proc	/datum/component/toggle_icon	on_examine	code/datums/components/toggle_suit.dm:60	source,user,examine_list	yes	full	proc root
-proc	/datum/component/toggle_icon	on_adding_context	code/datums/components/toggle_suit.dm:74	source,context,held_item,user	stub	deferred	proc root
+proc	/datum/component/toggle_icon	on_adding_context	code/datums/components/toggle_suit.dm:74	source,context,held_item,user	yes	full	proc root
 proc	/datum/component/toggle_icon	do_icon_toggle	code/datums/components/toggle_suit.dm:87	source,user	yes	full	proc root
 type	/datum/component/torn_wall	/datum/component	code/datums/components/torn_wall.dm:13	live	datum_component_torn_wall	1	0
 proc	/datum/component/torn_wall	Initialize	code/datums/components/torn_wall.dm:16	current_stage	yes	full	proc
@@ -24013,7 +24013,7 @@ proc	/datum/element/digitalcamo	process	code/datums/elements/digitalcamo.dm:50		
 type	/datum/element/disarm_attack	/datum/element	code/datums/elements/disarm_attack.dm:4	live	datum_element_disarm_attack	1	0
 proc	/datum/element/disarm_attack	Attach	code/datums/elements/disarm_attack.dm:4	target	yes	full	proc
 proc	/datum/element/disarm_attack	Detach	code/datums/elements/disarm_attack.dm:15	source	yes	full	proc
-proc	/datum/element/disarm_attack	add_item_context	code/datums/elements/disarm_attack.dm:19	source,context,target,user	stub	deferred	proc root
+proc	/datum/element/disarm_attack	add_item_context	code/datums/elements/disarm_attack.dm:19	source,context,target,user	yes	full	proc root
 proc	/datum/element/disarm_attack	secondary_attack	code/datums/elements/disarm_attack.dm:26	source,victim,user,modifiers	yes	full	proc root
 proc	/datum/element/disarm_attack	can_disarm_attack	code/datums/elements/disarm_attack.dm:37	source,victim,user,message	yes	full	proc root
 proc	/datum/element/disarm_attack	examine	code/datums/elements/disarm_attack.dm:42	source,user,examine_list	yes	full	proc root
@@ -50387,7 +50387,7 @@ type	/atom/movable/screen/alert/poll_alert	/atom/movable/screen/alert	code/_oncl
 proc	/atom/movable/screen/alert/poll_alert	Initialize	code/_onclick/hud/screen_objects/alert.dm:974	mapload	yes	full	proc
 proc	/atom/movable/screen/alert/poll_alert	set_role_overlay	code/_onclick/hud/screen_objects/alert.dm:979		yes	full	proc root
 proc	/atom/movable/screen/alert/poll_alert	Destroy	code/_onclick/hud/screen_objects/alert.dm:988		yes	full	proc
-proc	/atom/movable/screen/alert/poll_alert	add_context	code/_onclick/hud/screen_objects/alert.dm:999	source,context,held_item,user	stub	deferred	proc
+proc	/atom/movable/screen/alert/poll_alert	add_context	code/_onclick/hud/screen_objects/alert.dm:999	source,context,held_item,user	yes	full	proc
 proc	/atom/movable/screen/alert/poll_alert	process	code/_onclick/hud/screen_objects/alert.dm:1017		yes	full	proc
 proc	/atom/movable/screen/alert/poll_alert	Click	code/_onclick/hud/screen_objects/alert.dm:1028	location,control,params	yes	full	proc
 proc	/atom/movable/screen/alert/poll_alert	handle_sign_up	code/_onclick/hud/screen_objects/alert.dm:1041		yes	full	proc root
@@ -73326,7 +73326,7 @@ proc	/obj/item/orion_ship	attack_self	code/game/machinery/computer/arcade/orion.
 proc	/obj/item/orion_ship	commit_explosion	code/game/machinery/computer/arcade/orion.dm:524	dialogue_level	yes	full	proc root
 type	/obj/item/air_sensor	/obj/item	code/game/machinery/computer/atmos_computers/_air_sensor.dm:166	live	obj_item_air_sensor	1	0
 proc	/obj/item/air_sensor	Initialize	code/game/machinery/computer/atmos_computers/_air_sensor.dm:172	mapload,inlet,outlet	yes	full	proc
-proc	/obj/item/air_sensor	add_context	code/game/machinery/computer/atmos_computers/_air_sensor.dm:176	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/air_sensor	add_context	code/game/machinery/computer/atmos_computers/_air_sensor.dm:176	source,context,held_item,user	yes	full	proc
 proc	/obj/item/air_sensor	examine	code/game/machinery/computer/atmos_computers/_air_sensor.dm:190	user	yes	full	proc
 proc	/obj/item/air_sensor	attack_hand	code/game/machinery/computer/atmos_computers/_air_sensor.dm:199	user,modifiers	yes	full	proc
 proc	/obj/item/air_sensor	wrench_act	code/game/machinery/computer/atmos_computers/_air_sensor.dm:242	user,tool	yes	full	proc
@@ -83549,7 +83549,7 @@ type	/obj/item/blood_filter/cruel	/obj/item/blood_filter	code/modules/surgery/su
 type	/obj/item/surgery_tray	/obj/item	code/modules/surgery/surgery_tray.dm:8	live	obj_item_surgery_tray	1	0
 proc	/obj/item/surgery_tray	populate_contents	code/modules/surgery/surgery_tray.dm:25		yes	full	proc root
 proc	/obj/item/surgery_tray	Initialize	code/modules/surgery/surgery_tray.dm:31	mapload,effect_spawner	yes	full	proc
-proc	/obj/item/surgery_tray	add_context	code/modules/surgery/surgery_tray.dm:39	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/surgery_tray	add_context	code/modules/surgery/surgery_tray.dm:39	source,context,held_item,user	yes	full	proc
 proc	/obj/item/surgery_tray	update_icon_state	code/modules/surgery/surgery_tray.dm:45		yes	full	proc
 proc	/obj/item/surgery_tray	update_desc	code/modules/surgery/surgery_tray.dm:49		yes	full	proc
 proc	/obj/item/surgery_tray	examine	code/modules/surgery/surgery_tray.dm:57	user	yes	full	proc
@@ -85349,7 +85349,7 @@ proc	/obj/machinery/vending	Initialize	code/modules/vending/vendor/_vending.dm:2
 proc	/obj/machinery/vending	atom_break	code/modules/vending/vendor/_vending.dm:252	damage_flag	yes	full	proc
 proc	/obj/machinery/vending	on_deconstruction	code/modules/vending/vendor/_vending.dm:284	disassembled	yes	full	proc
 proc	/obj/machinery/vending	Destroy	code/modules/vending/vendor/_vending.dm:309		yes	full	proc
-proc	/obj/machinery/vending	add_context	code/modules/vending/vendor/_vending.dm:315	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/vending	add_context	code/modules/vending/vendor/_vending.dm:315	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/vending	total_stock	code/modules/vending/vendor/_vending.dm:347	contrabrand	yes	full	proc root
 proc	/obj/machinery/vending	examine	code/modules/vending/vendor/_vending.dm:362	user	yes	full	proc
 proc	/obj/machinery/vending	update_appearance	code/modules/vending/vendor/_vending.dm:382	updates	yes	full	proc
@@ -85574,7 +85574,7 @@ type	/obj/machinery/atmos_shield_gen	/obj/machinery	code/game/machinery/atmos_fi
 proc	/obj/machinery/atmos_shield_gen	Initialize	code/game/machinery/atmos_field_gen.dm:39	mapload	yes	full	proc
 proc	/obj/machinery/atmos_shield_gen	post_machine_initialize	code/game/machinery/atmos_field_gen.dm:48		yes	full	proc
 proc	/obj/machinery/atmos_shield_gen	Destroy	code/game/machinery/atmos_field_gen.dm:52	force	yes	full	proc
-proc	/obj/machinery/atmos_shield_gen	add_context	code/game/machinery/atmos_field_gen.dm:58	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmos_shield_gen	add_context	code/game/machinery/atmos_field_gen.dm:58	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmos_shield_gen	examine	code/game/machinery/atmos_field_gen.dm:78	user	yes	full	proc
 proc	/obj/machinery/atmos_shield_gen	RefreshParts	code/game/machinery/atmos_field_gen.dm:93		yes	full	proc
 proc	/obj/machinery/atmos_shield_gen	update_overlays	code/game/machinery/atmos_field_gen.dm:100		yes	full	proc
@@ -86084,7 +86084,7 @@ type	/obj/machinery/computer/camera_advanced/xenobio	/obj/machinery/computer/cam
 proc	/obj/machinery/computer/camera_advanced/xenobio	Initialize	code/modules/research/xenobiology/xenobio_camera.dm:51	mapload	yes	full	proc
 proc	/obj/machinery/computer/camera_advanced/xenobio	post_machine_initialize	code/modules/research/xenobiology/xenobio_camera.dm:64		yes	full	proc
 proc	/obj/machinery/computer/camera_advanced/xenobio	Destroy	code/modules/research/xenobiology/xenobio_camera.dm:71		yes	full	proc
-proc	/obj/machinery/computer/camera_advanced/xenobio	add_context	code/modules/research/xenobiology/xenobio_camera.dm:79	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/computer/camera_advanced/xenobio	add_context	code/modules/research/xenobiology/xenobio_camera.dm:79	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/computer/camera_advanced/xenobio	Exited	code/modules/research/xenobiology/xenobio_camera.dm:95	gone,direction	yes	full	proc
 proc	/obj/machinery/computer/camera_advanced/xenobio	CreateEye	code/modules/research/xenobiology/xenobio_camera.dm:102		yes	full	proc
 proc	/obj/machinery/computer/camera_advanced/xenobio	GrantActions	code/modules/research/xenobiology/xenobio_camera.dm:107	user	yes	full	proc
@@ -87502,7 +87502,7 @@ type	/obj/machinery/iv_drip/plumbing	/obj/machinery/iv_drip	code/modules/plumbin
 proc	/obj/machinery/iv_drip/plumbing	Initialize	code/modules/plumbing/plumbers/iv_drip.dm:12	mapload,layer	yes	full	proc
 proc	/obj/machinery/iv_drip/plumbing	quick_toggle	code/modules/plumbing/plumbers/iv_drip.dm:19	user	yes	full	proc
 proc	/obj/machinery/iv_drip/plumbing	click_alt	code/modules/plumbing/plumbers/iv_drip.dm:22	user	yes	full	proc
-proc	/obj/machinery/iv_drip/plumbing	add_context	code/modules/plumbing/plumbers/iv_drip.dm:25	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/iv_drip/plumbing	add_context	code/modules/plumbing/plumbers/iv_drip.dm:25	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/iv_drip/plumbing	plunger_act	code/modules/plumbing/plumbers/iv_drip.dm:32	attacking_plunger,user,reinforced	yes	full	proc
 proc	/obj/machinery/iv_drip/plumbing	wrench_act	code/modules/plumbing/plumbers/iv_drip.dm:41	user,tool	yes	full	proc
 type	/obj/machinery/launchpad	/obj/machinery	code/game/machinery/launch_pad.dm:4	live	obj_machinery_launchpad	1	0
@@ -87619,7 +87619,7 @@ proc	/obj/machinery/medical_kiosk	ui_data	code/game/machinery/medical_kiosk.dm:2
 proc	/obj/machinery/medical_kiosk	ui_act	code/game/machinery/medical_kiosk.dm:388	action,params,ui,state	yes	full	proc
 type	/obj/machinery/medipen_refiller	/obj/machinery	code/game/machinery/medipen_refiller.dm:2	live	obj_machinery_medipen_refiller	1	0
 proc	/obj/machinery/medipen_refiller	Initialize	code/game/machinery/medipen_refiller.dm:26	mapload	yes	full	proc
-proc	/obj/machinery/medipen_refiller	add_context	code/game/machinery/medipen_refiller.dm:32	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/medipen_refiller	add_context	code/game/machinery/medipen_refiller.dm:32	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/medipen_refiller	RefreshParts	code/game/machinery/medipen_refiller.dm:56		yes	full	proc
 proc	/obj/machinery/medipen_refiller	item_interaction	code/game/machinery/medipen_refiller.dm:66	user,tool,modifiers	yes	full	proc
 proc	/obj/machinery/medipen_refiller	plunger_act	code/game/machinery/medipen_refiller.dm:113	attacking_plunger,user,reinforced	yes	full	proc
@@ -87741,7 +87741,7 @@ proc	/obj/machinery/pdapainter	Destroy	code/game/machinery/PDApainter.dm:59		yes
 proc	/obj/machinery/pdapainter	on_deconstruction	code/game/machinery/PDApainter.dm:64	disassembled	yes	full	proc
 proc	/obj/machinery/pdapainter	contents_explosion	code/game/machinery/PDApainter.dm:73	severity,target	yes	full	proc
 proc	/obj/machinery/pdapainter	Exited	code/game/machinery/PDApainter.dm:91	gone,direction	yes	full	proc
-proc	/obj/machinery/pdapainter	add_context	code/game/machinery/PDApainter.dm:100	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/pdapainter	add_context	code/game/machinery/PDApainter.dm:100	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/pdapainter	wrench_act	code/game/machinery/PDApainter.dm:125	user,tool	yes	full	proc
 proc	/obj/machinery/pdapainter	welder_act	code/game/machinery/PDApainter.dm:131	user,tool	yes	full	proc
 proc	/obj/machinery/pdapainter	item_interaction	code/game/machinery/PDApainter.dm:147	user,tool,modifiers	yes	full	proc
@@ -87763,7 +87763,7 @@ type	/obj/machinery/photobooth	/obj/machinery	code/game/machinery/photobooth.dm:
 proc	/obj/machinery/photobooth	Initialize	code/game/machinery/photobooth.dm:43	mapload	yes	full	proc
 proc	/obj/machinery/photobooth	interact	code/game/machinery/photobooth.dm:47	user,modifiers	yes	full	proc
 proc	/obj/machinery/photobooth	attack_hand_secondary	code/game/machinery/photobooth.dm:57	user,modifiers	yes	full	proc
-proc	/obj/machinery/photobooth	add_context	code/game/machinery/photobooth.dm:69	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/photobooth	add_context	code/game/machinery/photobooth.dm:69	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/photobooth	close_machine	code/game/machinery/photobooth.dm:79	user,density_to_set	yes	full	proc
 proc	/obj/machinery/photobooth	open_machine	code/game/machinery/photobooth.dm:86	drop,density_to_set	yes	full	proc
 proc	/obj/machinery/photobooth	update_icon_state	code/game/machinery/photobooth.dm:90		yes	full	proc
@@ -88395,7 +88395,7 @@ proc	/obj/machinery/wish_granter	attack_hand	code/game/machinery/wishgranter.dm:
 type	/obj/machinery/ai_law_rack	/obj/machinery	code/game/machinery/ai_core/law.dm:22	live	obj_machinery_ai_law_rack	1	1
 proc	/obj/machinery/ai_law_rack	Initialize	code/game/machinery/ai_core/law.dm:53	mapload	yes	full	proc
 proc	/obj/machinery/ai_law_rack	Destroy	code/game/machinery/ai_core/law.dm:62		yes	full	proc
-proc	/obj/machinery/ai_law_rack	add_context	code/game/machinery/ai_core/law.dm:66	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/ai_law_rack	add_context	code/game/machinery/ai_core/law.dm:66	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/ai_law_rack	log_status	code/game/machinery/ai_core/law.dm:105		yes	full	proc root
 proc	/obj/machinery/ai_law_rack	get_law_affecting_modules	code/game/machinery/ai_core/law.dm:109		yes	full	proc root
 proc	/obj/machinery/ai_law_rack	get_core_module	code/game/machinery/ai_core/law.dm:118		yes	full	proc root
@@ -88473,7 +88473,7 @@ proc	/obj/machinery/big_manipulator	process_upgrades	code/game/machinery/big_man
 proc	/obj/machinery/big_manipulator	examine	code/game/machinery/big_manipulator/big_manipulator.dm:164	user	yes	full	proc
 proc	/obj/machinery/big_manipulator	attack_hand_secondary	code/game/machinery/big_manipulator/big_manipulator.dm:170	user,modifiers	yes	full	proc
 proc	/obj/machinery/big_manipulator	click_alt	code/game/machinery/big_manipulator/big_manipulator.dm:174	user	yes	full	proc
-proc	/obj/machinery/big_manipulator	add_context	code/game/machinery/big_manipulator/big_manipulator.dm:178	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/big_manipulator	add_context	code/game/machinery/big_manipulator/big_manipulator.dm:178	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/big_manipulator	atom_deconstruct	code/game/machinery/big_manipulator/big_manipulator.dm:202	disassembled	yes	full	proc
 proc	/obj/machinery/big_manipulator	Destroy	code/game/machinery/big_manipulator/big_manipulator.dm:212	force	yes	full	proc
 proc	/obj/machinery/big_manipulator	Exited	code/game/machinery/big_manipulator/big_manipulator.dm:220	gone,direction	yes	full	proc
@@ -88805,7 +88805,7 @@ proc	/obj/machinery/atmospherics/components/unary	connect_pipes	code/modules/atm
 proc	/obj/machinery/atmospherics/components/unary	disconnect_pipes	code/modules/atmospherics/machinery/components/unary_devices/unary_devices.dm:44		yes	full	proc root
 type	/obj/machinery/atmospherics/components/unary/outlet_injector	/obj/machinery/atmospherics/components/unary	code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:2	live	obj_machinery_atmospherics_components_unary_outlet_injector	1	1
 proc	/obj/machinery/atmospherics/components/unary/outlet_injector	Initialize	code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:21	mapload	yes	full	proc
-proc	/obj/machinery/atmospherics/components/unary/outlet_injector	add_context	code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:36	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmospherics/components/unary/outlet_injector	add_context	code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:36	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/unary/outlet_injector	examine	code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:42	user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/unary/outlet_injector	multitool_act	code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:46	user,multi_tool	yes	full	proc
 proc	/obj/machinery/atmospherics/components/unary/outlet_injector	click_ctrl	code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:57	user	yes	full	proc
@@ -89585,7 +89585,7 @@ type	/obj/machinery/atmospherics/components/binary/volume_pump/on/layer4	/obj/ma
 type	/obj/machinery/atmospherics/components/binary/crystallizer	/obj/machinery/atmospherics/components/binary	code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:7	live	obj_machinery_atmospherics_components_binary_crystallizer	1	1
 proc	/obj/machinery/atmospherics/components/binary/crystallizer	Initialize	code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:38	mapload	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/crystallizer	on_deconstruction	code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:43	disassembled	yes	full	proc
-proc	/obj/machinery/atmospherics/components/binary/crystallizer	add_context	code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:49	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/atmospherics/components/binary/crystallizer	add_context	code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:49	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/crystallizer	screwdriver_act	code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:61	user,tool	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/crystallizer	wrench_act	code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:64	user,tool	yes	full	proc
 proc	/obj/machinery/atmospherics/components/binary/crystallizer	crowbar_act	code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:67	user,tool	yes	full	proc
@@ -91613,7 +91613,7 @@ proc	/obj/machinery/airalarm	set_tlv_no_checks	code/modules/atmospherics/machine
 proc	/obj/machinery/airalarm	setup_chamber_link	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:716		yes	full	proc root
 proc	/obj/machinery/airalarm	connect_sensor	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:731	sensor	yes	full	proc root
 proc	/obj/machinery/airalarm	disconnect_sensor	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:749		yes	full	proc root
-proc	/obj/machinery/airalarm	add_context	code/modules/atmospherics/machinery/air_alarm/air_alarm_contextual_tips.dm:1	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/airalarm	add_context	code/modules/atmospherics/machinery/air_alarm/air_alarm_contextual_tips.dm:1	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/airalarm	crowbar_act	code/modules/atmospherics/machinery/air_alarm/air_alarm_interact.dm:2	user,tool	yes	full	proc
 proc	/obj/machinery/airalarm	screwdriver_act	code/modules/atmospherics/machinery/air_alarm/air_alarm_interact.dm:17	user,tool	yes	full	proc
 proc	/obj/machinery/airalarm	wirecutter_act	code/modules/atmospherics/machinery/air_alarm/air_alarm_interact.dm:26	user,tool	yes	full	proc
@@ -91635,7 +91635,7 @@ type	/obj/machinery/airalarm/directional/west	/obj/machinery/airalarm/directiona
 type	/obj/machinery/electrolyzer	/obj/machinery	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:5	live	obj_machinery_electrolyzer	1	1
 proc	/obj/machinery/electrolyzer	get_cell	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:32		yes	full	proc
 proc	/obj/machinery/electrolyzer	Initialize	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:35	mapload	yes	full	proc
-proc	/obj/machinery/electrolyzer	add_context	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:43	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/electrolyzer	add_context	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:43	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/electrolyzer	Destroy	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:55		yes	full	proc
 proc	/obj/machinery/electrolyzer	on_deconstruction	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:60	disassembled	yes	full	proc
 proc	/obj/machinery/electrolyzer	examine	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer.dm:66	user	yes	full	proc
@@ -91722,7 +91722,7 @@ proc	/obj/machinery/portable_atmospherics	examine	code/modules/atmospherics/mach
 proc	/obj/machinery/portable_atmospherics	ex_act	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:93	severity,target	yes	full	proc
 proc	/obj/machinery/portable_atmospherics	process_atmos	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:104		yes	full	proc
 proc	/obj/machinery/portable_atmospherics	welder_act	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:110	user,tool	yes	full	proc
-proc	/obj/machinery/portable_atmospherics	add_context	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:125	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/portable_atmospherics	add_context	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:125	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/portable_atmospherics	take_atmos_damage	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:136		yes	full	proc root
 proc	/obj/machinery/portable_atmospherics	return_air	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:156		yes	full	proc
 proc	/obj/machinery/portable_atmospherics	return_analyzable_air	code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:160		yes	full	proc
@@ -91779,7 +91779,7 @@ type	/obj/machinery/portable_atmospherics/canister	/obj/machinery/portable_atmos
 proc	/obj/machinery/portable_atmospherics/canister	get_save_vars	code/modules/atmospherics/machinery/portable/canister.dm:53		stub	deferred	proc
 proc	/obj/machinery/portable_atmospherics/canister	Initialize	code/modules/atmospherics/machinery/portable/canister.dm:59	mapload	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	interact	code/modules/atmospherics/machinery/portable/canister.dm:81	user	yes	full	proc
-proc	/obj/machinery/portable_atmospherics/canister	add_context	code/modules/atmospherics/machinery/portable/canister.dm:88	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/portable_atmospherics/canister	add_context	code/modules/atmospherics/machinery/portable/canister.dm:88	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	examine	code/modules/atmospherics/machinery/portable/canister.dm:108	user	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	create_gas	code/modules/atmospherics/machinery/portable/canister.dm:333		yes	full	proc root
 proc	/obj/machinery/portable_atmospherics/canister	update_icon_state	code/modules/atmospherics/machinery/portable/canister.dm:344		yes	full	proc
@@ -91892,7 +91892,7 @@ type	/obj/machinery/gateway/away	/obj/machinery/gateway	code/modules/awaymission
 proc	/obj/machinery/gateway/away	interact	code/modules/awaymissions/gateway.dm:319	user	yes	full	proc
 type	/obj/machinery/transport	/obj/machinery	code/modules/transport/_transport_machinery.dm:2	live	obj_machinery_transport	1	0
 proc	/obj/machinery/transport	Initialize	code/modules/transport/_transport_machinery.dm:31	mapload	yes	full	proc
-proc	/obj/machinery/transport	add_context	code/modules/transport/_transport_machinery.dm:36	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/transport	add_context	code/modules/transport/_transport_machinery.dm:36	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/transport	link_tram	code/modules/transport/_transport_machinery.dm:56		yes	full	proc root
 proc	/obj/machinery/transport	local_fault	code/modules/transport/_transport_machinery.dm:67		yes	full	proc root
 proc	/obj/machinery/transport	generate_repair_signals	code/modules/transport/_transport_machinery.dm:81		yes	full	proc root
@@ -91905,7 +91905,7 @@ type	/obj/machinery/transport/tram_controller	/obj/machinery/transport	code/modu
 proc	/obj/machinery/transport/tram_controller	Initialize	code/modules/transport/tram/tram_controller.dm:836	mapload	yes	full	proc
 proc	/obj/machinery/transport/tram_controller	post_machine_initialize	code/modules/transport/tram/tram_controller.dm:846		yes	full	proc
 proc	/obj/machinery/transport/tram_controller	atom_break	code/modules/transport/tram/tram_controller.dm:852		yes	full	proc
-proc	/obj/machinery/transport/tram_controller	add_context	code/modules/transport/tram/tram_controller.dm:856	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/transport/tram_controller	add_context	code/modules/transport/tram/tram_controller.dm:856	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/transport/tram_controller	update_current_power_usage	code/modules/transport/tram/tram_controller.dm:878		yes	full	proc
 proc	/obj/machinery/transport/tram_controller	examine	code/modules/transport/tram/tram_controller.dm:881	user	yes	full	proc
 proc	/obj/machinery/transport/tram_controller	item_interaction	code/modules/transport/tram/tram_controller.dm:899	user,tool,modifiers	yes	full	proc
@@ -91946,7 +91946,7 @@ type	/obj/machinery/transport/destination_sign/split/south	/obj/machinery/transp
 type	/obj/machinery/transport/destination_sign/indicator	/obj/machinery/transport/destination_sign	code/modules/transport/tram/tram_displays.dm:27	live	obj_machinery_transport_destination_sign_indicator	1	0
 proc	/obj/machinery/transport/destination_sign/indicator	setDir	code/modules/transport/tram/tram_displays.dm:59	newdir	yes	full	proc
 proc	/obj/machinery/transport/destination_sign/indicator	post_machine_initialize	code/modules/transport/tram/tram_displays.dm:63		yes	full	proc
-proc	/obj/machinery/transport/destination_sign/indicator	add_context	code/modules/transport/tram/tram_displays.dm:67	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/transport/destination_sign/indicator	add_context	code/modules/transport/tram/tram_displays.dm:67	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/transport/destination_sign/indicator	examine	code/modules/transport/tram/tram_displays.dm:77	user	yes	full	proc
 proc	/obj/machinery/transport/destination_sign/indicator	wrench_act_secondary	code/modules/transport/tram/tram_displays.dm:93	user,tool	yes	full	proc
 proc	/obj/machinery/transport/destination_sign/indicator	power_change	code/modules/transport/tram/tram_displays.dm:158		yes	full	proc
@@ -91967,7 +91967,7 @@ proc	/obj/machinery/transport/crossing_signal	post_machine_initialize	code/modul
 proc	/obj/machinery/transport/crossing_signal	Destroy	code/modules/transport/tram/tram_signals.dm:116		yes	full	proc
 proc	/obj/machinery/transport/crossing_signal	screwdriver_act	code/modules/transport/tram/tram_signals.dm:120	user,tool	yes	full	proc
 proc	/obj/machinery/transport/crossing_signal	crowbar_act	code/modules/transport/tram/tram_signals.dm:123	user,tool	yes	full	proc
-proc	/obj/machinery/transport/crossing_signal	add_context	code/modules/transport/tram/tram_signals.dm:126	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/transport/crossing_signal	add_context	code/modules/transport/tram/tram_signals.dm:126	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/transport/crossing_signal	examine	code/modules/transport/tram/tram_signals.dm:138	user	yes	full	proc
 proc	/obj/machinery/transport/crossing_signal	emag_act	code/modules/transport/tram/tram_signals.dm:159	user	yes	full	proc
 proc	/obj/machinery/transport/crossing_signal	click_alt	code/modules/transport/tram/tram_signals.dm:167	user	yes	full	proc
@@ -91995,7 +91995,7 @@ type	/obj/machinery/transport/crossing_signal/southeast	/obj/machinery/transport
 type	/obj/machinery/transport/guideway_sensor	/obj/machinery/transport	code/modules/transport/tram/tram_signals.dm:465	live	obj_machinery_transport_guideway_sensor	1	0
 proc	/obj/machinery/transport/guideway_sensor	Initialize	code/modules/transport/tram/tram_signals.dm:478	mapload	yes	full	proc
 proc	/obj/machinery/transport/guideway_sensor	post_machine_initialize	code/modules/transport/tram/tram_signals.dm:482		yes	full	proc
-proc	/obj/machinery/transport/guideway_sensor	add_context	code/modules/transport/tram/tram_signals.dm:487	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/transport/guideway_sensor	add_context	code/modules/transport/tram/tram_signals.dm:487	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/transport/guideway_sensor	examine	code/modules/transport/tram/tram_signals.dm:498	user	yes	full	proc
 proc	/obj/machinery/transport/guideway_sensor	screwdriver_act	code/modules/transport/tram/tram_signals.dm:514	user,tool	yes	full	proc
 proc	/obj/machinery/transport/guideway_sensor	crowbar_act	code/modules/transport/tram/tram_signals.dm:517	user,tool	yes	full	proc
@@ -92160,7 +92160,7 @@ proc	/obj/machinery/materials_market	ui_act	code/modules/cargo/materials_market.
 type	/obj/machinery/ltsrbt	/obj/machinery	code/modules/cargo/markets/market_telepad.dm:16	live	obj_machinery_ltsrbt	1	0
 proc	/obj/machinery/ltsrbt	Initialize	code/modules/cargo/markets/market_telepad.dm:55	mapload	yes	full	proc
 proc	/obj/machinery/ltsrbt	Destroy	code/modules/cargo/markets/market_telepad.dm:62		yes	full	proc
-proc	/obj/machinery/ltsrbt	add_context	code/modules/cargo/markets/market_telepad.dm:75	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/ltsrbt	add_context	code/modules/cargo/markets/market_telepad.dm:75	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/ltsrbt	examine	code/modules/cargo/markets/market_telepad.dm:92	user	yes	full	proc
 proc	/obj/machinery/ltsrbt	update_icon_state	code/modules/cargo/markets/market_telepad.dm:100		yes	full	proc
 proc	/obj/machinery/ltsrbt	update_overlays	code/modules/cargo/markets/market_telepad.dm:107		yes	full	proc
@@ -92608,7 +92608,7 @@ proc	/obj/machinery/restaurant_portal	item_interaction	code/modules/food_and_dri
 proc	/obj/machinery/restaurant_portal	screwdriver_act	code/modules/food_and_drinks/restaurant/_venue.dm:270	user,tool	yes	full	proc
 proc	/obj/machinery/restaurant_portal	crowbar_act	code/modules/food_and_drinks/restaurant/_venue.dm:273	user,tool	yes	full	proc
 proc	/obj/machinery/restaurant_portal	wrench_act	code/modules/food_and_drinks/restaurant/_venue.dm:276	user,tool	yes	full	proc
-proc	/obj/machinery/restaurant_portal	add_context	code/modules/food_and_drinks/restaurant/_venue.dm:285	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/restaurant_portal	add_context	code/modules/food_and_drinks/restaurant/_venue.dm:285	source,context,held_item,user	yes	full	proc
 type	/obj/machinery/restaurant_portal/restaurant	/obj/machinery/restaurant_portal	code/modules/food_and_drinks/restaurant/generic_venues.dm:58	live	obj_machinery_restaurant_portal_restaurant	0	1
 type	/obj/machinery/restaurant_portal/bar	/obj/machinery/restaurant_portal	code/modules/food_and_drinks/restaurant/generic_venues.dm:90	live	obj_machinery_restaurant_portal_bar	0	1
 type	/obj/machinery/readybutton	/obj/machinery	code/modules/holodeck/items.dm:76	live	obj_machinery_readybutton	1	0
@@ -92621,7 +92621,7 @@ proc	/obj/machinery/readybutton	begin_event	code/modules/holodeck/items.dm:139		
 type	/obj/machinery/conveyor	/obj/machinery	code/modules/recycling/conveyor.dm:12	live	obj_machinery_conveyor	1	1
 proc	/obj/machinery/conveyor	Initialize	code/modules/recycling/conveyor.dm:48	mapload,new_dir,new_id	yes	full	proc
 proc	/obj/machinery/conveyor	examine	code/modules/recycling/conveyor.dm:73	user	yes	full	proc
-proc	/obj/machinery/conveyor	add_context	code/modules/recycling/conveyor.dm:84	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/conveyor	add_context	code/modules/recycling/conveyor.dm:84	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/conveyor	post_machine_initialize	code/modules/recycling/conveyor.dm:132		yes	full	proc
 proc	/obj/machinery/conveyor	Destroy	code/modules/recycling/conveyor.dm:136		yes	full	proc
 proc	/obj/machinery/conveyor	vv_edit_var	code/modules/recycling/conveyor.dm:143	var_name,var_value	stub	deferred	proc
@@ -92693,7 +92693,7 @@ proc	/obj/machinery/biogenerator	ui_static_data	code/modules/hydroponics/biogene
 proc	/obj/machinery/biogenerator	ui_act	code/modules/hydroponics/biogenerator.dm:524	action,params,ui,state	yes	full	proc
 type	/obj/machinery/hydroponics	/obj/machinery	code/modules/hydroponics/hydroponics.dm:2	live	obj_machinery_hydroponics	1	1
 proc	/obj/machinery/hydroponics	Initialize	code/modules/hydroponics/hydroponics.dm:70	mapload	yes	full	proc
-proc	/obj/machinery/hydroponics	add_context	code/modules/hydroponics/hydroponics.dm:94	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/hydroponics	add_context	code/modules/hydroponics/hydroponics.dm:94	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/hydroponics	Destroy	code/modules/hydroponics/hydroponics.dm:235		yes	full	proc
 proc	/obj/machinery/hydroponics	Exited	code/modules/hydroponics/hydroponics.dm:242	gone	yes	full	proc
 proc	/obj/machinery/hydroponics	bullet_act	code/modules/hydroponics/hydroponics.dm:267	proj	yes	full	proc
@@ -92752,7 +92752,7 @@ type	/obj/machinery/hydroponics/constructable	/obj/machinery/hydroponics	code/mo
 proc	/obj/machinery/hydroponics/constructable	Initialize	code/modules/hydroponics/hydroponics.dm:179	mapload	yes	full	proc
 proc	/obj/machinery/hydroponics/constructable	RefreshParts	code/modules/hydroponics/hydroponics.dm:186		yes	full	proc
 proc	/obj/machinery/hydroponics/constructable	examine	code/modules/hydroponics/hydroponics.dm:217	user	yes	full	proc
-proc	/obj/machinery/hydroponics/constructable	add_context	code/modules/hydroponics/hydroponics.dm:223	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/hydroponics/constructable	add_context	code/modules/hydroponics/hydroponics.dm:223	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/hydroponics/constructable	screwdriver_act	code/modules/hydroponics/hydroponics.dm:261	user,tool	yes	full	proc
 proc	/obj/machinery/hydroponics/constructable	crowbar_act	code/modules/hydroponics/hydroponics.dm:264	user,tool	yes	full	proc
 type	/obj/machinery/hydroponics/constructable/oldstyle	/obj/machinery/hydroponics/constructable	code/modules/hydroponics/hydroponics.dm:170	live	obj_machinery_hydroponics_constructable_oldstyle	0	0
@@ -92773,7 +92773,7 @@ proc	/obj/machinery/hydroponics/soil/worm	on_place	code/modules/hydroponics/soil
 type	/obj/machinery/hydroponics/soil/rich	/obj/machinery/hydroponics/soil	code/modules/hydroponics/soil.dm:107	live	obj_machinery_hydroponics_soil_rich	0	1
 type	/obj/machinery/seed_extractor	/obj/machinery	code/modules/hydroponics/seed_extractor.dm:45	live	obj_machinery_seed_extractor	1	1
 proc	/obj/machinery/seed_extractor	Initialize	code/modules/hydroponics/seed_extractor.dm:58	mapload,new_seed	yes	full	proc
-proc	/obj/machinery/seed_extractor	add_context	code/modules/hydroponics/seed_extractor.dm:62	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/seed_extractor	add_context	code/modules/hydroponics/seed_extractor.dm:62	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/seed_extractor	RefreshParts	code/modules/hydroponics/seed_extractor.dm:80		yes	full	proc
 proc	/obj/machinery/seed_extractor	examine	code/modules/hydroponics/seed_extractor.dm:87	user	yes	full	proc
 proc	/obj/machinery/seed_extractor	update_icon_state	code/modules/hydroponics/seed_extractor.dm:92		yes	full	proc
@@ -93312,7 +93312,7 @@ proc	/obj/machinery/fax	history_add	code/modules/paperwork/fax.dm:548	history_ty
 proc	/obj/machinery/fax	history_clear	code/modules/paperwork/fax.dm:556		yes	full	proc root
 proc	/obj/machinery/fax	fax_name_exist	code/modules/paperwork/fax.dm:566	new_fax_name	yes	full	proc root
 proc	/obj/machinery/fax	shock	code/modules/paperwork/fax.dm:572	shocking,chance,shock_source,siemens_coeff	yes	full	proc
-proc	/obj/machinery/fax	add_context	code/modules/paperwork/fax.dm:580	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/fax	add_context	code/modules/paperwork/fax.dm:580	source,context,held_item,user	yes	full	proc
 type	/obj/machinery/fax/auto_name	/obj/machinery/fax	code/modules/paperwork/fax.dm:68	live	obj_machinery_fax_auto_name	1	0
 proc	/obj/machinery/fax/auto_name	Initialize	code/modules/paperwork/fax.dm:70	mapload	yes	full	proc
 type	/obj/machinery/fax/heads	/obj/machinery/fax	code/modules/paperwork/fax.dm:77	live	obj_machinery_fax_heads	1	1
@@ -93408,7 +93408,7 @@ proc	/obj/machinery/duct	wrench_act	code/modules/plumbing/ducts.dm:249	user,wren
 type	/obj/machinery/plumbing	/obj/machinery	code/modules/plumbing/plumbers/_plumb_machinery.dm:7	live	obj_machinery_plumbing	1	1
 proc	/obj/machinery/plumbing	Initialize	code/modules/plumbing/plumbers/_plumb_machinery.dm:22	mapload	yes	full	proc
 proc	/obj/machinery/plumbing	create_reagents	code/modules/plumbing/plumbers/_plumb_machinery.dm:31	max_vol,flags	yes	full	proc
-proc	/obj/machinery/plumbing	add_context	code/modules/plumbing/plumbers/_plumb_machinery.dm:37	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/plumbing	add_context	code/modules/plumbing/plumbers/_plumb_machinery.dm:37	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/plumbing	examine	code/modules/plumbing/plumbers/_plumb_machinery.dm:52	user	yes	full	proc
 proc	/obj/machinery/plumbing	wrench_act	code/modules/plumbing/plumbers/_plumb_machinery.dm:72	user,tool	yes	full	proc
 proc	/obj/machinery/plumbing	welder_act	code/modules/plumbing/plumbers/_plumb_machinery.dm:84	user,I	yes	full	proc
@@ -93432,7 +93432,7 @@ proc	/obj/machinery/plumbing/bottler	process	code/modules/plumbing/plumbers/bott
 type	/obj/machinery/plumbing/disposer	/obj/machinery/plumbing	code/modules/plumbing/plumbers/destroyer.dm:5	live	obj_machinery_plumbing_disposer	1	0
 proc	/obj/machinery/plumbing/disposer	Initialize	code/modules/plumbing/plumbers/destroyer.dm:17	mapload,layer	yes	full	proc
 proc	/obj/machinery/plumbing/disposer	examine	code/modules/plumbing/plumbers/destroyer.dm:22	user	yes	full	proc
-proc	/obj/machinery/plumbing/disposer	add_context	code/modules/plumbing/plumbers/destroyer.dm:27	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/plumbing/disposer	add_context	code/modules/plumbing/plumbers/destroyer.dm:27	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/plumbing/disposer	update	code/modules/plumbing/plumbers/destroyer.dm:34		yes	full	proc root
 proc	/obj/machinery/plumbing/disposer	update_icon_state	code/modules/plumbing/plumbers/destroyer.dm:39		yes	full	proc
 proc	/obj/machinery/plumbing/disposer	on_set_is_operational	code/modules/plumbing/plumbers/destroyer.dm:43	old_value	yes	full	proc
@@ -93475,7 +93475,7 @@ type	/obj/machinery/plumbing/buffer	/obj/machinery/plumbing	code/modules/plumbin
 proc	/obj/machinery/plumbing/buffer	Initialize	code/modules/plumbing/plumbers/plumbing_buffer.dm:15	mapload,layer	yes	full	proc
 proc	/obj/machinery/plumbing/buffer	disconnect	code/modules/plumbing/plumbers/plumbing_buffer.dm:21		yes	full	proc root
 proc	/obj/machinery/plumbing/buffer	Destroy	code/modules/plumbing/plumbers/plumbing_buffer.dm:31	force	yes	full	proc
-proc	/obj/machinery/plumbing/buffer	add_context	code/modules/plumbing/plumbers/plumbing_buffer.dm:35	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/plumbing/buffer	add_context	code/modules/plumbing/plumbers/plumbing_buffer.dm:35	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/plumbing/buffer	examine	code/modules/plumbing/plumbers/plumbing_buffer.dm:42	user	yes	full	proc
 proc	/obj/machinery/plumbing/buffer	update_icon_state	code/modules/plumbing/plumbers/plumbing_buffer.dm:55		yes	full	proc
 proc	/obj/machinery/plumbing/buffer	on_reagent_change	code/modules/plumbing/plumbers/plumbing_buffer.dm:69		yes	full	proc root
@@ -93734,7 +93734,7 @@ type	/obj/machinery/chem_heater	/obj/machinery	code/modules/reagents/chemistry/m
 proc	/obj/machinery/chem_heater	Initialize	code/modules/reagents/chemistry/machinery/chem_heater.dm:23	mapload	yes	full	proc
 proc	/obj/machinery/chem_heater	Destroy	code/modules/reagents/chemistry/machinery/chem_heater.dm:28		yes	full	proc
 proc	/obj/machinery/chem_heater	Exited	code/modules/reagents/chemistry/machinery/chem_heater.dm:34	gone,direction	yes	full	proc
-proc	/obj/machinery/chem_heater	add_context	code/modules/reagents/chemistry/machinery/chem_heater.dm:41	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/chem_heater	add_context	code/modules/reagents/chemistry/machinery/chem_heater.dm:41	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/chem_heater	examine	code/modules/reagents/chemistry/machinery/chem_heater.dm:65	user	yes	full	proc
 proc	/obj/machinery/chem_heater	update_icon_state	code/modules/reagents/chemistry/machinery/chem_heater.dm:82		yes	full	proc
 proc	/obj/machinery/chem_heater	RefreshParts	code/modules/reagents/chemistry/machinery/chem_heater.dm:86		yes	full	proc
@@ -93761,7 +93761,7 @@ type	/obj/machinery/chem_mass_spec	/obj/machinery	code/modules/reagents/chemistr
 proc	/obj/machinery/chem_mass_spec	Initialize	code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:33	mapload	yes	full	proc
 proc	/obj/machinery/chem_mass_spec	Destroy	code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:41		yes	full	proc
 proc	/obj/machinery/chem_mass_spec	on_deconstruction	code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:46	disassembled	yes	full	proc
-proc	/obj/machinery/chem_mass_spec	add_context	code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:51	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/chem_mass_spec	add_context	code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:51	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/chem_mass_spec	examine	code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:87	user	yes	full	proc
 proc	/obj/machinery/chem_mass_spec	update_overlays	code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:109		yes	full	proc
 proc	/obj/machinery/chem_mass_spec	update_icon_state	code/modules/reagents/chemistry/machinery/chem_mass_spec.dm:127		yes	full	proc
@@ -93783,7 +93783,7 @@ proc	/obj/machinery/chem_mass_spec	process	code/modules/reagents/chemistry/machi
 type	/obj/machinery/chem_master	/obj/machinery	code/modules/reagents/chemistry/machinery/chem_master.dm:4	live	obj_machinery_chem_master	1	1
 proc	/obj/machinery/chem_master	Initialize	code/modules/reagents/chemistry/machinery/chem_master.dm:38	mapload	yes	full	proc
 proc	/obj/machinery/chem_master	Destroy	code/modules/reagents/chemistry/machinery/chem_master.dm:54		yes	full	proc
-proc	/obj/machinery/chem_master	add_context	code/modules/reagents/chemistry/machinery/chem_master.dm:58	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/chem_master	add_context	code/modules/reagents/chemistry/machinery/chem_master.dm:58	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/chem_master	examine	code/modules/reagents/chemistry/machinery/chem_master.dm:83	user	yes	full	proc
 proc	/obj/machinery/chem_master	update_appearance	code/modules/reagents/chemistry/machinery/chem_master.dm:98	updates	yes	full	proc
 proc	/obj/machinery/chem_master	update_overlays	code/modules/reagents/chemistry/machinery/chem_master.dm:105		yes	full	proc
@@ -93827,7 +93827,7 @@ type	/obj/machinery/reagentgrinder	/obj/machinery	code/modules/reagents/chemistr
 proc	/obj/machinery/reagentgrinder	Initialize	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:23	mapload	yes	full	proc
 proc	/obj/machinery/reagentgrinder	Destroy	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:34		yes	full	proc
 proc	/obj/machinery/reagentgrinder	contents_explosion	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:38	severity,target	yes	full	proc
-proc	/obj/machinery/reagentgrinder	add_context	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:50	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/reagentgrinder	add_context	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:50	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/reagentgrinder	examine	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:81	user	yes	full	proc
 proc	/obj/machinery/reagentgrinder	update_overlays	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:124		yes	full	proc
 proc	/obj/machinery/reagentgrinder	Exited	code/modules/reagents/chemistry/machinery/reagentgrinder.dm:133	gone,direction	yes	full	proc
@@ -93851,7 +93851,7 @@ proc	/obj/machinery/reagentgrinder	mix_complete	code/modules/reagents/chemistry/
 type	/obj/machinery/smoke_machine	/obj/machinery	code/modules/reagents/chemistry/machinery/smoke_machine.dm:5	live	obj_machinery_smoke_machine	1	0
 proc	/obj/machinery/smoke_machine	Initialize	code/modules/reagents/chemistry/machinery/smoke_machine.dm:33	mapload	yes	full	proc
 proc	/obj/machinery/smoke_machine	on_deconstruction	code/modules/reagents/chemistry/machinery/smoke_machine.dm:43	disassembled	yes	full	proc
-proc	/obj/machinery/smoke_machine	add_context	code/modules/reagents/chemistry/machinery/smoke_machine.dm:47	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/smoke_machine	add_context	code/modules/reagents/chemistry/machinery/smoke_machine.dm:47	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/smoke_machine	examine	code/modules/reagents/chemistry/machinery/smoke_machine.dm:66	user	yes	full	proc
 proc	/obj/machinery/smoke_machine	update_icon_state	code/modules/reagents/chemistry/machinery/smoke_machine.dm:81		yes	full	proc
 proc	/obj/machinery/smoke_machine	RefreshParts	code/modules/reagents/chemistry/machinery/smoke_machine.dm:89		yes	full	proc
@@ -93868,7 +93868,7 @@ proc	/obj/machinery/conveyor_switch	Initialize	code/modules/recycling/conveyor.d
 proc	/obj/machinery/conveyor_switch	Destroy	code/modules/recycling/conveyor.dm:456		yes	full	proc
 proc	/obj/machinery/conveyor_switch	vv_edit_var	code/modules/recycling/conveyor.dm:460	var_name,var_value	stub	deferred	proc
 proc	/obj/machinery/conveyor_switch	update_icon_state	code/modules/recycling/conveyor.dm:471		yes	full	proc
-proc	/obj/machinery/conveyor_switch	add_context	code/modules/recycling/conveyor.dm:479	source,context,held_item,user	stub	deferred	proc
+proc	/obj/machinery/conveyor_switch	add_context	code/modules/recycling/conveyor.dm:479	source,context,held_item,user	yes	full	proc
 proc	/obj/machinery/conveyor_switch	update_linked_conveyors	code/modules/recycling/conveyor.dm:501		yes	full	proc root
 proc	/obj/machinery/conveyor_switch	update_linked_switches	code/modules/recycling/conveyor.dm:509		yes	full	proc root
 proc	/obj/machinery/conveyor_switch	update_position	code/modules/recycling/conveyor.dm:518	direction	yes	full	proc root
@@ -97319,7 +97319,7 @@ proc	/obj/effect/weakpoint	Initialize	code/game/objects/effects/decals/turfdecal
 proc	/obj/effect/weakpoint	ex_act	code/game/objects/effects/decals/turfdecal/weakpoint.dm:46	severity,target	yes	full	proc
 proc	/obj/effect/weakpoint	welder_act	code/game/objects/effects/decals/turfdecal/weakpoint.dm:71	user,tool	yes	full	proc
 proc	/obj/effect/weakpoint	item_interaction	code/game/objects/effects/decals/turfdecal/weakpoint.dm:79	user,tool,modifiers	yes	full	proc
-proc	/obj/effect/weakpoint	add_context	code/game/objects/effects/decals/turfdecal/weakpoint.dm:89	source,context,held_item,user	stub	deferred	proc
+proc	/obj/effect/weakpoint	add_context	code/game/objects/effects/decals/turfdecal/weakpoint.dm:89	source,context,held_item,user	yes	full	proc
 proc	/obj/effect/weakpoint	examine	code/game/objects/effects/decals/turfdecal/weakpoint.dm:96	user	yes	full	proc
 proc	/obj/effect/weakpoint	Destroy	code/game/objects/effects/decals/turfdecal/weakpoint.dm:101	force	yes	full	proc
 proc	/obj/effect/weakpoint	get_crack_chain	code/game/objects/effects/decals/turfdecal/weakpoint.dm:111	start_location,length,add_splits	yes	full	proc root
@@ -99458,7 +99458,7 @@ proc	/obj/structure/closet/crate/wooden/toy	PopulateContents	code/game/objects/s
 type	/obj/structure/closet/crate/eva	/obj/structure/closet/crate	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:52	live	obj_structure_closet_crate_eva	1	0
 proc	/obj/structure/closet/crate/eva	PopulateContents	code/modules/antagonists/fugitive/hunters/hunter_gear.dm:56		yes	full	proc
 type	/obj/structure/closet/crate/grave	/obj/structure/closet/crate	code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:133	live	obj_structure_closet_crate_grave	1	0
-proc	/obj/structure/closet/crate/grave	add_context	code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:163	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/closet/crate/grave	add_context	code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:163	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/closet/crate/grave	close	code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:173	user	yes	full	proc
 proc	/obj/structure/closet/crate/grave	examine	code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:178	user	yes	full	proc
 proc	/obj/structure/closet/crate/grave	closet_update_overlays	code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:214	new_overlays	yes	full	proc
@@ -99707,7 +99707,7 @@ proc	/obj/structure/closet/body_bag	attempt_fold	code/game/objects/structures/cr
 proc	/obj/structure/closet/body_bag	perform_fold	code/game/objects/structures/crates_lockers/closets/bodybag.dm:103	the_folder	yes	full	proc root
 proc	/obj/structure/closet/body_bag	undeploy_bodybag	code/game/objects/structures/crates_lockers/closets/bodybag.dm:108	fold_loc	yes	full	proc root
 proc	/obj/structure/closet/body_bag	container_resist_act	code/game/objects/structures/crates_lockers/closets/bodybag.dm:114	user,loc_required	yes	full	proc
-proc	/obj/structure/closet/body_bag	add_context	code/game/objects/structures/crates_lockers/closets/bodybag.dm:175	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/closet/body_bag	add_context	code/game/objects/structures/crates_lockers/closets/bodybag.dm:175	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/closet/body_bag	Entered	code/game/objects/structures/crates_lockers/closets/bodybag.dm:190	arrived,old_loc,old_locs	yes	full	proc
 proc	/obj/structure/closet/body_bag	Exited	code/game/objects/structures/crates_lockers/closets/bodybag.dm:194	gone,direction	yes	full	proc
 proc	/obj/structure/closet/body_bag	examine	code/game/objects/structures/crates_lockers/closets/bodybag.dm:201	user	yes	full	proc
@@ -100202,7 +100202,7 @@ proc	/obj/structure/sign	item_interaction	code/game/objects/structures/signs/_si
 proc	/obj/structure/sign	atom_deconstruct	code/game/objects/structures/signs/_signs.dm:117	disassembled	yes	full	proc
 type	/obj/structure/sign/poster	/obj/structure/sign	code/game/objects/effects/posters/poster.dm:140	live	obj_structure_sign_poster	1	1
 proc	/obj/structure/sign/poster	Initialize	code/game/objects/effects/posters/poster.dm:161	mapload	yes	full	proc
-proc	/obj/structure/sign/poster	add_context	code/game/objects/effects/posters/poster.dm:174	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/sign/poster	add_context	code/game/objects/effects/posters/poster.dm:174	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/sign/poster	randomise	code/game/objects/effects/posters/poster.dm:189	base_type	yes	full	proc root
 proc	/obj/structure/sign/poster	apply_holiday	code/game/objects/effects/posters/poster.dm:216		yes	full	proc root
 proc	/obj/structure/sign/poster	wirecutter_act	code/game/objects/effects/posters/poster.dm:228	user,tool	yes	full	proc
@@ -101723,7 +101723,7 @@ type	/obj/structure/sign/chalkboard_menu	/obj/structure/sign	code/game/objects/s
 type	/obj/structure/sign/tram_plate	/obj/structure/sign	code/game/objects/structures/signs/signs_misc.dm:34	live	obj_structure_sign_tram_plate	1	0
 proc	/obj/structure/sign/tram_plate	Initialize	code/game/objects/structures/signs/signs_misc.dm:46	mapload	yes	full	proc
 proc	/obj/structure/sign/tram_plate	LateInitialize	code/game/objects/structures/signs/signs_misc.dm:50		yes	full	proc
-proc	/obj/structure/sign/tram_plate	add_context	code/game/objects/structures/signs/signs_misc.dm:54	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/sign/tram_plate	add_context	code/game/objects/structures/signs/signs_misc.dm:54	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/sign/tram_plate	link_tram	code/game/objects/structures/signs/signs_misc.dm:60		yes	full	proc root
 proc	/obj/structure/sign/tram_plate	set_tram_serial	code/game/objects/structures/signs/signs_misc.dm:66		yes	full	proc root
 proc	/obj/structure/sign/tram_plate	ui_interact	code/game/objects/structures/signs/signs_misc.dm:79	user,ui	yes	full	proc
@@ -102194,7 +102194,7 @@ proc	/obj/structure/trading_card_summon/blank	modify_stats	code/game/objects/ite
 type	/obj/structure/bedsheetbin	/obj/structure	code/game/objects/structures/bedsheet_bin.dm:576	live	obj_structure_bedsheetbin	1	1
 proc	/obj/structure/bedsheetbin	Initialize	code/game/objects/structures/bedsheet_bin.dm:600	mapload	yes	full	proc
 proc	/obj/structure/bedsheetbin	examine	code/game/objects/structures/bedsheet_bin.dm:604	user	yes	full	proc
-proc	/obj/structure/bedsheetbin	add_context	code/game/objects/structures/bedsheet_bin.dm:613	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/bedsheetbin	add_context	code/game/objects/structures/bedsheet_bin.dm:613	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/bedsheetbin	update_icon_state	code/game/objects/structures/bedsheet_bin.dm:636		yes	full	proc
 proc	/obj/structure/bedsheetbin	fire_act	code/game/objects/structures/bedsheet_bin.dm:646	exposed_temperature,exposed_volume	yes	full	proc
 proc	/obj/structure/bedsheetbin	screwdriver_act_secondary	code/game/objects/structures/bedsheet_bin.dm:652	user,tool	yes	full	proc
@@ -103370,7 +103370,7 @@ proc	/obj/structure/grille	take_damage	code/game/objects/structures/grille.dm:40
 proc	/obj/structure/grille	update_appearance	code/game/objects/structures/grille.dm:44	updates	yes	full	proc
 proc	/obj/structure/grille	update_icon_state	code/game/objects/structures/grille.dm:51		yes	full	proc
 proc	/obj/structure/grille	examine	code/game/objects/structures/grille.dm:58	user	yes	full	proc
-proc	/obj/structure/grille	add_context	code/game/objects/structures/grille.dm:67	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/grille	add_context	code/game/objects/structures/grille.dm:67	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/grille	rcd_vals	code/game/objects/structures/grille.dm:77	user,the_rcd	yes	full	proc
 proc	/obj/structure/grille	rcd_act	code/game/objects/structures/grille.dm:106	user,the_rcd,rcd_data	yes	full	proc
 proc	/obj/structure/grille	clear_tile	code/game/objects/structures/grille.dm:136	user	yes	full	proc root
@@ -104322,7 +104322,7 @@ proc	/obj/structure/table/wood/shuttle_bar	on_climbed	code/modules/shuttle/misc/
 proc	/obj/structure/table/wood/shuttle_bar	is_barstaff	code/modules/shuttle/misc/special.dm:198	user	yes	full	proc root
 proc	/obj/structure/table/wood/shuttle_bar	shuttleRotate	code/modules/shuttle/mobile_port/shuttle_rotate_callbacks.dm:72	rotation,params	yes	full	proc
 type	/obj/structure/table/reinforced	/obj/structure/table	code/game/objects/structures/tables_racks.dm:745	live	obj_structure_table_reinforced	1	1
-proc	/obj/structure/table/reinforced	add_context	code/game/objects/structures/tables_racks.dm:766	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/table/reinforced	add_context	code/game/objects/structures/tables_racks.dm:766	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/table/reinforced	deconstruction_hints	code/game/objects/structures/tables_racks.dm:778	user	yes	full	proc
 proc	/obj/structure/table/reinforced	welder_act_secondary	code/game/objects/structures/tables_racks.dm:784	user,tool	yes	full	proc
 proc	/obj/structure/table/reinforced	item_interaction_secondary	code/game/objects/structures/tables_racks.dm:803	user,tool,modifiers	yes	full	proc
@@ -105533,7 +105533,7 @@ proc	/obj/structure/fermenting_barrel	wrench_act	code/modules/hydroponics/fermen
 proc	/obj/structure/fermenting_barrel	update_icon_state	code/modules/hydroponics/fermenting_barrel.dm:118		yes	full	proc
 proc	/obj/structure/fermenting_barrel	update_overlay_on_sig	code/modules/hydroponics/fermenting_barrel.dm:122		yes	full	proc root
 proc	/obj/structure/fermenting_barrel	update_overlays	code/modules/hydroponics/fermenting_barrel.dm:126		yes	full	proc
-proc	/obj/structure/fermenting_barrel	add_context	code/modules/hydroponics/fermenting_barrel.dm:131	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/fermenting_barrel	add_context	code/modules/hydroponics/fermenting_barrel.dm:131	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/fermenting_barrel	dump_contents	code/modules/hydroponics/fermenting_barrel.dm:148		yes	full	proc
 proc	/obj/structure/fermenting_barrel	insert_fruit	code/modules/hydroponics/fermenting_barrel.dm:154	user,fruit,bag	yes	full	proc root
 proc	/obj/structure/fermenting_barrel	start_fermentation	code/modules/hydroponics/fermenting_barrel.dm:171		yes	full	proc root
@@ -105902,7 +105902,7 @@ proc	/obj/structure/chrono_field	ex_act	code/modules/mod/modules/modules_timelin
 proc	/obj/structure/chrono_field	blob_act	code/modules/mod/modules/modules_timeline.dm:435	B	yes	full	proc
 type	/obj/structure/desk_bell	/obj/structure	code/modules/paperwork/desk_bell.dm:4	live	obj_structure_desk_bell	1	1
 proc	/obj/structure/desk_bell	Initialize	code/modules/paperwork/desk_bell.dm:26	mapload	yes	full	proc
-proc	/obj/structure/desk_bell	add_context	code/modules/paperwork/desk_bell.dm:30	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/desk_bell	add_context	code/modules/paperwork/desk_bell.dm:30	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/desk_bell	attack_hand	code/modules/paperwork/desk_bell.dm:47	user,modifiers	yes	full	proc
 proc	/obj/structure/desk_bell	attack_paw	code/modules/paperwork/desk_bell.dm:57	user,modifiers	yes	full	proc
 proc	/obj/structure/desk_bell	attackby	code/modules/paperwork/desk_bell.dm:60	weapon,user,modifiers,attack_modifiers	yes	full	proc
@@ -106094,7 +106094,7 @@ proc	/obj/structure/chem_separator	Initialize	code/modules/reagents/chemistry/ma
 proc	/obj/structure/chem_separator	Destroy	code/modules/reagents/chemistry/machinery/chem_separator.dm:37		yes	full	proc
 proc	/obj/structure/chem_separator	atom_deconstruct	code/modules/reagents/chemistry/machinery/chem_separator.dm:43	disassembled	yes	full	proc
 proc	/obj/structure/chem_separator	Exited	code/modules/reagents/chemistry/machinery/chem_separator.dm:61	gone,direction	yes	full	proc
-proc	/obj/structure/chem_separator	add_context	code/modules/reagents/chemistry/machinery/chem_separator.dm:71	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/chem_separator	add_context	code/modules/reagents/chemistry/machinery/chem_separator.dm:71	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/chem_separator	examine	code/modules/reagents/chemistry/machinery/chem_separator.dm:101	user	yes	full	proc
 proc	/obj/structure/chem_separator	examine_more	code/modules/reagents/chemistry/machinery/chem_separator.dm:129	user	yes	full	proc
 proc	/obj/structure/chem_separator	update_overlays	code/modules/reagents/chemistry/machinery/chem_separator.dm:138		yes	full	proc
@@ -106301,7 +106301,7 @@ type	/obj/structure/tram	/obj/structure	code/modules/transport/tram/tram_structu
 proc	/obj/structure/tram	Initialize	code/modules/transport/tram/tram_structures.dm:18	mapload,direct	yes	full	proc
 proc	/obj/structure/tram	Initialize	code/modules/transport/tram/tram_structures.dm:72	mapload	yes	full	proc
 proc	/obj/structure/tram	examine	code/modules/transport/tram/tram_structures.dm:81	user	yes	full	proc
-proc	/obj/structure/tram	add_context	code/modules/transport/tram/tram_structures.dm:91	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/tram	add_context	code/modules/transport/tram/tram_structures.dm:91	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/tram	update_overlays	code/modules/transport/tram/tram_structures.dm:103	updates	yes	full	proc
 proc	/obj/structure/tram	attack_hand	code/modules/transport/tram/tram_structures.dm:114	user,modifiers	yes	full	proc
 proc	/obj/structure/tram	rcd_vals	code/modules/transport/tram/tram_structures.dm:126	user,the_rcd	yes	full	proc
@@ -106338,7 +106338,7 @@ type	/obj/structure/tram/alt/abductor	/obj/structure/tram/alt	code/modules/trans
 type	/obj/structure/tram/spoiler	/obj/structure/tram	code/modules/transport/tram/tram_structures.dm:460	live	obj_structure_tram_spoiler	1	0
 proc	/obj/structure/tram/spoiler	Initialize	code/modules/transport/tram/tram_structures.dm:480	mapload	yes	full	proc
 proc	/obj/structure/tram/spoiler	LateInitialize	code/modules/transport/tram/tram_structures.dm:484		yes	full	proc
-proc	/obj/structure/tram/spoiler	add_context	code/modules/transport/tram/tram_structures.dm:487	source,context,held_item,user	stub	deferred	proc
+proc	/obj/structure/tram/spoiler	add_context	code/modules/transport/tram/tram_structures.dm:487	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/tram/spoiler	examine	code/modules/transport/tram/tram_structures.dm:497	user	yes	full	proc
 proc	/obj/structure/tram/spoiler	set_spoiler	code/modules/transport/tram/tram_structures.dm:507	source,controller,controller_active,controller_status,travel_direction	yes	full	proc root
 proc	/obj/structure/tram/spoiler	deploy_spoiler	code/modules/transport/tram/tram_structures.dm:539		yes	full	proc root
@@ -108227,7 +108227,7 @@ proc	/turf/closed	consider_superconductivity	code/modules/atmospherics/environme
 proc	/turf/closed	add_blood_DNA	code/modules/forensics/forensics_helpers.dm:170	blood_dna,diseases	yes	full	proc
 type	/turf/closed/wall	/turf/closed	code/game/turfs/closed/walls.dm:2	live	turf_closed_wall	1	1
 proc	/turf/closed/wall	Initialize	code/game/turfs/closed/walls.dm:46	mapload	yes	full	proc
-proc	/turf/closed/wall	add_context	code/game/turfs/closed/walls.dm:63	source,context,held_item,user	stub	deferred	proc
+proc	/turf/closed/wall	add_context	code/game/turfs/closed/walls.dm:63	source,context,held_item,user	yes	full	proc
 proc	/turf/closed/wall	mouse_drop_receive	code/game/turfs/closed/walls.dm:73	dropping,user,params	yes	full	proc
 proc	/turf/closed/wall	atom_destruction	code/game/turfs/closed/walls.dm:77	damage_flag	yes	full	proc
 proc	/turf/closed/wall	Destroy	code/game/turfs/closed/walls.dm:81		yes	full	proc

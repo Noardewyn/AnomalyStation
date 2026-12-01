@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Package E5 (the atmospherics control consoles): the whole file. Deferred leaves: the multitool screentips of the sensor and
-// the item's screentip context (examine and the context tips: D264). Generated live-partial stubs: both examines and the
-// item's add_context (D264). The var blocks are generated.
+// Package E5 (the atmospherics control consoles): the whole file, with the screentips of the sensor and of the item. The var
+// blocks are generated.
 
 /// Gas tank air sensor.
 /// These always hook to monitors, be mindful of them
@@ -25,15 +24,19 @@ public partial class obj_machinery_air_sensor : obj_machinery
     // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:4  #define OUTLET 2 (file-local, #undef at :263)
     private const int OUTLET = 2;
 
+    // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:30 (Initialize's var/static/list/multitool_tips)
+    private static DmList multitool_tips => TgState.Current.obj_machinery_air_sensor__multitool_tips ??= Dm.list(
+        Dm.kv(TOOL_MULTITOOL, Dm.list(
+            Dm.kv(SCREENTIP_CONTEXT_LMB, "Link logged injectors/vents"),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, "Reset all I/O ports"))));
+
     // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:27
     [DmParams("mapload")]
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         id_tag = assign_random_name();
 
-        // var/static/list/multitool_tips (TOOL_MULTITOOL: "Link logged injectors/vents", "Reset all I/O ports") and
-        // AddElement(/datum/element/contextual_screentip_tools, multitool_tips): screentips (D264)
-        Dm.Deferred("code/game/machinery/computer/atmos_computers/_air_sensor.dm:30", "Initialize: AddElement(/datum/element/contextual_screentip_tools, multitool_tips): screentips (not now, by the owner: D264)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), multitool_tips));
 
         return base.Initialize(mapload, __extra);
     }
@@ -227,12 +230,30 @@ public partial class obj_item_air_sensor : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_context(): screentip contexts (D264)
-        Dm.Deferred("code/game/machinery/computer/atmos_computers/_air_sensor.dm:174", "Initialize: register_context(): screentip contexts (not now, by the owner: D264)");
+        register_context();
         return dot;
     }
 
-    // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:176  add_context: the generated live-partial stub (D264)
+    // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:176
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+            return NONE;
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unwrench" : "Wrench";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER) && !Dm.truthy(anchored))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Dismantle";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
+    }
 
     // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:190  examine: the generated live-partial stub (D264)
 
@@ -335,4 +356,9 @@ public sealed partial class TgState
 {
     // tg: code/game/machinery/computer/atmos_computers/_air_sensor.dm:224  attack_hand's var/static/list/chamber_subtypes (a proc-level static, rules 10.6)
     internal DmList obj_item_air_sensor__attack_hand__chamber_subtypes;
+}
+
+public sealed partial class TgState
+{
+    internal DmList obj_machinery_air_sensor__multitool_tips;
 }

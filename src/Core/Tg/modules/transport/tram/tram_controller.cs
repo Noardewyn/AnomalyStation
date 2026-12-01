@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The tram port (2026-11-12): the whole file but the screentips (add_context) and the variable editor's hook (vv_edit_var),
-// live-partial.txt. The emissive overlays are lighting (DEVIATION DV12). The arrival jingle's /datum/threed_sound (which re-mixes
+// The tram port (2026-11-12): the whole file but the variable editor's hook (vv_edit_var), live-partial.txt. The emissive overlays are lighting (DEVIATION DV12). The arrival jingle's /datum/threed_sound (which re-mixes
 // a playing sound's volume as its listeners walk) is not made: the 3D client places every sound at its source itself.
 
 /**
@@ -893,6 +892,35 @@ public partial class datum_tram_mfg_info : datum
 // tg: code/modules/transport/tram/tram_controller.dm:808
 public partial class obj_machinery_transport_tram_controller : obj_machinery_transport
 {
+    // tg: code/modules/transport/tram/tram_controller.dm:856
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER) && Dm.truthy(has_cover))
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(panel_open) ? "close panel" : "open panel";
+
+        if (held_item == null && Dm.truthy(has_cover))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(cover_open) ? "access controls" : "open cabinet";
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(cover_open) ? "close cabinet" : "toggle lock";
+        }
+
+        if (Dm.truthy(panel_open))
+        {
+            if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
+                context[SCREENTIP_CONTEXT_RMB] = "unscrew cabinet";
+            if (Dm.truthy(malfunctioning) || Dm.truthy(Dm.length(methods_to_fix)))
+                context[SCREENTIP_CONTEXT_LMB] = "repair electronics";
+        }
+
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
+            context[SCREENTIP_CONTEXT_LMB] = "repair frame";
+
+        if (istype(held_item, typeof(obj_item_card_emag)) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
+            context[SCREENTIP_CONTEXT_LMB] = "emag controller";
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/transport/tram/tram_controller.dm:837
     public override object Initialize(object mapload = null, params object[] __extra)
     {

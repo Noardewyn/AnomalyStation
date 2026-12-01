@@ -10,9 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps package S2 (docs/ai/specs/gaps.md, D291): the whole of vendor/ (this file, inventory.dm, interaction.dm, throwing.dm, tilting.dm,
-// ui_data.dm). The var blocks are generated. Deferred leaves (rows in live-partial.txt and not-translated.md section 103): the screentips
-// (add_context), view variables (vv_edit_var), the text-to-speech voice (SStts), the light mask's emissive
-// (DV12), the admin logs. The payment component and the prices came with the economy (gaps P4a, D327; DV225 ended).
+// ui_data.dm). The var blocks are generated. Deferred leaves (rows in live-partial.txt and not-translated.md section 103): view
+// variables (vv_edit_var), the text-to-speech voice (SStts), the light mask's emissive (DV12), the admin logs. The payment component and the prices came with the economy (gaps P4a, D327; DV225 ended).
 
 // tg: code/modules/vending/vendor/_vending.dm:7
 [DmPath("/datum/data/vending_product")]
@@ -204,6 +203,48 @@ public partial class obj_machinery_vending : obj_machinery
         QDEL_LIST(hidden_records);
         QDEL_LIST(coin_records);
         return base.Destroy(force);
+    }
+
+    // tg: code/modules/vending/vendor/_vending.dm:315
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = NONE;
+        if (Dm.truthy(tilted) && held_item == null)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Right machine";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] Panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(panel_open) && Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unsecure" : "Secure";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(panel_open) && Dm.eq(held_item?.tool_behaviour, TOOL_CROWBAR))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item != null && Dm.truthy(canLoadItem(held_item, user, send_message: FALSE)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Load item";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(panel_open) && istype(held_item, refill_canister))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Restock vending machine[]", Dm.truthy(credits_contained) ? I18n.T(" and collect []", MONEY_NAME) : null);
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
     }
 
     /**

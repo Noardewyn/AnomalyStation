@@ -194,6 +194,44 @@ public partial class obj_machinery_big_manipulator : obj_machinery
         return CLICK_ACTION_SUCCESS;
     }
 
+    // tg: code/game/machinery/big_manipulator/big_manipulator.dm:178
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        context[SCREENTIP_CONTEXT_RMB] = "Toggle";
+        context[SCREENTIP_CONTEXT_ALT_LMB] = "Eject disk";
+
+        if (held_item == null)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(panel_open) ? "Interact with wires" : "Open UI";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            context[SCREENTIP_CONTEXT_RMB] = "Rotate clockwise";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.truthy(is_wire_tool(held_item)) && Dm.truthy(panel_open))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Interact with wires";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
+
     // tg: code/game/machinery/big_manipulator/big_manipulator.dm:205
     public override async DmTask atom_deconstruct(float? disassembled = null)
     {

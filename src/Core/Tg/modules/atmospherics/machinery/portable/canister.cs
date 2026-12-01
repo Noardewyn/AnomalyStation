@@ -79,6 +79,33 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
         return dot;
     }
 
+    // tg: code/modules/atmospherics/machinery/portable/canister.dm:88
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.truthy(holding))
+            context[SCREENTIP_CONTEXT_ALT_LMB] = "Remove tank";
+        if (held_item == null)
+            return CONTEXTUAL_SCREENTIP_SET;
+        if (istype(held_item, typeof(obj_item_stock_parts_power_store_cell)))
+            context[SCREENTIP_CONTEXT_LMB] = "Insert cell";
+        object sw = held_item.tool_behaviour;
+        if (Dm.eq(sw, TOOL_SCREWDRIVER))
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] hatch", Dm.truthy(panel_open) ? "Close" : "Open");
+        else if (Dm.eq(sw, TOOL_CROWBAR))
+        {
+            if (Dm.truthy(panel_open) && Dm.truthy(internal_cell))
+                context[SCREENTIP_CONTEXT_LMB] = "Remove cell";
+        }
+        else if (Dm.eq(sw, TOOL_WELDER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Repair";
+            context[SCREENTIP_CONTEXT_RMB] = "Dismantle";
+        }
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:108
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {

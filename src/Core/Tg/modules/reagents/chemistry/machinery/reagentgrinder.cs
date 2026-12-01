@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps P5): the all-in-one grinder with its radial (grind, juice, mix, eject, the AI's examine), the blender and
-// juicer sounds and the shake while it works. Its screentips (add_context) are a live-partial row (D264). The var block is
+// juicer sounds and the shake while it works, and its screentips. The var block is
 // generated; the radial's var/static images are per-world state (rules 10.6).
 
 // tg: code/modules/reagents/chemistry/machinery/reagentgrinder.dm:2
@@ -57,6 +57,52 @@ public partial class obj_machinery_reagentgrinder : obj_machinery
                 break;
         }
         await DmTask.CompletedTask;
+    }
+
+    // tg: code/modules/reagents/chemistry/machinery/reagentgrinder.dm:50
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object result = NONE;
+        if (held_item == null)
+        {
+            if (!QDELETED(beaker) && !Dm.truthy(operating))
+            {
+                context[SCREENTIP_CONTEXT_RMB] = "Remove beaker";
+                result = CONTEXTUAL_SCREENTIP_SET;
+            }
+            return result;
+        }
+
+        if (is_reagent_container(held_item) && Dm.truthy(held_item.is_open_container()) && !Dm.truthy(operating))
+        {
+            if (QDELETED(beaker))
+                context[SCREENTIP_CONTEXT_LMB] = "Insert beaker";
+            else
+                context[SCREENTIP_CONTEXT_LMB] = "Replace beaker";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (istype(held_item, typeof(obj_item_storage_bag)))
+            context[SCREENTIP_CONTEXT_LMB] = "Transfer contents";
+        else
+            context[SCREENTIP_CONTEXT_LMB] = "Insert item";
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/reagents/chemistry/machinery/reagentgrinder.dm:81

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The tram port (2026-11-12): the whole file but add_context (the screentips stay deferred, live-partial.txt).
+// The tram port (2026-11-12): the whole file.
 
 // tg: code/modules/transport/tram/tram_structures.dm:12
 public partial class obj_structure_grille_tram : obj_structure_grille
@@ -28,6 +28,21 @@ public partial class obj_structure_grille_tram : obj_structure_grille
 // tg: code/modules/transport/tram/tram_structures.dm:23
 public partial class obj_structure_tram : obj_structure
 {
+    // tg: code/modules/transport/tram/tram_structures.dm:91
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER) && Dm.num(atom_integrity) < max_integrity)
+            context[SCREENTIP_CONTEXT_LMB] = "repair";
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER) && Dm.eq(state, TRAM_SCREWED_TO_FRAME))
+            context[SCREENTIP_CONTEXT_RMB] = "unscrew panel";
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_CROWBAR) && Dm.eq(state, TRAM_IN_FRAME))
+            context[SCREENTIP_CONTEXT_RMB] = "remove panel";
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER) && Dm.eq(state, TRAM_OUT_OF_FRAME))
+            context[SCREENTIP_CONTEXT_RMB] = "disconnect panel";
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/transport/tram/tram_structures.dm:18 (the earlier of the type's two Initialize definitions, rules 2.5)
     public object Initialize__d0(object mapload = null, params object[] __extra)
     {
@@ -315,6 +330,19 @@ public partial class obj_structure_tram_alt_wood : obj_structure_tram_alt
 // tg: code/modules/transport/tram/tram_structures.dm:460
 public partial class obj_structure_tram_spoiler : obj_structure_tram
 {
+    // tg: code/modules/transport/tram/tram_structures.dm:487
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_MULTITOOL) && Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
+            context[SCREENTIP_CONTEXT_LMB] = "repair";
+
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER) && Dm.num(atom_integrity) >= max_integrity)
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(locked) ? "repair" : "sabotage";
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/transport/tram/tram_structures.dm:485
     public override object Initialize(object mapload = null, params object[] __extra)
     {

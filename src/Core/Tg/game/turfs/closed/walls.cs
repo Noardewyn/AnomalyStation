@@ -52,9 +52,27 @@ public partial class turf_closed_wall : turf_closed
             fixed_underlay = string_assoc_list(fixed_underlay) as DmList;
             Dm.append(underlays, underlay_appearance);
         }
-        // register_context() (datums/screentips/atom_context.dm:5): the screentip context of the held tool, M9 (examine and the
-        // context tips, as the wall's add_context row); nothing in M3 reads it.
-        Dm.Deferred("code/game/turfs/closed/walls.dm:62", "Initialize: register_context(): screentip contexts (M10+)");
+        register_context();
+        return dot;
+    }
+
+    // tg: code/game/turfs/closed/walls.dm:63
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = NONE;
+        if (held_item != null)
+        {
+            if (Dm.truthy(Dm.bitand(Dm.initial(this, (atom p) => p.smoothing_flags), SMOOTH_DIAGONAL_CORNERS)) && Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Adjust Wall Corner";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            else if (Dm.istype(held_item, Dm.initial(typeof(obj_structure_wall_support), (obj_structure_wall_support p) => p.rods_type)))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Build Wall Support";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
         return dot;
     }
 

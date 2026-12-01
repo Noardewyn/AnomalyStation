@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps J5 (D298): the unfolded body bags, their zip, tag and pinned paper; screentips are rows.
+// Gaps J5 (D298): the unfolded body bags, their zip, tag and pinned paper, and their screentips.
 
 // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:1
 public partial class obj_structure_closet_body_bag : obj_structure_closet
@@ -152,6 +152,33 @@ public partial class obj_structure_closet_body_bag : obj_structure_closet
             await thing.forceMove(loc);
         await undeploy_bodybag(loc);
         return null;
+    }
+
+    // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:175
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (held_item == null)
+        {
+            context[SCREENTIP_CONTEXT_RMB] = "Fold up";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER) || Dm.truthy(held_item.get_sharpness()))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Remove []", Dm.truthy(pinned) ? "Paper" : "Tag");
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (!Dm.truthy(pinned) && istype(held_item, typeof(obj_item_paper)) && !Dm.truthy(opened))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Pin Paper";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.truthy(can_scan_through) && istype(held_item, typeof(obj_item_healthanalyzer)) && !Dm.truthy(opened))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Scan Contents";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets/bodybag.dm:189

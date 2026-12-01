@@ -60,7 +60,24 @@ public partial class obj_structure_grille : obj_structure
         object dot = null;
         dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_atmos_sensitive), mapload));
-        Dm.Deferred("code/game/objects/structures/grille.dm:34", "Initialize: register_context(): screentip contexts (M10+)");
+        register_context();
+        return dot;
+    }
+
+    // tg: code/game/objects/structures/grille.dm:67
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unanchor" : "Anchor";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
         return dot;
     }
 

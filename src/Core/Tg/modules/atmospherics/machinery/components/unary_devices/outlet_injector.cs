@@ -24,10 +24,22 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
         if (id_tag == null)
             id_tag = assign_random_name();
         object dot = base.Initialize(mapload, __extra);
-        // var/static/list/tool_screentips (TOOL_MULTITOOL "Log to link later with air sensor") and
-        // AddElement(/datum/element/contextual_screentip_tools, tool_screentips), register_context(): screentips (M9)
-        Dm.Deferred("code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:24", "Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_screentips) and register_context(): screentips (M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), tool_screentips));
+        register_context();
         return dot;
+    }
+
+    // tg: code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:26 (Initialize's var/static/list/tool_screentips)
+    private static DmList tool_screentips => TgState.Current.obj_machinery_atmospherics_components_unary_outlet_injector__tool_screentips ??= Dm.list(
+        Dm.kv(TOOL_MULTITOOL, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Log to link later with air sensor"))));
+
+    // tg: code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:36
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Turn []", Dm.truthy(on) ? "off" : "on");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = "Maximize transfer rate";
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:42
@@ -206,4 +218,9 @@ public partial class obj_machinery_atmospherics_components_unary_outlet_injector
         }
         return dot;
     }
+}
+
+public sealed partial class TgState
+{
+    internal DmList obj_machinery_atmospherics_components_unary_outlet_injector__tool_screentips;
 }

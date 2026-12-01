@@ -11,12 +11,26 @@ namespace Anomaly.Core.Tg;
 
 // Gaps J6 (D298): the grave crate and the shovel's fresh grave (lines 133-315). Gaps OD3 (D333): the rest of the file, the Lavaland ruin's
 // parts: the bone statues (their see-through fade is DV499), the wasteland's cracked earth and dry rock (on the strong rock of
-// minerals.cs), the oil well (a fishing spot) and the filled graves' contents with the lead researcher's. The
-// add_context screentip is a live-partial row.
+// minerals.cs), the oil well (a fishing spot) and the filled graves' contents with the lead researcher's.
 
 // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:133
 public partial class obj_structure_closet_crate_grave : obj_structure_closet_crate
 {
+    // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:163
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+            return NONE;
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_SHOVEL))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(opened) ? "Cover up" : "Dig open";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
+    }
+
     // tg: code/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.dm:173
     public override async DmTask<object> close(atom_movable user = null)
     {

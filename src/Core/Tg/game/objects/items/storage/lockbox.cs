@@ -22,10 +22,23 @@ public partial class obj_item_storage_lockbox : obj_item_storage
     {
         object dot = base.Initialize(mapload, __extra);
 
-        // register_context: the screentips (a row)
+        register_context();
         Waiting.NoSleep(update_icon_state());
         Dm.Deferred("code/game/objects/items/storage/lockbox.dm:25", "Initialize: AddElement(/datum/element/cuffable_item): cuffing the box to the wrist (the element and the cuffed_item status effect)");
         return dot;
+    }
+
+    // tg: code/game/objects/items/storage/lockbox.dm:28
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+            return NONE;
+        if (Dm.truthy(broken))
+            return NONE;
+        if (!Dm.truthy(held_item.GetID()))
+            return NONE;
+        context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(atom_storage.locked) ? I18n.T("Unlock with ID") : I18n.T("Lock with ID");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/objects/items/storage/lockbox.dm:38

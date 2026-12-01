@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The tram port (2026-11-12): the whole file but add_context (the screentips stay deferred, live-partial.txt).
+// The tram port (2026-11-12): the whole file, with its screentips.
 
 // tg: code/modules/transport/tram/tram_remote.dm:1
 public partial class obj_item_assembly_control_transport_remote : obj_item_assembly_control_transport
@@ -25,6 +25,21 @@ public partial class obj_item_assembly_control_transport_remote : obj_item_assem
             id_tag = assign_random_name();
         SStransport.hello(this, name, id_tag);
         return dot;
+    }
+
+    // tg: code/modules/transport/tram/tram_remote.dm:21
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (!Dm.truthy(specific_transport_id))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Link tram");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Dispatch tram");
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Select destination");
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Toggle door safeties");
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Change tram");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     //set tram destination

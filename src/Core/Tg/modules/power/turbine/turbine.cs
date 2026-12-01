@@ -14,8 +14,8 @@ namespace Anomaly.Core.Tg;
 // deconstruction; the rotor's multitool link of the three parts (with tg's alignment checks) and its cable layer; its process: the
 // compressor draws the input turf's gas, the rotor and the outlet expand it, the outlet expels it, the work spins the rotor up to the
 // parts' rated RPM and adds energy to the cable; the heat above the parts' rated temperature damages the turbine, the engineering
-// radio alert and the alarm sound, the explosion at zero integrity. Not here: the parts' screentip context (live-partial
-// rows, D264) and the rotor's emissive glow (DV12). The var blocks are generated (D111).
+// radio alert and the alarm sound, the explosion at zero integrity, the parts' screentips. Not here: the rotor's
+// emissive glow (DV12). The var blocks are generated (D111).
 
 // tg: code/modules/power/turbine/turbine.dm:7
 public partial class obj_machinery_power_turbine : obj_machinery_power

@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI2, D326) but the omnitool's context tips (add_context: screentips, deferred by the owner, D264; a
-// live-partial row): the plating repair tool, the peacekeeper's hyperkinetic dampening projector and the omni-toolsets. The var
-// blocks are generated (D111).
+// The whole file (silicons SI2, D326): the plating repair tool, the peacekeeper's hyperkinetic dampening projector and the
+// omni-toolsets with their screentip. The var blocks are generated (D111).
 
 //Peacekeeper Cyborg Projectile Dampenening Field
 // tg: code/game/objects/items/robot/items/tools.dm:17
@@ -228,6 +227,16 @@ public partial class obj_item_borg_cyborg_omnitool : obj_item_borg
      *
      * * obj/item/ref - typepath for the new internal omnitool
      */
+    // tg: code/game/objects/items/robot/items/tools.dm:189
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (!issilicon(user))
+            return NONE;
+
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Select Tool");
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/game/objects/items/robot/items/tools.dm:203
     public virtual void set_internal_tool(object tool = null)
     {

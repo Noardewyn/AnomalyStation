@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps J3 (D298): the analyzer as a scanner of plant people's health and chemicals. Gaps P2 (D298): the tray, seed, plant and graft
-// scans with the PlantAnalyzer window. The context tips stay a row (D264). The var blocks are generated.
+// scans with the PlantAnalyzer window, with its screentips. The var blocks are generated.
 
 // tg: code/game/objects/items/devices/scanners/plant_analyzer.dm:5
 public partial class obj_item_plant_analyzer : obj_item
@@ -22,8 +22,37 @@ public partial class obj_item_plant_analyzer : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_item_context(): the context tips (screentips, not now)
+        register_item_context();
         return dot;
+    }
+
+    // tg: code/game/objects/items/devices/scanners/plant_analyzer.dm:36
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (isliving(target))
+        {
+            // It's a health analyzer, but for podpeople.
+            mob_living living_target = (mob_living)target;
+            if (!Dm.truthy(Dm.bitand(living_target.mob_biotypes, MOB_PLANT)))
+                return NONE;
+
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Scan health");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Scan chemicals");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (isitem(target))
+        {
+            // Easier to handle this here, as grown items are split across two type-paths
+            obj_item item_target = (obj_item)target;
+            if (!Dm.truthy(item_target.get_plant_seed()))
+                return NONE;
+
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Scan plant stats");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
     }
 
     // tg: code/game/objects/items/devices/scanners/plant_analyzer.dm:33

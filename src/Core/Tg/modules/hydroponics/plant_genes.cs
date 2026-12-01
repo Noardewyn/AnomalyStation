@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps J2 (D298): the gene base, the reagent genes, the trait base and the slippery skin. Gaps P2 (D298): the other traits (the
-// smoke trait F1 left among them). The investigate and combat logs are comments (M10+); the battery's context tip is D264's.
+// smoke trait F1 left among them). The investigate and combat logs are comments (M10+).
 
 // tg: code/modules/hydroponics/plant_genes.dm:3
 public partial class datum_plant_gene : datum

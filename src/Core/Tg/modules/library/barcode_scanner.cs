@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps J3 (D298): the scanner's item procs; with the library's consoles its scans check books in and out of the book management
-// console it is linked to and add them to its inventory. The context tips are live-partial rows. The var blocks are generated.
+// console it is linked to and add them to its inventory, with their screentips. The var blocks are generated.
 
 // tg: code/modules/library/barcode_scanner.dm:6
 public partial class obj_item_barcodescanner : obj_item
@@ -23,8 +23,41 @@ public partial class obj_item_barcodescanner : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_item_context(), register_context(): the context tips (screentips, not now)
+        register_item_context();
+        register_context();
         return dot;
+    }
+
+    // tg: code/modules/library/barcode_scanner.dm:24
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (target is not obj_item_book)
+            return NONE;
+
+        switch (scan_mode)
+        {
+            case BARCODE_SCANNER_CHECKIN:
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Check in");
+                break;
+            case BARCODE_SCANNER_CHECKOUT:
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Check out");
+                break;
+            case BARCODE_SCANNER_INVENTORY:
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Add to inventory");
+                break;
+        }
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
+    // tg: code/modules/library/barcode_scanner.dm:37
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == this)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Toggle scanning mode");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
     }
 
     // tg: code/modules/library/barcode_scanner.dm:43

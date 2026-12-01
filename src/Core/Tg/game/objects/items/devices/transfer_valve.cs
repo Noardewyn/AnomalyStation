@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (syndicate G4b, D316: the tank transfer valve, the blast cannon's bomb; the ordnance lab's bombs come with it).
 // Leaves (not-translated.md section 137): the cuffable_item element (cuffing an item to a wrist), the wheelchair bomb (wheelchairs
-// are vehicles), a heretic's cosmic field that makes the valve a dud (antagonists) and the admin messages. The screentips
-// (add_context, add_item_context) are live-partial rows (D264). The var block is generated (D111).
+// are vehicles), a heretic's cosmic field that makes the valve a dud (antagonists) and the admin messages. The var block is
+// generated (D111).
 
 // tg: code/game/objects/items/devices/transfer_valve.dm:1
 public partial class obj_item_transfer_valve : obj_item
@@ -53,6 +53,39 @@ public partial class obj_item_transfer_valve : obj_item
             Dm.append(ref dot, span_notice(I18n.T("You could cut off the straps with [].", EXAMINE_HINT(TOOL_WIRECUTTER))));
         }
         return dot;
+    }
+
+    // tg: code/game/objects/items/devices/transfer_valve.dm:50
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (tank_one != null || tank_two != null)
+        {
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Remove []", (object)tank_one ?? tank_two);
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (held_item != null && Dm.truthy(is_type_in_list(held_item, Dm.list(typeof(obj_item_tank), typeof(obj_item_assembly)))))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach []", held_item);
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return Dm.truthy(dot) ? dot : NONE;
+    }
+
+    // tg: code/game/objects/items/devices/transfer_valve.dm:62
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (target is obj_vehicle_ridden_wheelchair chair)
+        {
+            if (chair.bell_attached == null)
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach TTV to wheelchair.");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+        return NONE;
     }
 
     // tg: code/game/objects/items/devices/transfer_valve.dm:70

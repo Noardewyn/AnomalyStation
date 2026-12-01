@@ -9,10 +9,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps DV2 (D333): the file whole but its screentips (add_context: a live-partial row, D291). The hydro-vaporizer: a cell-powered
+// Gaps DV2 (D333): the file whole. The hydro-vaporizer: a cell-powered
 // device that wets its holder's gills through the wet stacks component (wet_stacks_clothing.dm), its charge shown as a progress bar
 // over it while held, the cell screwed out or put in, and an EMP that overloads it into a cloud of hot steam that jitters and blurs
-// those near (with tg's steam particles). The `cell` var holds the cell itself (the converter typed it as a path): hand-declared here,
+// those near (with tg's steam particles). Its add_context is translated but, as in tg, never registered. The `cell` var holds the cell itself (the converter typed it as a path): hand-declared here,
 // so hand mode keeps the generated constructor here too. The var block is generated (D111).
 
 /*
@@ -45,6 +45,15 @@ public partial class obj_item_vaporizer : obj_item
     {
         base.dm_init_vars();
         custom_materials = Dm.list(Dm.kv(typeof(datum_material_iron), 45), Dm.kv(typeof(datum_material_gold), 150), Dm.kv(typeof(datum_material_diamond), 18)); // tg: code/game/objects/items/devices/vaporizer.dm:20
+    }
+
+    // tg: code/game/objects/items/devices/vaporizer.dm:28
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER) && cell != null)
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Remove []", cell.name);
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/objects/items/devices/vaporizer.dm:34

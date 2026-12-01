@@ -23,6 +23,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Screentips: doors, fire and blast doors, atmos pumps, valves, filters and mixers, and tracking beacons name their actions. /tg/ faithful.
 - Medical HUDs follow health at once; cameras lose sight behind closed doors; ghosts see data HUDs and bot paths; launch pads show their target.
 - Screentips: walls, tables, grilles, conveyors, chemistry and botany machines, vendors, plumbing, the tram and other machines name tg's actions.
+- Screentips: items name tg's actions too: jumpsuits, ties, cards, folders, books, pizza boxes, the transfer valve, iron stacks and more.
 
 ### Changed
 

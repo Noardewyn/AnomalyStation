@@ -72,7 +72,6 @@ Dm.Deferred	77	code/game/objects/items/plushes.dm:51	A	restraints are live; the 
 Dm.Deferred	78	code/game/objects/items/plushes.dm:237	B	2: interface: achievements (SSachievements and its window; allowed by D359)		love: user.client.give_award(/datum/award/achievement/misc/rule8, user) (the achievements)	src/Core/Tg/game/objects/items/plushes.cs:273	
 Dm.Deferred	79	code/game/objects/items/cigarettes.dm:291	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_consume: cigarette_eaters and the achievement of 500 eaten cigarettes (awards not ported)	src/Core/Tg/game/objects/items/cigarettes.cs:294	
 Dm.Deferred	80	code/game/objects/items/cigarettes.dm:320	A	the choke status effect (cigarette on forcesay)	status effects	on_forcesay: apply_status_effect(/datum/status_effect/choke, ...): choking on a cigarette when hit (the choke status effect, datums/status_effects/debuffs/choke.dm, not p	src/Core/Tg/game/objects/items/cigarettes.cs:336	LO8
-Dm.Deferred	81	code/game/objects/items/handcuffs.dm:227	A	screentips are live (atom_context, the hints)	screentips	Initialize: AddElement(/datum/element/contextual_screentip_item_typechecks, hovering_item_typechecks) of the cable restraints: screentips (M10+)	src/Core/Tg/game/objects/items/handcuffs.cs:177	LO3
 Dm.Deferred	82	code/game/objects/items/puzzle_pieces.dm:266	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of a lit light (DEVIATION DV12)	src/Core/Tg/game/objects/items/puzzle_pieces.cs:248	
 Dm.Deferred	83	code/game/objects/items/crayons.dm:811	A	slapcrafting is live: the improvised coolant	crafting leftovers	Initialize: AddElement(/datum/element/slapcrafting, improvised_coolant): the slapcrafting of the improvised coolant	src/Core/Tg/game/objects/items/crayons.cs:691	LO6
 Dm.Deferred	84	code/game/objects/items/crayons.dm:867	A	face_decal is live: the crayon's sprayed face	crayon leftovers	suicide_act: AddComponent(/datum/component/face_decal, ...): the sprayed face's overlay (the face decal component)	src/Core/Tg/game/objects/items/crayons.cs:725	LO13
@@ -83,7 +82,6 @@ Dm.Deferred	88	code/game/objects/items/toys.dm:1759	B	2: interface: achievements
 Dm.Deferred	89	code/game/objects/items/tcg/tcg_machines.dm:189	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_name_chaser: icon2html of the card's flat icon, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg_machines.cs:227	
 Dm.Deferred	90	code/game/objects/items/cardboard_cutouts.dm:40	B	3: species/outfits: the cutouts whose outfit or species is not live (DV372)		Dm.text("LateInitialize: the [] cutout (its outfit or species is not ported yet, DV372)", starting_cutout)	src/Core/Tg/game/objects/items/cardboard_cutouts.cs:54	
 Dm.Deferred	91	code/game/objects/items/tools/engineering/screwdriver.dm:64	A	multi-z falls are live; the element is live	falling hazards	Initialize: AddElement(/datum/element/falling_hazard, ...), the screwdriver falling on a head (falls, M5)	src/Core/Tg/game/objects/items/tools/engineering/screwdriver.cs:39	LO6
-Dm.Deferred	92	code/game/objects/items/holosign_creator.dm:161	A	screentips are live (atom_context, the hints)	screentips	Initialize: register_context(): screentip contexts (M10+)	src/Core/Tg/game/objects/items/holosign_creator.cs:162	LO3
 Dm.Deferred	93	code/game/objects/items/stacks/stack_recipe.dm:67	C	D104: the server renders no icons; the window shows the untinted icon		New: result_image, the base64 picture of a coloured result (the server renders no icons, D104; the window shows the untinted icon)	src/Core/Tg/game/objects/items/stacks/stack_recipe.cs:72	
 Dm.Deferred	94	code/game/objects/items/tools/medical/cane.dm:49	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the crutch to the wrist (the element and its status effect, not-translated.md section 46)	src/Core/Tg/game/objects/items/tools/medical/cane.cs:43	LO10
 Dm.Deferred	95	code/game/objects/items/tools/medical/cane.dm:72	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the white cane to the wrist (the element and its status effect, not-translated.md section 46)	src/Core/Tg/game/objects/items/tools/medical/cane.cs:55	LO10
@@ -99,13 +97,10 @@ Dm.Deferred	104	code/game/objects/items/tcg/tcg.dm:65	B	2: interface: chat icons
 Dm.Deferred	105	code/game/objects/items/tcg/tcg.dm:69	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the card's picture for the chat (chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg.cs:92	
 Dm.Deferred	106	code/game/objects/items/rcd/RHD.dm:55	A	the ore silo and remote_materials are live: the RCD's silo link	ore silo links	Initialize: silo_mats = new /datum/remote_materials(src, mapload, FALSE), the ore silo link (the silo is not ported)	src/Core/Tg/game/objects/items/rcd/RHD.cs:37	LO14
 Dm.Deferred	107	code/game/objects/items/rcd/RHD.dm:126	A	the ore silo and remote_materials are live: the RCD's silo link	ore silo links	install_upgrade: silo_mats = new /datum/remote_materials(src, FALSE, FALSE), the ore silo link (the silo is not ported)	src/Core/Tg/game/objects/items/rcd/RHD.cs:145	LO14
-Dm.Deferred	108	code/game/objects/items/stacks/rods.dm:64	A	screentips are live (atom_context, the hints)	screentips	Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)	src/Core/Tg/game/objects/items/stacks/rods.cs:69	LO3
-Dm.Deferred	109	code/game/objects/items/stacks/sheets/sheet_types.dm:190	A	screentips are live (atom_context, the hints)	screentips	Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)	src/Core/Tg/game/objects/items/stacks/sheets/sheet_types.cs:203	LO3
 Dm.Deferred	110	code/game/objects/items/tools/engineering/wrench.dm:35	A	multi-z falls are live; the element is live	falling hazards	Initialize: AddElement(/datum/element/falling_hazard, ...), the wrench falling on a head (falls, M5)	src/Core/Tg/game/objects/items/tools/engineering/wrench.cs:23	LO6
 Dm.Deferred	111	code/game/objects/items/tools/engineering/wirecutters.dm:58	A	multi-z falls are live; the element is live	falling hazards	Initialize: AddElement(/datum/element/falling_hazard, ...), the wirecutters falling on a head (falls, M5)	src/Core/Tg/game/objects/items/tools/engineering/wirecutters.cs:36	LO6
 Dm.Deferred	112	code/game/objects/items/weaponry/melee/sabre.dm:28	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the sabre to the wrist (the element and its status effect, not-translated.md section 46)	src/Core/Tg/game/objects/items/weaponry/melee/sabre.cs:26	LO10
 Dm.Deferred	113	code/game/objects/items/weaponry/melee/sabre.dm:136	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the parsnip sabre to the wrist (the element and its status effect, not-translated.md section 46)	src/Core/Tg/game/objects/items/weaponry/melee/sabre.cs:149	LO10
-Dm.Deferred	114	code/game/objects/items/stacks/tiles/tile_iron.dm:111	A	screentips are live (atom_context, the hints)	screentips	Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)	src/Core/Tg/game/objects/items/stacks/tiles/tile_iron.cs:25	LO3
 Dm.Deferred	115	code/game/objects/items/weaponry/ranged/flamethrower.dm:243	A	bullet_intercepting is live: the flamethrower tank	projectile components	Initialize: AddComponent(/datum/component/bullet_intercepting, ...), the tank that stops a bullet and bursts (projectiles, after the core version)	src/Core/Tg/game/objects/items/weaponry/ranged/flamethrower.cs:326	LO19
 Dm.Deferred	116	code/game/objects/items/weaponry/shields.dm:47	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the shield to the wrist (the element and the cuffed_item status effect)	src/Core/Tg/game/objects/items/weaponry/shields.cs:28	LO10
 Dm.Deferred	117	code/game/objects/items/storage/medkit.dm:32	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item), handcuffing the medkit to a hand (the element is not translated)	src/Core/Tg/game/objects/items/storage/medkit.cs:25	LO10
@@ -285,7 +280,6 @@ Dm.Deferred	300	code/modules/clothing/spacesuits/plasmamen.dm:426	A	swabable is 
 Dm.Deferred	301	code/modules/clothing/shoes/costume.dm:93	A	gags_recolorable: the spray can's recolouring	clothing elements	Initialize: AddElement(/datum/element/gags_recolorable): the spray can's GAGS recolouring (M10+)	src/Core/Tg/modules/clothing/shoes/costume.cs:49	LO5
 Dm.Deferred	302	code/modules/clothing/shoes/clown.dm:17	A	ignites_matches is live: the clown shoes	clothing elements	Initialize: AddElement(/datum/element/ignites_matches): the matches (J3, smoking)	src/Core/Tg/modules/clothing/shoes/clown.cs:27	LO5
 Dm.Deferred	303	code/modules/clothing/under/skirt_dress.dm:12	A	gags_recolorable	clothing elements	Initialize: AddElement(/datum/element/gags_recolorable): the spray can's GAGS recolouring (M10+)	src/Core/Tg/modules/clothing/under/skirt_dress.cs:22	LO5
-Dm.Deferred	304	code/modules/clothing/under/_under.dm:58	A	screentips are live (atom_context, the hints)	screentips	Initialize: register_context(): the jumpsuit's screentips (screentips, M10+)	src/Core/Tg/modules/clothing/under/_under.cs:97	LO3
 Dm.Deferred	305	code/modules/clothing/under/_under.dm:59	A	update_icon_updates_onmob is live: the jumpsuit	clothing elements	Initialize: AddElement(/datum/element/update_icon_updates_onmob): redrawing the wearer when the jumpsuit's icon changes (clothing, M4a)	src/Core/Tg/modules/clothing/under/_under.cs:101	LO5
 Dm.Deferred	306	code/modules/clothing/under/costume.dm:509	A	gags_recolorable	clothing elements	Initialize: AddElement(/datum/element/gags_recolorable), the spray can recolouring (the element is not ported)	src/Core/Tg/modules/clothing/under/costume.cs:45	LO5
 Dm.Deferred	307	code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:154	A	swabable is live	clothing elements	Initialize: AddElement(/datum/element/swabable, CELL_LINE_TABLE_CLOWN, ...): the cell lines (the sample swab, not ported)	src/Core/Tg/modules/clothing/under/jobs/Plasmaman/civilian_service.cs:108	LO5
@@ -879,8 +873,6 @@ live-partial	154	/datum/paintable_decal_category generate_all_spritesheet_icons	
 live-partial	155	/datum/paintable_decal_category generate_independent_decal_spritesheet_icons	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	156	/datum/paintable_decal_category generate_colored_decal_spritesheet_icon	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
 live-partial	157	/datum/paintable_decal_category/warning generate_colored_decal_spritesheet_icon	C	D104/DV44		the decal painter's sprite sheet: the server sends no assets, the client draws the sheet from its own .dmi files (DV44)	src/Core/Tg/Generated/LivePartial	
-live-partial	163	/obj/item/stack/ducts add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	164	/obj/item/stack/ducts add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	165	/turf/open/floor/carpet narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	166	/turf/closed/mineral blob_act	B	4: antag: blob		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	167	/turf/open/misc blob_act	B	4: antag: blob		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
@@ -888,11 +880,8 @@ live-partial	168	/turf/closed/wall/mineral/plastitanium rust_turf	B	4: antag: he
 live-partial	169	/datum/memory serialize_list	B	2: admin: datum serialization		the datum serialization (the persistence of engravings and the logs; /datum/serialize_list is not translated, datum.cs)	src/Core/Tg/Generated/LivePartial	
 live-partial	170	/obj/machinery/vending ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	172	/obj/machinery/vending vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
-live-partial	174	/obj/item/clothing/accessory add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	175	/obj/item/clothing/head/fedora/det_hat add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	176	/obj/item/clothing/head/soft flipcap	B	2: interface: verbs (Flip cap)		the Flip cap verb (verbs, M10+); the alt-click flips the cap	src/Core/Tg/Generated/LivePartial	
 live-partial	177	/obj/item/clothing/head/soft __gvb_flipcap	B	2: interface: verbs (Flip cap)		the Flip cap verb (verbs, M10+); the alt-click flips the cap	src/Core/Tg/Generated/LivePartial	
-live-partial	178	/obj/item/clothing/neck/tie add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	179	/datum/ai_controller on_evlog_event_added	B	2: admin: the event logger		the admin event logger (EVLOG_*, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	180	/datum/ai_controller on_pawn_evlogging_enabled	B	2: admin: the event logger		the admin event logger (EVLOG_*, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	181	/datum/ai_controller on_pawn_evlogging_disabled	B	2: admin: the event logger		the admin event logger (EVLOG_*, admin tooling)	src/Core/Tg/Generated/LivePartial	
@@ -912,21 +901,12 @@ live-partial	194	/datum/controller/subsystem/pathfinder render_path_images_full	
 live-partial	195	/mob/living/basic vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	196	/mob/living/basic blob_act	B	4: antag: blob		the blob antagonist	src/Core/Tg/Generated/LivePartial	
 live-partial	197	/mob/living/basic/mimic/copy animate_atom_living	B	4: antag: wizard (the staff of animation)		the staff of animation (magic projectiles)	src/Core/Tg/Generated/LivePartial	
-live-partial	198	/obj/item/storage/fancy/cigarettes add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	199	/obj/item/toy/crayon/spraycan add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	200	/obj/item/toy/crayon/spraycan add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	201	/obj/item/reagent_containers/cup/glass/bottle add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	202	/obj/item/reagent_containers/cup/glass/bottle add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	203	/obj/item/camera add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	204	/obj/item/photo get_save_vars	B	2: admin: map export		map saving (admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	205	/obj/item/photo rename	B	2: interface: verbs (Rename photo)		the Rename photo verb (verbs, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	206	/obj/item/photo __gvb_rename	B	2: interface: verbs (Rename photo)		the Rename photo verb (verbs, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	207	/datum/picture log_to_file	C	logs on disk (rules 13)		the pictures' log on the disk (the picture has no image)	src/Core/Tg/Generated/LivePartial	
 live-partial	208	/datum/picture serialize_list	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		the pictures kept between rounds (persistence, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	209	/datum/picture deserialize_list	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		the pictures kept between rounds (persistence, M10+)	src/Core/Tg/Generated/LivePartial	
-live-partial	210	/obj/item/barcodescanner add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	211	/obj/item/barcodescanner add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	212	/obj/item/plant_analyzer add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	213	/mob/living/basic/parrot vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	214	/mob/living/basic/bot/cleanbot vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	215	/mob/living/basic/bot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
@@ -938,23 +918,16 @@ live-partial	221	/datum/component/butchering create_replacement_limb	A	butcherin
 live-partial	222	/datum/component/mob_harvest vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	223	/mob/living/basic/sheep vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	224	/mob/living/basic/bear/butter on_craft_completion	A	the butter bear's brain and player	creature leftovers	the crafted butter bear's brain and player	src/Core/Tg/Generated/LivePartial	LO15
-live-partial	226	/obj/item/inhand_desk_bell add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	227	/obj/effect/decal/cleanable/ants vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	228	/obj/effect/dummy/phased_mob can_blob_attack	B	4: antag: blob		the blob (not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	229	/datum/job/bartender award_service	B	2: interface: achievements (SSachievements and its window; allowed by D359)		the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1)	src/Core/Tg/Generated/LivePartial	
 live-partial	230	/datum/job/cook award_service	B	2: interface: achievements (SSachievements and its window; allowed by D359)		the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1)	src/Core/Tg/Generated/LivePartial	
-live-partial	231	/obj/item/book add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	232	/obj/item/card/id/advanced/prisoner add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	233	/obj/item/card/id/advanced/plainclothes add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	234	/obj/item/storage/lockbox add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	236	/obj/item/grenade/flashbang apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	237	/obj/item/grenade/flashbang remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	239	/obj/item/pet_carrier add_context	A	screentips are live	screentips	screentips, not now (D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	240	/obj/item/clothing/suit/utility/fire worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
 live-partial	241	/obj/item/clothing/head/utility/hardhat/welding/atmos worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
 live-partial	242	/obj/item/clothing/suit/hazardvest worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
 live-partial	243	/obj/item/book/manual/wiki display_content	C	the wiki in a browser: no web view, no wikiurl (rules 13)		the wiki page in a browser window; the client has no web view (no wikiurl is configured either)	src/Core/Tg/Generated/LivePartial	
-live-partial	244	/obj/item/universal_scanner add_context	A	screentips are live	screentips	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	247	/obj/item/grenade/chem_grenade apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	248	/obj/item/grenade/chem_grenade remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	249	/obj/item/grenade/clusterbuster apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
@@ -966,13 +939,6 @@ live-partial	254	/datum/controller/subsystem/tts stat_entry	B	2: tg's stat panel
 live-partial	255	/datum/controller/subsystem/tts establish_connection_to_tts	C	DV262: the clients synthesize speech		the TTS server's voices: the clients synthesize (DV262), Initialize sets the port's voices	src/Core/Tg/Generated/LivePartial	
 live-partial	256	/datum/controller/subsystem/tts Shutdown	C	DV262		the HTTP requests in flight: none (DV262)	src/Core/Tg/Generated/LivePartial	
 live-partial	257	/datum/controller/subsystem/tts fire	C	DV262		polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio	src/Core/Tg/Generated/LivePartial	
-live-partial	262	/obj/item/grown/log add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	263	/obj/item/storage/bag/plants/portaseeder add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	265	/obj/item/folder add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	266	/obj/item/folder add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	267	/obj/item/folder/biscuit add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	268	/obj/item/folder/biscuit/unsealed add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	269	/obj/item/papercutter add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	271	/obj/item/label vv_edit_var	B	2: admin: view variables		admin variable editing (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	272	/obj/structure/filingcabinet attack_tk	A	telekinesis is live: the filing cabinets	telekinesis	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	273	/obj/structure/filingcabinet attack_self_tk	A	telekinesis is live	telekinesis	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)	src/Core/Tg/Generated/LivePartial	LO16
@@ -980,35 +946,19 @@ live-partial	274	/obj/structure/filingcabinet/security attack_tk	A	telekinesis i
 live-partial	275	/obj/structure/filingcabinet/medical attack_tk	A	telekinesis is live	telekinesis	a telekinetic pulling a medical record out of a cabinet (telekinesis, M10+)	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	276	/obj/structure/noticeboard on_object_saved	B	2: admin: map export		the admin map export (the pinned papers written as map text)	src/Core/Tg/Generated/LivePartial	
 live-partial	277	/obj/machinery/photocopier get_save_vars	B	2: admin: map export		the admin map export (the paper stack saved with the map)	src/Core/Tg/Generated/LivePartial	
-live-partial	278	/obj/item/melee/energy/sword/surplus add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	279	/obj/item/storage/toolbox/guncase/traitor add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	280	/obj/item/grenade/hypnotic apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	281	/obj/item/grenade/hypnotic remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	282	/obj/item/food/pizza add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	283	/obj/item/pizzabox add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	284	/obj/item/earthcracker add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	286	/obj/item/jammer add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	287	/datum/dynamic_ruleset vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	288	/datum/dynamic_ruleset/latejoin vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	289	/datum/dynamic_tier vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	290	/datum/ui_state/admin_state vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	292	/mob/living/basic/guardian can_suicide	A	the suicide verb is live: the guardian's check	suicide	the suicide verbs' check (the suicide verbs are M10+: /mob/living/can_suicide is not translated)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	298	/obj/item/storage/portable_chem_mixer add_context	A	screentips are live	screentips	screentips (D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	300	/obj/item/reagent_containers/condiment suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	301	/obj/item/reagent_containers/condiment/saltshaker suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	303	/obj/item/bedsheet add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	304	/obj/item/bedsheet add_item_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	305	/obj/item/slimepotion/sentience add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	307	/obj/item/gun/magic apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	308	/obj/item/gun/magic remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	309	/obj/item/gun/magic vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
-live-partial	310	/obj/item/transfer_valve add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	311	/obj/item/transfer_valve add_item_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	312	/obj/item/food/baguette add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	313	/obj/item/dnainjector vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
-live-partial	314	/obj/item/toy/singlecard add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	315	/obj/item/toy/cards/deck add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	316	/obj/item/toy/cards/cardhand add_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	318	/obj/machinery/conveyor vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	320	/obj/machinery/conveyor_switch vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	321	/datum/team/cult set_blood_target	B	4: antag: cult		the blood cult's target (the cult, not ported)	src/Core/Tg/Generated/LivePartial	
@@ -1022,20 +972,16 @@ live-partial	328	/obj/vehicle/sealed/mecha mmi_moved_inside	A	the MMI pilot	mech
 live-partial	329	/obj/vehicle/sealed/mecha/odysseus mmi_moved_inside	A	the MMI pilot	mech leftovers	the MMI pilot (/obj/item/brain_processor, not ported)	src/Core/Tg/Generated/LivePartial	LO17
 live-partial	330	/obj/structure/mecha_wreckage transfer_ai	A	the AI is live: recovering it from a wreck	mech leftovers	an AI's recovery from the wreck (the AI, not ported)	src/Core/Tg/Generated/LivePartial	LO17
 live-partial	331	/obj/machinery/elevator_control_panel ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	332	/obj/item/syndicrate_key add_item_context	A	screentips are live	screentips	the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	334	/obj/machinery/ai_law_rack vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	335	/mob/living/silicon/robot ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
 live-partial	336	/mob/living/silicon/robot ninjadrain_charge	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
 live-partial	337	/mob/living/silicon/robot make_scottish	B	2: admin: the highlander event		the admins' highlander event (its claymore comes with the syndicate cyborgs' items, silicons SI9)	src/Core/Tg/Generated/LivePartial	
-live-partial	338	/obj/item/borg/cyborg_omnitool add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	339	/datum/controller/subsystem/verbs serialize_verb	B	2: tg's stat panel (verbs)		the tgui panel's entry of a verb (the port's stat panel is the replicated command verb list, ClientSeam.Verbs.cs)	src/Core/Tg/Generated/LivePartial	
 live-partial	340	/datum/sprite_editor_workspace to_icon	A	NtOS image files (NanoPaint)	ntos image files	the NanoPaint program's image files (a workspace as an icon: the modular computers' image data is not ported)	src/Core/Tg/Generated/LivePartial	LO12
 live-partial	341	/obj/item/pai_card vv_edit_var	B	2: admin: view variables		admin variable editing (a screen image set by VV redraws the card, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	342	/datum/song vv_edit_var	B	2: admin: view variables		admin variable editing (the volume and sustain setters on a VV edit, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	343	/datum/transport_controller/linear/tram vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
-live-partial	351	/obj/item/assembly/control/transport/remote add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	353	/obj/machinery/computer/tram_controls ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	355	/obj/item/newspaper add_context	A	screentips are live	screentips	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	356	/obj/item/newspaper suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	357	/datum/component/deadchat_control handle_vv_topic	B	2: admin: view variables		the admins' removal from the variable editor's dropdown (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	358	/datum/component/deadchat_control async_handle_vv_topic	B	2: admin: view variables		the admins' removal from the variable editor's dropdown (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	
@@ -1051,11 +997,6 @@ live-partial	367	/obj/machinery/computer/records/security ninjadrain_charge	B	4:
 live-partial	368	/obj/machinery/computer/records/security can_hack	B	4: antag: ninja		the space ninja's hack of the security records (antagonists, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	369	/obj/item/assembly/timer suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	370	/obj/item/assembly/timer manual_suicide	A	the suicide verb is live	suicide	the suicide verb	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	371	/obj/item/clothing/shoes add_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	372	/obj/item/clothing/under add_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	373	/obj/item/boombox add_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	374	/obj/item/vaporizer add_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	375	/obj/item/machine_remote add_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	377	/obj/item/soulstone corrupt	B	4: antag: cult		the cult's corruption of a soulstone and its shade (the cult, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	378	/obj/item/soulstone transfer_to_construct	B	4: antag: cult and wizard constructs		a shade put into a construct shell becomes a construct (the cult's and the wizard's constructs, D333)	src/Core/Tg/Generated/LivePartial	
 live-partial	379	/obj/item/soulstone check_menu	B	4: antag: cult and wizard constructs		the construct shell's radial menu check (the cult's and the wizard's constructs, D333)	src/Core/Tg/Generated/LivePartial	
@@ -1067,14 +1008,10 @@ live-partial	385	/datum/fish_source/hydro_tray generate_wiki_contents	C	the wiki
 live-partial	386	/datum/fish_source/aquarium generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	387	/datum/fish_source/vending generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	388	/datum/fish_source/surgery generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	389	/obj/item/fishing_rod add_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	390	/obj/item/fishing_rod add_item_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
-live-partial	391	/obj/item/survivalcapsule/fishing add_context	A	screentips are live	screentips	the context tips (screentips, not now: D291 keeps them deferred)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	392	/obj/item/clothing/under/plasmaman/clown/magic Initialize	B	4: antag: wizard		the wizard's enchanted clown suit adds the clown pockets spell (a wizard item, antagonist code not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	393	/datum/golem_food_buff/gibtonite apply_effects	A	the golem's gibtonite hand item (golems are live)	species leftovers	the gibtonite_hand launcher item is not translated (mining items); a golem still eats gibtonite for its nutrition	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	394	/datum/golem_food_buff/bluespace apply_effects	A	the golem's bluespace finger item	species leftovers	the bluespace_finger teleport item is not translated (mining items); a golem still eats bluespace crystals for its nutrition	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	395	/obj/item/wrench/medical suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	suicides (the suicide verb, M10+)	src/Core/Tg/Generated/LivePartial	LO9
-live-partial	397	/obj/item/modular_computer/laptop add_context	A	screentips are live	screentips	examine and the context tips (not now, by the owner: D264)	src/Core/Tg/Generated/LivePartial	LO3
 live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 not-translated s1	line 27	code/controllers/subsystem/blackbox.dm:231	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 28	code/controllers/master.dm:251	SITE	the register row of a current Dm.Deferred site				
@@ -1492,10 +1429,8 @@ not-translated s75		`carbon/human/human.dm:871-891`, `datums/components/riding/r
 not-translated s75		`hand_items.dm:582`	SITE	hand_items.dm:582 site (parriable projectile)				
 not-translated s75		`hand_items.dm:94`, `alert.dm:556`	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s75		`living/emote.dm:296`	A	ink spit cooldown still NotTranslated; ink_spit action and mutations live	ink spit cooldown		living/emote.dm:296; modules/mob/living/emote.cs	LO16
-not-translated s76		the `add_context` of objects tagged M9 (airlocks, fire doors, windoors, windows,	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s76		`atom_examine.dm:202`, `cards_ids.dm:269`, `:273`, `_machinery.dm:1235` (the res	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s76		`negative_quirks/prosopagnosia.dm:1-20`	B	3: quirks (prosopagnosia)				
-not-translated s77		objects' `add_context` and `register_context`, the tool and bare-hand screentip 	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s77		legacy `not in M2 (...)` tags naming M9 among other milestones (scars, heights, 	A	mixed bag of legacy "not in M2" skeleton stubs (85); needs a per-site sweep	legacy M2 stubs		living.cs, human_helpers.cs, living_defense.cs, carbon.cs	LO24
 not-translated s77		sprite accessories (hair, facial hair, underwear, socks), species worn offsets, 	C	models: 3D character pass (sprite accessories, worn offsets, bodypart textures; required-models.md)				
 not-translated s77		tgui windows and inputs of machines and items (the tank's release valve, the gen	B	2: tgui windows not drawn (machines' and items' windows and inputs)				
@@ -1546,7 +1481,7 @@ not-translated s85		`incident_display.dm:277`, `:288` and the other `emissive_ap
 not-translated s85		the inert types' own `attack_ghost` (portals, ladders, the gateway, the spawners	B	3/4: per inert type (gateway, portals, spawners) attack_ghost; live types already route it				
 not-translated s86		`code/modules/power/apc/apc_main.dm:446`, `:463`	SITE	apc_main.dm:446, :463 sites (icon2html)				
 not-translated s87		`code/game/machinery/spaceheater.dm:123`, `:126`, `:516`	C	DV12: space heater emissives and blockers				
-not-translated s88		`turbine.dm:60`, `:422`	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
+not-translated s88		`turbine.dm:60`, `:422`	D	stale: the turbine parts' and the core rotor's add_context were translated before the plan (src/Core/Tg/modules/power/turbine/turbine.cs, turbine.dm:60 and :422)	screentips			LO3
 not-translated s88		`turbine.dm:445`, `circulator.dm:76`	C	DV12: turbine rotor and circulator emissives				
 not-translated s89		`shieldgen.dm:80-137`	B	4: antag: cult barriers (emergency_shield/cult inert)				
 not-translated s89		`shieldgen.dm:581`, `atmos_field_gen.dm:106`, `:304`	C	DV12: shield wall, generator, holofield emissives				
@@ -1561,7 +1496,6 @@ not-translated s94		`_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_wea
 not-translated s95		`code/game/turfs/open/_open.dm:143`	SITE	_open.dm:143 site (icon2html)				
 not-translated s96		`code/modules/plumbing/plumbers/pumps.dm`, `code/game/objects/items/plunger.dm`	B	3: offstation: Lavaland geysers (inert); the plunger is live				
 not-translated s96		`code/modules/asset_cache/assets/chemmaster.dm`, `plumbing.dm`	C	DV44: chemmaster and plumbing sprite sheets (no assets sent)				
-not-translated s96		`code/modules/plumbing/ducts.dm:287`, `:293`	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s97		`code/game/objects/items/cards_ids.dm:271`, `:274`	SITE	cards_ids.dm:271, :274 sites (icon2html)				
 not-translated s98		`code/modules/lootpanel/search_object.dm:72`	SITE	search_object.dm:72 site (costly_icon2html)				
 not-translated s98		`code/modules/lootpanel/_lootpanel.dm:85`	A	lootpanel telekinesis branch still a GAP (_lootpanel.cs:115); mutations live	lootpanel telekinesis		lootpanel/_lootpanel.dm:85; modules/lootpanel/_lootpanel.cs	LO16
@@ -1586,7 +1520,6 @@ not-translated s103		`code/modules/vending/wardrobes.dm:37`	SITE	wardrobes.dm:37
 not-translated s103		`code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/rui	A	custom vendor (players' stock and prices) still inert; economy ported. Runic vendor waits for 4: wizard	custom vendor		vending/custom.dm; (inert)	LO13
 not-translated s103		`modules/modular_computers/file_system/programs/restock_tracker.dm`	A	NtosRestock program still inert	NtOS remaining apps		programs/restock_tracker.dm; (inert)	LO12
 not-translated s105		`code/modules/clothing/suits/wintercoats.dm:551`, `:564`, `suits/jobs.dm:471`	SITE	wintercoats.dm:551, :564, suits/jobs.dm:471 sites (emissive DV12)				
-not-translated s105		`code/modules/clothing/under/accessories/_accessories.dm:216`, `head/jobs.dm:222	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s105		`code/modules/clothing/head/soft_caps.dm:24`	B	2: verb menu (Flip cap verb; the alt-click flip translated)				
 not-translated s105		`code/game/gamemodes/objective_items.dm:267`, `:437`	B	4: antag: traitor stealing objectives (lawyer's badge, captain's medal)				
 not-translated s105		`code/datums/components/bubble_icon_override.dm`, `badges.dm:17`	C	tg's own behaviour kept (badge's accessory_equipped skips its parent)				
@@ -1647,7 +1580,6 @@ not-translated s111		`generic_behaviors/keep_playing_instrument.dm`, `play_instr
 not-translated s111		`code/modules/clothing/head/mind_monkey_helmet.dm`, `modules/antagonists/syndica	B	4: antag: syndicate monkey agent, sentience helmet, monkey gun case				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
 not-translated s111		`code/modules/paperwork/desk_bell.dm:196`	SITE	desk_bell.dm:196 site (wheelchair bell)				
-not-translated s111		live-partial rows of section "Gaps C5"	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s112		`game/objects/structures/detectiveboard.dm:107`	SITE	detectiveboard.dm:107 site (photo browse_rsc)				
 not-translated s112		`code/game/objects/items/weaponry/shields.dm:47`, `storage/lockbox.dm:25` (with 	SITE	shields.dm:47, lockbox.dm:25, briefcase.dm:26 sites (cuffable_item)				
 not-translated s112		`code/modules/clothing/suits/armor.dm:315`, `clothing/head/helmet.dm:265`, `clot	SITE	armor.dm site (equipment_bodypart_texture, now armor.dm:481)				
@@ -1694,7 +1626,6 @@ not-translated s119		`effects/glowshroom.dm:263`	A	glowshroom acid_act still a l
 not-translated s119		`hydroponics.dm` (pollen), `beekeeping/bee_smoker.dm` (bee smoke)	A	pollen and bee smoker smoke: no particles in the client	particles (client)		hydroponics.dm (pollen), bee_smoker.dm; hydroponics.cs, bee_smoker.cs	LO4
 not-translated s119		`hydroponics.dm:494-513`, `biogenerator.dm:184-191`	C	DV12: tray and biogenerator emissive twins				
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
-not-translated s119		the hovering screentips (`contextual_screentip_item_typechecks`) and `add_contex	A	screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm	screentips			LO3
 not-translated s119		`germ_sensitive` (germs), `bugkiller_reagent`, `equipment_bodypart_texture` (the	A	bugkiller_reagent element and the beekeeper suit's bodypart texture still inert; germ_sensitive live	bugkiller element		elements/bugkiller_reagent.dm; (inert)	LO8
 not-translated s119		the products of the genes and mutations that are other packages' types	A	plant mutation products of other packages (walking tree, spiderlings, worms...): per-item sweep	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	LO13
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
@@ -1727,7 +1658,6 @@ not-translated s135		icon2html in the bomb's, training bomb's, wires', pizza bom
 not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
 not-translated s135		syndicatebeacon.dm:194 the No Escape beacon's black hole	A	shuttle events live; the no_escape black hole subtype is inert (4 procs, blackhole.dm:35-71)	no-escape beacon		blackhole.dm:35-71, syndicatebeacon.dm:194; shuttle_events/blackhole.cs	LO23
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
-not-translated s135		screentips (add_context) of the surplus sword, gun case, pizza, pizza box, earth	A	screentips system ported (register_context, PR #18); these are live-partial add_context stubs	screentips		add_context of surplus sword, gun case, pizza box...; Generated/LivePartial	LO3
 not-translated s131		uplink_items/stealthy_tools.dm:124, :138, uplink_items/job.dm:41	B	3: round: random events (blackouts, bureaucratic error force_event)				
 not-translated s131		uplink_purchase_log.dm:88, datum_traitor.dm:277	SITE					
 not-translated s131		uplink_items.dm:188-218	B	4: antag: spy (the only caller left is spy_uplink.dm:161)				
@@ -1769,16 +1699,13 @@ not-translated s136		plushes.dm:51, drinks.dm:182	SITE
 not-translated s136		plushes.dm:237	SITE					
 not-translated s136		edit_complainer.dm:19	B	2: admin VV (COMSIG_GLOB_VAR_EDIT)				
 not-translated s136		alternate_appearance.dm:126	SITE					
-not-translated s136		live-partial rows of section "Syndicate G3c"	A	screentips system ported; poster, bedsheet, intelligence potion, linen bin add_context stubs	screentips		section Syndicate G3c live-partial rows; Generated/LivePartial	LO3
 not-translated s136		pda.dm:209-224	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s136		file_browser.dm:178	A	photography ported (DV685, PNG pictures); PRG_usbprint/PRG_print NotTranslated, /datum/computer_file/image inert	NtOS image files		file_browser.dm:177-178; programs/file_browser.cs	LO12
-not-translated s136		live-partial rows of section "Syndicate G3d"	A	screentips system ported; card, deck, hand of cards add_context stubs	screentips		section Syndicate G3d live-partial rows; Generated/LivePartial	LO3
 not-translated s121		chaplain/chaplain_vorpal_scythe.dm:9	A	the chaplain is ported (gaps CH1); the vorpal scythe and its arm shard are inert	vorpal scythe		chaplain_vorpal_scythe.dm:9; cyberimp/augments_arms.cs	LO11
 not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s120		others.dm:1158	SITE					
 not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST)				
 not-translated s120		chem_master.dm:127, chem_separator.dm:144	C	DV12: emissives				
-not-translated s120		live-partial rows of section "Gaps P5"	A	screentips system ported; chem machines add_context stubs (the condiment suicide_act: suicide verb ported too)	screentips		section Gaps P5 live-partial rows; Generated/LivePartial	LO3
 not-translated s120		_globalvars/lists/reagents.dm:50 (GLOB.chemical_reagents_list)	C	DV309: lazy chemical_reagents_list, deliberate deviation				
 not-translated s120		holder/ui_data.dm:300 (search_recipe)	C	DV217: input() is tgui's text prompt				
 not-translated s120		persistence/recipes.dm:2 (save_randomized_recipes)	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
@@ -1814,7 +1741,6 @@ not-translated s137		transfer_valve.dm:96	SITE
 not-translated s137		transfer_valve.dm:276	SITE					
 not-translated s137		his_grace.dm:316	SITE					
 not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)				
-not-translated s137		live-partial rows of section "Syndicate G4c"	A	screentips system ported; syndicrate key add_context stub	screentips		section Syndicate G4c; Generated/LivePartial	LO3
 not-translated s137		portable_turret.dm:532	B	4: antag: blob				
 not-translated s137		portable_turret.dm:788, :789, :791	B	2: minimap (blip); the nav icon is done (portable_turret.cs:940 adds nav_computer_icon)				
 not-translated s137		live-partial rows of section "Syndicate G4d"	A	turret cover hulk punch stub; genetics (hulk) ported	hulk punch		portable_turret cover; Generated/LivePartial	LO16
@@ -1859,7 +1785,6 @@ not-translated s154		_onclick/hud/robot.dm:9, :27	SITE
 not-translated s154		robot.dm (GLOB.current_anonymous_theme), robot/death.dm (SSblackbox.ReportDeath)	SITE					
 not-translated s154		art/statues.dm:416-419, :79, :94	B	3: personalities (sculptors' moods); the glowing eyes are DV12				
 not-translated s154		_persistence.dm	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
-not-translated s154		robot/items/tools.dm	A	screentips of the omnitool	screentips		robot/items/tools.dm; Generated/LivePartial	LO3
 not-translated s156		silicon/ai/ai.dm:476	SITE					
 not-translated s156		controllers/subsystem/verbs.dm:77	B	2: stat panel (serialize_verb stub)				
 not-translated s157		art/paintings.dm:651-654	B	3: personalities				
@@ -1878,7 +1803,6 @@ not-translated s162		malf_ai_modules.dm:924	A	mechs and malf AI live; mech domin
 not-translated s163		code/modules/transport/tram/tram_controller.dm:765	C	3D sound placed by the client (threed_sound not needed)				
 not-translated s163		code/modules/transport/admin.dm	B	2: admin verbs (tram reset)				
 not-translated s163		the emissive overlays of the cabinet, the rectifier, the controls, the signs, th	C	DV12: emissives				
-not-translated s163		the add_context of the tram's remote and the controller's vv_edit_var	A	screentips of the tram's machines (the controller's VV: 2: admin VV)	screentips		transport/tram add_context; Generated/LivePartial	LO3
 not-translated s164		maintenance/themes.dm:44	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s164		maintenance/camera.dm, nanopaint.dm, file_system/image_file.dm	A	photography ported (DV685); camera app and NanoPaint image files (computer_file/image, camera, nanopaint inert)	NtOS image files		maintenance/camera.dm, nanopaint.dm, file_system/image_file.dm; (inert)	LO12
 not-translated s164		virtual_pet.dm:193-198	SITE					
@@ -1909,7 +1833,6 @@ not-translated s170		restock_tracker.dm	A	cargo and vending ported; restock trac
 not-translated s171		newscaster_data.dm:275, the windows' <Image>	SITE					
 not-translated s171		newscaster_data.dm:193-199, :229-235, newscaster_machine.dm:687-707, :717-735	C	one server: no linked servers (send2otherserver) and admin links never				
 not-translated s171		newspaper.dm:105, :154, :165	C	FOV cone (2D presentation)				
-not-translated s171		newspaper.dm:60, :73	A	screentips of the newspaper (its suicide: suicide verb ported)	screentips		newspaper.dm:60, :73; Generated/LivePartial/obj.g.cs	LO3
 not-translated s171		roundend.dm:157, ticker.dm:850	C	logs (newscaster.json)				
 not-translated s171		betting.dm:182-193, admin_newscaster.dm, world_topic.dm:296-312	B	2: admin newscaster; the SpaceBet app (betting.dm, not declared) is A-able, cross-server topics never				
 not-translated s172		leanable.dm:110, :135	C	FOV cone (2D presentation)				
@@ -1919,7 +1842,7 @@ not-translated s173		code/modules/language/_language.dm:97	B	2: admin VV
 not-translated s173		code/game/say.dm:178, datums/chatmessage.dm:177	SITE					
 not-translated s173		modules/admin/topic.dm:928	B	2: admin verbs (language menu)				
 not-translated s174		events/anomaly/*.dm /datum/event_admin_setup/*	B	2: admin verbs (forced event options, event_admin_setup inert)				
-not-translated s174		beacon.dm:26	A	screentips of the beacon	screentips		beacon.dm:26; Generated	LO3
+not-translated s174		beacon.dm:26	D	stale: the beacon's add_context came with main's tracking beacon screentips (#18, src/Core/Tg/game/objects/items/devices/beacon.cs, beacon.dm:26)	screentips		beacon.dm:26; Generated	LO3
 not-translated s174		events/*.dm /datum/event_admin_setup/* (E1b)	B	2: admin verbs (forced event options)				
 not-translated s174		processor_overload.dm:38	C	logs: the explosion's cause				
 not-translated s176		mob/living/login.dm:21	SITE					
@@ -2029,7 +1952,6 @@ not-translated s209		clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm
 not-translated s209		neck/pearl.dm	A	/datum/species/human/cerulean is live (SP2); the pearl necklace (inert) swaps the legs for a fish tail	pearl necklace		neck/pearl.dm; (none yet)	LO5
 not-translated s209		shoes/wheelys.dm	A	riding ported; wheelys/rollerskates skateboard inert	vehicle riding		shoes/wheelys.dm; (none yet)	LO18
 not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass				
-not-translated s209		shoes/_shoes.dm:38, under/_under.dm:74	A	screentips system ported; shoes and under add_context stubs	screentips		shoes/_shoes.dm:38, under/_under.dm:74; Generated/LivePartial	LO3
 not-translated s209		shoes/costume.dm:93, under/skirt_dress.dm:12	SITE					
 not-translated s209		suits/armor.dm:481	SITE					
 not-translated s209		mob/living/carbon/human/human_defense.dm:79	A	/mob/living/carbon/human check_block not declared; the balloon vest, durability suits hit_reaction wait for it	human check_block		human_defense.dm:79; modules/mob/living/carbon/human/human_defense.cs	LO16
@@ -2269,7 +2191,6 @@ not-translated s254		research/anomaly/anomaly_core.dm:27	A	the suicide verb is p
 not-translated s254		suits/reactive_armour.dm (/psykerboost)	B	4: antag: fugitive hunters (psyker reactive armour)				
 not-translated s254		the 3D models	C	models: required-models.md (anomaly cores, gizmos)				
 not-translated s251		sources/_fish_source.dm:603, structures.dm:55, :106, :242, :265, surgery.dm:43	C	tg's wiki generator (autowiki) not ported				
-not-translated s251		fishing_rod.dm:101, :109, fishing_equipment.dm:606	A	screentips of the fishing rod and capsule	screentips		fishing_rod.dm:101, :109, fishing_equipment.dm:606; Generated/LivePartial	LO3
 not-translated s251		sources/subtypes/rifts.dm:155, :158, :162	B	4: antag: heretic				
 not-translated s251		game/turfs/open/water.dm:48, :53, :76	SITE					
 not-translated s251		game/turfs/open/water.dm:213-330	A	hot springs (/turf/open/water/hot_spring) inert; fishing ported	water turfs		game/turfs/open/water.dm:213-330; game/turfs/open/water.cs	LO6
@@ -2282,7 +2203,6 @@ not-translated s252		the aquariums' 3D models	C	models: required-models.md (aqua
 not-translated s255		tools/engineering/wrench.dm:70	A	the suicide verb is ported; the medical wrench's suicide_act stub	suicide verb		wrench.dm:70; Generated/LivePartial	LO9
 not-translated s255		effects/landmarks.dm:621-635	B	2: navigate verb and HUD button				
 not-translated s256		awaymissions/gateway.dm:239	C	DV12: emissives				
-not-translated s256		computers/item/laptop.dm:40	A	screentips of the laptop (the PDA painter's are translated, LO2)	screentips		computers/item/laptop.dm:40; Generated/LivePartial	LO3
 not-translated s257		camera_image_capturing.dm:18	SITE					
 not-translated s257		frame.dm:80, :93, :98, :113, camera.dm:386	SITE					
 not-translated s257		(client)	C	DV683: deliberate deviation				

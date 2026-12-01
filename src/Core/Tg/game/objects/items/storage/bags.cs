@@ -215,7 +215,7 @@ public partial class obj_item_storage_bag_garment_quartermaster : obj_item_stora
     }
 }
 
-// Gaps P2 (D298): the portable seed extractor (its context tip is a row, D264).
+// Gaps P2 (D298): the portable seed extractor, with its screentip.
 // tg: code/game/objects/items/storage/bags.dm:258
 public partial class obj_item_storage_bag_plants_portaseeder : obj_item_storage_bag_plants
 {
@@ -225,6 +225,13 @@ public partial class obj_item_storage_bag_plants_portaseeder : obj_item_storage_
         object dot = base.Initialize(mapload, __extra);
         register_context();
         return dot;
+    }
+
+    // tg: code/game/objects/items/storage/bags.dm:268
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Make seeds");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/objects/items/storage/bags.dm:278

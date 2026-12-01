@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps DV2 (D333): the file whole but its screentips (add_context: a live-partial row, D291). The Nanomusic boombox: a music tape put
+// Gaps DV2 (D333): the file whole. The Nanomusic boombox: a music tape put
 // in, played, stopped and ejected from its radial (tg's tape recorder icons), the tape's song a looping sound on the jukebox channel
 // (music.dm's `/datum/looping_sound/boombox` kinds), the "boombox_on" picture while it plays, worn in hand or on the shoulder
 // (Alt-Right-click; the "boombox_swag" in-hand state) and dragged up like a crate. Left (not-translated.md 216): the music notes
@@ -112,6 +112,16 @@ public partial class obj_item_boombox : obj_item
             return dot;
         await display_radial_menu(user as mob_living);
         return dot;
+    }
+
+    // tg: code/game/objects/items/devices/boombox/boombox.dm:88
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Control boombox");
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Pick up (Drag)");
+        context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T("Change worn style");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/objects/items/devices/boombox/boombox.dm:95

@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // moment of printing (the censorship by its times), its Newspaper window's pages, a scribble on a page, peek holes cut with something
 // sharp, and reading it with both hands hides the reader's face and name behind it. The field of view cone the read paper narrows
 // (`add_fov_trait`, living_fov.dm) is the 2D client's: the 3D view is the client's (as the panic attack's, not-translated section 150).
-// The context tips and the suicide are live-partial rows. The var block is generated (D111).
+// Its screentips; the suicide is a live-partial row. The var block is generated (D111).
 
 /**
  * Newspapers
@@ -27,7 +27,7 @@ public partial class obj_item_newspaper : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_context(): the screentips (D264)
+        register_context();
         Waiting.NoSleep(AddComponent(typeof(datum_component_two_handed),
             Dm.named("wield_callback", Dm.@new<datum_callback>(this, nameof(on_wielded))),
             Dm.named("unwield_callback", Dm.@new<datum_callback>(this, nameof(on_unwielded)))));
@@ -44,6 +44,25 @@ public partial class obj_item_newspaper : obj_item
         if (GLOB.news_network.wanted_issue.img != null)
             saved_wanted_icon = GLOB.news_network.wanted_issue.img;
         return dot;
+    }
+
+    // tg: code/game/machinery/newscaster/newspaper.dm:60
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item != null)
+        {
+            if (IS_WRITING_UTENSIL(held_item))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Scribble");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            if (Dm.num(held_item.get_temperature()) >= FIRE_MINIMUM_TEMPERATURE_TO_EXIST)
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Burn");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+        return null;
     }
 
     // tg: code/game/machinery/newscaster/newspaper.dm:69

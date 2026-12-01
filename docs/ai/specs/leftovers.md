@@ -61,7 +61,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO1 | The data HUDs, the cameras' visibility and the ghosts' leftovers (**done**, section 8) | 19 | 3 h | yes |
 | LO0 | The register cleanup: the stale rows (D) and the drifted lines (**done**, section 8) | 408 rows | 2 h | no |
 | LO2 | Screentips of the world: machines, structures, turfs, components (**done**, section 8) | 77 | 4 h | yes |
-| LO3 | Screentips of the items | 92 | 4 h | yes |
+| LO3 | Screentips of the items (**done**, section 8) | 92 | 4 h | yes |
 | LO4 | Particles: `generator()` and the deferred particle holders | 98 | 4 h | yes |
 | LO5 | Clothing and inventory elements | 33 | 4 h | yes |
 | LO6 | Structure and turf elements, wall clicks, falling tools, water | 38 | 4 h | yes |
@@ -700,3 +700,27 @@ sites and narrowed 11 shared rows to what is left (the items' screentips, LO3); 
 `WorldScreentipsGameplayTests` (a conveyor switch, a ChemMaster, a wall and a table over a real server). Two pins of the old state
 moved: the world wheel's grinder now offers tg's "Remove beaker" for its right click (`WorldWheelRadialGameplayTests`), and the port
 status's example of a type with a deferred stub is the bedsheet, the linen bin's stub being gone (`PortStatusTests`).
+
+**LO3, the items' screentips (2026-12-01).** tg's `add_context` and `add_item_context` are translated, statement for statement, for
+the 57 item rows of `live-partial.txt` (the duct stack, the accessory, the detective's fedora, the tie, the cigarette pack, the spray
+can, the glass bottle, the camera, the barcode scanner, the plant analyzer, the hand bell, the book, the prisoner's and the
+plainclothes ID, the lockbox, the pet carrier, the universal scanner, the log, the portaseeder, the folders and the paper biscuits,
+the paper cutter, the surplus sword, the traitor's gun case, the pizza and the pizza box, the earthcracker, the jammer, the portable
+chemical mixer, the bedsheet, the sentience potion, the transfer valve, the baguette, the cards, the syndicrate key, the omnitool, the
+tram remote, the newspaper, the shoes, the jumpsuit, the boombox, the vaporizer, the machine wand, the fishing rod and capsule, the
+laptop), with the `register_context` and `register_item_context` calls that were comments (the cigarette pack, spray can, bottle,
+camera, barcode scanner, plant analyzer, hand bell, lockbox, pet carrier, bedsheet, sentience potion, newspaper, shoes). The 6
+deferred sites are translated: the jumpsuit's and the holofan projector's `register_context`, the rods', iron sheet's and iron
+tile's welder tools element and the cable restraints' item-typecheck element (iron sheet: "Craft bola"); with section 119's row the
+plant analyzer's item-typecheck elements of the seed, the graft and the glowshroom, and the rolled poster's (a shard: "Booby trap
+poster"). Kept from tg: the surplus sword's and the vaporizer's `add_context` are translated but never registered, as in tg; the
+universal scanner's sales mode writes its Alt line twice (the second, "Change payout %", wins); the bottle's `add_context` answers
+through the cup's registration. No written name of `HintNames.cs` covered these items' clicks, so none went; the held-item strip now
+shows tg's own line where an item names its in-hand click or its alt-click (the jumpsuit's "Wear casually", the valve's "Remove
+[tank]", the deck's "Dealer mode" and "Shuffle"). Found done: section 88's turbine and section 174's beacon (`add_context` translated
+before the plan, reclassified D). No converter change; the regen removed the 57 stubs and moved the procs to translated. The
+inventory lost 80 items and reclassified 2; `not-translated.md` lost 19 rows and narrowed 9 shared rows to what is left. Tests: core
+`ItemScreentipsTests` (a sweep over 55 item types for an empty hand, the item in hand, 15 held things and 4 targets, the
+unregistered pair, and tg's labels); server `ItemScreentipsGameplayTests` (the held-item strip of a transfer valve with a tank and of
+a jumpsuit, each alt-click doing what it names, and a welder over rods). The port status's example of a type with a deferred stub is
+the photo (`PortStatusTests`), the bedsheet's stubs being gone.

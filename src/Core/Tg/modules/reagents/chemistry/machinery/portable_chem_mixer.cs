@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps P5): the portable chemical mixer, the belt that dispenses from the containers locked inside it, with its
-// PortableChemMixer window. Its screentips (add_context) are a live-partial row (D264); the var block is generated.
+// PortableChemMixer window and its screentips; the var block is generated.
 
 // tg: code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:1
 public partial class obj_item_storage_portable_chem_mixer : obj_item_storage
@@ -30,6 +30,27 @@ public partial class obj_item_storage_portable_chem_mixer : obj_item_storage
         dispensable_reagents.Cut();
         QDEL_NULL(ref beaker);
         return base.Destroy(force);
+    }
+
+    // tg: code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:34
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("[]Lock storage", Dm.truthy(atom_storage.locked) ? I18n.T("Un") : "");
+        if (Dm.truthy(atom_storage.locked) && !QDELETED(beaker))
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Eject beaker");
+
+        if (held_item != null)
+        {
+            if (!Dm.truthy(atom_storage.locked)
+                || Dm.truthy(Dm.bitand(held_item.item_flags, ABSTRACT))
+                || Dm.truthy(Dm.bitand(held_item.flags_1, HOLOGRAM_1))
+                || !Dm.truthy(is_reagent_container(held_item))
+                || !Dm.truthy(held_item.is_open_container()))
+                return CONTEXTUAL_SCREENTIP_SET;
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert beaker");
+        }
+
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:51

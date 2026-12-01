@@ -16,7 +16,7 @@ namespace Anomaly.Core.Tg;
 // strip menu knots, unties and unknots them), examine (X3); gaps CL1 (D333): the alt right click to wear shoes under the
 // uniform, the suicide act, the fantasy bonuses, the trait helper (worn on the feet only; DV523 keeps a trait attached off the
 // feet) and the cerulean's shoes worn as a hat;
-// the screentip (add_context) is a live-partial row (D291). The digitigrade icon is a deferred leaf (the GAGS of digitigrade
+// the screentip. The digitigrade icon is a deferred leaf (the GAGS of digitigrade
 // clothing, not-translated.md 61). [DmPath] is here: the earliest .dme file that declares the type (rules 2.3).
 
 // tg: code/modules/clothing/shoes/_shoes.dm:1
@@ -27,8 +27,16 @@ public partial class obj_item_clothing_shoes : obj_item_clothing
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_context(): the context tips (screentips stay deferred, D291; add_context is a live-partial row)
+        register_context();
         return dot;
+    }
+
+    // tg: code/modules/clothing/shoes/_shoes.dm:38
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T("Toggle shoes under uniforms");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/clothing/shoes/_shoes.dm:43

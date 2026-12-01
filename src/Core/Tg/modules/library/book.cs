@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps J2 (D298): the book, for the bible and the granters: reading (the MarkdownViewer window), vandalizing and carving. The context tips are rows.
+// Gaps J2 (D298): the book, for the bible and the granters: reading (the MarkdownViewer window), vandalizing and carving, with their screentips.
 // Gaps P3b (D327): the tgui book (book.dm:264-296: its window and page sound) and the manual's book state, for the DNA infusion book; the
 // DSM and IDC manuals (:299-end) with their DSMBook and IDCBook windows.
 
@@ -35,6 +35,37 @@ public partial class obj_item_book : obj_item
         if (Dm.truthy(carved))
             Dm.append(ref dot, span_notice(I18n.T("[] has been hollowed out.", this)));
         return dot;
+    }
+
+    // tg: code/modules/library/book.dm:48
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+            return NONE;
+
+        if (held_item == this)
+        {
+            object attack_self_context = get_attack_self_context(user as mob_living);
+            if (!Dm.truthy(attack_self_context))
+                return NONE;
+            context[SCREENTIP_CONTEXT_LMB] = attack_self_context;
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (IS_WRITING_UTENSIL(held_item))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Vandalize");
+            if (Dm.truthy(is_carving_tool(held_item)))
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Carve out");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(is_carving_tool(held_item)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Carve out");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
     }
 
     /// Gets the context to add for clicking the book inhand. Returns null if none.

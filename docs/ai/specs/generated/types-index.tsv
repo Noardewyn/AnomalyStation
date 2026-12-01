@@ -57632,7 +57632,7 @@ type	/obj/item/clothing/head/fedora/human_leather	/obj/item/clothing/head/fedora
 type	/obj/item/clothing/head/fedora/det_hat	/obj/item/clothing/head/fedora	code/modules/clothing/head/jobs.dm:186	live	obj_item_clothing_head_fedora_det_hat	1	0
 proc	/obj/item/clothing/head/fedora/det_hat	Initialize	code/modules/clothing/head/jobs.dm:207	mapload	yes	full	proc
 proc	/obj/item/clothing/head/fedora/det_hat	examine	code/modules/clothing/head/jobs.dm:217	user	yes	full	proc
-proc	/obj/item/clothing/head/fedora/det_hat	add_context	code/modules/clothing/head/jobs.dm:222	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/clothing/head/fedora/det_hat	add_context	code/modules/clothing/head/jobs.dm:222	source,context,held_item,user	yes	full	proc
 proc	/obj/item/clothing/head/fedora/det_hat	click_alt	code/modules/clothing/head/jobs.dm:231	user	yes	full	proc
 type	/obj/item/clothing/head/fedora/det_hat/minor	/obj/item/clothing/head/fedora/det_hat	code/modules/clothing/head/jobs.dm:247	live	obj_item_clothing_head_fedora_det_hat_minor	0	0
 type	/obj/item/clothing/head/fedora/det_hat/noir	/obj/item/clothing/head/fedora/det_hat	code/modules/clothing/head/jobs.dm:250	live	obj_item_clothing_head_fedora_det_hat_noir	0	0
@@ -57784,7 +57784,7 @@ type	/obj/item/clothing/head/peaceflower	/obj/item/clothing/head	code/modules/re
 proc	/obj/item/clothing/head/peaceflower	can_mob_unequip	code/modules/research/xenobiology/crossbreeding/_clothing.dm:116	user	yes	full	proc
 type	/obj/item/clothing/shoes	/obj/item/clothing	code/modules/clothing/shoes/_shoes.dm:2	base	obj_item_clothing_shoes	1	1
 proc	/obj/item/clothing/shoes	Initialize	code/modules/clothing/shoes/_shoes.dm:34	mapload	yes	full	proc
-proc	/obj/item/clothing/shoes	add_context	code/modules/clothing/shoes/_shoes.dm:38	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/clothing/shoes	add_context	code/modules/clothing/shoes/_shoes.dm:38	source,context,held_item,user	yes	full	proc
 proc	/obj/item/clothing/shoes	click_alt_secondary	code/modules/clothing/shoes/_shoes.dm:43	user	yes	full	proc
 proc	/obj/item/clothing/shoes	suicide_act	code/modules/clothing/shoes/_shoes.dm:53	user	yes	full	proc
 proc	/obj/item/clothing/shoes	worn_overlays	code/modules/clothing/shoes/_shoes.dm:71	standing,isinhands,icon_file,bodyshape	yes	full	proc
@@ -58306,7 +58306,7 @@ proc	/obj/item/clothing/accessory	on_uniform_adjusted	code/modules/clothing/unde
 proc	/obj/item/clothing/accessory	on_uniform_update	code/modules/clothing/under/accessories/_accessories.dm:198	source,overlays	yes	full	proc root
 proc	/obj/item/clothing/accessory	attack_self_secondary	code/modules/clothing/under/accessories/_accessories.dm:202	user	yes	full	proc
 proc	/obj/item/clothing/accessory	examine	code/modules/clothing/under/accessories/_accessories.dm:211	user	yes	full	proc
-proc	/obj/item/clothing/accessory	add_context	code/modules/clothing/under/accessories/_accessories.dm:216	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/clothing/accessory	add_context	code/modules/clothing/under/accessories/_accessories.dm:216	source,context,held_item,user	yes	full	proc
 type	/obj/item/clothing/accessory/lawyers_badge	/obj/item/clothing/accessory	code/modules/clothing/under/accessories/badges.dm:3	live	obj_item_clothing_accessory_lawyers_badge	1	0
 proc	/obj/item/clothing/accessory/lawyers_badge	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:267		yes	full	proc
 proc	/obj/item/clothing/accessory/lawyers_badge	Initialize	code/modules/clothing/under/accessories/badges.dm:7	mapload	yes	full	proc
@@ -59160,7 +59160,7 @@ proc	/obj/item/clothing/under	dye_item	code/game/machinery/washing_machine.dm:31
 proc	/obj/item/clothing/under	Initialize	code/modules/clothing/under/_under.dm:50	mapload	yes	full	proc
 proc	/obj/item/clothing/under	on_craft_completion	code/modules/clothing/under/_under.dm:61	components,current_recipe,crafter	yes	full	proc
 proc	/obj/item/clothing/under	used_in_craft	code/modules/clothing/under/_under.dm:70	result,current_recipe	yes	full	proc
-proc	/obj/item/clothing/under	add_context	code/modules/clothing/under/_under.dm:74	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/clothing/under	add_context	code/modules/clothing/under/_under.dm:74	source,context,held_item,user	yes	full	proc
 proc	/obj/item/clothing/under	worn_overlays	code/modules/clothing/under/_under.dm:110	standing,isinhands,icon_file,bodyshape	yes	full	proc
 proc	/obj/item/clothing/under	separate_worn_overlays	code/modules/clothing/under/_under.dm:118	standing,draw_target,isinhands,icon_file,bodyshape	yes	full	proc
 proc	/obj/item/clothing/under	item_interaction	code/modules/clothing/under/_under.dm:126	user,tool,modifiers	yes	full	proc
@@ -59678,7 +59678,7 @@ proc	/obj/item/clothing/neck/tie	examine	code/modules/clothing/neck/_neck.dm:77	
 proc	/obj/item/clothing/neck/tie	click_alt	code/modules/clothing/neck/_neck.dm:87	user	yes	full	proc
 proc	/obj/item/clothing/neck/tie	click_alt_secondary	code/modules/clothing/neck/_neck.dm:116	user	yes	full	proc
 proc	/obj/item/clothing/neck/tie	update_icon	code/modules/clothing/neck/_neck.dm:121		yes	full	proc
-proc	/obj/item/clothing/neck/tie	add_context	code/modules/clothing/neck/_neck.dm:137	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/clothing/neck/tie	add_context	code/modules/clothing/neck/_neck.dm:137	source,context,held_item,user	yes	full	proc
 proc	/obj/item/clothing/neck/tie	worn_overlays	code/modules/clothing/neck/_neck.dm:148	standing,isinhands,icon_file,bodyshape	yes	full	proc
 type	/obj/item/clothing/neck/tie/blue	/obj/item/clothing/neck/tie	code/modules/clothing/neck/_neck.dm:160	live	obj_item_clothing_neck_tie_blue	0	1
 type	/obj/item/clothing/neck/tie/red	/obj/item/clothing/neck/tie	code/modules/clothing/neck/_neck.dm:166	live	obj_item_clothing_neck_tie_red	0	1
@@ -62018,8 +62018,8 @@ proc	/obj/item/mutant_hand/zombie	check_feast	code/modules/zombie/items.dm:76	ta
 type	/obj/item/mutant_hand/zombie/weak	/obj/item/mutant_hand/zombie	code/modules/zombie/items.dm:25	live	obj_item_mutant_hand_zombie_weak	0	0
 type	/obj/item/fishing_rod	/obj/item	code/modules/fishing/fishing_rod.dm:2	base	obj_item_fishing_rod	1	1
 proc	/obj/item/fishing_rod	Initialize	code/modules/fishing/fishing_rod.dm:81	mapload	yes	full	proc
-proc	/obj/item/fishing_rod	add_context	code/modules/fishing/fishing_rod.dm:101	source,context,held_item,user	stub	deferred	proc
-proc	/obj/item/fishing_rod	add_item_context	code/modules/fishing/fishing_rod.dm:109	source,context,target,user	stub	deferred	proc
+proc	/obj/item/fishing_rod	add_context	code/modules/fishing/fishing_rod.dm:101	source,context,held_item,user	yes	full	proc
+proc	/obj/item/fishing_rod	add_item_context	code/modules/fishing/fishing_rod.dm:109	source,context,target,user	yes	full	proc
 proc	/obj/item/fishing_rod	examine	code/modules/fishing/fishing_rod.dm:119	user	yes	full	proc
 proc	/obj/item/fishing_rod	examine_more	code/modules/fishing/fishing_rod.dm:144	user	yes	full	proc
 proc	/obj/item/fishing_rod	get_stat_info	code/modules/fishing/fishing_rod.dm:174	get_percent,value,prefix,easier,harder,suffix,span_info,less_is_better	yes	full	proc root
@@ -62161,7 +62161,7 @@ proc	/obj/item/assembly/control/transport/call_button	LateInitialize	code/module
 proc	/obj/item/assembly/control/transport/call_button	activate	code/modules/transport/tram/tram_machinery.dm:74		yes	full	proc
 type	/obj/item/assembly/control/transport/remote	/obj/item/assembly/control/transport	code/modules/transport/tram/tram_remote.dm:2	live	obj_item_assembly_control_transport_remote	1	0
 proc	/obj/item/assembly/control/transport/remote	Initialize	code/modules/transport/tram/tram_remote.dm:15	mapload	yes	full	proc
-proc	/obj/item/assembly/control/transport/remote	add_context	code/modules/transport/tram/tram_remote.dm:21	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/assembly/control/transport/remote	add_context	code/modules/transport/tram/tram_remote.dm:21	source,context,held_item,user	yes	full	proc
 proc	/obj/item/assembly/control/transport/remote	attack_self_secondary	code/modules/transport/tram/tram_remote.dm:33	user	yes	full	proc
 proc	/obj/item/assembly/control/transport/remote	item_ctrl_click	code/modules/transport/tram/tram_remote.dm:48	user	yes	full	proc
 proc	/obj/item/assembly/control/transport/remote	examine	code/modules/transport/tram/tram_remote.dm:58	user	yes	full	proc
@@ -63047,7 +63047,7 @@ type	/obj/item/food/breadslice/reispan	/obj/item/food/breadslice	code/modules/fo
 type	/obj/item/food/breadslice/corn	/obj/item/food/breadslice	code/modules/food_and_drinks/food/moth.dm:819	live	obj_item_food_breadslice_corn	0	0
 type	/obj/item/food/baguette	/obj/item/food	code/modules/food_and_drinks/food/bread.dm:342	live	obj_item_food_baguette	1	0
 proc	/obj/item/food/baguette	Initialize	code/modules/food_and_drinks/food/bread.dm:364	mapload	yes	full	proc
-proc	/obj/item/food/baguette	add_context	code/modules/food_and_drinks/food/bread.dm:368	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/food/baguette	add_context	code/modules/food_and_drinks/food/bread.dm:368	source,context,held_item,user	yes	full	proc
 proc	/obj/item/food/baguette	examine	code/modules/food_and_drinks/food/bread.dm:374	user	yes	full	proc
 proc	/obj/item/food/baguette	attack_self	code/modules/food_and_drinks/food/bread.dm:379	user,modifiers	yes	full	proc
 proc	/obj/item/food/baguette	begin_swordplay	code/modules/food_and_drinks/food/bread.dm:388	user	yes	full	proc root
@@ -63543,7 +63543,7 @@ type	/obj/item/food/rootroll	/obj/item/food	code/modules/food_and_drinks/food/li
 type	/obj/item/food/rootroll/egg	/obj/item/food/rootroll	code/modules/food_and_drinks/food/lizard.dm:533	live	obj_item_food_rootroll_egg	0	0
 type	/obj/item/food/pizza	/obj/item/food	code/modules/food_and_drinks/food/pizza.dm:3	live	obj_item_food_pizza	1	0
 proc	/obj/item/food/pizza	Initialize	code/modules/food_and_drinks/food/pizza.dm:30	mapload	yes	full	proc
-proc	/obj/item/food/pizza	add_context	code/modules/food_and_drinks/food/pizza.dm:35	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/food/pizza	add_context	code/modules/food_and_drinks/food/pizza.dm:35	source,context,held_item,user	yes	full	proc
 proc	/obj/item/food/pizza	examine	code/modules/food_and_drinks/food/pizza.dm:47	user	yes	full	proc
 proc	/obj/item/food/pizza	item_interaction	code/modules/food_and_drinks/food/pizza.dm:53	user,tool,modifiers	yes	full	proc
 proc	/obj/item/food/pizza	item_interaction_secondary	code/modules/food_and_drinks/food/pizza.dm:64	user,tool,modifiers	yes	full	proc
@@ -65180,7 +65180,7 @@ proc	/obj/item/storage/fancy/cigarettes	Initialize	code/game/objects/items/stora
 proc	/obj/item/storage/fancy/cigarettes	interact_with_atom	code/game/objects/items/storage/fancy.dm:237	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/storage/fancy/cigarettes	attack_hand_secondary	code/game/objects/items/storage/fancy.dm:243	user,modifiers	yes	full	proc
 proc	/obj/item/storage/fancy/cigarettes	click_alt	code/game/objects/items/storage/fancy.dm:248	user	yes	full	proc
-proc	/obj/item/storage/fancy/cigarettes	add_context	code/game/objects/items/storage/fancy.dm:256	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/storage/fancy/cigarettes	add_context	code/game/objects/items/storage/fancy.dm:256	source,context,held_item,user	yes	full	proc
 proc	/obj/item/storage/fancy/cigarettes	examine	code/game/objects/items/storage/fancy.dm:263	user	yes	full	proc
 proc	/obj/item/storage/fancy/cigarettes	update_icon_state	code/game/objects/items/storage/fancy.dm:269		yes	full	proc
 proc	/obj/item/storage/fancy/cigarettes	open_icon_state	code/game/objects/items/storage/fancy.dm:273		yes	full	proc root
@@ -65275,7 +65275,7 @@ type	/obj/item/storage/bag/ore/holding	/obj/item/storage/bag/ore	code/game/objec
 type	/obj/item/storage/bag/plants	/obj/item/storage/bag	code/game/objects/items/storage/bags.dm:251	live	obj_item_storage_bag_plants	0	1
 type	/obj/item/storage/bag/plants/portaseeder	/obj/item/storage/bag/plants	code/game/objects/items/storage/bags.dm:259	live	obj_item_storage_bag_plants_portaseeder	1	1
 proc	/obj/item/storage/bag/plants/portaseeder	Initialize	code/game/objects/items/storage/bags.dm:264	mapload	yes	full	proc
-proc	/obj/item/storage/bag/plants/portaseeder	add_context	code/game/objects/items/storage/bags.dm:268	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/storage/bag/plants/portaseeder	add_context	code/game/objects/items/storage/bags.dm:268	source,context,held_item,user	yes	full	proc
 proc	/obj/item/storage/bag/plants/portaseeder	examine	code/game/objects/items/storage/bags.dm:278	user	yes	full	proc
 proc	/obj/item/storage/bag/plants/portaseeder	item_ctrl_click	code/game/objects/items/storage/bags.dm:282	user	yes	full	proc
 type	/obj/item/storage/bag/plants/cyborg	/obj/item/storage/bag/plants	code/game/objects/items/storage/bags.dm:288	live	obj_item_storage_bag_plants_cyborg	0	0
@@ -65532,7 +65532,7 @@ type	/obj/item/storage/briefcase/gun/preloaded	/obj/item/storage/briefcase/gun	c
 proc	/obj/item/storage/briefcase/gun/preloaded	PopulateContents	code/game/objects/items/storage/briefcase.dm:198		yes	full	proc
 type	/obj/item/storage/lockbox	/obj/item/storage	code/game/objects/items/storage/lockbox.dm:2	live	obj_item_storage_lockbox	1	1
 proc	/obj/item/storage/lockbox	Initialize	code/game/objects/items/storage/lockbox.dm:20	mapload	yes	full	proc
-proc	/obj/item/storage/lockbox	add_context	code/game/objects/items/storage/lockbox.dm:28	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/storage/lockbox	add_context	code/game/objects/items/storage/lockbox.dm:28	source,context,held_item,user	yes	full	proc
 proc	/obj/item/storage/lockbox	tool_act	code/game/objects/items/storage/lockbox.dm:38	user,tool,modifiers	yes	full	proc
 proc	/obj/item/storage/lockbox	can_unlock	code/game/objects/items/storage/lockbox.dm:49	user,id_card,silent	yes	full	proc root
 proc	/obj/item/storage/lockbox	toggle_locked	code/game/objects/items/storage/lockbox.dm:56	user	yes	full	proc root
@@ -65751,7 +65751,7 @@ proc	/obj/item/storage/toolbox/guncase	PopulateContents	code/game/objects/items/
 type	/obj/item/storage/toolbox/guncase/traitor	/obj/item/storage/toolbox/guncase	code/game/objects/items/storage/toolboxes/weapons.dm:79	live	obj_item_storage_toolbox_guncase_traitor	1	0
 proc	/obj/item/storage/toolbox/guncase/traitor	Initialize	code/game/objects/items/storage/toolboxes/weapons.dm:90	mapload	yes	full	proc
 proc	/obj/item/storage/toolbox/guncase/traitor	examine	code/game/objects/items/storage/toolboxes/weapons.dm:94	user	yes	full	proc
-proc	/obj/item/storage/toolbox/guncase/traitor	add_context	code/game/objects/items/storage/toolboxes/weapons.dm:98	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/storage/toolbox/guncase/traitor	add_context	code/game/objects/items/storage/toolboxes/weapons.dm:98	source,context,held_item,user	yes	full	proc
 proc	/obj/item/storage/toolbox/guncase/traitor	PopulateContents	code/game/objects/items/storage/toolboxes/weapons.dm:104		yes	full	proc
 proc	/obj/item/storage/toolbox/guncase/traitor	update_icon_state	code/game/objects/items/storage/toolboxes/weapons.dm:110		yes	full	proc
 proc	/obj/item/storage/toolbox/guncase/traitor	click_alt_secondary	code/game/objects/items/storage/toolboxes/weapons.dm:117	user	yes	full	proc
@@ -65869,7 +65869,7 @@ type	/obj/item/storage/photo_album/hall_of_fame	/obj/item/storage/photo_album	co
 type	/obj/item/storage/portable_chem_mixer	/obj/item/storage	code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:2	live	obj_item_storage_portable_chem_mixer	1	0
 proc	/obj/item/storage/portable_chem_mixer	Initialize	code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:24	mapload	yes	full	proc
 proc	/obj/item/storage/portable_chem_mixer	Destroy	code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:29		yes	full	proc
-proc	/obj/item/storage/portable_chem_mixer	add_context	code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:34	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/storage/portable_chem_mixer	add_context	code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:34	source,context,held_item,user	yes	full	proc
 proc	/obj/item/storage/portable_chem_mixer	examine	code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:51	user	yes	full	proc
 proc	/obj/item/storage/portable_chem_mixer	update_icon_state	code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:63		yes	full	proc
 proc	/obj/item/storage/portable_chem_mixer	Entered	code/modules/reagents/chemistry/machinery/portable_chem_mixer.dm:73	arrived,old_loc,old_locs	yes	full	proc
@@ -66282,7 +66282,7 @@ proc	/obj/item/melee/energy/sword/pirate	Initialize	code/game/objects/items/weap
 type	/obj/item/melee/energy/sword/surplus	/obj/item/melee/energy/sword	code/game/objects/items/weaponry/melee/energy.dm:393	live	obj_item_melee_energy_sword_surplus	1	0
 proc	/obj/item/melee/energy/sword/surplus	Initialize	code/game/objects/items/weaponry/melee/energy.dm:423	mapload	yes	full	proc
 proc	/obj/item/melee/energy/sword/surplus	examine	code/game/objects/items/weaponry/melee/energy.dm:439	user	yes	full	proc
-proc	/obj/item/melee/energy/sword/surplus	add_context	code/game/objects/items/weaponry/melee/energy.dm:448	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/melee/energy/sword/surplus	add_context	code/game/objects/items/weaponry/melee/energy.dm:448	source,context,held_item,user	yes	full	proc
 proc	/obj/item/melee/energy/sword/surplus	pre_attack	code/game/objects/items/weaponry/melee/energy.dm:458	target,user,modifiers,attack_modifiers	yes	full	proc
 proc	/obj/item/melee/energy/sword/surplus	attack_self_secondary	code/game/objects/items/weaponry/melee/energy.dm:485	user,modifiers	yes	full	proc
 proc	/obj/item/melee/energy/sword/surplus	afterattack	code/game/objects/items/weaponry/melee/energy.dm:507	target,user,modifiers,attack_modifiers	yes	full	proc
@@ -66677,7 +66677,7 @@ proc	/obj/item/card/id/advanced/debug	Initialize	code/game/objects/items/cards_i
 proc	/obj/item/card/id/advanced/debug	alt_click_can_use_id	code/game/objects/items/cards_ids.dm:1522	user	yes	full	proc
 proc	/obj/item/card/id/advanced/debug	can_be_used_in_payment	code/game/objects/items/cards_ids.dm:1530	user	yes	full	proc
 type	/obj/item/card/id/advanced/prisoner	/obj/item/card/id/advanced	code/game/objects/items/cards_ids.dm:1539	live	obj_item_card_id_advanced_prisoner	1	0
-proc	/obj/item/card/id/advanced/prisoner	add_context	code/game/objects/items/cards_ids.dm:1560	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/card/id/advanced/prisoner	add_context	code/game/objects/items/cards_ids.dm:1560	source,context,held_item,user	yes	full	proc
 proc	/obj/item/card/id/advanced/prisoner	item_interaction	code/game/objects/items/cards_ids.dm:1566	user,tool,modifiers	yes	full	proc
 proc	/obj/item/card/id/advanced/prisoner	set_sentence_time	code/game/objects/items/cards_ids.dm:1574	user,our_card	yes	full	proc root
 proc	/obj/item/card/id/advanced/prisoner	start_timer	code/game/objects/items/cards_ids.dm:1599		yes	full	proc root
@@ -66694,7 +66694,7 @@ type	/obj/item/card/id/advanced/prisoner/seven	/obj/item/card/id/advanced/prison
 type	/obj/item/card/id/advanced/mining	/obj/item/card/id/advanced	code/game/objects/items/cards_ids.dm:1666	live	obj_item_card_id_advanced_mining	0	0
 type	/obj/item/card/id/advanced/highlander	/obj/item/card/id/advanced	code/game/objects/items/cards_ids.dm:1670	live	obj_item_card_id_advanced_highlander	0	0
 type	/obj/item/card/id/advanced/plainclothes	/obj/item/card/id/advanced	code/game/objects/items/cards_ids.dm:1680	live	obj_item_card_id_advanced_plainclothes	1	0
-proc	/obj/item/card/id/advanced/plainclothes	add_context	code/game/objects/items/cards_ids.dm:1684	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/card/id/advanced/plainclothes	add_context	code/game/objects/items/cards_ids.dm:1684	source,context,held_item,user	yes	full	proc
 proc	/obj/item/card/id/advanced/plainclothes	examine	code/game/objects/items/cards_ids.dm:1690	user	yes	full	proc
 proc	/obj/item/card/id/advanced/plainclothes	attack_self	code/game/objects/items/cards_ids.dm:1697	user	yes	full	proc
 proc	/obj/item/card/id/advanced/plainclothes	update_label	code/game/objects/items/cards_ids.dm:1711		yes	full	proc
@@ -68819,8 +68819,8 @@ proc	/obj/item/reagent_containers/cup/glass/drinkingglass/shotglass	update_name	
 proc	/obj/item/reagent_containers/cup/glass/drinkingglass/shotglass	update_desc	code/modules/reagents/reagent_containers/cups/drinkingglass.dm:96	updates	yes	full	proc
 type	/obj/item/reagent_containers/cup/glass/bottle	/obj/item/reagent_containers/cup/glass	code/modules/reagents/reagent_containers/cups/glassbottle.dm:8	live	obj_item_reagent_containers_cup_glass_bottle	1	1
 proc	/obj/item/reagent_containers/cup/glass/bottle	Initialize	code/modules/reagents/reagent_containers/cups/glassbottle.dm:33	mapload,vol	yes	full	proc
-proc	/obj/item/reagent_containers/cup/glass/bottle	add_context	code/modules/reagents/reagent_containers/cups/glassbottle.dm:39	source,context,held_item,user	stub	deferred	proc
-proc	/obj/item/reagent_containers/cup/glass/bottle	add_item_context	code/modules/reagents/reagent_containers/cups/glassbottle.dm:47	source,context,target,user	stub	deferred	proc
+proc	/obj/item/reagent_containers/cup/glass/bottle	add_context	code/modules/reagents/reagent_containers/cups/glassbottle.dm:39	source,context,held_item,user	yes	full	proc
+proc	/obj/item/reagent_containers/cup/glass/bottle	add_item_context	code/modules/reagents/reagent_containers/cups/glassbottle.dm:47	source,context,target,user	yes	full	proc
 proc	/obj/item/reagent_containers/cup/glass/bottle	on_reagent_change	code/modules/reagents/reagent_containers/cups/glassbottle.dm:53	holder	yes	full	proc
 proc	/obj/item/reagent_containers/cup/glass/bottle	Exited	code/modules/reagents/reagent_containers/cups/glassbottle.dm:60	gone,newloc	yes	full	proc
 proc	/obj/item/reagent_containers/cup/glass/bottle	used_in_craft	code/modules/reagents/reagent_containers/cups/glassbottle.dm:67	result,current_recipe	yes	full	proc
@@ -69575,8 +69575,8 @@ type	/obj/item/toy/crayon/rainbow	/obj/item/toy/crayon	code/game/objects/items/c
 proc	/obj/item/toy/crayon/rainbow	interact_with_atom	code/game/objects/items/crayons.dm:722	interacting_with,user,modifiers	yes	full	proc
 type	/obj/item/toy/crayon/spraycan	/obj/item/toy/crayon	code/game/objects/items/crayons.dm:770	live	obj_item_toy_crayon_spraycan	1	1
 proc	/obj/item/toy/crayon/spraycan	Initialize	code/game/objects/items/crayons.dm:807	mapload	yes	full	proc
-proc	/obj/item/toy/crayon/spraycan	add_context	code/game/objects/items/crayons.dm:822	source,context,held_item,user	stub	deferred	proc
-proc	/obj/item/toy/crayon/spraycan	add_item_context	code/game/objects/items/crayons.dm:833	source,context,target,user	stub	deferred	proc
+proc	/obj/item/toy/crayon/spraycan	add_context	code/game/objects/items/crayons.dm:822	source,context,held_item,user	yes	full	proc
+proc	/obj/item/toy/crayon/spraycan	add_item_context	code/game/objects/items/crayons.dm:833	source,context,target,user	yes	full	proc
 proc	/obj/item/toy/crayon/spraycan	isValidSurface	code/game/objects/items/crayons.dm:849	surface	yes	full	proc
 proc	/obj/item/toy/crayon/spraycan	suicide_act	code/game/objects/items/crayons.dm:852	user	yes	full	proc
 proc	/obj/item/toy/crayon/spraycan	examine	code/game/objects/items/crayons.dm:871	user	yes	full	proc
@@ -69876,7 +69876,7 @@ type	/obj/item/toy/cards/cardhand	/obj/item/toy/cards	code/modules/cards/cardhan
 proc	/obj/item/toy/cards/cardhand	Initialize	code/modules/cards/cardhand.dm:9	mapload	yes	full	proc
 proc	/obj/item/toy/cards/cardhand	suicide_act	code/modules/cards/cardhand.dm:15	user	yes	full	proc
 proc	/obj/item/toy/cards/cardhand	examine	code/modules/cards/cardhand.dm:20	user	yes	full	proc
-proc	/obj/item/toy/cards/cardhand	add_context	code/modules/cards/cardhand.dm:38	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/toy/cards/cardhand	add_context	code/modules/cards/cardhand.dm:38	source,context,held_item,user	yes	full	proc
 proc	/obj/item/toy/cards/cardhand	attack_self	code/modules/cards/cardhand.dm:55	user	yes	full	proc
 proc	/obj/item/toy/cards/cardhand	check_menu	code/modules/cards/cardhand.dm:78	user	yes	full	proc root
 proc	/obj/item/toy/cards/cardhand	item_interaction	code/modules/cards/cardhand.dm:81	user,tool,modifiers	yes	full	proc
@@ -69886,7 +69886,7 @@ proc	/obj/item/toy/cards/deck	Initialize	code/modules/cards/deck/deck.dm:32	mapl
 proc	/obj/item/toy/cards/deck	initialize_cards	code/modules/cards/deck/deck.dm:44		yes	full	proc root
 proc	/obj/item/toy/cards/deck	suicide_act	code/modules/cards/deck/deck.dm:55	user	yes	full	proc
 proc	/obj/item/toy/cards/deck	examine	code/modules/cards/deck/deck.dm:60	user	yes	full	proc
-proc	/obj/item/toy/cards/deck	add_context	code/modules/cards/deck/deck.dm:76	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/toy/cards/deck	add_context	code/modules/cards/deck/deck.dm:76	source,context,held_item,user	yes	full	proc
 proc	/obj/item/toy/cards/deck	shuffle_cards	code/modules/cards/deck/deck.dm:105	user	yes	full	proc root
 proc	/obj/item/toy/cards/deck	get_top_card	code/modules/cards/deck/deck.dm:117	user	yes	full	proc root
 proc	/obj/item/toy/cards/deck	CardgameEvent	code/modules/cards/deck/deck.dm:125	dealer	yes	full	proc root
@@ -69924,7 +69924,7 @@ proc	/obj/item/toy/cards/deck/wizoff	initialize_cards	code/modules/cards/deck/wi
 type	/obj/item/toy/singlecard	/obj/item/toy	code/modules/cards/singlecard.dm:2	live	obj_item_toy_singlecard	1	0
 proc	/obj/item/toy/singlecard	Initialize	code/modules/cards/singlecard.dm:31	mapload,cardname,parent_deck	yes	full	proc
 proc	/obj/item/toy/singlecard	examine	code/modules/cards/singlecard.dm:56	user	yes	full	proc
-proc	/obj/item/toy/singlecard	add_context	code/modules/cards/singlecard.dm:74	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/toy/singlecard	add_context	code/modules/cards/singlecard.dm:74	source,context,held_item,user	yes	full	proc
 proc	/obj/item/toy/singlecard	suicide_act	code/modules/cards/singlecard.dm:104	user	yes	full	proc
 proc	/obj/item/toy/singlecard	Flip	code/modules/cards/singlecard.dm:115	is_face_up	yes	full	proc root
 proc	/obj/item/toy/singlecard	getMarkedColor	code/modules/cards/singlecard.dm:130	user	yes	full	proc root
@@ -69980,7 +69980,7 @@ type	/obj/item/stamp/syndicate	/obj/item/stamp	code/modules/paperwork/stamps.dm:
 type	/obj/item/book	/obj/item	code/modules/library/book.dm:2	live	obj_item_book	1	1
 proc	/obj/item/book	Initialize	code/modules/library/book.dm:35	mapload	yes	full	proc
 proc	/obj/item/book	examine	code/modules/library/book.dm:43	user	yes	full	proc
-proc	/obj/item/book	add_context	code/modules/library/book.dm:48	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/book	add_context	code/modules/library/book.dm:48	source,context,held_item,user	yes	full	proc
 proc	/obj/item/book	get_attack_self_context	code/modules/library/book.dm:71	user	yes	full	proc root
 proc	/obj/item/book	ui_static_data	code/modules/library/book.dm:74	user	yes	full	proc
 proc	/obj/item/book	ui_interact	code/modules/library/book.dm:81	user,ui	yes	full	proc
@@ -73196,8 +73196,8 @@ type	/obj/item/stack/candela_beacon/ten	/obj/item/stack/candela_beacon	code/modu
 type	/obj/item/stack/candela_beacon/thirty	/obj/item/stack/candela_beacon	code/modules/mining/equipment/candela_network/candela_beacons.dm:96	live	obj_item_stack_candela_beacon_thirty	0	0
 type	/obj/item/stack/ducts	/obj/item/stack	code/modules/plumbing/ducts.dm:261	live	obj_item_stack_ducts	1	1
 proc	/obj/item/stack/ducts	Initialize	code/modules/plumbing/ducts.dm:278	mapload,new_amount,merge,mat_override,mat_amt	yes	full	proc
-proc	/obj/item/stack/ducts	add_context	code/modules/plumbing/ducts.dm:287	source,context,held_item,user	stub	deferred	proc
-proc	/obj/item/stack/ducts	add_item_context	code/modules/plumbing/ducts.dm:293	source,context,target,user	stub	deferred	proc
+proc	/obj/item/stack/ducts	add_context	code/modules/plumbing/ducts.dm:287	source,context,held_item,user	yes	full	proc
+proc	/obj/item/stack/ducts	add_item_context	code/modules/plumbing/ducts.dm:293	source,context,target,user	yes	full	proc
 proc	/obj/item/stack/ducts	examine	code/modules/plumbing/ducts.dm:299	user	yes	full	proc
 proc	/obj/item/stack/ducts	attack_self	code/modules/plumbing/ducts.dm:304	user	yes	full	proc
 proc	/obj/item/stack/ducts	wrench_act	code/modules/plumbing/ducts.dm:317	user,tool	yes	full	proc
@@ -74727,7 +74727,7 @@ proc	/obj/item/goliath_infuser_hammer	attack	code/game/machinery/dna_infuser/org
 proc	/obj/item/goliath_infuser_hammer	nemesis_effects	code/game/machinery/dna_infuser/organ_sets/goliath_organs.dm:159	user,target	yes	full	proc root
 type	/obj/item/newspaper	/obj/item	code/game/machinery/newscaster/newspaper.dm:7	live	obj_item_newspaper	1	1
 proc	/obj/item/newspaper	Initialize	code/game/machinery/newscaster/newspaper.dm:39	mapload	yes	full	proc
-proc	/obj/item/newspaper	add_context	code/game/machinery/newscaster/newspaper.dm:60	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/newspaper	add_context	code/game/machinery/newscaster/newspaper.dm:60	source,context,held_item,user	yes	full	proc
 proc	/obj/item/newspaper	close_paper_ui	code/game/machinery/newscaster/newspaper.dm:69		yes	full	proc root
 proc	/obj/item/newspaper	suicide_act	code/game/machinery/newscaster/newspaper.dm:73	user	stub	deferred	proc
 proc	/obj/item/newspaper	item_interaction	code/game/machinery/newscaster/newspaper.dm:85	user,tool,modifiers	yes	full	proc
@@ -75659,7 +75659,7 @@ proc	/obj/item/machine_remote	equipped	code/game/objects/items/machine_wand.dm:2
 proc	/obj/item/machine_remote	dropped	code/game/objects/items/machine_wand.dm:33	user,silent	yes	full	proc
 proc	/obj/item/machine_remote	Destroy	code/game/objects/items/machine_wand.dm:39	force	yes	full	proc
 proc	/obj/item/machine_remote	examine	code/game/objects/items/machine_wand.dm:46	user	yes	full	proc
-proc	/obj/item/machine_remote	add_context	code/game/objects/items/machine_wand.dm:51	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/machine_remote	add_context	code/game/objects/items/machine_wand.dm:51	source,context,held_item,user	yes	full	proc
 proc	/obj/item/machine_remote	on_control_destroy	code/game/objects/items/machine_wand.dm:58	source	yes	full	proc root
 proc	/obj/item/machine_remote	ui_interact	code/game/objects/items/machine_wand.dm:62	user,ui	yes	full	proc
 proc	/obj/item/machine_remote	ui_act	code/game/objects/items/machine_wand.dm:73	action,params,ui,state	yes	full	proc
@@ -75871,7 +75871,7 @@ proc	/obj/item/pet_carrier	container_resist_act	code/game/objects/items/pet_carr
 proc	/obj/item/pet_carrier	update_icon_state	code/game/objects/items/pet_carrier.dm:166		yes	full	proc
 proc	/obj/item/pet_carrier	update_overlays	code/game/objects/items/pet_carrier.dm:173		yes	full	proc
 proc	/obj/item/pet_carrier	mouse_drop_dragged	code/game/objects/items/pet_carrier.dm:178	over_atom,user,src_location,over_location,params	yes	full	proc
-proc	/obj/item/pet_carrier	add_context	code/game/objects/items/pet_carrier.dm:185	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/pet_carrier	add_context	code/game/objects/items/pet_carrier.dm:185	source,context,held_item,user	yes	full	proc
 proc	/obj/item/pet_carrier	load_occupant	code/game/objects/items/pet_carrier.dm:195	user,target	yes	full	proc root
 proc	/obj/item/pet_carrier	add_occupant	code/game/objects/items/pet_carrier.dm:214	occupant	yes	full	proc root
 proc	/obj/item/pet_carrier	remove_occupant	code/game/objects/items/pet_carrier.dm:221	occupant,new_turf	yes	full	proc root
@@ -76722,7 +76722,7 @@ proc	/obj/item/earthcracker	attack_self	code/game/objects/items/devices/earthcra
 proc	/obj/item/earthcracker	attack_hand	code/game/objects/items/devices/earthcracker.dm:34	user,modifiers	yes	full	proc
 proc	/obj/item/earthcracker	update_icon_state	code/game/objects/items/devices/earthcracker.dm:57		yes	full	proc
 proc	/obj/item/earthcracker	wrench_act	code/game/objects/items/devices/earthcracker.dm:67	user,tool	yes	full	proc
-proc	/obj/item/earthcracker	add_context	code/game/objects/items/devices/earthcracker.dm:85	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/earthcracker	add_context	code/game/objects/items/devices/earthcracker.dm:85	source,context,held_item,user	yes	full	proc
 proc	/obj/item/earthcracker	examine	code/game/objects/items/devices/earthcracker.dm:94	user	yes	full	proc
 proc	/obj/item/earthcracker	handle_arming	code/game/objects/items/devices/earthcracker.dm:101	user	yes	full	proc root
 proc	/obj/item/earthcracker	strike_the_earth	code/game/objects/items/devices/earthcracker.dm:126		yes	full	proc root
@@ -77096,7 +77096,7 @@ type	/obj/item/shadowcloak	/obj/item	code/game/objects/items/devices/traitordevi
 type	/obj/item/shadowcloak/weaker	/obj/item/shadowcloak	code/game/objects/items/devices/traitordevices.dm:311	live	obj_item_shadowcloak_weaker	0	0
 type	/obj/item/jammer	/obj/item	code/game/objects/items/devices/traitordevices.dm:324	live	obj_item_jammer	1	0
 proc	/obj/item/jammer	Initialize	code/game/objects/items/devices/traitordevices.dm:340	mapload	yes	full	proc
-proc	/obj/item/jammer	add_context	code/game/objects/items/devices/traitordevices.dm:344	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/jammer	add_context	code/game/objects/items/devices/traitordevices.dm:344	source,context,held_item,user	yes	full	proc
 proc	/obj/item/jammer	attack_self	code/game/objects/items/devices/traitordevices.dm:349	user,modifiers	yes	full	proc
 proc	/obj/item/jammer	attack_self_secondary	code/game/objects/items/devices/traitordevices.dm:361	user,modifiers	yes	full	proc
 proc	/obj/item/jammer	interact_with_atom	code/game/objects/items/devices/traitordevices.dm:375	interacting_with,user,modifiers	yes	full	proc
@@ -77171,7 +77171,7 @@ proc	/obj/item/pen/uplink	Initialize	code/modules/uplink/uplink_devices.dm:93	ma
 type	/obj/item/camera	/obj/item	code/modules/photography/camera/camera.dm:2	live	obj_item_camera	1	1
 proc	/obj/item/camera	Initialize	code/modules/photography/camera/camera.dm:59	mapload	yes	full	proc
 proc	/obj/item/camera	Destroy	code/modules/photography/camera/camera.dm:74	force	yes	full	proc
-proc	/obj/item/camera	add_context	code/modules/photography/camera/camera.dm:80	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/camera	add_context	code/modules/photography/camera/camera.dm:80	source,context,held_item,user	yes	full	proc
 proc	/obj/item/camera	examine	code/modules/photography/camera/camera.dm:98	user	yes	full	proc
 proc	/obj/item/camera	Exited	code/modules/photography/camera/camera.dm:110	gone,direction	yes	full	proc
 proc	/obj/item/camera	adjust_zoom	code/modules/photography/camera/camera.dm:123	desired_x,desired_y,user	yes	full	proc root
@@ -77228,8 +77228,8 @@ type	/obj/item/transfer_valve	/obj/item	code/game/objects/items/devices/transfer
 proc	/obj/item/transfer_valve	Initialize	code/game/objects/items/devices/transfer_valve.dm:25	mapload	yes	full	proc
 proc	/obj/item/transfer_valve	Destroy	code/game/objects/items/devices/transfer_valve.dm:32		yes	full	proc
 proc	/obj/item/transfer_valve	examine	code/game/objects/items/devices/transfer_valve.dm:36	user	yes	full	proc
-proc	/obj/item/transfer_valve	add_context	code/game/objects/items/devices/transfer_valve.dm:50	source,context,held_item,user	stub	deferred	proc
-proc	/obj/item/transfer_valve	add_item_context	code/game/objects/items/devices/transfer_valve.dm:62	source,context,target,user	stub	deferred	proc
+proc	/obj/item/transfer_valve	add_context	code/game/objects/items/devices/transfer_valve.dm:50	source,context,held_item,user	yes	full	proc
+proc	/obj/item/transfer_valve	add_item_context	code/game/objects/items/devices/transfer_valve.dm:62	source,context,target,user	yes	full	proc
 proc	/obj/item/transfer_valve	click_alt	code/game/objects/items/devices/transfer_valve.dm:70	user	yes	full	proc
 proc	/obj/item/transfer_valve	IsAssemblyHolder	code/game/objects/items/devices/transfer_valve.dm:82		yes	full	proc
 proc	/obj/item/transfer_valve	Exited	code/game/objects/items/devices/transfer_valve.dm:85	gone,direction	yes	full	proc
@@ -77259,7 +77259,7 @@ proc	/obj/item/transfer_valve	ready	code/game/objects/items/devices/transfer_val
 type	/obj/item/transfer_valve/fake	/obj/item/transfer_valve	code/game/objects/items/devices/transfer_valve.dm:428	live	obj_item_transfer_valve_fake	1	0
 proc	/obj/item/transfer_valve/fake	Initialize	code/game/objects/items/devices/transfer_valve.dm:428	mapload	yes	full	proc
 type	/obj/item/vaporizer	/obj/item	code/game/objects/items/devices/vaporizer.dm:6	live	obj_item_vaporizer	1	0
-proc	/obj/item/vaporizer	add_context	code/game/objects/items/devices/vaporizer.dm:28	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/vaporizer	add_context	code/game/objects/items/devices/vaporizer.dm:28	source,context,held_item,user	yes	full	proc
 proc	/obj/item/vaporizer	examine	code/game/objects/items/devices/vaporizer.dm:34	user	yes	full	proc
 proc	/obj/item/vaporizer	Initialize	code/game/objects/items/devices/vaporizer.dm:43	mapload	yes	full	proc
 proc	/obj/item/vaporizer	Destroy	code/game/objects/items/devices/vaporizer.dm:51		yes	full	proc
@@ -77282,7 +77282,7 @@ proc	/obj/item/boombox	click_alt_secondary	code/game/objects/items/devices/boomb
 proc	/obj/item/boombox	item_interaction	code/game/objects/items/devices/boombox/boombox.dm:58	user,tool,modifiers	yes	full	proc
 proc	/obj/item/boombox	attack_hand	code/game/objects/items/devices/boombox/boombox.dm:74	user,modifiers	yes	full	proc
 proc	/obj/item/boombox	attack_self	code/game/objects/items/devices/boombox/boombox.dm:81	user,modifiers	yes	full	proc
-proc	/obj/item/boombox	add_context	code/game/objects/items/devices/boombox/boombox.dm:88	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/boombox	add_context	code/game/objects/items/devices/boombox/boombox.dm:88	source,context,held_item,user	yes	full	proc
 proc	/obj/item/boombox	update_icon_state	code/game/objects/items/devices/boombox/boombox.dm:95		yes	full	proc
 proc	/obj/item/boombox	mouse_drop_dragged	code/game/objects/items/devices/boombox/boombox.dm:99	over,user,src_location,over_location,params	yes	full	proc
 proc	/obj/item/boombox	display_radial_menu	code/game/objects/items/devices/boombox/boombox.dm:106	user	yes	full	proc root
@@ -77731,7 +77731,7 @@ type	/obj/item/analyzer/drone	/obj/item/analyzer	code/modules/mob/living/basic/d
 type	/obj/item/plant_analyzer	/obj/item	code/game/objects/items/devices/scanners/plant_analyzer.dm:5	live	obj_item_plant_analyzer	1	1
 proc	/obj/item/plant_analyzer	Initialize	code/game/objects/items/devices/scanners/plant_analyzer.dm:28	mapload	yes	full	proc
 proc	/obj/item/plant_analyzer	Destroy	code/game/objects/items/devices/scanners/plant_analyzer.dm:32		yes	full	proc
-proc	/obj/item/plant_analyzer	add_item_context	code/game/objects/items/devices/scanners/plant_analyzer.dm:36	source,context,target	stub	deferred	proc
+proc	/obj/item/plant_analyzer	add_item_context	code/game/objects/items/devices/scanners/plant_analyzer.dm:36	source,context,target	yes	full	proc
 proc	/obj/item/plant_analyzer	interact	code/game/objects/items/devices/scanners/plant_analyzer.dm:64	user	yes	full	proc
 proc	/obj/item/plant_analyzer	interact_with_atom	code/game/objects/items/devices/scanners/plant_analyzer.dm:71	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/plant_analyzer	interact_with_atom_secondary	code/game/objects/items/devices/scanners/plant_analyzer.dm:84	interacting_with,user,modifiers	yes	full	proc
@@ -78382,7 +78382,7 @@ type	/obj/item/borg/projectile_dampen/debug	/obj/item/borg/projectile_dampen	cod
 type	/obj/item/borg/cyborg_omnitool	/obj/item/borg	code/game/objects/items/robot/items/tools.dm:162	live	obj_item_borg_cyborg_omnitool	1	0
 proc	/obj/item/borg/cyborg_omnitool	Initialize	code/game/objects/items/robot/items/tools.dm:176	mapload	yes	full	proc
 proc	/obj/item/borg/cyborg_omnitool	Destroy	code/game/objects/items/robot/items/tools.dm:180	force	yes	full	proc
-proc	/obj/item/borg/cyborg_omnitool	add_context	code/game/objects/items/robot/items/tools.dm:189	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/borg/cyborg_omnitool	add_context	code/game/objects/items/robot/items/tools.dm:189	source,context,held_item,user	yes	full	proc
 proc	/obj/item/borg/cyborg_omnitool	set_internal_tool	code/game/objects/items/robot/items/tools.dm:203	tool	yes	full	proc root
 proc	/obj/item/borg/cyborg_omnitool	get_all_tool_behaviours	code/game/objects/items/robot/items/tools.dm:212		yes	full	proc
 proc	/obj/item/borg/cyborg_omnitool	get_proxy_attacker_for	code/game/objects/items/robot/items/tools.dm:218	target,user	yes	full	proc
@@ -79412,8 +79412,8 @@ proc	/obj/item/throwing_star/stamina/ninja	throw_impact	code/modules/mod/modules
 type	/obj/item/throwing_star/toy	/obj/item/throwing_star	code/game/objects/items/weaponry/ranged/throwing_star.dm:40	live	obj_item_throwing_star_toy	0	0
 type	/obj/item/bedsheet	/obj/item	code/game/objects/structures/bedsheet_bin.dm:8	live	obj_item_bedsheet	1	1
 proc	/obj/item/bedsheet	Initialize	code/game/objects/structures/bedsheet_bin.dm:40	mapload	yes	full	proc
-proc	/obj/item/bedsheet	add_context	code/game/objects/structures/bedsheet_bin.dm:50	source,context,held_item,user	stub	deferred	proc
-proc	/obj/item/bedsheet	add_item_context	code/game/objects/structures/bedsheet_bin.dm:57	source,context,target	stub	deferred	proc
+proc	/obj/item/bedsheet	add_context	code/game/objects/structures/bedsheet_bin.dm:50	source,context,held_item,user	yes	full	proc
+proc	/obj/item/bedsheet	add_item_context	code/game/objects/structures/bedsheet_bin.dm:57	source,context,target	yes	full	proc
 proc	/obj/item/bedsheet	interact_with_atom_secondary	code/game/objects/structures/bedsheet_bin.dm:64	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/bedsheet	item_interaction	code/game/objects/structures/bedsheet_bin.dm:79	user,tool,modifiers	yes	full	proc
 proc	/obj/item/bedsheet	attack_self	code/game/objects/structures/bedsheet_bin.dm:96	user	yes	full	proc
@@ -79565,7 +79565,7 @@ type	/obj/item/chair/plastic	/obj/item/chair	code/game/objects/structures/beds_c
 type	/obj/item/chair/musical	/obj/item/chair	code/game/objects/structures/beds_chairs/chair.dm:688	live	obj_item_chair_musical	0	0
 type	/obj/item/syndicrate_key	/obj/item	code/game/objects/structures/crates_lockers/crates/syndicrate.dm:75	live	obj_item_syndicrate_key	1	0
 proc	/obj/item/syndicrate_key	Initialize	code/game/objects/structures/crates_lockers/crates/syndicrate.dm:81	mapload	yes	full	proc
-proc	/obj/item/syndicrate_key	add_item_context	code/game/objects/structures/crates_lockers/crates/syndicrate.dm:85	source,context,target,user	stub	deferred	proc
+proc	/obj/item/syndicrate_key	add_item_context	code/game/objects/structures/crates_lockers/crates/syndicrate.dm:85	source,context,target,user	yes	full	proc
 type	/obj/item/plunger	/obj/item	code/game/objects/structures/lavaland/geyser.dm:130	live	obj_item_plunger	1	1
 proc	/obj/item/plunger	attack_atom	code/game/objects/structures/lavaland/geyser.dm:152	attacked_obj,user,modifiers,attack_modifiers	yes	full	proc
 proc	/obj/item/plunger	throw_impact	code/game/objects/structures/lavaland/geyser.dm:160	hit_atom,tt	yes	full	proc
@@ -80012,7 +80012,7 @@ type	/obj/item/grown/shrub	/obj/item/grown	code/modules/hydroponics/grown/hedges
 proc	/obj/item/grown/shrub	attack_self	code/modules/hydroponics/grown/hedges.dm:24	user	yes	full	proc
 type	/obj/item/grown/log	/obj/item/grown	code/modules/hydroponics/grown/towercap.dm:34	live	obj_item_grown_log	1	0
 proc	/obj/item/grown/log	Initialize	code/modules/hydroponics/grown/towercap.dm:60	mapload,new_seed	yes	full	proc
-proc	/obj/item/grown/log	add_context	code/modules/hydroponics/grown/towercap.dm:66	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/grown/log	add_context	code/modules/hydroponics/grown/towercap.dm:66	source,context,held_item,user	yes	full	proc
 proc	/obj/item/grown/log	item_interaction	code/modules/hydroponics/grown/towercap.dm:87	user,tool,modifiers	yes	full	proc
 proc	/obj/item/grown/log	CheckAccepted	code/modules/hydroponics/grown/towercap.dm:110	I	yes	full	proc root
 type	/obj/item/grown/log/bamboo	/obj/item/grown/log	code/modules/hydroponics/grown/sugarcane.dm:50	live	obj_item_grown_log_bamboo	1	0
@@ -80688,7 +80688,7 @@ proc	/obj/item/modular_computer	ui_close	code/modules/modular_computers/computer
 type	/obj/item/modular_computer/laptop	/obj/item/modular_computer	code/modules/modular_computers/computers/item/laptop.dm:2	live	obj_item_modular_computer_laptop	1	1
 proc	/obj/item/modular_computer/laptop	Initialize	code/modules/modular_computers/computers/item/laptop.dm:28	mapload	yes	full	proc
 proc	/obj/item/modular_computer/laptop	examine	code/modules/modular_computers/computers/item/laptop.dm:35	user	yes	full	proc
-proc	/obj/item/modular_computer/laptop	add_context	code/modules/modular_computers/computers/item/laptop.dm:40	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/modular_computer/laptop	add_context	code/modules/modular_computers/computers/item/laptop.dm:40	source,context,held_item,user	yes	full	proc
 proc	/obj/item/modular_computer/laptop	on_speed_potioned	code/modules/modular_computers/computers/item/laptop.dm:51	source	yes	full	proc root
 proc	/obj/item/modular_computer/laptop	update_icon_state	code/modules/modular_computers/computers/item/laptop.dm:56		yes	full	proc
 proc	/obj/item/modular_computer/laptop	update_overlays	code/modules/modular_computers/computers/item/laptop.dm:62		yes	full	proc
@@ -80859,7 +80859,7 @@ proc	/obj/item/universal_scanner	attack_self_secondary	code/modules/cargo/univer
 proc	/obj/item/universal_scanner	item_ctrl_click	code/modules/cargo/universal_scanner.dm:132	user	yes	full	proc
 proc	/obj/item/universal_scanner	click_alt	code/modules/cargo/universal_scanner.dm:139	user	yes	full	proc
 proc	/obj/item/universal_scanner	examine	code/modules/cargo/universal_scanner.dm:149	user	yes	full	proc
-proc	/obj/item/universal_scanner	add_context	code/modules/cargo/universal_scanner.dm:161	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/universal_scanner	add_context	code/modules/cargo/universal_scanner.dm:161	source,context,held_item,user	yes	full	proc
 proc	/obj/item/universal_scanner	export_scan	code/modules/cargo/universal_scanner.dm:177	target,user	yes	full	proc root
 proc	/obj/item/universal_scanner	price_tag	code/modules/cargo/universal_scanner.dm:253	target,user	yes	full	proc root
 proc	/obj/item/universal_scanner	check_menu	code/modules/cargo/universal_scanner.dm:265	user	yes	full	proc root
@@ -81138,7 +81138,7 @@ proc	/obj/item/survivalcapsule	yote_nearby	code/modules/mining/equipment/surviva
 proc	/obj/item/survivalcapsule	trigger_admin_alert	code/modules/mining/equipment/survival_pod.dm:126	triggerer,trigger_loc	yes	full	proc root
 type	/obj/item/survivalcapsule/fishing	/obj/item/survivalcapsule	code/modules/fishing/fishing_equipment.dm:590	live	obj_item_survivalcapsule_fishing	1	0
 proc	/obj/item/survivalcapsule/fishing	Initialize	code/modules/fishing/fishing_equipment.dm:600	mapload	yes	full	proc
-proc	/obj/item/survivalcapsule/fishing	add_context	code/modules/fishing/fishing_equipment.dm:606	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/survivalcapsule/fishing	add_context	code/modules/fishing/fishing_equipment.dm:606	source,context,held_item,user	yes	full	proc
 proc	/obj/item/survivalcapsule/fishing	examine	code/modules/fishing/fishing_equipment.dm:611	user	yes	full	proc
 proc	/obj/item/survivalcapsule/fishing	examine_more	code/modules/fishing/fishing_equipment.dm:615	user	yes	full	proc
 proc	/obj/item/survivalcapsule/fishing	emag_act	code/modules/fishing/fishing_equipment.dm:619	user,emag_card	yes	full	proc
@@ -81544,7 +81544,7 @@ proc	/obj/item/pizzabox	examine	code/modules/food_and_drinks/pizzabox.dm:288	use
 proc	/obj/item/pizzabox	disperse_pizzas	code/modules/food_and_drinks/pizzabox.dm:296		yes	full	proc root
 proc	/obj/item/pizzabox	Exited	code/modules/food_and_drinks/pizzabox.dm:315	gone,direction	yes	full	proc
 proc	/obj/item/pizzabox	unprocess	code/modules/food_and_drinks/pizzabox.dm:322		yes	full	proc root
-proc	/obj/item/pizzabox	add_context	code/modules/food_and_drinks/pizzabox.dm:432	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/pizzabox	add_context	code/modules/food_and_drinks/pizzabox.dm:432	source,context,held_item,user	yes	full	proc
 type	/obj/item/pizzabox/bomb	/obj/item/pizzabox	code/modules/food_and_drinks/pizzabox.dm:328	live	obj_item_pizzabox_bomb	1	0
 proc	/obj/item/pizzabox/bomb	Initialize	code/modules/food_and_drinks/pizzabox.dm:328	mapload	yes	full	proc
 type	/obj/item/pizzabox/bomb/armed	/obj/item/pizzabox/bomb	code/modules/food_and_drinks/pizzabox.dm:338	live	obj_item_pizzabox_bomb_armed	0	0
@@ -81752,8 +81752,8 @@ proc	/obj/item/language_manual/dronespeak_manual	attack	code/modules/language/_l
 proc	/obj/item/language_manual/dronespeak_manual	attack_self	code/modules/language/_language_manuals.dm:116	user	yes	full	proc
 type	/obj/item/barcodescanner	/obj/item	code/modules/library/barcode_scanner.dm:6	live	obj_item_barcodescanner	1	0
 proc	/obj/item/barcodescanner	Initialize	code/modules/library/barcode_scanner.dm:19	mapload	yes	full	proc
-proc	/obj/item/barcodescanner	add_item_context	code/modules/library/barcode_scanner.dm:24	source,context,target,user	stub	deferred	proc
-proc	/obj/item/barcodescanner	add_context	code/modules/library/barcode_scanner.dm:37	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/barcodescanner	add_item_context	code/modules/library/barcode_scanner.dm:24	source,context,target,user	yes	full	proc
+proc	/obj/item/barcodescanner	add_context	code/modules/library/barcode_scanner.dm:37	source,context,held_item,user	yes	full	proc
 proc	/obj/item/barcodescanner	interact_with_atom	code/modules/library/barcode_scanner.dm:43	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/barcodescanner	interact_with_book	code/modules/library/barcode_scanner.dm:48	target_book,user	yes	full	proc root
 proc	/obj/item/barcodescanner	attack_self	code/modules/library/barcode_scanner.dm:97	user	yes	full	proc
@@ -82318,7 +82318,7 @@ proc	/obj/item/slimepotion	interact_with_atom	code/modules/research/xenobiology/
 type	/obj/item/slimepotion/sentience	/obj/item/slimepotion	code/modules/research/xenobiology/xenobiology.dm:736	live	obj_item_slimepotion_sentience	1	0
 proc	/obj/item/slimepotion/sentience	examine	code/modules/research/xenobiology/xenobiology.dm:745	user	yes	full	proc
 proc	/obj/item/slimepotion/sentience	Initialize	code/modules/research/xenobiology/xenobiology.dm:749	mapload	yes	full	proc
-proc	/obj/item/slimepotion/sentience	add_context	code/modules/research/xenobiology/xenobiology.dm:753	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/slimepotion/sentience	add_context	code/modules/research/xenobiology/xenobiology.dm:753	source,context,held_item,user	yes	full	proc
 proc	/obj/item/slimepotion/sentience	click_alt	code/modules/research/xenobiology/xenobiology.dm:757	user	yes	full	proc
 proc	/obj/item/slimepotion/sentience	interact_with_atom	code/modules/research/xenobiology/xenobiology.dm:761	interacting_with,user,modifiers	yes	full	proc
 proc	/obj/item/slimepotion/sentience	on_poll_concluded	code/modules/research/xenobiology/xenobiology.dm:795	user,dumb_mob,ghost	yes	full	proc root
@@ -82581,7 +82581,7 @@ proc	/obj/item/clipboard	IsContainedAtomAccessible	code/modules/paperwork/clipbo
 type	/obj/item/inhand_desk_bell	/obj/item	code/modules/paperwork/desk_bell.dm:131	live	obj_item_inhand_desk_bell	1	0
 proc	/obj/item/inhand_desk_bell	Initialize	code/modules/paperwork/desk_bell.dm:140	mapload,bell	yes	full	proc
 proc	/obj/item/inhand_desk_bell	on_bell_gone	code/modules/paperwork/desk_bell.dm:153		yes	full	proc root
-proc	/obj/item/inhand_desk_bell	add_item_context	code/modules/paperwork/desk_bell.dm:159	source,context,target,user	stub	deferred	proc
+proc	/obj/item/inhand_desk_bell	add_item_context	code/modules/paperwork/desk_bell.dm:159	source,context,target,user	yes	full	proc
 proc	/obj/item/inhand_desk_bell	examine	code/modules/paperwork/desk_bell.dm:167	user	yes	full	proc
 proc	/obj/item/inhand_desk_bell	on_thrown	code/modules/paperwork/desk_bell.dm:170	user,target	yes	full	proc
 proc	/obj/item/inhand_desk_bell	Moved	code/modules/paperwork/desk_bell.dm:175	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
@@ -82593,8 +82593,8 @@ proc	/obj/item/folder	suicide_act	code/modules/paperwork/folders.dm:27	user	yes	
 proc	/obj/item/folder	Initialize	code/modules/paperwork/folders.dm:31	mapload	yes	full	proc
 proc	/obj/item/folder	Destroy	code/modules/paperwork/folders.dm:38		yes	full	proc
 proc	/obj/item/folder	examine	code/modules/paperwork/folders.dm:45		yes	full	proc
-proc	/obj/item/folder	add_item_context	code/modules/paperwork/folders.dm:50	source,context,target,user	stub	deferred	proc
-proc	/obj/item/folder	add_context	code/modules/paperwork/folders.dm:57	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/folder	add_item_context	code/modules/paperwork/folders.dm:50	source,context,target,user	yes	full	proc
+proc	/obj/item/folder	add_context	code/modules/paperwork/folders.dm:57	source,context,held_item,user	yes	full	proc
 proc	/obj/item/folder	remove_item	code/modules/paperwork/folders.dm:71	Item,user	yes	full	proc root
 proc	/obj/item/folder	attack_hand	code/modules/paperwork/folders.dm:78	user,modifiers	yes	full	proc
 proc	/obj/item/folder	update_overlays	code/modules/paperwork/folders.dm:84		yes	full	proc
@@ -82633,7 +82633,7 @@ proc	/obj/item/folder/biscuit	suicide_act	code/modules/paperwork/paper_biscuit.d
 proc	/obj/item/folder/biscuit	get_paper_overlay	code/modules/paperwork/paper_biscuit.dm:44		yes	full	proc
 proc	/obj/item/folder/biscuit	crack_check	code/modules/paperwork/paper_biscuit.dm:50	user	yes	full	proc root
 proc	/obj/item/folder/biscuit	examine	code/modules/paperwork/paper_biscuit.dm:56		yes	full	proc
-proc	/obj/item/folder/biscuit	add_context	code/modules/paperwork/paper_biscuit.dm:65	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/folder/biscuit	add_context	code/modules/paperwork/paper_biscuit.dm:65	source,context,held_item,user	yes	full	proc
 proc	/obj/item/folder/biscuit	remove_item	code/modules/paperwork/paper_biscuit.dm:72	item,user	yes	full	proc
 proc	/obj/item/folder/biscuit	attack_hand	code/modules/paperwork/paper_biscuit.dm:78	user,modifiers	yes	full	proc
 proc	/obj/item/folder/biscuit	interact_with_insertables	code/modules/paperwork/paper_biscuit.dm:84	interacting_with,user	yes	full	proc
@@ -82643,7 +82643,7 @@ type	/obj/item/folder/biscuit/confidential/spare_id_safe_code	/obj/item/folder/b
 type	/obj/item/folder/biscuit/confidential/emergency_spare_id_safe_code	/obj/item/folder/biscuit/confidential	code/modules/paperwork/paper_biscuit.dm:116	live	obj_item_folder_biscuit_confidential_emergency_spare_id_safe_code	0	0
 type	/obj/item/folder/biscuit/unsealed	/obj/item/folder/biscuit	code/modules/paperwork/paper_biscuit.dm:121	live	obj_item_folder_biscuit_unsealed	1	0
 proc	/obj/item/folder/biscuit/unsealed	examine	code/modules/paperwork/paper_biscuit.dm:131		yes	full	proc
-proc	/obj/item/folder/biscuit/unsealed	add_context	code/modules/paperwork/paper_biscuit.dm:136	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/folder/biscuit/unsealed	add_context	code/modules/paperwork/paper_biscuit.dm:136	source,context,held_item,user	yes	full	proc
 proc	/obj/item/folder/biscuit/unsealed	attack_self	code/modules/paperwork/paper_biscuit.dm:143	user	yes	full	proc
 type	/obj/item/folder/biscuit/unsealed/confidential	/obj/item/folder/biscuit/unsealed	code/modules/paperwork/paper_biscuit.dm:159	live	obj_item_folder_biscuit_unsealed_confidential	0	0
 type	/obj/item/hand_labeler	/obj/item	code/modules/paperwork/handlabeler.dm:3	live	obj_item_hand_labeler	1	1
@@ -82674,7 +82674,7 @@ proc	/obj/item/label	reapply	code/modules/paperwork/handlabeler.dm:329		yes	full
 type	/obj/item/papercutter	/obj/item	code/modules/paperwork/paper_cutter.dm:2	live	obj_item_papercutter	1	1
 proc	/obj/item/papercutter	Initialize	code/modules/paperwork/paper_cutter.dm:24	mapload	yes	full	proc
 proc	/obj/item/papercutter	Destroy	code/modules/paperwork/paper_cutter.dm:31	force	yes	full	proc
-proc	/obj/item/papercutter	add_context	code/modules/paperwork/paper_cutter.dm:38	source,context,held_item,user	stub	deferred	proc
+proc	/obj/item/papercutter	add_context	code/modules/paperwork/paper_cutter.dm:38	source,context,held_item,user	yes	full	proc
 proc	/obj/item/papercutter	atom_deconstruct	code/modules/paperwork/paper_cutter.dm:65	disassembled	yes	full	proc
 proc	/obj/item/papercutter	Exited	code/modules/paperwork/paper_cutter.dm:74	leaving,new_loc	yes	full	proc
 proc	/obj/item/papercutter	suicide_act	code/modules/paperwork/paper_cutter.dm:81	user	yes	full	proc

@@ -198,9 +198,8 @@ public partial class obj_item_stack_sheet_iron : obj_item_stack_sheet
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // var/static/list/tool_behaviors = list(TOOL_WELDER = list(LMB = "Craft iron rods", RMB = "Craft floor tiles")) and
-        // AddElement(/datum/element/contextual_screentip_tools, tool_behaviors) (:184-190): screentips (M9), as elsewhere.
-        Dm.Deferred("code/game/objects/items/stacks/sheets/sheet_types.dm:190", "Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)");
+        // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:184  var/static/list/tool_behaviors (a type-level static, rules 10.6)
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), TgState.Current.obj_item_stack_sheet_iron__tool_behaviors));
         return dot;
     }
 
@@ -968,6 +967,12 @@ public partial class obj_item_stack_sheet_hauntium : obj_item_stack_sheet
 
 public sealed partial class TgState
 {
+    // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:184  the iron sheet's Initialize's var/static/list/tool_behaviors
+    internal DmList obj_item_stack_sheet_iron__tool_behaviors = Dm.list(
+        Dm.kv(TOOL_WELDER, Dm.list(
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Craft iron rods")),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T("Craft floor tiles")))));
+
     // tg: code/game/objects/items/stacks/sheets/sheet_types.dm:594  var/static/list/slapcraft_recipe_list = list(/datum/crafting_recipe/durathread_helmet, /datum/crafting_recipe/durathread_vest)
     internal DmList obj_item_stack_sheet_durathread__Initialize__slapcraft_recipe_list = Dm.list(typeof(datum_crafting_recipe_durathread_helmet), typeof(datum_crafting_recipe_durathread_vest));
 

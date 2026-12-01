@@ -9,8 +9,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The screentip context (add_context) is a live-partial stub, as every item's (D264).
-
 // tg: code/modules/modular_computers/computers/item/laptop.dm:1
 public partial class obj_item_modular_computer_laptop : obj_item_modular_computer
 {
@@ -34,7 +32,20 @@ public partial class obj_item_modular_computer_laptop : obj_item_modular_compute
         return dot;
     }
 
-    // tg: code/modules/modular_computers/computers/item/laptop.dm:40  add_context: live-partial (the screentips, D264).
+    // tg: code/modules/modular_computers/computers/item/laptop.dm:40
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.truthy(screen_on))
+        {
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Close");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Interact");
+        }
+        else
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Open");
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
 
     /// Signal handler for [COMSIG_SPEED_POTION_APPLIED]. Speed potion removes the open slowdown
     // tg: code/modules/modular_computers/computers/item/laptop.dm:51

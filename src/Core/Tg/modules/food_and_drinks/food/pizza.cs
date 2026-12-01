@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the file whole but the whole pizza's screentip (add_context, a live-partial row). The whole pizza's own procs came
+// The file whole. The whole pizza's own procs (and its screentip) came
 // with the syndicate campaign G2 (D316: the pizza box and its bomb hold one): slicing it with a knife, taking the slices out by
 // hand, cutting it apart; the kitchen (gaps package H2, D333) brought the baking of the raw pizzas, the margherita slice's
 // ingredients, the pizzeria slice, the moldy slice and Arnold's pizza.
@@ -23,6 +23,26 @@ public partial class obj_item_food_pizza : obj_item_food
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_drag_pickup)));
         register_context();
+        return dot;
+    }
+
+    // tg: code/modules/food_and_drinks/food/pizza.dm:35
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (held_item != null && Dm.@in(held_item.tool_behaviour, cutting_tools))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Slice");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Slice apart");
+            return TRUE;
+        }
+
+        if (Dm.truthy(sliced))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Take Slice");
+            return TRUE;
+        }
         return dot;
     }
 

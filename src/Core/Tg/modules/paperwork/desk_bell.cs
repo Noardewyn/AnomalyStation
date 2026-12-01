@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The file but the screentips (gaps package C5: Pun Pun rings the bar's bell); attaching it to a wheelchair is a row, the
+// The file (gaps package C5: Pun Pun rings the bar's bell), with its screentips; attaching it to a wheelchair is a row, the
 // wheelchair is inert.
 
 // A receptionist's bell
@@ -179,7 +179,7 @@ public partial class obj_item_inhand_desk_bell : obj_item
             stack_trace("You shouldn't map in this item, use /obj/structure/desk_bell", "code/modules/paperwork/desk_bell.dm", 142);
         if (bell == null)
             return INITIALIZE_HINT_QDEL;
-        // register_item_context(): the screentips (deferred, D291)
+        register_item_context();
         this.bell = bell;
         Waiting.NoSleep(bell.forceMove(this));
         appearance = bell.appearance;
@@ -194,6 +194,20 @@ public partial class obj_item_inhand_desk_bell : obj_item
         UnregisterSignal(bell, Dm.list(COMSIG_QDELETING, COMSIG_MOVABLE_MOVED));
         bell = null;
         qdel(this);
+    }
+
+    // tg: code/modules/paperwork/desk_bell.dm:159
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (target is obj_vehicle_ridden_wheelchair chair)
+        {
+            if (chair.bell_attached == null)
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach bell to wheelchair.");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+        return NONE;
     }
 
     // tg: code/modules/paperwork/desk_bell.dm:167

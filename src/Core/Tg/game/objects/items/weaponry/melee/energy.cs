@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The syndicate campaign G2 (D316): the energy weapons whole: the energy axe, the energy sword and its coloured sabers (blocking
 // while on, the multitool's rainbow), the cyborg sword and saw, the cutlass, the energy blade, the surplus Iaito and the null
-// rod swords. The surplus sword's screentip is a live-partial row.
+// rod swords. The surplus sword's add_context is translated but, as in tg, never registered.
 
 // tg: code/game/objects/items/weaponry/melee/energy.dm:1
 public partial class obj_item_melee_energy : obj_item_melee
@@ -370,6 +370,20 @@ public partial class obj_item_melee_energy_sword_surplus : obj_item_melee_energy
 
         dot.Add(span_info(I18n.T("You get the sense that this weapon isn't very effective unless you hit someone while they are exposed in some way, like attacking from behind or while they're staggered.")));
         return dot;
+    }
+
+    // tg: code/game/objects/items/weaponry/melee/energy.dm:448
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (Dm.num(charge) < Dm.num(max_charge))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Recharge");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
     }
 
     // A weapon best employed by someone in a desperate struggle

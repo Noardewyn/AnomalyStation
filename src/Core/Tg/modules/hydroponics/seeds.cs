@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps J2 (D298): the seed's stats a harvested or spawned plant reads. Gaps P2 (D298): the rest of the file (harvesting, mutating,
-// the stats' setters, the crossbreeding, the renaming, the graft, the tray's plant picture). The screentip element stays out (D264).
+// the stats' setters, the crossbreeding, the renaming, the graft, the tray's plant picture) and the plant analyzer's screentip.
 
 // tg: code/modules/hydroponics/seeds.dm:6
 public partial class obj_item_seeds : obj_item
@@ -49,7 +49,8 @@ public partial class obj_item_seeds : obj_item
             reagents_from_genes(); //quality coding
         }
 
-        // AddElement(/datum/element/contextual_screentip_item_typechecks, ...): the context tips (screentips, not now)
+        // tg: code/modules/hydroponics/seeds.dm:97  var/static/list/hovering_item_typechecks (a proc-level static, rules 10.6)
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_item_typechecks), TgState.Current.obj_item_seeds__Initialize__hovering_item_typechecks));
         return dot;
     }
 
@@ -782,4 +783,13 @@ public partial class obj_item_grown : obj_item
     {
         return seed;
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/modules/hydroponics/seeds.dm:97  Initialize's var/static/list/hovering_item_typechecks
+    internal DmList obj_item_seeds__Initialize__hovering_item_typechecks = Dm.list(
+        Dm.kv(typeof(obj_item_plant_analyzer), Dm.list(
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Scan seed stats")),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T("Scan seed chemicals")))));
 }

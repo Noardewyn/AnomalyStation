@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // translated (M6 slice 2: dump_attachments and atom_destruction, a jumpsuit torn by wounds), and the type /obj/item/clothing/under/rank (M2 F1: a player's
 // jumpsuit is made, equipped and drawn). Suit sensors (update_wearer_status and the sensor procs: the crew monitor and the
 // medical HUD, M8; get_sensor_text and examine are X3's); gaps CL1 (D333): rolling down (click_alt, the adjust verb), crafting,
-// washing, the right clicks and the damaged state (the last part of this file); screentips are a live-partial row (D291). [DmPath("/obj/item/clothing/under")] is on the skeleton part in
+// washing, the right clicks and the damaged state (the last part of this file), with the screentips. [DmPath("/obj/item/clothing/under")] is on the skeleton part in
 // game/machinery/washing_machine.cs, the earliest .dme file that declares the type (rules 2.3).
 
 // tg: code/modules/clothing/under/_under.dm:1
@@ -93,8 +93,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
         //ensure we add or remove relevant clothing traits based on base sensor status and mode
         update_wearer_status();
 
-        // register_context(): the screentip contexts (add_context, :74) are the screentips' (HUD, M9)
-        Dm.Deferred("code/modules/clothing/under/_under.dm:58", "Initialize: register_context(): the jumpsuit's screentips (screentips, M10+)");
+        register_context();
         // AddElement(/datum/element/update_icon_updates_onmob, flags = ..., body = TRUE): the element is not declared; it
         // redraws the wearer when the worn jumpsuit's icon changes (adjusting, damage, dyeing: clothing, M4a). An M2
         // jumpsuit's icon does not change once it is worn.
@@ -697,8 +696,8 @@ public partial class obj_item_clothing_under : obj_item_clothing
 }
 
 // Gaps CL1 (D333): the rest of the jumpsuit's procs (the sensors kept through crafting, the right click that sets the sensors, the
-// sensors broken by shredding and repaired with the suit, the fresh laundry, rolling down by the alt-click and the verb). The
-// screentip (add_context) is a live-partial row (D291) and the digitigrade icon a deferred leaf (not-translated.md 61).
+// sensors broken by shredding and repaired with the suit, the fresh laundry, rolling down by the alt-click and the verb) and the
+// screentip. The digitigrade icon is a deferred leaf (not-translated.md 61).
 // tg: code/modules/clothing/under/_under.dm  (gaps CL1)
 public partial class obj_item_clothing_under : obj_item_clothing
 {
@@ -721,6 +720,61 @@ public partial class obj_item_clothing_under : obj_item_clothing
     {
         await base.used_in_craft(result, current_recipe);
         await dump_attachments();
+    }
+
+    // tg: code/modules/clothing/under/_under.dm:74
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        bool changed = false;
+
+        if (Dm.eq(has_sensor, HAS_SENSORS) && (held_item == null || held_item == this))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Toggle suit sensors");
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Set suit sensors to tracking");
+            changed = true;
+        }
+
+        if (held_item is obj_item_clothing_accessory && Dm.length(attached_accessories) < max_number_of_accessories)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach accessory");
+            changed = true;
+        }
+
+        if (Dm.truthy(LAZYLEN(attached_accessories)))
+        {
+            context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T("Remove accessory");
+            changed = true;
+        }
+
+        if (Dm.eq(has_sensor, BROKEN_SENSORS) && held_item is obj_item_stack_cable_coil)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Repair suit sensors");
+            changed = true;
+        }
+
+        if (Dm.eq(has_sensor, NO_SENSORS))
+        {
+            if (held_item is obj_item_suit_sensor)
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Install suit sensors");
+                changed = true;
+            }
+        }
+        else if (Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Cut suit sensors");
+            changed = true;
+        }
+
+        if (Dm.truthy(can_adjust) && !Dm.eq(adjusted, DIGITIGRADE_STYLE))
+        {
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Wear []", Dm.eq(adjusted, ALT_STYLE) ? I18n.T("normally") : I18n.T("casually"));
+            changed = true;
+        }
+
+        return changed ? CONTEXTUAL_SCREENTIP_SET : dot;
     }
 
     // tg: code/modules/clothing/under/_under.dm:175

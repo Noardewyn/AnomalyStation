@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The syndicate campaign G2 (D316): the E-2 and E-1 Earthcrackers whole: armed in hand onto the floor, activated, they drive a
-// weakpoint into the hull (on a mining level they break the rocks around instead). The screentip is a live-partial row.
+// weakpoint into the hull (on a mining level they break the rocks around instead), with the screentip.
 
 /**
  * The E-2 Earthcracker, a traitor device that creates intentional weakpoints on the station after use, which can be triggered via explosions.
@@ -114,6 +114,22 @@ public partial class obj_item_earthcracker : obj_item
             return NONE;
         }
         return null;
+    }
+
+    // tg: code/game/objects/items/devices/earthcracker.dm:85
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        switch (status)
+        {
+            case EARTHCRACKER_ACTIVE:
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Activate device");
+                break;
+            case EARTHCRACKER_SPENT:
+                if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Disassemble device");
+                break;
+        }
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/objects/items/devices/earthcracker.dm:94

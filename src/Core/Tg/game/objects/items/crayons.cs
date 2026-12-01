@@ -689,12 +689,48 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
         object dot = base.Initialize(mapload, __extra);
         // AddElement(/datum/element/slapcrafting, slapcraft_recipes = list(/datum/crafting_recipe/improvised_coolant)): the improvised coolant
         Dm.Deferred("code/game/objects/items/crayons.dm:811", "Initialize: AddElement(/datum/element/slapcrafting, improvised_coolant): the slapcrafting of the improvised coolant");
-        // register_context(), register_item_context(): the context tips (screentips, not now)
+        register_context();
+        register_item_context();
         // If default crayon red colour, pick a more fun spraycan colour
         if (!Dm.truthy(paint_color))
             set_painting_tool_color(pick(Dm.list(COLOR_CRAYON_RED, COLOR_CRAYON_ORANGE, COLOR_CRAYON_YELLOW, COLOR_CRAYON_GREEN, COLOR_CRAYON_BLUE, COLOR_CRAYON_PURPLE)));
         Waiting.NoSleep(refill());
         return dot;
+    }
+
+    // tg: code/game/objects/items/crayons.dm:822
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (!Dm.truthy(Waiting.NoSleep(user.can_perform_action(this, NEED_DEXTERITY | NEED_HANDS | SILENT_ADJACENCY))))
+            return dot;
+
+        if (Dm.truthy(has_cap))
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Toggle cap");
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
+    // tg: code/game/objects/items/crayons.dm:833
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        object dot = base.add_item_context(source, context, target, user);
+
+        if (!Dm.truthy(Waiting.NoSleep(user.can_perform_action(this, NEED_DEXTERITY | NEED_HANDS | SILENT_ADJACENCY))))
+            return dot;
+
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Paint");
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Coat with paint");
+
+        if (isbodypart(target))
+        {
+            obj_item_bodypart limb = (obj_item_bodypart)target;
+            if (Dm.truthy(IS_ROBOTIC_LIMB(limb)))
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Restyle robotic limb");
+        }
+
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/objects/items/crayons.dm:849

@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // The whole file. M3 I1a translated the poster structure's init (Initialize, randomise, apply_holiday), so that a mapped
 // random poster becomes a real poster with the world's RNG; syndicate G3c (D316) the rest: the rolled poster item (hanging it
-// on a wall, the shard booby trap) and the structure's interactions (tearing, cutting down, the trap). The context tips are
-// not ported (D264). official.dm and contraband.dm are data: their var blocks are generated (D111).
+// on a wall, the shard booby trap) and the structure's interactions (tearing, cutting down, the trap), with the screentips of
+// both. official.dm and contraband.dm are data: their var blocks are generated (D111).
 
 // The poster item
 
@@ -37,8 +37,8 @@ public partial class obj_item_poster : obj_item
         obj_structure_sign_poster new_poster_structure = Dm.arg(__extra, 0) as obj_structure_sign_poster;
         object dot = base.Initialize(mapload, __extra);
 
-        // var/static/list/hovering_item_typechecks (a shard: "Booby trap poster") and
-        // AddElement(/datum/element/contextual_screentip_item_typechecks, hovering_item_typechecks): the context tips (D264)
+        // tg: code/game/objects/effects/posters/poster.dm:27  var/static/list/hovering_item_typechecks (a proc-level static, rules 10.6)
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_item_typechecks), TgState.Current.obj_item_poster__Initialize__hovering_item_typechecks));
 
         if (new_poster_structure != null && new_poster_structure.loc != this)
         {
@@ -439,4 +439,12 @@ public partial class obj_structure_sign_poster_traitor : obj_structure_sign_post
         QDEL_NULL(ref demoraliser);
         return base.Destroy(force);
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/game/objects/effects/posters/poster.dm:27  Initialize's var/static/list/hovering_item_typechecks
+    internal DmList obj_item_poster__Initialize__hovering_item_typechecks = Dm.list(
+        Dm.kv(typeof(obj_item_shard), Dm.list(
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Booby trap poster")))));
 }

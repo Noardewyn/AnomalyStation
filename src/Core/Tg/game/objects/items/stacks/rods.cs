@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M5 slice 2 (materials and stacks): the whole file (the cyborg rods' Initialize since silicons SI2). The var blocks are generated (D111). The welder screentips (M9) and the slapcrafting recipes
-// (spear, stunprod, teleprod, wireprod) come with the crafting menu (M5 slice 8); recipes whose results are not ported
+// M5 slice 2 (materials and stacks): the whole file (the cyborg rods' Initialize since silicons SI2). The var blocks are generated (D111). The welder screentips and the slapcrafting recipes
+// (spear, stunprod, teleprod, wireprod; the crafting menu, M5 slice 8); recipes whose results are not ported
 // build inert things (D132, D148).
 
 public partial class datum_controller_global_vars
@@ -65,8 +65,8 @@ public partial class obj_item_stack_rods : obj_item_stack
         object dot = base.Initialize(mapload, Dm.forward(__extra, new_amount, merge, mat_override, mat_amt));
         update_appearance();
         Waiting.NoSleep(AddElement(typeof(datum_element_openspace_item_click_handler)));
-        // var/static/list/tool_behaviors and AddElement(/datum/element/contextual_screentip_tools, tool_behaviors) (:58-64)
-        Dm.Deferred("code/game/objects/items/stacks/rods.dm:64", "Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)");
+        // tg: code/game/objects/items/stacks/rods.dm:58  var/static/list/tool_behaviors (a type-level static, rules 10.6)
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), TgState.Current.obj_item_stack_rods__tool_behaviors));
 
         // tg: code/game/objects/items/stacks/rods.dm:66  var/static/list/slapcraft_recipe_list (a type-level static, rules 10.6)
         // snatcher prod isn't here as a spoopy secret
@@ -156,4 +156,13 @@ public partial class obj_item_stack_rods_cyborg : obj_item_stack_rods
         Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_blocker)));
         return base.Initialize(mapload, __extra);
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/game/objects/items/stacks/rods.dm:58  Initialize's var/static/list/tool_behaviors
+    internal DmList obj_item_stack_rods__tool_behaviors = Dm.list(
+        Dm.kv(TOOL_WELDER, Dm.list(
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Craft iron sheets")),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T("Craft floor tiles")))));
 }

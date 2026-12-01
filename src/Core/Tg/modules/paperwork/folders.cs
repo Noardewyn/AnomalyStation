@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the screentips (add_context, add_item_context: live-partial rows, D264), gaps S3 (D298). The var blocks are
-// generated; the type-level static typecache is in the TgState part below.
+// The whole file, gaps S3 (D298), with the screentips. The var blocks are generated; the type-level static typecache is in the TgState part below.
 
 // tg: code/modules/paperwork/folders.dm:1
 public partial class obj_item_folder : obj_item
@@ -56,6 +55,41 @@ public partial class obj_item_folder : obj_item
         if (Dm.truthy(length(contents)) && !Dm.truthy(contents_hidden))
             Dm.append(ref dot, span_notice(I18n.T("<b>Right-click</b> to remove [].", contents[1])));
         return dot;
+    }
+
+    // tg: code/modules/paperwork/folders.dm:50
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (Dm.truthy(is_type_in_typecache(target, folder_insertables)))
+        {
+            // As this is shown on the paper, we clarify we are picking it up.
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert into []", folder_type_name);
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
+    }
+
+    // tg: code/modules/paperwork/folders.dm:57
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+            return NONE;
+        if (Dm.truthy(is_type_in_typecache(held_item, folder_insertables)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (IS_WRITING_UTENSIL(held_item))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Rename");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if ((Dm.eq(held_item.tool_behaviour, TOOL_KNIFE) || Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER)) && !Dm.truthy(length(contents)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Cut apart");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
     }
 
     // tg: code/modules/paperwork/folders.dm:72

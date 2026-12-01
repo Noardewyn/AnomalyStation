@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (syndicate G4a, D316): the baguette and the mime's swordplay with it, the combat baguette and the throwing croissant of
-// the combat bakery kit; the other breads come with the kitchen. The screentips (add_context) are a live-partial row (D264). The
-// var blocks are generated (D111).
+// the combat bakery kit, with the baguette's screentip; the other breads come with the kitchen. The var blocks are generated (D111).
 
 // tg: code/modules/food_and_drinks/food/bread.dm:341
 public partial class obj_item_food_baguette : obj_item_food
@@ -24,7 +23,17 @@ public partial class obj_item_food_baguette : obj_item_food
         return dot;
     }
 
-    // add_context (:368): the screentips (not now, by the owner, D264)
+    // tg: code/modules/food_and_drinks/food/bread.dm:368
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (HAS_MIND_TRAIT(user, TRAIT_MIMING) && held_item == this)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Toggle Swordplay");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
 
     // tg: code/modules/food_and_drinks/food/bread.dm:374
     public override async DmTask<object> examine(mob user = null, params object[] __extra)

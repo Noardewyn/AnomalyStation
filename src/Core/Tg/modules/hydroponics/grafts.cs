@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps P2 (D298): the whole file. `plant_dna` is hand-declared (rule V3 types it Type; tg stores the graft's seed in it). The
-// screentip element is left out (D264).
+// Gaps P2 (D298): the whole file. `plant_dna` is hand-declared (rule V3 types it Type; tg stores the graft's seed in it), with
+// the plant analyzer's screentip.
 
 /**
  *A new subsystem for hydroponics, as a way to share specific traits into plants, as a way to phase out the DNA manipulator.
@@ -71,7 +71,16 @@ public partial class obj_item_graft : obj_item
         if (plant_dna is obj_item_seeds dna_seed)
             name += Dm.text(" ([])", dna_seed.plantname);
 
-        // var/static/list/hovering_item_typechecks; AddElement(/datum/element/contextual_screentip_item_typechecks, ...): the context tips (D264)
+        // tg: code/modules/hydroponics/grafts.dm:37  var/static/list/hovering_item_typechecks (a proc-level static, rules 10.6)
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_item_typechecks), TgState.Current.obj_item_graft__Initialize__hovering_item_typechecks));
         return dot;
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/modules/hydroponics/grafts.dm:37  Initialize's var/static/list/hovering_item_typechecks
+    internal DmList obj_item_graft__Initialize__hovering_item_typechecks = Dm.list(
+        Dm.kv(typeof(obj_item_plant_analyzer), Dm.list(
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Scan graft")))));
 }

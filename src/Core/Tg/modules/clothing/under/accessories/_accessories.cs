@@ -9,10 +9,11 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the screentip (add_context, a live-partial row): an accessory is pinned onto a jumpsuit, worn with it, drawn on the
+// The whole file: an accessory is pinned onto a jumpsuit, worn with it, drawn on the
 // wearer and taken off again (M4a clothing: can_attach_accessory, update_greyscale, try_attach, attach, generate_accessory_overlay,
 // detach and the uniform's signal procs on_uniform_equipped, on_uniform_dropped, accessory_equipped, accessory_dropped,
-// on_uniform_adjusted, on_uniform_update); J1 (D298): Initialize, the right-click in hand (above or below the suit) and examine.
+// on_uniform_adjusted, on_uniform_update); J1 (D298): Initialize, the right-click in hand (above or below the suit) and examine; the
+// screentip.
 
 // tg: code/modules/clothing/under/accessories/_accessories.dm:11
 public partial class obj_item_clothing_accessory : obj_item_clothing
@@ -274,5 +275,16 @@ public partial class obj_item_clothing_accessory : obj_item_clothing
         Dm.append(ref dot, I18n.T("It can be attached to a uniform."));
         Dm.append(ref dot, I18n.T("It can be worn above or below your suit. Right-click to toggle."));
         return dot;
+    }
+
+    // tg: code/modules/clothing/under/accessories/_accessories.dm:216
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (held_item != source)
+            return dot;
+
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Wear [] suit", Dm.truthy(above_suit) ? I18n.T("below") : I18n.T("above"));
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 }

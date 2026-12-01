@@ -42,8 +42,35 @@ public partial class obj_item_camera : obj_item
         }
 
         Waiting.NoSleep(AddComponent(typeof(datum_component_shell), Dm.list(Dm.@new<obj_item_circuit_component_camera>(), Dm.@new<obj_item_circuit_component_remotecam_polaroid>()), SHELL_CAPACITY_SMALL));
-        // register_context(): the context tips (screentips, not now)
+        register_context();
         return dot;
+    }
+
+    // tg: code/modules/photography/camera/camera.dm:80
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Adjust Zoom");
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Change Printer Mode");
+
+        if (held_item is obj_item_camera_film)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert Film");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_disk_holodisk)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = disk != null ? I18n.T("Swap Disks") : I18n.T("Insert Disk");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if ((held_item == null || held_item == this) && disk != null)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Eject Disk");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/photography/camera/camera.dm:74

@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The syndicate campaign G2 (D316): the pizza box (opening, stacking, the tag, the pizza inside) and the pizza bomb in it
-// (armed by hand with its timer, beeping when opened, defused or set off by its wires). The screentips are a live-partial
-// row; the infinite pizza box came with gaps BR1 (a bitrunning disk's reward). The var block is hand-written: the generator types `pizza`
+// (armed by hand with its timer, beeping when opened, defused or set off by its wires), with the screentips;
+// the infinite pizza box came with gaps BR1 (a bitrunning disk's reward). The var block is hand-written: the generator types `pizza`
 // by its name as a Type, and tg's var holds the subtype's typepath until Initialize puts the pizza itself there.
 
 // tg: code/modules/food_and_drinks/pizzabox.dm:9
@@ -494,6 +494,75 @@ public partial class obj_item_pizzabox : obj_item
         qdel(wires);
         set_wires(null);
         update_appearance();
+    }
+
+    // tg: code/modules/food_and_drinks/pizzabox.dm:432
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+        {
+            if (user.get_inactive_held_item() != this)
+                return NONE;
+            if (Dm.truthy(open))
+            {
+                if (pizza != null)
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Remove pizza");
+                else if (bomb != null && Dm.truthy(wires.is_all_cut()) && Dm.truthy(bomb_defused))
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Remove bomb");
+            }
+            else
+            {
+                if (Dm.length(boxes) > 0)
+                    context[SCREENTIP_CONTEXT_LMB] = I18n.T("Remove pizza box");
+            }
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item == this)
+        {
+            if (Dm.length(boxes) > 0)
+                return NONE;
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(open) ? I18n.T("Close") : I18n.T("Open");
+            if (pizza == null && bomb == null && Dm.truthy(foldable))
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Deconstruct");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_pizzabox)
+        {
+            if (!Dm.truthy(open))
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Stack pizza box");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_food_pizza)
+        {
+            if (Dm.truthy(open) && pizza == null)
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Place pizza");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_pen)
+        {
+            if (!Dm.truthy(open))
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Write boxtag");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_bombcore_miniature_pizza)
+        {
+            if (Dm.truthy(open) && bomb == null)
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Place bomb");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(is_wire_tool(held_item)))
+        {
+            if (Dm.truthy(open) && bomb != null)
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Access wires");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return null;
     }
 }
 

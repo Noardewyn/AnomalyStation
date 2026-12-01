@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M5 slice 2 (materials and stacks): the whole file (the iron floor tile's procs; its many variants are var-only). The var
-// blocks are generated (D111). The welder screentips are a deferred leaf (M9).
+// blocks are generated (D111), with the welder screentips.
 
 // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:1
 [DmPath("/obj/item/stack/tile/iron")]
@@ -21,8 +21,8 @@ public partial class obj_item_stack_tile_iron : obj_item_stack_tile
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // var/static/list/tool_behaviors and AddElement(/datum/element/contextual_screentip_tools, tool_behaviors) (:105-111)
-        Dm.Deferred("code/game/objects/items/stacks/tiles/tile_iron.dm:111", "Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)");
+        // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:105  var/static/list/tool_behaviors (a type-level static, rules 10.6)
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), TgState.Current.obj_item_stack_tile_iron__tool_behaviors));
         return dot;
     }
 
@@ -73,4 +73,13 @@ public partial class obj_item_stack_tile_iron : obj_item_stack_tile
         }
         return null;
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/game/objects/items/stacks/tiles/tile_iron.dm:105  Initialize's var/static/list/tool_behaviors
+    internal DmList obj_item_stack_tile_iron__tool_behaviors = Dm.list(
+        Dm.kv(TOOL_WELDER, Dm.list(
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Craft iron sheets")),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T("Craft iron rods")))));
 }

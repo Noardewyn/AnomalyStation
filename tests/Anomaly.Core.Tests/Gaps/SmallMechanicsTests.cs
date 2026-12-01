@@ -1,3 +1,4 @@
+using System.IO;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Tg;
@@ -106,7 +107,14 @@ public class SmallMechanicsTests
     public void A_canisters_colour_menu_takes_its_configurations_colours_and_paints_the_canister()
     {
         var (r, bob) = Room(15323);
-        var canister = r.In(() => Dm.@new<obj_machinery_portable_atmospherics_canister>(locate(6, 4, 1)));
+        // the icons tool's canister configuration (godot/assets/tg/gags), trimmed: the core tests run without the converted assets
+        string gags = Directory.CreateTempSubdirectory("gags").FullName;
+        File.WriteAllText(Path.Combine(gags, "canister.json"), """
+            {"states": {"": [{"type": "reference", "reference_type": "/datum/greyscale_config/canister/base", "color_ids": [1]}],
+              "window-base": [{"type": "icon_state", "icon_state": "window-base", "color_ids": [1]}]}}
+            """);
+        GagsSeam.SetFolder(r.World, gags);
+        var canister =r.In(() => Dm.@new<obj_machinery_portable_atmospherics_canister>(locate(6, 4, 1)));
         var menu = r.In(() => Dm.@new<datum_greyscale_modify_menu>(
             canister, bob, Dm.list(Dm.text("[]", typeof(datum_greyscale_config_canister))), Dm.@new<datum_callback>(canister, nameof(canister.recolor)),
             "", typeof(datum_greyscale_config_canister), canister.greyscale_colors));

@@ -34,7 +34,7 @@ env:
 
 jobs:
   build:
-    name: Build and quick checks
+    name: build
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -57,38 +57,38 @@ jobs:
           dotnet test tools/Anomaly.Tools.Maps/Tests --no-build --filter "Category!=Meta"
 
   test:
-    name: Test ${{ matrix.name }}
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        # Gameplay: the real-server tests (Integration) by the first letter of their class, the last shard taking every letter the others
-        # leave. tg engine basics and game systems: the translated tg code's tests (Tg; engine basics are Wave3 and Wave4: atoms, timers, the
-        # MC, mobs, movables, turfs). Station mechanics: Gaps. The other two shards take what the rest leave of their project. Each shard's filter is ANDed with Category!=Meta, so it is in parentheses.
+        # gameplay 1-3: the real-server tests (Integration) by the first letter of their class (A-G, H-M, the rest). tg engine and tg systems:
+        # the translated tg code's tests (Tg; the engine is Wave3 and Wave4: atoms, timers, the MC, mobs, movables, turfs). mechanics: Gaps.
+        # network: the Server tests' client, network, protocol and replication. kernel: what the others leave of the Core tests. Each shard's filter is ANDed with Category!=Meta, so it is in parentheses.
         include:
-          - name: gameplay A-G
+          - name: gameplay 1
             project: tests/Anomaly.Server.Tests
             filter: (FullyQualifiedName~Anomaly.Server.Tests.Integration.A|FullyQualifiedName~Anomaly.Server.Tests.Integration.B|FullyQualifiedName~Anomaly.Server.Tests.Integration.C|FullyQualifiedName~Anomaly.Server.Tests.Integration.D|FullyQualifiedName~Anomaly.Server.Tests.Integration.E|FullyQualifiedName~Anomaly.Server.Tests.Integration.F|FullyQualifiedName~Anomaly.Server.Tests.Integration.G)
-          - name: gameplay H-M
+          - name: gameplay 2
             project: tests/Anomaly.Server.Tests
             filter: (FullyQualifiedName~Anomaly.Server.Tests.Integration.H|FullyQualifiedName~Anomaly.Server.Tests.Integration.I|FullyQualifiedName~Anomaly.Server.Tests.Integration.J|FullyQualifiedName~Anomaly.Server.Tests.Integration.K|FullyQualifiedName~Anomaly.Server.Tests.Integration.L|FullyQualifiedName~Anomaly.Server.Tests.Integration.M)
-          - name: gameplay N-Z
+          - name: gameplay 3
             project: tests/Anomaly.Server.Tests
             filter: (FullyQualifiedName~Anomaly.Server.Tests.Integration.&FullyQualifiedName!~Anomaly.Server.Tests.Integration.A&FullyQualifiedName!~Anomaly.Server.Tests.Integration.B&FullyQualifiedName!~Anomaly.Server.Tests.Integration.C&FullyQualifiedName!~Anomaly.Server.Tests.Integration.D&FullyQualifiedName!~Anomaly.Server.Tests.Integration.E&FullyQualifiedName!~Anomaly.Server.Tests.Integration.F&FullyQualifiedName!~Anomaly.Server.Tests.Integration.G&FullyQualifiedName!~Anomaly.Server.Tests.Integration.H&FullyQualifiedName!~Anomaly.Server.Tests.Integration.I&FullyQualifiedName!~Anomaly.Server.Tests.Integration.J&FullyQualifiedName!~Anomaly.Server.Tests.Integration.K&FullyQualifiedName!~Anomaly.Server.Tests.Integration.L&FullyQualifiedName!~Anomaly.Server.Tests.Integration.M)
-          - name: client, network and replication
+          - name: network
             project: tests/Anomaly.Server.Tests
             filter: FullyQualifiedName!~Anomaly.Server.Tests.Integration.
-          - name: tg engine basics
+          - name: tg engine
             project: tests/Anomaly.Core.Tests
             filter: FullyQualifiedName~Anomaly.Core.Tests.Tg.Wave
-          - name: tg game systems
+          - name: tg systems
             project: tests/Anomaly.Core.Tests
             filter: (FullyQualifiedName~Anomaly.Core.Tests.Tg.&FullyQualifiedName!~Anomaly.Core.Tests.Tg.Wave)
-          - name: station mechanics
+          - name: mechanics
             project: tests/Anomaly.Core.Tests
             filter: FullyQualifiedName~Anomaly.Core.Tests.Gaps.
-          - name: kernel, tools and departments
+          - name: kernel
             project: tests/Anomaly.Core.Tests
             filter: FullyQualifiedName!~Anomaly.Core.Tests.Tg.&FullyQualifiedName!~Anomaly.Core.Tests.Gaps.
     steps:

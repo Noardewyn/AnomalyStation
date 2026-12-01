@@ -20,7 +20,7 @@ public partial class obj_item_wrench : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/tools/engineering/wrench.dm:35", "Initialize: AddElement(/datum/element/falling_hazard, ...), the wrench falling on a head (falls, M5)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_falling_hazard), Dm.named("damage", force), Dm.named("wound_bonus", wound_bonus), Dm.named("hardhat_safety", TRUE), Dm.named("crushes", FALSE), Dm.named("impact_sound", hitsound)));
         return dot;
     }
 

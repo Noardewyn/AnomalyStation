@@ -1277,9 +1277,9 @@ public partial class datum_element_human_biter { }
 [DmPath("/datum/element/ignites_matches")]
 public partial class datum_element_ignites_matches { }
 
-// tg: code/datums/elements/immerse.dm:12
-[DmPath("/datum/element/immerse"), DmGeneratedOnly, DmInert]
-public partial class datum_element_immerse : datum_element
+// tg: code/datums/elements/immerse.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/element/immerse")]
+public partial class datum_element_immerse
 {
     public DmList attached_turf_contents; // tg: code/datums/elements/immerse.dm:16
     public DmList immersion_masks; // tg: code/datums/elements/immerse.dm:19
@@ -1928,9 +1928,9 @@ public partial class datum_element_raptor_food
     }
 }
 
-// tg: code/datums/elements/reagent_scoopable_atom.dm:2
-[DmPath("/datum/element/reagent_scoopable_atom"), DmGeneratedOnly, DmInert]
-public partial class datum_element_reagent_scoopable_atom : datum_element
+// tg: code/datums/elements/reagent_scoopable_atom.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/element/reagent_scoopable_atom")]
+public partial class datum_element_reagent_scoopable_atom
 {
     public Type reagent_to_extract; // tg: code/datums/elements/reagent_scoopable_atom.dm:4
 
@@ -2287,9 +2287,9 @@ public partial class datum_element_swabable
     }
 }
 
-// tg: code/datums/elements/swimming_tile.dm:3
-[DmPath("/datum/element/swimming_tile"), DmGeneratedOnly, DmInert]
-public partial class datum_element_swimming_tile : datum_element
+// tg: code/datums/elements/swimming_tile.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/swimming_tile")]
+public partial class datum_element_swimming_tile
 {
     public object stamina_entry_cost; // tg: code/datums/elements/swimming_tile.dm:7
     public object ticking_stamina_cost; // tg: code/datums/elements/swimming_tile.dm:9
@@ -2552,9 +2552,9 @@ public partial class datum_element_wall_walker : datum_element
     }
 }
 
-// tg: code/datums/elements/watery_tile.dm:2
-[DmPath("/datum/element/watery_tile"), DmGeneratedOnly, DmInert]
-public partial class datum_element_watery_tile : datum_element
+// tg: code/datums/elements/watery_tile.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/element/watery_tile")]
+public partial class datum_element_watery_tile
 {
     public DmList wet_dogs; // tg: code/datums/elements/watery_tile.dm:4
 

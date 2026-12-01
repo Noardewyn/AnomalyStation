@@ -9,11 +9,11 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M3 P2: the file, but what the port does not have yet: the shuttle ceilings (multi-z, D108) and the
-// open turf's wet floor (/turf/open/copyTurf). M4b slice 1 (the air that moves): the atmos adjacency, the active-turf
+// M3 P2: the file, but what the port does not have yet: the open turf's wet floor (/turf/open/copyTurf). M4b slice 1 (the air that moves): the atmos adjacency, the active-turf
 // bookkeeping, the inherited air (CHANGETURF_INHERIT_AIR) and Assimilate_Air. M7 lumcount: the lighting corners and the
 // directional opacity (the lighting object is the turf's mark, DV85) and the space starlight. M10 slice G2: the global
-// blacklisted_automated_baseturfs (:2), which the baseturf helpers read (baseturfs.dm).
+// blacklisted_automated_baseturfs (:2), which the baseturf helpers read (baseturfs.dm). The shuttle ceiling a shuttle's new hull
+// turf puts on the level above (CHANGETURF_GENERATE_SHUTTLE_CEILING).
 // TURF-IDENTITY (reader.cs's header): after `new path(src)` tg's src is the new turf, so ChangeTurf's tail writes new_turf.
 
 // tg: code/game/turfs/change_turf.dm:2  (GLOBAL_LIST_INIT(blacklisted_automated_baseturfs, ...), __DEFINES/__globals.dm)
@@ -247,8 +247,21 @@ public partial class turf : atom
 
         if (Dm.truthy(Dm.bitand(flags, CHANGETURF_GENERATE_SHUTTLE_CEILING)))
         {
-            // tg: :127-134  the hull ceiling on the turf above: multi-z (D108) and shuttles
-            Dm.Deferred("code/game/turfs/change_turf.dm:127", "ChangeTurf: CHANGETURF_GENERATE_SHUTTLE_CEILING (the turf above: multi-z and shuttles)");
+            // TURF-IDENTITY: tg steps up from src; the new turf stands on its coordinates
+            turf above = get_step_multiz(new_turf, UP) as turf;
+            if (above != null)
+            {
+                if (!(above is turf_open_floor_engine_hull_ceiling || Dm.truthy(above.depth_to_find_baseturf(typeof(turf_open_floor_engine_hull_ceiling)))))
+                {
+                    if (above is turf_open_openspace || above is turf_open_space_openspace)
+                        await above.place_on_top(typeof(turf_open_floor_engine_hull_ceiling));
+                    else
+                    {
+                        await above.stack_ontop_of_baseturf(typeof(turf_open_openspace), typeof(turf_open_floor_engine_hull_ceiling));
+                        await above.stack_ontop_of_baseturf(typeof(turf_open_space_openspace), typeof(turf_open_floor_engine_hull_ceiling));
+                    }
+                }
+            }
         }
 
         new_turf.blueprint_data = old_bp;

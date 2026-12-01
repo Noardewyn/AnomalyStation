@@ -33,7 +33,7 @@ public partial class obj_item_wirecutters : obj_item
             Waiting.NoSleep(update_greyscale());
         }
 
-        Dm.Deferred("code/game/objects/items/tools/engineering/wirecutters.dm:58", "Initialize: AddElement(/datum/element/falling_hazard, ...), the wirecutters falling on a head (falls, M5)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_falling_hazard), Dm.named("damage", force), Dm.named("wound_bonus", wound_bonus), Dm.named("hardhat_safety", TRUE), Dm.named("crushes", FALSE), Dm.named("impact_sound", hitsound)));
         Waiting.NoSleep(AddElement(typeof(datum_element_cuffsnapping), snap_time_weak_handcuffs, snap_time_strong_handcuffs));
         return base.Initialize(mapload, __extra);
     }

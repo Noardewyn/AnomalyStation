@@ -989,9 +989,9 @@ public partial class turf_open_water_lavaland_atmos_basalt
     }
 }
 
-// tg: code/game/turfs/open/water.dm:214
-[DmPath("/turf/open/water/hot_spring"), DmGeneratedOnly, DmInert]
-public partial class turf_open_water_hot_spring : turf_open_water
+// tg: code/game/turfs/open/water.dm:214 (the var block of a hand-written class)
+[DmPath("/turf/open/water/hot_spring")]
+public partial class turf_open_water_hot_spring
 {
     // tg: code/game/turfs/open/water.dm:214
     public turf_open_water_hot_spring()
@@ -1008,7 +1008,7 @@ public partial class turf_open_water_hot_spring : turf_open_water
 }
 
 // tg: code/game/turfs/open/water.dm:321
-[DmPath("/turf/open/water/hot_spring/lavaland_atmos"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/open/water/hot_spring/lavaland_atmos"), DmGeneratedOnly]
 public partial class turf_open_water_hot_spring_lavaland_atmos : turf_open_water_hot_spring
 {
     // tg: code/game/turfs/open/water.dm:321
@@ -1018,9 +1018,9 @@ public partial class turf_open_water_hot_spring_lavaland_atmos : turf_open_water
     }
 }
 
-// tg: code/modules/mapfluff/ruins/icemoonruin_code/cursed_spring.dm:14
-[DmPath("/turf/open/water/hot_spring/cursed"), DmGeneratedOnly, DmInert]
-public partial class turf_open_water_hot_spring_cursed : turf_open_water_hot_spring
+// tg: code/modules/mapfluff/ruins/icemoonruin_code/cursed_spring.dm:14 (the var block of a hand-written class)
+[DmPath("/turf/open/water/hot_spring/cursed")]
+public partial class turf_open_water_hot_spring_cursed
 {
     // tg: code/modules/mapfluff/ruins/icemoonruin_code/cursed_spring.dm:14
     public turf_open_water_hot_spring_cursed()

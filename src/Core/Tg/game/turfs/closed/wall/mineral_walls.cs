@@ -10,10 +10,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10 slice G3, D272): the shuttles' titanium walls, live so that they smooth (their copy keeps its turn when a
-// shuttle moves); rust (M10+) is a live-partial stub. The MetaStation leftovers: the hulk's recoil off the mineral and plastitanium walls
-// (the inert diamond, uranium and snow walls wait with their walls). Gaps G2 (D291): the plastitanium walls and their pod variants
-// (they deconstruct as every wall, to plastitanium sheets); the explosive one keeps its bomb core and stays inert. The other
-// mineral walls wait for their own procs.
+// shuttle moves); rust (M10+) is a live-partial stub. The MetaStation leftovers: the hulk's recoil off the mineral and plastitanium walls.
+// Gaps G2 (D291): the plastitanium walls and their pod variants (they deconstruct as every wall, to plastitanium sheets); the
+// explosive one keeps its bomb core. The diamond wall and the snow wall (their recoil), and the uranium wall, whose touch, hit
+// or bump sends out a radiation pulse that its uranium neighbours pass on.
 
 // tg: code/game/turfs/closed/wall/mineral_walls.dm:1
 public partial class turf_closed_wall_mineral : turf_closed_wall
@@ -23,6 +23,88 @@ public partial class turf_closed_wall_mineral : turf_closed_wall
     {
         damage ??= 0;
         await base.hulk_recoil(arm, hulkman, damage); //No recoil damage, wood is weak
+    }
+}
+
+// tg: code/game/turfs/closed/wall/mineral_walls.dm:40
+public partial class turf_closed_wall_mineral_diamond : turf_closed_wall_mineral
+{
+    // tg: code/game/turfs/closed/wall/mineral_walls.dm:55
+    public override async DmTask hulk_recoil(obj_item_bodypart arm = null, mob_living_carbon_human hulkman = null, float? damage = null)
+    {
+        damage ??= 41;
+        await base.hulk_recoil(arm, hulkman, damage);
+    }
+}
+
+// tg: code/game/turfs/closed/wall/mineral_walls.dm:88
+public partial class turf_closed_wall_mineral_uranium : turf_closed_wall_mineral
+{
+    // tg: code/game/turfs/closed/wall/mineral_walls.dm:108
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        RegisterSignal(this, COMSIG_ATOM_PROPAGATE_RAD_PULSE, nameof(radiate));
+        return dot;
+    }
+
+    // tg: code/game/turfs/closed/wall/mineral_walls.dm:112
+    [SignalHandler]
+    public virtual void radiate()
+    {
+        if (Dm.truthy(active))
+            return;
+        if (Dm.num(world.time) <= last_event + 1.5f * SECONDS)
+            return;
+        active = TRUE;
+        radiation_pulse(
+            this,
+            max_range: 3,
+            threshold: RAD_LIGHT_INSULATION,
+            chance: URANIUM_IRRADIATION_CHANCE,
+            minimum_exposure_time: URANIUM_RADIATION_MINIMUM_EXPOSURE_TIME);
+        propagate_radiation_pulse();
+        last_event = Dm.num(world.time);
+        active = FALSE;
+    }
+
+    // tg: code/game/turfs/closed/wall/mineral_walls.dm:130
+    public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
+    {
+        radiate();
+        return await base.attack_hand(user, modifiers, __extra);
+    }
+
+    // tg: code/game/turfs/closed/wall/mineral_walls.dm:134
+    public override async DmTask<object> attackby(obj_item W = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
+    {
+        radiate();
+        return await base.attackby(W, user, modifiers, attack_modifiers);
+    }
+
+    // tg: code/game/turfs/closed/wall/mineral_walls.dm:138
+    public override object Bumped(atom_movable AM = null)
+    {
+        radiate();
+        return base.Bumped(AM);
+    }
+
+    // tg: code/game/turfs/closed/wall/mineral_walls.dm:142
+    public override async DmTask hulk_recoil(obj_item_bodypart arm = null, mob_living_carbon_human hulkman = null, float? damage = null)
+    {
+        damage ??= 41;
+        await base.hulk_recoil(arm, hulkman, damage);
+    }
+}
+
+// tg: code/game/turfs/closed/wall/mineral_walls.dm:228
+public partial class turf_closed_wall_mineral_snow : turf_closed_wall_mineral
+{
+    // tg: code/game/turfs/closed/wall/mineral_walls.dm:245
+    public override async DmTask hulk_recoil(obj_item_bodypart arm = null, mob_living_carbon_human hulkman = null, float? damage = null)
+    {
+        damage ??= 0;
+        await base.hulk_recoil(arm, hulkman, damage); //No recoil damage, snow is weak
     }
 }
 

@@ -9,9 +9,20 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the airlock sensor (:42-94, the engineering package E8, D287) is here; the airlock's part of the file (:1-40:
-// secure_open, secure_close, its var overrides) lives in doors/airlock.cs (M4b), its mouse_drop_receive and on_magic_unlock are
-// rows of live-partial.txt. The sensor's var blocks are generated.
+// PARTIAL: the airlock sensor (:42-94, the engineering package E8, D287) and the airlock's knock unlock (:37) are here; the rest
+// of the airlock's part of the file (:1-40: secure_open, secure_close, its var overrides) lives in doors/airlock.cs (M4b). The sensor's var blocks are generated.
+
+// tg: code/game/machinery/airlock_control.dm:1
+public partial class obj_machinery_door_airlock : obj_machinery_door
+{
+    // tg: code/game/machinery/airlock_control.dm:37
+    public override void on_magic_unlock(datum source = null, datum_action_cooldown_spell_aoe_knock spell = null, atom caster = null)
+    {
+        // Airlocks should unlock themselves when knock is casted, THEN open up.
+        locked = FALSE;
+        base.on_magic_unlock(source, spell, caster);
+    }
+}
 
 // tg: code/game/machinery/airlock_control.dm:42
 public partial class obj_machinery_airlock_sensor : obj_machinery

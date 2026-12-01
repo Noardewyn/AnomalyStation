@@ -23,7 +23,6 @@
 ## P3 (M3): machinery, doors, access, lights
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
-/obj/machinery/door/airlock	on_magic_unlock	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/airlock	get_save_vars	M10+	deferred	admin variable editing and map saving
 /obj/machinery/door/airlock	vv_edit_var	M10+	deferred	admin variable editing and map saving
 /obj/item/lipstick	vv_edit_var	M10+	deferred	admin variable editing and map saving

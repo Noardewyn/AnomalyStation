@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // M4a P3: the crate base (docs/ai/specs/m4a-ownership.md, P3's list for crates.dm). tear_manifest is translated beside the
 // list (the crate's attack_hand and after_open call it on every use; no crate has a manifest until cargo, M10). M8z slice C:
-// the climbing elements (D239); the elevation element and the soapbox component are deferred leaves (the elevation is the client's
-// structure top, D239; the soapbox M10). Later: the trash cart, freezers' air (M4b), glitter and gold crates; gaps P4d: the market crate.
+// the climbing elements (D239), the elevation element (the client stands a mob on the crate's top, DV154 and DV818) and the
+// soapbox component (who stands on a crate speaks loud). Later: the trash cart, freezers' air (M4b), glitter and gold crates; gaps P4d: the market crate.
 
 // tg: code/game/objects/structures/crates_lockers/crates.dm:141
 public partial class obj_structure_closet : obj_structure
@@ -42,7 +42,7 @@ public partial class obj_structure_closet_crate : obj_structure_closet
         if (Dm.truthy(elevation))
         {
             Waiting.NoSleep(AddElement(typeof(datum_element_climb_walkable)));
-            Dm.Deferred("code/game/objects/structures/crates_lockers/crates.dm:45", "Initialize: AddElement(/datum/element/elevation, pixel_shift = elevation): the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154)");
+            Waiting.NoSleep(AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", elevation)));
         }
         dot = base.Initialize(mapload, __extra);
 
@@ -66,7 +66,7 @@ public partial class obj_structure_closet_crate : obj_structure_closet
         }
         if (Dm.truthy(paint_jobs))
             paint_jobs = Initialize__crate_paint_jobs;
-        Dm.Deferred("code/game/objects/structures/crates_lockers/crates.dm:66", "Initialize: AddComponent(/datum/component/soapbox) (speaking from a crate, M10+)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_soapbox)));
         return dot;
     }
 
@@ -152,7 +152,12 @@ public partial class obj_structure_closet_crate : obj_structure_closet
         RemoveElement(typeof(datum_element_climbable), Dm.named("climb_time", crate_climb_time), Dm.named("climb_stun", 0));
         await AddElement(typeof(datum_element_climbable), Dm.named("climb_time", Dm.num(crate_climb_time) * 0.5f), Dm.named("climb_stun", 0));
         if (!Dm.eq(elevation, elevation_open))
-            Dm.Deferred("code/game/objects/structures/crates_lockers/crates.dm:122", "after_open: the open elevation element: the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154)");
+        {
+            if (Dm.truthy(elevation))
+                RemoveElement(typeof(datum_element_elevation), Dm.named("pixel_shift", elevation));
+            if (Dm.truthy(elevation_open))
+                await AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", elevation_open));
+        }
         await tear_manifest();
     }
 
@@ -164,7 +169,12 @@ public partial class obj_structure_closet_crate : obj_structure_closet
         RemoveElement(typeof(datum_element_climbable), Dm.named("climb_time", Dm.num(crate_climb_time) * 0.5f), Dm.named("climb_stun", 0));
         await AddElement(typeof(datum_element_climbable), Dm.named("climb_time", crate_climb_time), Dm.named("climb_stun", 0));
         if (!Dm.eq(elevation, elevation_open))
-            Dm.Deferred("code/game/objects/structures/crates_lockers/crates.dm:134", "after_close: the closed elevation element: the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154)");
+        {
+            if (Dm.truthy(elevation_open))
+                RemoveElement(typeof(datum_element_elevation), Dm.named("pixel_shift", elevation_open));
+            if (Dm.truthy(elevation))
+                await AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", elevation));
+        }
     }
 
     ///Removes the supply manifest from the closet, returning TRUE if one was torn off

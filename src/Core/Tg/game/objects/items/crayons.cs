@@ -687,8 +687,9 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddElement(/datum/element/slapcrafting, slapcraft_recipes = list(/datum/crafting_recipe/improvised_coolant)): the improvised coolant
-        Dm.Deferred("code/game/objects/items/crayons.dm:811", "Initialize: AddElement(/datum/element/slapcrafting, improvised_coolant): the slapcrafting of the improvised coolant");
+        // tg: code/game/objects/items/crayons.dm:809  var/static/list/slapcraft_recipe_list
+        DmList slapcraft_recipe_list = TgState.Current.obj_item_toy_crayon_spraycan__Initialize__slapcraft_recipe_list ??= Dm.list(typeof(datum_crafting_recipe_improvised_coolant));
+        Waiting.NoSleep(AddElement(typeof(datum_element_slapcrafting), Dm.named("slapcraft_recipes", slapcraft_recipe_list)));
         register_context();
         register_item_context();
         // If default crayon red colour, pick a more fun spraycan colour
@@ -1016,6 +1017,8 @@ public sealed partial class TgState
     internal regex obj_item_toy_crayon__crayon_regex;
     // tg: code/game/objects/items/crayons.dm:801
     internal DmList obj_item_toy_crayon_spraycan__direct_color_types;
+    // tg: code/game/objects/items/crayons.dm:809  /obj/item/toy/crayon/spraycan/Initialize's var/static/list/slapcraft_recipe_list
+    internal DmList obj_item_toy_crayon_spraycan__Initialize__slapcraft_recipe_list;
 }
 
 // Silicons SI2 (D326): the cyborg's spraycan, which paints with its cell's charge.

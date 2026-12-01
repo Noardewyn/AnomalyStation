@@ -36,7 +36,7 @@ public partial class obj_item_screwdriver : obj_item
         }
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_eyestab)));
-        Dm.Deferred("code/game/objects/items/tools/engineering/screwdriver.dm:64", "Initialize: AddElement(/datum/element/falling_hazard, ...), the screwdriver falling on a head (falls, M5)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_falling_hazard), Dm.named("damage", force), Dm.named("wound_bonus", wound_bonus), Dm.named("hardhat_safety", TRUE), Dm.named("crushes", FALSE), Dm.named("impact_sound", hitsound)));
         return dot;
     }
 }

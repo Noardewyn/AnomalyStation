@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 380 rows over 223 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 378 rows over 222 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -403,8 +403,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_golfcart_rear), "attack_hand"), // /obj/golfcart_rear (tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:155)
         (typeof(obj_golfcart_rear), "mouse_drop_receive"), // /obj/golfcart_rear (tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:172)
         (typeof(obj_golfcart_rear), "take_damage"), // /obj/golfcart_rear (tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:150)
-        (typeof(turf_closed_wall_mineral_uranium), "attack_hand"), // /turf/closed/wall/mineral/uranium (tg: code/game/turfs/closed/wall/mineral_walls.dm:130)
-        (typeof(turf_closed_wall_mineral_uranium), "attackby"), // /turf/closed/wall/mineral/uranium (tg: code/game/turfs/closed/wall/mineral_walls.dm:134)
         (typeof(turf_closed_indestructible_hoteldoor), "attack_hand"), // /turf/closed/indestructible/hoteldoor (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:366)
         (typeof(turf_closed_indestructible_hoteldoor), "click_alt"), // /turf/closed/indestructible/hoteldoor (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:385)
     };

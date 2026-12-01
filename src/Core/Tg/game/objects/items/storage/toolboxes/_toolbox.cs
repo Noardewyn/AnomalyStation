@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // M4a P3: the toolbox base (docs/ai/specs/m4a-ownership.md, P3's list): Initialize, the latches' overlay, the toolbox's own
 // chain overrides (interact_with_atom's quick tool use and use_tool_on) and tool_act. Later: suicide_act (M10, a
 // live-partial row). The quick tool use shows tg's radial of the toolbox's tools (show_radial_menu, M4c slice 4: drawn by the
-// client, DV40); the falling-hazard and cuffable elements are
-// deferred leaves (falls M5, restraints M9); the repairbot assembly is the bots' (after the core version).
+// client, DV40), and the falling-hazard element (a toolbox dropped down an open space hits a head); the cuffable element is a
+// deferred leaf (restraints M9); the repairbot assembly is the bots' (after the core version).
 
 // tg: code/game/objects/items/storage/toolboxes/_toolbox.dm:1
 public partial class obj_item_storage_toolbox : obj_item_storage
@@ -42,7 +42,7 @@ public partial class obj_item_storage_toolbox : obj_item_storage
             }
         }
         update_appearance();
-        Dm.Deferred("code/game/objects/items/storage/toolboxes/_toolbox.dm:48", "Initialize: AddElement(/datum/element/falling_hazard, ...) (a toolbox falling on a head: falls, M5)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_falling_hazard), Dm.named("damage", force), Dm.named("wound_bonus", wound_bonus), Dm.named("hardhat_safety", TRUE), Dm.named("crushes", FALSE), Dm.named("impact_sound", hitsound)));
         Dm.Deferred("code/game/objects/items/storage/toolboxes/_toolbox.dm:49", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)");
         return dot;
     }

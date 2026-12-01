@@ -2397,7 +2397,7 @@ proc	/datum/controller/global_vars	InitGlobalstandard_mutation_sources	code/datu
 proc	/datum/controller/global_vars	InitGlobaltotal_uf_len_by_block	code/datums/dna/dna.dm:18		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalcloset_teleport_controller	code/datums/eigenstate.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalfreon_color_matrix	code/datums/elements/frozen.dm:1		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalimmerse_ignored_movable	code/datums/elements/immerse.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalimmerse_ignored_movable	code/datums/elements/immerse.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpillars_by_z	code/datums/elements/turf_transparency.dm:4		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalall_huds	code/datums/hud.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhuds_by_category	code/datums/hud.dm:7		yes	full	proc root
@@ -12629,13 +12629,13 @@ proc	/datum/status_effect/surgery_prepped	on_detach_limb	code/datums/elements/su
 proc	/datum/status_effect/surgery_prepped	tick	code/datums/elements/surgery_aid.dm:131	seconds_between_ticks	yes	full	proc
 proc	/datum/status_effect/surgery_prepped	track_surgery	code/datums/elements/surgery_aid.dm:135	body_zone	yes	full	proc root
 proc	/datum/status_effect/surgery_prepped	untrack_surgery	code/datums/elements/surgery_aid.dm:144	body_zone	yes	full	proc root
-type	/datum/status_effect/swimming	/datum/status_effect	code/datums/elements/swimming_tile.dm:114	inert	datum_status_effect_swimming	0	0
-proc	/datum/status_effect/swimming	on_creation	code/datums/elements/swimming_tile.dm:126	new_owner,ticking_stamina_cost,ticking_oxy_damage	no	-	proc
-proc	/datum/status_effect/swimming	on_remove	code/datums/elements/swimming_tile.dm:134		no	-	proc
-proc	/datum/status_effect/swimming	tick	code/datums/elements/swimming_tile.dm:138	seconds_between_ticks	no	-	proc
-proc	/datum/status_effect/swimming	stop_swimming	code/datums/elements/swimming_tile.dm:171		no	-	proc root
-type	/datum/status_effect/watery_tile_wetness	/datum/status_effect	code/datums/elements/watery_tile.dm:72	inert	datum_status_effect_watery_tile_wetness	0	0
-proc	/datum/status_effect/watery_tile_wetness	tick	code/datums/elements/watery_tile.dm:77	seconds_between_ticks	no	-	proc
+type	/datum/status_effect/swimming	/datum/status_effect	code/datums/elements/swimming_tile.dm:114	live	datum_status_effect_swimming	1	0
+proc	/datum/status_effect/swimming	on_creation	code/datums/elements/swimming_tile.dm:126	new_owner,ticking_stamina_cost,ticking_oxy_damage	yes	full	proc
+proc	/datum/status_effect/swimming	on_remove	code/datums/elements/swimming_tile.dm:134		yes	full	proc
+proc	/datum/status_effect/swimming	tick	code/datums/elements/swimming_tile.dm:138	seconds_between_ticks	yes	full	proc
+proc	/datum/status_effect/swimming	stop_swimming	code/datums/elements/swimming_tile.dm:171		yes	full	proc root
+type	/datum/status_effect/watery_tile_wetness	/datum/status_effect	code/datums/elements/watery_tile.dm:72	live	datum_status_effect_watery_tile_wetness	1	0
+proc	/datum/status_effect/watery_tile_wetness	tick	code/datums/elements/watery_tile.dm:77	seconds_between_ticks	yes	full	proc
 type	/datum/status_effect/arena_tracker	/datum/status_effect	code/datums/proximity_monitor/fields/heretic_arena.dm:198	inert	datum_status_effect_arena_tracker	0	0
 proc	/datum/status_effect/arena_tracker	on_crit_somebody	code/datums/proximity_monitor/fields/heretic_arena.dm:155		no	-	proc root
 proc	/datum/status_effect/arena_tracker	on_apply	code/datums/proximity_monitor/fields/heretic_arena.dm:212		no	-	proc
@@ -19626,18 +19626,18 @@ proc	/datum/component/recharging_attacks	UnregisterFromParent	code/datums/compon
 proc	/datum/component/recharging_attacks	set_old_stat	code/datums/components/recharging_attacks.dm:43	attacker,attacked	no	-	proc root
 proc	/datum/component/recharging_attacks	check_stat	code/datums/components/recharging_attacks.dm:50	attacker,attacked,success	no	-	proc root
 proc	/datum/component/recharging_attacks	on_action_qdel	code/datums/components/recharging_attacks.dm:64		no	-	proc root
-type	/datum/component/redirect_attack_hand_from_turf	/datum/component	code/datums/components/redirect_attack_hand_from_turf.dm:5	inert	datum_component_redirect_attack_hand_from_turf	0	0
-proc	/datum/component/redirect_attack_hand_from_turf	Initialize	code/datums/components/redirect_attack_hand_from_turf.dm:17	adjust_for_pixel_shift,screentip_texts,interact_check	no	-	proc
-proc	/datum/component/redirect_attack_hand_from_turf	RegisterWithParent	code/datums/components/redirect_attack_hand_from_turf.dm:33		no	-	proc
-proc	/datum/component/redirect_attack_hand_from_turf	Destroy	code/datums/components/redirect_attack_hand_from_turf.dm:37	force	no	-	proc
-proc	/datum/component/redirect_attack_hand_from_turf	UnregisterFromParent	code/datums/components/redirect_attack_hand_from_turf.dm:42		no	-	proc
-proc	/datum/component/redirect_attack_hand_from_turf	find_turf	code/datums/components/redirect_attack_hand_from_turf.dm:46		no	-	proc root
-proc	/datum/component/redirect_attack_hand_from_turf	on_moved	code/datums/components/redirect_attack_hand_from_turf.dm:56	source	no	-	proc root
-proc	/datum/component/redirect_attack_hand_from_turf	check_blacklisted_turf	code/datums/components/redirect_attack_hand_from_turf.dm:63	next_turf	no	-	proc root
-proc	/datum/component/redirect_attack_hand_from_turf	connect_to_new_turf	code/datums/components/redirect_attack_hand_from_turf.dm:67		no	-	proc root
-proc	/datum/component/redirect_attack_hand_from_turf	disconnect_from_old_turf	code/datums/components/redirect_attack_hand_from_turf.dm:91		no	-	proc root
-proc	/datum/component/redirect_attack_hand_from_turf	on_attack_hand	code/datums/components/redirect_attack_hand_from_turf.dm:105	source,user,modifiers	no	-	proc root
-proc	/datum/component/redirect_attack_hand_from_turf	on_requesting_context_from_item	code/datums/components/redirect_attack_hand_from_turf.dm:120	source,context,held_item,user	no	-	proc root
+type	/datum/component/redirect_attack_hand_from_turf	/datum/component	code/datums/components/redirect_attack_hand_from_turf.dm:5	live	datum_component_redirect_attack_hand_from_turf	1	0
+proc	/datum/component/redirect_attack_hand_from_turf	Initialize	code/datums/components/redirect_attack_hand_from_turf.dm:17	adjust_for_pixel_shift,screentip_texts,interact_check	yes	full	proc
+proc	/datum/component/redirect_attack_hand_from_turf	RegisterWithParent	code/datums/components/redirect_attack_hand_from_turf.dm:33		yes	full	proc
+proc	/datum/component/redirect_attack_hand_from_turf	Destroy	code/datums/components/redirect_attack_hand_from_turf.dm:37	force	yes	full	proc
+proc	/datum/component/redirect_attack_hand_from_turf	UnregisterFromParent	code/datums/components/redirect_attack_hand_from_turf.dm:42		yes	full	proc
+proc	/datum/component/redirect_attack_hand_from_turf	find_turf	code/datums/components/redirect_attack_hand_from_turf.dm:46		yes	full	proc root
+proc	/datum/component/redirect_attack_hand_from_turf	on_moved	code/datums/components/redirect_attack_hand_from_turf.dm:56	source	yes	full	proc root
+proc	/datum/component/redirect_attack_hand_from_turf	check_blacklisted_turf	code/datums/components/redirect_attack_hand_from_turf.dm:63	next_turf	yes	full	proc root
+proc	/datum/component/redirect_attack_hand_from_turf	connect_to_new_turf	code/datums/components/redirect_attack_hand_from_turf.dm:67		yes	full	proc root
+proc	/datum/component/redirect_attack_hand_from_turf	disconnect_from_old_turf	code/datums/components/redirect_attack_hand_from_turf.dm:91		yes	full	proc root
+proc	/datum/component/redirect_attack_hand_from_turf	on_attack_hand	code/datums/components/redirect_attack_hand_from_turf.dm:105	source,user,modifiers	yes	full	proc root
+proc	/datum/component/redirect_attack_hand_from_turf	on_requesting_context_from_item	code/datums/components/redirect_attack_hand_from_turf.dm:120	source,context,held_item,user	yes	full	proc root
 type	/datum/component/reflection	/datum/component	code/datums/components/reflection.dm:12	live	datum_component_reflection	1	0
 proc	/datum/component/reflection	Initialize	code/datums/components/reflection.dm:44	set_reflected_dir,reflection_filter,reflection_matrix,can_reflect,alpha,update_signals,check_reflect_signals	yes	full	proc
 proc	/datum/component/reflection	Destroy	code/datums/components/reflection.dm:87	force	yes	full	proc
@@ -20011,13 +20011,13 @@ proc	/datum/component/smooth_tunes	start_singing	code/datums/components/smooth_t
 proc	/datum/component/smooth_tunes	tempo_change	code/datums/components/smooth_tunes.dm:76	source,modified_song	yes	full	proc root
 proc	/datum/component/smooth_tunes	stop_singing	code/datums/components/smooth_tunes.dm:83	source,finished	yes	full	proc root
 proc	/datum/component/smooth_tunes	process	code/datums/components/smooth_tunes.dm:105	seconds_per_tick	yes	full	proc
-type	/datum/component/soapbox	/datum/component	code/datums/components/soapbox.dm:3	inert	datum_component_soapbox	0	0
-proc	/datum/component/soapbox	Initialize	code/datums/components/soapbox.dm:10		no	-	proc
-proc	/datum/component/soapbox	on_loc_entered	code/datums/components/soapbox.dm:17	source,soapbox_arrive	no	-	proc root
-proc	/datum/component/soapbox	on_loc_exited	code/datums/components/soapbox.dm:27	source,soapbox_leave	no	-	proc root
-proc	/datum/component/soapbox	parent_moved	code/datums/components/soapbox.dm:34	source	no	-	proc root
-proc	/datum/component/soapbox	soapbox_speech	code/datums/components/soapbox.dm:41	source,speech_args	no	-	proc root
-proc	/datum/component/soapbox	add_connect_loc_behalf_to_parent	code/datums/components/soapbox.dm:45		no	-	proc root
+type	/datum/component/soapbox	/datum/component	code/datums/components/soapbox.dm:3	live	datum_component_soapbox	1	0
+proc	/datum/component/soapbox	Initialize	code/datums/components/soapbox.dm:10		yes	full	proc
+proc	/datum/component/soapbox	on_loc_entered	code/datums/components/soapbox.dm:17	source,soapbox_arrive	yes	full	proc root
+proc	/datum/component/soapbox	on_loc_exited	code/datums/components/soapbox.dm:27	source,soapbox_leave	yes	full	proc root
+proc	/datum/component/soapbox	parent_moved	code/datums/components/soapbox.dm:34	source	yes	full	proc root
+proc	/datum/component/soapbox	soapbox_speech	code/datums/components/soapbox.dm:41	source,speech_args	yes	full	proc root
+proc	/datum/component/soapbox	add_connect_loc_behalf_to_parent	code/datums/components/soapbox.dm:45		yes	full	proc root
 type	/datum/component/soul_stealer	/datum/component	code/datums/components/soul_stealer.dm:8	inert	datum_component_soul_stealer	0	0
 proc	/datum/component/soul_stealer	Initialize	code/datums/components/soul_stealer.dm:12	soulstone_type	no	-	proc
 proc	/datum/component/soul_stealer	Destroy	code/datums/components/soul_stealer.dm:18		no	-	proc
@@ -24239,28 +24239,28 @@ type	/datum/element/ignites_matches	/datum/element	code/datums/elements/ignites_
 proc	/datum/element/ignites_matches	Attach	code/datums/elements/ignites_matches.dm:4	target	yes	full	proc
 proc	/datum/element/ignites_matches	Detach	code/datums/elements/ignites_matches.dm:8	source	yes	full	proc
 proc	/datum/element/ignites_matches	on_interact	code/datums/elements/ignites_matches.dm:12	source,user,match	yes	full	proc root
-type	/datum/element/immerse	/datum/element	code/datums/elements/immerse.dm:12	inert	datum_element_immerse	0	0
-proc	/datum/element/immerse	Attach	code/datums/elements/immerse.dm:27	target,mask_icon,alpha	no	-	proc
-proc	/datum/element/immerse	Detach	code/datums/elements/immerse.dm:41	source	no	-	proc
-proc	/datum/element/immerse	start_immersion	code/datums/elements/immerse.dm:49	source	no	-	proc root
-proc	/datum/element/immerse	stop_immersion	code/datums/elements/immerse.dm:60	source	no	-	proc root
-proc	/datum/element/immerse	on_init_or_entered	code/datums/elements/immerse.dm:72	source,movable	no	-	proc root
-proc	/datum/element/immerse	on_movable_qdel	code/datums/elements/immerse.dm:102	source	no	-	proc root
-proc	/datum/element/immerse	try_immerse	code/datums/elements/immerse.dm:111	movable,buckled	no	-	proc root
-proc	/datum/element/immerse	try_unimmerse	code/datums/elements/immerse.dm:124	movable,buckled	no	-	proc root
-proc	/datum/element/immerse	on_set_buckled	code/datums/elements/immerse.dm:137	source,new_buckled	no	-	proc root
-proc	/datum/element/immerse	on_move_flag_enabled	code/datums/elements/immerse.dm:143	source,flag,old_movement_type	no	-	proc root
-proc	/datum/element/immerse	on_throw	code/datums/elements/immerse.dm:152	source	no	-	proc root
-proc	/datum/element/immerse	on_move_flag_disabled	code/datums/elements/immerse.dm:161	source,flag,old_movement_type	no	-	proc root
-proc	/datum/element/immerse	on_throw_landed	code/datums/elements/immerse.dm:170	source	no	-	proc root
-proc	/datum/element/immerse	on_atom_exited	code/datums/elements/immerse.dm:180	source,exited,direction	no	-	proc root
-proc	/datum/element/immerse	remove_from_element	code/datums/elements/immerse.dm:189	source,movable	no	-	proc root
-proc	/datum/element/immerse	generate_immerse_mask	code/datums/elements/immerse.dm:201	width,height,is_below_water	no	-	proc root
-proc	/datum/element/immerse	add_immerse_overlay	code/datums/elements/immerse.dm:245	movable	no	-	proc root
-proc	/datum/element/immerse	remove_immerse_overlay	code/datums/elements/immerse.dm:276	movable,deleting	no	-	proc root
-proc	/datum/element/immerse	on_update_transform	code/datums/elements/immerse.dm:286	source,resize,new_lying_angle,is_opposite_angle	no	-	proc root
-proc	/datum/element/immerse	on_spin_animation	code/datums/elements/immerse.dm:299	source,speed,loops,segments,segment	no	-	proc root
-proc	/datum/element/immerse	on_update_offsets	code/datums/elements/immerse.dm:305	source,new_x,new_y,new_w,new_z,animate	no	-	proc root
+type	/datum/element/immerse	/datum/element	code/datums/elements/immerse.dm:12	live	datum_element_immerse	1	0
+proc	/datum/element/immerse	Attach	code/datums/elements/immerse.dm:27	target,mask_icon,alpha	yes	full	proc
+proc	/datum/element/immerse	Detach	code/datums/elements/immerse.dm:41	source	yes	full	proc
+proc	/datum/element/immerse	start_immersion	code/datums/elements/immerse.dm:49	source	yes	full	proc root
+proc	/datum/element/immerse	stop_immersion	code/datums/elements/immerse.dm:60	source	yes	full	proc root
+proc	/datum/element/immerse	on_init_or_entered	code/datums/elements/immerse.dm:72	source,movable	yes	full	proc root
+proc	/datum/element/immerse	on_movable_qdel	code/datums/elements/immerse.dm:102	source	yes	full	proc root
+proc	/datum/element/immerse	try_immerse	code/datums/elements/immerse.dm:111	movable,buckled	yes	full	proc root
+proc	/datum/element/immerse	try_unimmerse	code/datums/elements/immerse.dm:124	movable,buckled	yes	full	proc root
+proc	/datum/element/immerse	on_set_buckled	code/datums/elements/immerse.dm:137	source,new_buckled	yes	full	proc root
+proc	/datum/element/immerse	on_move_flag_enabled	code/datums/elements/immerse.dm:143	source,flag,old_movement_type	yes	full	proc root
+proc	/datum/element/immerse	on_throw	code/datums/elements/immerse.dm:152	source	yes	full	proc root
+proc	/datum/element/immerse	on_move_flag_disabled	code/datums/elements/immerse.dm:161	source,flag,old_movement_type	yes	full	proc root
+proc	/datum/element/immerse	on_throw_landed	code/datums/elements/immerse.dm:170	source	yes	full	proc root
+proc	/datum/element/immerse	on_atom_exited	code/datums/elements/immerse.dm:180	source,exited,direction	yes	full	proc root
+proc	/datum/element/immerse	remove_from_element	code/datums/elements/immerse.dm:189	source,movable	yes	full	proc root
+proc	/datum/element/immerse	generate_immerse_mask	code/datums/elements/immerse.dm:201	width,height,is_below_water	yes	full	proc root
+proc	/datum/element/immerse	add_immerse_overlay	code/datums/elements/immerse.dm:245	movable	yes	full	proc root
+proc	/datum/element/immerse	remove_immerse_overlay	code/datums/elements/immerse.dm:276	movable,deleting	yes	full	proc root
+proc	/datum/element/immerse	on_update_transform	code/datums/elements/immerse.dm:286	source,resize,new_lying_angle,is_opposite_angle	yes	full	proc root
+proc	/datum/element/immerse	on_spin_animation	code/datums/elements/immerse.dm:299	source,speed,loops,segments,segment	yes	full	proc root
+proc	/datum/element/immerse	on_update_offsets	code/datums/elements/immerse.dm:305	source,new_x,new_y,new_w,new_z,animate	yes	full	proc root
 type	/datum/element/inverted_movement	/datum/element	code/datums/elements/inverted_movement.dm:3	inert	datum_element_inverted_movement	0	0
 proc	/datum/element/inverted_movement	Attach	code/datums/elements/inverted_movement.dm:3	target	no	-	proc
 proc	/datum/element/inverted_movement	Detach	code/datums/elements/inverted_movement.dm:9	source	no	-	proc
@@ -24548,12 +24548,12 @@ proc	/datum/element/raptor_food	Attach	code/datums/elements/raptor_food.dm:22	ta
 proc	/datum/element/raptor_food	Detach	code/datums/elements/raptor_food.dm:36	source	yes	full	proc
 proc	/datum/element/raptor_food	on_examine_more	code/datums/elements/raptor_food.dm:40	source,examiner,examine_list	yes	full	proc root
 proc	/datum/element/raptor_food	on_eaten	code/datums/elements/raptor_food.dm:65	source,eater,feeder	yes	full	proc root
-type	/datum/element/reagent_scoopable_atom	/datum/element	code/datums/elements/reagent_scoopable_atom.dm:2	inert	datum_element_reagent_scoopable_atom	0	0
-proc	/datum/element/reagent_scoopable_atom	Attach	code/datums/elements/reagent_scoopable_atom.dm:6	target,reagent_to_extract	no	-	proc
-proc	/datum/element/reagent_scoopable_atom	Detach	code/datums/elements/reagent_scoopable_atom.dm:16	source	no	-	proc
-proc	/datum/element/reagent_scoopable_atom	on_examine	code/datums/elements/reagent_scoopable_atom.dm:20	source,user,examine_list	no	-	proc root
-proc	/datum/element/reagent_scoopable_atom	on_item_interaction	code/datums/elements/reagent_scoopable_atom.dm:25	source,user,tool,modifiers	no	-	proc root
-proc	/datum/element/reagent_scoopable_atom	extract_reagents	code/datums/elements/reagent_scoopable_atom.dm:31	source,container,user	no	-	proc root
+type	/datum/element/reagent_scoopable_atom	/datum/element	code/datums/elements/reagent_scoopable_atom.dm:2	live	datum_element_reagent_scoopable_atom	1	0
+proc	/datum/element/reagent_scoopable_atom	Attach	code/datums/elements/reagent_scoopable_atom.dm:6	target,reagent_to_extract	yes	full	proc
+proc	/datum/element/reagent_scoopable_atom	Detach	code/datums/elements/reagent_scoopable_atom.dm:16	source	yes	full	proc
+proc	/datum/element/reagent_scoopable_atom	on_examine	code/datums/elements/reagent_scoopable_atom.dm:20	source,user,examine_list	yes	full	proc root
+proc	/datum/element/reagent_scoopable_atom	on_item_interaction	code/datums/elements/reagent_scoopable_atom.dm:25	source,user,tool,modifiers	yes	full	proc root
+proc	/datum/element/reagent_scoopable_atom	extract_reagents	code/datums/elements/reagent_scoopable_atom.dm:31	source,container,user	yes	full	proc root
 type	/datum/element/reagents_exposed_on_fire	/datum/element	code/datums/elements/reagents_heated_on_fire.dm:4	live	datum_element_reagents_exposed_on_fire	1	0
 proc	/datum/element/reagents_exposed_on_fire	Attach	code/datums/elements/reagents_heated_on_fire.dm:4	target	yes	full	proc
 proc	/datum/element/reagents_exposed_on_fire	Detach	code/datums/elements/reagents_heated_on_fire.dm:11	source	yes	full	proc
@@ -24724,15 +24724,15 @@ proc	/datum/element/swabable	Attach	code/datums/elements/swabbable.dm:19	target,
 proc	/datum/element/swabable	Detach	code/datums/elements/swabbable.dm:32	source	yes	full	proc
 proc	/datum/element/swabable	GetSwabbed	code/datums/elements/swabbable.dm:39	source,mutable_results	yes	full	proc root
 proc	/datum/element/swabable	GenerateSample	code/datums/elements/swabbable.dm:47		yes	full	proc root
-type	/datum/element/swimming_tile	/datum/element	code/datums/elements/swimming_tile.dm:3	inert	datum_element_swimming_tile	0	0
-proc	/datum/element/swimming_tile	Destroy	code/datums/elements/swimming_tile.dm:17	force	no	-	proc
-proc	/datum/element/swimming_tile	Attach	code/datums/elements/swimming_tile.dm:21	target,stamina_entry_cost,ticking_stamina_cost,ticking_oxy_damage,exhaust_swimmer_prob	no	-	proc
-proc	/datum/element/swimming_tile	Detach	code/datums/elements/swimming_tile.dm:39	source	no	-	proc
-proc	/datum/element/swimming_tile	enter_water	code/datums/elements/swimming_tile.dm:46	source,swimmer	no	-	proc root
-proc	/datum/element/swimming_tile	out_of_water	code/datums/elements/swimming_tile.dm:66	source,landlubber	no	-	proc root
-proc	/datum/element/swimming_tile	on_swimmer_del	code/datums/elements/swimming_tile.dm:71	source	no	-	proc root
-proc	/datum/element/swimming_tile	dip_in	code/datums/elements/swimming_tile.dm:76	floater	no	-	proc root
-proc	/datum/element/swimming_tile	clothing_weight	code/datums/elements/swimming_tile.dm:104	floater	no	-	proc root
+type	/datum/element/swimming_tile	/datum/element	code/datums/elements/swimming_tile.dm:3	live	datum_element_swimming_tile	1	0
+proc	/datum/element/swimming_tile	Destroy	code/datums/elements/swimming_tile.dm:17	force	yes	full	proc
+proc	/datum/element/swimming_tile	Attach	code/datums/elements/swimming_tile.dm:21	target,stamina_entry_cost,ticking_stamina_cost,ticking_oxy_damage,exhaust_swimmer_prob	yes	full	proc
+proc	/datum/element/swimming_tile	Detach	code/datums/elements/swimming_tile.dm:39	source	yes	full	proc
+proc	/datum/element/swimming_tile	enter_water	code/datums/elements/swimming_tile.dm:46	source,swimmer	yes	full	proc root
+proc	/datum/element/swimming_tile	out_of_water	code/datums/elements/swimming_tile.dm:66	source,landlubber	yes	full	proc root
+proc	/datum/element/swimming_tile	on_swimmer_del	code/datums/elements/swimming_tile.dm:71	source	yes	full	proc root
+proc	/datum/element/swimming_tile	dip_in	code/datums/elements/swimming_tile.dm:76	floater	yes	full	proc root
+proc	/datum/element/swimming_tile	clothing_weight	code/datums/elements/swimming_tile.dm:104	floater	yes	full	proc root
 type	/datum/element/table_smash	/datum/element	code/datums/elements/table_smash.dm:3	live	datum_element_table_smash	1	0
 proc	/datum/element/table_smash	Attach	code/datums/elements/table_smash.dm:10	target,gentle_push,after_smash_proccall	yes	full	proc
 proc	/datum/element/table_smash	Detach	code/datums/elements/table_smash.dm:26	source	yes	full	proc
@@ -24855,15 +24855,15 @@ proc	/datum/element/wall_walker	Attach	code/datums/elements/wall_walker.dm:10	ta
 proc	/datum/element/wall_walker	Detach	code/datums/elements/wall_walker.dm:24	source	no	-	proc
 proc	/datum/element/wall_walker	try_pass_wall	code/datums/elements/wall_walker.dm:29	passing_mob,bumped_wall	no	-	proc root
 proc	/datum/element/wall_walker	exit_wall	code/datums/elements/wall_walker.dm:46	passing_mob,exited_wall	no	-	proc root
-type	/datum/element/watery_tile	/datum/element	code/datums/elements/watery_tile.dm:2	inert	datum_element_watery_tile	0	0
-proc	/datum/element/watery_tile	Destroy	code/datums/elements/watery_tile.dm:6	force	no	-	proc
-proc	/datum/element/watery_tile	Attach	code/datums/elements/watery_tile.dm:10	target	no	-	proc
-proc	/datum/element/watery_tile	Detach	code/datums/elements/watery_tile.dm:22	source	no	-	proc
-proc	/datum/element/watery_tile	enter_water	code/datums/elements/watery_tile.dm:28	source,entered	no	-	proc root
-proc	/datum/element/watery_tile	dip_in	code/datums/elements/watery_tile.dm:46	source	no	-	proc root
-proc	/datum/element/watery_tile	out_of_water	code/datums/elements/watery_tile.dm:55	source,gone	no	-	proc root
-proc	/datum/element/watery_tile	on_content_del	code/datums/elements/watery_tile.dm:61	source	no	-	proc root
-proc	/datum/element/watery_tile	dip_out	code/datums/elements/watery_tile.dm:66	source	no	-	proc root
+type	/datum/element/watery_tile	/datum/element	code/datums/elements/watery_tile.dm:2	live	datum_element_watery_tile	1	0
+proc	/datum/element/watery_tile	Destroy	code/datums/elements/watery_tile.dm:6	force	yes	full	proc
+proc	/datum/element/watery_tile	Attach	code/datums/elements/watery_tile.dm:10	target	yes	full	proc
+proc	/datum/element/watery_tile	Detach	code/datums/elements/watery_tile.dm:22	source	yes	full	proc
+proc	/datum/element/watery_tile	enter_water	code/datums/elements/watery_tile.dm:28	source,entered	yes	full	proc root
+proc	/datum/element/watery_tile	dip_in	code/datums/elements/watery_tile.dm:46	source	yes	full	proc root
+proc	/datum/element/watery_tile	out_of_water	code/datums/elements/watery_tile.dm:55	source,gone	yes	full	proc root
+proc	/datum/element/watery_tile	on_content_del	code/datums/elements/watery_tile.dm:61	source	yes	full	proc root
+proc	/datum/element/watery_tile	dip_out	code/datums/elements/watery_tile.dm:66	source	yes	full	proc root
 type	/datum/element/weapon_description	/datum/element	code/datums/elements/weapon_description.dm:8	live	datum_element_weapon_description	1	0
 proc	/datum/element/weapon_description	Attach	code/datums/elements/weapon_description.dm:14	target,attached_proc	yes	full	proc
 proc	/datum/element/weapon_description	Detach	code/datums/elements/weapon_description.dm:24	target	yes	full	proc
@@ -83922,7 +83922,7 @@ proc	/obj/machinery/door/airlock	diag_hud_set_electrified	code/game/data_huds.dm
 proc	/obj/machinery/door/airlock	mouse_drop_receive	code/game/machinery/airlock_control.dm:10	dropping,user,params	yes	full	proc
 proc	/obj/machinery/door/airlock	secure_open	code/game/machinery/airlock_control.dm:18		yes	full	proc root
 proc	/obj/machinery/door/airlock	secure_close	code/game/machinery/airlock_control.dm:29	force_crush	yes	full	proc root
-proc	/obj/machinery/door/airlock	on_magic_unlock	code/game/machinery/airlock_control.dm:37	source,spell,caster	stub	deferred	proc
+proc	/obj/machinery/door/airlock	on_magic_unlock	code/game/machinery/airlock_control.dm:37	source,spell,caster	yes	full	proc
 proc	/obj/machinery/door/airlock	get_save_vars	code/game/machinery/doors/airlock.dm:160		stub	deferred	proc
 proc	/obj/machinery/door/airlock	Initialize	code/game/machinery/doors/airlock.dm:166	mapload	yes	full	proc
 proc	/obj/machinery/door/airlock	drag_check	code/game/machinery/doors/airlock.dm:196	user	yes	full	proc root
@@ -99213,8 +99213,8 @@ proc	/obj/structure/closet	contents_explosion	code/game/objects/structures/crate
 proc	/obj/structure/closet	singularity_act	code/game/objects/structures/crates_lockers/closets.dm:1264		yes	full	proc
 proc	/obj/structure/closet	AllowDrop	code/game/objects/structures/crates_lockers/closets.dm:1268		yes	full	proc
 proc	/obj/structure/closet	return_temperature	code/game/objects/structures/crates_lockers/closets.dm:1271		yes	full	proc
-proc	/obj/structure/closet	locker_living	code/game/objects/structures/crates_lockers/closets.dm:1274	source,shover,target,shove_flags,weapon	yes	skeleton	proc root
-proc	/obj/structure/closet	on_magic_unlock	code/game/objects/structures/crates_lockers/closets.dm:1297	source,spell,caster	yes	skeleton	proc root
+proc	/obj/structure/closet	locker_living	code/game/objects/structures/crates_lockers/closets.dm:1274	source,shover,target,shove_flags,weapon	yes	full	proc root
+proc	/obj/structure/closet	on_magic_unlock	code/game/objects/structures/crates_lockers/closets.dm:1297	source,spell,caster	yes	full	proc root
 proc	/obj/structure/closet	add_to_roundstart_list	code/game/objects/structures/crates_lockers/closets.dm:1307		yes	full	proc root
 proc	/obj/structure/closet	rename_checks	code/game/objects/structures/crates_lockers/closets.dm:1310	user	yes	full	proc
 proc	/obj/structure/closet	populate_with_random_maint_loot	code/game/objects/structures/crates_lockers/crates.dm:141		yes	full	proc root
@@ -104344,7 +104344,7 @@ proc	/obj/structure/table/optable	buckle_feedback	code/game/objects/structures/t
 proc	/obj/structure/table/optable	unbuckle_feedback	code/game/objects/structures/tables_racks.dm:966	being_unbuckled,unbuckler	yes	full	proc
 proc	/obj/structure/table/optable	add_context	code/game/objects/structures/tables_racks.dm:983	source,context,held_item,user	yes	full	proc
 proc	/obj/structure/table/optable	atom_deconstruct	code/game/objects/structures/tables_racks.dm:1009	disassembled	yes	full	proc
-proc	/obj/structure/table/optable	make_climbable	code/game/objects/structures/tables_racks.dm:1028		yes	deferred	proc
+proc	/obj/structure/table/optable	make_climbable	code/game/objects/structures/tables_racks.dm:1028		yes	full	proc
 proc	/obj/structure/table/optable	table_place_act	code/game/objects/structures/tables_racks.dm:1032	user,tool,modifiers	yes	full	proc
 proc	/obj/structure/table/optable	post_buckle_mob	code/game/objects/structures/tables_racks.dm:1040	buckled	yes	full	proc
 proc	/obj/structure/table/optable	post_unbuckle_mob	code/game/objects/structures/tables_racks.dm:1045	buckled	yes	full	proc
@@ -108277,36 +108277,36 @@ type	/turf/closed/wall/concrete/reinforced	/turf/closed/wall/concrete	code/game/
 proc	/turf/closed/wall/concrete/reinforced	rcd_vals	code/game/turfs/closed/wall/concrete_walls.dm:112		yes	full	proc
 proc	/turf/closed/wall/concrete/reinforced	rcd_act	code/game/turfs/closed/wall/concrete_walls.dm:115		yes	full	proc
 proc	/turf/closed/wall/concrete/reinforced	rust_turf	code/game/turfs/closed/wall/concrete_walls.dm:118	magic	stub	deferred	proc
-type	/turf/closed/wall/material	/turf/closed/wall	code/game/turfs/closed/wall/material_walls.dm:2	inert	turf_closed_wall_material	0	0
-proc	/turf/closed/wall/material	break_wall	code/game/turfs/closed/wall/material_walls.dm:14		no	-	proc
-proc	/turf/closed/wall/material	devastate_wall	code/game/turfs/closed/wall/material_walls.dm:20		no	-	proc
-proc	/turf/closed/wall/material	finalize_material_effects	code/game/turfs/closed/wall/material_walls.dm:25	materials	no	-	proc
-type	/turf/closed/wall/material/meat	/turf/closed/wall/material	code/game/turfs/closed/wall/misc_walls.dm:116	inert	turf_closed_wall_material_meat	0	0
-proc	/turf/closed/wall/material/meat	Initialize	code/game/turfs/closed/wall/misc_walls.dm:121	mapload	no	-	proc
-type	/turf/closed/wall/material/meat/airless	/turf/closed/wall/material/meat	code/game/turfs/closed/wall/misc_walls.dm:126	inert	turf_closed_wall_material_meat_airless	0	0
+type	/turf/closed/wall/material	/turf/closed/wall	code/game/turfs/closed/wall/material_walls.dm:2	live	turf_closed_wall_material	1	0
+proc	/turf/closed/wall/material	break_wall	code/game/turfs/closed/wall/material_walls.dm:14		yes	full	proc
+proc	/turf/closed/wall/material	devastate_wall	code/game/turfs/closed/wall/material_walls.dm:20		yes	full	proc
+proc	/turf/closed/wall/material	finalize_material_effects	code/game/turfs/closed/wall/material_walls.dm:25	materials	yes	full	proc
+type	/turf/closed/wall/material/meat	/turf/closed/wall/material	code/game/turfs/closed/wall/misc_walls.dm:116	live	turf_closed_wall_material_meat	1	0
+proc	/turf/closed/wall/material/meat	Initialize	code/game/turfs/closed/wall/misc_walls.dm:121	mapload	yes	full	proc
+type	/turf/closed/wall/material/meat/airless	/turf/closed/wall/material/meat	code/game/turfs/closed/wall/misc_walls.dm:126	live	turf_closed_wall_material_meat_airless	0	0
 type	/turf/closed/wall/mineral	/turf/closed/wall	code/game/turfs/closed/wall/mineral_walls.dm:2	live	turf_closed_wall_mineral	1	1
 proc	/turf/closed/wall/mineral	hulk_recoil	code/game/turfs/closed/wall/mineral_walls.dm:189	arm,hulkman,damage	yes	full	proc
 type	/turf/closed/wall/mineral/gold	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:13	live	turf_closed_wall_mineral_gold	0	0
 type	/turf/closed/wall/mineral/silver	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:27	live	turf_closed_wall_mineral_silver	0	0
-type	/turf/closed/wall/mineral/diamond	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:40	inert	turf_closed_wall_mineral_diamond	0	0
-proc	/turf/closed/wall/mineral/diamond	hulk_recoil	code/game/turfs/closed/wall/mineral_walls.dm:55	arm,hulkman,damage	no	-	proc
+type	/turf/closed/wall/mineral/diamond	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:40	live	turf_closed_wall_mineral_diamond	1	0
+proc	/turf/closed/wall/mineral/diamond	hulk_recoil	code/game/turfs/closed/wall/mineral_walls.dm:55	arm,hulkman,damage	yes	full	proc
 type	/turf/closed/wall/mineral/bananium	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:59	live	turf_closed_wall_mineral_bananium	0	0
 type	/turf/closed/wall/mineral/sandstone	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:73	live	turf_closed_wall_mineral_sandstone	0	0
-type	/turf/closed/wall/mineral/uranium	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:88	inert	turf_closed_wall_mineral_uranium	0	0
-proc	/turf/closed/wall/mineral/uranium	Initialize	code/game/turfs/closed/wall/mineral_walls.dm:108	mapload	no	-	proc
-proc	/turf/closed/wall/mineral/uranium	radiate	code/game/turfs/closed/wall/mineral_walls.dm:112		no	-	proc root
-proc	/turf/closed/wall/mineral/uranium	attack_hand	code/game/turfs/closed/wall/mineral_walls.dm:130	user,modifiers	no	-	proc
-proc	/turf/closed/wall/mineral/uranium	attackby	code/game/turfs/closed/wall/mineral_walls.dm:134	W,user,modifiers	no	-	proc
-proc	/turf/closed/wall/mineral/uranium	Bumped	code/game/turfs/closed/wall/mineral_walls.dm:138	AM	no	-	proc
-proc	/turf/closed/wall/mineral/uranium	hulk_recoil	code/game/turfs/closed/wall/mineral_walls.dm:142	arm,hulkman,damage	no	-	proc
+type	/turf/closed/wall/mineral/uranium	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:88	live	turf_closed_wall_mineral_uranium	1	0
+proc	/turf/closed/wall/mineral/uranium	Initialize	code/game/turfs/closed/wall/mineral_walls.dm:108	mapload	yes	full	proc
+proc	/turf/closed/wall/mineral/uranium	radiate	code/game/turfs/closed/wall/mineral_walls.dm:112		yes	full	proc root
+proc	/turf/closed/wall/mineral/uranium	attack_hand	code/game/turfs/closed/wall/mineral_walls.dm:130	user,modifiers	yes	full	proc
+proc	/turf/closed/wall/mineral/uranium	attackby	code/game/turfs/closed/wall/mineral_walls.dm:134	W,user,modifiers	yes	full	proc
+proc	/turf/closed/wall/mineral/uranium	Bumped	code/game/turfs/closed/wall/mineral_walls.dm:138	AM	yes	full	proc
+proc	/turf/closed/wall/mineral/uranium	hulk_recoil	code/game/turfs/closed/wall/mineral_walls.dm:142	arm,hulkman,damage	yes	full	proc
 type	/turf/closed/wall/mineral/plasma	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:146	live	turf_closed_wall_mineral_plasma	0	0
 type	/turf/closed/wall/mineral/wood	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:161	live	turf_closed_wall_mineral_wood	1	0
 proc	/turf/closed/wall/mineral/wood	item_interaction	code/game/turfs/closed/wall/mineral_walls.dm:176	user,tool,modifiers	yes	full	proc
 type	/turf/closed/wall/mineral/wood/nonmetal	/turf/closed/wall/mineral/wood	code/game/turfs/closed/wall/mineral_walls.dm:193	live	turf_closed_wall_mineral_wood_nonmetal	0	0
 type	/turf/closed/wall/mineral/bamboo	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:200	live	turf_closed_wall_mineral_bamboo	0	0
 type	/turf/closed/wall/mineral/iron	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:213	live	turf_closed_wall_mineral_iron	0	0
-type	/turf/closed/wall/mineral/snow	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:228	inert	turf_closed_wall_mineral_snow	0	0
-proc	/turf/closed/wall/mineral/snow	hulk_recoil	code/game/turfs/closed/wall/mineral_walls.dm:245	arm,hulkman,damage	no	-	proc
+type	/turf/closed/wall/mineral/snow	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:228	live	turf_closed_wall_mineral_snow	1	0
+proc	/turf/closed/wall/mineral/snow	hulk_recoil	code/game/turfs/closed/wall/mineral_walls.dm:245	arm,hulkman,damage	yes	full	proc
 type	/turf/closed/wall/mineral/abductor	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:249	live	turf_closed_wall_mineral_abductor	0	0
 type	/turf/closed/wall/mineral/titanium	/turf/closed/wall/mineral	code/game/turfs/closed/wall/mineral_walls.dm:267	live	turf_closed_wall_mineral_titanium	1	0
 proc	/turf/closed/wall/mineral/titanium	rust_turf	code/game/turfs/closed/wall/mineral_walls.dm:283	magic	stub	deferred	proc
@@ -109803,20 +109803,20 @@ proc	/turf/open/water/lavaland_atmos/basalt	bitmask_smooth	code/game/turfs/open/
 proc	/turf/open/water/lavaland_atmos/basalt	smooth_icon	code/game/turfs/open/water.dm:184		yes	full	proc
 proc	/turf/open/water/lavaland_atmos/basalt	update_overlays	code/game/turfs/open/water.dm:188		yes	full	proc
 proc	/turf/open/water/lavaland_atmos/basalt	get_smooth_underlay_icon	code/game/turfs/open/water.dm:197	underlay_appearance,asking_turf,adjacency_dir	yes	full	proc
-type	/turf/open/water/hot_spring	/turf/open/water	code/game/turfs/open/water.dm:214	inert	turf_open_water_hot_spring	0	0
-proc	/turf/open/water/hot_spring	Initialize	code/game/turfs/open/water.dm:225	mapload	no	-	proc
-proc	/turf/open/water/hot_spring	Destroy	code/game/turfs/open/water.dm:245		no	-	proc
-proc	/turf/open/water/hot_spring	Entered	code/game/turfs/open/water.dm:252	arrived,old_loc	no	-	proc
-proc	/turf/open/water/hot_spring	initialize_occupant	code/game/turfs/open/water.dm:260	occupant	no	-	proc
-proc	/turf/open/water/hot_spring	on_atom_inited	code/game/turfs/open/water.dm:267	source,movable	no	-	proc
-proc	/turf/open/water/hot_spring	enter_hot_spring	code/game/turfs/open/water.dm:271	movable	no	-	proc root
-proc	/turf/open/water/hot_spring	dip_in	code/game/turfs/open/water.dm:282	movable	no	-	proc root
-proc	/turf/open/water/hot_spring	Exited	code/game/turfs/open/water.dm:297	gone,new_loc	no	-	proc
-proc	/turf/open/water/hot_spring	exit_hot_spring	code/game/turfs/open/water.dm:302	movable	no	-	proc root
-proc	/turf/open/water/hot_spring	dip_out	code/game/turfs/open/water.dm:312	living	no	-	proc root
-type	/turf/open/water/hot_spring/lavaland_atmos	/turf/open/water/hot_spring	code/game/turfs/open/water.dm:321	inert	turf_open_water_hot_spring_lavaland_atmos	0	0
-type	/turf/open/water/hot_spring/cursed	/turf/open/water/hot_spring	code/modules/mapfluff/ruins/icemoonruin_code/cursed_spring.dm:14	inert	turf_open_water_hot_spring_cursed	0	0
-proc	/turf/open/water/hot_spring/cursed	dip_in	code/modules/mapfluff/ruins/icemoonruin_code/cursed_spring.dm:19	movable	no	-	proc
+type	/turf/open/water/hot_spring	/turf/open/water	code/game/turfs/open/water.dm:214	live	turf_open_water_hot_spring	1	0
+proc	/turf/open/water/hot_spring	Initialize	code/game/turfs/open/water.dm:225	mapload	yes	full	proc
+proc	/turf/open/water/hot_spring	Destroy	code/game/turfs/open/water.dm:245		yes	full	proc
+proc	/turf/open/water/hot_spring	Entered	code/game/turfs/open/water.dm:252	arrived,old_loc	yes	full	proc
+proc	/turf/open/water/hot_spring	initialize_occupant	code/game/turfs/open/water.dm:260	occupant	yes	full	proc
+proc	/turf/open/water/hot_spring	on_atom_inited	code/game/turfs/open/water.dm:267	source,movable	yes	full	proc
+proc	/turf/open/water/hot_spring	enter_hot_spring	code/game/turfs/open/water.dm:271	movable	yes	full	proc root
+proc	/turf/open/water/hot_spring	dip_in	code/game/turfs/open/water.dm:282	movable	yes	full	proc root
+proc	/turf/open/water/hot_spring	Exited	code/game/turfs/open/water.dm:297	gone,new_loc	yes	full	proc
+proc	/turf/open/water/hot_spring	exit_hot_spring	code/game/turfs/open/water.dm:302	movable	yes	full	proc root
+proc	/turf/open/water/hot_spring	dip_out	code/game/turfs/open/water.dm:312	living	yes	full	proc root
+type	/turf/open/water/hot_spring/lavaland_atmos	/turf/open/water/hot_spring	code/game/turfs/open/water.dm:321	live	turf_open_water_hot_spring_lavaland_atmos	0	0
+type	/turf/open/water/hot_spring/cursed	/turf/open/water/hot_spring	code/modules/mapfluff/ruins/icemoonruin_code/cursed_spring.dm:14	live	turf_open_water_hot_spring_cursed	1	0
+proc	/turf/open/water/hot_spring/cursed	dip_in	code/modules/mapfluff/ruins/icemoonruin_code/cursed_spring.dm:19	movable	yes	full	proc
 type	/turf/open/mirage	/turf/open	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:93	inert	turf_open_mirage	0	0
 proc	/turf/open/mirage	Initialize	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:105	mapload	no	-	proc
 type	/turf/open/ai_visible	/turf/open	code/modules/mob/living/silicon/ai/multicam.dm:87	live	turf_open_ai_visible	1	0
@@ -110604,7 +110604,7 @@ proc	/area/misc/hilbertshotel	storeRoom	code/modules/mapfluff/ruins/spaceruin_co
 type	/area/misc/hilbertshotelstorage	/area/misc	code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:526	live	area_misc_hilbertshotelstorage	0	0
 type	/area/misc/survivalpod	/area/misc	code/modules/mining/equipment/survival_pod.dm:3	live	area_misc_survivalpod	0	0
 type	/area/shuttle	/area	code/game/area/areas/shuttles.dm:6	base	area_shuttle	1	0
-proc	/area/shuttle	place_on_top_react	code/game/area/areas/shuttles.dm:21	new_baseturfs,added_layer,flags	no	-	proc
+proc	/area/shuttle	place_on_top_react	code/game/area/areas/shuttles.dm:21	new_baseturfs,added_layer,flags	yes	full	proc
 type	/area/shuttle/custom	/area/shuttle	code/game/area/areas/shuttles.dm:33	live	area_shuttle_custom	0	0
 type	/area/shuttle/syndicate	/area/shuttle	code/game/area/areas/shuttles.dm:40	live	area_shuttle_syndicate	0	0
 type	/area/shuttle/syndicate/bridge	/area/shuttle/syndicate	code/game/area/areas/shuttles.dm:45	live	area_shuttle_syndicate_bridge	0	0

@@ -273,7 +273,7 @@ public class BucklingTests
             Assert.Equal(6f, Dm.num(((DmList)other.offsets[PIXEL_Z_OFFSET])[table.type]));
             Assert.True(Dm.truthy(other.GetComponent(typeof(datum_component_free_operation))));
             Assert.Same(other, table.patient); // lying on its tile: the table's patient
-            Assert.False(HAS_TRAIT(locate(8, 4, 1), TRAIT_ELEVATED_TURF)); // no table's elevation: the client lays him on its top
+            Assert.True(HAS_TRAIT(locate(8, 4, 1), TRAIT_ELEVATED_TURF)); // the table's elevation (tables_racks.dm:1029); the client lays him on its top
         });
         var surgeon = r.Dummy(7, 4);
         r.In(() =>

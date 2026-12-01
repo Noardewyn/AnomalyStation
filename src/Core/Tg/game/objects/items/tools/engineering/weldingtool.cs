@@ -34,7 +34,7 @@ public partial class obj_item_weldingtool : obj_item
         // held item's inhand_icon_state replicates with the item (M4a P2's hands), so nothing reads the element.
         Dm.Deferred("code/game/objects/items/tools/engineering/weldingtool.dm:64", "Initialize: AddElement(/datum/element/update_icon_updates_onmob), the holder's overlays (presentation, M10+)");
         Waiting.NoSleep(AddElement(typeof(datum_element_tool_flash), light_range));
-        Dm.Deferred("code/game/objects/items/tools/engineering/weldingtool.dm:66", "Initialize: AddElement(/datum/element/falling_hazard, ...), the welder falling on a head (falls, M5)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_falling_hazard), Dm.named("damage", force), Dm.named("wound_bonus", wound_bonus), Dm.named("hardhat_safety", TRUE), Dm.named("crushes", FALSE), Dm.named("impact_sound", hitsound)));
 
         create_reagents(max_fuel);
         if (Dm.truthy(starting_fuel))

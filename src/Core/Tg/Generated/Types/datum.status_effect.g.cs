@@ -323,9 +323,9 @@ public partial class datum_status_effect_surgery_prepped
     }
 }
 
-// tg: code/datums/elements/swimming_tile.dm:114
-[DmPath("/datum/status_effect/swimming"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_swimming : datum_status_effect
+// tg: code/datums/elements/swimming_tile.dm:114 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/swimming")]
+public partial class datum_status_effect_swimming
 {
     public object stamina_per_interval; // tg: code/datums/elements/swimming_tile.dm:120
     public object oxygen_per_interval; // tg: code/datums/elements/swimming_tile.dm:122
@@ -342,9 +342,9 @@ public partial class datum_status_effect_swimming : datum_status_effect
     }
 }
 
-// tg: code/datums/elements/watery_tile.dm:72
-[DmPath("/datum/status_effect/watery_tile_wetness"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_watery_tile_wetness : datum_status_effect
+// tg: code/datums/elements/watery_tile.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/watery_tile_wetness")]
+public partial class datum_status_effect_watery_tile_wetness
 {
     // tg: code/datums/elements/watery_tile.dm:72
     public datum_status_effect_watery_tile_wetness()

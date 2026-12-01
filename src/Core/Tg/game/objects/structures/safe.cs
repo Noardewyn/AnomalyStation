@@ -43,7 +43,7 @@ public partial class obj_structure_safe : obj_structure
         if (Dm.truthy(density))
         {
             Waiting.NoSleep(AddElement(typeof(datum_element_climbable)));
-            Dm.Deferred("code/game/objects/structures/safe.dm:65", "Initialize: AddElement(/datum/element/elevation, pixel_shift = 22): the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154)");
+            Waiting.NoSleep(AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 22)));
         }
 
         if (Dm.truthy(open) && !Dm.truthy(locked))

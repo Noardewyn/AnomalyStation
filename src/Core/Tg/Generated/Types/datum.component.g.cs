@@ -3278,9 +3278,9 @@ public partial class datum_component_recharging_attacks : datum_component
     public object crit_refund; // tg: code/datums/components/recharging_attacks.dm:12
 }
 
-// tg: code/datums/components/redirect_attack_hand_from_turf.dm:5
-[DmPath("/datum/component/redirect_attack_hand_from_turf"), DmGeneratedOnly, DmInert]
-public partial class datum_component_redirect_attack_hand_from_turf : datum_component
+// tg: code/datums/components/redirect_attack_hand_from_turf.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/component/redirect_attack_hand_from_turf")]
+public partial class datum_component_redirect_attack_hand_from_turf
 {
     public object adjust_for_pixel_shift; // tg: code/datums/components/redirect_attack_hand_from_turf.dm:5
     public DmList screentip_texts; // tg: code/datums/components/redirect_attack_hand_from_turf.dm:9
@@ -3792,9 +3792,9 @@ public partial class datum_component_smooth_tunes
     public float viable_for_final_effect = 0; // tg: code/datums/components/smooth_tunes.dm:17
 }
 
-// tg: code/datums/components/soapbox.dm:3
-[DmPath("/datum/component/soapbox"), DmGeneratedOnly, DmInert]
-public partial class datum_component_soapbox : datum_component
+// tg: code/datums/components/soapbox.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/soapbox")]
+public partial class datum_component_soapbox
 {
     public DmList soapboxers; // tg: code/datums/components/soapbox.dm:3
 }

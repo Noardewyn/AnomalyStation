@@ -64,7 +64,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO3 | Screentips of the items (**done**, section 8) | 92 | 4 h | yes |
 | LO4 | Particles: `generator()` and the deferred particle holders (**done**, section 8) | 98 | 4 h | yes |
 | LO5 | Clothing and inventory elements | 33 | 4 h | yes |
-| LO6 | Structure and turf elements, wall clicks, falling tools, water | 38 | 4 h | yes |
+| LO6 | Structure and turf elements, wall clicks, falling tools, water (**done**, section 8) | 38 | 4 h | yes |
 | LO7 | Atmospherics and engineering machines: pipe gas colours, canisters, the suit storage unit, wires, headsets | 29 | 4 h | yes |
 | LO8 | Medicine and chemistry: romerol, the inert reagents, the analyzer, the eyes, the brain | 31 | 4 h | yes |
 | LO9 | Suicide: every item's `suicide_act` | 45 | 3 h | yes |
@@ -758,3 +758,29 @@ body's smoke and a brewing coffee maker's steam with its generator reach a joine
 the map loads (`prob(2)`), and the new particle objects shift which; it now allows tg's broken tubes (at most two) and asks the others to be lit
 (`OutpostRoundTests`). The protocol change needs a release (`tools/release.sh`): until then `Anomaly.Protocol` builds with ANOMVER01 and
 `BuildInfoTests.TheVersionNamesTheProtocolItSpeaks` fails, as `docs/versioning.md` says.
+
+**LO6, the structure and turf elements, the wall clicks, the falling tools and the water (2026-12-01).** A click on the wall a light
+switch, a fire alarm, an airlock's or a morgue door's button hangs on reaches the thing (`redirect_attack_hand_from_turf`, with the
+fire alarm's "Turn on alarm"/"Turn off alarm" hints fed to the turf's screentips and the doors' drag check as `interact_check`). The
+`elevation` element is on the tables (and off when flipped), the racks, the crates (open and shut), the safe, the portable atmospherics
+and the reagent dispensers, and the tables give their turf tg's traits (no slowdown or slip, no immersion, whispers carried); a mob's
+elevation offset is zero on a solid tile, where the client already stands him on the model's top (DV818, DV154 amended; it also zeroes
+the offset of the dense structures already elevated, such as the platform, the space heater, the altar, the barricade and the piano,
+which were lifted twice). A crate's tile is a soapbox (`/datum/component/soapbox`). The indestructible all-in-one mainframe blocks the screwdriver and the
+crowbar (`tool_blocker`). A shove into a locker shuts the target in or bursts it open on him (`locker_living`), and the knock spell
+unlocks and opens lockers and unbolts airlocks (`on_magic_unlock`, its live-partial row gone). The wrench, crowbar, screwdriver, welder,
+wirecutters and toolboxes are falling hazards (a fall on a head for force times levels, a hard hat of 15 melee armour takes it). The
+maintenance loot crate fills when its contents initialize. Water: what enters is immersed (`/datum/element/immerse`, its mask an inverse
+alpha filter, DV819), wetted and put out while it stays (`watery_tile`), a container scoops it (`reagent_scoopable_atom`, salt water on
+the beach), deep water slows a swimmer, drains his stamina on entry and every five seconds and drowns him lying or small
+(`swimming_tile`, the `swimming` status, tg's clothing weight kept with its `ispath` slip), and the hot spring washes, warms and pleases
+a bather (a water hater less) with its pools and waves (the cursed spring's wabbajack too); lava immerses again. The diamond, uranium
+(the touch, bump and hulk pulse, passed on to uranium neighbours) and snow walls, the material wall and the meat walls are live. The
+shuttle's ceiling: `area_shuttle.place_on_top_react` sets the generate flag and a shuttle landing under open space roofs itself. The
+spray can's improvised-coolant slapcraft is registered. Kept from tg: the `closet_empty` spawner opens half its crates before the loot
+one registers, so those stay empty. `not-translated.md` lost the 30 rows of these sites and section 7's row is narrowed to the
+artificer's wall (cult, group 4); the inventory lost its LO6 items and their SITE rows, section 7 reclassified B (cult) and section
+179's wood wall, rust element and rusted plating D (stale, live already). Tests: core `WallClickTests`, `StructureElementTests`,
+`FallingToolTests`, `WaterTests`, `TurfElementSweepTests` (and the door click of `PortedTgTests` completed); server
+`StructureAndWaterGameplayTests` (a light switch flipped by a click on its wall, a wrench put down over the open space onto a head, a
+player swimming in deep water, drawn sunk to another and tired). One pin moved: `BucklingTests`' operating table now elevates its turf.

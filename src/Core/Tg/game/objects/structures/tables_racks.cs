@@ -64,7 +64,7 @@ public partial class obj_structure_table : obj_structure
         }
 
         Waiting.NoSleep(make_climbable());
-        Dm.Deferred("code/game/objects/structures/tables_racks.dm:96", "Initialize: AddElement(/datum/element/give_turf_traits, turf_traits): the traits a table gives its turf (slowdown, slipping, immersion; M4a)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_give_turf_traits), turf_traits));
         // tg: code/game/objects/structures/tables_racks.dm:93
         Waiting.NoSleep(AddElement(typeof(datum_element_footstep_override), Dm.named("priority", STEP_SOUND_TABLE_PRIORITY)));
         Waiting.NoSleep(AddElement(typeof(datum_element_table_smash), Dm.named("gentle_push", slam_gently), Dm.named("after_smash_proccall", nameof(after_smash)))); // gaps L1
@@ -73,6 +73,8 @@ public partial class obj_structure_table : obj_structure
 
     // tg: code/game/objects/structures/tables_racks.dm:76  var/static/list/loc_connections (a proc-level static, rules 10.6)
     private static ref DmList Initialize__loc_connections => ref TgState.Current.obj_structure_table__Initialize__loc_connections;
+    // tg: code/game/objects/structures/tables_racks.dm:32  var/static/list/turf_traits (rules 10.6, a TgState field)
+    public static ref DmList turf_traits => ref TgState.Current.obj_structure_table__turf_traits;
 
     // tg: code/game/objects/structures/tables_racks.dm:236
     public override async DmTask<object> CanAllowThrough(atom_movable mover = null, object border_dir = null)
@@ -146,7 +148,7 @@ public partial class obj_structure_table : obj_structure
     {
         await AddElement(typeof(datum_element_climb_walkable));
         await AddElement(typeof(datum_element_climbable));
-        Dm.Deferred("code/game/objects/structures/tables_racks.dm:110", "make_climbable: AddElement(/datum/element/elevation, pixel_shift = 12): the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154)");
+        await AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 12));
     }
 
     //proc that adds elements present in normal tables
@@ -155,7 +157,7 @@ public partial class obj_structure_table : obj_structure
     {
         playsound(this, unflip_table_sound, 100);
         await make_climbable();
-        // AddElement(/datum/element/give_turf_traits, turf_traits): the table's turf traits are a deferred leaf of Initialize (M4a)
+        await AddElement(typeof(datum_element_give_turf_traits), turf_traits);
         await AddElement(typeof(datum_element_footstep_override), Dm.named("priority", STEP_SOUND_TABLE_PRIORITY));
         //resets vars from table being flipped
         layer = TABLE_LAYER;
@@ -182,8 +184,8 @@ public partial class obj_structure_table : obj_structure
         RemoveElement(typeof(datum_element_climb_walkable));
         RemoveElement(typeof(datum_element_climbable));
         RemoveElement(typeof(datum_element_footstep_override), Dm.named("priority", STEP_SOUND_TABLE_PRIORITY));
-        // RemoveElement(/datum/element/give_turf_traits, turf_traits), RemoveElement(/datum/element/elevation, pixel_shift = 12): neither
-        // is added (deferred leaves of Initialize and make_climbable, DV154)
+        RemoveElement(typeof(datum_element_give_turf_traits), turf_traits);
+        RemoveElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 12));
 
         //change icons
         layer = LOW_ITEM_LAYER;
@@ -697,7 +699,7 @@ public partial class obj_structure_table_glass : obj_structure_table
         object dot = null;
         dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_connect_loc), Initialize__glass_loc_connections));
-        Dm.Deferred("code/game/objects/structures/tables_racks.dm:552", "Initialize: AddElement(/datum/element/give_turf_traits, string_list(list(TRAIT_AI_AVOID_TURF))): the AI's pathing (M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_give_turf_traits), string_list(Dm.list(TRAIT_AI_AVOID_TURF))));
         return dot;
     }
 
@@ -1085,12 +1087,10 @@ public partial class obj_structure_table_optable : obj_structure_table
     }
 
     // tg: code/game/objects/structures/tables_racks.dm:1028
-    public override DmTask make_climbable()
+    public override async DmTask make_climbable()
     {
-        // as on every table (DV154): the client lifts a body on it to the model's top; tg's 12-pixel shift on top of that floated it
-        // under the ceiling, and its animate() on the own mob threw the camera
-        Dm.Deferred("code/game/objects/structures/tables_racks.dm:1029", "make_climbable: AddElement(/datum/element/elevation, pixel_shift = 12): the client draws a body on the table's top instead (D239, DV154, DV127)");
-        return DmTask.CompletedTask;
+        // the client draws a body on the table's top itself (DV154, DV127): the element's offset is zero on its solid tile (DV818)
+        await AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 12));
     }
 
     // surgical tools cannot be placed on the op table while a patient is also on it
@@ -1509,7 +1509,7 @@ public partial class obj_structure_rack : obj_structure
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_climbable)));
-        Dm.Deferred("code/game/objects/structures/tables_racks.dm:1352", "Initialize: AddElement(/datum/element/elevation, pixel_shift = 12): the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 12)));
         register_context();
         ADD_TRAIT(this, TRAIT_COMBAT_MODE_SKIP_INTERACTION, INNATE_TRAIT);
         return dot;
@@ -1700,6 +1700,8 @@ public partial class obj_item_rack_parts : obj_item
 public sealed partial class TgState
 {
     // tg: code/game/objects/structures/tables_racks.dm:76  var/static/list/loc_connections = list(COMSIG_ATOM_EXIT = PROC_REF(on_exit))
+    // tg: code/game/objects/structures/tables_racks.dm:32  /obj/structure/table's var/static/list/turf_traits
+    internal DmList obj_structure_table__turf_traits = Dm.list(TRAIT_TURF_IGNORE_SLOWDOWN, TRAIT_TURF_IGNORE_SLIPPERY, TRAIT_IMMERSE_STOPPED, TRAIT_TURF_PROJECTS_WHISPERS);
     internal DmList obj_structure_table__Initialize__loc_connections = Dm.list(
         Dm.kv(COMSIG_ATOM_EXIT, nameof(obj_structure_table.on_exit)));
 

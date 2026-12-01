@@ -1124,14 +1124,6 @@ public partial class obj_item_photo
 // tg: code/game/machinery/airlock_control.dm:3
 public partial class obj_machinery_door_airlock
 {
-    // tg: code/game/machinery/airlock_control.dm:37
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override void on_magic_unlock(datum source = null, datum_action_cooldown_spell_aoe_knock spell = null, atom caster = null)
-    {
-        Dm.Deferred("code/game/machinery/airlock_control.dm:37", "on_magic_unlock: antagonist, engine, mech and other parity-tier interactions (M10+)");
-    }
-
     // tg: code/game/machinery/doors/airlock.dm:160
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
     [DmGeneratedStub]

@@ -16,8 +16,8 @@ namespace Anomaly.Core.Tg;
 // atom_break (bust_open), anchoring, the airlock electronics and the card reader (install, unscrew, pry out, the
 // multitool's access panel) and the crafted closet's access. M7 EMP: emp_act. Gaps ST5: get_save_vars, vv_edit_var, attack_self_tk
 // and get_remote_view_fullscreens. The later procs stay Dm.NotTranslated roots or docs/ai/specs/live-partial.txt rows with their
-// milestone: air (M4b), resisting and shaking (M9), the verb (M9), the knock spell and
-// the shove into a locker (after the core version). Sounds are translated (M4b audio slice 6); emissives are DV12's; the paint
+// milestone: air (M4b), resisting and shaking (M9), the verb (M9). A shove into the closet's tile pushes the target into it
+// (locker_living), and the knock spell unlocks and opens it. Sounds are translated (M4b audio slice 6); emissives are DV12's; the paint
 // and access pickers are tgui (M9).
 
 // tg: code/game/objects/structures/crates_lockers/closets.dm:1  #define LOCKER_FULL -1 (file-local, rules 11)
@@ -79,10 +79,10 @@ public partial class obj_structure_closet : obj_structure
         dot = INITIALIZE_HINT_LATELOAD;
 
         Waiting.NoSleep(populate_contents_immediate());
-        // var/static/list/loc_connections (COMSIG_LIVING_DISARM_COLLIDE: locker_living, COMSIG_ATOM_MAGICALLY_UNLOCKED:
-        // on_magic_unlock) and AddElement(/datum/element/connect_loc, loc_connections): both handlers are after the core
-        // version (a shove into an open locker, the knock spell), so the element is not attached until they are translated.
-        Dm.Deferred("code/game/objects/structures/crates_lockers/closets.dm:165", "Initialize: AddElement(/datum/element/connect_loc) for locker_living and on_magic_unlock (the shove into a locker and the knock spell, after the core version)");
+        DmList loc_connections = TgState.Current.obj_structure_closet__Initialize__loc_connections ??= Dm.list(
+            Dm.kv(COMSIG_LIVING_DISARM_COLLIDE, nameof(locker_living)),
+            Dm.kv(COMSIG_ATOM_MAGICALLY_UNLOCKED, nameof(on_magic_unlock)));
+        Waiting.NoSleep(AddElement(typeof(datum_element_connect_loc), loc_connections));
         register_context();
 
         if (Dm.truthy(opened))
@@ -1618,16 +1618,39 @@ public partial class obj_structure_closet : obj_structure
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets.dm:1274
+    [SignalHandler]
     public virtual object locker_living(datum source = null, mob_living shover = null, mob_living target = null, object shove_flags = null, obj_item weapon = null)
     {
-        Dm.NotTranslated("code/game/objects/structures/crates_lockers/closets.dm:1274", "locker_living: shoving a mob into an open locker (after the core version)");
-        return default;
+        if (!Dm.truthy(opened) && (Dm.truthy(locked) || Dm.truthy(welded))) //Yes this could be less code, no I don't care
+            return null;
+        if (!Dm.truthy(opened) && (Dm.truthy(Dm.bitand(shove_flags, SHOVE_KNOCKDOWN_BLOCKED)) || !Dm.truthy(Dm.bitand(shove_flags, SHOVE_BLOCKED))))
+            return null;
+        if (!Dm.truthy(Waiting.NoSleep(toggle())))
+            return null;
+        if (!Dm.truthy(opened)) // Reversed because we should've toggled already
+        {
+            if (target.loc != loc)
+                return null;
+            Waiting.NoSleep(target.forceMove(this));
+        }
+        else
+            Waiting.NoSleep(target.Knockdown(SHOVE_KNOCKDOWN_SOLID));
+        Waiting.NoSleep(update_icon());
+        target.visible_message(span_danger(I18n.T("[] shoves [] into []!", shover.name, target.name, this)),
+            span_userdanger(I18n.T("You're shoved into [] by []!", this, shover.name)),
+            span_hear(I18n.T("You hear aggressive shuffling followed by a loud thud!")), COMBAT_MESSAGE_RANGE, shover);
+        to_chat(this, span_danger(I18n.T("You shove [] into []!", target.name, this)));
+        log_combat(shover, target, "shoved", Dm.text("into [] (locker/crate)[]", this, weapon != null ? Dm.text(" with []", weapon) : ""));
+        return COMSIG_LIVING_SHOVE_HANDLED;
     }
 
+    /// Signal proc for [COMSIG_ATOM_MAGICALLY_UNLOCKED]. Unlock and open up when we get knock casted.
     // tg: code/game/objects/structures/crates_lockers/closets.dm:1297
+    [SignalHandler]
     public virtual void on_magic_unlock(datum source = null, datum_action_cooldown_spell_aoe_knock spell = null, atom caster = null)
     {
-        Dm.NotTranslated("code/game/objects/structures/crates_lockers/closets.dm:1297", "on_magic_unlock: the knock spell (after the core version)");
+        Waiting.DetachSync(() => unlock()); // INVOKE_ASYNC(src, PROC_REF(unlock))
+        Waiting.Detach(open()); // INVOKE_ASYNC(src, PROC_REF(open))
     }
 
     // tg: code/game/objects/structures/crates_lockers/closets.dm:1307
@@ -1717,6 +1740,8 @@ public sealed partial class TgState
     internal DmList obj_structure_closet__Initialize__closet_paint_jobs;
     // tg: code/game/objects/structures/crates_lockers/closets.dm:141  /obj/structure/closet/Initialize's var/static/list/card_reader_choices
     internal DmList obj_structure_closet__Initialize__card_reader_choices;
+    // tg: code/game/objects/structures/crates_lockers/closets.dm:162  /obj/structure/closet/Initialize's var/static/list/loc_connections
+    internal DmList obj_structure_closet__Initialize__loc_connections;
 }
 
 // tg: code/game/objects/structures/crates_lockers/closets.dm:1264 (interleaved types, rules 1.9; M5x slice 5)

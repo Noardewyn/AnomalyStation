@@ -25,7 +25,7 @@ public partial class obj_item_shield : obj_item
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_disarm_attack)));
-        Dm.Deferred("code/game/objects/items/weaponry/shields.dm:47", "Initialize: AddElement(/datum/element/cuffable_item): cuffing the shield to the wrist (the element and the cuffed_item status effect)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 

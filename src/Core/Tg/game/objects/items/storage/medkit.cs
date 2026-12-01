@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: M8 slice C: the medkits (their contents, the medibot skins). Deferred leaves: the handcuffable handle (the
-// cuffable_item element is not translated); not translated: building a medibot from a medkit (medibots, D188). The
+// PARTIAL: M8 slice C: the medkits (their contents, the medibot skins). The handle can be cuffed to a wrist (the
+// cuffable item element); not translated: building a medibot from a medkit (medibots, D188). The
 // suicides are translated. Gaps SR1 (D333): the organ transport box (its coolant keeps what it holds frozen, its
 // working light) and the test tube rack (its sprite counts the tubes). The var blocks are generated.
 
@@ -21,8 +21,7 @@ public partial class obj_item_storage_medkit : obj_item_storage
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddElement(/datum/element/cuffable_item)
-        Dm.Deferred("code/game/objects/items/storage/medkit.dm:32", "Initialize: AddElement(/datum/element/cuffable_item), handcuffing the medkit to a hand (the element is not translated)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 

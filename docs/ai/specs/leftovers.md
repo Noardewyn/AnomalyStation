@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 121 | 226 | 191 | 0 | 0 | 5 | 543 |
-| `live-partial.txt` rows | 98 | 156 | 29 | 0 | 0 | 0 | 283 |
-| `not-translated.md` rows | 155 | 373 | 177 | 0 | 381 | 0 | 1086 |
+| `Dm.Deferred` sites | 98 | 226 | 191 | 0 | 0 | 5 | 520 |
+| `live-partial.txt` rows | 62 | 155 | 29 | 0 | 0 | 0 | 246 |
+| `not-translated.md` rows | 143 | 374 | 178 | 0 | 371 | 0 | 1066 |
 | inert types of PORT-CHECKLIST rows, D356's items | 6 | 7 | 1 | 0 | 0 | 0 | 14 |
-| All | 380 | 762 | 398 | 0 | 381 | 5 | 1926 |
+| All | 309 | 762 | 399 | 0 | 371 | 5 | 1846 |
 
-Counted after LO1 to LO8 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO10 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO9 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO11 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -68,7 +68,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO6 | Structure and turf elements, wall clicks, falling tools, water (**done**, section 8) | 38 | 4 h | yes |
 | LO8 | Medicine and chemistry: romerol, the inert reagents, the analyzer, the eyes, the brain (**done**, section 8) | 31 | 4 h | yes |
 | LO9 | Suicide: every item's `suicide_act` (**done**, section 8) | 45 | 3 h | yes |
-| LO10 | Cuffable items: cuffing an item to the wrist | 26 | 3 h | yes |
+| LO10 | Cuffable items: cuffing an item to the wrist (**done**, section 8) | 26 | 3 h | yes |
 | LO11 | The chaplain: the null rods' forms and the psyker's wall | 23 | 3 h | yes |
 | LO12 | NtOS and photos: image files, printing, disks, the apps left | 18 | 4 h | yes |
 | LO13 | Service: the holodeck, the holidays, crayons, toys, botany, the custom vendor, the tattoo kit | 19 | 4 h | yes |
@@ -874,3 +874,25 @@ core `ItemSuicideTests` (a sweep over the 34 translated acts, the wrench, the we
 the extinguisher, the guardian and the immobile body, the brain flag and the revival, the brain mob); server
 `SuicideGameplayTests` (a joined player with a wrench suicides by the escape menu: a bystander reads the wrench's line and the
 body dies).
+
+**LO10, the cuffable items (2026-12-01).** A pair of handcuffs used with the right click on a cuffable item binds it to the other
+wrist after the cuffs' time (`datums/elements/cuffable_item.dm` whole: its examine-more hint, its "Cuff to your wrist" screentip,
+the refusals of a second item on a wrist and of an item cuffed to another); the `cuffed_item` status effect
+(`datums/status_effects/cuffed_item.dm` whole) slows the arm's clicks by a quarter, blocks storing the item, shows the item and the
+cuffs on its alert (a click on it, the examine link of the item or of its owner, or the strip menu's "remove_item_cuffs" takes the
+cuffs off after one and a half times the cuffs' time, twice that for another), and ends when the item, the cuffs or the arm is
+gone (a limb swapped by surgery passes it to the new arm). A cuffed item that leaves the hand stays with its owner through
+`chained_together`: a leash, a tug and a "chain" beam on the item on the floor, or on a thief who picks it up (who is chained to
+the owner). Live on every tg host: the briefcase, toolboxes, medkits, the lockbox, the basket, the crutch and the white cane, the
+shields, the chair item, the plushes, the sabres, the cutlass and its old kind (with which `claymore.dm:55-79` is live), the
+flashlights with a closed handle, the transfer valve, the drill, the talking chainsword (with its butchering), the bucket, the
+jerrycan, the mug, the gold and silver cups, the mauna mug and the pet carrier (section 114's row); the energy cutlass and the stove
+already added it. Kept from tg: a stun or a knockdown drops what the hands hold (`handle_fall`, `on_handsblocked_start`) and a shove
+knocks an item out of a lying hand, so a cuffed item is not kept in the hand through these: it is chained to its owner instead; the
+examine-more hint's `length(held_items) < 0` is never true. Left: the collar bomb's element waits with its type (traitors, D333,
+section 209's row narrowed); the highlander claymore stays section 206's row. `not-translated.md` lost 13 rows (sections 1, 46,
+54, 67, 107, 112, 114, 115, 136, 137, 192, 211, 217) and narrowed seven (sections 10, 77, 106, 110, 206, 209, 230); the inventory lost its 26 LO10 items and 10 SITE rows.
+No converter change, no deviation. Tests: core `CuffedItemTests` (cuffing, the stun and the shove with the chain and the thief,
+the alert's click, the strip menu, the refusals, the end on the item's destruction, a sweep over the hosts); server
+`CuffedItemGameplayTests` (a joined player cuffs a held briefcase with a right click, his client draws the alert with the
+briefcase and the cuffs, a stun and a shove leave it chained, the alert's click frees it).

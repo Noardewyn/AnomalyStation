@@ -47,13 +47,11 @@ Dm.Deferred	63	code/game/objects/structures/crates_lockers/closets.dm:275	C	DV12
 Dm.Deferred	64	code/game/objects/structures/crates_lockers/closets.dm:282	C	DV12: emissives are the client's lighting (D24)		closet_update_overlays: emissive_appearance of the lock light (DEVIATION DV12)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:275	
 Dm.Deferred	65	code/game/objects/structures/crates_lockers/closets.dm:314	C	a closet is a 3D model: the door animation's masked clones are 2D		animate_door: the contents' masked clones during the closing animation (appearance_clone needs BYOND's appearance assignment; a closet is a 3D model)	src/Core/Tg/game/objects/structures/crates_lockers/closets.cs:295	
 Dm.Deferred	66	code/game/objects/structures/beds_chairs/chair.dm:105	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_blocker of the armrest (DEVIATION DV12)	src/Core/Tg/game/objects/structures/beds_chairs/chair.cs:177	
-Dm.Deferred	67	code/game/objects/structures/beds_chairs/chair.dm:419	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing a mob to the chair (restraints, M6)	src/Core/Tg/game/objects/structures/beds_chairs/chair.cs:463	LO10
 Dm.Deferred	68	code/game/objects/structures/water_structures/toilet.dm:160	B	2: interface: achievements (SSachievements and its window; allowed by D359)		swirlie.client.give_award(/datum/award/achievement/misc/swirlie, swirlie): the achievements (D332)	src/Core/Tg/game/objects/structures/water_structures/toilet.cs:203	
 Dm.Deferred	73	code/game/objects/items/piggy_bank.dm:47	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: SSpersistence.load_piggy_bank, the money kept between rounds (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:53	
 Dm.Deferred	74	code/game/objects/items/piggy_bank.dm:64	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		save_cash: SSpersistence.save_piggy_bank, the money kept between rounds (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:78	
 Dm.Deferred	75	code/game/objects/items/piggy_bank.dm:98	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		atom_deconstruct: LAZYADD(SSpersistence.queued_broken_piggy_ids), a broken persistent piggy bank starting empty next round (persistence is owner-deferred, D333)	src/Core/Tg/game/objects/items/piggy_bank.cs:122	
 Dm.Deferred	76	code/game/objects/items/charter.dm:60	B	2: admin: the charter's REJECT link and admin message		attack_self: the message to the admins with the REJECT link and the adminhelp sound (admin tooling; the name is approved by its timer)	src/Core/Tg/game/objects/items/charter.cs:77	
-Dm.Deferred	77	code/game/objects/items/plushes.dm:51	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/game/objects/items/plushes.cs:31	LO10
 Dm.Deferred	78	code/game/objects/items/plushes.dm:237	B	2: interface: achievements (SSachievements and its window; allowed by D359)		love: user.client.give_award(/datum/award/achievement/misc/rule8, user) (the achievements)	src/Core/Tg/game/objects/items/plushes.cs:273	
 Dm.Deferred	79	code/game/objects/items/cigarettes.dm:291	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_consume: cigarette_eaters and the achievement of 500 eaten cigarettes (awards not ported)	src/Core/Tg/game/objects/items/cigarettes.cs:294	
 Dm.Deferred	82	code/game/objects/items/puzzle_pieces.dm:266	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of a lit light (DEVIATION DV12)	src/Core/Tg/game/objects/items/puzzle_pieces.cs:248	
@@ -65,8 +63,6 @@ Dm.Deferred	88	code/game/objects/items/toys.dm:1759	B	2: interface: achievements
 Dm.Deferred	89	code/game/objects/items/tcg/tcg_machines.dm:189	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_name_chaser: icon2html of the card's flat icon, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg_machines.cs:227	
 Dm.Deferred	90	code/game/objects/items/cardboard_cutouts.dm:40	B	3: species/outfits: the cutouts whose outfit or species is not live (DV372)		Dm.text("LateInitialize: the [] cutout (its outfit or species is not ported yet, DV372)", starting_cutout)	src/Core/Tg/game/objects/items/cardboard_cutouts.cs:54	
 Dm.Deferred	93	code/game/objects/items/stacks/stack_recipe.dm:67	C	D104: the server renders no icons; the window shows the untinted icon		New: result_image, the base64 picture of a coloured result (the server renders no icons, D104; the window shows the untinted icon)	src/Core/Tg/game/objects/items/stacks/stack_recipe.cs:72	
-Dm.Deferred	94	code/game/objects/items/tools/medical/cane.dm:49	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the crutch to the wrist (the element and its status effect, not-translated.md section 46)	src/Core/Tg/game/objects/items/tools/medical/cane.cs:43	LO10
-Dm.Deferred	95	code/game/objects/items/tools/medical/cane.dm:72	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the white cane to the wrist (the element and its status effect, not-translated.md section 46)	src/Core/Tg/game/objects/items/tools/medical/cane.cs:55	LO10
 Dm.Deferred	96	code/game/objects/items/cards_ids.dm:271	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_id_examine_strings: icon2html of the card's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/cards_ids.cs:303	
 Dm.Deferred	97	code/game/objects/items/cards_ids.dm:274	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html of the card's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/cards_ids.cs:310	
 Dm.Deferred	98	code/game/objects/items/cards_ids.dm:2193	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_id_examine_strings: icon2html of the cardboard card's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/cards_ids.cs:2260	
@@ -76,24 +72,14 @@ Dm.Deferred	104	code/game/objects/items/tcg/tcg.dm:65	B	2: interface: chat icons
 Dm.Deferred	105	code/game/objects/items/tcg/tcg.dm:69	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the card's picture for the chat (chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg.cs:92	
 Dm.Deferred	106	code/game/objects/items/rcd/RHD.dm:55	A	the ore silo and remote_materials are live: the RCD's silo link	ore silo links	Initialize: silo_mats = new /datum/remote_materials(src, mapload, FALSE), the ore silo link (the silo is not ported)	src/Core/Tg/game/objects/items/rcd/RHD.cs:37	LO14
 Dm.Deferred	107	code/game/objects/items/rcd/RHD.dm:126	A	the ore silo and remote_materials are live: the RCD's silo link	ore silo links	install_upgrade: silo_mats = new /datum/remote_materials(src, FALSE, FALSE), the ore silo link (the silo is not ported)	src/Core/Tg/game/objects/items/rcd/RHD.cs:145	LO14
-Dm.Deferred	112	code/game/objects/items/weaponry/melee/sabre.dm:28	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the sabre to the wrist (the element and its status effect, not-translated.md section 46)	src/Core/Tg/game/objects/items/weaponry/melee/sabre.cs:26	LO10
-Dm.Deferred	113	code/game/objects/items/weaponry/melee/sabre.dm:136	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the parsnip sabre to the wrist (the element and its status effect, not-translated.md section 46)	src/Core/Tg/game/objects/items/weaponry/melee/sabre.cs:149	LO10
 Dm.Deferred	115	code/game/objects/items/weaponry/ranged/flamethrower.dm:243	A	bullet_intercepting is live: the flamethrower tank	projectile components	Initialize: AddComponent(/datum/component/bullet_intercepting, ...), the tank that stops a bullet and bursts (projectiles, after the core version)	src/Core/Tg/game/objects/items/weaponry/ranged/flamethrower.cs:326	LO19
-Dm.Deferred	116	code/game/objects/items/weaponry/shields.dm:47	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the shield to the wrist (the element and the cuffed_item status effect)	src/Core/Tg/game/objects/items/weaponry/shields.cs:28	LO10
-Dm.Deferred	117	code/game/objects/items/storage/medkit.dm:32	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item), handcuffing the medkit to a hand (the element is not translated)	src/Core/Tg/game/objects/items/storage/medkit.cs:25	LO10
 Dm.Deferred	118	code/game/objects/items/weaponry/melee/his_grace.dm:316	B	2: interface: achievements (SSachievements and its window; allowed by D359)		ascend: client.give_award(/datum/award/achievement/misc/ascension) (the achievements)	src/Core/Tg/game/objects/items/weaponry/melee/his_grace.cs:424	
-Dm.Deferred	119	code/game/objects/items/storage/lockbox.dm:25	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the box to the wrist (the element and the cuffed_item status effect)	src/Core/Tg/game/objects/items/storage/lockbox.cs:27	LO10
-Dm.Deferred	120	code/game/objects/items/storage/briefcase.dm:26	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the briefcase to the wrist (the element and the cuffed_item status effect, with the security gear, J4)	src/Core/Tg/game/objects/items/storage/briefcase.cs:24	LO10
-Dm.Deferred	121	code/game/objects/items/storage/basket.dm:12	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: the cuffed_item status effect, not-translated.md section 46)	src/Core/Tg/game/objects/items/storage/basket.cs:21	LO10
 Dm.Deferred	124	code/game/objects/items/storage/wallets.dm:79	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the wallet's picture in chat (the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:117	
 Dm.Deferred	125	code/game/objects/items/storage/wallets.dm:83	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html of the wallet's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:125	
-Dm.Deferred	128	code/game/objects/items/storage/toolboxes/_toolbox.dm:49	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/game/objects/items/storage/toolboxes/_toolbox.cs:46	LO10
 Dm.Deferred	129	code/game/objects/items/grenades/_grenade.dm:183	B	4: antag: heretic (cosmic field)		detonate: a heretic's cosmic field near the grenade makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/grenades/_grenade.cs:168	
-Dm.Deferred	130	code/game/objects/items/devices/transfer_valve.dm:27	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:24	LO10
 Dm.Deferred	131	code/game/objects/items/devices/transfer_valve.dm:96	A	the wheelchair (vehicles are live): the TTV on a wheelchair	wheelchair	interact_with_atom: attaching the TTV to a wheelchair (wheelchairs are vehicles, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:107	LO18
 Dm.Deferred	132	code/game/objects/items/devices/transfer_valve.dm:276	B	4: antag: heretic (cosmic field)		merge_gases: a heretic's cosmic field near the valve makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:355	
 Dm.Deferred	133	code/game/objects/items/devices/geiger_counter.dm:111	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		scan: icon2html(src, user), the counter's icon in the chat line (chat icons, M10+)	src/Core/Tg/game/objects/items/devices/geiger_counter.cs:154	
-Dm.Deferred	134	code/game/objects/items/devices/flashlight.dm:53	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item), handcuffing the flashlight to a hand (the element is not translated)	src/Core/Tg/game/objects/items/devices/flashlight.cs:38	LO10
 Dm.Deferred	135	code/game/objects/items/devices/lightreplacer.dm:384	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the bluespace firefly (DEVIATION DV12)	src/Core/Tg/game/objects/items/devices/lightreplacer.cs:486	
 Dm.Deferred	143	code/game/objects/items/devices/laserpointer.dm:112	A	do_teleport (teleporters are live, TP1): the jammed laser pointer	teleport helpers	item_interaction: do_teleport, the jammed lens's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)	src/Core/Tg/game/objects/items/devices/laserpointer.cs:103	LO19
 Dm.Deferred	144	code/game/objects/items/devices/laserpointer.dm:143	A	do_teleport: the jammed laser pointer	teleport helpers	item_interaction: do_teleport, the jammed crystal's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)	src/Core/Tg/game/objects/items/devices/laserpointer.cs:145	LO19
@@ -256,7 +242,6 @@ Dm.Deferred	354	code/modules/hydroponics/grown/replicapod.dm:179	A	the pod speci
 Dm.Deferred	356	code/modules/tgui_input/say_modal/speech.dm:46	B	2: admin: asay		delegate_speech: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/modules/tgui_input/say_modal/speech.cs:81	
 Dm.Deferred	357	code/modules/mining/lavaland/ash_flora.dm:219	C	DV12: emissives are the client's lighting (D24)		update_overlays: . += emissive_appearance(icon, \"[icon_state]e\", src, alpha = 120), the glowgrowth's glow on the emissive plane (DEVIATION DV12)	src/Core/Tg/modules/mining/lavaland/ash_flora.cs:182	
 Dm.Deferred	358	code/modules/mining/boulder_processing/boulder.dm:36	B	2: interface: achievements (SSachievements and its window; allowed by D359)		Initialize: the sisyphus_awarder component (the achievements are not ported)	src/Core/Tg/modules/mining/boulder_processing/boulder.cs:28	
-Dm.Deferred	359	code/modules/mining/equipment/mining_tools.dm:79	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the drill to the wrist (the cuffed_item status effect, not ported)	src/Core/Tg/modules/mining/equipment/mining_tools.cs:37	LO10
 Dm.Deferred	360	code/modules/mining/equipment/mineral_scanner.dm:80	B	3: offstation: Lavaland's ore vents (the scanner ping)		mineral_scan_pulse: the ore vents' overlays and the radar ping (Lavaland's ore vents, not in the plan)	src/Core/Tg/modules/mining/equipment/mineral_scanner.cs:95	
 Dm.Deferred	361	code/modules/mining/equipment/miningradio.dm:13	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the radio (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/miningradio.cs:22	
 Dm.Deferred	362	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:117	
@@ -288,7 +273,6 @@ Dm.Deferred	402	code/modules/jobs/job_types/prisoner.dm:77	B	3: round: persisten
 Dm.Deferred	403	code/modules/jobs/job_types/station_trait/veteran_advisor.dm:57	B	3: quirks: paraplegic		after_spawn: the paraplegic quirk and its wheelchair wait for the quirks	src/Core/Tg/modules/jobs/job_types/station_trait/veteran_advisor.cs:47	
 Dm.Deferred	404	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:106	A	alternative_sharpness is live: the null rods	null rods	Initialize: AddComponent(/datum/component/alternative_sharpness, ...): the right-click's pointy attack	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:102	LO11
 Dm.Deferred	405	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:205	A	the spirit_holding component: the talking blade	null rods	Initialize: AddComponent(/datum/component/spirit_holding), the talking sword's ghost	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:139	LO11
-Dm.Deferred	406	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:224	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) and the butchering component	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:151	LO10
 Dm.Deferred	407	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:278	A	alternative_sharpness is live	null rods	Initialize: AddComponent(/datum/component/alternative_sharpness, ...): the right-click's pointy attack	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:165	LO11
 Dm.Deferred	408	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:283	A	butchering is live	null rods	Initialize: AddComponent(/datum/component/butchering, ...): butchering	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:167	LO11
 Dm.Deferred	409	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:345	A	walking_aid is live	null rods	Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:213	LO11
@@ -393,14 +377,8 @@ Dm.Deferred	522	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents
 Dm.Deferred	523	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3457	B	4: antag: heretic (dreams)		on_mob_metabolize: apply_status_effect(/datum/status_effect/grouped/heretic_dreams) (the heretic's dreams: the heretic is not ported, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:2299	
 Dm.Deferred	524	code/modules/reagents/reagent_containers/syringes.dm:29	A	the dart_insert component: a syringe in a foam dart	toy leftovers	Initialize: AddComponent(/datum/component/dart_insert): a syringe loaded into a toy foam dart (toys, later)	src/Core/Tg/modules/reagents/reagent_containers/syringes.cs:26	LO13
 Dm.Deferred	525	code/modules/reagents/reagent_containers/pill.dm:401	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_consumption: the maintenance pill score (achievements, M10+)	src/Core/Tg/modules/reagents/reagent_containers/pill.cs:273	
-Dm.Deferred	526	code/modules/reagents/reagent_containers/cups/_cup.dm:618	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: the cuffable item element (cuffing a bucket to the wrist, section 107)	src/Core/Tg/modules/reagents/reagent_containers/cups/_cup.cs:592	LO10
-Dm.Deferred	527	code/modules/reagents/reagent_containers/jerrycan.dm:74	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/modules/reagents/reagent_containers/jerrycan.cs:22	LO10
-Dm.Deferred	528	code/modules/reagents/reagent_containers/cups/drinks.dm:182	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/modules/reagents/reagent_containers/cups/drinks.cs:79	LO10
-Dm.Deferred	529	code/modules/reagents/reagent_containers/cups/drinks.dm:81	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/modules/reagents/reagent_containers/cups/drinks.cs:100	LO10
-Dm.Deferred	530	code/modules/reagents/reagent_containers/cups/drinks.dm:97	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/modules/reagents/reagent_containers/cups/drinks.cs:112	LO10
 Dm.Deferred	531	code/modules/client/client_procs.dm:937	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:122	
 Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:125	
-Dm.Deferred	533	code/modules/reagents/reagent_containers/cups/mauna_mug.dm:17	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/modules/reagents/reagent_containers/cups/mauna_mug.cs:23	LO10
 Dm.Deferred	534	code/modules/reagents/reagent_containers/cups/glassbottle.dm:92	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		interact_with_atom_secondary: SSpersistence.save_message_bottle (the messages kept between rounds)	src/Core/Tg/modules/reagents/reagent_containers/cups/glassbottle.cs:95	
 Dm.Deferred	535	code/modules/reagents/reagent_containers/cups/glassbottle.dm:243	C	no icon operations on the server (D104): the broken bottle outline		mimic_broken: the torn outline blended on the bottle's sprite (an icon operation the client has no replica of): the broken bottle draws the whole bottle	src/Core/Tg/modules/reagents/reagent_containers/cups/glassbottle.cs:255	
 Dm.Deferred	536	code/modules/client/client_procs.dm:210	B	2: admin: mute		handle_spam_prevention: cmd_admin_mute, the automatic mute of a spammer (the admin tools, M10+)	src/Core/Tg/modules/client/client_procs.cs:97	
@@ -889,7 +867,6 @@ not-translated s1	line 124	code/_onclick/item_attack.dm:252	SITE	the register ro
 not-translated s1	line 125	code/game/objects/items/devices/scanners/health_analyzer.dm:181	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 126	code/game/objects/items/devices/scanners/health_analyzer.dm:215	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 127	code/game/objects/items/devices/scanners/health_analyzer.dm:472	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 130	code/game/objects/items/storage/toolboxes/_toolbox.dm:49	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 136	code/modules/mob/living/carbon/carbon_update_icons.dm:343	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 137	code/modules/mob/living/carbon/carbon_update_icons.dm:360	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 138	code/modules/mob/living/carbon/human/human_update_icons.dm:980	SITE	the register row of a current Dm.Deferred site				
@@ -959,7 +936,7 @@ not-translated s7		`code/game/turfs/open/_open.dm:664`	B	3: offstation: shuttle 
 not-translated s7		`code/game/turfs/open/space/space.dm:307`	B	4: dimensional reactive armour themes, antag: wizard conjure spells (space replace_floor not declared)				
 not-translated s8		`code/modules/mob/living/living.dm:532`	B	2: verb panel/command bar argument picker (living.dm:532 NotTranslated)				
 not-translated s8		`code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227	B	4: spiderlings/young spiders, supermatter sliver (theft), ritual totem; pAI, repairbot, slime done				
-not-translated s10		`code/game/objects/structures/beds_chairs/chair.dm:106`, `:419`	SITE	chair.dm:105, :419 sites				
+not-translated s10		`code/game/objects/structures/beds_chairs/chair.dm:106`	SITE	chair.dm:105 site				
 not-translated s10		`code/game/machinery/pipe/construction.dm:220`	B	2: verb panel/right-click verb menu (Invert Pipe GAME_VERB NotTranslated; the client has no verb menu)				
 not-translated s11		`code/datums/components/crafting/_crafting.dm:381`	B	4: per inert result type (GAP D112 in _crafting.cs:449, ends as the result types port)				
 not-translated s11		`code/datums/components/crafting/tools.dm:108`	A	crayons live; the crude shuttle blueprints' check_tools still NotTranslated	crayon crafting tool		crafting/tools.dm:108; datums/components/crafting/tools.cs	LO13
@@ -1051,7 +1028,6 @@ not-translated s45		`code/_onclick/drag_drop.dm:128`, `:141`	B	2: HUD cursor wor
 not-translated s45		(BYOND's mouse)	C	3D client input: right/middle MouseDown not sent; no mechanic needs it				
 not-translated s45		`code/modules/projectiles/projectile.dm:934` (`process_movement`)	C	unreachable: no floor type has flags_ricochet (DV97)				
 not-translated s45		`code/modules/projectiles/projectile.dm:1192` (`generate_tracer`)	A	hitscan tracer segments before a ricochet drawn with the restarted line (ShotGeometry.CopyLine)	tracer bounce line		projectile.dm:1192; Infrastructure/ShotGeometry.cs	LO19
-not-translated s46		`code/datums/elements/cuffable_item.dm`, `code/datums/status_effects/cuffed_item	A	cuffable_item, cuffed_item, chained_together still inert; handcuffs and their hosts ported	cuffable items		datums/elements/cuffable_item.dm, status_effects/cuffed_item.dm; (none)	LO10
 not-translated s46		`code/game/objects/items/handcuffs.dm:227`	SITE	handcuffs.dm:227 site (screentips)				
 not-translated s46		`code/game/objects/items/handcuffs.dm`	A	handcuffs' fantasy bonuses still stubs; /datum/component/fantasy inert (leftover, D356); vv_edit_var waits for 2: admin 	fantasy affixes		handcuffs.dm:68; Generated/LivePartial (game/objects/items/handcuffs.cs)	LO25
 not-translated s46		`code/game/objects/items/weaponry/melee/baton.dm`	B	4: antag: traitor stealing objectives (baton fantasy bonuses translated)				
@@ -1081,7 +1057,6 @@ not-translated s54		`code/modules/reagents/reagent_containers/syringes.dm:29`	SI
 not-translated s54		`code/modules/reagents/reagent_containers/pill.dm:401`	SITE	pill.dm:401 site (maintenance pill score)				
 not-translated s54		`code/modules/reagents/reagent_containers/spray.dm:144`, `:147`	B	2: verb panel/right-click verb menu (Empty Spray Bottle verb; spray empty proc translated)				
 not-translated s54		`effects_chemspray.dm` (`blob_act`)	B	4: blob (the chem puff's blob_act); the suicide_acts are translated (LO9); the freezer air, the DNA syringe gun and phlogiston's spark are live				
-not-translated s54		`code/game/objects/items/storage/medkit.dm:32`	SITE	medkit.dm:32 site (cuffable_item)				
 not-translated s54		`code/modules/projectiles/ammunition/special/syringe.dm:35`	A	mech syringe gun ready_proj still NotTranslated; mechs ported	mech syringe gun		ammunition/special/syringe.dm:35; modules/projectiles/ammunition/special/syringe.cs	LO17
 not-translated s55		`code/game/data_huds.dm:490-513`	C	no caller: the /image procs serve only a human's wide sprites (human_update_icons.dm:980, a C row); the atom's read IconSizes since LO1	image visual size		data_huds.dm:490-513; game/data_huds.cs	
 not-translated s55		the tests	B	4: antagonists' and event outfits in outfit_sanity (tests)				
@@ -1104,7 +1079,6 @@ not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client compositi
 not-translated s64		(port) `DragGestures.Applies`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/DragGestures.cs	
 not-translated s64		(port) `RadialExtras.Of`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/RadialExtras.cs	
 not-translated s67		`code/modules/mob/living/carbon/human/human_stripping.dm:26`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
-not-translated s67		`code/datums/status_effects/cuffed_item.dm:254`	A	cuffed_item status effect still inert (strip_accessible_storage came with LO5)	cuffable items		cuffed_item.dm:254; (none)	LO10
 not-translated s67		`code/modules/mob/living/carbon/human/human_stripping.dm:139`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			human_stripping.dm:139; modules/tgui_input/list.cs	
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
@@ -1156,7 +1130,7 @@ not-translated s77		chat icons (`icon2html`)	B	2: interface: chat icons (icon2ht
 not-translated s77		vision (eye damage into nearsightedness and blindness, the eye blur, washing the	C	the 2D field of view only (FOV is C): eye damage into nearsightedness and blindness, the eye blur and the face wash are live (_eyes.cs, screen_blur.cs; LO8 found them done)	eye damage vision		_eyes.cs, living.cs	
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				
 not-translated s77		the word filter (configuration's IC/OOC filters; tg's config has none)	C	config: tg's config ships no word filter (rules 13 config)				
-not-translated s77		the rest: stripping a worn storage, attack_equip, the cuffable item, hats on hel	A	mixed rest (strip storage, attack_equip, cuffable items, hats on helmets, bag collection...): per-item sweep	mixed M10+ rest		the files grep "M10+" lists	LO24
+not-translated s77		the rest: stripping a worn storage, attack_equip, hats on helmets	A	mixed rest (strip storage, attack_equip, hats on helmets, bag collection...): per-item sweep	mixed M10+ rest		the files grep "M10+" lists	LO24
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
 not-translated s78		the other consoles that show a map view (the gateway, NtOS camera app; the advan	B	3: offstation: away missions (gateway map view); NtOS camera app, advanced camera console live				
 not-translated s79		the antag roles of the manifest log (SSdynamic's rulesets and the forced and pre	C	logs: antag roles of the manifest log				
@@ -1248,7 +1222,6 @@ not-translated s107		`code/game/objects/items/crayons.dm:867`, `:925`, `:1022`	S
 not-translated s107		`code/game/objects/effects/decals/crayon.dm:60`, `:64`	SITE	crayon.dm:60, :64 sites (chalk outline mask)				
 not-translated s107		`code/game/objects/items/devices/laserpointer.dm:112`, `:143`	SITE	laserpointer.dm:112, :143 sites (do_teleport is translated now)				
 not-translated s107		`code/game/objects/items/charter.dm:60`	SITE	charter.dm:60 site (admin reject link)				
-not-translated s107		`code/game/objects/items/storage/briefcase.dm:26`	SITE	briefcase.dm:26 site (cuffable_item)				
 not-translated s107		`code/modules/reagents/reagent_containers/cups/glassbottle.dm:92`	SITE	glassbottle.dm:92 site (persistence)				
 not-translated s107		`code/modules/reagents/reagent_containers/cups/glassbottle.dm:243`	SITE	glassbottle.dm:243 site (broken bottle outline)				
 not-translated s107		`code/modules/photography/camera/other.dm:12`	SITE	camera/other.dm:12 site (revenant)				
@@ -1272,7 +1245,7 @@ not-translated s110		`space_fauna/` `morph.dm`, `revenant/`, `space_dragon/`, `d
 not-translated s110		`modules/mob/living/basic/slime/`	B	2: other mobs' HUDs (player slime HUD and power display)				
 not-translated s110		`controllers/subsystem/minor_mapping.dm:63`, `:108`	SITE	minor_mapping.dm:63, :108 sites				
 not-translated s110		`datums/components/butchering.dm:128`, `:280`, `:305`, `:312`, recycler, mecha, 	SITE	butchering.dm:128, :305 sites				
-not-translated s110		`code/game/objects/items/tools/spess_knife.dm:32`	A	partly stale (LO0): of the butchering hosts only the spess knife stays inert (types-index); cutlass and highlander are section 206's row, the cult's weapons the cult's	spess knife		spess_knife.dm:32; Generated/Types (inert)	LO19
+not-translated s110		`code/game/objects/items/tools/spess_knife.dm:32`	A	partly stale (LO0): of the butchering hosts only the spess knife stays inert (types-index); the cutlass is live (LO10), the highlander is section 206's row, the cult's weapons the cult's	spess knife		spess_knife.dm:32; Generated/Types (inert)	LO19
 not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glu	A	human, mulebot, ED-209, leaper riding components inert (human ones are D263); vatbeast live	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	LO18
 not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `gol	A	duplicate of the row above (mulebot, ED-209, leaper riding inert; human carry D263)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	LO18
 not-translated s110		`components/ranged_mob_full_auto.dm`	A	ranged_mob_full_auto live, but COMSIG_CLIENT_MOUSEDOWN still NotTranslated (client sends left MouseDown)	player mob full auto		ranged_mob_full_auto.dm:118,:160; datums/components/ranged_mob_full_auto.cs	LO15
@@ -1288,7 +1261,6 @@ not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spa
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
 not-translated s111		`code/modules/paperwork/desk_bell.dm:196`	SITE	desk_bell.dm:196 site (wheelchair bell)				
 not-translated s112		`game/objects/structures/detectiveboard.dm:107`	SITE	detectiveboard.dm:107 site (photo browse_rsc)				
-not-translated s112		`code/game/objects/items/weaponry/shields.dm:47`, `storage/lockbox.dm:25` (with 	SITE	shields.dm:47, lockbox.dm:25, briefcase.dm:26 sites (cuffable_item)				
 not-translated s112		`code/modules/photography/photos/album.dm:20`, `:45`, `:50`, `:75`	SITE	album.dm:20, :45, :50, :75 sites (persistence)				
 not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg voice filter graphs played plain				
 not-translated s112		live-partial rows of section "Gaps J4"	B	4: antag: traitor objectives; screentips D264; fantasy grenades and megaphone suicide portable				
@@ -1308,14 +1280,12 @@ not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp 
 not-translated s106		`tgui/.../MarkdownViewer.tsx`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui MarkdownViewer.tsx; godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs	
 not-translated s106		`code/modules/jobs/job_types/_job.dm:465`	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s114		`code/game/objects/items/devices/scanners/sequence_scanner.dm:37`, `:60`, `:92`,	SITE	sequence_scanner.dm:96 site; gene_scan and get_display_name translated				
-not-translated s114		`code/game/objects/items/storage/lockbox.dm:25`, `code/game/objects/items/pet_ca	SITE	lockbox.dm:25 and pet_carrier cuffable_item sites				
 not-translated s114		`code/modules/clothing/masks/bandana.dm:62`	C	3D client billboards: the neckerchief's sprite widening transform				
 not-translated s114		`code/game/objects/items/wiki_manuals.dm:43`	C	no web view in the client (wiki manual display_content)				
 not-translated s114		not translated, not starting items proper	B	3: quirks (family heirloom; the heirloom items are live)				
 not-translated s115		`minerals.dm:392` the random rocks, `:74` spread_vein, `ore_generation.dm`	B	3: offstation: Lavaland/mining levels (ore generation)				
 not-translated s115		`vent_mining/ore_vent.dm`, `mineral_scanner.dm:80`	SITE	mineral_scanner.dm:80 site (ore vent ping)				
 not-translated s115		`parry.dm`, `kinetic_accelerator.dm:217`	SITE	kinetic_accelerator.dm:217 site (mining parry)				
-not-translated s115		`cuffable_item.dm` on the drill and the lockbox	A	cuffable_item on the drill and lockbox (element and status effect inert)	cuffable items		elements/cuffable_item.dm; leaves	LO10
 not-translated s115		`minerals.dm` gibtonite's overlays on the rock, `flick_overlay_view`	SITE	minerals.dm:1263 site (gibtonite overlays not drawn on the rock model)				
 not-translated s115		`emissive_appearance` on the beacons and the radio	C	DV12: beacons' and radio's emissive glow				
 not-translated s115		`album.dm` persistence_load, populate_from_id_list, the storage's save_everythin	SITE	album.dm:20-75 sites (persistence)				
@@ -1393,7 +1363,6 @@ not-translated s136		stealth_box.dm:58	SITE
 not-translated s136		cosmetics.dm:26	B	2: admin VV (lipstick vv_edit_var); /obj/item/razor is live				
 not-translated s136		cardboard_cutouts.dm:40, :120	SITE					
 not-translated s136		xenobiology.dm:826	SITE					
-not-translated s136		plushes.dm:51, drinks.dm:182	SITE					
 not-translated s136		plushes.dm:237	SITE					
 not-translated s136		edit_complainer.dm:19	B	2: admin VV (COMSIG_GLOB_VAR_EDIT)				
 not-translated s136		alternate_appearance.dm:126	SITE					
@@ -1434,7 +1403,6 @@ not-translated s137		live-partial rows of section "Syndicate G4a"	B	2: admin VV 
 not-translated s137		_globalvars/arcade.dm:2	A	arcade prizes: 50 of 70 inert toys; toys ported (gaps TY1)	toys		_globalvars/arcade.dm:2; arcade.cs	LO13
 not-translated s137		live-partial rows of section "Syndicate G4b"	A	fantasy affixes of the magic guns; VV part is 2: admin VV; transfer valve screentips	fantasy affixes		_fantasy.dm; Generated/LivePartial	LO25
 not-translated s137		pneumatic_cannon.dm:86	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			pneumatic_cannon.dm:86; pneumatic_cannon.cs	
-not-translated s137		transfer_valve.dm:27	SITE					
 not-translated s137		transfer_valve.dm:96	SITE					
 not-translated s137		transfer_valve.dm:276	SITE					
 not-translated s137		his_grace.dm:316	SITE					
@@ -1592,7 +1560,6 @@ not-translated s190		bibles.dm:134	SITE
 not-translated s190		modules_ninja.dm:608	B	4: antag: ninja				
 not-translated s190		structures/toiletbong.dm, museum.dm:174, Cabin.dm:97	B	3: offstation: ruins and away missions (museum, cabin); /obj/structure/toiletbong is live				
 not-translated s191		components/ingredients_holder.dm:143	SITE					
-not-translated s192		drinks.dm:81, :97, :182, mauna_mug.dm:17	SITE					
 not-translated s192		barsigns.dm:220	C	statistics: SSblackbox				
 not-translated s192		admin/verbs/jukebox_moderation.dm	B	2: admin verbs (jukebox moderation)				
 not-translated s193		riding/riding_vehicle.dm:110-541 (but :355-377, the secway's, gaps SE1, and :143	A	riding ported; vehicles partly live (ATV live; skateboards, wheelchairs inert): the other vehicles' riding	vehicle riding		riding_vehicle.dm:110-541; datums/components/riding/riding_vehicle.cs	LO18
@@ -1628,7 +1595,6 @@ not-translated s204		controllers/subsystem/persistence/trophies.dm:78-89	B	3: ro
 not-translated s204		library/random_books.dm:71-90	A	the library archive without tg's SQL table (D332, D356 (3); allowed by D359; a storage choice)	library archive			LO29
 not-translated s204		modules/basketball/controller.dm, basketball_map_loading.dm, basketball_teams.dm	B	2: minigames: basketball				
 not-translated s205		datums/components/trapdoor.dm:330-380	A	assemblies ported (gaps AS1); trapdoor component and trapdoor assembly inert	trapdoor		trapdoor.dm:330-380; datums/components/trapdoor.cs	LO19
-not-translated s206		weaponry/melee/claymore.dm:55-79, :107-260	A	cutlass inert (cuffable_item); the highlander claymore is 2: admin events	cutlass		claymore.dm:55-79; weaponry/melee/claymore.cs	LO10
 not-translated s206		items/granters/magic/ (the wizard's)	B	4: antag: wizard (spellbooks)				
 not-translated s207		crates_lockers/closet_see_inside.dm (the datum whole)	C	presentation: 2D see-inside images; first-person view by design				
 not-translated s207		abandoned_crates_loot.dm:126-136	A	crate mimic live (BR2); the mimic loot's crate still deletes itself	crate mimic		abandoned_crates_loot.dm:126-136; abandoned_crates_loot.cs	LO19
@@ -1641,7 +1607,6 @@ not-translated s209		shoes/wheelys.dm	A	riding ported; wheelys/rollerskates skat
 not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass				
 not-translated s209		mob/living/carbon/human/human_defense.dm:79	A	/mob/living/carbon/human check_block not declared; the balloon vest, durability suits hit_reaction wait for it	human check_block		human_defense.dm:79; modules/mob/living/carbon/human/human_defense.cs	LO16
 not-translated s210		guillotine.dm:249-252	C	models: required-models.md (guillotine)				
-not-translated s211		weaponry/melee/sabre.dm:28, :136	SITE					
 not-translated s212		items/frog_statue.dm	B	4: antag: wizard				
 not-translated s212		toys.dm:1759-1762	SITE					
 not-translated s212		toys.dm:1191	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
@@ -1673,7 +1638,6 @@ not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the
 not-translated s217		items/scrolls.dm	B	4: antag: wizard (teleport scroll)				
 not-translated s217		puzzle_pieces.dm:266	SITE					
 not-translated s217		puzzle_pieces.dm:186	C	DV529: an /image has no ref() in the shim				
-not-translated s217		jerrycan.dm:74	SITE					
 not-translated s217		pressureplates.dm:107- (/obj/item/pressure_plate/puzzle)	A	puzzle pieces (gaps OD1) ported since? recheck the puzzle plate's doors and hologrid	puzzle plates		pressureplates.dm:107-, puzzle_pieces.dm; pressureplates.cs	LO19
 not-translated s218		piggy_bank.dm:47, :64, :98	SITE					
 not-translated s218		dna_probe.dm:189-193	B	4: antag: space dragon (mob inert)				

@@ -589,7 +589,7 @@ public partial class obj_item_reagent_containers_cup_bucket : obj_item_reagent_c
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/reagents/reagent_containers/cups/_cup.dm:618", "Initialize: the cuffable item element (cuffing a bucket to the wrist, section 107)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 

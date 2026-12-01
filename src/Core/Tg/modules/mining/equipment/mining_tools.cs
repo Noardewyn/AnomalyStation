@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps J6 (D298): the drills, shovels, spades, the entrenching tool and Big Slappy; and the pickaxe's and the shovel's suicides.
-// The drill's cuffable_item element stays a row (the cuffed_item status effect, not ported).
+// The drill can be cuffed to a wrist by its closed handle (the cuffable item element).
 
 // tg: code/modules/mining/equipment/mining_tools.dm:3
 public partial class obj_item_pickaxe : obj_item
@@ -33,8 +33,7 @@ public partial class obj_item_pickaxe_drill : obj_item_pickaxe
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddElement(/datum/element/cuffable_item): cuffing the drill to the wrist (the cuffed_item status effect, not ported)
-        Dm.Deferred("code/modules/mining/equipment/mining_tools.dm:79", "Initialize: AddElement(/datum/element/cuffable_item): cuffing the drill to the wrist (the cuffed_item status effect, not ported)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 }

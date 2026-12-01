@@ -14697,9 +14697,9 @@ public partial class obj_item_claymore_weak_ceremonial
     }
 }
 
-// tg: code/game/objects/items/weaponry/melee/claymore.dm:56
-[DmPath("/obj/item/claymore/cutlass"), DmGeneratedOnly, DmInert]
-public partial class obj_item_claymore_cutlass : obj_item_claymore
+// tg: code/game/objects/items/weaponry/melee/claymore.dm:56 (the var block of a hand-written class)
+[DmPath("/obj/item/claymore/cutlass")]
+public partial class obj_item_claymore_cutlass
 {
     // tg: code/game/objects/items/weaponry/melee/claymore.dm:56
     public obj_item_claymore_cutlass()
@@ -14719,7 +14719,7 @@ public partial class obj_item_claymore_cutlass : obj_item_claymore
 }
 
 // tg: code/game/objects/items/weaponry/melee/claymore.dm:73
-[DmPath("/obj/item/claymore/cutlass/old"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/claymore/cutlass/old"), DmGeneratedOnly]
 public partial class obj_item_claymore_cutlass_old : obj_item_claymore_cutlass
 {
     // tg: code/game/objects/items/weaponry/melee/claymore.dm:73

@@ -1104,9 +1104,9 @@ public partial class datum_status_effect_synthpax_immunity
     }
 }
 
-// tg: code/datums/status_effects/cuffed_item.dm:10
-[DmPath("/datum/status_effect/cuffed_item"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_cuffed_item : datum_status_effect
+// tg: code/datums/status_effects/cuffed_item.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/cuffed_item")]
+public partial class datum_status_effect_cuffed_item
 {
     public obj_item cuffed; // tg: code/datums/status_effects/cuffed_item.dm:14
     public obj_item_restraints_handcuffs cuffs; // tg: code/datums/status_effects/cuffed_item.dm:16

@@ -148,7 +148,10 @@ public partial class obj_item_nullrod_claymore_talking_chainsword : obj_item_nul
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:224", "Initialize: AddElement(/datum/element/cuffable_item) and the butchering component");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item))); //Thanks goodness it cannot be selected by chappies
+        Waiting.NoSleep(AddComponent(typeof(datum_component_butchering),
+            Dm.named("speed", 7 * SECONDS),
+            Dm.named("effectiveness", 110)));
         return dot;
     }
 }

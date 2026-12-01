@@ -615,9 +615,9 @@ public partial class datum_element_crusher_loot
     }
 }
 
-// tg: code/datums/elements/cuffable_item.dm:4
-[DmPath("/datum/element/cuffable_item"), DmGeneratedOnly, DmInert]
-public partial class datum_element_cuffable_item : datum_element { }
+// tg: code/datums/elements/cuffable_item.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/element/cuffable_item")]
+public partial class datum_element_cuffable_item { }
 
 // tg: code/datums/elements/cuffsnapping.dm:26 (the var block of a hand-written class)
 [DmPath("/datum/element/cuffsnapping")]

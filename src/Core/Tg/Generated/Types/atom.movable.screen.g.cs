@@ -2383,9 +2383,9 @@ public partial class atom_movable_screen_alert_status_effect_shadow_regeneration
     }
 }
 
-// tg: code/datums/status_effects/cuffed_item.dm:328
-[DmPath("/atom/movable/screen/alert/status_effect/cuffed_item"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_status_effect_cuffed_item : atom_movable_screen_alert_status_effect
+// tg: code/datums/status_effects/cuffed_item.dm:328 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/status_effect/cuffed_item")]
+public partial class atom_movable_screen_alert_status_effect_cuffed_item
 {
     // tg: code/datums/status_effects/cuffed_item.dm:328
     public atom_movable_screen_alert_status_effect_cuffed_item()

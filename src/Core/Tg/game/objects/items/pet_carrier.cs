@@ -21,7 +21,7 @@ public partial class obj_item_pet_carrier : obj_item
     {
         object dot = base.Initialize(mapload, __extra);
         register_context();
-        // AddElement(/datum/element/cuffable_item): not-translated.md 114
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 

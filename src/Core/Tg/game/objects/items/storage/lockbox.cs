@@ -24,7 +24,7 @@ public partial class obj_item_storage_lockbox : obj_item_storage
 
         register_context();
         Waiting.NoSleep(update_icon_state());
-        Dm.Deferred("code/game/objects/items/storage/lockbox.dm:25", "Initialize: AddElement(/datum/element/cuffable_item): cuffing the box to the wrist (the element and the cuffed_item status effect)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 

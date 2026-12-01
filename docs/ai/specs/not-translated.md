@@ -117,7 +117,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/_onclick/item_attack.dm:79` | `melee_attack_chain`: SStutorials.suggest_tutorial (the switch_hands and drop tutorials; SStutorials is not declared; tutorials, M9) | `melee_attack_chain` | M9 | `_onclick/item_attack.cs` |
 | `code/_onclick/item_attack.dm:252` | `attack`: user.client.give_award(/datum/award/achievement/misc/selfouch, user) (achievements, M10) | `attack` | M10 (achievements) | `_onclick/item_attack.cs` |
 | `code/game/objects/items/devices/scanners/health_analyzer.dm:215` | `healthscan`: the quirk lines | the dev analyzer | M9 (quirks) | `game/objects/items/devices/scanners/health_analyzer.cs` |
-| `code/game/objects/items/storage/toolboxes/_toolbox.dm:49` | `Initialize`: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: the cuffed_item status effect, section 46) | `Initialize` | section 46 (the cuffed item effect) | `game/objects/items/storage/toolboxes/_toolbox.cs` |
 | `code/modules/mob/living/carbon/carbon_update_icons.dm:343` | `update_worn_handcuffs`: the emissive blocker of the handcuff overlay | `update_worn_handcuffs` (restraints) | never as such (emissives, DV12) | `modules/mob/living/carbon/carbon_update_icons.cs` |
 | `code/modules/mob/living/carbon/carbon_update_icons.dm:360` | `worn_overlays`: the emissive blocker of a worn item | `build_worn_icon` (every worn item) | never as such (emissives, DV12) | `modules/mob/living/carbon/carbon_update_icons.cs` |
 | `code/modules/mob/living/carbon/human/human_update_icons.dm:980` | human `update_body_parts`: the overlays' cached icon dimensions (`get_icon_dimensions`) | `update_body_parts` | M9 (runechat and atom HUD heights; .dmi metadata) | `modules/mob/living/carbon/human/human_update_icons.cs` |
@@ -287,7 +286,7 @@ for its milestone. The generated live-partial stubs are rows of `docs/ai/specs/l
 
 | Where (tg) | What | Reached from | Milestone | Port file |
 |---|---|---|---|---|
-| `code/game/objects/structures/beds_chairs/chair.dm:106`, `:419` | the armrest's emissive blocker (DV12; its colour filter is translated, M6 slice 7b), the chair item's `cuffable_item` element (M6) | a chair's init and overlays, the chair item's init | as noted | `game/objects/structures/beds_chairs/chair.cs` |
+| `code/game/objects/structures/beds_chairs/chair.dm:106` | the armrest's emissive blocker (DV12; its colour filter is translated, M6 slice 7b) | a chair's init and overlays | as noted | `game/objects/structures/beds_chairs/chair.cs` |
 | `code/game/machinery/pipe/construction.dm:220` | the Invert Pipe verb (`Dm.NotTranslated`) | the verb | M9 (verbs) | `game/machinery/pipe/construction.cs` |
 
 ## 11. Crafting left for later (M5 slice 8, 2026-10-15)
@@ -803,7 +802,6 @@ name-wide V3 rule had made it a `Type`. Leaves:
 
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
-| `code/datums/elements/cuffable_item.dm`, `code/datums/status_effects/cuffed_item.dm` (and `/datum/component/chained_together`, `leash`, `tug_towards`) | the element that binds an item to a wrist with handcuffs, its status effect (the leash, the tug, the beam, the strip menu action, the alert): the toolbox's, the flashlight's and the chair item's `AddElement(/datum/element/cuffable_item)` stay deferred leaves (their rows above); `cuffsnapping` already looks the effect up and cuts its restraints | never (nothing applies the effect) | after the core version | (none) |
 | `code/game/objects/items/handcuffs.dm` | `apply_fantasy_bonuses`, `remove_fantasy_bonuses` of the handcuffs, `vv_edit_var` of the cable restraints (live-partial stubs) | the fantasy component, the admin variable editor | M10+ | (generated stubs) |
 | `code/game/objects/items/weaponry/melee/baton.dm` | `apply_fantasy_bonuses`, `remove_fantasy_bonuses`, `add_stealing_item_objective` of the batons (live-partial stubs) | the fantasy component, an item's examine, the traitors' objectives | M10+ | (generated stubs) |
 | `code/datums/components/transforming.dm:169` | `on_scan`: the detective scanner's note on a transforming item (`Dm.Deferred`) | the detective scanner | M10 (detective) | `datums/components/transforming.cs` |
@@ -1062,7 +1060,6 @@ Closed: nothing is left; the containers' `container_resist_act` came with them (
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/mob/living/carbon/human/human_stripping.dm:26` | `should_strip`: `can_be_firemanned` (`human.dm:888`, `Dm.NotTranslated`) is reached only when the stripper pulls the man in an aggressive grab, which no code makes until M9's grabs | an aggressive grab on the man dragged onto the stripper | M9 (grabs, the fireman carry) | `modules/mob/living/carbon/human/human.cs` |
-| `code/datums/status_effects/cuffed_item.dm:254` | the alternate action the cuffed-item status effect ("remove_item_cuffs") adds through `COMSIG_ITEM_GET_STRIPPABLE_ALT_ACTIONS`: its type is inert, so no cuffed item sends the signal (the MODsuit's came with gaps MO1, the worn storages' with leftovers LO5) | a cuffed item | with that type (M9, M10+) | (its own mirror file) |
 | `code/modules/mob/living/carbon/human/human_stripping.dm:139` | the accessory and sensor choices go through `tgui_input_list`, which is translated; the text-mode `input` fallback (no tgui_input preference) is the preference's default (on) | a client with tgui input off | M9 (preferences) | `modules/tgui_input/list.cs` |
 | `code/datums/elements/strippable.dm:344` | `ui_assets`: the inventory asset datum (DV44; the client draws its copy of the pictures) | opening the window | never (DV150) | `datums/elements/strippable.cs` |
 
@@ -1235,7 +1232,7 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 | vision: the field of view (eye damage into nearsightedness and blindness, the eye blur and washing the eyes are live, leftovers LO8) | 8 | C (first person) | `_eyes.cs`, `living.cs` |
 | the view's bounds of the HUD (screentip width, action buttons in a changed view) | 6 | M10+ | `hud.cs`, `action_button.cs` |
 | the word filter (configuration's IC/OOC filters; tg's config has none) | 5 | M10+ | `configuration.cs` |
-| the rest: stripping a worn storage, attack_equip, the cuffable item, hats on helmets, the bags' collection, smoking from a candle, cooking, the anomaly cores' signalers, the tutorials, ethereals, suit sensors, the skittish element, the wardrobe, the crew manifest's minds, the role policies, the taskbar flash, other species' blood | 36 | M10+ | the files `grep "M10+"` lists |
+| the rest: stripping a worn storage, attack_equip, hats on helmets, the bags' collection, smoking from a candle, cooking, the anomaly cores' signalers, the tutorials, ethereals, suit sensors, the skittish element, the wardrobe, the crew manifest's minds, the role policies, the taskbar flash, other species' blood | 28 | M10+ | the files `grep "M10+"` lists |
 
 ## 78. Security cameras and the camera console (M10 slice D, D268)
 
@@ -1720,7 +1717,6 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 | `code/game/objects/effects/decals/crayon.dm:60`, `:64` | the chalk outline's alpha mask (`getFlatIcon` of a mob, the chat icons gap, section 76): the outline shows the whole body in chalk's colour | an outline around a corpse | M10+ | `game/objects/effects/decals/crayon.cs` |
 | `code/game/objects/items/devices/laserpointer.dm:112`, `:143` | `do_teleport`, the blink of a jammed bluespace lens (`datums/helper_datums/teleport.dm` is not ported; the items are removed or the lens consumed as tg's) | a tier 1-2 diode with a lens | with the teleport procs | `game/objects/items/devices/laserpointer.cs` |
 | `code/game/objects/items/charter.dm:60` | the admins' message with the REJECT link and its gong (admin tooling): a non-standard name is approved by its timer | proposing a free-form name | M10+ (admin tooling) | `game/objects/items/charter.cs` |
-| `code/game/objects/items/storage/briefcase.dm:26` | the cuffable item element: cuffing the briefcase to the wrist (`cuffable_item`, the `cuffed_item` status effect) | handcuffs on a briefcase | J4 or M10+ | `game/objects/items/storage/briefcase.cs` |
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:92` | the message thrown into the sea kept between rounds (`SSpersistence.save_message_bottle`) | a bottled message and water | M10+ (persistence) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:243` | the torn outline of a broken bottle (an icon `Blend` and `SwapColor`, both in the shim since syndicate G4c): the broken bottle draws the whole bottle | a smashed bottle | M10+ (icon operations) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
 | `code/modules/photography/camera/other.dm:12` | the camera obscura's revenant statuses | a revenant on a photo | M10+ (antagonists) | `modules/photography/camera/other.cs` |
@@ -1767,7 +1763,7 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | `modules/mob/living/basic/slime/` | `_onclick/hud/slime.dm` and `screen_objects.dm:1359`: a player slime's HUD and power display | a player slime | P-science | `slime/slime.cs`, `slime/life.cs` |
 | `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `datums/components/butchering.dm:128`, `:280`, `:305`, `:312`, recycler, mecha, wearable | a person's limb cut for meat, the replacement limb, slitting a throat (`neck_slice` inert), the recycler's, the mech drill's and the wearable's variants | a person on a table, a recycler, a mech | surgery, M10+ | `datums/components/butchering.cs` |
-| `code/game/objects/items/tools/spess_knife.dm:32` | the spess knife's butchering (`/obj/item/spess_knife` is inert, with its tool switching); the other weapons' butchering is live, the cutlass and the highlander claymore are section 206's row and the cult's weapons wait for the cult | the spess knife | with its package | none |
+| `code/game/objects/items/tools/spess_knife.dm:32` | the spess knife's butchering (`/obj/item/spess_knife` is inert, with its tool switching); the other weapons' butchering is live, the cutlass's is live and the highlander claymore is section 206's row and the cult's weapons wait for the cult | the spess knife | with its package | none |
 | `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glutton`, `guardian`, `leaper`, `riding_vehicle.dm` | riding people, robots and the leaper, vehicles (the goldgrub's, the raptors' and their minigame are live since gaps LV3, section 236): each with its host (mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
 | `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `goldgrub`, `leaper`, `raptor`, `riding_minigame.dm`, `riding_vehicle.dm` | riding people, robots and lavaland mounts, the raptors' minigame, vehicles: each with its host (mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
 | `components/ranged_mob_full_auto.dm` | holding the mouse to autofire as a player glockroach (`COMSIG_CLIENT_MOUSEDOWN` has no sender in the 3D client) | a player roach | M10+ | inert |
@@ -1798,7 +1794,6 @@ Package J4 makes live the detective's work (`modules/detectivework/` whole, the 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `game/objects/structures/detectiveboard.dm:107` | an evidence photo's picture in the window (`browse_rsc` of the photo's image into a tgui window: the client's tgui pictures take no browse_rsc names yet; the card shows its name and description) | a photo on the board | with the tgui pictures' browse_rsc names | `game/objects/structures/detectiveboard.cs` |
-| `code/game/objects/items/weaponry/shields.dm:47`, `storage/lockbox.dm:25` (with `storage/briefcase.dm:26`, section 107) | `/datum/element/cuffable_item`: cuffing the shield or box to the wrist (the element and the `cuffed_item` status effect) | handcuffs on a shield | M10+ | `game/objects/items/weaponry/shields.cs` |
 | `code/modules/photography/photos/album.dm:20`, `:45`, `:50`, `:75` | albums kept between rounds (`SSpersistence.photo_albums_database`, `load_photo_from_disk`): a picture has no image yet | a photo in an album | with the camera's image | `modules/photography/photos/album.cs` |
 | `code/modules/clothing/masks/hailer.dm:64` | the hailer mask's voice filter, an ffmpeg filter graph: the client plays filter graphs plain (DV262) | speaking through it | when filter graphs are rebuilt | `modules/clothing/masks/hailer.cs` |
 | live-partial rows of section "Gaps J4" | the traitor's steal objectives, the fantasy grenade bonuses, the megaphone's suicide (the screentips are translated, leftovers LO3) | their systems | M10+ | generated stubs |
@@ -1824,7 +1819,7 @@ Package J2 translates the job datums and outfits that were inert (security offic
 |---|---|---|---|---|
 | `code/modules/library/bibles.dm:325` | exorcising a bound haunted blade (the cult) | a bible on a haunted blade | cult | `modules/library/bibles.cs` |
 | `code/datums/elements/nullrod_core.dm:14`, `:32` | the effect_remover (runes), cult_kill_tracker and bane (spirits) components (`Dm.Deferred`; the cult and the spirits are not ported) | every null rod at init | cult | `datums/elements/nullrod_core.cs` |
-| `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm` | the variants' alternative_sharpness (the right-click's pointy attack), butchering, walking_aid, spirit_holding, kneejerk, prosthetic_icon and `make_item_prosthetic`, chemical_transfer, cuffable_item (`Dm.Deferred`) | the variant's init | their own components | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
+| `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm` | the variants' alternative_sharpness (the right-click's pointy attack), butchering, walking_aid, spirit_holding, kneejerk, prosthetic_icon and `make_item_prosthetic`, chemical_transfer | the variant's init | their own components | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5` | the menu's non-rod variants stay inert items: the carp-sie plush, the divine bow, the vorpal scythe's shard, the holy skateboard, the hanzo katana, the energy sword rods | picking one from the menu | plushes, bows, cyberimps, skateboards, belts, energy weapons | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/hydroponics/plant_genes.dm:79` | `set_reagent` reads the reagent's name from its type: GLOB.chemical_reagents_list is not built (the holder's GAP) | every reagent gene | chemistry | `modules/hydroponics/plant_genes.cs` |
 | `code/modules/jobs/job_types/prisoner.dm:77` | the prison tattoos (`Dm.Deferred`; the tattoo kit and SSpersistence's art; the record's mugshot came with gaps SC2) | a prisoner joining | art | `modules/jobs/job_types/prisoner.cs` |
@@ -1837,7 +1832,6 @@ Package J2 translates the job datums and outfits that were inert (security offic
 | tg file:line | What | Who reaches it | When | Translated file |
 |---|---|---|---|---|
 | `code/game/objects/items/devices/scanners/sequence_scanner.dm:37`, `:60`, `:92`, `:162` | the DNA console's database and buffer, `gene_scan`, `get_display_name` (the mutations) | a scan of a target's mutations; the console | P3 | `game/objects/items/devices/scanners/sequence_scanner.cs` |
-| `code/game/objects/items/storage/lockbox.dm:25`, `code/game/objects/items/pet_carrier.dm:50` | `AddElement(/datum/element/cuffable_item)` (inert): cuffing a case to a wrist | cable cuffs on a case | M10+ | `game/objects/items/storage/lockbox.cs`, `game/objects/items/pet_carrier.cs` |
 | `code/modules/clothing/masks/bandana.dm:62` | the neckerchief's sprite widening (`transform`) | alt-click on a bandana | client's billboards | `modules/clothing/job_gear_j5.cs` |
 | `code/game/objects/items/wiki_manuals.dm:43` | `/obj/item/book/manual/wiki/display_content`: the wiki in a browser window (a live-partial row) | the chemist's manual | no web view in the client | live-partial |
 | not translated, not starting items proper | the jobs' `family_heirlooms` of the heirloom quirk (`statuebust/hippocratic`, `table_clock`, `fishing_hook/rescue`, `toy/mecha`, `toy/plush`, `helmet/skull`, `pickles_jar`, `shovel`) | the quirk | M10+ | none |
@@ -1851,7 +1845,6 @@ Package J2 translates the job datums and outfits that were inert (security offic
 | `minerals.dm:392` the random rocks, `:74` spread_vein, `ore_generation.dm` | ore generation on a mining level; Meta has no mining level. The tools work on `/turf/closed/mineral` and the ore rocks | no map uses them | no package yet (Lavaland is not in the plan) | inert types, live-partial row |
 | `vent_mining/ore_vent.dm`, `mineral_scanner.dm:80` | the ore vents' overlays and the radar ping | Lavaland only | not in the plan | `mineral_scanner.cs` leaf |
 | `parry.dm`, `kinetic_accelerator.dm:217` | the mining parry of a bolt (nothing grants `TRAIT_MINING_PARRYING` yet) | Lavaland's items | not in the plan | leaf |
-| `cuffable_item.dm` on the drill and the lockbox | cuffing them to the wrist (the cuffed_item status effect, as the briefcase, J3) | handcuffs on a drill | M10+ | leaves |
 | `minerals.dm` gibtonite's overlays on the rock, `flick_overlay_view` | the wall model does not draw a rock's overlays: a struck deposit is heard and read, not seen pulsing | gibtonite in rock | open question in the J6 report | server state is translated |
 | `emissive_appearance` on the beacons and the radio | their glow overlays (DV12) | always | DV12 | leaves |
 | `album.dm` persistence_load, populate_from_id_list, the storage's save_everything | albums across rounds | SSpersistence | later | live-partial rows |
@@ -2152,7 +2145,6 @@ blood-red sneaksuit of `under/syndicate.dm`. Stage G3d: `modules/cards` whole (t
 | `cosmetics.dm:26` | the lipstick's `vv_edit_var` (a live-partial row) and the razors (`/obj/item/razor`, the barber's tools) | an admin's var edit; shaving | M10+; the barber's tools | `cosmetics.cs` |
 | `cardboard_cutouts.dm:40`, `:120` | DV372: a cutout whose outfit or species is inert (the wizard, nightmare, ash walker, deathsquad, pirate, ninja and abductor ones; the nuclear operative's since N1b is live) is not in the crayon's menu, and a cutout that starts as one stays blank (`Dm.Deferred`); the picture is the dressed dummy's look itself, not `getFlatIcon`'s 2D flattening | a crayon on a cutout | those outfits' and species' packages | `cardboard_cutouts.cs` |
 | `xenobiology.dm:826` | the syndicate potion's tactical map implant (`/obj/item/implant/tacmap/nuclear/cayenne`; `Dm.Deferred`; tg implants it into the potion itself) | a raised syndicate pony | the minimap (the operatives') | `xenobiology.cs` |
-| `plushes.dm:51`, `drinks.dm:182` | the plushes' and the mug's `cuffable_item` element (`Dm.Deferred`): cuffing an item to a wrist | always | the restraints (M10+) | `plushes.cs`, `drinks.cs` |
 | `plushes.dm:237` | the rule-8 achievement of a plush birth (`give_award`; `Dm.Deferred`) | two married plushes | the achievements (M10+) | `plushes.cs` |
 | `edit_complainer.dm:19` | the awakened plushie listens for `COMSIG_GLOB_VAR_EDIT`, which only the admins' variable editor sends (not ported): it says nothing yet | an admin's var edit | the admin tools (M10+) | `edit_complainer.cs` |
 | `alternate_appearance.dm:126` | the ghost version of the `basic/everyone` appearance (the cutout's disguise): ghosts see the holder (section 56's leaf) | a ghost near a disguised holder | M10+ | `alternate_appearance.cs` |
@@ -2366,7 +2358,6 @@ criminal check counts a missing record as wanted), and the mode button of the ma
 | `_globalvars/arcade.dm:2` | 50 of the 70 arcade prizes are inert types, so a toy spawner often leaves an inert toy | a toy spawner (a mail goodie, Meta's maintenance) | the toys and the arcade | `arcade.cs` |
 | live-partial rows of section "Syndicate G4b" | the fantasy affixes of the magic guns (the reagent gun's came with gaps GU1), the magic gun's `vv_edit_var` (the variable editor, D275); the transfer valve's screentips are translated (leftovers LO3) | an admin's var edit or event item | M10+ | the generated stubs |
 | `pneumatic_cannon.dm:86` | the pie cannon's hold-to-fire (`CanItemAutoclick` is translated, but the host sends no mouse down, so tg's autoclick never starts): it fires one pie per click | holding the trigger | the autoclick (full-auto weapons) | `pneumatic_cannon.cs` |
-| `transfer_valve.dm:27` | the cuffable_item element (cuffing the valve to a wrist; `Dm.Deferred`) | a pair of handcuffs on the valve | the restraints (M10+) | `transfer_valve.cs` |
 | `transfer_valve.dm:96` | the wheelchair bomb (the valve attached to a wheelchair; wheelchairs are vehicles; `Dm.Deferred`) | the valve used on a wheelchair | the vehicles | `transfer_valve.cs` |
 | `transfer_valve.dm:276` | a heretic's cosmic field that keeps the valve shut (`GLOB.active_cosmic_fields` not declared; `Dm.Deferred`, as the grenade's) | opening the valve near one | the heretics (antagonists) | `transfer_valve.cs` |
 | `his_grace.dm:316` | the ascension achievement (`give_award`, the achievements) (`Dm.Deferred`; the ghosts' alert of an awakened His Grace since gaps E1a) | His 25th soul | the achievements | `his_grace.cs` |
@@ -3357,7 +3348,6 @@ of `cups/drinks.dm` and `cups/glassbottle.dm`; the jukebox volume's apply proc (
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `drinks.dm:81`, `:97`, `:182`, `mauna_mug.dm:17` | the cuffable item element (`Dm.Deferred`: cuffing a cup, a bottle or the mug to a wrist) | handcuffs on a held drink | the restraints (M10+, as the flashlight's) | `cups/drinks.cs`, `cups/mauna_mug.cs` |
 | `barsigns.dm:220` | the sign's statistics (`SSblackbox.record_feedback`) | picking a sign | the statistics database (not ported) | `machinery/barsigns.cs` |
 | `admin/verbs/jukebox_moderation.dm` | the admin verbs that upload, browse and refresh the jukebox's config tracks | an admin | the admin tools | none |
 
@@ -3535,7 +3525,7 @@ with them `obj/item/is_contraband` (`items.dm`), the dice bag storage (`storage/
 pointer, the laser pointer, the desk bell, the vehicle keys, the universal scanner, the bike horn and the rubber ducky were live before.
 DV522 (the target's pixel test). At the snapshot `inspector.dm` holds only the N-spect scanner: no inspection report, no clown's scanner.
 | `items/dice.dm:267-446` | the Die of Fate (`/obj/item/dice/d20/fate` and its one-use, cursed and stealth kinds): its twenty outcomes on a roll (dust, death, a swarm of creatures, the gear destroyed, monkeying, the cold, the cookie, the cash, the Mateba, a random spellbook, the summoned servant, the wizard's robes and powers) and its pickup by a non-wizard; it needs the wizard's spells (`summon_mob/dice`, the random spell granter), `make_wizard` and `IS_WIZARD`, and `/datum/disease/cold`. The types stay inert. | the wizard's spellbook or an admin's spawn | with the wizard (D333: the antagonists are the xenomorphs alone) | `game/objects/items/dice.cs` |
-| `weaponry/melee/claymore.dm:55-79`, `:107-260` | the cutlass (its Initialize adds `/datum/element/cuffable_item`, inert) and the highlander's claymore with its robot kind (the notches, the pinpointer to the nearest highlander, the bloodthirst; an admin event's): the types stay inert. | the pirates' bitrunning domain, the mystery box, a cutlass crafted; the Highlander admin event | with the melee leftovers (cutlass) and the admin events (highlander) | `game/objects/items/weaponry/melee/claymore.cs` |
+| `weaponry/melee/claymore.dm:107-260` | the highlander's claymore with its robot kind (the notches, the pinpointer to the nearest highlander, the bloodthirst; an admin event's): the types stay inert (the cutlass is live). | the Highlander admin event | with the admin events | `game/objects/items/weaponry/melee/claymore.cs` |
 | `items/granters/magic/` (the wizard's) | the wizard's spellbooks wait for their spells (section 221); the skill, crafting, sign language, origami, chuunibyou and smoke books came with gaps SL1 | reading a manual | with the wizard | (inert) |
 
 ## 207. Closets, crates and dispensers left (gaps ST3, D333)
@@ -3597,7 +3587,7 @@ The emissive overlays of the press vest, the security jacket, the glow shoes, th
 and the helmets are DV12. The moods the clothes give (the garland, the propeller hat, the fresh laundry, the clown's and mime's
 pins, the salesman's glasses) are live since gaps MS1 (section 227).
 | `clothing/chameleon/` (`chameleon.dm`, `chameleon_drone.dm`, `generic_chameleon_clothing.dm`) and every `*/chameleon` subtype | the chameleon kit: the disguise action that copies a chosen item's look, the EMP's random look, the drone's chameleon projector; traitor gear | the syndicate uplink's chameleon kit | with the traitors (D333: the antagonists are the xenomorphs alone) | (none yet) |
-| `neck/collar_bomb.dm` | the collar bomb and its button: its wires (`/datum/wires/collar_bomb`) and the cuffable item element are inert | the uplink's collar bomb kit | with the traitors (D333) and the wire hacking | (none yet) |
+| `neck/collar_bomb.dm` | the collar bomb and its button: its wires (`/datum/wires/collar_bomb`) are inert, and so the type with its cuffable item element (the element is live) | the uplink's collar bomb kit | with the traitors (D333) and the wire hacking | (none yet) |
 | `clothing/outfits/` (`standard.dm`, `ert.dm`, `vv_outfit.dm`, `vr.dm`) | the admin outfits, the ERT outfits, the outfit made from a mob's variables and the virtual reality outfits: no live job needs one | an admin's select-equipment, the ERT | with the admin tools and the ERT | (none yet) |
 | `shoes/wheelys.dm` | the wheelys and the rollerskates: their skateboard vehicle (`/obj/vehicle/ridden/scooter/skateboard/wheelys`) and the riding component are inert | the wheelys' item action | with the vehicles and riding | (none yet) |
 | `clothing.dm:545` | `generate_female_clothing` (`GLOB.female_clothing_icons`, the female cut of a jumpsuit, `wear_female_version` deferred, DV-F1a) | a woman's jumpsuit drawn | the 3D pass of the bodies (C2) | `modules/clothing/clothing.cs` |
@@ -3624,11 +3614,7 @@ snatcherprod and the nunchaku of `melee/baton.dm`; the fire axe's, the knife's a
 `datums/elements/prosthetic_icon.dm`, `modules/mob/living/basic/illusion/` (the illusion and its kinds), `items/tools/medical/cane.dm` (the cane, the crutch
 and the white cane), the speed boost of
 `datums/status_effects/buffs.dm:467-500` and the exclamation marks of `modules/mob/living/basic/boss/thing/thing_objects.dm:51-79`.
-Leaves:
-
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `weaponry/melee/sabre.dm:28`, `:136` | the sabre's and the parsnip sabre's `cuffable_item` element (binding them to a wrist with handcuffs): `Dm.Deferred`, as in every cuffable item | handcuffs used on a held sabre | with the cuffed item status effect (section 46) | `game/objects/items/weaponry/melee/sabre.cs` |
+No leaves: the sabres' cuffable item element, the last one, came with leftovers LO10 (section 46's element).
 
 ## 212. The toys (gaps TY1, D333)
 
@@ -3780,7 +3766,6 @@ Leaves:
 | `items/scrolls.dm` | the wizard's scroll of teleportation and the apprentice's: four charges of a teleport to a chosen area (`/datum/action/item_action/teleport`) | the wizard's spellbook and the apprentice | the wizard (D333: xenomorphs only for now) | (generated, inert) |
 | `puzzle_pieces.dm:266` | the light mechanism's lit lights' emissive pictures (`emissive_appearance`, DV12) | a lit light | lighting planes | `game/objects/items/puzzle_pieces.cs` |
 | `puzzle_pieces.dm:186` | a hologrid hidden under a floor tile shows no outline on the tile (DV529, as the pressure plate's) | a map that hides one | an image ref in the shim | `game/objects/items/puzzle_pieces.cs` |
-| `jerrycan.dm:74` | the jerrycan's `cuffable_item` element (cuffing an item to a wrist, section 46) | a jerrycan | with the cuffed item effect (M10+) | `modules/reagents/reagent_containers/jerrycan.cs` |
 | `pressureplates.dm:107-` (`/obj/item/pressure_plate/puzzle`) | the puzzle plate is translated, but the puzzle doors and hologrid it completes (`puzzle_pieces.dm`) are the odds' (OD1) | the ruins' puzzles | gaps OD1 | `game/objects/items/devices/pressureplates.cs` |
 ## 218. The items' odds, part 2 (gaps OD2, D333)
 Translated whole: `items/v8_engine.dm` (the V8 engine held in both hands, its roar and shake in hand, its label teaching the House
@@ -4166,7 +4151,7 @@ SSicon_smooth (the beach bar's and the island's carts). Left:
 | `event.dm:38-69` | the glitch event's admin setups (`/datum/event_admin_setup`: the forced role, the candidates' minimum) | an admin running the event with its setup | the admins' event setups (as the other events) | (generated) |
 | `heretic_hunt.dm` map, `heretic_summon/raw_prophet` | the heretic hunt's raw prophets (inert; `setup_domain` gives them their AI) and the heretic's things on the map (the big rune, whose colour is set, with its flick; the sickly blade, rune carver, eldritch robes, lionhunter rifle, curio belt and wounded potion; the visible influence; the rust walls and plating) | the heretic hunt | the heretic (D333) | (generated) |
 | `abductor_ship.dm` map | the abductor ship's machinery and gear (the console, experiment machine, gland dispenser, pad and camera console; the baton, silencer, mind device, tools, helmet and shrink ray; the fat sucker, the server, the abductor table frame, plating and glass) | the abductor ship | the abductors (D333) | (generated) |
-| `pirates.dm` map | the pirates' cannons, cannonballs, loot locator and cutlasses | the pirates domain | the pirates (D333) | (generated) |
+| `pirates.dm` map | the pirates' cannons, cannonballs, loot locator (the cutlasses are live) | the pirates domain | the pirates (D333) | (generated) |
 | `syndicate_assault.dm` map, `mapfluff/ruins/spaceruin_code/forgottenship.dm:2-14` | the Cybersun vault door (`password/voice/sfc`, inert: its password `GLOB.fscpassword` is generated at GLOB's start from tg's phonetic alphabet, which the test worlds that build GLOB without tg's strings lack) | the syndicate assault's vault | the space ruins (with a GLOB start that mounts tg's strings) | (generated) |
 | `stairs_and_cliffs.dm:22`, `turfs/open/lava.dm:463-490` | the glacier's plasma lava (`lava/plasma/virtual_domain`): its freezing burn | stepping into the glacier's plasma | the ice moon's terrain (gaps LV1-5) | (generated) |
 | the domains' maps: `turfs/open/sand.dm`, `water.dm:107-120`, `grass.dm`, `planet.dm`, `ice.dm`, `asteroid.dm:322-390`, `closed/wall/misc_walls.dm:49`, `mineral_walls.dm:161-200`, `reinf_walls.dm:263`, `indestructible.dm:215-230`, `floor/plating/misc_plating.dm:18-30` | the domains' terrain: the beach sand, coast and water, the grass and jungle, the ice and snow, the rust, wooden and Syndicate walls, the operatives' glass and the abductor plating are inert (drawn with tg's sprites; their own footprints, digging, shovelling and break states are not) | walking the beach, island, pirate, glacier and vaporwave domains | the terrain turfs (no package) | (generated) |

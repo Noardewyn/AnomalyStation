@@ -12853,28 +12853,28 @@ type	/datum/status_effect/synthpax_immunity	/datum/status_effect	code/datums/sta
 proc	/datum/status_effect/synthpax_immunity	on_creation	code/datums/status_effects/buffs.dm:728	new_owner,duration	yes	full	proc
 proc	/datum/status_effect/synthpax_immunity	on_apply	code/datums/status_effects/buffs.dm:732		yes	full	proc
 proc	/datum/status_effect/synthpax_immunity	on_remove	code/datums/status_effects/buffs.dm:737		yes	full	proc
-type	/datum/status_effect/cuffed_item	/datum/status_effect	code/datums/status_effects/cuffed_item.dm:10	inert	datum_status_effect_cuffed_item	0	0
-proc	/datum/status_effect/cuffed_item	on_creation	code/datums/status_effects/cuffed_item.dm:22	new_owner,cuffed,cuffs	no	-	proc
-proc	/datum/status_effect/cuffed_item	on_apply	code/datums/status_effects/cuffed_item.dm:30		no	-	proc
-proc	/datum/status_effect/cuffed_item	on_remove	code/datums/status_effects/cuffed_item.dm:66		no	-	proc
-proc	/datum/status_effect/cuffed_item	get_examine_text	code/datums/status_effects/cuffed_item.dm:112	examiner	no	-	proc
-proc	/datum/status_effect/cuffed_item	cuffed_to_removed	code/datums/status_effects/cuffed_item.dm:120	source,owner,special	no	-	proc root
-proc	/datum/status_effect/cuffed_item	new_cuffed_to_attached	code/datums/status_effects/cuffed_item.dm:133	source,limb,special	no	-	proc root
-proc	/datum/status_effect/cuffed_item	try_unequip	code/datums/status_effects/cuffed_item.dm:146	source,force,newloc,no_move,invdrop,silent	no	-	proc root
-proc	/datum/status_effect/cuffed_item	check_for_link	code/datums/status_effects/cuffed_item.dm:155		no	-	proc root
-proc	/datum/status_effect/cuffed_item	update_link	code/datums/status_effects/cuffed_item.dm:162		no	-	proc root
-proc	/datum/status_effect/cuffed_item	init_leash	code/datums/status_effects/cuffed_item.dm:185	leash_from,leash_to	no	-	proc root
-proc	/datum/status_effect/cuffed_item	break_leash	code/datums/status_effects/cuffed_item.dm:203		no	-	proc root
-proc	/datum/status_effect/cuffed_item	eject_item	code/datums/status_effects/cuffed_item.dm:211	leash_to_mob	no	-	proc root
-proc	/datum/status_effect/cuffed_item	block_storage_insert	code/datums/status_effects/cuffed_item.dm:220	source,target_storage,user,force,messages	no	-	proc root
-proc	/datum/status_effect/cuffed_item	block_item_cuff	code/datums/status_effects/cuffed_item.dm:227	source,cuffer,cuffs	no	-	proc root
-proc	/datum/status_effect/cuffed_item	cleanup_effect	code/datums/status_effects/cuffed_item.dm:233	source	no	-	proc root
-proc	/datum/status_effect/cuffed_item	cuffed_examine	code/datums/status_effects/cuffed_item.dm:238	item,user,examine_texts	no	-	proc root
-proc	/datum/status_effect/cuffed_item	topic_handler	code/datums/status_effects/cuffed_item.dm:248	source,user,href_list	no	-	proc root
-proc	/datum/status_effect/cuffed_item	get_strippable_action	code/datums/status_effects/cuffed_item.dm:254	source,owner,user,alt_actions	no	-	proc root
-proc	/datum/status_effect/cuffed_item	do_strippable_action	code/datums/status_effects/cuffed_item.dm:258	source,owner,user,action_key	no	-	proc root
-proc	/datum/status_effect/cuffed_item	try_remove_cuffs	code/datums/status_effects/cuffed_item.dm:269	user	no	-	proc root
-proc	/datum/status_effect/cuffed_item	on_item_update_appearance	code/datums/status_effects/cuffed_item.dm:322	source	no	-	proc root
+type	/datum/status_effect/cuffed_item	/datum/status_effect	code/datums/status_effects/cuffed_item.dm:10	live	datum_status_effect_cuffed_item	1	0
+proc	/datum/status_effect/cuffed_item	on_creation	code/datums/status_effects/cuffed_item.dm:22	new_owner,cuffed,cuffs	yes	full	proc
+proc	/datum/status_effect/cuffed_item	on_apply	code/datums/status_effects/cuffed_item.dm:30		yes	full	proc
+proc	/datum/status_effect/cuffed_item	on_remove	code/datums/status_effects/cuffed_item.dm:66		yes	full	proc
+proc	/datum/status_effect/cuffed_item	get_examine_text	code/datums/status_effects/cuffed_item.dm:112	examiner	yes	full	proc
+proc	/datum/status_effect/cuffed_item	cuffed_to_removed	code/datums/status_effects/cuffed_item.dm:120	source,owner,special	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	new_cuffed_to_attached	code/datums/status_effects/cuffed_item.dm:133	source,limb,special	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	try_unequip	code/datums/status_effects/cuffed_item.dm:146	source,force,newloc,no_move,invdrop,silent	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	check_for_link	code/datums/status_effects/cuffed_item.dm:155		yes	full	proc root
+proc	/datum/status_effect/cuffed_item	update_link	code/datums/status_effects/cuffed_item.dm:162		yes	full	proc root
+proc	/datum/status_effect/cuffed_item	init_leash	code/datums/status_effects/cuffed_item.dm:185	leash_from,leash_to	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	break_leash	code/datums/status_effects/cuffed_item.dm:203		yes	full	proc root
+proc	/datum/status_effect/cuffed_item	eject_item	code/datums/status_effects/cuffed_item.dm:211	leash_to_mob	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	block_storage_insert	code/datums/status_effects/cuffed_item.dm:220	source,target_storage,user,force,messages	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	block_item_cuff	code/datums/status_effects/cuffed_item.dm:227	source,cuffer,cuffs	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	cleanup_effect	code/datums/status_effects/cuffed_item.dm:233	source	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	cuffed_examine	code/datums/status_effects/cuffed_item.dm:238	item,user,examine_texts	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	topic_handler	code/datums/status_effects/cuffed_item.dm:248	source,user,href_list	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	get_strippable_action	code/datums/status_effects/cuffed_item.dm:254	source,owner,user,alt_actions	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	do_strippable_action	code/datums/status_effects/cuffed_item.dm:258	source,owner,user,action_key	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	try_remove_cuffs	code/datums/status_effects/cuffed_item.dm:269	user	yes	full	proc root
+proc	/datum/status_effect/cuffed_item	on_item_update_appearance	code/datums/status_effects/cuffed_item.dm:322	source	yes	full	proc root
 type	/datum/status_effect/death_sound	/datum/status_effect	code/datums/status_effects/death_sound.dm:2	live	datum_status_effect_death_sound	1	0
 proc	/datum/status_effect/death_sound	on_creation	code/datums/status_effects/death_sound.dm:9	new_owner,duration,death_sound,death_sound_volume	yes	full	proc
 proc	/datum/status_effect/death_sound	on_apply	code/datums/status_effects/death_sound.dm:15		yes	full	proc
@@ -21165,13 +21165,13 @@ proc	/datum/component/trader	trader_sells_what	code/datums/components/trader/tra
 proc	/datum/component/trader	restock_products	code/datums/components/trader/trader.dm:419		no	-	proc root
 proc	/datum/component/trader	renew_item_demands	code/datums/components/trader/trader.dm:423		no	-	proc root
 proc	/datum/component/trader	can_trade	code/datums/components/trader/trader.dm:427	customer	no	-	proc root
-type	/datum/component/chained_together	/datum/component	code/datums/status_effects/cuffed_item.dm:352	inert	datum_component_chained_together	0	0
-proc	/datum/component/chained_together	on_source_add	code/datums/status_effects/cuffed_item.dm:360	source,chained_to	no	-	proc
-proc	/datum/component/chained_together	Initialize	code/datums/status_effects/cuffed_item.dm:365	chained_to	no	-	proc
-proc	/datum/component/chained_together	Destroy	code/datums/status_effects/cuffed_item.dm:378		no	-	proc
-proc	/datum/component/chained_together	recreate_beam	code/datums/status_effects/cuffed_item.dm:397		no	-	proc root
-proc	/datum/component/chained_together	check_for_recreate_beam	code/datums/status_effects/cuffed_item.dm:412	source,moved_atom	no	-	proc root
-proc	/datum/component/chained_together	delete_self	code/datums/status_effects/cuffed_item.dm:421	source	no	-	proc root
+type	/datum/component/chained_together	/datum/component	code/datums/status_effects/cuffed_item.dm:352	live	datum_component_chained_together	1	0
+proc	/datum/component/chained_together	on_source_add	code/datums/status_effects/cuffed_item.dm:360	source,chained_to	yes	full	proc
+proc	/datum/component/chained_together	Initialize	code/datums/status_effects/cuffed_item.dm:365	chained_to	yes	full	proc
+proc	/datum/component/chained_together	Destroy	code/datums/status_effects/cuffed_item.dm:378		yes	full	proc
+proc	/datum/component/chained_together	recreate_beam	code/datums/status_effects/cuffed_item.dm:397		yes	full	proc root
+proc	/datum/component/chained_together	check_for_recreate_beam	code/datums/status_effects/cuffed_item.dm:412	source,moved_atom	yes	full	proc root
+proc	/datum/component/chained_together	delete_self	code/datums/status_effects/cuffed_item.dm:421	source	yes	full	proc root
 type	/datum/component/living_heart	/datum/component	code/modules/antagonists/heretic/heretic_living_heart.dm:12	inert	datum_component_living_heart	0	0
 proc	/datum/component/living_heart	Initialize	code/modules/antagonists/heretic/heretic_living_heart.dm:14		no	-	proc
 proc	/datum/component/living_heart	Destroy	code/modules/antagonists/heretic/heretic_living_heart.dm:22	force	no	-	proc
@@ -23925,12 +23925,12 @@ proc	/datum/element/crusher_loot	Detach	code/datums/elements/crusher_loot.dm:37	
 proc	/datum/element/crusher_loot	on_loot_drop	code/datums/elements/crusher_loot.dm:41	target,spawn_loot,gibbed	yes	full	proc root
 proc	/datum/element/crusher_loot	on_death	code/datums/elements/crusher_loot.dm:46	target,gibbed	yes	full	proc root
 proc	/datum/element/crusher_loot	make_path	code/datums/elements/crusher_loot.dm:80	target,path	yes	full	proc root
-type	/datum/element/cuffable_item	/datum/element	code/datums/elements/cuffable_item.dm:4	inert	datum_element_cuffable_item	0	0
-proc	/datum/element/cuffable_item	Attach	code/datums/elements/cuffable_item.dm:4	target	no	-	proc
-proc	/datum/element/cuffable_item	on_examine_more	code/datums/elements/cuffable_item.dm:18	source,user,examine_list	no	-	proc root
-proc	/datum/element/cuffable_item	on_requesting_context_from_item	code/datums/elements/cuffable_item.dm:26	source,context,held_item,user	no	-	proc root
-proc	/datum/element/cuffable_item	item_interaction	code/datums/elements/cuffable_item.dm:36	source,user,tool,modifiers	no	-	proc root
-proc	/datum/element/cuffable_item	apply_cuffs	code/datums/elements/cuffable_item.dm:46	source,user,cuffs	no	-	proc root
+type	/datum/element/cuffable_item	/datum/element	code/datums/elements/cuffable_item.dm:4	live	datum_element_cuffable_item	1	0
+proc	/datum/element/cuffable_item	Attach	code/datums/elements/cuffable_item.dm:4	target	yes	full	proc
+proc	/datum/element/cuffable_item	on_examine_more	code/datums/elements/cuffable_item.dm:18	source,user,examine_list	yes	full	proc root
+proc	/datum/element/cuffable_item	on_requesting_context_from_item	code/datums/elements/cuffable_item.dm:26	source,context,held_item,user	yes	full	proc root
+proc	/datum/element/cuffable_item	item_interaction	code/datums/elements/cuffable_item.dm:36	source,user,tool,modifiers	yes	full	proc root
+proc	/datum/element/cuffable_item	apply_cuffs	code/datums/elements/cuffable_item.dm:46	source,user,cuffs	yes	full	proc root
 type	/datum/element/cuffsnapping	/datum/element	code/datums/elements/cuffsnapping.dm:26	live	datum_element_cuffsnapping	1	0
 proc	/datum/element/cuffsnapping	Attach	code/datums/elements/cuffsnapping.dm:34	target,snap_time_weak,snap_time_strong	yes	full	proc
 proc	/datum/element/cuffsnapping	Detach	code/datums/elements/cuffsnapping.dm:48	target	yes	full	proc
@@ -50231,9 +50231,9 @@ type	/atom/movable/screen/alert/status_effect/nest_sustenance	/atom/movable/scre
 type	/atom/movable/screen/alert/status_effect/radiation_immunity	/atom/movable/screen/alert/status_effect	code/datums/status_effects/buffs.dm:627	live	atom_movable_screen_alert_status_effect_radiation_immunity	0	0
 type	/atom/movable/screen/alert/status_effect/shadow_regeneration	/atom/movable/screen/alert/status_effect	code/datums/status_effects/buffs.dm:659	live	atom_movable_screen_alert_status_effect_shadow_regeneration	0	0
 type	/atom/movable/screen/alert/status_effect/shadow_regeneration/nightmare	/atom/movable/screen/alert/status_effect/shadow_regeneration	code/modules/antagonists/nightmare/nightmare_organs.dm:72	live	atom_movable_screen_alert_status_effect_shadow_regeneration_nightmare	0	0
-type	/atom/movable/screen/alert/status_effect/cuffed_item	/atom/movable/screen/alert/status_effect	code/datums/status_effects/cuffed_item.dm:328	inert	atom_movable_screen_alert_status_effect_cuffed_item	0	0
-proc	/atom/movable/screen/alert/status_effect/cuffed_item	update_overlays	code/datums/status_effects/cuffed_item.dm:334		no	-	proc
-proc	/atom/movable/screen/alert/status_effect/cuffed_item	Click	code/datums/status_effects/cuffed_item.dm:344	location,control,params	no	-	proc
+type	/atom/movable/screen/alert/status_effect/cuffed_item	/atom/movable/screen/alert/status_effect	code/datums/status_effects/cuffed_item.dm:328	live	atom_movable_screen_alert_status_effect_cuffed_item	1	0
+proc	/atom/movable/screen/alert/status_effect/cuffed_item	update_overlays	code/datums/status_effects/cuffed_item.dm:334		yes	full	proc
+proc	/atom/movable/screen/alert/status_effect/cuffed_item	Click	code/datums/status_effects/cuffed_item.dm:344	location,control,params	yes	full	proc
 type	/atom/movable/screen/alert/status_effect/woozy	/atom/movable/screen/alert/status_effect	code/datums/status_effects/drug_effects.dm:11	live	atom_movable_screen_alert_status_effect_woozy	0	0
 type	/atom/movable/screen/alert/status_effect/high_blood_pressure	/atom/movable/screen/alert/status_effect	code/datums/status_effects/drug_effects.dm:30	live	atom_movable_screen_alert_status_effect_high_blood_pressure	0	0
 type	/atom/movable/screen/alert/status_effect/seizure	/atom/movable/screen/alert/status_effect	code/datums/status_effects/drug_effects.dm:53	live	atom_movable_screen_alert_status_effect_seizure	0	0
@@ -76155,9 +76155,9 @@ type	/obj/item/claymore/weak	/obj/item/claymore	code/game/objects/items/religion
 proc	/obj/item/claymore/weak	make_stabby	code/game/objects/items/religion.dm:422		yes	full	proc
 type	/obj/item/claymore/weak/ceremonial	/obj/item/claymore/weak	code/game/objects/items/religion.dm:426	live	obj_item_claymore_weak_ceremonial	1	0
 proc	/obj/item/claymore/weak/ceremonial	make_stabby	code/game/objects/items/religion.dm:431		yes	full	proc
-type	/obj/item/claymore/cutlass	/obj/item/claymore	code/game/objects/items/weaponry/melee/claymore.dm:56	inert	obj_item_claymore_cutlass	0	0
-proc	/obj/item/claymore/cutlass	Initialize	code/game/objects/items/weaponry/melee/claymore.dm:68	mapload	no	-	proc
-type	/obj/item/claymore/cutlass/old	/obj/item/claymore/cutlass	code/game/objects/items/weaponry/melee/claymore.dm:73	inert	obj_item_claymore_cutlass_old	0	0
+type	/obj/item/claymore/cutlass	/obj/item/claymore	code/game/objects/items/weaponry/melee/claymore.dm:56	live	obj_item_claymore_cutlass	1	0
+proc	/obj/item/claymore/cutlass	Initialize	code/game/objects/items/weaponry/melee/claymore.dm:68	mapload	yes	full	proc
+type	/obj/item/claymore/cutlass/old	/obj/item/claymore/cutlass	code/game/objects/items/weaponry/melee/claymore.dm:73	live	obj_item_claymore_cutlass_old	0	0
 type	/obj/item/claymore/carrot	/obj/item/claymore	code/game/objects/items/weaponry/melee/claymore.dm:81	live	obj_item_claymore_carrot	0	0
 type	/obj/item/claymore/shortsword	/obj/item/claymore	code/game/objects/items/weaponry/melee/claymore.dm:97	live	obj_item_claymore_shortsword	0	0
 type	/obj/item/claymore/highlander	/obj/item/claymore	code/game/objects/items/weaponry/melee/claymore.dm:108	inert	obj_item_claymore_highlander	0	0

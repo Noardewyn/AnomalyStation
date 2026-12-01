@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (syndicate G4b, D316: the tank transfer valve, the blast cannon's bomb; the ordnance lab's bombs come with it).
-// Leaves (not-translated.md section 137): the cuffable_item element (cuffing an item to a wrist), the wheelchair bomb (wheelchairs
+// The valve can be cuffed to a wrist (the cuffable item element). Leaves (not-translated.md section 137): the wheelchair bomb (wheelchairs
 // are vehicles), a heretic's cosmic field that makes the valve a dud (antagonists) and the admin messages. The var block is
 // generated (D111).
 
@@ -21,7 +21,7 @@ public partial class obj_item_transfer_valve : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/devices/transfer_valve.dm:27", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         RegisterSignal(this, COMSIG_ITEM_FRIED, nameof(on_fried));
         register_context();
         register_item_context();

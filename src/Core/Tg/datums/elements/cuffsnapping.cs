@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M7x slice E: the whole file. The branches of the cuffed item status effect (an item cuffed to a wrist, cuffable_item.dm) look
-// the effect up, as tg does, but nothing applies it (the effect is not translated: section 46 of not-translated.md), so they
-// are never reached. The var block and the element flags are generated.
+// M7x slice E: the whole file. Snapping the cuffs that bind an item to a wrist (the cuffed
+// item status effect, status_effects/cuffed_item.cs) removes the effect. The var block and the element flags are generated.
 
 /**
  * Cuffsnapping element! When added to an item allows it to attempt to break cuffs.

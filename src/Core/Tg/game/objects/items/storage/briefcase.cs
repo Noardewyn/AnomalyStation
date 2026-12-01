@@ -20,8 +20,7 @@ public partial class obj_item_storage_briefcase : obj_item_storage
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddElement(/datum/element/cuffable_item): cuffing the briefcase to the wrist (the cuffed_item status effect, not ported)
-        Dm.Deferred("code/game/objects/items/storage/briefcase.dm:26", "Initialize: AddElement(/datum/element/cuffable_item): cuffing the briefcase to the wrist (the element and the cuffed_item status effect, with the security gear, J4)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 

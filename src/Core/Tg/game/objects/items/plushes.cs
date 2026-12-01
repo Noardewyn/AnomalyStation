@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate G3c, D316: the uplink's carp plushie and dehydrated carp). The plushes' cuffing to a wrist (the
-// cuffable_item element) and the rule-8 achievement are leaves (not-translated.md section 136). The var blocks are generated (D111).
+// The whole file (syndicate G3c, D316: the uplink's carp plushie and dehydrated carp). The rule-8 achievement is a
+// leaf (not-translated.md section 136). The var blocks are generated (D111).
 
 // tg: code/game/objects/items/plushes.dm:1
 public partial class obj_item_toy_plush : obj_item_toy
@@ -28,7 +28,7 @@ public partial class obj_item_toy_plush : obj_item_toy
         Waiting.NoSleep(AddComponent(typeof(datum_component_squeak), squeak_override));
         Waiting.NoSleep(AddElement(typeof(datum_element_bed_tuckable), mapload, 6, -5, 90));
         Waiting.NoSleep(AddElement(typeof(datum_element_toy_talk)));
-        Dm.Deferred("code/game/objects/items/plushes.dm:51", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
 
         //have we decided if Pinocchio goes in the blue or pink aisle yet?
         if (Dm.eq(gender, NEUTER))

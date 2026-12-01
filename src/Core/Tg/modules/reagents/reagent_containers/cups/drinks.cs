@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file: gaps J3 (D298: the bottle of nothing) the drink root's smashing; syndicate G3c (D316) the mug (the uplink's hot cocoa);
 // gaps H3 (D333, the bar) the rest: the trophy cups, the coffee cups, the water bottles with their caps and flips, the paper cup, the juice
-// carton, the colo cups and the shaker with its custom drinks. The cuffable element waits (restraints). The var blocks are generated.
+// carton, the colo cups and the shaker with its custom drinks. The mug and the gold and silver cups can be cuffed to a wrist. The var blocks are generated.
 
 ////////////////////////////////////////////////////////////////////////////////
 /// Drinks.
@@ -76,7 +76,7 @@ public partial class obj_item_reagent_containers_cup_glass_mug : obj_item_reagen
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/reagents/reagent_containers/cups/drinks.dm:182", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 
@@ -97,7 +97,7 @@ public partial class obj_item_reagent_containers_cup_glass_trophy_gold_cup : obj
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/reagents/reagent_containers/cups/drinks.dm:81", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)"); //closed handles
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 }
@@ -109,7 +109,7 @@ public partial class obj_item_reagent_containers_cup_glass_trophy_silver_cup : o
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/reagents/reagent_containers/cups/drinks.dm:97", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)"); //closed handle
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 }

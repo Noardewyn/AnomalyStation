@@ -5638,9 +5638,9 @@ public partial class datum_component_trader : datum_component
     }
 }
 
-// tg: code/datums/status_effects/cuffed_item.dm:352
-[DmPath("/datum/component/chained_together"), DmGeneratedOnly, DmInert]
-public partial class datum_component_chained_together : datum_component
+// tg: code/datums/status_effects/cuffed_item.dm:352 (the var block of a hand-written class)
+[DmPath("/datum/component/chained_together")]
+public partial class datum_component_chained_together
 {
     public datum_weakref chained_to_weakref; // tg: code/datums/status_effects/cuffed_item.dm:354
     public datum_component_leash link_effect; // tg: code/datums/status_effects/cuffed_item.dm:356

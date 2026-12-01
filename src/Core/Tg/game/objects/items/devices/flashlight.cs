@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: the base flashlight (the owner, 2026-10-17: M4a's flashlight), so the flashlight, the penlights, the seclite, the
 // desk lamps and the lanterns turn on and off in a hand, on a belt and on the floor (their light: overlay_lighting.cs, the
 // lamps' COMPLEX_LIGHT through update_light). M8 slice D: the penlight's eye and mouth examination (eye_examine,
-// mouth_examine, interact_with_atom). Left for their milestones: the cuffable handle (the cuffable_item element is not translated)
-// (the live-partial rows of "## Flashlight (M4a)": gaps DV2, below). M7 lighting slice L1 (D168): the flares (with the torches and the candles) and the glowsticks, whole;
+// mouth_examine, interact_with_atom). The closed handle can be cuffed to a wrist (the cuffable item element). Left for their milestones:
+// the live-partial rows of "## Flashlight (M4a)": gaps DV2, below). M7 lighting slice L1 (D168): the flares (with the torches and the candles) and the glowsticks, whole;
 // their leaves are the admin log of a mob set on fire (M10), the
 // glowstick's edible component (food, M8), lighting a cigarette from a candle (smoking, M9) and the glowstick fluid's effect
 // on a mob that drinks it (live-partial rows, M8). Gaps DV2 (D333): the base's suicide, the light disruptor's
@@ -35,7 +35,7 @@ public partial class obj_item_flashlight : obj_item
     {
         object dot = base.Initialize(mapload, __extra);
         if (Dm.truthy(has_closed_handle))
-            Dm.Deferred("code/game/objects/items/devices/flashlight.dm:53", "Initialize: AddElement(/datum/element/cuffable_item), handcuffing the flashlight to a hand (the element is not translated)");
+            Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         if (Dm.truthy(start_on))
             Waiting.NoSleep(set_light_on(TRUE));
         update_brightness();

@@ -19,7 +19,7 @@ public partial class obj_item_reagent_containers_cup_jerrycan : obj_item_reagent
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/reagents/reagent_containers/jerrycan.dm:74", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         update_appearance();
         return dot;
     }

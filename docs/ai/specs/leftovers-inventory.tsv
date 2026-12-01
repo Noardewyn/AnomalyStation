@@ -128,7 +128,6 @@ Dm.Deferred	138	code/game/objects/items/devices/radio/headset.dm:286	A	earprotec
 Dm.Deferred	139	code/game/objects/items/devices/radio/headset.dm:312	A	earprotection is live: the bowman headsets	headsets	Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)	src/Core/Tg/game/objects/items/devices/radio/headset.cs:379	LO7
 Dm.Deferred	140	code/game/objects/items/devices/radio/headset.dm:353	A	the callouts component: the mining headset	headsets	Initialize: AddComponent(/datum/component/callouts), the mining headset's callouts (with mining)	src/Core/Tg/game/objects/items/devices/radio/headset.cs:392	LO7
 Dm.Deferred	141	code/game/objects/items/devices/radio/headset.dm:396	A	earprotection is live: the bowman headsets	headsets	Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)	src/Core/Tg/game/objects/items/devices/radio/headset.cs:420	LO7
-Dm.Deferred	142	code/game/objects/items/devices/boombox/boombox.dm:118	A	particles are drawn (DV687); generator() and holders left	particles	display_radial_menu: the musical notes particles (the client draws no DM particles)	src/Core/Tg/game/objects/items/devices/boombox/boombox.cs:153	LO4
 Dm.Deferred	143	code/game/objects/items/devices/laserpointer.dm:112	A	do_teleport (teleporters are live, TP1): the jammed laser pointer	teleport helpers	item_interaction: do_teleport, the jammed lens's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)	src/Core/Tg/game/objects/items/devices/laserpointer.cs:103	LO19
 Dm.Deferred	144	code/game/objects/items/devices/laserpointer.dm:143	A	do_teleport: the jammed laser pointer	teleport helpers	item_interaction: do_teleport, the jammed crystal's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)	src/Core/Tg/game/objects/items/devices/laserpointer.cs:145	LO19
 Dm.Deferred	145	code/game/objects/items/devices/scanners/health_analyzer.dm:181	A	husks are live (M6): the analyzer's husk lines	health analyzer	healthscan: the husk lines (husks, M6)	src/Core/Tg/game/objects/items/devices/scanners/health_analyzer.cs:327	LO8
@@ -141,8 +140,6 @@ Dm.Deferred	151	code/game/objects/effects/anomalies/anomalies_dimensional_themes
 Dm.Deferred	152	code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:43	A	ghost polls are live (X2): the pyroclastic slime's player	anomaly leftovers	start_poll: the ghosts' poll for the pyroclastic slime's player (the ghosts' polls, M10+)	src/Core/Tg/game/objects/effects/anomalies/anomalies_pyroclastic.cs:65	LO20
 Dm.Deferred	153	code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:50	A	slimes are live (C4, XB1): the pyroclastic slime	anomaly leftovers	makepyroslime: the enraged adult pyroclastic slime and its player (the slimes and the ghosts' polls, M10+)	src/Core/Tg/game/objects/effects/anomalies/anomalies_pyroclastic.cs:78	LO20
 Dm.Deferred	154	code/game/objects/effects/anomalies/_anomalies.dm:102	C	logs, statistics and profiling (rules 13)		anomalyNeutralize: the blackbox tally (statistics, M10+)	src/Core/Tg/game/objects/effects/anomalies/_anomalies.cs:141	
-Dm.Deferred	155	code/game/objects/effects/effect_system/effects_sparks.dm:33	A	DV688: the light middleman is live: the spark's fade	particles	Initialize: the spark's light middleman (its light's fade; client lighting, D24) (M10+)	src/Core/Tg/game/objects/effects/effect_system/effects_sparks.cs:72	LO4
-Dm.Deferred	156	code/game/objects/effects/effect_system/effects_sparks.dm:58	A	DV688: the light middleman is live: the spark's fade	particles	decay_in: the fade of the spark's light through its middleman (client lighting, D24) (M10+)	src/Core/Tg/game/objects/effects/effect_system/effects_sparks.cs:110	LO4
 Dm.Deferred	157	code/game/objects/effects/spawners/random/structure.dm:138	A	the maintenance loot of the loot crate	closet leftovers	crate with_loot make_item: RegisterSignal(COMSIG_CLOSET_CONTENTS_INITIALIZED, populate_with_random_maint_loot), the crate's maintenance loot (closet contents, M4a)	src/Core/Tg/game/objects/effects/spawners/random/structure.cs:36	LO6
 Dm.Deferred	158	code/game/objects/effects/decals/decal.dm:16	C	logs, statistics and profiling (rules 13)		Initialize: the mapping error of a decal mapped on a bad turf (AREACOORD, the admin coordinates, M10+)	src/Core/Tg/game/objects/effects/decals/decal.cs:57	
 Dm.Deferred	159	code/game/objects/effects/decals/cleanable/blood.dm:122	C	DV12: emissives are the client's lighting (D24)		update_overlays: blood_emissive, the glow of glowing blood (emissives, D24)	src/Core/Tg/game/objects/effects/decals/cleanable/blood.cs:147	
@@ -151,7 +148,6 @@ Dm.Deferred	161	code/game/objects/effects/decals/cleanable/blood.dm:758	C	DV12: 
 Dm.Deferred	162	code/game/objects/effects/decals/cleanable/blood.dm:773	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		examine: icon2html of the shoe, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/objects/effects/decals/cleanable/blood.cs:725	
 Dm.Deferred	163	code/game/objects/effects/decals/crayon.dm:60	A	the crayon outline of a non-human (copy_overlays)	crayon leftovers	create_outline: copy_overlays of an outlined non-human: only humans get an outline here (interact_with_atom)	src/Core/Tg/game/objects/effects/decals/crayon.cs:105	LO13
 Dm.Deferred	164	code/game/objects/effects/decals/crayon.dm:64	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		create_outline: the alpha mask of the flat icon (getFlatIcon of a whole mob, the chat icons gap, section 76): the chalk outline shows the body in the chalk's colour	src/Core/Tg/game/objects/effects/decals/crayon.cs:111	
-Dm.Deferred	165	code/game/objects/effects/decals/cleanable/toxic.dm:50	A	particles are drawn (DV687); generator() and holders left	particles	pre_dissolve: the toxic acid particles (add_shared_particles, a client visual) (M10+)	src/Core/Tg/game/objects/effects/decals/cleanable/toxic.cs:62	LO4
 Dm.Deferred	166	code/game/gamemodes/objective.dm:665	B	2: admin: the type picker (pick_closest_path)		admin_edit: a custom steal target by type search (pick_closest_path, the admin type picker, D275)	src/Core/Tg/game/gamemodes/objective.cs:890	
 Dm.Deferred	167	code/game/machinery/lightswitch.dm:28	A	redirect_attack_hand_from_turf: clicking a wall device from the floor below	wall clicks	Initialize: redirect_attack_hand_from_turf (clicking the wall below, M4a)	src/Core/Tg/game/machinery/lightswitch.cs:29	LO6
 Dm.Deferred	168	code/game/machinery/lightswitch.dm:71	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the switch's glow (DEVIATION DV12)	src/Core/Tg/game/machinery/lightswitch.cs:94	
@@ -301,8 +297,6 @@ Dm.Deferred	322	code/modules/admin/greyscale_modify_menu.dm:190	C	DV686: the unl
 Dm.Deferred	323	code/modules/admin/greyscale_modify_menu.dm:208	C	DV686		ui_act: save_dmi, the unlocked menu's icon saved to tmp/ (an admin's view-variables menu, owner-deferred; DV686)	src/Core/Tg/modules/admin/greyscale_modify_menu.cs:269	
 Dm.Deferred	324	code/modules/admin/greyscale_modify_menu.dm:217	C	DV686		ui_act: toggle_mass_refresh, the unlocked menu's auto-refresh of the configurations (an admin's view-variables menu, owner-deferred; DV686)	src/Core/Tg/modules/admin/greyscale_modify_menu.cs:280	
 Dm.Deferred	325	code/modules/mafia/controller.dm:404	B	2: interface: achievements (SSachievements and its window; allowed by D359)		award_role: client.give_award (the achievements, M10)	src/Core/Tg/modules/mafia/controller.cs:438	
-Dm.Deferred	327	code/modules/surgery/organs/internal/lungs/_lungs.dm:830	A	particles are drawn (DV687); generator() and holders left	particles	handle_breath_temperature: emit_breath_particle(breather, /particles/fog/breath) (visuals, M4b)	src/Core/Tg/modules/surgery/organs/internal/lungs/_lungs.cs:1181	LO4
-Dm.Deferred	328	code/modules/surgery/organs/internal/lungs/_lungs.dm:850	A	particles are drawn (DV687); generator() and holders left	particles	emit_breath_particle: the breath fog particles (visuals, M4b)	src/Core/Tg/modules/surgery/organs/internal/lungs/_lungs.cs:1222	LO4
 Dm.Deferred	329	code/modules/surgery/organs/internal/lungs/_lungs.dm:1142	A	screen alerts are live: the bronchodilation alerts	status effects	update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchodilated) (screen alerts, M2 P3)	src/Core/Tg/modules/surgery/organs/internal/lungs/_lungs.cs:1291	LO8
 Dm.Deferred	330	code/modules/surgery/organs/internal/lungs/_lungs.dm:1144	A	screen alerts are live: the bronchodilation alerts	status effects	update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchoconstricted) (screen alerts, M2 P3)	src/Core/Tg/modules/surgery/organs/internal/lungs/_lungs.cs:1297	LO8
 Dm.Deferred	331	code/modules/surgery/organs/internal/eyes/_eyes.dm:130	C	2D field of view: the first-person view is its own FOV (presentation)		refresh: affected_human.add_fov_trait(type, native_fov): the 2D field of view	src/Core/Tg/modules/surgery/organs/internal/eyes/_eyes.cs:205	
@@ -345,7 +339,6 @@ Dm.Deferred	367	code/modules/bitrunning/antagonists/netguardian.dm:81	C	DV12: em
 Dm.Deferred	368	code/modules/bitrunning/antagonists/netguardian.dm:101	C	DV12: emissives are the client's lighting (D24)		Activate: emissive_appearance of the scan (DEVIATION DV12)	src/Core/Tg/modules/bitrunning/antagonists/netguardian.cs:73	
 Dm.Deferred	369	code/modules/bitrunning/server/threats.dm:197	B	2: interface: achievements (SSachievements and its window; allowed by D359)		station_spawn: antag.client?.give_award(/datum/award/achievement/misc/red_pill, antag), the achievements (D332)	src/Core/Tg/modules/bitrunning/server/threats.cs:240	
 Dm.Deferred	370	code/modules/spells/spell_types/touch/_touch.dm:311	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_hand_taken: the spicy handshake achievement (the achievements)	src/Core/Tg/modules/spells/spell_types/touch/_touch.cs:369	
-Dm.Deferred	371	code/modules/atmospherics/gasmixtures/reactions.dm:1196	A	particles are drawn (DV687); generator() and holders left	particles	react: proto-nitrate's BZ response nuclear particles (fire_nuclear_particle: projectiles, M10+)	src/Core/Tg/modules/atmospherics/gasmixtures/reactions.cs:1325	LO4
 Dm.Deferred	372	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:545	B	2: admin: the atmos control panel's debug overlays		display_turfs: the excited groups' debug overlays (the admin atmos control panel, M10+)	src/Core/Tg/modules/atmospherics/environmental/LINDA_turf_tile.cs:846	
 Dm.Deferred	373	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:555	B	2: admin: the atmos control panel		hide_turfs: the excited groups' debug overlays (the admin atmos control panel, M10+)	src/Core/Tg/modules/atmospherics/environmental/LINDA_turf_tile.cs:852	
 Dm.Deferred	374	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:562	B	2: admin: the atmos control panel		display_turf: the excited groups' debug overlays (the admin atmos control panel, M10+)	src/Core/Tg/modules/atmospherics/environmental/LINDA_turf_tile.cs:859	
@@ -393,9 +386,6 @@ Dm.Deferred	419	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:738	A	w
 Dm.Deferred	420	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:782	A	walking_aid is live	null rods	Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:422	LO11
 Dm.Deferred	421	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:844	A	alternative_sharpness is live	null rods	Initialize: AddComponent(/datum/component/alternative_sharpness, ...): the right-click's pointy attack	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:436	LO11
 Dm.Deferred	422	code/modules/events/_event.dm:167	B	2: admin: the forced event's admin setup		run_event: an admin-forced event's options (/datum/event_admin_setup, the admin tools)	src/Core/Tg/modules/events/_event.cs:166	
-Dm.Deferred	423	code/modules/food_and_drinks/machinery/stove_component.dm:269	A	particles are drawn (DV687); generator() and holders left	particles	update_smoke: the steam particles' position over the pot (BYOND's /particles vars are not declared; particles are not drawn)	src/Core/Tg/modules/food_and_drinks/machinery/stove_component.cs:343	LO4
-Dm.Deferred	424	code/modules/food_and_drinks/machinery/coffeemaker.dm:418	A	particles are drawn (DV687); generator() and holders left	particles	toggle_steam: the steam particles' position over the pot (BYOND's /particles vars are not declared; particles are not drawn)	src/Core/Tg/modules/food_and_drinks/machinery/coffeemaker.cs:573	LO4
-Dm.Deferred	425	code/modules/food_and_drinks/machinery/coffeemaker.dm:670	A	particles are drawn (DV687); generator() and holders left	particles	toggle_steam: the steam particles' position over the impressa's pot (BYOND's /particles vars are not declared; particles are not drawn)	src/Core/Tg/modules/food_and_drinks/machinery/coffeemaker.cs:876	LO4
 Dm.Deferred	426	code/modules/vending/wardrobes.dm:37	A	the creatures' AI is live (C1): the mothroach flees	creature leftovers	take_damage: the mothroach's AI flees the wardrobe (set_blackboard_key, the creatures' AI, C1)	src/Core/Tg/modules/vending/wardrobes.cs:73	LO15
 Dm.Deferred	427	code/modules/mob/login.dm:45	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Login: the parallax of the default map (/atom/movable/screen/parallax_home; 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/mob/login.cs:64	
 Dm.Deferred	428	code/modules/mob/login.dm:94	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Login: add_click_catcher() (the screen's click catcher; the 3D client clicks by ray, M2)	src/Core/Tg/modules/mob/login.cs:119	
@@ -419,7 +409,6 @@ Dm.Deferred	448	code/modules/mob/living/login.dm:21	C	2D field of view: the firs
 Dm.Deferred	449	code/modules/mob/living/death.dm:242	B	2: admin: SSlag_switch		death: the lag switch's disabled dead keyloop (SSlag_switch, M10+)	src/Core/Tg/modules/mob/living/death.cs:301	
 Dm.Deferred	450	code/modules/mob/living/living_say.dm:123	B	2: admin: asay		say: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/modules/mob/living/living_say.cs:178	
 Dm.Deferred	451	code/modules/mob/living/living_say.dm:127	B	2: admin: dsay		say: the admins' dead chat (dsay; the admin tools, M10+)	src/Core/Tg/modules/mob/living/living_say.cs:185	
-Dm.Deferred	452	code/modules/mob/living/living_defense.dm:631	A	particles are drawn (DV687); generator() and holders left	particles	electrocute_act: the burning smoke particles of a badly burnt mob (particles, M10+)	src/Core/Tg/modules/mob/living/living_defense.cs:561	LO4
 Dm.Deferred	453	code/modules/mob/living/carbon/carbon_defense.dm:425	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		check_self_for_injuries: icon2html of an embedded object, its picture in the chat line (chat icons, M10+)	src/Core/Tg/modules/mob/living/carbon/carbon_defense.cs:446	
 Dm.Deferred	454	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:68	C	DV12: emissives are the client's lighting (D24)		update_worn_handcuffs: the emissive blocker of the alien's handcuff overlay (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:117	
 Dm.Deferred	455	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:87	C	DV12: emissives are the client's lighting (D24)		update_held_items: the emissive blocker of the royal's left inhand (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:145	
@@ -430,7 +419,6 @@ Dm.Deferred	459	code/modules/mob/living/carbon/human/human_helpers.dm:196	B	3: r
 Dm.Deferred	460	code/modules/mob/living/carbon/carbon_update_icons.dm:343	C	DV12: emissives are the client's lighting (D24)		update_worn_handcuffs: the emissive blocker of the handcuff overlay (DV12)	src/Core/Tg/modules/mob/living/carbon/carbon_update_icons.cs:299	
 Dm.Deferred	461	code/modules/mob/living/carbon/carbon_update_icons.dm:360	C	DV12: emissives are the client's lighting (D24)		worn_overlays: the emissive blocker of a worn item (DV12)	src/Core/Tg/modules/mob/living/carbon/carbon_update_icons.cs:654	
 Dm.Deferred	462	code/modules/mob/living/carbon/human/_species.dm:718	A	genetics is live: radiation's random mutation	species leftovers	handle_radiation: the random negative mutation (easy_random_mutate, domutcheck: genetics, M8; the gasp emote, M10+)	src/Core/Tg/modules/mob/living/carbon/human/_species.cs:973	LO16
-Dm.Deferred	463	code/modules/mob/living/carbon/human/species_types/mushpeople.dm:84	A	particles are drawn (DV687); generator() and holders left	particles	on_stat_change: the pollen particles around the corpse (add_shared_particles, a client visual)	src/Core/Tg/modules/mob/living/carbon/human/species_types/mushpeople.cs:73	LO4
 Dm.Deferred	464	code/modules/mob/living/carbon/alien/adult/queen.dm:25	C	DV460: the 2D see-through of a big mob		Initialize: AddComponent(/datum/component/seethrough_mob), the royal's see-through for its own top-down view (DV460)	src/Core/Tg/modules/mob/living/carbon/alien/adult/queen.cs:30	
 Dm.Deferred	465	code/modules/mob/living/carbon/human/human_update_icons.dm:980	C	D104: .dmi metadata is the client's		update_body_parts: the overlays' icon dimensions (get_icon_dimensions needs .dmi metadata; runechat and atom HUD heights, M10+)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:831	
 Dm.Deferred	466	code/modules/mob/living/carbon/human/human_update_icons.dm:441	C	DV-F1a: the client composes the female cut		wear_female_version: the female cut of a uniform (a server-side icon Blend; DV-F1a, the client composes icons)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:858	
@@ -462,7 +450,6 @@ Dm.Deferred	491	code/modules/mob/living/basic/lavaland/goliath/tentacle.dm:102	C
 Dm.Deferred	492	code/modules/mob/living/basic/lavaland/bileworm/_bileworm.dm:65	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, emissive_state, src), the bileworm's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/bileworm/_bileworm.cs:43	
 Dm.Deferred	493	code/modules/mob/living/basic/lavaland/tendril/tendril.dm:120	C	DV12: emissives are the client's lighting (D24)		update_overlays: the tendril's emissive and bloom overlays (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/tendril/tendril.cs:133	
 Dm.Deferred	494	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:179	C	DV12: emissives are the client's lighting (D24)		update_overlays: the bile glob's emissive_appearance, its glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.cs:220	
-Dm.Deferred	495	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:203	A	particles are drawn (DV687); generator() and holders left	particles	impact: the bile splash's particle holder (the goop particles: the particle holder is not ported)	src/Core/Tg/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.cs:252	LO4
 Dm.Deferred	496	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:247	C	DV12: emissives are the client's lighting (D24)		update_overlays: the target circle's emissive_appearance, its glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.cs:308	
 Dm.Deferred	497	code/modules/mob/living/basic/lavaland/brimdemon/brimdemon.dm:65	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the brimdemon's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/brimdemon/brimdemon.cs:58	
 Dm.Deferred	498	code/modules/mob/living/basic/lavaland/goliath/goliath.dm:186	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_living]_e\", src), the goliath's glow in the dark (DEVIATION DV12)	src/Core/Tg/modules/mob/living/basic/lavaland/goliath/goliath.cs:187	
@@ -473,7 +460,6 @@ Dm.Deferred	502	code/modules/mob/living/basic/drone/drones_as_items.dm:42	B	3: j
 Dm.Deferred	503	code/modules/mob/living/basic/drone/_drone.dm:213	B	2: admin: auto-deadmin		auto_deadmin_on_login: the admins' auto-deadmin for silicons (admin tooling)	src/Core/Tg/modules/mob/living/basic/drone/_drone.cs:225	
 Dm.Deferred	504	code/modules/mob/living/basic/cult/constructs/_construct.dm:66	B	4: antag: cult constructs		Initialize: AddElement(/datum/element/wall_tearer), the wall tearing of a player construct (with the cult)	src/Core/Tg/modules/mob/living/basic/cult/constructs/_construct.cs:28	
 Dm.Deferred	505	code/modules/mob/living/basic/cult/constructs/_construct.dm:67	B	4: antag: cult constructs		Initialize: the healing_touch component and the structure_repair element of artificers (with the cult)	src/Core/Tg/modules/mob/living/basic/cult/constructs/_construct.cs:30	
-Dm.Deferred	506	code/modules/mob/living/basic/guardian/guardian_types/gaseous.dm:133	A	particles are drawn (DV687); generator() and holders left	particles	expel_gas Activate: the gas cloud's particle holder (particles, M10+)	src/Core/Tg/modules/mob/living/basic/guardian/guardian_types/gaseous.cs:179	LO4
 Dm.Deferred	507	code/modules/mob/living/simple_animal/bot/bot_announcement.dm:197	C	the client's action bar draws no maptext (presentation)		apply_button_overlay: the line's prefix as maptext on the action button (the client's action bar draws no maptext)	src/Core/Tg/modules/mob/living/simple_animal/bot/bot_announcement.cs:252	
 Dm.Deferred	508	code/modules/mob/living/simple_animal/hostile/megafauna/legion.dm:114	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the small legion's eyes (DEVIATION DV12)	src/Core/Tg/modules/mob/living/simple_animal/hostile/megafauna/legion.cs:200	
 Dm.Deferred	509	code/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.dm:158	B	2: interface: achievements (SSachievements and its window; allowed by D359)		attackby: user.client?.give_award(/datum/award/achievement/jobs/frenching, user) (the achievements are not ported)	src/Core/Tg/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.cs:136	
@@ -532,10 +518,8 @@ Dm.Deferred	561	code/modules/client/client_procs.dm:647	C	SSmouse_entered and SS
 Dm.Deferred	562	code/modules/client/client_procs.dm:1024	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_eye: the parallax of the default map follows the eye (/atom/movable/screen/parallax_home; parallax is 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/client/client_procs.cs:594	
 Dm.Deferred	563	code/modules/client/client_procs.dm:1132	B	2: tg's stat panel (verbs)		init_verbs: the verb list of the stat panel (verbs and the stat panel, M10+)	src/Core/Tg/modules/client/client_procs.cs:692	
 Dm.Deferred	564	code/modules/client/client_procs.dm:1181	C	the BYOND skin and hub (rules 13)		set_right_click_menu_mode: winset of the map's right-click mode and the Shift macros (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.cs:701	
-Dm.Deferred	565	code/modules/mod/mod_core.dm:478	A	particles are drawn (DV687); generator() and holders left	particles	on_toggle: the /particles/pollen/modsuit particle holder on the wearer (particles: the particle holder is not ported)	src/Core/Tg/modules/mod/mod_core.cs:684	LO4
 Dm.Deferred	566	code/modules/mod/mod_clothes.dm:19	A	equipment_bodypart_texture	clothing elements	Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_HEAD, /datum/bodypart_texture/mesh/space), the mesh texture on the head (bodypart textures, M1	src/Core/Tg/modules/mod/mod_clothes.cs:30	LO5
 Dm.Deferred	567	code/modules/mod/mod_clothes.dm:44	A	equipment_bodypart_texture	clothing elements	Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/space), the mesh texture on the chest (bodypart textures, 	src/Core/Tg/modules/mod/mod_clothes.cs:44	LO5
-Dm.Deferred	568	code/modules/mod/modules/modules_supply.dm:778	A	particles are drawn (DV687); generator() and holders left	particles	spawn_particles: the micromissile's impact particles (DM particles; the client draws none)	src/Core/Tg/modules/mod/modules/modules_supply.cs:872	LO4
 Dm.Deferred	569	code/modules/paperwork/paper.dm:83	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: LAZYADD(SSpersistence.queued_message_bottles, src), the message in a bottle kept between rounds (SSpersistence is not translated)	src/Core/Tg/modules/paperwork/paper.cs:44	
 Dm.Deferred	570	code/modules/mod/modules/modules_maint.dm:89	B	2: interface: achievements (SSachievements and its window; allowed by D359)		snap_shut: client.give_award(/datum/award/achievement/misc/springlock) (the achievements, D332)	src/Core/Tg/modules/mod/modules/modules_maint.cs:128	
 Dm.Deferred	571	code/modules/paperwork/paperwork.dm:65	B	4: antag: chameleon kit		item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)	src/Core/Tg/modules/paperwork/paperwork.cs:63	
@@ -607,16 +591,11 @@ Dm.Deferred	636	code/datums/components/pellet_cloud.dm:407	B	2: interface: achie
 Dm.Deferred	637	code/datums/components/leash.dm:182	C	logs, statistics and profiling (rules 13)		force_teleport_back: the blackbox tally (statistics)	src/Core/Tg/datums/components/leash.cs:226	
 Dm.Deferred	638	code/datums/components/overlay_lighting.dm:224	A	overlay_lighting is live: the holder's light signals	light leftovers	show_to_holder: COMSIG_ATOM_OVERLAY_LIGHT_APPLIED and COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_APPLIED with the mask and cone copies (their listeners, the light middleman and the	src/Core/Tg/datums/components/overlay_lighting.cs:241	LO20
 Dm.Deferred	639	code/datums/components/overlay_lighting.dm:241	A	overlay_lighting is live: the holder's light signals	light leftovers	hide_from_holder: COMSIG_ATOM_OVERLAY_LIGHT_REMOVED and COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_REMOVED (their listeners are not translated)	src/Core/Tg/datums/components/overlay_lighting.cs:256	LO20
-Dm.Deferred	640	code/datums/components/burning.dm:34	A	particles are drawn (DV687); generator() and holders left	particles	Initialize: the burning smoke particles (add_shared_particles, a client visual) (M10+)	src/Core/Tg/datums/components/burning.cs:67	LO4
-Dm.Deferred	641	code/datums/components/burning.dm:37	A	particles are drawn (DV687); generator() and holders left	particles	Initialize: the burning particle holder of a turf (particles, a client visual) (M10+)	src/Core/Tg/datums/components/burning.cs:74	LO4
 Dm.Deferred	642	code/datums/components/transforming.dm:169	A	the detective scanner is live: a transforming item's note	forensics leftovers	on_scan: entry.add_data_entry(DETSCAN_CATEGORY_NOTES, ...), the detective scanner's note on a transforming item (the detective scanner, M10+)	src/Core/Tg/datums/components/transforming.cs:185	LO20
 Dm.Deferred	643	code/datums/components/ranged_attacks.dm:96	A	fade_into_nothing: a creature's spent casing	creature leftovers	async_fire_ranged_attack: the spent casing fades away (fade_into_nothing, a casing-firing creature)	src/Core/Tg/datums/components/ranged_attacks.cs:108	LO15
 Dm.Deferred	644	code/datums/components/walking_aid.dm:91	A	waddling is live: the walking aid's waddle	null rods	apply_support: AddElementTrait(TRAIT_WADDLING, REF(src), /datum/element/waddling): no walking aid of the port waddles yet	src/Core/Tg/datums/components/walking_aid.cs:121	LO11
 Dm.Deferred	645	code/datums/components/irradiated.dm:184	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		on_geiger_counter_scan: icon2html(geiger_counter, user), the counter's icon in the chat line (chat icons, M10+)	src/Core/Tg/datums/components/irradiated.cs:259	
-Dm.Deferred	646	code/datums/components/food/decomposition.dm:112	A	particles are drawn (DV687); generator() and holders left	particles	stink_up: the stink lines (add_shared_particles, a client visual) (M10+)	src/Core/Tg/datums/components/food/decomposition.cs:147	LO4
 Dm.Deferred	647	code/datums/components/ingredients_holder.dm:143	C	D104: the server reads no icon pixels		get_fill: the filling's colour is the ingredient sprite's average colour (icon.GetPixel of a tg icon: the server reads no tg icon, D104)	src/Core/Tg/datums/components/ingredients_holder.cs:174	
-Dm.Deferred	648	code/datums/components/acid.dm:77	A	particles are drawn (DV687); generator() and holders left	particles	Initialize: the acid particles (add_shared_particles, a client visual) (M10+)	src/Core/Tg/datums/components/acid.cs:101	LO4
-Dm.Deferred	649	code/datums/components/acid.dm:82	A	particles are drawn (DV687); generator() and holders left	particles	Initialize: the acid particle holder of a turf (particles, a client visual) (M10+)	src/Core/Tg/datums/components/acid.cs:109	LO4
 Dm.Deferred	650	code/datums/components/gunpoint.dm:79	B	2: interface: achievements (SSachievements and its window; allowed by D359)		Initialize: the nuclear operative rocket holdup achievement (nuke ops and achievements, M10+)	src/Core/Tg/datums/components/gunpoint.cs:85	
 Dm.Deferred	651	code/datums/components/fearful/effects.dm:123	C	2D field of view: the first-person view is its own FOV (presentation)		Destroy: owner.remove_fov_trait(type, FOV_270_DEGREES), the 2D field of view (living_fov.dm)	src/Core/Tg/datums/components/fearful/effects.cs:166	
 Dm.Deferred	652	code/datums/components/fearful/effects.dm:133	C	2D field of view: the first-person view is its own FOV (presentation)		tick: owner.remove_fov_trait(type, FOV_270_DEGREES), the 2D field of view (living_fov.dm)	src/Core/Tg/datums/components/fearful/effects.cs:181	
@@ -634,8 +613,6 @@ Dm.Deferred	663	code/datums/elements/atmos_requirements.dm:96	C	logs, statistics
 Dm.Deferred	664	code/datums/diseases/wizarditis.dm:61	B	4: antag: wizard spells (DV560)		stage_act: casting a wizard's spell whose code is not ported (DV560, D333)	src/Core/Tg/datums/diseases/wizarditis.cs:72	
 Dm.Deferred	665	code/datums/diseases/wizarditis.dm:96	B	4: antag: wizard spells (DV560)		stage_act: casting a wizard's targeted spell whose code is not ported (DV560, D333)	src/Core/Tg/datums/diseases/wizarditis.cs:129	
 Dm.Deferred	666	code/datums/diseases/wizarditis.dm:101	B	4: antag: wizard spells (DV560)		stage_act: casting a wizard's spell whose code is not ported (DV560, D333)	src/Core/Tg/datums/diseases/wizarditis.cs:139	
-Dm.Deferred	667	code/datums/proximity_monitor/fields/gravity.dm:95	A	particles are drawn (DV687); generator() and holders left	particles	Initialize: add_shared_particles(particle_type): the field's particles (particles are not ported)	src/Core/Tg/datums/proximity_monitor/fields/gravity.cs:139	LO4
-Dm.Deferred	668	code/datums/proximity_monitor/fields/gravity.dm:103	A	particles are drawn (DV687); generator() and holders left	particles	Destroy: remove_shared_particles(particle_type) (particles are not ported)	src/Core/Tg/datums/proximity_monitor/fields/gravity.cs:150	LO4
 Dm.Deferred	669	code/datums/proximity_monitor/fields/gravity.dm:109	C	DV12: emissives are the client's lighting (D24)		smoothed: the field tile's emissive_appearance (DEVIATION DV12)	src/Core/Tg/datums/proximity_monitor/fields/gravity.cs:160	
 Dm.Deferred	670	code/datums/actions/action.dm:449	B	2: interface: the key-combo input window		begin_creating_bind: tgui_input_keycombo, the key-combo input window (tgui, M10+)	src/Core/Tg/datums/actions/action.cs:545	
 Dm.Deferred	671	code/inert guard: " + path + " Trigger	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the action type's own tg procs are not translated (D132, DV27)	src/Core/Tg/datums/actions/action.cs:580	
@@ -646,7 +623,6 @@ Dm.Deferred	676	code/datums/mind/_mind.dm:561	B	2: interface: achievements (SSac
 Dm.Deferred	677	code/datums/mind/_mind.dm:256	B	2: admin: view variables		Topic: open_antag_vv, the variable editor of the antagonist datum (the admin tools, D275)	src/Core/Tg/datums/mind/_mind.cs:347	
 Dm.Deferred	678	code/datums/status_effects/neutral.dm:565	B	3: quirks		eigenstasium wild ride: SSquirks.randomise_quirks(owner) (the quirks, D333)	src/Core/Tg/datums/status_effects/neutral.cs:824	
 Dm.Deferred	679	code/datums/status_effects/debuffs/fire_stacks.dm:299	C	DV12: emissives are the client's lighting (D24)		add_fire_overlay: make_fire_emissive (the emissive plane, D24)	src/Core/Tg/datums/status_effects/debuffs/fire_stacks.cs:452	
-Dm.Deferred	680	code/datums/status_effects/debuffs/fire_stacks.dm:355	A	particles are drawn (DV687); generator() and holders left	particles	cache_stacks: the wet stacks' droplet particles (particles, a client visual)	src/Core/Tg/datums/status_effects/debuffs/fire_stacks.cs:536	LO4
 Dm.Deferred	683	code/datums/station_traits/positive_traits.dm:316	A	the station trait's organ (cyberimps are live)	station trait leftovers	cybernetic_revolution on_job_after_spawn: an organ not ported yet (inert)	src/Core/Tg/datums/station_traits/positive_traits.cs:241	LO14
 Dm.Deferred	684	code/datums/station_traits/negative_traits.dm:477	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		nebula New: SSparallax.swap_out_random_parallax_layer, the nebula's parallax layer (no parallax in the 3D view)	src/Core/Tg/datums/station_traits/negative_traits.cs:480	
 Dm.Deferred	685	code/datums/station_traits/negative_traits.dm:626	A	SSradioactive_nebula: the radioactive nebula trait	station trait leftovers	radioactive nebula on_entered: SSradioactive_nebula.fake_irradiate (the subsystem is not ported)	src/Core/Tg/datums/station_traits/negative_traits.cs:643	LO14
@@ -656,78 +632,6 @@ Dm.Deferred	688	code/datums/station_traits/negative_traits.dm:681	A	the emergenc
 Dm.Deferred	689	code/datums/station_traits/neutral_traits.dm:77	A	the multiple_lives component: Ian's extra lives	station trait leftovers	ian_adventure on_round_start: Ian's two extra lives (the multiple lives component is not ported)	src/Core/Tg/datums/station_traits/neutral_traits.cs:58	LO14
 Dm.Deferred	690	code/datums/station_traits/neutral_traits.dm:558	B	2: interface: the pet customization window		pet_day on_lobby_button_click: the pet customization window (not ported)	src/Core/Tg/datums/station_traits/neutral_traits.cs:592	
 Dm.Deferred	691	code/datums/station_traits/neutral_traits.dm:566	B	2: interface: the pet customization		pet_day on_job_after_spawn: the customized pet (the pet customization is not ported)	src/Core/Tg/datums/station_traits/neutral_traits.cs:601	
-Dm.Deferred	692	code/datums/components/unusual_effect.dm:13	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57212	LO4
-Dm.Deferred	693	code/datums/components/unusual_effect.dm:14	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57213	LO4
-Dm.Deferred	694	code/datums/components/unusual_effect.dm:16	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57215	LO4
-Dm.Deferred	695	code/datums/components/unusual_effect.dm:18	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57216	LO4
-Dm.Deferred	696	code/datums/weather/weather_types/ash_storm.dm:41	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57262	LO4
-Dm.Deferred	697	code/datums/weather/weather_types/ash_storm.dm:44	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57265	LO4
-Dm.Deferred	698	code/datums/weather/weather_types/ash_storm.dm:49	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57266	LO4
-Dm.Deferred	699	code/datums/weather/weather_types/rain_storm.dm:82	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57340	LO4
-Dm.Deferred	700	code/datums/weather/weather_types/rain_storm.dm:85	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57343	LO4
-Dm.Deferred	701	code/game/objects/effects/particles/acid.dm:14	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57371	LO4
-Dm.Deferred	702	code/game/objects/effects/particles/acid.dm:15	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57372	LO4
-Dm.Deferred	703	code/game/objects/effects/particles/acid.dm:24	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57396	LO4
-Dm.Deferred	704	code/game/objects/effects/particles/acid.dm:25	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57397	LO4
-Dm.Deferred	705	code/game/objects/effects/particles/acid.dm:28	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57399	LO4
-Dm.Deferred	706	code/game/objects/effects/particles/brimdust.dm:12	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57427	LO4
-Dm.Deferred	707	code/game/objects/effects/particles/brimdust.dm:13	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57428	LO4
-Dm.Deferred	708	code/game/objects/effects/particles/brimdust.dm:15	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57430	LO4
-Dm.Deferred	709	code/game/objects/effects/particles/brimdust.dm:17	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57431	LO4
-Dm.Deferred	710	code/game/objects/effects/particles/echo.dm:12	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57457	LO4
-Dm.Deferred	711	code/game/objects/effects/particles/echo.dm:13	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57458	LO4
-Dm.Deferred	712	code/game/objects/effects/particles/echo.dm:14	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57459	LO4
-Dm.Deferred	713	code/game/objects/effects/particles/fire.dm:13	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57487	LO4
-Dm.Deferred	714	code/game/objects/effects/particles/fire.dm:14	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57488	LO4
-Dm.Deferred	715	code/game/objects/effects/particles/fire.dm:16	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57490	LO4
-Dm.Deferred	716	code/game/objects/effects/particles/fire.dm:18	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57491	LO4
-Dm.Deferred	717	code/game/objects/effects/particles/fire.dm:32	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57519	LO4
-Dm.Deferred	718	code/game/objects/effects/particles/fire.dm:33	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57520	LO4
-Dm.Deferred	719	code/game/objects/effects/particles/fire.dm:34	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57521	LO4
-Dm.Deferred	720	code/game/objects/effects/particles/fire.dm:35	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57522	LO4
-Dm.Deferred	721	code/game/objects/effects/particles/fire.dm:48	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57557	LO4
-Dm.Deferred	722	code/game/objects/effects/particles/fire.dm:49	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57558	LO4
-Dm.Deferred	723	code/game/objects/effects/particles/fire.dm:50	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57559	LO4
-Dm.Deferred	724	code/game/objects/effects/particles/food.dm:12	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57605	LO4
-Dm.Deferred	725	code/game/objects/effects/particles/gravity.dm:11	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57633	LO4
-Dm.Deferred	726	code/game/objects/effects/particles/gravity.dm:28	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57673	LO4
-Dm.Deferred	727	code/game/objects/effects/particles/gravity.dm:42	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57701	LO4
-Dm.Deferred	728	code/game/objects/effects/particles/gravity.dm:43	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57702	LO4
-Dm.Deferred	729	code/game/objects/effects/particles/note_particles.dm:22	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57729	LO4
-Dm.Deferred	730	code/game/objects/effects/particles/note_particles.dm:23	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57730	LO4
-Dm.Deferred	731	code/game/objects/effects/particles/plant.dm:13	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57849	LO4
-Dm.Deferred	732	code/game/objects/effects/particles/plant.dm:14	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57850	LO4
-Dm.Deferred	733	code/game/objects/effects/particles/plant.dm:16	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57852	LO4
-Dm.Deferred	734	code/game/objects/effects/particles/plant.dm:18	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57853	LO4
-Dm.Deferred	735	code/game/objects/effects/particles/slime.dm:14	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57909	LO4
-Dm.Deferred	736	code/game/objects/effects/particles/slime.dm:15	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57910	LO4
-Dm.Deferred	737	code/game/objects/effects/particles/slime.dm:22	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57930	LO4
-Dm.Deferred	738	code/game/objects/effects/particles/smoke.dm:13	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:57958	LO4
-Dm.Deferred	739	code/game/objects/effects/particles/smoke.dm:84	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58160	LO4
-Dm.Deferred	740	code/game/objects/effects/particles/smoke.dm:85	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58161	LO4
-Dm.Deferred	741	code/game/objects/effects/particles/smoke.dm:128	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58278	LO4
-Dm.Deferred	742	code/game/objects/effects/particles/smoke.dm:129	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58279	LO4
-Dm.Deferred	743	code/game/objects/effects/particles/smoke.dm:130	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58280	LO4
-Dm.Deferred	744	code/game/objects/effects/particles/smoke.dm:131	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58281	LO4
-Dm.Deferred	745	code/game/objects/effects/particles/water.dm:12	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58308	LO4
-Dm.Deferred	746	code/game/objects/effects/particles/water.dm:13	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58309	LO4
-Dm.Deferred	747	code/modules/antagonists/heretic/items/crimson_cleaver.dm:426	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58337	LO4
-Dm.Deferred	748	code/modules/antagonists/heretic/items/crimson_cleaver.dm:427	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58338	LO4
-Dm.Deferred	749	code/modules/antagonists/voidwalker/voidwalker_particles.dm:11	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58366	LO4
-Dm.Deferred	750	code/modules/antagonists/voidwalker/voidwalker_particles.dm:12	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58367	LO4
-Dm.Deferred	751	code/modules/antagonists/voidwalker/voidwalker_particles.dm:27	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58395	LO4
-Dm.Deferred	752	code/modules/antagonists/voidwalker/voidwalker_particles.dm:28	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58396	LO4
-Dm.Deferred	753	code/modules/antagonists/voidwalker/voidwalker_window.dm:27	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58426	LO4
-Dm.Deferred	754	code/modules/antagonists/voidwalker/voidwalker_window.dm:28	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58427	LO4
-Dm.Deferred	755	code/modules/antagonists/voidwalker/voidwalker_window.dm:29	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58428	LO4
-Dm.Deferred	756	code/modules/antagonists/wizard/equipment/teleport_rod.dm:235	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58457	LO4
-Dm.Deferred	757	code/modules/antagonists/wizard/equipment/teleport_rod.dm:236	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58458	LO4
-Dm.Deferred	758	code/modules/antagonists/wizard/equipment/teleport_rod.dm:243	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58478	LO4
-Dm.Deferred	759	code/modules/antagonists/wizard/equipment/teleport_rod.dm:244	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58479	LO4
-Dm.Deferred	760	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:261	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58507	LO4
-Dm.Deferred	761	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:262	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58508	LO4
-Dm.Deferred	762	code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:263	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58509	LO4
-Dm.Deferred	763	code/modules/mod/modules/modules_supply.dm:794	A	particles are drawn (DV687); generator() and holders left	particles	generator() particle initializer	src/Core/Tg/Generated/Types/datum.g.cs:58535	LO4
 live-partial	1	/datum/parsed_map check_for_errors	B	2: admin: the map loader's verification report		the map verification report of the admin map loader (code/modules/mapping/verify.dm)	src/Core/Tg/Generated/LivePartial	
 live-partial	2	/obj/machinery/door/airlock on_magic_unlock	A	closets' and doors' knock-spell unlock signal (the airlock's magic unlock)	closet leftovers	antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	LO6
 live-partial	3	/obj/machinery/door/airlock get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
@@ -1147,8 +1051,6 @@ not-translated s1	line 157	code/modules/mob/living/living.dm:3169	SITE	the regis
 not-translated s1	line 158	code/modules/mob/living/living.dm:3171	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 159	code/modules/surgery/bodyparts/default_parts.dm:202	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 160	code/modules/surgery/organs/internal/eyes/_eyes.dm:146	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 161	code/modules/surgery/organs/internal/lungs/_lungs.dm:830	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 162	code/modules/surgery/organs/internal/lungs/_lungs.dm:850	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 163	code/modules/surgery/organs/internal/lungs/_lungs.dm:1142	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 164	code/modules/surgery/organs/internal/lungs/_lungs.dm:1144	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 165	code/game/objects/items/tools/engineering/weldingtool.dm:64	SITE	the register row of a current Dm.Deferred site				
@@ -1200,12 +1102,7 @@ not-translated s1	line 211	code/controllers/subsystem/movement/movement.dm:22	SI
 not-translated s1	line 212	code/controllers/subsystem/movement/newtonian_movement.dm:11	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 213	code/controllers/subsystem/throwing.dm:14	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 214	code/game/objects/effects/decals/decal.dm:16	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 223	code/modules/atmospherics/gasmixtures/reactions.dm:1196	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 224	code/game/objects/effects/effect_system/effects_sparks.dm:33	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 225	code/game/objects/effects/effect_system/effects_sparks.dm:58	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 226	code/datums/components/burning.dm:34`, `:37	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 227	code/datums/status_effects/debuffs/fire_stacks.dm:299	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 228	code/datums/status_effects/debuffs/fire_stacks.dm:355	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 229	code/modules/mob/living/living.dm:1930	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 230	code/game/machinery/buttons.dm:118	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 231	code/modules/clothing/spacesuits/_spacesuits.dm:50	SITE	the register row of a current Dm.Deferred site				
@@ -1280,7 +1177,6 @@ not-translated s29		`code/modules/clothing/suits/utility.dm:206`	SITE	utility.dm
 not-translated s29		`code/modules/clothing/suits/utility.dm:207`, `:239`	SITE	utility.dm:207, :239 sites (bodypart texture)				
 not-translated s30		`code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:1	SITE	thermomachine.dm:138 site (emissive DV12)				
 not-translated s30		`code/modules/atmospherics/machinery/other/meter.dm:153`	SITE	meter.dm:153 site (emissive DV12)				
-not-translated s31		`code/modules/mob/living/living_defense.dm:631`	SITE	living_defense.dm:631 site (burning particles)				
 not-translated s31		`code/modules/unit_tests/mouse_bite_cable.dm`	A	mice and their cable chewing live (mouse.cs); tg's unit test not ported	mouse cable test		unit_tests/mouse_bite_cable.dm; tests (none), modules/mob/living/basic/vermin/mouse.cs	LO20
 not-translated s32		`code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living	B	2: debug tools (field debug multitool inert); drone and uplink multitools are live				
 not-translated s32		`code/game/objects/items/storage/belt.dm:32-33`	SITE	belt.dm:32-33 sites (attack_equip, strip storage)				
@@ -1481,7 +1377,6 @@ not-translated s85		`incident_display.dm:277`, `:288` and the other `emissive_ap
 not-translated s85		the inert types' own `attack_ghost` (portals, ladders, the gateway, the spawners	B	3/4: per inert type (gateway, portals, spawners) attack_ghost; live types already route it				
 not-translated s86		`code/modules/power/apc/apc_main.dm:446`, `:463`	SITE	apc_main.dm:446, :463 sites (icon2html)				
 not-translated s87		`code/game/machinery/spaceheater.dm:123`, `:126`, `:516`	C	DV12: space heater emissives and blockers				
-not-translated s88		`turbine.dm:60`, `:422`	D	stale: the turbine parts' and the core rotor's add_context were translated before the plan (src/Core/Tg/modules/power/turbine/turbine.cs, turbine.dm:60 and :422)	screentips			LO3
 not-translated s88		`turbine.dm:445`, `circulator.dm:76`	C	DV12: turbine rotor and circulator emissives				
 not-translated s89		`shieldgen.dm:80-137`	B	4: antag: cult barriers (emergency_shield/cult inert)				
 not-translated s89		`shieldgen.dm:581`, `atmos_field_gen.dm:106`, `:304`	C	DV12: shield wall, generator, holofield emissives				
@@ -1491,7 +1386,6 @@ not-translated s92		`tgui/packages/tgui/interfaces/Hypertorus/index.tsx:146`, `T
 not-translated s93		`code/game/objects/items/tools/engineering/painter/paintable_decals.dm:39`, `:54	C	DV44: decal painter sprite sheet assets (the server sends no assets)				
 not-translated s93		`code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73`, `:120	A	airlock painter suicide_act still a stub; its examine and the blueprints objective translated	item suicide acts		airlock_painter.dm:73; Generated/LivePartial	LO9
 not-translated s94		`mining_weather_monitor.dm:77`, `:303`	SITE	mining_weather_monitor.dm:77 site (GPS, ghost notice)				
-not-translated s94		`fields/gravity.dm:95`, `:103`	SITE	fields/gravity.dm:95, :103 sites (particles)				
 not-translated s94		`_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_weather_monitor.dm:24`,	SITE	_manufacturing.dm:76, gravity.dm:109, mining_weather_monitor.dm:24 sites (emissive DV12)				
 not-translated s95		`code/game/turfs/open/_open.dm:143`	SITE	_open.dm:143 site (icon2html)				
 not-translated s96		`code/modules/plumbing/plumbers/pumps.dm`, `code/game/objects/items/plunger.dm`	B	3: offstation: Lavaland geysers (inert); the plunger is live				
@@ -1512,7 +1406,6 @@ not-translated s100		`code/modules/mapping/mapping_helpers.dm:693`	A	area.conten
 not-translated s101		`code/datums/mind/_mind.dm:561`	SITE	_mind.dm:561 site (achievement)				
 not-translated s101		`code/datums/memory/tattoo_kit.dm`	A	tattoo kit and tattoo component still inert; memories ported	tattoo kit		datums/memory/tattoo_kit.dm, components/tattoo.dm; (not declared)	LO13
 not-translated s101		the memory callers of types that are not live: `antag.dm:145-170`, `_mind.dm:427	B	4: antagonists and other hosts' memory callers (revolution, brother, battlecruiser...)				
-not-translated s102		`code/datums/components/food/decomposition.dm:112`	SITE	decomposition.dm:112 site (stink particles)				
 not-translated s103		`code/modules/vending/vendor/_vending.dm:396`	C	DV12: vendor light mask emissive				
 not-translated s103		`code/modules/vending/vendor/tilting.dm:234`	SITE	tilting.dm:234 site (achievement)				
 not-translated s103		`code/modules/asset_cache/assets/vending.dm`	C	DV44: vending sprite sheet				
@@ -1534,7 +1427,6 @@ not-translated s104		`code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm
 not-translated s104		`code/modules/mob/living/basic/cult/constructs/_construct.dm:66`, `:67`, `:87`	SITE	_construct.dm:66, :67 sites (construct abilities)				
 not-translated s104		`code/datums/ai/telegraph_effects.dm:13`	C	DV12: telegraph emissive overlay				
 not-translated s104		`code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71`	C	tg's own code disabled at the snapshot (TEMP DISABLED proximity field)				
-not-translated s107		`code/game/objects/items/cigarettes.dm:533`, `:645`, `:650`, `:340`	A	cigarette smoke particles: particle_holder skeleton, the client draws no particles	particles (client)		cigarettes.dm:340,:533,:645,:650; game/objects/items/cigarettes.cs, godot client	LO4
 not-translated s107		`code/game/objects/items/cigarettes.dm:320`	SITE	cigarettes.dm:320 site (choke status effect)				
 not-translated s107		`code/game/objects/items/cigarettes.dm:291`	SITE	cigarettes.dm:291 site (achievement)				
 not-translated s107		`code/game/objects/items/crayons.dm:811`, `:867`, `:925`, `:1022`	SITE	crayons.dm:811, :867, :925, :1022 sites				
@@ -1623,7 +1515,6 @@ not-translated s116		`effects_foam.dm`, the foamed metal	C	DV247: foam drawn as 
 not-translated s119		`grown/replicapod.dm:179`	SITE	replicapod.dm:179 site (pod species live now)				
 not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)				
 not-translated s119		`effects/glowshroom.dm:263`	A	glowshroom acid_act still a live-partial stub; /atom acid_act translated	glowshroom acid		effects/glowshroom.dm:263; Generated/LivePartial	LO13
-not-translated s119		`hydroponics.dm` (pollen), `beekeeping/bee_smoker.dm` (bee smoke)	A	pollen and bee smoker smoke: no particles in the client	particles (client)		hydroponics.dm (pollen), bee_smoker.dm; hydroponics.cs, bee_smoker.cs	LO4
 not-translated s119		`hydroponics.dm:494-513`, `biogenerator.dm:184-191`	C	DV12: tray and biogenerator emissive twins				
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
 not-translated s119		`germ_sensitive` (germs), `bugkiller_reagent`, `equipment_bodypart_texture` (the	A	bugkiller_reagent element and the beekeeper suit's bodypart texture still inert; germ_sensitive live	bugkiller element		elements/bugkiller_reagent.dm; (inert)	LO8
@@ -1677,7 +1568,6 @@ not-translated s139		polling.dm:298-300 the role bans	C	DV194: role bans (SQL) n
 not-translated s139		alert.dm:1098	C	tg's own behaviour (bug) kept				
 not-translated s139		guardian.dm:377	A	the suicide verb is ported (/mob/living can_suicide full); the guardian's is a live-partial stub	suicide verb		guardian.dm:377; Generated/LivePartial	LO9
 not-translated s139		leash.dm:182	SITE					
-not-translated s139		gaseous.dm:133	SITE					
 not-translated s139		guardian_creator.dm:184	B	4: antag: wizard				
 not-translated s139		guardian.dm:255-259	B	4: antag: wizard (time stop)				
 not-translated s139		guardian.dm:4, generic_dextrous.dm:24	SITE					
@@ -1778,7 +1668,6 @@ not-translated s150		_sources.dm:43-209	B	3: quirks (phobias)
 not-translated s152		ion.dm:51	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s152		`code/game/objects/items/AI_modules/hacked.dm:27-110`	A	partly stale (LO0): the upgrade, combat and hacked law modules are live; the infected AI module (/obj/item/malf_board) stays inert (types-index)	infected AI module		AI_modules/hacked.dm:27-110; Generated/Types (inert)	LO23
 not-translated s152		ai_core/law.dm:198	B	2: admin VV (the rack's vv_edit_var; its screentips are translated, LO2)				
-not-translated s153		components/acid.dm:77, :82, cleanable/toxic.dm:32, :50, :65	SITE					
 not-translated s154		robot/robot_model.dm:935, :974, :1012, admin/verbs/highlander_datum.dm:99	B	2: minimap (syndicate models' blip), admin highlander				
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
 not-translated s154		_onclick/hud/robot.dm:9, :27	SITE					
@@ -1842,7 +1731,6 @@ not-translated s173		code/modules/language/_language.dm:97	B	2: admin VV
 not-translated s173		code/game/say.dm:178, datums/chatmessage.dm:177	SITE					
 not-translated s173		modules/admin/topic.dm:928	B	2: admin verbs (language menu)				
 not-translated s174		events/anomaly/*.dm /datum/event_admin_setup/*	B	2: admin verbs (forced event options, event_admin_setup inert)				
-not-translated s174		beacon.dm:26	D	stale: the beacon's add_context came with main's tracking beacon screentips (#18, src/Core/Tg/game/objects/items/devices/beacon.cs, beacon.dm:26)	screentips		beacon.dm:26; Generated	LO3
 not-translated s174		events/*.dm /datum/event_admin_setup/* (E1b)	B	2: admin verbs (forced event options)				
 not-translated s174		processor_overload.dm:38	C	logs: the explosion's cause				
 not-translated s176		mob/living/login.dm:21	SITE					
@@ -1899,7 +1787,6 @@ not-translated s190		mirror.dm:68	SITE
 not-translated s190		bibles.dm:134	SITE					
 not-translated s190		modules_ninja.dm:608	B	4: antag: ninja				
 not-translated s190		structures/toiletbong.dm, museum.dm:174, Cabin.dm:97	B	3: offstation: ruins and away missions (museum, cabin); /obj/structure/toiletbong is live				
-not-translated s191		machinery/stove_component.dm:269, coffeemaker.dm:418, :670	SITE					
 not-translated s191		components/ingredients_holder.dm:143	SITE					
 not-translated s192		drinks.dm:81, :97, :182, mauna_mug.dm:17	SITE					
 not-translated s192		barsigns.dm:220	C	statistics: SSblackbox				
@@ -1983,7 +1870,6 @@ not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/mission_cod
 not-translated s216		implants/implant_tacmap.dm	B	2: minimap (tacmap implant; owner question vs D315)				
 not-translated s216		implants/implant_abductor.dm, crab17.dm, devices/aicard_evil.dm (with /obj/item/	A	traitor and syndicate silicons ported: CRAB-17 phone and checkout machine, syndicate intelliCard; the abductor implant i	CRAB-17		crab17.dm, devices/aicard_evil.dm; (generated, inert)	LO23
 not-translated s216		devices/battle_royale.dm, implants/implant_battle_royale.dm	B	2: admin tooling (battle royale)				
-not-translated s216		boombox.dm:118; vaporizer.dm:117	SITE					
 not-translated s216		implantchair.dm:195	A	/obj/machinery/implantchair/brainwash live; brainwash() and /datum/antagonist/brainwashed not ported	brainwashing		implantchair.dm:195, antagonists/brainwashing/brainwashing.dm; implantchair.cs	LO23
 not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the shim				
 not-translated s217		items/scrolls.dm	B	4: antag: wizard (teleport scroll)				
@@ -1996,7 +1882,6 @@ not-translated s218		dna_probe.dm:189-193	B	4: antag: space dragon (mob inert)
 not-translated s218		game/machinery/flatpacker.dm, modules/vending/mail.dm	A	fabricators and cargo ported; the flatpacker (inert) and the mail sorter (/obj/machinery/mailsorter)	flatpacker and mail sorter		game/machinery/flatpacker.dm, modules/vending/mail.dm; (generated)	LO14
 not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				
 not-translated s219		mod_core.dm:501-656, mod_types.dm:18 (TEMPORARY SEAM, D132)	B	4: antags: cult, heretic, wizard (soul shard core)				
-not-translated s219		mod_core.dm:478	SITE					
 not-translated s219		mod_clothes.dm:19, :44	SITE					
 not-translated s219		mod_clothes.dm:51	C	server-side icon blending (cerulean modsuit cut, D104)				
 not-translated s219		modules_general.dm:983	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
@@ -2014,7 +1899,6 @@ not-translated s221		experimental_cloning_record.dm:31, :66	B	4: the experimenta
 not-translated s221		space_dragon.dm:112-127, meteor_deflection.dm:33, :61	B	4: antag: space dragon; meteor deflection's athletics (recheck)				
 not-translated s221		human.dm:898, :931	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry		human.dm:891-931; modules/mob/living/carbon/human/human.cs	LO26
 not-translated s221		deathmatch_modifier.dm:600	B	2: minigames: deathmatch				
-not-translated s222		modules_supply.dm:778	SITE					
 not-translated s222		modules_maint.dm:89	SITE					
 not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim				
 not-translated s223		reagents/other_reagents.dm:695-760	A	species live now; mutation toxins whose species was inert (GAP(D338))	mutation toxins		other_reagents.dm:695-760; reagents/other_reagents.cs	LO8
@@ -2098,7 +1982,6 @@ not-translated s234		grapple_gun.dm:114-123	B	2: interface: the tgui kit and the
 not-translated s234		laborshuttle.dm:25	C	tg's bug kept				
 not-translated s234		the gear's 3D models	C	models: required-models.md (mining gear)				
 not-translated s235		explorer_gear.dm:203	SITE					
-not-translated s235		bileworm_actions.dm:203	SITE					
 not-translated s235		goliath.dm:186, tentacle.dm:102, watcher.dm:72, legion.dm:95, legion_brood.dm:13	SITE					
 not-translated s235		the fauna's 3D models	C	models: required-models.md (Lavaland fauna)				
 not-translated s241		game/machinery/sleepers.dm:118	A	the sleeper (allowed by D359, revising D216)	sleeper			LO27

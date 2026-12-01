@@ -10,15 +10,15 @@ namespace Anomaly.Core.Tg;
 
 // Written by the M2 contracts step because the /obj/item var block names /particles/smoke/burning/small (burning_particles,
 // items.dm:7). The MetaStation leftovers (protocol version 99, DV687): BYOND's vars of a particle set, which tg's /particles
-// subtypes set and the appearance replicator sends with an atom's particles for the client to draw (BYOND ref /particles). A
-// generator value (generator()) is not made (the converter defers it), so a set whose var is one draws that var's default.
+// subtypes set and the appearance replicator sends with an atom's particles for the client to draw (BYOND ref /particles). A var may
+// hold a generator (the shim's /generator, from generator()): it is sent as one (protocol version 102) and the client draws each
+// particle's value from it.
 [DmPath("/particles")]
 public partial class particles : datum
 {
     /// <summary>
     /// BYOND <c>/particles/var/color</c>: the particles' colour. Engineering E16: the portable gravity unit's field tile takes its
-    /// particle type's colour (<c>color = particle_type::color</c>, fields/gravity.dm:96); the particles themselves are not drawn
-    /// (particles are not ported).
+    /// particle type's colour (<c>color = particle_type::color</c>, fields/gravity.dm:96).
     /// </summary>
     public object color;
 
@@ -34,7 +34,7 @@ public partial class particles : datum
 
     /// <summary>
     /// BYOND <c>/particles/var/position</c>: where the particles spawn (a vector list, or a generator). Gaps SL1: a particle holder's
-    /// <c>set_particle_position</c> (particle_holder.dm:72), the Spinesthetics chip's smoking head; the particles are not drawn.
+    /// <c>set_particle_position</c> (particle_holder.dm:72), the Spinesthetics chip's smoking head.
     /// </summary>
     public object position;
 

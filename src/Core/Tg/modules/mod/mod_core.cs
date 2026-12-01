@@ -16,7 +16,7 @@ namespace Anomaly.Core.Tg;
 // a powered mining beacon network; each with its charge level for the spacesuit HUD and its charge bar colour and text for the
 // MODsuit window. Left with rows (not-translated.md 219): the soul shard core and its wizard kind (:501-656: its charge is its
 // wearer's sanity (the moods, gaps MS1), but its soulstone and its backlash read the cult, heretic and wizard antagonists, paused by
-// D333), and the lavaland core's pollen particles (:478, the particle holder is not ported). The var blocks are generated (D111).
+// D333). The lavaland core's pollen around its wearer is particles the client draws (DV687). The var blocks are generated (D111).
 
 // tg: code/modules/mod/mod_core.dm:1
 public partial class obj_item_mod_core : obj_item_mod
@@ -679,9 +679,7 @@ public partial class obj_item_mod_core_plasma_lavaland : obj_item_mod_core_plasm
     {
         if (Dm.truthy(mod.active))
         {
-            // particle_effect = new(mod.wearer, /particles/pollen/modsuit, PARTICLE_ATTACH_MOB): the pollen around the wearer; the
-            // particle holder (game/objects/effects/particle_holder.dm) is a skeleton, so it is not made (a row, not-translated.md 219)
-            Dm.Deferred("code/modules/mod/mod_core.dm:478", "on_toggle: the /particles/pollen/modsuit particle holder on the wearer (particles: the particle holder is not ported)");
+            particle_effect = Dm.@new<obj_effect_abstract_particle_holder>(mod.wearer, typeof(particles_pollen_modsuit), PARTICLE_ATTACH_MOB);
             RegisterSignal(mod.wearer, COMSIG_MOVABLE_MOVED, nameof(spread_flowers));
             return;
         }

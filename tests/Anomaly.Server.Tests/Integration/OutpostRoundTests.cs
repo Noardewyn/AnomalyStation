@@ -375,7 +375,10 @@ public class OutpostRoundTests(ITestOutputHelper output)
         {
             List<obj_machinery_light> lamps = Dm.each<obj_machinery_light>(Dm.world).Where(l => get_area(l) is area_station).ToList();
             Assert.Equal(24, lamps.Count);
-            Assert.All(lamps, l => Assert.True(Dm.truthy(l.on), $"the lamp at {l.x},{l.y},{l.z} is lit"));
+            // tg breaks a mapped tube now and then as the map loads (prob(2), light.dm's Initialize), whichever the world's stream picks:
+            // every other lamp is lit
+            Assert.True(lamps.Count(l => Dm.num(l.status) == LIGHT_BROKEN) <= 2, "more than two lamps are broken");
+            Assert.All(lamps.Where(l => Dm.num(l.status) != LIGHT_BROKEN), l => Assert.True(Dm.truthy(l.on), $"the lamp at {l.x},{l.y},{l.z} is lit"));
             foreach ((int x, int y, int z) in new[] { (15, 30, 1), (7, 31, 1), (15, 12, 1), (30, 30, 1), (15, 30, 3) })
                 Assert.True(Dm.num(Floor(x, y, z).get_lumcount()) > 0.3, $"the floor at {x},{y},{z} is lit ({Floor(x, y, z).get_lumcount()})");
             List<string> dead = Dm.each<obj_machinery>(Dm.world).Where(m => get_area(m) is area_station && Dm.truthy(Dm.bitand(m.machine_stat, NOPOWER)))

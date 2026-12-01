@@ -57209,11 +57209,11 @@ public partial class particles_unusual_effect : particles
     {
         base.dm_init_vars();
         velocity = Dm.list(0, 0); // tg: code/datums/components/unusual_effect.dm:12
-        Dm.Deferred("code/datums/components/unusual_effect.dm:13", "/particles/unusual_effect.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/datums/components/unusual_effect.dm:14", "/particles/unusual_effect.drift = generator()(\"vector\", list(0, -0.2), list(0, 0.2)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/datums/components/unusual_effect.dm:13
+        drift = Dm.generator("vector", Dm.list(0, -0.2f), Dm.list(0, 0.2f)); // tg: code/datums/components/unusual_effect.dm:14
         gravity = Dm.list(0, 0.95f); // tg: code/datums/components/unusual_effect.dm:15
-        Dm.Deferred("code/datums/components/unusual_effect.dm:16", "/particles/unusual_effect.scale = generator()(\"vector\", list(0.3, 0.3), list(1, 1), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/datums/components/unusual_effect.dm:18", "/particles/unusual_effect.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        scale = Dm.generator("vector", Dm.list(0.3f, 0.3f), Dm.list(1, 1), 1); // tg: code/datums/components/unusual_effect.dm:16
+        spin = Dm.generator("num", -20, 20); // tg: code/datums/components/unusual_effect.dm:18
     }
 }
 
@@ -57259,11 +57259,11 @@ public partial class particles_weather_ash_storm
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("chill_1", 4), Dm.kv("chill_2", 3), Dm.kv("chill_3", 2)); // tg: code/datums/weather/weather_types/ash_storm.dm:40
-        Dm.Deferred("code/datums/weather/weather_types/ash_storm.dm:41", "/particles/weather/ash_storm.position = generator()(\"box\", list(-510, -256, 0), list(400, 512, 0)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-510, -256, 0), Dm.list(400, 512, 0)); // tg: code/datums/weather/weather_types/ash_storm.dm:41
         grow = Dm.list(-0.01f, -0.01f); // tg: code/datums/weather/weather_types/ash_storm.dm:42
         gravity = Dm.list(0, -7, 0.5f); // tg: code/datums/weather/weather_types/ash_storm.dm:43
-        Dm.Deferred("code/datums/weather/weather_types/ash_storm.dm:44", "/particles/weather/ash_storm.drift = generator()(\"box\", list(-1, -1, 0), list(1, 0, 0)): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/datums/weather/weather_types/ash_storm.dm:49", "/particles/weather/ash_storm.spin = generator()(\"num\", -5, 5, 1): initializer not generated (generator(): not generated)");
+        drift = Dm.generator("box", Dm.list(-1, -1, 0), Dm.list(1, 0, 0)); // tg: code/datums/weather/weather_types/ash_storm.dm:44
+        spin = Dm.generator("num", -5, 5, 1); // tg: code/datums/weather/weather_types/ash_storm.dm:49
     }
 }
 
@@ -57337,10 +57337,10 @@ public partial class particles_weather_rain_storm : particles_weather
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/datums/weather/weather_types/rain_storm.dm:82", "/particles/weather/rain_storm.position = generator()(\"box\", list(-510, -256, 0), list(400, 512, 0)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-510, -256, 0), Dm.list(400, 512, 0)); // tg: code/datums/weather/weather_types/rain_storm.dm:82
         grow = Dm.list(-0.01f, -0.01f); // tg: code/datums/weather/weather_types/rain_storm.dm:83
         gravity = Dm.list(0, -10, 0.5f); // tg: code/datums/weather/weather_types/rain_storm.dm:84
-        Dm.Deferred("code/datums/weather/weather_types/rain_storm.dm:85", "/particles/weather/rain_storm.drift = generator()(\"circle\", 0, 1): initializer not generated (generator(): not generated)");
+        drift = Dm.generator("circle", 0, 1); // tg: code/datums/weather/weather_types/rain_storm.dm:85
     }
 }
 
@@ -57368,8 +57368,8 @@ public partial class particles_acid : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("goop_1", 6), Dm.kv("goop_2", 2), Dm.kv("goop_3", 1)); // tg: code/game/objects/effects/particles/acid.dm:4
         gravity = Dm.list(0, 0.15f); // tg: code/game/objects/effects/particles/acid.dm:13
-        Dm.Deferred("code/game/objects/effects/particles/acid.dm:14", "/particles/acid.position = generator()(\"sphere\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/acid.dm:15", "/particles/acid.spin = generator()(\"num\", -15, 15, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 0, 16, 1); // tg: code/game/objects/effects/particles/acid.dm:14
+        spin = Dm.generator("num", -15, 15, 1); // tg: code/game/objects/effects/particles/acid.dm:15
     }
 }
 
@@ -57393,10 +57393,10 @@ public partial class particles_acid_toxic : particles_acid
     {
         base.dm_init_vars();
         velocity = Dm.list(0, 1, 0); // tg: code/game/objects/effects/particles/acid.dm:23
-        Dm.Deferred("code/game/objects/effects/particles/acid.dm:24", "/particles/acid/toxic.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/acid.dm:25", "/particles/acid/toxic.drift = generator()(\"vector\", list(0, -0.2), list(0, 0.2)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/game/objects/effects/particles/acid.dm:24
+        drift = Dm.generator("vector", Dm.list(0, -0.2f), Dm.list(0, 0.2f)); // tg: code/game/objects/effects/particles/acid.dm:25
         gravity = Dm.list(0, 0); // tg: code/game/objects/effects/particles/acid.dm:26
-        Dm.Deferred("code/game/objects/effects/particles/acid.dm:28", "/particles/acid/toxic.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        spin = Dm.generator("num", -20, 20); // tg: code/game/objects/effects/particles/acid.dm:28
     }
 }
 
@@ -57424,11 +57424,11 @@ public partial class particles_brimdust : particles
     {
         base.dm_init_vars();
         velocity = Dm.list(0, 0); // tg: code/game/objects/effects/particles/brimdust.dm:11
-        Dm.Deferred("code/game/objects/effects/particles/brimdust.dm:12", "/particles/brimdust.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/brimdust.dm:13", "/particles/brimdust.drift = generator()(\"vector\", list(-0.2, 0), list(0.2, 0)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/game/objects/effects/particles/brimdust.dm:12
+        drift = Dm.generator("vector", Dm.list(-0.2f, 0), Dm.list(0.2f, 0)); // tg: code/game/objects/effects/particles/brimdust.dm:13
         gravity = Dm.list(0, -0.5f); // tg: code/game/objects/effects/particles/brimdust.dm:14
-        Dm.Deferred("code/game/objects/effects/particles/brimdust.dm:15", "/particles/brimdust.scale = generator()(\"vector\", list(0.3, 0.3), list(1, 1), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/brimdust.dm:17", "/particles/brimdust.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        scale = Dm.generator("vector", Dm.list(0.3f, 0.3f), Dm.list(1, 1), 1); // tg: code/game/objects/effects/particles/brimdust.dm:15
+        spin = Dm.generator("num", -20, 20); // tg: code/game/objects/effects/particles/brimdust.dm:17
     }
 }
 
@@ -57454,9 +57454,9 @@ public partial class particles_echo : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("echo1", 1), Dm.kv("echo2", 1), Dm.kv("echo3", 2)); // tg: code/game/objects/effects/particles/echo.dm:4
         gravity = Dm.list(0, -0.1f); // tg: code/game/objects/effects/particles/echo.dm:11
-        Dm.Deferred("code/game/objects/effects/particles/echo.dm:12", "/particles/echo.position = generator()(\"box\", list(-240, -240), list(240, 240), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/echo.dm:13", "/particles/echo.drift = generator()(\"vector\", list(-0.1, 0), list(0.1, 0)): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/echo.dm:14", "/particles/echo.rotation = generator()(\"num\", 0, 360, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-240, -240), Dm.list(240, 240), 1); // tg: code/game/objects/effects/particles/echo.dm:12
+        drift = Dm.generator("vector", Dm.list(-0.1f, 0), Dm.list(0.1f, 0)); // tg: code/game/objects/effects/particles/echo.dm:13
+        rotation = Dm.generator("num", 0, 360, 1); // tg: code/game/objects/effects/particles/echo.dm:14
     }
 }
 
@@ -57484,11 +57484,11 @@ public partial class particles_bonfire : particles
     {
         base.dm_init_vars();
         velocity = Dm.list(0, 0); // tg: code/game/objects/effects/particles/fire.dm:12
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:13", "/particles/bonfire.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:14", "/particles/bonfire.drift = generator()(\"vector\", list(0, -0.2), list(0, 0.2)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/game/objects/effects/particles/fire.dm:13
+        drift = Dm.generator("vector", Dm.list(0, -0.2f), Dm.list(0, 0.2f)); // tg: code/game/objects/effects/particles/fire.dm:14
         gravity = Dm.list(0, 0.95f); // tg: code/game/objects/effects/particles/fire.dm:15
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:16", "/particles/bonfire.scale = generator()(\"vector\", list(0.3, 0.3), list(1, 1), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:18", "/particles/bonfire.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        scale = Dm.generator("vector", Dm.list(0.3f, 0.3f), Dm.list(1, 1), 1); // tg: code/game/objects/effects/particles/fire.dm:16
+        spin = Dm.generator("num", -20, 20); // tg: code/game/objects/effects/particles/fire.dm:18
     }
 }
 
@@ -57516,10 +57516,10 @@ public partial class particles_embers : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("dot", 4), Dm.kv("cross", 1), Dm.kv("curl", 1)); // tg: code/game/objects/effects/particles/fire.dm:22
         gradient = Dm.list("#FBAF4D", "#FCE6B6", "#FD481C"); // tg: code/game/objects/effects/particles/fire.dm:31
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:32", "/particles/embers.position = generator()(\"box\", list(-12, -16, 0), list(12, 16, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:33", "/particles/embers.drift = generator()(\"vector\", list(-0.1, 0), list(0.1, 0.025), 0): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:34", "/particles/embers.spin = generator()(\"num\", -15, 15, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:35", "/particles/embers.scale = generator()(\"vector\", list(0.5, 0.5), list(2, 2), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-12, -16, 0), Dm.list(12, 16, 0), 1); // tg: code/game/objects/effects/particles/fire.dm:32
+        drift = Dm.generator("vector", Dm.list(-0.1f, 0), Dm.list(0.1f, 0.025f), 0); // tg: code/game/objects/effects/particles/fire.dm:33
+        spin = Dm.generator("num", -15, 15, 1); // tg: code/game/objects/effects/particles/fire.dm:34
+        scale = Dm.generator("vector", Dm.list(0.5f, 0.5f), Dm.list(2, 2), 1); // tg: code/game/objects/effects/particles/fire.dm:35
     }
 }
 
@@ -57554,9 +57554,9 @@ public partial class particles_embers_spark : particles_embers
     {
         base.dm_init_vars();
         gradient = Dm.list("#FBAF4D", "#FCE6B6", "#FFFFFF"); // tg: code/game/objects/effects/particles/fire.dm:43
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:48", "/particles/embers/spark.velocity = generator()(\"circle\", 3, 3, 3): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:49", "/particles/embers/spark.position = generator()(\"sphere\", 0, 0, 2): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:50", "/particles/embers/spark.scale = generator()(\"vector\", list(0.5, 0.5), list(1, 1), 1): initializer not generated (generator(): not generated)");
+        velocity = Dm.generator("circle", 3, 3, 3); // tg: code/game/objects/effects/particles/fire.dm:48
+        position = Dm.generator("sphere", 0, 0, 2); // tg: code/game/objects/effects/particles/fire.dm:49
+        scale = Dm.generator("vector", Dm.list(0.5f, 0.5f), Dm.list(1, 1), 1); // tg: code/game/objects/effects/particles/fire.dm:50
         drift = Dm.list(0); // tg: code/game/objects/effects/particles/fire.dm:51
     }
 }
@@ -57602,7 +57602,7 @@ public partial class particles_stink : particles
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("stink_1", 1), Dm.kv("stink_2", 2), Dm.kv("stink_3", 2)); // tg: code/game/objects/effects/particles/food.dm:4
-        Dm.Deferred("code/game/objects/effects/particles/food.dm:12", "/particles/stink.position = generator()(\"circle\", 0, 16, 0): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 0); // tg: code/game/objects/effects/particles/food.dm:12
         gravity = Dm.list(0, 0.25f); // tg: code/game/objects/effects/particles/food.dm:13
     }
 }
@@ -57630,7 +57630,7 @@ public partial class particles_grav_field_down : particles
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/game/objects/effects/particles/gravity.dm:11", "/particles/grav_field_down.position = generator()(\"circle\", 0, 16, 0): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 0); // tg: code/game/objects/effects/particles/gravity.dm:11
         gravity = Dm.list(0, -0.75f); // tg: code/game/objects/effects/particles/gravity.dm:12
     }
 }
@@ -57670,7 +57670,7 @@ public partial class particles_grav_field_up : particles
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/game/objects/effects/particles/gravity.dm:28", "/particles/grav_field_up.position = generator()(\"circle\", 0, 16, 0): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 0); // tg: code/game/objects/effects/particles/gravity.dm:28
         gravity = Dm.list(0, 0.75f); // tg: code/game/objects/effects/particles/gravity.dm:29
     }
 }
@@ -57698,8 +57698,8 @@ public partial class particles_grav_field_float : particles
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/game/objects/effects/particles/gravity.dm:42", "/particles/grav_field_float.position = generator()(\"circle\", 0, 16, 0): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/gravity.dm:43", "/particles/grav_field_float.velocity = generator()(\"vector\", list(2, 0), list(-2, 0), 0): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 0); // tg: code/game/objects/effects/particles/gravity.dm:42
+        velocity = Dm.generator("vector", Dm.list(2, 0), Dm.list(-2, 0), 0); // tg: code/game/objects/effects/particles/gravity.dm:43
     }
 }
 
@@ -57726,8 +57726,8 @@ public partial class particles_musical_notes : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("note_1", 1), Dm.kv("note_2", 1), Dm.kv("note_3", 1), Dm.kv("note_4", 1), Dm.kv("note_5", 1), Dm.kv("note_6", 1), Dm.kv("note_7", 1), Dm.kv("note_8", 1)); // tg: code/game/objects/effects/particles/note_particles.dm:4
         velocity = Dm.list(0, 0); // tg: code/game/objects/effects/particles/note_particles.dm:21
-        Dm.Deferred("code/game/objects/effects/particles/note_particles.dm:22", "/particles/musical_notes.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/note_particles.dm:23", "/particles/musical_notes.drift = generator()(\"vector\", list(0, -0.2), list(0, 0.2)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/game/objects/effects/particles/note_particles.dm:22
+        drift = Dm.generator("vector", Dm.list(0, -0.2f), Dm.list(0, 0.2f)); // tg: code/game/objects/effects/particles/note_particles.dm:23
         gravity = Dm.list(0, 0.95f); // tg: code/game/objects/effects/particles/note_particles.dm:24
     }
 }
@@ -57846,11 +57846,11 @@ public partial class particles_pollen : particles
     {
         base.dm_init_vars();
         velocity = Dm.list(0, 0); // tg: code/game/objects/effects/particles/plant.dm:12
-        Dm.Deferred("code/game/objects/effects/particles/plant.dm:13", "/particles/pollen.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/plant.dm:14", "/particles/pollen.drift = generator()(\"vector\", list(0, -0.2), list(0, 0.2)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/game/objects/effects/particles/plant.dm:13
+        drift = Dm.generator("vector", Dm.list(0, -0.2f), Dm.list(0, 0.2f)); // tg: code/game/objects/effects/particles/plant.dm:14
         gravity = Dm.list(0, 0.95f); // tg: code/game/objects/effects/particles/plant.dm:15
-        Dm.Deferred("code/game/objects/effects/particles/plant.dm:16", "/particles/pollen.scale = generator()(\"vector\", list(0.3, 0.3), list(1, 1), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/plant.dm:18", "/particles/pollen.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        scale = Dm.generator("vector", Dm.list(0.3f, 0.3f), Dm.list(1, 1), 1); // tg: code/game/objects/effects/particles/plant.dm:16
+        spin = Dm.generator("num", -20, 20); // tg: code/game/objects/effects/particles/plant.dm:18
     }
 }
 
@@ -57906,8 +57906,8 @@ public partial class particles_slime : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("goop_1", 6), Dm.kv("goop_2", 2), Dm.kv("goop_3", 1)); // tg: code/game/objects/effects/particles/slime.dm:4
         gravity = Dm.list(0, -0.05f); // tg: code/game/objects/effects/particles/slime.dm:13
-        Dm.Deferred("code/game/objects/effects/particles/slime.dm:14", "/particles/slime.position = generator()(\"box\", list(-8, -16, 0), list(8, 16, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/slime.dm:15", "/particles/slime.spin = generator()(\"num\", -15, 15, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-8, -16, 0), Dm.list(8, 16, 0), 1); // tg: code/game/objects/effects/particles/slime.dm:14
+        spin = Dm.generator("num", -15, 15, 1); // tg: code/game/objects/effects/particles/slime.dm:15
         scale = Dm.list(0.75f, 0.75f); // tg: code/game/objects/effects/particles/slime.dm:16
     }
 }
@@ -57927,7 +57927,7 @@ public partial class particles_slime_rainbow : particles_slime
     {
         base.dm_init_vars();
         gradient = Dm.list(0, "#f00a", 3, "#0ffa", 6, "#f00a", "loop", Dm.kv("space", 2)); // tg: code/game/objects/effects/particles/slime.dm:20
-        Dm.Deferred("code/game/objects/effects/particles/slime.dm:22", "/particles/slime/rainbow.color = generator()(\"num\", 0, 6, 0): initializer not generated (generator(): not generated)");
+        color = Dm.generator("num", 0, 6, 0); // tg: code/game/objects/effects/particles/slime.dm:22
     }
 }
 
@@ -57955,7 +57955,7 @@ public partial class particles_smoke
         icon_state = Dm.list(Dm.kv("smoke_1", 1), Dm.kv("smoke_2", 1), Dm.kv("smoke_3", 2)); // tg: code/game/objects/effects/particles/smoke.dm:4
         velocity = Dm.list(0, 0.4f, 0); // tg: code/game/objects/effects/particles/smoke.dm:11
         position = Dm.list(6, 0, 0); // tg: code/game/objects/effects/particles/smoke.dm:12
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:13", "/particles/smoke.drift = generator()(\"sphere\", 0, 2, 1): initializer not generated (generator(): not generated)");
+        drift = Dm.generator("sphere", 0, 2, 1); // tg: code/game/objects/effects/particles/smoke.dm:13
         gravity = Dm.list(0, 0.95f); // tg: code/game/objects/effects/particles/smoke.dm:15
     }
 }
@@ -58157,8 +58157,8 @@ public partial class particles_smoke_ash : particles_smoke
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("ash_1", 2), Dm.kv("ash_2", 2), Dm.kv("ash_3", 1), Dm.kv("smoke_1", 3), Dm.kv("smoke_2", 2)); // tg: code/game/objects/effects/particles/smoke.dm:78
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:84", "/particles/smoke/ash.position = generator()(\"vector\", list(-3, 5, 0), list(3, 6.5, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:85", "/particles/smoke/ash.velocity = generator()(\"vector\", list(-0.1, 0.4, 0), list(0.1, 0.5, 0), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("vector", Dm.list(-3, 5, 0), Dm.list(3, 6.5f, 0), 1); // tg: code/game/objects/effects/particles/smoke.dm:84
+        velocity = Dm.generator("vector", Dm.list(-0.1f, 0.4f, 0), Dm.list(0.1f, 0.5f, 0), 1); // tg: code/game/objects/effects/particles/smoke.dm:85
     }
 }
 
@@ -58275,10 +58275,10 @@ public partial class particles_hotspring_steam : particles
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("steam_cloud_1", 1), Dm.kv("steam_cloud_2", 1), Dm.kv("steam_cloud_3", 1), Dm.kv("steam_cloud_4", 1), Dm.kv("steam_cloud_5", 1)); // tg: code/game/objects/effects/particles/smoke.dm:115
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:128", "/particles/hotspring_steam.position = generator()(\"box\", list(-17, -15, 0), list(24, 15, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:129", "/particles/hotspring_steam.scale = generator()(\"vector\", list(0.9, 0.9), list(1.1, 1.1), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:130", "/particles/hotspring_steam.drift = generator()(\"sphere\", -0.01, 0.01, 0): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:131", "/particles/hotspring_steam.spin = generator()(\"num\", -2, 2, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-17, -15, 0), Dm.list(24, 15, 0), 1); // tg: code/game/objects/effects/particles/smoke.dm:128
+        scale = Dm.generator("vector", Dm.list(0.9f, 0.9f), Dm.list(1.1f, 1.1f), 1); // tg: code/game/objects/effects/particles/smoke.dm:129
+        drift = Dm.generator("sphere", -0.01f, 0.01f, 0); // tg: code/game/objects/effects/particles/smoke.dm:130
+        spin = Dm.generator("num", -2, 2, 1); // tg: code/game/objects/effects/particles/smoke.dm:131
         gravity = Dm.list(0.05f, 0.28f); // tg: code/game/objects/effects/particles/smoke.dm:132
     }
 }
@@ -58305,8 +58305,8 @@ public partial class particles_droplets : particles
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("dot", 2), Dm.kv("drop", 1)); // tg: code/game/objects/effects/particles/water.dm:4
-        Dm.Deferred("code/game/objects/effects/particles/water.dm:12", "/particles/droplets.position = generator()(\"box\", list(-9, -9, 0), list(9, 18, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/water.dm:13", "/particles/droplets.scale = generator()(\"vector\", list(0.9, 0.9), list(1.1, 1.1), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-9, -9, 0), Dm.list(9, 18, 0), 1); // tg: code/game/objects/effects/particles/water.dm:12
+        scale = Dm.generator("vector", Dm.list(0.9f, 0.9f), Dm.list(1.1f, 1.1f), 1); // tg: code/game/objects/effects/particles/water.dm:13
         gravity = Dm.list(0, -0.9f); // tg: code/game/objects/effects/particles/water.dm:14
     }
 }
@@ -58334,8 +58334,8 @@ public partial class particles_crimson_curse : particles
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("echo1", 3), Dm.kv("echo2", 1), Dm.kv("echo3", 1)); // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:418
-        Dm.Deferred("code/modules/antagonists/heretic/items/crimson_cleaver.dm:426", "/particles/crimson_curse.position = generator()(\"sphere\", 12, 12, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/heretic/items/crimson_cleaver.dm:427", "/particles/crimson_curse.drift = generator()(\"vector\", list(-1, 1), list(1, 1), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 12, 12, 1); // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:426
+        drift = Dm.generator("vector", Dm.list(-1, 1), Dm.list(1, 1), 1); // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:427
     }
 }
 
@@ -58363,8 +58363,8 @@ public partial class particles_void_wall : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("kidnap_1", 1), Dm.kv("kidnap_2", 1), Dm.kv("kidnap_3", 2)); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:3
         velocity = Dm.list(0, 0.4f, 0); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:10
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_particles.dm:11", "/particles/void_wall.position = generator()(\"sphere\", 12, 12, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_particles.dm:12", "/particles/void_wall.drift = generator()(\"sphere\", 0, 1, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 12, 12, 1); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:11
+        drift = Dm.generator("sphere", 0, 1, 1); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:12
         gravity = Dm.list(0, 0.1f); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:14
     }
 }
@@ -58392,8 +58392,8 @@ public partial class particles_void_vomit : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("void_1", 1), Dm.kv("void_2", 5)); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:19
         velocity = Dm.list(0, 0.1f, 0); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:26
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_particles.dm:27", "/particles/void_vomit.position = generator()(\"sphere\", 6, 6, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_particles.dm:28", "/particles/void_vomit.drift = generator()(\"sphere\", 0, 0.05, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 6, 6, 1); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:27
+        drift = Dm.generator("sphere", 0, 0.05f, 1); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:28
         gravity = Dm.list(0, 0.5f); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:30
     }
 }
@@ -58423,9 +58423,9 @@ public partial class particles_void_window : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("goop_1", 6), Dm.kv("goop_2", 2), Dm.kv("goop_3", 1)); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:19
         velocity = Dm.list(0, 0.2f, 0); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:26
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_window.dm:27", "/particles/void_window.position = generator()(\"box\", list(-8, -16, 0), list(8, 16, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_window.dm:28", "/particles/void_window.drift = generator()(\"box\", list(-8, -16, 0), list(8, 16, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_window.dm:29", "/particles/void_window.spin = generator()(\"num\", -5, 5, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-8, -16, 0), Dm.list(8, 16, 0), 1); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:27
+        drift = Dm.generator("box", Dm.list(-8, -16, 0), Dm.list(8, 16, 0), 1); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:28
+        spin = Dm.generator("num", -5, 5, 1); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:29
         gravity = Dm.list(0, 0); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:31
         scale = Dm.list(0.75f, 0.85f); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:34
     }
@@ -58454,8 +58454,8 @@ public partial class particles_teleport_flux : particles
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("echo1", 3), Dm.kv("echo2", 1), Dm.kv("echo3", 1)); // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:227
-        Dm.Deferred("code/modules/antagonists/wizard/equipment/teleport_rod.dm:235", "/particles/teleport_flux.position = generator()(\"sphere\", 12, 12, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/wizard/equipment/teleport_rod.dm:236", "/particles/teleport_flux.drift = generator()(\"vector\", list(-1, 1), list(1, 1), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 12, 12, 1); // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:235
+        drift = Dm.generator("vector", Dm.list(-1, 1), Dm.list(1, 1), 1); // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:236
     }
 }
 
@@ -58475,8 +58475,8 @@ public partial class particles_teleport_flux_small : particles_teleport_flux
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/modules/antagonists/wizard/equipment/teleport_rod.dm:243", "/particles/teleport_flux/small.position = generator()(\"sphere\", 4, 12, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/wizard/equipment/teleport_rod.dm:244", "/particles/teleport_flux/small.drift = generator()(\"vector\", list(-1, 1), list(1, 2), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 4, 12, 1); // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:243
+        drift = Dm.generator("vector", Dm.list(-1, 1), Dm.list(1, 2), 1); // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:244
     }
 }
 
@@ -58504,9 +58504,9 @@ public partial class particles_bile : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("goop_1", 6), Dm.kv("goop_2", 2), Dm.kv("goop_3", 1)); // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:251
         gravity = Dm.list(0, 0.15f); // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:260
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:261", "/particles/bile.position = generator()(\"sphere\", 0, 8, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:262", "/particles/bile.spin = generator()(\"num\", -15, 15, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:263", "/particles/bile.velocity = generator()(\"box\", list(-2, 2), list(2, 4), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 0, 8, 1); // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:261
+        spin = Dm.generator("num", -15, 15, 1); // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:262
+        velocity = Dm.generator("box", Dm.list(-2, 2), Dm.list(2, 4), 1); // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:263
     }
 }
 
@@ -58532,7 +58532,7 @@ public partial class particles_micromissile_impact : particles
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/modules/mod/modules/modules_supply.dm:794", "/particles/micromissile_impact.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        spin = Dm.generator("num", -20, 20); // tg: code/modules/mod/modules/modules_supply.dm:794
     }
 }
 

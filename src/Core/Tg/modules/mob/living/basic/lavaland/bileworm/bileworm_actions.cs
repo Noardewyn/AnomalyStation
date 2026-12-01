@@ -248,8 +248,10 @@ public partial class obj_effect_bileworm_acid : obj_effect
     // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:202
     public virtual async DmTask impact(turf target = null)
     {
-        // new /obj/effect/abstract/particle_holder(target, /particles/bile), QDEL_IN: the splash of goop
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:203", "impact: the bile splash's particle holder (the goop particles: the particle holder is not ported)");
+        obj_effect_abstract_particle_holder impact_particles = Dm.@new<obj_effect_abstract_particle_holder>(target, typeof(particles_bile));
+        // QDEL_IN(impact_particles, /particles/bile::lifespan) (__DEFINES/qdel.dm:59), expanded inline (rules 11.1 (f))
+        float lifespan = Dm.num(Dm.initial(typeof(particles_bile), (particles p) => p.lifespan));
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), lifespan > GC_FILTER_QUEUE ? WEAKREF(impact_particles) : impact_particles), lifespan, file: "code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm", line: 204);
 
         float hit_something = FALSE;
         foreach (mob_living victim in Dm.each<mob_living>(target))

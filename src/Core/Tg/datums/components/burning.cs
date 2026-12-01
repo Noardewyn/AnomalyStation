@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (M5 slice 1: a flammable object burning down through atom integrity). The var block is generated (D111).
-// The fire particles (add_shared_particles and the particle holder: particles, a client visual) are a deferred leaf (the scream of a
-// burnt hand: M9 slice B); the fire overlay (GLOB.fire_overlay) is drawn.
+// The fire overlay (GLOB.fire_overlay) and the burning smoke particles (drawn by the client, DV687) show the fire.
 
 // tg: code/datums/components/burning.dm:1  GLOBAL_DATUM_INIT(fire_overlay, /mutable_appearance, mutable_appearance('icons/effects/fire.dmi', "fire", appearance_flags = RESET_COLOR|KEEP_APART))
 public partial class datum_controller_global_vars : datum_controller
@@ -62,17 +61,13 @@ public partial class datum_component_burning : datum_component
         {
             if (ismovable(parent))
             {
-                // movable_parent.add_shared_particles(fire_particles, "[fire_particles]_[isitem(parent)]", isitem(parent) ? NONE :
-                // PARTICLE_ATTACH_MOB): particles (a client visual) are not drawn yet; the overlay shows the fire.
-                Dm.Deferred("code/datums/components/burning.dm:34", "Initialize: the burning smoke particles (add_shared_particles, a client visual) (M10+)");
+                atom_movable movable_parent = (atom_movable)parent;
+                // burning particles look pretty bad when they stack on mobs, so that behavior is not wanted for items
+                movable_parent.add_shared_particles(fire_particles, Dm.text("[]_[]", fire_particles, isitem(parent) ? 1 : 0), isitem(parent) ? NONE : PARTICLE_ATTACH_MOB);
                 particle_type = fire_particles;
             }
             else
-            {
-                // particle_effect = new(atom_parent, fire_particles): the particle holder (game/objects/effects/particle_holder.dm) is
-                // a skeleton (particles, a client visual).
-                Dm.Deferred("code/datums/components/burning.dm:37", "Initialize: the burning particle holder of a turf (particles, a client visual) (M10+)");
-            }
+                particle_effect = Dm.@new<obj_effect_abstract_particle_holder>(atom_parent, fire_particles);
         }
         START_PROCESSING(SSburning, this);
         return null;
@@ -87,8 +82,8 @@ public partial class datum_component_burning : datum_component
             QDEL_NULL(ref particle_effect);
         if (ismovable(parent) && particle_type != null)
         {
-            // movable_parent.remove_shared_particles("[particle_type]_[isitem(parent)]"): see Initialize's deferred leaf.
-            particle_type = null;
+            atom_movable movable_parent = (atom_movable)parent;
+            movable_parent.remove_shared_particles(Dm.text("[]_[]", particle_type, isitem(parent) ? 1 : 0));
         }
         return base.Destroy(force);
     }

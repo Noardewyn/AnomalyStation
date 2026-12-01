@@ -9,12 +9,12 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps MO2 (D333): the file but one leaf. The supply MOD modules: the internal GPS, the hydraulic clamp and the loader's (carries
+// Gaps MO2 (D333): the whole file. The supply MOD modules: the internal GPS, the hydraulic clamp and the loader's (carries
 // crates), the drill (digs rock by hand or by walking into it, faster in the sphere), the ore bag (picks up ore walked over), the
 // loader's hydraulic arms (a charged leap) and hydraulic magnet (pulls and throws lockers), the disposal selector (a disposal tag for
 // the wearer), the explorer's ash accretion (armour from ash walked through) and sphere transform (a rolling ball firing mining
-// missiles), the mining micromissile and the Candela beacon spool. Left with a row (not-translated.md 222): the micromissile's impact
-// particles (:778, DM particles, which the client does not draw). The var blocks are generated (D111).
+// missiles), the mining micromissile with its impact particles (drawn by the client, DV687) and the Candela beacon spool. The var blocks
+// are generated (D111).
 
 ///Internal GPS - Extends a GPS you can use.
 // tg: code/modules/mod/modules/modules_supply.dm:4
@@ -866,10 +866,15 @@ public partial class obj_projectile_bullet_mining_missile : obj_projectile_bulle
     // tg: code/modules/mod/modules/modules_supply.dm:778
     public virtual void spawn_particles(atom target = null)
     {
-        // var/obj/effect/abstract/particle_holder/impact_particles = new(get_turf(target), /particles/micromissile_impact); its position
-        // and velocity generators (generator(GEN_BOX, ...)) and QDEL_IN(impact_particles, /particles/micromissile_impact::lifespan):
-        // DM particles, which the client does not draw (not-translated.md 222, as the lavaland core's pollen)
-        Dm.Deferred("code/modules/mod/modules/modules_supply.dm:778", "spawn_particles: the micromissile's impact particles (DM particles; the client draws none)");
+        obj_effect_abstract_particle_holder impact_particles = Dm.@new<obj_effect_abstract_particle_holder>(get_turf(target), typeof(particles_micromissile_impact));
+        particles set = (particles)impact_particles.particles;
+        float ix = Dm.num(impact_x), iy = Dm.num(impact_y);
+        float vx = Dm.num(movement_vector?.pixel_x) * 0.5f * speed * ICON_SIZE_X, vy = Dm.num(movement_vector?.pixel_y) * 0.5f * speed * ICON_SIZE_Y;
+        set.position = Dm.generator(GEN_BOX, Dm.list(ix - 2, iy - 2), Dm.list(ix + 2, iy + 2), NORMAL_RAND);
+        set.velocity = Dm.generator(GEN_BOX, Dm.list(vx - 2, vy - 2), Dm.list(vx + 2, vy + 2), NORMAL_RAND);
+        // QDEL_IN(impact_particles, /particles/micromissile_impact::lifespan) (__DEFINES/qdel.dm:59), expanded inline (rules 11.1 (f))
+        float lifespan = Dm.num(Dm.initial(typeof(particles_micromissile_impact), (particles p) => p.lifespan));
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), lifespan > GC_FILTER_QUEUE ? WEAKREF(impact_particles) : impact_particles), lifespan, file: "code/modules/mod/modules/modules_supply.dm", line: 781);
     }
 }
 

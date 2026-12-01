@@ -35,6 +35,7 @@ public partial class EntityLayer : Node3D
     };
 
     private readonly Dictionary<long, Entry> _entries = new();
+    private readonly ParticleSources _particleSources = new(); // DV687: the particle sets of each picture, found once
     private readonly List<Entry> _list = new();
     private readonly HashSet<long> _seenOthers = new();
     private readonly HashSet<long> _movedOthers = new();
@@ -951,43 +952,14 @@ public partial class EntityLayer : Node3D
         return true;
     }
 
-    // DV687 (protocol version 99): the BYOND particles of the picture (its own, or a particle holder's among its overlays: a cigarette's
-    // smoke on the smoker) as an emitter at the picture's middle, remade when the set changes.
+    // DV687 (protocol versions 99 and 102): the BYOND particles of the picture (its own, or those of the particle holders among its overlays:
+    // a cigarette's smoke on the smoker, the burning smoke of a badly burnt body), an emitter each at the picture's middle.
     private void UpdateParticles(Entry e, IAppearanceSource tables, TableRef appearance, Vector3 middle)
     {
-        string source = FindParticles(tables, appearance, 0);
-        if (source == e.Particles?.Source)
-        {
-            if (e.Particles != null)
-                e.Particles.Position = middle + e.ParticlesOffset;
+        IReadOnlyList<ParticleSource> sources = _particleSources.Find(tables, appearance);
+        if (sources.Count == 0 && e.Particles == null)
             return;
-        }
-        e.Particles?.QueueFree();
-        e.Particles = null;
-        ParticleSet set = ParticleSet.Parse(source);
-        if (set == null)
-            return;
-        Texture2D picture = null;
-        if (!string.IsNullOrEmpty(set.Icon) && Textures.Library.TryGetIcon(set.Icon, out IIcon icon) && icon.TryGetState(set.State, out IIconState state))
-            picture = ImageTexture.CreateFromImage(AppearanceTextures.ToImage(state.Get(0, 0)));
-        e.Particles = ParticleEmitter.Create(e.Node, source, set, picture);
-        e.ParticlesOffset = e.Particles.Position;
-        e.Particles.Position = middle + e.ParticlesOffset;
-    }
-
-    private static string FindParticles(IAppearanceSource tables, TableRef reference, int depth)
-    {
-        if (depth > 4 || !tables.TryGetAppearance(reference, out AppearanceEntry entry))
-            return null;
-        if (!entry.Particles.IsNone)
-            return tables.ResolveString(entry.Particles);
-        for (int i = 0; i < entry.OverlayCount; i++)
-            if (FindParticles(tables, entry.Overlays[i], depth + 1) is string inOverlay)
-                return inOverlay;
-        for (int i = 0; i < entry.UnderlayCount; i++)
-            if (FindParticles(tables, entry.Underlays[i], depth + 1) is string inUnderlay)
-                return inUnderlay;
-        return null;
+        (e.Particles ??= new ParticleGroup()).Sync(e.Node, sources, middle, Textures, e.Entity.Id);
     }
 
     // DV122: a standing picture taller than the walls (tg's 32 x 64 cryo cell) is drawn at the scale that ends its drawn pixels under the ceiling;
@@ -2515,8 +2487,7 @@ public partial class EntityLayer : Node3D
         public Node3D Node;
         public Node3D Placeholder;
         public Billboard Billboard;
-        public ParticleEmitter Particles; // DV687: the picture's BYOND particles
-        public Vector3 ParticlesOffset;
+        public ParticleGroup Particles; // DV687: the picture's BYOND particles
         public Label3D Label;
         public Label3D NameTag;
         public ComposedRaster NameRaster;

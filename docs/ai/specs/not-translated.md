@@ -154,8 +154,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/mob/living/living.dm:3171` | pull_force_change: add_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M9-M10) | `pull_force_change` | M9, M10 | `modules/mob/living/living.cs` |
 | `code/modules/surgery/bodyparts/default_parts.dm:202` | set_disabled: owner.dropItemToGround(owner.get_item_for_held_index(held_index)): dropping what the disabled hand holds (items in hands, M4a) | `set_disabled` | M6 (disabled limbs) | `modules/surgery/bodyparts/default_parts.cs` |
 | `code/modules/surgery/organs/internal/eyes/_eyes.dm:146` | on_mob_remove: organ_owner.remove_fov_trait(type): the 2D field of view | `on_mob_remove` | later | `modules/surgery/organs/internal/eyes/_eyes.cs` |
-| `code/modules/surgery/organs/internal/lungs/_lungs.dm:830` | handle_breath_temperature: emit_breath_particle(breather, /particles/fog/breath) (visuals, M4b) | `handle_breath_temperature` | M10+ (particles) | `modules/surgery/organs/internal/lungs/_lungs.cs` |
-| `code/modules/surgery/organs/internal/lungs/_lungs.dm:850` | emit_breath_particle: the breath fog particles (visuals, M4b) | `emit_breath_particle` | M10+ (particles) | `modules/surgery/organs/internal/lungs/_lungs.cs` |
 | `code/modules/surgery/organs/internal/lungs/_lungs.dm:1142` | update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchodilated) (screen alerts, M2 P3) | `update_bronchodilation_alerts` | M2 P3 | `modules/surgery/organs/internal/lungs/_lungs.cs` |
 | `code/modules/surgery/organs/internal/lungs/_lungs.dm:1144` | update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchoconstricted) (screen alerts, M2 P3) | `update_bronchodilation_alerts` | M2 P3 | `modules/surgery/organs/internal/lungs/_lungs.cs` |
 | `code/game/objects/items/tools/engineering/weldingtool.dm:64` | `Initialize`: `AddElement(/datum/element/update_icon_updates_onmob)`, redrawing the holder's hand | a welder's Initialize | M9 (the held item's overlays on the mob) | `game/objects/items/tools/engineering/weldingtool.cs` |
@@ -214,12 +212,7 @@ Template for a new row:
 ```
 | `code/path.dm:123` | `proc_name`: what it would do | who calls it in M0 (`file.dm:line`) | Mx (why then) | `src/Core/Tg/...cs` |
 ```
-| `code/modules/atmospherics/gasmixtures/reactions.dm:1196` | proto-nitrate BZ response: the nuclear particles (`fire_nuclear_particle`, a projectile; its `radiation_pulse` is translated) | `gas_mixture/react` | M10+ (projectiles) | `modules/atmospherics/gasmixtures/reactions.cs` |
-| `code/game/objects/effects/effect_system/effects_sparks.dm:33` | `/obj/effect/particle_effect/sparks/Initialize`: the light middleman (`modules/lighting/light_middleman.dm`: the spark's overlay light intercepted through a render source) | every animated spark's init | M10+ (the client's light grid draws the spark's own light, D24) | `game/objects/effects/effect_system/effects_sparks.cs` |
-| `code/game/objects/effects/effect_system/effects_sparks.dm:58` | `/obj/effect/particle_effect/sparks/decay_in`: the `animate()` fade of the spark's light through its middleman | every animated spark | M10+ (D24) | `game/objects/effects/effect_system/effects_sparks.cs` |
-| `code/datums/components/burning.dm:34`, `:37` | `/datum/component/burning/Initialize`: the burning smoke particles (`add_shared_particles`, the particle holder) | an object catching fire | M10+ (particles, a client visual; the fire overlay is drawn) | `datums/components/burning.cs` |
 | `code/datums/status_effects/debuffs/fire_stacks.dm:299` | `add_fire_overlay`: `make_fire_emissive`, the fire's emissive overlay | a burning mob's `update_overlays` | D24 (the client's light has no emissive plane) | `datums/status_effects/debuffs/fire_stacks.cs` |
-| `code/datums/status_effects/debuffs/fire_stacks.dm:355` | wet stacks `cache_stacks`: the droplet particles | wet stacks | particles (a client visual) | `datums/status_effects/debuffs/fire_stacks.cs` |
 | `code/modules/mob/living/living.dm:1930` | `make_fire_emissive`: `emissive_appearance` | not called (its caller is the deferred `add_fire_overlay` line) | D24 | `modules/mob/living/living.cs` |
 | `code/game/machinery/buttons.dm:118` | `/obj/machinery/button/update_overlays`: `emissive_appearance` of the light mask (DEVIATION DV12) | a powered button's appearance | never as such (DV12: no emissive plane) | `game/machinery/buttons.cs` |
 | `code/modules/clothing/spacesuits/_spacesuits.dm:50` | `/obj/item/clothing/head/helmet/space/Initialize`: `AddComponent(/datum/component/clothing_dirt, visor_dirt)`, the visor dirtied by pepper spray | every space helmet's init | M8 (chemistry) | `modules/clothing/spacesuits/_spacesuits.cs` |
@@ -621,7 +614,6 @@ gloves are live with the gloves (their `siemens_coefficient`, tg's random coeffi
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/modules/mob/living/living_defense.dm:631` | `electrocute_act`: `add_shared_particles(/particles/smoke/burning)` and its removal in ten seconds, the smoke of a mob burnt past 100 (`Dm.Deferred`) | a shock of a badly burnt mob | M10+ (particles, a client visual) | `modules/mob/living/living_defense.cs` |
 | `code/modules/unit_tests/mouse_bite_cable.dm` | tg's unit test of a mouse biting a live cable (the mouse's AI and its cable chewing) | | M10+ (mice; not ported) | (none) |
 
 ## 32. The electrical tool kit left for later (M7 slice T1, D164)
@@ -1590,7 +1582,6 @@ doppler radar tower with its AnomalousWeatherTower window) and `datums/component
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `mining_weather_monitor.dm:77`, `:303` | the radar tower's GPS component; the summon's ghost notice and admin logs (`Dm.Deferred`) | the tower's Initialize, a successful summon (none: no weather) | with the GPS (mining), admin logs | `game/machinery/mining_weather_monitor.cs` |
-| `fields/gravity.dm:95`, `:103` | the gravity field tile's particles (`add_shared_particles`, `/particles/grav_field_*`; its colour is the particles') | a running portable gravity unit | M10+ (particles) | `datums/proximity_monitor/fields/gravity.cs` |
 | `_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_weather_monitor.dm:24`, `:101`, `:106` | the arrows', the field tile's, the monitor screen's and the radar tower's `emissive_appearance` (DEVIATION DV12) | the machines' overlays | with the emissive plane | the mirror files above |
 
 
@@ -1724,9 +1715,7 @@ kitchen rows (live-partial.txt's S1 section) 682 food types are live and edible 
 starving body is sluggish (`metabolism_efficiency` 0.8), shows the starving display and its examine line, and its hunger moodlet
 is live since gaps MS1 (section 227).
 
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `code/datums/components/food/decomposition.dm:112` | `stink_up`: the stink lines over food half way to rotting (`add_shared_particles`, `Dm.Deferred`; its `remove_shared_particles` in `Destroy` is a comment) | unwrapped food left on the floor | M10+ (particles, a client visual) | `datums/components/food/decomposition.cs` |
+No rows are left: the particles came with the leftovers (LO4, D358).
 
 ## 103. The vending machines (S2, D291)
 
@@ -1792,7 +1781,6 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/game/objects/items/cigarettes.dm:533`, `:645`, `:650`, `:340` | the smoke rising from a lit cigarette and from the smoker, the big puff of a long exhale: `/obj/effect/abstract/particle_holder` is a skeleton and the client draws no particles (D142: the lit icon state, inhand state and light do reach the client; the smoke does not) | a lit cigarette | M10+ (particles) | `game/objects/items/cigarettes.cs` |
 | `code/game/objects/items/cigarettes.dm:320` | `on_forcesay`: choking on a cigarette when hit hard (`datums/status_effects/debuffs/choke.dm`, 301 lines, not ported) | a heavy hit that interrupts speech with a cigarette in the mouth | M10+ | `game/objects/items/cigarettes.cs` |
 | `code/game/objects/items/cigarettes.dm:291` | `on_consume`: the 500 cigarettes eaten achievement (awards) | eating cigarettes | M10+ | `game/objects/items/cigarettes.cs` |
 | `code/game/objects/items/crayons.dm:811`, `:867`, `:925`, `:1022` | the spray can's coolant slapcraft, the sprayed face's overlay (`face_decal`), restyling a robotic limb (a radial menu) | a spray can on a face or a robotic limb | M10+; the limb with J5 and P1 | `game/objects/items/crayons.cs` |
@@ -1976,7 +1964,6 @@ honeycomb raid and nutriment's grown tastes. The deferred leaves and what stays 
 | `grown/replicapod.dm:179` | the pod person (`Dm.Deferred`): `/datum/species/pod` and the random chemical blood type are inert; the harvest makes the seeds only | a replica pod with a blood sample and a mind | the pod species | `modules/hydroponics/grown/replicapod.cs` |
 | `_bee.dm:67` | the bee's clickbox (`Dm.Deferred`): a bigger 2D click target | always | never as such (3D clicks) | `modules/mob/living/basic/farm_animals/bee/_bee.cs` |
 | `effects/glowshroom.dm:263` | a glowshroom melting in acid: the acid root `/atom/proc/acid_act` comes with chemistry's acid (a live-partial row) | acid on a glowshroom | chemistry (M8) | (stub) |
-| `hydroponics.dm` (pollen), `beekeeping/bee_smoker.dm` (bee smoke) | the pollen of a pollinating tray and the smoker's smoke: `/particles` are not ported (comments) | cross-pollination, a lit smoker | M10+ (particles) | `modules/hydroponics/hydroponics.cs`, `beekeeping/bee_smoker.cs` |
 | `hydroponics.dm:494-513`, `biogenerator.dm:184-191` | the emissive twins of the tray's status lights and auto-grow overlay and of the biogenerator's screen (DV12) | always | DV12 | `hydroponics.cs`, `biogenerator.cs` |
 | `grown/replicapod.dm:224` | the investigate log of a podman cloned from a pod (the pod person is not made, `Dm.Deferred`) | a pod grown with a cloned mind | M10+ (admin logs) | `modules/hydroponics/grown/replicapod.cs` |
 | `germ_sensitive` (germs), `bugkiller_reagent`, `equipment_bodypart_texture` (the beekeeper suit's mesh) | inert elements and components the package adds: they do nothing yet | germs, the pest killer on bugs, the suit's worn texture | their packages | (inert) |
@@ -2165,7 +2152,6 @@ and `ghost_direct_control`'s `request_ghost_control` (section 109). `healing_tou
 | `alert.dm:1098` | tg's `update_stacks_overlay` never adds the stacks overlay ("2x"): kept | identical polls at once | tg's bug | `alert.cs` |
 | `guardian.dm:377` | `can_suicide` (the suicide verbs' check; `/mob/living/can_suicide` is not translated) | the suicide verb | M10+ | live-partial row |
 | `leash.dm:182` | the blackbox tally of a forced leash teleport (`SSblackbox.record_feedback`; `Dm.Deferred`) | a forced leash teleport | statistics (M10+) | `leash.cs` |
-| `gaseous.dm:133` | the gas cloud around the gaseous guardian (`/obj/effect/abstract/particle_holder` is a skeleton and the client draws no particles, as the cigarettes' smoke; `Dm.Deferred`); the gas itself is released | the gaseous guardian's gas | particles (M10+) | `guardian_types/gaseous.cs` |
 | `guardian_creator.dm:184` | the wizard's creator giving its guardian the wizard's team and minion datum (`Dm.NotTranslated`: nobody is a wizard; the deck works for anyone else) | a wizard's tarot deck | the wizard (no package) | `guardian_creator.cs` |
 | `guardian.dm:255-259` | the time stop's signals are registered as tg's; the time stop spell is the wizard's | a summoner casting time stop | the wizard (no package) | `guardian.cs` |
 | `guardian.dm:4`, `generic_dextrous.dm:24` | the floor changer and area creator buttons of the guardian's and the dextrous guardian's HUDs (`Dm.Deferred`, as the other HUDs') | always | multi-z, M10+ | `hud/guardian.cs`, `hud/generic_dextrous.cs` |
@@ -2727,9 +2713,7 @@ resists), the acids (sulfuric, fluorosulfuric, nitric and industrial waste: thei
 metabolism and the waste's spills), `effects/decals/remains.dm` whole (a dead silicon's robot remains), the glowing goo (`mess.dm:113-155`)
 and the caustic sludge (`cleanable/toxic.dm` whole); the strong stomach's and the emagged cleanbot's acid are live.
 
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `components/acid.dm:77`, `:82`, `cleanable/toxic.dm:32`, `:50`, `:65` | the acid's particles (shared particle holders and the particle holder): BYOND particles are not drawn by the client; the overlay shows the acid | acid | particles (the owner's question) | deferred |
+No rows are left: the particles came with the leftovers (LO4, D358).
 
 ## 154. The cyborgs (silicons SI2, D326)
 
@@ -3441,7 +3425,6 @@ slices.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `machinery/stove_component.dm:269`, `coffeemaker.dm:418`, `:670` | the steam particles' position over a pot (BYOND's `/particles` vars are not declared; particles are not drawn) | cooking soup, brewing coffee | the particles | `stove_component.cs`, `coffeemaker.cs` |
 | `components/ingredients_holder.dm:143` | the custom food's filling colour, read from the ingredient's sprite (`icon.GetPixel`; the server reads no tg icon, D104): the filling overlay is not drawn | putting an ingredient on bread, a bun, a pizza base | the client's icons (D104) | `components/ingredients_holder.cs` |
 
 ## 192. The bar (gaps H3, D333)
@@ -3855,7 +3838,6 @@ the jammer's screentip. Leaves:
 | `implants/implant_tacmap.dm` | the tactical map implant and its nuclear operative, leader and off-base kinds: the minimap HUD action and its icons (`/datum/minimap`, the minimap system is not ported) and the operatives' base door denial | the tactical map implant case, the nuclear operatives' implants | the antagonists (D333), with the minimap system | (generated, inert) |
 | `implants/implant_abductor.dm`, `crab17.dm`, `devices/aicard_evil.dm` (with `/obj/item/disk/computer/syndie_ai_upgrade`) | the abductors' recall implant, the crab-17 phone with its checkout machine and the market crash, the syndicate intelliCard and its AI upgrade disk | the abductors, traitors' uplinks | the antagonists after the xenomorphs (D333) | (generated, inert) |
 | `devices/battle_royale.dm`, `implants/implant_battle_royale.dm` | the battle royale: its controller, the royale implanter and remote, the implant that kills its holder outside the zone | an admin event | the admin tooling (M10+) | (generated, inert) |
-| `boombox.dm:118`; `vaporizer.dm:117` | the boombox's floating music notes (`/particles/musical_notes` in a particle holder, `Dm.Deferred`) and the vaporizer's steam (`/particles/smoke/steam`, set but not drawn): DM particles, which the client does not draw | a playing boombox, an EMP'd vaporizer | the client's particles (after the core version) | `game/objects/items/devices/boombox/boombox.cs`, `vaporizer.cs` |
 | `implantchair.dm:195` | the neural imprinter's brainwash (`brainwash()`, `Dm.NotTranslated`) | an admin-spawned brainwashing chair | the antagonists (D333), with the brainwashed | `game/objects/items/implants/implantchair.cs` |
 | `pressureplates.dm:41` | the pressure plate's "pp_overlay" picture on the floor tile that hides it (DV529: an `/image` has no `ref()` in the port, and the undertile element is keyed by its arguments' refs) | a plate under a floor tile | an image ref in the shim (object-model.md section 3) | `game/objects/items/devices/pressureplates.cs` |
 
@@ -3942,7 +3924,6 @@ shock absorber and the advanced EMP shield modules. Leaves:
 |---|---|---|---|---|
 | `mod_types.dm:23-25`, `mod_control.dm:109`, `:619` (TEMPORARY SEAM, D132; narrowed by gaps MO2) | the space ninja's modules (`modules_ninja.dm` but the cloaking module, the antagonists', D333: the ninja cloak, the camera vision welding module, the hacker, the weapon recall, the adrenaline boost, the energy net, the EMP pulse and the reinforced DNA lock) are inert: a pre-equipped suit is made without them, a theme's inbuilt one is not installed, and `install` refuses one by hand with tg's "not ported yet" balloon (`InertSeam.MissingInitialize`), so that an inert type never runs as the base module (every other module file is live since gaps MO2, section 222) | the space ninja's suits (the ninja's and the empty ninja kind), the administrative suit (its ninja cloak), a module put into a suit | the ninja (M10+) | `mod_types.cs`, `mod_control.cs`; `Gaps/ModsuitsMO1Tests` and `Gaps/ModsuitsMO2MetaTests` pin it |
 | `mod_core.dm:501-656`, `mod_types.dm:18` (TEMPORARY SEAM, D132) | the soul shard core and its wizard kind (`/obj/item/mod/core/soul`, `soul/wizard`, inert): its charge is its wearer's sanity, and its soulstone and its backlash read the cult, heretic and wizard antagonists; a pre-equipped suit with it (the wizard's enchanted suit) is made coreless rather than run it as the base core | the wizard's enchanted suit (the spellbook, an admin), the soul shard core's crafting recipe | the antagonists (D333) | (generated, inert); `mod_types.cs` |
-| `mod_core.dm:478` | the lavaland core's pollen (`/particles/pollen/modsuit` on the wearer, `Dm.Deferred`): DM particles, which the client does not draw (the flowers it grows are translated) | an active suit with the plasma flower core | the client's particles (after the core version) | `modules/mod/mod_core.cs` |
 | `mod_clothes.dm:19`, `:44` | the mesh texture the MOD helmet and chestplate draw on the head and chest (`/datum/element/equipment_bodypart_texture`, `Dm.Deferred`; as the space suits', section 1) | every MOD helmet and chestplate | M10+ (bodypart textures) | `modules/mod/mod_clothes.cs` |
 | `mod_clothes.dm:51` | `handle_cerulean_modsuit` (`Dm.NotTranslated`): the Cerulean species' modsuit icon, cut and blended on the server (icon procs), read only by `cerulean_update_icons.dm` | a Cerulean in a MODsuit (the species is not ported) | M10+ (species) | `modules/mod/mod_clothes.cs` |
 | `modules_general.dm:983` | the fishing glove's examine names the rod where tg draws its picture (`icon2html`): the 3D client's chat is text | examining the module | chat icons (M10+) | `modules/mod/modules/modules_general.cs` |
@@ -4022,7 +4003,6 @@ counts its `3 SECONDS` (30 deciseconds) to kill down by seconds (a victim is era
 `pixel_x` from `base_pixel_y`, and the disposal selector's first tag is a destination's name (`Initialize`, `:387`), which no sorting
 junction matches (the port keeps NONE, which routes and shows the same, until a destination is picked). Leaves:
 | `modules_ninja.dm:60-1020` | the space ninja's modules (the advanced cloak, the camera vision welding module, the star dispenser and its stamina stars, the hacker with its `ninjadrain_act` procs, the weapon recall, the reinforced DNA lock, the EMP pulse, the ninja status readout, the energy net, the adrenaline boost): inert, the D132 seam (section 219) keeps them out of a suit | the ninja's suits, the administrative suit's cloak, a module put into a suit | the ninja (M10+, D333) | `modules/mod/modules/modules_ninja.cs` (PARTIAL); (generated, inert) |
-| `modules_supply.dm:778` | the mining micromissile's impact particles (`spawn_particles`, `/particles/...`, `Dm.Deferred`): DM particles, which the client does not draw (the missile's damage and mining are translated) | a sphere-mode missile hitting something | the client's particles (after the core version) | `modules/mod/modules/modules_supply.cs` |
 | `modules_maint.dm:89` | the springlock's achievement (`give_award(/datum/award/achievement/misc/springlock)`, `Dm.Deferred`) | a springlock snapping shut on its wearer | the achievements (D332) | `modules/mod/modules/modules_maint.cs` |
 | `module_kinesis.dm:80-92` | the kinesis drag: the cursor catcher's `given_turf` stays null in the first-person client (DV98), so a grabbed object floats where it was grabbed (with its beam, glow and hum) until it is thrown or let go | a kinesis module grabbing something | DV98 (the cursor catcher's 3D aim) | `modules/mod/modules/module_kinesis.cs` |
 
@@ -4426,7 +4406,6 @@ SSprocessing even when it started on the fast one. Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `explorer_gear.dm:203` | the bone armour's drake mesh on the chest (`equipment_bodypart_texture` is not ported) | the bone armour worn | M10+ | `modules/mining/equipment/explorer_gear.cs` |
-| `bileworm_actions.dm:203` | the bile splash's goop particles (the particle holder is not ported) | a bile glob's impact | M10+ | `basic/lavaland/bileworm/bileworm_actions.cs` |
 | `goliath.dm:186`, `tentacle.dm:102`, `watcher.dm:72`, `legion.dm:95`, `legion_brood.dm:130`, `brimdemon.dm:65`, `lobstrosity.dm:70`, `_bileworm.dm:65`, `bileworm_actions.dm:179`, `:247` | the fauna's emissive glows in the dark (DV12) | always | DV12 | the mirror files |
 | the fauna's 3D models | the goliaths, watchers, legions, hivelords, basilisks, brimdemons, bileworms, lobstrosities and the node drone keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 241. Climb in, the MOD drill and the lizards' limbs (gaps FX1, D355)
@@ -5017,6 +4996,6 @@ the chisel's shaping). Every particle holder or particle set made elsewhere is d
 | `greyscale_modify_menu.dm:190`, `:208`, `:217` | the unlocked menu's reload of a configuration from disk, its icon saved to `tmp/`, its auto-refresh (an admin's view-variables menu) | an admin's colour menu | owner-deferred (the admin var edit) | `modules/admin/greyscale_modify_menu.cs` |
 | `greyscale_modify_menu.dm:299-316` | the full preview's steps (`GenerateDebug`), the preview's direction (DV686: the kit's icons have no direction) | the Full Preview box | never as such (D104) | `Interfaces/GreyscaleModifyMenu.cs` |
 | `greyscale_modify_menu.dm:354` | the spray can's subtype (the GAGS recolouring component) | spraying a recolourable item | with the component | (generated, inert) |
-| (client) | a particle's icon state picked per particle from a weighted list; generator values (`generator()`); BYOND's `drift`, `bound1`, `bound2`, `gradient`, `color_change`, `transform` | any particle set | never as such (DV687) | `Render/ParticleEmitter.cs` |
+| (client) | BYOND's `gradient` and `color_change` (a colour that runs along a gradient, or a `num` colour generator: the rainbow slime's) and the set's `transform`; the icon state per particle, the generators, the drift and the bounds are drawn since the leftovers (LO4) | a particle set with a gradient or a transform | never as such (DV687) | `Render/ParticleEmitter.cs` |
 | `concrete_walls.dm:118` | the hexacrete wall's rust (r_wall's `rust_turf`, a live-partial row) | a heretic's rust | M10+ | (generated stub) |
 

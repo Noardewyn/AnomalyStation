@@ -78,12 +78,13 @@ public partial class datum_element_can_shatter : datum_element
         if (!Dm.truthy(Waiting.NoSleep(hit_atom.CanPass(source, get_dir(source, hit_atom))))) //Object is too dense to fall apart on
             scatter_turf = get_turf(source);
 
+        generator scatter_gen = Dm.generator(GEN_CIRCLE, 0, 48, NORMAL_RAND);
         foreach (obj_item scattered_item in Dm.each<obj_item>(source.contents))
         {
             Waiting.NoSleep(scattered_item.forceMove(scatter_turf));
-            (float x, float y) scatter_vector = circle_normal_rand(0, 48);
-            scattered_item.pixel_x = scatter_vector.x;
-            scattered_item.pixel_y = scatter_vector.y;
+            DmList scatter_vector = (DmList)scatter_gen.Rand();
+            scattered_item.pixel_x = Dm.num(scatter_vector[1]);
+            scattered_item.pixel_y = Dm.num(scatter_vector[2]);
         }
 
         for (int iteration = 1; iteration <= Dm.num(number_of_shards); iteration++)
@@ -101,18 +102,6 @@ public partial class datum_element_can_shatter : datum_element
         }
         else
             qdel(source);
-    }
-
-    // BYOND's generator(GEN_CIRCLE, low, high, NORMAL_RAND).Rand(), as OpenDream draws it (OpenDreamShared/Dream/Generator.cs): a uniform
-    // angle in degrees passed to cos and sin as radians, and a radius from a normal of mean (low + high) / 2 and deviation (high - low) / 6,
-    // clamped to [low, high].
-    private static (float x, float y) circle_normal_rand(float low, float high)
-    {
-        Rng rng = World.Current.Rng;
-        float theta = rng.NextFloat() * 360f;
-        double gaussian = Math.Sqrt(-2.0 * Math.Log(1.0 - rng.NextFloat())) * Math.Cos(2.0 * Math.PI * rng.NextFloat());
-        float r = (float)Math.Clamp((low + high) / 2.0 + gaussian * (high - low) / 6.0, low, high);
-        return (MathF.Cos(theta) * r, MathF.Sin(theta) * r);
     }
 
     // tg: code/datums/elements/can_shatter.dm:79

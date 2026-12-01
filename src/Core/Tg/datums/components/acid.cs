@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI1c, D326: the acid the robot remains need). The acid's particles are deferred leaves, as the burning
-// component's (particles are a client visual not drawn yet); the overlay shows the acid. The var block is generated (D111).
+// The whole file (silicons SI1c, D326: the acid the robot remains need), with the acid's bubbling particles, which the client draws
+// (DV687). The var block is generated (D111).
 
 public partial class datum_controller_global_vars
 {
@@ -96,17 +96,14 @@ public partial class datum_component_acid : datum_component
         {
             if (ismovable(parent))
             {
-                // movable_parent.add_shared_particles(acid_particles, "[acid_particles]_[isitem(parent)]", isitem(parent) ? NONE :
-                // PARTICLE_ATTACH_MOB): particles (a client visual) are not drawn yet; the overlay shows the acid.
-                Dm.Deferred("code/datums/components/acid.dm:77", "Initialize: the acid particles (add_shared_particles, a client visual) (M10+)");
+                atom_movable movable_parent = (atom_movable)parent;
+                movable_parent.add_shared_particles(acid_particles, Dm.text("[]_[]", acid_particles, isitem(parent) ? 1 : 0), isitem(parent) ? NONE : PARTICLE_ATTACH_MOB);
                 particle_type = acid_particles as Type;
             }
             else
             {
                 // acid particles look pretty bad when they stack on mobs, so that behavior is not wanted for items
-                // particle_effect = new(atom_parent, acid_particles, ...): the particle holder (game/objects/effects/particle_holder.dm)
-                // is a skeleton (particles, a client visual).
-                Dm.Deferred("code/datums/components/acid.dm:82", "Initialize: the acid particle holder of a turf (particles, a client visual) (M10+)");
+                particle_effect = Dm.@new<obj_effect_abstract_particle_holder>(atom_parent, acid_particles, isitem(atom_parent) ? NONE : PARTICLE_ATTACH_MOB);
             }
         }
         START_PROCESSING(SSacid, this);
@@ -123,7 +120,8 @@ public partial class datum_component_acid : datum_component
             QDEL_NULL(ref particle_effect);
         if (ismovable(parent) && particle_type != null)
         {
-            // movable_parent.remove_shared_particles("[particle_type]_[isitem(parent)]"): see Initialize's deferred leaf.
+            atom_movable movable_parent = (atom_movable)parent;
+            movable_parent.remove_shared_particles(Dm.text("[]_[]", particle_type, isitem(parent) ? 1 : 0));
         }
         process_effect = null;
         return base.Destroy(force);

@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 311 | 225 | 191 | 0 | 0 | 5 | 732 |
-| `live-partial.txt` rows | 157 | 156 | 29 | 0 | 0 | 0 | 342 |
-| `not-translated.md` rows | 215 | 370 | 175 | 0 | 455 | 0 | 1215 |
+| `Dm.Deferred` sites | 209 | 225 | 191 | 0 | 0 | 5 | 630 |
+| `live-partial.txt` rows | 100 | 156 | 29 | 0 | 0 | 0 | 285 |
+| `not-translated.md` rows | 194 | 370 | 175 | 0 | 438 | 0 | 1177 |
 | inert types of PORT-CHECKLIST rows, D356's items | 9 | 7 | 1 | 0 | 0 | 0 | 17 |
-| All | 692 | 758 | 396 | 0 | 455 | 5 | 2306 |
+| All | 512 | 758 | 396 | 0 | 438 | 5 | 2109 |
 
-Counted after LO1 and LO2 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
-LO23); before LO1 and LO2 the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO3 to LO29 (LO21 and LO22 moved to
+Counted after LO1 to LO4 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
+even when it names several sites; a live-partial row is one proc. The A items left are in LO5 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -62,7 +62,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO0 | The register cleanup: the stale rows (D) and the drifted lines (**done**, section 8) | 408 rows | 2 h | no |
 | LO2 | Screentips of the world: machines, structures, turfs, components (**done**, section 8) | 77 | 4 h | yes |
 | LO3 | Screentips of the items (**done**, section 8) | 92 | 4 h | yes |
-| LO4 | Particles: `generator()` and the deferred particle holders | 98 | 4 h | yes |
+| LO4 | Particles: `generator()` and the deferred particle holders (**done**, section 8) | 98 | 4 h | yes |
 | LO5 | Clothing and inventory elements | 33 | 4 h | yes |
 | LO6 | Structure and turf elements, wall clicks, falling tools, water | 38 | 4 h | yes |
 | LO7 | Atmospherics and engineering machines: pipe gas colours, canisters, the suit storage unit, wires, headsets | 29 | 4 h | yes |
@@ -724,3 +724,37 @@ inventory lost 80 items and reclassified 2; `not-translated.md` lost 19 rows and
 unregistered pair, and tg's labels); server `ItemScreentipsGameplayTests` (the held-item strip of a transfer valve with a tank and of
 a jumpsuit, each alt-click doing what it names, and a welder over rods). The port status's example of a type with a deferred stub is
 the photo (`PortStatusTests`), the bedsheet's stubs being gone.
+
+**LO4, the particles (2026-12-01).** BYOND's `generator()` is the shim's `/generator` (`DmShim/generator.cs`: the `num`, `vector`, `box`,
+`color`, `circle`, `sphere`, `square` and `cube` shapes with the four distributions, `Rand()` from the world RNG, nothing drawn when one
+is made), and the types converter writes `generator()` as `Dm.generator` (`CSharpValues.Call`), so the 72 generated initializers of the
+particle sets are live. A set's generators travel with it (protocol version 102, `protocol.md` section 105: a JSON object per generator,
+the bounds too), and the client draws each particle's values from them with the server's own sums (`GeneratorSpec`), picks each
+particle's icon state by its weight, adds the drift every tick and ends a particle past the bounds (`ParticleSet`, `ParticleSim`: BYOND's
+ticks run as continuous time, one MultiMesh of camera-facing quads per set, DV810). The things the map renderer draws and the turfs now
+draw their sets too (`MapRenderer.Particles.cs`), as the entity layer's do, up to four sets a picture, and a set that leaves a picture
+lets its particles end their lives (a breath's fog, a missile's impact). The sites: the coffee makers' and the stove's steam with their
+positions over the pot, the cold breath's fog at the mouth (`emit_breath_particle`, turned by the breather's dir), the burning smoke of
+an object (the burning component, on a movable and on a turf) and of a body burnt past 100 by a shock (taken away ten seconds on), the
+acid's bubbles (on a movable and on a turf) and the industrial waste's, the food's stink lines, the wet stacks' drops, the dead
+mushroomperson's pollen (and its removal when the mushrooms sprout, a line the port had dropped), the boombox's notes, the lavaland MOD
+core's pollen, the gravity field tile's motes, the bileworm's bile splash, the gaseous guardian's gas cloud in its gas's colour (the
+client tints a holder's particles by the holder's colour), the micromissile's impact with its box generators, the pollinating tray's
+pollen and the bee smoker's smoke (not-translated section 119), and proto-nitrate's nuclear particles (`fire_nuclear_particle`, a live
+projectile). The spark's light middleman is made, and its fade (`decay_in`) is sent with the spark's light (a light state's fade,
+protocol version 102) and played by the client's lamp along tg's curve (DV688). `can_shatter` draws its scatter from the shim's
+generator. Reclassified: section 107's cigarette row, stale since main's `a1f52fe4` (D, `cigarettes.cs`, `Render/ParticleEmitter.cs`).
+`not-translated.md` lost 19 rows (sections 1, 31, 94, 102, 107, 119, 139, 153, 191, 216, 219, 222, 235; two sections are closed with a
+line), and section 258's client row is narrowed to BYOND's gradient, colour change and transform; the inventory lost its 97 LO4 items
+and 17 SITE rows of the closed register rows. Kept from tg: `set_wet_stacks(0)` removes the wet stacks without `cache_stacks`, so their
+drops stay until another update (tg's drying through `adjust_stacks` takes them away). Kept from tg too: the cold breath's fog never
+shows, because `handle_breath_temperature` returns when the breath is above `cold_level_1` *or* below `heat_level_1` (`_lungs.dm:798`),
+which every temperature is, so its cold and hot breath (the damage, the lung damage, the messages and the fog) never run in the snapshot;
+`emit_breath_particle` is translated and works when called. Turning the guard into tg's evident `&&` would start the breath's cold and heat
+damage too, so it waits for the owner. Tests: core `ParticleGeneratorTests` (every shape
+and distribution in its bounds, the distributions' lean, no draw when made, tg's sets hold their generators), `ParticleHolderTests` (the
+coffee maker's steam while it brews, a sweep over the sites, the wet drops, the breath guard's pin); server `ParticleGameplayTests` (a shocked, badly burnt
+body's smoke and a brewing coffee maker's steam with its generator reach a joined player), `ProtocolV102ParticleGeneratorTests`. A pin of the stream moved: the Outpost's round test (Meta) asked every lamp to be lit, but tg breaks a mapped tube now and then as
+the map loads (`prob(2)`), and the new particle objects shift which; it now allows tg's broken tubes (at most two) and asks the others to be lit
+(`OutpostRoundTests`). The protocol change needs a release (`tools/release.sh`): until then `Anomaly.Protocol` builds with ANOMVER01 and
+`BuildInfoTests.TheVersionNamesTheProtocolItSpeaks` fails, as `docs/versioning.md` says.

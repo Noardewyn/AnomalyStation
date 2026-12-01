@@ -225,7 +225,10 @@ public static class ProtocolVersion
     /// Version 101, also (DV703): the own motion parameters' handhold flags byte has bit 8, Turn around's ask to turn the own view
     /// (<c>MotionParams.TurnSeq</c>, <c>TurnYaw</c>), a number and a compass yaw after the pulled world id; the radial's Turn around (a
     /// ContextPick) on a standing body.
-    public const ushort Current = 101;
+    /// Version 102 (DV687, DV688; docs/ai/specs/protocol.md section 105): a particle set's var may be a generator (BYOND's generator(): its type,
+    /// extremes and distribution as a JSON object), from which the client draws each particle's value; a light state's flags byte has bit 2, the
+    /// fade, followed by its length in deciseconds (a spark's light fading out).
+    public const ushort Current = 102;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

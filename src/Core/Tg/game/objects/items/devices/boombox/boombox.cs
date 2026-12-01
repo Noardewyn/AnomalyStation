@@ -12,9 +12,8 @@ namespace Anomaly.Core.Tg;
 // Gaps DV2 (D333): the file whole. The Nanomusic boombox: a music tape put
 // in, played, stopped and ejected from its radial (tg's tape recorder icons), the tape's song a looping sound on the jukebox channel
 // (music.dm's `/datum/looping_sound/boombox` kinds), the "boombox_on" picture while it plays, worn in hand or on the shoulder
-// (Alt-Right-click; the "boombox_swag" in-hand state) and dragged up like a crate. Left (not-translated.md 216): the music notes
-// floating over it (`/particles/musical_notes` in a particle holder: DM particles, which the client does not draw). The var block is
-// generated (D111).
+// (Alt-Right-click; the "boombox_swag" in-hand state) and dragged up like a crate, the music notes floating over it while it plays
+// (`/particles/musical_notes` in a particle holder, which the client draws, DV687). The var block is generated (D111).
 
 // tg: code/game/objects/items/devices/boombox/boombox.dm:1
 public partial class obj_item_boombox : obj_item
@@ -159,8 +158,7 @@ public partial class obj_item_boombox : obj_item
                 return null;
             }
             boombox_audio = tapedeck.song_inside as datum_looping_sound;
-            // music_particles = new (src, /particles/musical_notes, PARTICLE_ATTACH_MOB): the floating notes (DM particles, not-translated.md 216)
-            Dm.Deferred("code/game/objects/items/devices/boombox/boombox.dm:118", "display_radial_menu: the musical notes particles (the client draws no DM particles)");
+            music_particles = Dm.@new<obj_effect_abstract_particle_holder>(this, typeof(particles_musical_notes), PARTICLE_ATTACH_MOB);
             boombox_audio.start();
             icon_state = "boombox_on";
             update_appearance();

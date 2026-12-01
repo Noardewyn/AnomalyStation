@@ -10,9 +10,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M4b slice 3 (fire and plasma): the whole file (the reactions' factor texts, init_factors, are reaction_factors.cs, M7 slice T3).
-// Deferred leaves: the radiation pulses of the tritium fire and the proto-nitrate
-// responses (radiation, a later milestone), halon's resin foam (fluids and foam, M5), proto-nitrate's nuclear particles
-// and hallucination pulse (later milestones), and the condensation's wash of the tile (the cleaning code, M5).
 
 //Most other defines used in reactions are located in ..\__DEFINES\reactions.dm
 // #define SET_REACTION_RESULTS(amount) air.reaction_results[type] = amount  (expanded inline, rules 11.1)
@@ -1321,8 +1318,8 @@ public partial class datum_gas_reaction_standard_proto_nitrate_bz_response : dat
             dot |= VOLATILE_REACTION;
             ///How many nuclear particles will fire in this reaction.
             float nuclear_particle_amount = min(round(consumed_amount / PN_BZASE_NUCLEAR_PARTICLE_DIVISOR), PN_BZASE_NUCLEAR_PARTICLE_MAXIMUM);
-            // for(var/i in 1 to nuclear_particle_amount) location.fire_nuclear_particle(): the nuclear particle is a projectile
-            Dm.Deferred("code/modules/atmospherics/gasmixtures/reactions.dm:1196", "react: proto-nitrate's BZ response nuclear particles (fire_nuclear_particle: projectiles, M10+)");
+            for (int i = 1; i <= nuclear_particle_amount; i++)
+                await location.fire_nuclear_particle();
             radiation_pulse(location, max_range: min(sqrt(consumed_amount - nuclear_particle_amount * PN_BZASE_NUCLEAR_PARTICLE_RADIATION_ENERGY_CONVERSION) / PN_BZASE_RAD_RANGE_DIVISOR, GAS_REACTION_MAXIMUM_RADIATION_PULSE_RANGE), threshold: PN_BZASE_RAD_THRESHOLD);
             await visible_hallucination_pulse(location as atom, 1, consumed_amount * 2 * SECONDS);
         }

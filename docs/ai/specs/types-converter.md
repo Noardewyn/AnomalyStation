@@ -216,7 +216,7 @@ Each declared var's C# type is fixed by the first matching rule:
 | `list(...)`, `alist(...)` | `Dm.list(...)` and `Dm.alist(...)`, with `Dm.kv(key, value)` for associations (rules 6.1) |
 | `new /x(args)` | `Dm.@new<x>(args)`; `Dm.list()` or `Dm.list_n(n)` for `/list` |
 | `var/L[a][b]` | `Dm.@new<DmList>(a, b)` |
-| `matrix()`, `file(x)` | `Dm.matrix()`, `Dm.file(x)` |
+| `matrix()`, `file(x)`, `generator(...)` | `Dm.matrix()`, `Dm.file(x)`, `Dm.generator(...)` |
 
 - **Define names are lost** in the folding (`layer = 2.9f` where tg writes `BELOW_OBJ_LAYER`). This is acceptable in data
   (rules 10.2); proc code keeps symbolic defines.
@@ -247,15 +247,14 @@ Each declared var's C# type is fixed by the first matching rule:
     - `new /list` (`cam_hotkeys`, `grenades`, `smoke_effects`);
     - the dimensional lists of generated types (`drone_overlays`, `genetic_makeup_buffer`, `stack_list`);
     - every `matrix()` (the mineral, rock, cliff and basalt turfs' `transform`);
-    - `file()` (`SSdiscord.notify_file`, and the font and tgui asset lists of `/datum/asset/simple/*`).
+    - `file()` (`SSdiscord.notify_file`, and the font and tgui asset lists of `/datum/asset/simple/*`);
+    - every `generator()` of the `/particles` subtypes (since the particles' leftovers, D358: the shim's `/generator`).
   - **In hand-written classes**, which keep their own initializers: `/datum/hud.screen_groups`, the DNA's
     `mutation_index` and `default_mutation_genes`, `/client.selected_target` and `/mob/living/carbon.overlays_standing`.
   - **Deferred**:
     - `/datum/component/sign_language.omissions = new /regex(...)`: `/regex` has no class (Skip);
     - `/datum/controller/subsystem/materials.base_stack_recipes`: a list of `new /datum/stack_recipe(...)` with named
       arguments.
-  - **No member** (a `// GAP(types)` line; the report counts 160): every `generator()` of the `/particles` subtypes, whose
-    BYOND vars (`position`, `drift`, `spin`, ...) the `particles.builtin.cs` skeleton does not declare yet.
   - **Hand-written initializers** (a `// GAP(types)` line in the complement, 57): the list vars that the hand-written
     `SSjob`, `SSair`, `SSmapping`, `SSspatial_grid`, `SSicon_smooth`, `SSgreyscale`, `/client` and `/mob` do not declare.
     The hand-written class has its own `dm_init_vars`, so the generated complement cannot add one; that class's owner

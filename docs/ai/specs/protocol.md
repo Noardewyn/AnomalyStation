@@ -3280,7 +3280,7 @@ An appearance entry (section 3) gains the presence bit 18, `particles`: a table 
 the JSON of the atom's BYOND particle set (`Anomaly.Server.Replication.ParticleSets`): `icon` (the file), `states` (each icon state and
 its weight), `color` (`#rrggbbaa`), the numbers `width`, `height`, `count`, `spawning`, `lifespan`, `fade`, `fadein`, `friction`,
 `rotation`, `spin`, and the vectors `position`, `velocity`, `gravity`, `drift`, `scale`, `grow` (an array of up to three numbers, or
-one number for all axes). A var that is unset or a generator is left out; a set whose JSON passes 1024 bytes is not sent. tg keeps a
+one number for all axes). A var that is unset is left out (a generator too, until version 102: section 105); a set whose JSON passes 1024 bytes is not sent. tg keeps a
 particle set on a particle holder in its parent's vis_contents, so it arrives as an overlay entry of the parent's picture. The client
 (`ParticleSet`, `Render/ParticleEmitter.cs`) draws it at the picture's middle, BYOND's ticks read as deciseconds and its pixels as tg
 pixels of a 2 m tile.
@@ -3582,3 +3582,22 @@ view does. A standing body no player steers is turned by the server itself. Turn
 the radial's Turn over (section 98).
 
 Tests: `Protocol/ProtocolV101TurnTests`, `Protocol/CodecV2Tests`, `Integration/TurnAroundGameplayTests` (server).
+
+## 105. Version 102 (DV687, DV688, DV810: the particles' generators, a spark's light fade)
+
+A particle set's JSON (section 95) may hold a generator wherever BYOND allows one (`position`, `velocity`, `scale`, `grow`, `rotation`,
+`spin`, `lifespan`, `fade`, `fadein`, `friction`, `color`, and the `drift` drawn every tick): an object `{"gen": type, "a": extreme,
+"b": extreme, "rand": distribution}`, the type one of BYOND's `num`, `vector`, `box`, `color`, `circle`, `sphere`, `square`, `cube`, an
+extreme a number or an array of up to three numbers (a `color` generator's extremes are its colour texts), the distribution 0 to 3
+(`UNIFORM_RAND`, `NORMAL_RAND`, `LINEAR_RAND`, `SQUARE_RAND`). The set also carries `bound1` and `bound2`. The client draws each
+particle's values from the generators (`Anomaly.Core.DmShim.GeneratorSpec`, the server's own sums), picks each particle's icon state from
+the weighted `states`, adds the drift every tick and ends a particle past the bounds (`ParticleSet`, `ParticleSim`,
+`Render/ParticleEmitter.cs`). The things the map renderer draws and the turfs draw their sets too (`MapRenderer.Particles.cs`), as the
+entity layer's do; a picture draws up to four sets, and a set that leaves the picture lets its particles end their lives.
+
+A light state's flags byte (section 13) gains bit 2, the fade, followed by `[u8 deciseconds]` after the flags byte: the light fades out over
+that time from when the client first sees it with it (tg's spark, whose middleman's light falls to 220 over 0.4 s and then to 0 with a
+circular ease in; under 0.7 s straight to 0; `LightFade`). A fade of 0 with the bit, or a flags byte with a bit past 2, is refused.
+
+Tests: `Protocol/ProtocolV102ParticleGeneratorTests`, `Integration/ParticleGameplayTests` (server); `Particles/ParticleGeneratorTests`,
+`Particles/ParticleHolderTests` (core).

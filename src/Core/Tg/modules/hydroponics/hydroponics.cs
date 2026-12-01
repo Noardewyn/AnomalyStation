@@ -158,7 +158,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             qdel(myseed);
             myseed = null;
         }
-        // remove_shared_particles(/particles/pollen): particles are not ported
+        remove_shared_particles(typeof(particles_pollen));
         qdel(current_soil);
         current_soil = null;
         return base.Destroy(force);
@@ -566,7 +566,8 @@ public partial class obj_machinery_hydroponics : obj_machinery
             gene.on_plant_in_tray(this, myseed);
         age = 0;
         update_appearance();
-        // if(isnull(myseed)) remove_shared_particles(/particles/pollen): particles are not ported
+        if (myseed == null)
+            remove_shared_particles(typeof(particles_pollen));
     }
 
     /*
@@ -954,7 +955,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         lastproduce = 0;
         if (Dm.truthy(_listen_lookup?[COMSIG_HYDROTRAY_PLANT_DEATH]))
             _SendSignal(COMSIG_HYDROTRAY_PLANT_DEATH, Dm.list(this));
-        // remove_shared_particles(/particles/pollen): particles are not ported. We shouldn't look like we're pollenating if we're dead.
+        remove_shared_particles(typeof(particles_pollen)); // We shouldn't look like we're pollenating if we're dead.
         if (Dm.truthy(update_icon))
             update_appearance();
     }
@@ -982,12 +983,13 @@ public partial class obj_machinery_hydroponics : obj_machinery
                     T.myseed.set_instability(Dm.round(T.myseed.instability + (1f / 10) * (myseed.instability - T.myseed.instability)));
                 T.myseed.set_yield(Dm.round(T.myseed.yield + (1f / 2) * (myseed.yield - T.myseed.yield)));
                 being_pollinated = TRUE;
-                // add_shared_particles(/particles/pollen): particles are not ported
+                add_shared_particles(typeof(particles_pollen));
                 if (myseed.instability >= 20 && prob(70) && Dm.truthy(length(T.myseed.reagents_add)))
                     myseed.perform_reagent_pollination(T.myseed);
             }
         }
-        // if(!being_pollinated) remove_shared_particles(/particles/pollen): particles are not ported
+        if (!Dm.truthy(being_pollinated))
+            remove_shared_particles(typeof(particles_pollen));
     }
 
     /**

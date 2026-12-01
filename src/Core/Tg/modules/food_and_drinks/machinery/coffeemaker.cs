@@ -568,9 +568,7 @@ public partial class obj_machinery_coffeemaker : obj_machinery
         }
 
         obj_effect_abstract_shared_particle_holder smoke_particles = add_shared_particles(typeof(particles_smoke_steam_mild), "smoke_coffeemaker") as obj_effect_abstract_shared_particle_holder;
-        // smoke_particles.particles.position = list(-6, 0, 0): BYOND's /particles vars are not declared (particles.builtin.cs) and
-        // particles are not drawn
-        Dm.Deferred("code/modules/food_and_drinks/machinery/coffeemaker.dm:418", "toggle_steam: the steam particles' position over the pot (BYOND's /particles vars are not declared; particles are not drawn)");
+        ((particles)smoke_particles.particles).position = Dm.list(-6, 0, 0);
     }
 
     // tg: code/modules/food_and_drinks/machinery/coffeemaker.dm:420
@@ -871,9 +869,7 @@ public partial class obj_machinery_coffeemaker_impressa : obj_machinery_coffeema
         }
 
         obj_effect_abstract_shared_particle_holder smoke_particles = add_shared_particles(typeof(particles_smoke_steam_mild), "smoke_impressa") as obj_effect_abstract_shared_particle_holder;
-        // smoke_particles.particles.position = list(-2, 1, 0): BYOND's /particles vars are not declared (particles.builtin.cs) and
-        // particles are not drawn
-        Dm.Deferred("code/modules/food_and_drinks/machinery/coffeemaker.dm:670", "toggle_steam: the steam particles' position over the impressa's pot (BYOND's /particles vars are not declared; particles are not drawn)");
+        ((particles)smoke_particles.particles).position = Dm.list(-2, 1, 0);
     }
 
     // tg: code/modules/food_and_drinks/machinery/coffeemaker.dm:672

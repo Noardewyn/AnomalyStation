@@ -9,9 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps J3, D298): matches, cigarettes, cigars, pipes, butts and rolling paper; the e-cigarette since gaps OD1 (D333). Left: the smoke
-// particles (no particle holder drawn), the choking on a cigarette (the choke status effect), the cigarette eater's achievement. The var
-// blocks are generated.
+// PARTIAL (gaps J3, D298): matches, cigarettes, cigars, pipes, butts and rolling paper; the e-cigarette since gaps OD1 (D333); the smoke
+// particles, which the client draws (DV687). Left: the choking on a cigarette (the choke status effect), the cigarette eater's
+// achievement. The var blocks are generated.
 
 ///////////
 //MATCHES//

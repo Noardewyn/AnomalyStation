@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (M5 slice 1: sparks of damage, the door's spark system and the light tube's). The var blocks are generated
-// (D111). The light middleman (modules/lighting/light_middleman.dm: the spark's light intercepted through a render source
-// and faded with animate) is a deferred leaf: the client's light grid draws the spark's own light (D24).
+// (D111). The light middleman (modules/lighting/light_middleman.dm) intercepts nothing (DV688): the spark's light fade it animates is
+// sent with the spark's own light, which the client fades.
 
 /////////////////////////////////////////////
 //SPARK SYSTEM (like steam system)
@@ -67,9 +67,8 @@ public partial class obj_effect_particle_effect_sparks : obj_effect_particle_eff
         base.Initialize(mapload, __extra);
         if (Dm.truthy(animated))
         {
-            // middleman = new(src, "sparks"); middleman.being_overriding_light(): the light middleman (render-source light
-            // interception, light_middleman.dm) is not translated; the client draws the spark's light from its light vars (D24).
-            Dm.Deferred("code/game/objects/effects/effect_system/effects_sparks.dm:33", "Initialize: the spark's light middleman (its light's fade; client lighting, D24) (M10+)");
+            middleman = Dm.@new<datum_light_middleman>(this, "sparks");
+            middleman.being_overriding_light();
         }
         return INITIALIZE_HINT_LATELOAD;
     }
@@ -105,9 +104,11 @@ public partial class obj_effect_particle_effect_sparks : obj_effect_particle_eff
         delete_timer_id = (_addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), (time > GC_FILTER_QUEUE ? (object)WEAKREF(this) : this)), time, TIMER_STOPPABLE, file: "code/game/objects/effects/effect_system/effects_sparks.dm", line: 55));
         if (!Dm.truthy(animated))
             return;
-        // var/obj/effect/abstract/main_light = middleman.primary_intercept and its animate() fade (:58-66): the light
-        // middleman is not translated (Initialize's deferred leaf); the spark's light ends with the spark.
-        Dm.Deferred("code/game/objects/effects/effect_system/effects_sparks.dm:58", "decay_in: the fade of the spark's light through its middleman (client lighting, D24) (M10+)");
+        // var/obj/effect/abstract/main_light = middleman.primary_intercept, and its fade: animate(main_light, alpha = 220, time = 0.4 SECONDS),
+        // then to 0 over the rest of decay_time with CIRCULAR_EASING | EASE_IN, or straight to 0 when decay_time is under 0.7 SECONDS
+        // (:58-66). DEVIATION(DV688): the client fades the spark's own light along that curve over decay_time, sent with the light.
+        if (middleman?.parent != null)
+            middleman.parent.dm_light_fade = (byte)Math.Clamp((int)MathF.Round(Dm.num(decay_time)), 1, 255);
     }
 
     // tg: code/game/objects/effects/effect_system/effects_sparks.dm:68

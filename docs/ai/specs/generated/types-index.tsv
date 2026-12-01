@@ -20732,7 +20732,7 @@ proc	/datum/component/decomposition	UnregisterFromParent	code/datums/components/
 proc	/datum/component/decomposition	start_timer	code/datums/components/food/decomposition.dm:71		yes	full	proc root
 proc	/datum/component/decomposition	get_time	code/datums/components/food/decomposition.dm:89		yes	full	proc root
 proc	/datum/component/decomposition	remove_timer	code/datums/components/food/decomposition.dm:94		yes	full	proc root
-proc	/datum/component/decomposition	stink_up	code/datums/components/food/decomposition.dm:105		yes	deferred	proc root
+proc	/datum/component/decomposition	stink_up	code/datums/components/food/decomposition.dm:105		yes	full	proc root
 proc	/datum/component/decomposition	decompose	code/datums/components/food/decomposition.dm:114		yes	full	proc root
 proc	/datum/component/decomposition	examine	code/datums/components/food/decomposition.dm:130	source,user,examine_list	yes	full	proc root
 type	/datum/component/edible	/datum/component	code/datums/components/food/edible.dm:18	live	datum_component_edible	1	0
@@ -106596,7 +106596,7 @@ type	/obj/projectile/bullet/c9mm/ap	/obj/projectile/bullet/c9mm	code/modules/pro
 type	/obj/projectile/bullet/c9mm/hp	/obj/projectile/bullet/c9mm	code/modules/projectiles/projectile/bullets/pistol.dm:26	live	obj_projectile_bullet_c9mm_hp	0	0
 type	/obj/projectile/bullet/mining_missile	/obj/projectile/bullet	code/modules/mod/modules/modules_supply.dm:739	live	obj_projectile_bullet_mining_missile	1	0
 proc	/obj/projectile/bullet/mining_missile	on_hit	code/modules/mod/modules/modules_supply.dm:757	target,blocked,pierce_hit	yes	full	proc
-proc	/obj/projectile/bullet/mining_missile	spawn_particles	code/modules/mod/modules/modules_supply.dm:778	target	yes	deferred	proc root
+proc	/obj/projectile/bullet/mining_missile	spawn_particles	code/modules/mod/modules/modules_supply.dm:778	target	yes	full	proc root
 type	/obj/projectile/bullet/arrow	/obj/projectile/bullet	code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:29	live	obj_projectile_bullet_arrow	0	0
 type	/obj/projectile/bullet/arrow/sticky	/obj/projectile/bullet/arrow	code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:60	live	obj_projectile_bullet_arrow_sticky	0	0
 type	/obj/projectile/bullet/arrow/poison	/obj/projectile/bullet/arrow	code/modules/projectiles/guns/ballistic/bows/bow_arrows.dm:89	live	obj_projectile_bullet_arrow_poison	1	0
@@ -111580,7 +111580,7 @@ proc	/client	__gvb_hotkeys_help	interface/interface.dm:105	structured_args	no	-	
 proc	/client	emote_panel	interface/interface.dm:112		yes	full	verb root
 proc	/client	__gvb_emote_panel	interface/interface.dm:112	structured_args	yes	full	proc root
 type	/procpath	/datum	code/__DEFINES/procpath.dm:18	live	procpath	0	0
-type	/generator	/datum	code/__HELPERS/generators.dm:13	none	-	0	0
+type	/generator	/datum	code/__HELPERS/generators.dm:13	none	generator	0	0
 proc	/generator	RandList	code/__HELPERS/generators.dm:13		no	-	proc root
 type	/icon	/datum	code/__HELPERS/icons.dm:206	base	icon	0	0
 proc	/icon	ChangeOpacity	code/__HELPERS/icons.dm:206	opacity	no	-	proc root

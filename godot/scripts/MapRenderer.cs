@@ -401,6 +401,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         foreach ((int x, int y, int z) in cells)
         {
             NoteTurf(x, y, z);
+            NoteParticleCell(x, y, z); // DV687: a turf that gained or lost a particle holder
             // D325: a turf of a level that stands on another is the ceiling of the cell below it; and a wall on the level above joins a wall built or taken down
             // under it, as the corners of the walls beside both do (BlockFaces.WallFace): their chunks, and the neighbours' on this level, are made again
             if (InMap(x, y, z))
@@ -2177,6 +2178,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             _lastScannedTick = _replica.Tick;
             using var probe = Dev.FrameProbe.Scope("map/Scan");
             Scan();
+            ScanParticles(); // DV687: the particles of the static things and the turfs
         }
         using (Dev.FrameProbe.Scope("map/StepAnimations"))
         {

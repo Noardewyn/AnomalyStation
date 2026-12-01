@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps P2 (D298): the whole file (the bee smoker). Its smoke particles are not ported (comments).
+// Gaps P2 (D298): the whole file (the bee smoker), with its smoke particles (the client draws them, DV687).
 
 // tg: code/modules/hydroponics/beekeeping/bee_smoker.dm:4
 public partial class obj_item_bee_smoker : obj_item
@@ -29,7 +29,7 @@ public partial class obj_item_bee_smoker : obj_item
     // tg: code/modules/hydroponics/beekeeping/bee_smoker.dm:28
     public override object Destroy(float? force = null)
     {
-        // remove_shared_particles(/particles/smoke/bee_smoke): particles are not ported
+        remove_shared_particles(typeof(particles_smoke_bee_smoke));
         return base.Destroy(force);
     }
 
@@ -134,13 +134,13 @@ public partial class obj_item_bee_smoker : obj_item
         if (!Dm.truthy(activated))
         {
             beesmoke_loop.stop();
-            // remove_shared_particles(/particles/smoke/bee_smoke): particles are not ported
+            remove_shared_particles(typeof(particles_smoke_bee_smoke));
             STOP_PROCESSING(SSobj, this);
             return;
         }
 
         beesmoke_loop.start();
         START_PROCESSING(SSobj, this);
-        // add_shared_particles(/particles/smoke/bee_smoke): particles are not ported
+        add_shared_particles(typeof(particles_smoke_bee_smoke));
     }
 }

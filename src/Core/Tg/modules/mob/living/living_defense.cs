@@ -556,9 +556,8 @@ public partial class mob_living : mob
             await adjust_fire_loss(shock_damage);
             if (Dm.gt(get_fire_loss(), 100))
             {
-                // add_shared_particles(/particles/smoke/burning) and its removal in 10 seconds (shared_particle_holder.dm:47):
-                // particles are a client visual of a later milestone (M10+)
-                Dm.Deferred("code/modules/mob/living/living_defense.dm:631", "electrocute_act: the burning smoke particles of a badly burnt mob (particles, M10+)");
+                add_shared_particles(typeof(particles_smoke_burning));
+                _addtimer(Dm.@new<datum_callback>(this, nameof(remove_shared_particles), typeof(particles_smoke_burning)), 10 * SECONDS, file: "code/modules/mob/living/living_defense.dm", line: 632);
             }
         }
         else

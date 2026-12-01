@@ -29,7 +29,7 @@ as [SECURITY.md](SECURITY.md) explains, not in a public issue.
     to the game, check it and get it merged.
 - **Programming**: game mechanics, the client, the server and the tools.
 - **UI and UX design**: menus, the HUD and how the game feels to learn and play.
-- **Level design**: stations and maps, made with the map editor ([mapping guide](docs/mapping-guide.md)).
+- **Level design**: stations and maps, made with the map editor ([mapping guide](docs/guides/mapping-guide.md)).
 
 ## AI
 
@@ -81,7 +81,7 @@ How the parts fit together, how tg's DM code is translated to C#, and how to por
 | `tests/` | xunit tests: the core, the server and the gameplay tests |
 | `tools/` | Converters, release scripts, bots and measurement tools |
 | `maps/` | The maps |
-| `docs/` | The guides: building, running, testing, hosting, mapping, versions, and the roadmap; `docs/guides/` holds the 3D model guides, for artists and for developers |
+| `docs/` | The guides: building, running, testing, hosting, versions, and the roadmap; `docs/guides/` holds the guides for making content: maps, the showroom, and 3D models (for artists and for developers) |
 
 The tgstation reference clone lives next to the repository as `../tgstation/`. It is read-only and not part of the
 repository.

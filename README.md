@@ -47,7 +47,7 @@ will find bugs. See the [roadmap](docs/ROADMAP.md) and the [changelog](CHANGELOG
 |---|---|---|
 | [Building](docs/building.md) | [Contributing](CONTRIBUTING.md) | [Roadmap](docs/ROADMAP.md) |
 | [Running and controls](docs/running.md) | [Testing](docs/testing.md) | [Changelog](CHANGELOG.md) |
-| [Hosting a server](docs/hosting.md) | [Mapping guide](docs/mapping-guide.md) | [Credits](CREDITS.md) |
+| [Hosting a server](docs/hosting.md) | [Mapping guide](docs/guides/mapping-guide.md) | [Credits](CREDITS.md) |
 | [Release builds](docs/building.md#release-builds) | [Architecture](docs/architecture.md) | [License](#license) |
 | | [Versions and releases](docs/versioning.md) | [Security](SECURITY.md) |
 

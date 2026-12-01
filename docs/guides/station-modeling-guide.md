@@ -209,4 +209,4 @@ To see your model next to other objects, place it anywhere on the map:
 4. **Amount** is how many to place, **Dir** the way it faces. **Stick** places it against the face you click: on top of a wall or window, beside it, or under a ceiling.
 5. **Place with the mouse** arms the spawn tool: click the map to place the object. **At my feet** places it where you stand. Double-clicking a row in the list does the same.
 
-Whatever you spawn, delete, turn or move this way lasts until the round ends. Lasting changes to a map are made in the map editor ([mapping guide](../mapping-guide.md)).
+Whatever you spawn, delete, turn or move this way lasts until the round ends. Lasting changes to a map are made in the map editor ([mapping guide](mapping-guide.md)).

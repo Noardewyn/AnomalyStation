@@ -104,7 +104,7 @@ Movement is predicted on the client and corrected by the server, so walking feel
 - **3D models** live in `godot/assets/models/`: a `.blend` source (in Git LFS) and its `.glb` export per object, usually
   with notes (`model_info.json`, `source_states.json`) on the tg icon states it was made from.
 - **Maps** are tg's `.dmm` maps converted to the project's `.as3dmap` format, checked in under `maps/`, and edited with
-  the built-in map editor ([mapping-guide.md](mapping-guide.md)).
+  the built-in map editor ([mapping-guide.md](guides/mapping-guide.md)).
 
 ## Porting a mechanic
 

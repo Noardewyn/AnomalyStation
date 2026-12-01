@@ -133,7 +133,7 @@ Hours are the lead's rough estimates.
 | ME7 | The map's settings of R8 and R7: the Map panel, the map json's key, the station's name, each level's weather, the air inside and outside, the sky with the mapper's own picture, the sun (section 5.10) | 14 | done |
 | ME8 | Shuttles: a new shuttle's map, a shuttle's template made from its file and its json (tg wants a type for every shuttle), the one-port check, the docks' rectangles, a map's shuttle slots with whether each shuttle fits its dock (section 5.11) | 7 | done |
 | ME9 | Ceilings kept in the map: what is over a tile is the mapper's to say (section 5.12; the level switch is ME6a's, 5.8) | 4 | done |
-| ME10 | The Checks panel (tg's lint rules of a tile and the editor's own), the editor started as a program of its own, the map's package, the mapping guide (section 5.13, docs/mapping-guide.md) | 10 | done |
+| ME10 | The Checks panel (tg's lint rules of a tile and the editor's own), the editor started as a program of its own, the map's package, the mapping guide (section 5.13, docs/guides/mapping-guide.md) | 10 | done |
 | ME11 | The owner's list of 2026-11-17 after his first map: a thing and a selection turned, several rectangles selected, a copy pasted in another editor, a thing that faces as its map says (DV508), the map patches folded into the maps (sections 5.14 and 5.15) | 6 | done |
 | ME12 | The owner's third list of 2026-11-17: keys that can be changed, the tools on any level with a lock, the erase tool by layers, ceilings by the tools, arrows for the way things face, the mouse's and the selection's marks, the level's buttons, the border over all levels, the New window's count, autosave (sections 5.16 to 5.21) | 10 | done |
 
@@ -936,7 +936,7 @@ file's place in the package; its name is `EditorFeed.JsonName`'s, the one a save
 slots name with their own jsons (`shuttles/SLOT/ID`). The map is saved first: the package holds the files as they are.
 A server started with `--map NAME` plays it.
 
-**The mapping guide** is `docs/mapping-guide.md`: the editor for a mapper, start to package.
+**The mapping guide** is `docs/guides/mapping-guide.md`: the editor for a mapper, start to package.
 
 Checked in the real client by script: a map with two airlocks on a tile and a lamp on no wall checked (the panel, the
 marks), and its package written with its json and file. The launchers' texts were written by the export's function

@@ -83,7 +83,7 @@ The client and the server read `models.json` once at startup, so restart both af
    ```
 
    In the client, open the dev console with the backtick key and type `spawn /obj/structure/reagent_dispensers/wall/peppertank` (the object's type path).
-2. **Or walk the showroom.** `--map showroom --no-interest --no-lobby` instead of `--map metastation` loads a map with every MetaStation object in rows, so the model can be compared with its neighbours ([showroom.md](../showroom.md)).
+2. **Or walk the showroom.** `--map showroom --no-interest --no-lobby` instead of `--map metastation` loads a map with every MetaStation object in rows, so the model can be compared with its neighbours ([showroom.md](showroom.md)).
 3. **Check every state in place.** Walk around it, open and close it, break it, cut its power, put things on it: each state from `update_icon_state()` and `update_overlays()` should look right. Check it lit and in the dark. A wall fixture should sit flat on the wall it was mapped on, a table should join its neighbours. Send the artist screenshots of anything that needs fixing.
 4. **Run the catalog test.** It loads every part of every catalog entry from the repository's files and fails on a missing GLB, a missing node or a broken entry:
 

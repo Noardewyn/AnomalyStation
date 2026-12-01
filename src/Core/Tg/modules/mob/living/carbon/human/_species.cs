@@ -437,10 +437,7 @@ public partial class datum_species : datum
                 continue;
 
             object used_neworgan = FALSE;
-            // new_organ = SSwardrobe.provide_type(new_organ): GAP(lead): SSwardrobe (controllers/subsystem/wardrobe.dm) is not
-            // declared; the wardrobe is a pre-built stock of common types, and with an empty stock provide_type returns
-            // new type_to_provide() (wardrobe.dm), which is what this does.
-            new_organ = await Dm.new_async(new_organ as Type);
+            new_organ = await SSwardrobe.provide_type(new_organ as Type);
             object should_have = (Dm.truthy(((obj_item_organ)new_organ).get_availability(this, organ_holder)) && Dm.truthy(should_visual_organ_apply_to(new_organ as obj_item_organ, organ_holder))) ? TRUE : FALSE;
 
             // Check for an existing organ, and if there is one check to see if we should remove it

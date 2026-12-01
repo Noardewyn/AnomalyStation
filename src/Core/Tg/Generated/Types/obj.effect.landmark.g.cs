@@ -978,9 +978,9 @@ public partial class obj_effect_landmark_unit_test_top_right : obj_effect_landma
     }
 }
 
-// tg: code/game/objects/effects/landmarks.dm:609
-[DmPath("/obj/effect/landmark/flaps_install"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_flaps_install : obj_effect_landmark
+// tg: code/game/objects/effects/landmarks.dm:609 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/flaps_install")]
+public partial class obj_effect_landmark_flaps_install
 {
     // tg: code/game/objects/effects/landmarks.dm:609
     public obj_effect_landmark_flaps_install()

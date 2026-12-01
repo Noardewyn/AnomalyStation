@@ -13,7 +13,8 @@ namespace Anomaly.Core.Tg;
 // (D327) the changeling's Fleshmend; gaps X5 the alien nest's sustenance; gaps MO1 (D333) the MODsuit jump jet's anti-gravity; gaps SL1
 // (D333) the exercised effect of a workout (its mood event since gaps MS1); gaps RG1
 // (D339) the garibaldi's revolutionary resilience; the Envirochow's health buff (the restaurant); the regenerative core's tendrils; the blood-drunk eye's blooddrunk; the bottle
-// of mayhem's frenzy; the Rod of Asclepius' hippocratic oath; the shadow regeneration (the nocturnal fish); the other
+// of mayhem's frenzy; the Rod of Asclepius' hippocratic oath; the shadow regeneration (the nocturnal fish); the radioactive nebula's
+// spawn immunity; the other
 // buffs come with their systems.
 
 //Largely beneficial effects go here, even if they have drawbacks.
@@ -533,6 +534,25 @@ public partial class datum_status_effect_jump_jet : datum_status_effect
     public override async DmTask<object> on_remove()
     {
         owner.RemoveElement(typeof(datum_element_forced_gravity), 0);
+        return null;
+    }
+}
+
+/// Makes the mob immune to radiation for a short bit to help with safely spawning in hazardous areas
+// tg: code/datums/status_effects/buffs.dm:610
+public partial class datum_status_effect_radiation_immunity : datum_status_effect
+{
+    // tg: code/datums/status_effects/buffs.dm:616
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        ADD_TRAIT(owner, TRAIT_RADIMMUNE, TRAIT_STATUS_EFFECT(id));
+        return TRUE;
+    }
+
+    // tg: code/datums/status_effects/buffs.dm:620
+    public override async DmTask<object> on_remove()
+    {
+        REMOVE_TRAIT(owner, TRAIT_RADIMMUNE, TRAIT_STATUS_EFFECT(id));
         return null;
     }
 }

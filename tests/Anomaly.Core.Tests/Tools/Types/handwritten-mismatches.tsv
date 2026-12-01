@@ -10,7 +10,6 @@
 /datum/controller/subsystem/dbcore	wait	override	code/controllers/subsystem/dbcore.dm:6	10	20
 /datum/controller/subsystem/dbcore	runlevels	override	code/controllers/subsystem/dbcore.dm:7	15	14
 /datum/controller/subsystem/dbcore	priority	override	code/controllers/subsystem/dbcore.dm:8	16	50
-/datum/controller/subsystem/wardrobe	ss_flags	override	code/controllers/subsystem/wardrobe.dm:11	4	3
 /datum/controller/failsafe	processing_interval	decl	code/controllers/failsafe.dm:15	20	0
 /datum/map_template/ruin	name	override	code/datums/ruins.dm:3	null	"Default Template Name"
 /datum/brain_trauma	abstract_type	override	code/datums/brain_damage/brain_trauma.dm:8	/datum/brain_trauma	/datum

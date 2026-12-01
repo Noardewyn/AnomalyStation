@@ -2222,9 +2222,9 @@ public partial class obj_machinery_flasher_portable
     }
 }
 
-// tg: code/game/machinery/flatpacker.dm:5
-[DmPath("/obj/machinery/flatpacker"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_flatpacker : obj_machinery
+// tg: code/game/machinery/flatpacker.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/machinery/flatpacker")]
+public partial class obj_machinery_flatpacker
 {
     public float? busy = 0; // tg: code/game/machinery/flatpacker.dm:15
     public float creation_efficiency = 2; // tg: code/game/machinery/flatpacker.dm:17
@@ -3491,9 +3491,9 @@ public partial class obj_machinery_navbeacon
     }
 }
 
-// tg: code/game/machinery/nebula_shielding.dm:3
-[DmPath("/obj/machinery/nebula_shielding"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_nebula_shielding : obj_machinery
+// tg: code/game/machinery/nebula_shielding.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/machinery/nebula_shielding")]
+public partial class obj_machinery_nebula_shielding
 {
     public object shielding_strength; // tg: code/game/machinery/nebula_shielding.dm:12
     public Type nebula_type; // tg: code/game/machinery/nebula_shielding.dm:14
@@ -3510,9 +3510,9 @@ public partial class obj_machinery_nebula_shielding : obj_machinery
     }
 }
 
-// tg: code/game/machinery/nebula_shielding.dm:56
-[DmPath("/obj/machinery/nebula_shielding/emergency"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_nebula_shielding_emergency : obj_machinery_nebula_shielding
+// tg: code/game/machinery/nebula_shielding.dm:56 (the var block of a hand-written class)
+[DmPath("/obj/machinery/nebula_shielding/emergency")]
+public partial class obj_machinery_nebula_shielding_emergency
 {
     public float detonate_in = 6000; // tg: code/game/machinery/nebula_shielding.dm:61
 
@@ -3525,9 +3525,9 @@ public partial class obj_machinery_nebula_shielding_emergency : obj_machinery_ne
     }
 }
 
-// tg: code/game/machinery/nebula_shielding.dm:117
-[DmPath("/obj/machinery/nebula_shielding/emergency/radiation"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_nebula_shielding_emergency_radiation : obj_machinery_nebula_shielding_emergency
+// tg: code/game/machinery/nebula_shielding.dm:117 (the var block of a hand-written class)
+[DmPath("/obj/machinery/nebula_shielding/emergency/radiation")]
+public partial class obj_machinery_nebula_shielding_emergency_radiation
 {
     // tg: code/game/machinery/nebula_shielding.dm:117
     public obj_machinery_nebula_shielding_emergency_radiation()
@@ -3541,9 +3541,9 @@ public partial class obj_machinery_nebula_shielding_emergency_radiation : obj_ma
     }
 }
 
-// tg: code/game/machinery/nebula_shielding.dm:86
-[DmPath("/obj/machinery/nebula_shielding/radiation"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_nebula_shielding_radiation : obj_machinery_nebula_shielding
+// tg: code/game/machinery/nebula_shielding.dm:86 (the var block of a hand-written class)
+[DmPath("/obj/machinery/nebula_shielding/radiation")]
+public partial class obj_machinery_nebula_shielding_radiation
 {
     // tg: code/game/machinery/nebula_shielding.dm:86
     public obj_machinery_nebula_shielding_radiation()
@@ -16545,9 +16545,9 @@ public partial class obj_machinery_mecha_part_fabricator_maint : obj_machinery_m
     }
 }
 
-// tg: code/modules/vending/mail.dm:8
-[DmPath("/obj/machinery/mailsorter"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_mailsorter : obj_machinery
+// tg: code/modules/vending/mail.dm:8 (the var block of a hand-written class)
+[DmPath("/obj/machinery/mailsorter")]
+public partial class obj_machinery_mailsorter
 {
     public string light_mask = "mailsorter-light-mask"; // tg: code/modules/vending/mail.dm:19
     public string panel_type = "panel"; // tg: code/modules/vending/mail.dm:20

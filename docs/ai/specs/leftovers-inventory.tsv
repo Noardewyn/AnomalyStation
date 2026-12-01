@@ -66,8 +66,6 @@ Dm.Deferred	99	code/game/objects/items/cards_ids.dm:2196	B	2: interface: chat ic
 Dm.Deferred	103	code/game/objects/items/tools/engineering/weldingtool.dm:201	A	reagents' spark_act: the rigged welder	rigged items	attack_self: reagents.spark_act, the rigged welder (reagent transfers, M8)	src/Core/Tg/game/objects/items/tools/engineering/weldingtool.cs:222	LO19
 Dm.Deferred	104	code/game/objects/items/tcg/tcg.dm:65	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_name_chaser: icon2html of the card's flat icon, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg.cs:83	
 Dm.Deferred	105	code/game/objects/items/tcg/tcg.dm:69	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the card's picture for the chat (chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg.cs:92	
-Dm.Deferred	106	code/game/objects/items/rcd/RHD.dm:55	A	the ore silo and remote_materials are live: the RCD's silo link	ore silo links	Initialize: silo_mats = new /datum/remote_materials(src, mapload, FALSE), the ore silo link (the silo is not ported)	src/Core/Tg/game/objects/items/rcd/RHD.cs:37	LO14
-Dm.Deferred	107	code/game/objects/items/rcd/RHD.dm:126	A	the ore silo and remote_materials are live: the RCD's silo link	ore silo links	install_upgrade: silo_mats = new /datum/remote_materials(src, FALSE, FALSE), the ore silo link (the silo is not ported)	src/Core/Tg/game/objects/items/rcd/RHD.cs:145	LO14
 Dm.Deferred	115	code/game/objects/items/weaponry/ranged/flamethrower.dm:243	A	bullet_intercepting is live: the flamethrower tank	projectile components	Initialize: AddComponent(/datum/component/bullet_intercepting, ...), the tank that stops a bullet and bursts (projectiles, after the core version)	src/Core/Tg/game/objects/items/weaponry/ranged/flamethrower.cs:326	LO19
 Dm.Deferred	118	code/game/objects/items/weaponry/melee/his_grace.dm:316	B	2: interface: achievements (SSachievements and its window; allowed by D359)		ascend: client.give_award(/datum/award/achievement/misc/ascension) (the achievements)	src/Core/Tg/game/objects/items/weaponry/melee/his_grace.cs:424	
 Dm.Deferred	124	code/game/objects/items/storage/wallets.dm:79	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the wallet's picture in chat (the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:117	
@@ -301,10 +299,6 @@ Dm.Deferred	468	code/modules/mob/living/carbon/human/death.dm:44	B	2: admin: SSl
 Dm.Deferred	469	code/modules/mob/living/basic/bots/_bots.dm:698	A	the pAI is live (SI6): the bot's pAI slot	bot leftovers	insertpai: the pAI (/mob/living/silicon/pai, its card) is not ported: the slot refuses	src/Core/Tg/modules/mob/living/basic/bots/_bots.cs:848	LO17
 Dm.Deferred	470	code/modules/mob/living/basic/bots/_bots.dm:738	A	the pAI is live: the bot's pAI slot	bot leftovers	ejectpai: the pAI (/mob/living/silicon/pai, its card) is not ported: no card ever sits here	src/Core/Tg/modules/mob/living/basic/bots/_bots.cs:871	LO17
 Dm.Deferred	471	code/modules/mob/living/carbon/human/species_types/cerulean.dm:131	A	the wheelchair: the cerulean's	wheelchair	pre_equip_species_outfit: put_in_wheelchair, the wheelchair is not translated	src/Core/Tg/modules/mob/living/carbon/human/species_types/cerulean.cs:130	LO18
-Dm.Deferred	472	code/modules/mob/living/carbon/human/dummy.dm:35	A	SSwardrobe: recycling the dummy's organs	wardrobe	harvest_organs: SSwardrobe.recycle_object(current_organ) (the wardrobe, M10+)	src/Core/Tg/modules/mob/living/carbon/human/dummy.cs:111	LO14
-Dm.Deferred	473	code/modules/mob/living/carbon/human/dummy.dm:42	A	SSwardrobe	wardrobe	harvest_organs: SSwardrobe.recycle_object(current_organ) (the wardrobe, M10+)	src/Core/Tg/modules/mob/living/carbon/human/dummy.cs:123	LO14
-Dm.Deferred	474	code/modules/mob/living/carbon/human/dummy.dm:69	A	SSwardrobe	wardrobe	delete_equipment: SSwardrobe.recycle_object(checking) (the wardrobe, M10+)	src/Core/Tg/modules/mob/living/carbon/human/dummy.cs:160	LO14
-Dm.Deferred	475	code/modules/mob/living/carbon/human/dummy.dm:141	A	the dummy's name	wardrobe	setup_human_dna: fully_replace_character_name(real_name, \"John Doe\"): the test human's name (names, M10+)	src/Core/Tg/modules/mob/living/carbon/human/dummy.cs:280	LO14
 Dm.Deferred	476	code/modules/mob/living/basic/bots/ed209/ed209.dm:58	A	riding is live: the ED-209	bot leftovers	Initialize: AddElement(ridable, ride_component): riding the ED-209 (datums/components/riding, section 109)	src/Core/Tg/modules/mob/living/basic/bots/ed209/ed209.cs:32	LO17
 Dm.Deferred	477	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:74	A	riding is live: the MULE's rider	bot leftovers	Initialize: AddElement(ridable, riding/creature/mulebot): the rider's offset on the platform (datums/components/riding, section 109)	src/Core/Tg/modules/mob/living/basic/bots/mulebot/mulebot.cs:79	LO17
 Dm.Deferred	478	code/modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:25	A	the instruments are live (SI6c): the vibebot's song	bot leftovers	play_music: the song on the piano (/datum/song and the instruments are not ported, section 109)	src/Core/Tg/modules/mob/living/basic/bots/vibebot/vibebot_ai.cs:31	LO17
@@ -405,7 +399,6 @@ Dm.Deferred	587	code/controllers/subsystem/air.dm:217	B	2: admin: the atmos cont
 Dm.Deferred	588	code/controllers/subsystem/air.dm:456	C	logs, statistics and profiling (rules 13)		expand_pipeline: the mapping log of pipes stacked into one pipenet (AREACOORD, M10+)	src/Core/Tg/controllers/subsystem/air.cs:613	
 Dm.Deferred	589	code/controllers/subsystem/air.dm:609	C	logs, statistics and profiling (rules 13)		log_active_turfs: the per-level mapping log and SSblackbox feedback of roundstart active turfs (M10+)	src/Core/Tg/controllers/subsystem/air.cs:820	
 Dm.Deferred	590	code/controllers/subsystem/air.dm:728	B	2: admin: the atmos control panel		setup_turf_visuals: the excited groups' debug overlays (the admin atmos control panel, M10+)	src/Core/Tg/controllers/subsystem/air.cs:880	
-Dm.Deferred	591	code/controllers/subsystem/minor_mapping.dm:63	A	the flat satchel is live: SSminor_mapping's satchels	minor mapping	place_satchels: the flat satchels under the floor (the flat satchel stays inert)	src/Core/Tg/controllers/subsystem/minor_mapping.cs:91	LO14
 Dm.Deferred	592	code/controllers/subsystem/minor_mapping.dm:108	B	4: antag: void raptor's hull weakpoints		place_weakpoints: the hull weakpoints (the weakpoint stays inert, with the void raptor's assault)	src/Core/Tg/controllers/subsystem/minor_mapping.cs:98	
 Dm.Deferred	593	code/controllers/subsystem/blackbox.dm:231	C	logs, statistics and profiling (rules 13)		record_feedback: round statistics (M10+); nothing in M0 reads them	src/Core/Tg/controllers/subsystem/blackbox.cs:53	
 Dm.Deferred	594	code/controllers/subsystem/throwing.dm:14	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/throwing.cs:42	
@@ -484,13 +477,7 @@ Dm.Deferred	676	code/datums/mind/_mind.dm:561	B	2: interface: achievements (SSac
 Dm.Deferred	677	code/datums/mind/_mind.dm:256	B	2: admin: view variables		Topic: open_antag_vv, the variable editor of the antagonist datum (the admin tools, D275)	src/Core/Tg/datums/mind/_mind.cs:347	
 Dm.Deferred	678	code/datums/status_effects/neutral.dm:565	B	3: quirks		eigenstasium wild ride: SSquirks.randomise_quirks(owner) (the quirks, D333)	src/Core/Tg/datums/status_effects/neutral.cs:824	
 Dm.Deferred	679	code/datums/status_effects/debuffs/fire_stacks.dm:299	C	DV12: emissives are the client's lighting (D24)		add_fire_overlay: make_fire_emissive (the emissive plane, D24)	src/Core/Tg/datums/status_effects/debuffs/fire_stacks.cs:452	
-Dm.Deferred	683	code/datums/station_traits/positive_traits.dm:316	A	the station trait's organ (cyberimps are live)	station trait leftovers	cybernetic_revolution on_job_after_spawn: an organ not ported yet (inert)	src/Core/Tg/datums/station_traits/positive_traits.cs:241	LO14
 Dm.Deferred	684	code/datums/station_traits/negative_traits.dm:477	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		nebula New: SSparallax.swap_out_random_parallax_layer, the nebula's parallax layer (no parallax in the 3D view)	src/Core/Tg/datums/station_traits/negative_traits.cs:480	
-Dm.Deferred	685	code/datums/station_traits/negative_traits.dm:626	A	SSradioactive_nebula: the radioactive nebula trait	station trait leftovers	radioactive nebula on_entered: SSradioactive_nebula.fake_irradiate (the subsystem is not ported)	src/Core/Tg/datums/station_traits/negative_traits.cs:643	LO14
-Dm.Deferred	686	code/datums/station_traits/negative_traits.dm:635	A	SSradioactive_nebula	station trait leftovers	radioactive nebula on_exited: SSradioactive_nebula.fake_unirradiate (the subsystem is not ported)	src/Core/Tg/datums/station_traits/negative_traits.cs:651	LO14
-Dm.Deferred	687	code/datums/station_traits/negative_traits.dm:650	A	the radnebula immunity status effect	station trait leftovers	radioactive nebula on_spawned_mob: the radnebula radiation immunity (the status effect is not ported)	src/Core/Tg/datums/station_traits/negative_traits.cs:667	LO14
-Dm.Deferred	688	code/datums/station_traits/negative_traits.dm:681	A	the emergency nebula shielder	station trait leftovers	radioactive nebula send_care_package: the emergency nebula shielder (not ported)	src/Core/Tg/datums/station_traits/negative_traits.cs:710	LO14
-Dm.Deferred	689	code/datums/station_traits/neutral_traits.dm:77	A	the multiple_lives component: Ian's extra lives	station trait leftovers	ian_adventure on_round_start: Ian's two extra lives (the multiple lives component is not ported)	src/Core/Tg/datums/station_traits/neutral_traits.cs:58	LO14
 Dm.Deferred	690	code/datums/station_traits/neutral_traits.dm:558	B	2: interface: the pet customization window		pet_day on_lobby_button_click: the pet customization window (not ported)	src/Core/Tg/datums/station_traits/neutral_traits.cs:592	
 Dm.Deferred	691	code/datums/station_traits/neutral_traits.dm:566	B	2: interface: the pet customization		pet_day on_job_after_spawn: the customized pet (the pet customization is not ported)	src/Core/Tg/datums/station_traits/neutral_traits.cs:601	
 live-partial	1	/datum/parsed_map check_for_errors	B	2: admin: the map loader's verification report		the map verification report of the admin map loader (code/modules/mapping/verify.dm)	src/Core/Tg/Generated/LivePartial	
@@ -951,8 +938,6 @@ not-translated s30		`code/modules/atmospherics/machinery/components/unary_device
 not-translated s30		`code/modules/atmospherics/machinery/other/meter.dm:153`	SITE	meter.dm:153 site (emissive DV12)				
 not-translated s31		`code/modules/unit_tests/mouse_bite_cable.dm`	A	mice and their cable chewing live (mouse.cs); tg's unit test not ported	mouse cable test		unit_tests/mouse_bite_cable.dm; tests (none), modules/mob/living/basic/vermin/mouse.cs	LO20
 not-translated s32		`code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living	B	2: debug tools (field debug multitool inert); drone and uplink multitools are live				
-not-translated s32		`code/game/objects/items/storage/belt.dm:56-77`, `:79-98`, `:120-138`, `:140-158	A	SSwardrobe still an inert stub (wardrobe.cs:34): no stock, queue, recycling	wardrobe stock		controllers/subsystem/wardrobe.dm; controllers/subsystem/wardrobe.cs	LO14
-not-translated s32		`code/__DEFINES/inventory.dm:350`	A	GLOB.tool_items still the toolbox's local copy (_toolbox.cs:182 tool_items__gap)	GLOB tool_items		__DEFINES/inventory.dm:350; game/objects/items/storage/toolboxes/_toolbox.cs	LO14
 not-translated s33		`code/datums/beam.dm:470-527`, `:529-598`	B	4: antag: heretic beams; /datum/beam/held and ebeam/reacting live				
 not-translated s33		`code/datums/beam.dm:345`	C	DV12: beam segments' emissive overlay (no emissive plane)				
 not-translated s33		`code/modules/vehicles/ridden.dm:76`, `vehicles/bicycle.dm:13`, `blob/structures	B	4: antag: blob; bicycle inert (ridden vehicles and the nuke are live)				
@@ -1118,7 +1103,6 @@ not-translated s83		the talk logs (log_talk), the blackbox statistics, the round
 not-translated s84		admin tooling: view variables and map saving, the admin verbs and panels, debug 	B	2: admin VV, map saving, admin verbs and panels, debug items (226 sites)				
 not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink, blob, wizard				
 not-translated s84		fantasy affixes	A	fantasy affixes (16 stubs); /datum/component/fantasy inert	fantasy affixes		the items' fantasy bonus stubs; Generated/LivePartial	LO25
-not-translated s84		station life: holidays, station traits, the round-start command report (the RETA	A	station life leftovers (7 sites): holidays and traits live; the command report bits left	station life leftovers		priority_announce.cs, events.cs, station.cs, communications.cs	LO14
 not-translated s84		round statistics, achievements, medals, persistence, playtime	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s84		moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, 	B	2: admin lag switch (SSlag_switch inert); honorifics; moods and memories done				
 not-translated s84		shuttle consoles and navigation computers, shuttle construction, the goggles' sh	B	3: offstation: shuttle construction and navigation leftovers (DV188-DV190)				
@@ -1232,7 +1216,6 @@ not-translated s113		`lightgeist.dm:69`	SITE	lightgeist.dm:69 site
 not-translated s106		`code/modules/library/bibles.dm:325`	SITE	bibles.dm:325 site (haunted blade)				
 not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullrod_core.dm:14, :32 sites				
 not-translated s106		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm`	SITE	chaplain_nullrod.dm:106-429 sites (variant components)				
-not-translated s106		`code/modules/hydroponics/plant_genes.dm:79`	D	stale: src/Core/Tg/modules/hydroponics/plant_genes.cs set_reagent reads the type's name, which the list's datum keeps (DV309 keeps the list lazy)	plant gene reagent name		hydroponics/plant_genes.dm:79; modules/hydroponics/plant_genes.cs	LO13
 not-translated s269		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5`, `game/objects/items/skateboards.dm:50`	A	the null rods are live (LO11); the holy skateboard form is a skateboard: it waits for the skateboards and their riding	holy skateboard		chaplain_nullrod.dm:5; game/objects/items/skateboards.cs	LO18
 not-translated s106		`code/modules/jobs/job_types/prisoner.dm:77`	SITE	prisoner.dm:77 site (prison tattoos)				
 not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp impressions drawn from bureaucracy.dmi				
@@ -1254,7 +1237,6 @@ not-translated s116		`wizard` colourful smoke, `blob` foam, foam darts, Foam For
 not-translated s116		`effects_foam.dm`, the foamed metal	C	DV247: foam drawn as a 3D volume				
 not-translated s119		`grown/replicapod.dm:179`	SITE	replicapod.dm:179 site (pod species live now)				
 not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)				
-not-translated s119		`effects/glowshroom.dm:263`	D	stale: src/Core/Tg/game/objects/effects/glowshroom.cs:33 (acid_act translated)	glowshroom acid		effects/glowshroom.dm:263; Generated/LivePartial	LO13
 not-translated s119		`hydroponics.dm:494-513`, `biogenerator.dm:184-191`	C	DV12: tray and biogenerator emissive twins				
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
 not-translated s119		the products of the genes and mutations that are other packages' types	B	4: the spiders (a tray's hunter spiderlings); 3: creatures (the jungle's seedling); the walking tree is live (LO13), the other products were live already	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	
@@ -1356,7 +1338,6 @@ not-translated s145		code/modules/transport/elevator/elev_indicator.dm:156, 164,
 not-translated s137		uplink_items/job.dm:41	B	3: round: random events (bureaucratic error force_event)				
 not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syndicate MMI MISSING				
 not-translated s137		live-partial rows of section "Syndicate G4a"	B	2: admin VV (the DNA injector's vv_edit_var); the baguette's screentip is A-able				
-not-translated s137		_globalvars/arcade.dm:2	D	stale: 69 of the 70 prizes are live; the wheelys are section 209's row (LO18)	toys		_globalvars/arcade.dm:2; arcade.cs	LO13
 not-translated s137		live-partial rows of section "Syndicate G4b"	A	fantasy affixes of the magic guns; VV part is 2: admin VV; transfer valve screentips	fantasy affixes		_fantasy.dm; Generated/LivePartial	LO25
 not-translated s137		pneumatic_cannon.dm:86	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			pneumatic_cannon.dm:86; pneumatic_cannon.cs	
 not-translated s137		transfer_valve.dm:96	SITE					
@@ -1440,7 +1421,6 @@ not-translated s167		basemats.dm:541, :547	SITE
 not-translated s167		account.dm:253-290	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
 not-translated s167		cards_ids.dm:134, :704, :1034	A	the card's fantasy bonuses (VV part: 2: admin VV; update_honorific partial)	fantasy affixes		cards_ids.dm:134, :704, :1034; cards_ids.cs	LO25
-not-translated s168		livestock.dm, imports.dm:92, :138, :380, costumes_toys.dm:294, organic.dm:209	A	cargo ported; the packs' own fills (critters, dumpster corpse, imports, gift crate, pizza anomalies)	cargo pack fills		livestock.dm, imports.dm:92,:138,:380, costumes_toys.dm:294, organic.dm:209; cargo/packs/_packs.cs	LO14
 not-translated s168		budgetordering.dm:48	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s169		pirate_shuttle_equipment.dm:1-171, :423-end	B	4: antag: pirates				
 not-translated s170		market_item.dm:61, market_telepad.dm:230	C	D104: the server renders no icons (market item pictures)				
@@ -1489,7 +1469,7 @@ not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)
 not-translated s184		positive_traits.dm:316	SITE					
 not-translated s184		__DEFINES/mood.dm:109 (landmarks.dm:577, :584)	B	3: personalities				
 not-translated s184		wallets.dm:79, :83	SITE					
-not-translated s184		(the traits' gear)	A	station traits ported; their gear arrives as props: recount which items are live now	station trait gear		station traits' gear; (generated, inert)	LO14
+not-translated s184		(the traits' gear)	A	LO14 recount: the rest of the traits' gear is live; left the skater's skateboard and the rollerskater's wheelys (vehicles) and the magician's wand of nothing (4: wizard)	station trait gear		station traits' gear; (generated, inert)	LO18
 not-translated s186		screen_objects/credits.dm:11-22	SITE					
 not-translated s186		verbs/ooc.dm:84	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s186		emergency.dm:245	B	3: round: map rotation and map vote				
@@ -1592,7 +1572,6 @@ not-translated s217		puzzle_pieces.dm:186	C	DV529: an /image has no ref() in the
 not-translated s217		pressureplates.dm:107- (/obj/item/pressure_plate/puzzle)	A	puzzle pieces (gaps OD1) ported since? recheck the puzzle plate's doors and hologrid	puzzle plates		pressureplates.dm:107-, puzzle_pieces.dm; pressureplates.cs	LO19
 not-translated s218		piggy_bank.dm:47, :64, :98	SITE					
 not-translated s218		dna_probe.dm:189-193	B	4: antag: space dragon (mob inert)				
-not-translated s218		game/machinery/flatpacker.dm, modules/vending/mail.dm	A	fabricators and cargo ported; the flatpacker (inert) and the mail sorter (/obj/machinery/mailsorter)	flatpacker and mail sorter		game/machinery/flatpacker.dm, modules/vending/mail.dm; (generated)	LO14
 not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				
 not-translated s219		mod_core.dm:501-656, mod_types.dm:18 (TEMPORARY SEAM, D132)	B	4: antags: cult, heretic, wizard (soul shard core)				
 not-translated s219		mod_clothes.dm:51	C	server-side icon blending (cerulean modsuit cut, D104)				
@@ -1781,7 +1760,6 @@ not-translated s258		greyscale_modify_menu.dm:299-316	C	D104, DV686
 not-translated s258		(client)	C	DV687: deliberate subset of BYOND particles				
 not-translated s258		concrete_walls.dm:118	B	4: antag: heretic (rust_turf stubs)				
 PORT-CHECKLIST/types		/obj/item/toy/cards/deck/cas, /black (Cards Against Spess)	C	D343: Cards Against Spess taken out (licence)				
-PORT-CHECKLIST/types		/obj/machinery/flatpacker (Meta 2; win: Flatpacker; PORT-CHECKLIST 5.3)	A	inert machine; flatpacks are live (OD2)	flatpacker		game/machinery/flatpacker.cs	LO14
 PORT-CHECKLIST/types		/obj/vehicle/ridden/wheelchair (+ motorized, improved, gold)	A	inert; ridden vehicles are live (H4, SE1)	wheelchair		modules/vehicles/wheelchair.cs	LO18
 PORT-CHECKLIST/types		/obj/vehicle/ridden/scooter and the skateboards (10 types; the holodeck's skate park)	A	inert; ridden vehicles are live	vehicles		modules/vehicles/scooter.cs	LO18
 PORT-CHECKLIST/types		/obj/vehicle/ridden/bicycle, speedbike (2), golfcart (3)	A	inert; ridden vehicles are live	vehicles		modules/vehicles/	LO18

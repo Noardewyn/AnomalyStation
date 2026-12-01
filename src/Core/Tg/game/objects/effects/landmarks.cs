@@ -425,6 +425,39 @@ public partial class obj_effect_landmark_start_hangover : obj_effect_landmark_st
     }
 }
 
+// The cargo shuttle's install points for the plastic flaps of the shuttle air upgrade (the fan upgrade import).
+// tg: code/game/objects/effects/landmarks.dm:608
+public partial class obj_effect_landmark_flaps_install : obj_effect_landmark
+{
+    // tg: code/game/objects/effects/landmarks.dm:612
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Dm.append(ref GLOB.cargo_shuttle_flaps_landmarks, this);
+        return dot;
+    }
+
+    // tg: code/game/objects/effects/landmarks.dm:616
+    public override object Destroy(float? force = null)
+    {
+        Dm.remove(ref GLOB.cargo_shuttle_flaps_landmarks, this);
+        return base.Destroy(force);
+    }
+}
+
+public partial class datum_controller_global_vars
+{
+    // tg: code/controllers/subsystem/shuttle.dm:9  GLOBAL_LIST_EMPTY(cargo_shuttle_flaps_landmarks)
+    public DmList cargo_shuttle_flaps_landmarks;
+
+    // tg: code/controllers/subsystem/shuttle.dm:9  (GLOBAL_MANAGED(cargo_shuttle_flaps_landmarks, list()), __DEFINES/__globals.dm:5)
+    public virtual void InitGlobalcargo_shuttle_flaps_landmarks()
+    {
+        cargo_shuttle_flaps_landmarks = Dm.list();
+        Dm.append(ref gvars_datum_init_order, "cargo_shuttle_flaps_landmarks");
+    }
+}
+
 // tg: code/game/objects/effects/landmarks.dm:11 (interleaved types, rules 1.9; M5x slice 5)
 public partial class obj_effect_landmark : obj_effect
 {

@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 77 | 226 | 190 | 0 | 0 | 5 | 498 |
+| `Dm.Deferred` sites | 57 | 226 | 190 | 0 | 0 | 5 | 478 |
 | `live-partial.txt` rows | 60 | 155 | 29 | 0 | 0 | 0 | 244 |
-| `not-translated.md` rows | 127 | 374 | 178 | 0 | 371 | 0 | 1050 |
-| inert types of PORT-CHECKLIST rows, D356's items | 5 | 7 | 1 | 0 | 0 | 0 | 13 |
-| All | 269 | 762 | 398 | 0 | 371 | 5 | 1805 |
+| `not-translated.md` rows | 110 | 376 | 178 | 0 | 371 | 0 | 1035 |
+| inert types of PORT-CHECKLIST rows, D356's items | 4 | 7 | 1 | 0 | 0 | 0 | 12 |
+| All | 231 | 764 | 398 | 0 | 371 | 5 | 1769 |
 
-Counted after LO1 to LO12 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO14 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO13 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO15 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -72,7 +72,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO11 | The chaplain: the null rods' forms and the psyker's wall (**done**, section 8) | 23 | 3 h | yes |
 | LO12 | NtOS and photos: image files, printing, disks, the apps left (**done**, section 8) | 18 | 4 h | yes |
 | LO13 | Service: the holodeck, the holidays, crayons, toys, botany, the custom vendor, the tattoo kit (**done**, section 8) | 19 | 4 h | yes |
-| LO14 | Station life and cargo: station traits, SSwardrobe, the flatpacker and mail sorter, the cargo packs | 20 | 4 h | yes |
+| LO14 | Station life and cargo: station traits, SSwardrobe, the flatpacker and mail sorter, the cargo packs (**done**, section 8) | 20 | 4 h | yes |
 | LO15 | The creatures and their AI | 21 | 4 h | yes |
 | LO16 | Bodies and species: transformations, telekinesis, butchering, emotes | 34 | 4 h | yes |
 | LO17 | Exosuits, bots and the AI | 20 | 4 h | yes |
@@ -968,3 +968,22 @@ taken back free and emptied into its canister; a tattoo engraved, shown and hidd
 arm restyled; the blueprints' crayon check; a syringe in a foam dart and out; a sweep of the live types); server
 `CustomVendorGameplayTests` (a joined player stocks a custom vendor and another buys from its window drawn in her client, then a
 spray can paints her face in both clients).
+
+**LO14, station life and cargo (2026-12-01).** The radioactive nebula's system (`controllers/subsystem/radioactive_nebula.dm`,
+`datums/components/radioactive_exposure.dm`, `game/machinery/nebula_shielding.dm` whole, the spawn immunity of `buffs.dm:610-626`):
+what drifts in the nebula glows green (a drop_shadow filter the client draws), a carbon in it gets the radioactive area alert and an
+exposure that irradiates it on tg's chances, the engineers' shielder spends power and breathes tritium for four levels of shielding,
+the care package drops an emergency shielder that blocks it all for ten minutes and blows; the trait joins the random pool. Ian's
+Adventure gives him two extra lives (`components/multiple_lives.dm`), the cybernetic revolution hands every job its organ.
+`SSwardrobe` is tg's whole but the admins' speed test (row, section 272): the job outfits' (`get_types_to_preload` of `/datum/outfit`
+and `/datum/outfit/job`), the species' and the belts' items are canonized, stocked in the lobby, handed out by `provide_type` with
+their organ and survival box callbacks, inspected, and the preference dummies' organs and items go back to it (DV850: a world without a
+station map stocks nothing). The flatpacker (`game/machinery/flatpacker.dm` whole) takes a board, the materials of its parts and the
+components to insert by hand, and packs them after its time with tg's bar flick and sound; its Flatpacker window is drawn (DV851: the
+board's machine is its icon and state). The mail sorter (`modules/vending/mail.dm` whole) takes envelopes and mail bags, ejects one,
+dumps them or sorts out a department's with its lights and sounds (tg's slot slip of `check_sorted` kept). The cargo packs' own fills:
+the livestock's extra animals, cat and corgi variants and stasis crate, the dumpster corpse, the mafia pack, the shuttle air upgrade
+with the flaps' landmarks, the costume crate's clown tank, the toy, card and sticker crates, the Christmas gifts, the pizza crate's
+infinite box, bomb and romerol, the raw anomaly cores' packs. The RCD's ore silo link (`RHD.dm`; DV852: the silo's log names the typepath material tg's log runtimes on), the flat satchels under the floor
+(`minor_mapping.dm:63`), `GLOB.tool_items` and the consistent human's "John Doe". Left: the gimmick assistants' skateboard, wheelys
+(LO18) and wand of nothing (4: wizard). Tests: core `StationLifeCargoTests`, server `FlatpackerGameplayTests`.

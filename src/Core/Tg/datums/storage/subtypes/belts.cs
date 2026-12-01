@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M7 slice T1 (D164): the whole file. Each belt's storage lists what the belt holds (set_holdable); the vars of the storage
-// types (slots, sizes, sounds) are the generated var blocks. GLOB.tool_items is the toolbox's local copy of the list
-// (obj_item_storage_toolbox.tool_items__gap).
+// types (slots, sizes, sounds) are the generated var blocks.
 
 // tg: code/datums/storage/subtypes/belts.dm:5
 public partial class datum_storage_utility_belt : datum_storage
@@ -21,13 +20,12 @@ public partial class datum_storage_utility_belt : datum_storage
     public override async DmTask New(params object[] __extra)
     {
         await base.New(__extra);
-        DmList tool_items__plus = obj_item_storage_toolbox.tool_items__gap(); // GLOB.tool_items + list(...) (a new list, belts.dm:7)
-        Dm.append(ref tool_items__plus, Dm.list(
+        DmList tool_items__plus = Dm.add(GLOB.tool_items, Dm.list(
             typeof(obj_item_clothing_gloves),
             typeof(obj_item_radio),
             typeof(obj_item_melee_sickly_blade_lock),
             typeof(obj_item_reagent_containers_cup_soda_cans)
-        ));
+        )) as DmList; // GLOB.tool_items + list(...): a new list (belts.dm:7)
         set_holdable(tool_items__plus);
     }
 }

@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: only the dummy's type block, Initialize, Destroy, Life, attach_rot, set_species with harvest_organs,
 // setup_human_dna and log_mob_tag, the consistent dummies and humans, get_consistent_feature_entry and
 // create_consistent_human_dna translated (M2 P2: tg's unit tests allocate /mob/living/carbon/human/consistent, scope.md
-// 2g). M10x slice E1: the preference preview's delete_equipment (the wardrobe's recycling deletes, SSwardrobe is not declared),
+// 2g). M10x slice E1: the preference preview's delete_equipment (its items and organs go back to the wardrobe's stock),
 // has_equipped and wipe_state; not its apply_height (dummy.dm:102: the port's apply_height takes an image, and every mannequin is of medium height). The dummy pool (generate_or_wait_for_human_dummy and its kin) came with gaps B1 (the imaginary friend's picture).
 
 // tg: code/modules/mob/living/carbon/human/dummy.dm:1
@@ -105,11 +105,7 @@ public partial class mob_living_carbon_human_dummy : mob_living_carbon_human
             if (current_organ != null)
             {
                 await current_organ.Remove(this, special: TRUE); //Please don't somehow kill our dummy
-                // GAP(lead): SSwardrobe (controllers/subsystem/wardrobe.dm) is not declared; the wardrobe's stock is the
-                // preference menu's cache (M9).
-                // M8 slice G: a marked leaf (the hallucinations dress dummies): the wardrobe would keep the organ for the next dummy; here it is deleted
-                Dm.Deferred("code/modules/mob/living/carbon/human/dummy.dm:35", "harvest_organs: SSwardrobe.recycle_object(current_organ) (the wardrobe, M10+)");
-                qdel(current_organ);
+                await SSwardrobe.recycle_object(current_organ);
             }
         }
 
@@ -120,8 +116,7 @@ public partial class mob_living_carbon_human_dummy : mob_living_carbon_human
             if (current_organ != null)
             {
                 await current_organ.Remove(this, special: TRUE); //Please don't somehow kill our dummy
-                Dm.Deferred("code/modules/mob/living/carbon/human/dummy.dm:42", "harvest_organs: SSwardrobe.recycle_object(current_organ) (the wardrobe, M10+)");
-                qdel(current_organ);
+                await SSwardrobe.recycle_object(current_organ);
             }
         }
     }
@@ -156,9 +151,7 @@ public partial class mob_living_carbon_human_dummy : mob_living_carbon_human
             //I'm making the bet that if you're empty of other items you're not going to OOM if reapplied. I assume you're here because I was wrong
             if (checking.loc is mob checkings_owner)
                 await checkings_owner.temporarilyRemoveItemFromInventory(checking, TRUE); //Clear out of there yeah?
-            // SSwardrobe.recycle_object(checking): GAP(lead), SSwardrobe is not declared (as harvest_organs): the item is deleted
-            Dm.Deferred("code/modules/mob/living/carbon/human/dummy.dm:69", "delete_equipment: SSwardrobe.recycle_object(checking) (the wardrobe, M10+)");
-            qdel(checking);
+            await SSwardrobe.recycle_object(checking);
         }
 
         foreach (object delete in Dm.each(to_nuke))
@@ -275,9 +268,7 @@ public partial class mob_living_carbon_human_consistent : mob_living_carbon_huma
     public override async DmTask setup_human_dna()
     {
         create_consistent_human_dna(this);
-        // fully_replace_character_name(real_name, "John Doe"): names (M9). GAP(P1): /mob/proc/fully_replace_character_name
-        // (mob.dm:1134) is Dm.NotTranslated (names, minds and records, M9); the consistent human keeps the type's name.
-        Dm.Deferred("code/modules/mob/living/carbon/human/dummy.dm:141", "setup_human_dna: fully_replace_character_name(real_name, \"John Doe\"): the test human's name (names, M10+)");
+        await fully_replace_character_name(real_name, "John Doe");
     }
 
     // tg: code/modules/mob/living/carbon/human/dummy.dm:143

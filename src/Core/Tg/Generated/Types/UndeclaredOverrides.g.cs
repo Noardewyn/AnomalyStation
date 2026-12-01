@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 363 rows over 214 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 354 rows over 209 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -271,7 +271,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_machinery_dish_drive), "click_alt"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:147)
         (typeof(obj_machinery_dish_drive), "item_interaction"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:89)
         (typeof(obj_machinery_fat_sucker), "click_alt"), // /obj/machinery/fat_sucker (tg: code/game/machinery/fat_sucker.dm:100)
-        (typeof(obj_machinery_flatpacker), "click_ctrl"), // /obj/machinery/flatpacker (tg: code/game/machinery/flatpacker.dm:397)
         (typeof(obj_machinery_scanner_gate_luxury_shuttle), "item_interaction"), // /obj/machinery/scanner_gate/luxury_shuttle (tg: code/modules/shuttle/misc/special.dm:252)
         (typeof(obj_machinery_sleeper), "click_alt"), // /obj/machinery/sleeper (tg: code/game/machinery/sleepers.dm:152)
         (typeof(obj_machinery_sleeper), "mouse_drop_receive"), // /obj/machinery/sleeper (tg: code/game/machinery/sleepers.dm:118)
@@ -290,9 +289,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_machinery_ctf_control_point), "item_interaction"), // /obj/machinery/ctf/control_point (tg: code/modules/capture_the_flag/ctf_game.dm:375)
         (typeof(obj_machinery_rnd_server_oldstation), "item_interaction"), // /obj/machinery/rnd/server/oldstation (tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm:27)
         (typeof(obj_machinery_chem_recipe_debug), "item_interaction"), // /obj/machinery/chem_recipe_debug (tg: code/modules/reagents/chemistry/machinery/chem_recipe_debug.dm:116)
-        (typeof(obj_machinery_mailsorter), "click_alt"), // /obj/machinery/mailsorter (tg: code/modules/vending/mail.dm:261)
-        (typeof(obj_machinery_mailsorter), "item_interaction"), // /obj/machinery/mailsorter (tg: code/modules/vending/mail.dm:190)
-        (typeof(obj_machinery_mailsorter), "on_deconstruction"), // /obj/machinery/mailsorter (tg: code/modules/vending/mail.dm:67)
         (typeof(obj_effect), "attackby"), // /obj/effect (tg: code/game/objects/effects/effects.dm:13)
         (typeof(obj_effect), "take_damage"), // /obj/effect (tg: code/game/objects/effects/effects.dm:21)
         (typeof(obj_effect_bump_teleporter), "singularity_act"), // /obj/effect/bump_teleporter (tg: code/game/objects/effects/bump_teleporter.dm:26)

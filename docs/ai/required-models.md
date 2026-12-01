@@ -193,10 +193,14 @@ the client draws meanwhile.
   catalog has no part for them. Meanwhile the client draws tg's flicks as pictures on the machine. (The printing states `protolathe_n`,
   `autolathe_n` and `circuit_imprinter_ani` play on the models' live bodies.)
 
-- **Nebula shielders** (gaps R2, waiting with the Radioactive Nebula station trait, `game/machinery/nebula_shielding.dm`): the
+- **Nebula shielders** (gaps R2; live since LO14 with the Radioactive Nebula station trait, `game/machinery/nebula_shielding.dm`): the
   radioactive nebula shielder (`icons/obj/machines/nebula_shielding.dmi` states `radioactive_shielding`, `_on`, `_open`, `_broken`; a
   64 px wide machine, `pixel_x -16`) and the emergency shielder of the care package (`icons/obj/machines/engine/other.dmi` state
-  `portgen1_1`). Not needed until the nebula's system is ported (not-translated.md section 184).
+  `portgen1_1`). Needed now: an admin can force the trait, and it rolls at random when weighted. Until then the client draws tg's sprites.
+- **Mail sorter** (LO14, `modules/vending/mail.dm`, `icons/obj/machines/mailsorter.dmi` states `mailsorter`, `-off`, `-broken`, the
+  status lights `idle`, `sorting`, `yes`, `no` and `panel` as overlays, the output arrow from the airlock overlays): a large mail
+  sorting cabinet with an intake slot and a front light panel; Meta does not map it, it is built from its board. Until then the client
+  draws tg's sprites.
 - **Digital clock** (gaps DC1, `machinery/digital_clock.dm`, `icons/obj/digital_clock.dmi` state `digital_clock_base` with the digit
   overlays `+0` to `+9` and `+separator` at tg's offsets): a slim wall-mounted display with four blue seven-segment digits and a
   colon, lit blue, dark when broken or unpowered. Meanwhile the client draws tg's sprite and digits on the wall.

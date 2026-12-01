@@ -2823,9 +2823,9 @@ public partial class datum_component_monitored_area
     }
 }
 
-// tg: code/datums/components/multiple_lives.dm:6
-[DmPath("/datum/component/multiple_lives"), DmGeneratedOnly, DmInert]
-public partial class datum_component_multiple_lives : datum_component
+// tg: code/datums/components/multiple_lives.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/component/multiple_lives")]
+public partial class datum_component_multiple_lives
 {
     public object lives_left; // tg: code/datums/components/multiple_lives.dm:9
 
@@ -3213,22 +3213,14 @@ public partial class datum_component_radioactive_emitter
     }
 }
 
-// tg: code/datums/components/radioactive_exposure.dm:3
-[DmPath("/datum/component/radioactive_exposure"), DmGeneratedOnly, DmInert]
-public partial class datum_component_radioactive_exposure : datum_component
+// tg: code/datums/components/radioactive_exposure.dm:3 (the vars the hand-written class does not declare)
+[DmPath("/datum/component/radioactive_exposure")]
+public partial class datum_component_radioactive_exposure
 {
     public object irradiation_chance_base; // tg: code/datums/components/radioactive_exposure.dm:6
     public object irradiation_chance; // tg: code/datums/components/radioactive_exposure.dm:8
     public object irradiation_chance_increment; // tg: code/datums/components/radioactive_exposure.dm:10
     public object irradiation_interval; // tg: code/datums/components/radioactive_exposure.dm:12
-    public Type source; // tg: code/datums/components/radioactive_exposure.dm:14
-    public DmList radioactive_areas; // tg: code/datums/components/radioactive_exposure.dm:16
-
-    // tg: code/datums/components/radioactive_exposure.dm:3
-    public datum_component_radioactive_exposure()
-    {
-        dupe_mode = 1;
-    }
 }
 
 // tg: code/datums/components/ranged_attacks.dm:6 (the var block of a hand-written class)

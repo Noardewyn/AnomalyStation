@@ -294,7 +294,8 @@ public class NullRodFormsTests
         Assert.True(r.In(() => HAS_MIND_TRAIT(bob, TRAIT_MORBID)), "the shard makes its host morbid");
         Assert.Contains("is still", Examine(r, scythe, bob));
 
-        // sheathed hungry, it tears into the arm
+        // sheathed hungry, it tears into the arm (the bite's wound roll is chance: no wound keeps the damage exact)
+        r.In(() => ADD_TRAIT(bob, TRAIT_NEVER_WOUNDED, "test"));
         float before = Damage(r, bob);
         r.In(() => Waiting.NoSleep(shard.Retract()));
         r.Step(2);

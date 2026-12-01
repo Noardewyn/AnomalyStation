@@ -319,7 +319,7 @@ public partial class datum_remote_materials : datum
             DmList scaled_mats = Dm.list();
             foreach (object i in Dm.each<object>(mats))
                 scaled_mats[i] = OPTIMAL_COST(OPTIMAL_COST(Dm.num(mats[i]) * coefficient) * multiplier);
-            silo.silo_log(parent as obj_machinery, action, -multiplier, name, scaled_mats, user_data);
+            silo.silo_log(parent as atom, action, -multiplier, name, scaled_mats, user_data);
         }
 
         return amount_consumed;

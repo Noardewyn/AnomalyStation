@@ -965,6 +965,9 @@
 /datum/component/gas_leaker	process_type	decl	code/datums/components/gas_leaker.dm:8	{"K":"null","N":0}
 /datum/component/pinata	death_drop	decl	code/datums/components/pinata.dm:10	{"K":"null","N":0}
 /datum/component/profound_fisher	our_rod	decl	code/datums/components/profound_fisher.dm:4	{"K":"null","N":0}
+/datum/component/radioactive_exposure	source	decl	code/datums/components/radioactive_exposure.dm:14	{"K":"null","N":0}
+/datum/component/radioactive_exposure	radioactive_areas	decl	code/datums/components/radioactive_exposure.dm:16	{"K":"null","N":0}
+/datum/component/radioactive_exposure	dupe_mode	override	code/datums/components/radioactive_exposure.dm:3	{"K":"num","N":1}
 /datum/component/plumbing	reagents	decl	code/datums/components/plumbing/_plumbing.dm:6	{"K":"null","N":0}
 /datum/component/plumbing	dupe_mode	override	code/datums/components/plumbing/_plumbing.dm:2	{"K":"num","N":1}
 /datum/looping_sound/spectre_meter	mid_sounds	override	code/modules/modular_computers/file_system/programs/maintenance/spectre_meter.dm:115	{"K":"null","N":0}

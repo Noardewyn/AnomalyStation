@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The vermin's migration (gaps package C4): the flat satchels and the weakpoints stay inert, rows.
+// The vermin's migration and the flat satchels hidden under the floor; the hull weakpoints stay inert (a row).
 
 // tg: code/controllers/subsystem/minor_mapping.dm:3 SUBSYSTEM_DEF(minor_mapping)
 public partial class datum_controller_subsystem_minor_mapping : datum_controller_subsystem
@@ -88,7 +88,23 @@ public partial class datum_controller_subsystem_minor_mapping : datum_controller
     // tg: code/controllers/subsystem/minor_mapping.dm:63
     public virtual void place_satchels(object satchel_amount = null)
     {
-        Dm.Deferred("code/controllers/subsystem/minor_mapping.dm:63", "place_satchels: the flat satchels under the floor (the flat satchel stays inert)");
+        DmList turfs = find_satchel_suitable_turfs();
+        ///List of areas where satchels should not be placed.
+        DmList blacklisted_area_types = Dm.list(
+            typeof(area_station_holodeck),
+            typeof(area_space_nearstation),
+            typeof(area_station_solars));
+
+        while (Dm.length(turfs) > 0 && Dm.num(satchel_amount) > 0)
+        {
+            var turf = pick_n_take(turfs) as turf;
+            if (Dm.truthy(is_type_in_list(get_area(turf) as datum, blacklisted_area_types)))
+                continue;
+            var flat_satchel = Dm.@new<obj_item_storage_backpack_satchel_flat>(turf);
+
+            flat_satchel.SEND_SIGNAL(COMSIG_OBJ_HIDE, Dm.list(flat_satchel, turf.underfloor_accessibility));
+            satchel_amount = Dm.num(satchel_amount) - 1;
+        }
     }
 
     /// This behaves nearly the same as spawning underfloot satchels, but instead spawns weakpoints.
@@ -136,5 +152,22 @@ public static partial class GlobalProcs
         }
 
         return shuffle(exposed_wires) as DmList;
+    }
+
+    // tg: code/controllers/subsystem/minor_mapping.dm:97
+    public static DmList find_satchel_suitable_turfs()
+    {
+        DmList suitable = Dm.list();
+
+        foreach (object z in Dm.each(SSmapping.levels_by_trait(ZTRAIT_STATION)))
+        {
+            foreach (turf detected_turf in Dm.each_cast<turf>(Z_TURFS(Dm.num(z))))
+            {
+                if (isfloorturf(detected_turf) && Dm.num(detected_turf.underfloor_accessibility) == UNDERFLOOR_HIDDEN)
+                    Dm.append(ref suitable, detected_turf);
+            }
+        }
+
+        return shuffle(suitable) as DmList;
     }
 }

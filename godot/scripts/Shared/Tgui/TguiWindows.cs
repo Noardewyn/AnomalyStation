@@ -305,6 +305,7 @@ public static class TguiInterfaces
         ["FishAnalyzer"] = FishAnalyzer.Render,
         ["ExosuitFabricator"] = ExosuitFabricator.Render, // silicons SI3
         ["Fabricator"] = Fabricator.Render, // gaps RD1
+        ["Flatpacker"] = Flatpacker.Render,
         ["Autolathe"] = Autolathe.Render, // gaps RD1
         ["ServerControl"] = ServerControl.Render, // gaps RD2
         ["Techweb"] = Techweb.Render, // gaps RD2

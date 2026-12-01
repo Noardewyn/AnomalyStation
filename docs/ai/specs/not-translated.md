@@ -131,7 +131,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/atmospherics/environmental/LINDA_turf_tile.dm:562` | `display_turf`: the excited groups' debug overlays (the admin atmos control panel, M10) | `display_turf` | M10 (the admin atmos control panel) | `modules/atmospherics/environmental/LINDA_turf_tile.cs` |
 | `code/modules/mob/living/carbon/human/death.dm:33` | death: the blackbox entry and the death logs (admins, M10) | `death` | M10 | `modules/mob/living/carbon/human/death.cs` |
 | `code/modules/mob/living/carbon/human/death.dm:44` | death: the lag switch notice about ghost movement (ghosts, M10) | `death` | M10 | `modules/mob/living/carbon/human/death.cs` |
-| `code/modules/mob/living/carbon/human/dummy.dm:141` | setup_human_dna: fully_replace_character_name(real_name, "John Doe"): the test human's name (names, M9) | `setup_human_dna` | M9 | `modules/mob/living/carbon/human/dummy.cs` |
 | `code/modules/mob/living/carbon/human/human.dm:27` | Initialize: AddElement(/datum/element/ridable, /datum/component/riding/creature/human): riding (M9) | `Initialize` | M9 | `modules/mob/living/carbon/human/human.cs` |
 | `code/modules/mob/living/death.dm:242` | death: the lag switch's disabled dead keyloop (SSlag_switch, M10) | `death` | M10 | `modules/mob/living/death.cs` |
 | `code/modules/mob/living/living.dm:17` | Initialize: remove_verb(src, /mob/living/verb/pulled), the Pull verb (verbs, M9-M10) | `Initialize` | M9, M10 | `modules/mob/living/living.cs` |
@@ -189,7 +188,6 @@ Template for a new row:
 | `SSjob` (`controllers/subsystem/job.dm:1`) | `/datum/controller/subsystem/job` (on `controllers/configuration/entries/jobs.cs`) | main; station | `SS_NO_FIRE` | M10 (jobs) | atoms (E) | `controllers/subsystem/job.cs` |
 | `SSair` (`controllers/subsystem/air.dm:1`) | `/datum/controller/subsystem/air` | main; mapping, atoms | `SS_BACKGROUND`, wait 0.5 SECONDS, runlevels GAME and POSTGAME (it has `SS_NO_FIRE`); it initializes since M3 I1b (D123: `setup_atmos_machinery`, the node search and the pipes' pictures, `start_processing_machine`'s list); `planetary` exists, `add_to_active` is deferred (section 1) | translated in M4b (the gas, the pipenets, the reactions, the turf visuals, the adjacency rebuild); the tgui handbooks and the admin atmos panel M10 | W4.0 (lead), M3 I1b | `controllers/subsystem/air.cs` |
 | `SSgreyscale` (`controllers/subsystem/processing/greyscale.dm:1`) | `/datum/controller/subsystem/processing/greyscale` | early; none | `SS_BACKGROUND`, wait 3 SECONDS; its `Initialize` (the JSON configs) and the icon generation; `GetColoredIconByType` and `ParseColorString` are translated, the first returning the GAGS descriptor text `gags:<config type path>\|<colours>` that the client composes (D104, DV19 pending) | never on the server (the client composes the GAGS icons, D104); its configs come with clothing colours (M9) | M2 P3 | `controllers/subsystem/processing/greyscale.cs` |
-| `SSwardrobe` (`controllers/subsystem/wardrobe.dm:8`) | `/datum/controller/subsystem/wardrobe` | main; atoms, mapping | `SS_BACKGROUND`, wait 10, runlevels LOBBY and the default ones; its `Initialize` (the outfits' and species' preload, the storage contents) and the stock queue; `provide_type` is translated and makes every item on request (no stock) | M10+ (the stock: the server makes every item on request) | M2 F1 | `controllers/subsystem/wardrobe.cs` |
 <!-- stub subsystems: append rows above this comment -->
 
 ## 3. Seams and no-ops (never translated, rules 13)
@@ -574,8 +572,6 @@ which is the belt in a hand, in the belt slot's picture of the HUD, on the floor
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living/basic/drone/drone_tools.dm:86`, `code/modules/uplink/uplink_devices.dm:88`, `code/datums/proximity_monitor/field.dm:168` | the abductor's and the cyborg's multitools are var-only subtypes (live, with the base multitool's code); the drone's, the uplink's and the field debug are inert (their procs are the drones', the traitors' and the debug tool's; the circuit marker is live since gaps CI1) | those tools | after the core version | (generated) |
-| `code/game/objects/items/storage/belt.dm:56-77`, `:79-98`, `:120-138`, `:140-158`, `:160-179` | `get_types_to_preload` of the full belts returns tg's list; the wardrobe's stock (`SSwardrobe`) is a stub that stocks nothing, so `provide_type` makes each tool new, as tg does for a type it has not stocked (`wardrobe.dm:274`) | a full belt made | M4a (the wardrobe's stock) | `controllers/subsystem/wardrobe.cs` |
-| `code/__DEFINES/inventory.dm:350` | `GLOB.tool_items` is the toolbox's local copy (`obj_item_storage_toolbox.tool_items__gap`), the utility belt's storage list reads it; not a `GLOB` list yet | the utility belt, the toolbox's quick tool use | the lead's `__DEFINES` mirrors | `game/objects/items/storage/toolboxes/_toolbox.cs` |
 
 ## 33. The zaps left for later (the M7 zaps slice, D163)
 
@@ -1368,7 +1364,6 @@ What is left, by topic (about the number of sites):
 | admin tooling: view variables and map saving, the admin verbs and panels, debug items | 226 | M10+ (section 83: the console commands stand in) | the machines' and items' files, `Generated/LivePartial/*.g.cs` |
 | antagonists, objectives, the uplink, the blob, the wizard | 27 | the alpha (ROADMAP section 9) | their sites |
 | fantasy affixes | 16 | M10+ | the items' rows |
-| station life: holidays, station traits, the round-start command report (the RETA grants translated, gaps SC1) | 7 | M10+ (M9x, D249; the threat report with the antagonists) | `priority_announce.cs`, `events.cs`, `station.cs`, `job.cs`, `communications` rows |
 | round statistics, achievements, medals, persistence, playtime | 16 | M10+ | `blackbox.cs`, `supermatter.cs`, `_job.cs` |
 | moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, section 221) | 11 | M10+ | `living.cs`, `death.cs`, `observer.cs` |
 | shuttle consoles and navigation computers, shuttle construction, the goggles' shuttle view | 8 | M10+ (DV188-DV190) | `airlock.cs`, `poddoor.cs`, `_open.cs`, `engine_goggles.cs` |
@@ -1465,7 +1460,6 @@ RapidDecorationDevice windows and their sprite sheets on the client. The inert t
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/game/objects/items/rcd/RHD.dm:55`, `:126`, `:79`, `:203`, `:240` | the ore silo link (`/datum/remote_materials`): `Initialize` and `install_upgrade` do not make `silo_mats` (`Dm.Deferred`), so the silo link upgrade only shows in the window and `toggle_silo` says "no remote storage connection"; `get_silo_iron`'s, `useResource`'s and `toggle_silo`'s silo branches are `Dm.NotTranslated`, unreachable without `silo_mats` | an RCD, RLD, RTD or RDD with the silo link upgrade | the ore silo (mining and cargo, after the core version) | `game/objects/items/rcd/RHD.cs` |
 
 ## 92. The hypertorus fusion reactor (E12b, D287)
 
@@ -1751,7 +1745,7 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 |---|---|---|---|---|
 | `space_fauna/` `morph.dm`, `revenant/`, `space_dragon/`, `demon/`, `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (morph, revenant, dragon, demons, the spider nest, the meteor heart; the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
 | `modules/mob/living/basic/slime/` | `_onclick/hud/slime.dm` and `screen_objects.dm:1359`: a player slime's HUD and power display | a player slime | P-science | `slime/slime.cs`, `slime/life.cs` |
-| `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
+| `controllers/subsystem/minor_mapping.dm:108` | the hull weakpoints (the type is inert); the migration and the flat satchels under the floor run (LO14) | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `datums/components/butchering.dm:128`, `:280`, `:305`, `:312`, recycler, mecha, wearable | a person's limb cut for meat, the replacement limb, slitting a throat (`neck_slice` inert), the recycler's, the mech drill's and the wearable's variants | a person on a table, a recycler, a mech | surgery, M10+ | `datums/components/butchering.cs` |
 | `code/game/objects/items/tools/spess_knife.dm:32` | the spess knife's butchering (`/obj/item/spess_knife` is inert, with its tool switching); the other weapons' butchering is live, the cutlass's is live and the highlander claymore is section 206's row and the cult's weapons wait for the cult | the spess knife | with its package | none |
 | `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glutton`, `guardian`, `leaper`, `riding_vehicle.dm` | riding people, robots and the leaper, vehicles (the goldgrub's, the raptors' and their minigame are live since gaps LV3, section 236): each with its host (mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
@@ -2854,7 +2848,6 @@ the budget, prices and private buying, NtosCargo and NtosCouponMaster (DV237 end
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `livestock.dm`, `imports.dm:92`, `:138`, `:380`, `costumes_toys.dm:294`, `organic.dm:209` | the packs' own fills and crates (the critters and their stasis, the dumpster corpse, the mafia and fan upgrade imports, the gift crate, the pizza's anomalies): these packs ship their plain contents | ordering them | with what they spawn | `modules/cargo/packs/_packs.cs` |
 | `budgetordering.dm:48` | `isAdminGhostAI` (no admin ghosts, GAP(lead) in `is_helpers.cs`) | an admin ghost | admin tooling | `programs/budgetordering.cs` |
 
 ## 169. The bounties (gaps P4c, D327)
@@ -3155,15 +3148,12 @@ reboot.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `controllers/subsystem/radioactive_nebula.dm`, `machinery/nebula_shielding.dm`, `negative_traits.dm:626`, `:635`, `:650`, `:681` | the Radioactive Nebula's system: the fake irradiation of space and of what enters it (`SSradioactive_nebula`, with `radioactive_exposure`), the nebula shielders and the emergency shielder of the care package (new 3D models, `required-models.md`), the rulesets' radiation immunity (`radiation_immunity/radnebula`); the trait waits out of the pool (its storms, announcements, crates and fax are translated) | an admin forcing the trait | the radioactive nebula | `negative_traits.cs` |
 | `negative_traits.dm:477`, `station.dm:29` | the nebulas' parallax layer and its green starlight (`SSparallax`) | the nebula traits | the 3D space view (no parallax) | `negative_traits.cs` |
 | `neutral_traits.dm:558`, `:566`, `basic/pets/pet_designer.dm` | the pet day's customization window and pets (`/datum/pet_customization` is inert): the trait waits out of the pool | a round with the trait | the pet designer | `neutral_traits.cs` |
-| `neutral_traits.dm:77`, `components/multiple_lives.dm` | Ian's two extra lives in Ian's Adventure (the multiple lives component is inert; his teleport and deadchat control run) | a round with the trait | the multiple lives component | `neutral_traits.cs` |
 | `job_traits.dm:180` | `GLOB.triple_ai_controller`: the AI triumvirate's admin verb (`admin/verbs/ai_triumvirate.dm`) is not ported, so the human AI keeps one position | the human AI trait | the admin tools | `job_traits.cs` |
-| `positive_traits.dm:316` | the Cybernetic Revolution's organ not ported (the research director's BCI; the coroner's bone tongue, the prisoner's shielded eyes and the cargo technician's and quartermaster's stomachs are live since gaps OG1, the shaft miner's rush gland since gaps LV2): that job gets none | a round with the trait | the organs' mechanics | `positive_traits.cs` |
 | `__DEFINES/mood.dm:109` (`landmarks.dm:577`, `:584`) | the teetotal and bibulous personalities at a hangover spawn (not ported: nobody has one); the hangover's drunkenness and drugginess are tg's since gaps RG1 | a join at a hangover spawn | the personalities (owner-deferred) | `landmarks.cs` |
 | `wallets.dm:79`, `:83` | the wallet's flattened picture in the examine line (`getFlatIcon`, `icon2html`: the chat icons, as the ID card's) | examining a wallet | the chat icons | `wallets.cs` |
-| (the traits' gear) | what some traits hand out is inert and arrives as tg's props: the hangover's balaclava, ushanka, cardborg head, pirate hat and cone, the birthday's sparkler, party horn, tail pin box and cake hat, Pun Pun's baseball bat, tailwhips and sign, the skub itself, several gimmick assistants' costumes, the bridge assistant's Impressa coffeemaker and coffee pack | the traits | each item's mechanic | (generated, inert) |
+| (the traits' gear) | the gimmick assistants' skater's skateboard and rollerskater's wheelys (the scooters and skateboards, LO18) and the magician's wand of nothing (the wands, 4: wizard) are inert and arrive as props; the rest of the traits' gear is live (LO14 recount) | the traits | each item's mechanic | (generated, inert) |
 ## 186. The round end's commendations and credits (gaps R5, D327)
 
 Translated whole: `__HELPERS/hearted.dm` (`poll_hearts`, `handle_hearts`, `query_heart`, `receive_heart`), `client/adjust_heart`
@@ -3774,7 +3764,6 @@ A). MetaStation's two flatpacked flatpackers, its lead-acid battery, its vault p
 | `skateboards.dm:17` | the skateboard's `attack_self`: the board put on its wheels as an `/obj/vehicle/ridden/scooter/skateboard` (improvised, pro, hoverboard, admin and holy kinds) with its user buckled on it; so the six boards stay inert, and the holy skateboard's translated `Initialize` (its null rod core) waits for them too | a skateboard used in hand; the chaplain's holy skateboard | the vehicles (`modules/vehicles/scooter.dm`, with their riding, section 4201's row) | `game/objects/items/skateboards.cs` (PARTIAL) |
 | `piggy_bank.dm:47`, `:64`, `:98` | `SSpersistence.load_piggy_bank`, `save_piggy_bank` (from the round-end callback) and `queued_broken_piggy_ids` (`Dm.Deferred`): the museum's and the vault's money kept between rounds, a broken one starting empty; each round they start with their initial money | the museum and vault piggy banks | persistence (owner-deferred, D333) | `game/objects/items/piggy_bank.cs` |
 | `dna_probe.dm:189-193` | the carp DNA sampler's self-mutation (`Dm.NotTranslated` after its fifteen seconds): its user turned into a raging space dragon (`change_mob_type`, the anger glow, `dragon_rage`, the Lifesign Alert), the sampler deleted | an admin-made carp sampler used in hand with carp DNA | the antagonists (D333), with the space dragon | `game/objects/items/dna_probe.cs` |
-| `game/machinery/flatpacker.dm`, `modules/vending/mail.dm` | the flatpacker and the mail sorter that the flatpacks deploy are inert machines: deployed, they stand with their parts but have none of their own procs (the flatpacker's packing and its window, the sorter's sorting); the shuttle propulsion engine's flatpack deploys a live engine | MetaStation's two flatpacks, the cargo mail sorter's | the fabricators (D333) and cargo's mail | (generated, inert) |
 
 ## 219. The MODsuit core (gaps MO1, D333)
 Translated whole: `modules/mod/` `mod_control.dm`, `mod_activation.dm`, `mod_actions.dm`, `mod_ai.dm`, `mod_construction.dm`,
@@ -4869,3 +4858,13 @@ knell (`chaplain_vorpal_scythe.dm`). The psyker's psychic wall was live already 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5`, `game/objects/items/skateboards.dm:50` | the holy skateboard form stays inert: it is a skateboard (`/obj/item/melee/skateboard`'s `attack_self` puts it on its wheels as the hoverboard `holyboarded`, ridden with flight and anti-magic), and the skateboards and their riding are inert | picking it from the menu | the skateboards (leftovers LO18) | `game/objects/items/skateboards.cs` |
+## 272. Station life and cargo left (leftovers LO14, D358)
+LO14 translated the radioactive nebula's system (`SSradioactive_nebula`, `radioactive_exposure`, the spawn immunity, the nebula
+shielders and the care package's emergency shielder), Ian's extra lives (`multiple_lives`), the cybernetic revolution's organs,
+`SSwardrobe` whole but its debugging measure (the stock, the queue, the inspection, the recycling of the belts' tools and the
+preference dummies' items and organs; the job outfits' `get_types_to_preload`), the flatpacker with its Flatpacker window, the mail
+sorter, the cargo packs' own fills (`livestock.dm`, `imports.dm`, `costumes_toys.dm`, `organic.dm`, `science.dm`'s raw anomaly packs)
+with the cargo shuttle's flaps landmarks, the RCD's ore silo link, the flat satchels under the floor, `GLOB.tool_items` and the
+consistent human's name. DEVIATION(DV850): a world without a station map does not stock the wardrobe. DEVIATION(DV851): the
+Flatpacker window draws the board's machine from its icon and state.
+| `controllers/subsystem/wardrobe.dm:327`, `:392` | `speed_test` and `cmp_wardrobe_performance`: an admin's measure of the wardrobe's costs in a `browse()` window | an admin's debug call | 2: admin: debugging tools | `controllers/subsystem/wardrobe.cs` |

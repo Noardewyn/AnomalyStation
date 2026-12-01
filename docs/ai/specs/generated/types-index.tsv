@@ -557,7 +557,7 @@ proc	/	find_mod_theme	code/modules/mod/mod_theme.dm:9	haystack	yes	full	global
 proc	/	find_obstruction_free_location	code/__HELPERS/game.dm:261	range,center,specific_area	yes	full	global
 proc	/	find_record	code/__HELPERS/_lists.dm:778	value,locked_only	yes	full	global
 proc	/	find_safe_turf	code/datums/helper_datums/teleport.dm:139	zlevel_or_levels,extended_safety_checks,dense_atoms	yes	full	global
-proc	/	find_satchel_suitable_turfs	code/controllers/subsystem/minor_mapping.dm:97		no	-	global
+proc	/	find_satchel_suitable_turfs	code/controllers/subsystem/minor_mapping.dm:97		yes	full	global
 proc	/	find_space_spawn	code/__HELPERS/events.dm:37		yes	full	global
 proc	/	find_vent_spawns	code/__HELPERS/events.dm:51		yes	full	global
 proc	/	findchar	code/__HELPERS/text.dm:507	haystack,needles,start,end	no	-	global
@@ -1842,7 +1842,7 @@ proc	/datum/controller/global_vars	InitGlobalchaplain_suit_allowed	code/__DEFINE
 proc	/datum/controller/global_vars	InitGlobalmining_suit_allowed	code/__DEFINES/inventory.dm:311		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalpersonal_carry_allowed	code/__DEFINES/inventory.dm:333		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalimprovised_firearm_allowed	code/__DEFINES/inventory.dm:342		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobaltool_items	code/__DEFINES/inventory.dm:350		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobaltool_items	code/__DEFINES/inventory.dm:350		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmagic_appearance_detecting_image	code/__DEFINES/is_helpers.dm:16		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalrefid_filter	code/__DEFINES/is_helpers.dm:20		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalturfs_without_ground	code/__DEFINES/is_helpers.dm:30		yes	full	proc root
@@ -2375,7 +2375,7 @@ proc	/datum/controller/global_vars	InitGlobalexplosions	code/controllers/subsyst
 proc	/datum/controller/global_vars	InitGlobalthe_station_areas	code/controllers/subsystem/mapping.dm:509		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalquirk_blacklist	code/controllers/subsystem/processing/quirks.dm:6		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalquirk_string_blacklist	code/controllers/subsystem/processing/quirks.dm:32		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalcargo_shuttle_flaps_landmarks	code/controllers/subsystem/shuttle.dm:9		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalcargo_shuttle_flaps_landmarks	code/controllers/subsystem/shuttle.dm:9		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhostile_machines_by_z	code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaltarget_interested_atoms	code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:6		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalbt_viewer	code/datums/ai/bt_viewer.dm:1		no	-	proc root
@@ -3686,7 +3686,7 @@ proc	/datum/controller/subsystem/minor_mapping	New	code/controllers/subsystem/mi
 proc	/datum/controller/subsystem/minor_mapping	Initialize	code/controllers/subsystem/minor_mapping.dm:19		yes	full	proc
 proc	/datum/controller/subsystem/minor_mapping	trigger_migration	code/controllers/subsystem/minor_mapping.dm:37	to_spawn	yes	full	proc root
 proc	/datum/controller/subsystem/minor_mapping	valid_mouse_turf	code/controllers/subsystem/minor_mapping.dm:56	proposed_turf	yes	full	proc root
-proc	/datum/controller/subsystem/minor_mapping	place_satchels	code/controllers/subsystem/minor_mapping.dm:63	satchel_amount	yes	deferred	proc root
+proc	/datum/controller/subsystem/minor_mapping	place_satchels	code/controllers/subsystem/minor_mapping.dm:63	satchel_amount	yes	full	proc root
 proc	/datum/controller/subsystem/minor_mapping	place_weakpoints	code/controllers/subsystem/minor_mapping.dm:108	weakpoint_amount	yes	deferred	proc root
 proc	/datum/controller/subsystem/minor_mapping	get_blacklist_areas	code/controllers/subsystem/minor_mapping.dm:125		yes	full	proc root
 type	/datum/controller/subsystem/mobs	/datum/controller/subsystem	code/controllers/subsystem/mobs.dm:2	base	datum_controller_subsystem_mobs	1	0
@@ -3808,13 +3808,13 @@ proc	/datum/controller/subsystem/radiation	irradiate	code/controllers/subsystem/
 proc	/datum/controller/subsystem/radiation	irradiate_after_basic_checks	code/controllers/subsystem/radiation.dm:110	target	yes	full	proc root
 proc	/datum/controller/subsystem/radiation	can_irradiate_basic	code/controllers/subsystem/radiation.dm:121	target	yes	full	proc root
 proc	/datum/controller/subsystem/radiation	wearing_rad_protected_clothing	code/controllers/subsystem/radiation.dm:134	human	yes	full	proc root
-type	/datum/controller/subsystem/radioactive_nebula	/datum/controller/subsystem	code/controllers/subsystem/radioactive_nebula.dm:6	inert	datum_controller_subsystem_radioactive_nebula	0	0
-proc	/datum/controller/subsystem/radioactive_nebula	New	code/controllers/subsystem/radioactive_nebula.dm:5		no	-	proc
-proc	/datum/controller/subsystem/radioactive_nebula	Initialize	code/controllers/subsystem/radioactive_nebula.dm:23		no	-	proc
-proc	/datum/controller/subsystem/radioactive_nebula	fake_irradiate	code/controllers/subsystem/radioactive_nebula.dm:37	target	no	-	proc root
-proc	/datum/controller/subsystem/radioactive_nebula	fire	code/controllers/subsystem/radioactive_nebula.dm:61		no	-	proc
-proc	/datum/controller/subsystem/radioactive_nebula	irradiate_everything	code/controllers/subsystem/radioactive_nebula.dm:65		no	-	proc root
-proc	/datum/controller/subsystem/radioactive_nebula	fake_unirradiate	code/controllers/subsystem/radioactive_nebula.dm:75	leaver	no	-	proc root
+type	/datum/controller/subsystem/radioactive_nebula	/datum/controller/subsystem	code/controllers/subsystem/radioactive_nebula.dm:6	live	datum_controller_subsystem_radioactive_nebula	1	0
+proc	/datum/controller/subsystem/radioactive_nebula	New	code/controllers/subsystem/radioactive_nebula.dm:5		yes	full	proc
+proc	/datum/controller/subsystem/radioactive_nebula	Initialize	code/controllers/subsystem/radioactive_nebula.dm:23		yes	full	proc
+proc	/datum/controller/subsystem/radioactive_nebula	fake_irradiate	code/controllers/subsystem/radioactive_nebula.dm:37	target	yes	full	proc root
+proc	/datum/controller/subsystem/radioactive_nebula	fire	code/controllers/subsystem/radioactive_nebula.dm:61		yes	full	proc
+proc	/datum/controller/subsystem/radioactive_nebula	irradiate_everything	code/controllers/subsystem/radioactive_nebula.dm:65		yes	full	proc root
+proc	/datum/controller/subsystem/radioactive_nebula	fake_unirradiate	code/controllers/subsystem/radioactive_nebula.dm:75	leaver	yes	full	proc root
 type	/datum/controller/subsystem/restaurant	/datum/controller/subsystem	code/controllers/subsystem/restaurant.dm:6	live	datum_controller_subsystem_restaurant	1	0
 proc	/datum/controller/subsystem/restaurant	New	code/controllers/subsystem/restaurant.dm:5		yes	full	proc
 proc	/datum/controller/subsystem/restaurant	Initialize	code/controllers/subsystem/restaurant.dm:16		yes	full	proc
@@ -4099,28 +4099,28 @@ proc	/datum/controller/subsystem/vote	ui_act	code/controllers/subsystem/vote.dm:
 proc	/datum/controller/subsystem/vote	ui_close	code/controllers/subsystem/vote.dm:440	user	yes	full	proc
 type	/datum/controller/subsystem/wardrobe	/datum/controller/subsystem	code/controllers/subsystem/wardrobe.dm:9	base	datum_controller_subsystem_wardrobe	1	0
 proc	/datum/controller/subsystem/wardrobe	New	code/controllers/subsystem/wardrobe.dm:8		yes	full	proc
-proc	/datum/controller/subsystem/wardrobe	Initialize	code/controllers/subsystem/wardrobe.dm:52		no	-	proc
-proc	/datum/controller/subsystem/wardrobe	hard_refresh_queue	code/controllers/subsystem/wardrobe.dm:63		no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	stat_entry	code/controllers/subsystem/wardrobe.dm:73	msg	no	-	proc
-proc	/datum/controller/subsystem/wardrobe	fire	code/controllers/subsystem/wardrobe.dm:81	resumed	no	-	proc
-proc	/datum/controller/subsystem/wardrobe	stock_wardrobe	code/controllers/subsystem/wardrobe.dm:96		no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	run_inspection	code/controllers/subsystem/wardrobe.dm:113		no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	get_callback_type	code/controllers/subsystem/wardrobe.dm:149	to_check	no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	canonize_type	code/controllers/subsystem/wardrobe.dm:169	type_to_stock,amount	no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	add_queue_item	code/controllers/subsystem/wardrobe.dm:188	queued_type,amount	no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	remove_queue_item	code/controllers/subsystem/wardrobe.dm:192	queued_type,amount	no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	set_queue_item	code/controllers/subsystem/wardrobe.dm:198	queued_type,amount	no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	recycle_object	code/controllers/subsystem/wardrobe.dm:218	object	no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	yield_object	code/controllers/subsystem/wardrobe.dm:226	object	no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	stash_object	code/controllers/subsystem/wardrobe.dm:232	object	no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	provide_type	code/controllers/subsystem/wardrobe.dm:271	requested_type,location	yes	partial	proc root
-proc	/datum/controller/subsystem/wardrobe	unload_stock	code/controllers/subsystem/wardrobe.dm:313	unload_type,amount,force	no	-	proc root
+proc	/datum/controller/subsystem/wardrobe	Initialize	code/controllers/subsystem/wardrobe.dm:52		yes	full	proc
+proc	/datum/controller/subsystem/wardrobe	hard_refresh_queue	code/controllers/subsystem/wardrobe.dm:63		yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	stat_entry	code/controllers/subsystem/wardrobe.dm:73	msg	yes	skeleton	proc
+proc	/datum/controller/subsystem/wardrobe	fire	code/controllers/subsystem/wardrobe.dm:81	resumed	yes	full	proc
+proc	/datum/controller/subsystem/wardrobe	stock_wardrobe	code/controllers/subsystem/wardrobe.dm:96		yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	run_inspection	code/controllers/subsystem/wardrobe.dm:113		yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	get_callback_type	code/controllers/subsystem/wardrobe.dm:149	to_check	yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	canonize_type	code/controllers/subsystem/wardrobe.dm:169	type_to_stock,amount	yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	add_queue_item	code/controllers/subsystem/wardrobe.dm:188	queued_type,amount	yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	remove_queue_item	code/controllers/subsystem/wardrobe.dm:192	queued_type,amount	yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	set_queue_item	code/controllers/subsystem/wardrobe.dm:198	queued_type,amount	yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	recycle_object	code/controllers/subsystem/wardrobe.dm:218	object	yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	yield_object	code/controllers/subsystem/wardrobe.dm:226	object	yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	stash_object	code/controllers/subsystem/wardrobe.dm:232	object	yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	provide_type	code/controllers/subsystem/wardrobe.dm:271	requested_type,location	yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	unload_stock	code/controllers/subsystem/wardrobe.dm:313	unload_type,amount,force	yes	full	proc root
 proc	/datum/controller/subsystem/wardrobe	speed_test	code/controllers/subsystem/wardrobe.dm:331	spawn_on,attempt_count	no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	force_stock_wardrobe	code/controllers/subsystem/wardrobe.dm:415	stock_to	no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	setup_callbacks	code/controllers/subsystem/wardrobe.dm:439		no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	load_outfits	code/controllers/subsystem/wardrobe.dm:451		no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	load_species	code/controllers/subsystem/wardrobe.dm:460		no	-	proc root
-proc	/datum/controller/subsystem/wardrobe	load_storage_contents	code/controllers/subsystem/wardrobe.dm:470		no	-	proc root
+proc	/datum/controller/subsystem/wardrobe	force_stock_wardrobe	code/controllers/subsystem/wardrobe.dm:415	stock_to	yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	setup_callbacks	code/controllers/subsystem/wardrobe.dm:439		yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	load_outfits	code/controllers/subsystem/wardrobe.dm:451		yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	load_species	code/controllers/subsystem/wardrobe.dm:460		yes	full	proc root
+proc	/datum/controller/subsystem/wardrobe	load_storage_contents	code/controllers/subsystem/wardrobe.dm:470		yes	full	proc root
 type	/datum/controller/subsystem/weather	/datum/controller/subsystem	code/controllers/subsystem/weather.dm:3	live	datum_controller_subsystem_weather	1	0
 proc	/datum/controller/subsystem/weather	New	code/controllers/subsystem/weather.dm:2		yes	full	proc
 proc	/datum/controller/subsystem/weather	fire	code/controllers/subsystem/weather.dm:18	resumed	yes	full	proc
@@ -10888,7 +10888,7 @@ proc	/datum/outfit	post_equip	code/datums/outfit.dm:158	user,visuals_only	yes	fu
 proc	/datum/outfit	equip	code/datums/outfit.dm:178	user,visuals_only	yes	partial	proc root
 proc	/datum/outfit	apply_fingerprints	code/datums/outfit.dm:314	user	yes	full	proc root
 proc	/datum/outfit	get_chameleon_disguise_info	code/datums/outfit.dm:356		yes	full	proc root
-proc	/datum/outfit	get_types_to_preload	code/datums/outfit.dm:365		yes	skeleton	proc root
+proc	/datum/outfit	get_types_to_preload	code/datums/outfit.dm:365		yes	full	proc root
 proc	/datum/outfit	get_json_data	code/datums/outfit.dm:408		yes	skeleton	proc root
 proc	/datum/outfit	copy_from	code/datums/outfit.dm:438	target	yes	skeleton	proc root
 proc	/datum/outfit	save_to_file	code/datums/outfit.dm:466	admin	yes	skeleton	proc root
@@ -11014,7 +11014,7 @@ type	/datum/outfit/job	/datum/outfit	code/modules/jobs/job_types/_job.dm:335	bas
 proc	/datum/outfit/job	pre_equip	code/modules/jobs/job_types/_job.dm:357	H,visuals_only	yes	full	proc
 proc	/datum/outfit/job	post_equip	code/modules/jobs/job_types/_job.dm:394	equipped,visuals_only	yes	full	proc
 proc	/datum/outfit/job	get_chameleon_disguise_info	code/modules/jobs/job_types/_job.dm:442		no	-	proc
-proc	/datum/outfit/job	get_types_to_preload	code/modules/jobs/job_types/_job.dm:450		no	-	proc
+proc	/datum/outfit/job	get_types_to_preload	code/modules/jobs/job_types/_job.dm:450		yes	full	proc
 type	/datum/outfit/job/wizard_captain	/datum/outfit/job	code/modules/antagonists/wizard/grand_ritual/finales/captaincy.dm:98	live	datum_outfit_job_wizard_captain	0	0
 type	/datum/outfit/job/bitrunner	/datum/outfit/job	code/modules/bitrunning/job.dm:35	live	datum_outfit_job_bitrunner	0	0
 type	/datum/outfit/job/virtual_domain_iceclimber	/datum/outfit/job	code/modules/bitrunning/virtual_domain/domains/stairs_and_cliffs.dm:26	live	datum_outfit_job_virtual_domain_iceclimber	0	0
@@ -12826,10 +12826,10 @@ proc	/datum/status_effect/blessing_of_insanity	on_remove	code/datums/status_effe
 type	/datum/status_effect/jump_jet	/datum/status_effect	code/datums/status_effects/buffs.dm:598	live	datum_status_effect_jump_jet	1	0
 proc	/datum/status_effect/jump_jet	on_apply	code/datums/status_effects/buffs.dm:602		yes	full	proc
 proc	/datum/status_effect/jump_jet	on_remove	code/datums/status_effects/buffs.dm:606		yes	full	proc
-type	/datum/status_effect/radiation_immunity	/datum/status_effect	code/datums/status_effects/buffs.dm:611	inert	datum_status_effect_radiation_immunity	0	0
-proc	/datum/status_effect/radiation_immunity	on_apply	code/datums/status_effects/buffs.dm:616		no	-	proc
-proc	/datum/status_effect/radiation_immunity	on_remove	code/datums/status_effects/buffs.dm:620		no	-	proc
-type	/datum/status_effect/radiation_immunity/radnebula	/datum/status_effect/radiation_immunity	code/datums/status_effects/buffs.dm:624	inert	datum_status_effect_radiation_immunity_radnebula	0	0
+type	/datum/status_effect/radiation_immunity	/datum/status_effect	code/datums/status_effects/buffs.dm:611	live	datum_status_effect_radiation_immunity	1	0
+proc	/datum/status_effect/radiation_immunity	on_apply	code/datums/status_effects/buffs.dm:616		yes	full	proc
+proc	/datum/status_effect/radiation_immunity	on_remove	code/datums/status_effects/buffs.dm:620		yes	full	proc
+type	/datum/status_effect/radiation_immunity/radnebula	/datum/status_effect/radiation_immunity	code/datums/status_effects/buffs.dm:624	live	datum_status_effect_radiation_immunity_radnebula	0	0
 type	/datum/status_effect/shadow	/datum/status_effect	code/datums/status_effects/buffs.dm:634	live	datum_status_effect_shadow	0	0
 type	/datum/status_effect/shadow/regeneration	/datum/status_effect/shadow	code/datums/status_effects/buffs.dm:641	live	datum_status_effect_shadow_regeneration	1	0
 proc	/datum/status_effect/shadow/regeneration	on_apply	code/datums/status_effects/buffs.dm:643		yes	full	proc
@@ -19295,15 +19295,15 @@ proc	/datum/component/monitored_area	RegisterWithParent	code/datums/components/m
 proc	/datum/component/monitored_area	UnregisterFromParent	code/datums/components/monitored_area.dm:21		yes	full	proc
 proc	/datum/component/monitored_area	on_entered	code/datums/components/monitored_area.dm:26	_source,gain,_old_area	yes	full	proc root
 proc	/datum/component/monitored_area	on_exited	code/datums/components/monitored_area.dm:30	_source,lost,_direction	yes	full	proc root
-type	/datum/component/multiple_lives	/datum/component	code/datums/components/multiple_lives.dm:6	inert	datum_component_multiple_lives	0	0
-proc	/datum/component/multiple_lives	Initialize	code/datums/components/multiple_lives.dm:11	lives_left	no	-	proc
-proc	/datum/component/multiple_lives	RegisterWithParent	code/datums/components/multiple_lives.dm:17		no	-	proc
-proc	/datum/component/multiple_lives	UnregisterFromParent	code/datums/components/multiple_lives.dm:22		no	-	proc
-proc	/datum/component/multiple_lives	on_write_memory	code/datums/components/multiple_lives.dm:26	source,dead,gibbed	no	-	proc root
-proc	/datum/component/multiple_lives	respawn	code/datums/components/multiple_lives.dm:30	source,gibbed	no	-	proc root
-proc	/datum/component/multiple_lives	on_examine	code/datums/components/multiple_lives.dm:46	source,user,examine_list	no	-	proc root
-proc	/datum/component/multiple_lives	InheritComponent	code/datums/components/multiple_lives.dm:51	new_comp,lives_left	no	-	proc
-proc	/datum/component/multiple_lives	PostTransfer	code/datums/components/multiple_lives.dm:54	new_parent	no	-	proc
+type	/datum/component/multiple_lives	/datum/component	code/datums/components/multiple_lives.dm:6	live	datum_component_multiple_lives	1	0
+proc	/datum/component/multiple_lives	Initialize	code/datums/components/multiple_lives.dm:11	lives_left	yes	full	proc
+proc	/datum/component/multiple_lives	RegisterWithParent	code/datums/components/multiple_lives.dm:17		yes	full	proc
+proc	/datum/component/multiple_lives	UnregisterFromParent	code/datums/components/multiple_lives.dm:22		yes	full	proc
+proc	/datum/component/multiple_lives	on_write_memory	code/datums/components/multiple_lives.dm:26	source,dead,gibbed	yes	full	proc root
+proc	/datum/component/multiple_lives	respawn	code/datums/components/multiple_lives.dm:30	source,gibbed	yes	full	proc root
+proc	/datum/component/multiple_lives	on_examine	code/datums/components/multiple_lives.dm:46	source,user,examine_list	yes	full	proc root
+proc	/datum/component/multiple_lives	InheritComponent	code/datums/components/multiple_lives.dm:51	new_comp,lives_left	yes	full	proc
+proc	/datum/component/multiple_lives	PostTransfer	code/datums/components/multiple_lives.dm:54	new_parent	yes	full	proc
 type	/datum/component/mutant_hands	/datum/component	code/datums/components/mutant_hands.dm:20	live	datum_component_mutant_hands	1	0
 proc	/datum/component/mutant_hands	Initialize	code/datums/components/mutant_hands.dm:24	mutant_hand_path	yes	full	proc
 proc	/datum/component/mutant_hands	RegisterWithParent	code/datums/components/mutant_hands.dm:30		yes	full	proc
@@ -19581,11 +19581,11 @@ proc	/datum/component/radioactive_emitter	UnregisterFromParent	code/datums/compo
 proc	/datum/component/radioactive_emitter	InheritComponent	code/datums/components/radioactive_emitter.dm:54	new_comp,i_am_original,cooldown_time,range,threshold,examine_text	yes	full	proc
 proc	/datum/component/radioactive_emitter	process	code/datums/components/radioactive_emitter.dm:72	seconds_per_tick	yes	full	proc
 proc	/datum/component/radioactive_emitter	on_examine	code/datums/components/radioactive_emitter.dm:79	source,user,examine_list	yes	full	proc root
-type	/datum/component/radioactive_exposure	/datum/component	code/datums/components/radioactive_exposure.dm:3	inert	datum_component_radioactive_exposure	0	0
-proc	/datum/component/radioactive_exposure	Initialize	code/datums/components/radioactive_exposure.dm:18	minimum_exposure_time,irradiation_chance_base,irradiation_chance_increment,irradiation_interval,source,radioactive_areas	no	-	proc
-proc	/datum/component/radioactive_exposure	attempt_irradiate	code/datums/components/radioactive_exposure.dm:46		no	-	proc root
-proc	/datum/component/radioactive_exposure	on_exited	code/datums/components/radioactive_exposure.dm:61	also_parent,old_area,direction	no	-	proc root
-proc	/datum/component/radioactive_exposure	Destroy	code/datums/components/radioactive_exposure.dm:69	force	no	-	proc
+type	/datum/component/radioactive_exposure	/datum/component	code/datums/components/radioactive_exposure.dm:3	live	datum_component_radioactive_exposure	1	0
+proc	/datum/component/radioactive_exposure	Initialize	code/datums/components/radioactive_exposure.dm:18	minimum_exposure_time,irradiation_chance_base,irradiation_chance_increment,irradiation_interval,source,radioactive_areas	yes	full	proc
+proc	/datum/component/radioactive_exposure	attempt_irradiate	code/datums/components/radioactive_exposure.dm:46		yes	full	proc root
+proc	/datum/component/radioactive_exposure	on_exited	code/datums/components/radioactive_exposure.dm:61	also_parent,old_area,direction	yes	full	proc root
+proc	/datum/component/radioactive_exposure	Destroy	code/datums/components/radioactive_exposure.dm:69	force	yes	full	proc
 type	/datum/component/ranged_attacks	/datum/component	code/datums/components/ranged_attacks.dm:6	live	datum_component_ranged_attacks	1	0
 proc	/datum/component/ranged_attacks	Initialize	code/datums/components/ranged_attacks.dm:20	casing_type,projectile_type,projectile_sound,burst_shots,burst_intervals,cooldown_time	yes	full	proc
 proc	/datum/component/ranged_attacks	RegisterWithParent	code/datums/components/ranged_attacks.dm:46		yes	full	proc
@@ -30452,10 +30452,10 @@ type	/datum/station_trait/nebula/hostile/radiation	/datum/station_trait/nebula/h
 proc	/datum/station_trait/nebula/hostile/radiation	New	code/datums/station_traits/negative_traits.dm:581		yes	full	proc
 proc	/datum/station_trait/nebula/hostile/radiation	on_round_start	code/datums/station_traits/negative_traits.dm:590		yes	full	proc
 proc	/datum/station_trait/nebula/hostile/radiation	on_entered	code/datums/station_traits/negative_traits.dm:622	space,enterer,old_area	yes	full	proc root
-proc	/datum/station_trait/nebula/hostile/radiation	on_exited	code/datums/station_traits/negative_traits.dm:632	space,exiter,direction	yes	deferred	proc root
+proc	/datum/station_trait/nebula/hostile/radiation	on_exited	code/datums/station_traits/negative_traits.dm:632	space,exiter,direction	yes	full	proc root
 proc	/datum/station_trait/nebula/hostile/radiation	on_spawned_mob	code/datums/station_traits/negative_traits.dm:640	source,spawned_mob	yes	full	proc root
 proc	/datum/station_trait/nebula/hostile/radiation	apply_nebula_effect	code/datums/station_traits/negative_traits.dm:652	effect_strength	yes	full	proc
-proc	/datum/station_trait/nebula/hostile/radiation	send_care_package	code/datums/station_traits/negative_traits.dm:680		yes	deferred	proc root
+proc	/datum/station_trait/nebula/hostile/radiation	send_care_package	code/datums/station_traits/negative_traits.dm:680		yes	full	proc root
 proc	/datum/station_trait/nebula/hostile/radiation	send_instructions	code/datums/station_traits/negative_traits.dm:683		yes	full	proc
 proc	/datum/station_trait/nebula/hostile/radiation	get_decal_color	code/datums/station_traits/negative_traits.dm:717	thing_to_color,pattern	yes	full	proc
 type	/datum/station_trait/storm	/datum/station_trait	code/datums/station_traits/negative_traits.dm:723	live	datum_station_trait_storm	1	0
@@ -38898,10 +38898,10 @@ proc	/datum/supply_pack/custom/minerals	fill	code/modules/cargo/packs/_packs.dm:
 type	/datum/supply_pack/costumes_toys	/datum/supply_pack	code/modules/cargo/packs/costumes_toys.dm:2	live	datum_supply_pack_costumes_toys	0	0
 type	/datum/supply_pack/costumes_toys/randomised	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:5	live	datum_supply_pack_costumes_toys_randomised	1	0
 proc	/datum/supply_pack/costumes_toys/randomised	fill	code/modules/cargo/packs/costumes_toys.dm:36	container	yes	full	proc
-type	/datum/supply_pack/costumes_toys/randomised/toys	/datum/supply_pack/costumes_toys/randomised	code/modules/cargo/packs/costumes_toys.dm:177	inert	datum_supply_pack_costumes_toys_randomised_toys	0	0
-proc	/datum/supply_pack/costumes_toys/randomised/toys	fill	code/modules/cargo/packs/costumes_toys.dm:187	container	no	-	proc
-type	/datum/supply_pack/costumes_toys/randomised/tcg	/datum/supply_pack/costumes_toys/randomised	code/modules/cargo/packs/costumes_toys.dm:233	inert	datum_supply_pack_costumes_toys_randomised_tcg	0	0
-proc	/datum/supply_pack/costumes_toys/randomised/tcg	fill	code/modules/cargo/packs/costumes_toys.dm:240	container	no	-	proc
+type	/datum/supply_pack/costumes_toys/randomised/toys	/datum/supply_pack/costumes_toys/randomised	code/modules/cargo/packs/costumes_toys.dm:177	live	datum_supply_pack_costumes_toys_randomised_toys	1	0
+proc	/datum/supply_pack/costumes_toys/randomised/toys	fill	code/modules/cargo/packs/costumes_toys.dm:187	container	yes	full	proc
+type	/datum/supply_pack/costumes_toys/randomised/tcg	/datum/supply_pack/costumes_toys/randomised	code/modules/cargo/packs/costumes_toys.dm:233	live	datum_supply_pack_costumes_toys_randomised_tcg	1	0
+proc	/datum/supply_pack/costumes_toys/randomised/tcg	fill	code/modules/cargo/packs/costumes_toys.dm:240	container	yes	full	proc
 type	/datum/supply_pack/costumes_toys/formalwear	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:43	live	datum_supply_pack_costumes_toys_formalwear	0	0
 type	/datum/supply_pack/costumes_toys/clownpin	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:74	live	datum_supply_pack_costumes_toys_clownpin	0	0
 type	/datum/supply_pack/costumes_toys/lasertag	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:84	live	datum_supply_pack_costumes_toys_lasertag	0	0
@@ -38909,16 +38909,16 @@ type	/datum/supply_pack/costumes_toys/lasertag/pins	/datum/supply_pack/costumes_
 type	/datum/supply_pack/costumes_toys/knucklebones	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:98	live	datum_supply_pack_costumes_toys_knucklebones	0	0
 type	/datum/supply_pack/costumes_toys/mech_suits	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:118	live	datum_supply_pack_costumes_toys_mech_suits	0	0
 type	/datum/supply_pack/costumes_toys/costume_original	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:126	live	datum_supply_pack_costumes_toys_costume_original	0	0
-type	/datum/supply_pack/costumes_toys/costume	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:147	inert	datum_supply_pack_costumes_toys_costume	0	0
-proc	/datum/supply_pack/costumes_toys/costume	fill	code/modules/cargo/packs/costumes_toys.dm:170	container	no	-	proc
+type	/datum/supply_pack/costumes_toys/costume	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:147	live	datum_supply_pack_costumes_toys_costume	1	0
+proc	/datum/supply_pack/costumes_toys/costume	fill	code/modules/cargo/packs/costumes_toys.dm:170	container	yes	full	proc
 type	/datum/supply_pack/costumes_toys/wizard	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:197	live	datum_supply_pack_costumes_toys_wizard	0	0
 type	/datum/supply_pack/costumes_toys/trekkie	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:210	live	datum_supply_pack_costumes_toys_trekkie	0	0
-type	/datum/supply_pack/costumes_toys/stickers	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:247	inert	datum_supply_pack_costumes_toys_stickers	0	0
-proc	/datum/supply_pack/costumes_toys/stickers	fill	code/modules/cargo/packs/costumes_toys.dm:253	crate	no	-	proc
+type	/datum/supply_pack/costumes_toys/stickers	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:247	live	datum_supply_pack_costumes_toys_stickers	1	0
+proc	/datum/supply_pack/costumes_toys/stickers	fill	code/modules/cargo/packs/costumes_toys.dm:253	crate	yes	full	proc
 type	/datum/supply_pack/costumes_toys/pinata	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:261	live	datum_supply_pack_costumes_toys_pinata	0	0
 type	/datum/supply_pack/costumes_toys/balloons	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:274	live	datum_supply_pack_costumes_toys_balloons	0	0
-type	/datum/supply_pack/costumes_toys/christmas	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:286	inert	datum_supply_pack_costumes_toys_christmas	0	0
-proc	/datum/supply_pack/costumes_toys/christmas	fill	code/modules/cargo/packs/costumes_toys.dm:294	crate	no	-	proc
+type	/datum/supply_pack/costumes_toys/christmas	/datum/supply_pack/costumes_toys	code/modules/cargo/packs/costumes_toys.dm:286	live	datum_supply_pack_costumes_toys_christmas	1	0
+proc	/datum/supply_pack/costumes_toys/christmas	fill	code/modules/cargo/packs/costumes_toys.dm:294	crate	yes	full	proc
 type	/datum/supply_pack/emergency	/datum/supply_pack	code/modules/cargo/packs/emergency.dm:2	live	datum_supply_pack_emergency	0	0
 type	/datum/supply_pack/emergency/bio	/datum/supply_pack/emergency	code/modules/cargo/packs/emergency.dm:6	live	datum_supply_pack_emergency_bio	0	0
 type	/datum/supply_pack/emergency/equipment	/datum/supply_pack/emergency	code/modules/cargo/packs/emergency.dm:20	live	datum_supply_pack_emergency_equipment	0	0
@@ -39008,13 +39008,13 @@ type	/datum/supply_pack/imports/duct_spider/dangerous	/datum/supply_pack/imports
 type	/datum/supply_pack/imports/bamboo50	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:62	live	datum_supply_pack_imports_bamboo50	0	0
 type	/datum/supply_pack/imports/wind_turbine	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:69	live	datum_supply_pack_imports_wind_turbine	0	0
 type	/datum/supply_pack/imports/bananium	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:77	live	datum_supply_pack_imports_bananium	0	0
-type	/datum/supply_pack/imports/dumpstercorpse	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:85	inert	datum_supply_pack_imports_dumpstercorpse	0	0
-proc	/datum/supply_pack/imports/dumpstercorpse	generate	code/modules/cargo/packs/imports.dm:92	A,paying_account,crate_override	no	-	proc
+type	/datum/supply_pack/imports/dumpstercorpse	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:85	live	datum_supply_pack_imports_dumpstercorpse	1	0
+proc	/datum/supply_pack/imports/dumpstercorpse	generate	code/modules/cargo/packs/imports.dm:92	A,paying_account,crate_override	yes	full	proc
 type	/datum/supply_pack/imports/dumpsterloot	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:98	live	datum_supply_pack_imports_dumpsterloot	0	0
 type	/datum/supply_pack/imports/shells	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:110	live	datum_supply_pack_imports_shells	0	0
 type	/datum/supply_pack/imports/error	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:125	live	datum_supply_pack_imports_error	0	0
-type	/datum/supply_pack/imports/mafia	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:132	inert	datum_supply_pack_imports_mafia	0	0
-proc	/datum/supply_pack/imports/mafia	fill	code/modules/cargo/packs/imports.dm:138	our_crate	no	-	proc
+type	/datum/supply_pack/imports/mafia	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:132	live	datum_supply_pack_imports_mafia	1	0
+proc	/datum/supply_pack/imports/mafia	fill	code/modules/cargo/packs/imports.dm:138	our_crate	yes	full	proc
 type	/datum/supply_pack/imports/contraband	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:148	live	datum_supply_pack_imports_contraband	0	0
 type	/datum/supply_pack/imports/wt550	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:160	live	datum_supply_pack_imports_wt550	0	0
 type	/datum/supply_pack/imports/wt550ammo	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:174	live	datum_supply_pack_imports_wt550ammo	0	0
@@ -39032,30 +39032,30 @@ type	/datum/supply_pack/imports/giant_wrench_parts	/datum/supply_pack/imports	co
 type	/datum/supply_pack/imports/materials_market	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:319	live	datum_supply_pack_imports_materials_market	0	0
 type	/datum/supply_pack/imports/floortilecamo	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:333	live	datum_supply_pack_imports_floortilecamo	0	0
 type	/datum/supply_pack/imports/blackmarket_telepad	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:356	live	datum_supply_pack_imports_blackmarket_telepad	0	0
-type	/datum/supply_pack/imports/fan_upgrade	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:369	inert	datum_supply_pack_imports_fan_upgrade	0	0
-proc	/datum/supply_pack/imports/fan_upgrade	generate	code/modules/cargo/packs/imports.dm:380	A,paying_account,crate_override	no	-	proc
+type	/datum/supply_pack/imports/fan_upgrade	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:369	live	datum_supply_pack_imports_fan_upgrade	1	0
+proc	/datum/supply_pack/imports/fan_upgrade	generate	code/modules/cargo/packs/imports.dm:380	A,paying_account,crate_override	yes	full	proc
 type	/datum/supply_pack/imports/jet_boots	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:399	live	datum_supply_pack_imports_jet_boots	0	0
 type	/datum/supply_pack/imports/angry_mob	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:411	live	datum_supply_pack_imports_angry_mob	0	0
 type	/datum/supply_pack/imports/hydro_vaporizers	/datum/supply_pack/imports	code/modules/cargo/packs/imports.dm:424	live	datum_supply_pack_imports_hydro_vaporizers	0	0
 type	/datum/supply_pack/critter	/datum/supply_pack	code/modules/cargo/packs/livestock.dm:2	live	datum_supply_pack_critter	0	0
-type	/datum/supply_pack/critter/stasis	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:6	inert	datum_supply_pack_critter_stasis	0	0
-proc	/datum/supply_pack/critter/stasis	fill	code/modules/cargo/packs/livestock.dm:8	container	no	-	proc
-type	/datum/supply_pack/critter/stasis/turtle	/datum/supply_pack/critter/stasis	code/modules/cargo/packs/livestock.dm:272	inert	datum_supply_pack_critter_stasis_turtle	0	0
-type	/datum/supply_pack/critter/parrot	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:14	inert	datum_supply_pack_critter_parrot	0	0
-proc	/datum/supply_pack/critter/parrot	generate	code/modules/cargo/packs/livestock.dm:20	A,paying_account,crate_override	no	-	proc
-type	/datum/supply_pack/critter/butterfly	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:26	inert	datum_supply_pack_critter_butterfly	0	0
-proc	/datum/supply_pack/critter/butterfly	generate	code/modules/cargo/packs/livestock.dm:33	A,paying_account,crate_override	no	-	proc
-type	/datum/supply_pack/critter/cat	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:39	inert	datum_supply_pack_critter_cat	0	0
-proc	/datum/supply_pack/critter/cat	generate	code/modules/cargo/packs/livestock.dm:49	A,paying_account,crate_override	no	-	proc
+type	/datum/supply_pack/critter/stasis	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:6	live	datum_supply_pack_critter_stasis	1	0
+proc	/datum/supply_pack/critter/stasis	fill	code/modules/cargo/packs/livestock.dm:8	container	yes	full	proc
+type	/datum/supply_pack/critter/stasis/turtle	/datum/supply_pack/critter/stasis	code/modules/cargo/packs/livestock.dm:272	live	datum_supply_pack_critter_stasis_turtle	0	0
+type	/datum/supply_pack/critter/parrot	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:14	live	datum_supply_pack_critter_parrot	1	0
+proc	/datum/supply_pack/critter/parrot	generate	code/modules/cargo/packs/livestock.dm:20	A,paying_account,crate_override	yes	full	proc
+type	/datum/supply_pack/critter/butterfly	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:26	live	datum_supply_pack_critter_butterfly	1	0
+proc	/datum/supply_pack/critter/butterfly	generate	code/modules/cargo/packs/livestock.dm:33	A,paying_account,crate_override	yes	full	proc
+type	/datum/supply_pack/critter/cat	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:39	live	datum_supply_pack_critter_cat	1	0
+proc	/datum/supply_pack/critter/cat	generate	code/modules/cargo/packs/livestock.dm:49	A,paying_account,crate_override	yes	full	proc
 type	/datum/supply_pack/critter/chick	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:60	live	datum_supply_pack_critter_chick	0	0
-type	/datum/supply_pack/critter/corgi	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:67	inert	datum_supply_pack_critter_corgi	0	0
-proc	/datum/supply_pack/critter/corgi	generate	code/modules/cargo/packs/livestock.dm:76	A,paying_account,crate_override	no	-	proc
+type	/datum/supply_pack/critter/corgi	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:67	live	datum_supply_pack_critter_corgi	1	0
+proc	/datum/supply_pack/critter/corgi	generate	code/modules/cargo/packs/livestock.dm:76	A,paying_account,crate_override	yes	full	proc
 type	/datum/supply_pack/critter/cow	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:85	live	datum_supply_pack_critter_cow	0	0
 type	/datum/supply_pack/critter/sheep	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:92	live	datum_supply_pack_critter_sheep	0	0
 type	/datum/supply_pack/critter/pig	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:99	live	datum_supply_pack_critter_pig	0	0
 type	/datum/supply_pack/critter/pony	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:106	live	datum_supply_pack_critter_pony	0	0
-type	/datum/supply_pack/critter/crab	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:113	inert	datum_supply_pack_critter_crab	0	0
-proc	/datum/supply_pack/critter/crab	generate	code/modules/cargo/packs/livestock.dm:126	A,paying_account,crate_override	no	-	proc
+type	/datum/supply_pack/critter/crab	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:113	live	datum_supply_pack_critter_crab	1	0
+proc	/datum/supply_pack/critter/crab	generate	code/modules/cargo/packs/livestock.dm:126	A,paying_account,crate_override	yes	full	proc
 type	/datum/supply_pack/critter/corgis	/datum/supply_pack/critter	(implied by a subtype's path)	live	datum_supply_pack_critter_corgis	0	0
 type	/datum/supply_pack/critter/corgis/exotic	/datum/supply_pack/critter/corgis	code/modules/cargo/packs/livestock.dm:132	live	datum_supply_pack_critter_corgis_exotic	0	0
 type	/datum/supply_pack/critter/fox	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:142	live	datum_supply_pack_critter_fox	0	0
@@ -39068,8 +39068,8 @@ type	/datum/supply_pack/critter/bullterrier	/datum/supply_pack/critter	code/modu
 type	/datum/supply_pack/critter/snake	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:201	live	datum_supply_pack_critter_snake	0	0
 type	/datum/supply_pack/critter/amphibians	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:209	live	datum_supply_pack_critter_amphibians	0	0
 type	/datum/supply_pack/critter/lizard	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:220	live	datum_supply_pack_critter_lizard	0	0
-type	/datum/supply_pack/critter/garden_gnome	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:227	inert	datum_supply_pack_critter_garden_gnome	0	0
-proc	/datum/supply_pack/critter/garden_gnome	generate	code/modules/cargo/packs/livestock.dm:235	A,paying_account,crate_override	no	-	proc
+type	/datum/supply_pack/critter/garden_gnome	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:227	live	datum_supply_pack_critter_garden_gnome	1	0
+proc	/datum/supply_pack/critter/garden_gnome	generate	code/modules/cargo/packs/livestock.dm:235	A,paying_account,crate_override	yes	full	proc
 type	/datum/supply_pack/critter/fish	/datum/supply_pack/critter	code/modules/cargo/packs/livestock.dm:241	live	datum_supply_pack_critter_fish	0	0
 type	/datum/supply_pack/critter/fish/aquarium_fish	/datum/supply_pack/critter/fish	code/modules/cargo/packs/livestock.dm:244	live	datum_supply_pack_critter_fish_aquarium_fish	0	0
 type	/datum/supply_pack/critter/fish/freshwater_fish	/datum/supply_pack/critter/fish	code/modules/cargo/packs/livestock.dm:251	live	datum_supply_pack_critter_fish_freshwater_fish	0	0
@@ -39127,12 +39127,12 @@ type	/datum/supply_pack/organic/randomized/vegetables	/datum/supply_pack/organic
 type	/datum/supply_pack/organic/exoticseeds	/datum/supply_pack/organic	code/modules/cargo/packs/organic.dm:92	live	datum_supply_pack_organic_exoticseeds	0	0
 type	/datum/supply_pack/organic/food	/datum/supply_pack/organic	code/modules/cargo/packs/organic.dm:115	live	datum_supply_pack_organic_food	0	0
 type	/datum/supply_pack/organic/cream_piee	/datum/supply_pack/organic	code/modules/cargo/packs/organic.dm:135	live	datum_supply_pack_organic_cream_piee	0	0
-type	/datum/supply_pack/organic/pizza	/datum/supply_pack/organic	code/modules/cargo/packs/organic.dm:175	inert	datum_supply_pack_organic_pizza	0	0
-proc	/datum/supply_pack/organic/pizza	fill	code/modules/cargo/packs/organic.dm:209	new_crate	no	-	proc
-proc	/datum/supply_pack/organic/pizza	add_anomalous	code/modules/cargo/packs/organic.dm:226	new_crate	no	-	proc root
-proc	/datum/supply_pack/organic/pizza	add_boombox	code/modules/cargo/packs/organic.dm:242	new_crate	no	-	proc root
-proc	/datum/supply_pack/organic/pizza	add_normal_pizza	code/modules/cargo/packs/organic.dm:255	new_crate,rng_pizza_list	no	-	proc root
-proc	/datum/supply_pack/organic/pizza	anomalous_pizza_report	code/modules/cargo/packs/organic.dm:267		no	-	proc root
+type	/datum/supply_pack/organic/pizza	/datum/supply_pack/organic	code/modules/cargo/packs/organic.dm:175	live	datum_supply_pack_organic_pizza	1	0
+proc	/datum/supply_pack/organic/pizza	fill	code/modules/cargo/packs/organic.dm:209	new_crate	yes	full	proc
+proc	/datum/supply_pack/organic/pizza	add_anomalous	code/modules/cargo/packs/organic.dm:226	new_crate	yes	full	proc root
+proc	/datum/supply_pack/organic/pizza	add_boombox	code/modules/cargo/packs/organic.dm:242	new_crate	yes	full	proc root
+proc	/datum/supply_pack/organic/pizza	add_normal_pizza	code/modules/cargo/packs/organic.dm:255	new_crate,rng_pizza_list	yes	full	proc root
+proc	/datum/supply_pack/organic/pizza	anomalous_pizza_report	code/modules/cargo/packs/organic.dm:267		yes	full	proc root
 type	/datum/supply_pack/organic/potted_plants	/datum/supply_pack/organic	code/modules/cargo/packs/organic.dm:274	live	datum_supply_pack_organic_potted_plants	0	0
 type	/datum/supply_pack/organic/seeds	/datum/supply_pack/organic	code/modules/cargo/packs/organic.dm:284	live	datum_supply_pack_organic_seeds	0	0
 type	/datum/supply_pack/organic/grill	/datum/supply_pack/organic	code/modules/cargo/packs/organic.dm:308	live	datum_supply_pack_organic_grill	0	0
@@ -39146,8 +39146,8 @@ type	/datum/supply_pack/organic/beer_keg	/datum/supply_pack/organic	code/modules
 type	/datum/supply_pack/organic/nutraslop	/datum/supply_pack/organic	code/modules/cargo/packs/organic.dm:403	live	datum_supply_pack_organic_nutraslop	0	0
 type	/datum/supply_pack/science	/datum/supply_pack	code/modules/cargo/packs/science.dm:2	live	datum_supply_pack_science	0	0
 type	/datum/supply_pack/science/plasma	/datum/supply_pack/science	code/modules/cargo/packs/science.dm:7	live	datum_supply_pack_science_plasma	0	0
-type	/datum/supply_pack/science/raw_anomaly	/datum/supply_pack/science	code/modules/cargo/packs/science.dm:24	inert	datum_supply_pack_science_raw_anomaly	0	0
-proc	/datum/supply_pack/science/raw_anomaly	generate_supply_packs	code/modules/cargo/packs/science.dm:29		no	-	proc
+type	/datum/supply_pack/science/raw_anomaly	/datum/supply_pack/science	code/modules/cargo/packs/science.dm:24	live	datum_supply_pack_science_raw_anomaly	1	0
+proc	/datum/supply_pack/science/raw_anomaly	generate_supply_packs	code/modules/cargo/packs/science.dm:29		yes	full	proc
 type	/datum/supply_pack/science/robotics	/datum/supply_pack/science	code/modules/cargo/packs/science.dm:45	live	datum_supply_pack_science_robotics	0	0
 type	/datum/supply_pack/science/rped	/datum/supply_pack/science	code/modules/cargo/packs/science.dm:62	live	datum_supply_pack_science_rped	0	0
 type	/datum/supply_pack/science/shieldwalls	/datum/supply_pack/science	code/modules/cargo/packs/science.dm:70	live	datum_supply_pack_science_shieldwalls	0	0
@@ -77915,7 +77915,7 @@ proc	/obj/item/construction	Initialize	code/game/objects/items/rcd/RHD.dm:50	map
 proc	/obj/item/construction	Destroy	code/game/objects/items/rcd/RHD.dm:58		yes	full	proc
 proc	/obj/item/construction	build_delay	code/game/objects/items/rcd/RHD.dm:64	user,delay,target	yes	full	proc root
 proc	/obj/item/construction	blueprint_change	code/game/objects/items/rcd/RHD.dm:72		yes	full	proc root
-proc	/obj/item/construction	get_silo_iron	code/game/objects/items/rcd/RHD.dm:78		yes	partial	proc root
+proc	/obj/item/construction	get_silo_iron	code/game/objects/items/rcd/RHD.dm:78		yes	full	proc root
 proc	/obj/item/construction	get_matter	code/game/objects/items/rcd/RHD.dm:84	user	yes	full	proc root
 proc	/obj/item/construction	examine	code/game/objects/items/rcd/RHD.dm:87	user	yes	full	proc
 proc	/obj/item/construction	interact_with_atom	code/game/objects/items/rcd/RHD.dm:96	interacting_with,user,modifiers	yes	full	proc
@@ -77925,10 +77925,10 @@ proc	/obj/item/construction	insert_matter	code/game/objects/items/rcd/RHD.dm:133
 proc	/obj/item/construction	loadwithsheets	code/game/objects/items/rcd/RHD.dm:156	the_stack,user	yes	full	proc root
 proc	/obj/item/construction	attack_self	code/game/objects/items/rcd/RHD.dm:170	user	yes	full	proc
 proc	/obj/item/construction	update_overlays	code/game/objects/items/rcd/RHD.dm:175		yes	full	proc
-proc	/obj/item/construction	useResource	code/game/objects/items/rcd/RHD.dm:190	amount,user,dry_run	yes	partial	proc root
+proc	/obj/item/construction	useResource	code/game/objects/items/rcd/RHD.dm:190	amount,user,dry_run	yes	full	proc root
 proc	/obj/item/construction	ui_static_data	code/game/objects/items/rcd/RHD.dm:216	user	yes	full	proc
 proc	/obj/item/construction	ui_data	code/game/objects/items/rcd/RHD.dm:222	user	yes	full	proc
-proc	/obj/item/construction	toggle_silo	code/game/objects/items/rcd/RHD.dm:235	user	yes	partial	proc root
+proc	/obj/item/construction	toggle_silo	code/game/objects/items/rcd/RHD.dm:235	user	yes	full	proc root
 proc	/obj/item/construction	ui_act	code/game/objects/items/rcd/RHD.dm:249	action,params,ui,state	yes	full	proc
 proc	/obj/item/construction	handle_ui_act	code/game/objects/items/rcd/RHD.dm:264	action,params,ui,state	yes	full	proc root
 proc	/obj/item/construction	range_check	code/game/objects/items/rcd/RHD.dm:267	target,user	yes	full	proc root
@@ -87314,29 +87314,29 @@ proc	/obj/machinery/flasher/portable	find_and_mount_on_atom	code/game/machinery/
 proc	/obj/machinery/flasher/portable	HasProximity	code/game/machinery/flasher.dm:186	proximity_check_mob	yes	full	proc
 proc	/obj/machinery/flasher/portable	vv_edit_var	code/game/machinery/flasher.dm:197	vname,vval	yes	full	proc
 proc	/obj/machinery/flasher/portable	wrench_act	code/game/machinery/flasher.dm:202	user,tool	yes	full	proc
-type	/obj/machinery/flatpacker	/obj/machinery	code/game/machinery/flatpacker.dm:5	inert	obj_machinery_flatpacker	0	0
-proc	/obj/machinery/flatpacker	Initialize	code/game/machinery/flatpacker.dm:33	mapload	no	-	proc
-proc	/obj/machinery/flatpacker	Destroy	code/game/machinery/flatpacker.dm:46		no	-	proc
-proc	/obj/machinery/flatpacker	add_context	code/game/machinery/flatpacker.dm:52	source,context,held_item,user	no	-	proc
-proc	/obj/machinery/flatpacker	examine	code/game/machinery/flatpacker.dm:74	user	no	-	proc
-proc	/obj/machinery/flatpacker	update_overlays	code/game/machinery/flatpacker.dm:102		no	-	proc
-proc	/obj/machinery/flatpacker	get_flatpack_component_name	code/game/machinery/flatpacker.dm:114	component	no	-	proc root
-proc	/obj/machinery/flatpacker	get_flatpack_component_count	code/game/machinery/flatpacker.dm:130	type	no	-	proc root
-proc	/obj/machinery/flatpacker	Exited	code/game/machinery/flatpacker.dm:138	gone,direction	no	-	proc
-proc	/obj/machinery/flatpacker	RefreshParts	code/game/machinery/flatpacker.dm:148		no	-	proc
-proc	/obj/machinery/flatpacker	AfterMaterialInsert	code/game/machinery/flatpacker.dm:164	container,item_inserted,last_inserted_id,mats_consumed,amount_inserted,context	no	-	proc root
-proc	/obj/machinery/flatpacker	analyze_cost	code/game/machinery/flatpacker.dm:192	part_type,costs,count	no	-	proc root
-proc	/obj/machinery/flatpacker	base_item_interaction	code/game/machinery/flatpacker.dm:222	user,attacking_item,modifiers	no	-	proc
-proc	/obj/machinery/flatpacker	update_icon_state	code/game/machinery/flatpacker.dm:264		no	-	proc
-proc	/obj/machinery/flatpacker	screwdriver_act	code/game/machinery/flatpacker.dm:268	user,tool	no	-	proc
-proc	/obj/machinery/flatpacker	crowbar_act	code/game/machinery/flatpacker.dm:271	user,tool	no	-	proc
-proc	/obj/machinery/flatpacker	ui_interact	code/game/machinery/flatpacker.dm:274	user,ui	no	-	proc
-proc	/obj/machinery/flatpacker	ui_assets	code/game/machinery/flatpacker.dm:280	user	no	-	proc
-proc	/obj/machinery/flatpacker	ui_static_data	code/game/machinery/flatpacker.dm:286	user	no	-	proc
-proc	/obj/machinery/flatpacker	ui_data	code/game/machinery/flatpacker.dm:289	user	no	-	proc
-proc	/obj/machinery/flatpacker	ui_act	code/game/machinery/flatpacker.dm:325	action,params,ui,state	no	-	proc
-proc	/obj/machinery/flatpacker	finish_build	code/game/machinery/flatpacker.dm:385	board	no	-	proc root
-proc	/obj/machinery/flatpacker	click_ctrl	code/game/machinery/flatpacker.dm:397	user	no	-	proc
+type	/obj/machinery/flatpacker	/obj/machinery	code/game/machinery/flatpacker.dm:5	live	obj_machinery_flatpacker	1	0
+proc	/obj/machinery/flatpacker	Initialize	code/game/machinery/flatpacker.dm:33	mapload	yes	full	proc
+proc	/obj/machinery/flatpacker	Destroy	code/game/machinery/flatpacker.dm:46		yes	full	proc
+proc	/obj/machinery/flatpacker	add_context	code/game/machinery/flatpacker.dm:52	source,context,held_item,user	yes	full	proc
+proc	/obj/machinery/flatpacker	examine	code/game/machinery/flatpacker.dm:74	user	yes	full	proc
+proc	/obj/machinery/flatpacker	update_overlays	code/game/machinery/flatpacker.dm:102		yes	full	proc
+proc	/obj/machinery/flatpacker	get_flatpack_component_name	code/game/machinery/flatpacker.dm:114	component	yes	full	proc root
+proc	/obj/machinery/flatpacker	get_flatpack_component_count	code/game/machinery/flatpacker.dm:130	type	yes	full	proc root
+proc	/obj/machinery/flatpacker	Exited	code/game/machinery/flatpacker.dm:138	gone,direction	yes	full	proc
+proc	/obj/machinery/flatpacker	RefreshParts	code/game/machinery/flatpacker.dm:148		yes	full	proc
+proc	/obj/machinery/flatpacker	AfterMaterialInsert	code/game/machinery/flatpacker.dm:164	container,item_inserted,last_inserted_id,mats_consumed,amount_inserted,context	yes	full	proc root
+proc	/obj/machinery/flatpacker	analyze_cost	code/game/machinery/flatpacker.dm:192	part_type,costs,count	yes	full	proc root
+proc	/obj/machinery/flatpacker	base_item_interaction	code/game/machinery/flatpacker.dm:222	user,attacking_item,modifiers	yes	full	proc
+proc	/obj/machinery/flatpacker	update_icon_state	code/game/machinery/flatpacker.dm:264		yes	full	proc
+proc	/obj/machinery/flatpacker	screwdriver_act	code/game/machinery/flatpacker.dm:268	user,tool	yes	full	proc
+proc	/obj/machinery/flatpacker	crowbar_act	code/game/machinery/flatpacker.dm:271	user,tool	yes	full	proc
+proc	/obj/machinery/flatpacker	ui_interact	code/game/machinery/flatpacker.dm:274	user,ui	yes	full	proc
+proc	/obj/machinery/flatpacker	ui_assets	code/game/machinery/flatpacker.dm:280	user	yes	full	proc
+proc	/obj/machinery/flatpacker	ui_static_data	code/game/machinery/flatpacker.dm:286	user	yes	full	proc
+proc	/obj/machinery/flatpacker	ui_data	code/game/machinery/flatpacker.dm:289	user	yes	full	proc
+proc	/obj/machinery/flatpacker	ui_act	code/game/machinery/flatpacker.dm:325	action,params,ui,state	yes	full	proc
+proc	/obj/machinery/flatpacker	finish_build	code/game/machinery/flatpacker.dm:385	board	yes	full	proc root
+proc	/obj/machinery/flatpacker	click_ctrl	code/game/machinery/flatpacker.dm:397	user	yes	full	proc
 type	/obj/machinery/bluespace_beacon	/obj/machinery	code/game/machinery/gigabeacon.dm:3	live	obj_machinery_bluespace_beacon	1	1
 proc	/obj/machinery/bluespace_beacon	Initialize	code/game/machinery/gigabeacon.dm:12	mapload	yes	full	proc
 proc	/obj/machinery/bluespace_beacon	Destroy	code/game/machinery/gigabeacon.dm:20		yes	full	proc
@@ -87714,25 +87714,25 @@ proc	/obj/machinery/navbeacon	ui_act	code/game/machinery/navbeacon.dm:187	action
 proc	/obj/machinery/navbeacon	toggle_code	code/game/machinery/navbeacon.dm:236	code	yes	full	proc root
 proc	/obj/machinery/navbeacon	beforeShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:298	newT,rotation,move_mode,moving_dock	yes	full	proc
 proc	/obj/machinery/navbeacon	afterShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:303	oldT,movement_force,shuttle_dir,shuttle_preferred_direction,move_dir,rotation	yes	full	proc
-type	/obj/machinery/nebula_shielding	/obj/machinery	code/game/machinery/nebula_shielding.dm:3	inert	obj_machinery_nebula_shielding	0	0
-proc	/obj/machinery/nebula_shielding	Initialize	code/game/machinery/nebula_shielding.dm:18	mapload	no	-	proc
-proc	/obj/machinery/nebula_shielding	get_nebula_shielding	code/game/machinery/nebula_shielding.dm:24		no	-	proc root
-proc	/obj/machinery/nebula_shielding	generate_reward	code/game/machinery/nebula_shielding.dm:39		no	-	proc root
-proc	/obj/machinery/nebula_shielding	update_icon_state	code/game/machinery/nebula_shielding.dm:42		no	-	proc
-type	/obj/machinery/nebula_shielding/emergency	/obj/machinery/nebula_shielding	code/game/machinery/nebula_shielding.dm:56	inert	obj_machinery_nebula_shielding_emergency	0	0
-proc	/obj/machinery/nebula_shielding/emergency	Initialize	code/game/machinery/nebula_shielding.dm:63	mapload	no	-	proc
-proc	/obj/machinery/nebula_shielding/emergency	self_destruct	code/game/machinery/nebula_shielding.dm:69		no	-	proc root
-proc	/obj/machinery/nebula_shielding/emergency	examine	code/game/machinery/nebula_shielding.dm:73	user	no	-	proc
-proc	/obj/machinery/nebula_shielding/emergency	get_nebula_shielding	code/game/machinery/nebula_shielding.dm:78		no	-	proc
-proc	/obj/machinery/nebula_shielding/emergency	generate_reward	code/game/machinery/nebula_shielding.dm:81		no	-	proc
-type	/obj/machinery/nebula_shielding/emergency/radiation	/obj/machinery/nebula_shielding/emergency	code/game/machinery/nebula_shielding.dm:117	inert	obj_machinery_nebula_shielding_emergency_radiation	0	0
-proc	/obj/machinery/nebula_shielding/emergency/radiation	Initialize	code/game/machinery/nebula_shielding.dm:126	mapload	no	-	proc
-proc	/obj/machinery/nebula_shielding/emergency/radiation	self_destruct	code/game/machinery/nebula_shielding.dm:130		no	-	proc
-type	/obj/machinery/nebula_shielding/radiation	/obj/machinery/nebula_shielding	code/game/machinery/nebula_shielding.dm:86	inert	obj_machinery_nebula_shielding_radiation	0	0
-proc	/obj/machinery/nebula_shielding/radiation	examine	code/game/machinery/nebula_shielding.dm:99	user	no	-	proc
-proc	/obj/machinery/nebula_shielding/radiation	generate_reward	code/game/machinery/nebula_shielding.dm:104		no	-	proc
-proc	/obj/machinery/nebula_shielding/radiation	screwdriver_act	code/game/machinery/nebula_shielding.dm:109	user,tool	no	-	proc
-proc	/obj/machinery/nebula_shielding/radiation	crowbar_act	code/game/machinery/nebula_shielding.dm:112	user,tool	no	-	proc
+type	/obj/machinery/nebula_shielding	/obj/machinery	code/game/machinery/nebula_shielding.dm:3	live	obj_machinery_nebula_shielding	1	0
+proc	/obj/machinery/nebula_shielding	Initialize	code/game/machinery/nebula_shielding.dm:18	mapload	yes	full	proc
+proc	/obj/machinery/nebula_shielding	get_nebula_shielding	code/game/machinery/nebula_shielding.dm:24		yes	full	proc root
+proc	/obj/machinery/nebula_shielding	generate_reward	code/game/machinery/nebula_shielding.dm:39		yes	full	proc root
+proc	/obj/machinery/nebula_shielding	update_icon_state	code/game/machinery/nebula_shielding.dm:42		yes	full	proc
+type	/obj/machinery/nebula_shielding/emergency	/obj/machinery/nebula_shielding	code/game/machinery/nebula_shielding.dm:56	live	obj_machinery_nebula_shielding_emergency	1	0
+proc	/obj/machinery/nebula_shielding/emergency	Initialize	code/game/machinery/nebula_shielding.dm:63	mapload	yes	full	proc
+proc	/obj/machinery/nebula_shielding/emergency	self_destruct	code/game/machinery/nebula_shielding.dm:69		yes	full	proc root
+proc	/obj/machinery/nebula_shielding/emergency	examine	code/game/machinery/nebula_shielding.dm:73	user	yes	full	proc
+proc	/obj/machinery/nebula_shielding/emergency	get_nebula_shielding	code/game/machinery/nebula_shielding.dm:78		yes	full	proc
+proc	/obj/machinery/nebula_shielding/emergency	generate_reward	code/game/machinery/nebula_shielding.dm:81		yes	full	proc
+type	/obj/machinery/nebula_shielding/emergency/radiation	/obj/machinery/nebula_shielding/emergency	code/game/machinery/nebula_shielding.dm:117	live	obj_machinery_nebula_shielding_emergency_radiation	1	0
+proc	/obj/machinery/nebula_shielding/emergency/radiation	Initialize	code/game/machinery/nebula_shielding.dm:126	mapload	yes	full	proc
+proc	/obj/machinery/nebula_shielding/emergency/radiation	self_destruct	code/game/machinery/nebula_shielding.dm:130		yes	full	proc
+type	/obj/machinery/nebula_shielding/radiation	/obj/machinery/nebula_shielding	code/game/machinery/nebula_shielding.dm:86	live	obj_machinery_nebula_shielding_radiation	1	0
+proc	/obj/machinery/nebula_shielding/radiation	examine	code/game/machinery/nebula_shielding.dm:99	user	yes	full	proc
+proc	/obj/machinery/nebula_shielding/radiation	generate_reward	code/game/machinery/nebula_shielding.dm:104		yes	full	proc
+proc	/obj/machinery/nebula_shielding/radiation	screwdriver_act	code/game/machinery/nebula_shielding.dm:109	user,tool	yes	full	proc
+proc	/obj/machinery/nebula_shielding/radiation	crowbar_act	code/game/machinery/nebula_shielding.dm:112	user,tool	yes	full	proc
 type	/obj/machinery/pdapainter	/obj/machinery	code/game/machinery/PDApainter.dm:3	live	obj_machinery_pdapainter	1	1
 proc	/obj/machinery/pdapainter	update_icon_state	code/game/machinery/PDApainter.dm:22		yes	full	proc
 proc	/obj/machinery/pdapainter	update_overlays	code/game/machinery/PDApainter.dm:29		yes	full	proc
@@ -94164,28 +94164,28 @@ proc	/obj/machinery/mecha_part_fabricator	update_icon_state	code/modules/vehicle
 proc	/obj/machinery/mecha_part_fabricator	screwdriver_act	code/modules/vehicles/mecha/mech_fabricator.dm:496	user,I	yes	full	proc
 proc	/obj/machinery/mecha_part_fabricator	crowbar_act	code/modules/vehicles/mecha/mech_fabricator.dm:503	user,I	yes	full	proc
 type	/obj/machinery/mecha_part_fabricator/maint	/obj/machinery/mecha_part_fabricator	code/modules/vehicles/mecha/mech_fabricator.dm:511	live	obj_machinery_mecha_part_fabricator_maint	0	1
-type	/obj/machinery/mailsorter	/obj/machinery	code/modules/vending/mail.dm:8	inert	obj_machinery_mailsorter	0	0
-proc	/obj/machinery/mailsorter	get_unload_turf	code/modules/vending/mail.dm:45		no	-	proc root
-proc	/obj/machinery/mailsorter	screwdriver_act	code/modules/vending/mail.dm:49	user,tool	no	-	proc
-proc	/obj/machinery/mailsorter	crowbar_act	code/modules/vending/mail.dm:53	user,tool	no	-	proc
-proc	/obj/machinery/mailsorter	examine	code/modules/vending/mail.dm:56	user	no	-	proc
-proc	/obj/machinery/mailsorter	Destroy	code/modules/vending/mail.dm:63		no	-	proc
-proc	/obj/machinery/mailsorter	on_deconstruction	code/modules/vending/mail.dm:67	disassembled	no	-	proc
-proc	/obj/machinery/mailsorter	drop_all_mail	code/modules/vending/mail.dm:72		no	-	proc root
-proc	/obj/machinery/mailsorter	dump_all_mail	code/modules/vending/mail.dm:81		no	-	proc root
-proc	/obj/machinery/mailsorter	accept_check	code/modules/vending/mail.dm:92	weapon	no	-	proc root
-proc	/obj/machinery/mailsorter	interact	code/modules/vending/mail.dm:99	user	no	-	proc
-proc	/obj/machinery/mailsorter	sort_mail	code/modules/vending/mail.dm:125	user	no	-	proc root
-proc	/obj/machinery/mailsorter	continue_sort	code/modules/vending/mail.dm:135	user,sorting_dept	no	-	proc root
-proc	/obj/machinery/mailsorter	check_sorted	code/modules/vending/mail.dm:177	user,unable_to_sort,total_to_sort	no	-	proc root
-proc	/obj/machinery/mailsorter	update_state_after_sorting	code/modules/vending/mail.dm:186		no	-	proc root
-proc	/obj/machinery/mailsorter	item_interaction	code/modules/vending/mail.dm:190	user,thingy,params	no	-	proc
-proc	/obj/machinery/mailsorter	pick_mail	code/modules/vending/mail.dm:225	user	no	-	proc root
-proc	/obj/machinery/mailsorter	pick_envelope	code/modules/vending/mail.dm:237	user,mail_throw	no	-	proc root
-proc	/obj/machinery/mailsorter	load	code/modules/vending/mail.dm:247	thingy,user	no	-	proc root
-proc	/obj/machinery/mailsorter	click_alt	code/modules/vending/mail.dm:261	user	no	-	proc
-proc	/obj/machinery/mailsorter	update_overlays	code/modules/vending/mail.dm:270		no	-	proc
-proc	/obj/machinery/mailsorter	update_icon_state	code/modules/vending/mail.dm:297		no	-	proc
+type	/obj/machinery/mailsorter	/obj/machinery	code/modules/vending/mail.dm:8	live	obj_machinery_mailsorter	1	0
+proc	/obj/machinery/mailsorter	get_unload_turf	code/modules/vending/mail.dm:45		yes	full	proc root
+proc	/obj/machinery/mailsorter	screwdriver_act	code/modules/vending/mail.dm:49	user,tool	yes	full	proc
+proc	/obj/machinery/mailsorter	crowbar_act	code/modules/vending/mail.dm:53	user,tool	yes	full	proc
+proc	/obj/machinery/mailsorter	examine	code/modules/vending/mail.dm:56	user	yes	full	proc
+proc	/obj/machinery/mailsorter	Destroy	code/modules/vending/mail.dm:63		yes	full	proc
+proc	/obj/machinery/mailsorter	on_deconstruction	code/modules/vending/mail.dm:67	disassembled	yes	full	proc
+proc	/obj/machinery/mailsorter	drop_all_mail	code/modules/vending/mail.dm:72		yes	full	proc root
+proc	/obj/machinery/mailsorter	dump_all_mail	code/modules/vending/mail.dm:81		yes	full	proc root
+proc	/obj/machinery/mailsorter	accept_check	code/modules/vending/mail.dm:92	weapon	yes	full	proc root
+proc	/obj/machinery/mailsorter	interact	code/modules/vending/mail.dm:99	user	yes	full	proc
+proc	/obj/machinery/mailsorter	sort_mail	code/modules/vending/mail.dm:125	user	yes	full	proc root
+proc	/obj/machinery/mailsorter	continue_sort	code/modules/vending/mail.dm:135	user,sorting_dept	yes	full	proc root
+proc	/obj/machinery/mailsorter	check_sorted	code/modules/vending/mail.dm:177	user,unable_to_sort,total_to_sort	yes	full	proc root
+proc	/obj/machinery/mailsorter	update_state_after_sorting	code/modules/vending/mail.dm:186		yes	full	proc root
+proc	/obj/machinery/mailsorter	item_interaction	code/modules/vending/mail.dm:190	user,thingy,params	yes	full	proc
+proc	/obj/machinery/mailsorter	pick_mail	code/modules/vending/mail.dm:225	user	yes	full	proc root
+proc	/obj/machinery/mailsorter	pick_envelope	code/modules/vending/mail.dm:237	user,mail_throw	yes	full	proc root
+proc	/obj/machinery/mailsorter	load	code/modules/vending/mail.dm:247	thingy,user	yes	full	proc root
+proc	/obj/machinery/mailsorter	click_alt	code/modules/vending/mail.dm:261	user	yes	full	proc
+proc	/obj/machinery/mailsorter	update_overlays	code/modules/vending/mail.dm:270		yes	full	proc
+proc	/obj/machinery/mailsorter	update_icon_state	code/modules/vending/mail.dm:297		yes	full	proc
 type	/obj/machinery/component_printer	/obj/machinery	code/modules/wiremod/core/component_printer.dm:3	live	obj_machinery_component_printer	1	1
 proc	/obj/machinery/component_printer	Initialize	code/modules/wiremod/core/component_printer.dm:24	mapload	yes	full	proc
 proc	/obj/machinery/component_printer	post_machine_initialize	code/modules/wiremod/core/component_printer.dm:28		yes	full	proc
@@ -95881,9 +95881,9 @@ proc	/obj/effect/landmark/ruin	Destroy	code/game/objects/effects/landmarks.dm:49
 type	/obj/effect/landmark/portal_exit	/obj/effect/landmark	code/game/objects/effects/landmarks.dm:500	live	obj_effect_landmark_portal_exit	0	0
 type	/obj/effect/landmark/unit_test_bottom_left	/obj/effect/landmark	code/game/objects/effects/landmarks.dm:507	live	obj_effect_landmark_unit_test_bottom_left	0	0
 type	/obj/effect/landmark/unit_test_top_right	/obj/effect/landmark	code/game/objects/effects/landmarks.dm:512	live	obj_effect_landmark_unit_test_top_right	0	0
-type	/obj/effect/landmark/flaps_install	/obj/effect/landmark	code/game/objects/effects/landmarks.dm:609	inert	obj_effect_landmark_flaps_install	0	0
-proc	/obj/effect/landmark/flaps_install	Initialize	code/game/objects/effects/landmarks.dm:612	mapload	no	-	proc
-proc	/obj/effect/landmark/flaps_install	Destroy	code/game/objects/effects/landmarks.dm:616		no	-	proc
+type	/obj/effect/landmark/flaps_install	/obj/effect/landmark	code/game/objects/effects/landmarks.dm:609	live	obj_effect_landmark_flaps_install	1	0
+proc	/obj/effect/landmark/flaps_install	Initialize	code/game/objects/effects/landmarks.dm:612	mapload	yes	full	proc
+proc	/obj/effect/landmark/flaps_install	Destroy	code/game/objects/effects/landmarks.dm:616		yes	full	proc
 type	/obj/effect/landmark/navigate_destination	/obj/effect/landmark	code/game/objects/effects/landmarks.dm:622	inert	obj_effect_landmark_navigate_destination	0	1
 proc	/obj/effect/landmark/navigate_destination	Initialize	code/game/objects/effects/landmarks.dm:626	mapload	no	-	proc
 proc	/obj/effect/landmark/navigate_destination	LateInitialize	code/game/objects/effects/landmarks.dm:630		no	-	proc

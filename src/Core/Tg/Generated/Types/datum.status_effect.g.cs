@@ -997,9 +997,9 @@ public partial class datum_status_effect_jump_jet
     }
 }
 
-// tg: code/datums/status_effects/buffs.dm:611
-[DmPath("/datum/status_effect/radiation_immunity"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_radiation_immunity : datum_status_effect
+// tg: code/datums/status_effects/buffs.dm:611 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/radiation_immunity")]
+public partial class datum_status_effect_radiation_immunity
 {
     // tg: code/datums/status_effects/buffs.dm:611
     public datum_status_effect_radiation_immunity()
@@ -1012,7 +1012,7 @@ public partial class datum_status_effect_radiation_immunity : datum_status_effec
 }
 
 // tg: code/datums/status_effects/buffs.dm:624
-[DmPath("/datum/status_effect/radiation_immunity/radnebula"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/status_effect/radiation_immunity/radnebula"), DmGeneratedOnly]
 public partial class datum_status_effect_radiation_immunity_radnebula : datum_status_effect_radiation_immunity
 {
     // tg: code/datums/status_effects/buffs.dm:624

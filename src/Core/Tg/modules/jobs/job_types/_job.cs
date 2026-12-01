@@ -137,6 +137,19 @@ public partial class datum_outfit_job : datum_outfit
         Dm.Deferred("code/modules/jobs/job_types/_job.dm:388", "pre_equip: the veteran's playtime reward cloak (playtime and preferences, M10+)");
     }
 
+    // tg: code/modules/jobs/job_types/_job.dm:450
+    public override object get_types_to_preload()
+    {
+        DmList preload = base.get_types_to_preload() as DmList;
+        Dm.append(ref preload, backpack);
+        Dm.append(ref preload, satchel);
+        Dm.append(ref preload, duffelbag);
+        Dm.append(ref preload, typeof(obj_item_storage_backpack_satchel_leather));
+        object skirtpath = Dm.text("[]/skirt", uniform);
+        Dm.append(ref preload, text2path((string)skirtpath));
+        return preload;
+    }
+
     // tg: code/modules/jobs/job_types/_job.dm:394
     [DmParams("equipped", "visuals_only")]
     public override async DmTask post_equip(mob_living_carbon_human equipped = null, float? visuals_only = null)

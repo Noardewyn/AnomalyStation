@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 378 rows over 222 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 369 rows over 217 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -54,8 +54,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_clothing_head_helmet_abductor), "dropped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:641)
         (typeof(obj_item_clothing_head_helmet_abductor), "equipped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634)
         (typeof(obj_item_clothing_head_helmet_skull_cosmic), "attack_self"), // /obj/item/clothing/head/helmet/skull/cosmic (tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:16)
-        (typeof(obj_item_clothing_head_helmet_monkey_sentience), "dropped"), // /obj/item/clothing/head/helmet/monkey_sentience (tg: code/modules/clothing/head/mind_monkey_helmet.dm:139)
-        (typeof(obj_item_clothing_head_helmet_monkey_sentience), "equipped"), // /obj/item/clothing/head/helmet/monkey_sentience (tg: code/modules/clothing/head/mind_monkey_helmet.dm:37)
         (typeof(obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust), "equipped"), // /obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1020)
         (typeof(obj_item_clothing_shoes_wheelys), "dropped"), // /obj/item/clothing/shoes/wheelys (tg: code/modules/clothing/shoes/wheelys.dm:46)
         (typeof(obj_item_clothing_shoes_wheelys), "ui_action_click"), // /obj/item/clothing/shoes/wheelys (tg: code/modules/clothing/shoes/wheelys.dm:29)
@@ -71,10 +69,8 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_clothing_suit_hooded_cultrobes_eldritch_moon), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/eldritch/moon (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:582)
         (typeof(obj_item_clothing_suit_hooded_cultrobes_void), "dropped"), // /obj/item/clothing/suit/hooded/cultrobes/void (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1193)
         (typeof(obj_item_clothing_suit_hooded_cultrobes_void), "equipped"), // /obj/item/clothing/suit/hooded/cultrobes/void (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1187)
-        (typeof(obj_item_clothing_suit_hooded_ethereal_raincoat_trailwarden), "equipped"), // /obj/item/clothing/suit/hooded/ethereal_raincoat/trailwarden (tg: code/modules/clothing/suits/ethereal.dm:41)
         (typeof(obj_item_clothing_suit_armor_abductor_vest), "ui_action_click"), // /obj/item/clothing/suit/armor/abductor/vest (tg: code/modules/antagonists/abductor/equipment/gear/abductor_clothing.dm:147)
         (typeof(obj_item_clothing_suit_wizrobe_paper), "ui_action_click"), // /obj/item/clothing/suit/wizrobe/paper (tg: code/modules/antagonists/wizard/equipment/wiz_robe.dm:287)
-        (typeof(obj_item_clothing_under_ethereal_tunic_trailwarden), "equipped"), // /obj/item/clothing/under/ethereal_tunic/trailwarden (tg: code/modules/clothing/under/ethereal.dm:33)
         (typeof(obj_item_clothing_neck_heretic_focus), "dropped"), // /obj/item/clothing/neck/heretic_focus (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:19)
         (typeof(obj_item_clothing_neck_heretic_focus), "equipped"), // /obj/item/clothing/neck/heretic_focus (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:12)
         (typeof(obj_item_clothing_neck_heretic_focus_crimson_medallion), "attack_self"), // /obj/item/clothing/neck/heretic_focus/crimson_medallion (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:105)
@@ -85,11 +81,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_clothing_neck_moon_amulet), "attack"), // /obj/item/clothing/neck/moon_amulet (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:229)
         (typeof(obj_item_clothing_neck_moon_amulet), "dropped"), // /obj/item/clothing/neck/moon_amulet (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:225)
         (typeof(obj_item_clothing_neck_moon_amulet), "equipped"), // /obj/item/clothing/neck/moon_amulet (tg: code/modules/antagonists/heretic/items/heretic_necks.dm:192)
-        (typeof(obj_item_clothing_neck_tie_disco), "attack_self"), // /obj/item/clothing/neck/tie/disco (tg: code/modules/clothing/neck/horrific_necktie.dm:45)
-        (typeof(obj_item_clothing_neck_tie_disco), "dropped"), // /obj/item/clothing/neck/tie/disco (tg: code/modules/clothing/neck/horrific_necktie.dm:39)
-        (typeof(obj_item_clothing_neck_tie_disco), "equipped"), // /obj/item/clothing/neck/tie/disco (tg: code/modules/clothing/neck/horrific_necktie.dm:31)
-        (typeof(obj_item_clothing_neck_necklace_pearl), "dropped"), // /obj/item/clothing/neck/necklace/pearl (tg: code/modules/clothing/neck/pearl.dm:41)
-        (typeof(obj_item_clothing_neck_necklace_pearl), "equipped"), // /obj/item/clothing/neck/necklace/pearl (tg: code/modules/clothing/neck/pearl.dm:27)
         (typeof(obj_item_clothing_neck_collar_bomb), "dropped"), // /obj/item/clothing/neck/collar_bomb (tg: code/modules/clothing/neck/collar_bomb.dm:56)
         (typeof(obj_item_clothing_neck_collar_bomb), "equipped"), // /obj/item/clothing/neck/collar_bomb (tg: code/modules/clothing/neck/collar_bomb.dm:51)
         (typeof(obj_item_clothing_neck_collar_bomb), "item_interaction"), // /obj/item/clothing/neck/collar_bomb (tg: code/modules/clothing/neck/collar_bomb.dm:44)

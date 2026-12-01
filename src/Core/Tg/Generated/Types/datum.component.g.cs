@@ -734,9 +734,9 @@ public partial class datum_component_clickbox
     }
 }
 
-// tg: code/datums/components/clothing_dirt.dm:5
-[DmPath("/datum/component/clothing_dirt"), DmGeneratedOnly, DmInert]
-public partial class datum_component_clothing_dirt : datum_component
+// tg: code/datums/components/clothing_dirt.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/component/clothing_dirt")]
+public partial class datum_component_clothing_dirt
 {
     public float dirtiness = 0; // tg: code/datums/components/clothing_dirt.dm:5
     public object dirt_state; // tg: code/datums/components/clothing_dirt.dm:7

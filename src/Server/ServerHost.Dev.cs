@@ -365,6 +365,18 @@ public sealed partial class ServerHost
                 DevTurns.Mount(thing, to, pixelX, pixelY, dir);
                 return string.Create(CultureInfo.InvariantCulture, $"mount: {Dm.str(thing.name)} #{thing.dm_id} hangs on the {dev.Mode} side of ({dev.X},{dev.Y},{z})");
             }
+            case DevVerb.Greyscale:
+            {
+                // What tg's admin "Modify greyscale colors" menu applies (greyscale_modify_menu.dm:336):
+                // set_greyscale with the colour string.
+                atom_movable found = string.Equals(dev.Who, "me", StringComparison.OrdinalIgnoreCase) ? requester : FindMovable(dev.Who, out _);
+                if (found == null) return $"greyscale: no player or thing '{dev.Who}'";
+                atom thing = found is mob holder ? holder.get_active_held_item() as atom : found;
+                if (thing == null) return $"greyscale: {Dm.str(found.name)} holds nothing in the active hand";
+                if (thing.greyscale_config == null) return $"greyscale: {Dm.str(thing.name)} #{thing.dm_id} has no greyscale config";
+                Waiting.NoSleep(thing.set_greyscale(dev.Mode));
+                return $"greyscale: {Dm.str(thing.name)} #{thing.dm_id} is {Dm.str(thing.greyscale_colors)}";
+            }
             case DevVerb.Delete:
             {
                 atom victim;

@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M7 radiation slice: the radiation hood's and suit's Initialize (their radiation_protected_clothing); the other types of the
-// file (fire, bomb and the other utility suits) are generated. The var blocks are generated (D111). The hood's hat stabilizer (a hat worn over the hood, M10+), its clothing dirt (pepper spray and spray-can
-// tint, chemistry, M8) and the mesh texture the suits put on the bodypart under them (bodypart textures, M10+) are deferred.
+// file (fire, bomb and the other utility suits) are generated. The var blocks are generated (D111). The hood's hat stabilizer (a hat worn over the hood), its clothing dirt (pepper spray and spray-can
+// tint) and the mesh texture the suits put on the bodypart under them (equipment_bodypart_texture).
 
 // Radiation
 // tg: code/modules/clothing/suits/utility.dm:189
@@ -24,8 +24,8 @@ public partial class obj_item_clothing_head_utility_radiation : obj_item_clothin
         Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), 7));
         Waiting.NoSleep(AddComponent(typeof(datum_component_hat_stabilizer), Dm.named("loose_hat", TRUE))); // gaps MO1: the component is live
         Waiting.NoSleep(AddElement(typeof(datum_element_radiation_protected_clothing)));
-        Dm.Deferred("code/modules/clothing/suits/utility.dm:206", "Initialize: AddComponent(/datum/component/clothing_dirt, \"rad_dirt\"), the visor's pepper spray tint (chemistry, M8)");
-        Dm.Deferred("code/modules/clothing/suits/utility.dm:207", "Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_HEAD, ...), the mesh texture on the head (bodypart textures, M10+)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_clothing_dirt), "rad_dirt"));
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_HEAD, typeof(datum_bodypart_texture_mesh_black)));
         return dot;
     }
 }
@@ -39,7 +39,7 @@ public partial class obj_item_clothing_suit_utility_radiation : obj_item_clothin
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_radiation_protected_clothing)));
         Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), 7));
-        Dm.Deferred("code/modules/clothing/suits/utility.dm:239", "Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, ...), the mesh texture on the chest (bodypart textures, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, typeof(datum_bodypart_texture_mesh_black)));
         return dot;
     }
 }

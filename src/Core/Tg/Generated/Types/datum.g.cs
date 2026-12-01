@@ -10033,9 +10033,9 @@ public partial class datum_bodypart_texture_carpskin : datum_bodypart_texture
     }
 }
 
-// tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:44
-[DmPath("/datum/bodypart_texture/checkered"), DmGeneratedOnly, DmInert]
-public partial class datum_bodypart_texture_checkered : datum_bodypart_texture
+// tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:44 (the var block of a hand-written class)
+[DmPath("/datum/bodypart_texture/checkered")]
+public partial class datum_bodypart_texture_checkered
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:44
     public datum_bodypart_texture_checkered()
@@ -10059,9 +10059,9 @@ public partial class datum_bodypart_texture_fishscale : datum_bodypart_texture
     }
 }
 
-// tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:58
-[DmPath("/datum/bodypart_texture/mesh"), DmGeneratedOnly, DmInert]
-public partial class datum_bodypart_texture_mesh : datum_bodypart_texture
+// tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:58 (the var block of a hand-written class)
+[DmPath("/datum/bodypart_texture/mesh")]
+public partial class datum_bodypart_texture_mesh
 {
     public string displacement_icon_state = "mesh_mask_displacement"; // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:62
     public object displacement_icon = Dm.resource("icons/mob/clothing/tail_suit_mask.dmi"); // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:64
@@ -10081,7 +10081,7 @@ public partial class datum_bodypart_texture_mesh : datum_bodypart_texture
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:103
-[DmPath("/datum/bodypart_texture/mesh/black"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/black"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_black : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:103
@@ -10093,7 +10093,7 @@ public partial class datum_bodypart_texture_mesh_black : datum_bodypart_texture_
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:107
-[DmPath("/datum/bodypart_texture/mesh/white"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/white"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_white : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:107
@@ -10105,7 +10105,7 @@ public partial class datum_bodypart_texture_mesh_white : datum_bodypart_texture_
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:111
-[DmPath("/datum/bodypart_texture/mesh/biosuit"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/biosuit"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_biosuit : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:111
@@ -10117,7 +10117,7 @@ public partial class datum_bodypart_texture_mesh_biosuit : datum_bodypart_textur
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:115
-[DmPath("/datum/bodypart_texture/mesh/biosuit_dark"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/biosuit_dark"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_biosuit_dark : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:115
@@ -10129,7 +10129,7 @@ public partial class datum_bodypart_texture_mesh_biosuit_dark : datum_bodypart_t
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:119
-[DmPath("/datum/bodypart_texture/mesh/bombsuit"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/bombsuit"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_bombsuit : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:119
@@ -10141,7 +10141,7 @@ public partial class datum_bodypart_texture_mesh_bombsuit : datum_bodypart_textu
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:123
-[DmPath("/datum/bodypart_texture/mesh/bombsuit_white"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/bombsuit_white"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_bombsuit_white : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:123
@@ -10153,7 +10153,7 @@ public partial class datum_bodypart_texture_mesh_bombsuit_white : datum_bodypart
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:127
-[DmPath("/datum/bodypart_texture/mesh/bombsuit_red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/bombsuit_red"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_bombsuit_red : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:127
@@ -10165,7 +10165,7 @@ public partial class datum_bodypart_texture_mesh_bombsuit_red : datum_bodypart_t
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:131
-[DmPath("/datum/bodypart_texture/mesh/firesuit"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/firesuit"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_firesuit : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:131
@@ -10177,7 +10177,7 @@ public partial class datum_bodypart_texture_mesh_firesuit : datum_bodypart_textu
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:135
-[DmPath("/datum/bodypart_texture/mesh/drake"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/drake"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_drake : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:135
@@ -10189,7 +10189,7 @@ public partial class datum_bodypart_texture_mesh_drake : datum_bodypart_texture_
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:139
-[DmPath("/datum/bodypart_texture/mesh/cult"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/cult"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_cult : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:139
@@ -10201,7 +10201,7 @@ public partial class datum_bodypart_texture_mesh_cult : datum_bodypart_texture_m
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:143
-[DmPath("/datum/bodypart_texture/mesh/heretic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/heretic"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_heretic : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:143
@@ -10213,7 +10213,7 @@ public partial class datum_bodypart_texture_mesh_heretic : datum_bodypart_textur
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:147
-[DmPath("/datum/bodypart_texture/mesh/space"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/space"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_space : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:147
@@ -28073,9 +28073,9 @@ public partial class datum_greyscale_modify_menu
     public float unlocked = 0; // tg: code/modules/admin/greyscale_modify_menu.dm:40
 }
 
-// tg: code/modules/admin/greyscale_modify_menu.dm:354
-[DmPath("/datum/greyscale_modify_menu/spray_paint"), DmGeneratedOnly, DmInert]
-public partial class datum_greyscale_modify_menu_spray_paint : datum_greyscale_modify_menu
+// tg: code/modules/admin/greyscale_modify_menu.dm:354 (the var block of a hand-written class)
+[DmPath("/datum/greyscale_modify_menu/spray_paint")]
+public partial class datum_greyscale_modify_menu_spray_paint
 {
     public obj_item_toy_crayon_spraycan spraycan; // tg: code/modules/admin/greyscale_modify_menu.dm:354
 }

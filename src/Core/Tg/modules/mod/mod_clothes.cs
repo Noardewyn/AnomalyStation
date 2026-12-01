@@ -11,9 +11,9 @@ namespace Anomaly.Core.Tg;
 
 // Gaps MO1 (D333): the file whole. The MODsuit parts a control unit deploys: the helmet (a hat can sit loose on it), the
 // chestplate, the gauntlets, the boots (their rigstep footsteps follow the suit's slowdown) and the glasses and tie some themes
-// use; none takes a speed potion. Left with rows (not-translated.md 219): the mesh texture the helmet and chestplate draw on the
-// head and chest (datums/elements/equipment_bodypart_texture.dm, body textures) and the Cerulean modsuit icon (:51, server-side
-// icon cutting and blending, as human_update_icons' cerulean variants). The var blocks are generated (D111).
+// use; none takes a speed potion; the helmet and chestplate put the space mesh on the wearer's limbs (equipment_bodypart_texture).
+// Left with a row (not-translated.md 219): the Cerulean modsuit icon (:51, server-side icon cutting and blending, as
+// human_update_icons' cerulean variants). The var blocks are generated (D111).
 
 // tg: code/modules/mod/mod_clothes.dm:1
 public partial class obj_item_clothing_head_mod : obj_item_clothing_head
@@ -25,9 +25,7 @@ public partial class obj_item_clothing_head_mod : obj_item_clothing_head
         object dot = base.Initialize(mapload, __extra);
         ADD_TRAIT(this, TRAIT_NO_SPEED_POTION, INNATE_TRAIT);
         Waiting.NoSleep(AddComponent(typeof(datum_component_hat_stabilizer), Dm.named("loose_hat", TRUE)));
-        // AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_HEAD, /datum/bodypart_texture/mesh/space): the mesh
-        // texture on the head (body textures are not ported)
-        Dm.Deferred("code/modules/mod/mod_clothes.dm:19", "Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_HEAD, /datum/bodypart_texture/mesh/space), the mesh texture on the head (bodypart textures, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_HEAD, typeof(datum_bodypart_texture_mesh_space)));
         return dot;
     }
 }
@@ -40,8 +38,7 @@ public partial class obj_item_clothing_suit_mod : obj_item_clothing_suit
     {
         object dot = base.Initialize(mapload, __extra);
         ADD_TRAIT(this, TRAIT_NO_SPEED_POTION, INNATE_TRAIT);
-        // AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/space)
-        Dm.Deferred("code/modules/mod/mod_clothes.dm:44", "Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/space), the mesh texture on the chest (bodypart textures, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, typeof(datum_bodypart_texture_mesh_space)));
         return dot;
     }
 

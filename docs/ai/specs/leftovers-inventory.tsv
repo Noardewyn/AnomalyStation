@@ -72,7 +72,6 @@ Dm.Deferred	96	code/game/objects/items/cards_ids.dm:271	B	2: interface: chat ico
 Dm.Deferred	97	code/game/objects/items/cards_ids.dm:274	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html of the card's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/cards_ids.cs:310	
 Dm.Deferred	98	code/game/objects/items/cards_ids.dm:2193	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_id_examine_strings: icon2html of the cardboard card's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/cards_ids.cs:2260	
 Dm.Deferred	99	code/game/objects/items/cards_ids.dm:2196	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html of the cardboard card's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/cards_ids.cs:2267	
-Dm.Deferred	101	code/game/objects/items/tools/engineering/weldingtool.dm:64	A	update_icon_updates_onmob is live: the welder's worn overlay	clothing elements	Initialize: AddElement(/datum/element/update_icon_updates_onmob), the holder's overlays (presentation, M10+)	src/Core/Tg/game/objects/items/tools/engineering/weldingtool.cs:35	LO5
 Dm.Deferred	103	code/game/objects/items/tools/engineering/weldingtool.dm:201	A	reagents' spark_act: the rigged welder	rigged items	attack_self: reagents.spark_act, the rigged welder (reagent transfers, M8)	src/Core/Tg/game/objects/items/tools/engineering/weldingtool.cs:222	LO19
 Dm.Deferred	104	code/game/objects/items/tcg/tcg.dm:65	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_name_chaser: icon2html of the card's flat icon, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg.cs:83	
 Dm.Deferred	105	code/game/objects/items/tcg/tcg.dm:69	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the card's picture for the chat (chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg.cs:92	
@@ -87,11 +86,8 @@ Dm.Deferred	118	code/game/objects/items/weaponry/melee/his_grace.dm:316	B	2: int
 Dm.Deferred	119	code/game/objects/items/storage/lockbox.dm:25	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the box to the wrist (the element and the cuffed_item status effect)	src/Core/Tg/game/objects/items/storage/lockbox.cs:27	LO10
 Dm.Deferred	120	code/game/objects/items/storage/briefcase.dm:26	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item): cuffing the briefcase to the wrist (the element and the cuffed_item status effect, with the security gear, J4)	src/Core/Tg/game/objects/items/storage/briefcase.cs:24	LO10
 Dm.Deferred	121	code/game/objects/items/storage/basket.dm:12	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: the cuffed_item status effect, not-translated.md section 46)	src/Core/Tg/game/objects/items/storage/basket.cs:21	LO10
-Dm.Deferred	122	code/game/objects/items/storage/belt.dm:32	A	attack_equip and strip_accessible_storage elements	inventory elements	Initialize: AddElement(/datum/element/attack_equip) and AddElement(/datum/element/strip_accessible_storage) (equipping by click and the strip menu, M10+)	src/Core/Tg/game/objects/items/storage/belt.cs:42	LO5
-Dm.Deferred	123	code/game/objects/items/storage/wallets.dm:17	A	strip_accessible_storage element	inventory elements	wallet Initialize: AddElement(/datum/element/strip_accessible_storage), the strip menu's storage access (not ported)	src/Core/Tg/game/objects/items/storage/wallets.cs:25	LO5
 Dm.Deferred	124	code/game/objects/items/storage/wallets.dm:79	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the wallet's picture in chat (the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:117	
 Dm.Deferred	125	code/game/objects/items/storage/wallets.dm:83	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html of the wallet's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:125	
-Dm.Deferred	126	code/game/objects/items/storage/backpack.dm:33	A	attack_equip and strip_accessible_storage elements	inventory elements	Initialize: AddElement(/datum/element/attack_equip) and AddElement(/datum/element/strip_accessible_storage) (equipping by click and the strip menu, M10+)	src/Core/Tg/game/objects/items/storage/backpack.cs:27	LO5
 Dm.Deferred	128	code/game/objects/items/storage/toolboxes/_toolbox.dm:49	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/game/objects/items/storage/toolboxes/_toolbox.cs:46	LO10
 Dm.Deferred	129	code/game/objects/items/grenades/_grenade.dm:183	B	4: antag: heretic (cosmic field)		detonate: a heretic's cosmic field near the grenade makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/grenades/_grenade.cs:168	
 Dm.Deferred	130	code/game/objects/items/devices/transfer_valve.dm:27	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:24	LO10
@@ -192,7 +188,6 @@ Dm.Deferred	243	code/modules/antagonists/nukeop/datums/operative_team.dm:79	B	2:
 Dm.Deferred	244	code/modules/antagonists/wizard/equipment/soulstone.dm:265	B	2: interface: achievements (SSachievements and its window; allowed by D359)		occupant.client?.give_award(/datum/award/achievement/misc/toolbox_soul, occupant): the achievements (D332)	src/Core/Tg/modules/antagonists/wizard/equipment/soulstone.cs:340	
 Dm.Deferred	245	code/modules/antagonists/nukeop/datums/operative.dm:48	B	3: personalities		on_gain: add_personality(/datum/personality/callous), the personalities (M10+)	src/Core/Tg/modules/antagonists/nukeop/datums/operative.cs:31	
 Dm.Deferred	246	code/modules/recycling/conveyor.dm:644	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		interact_with_atom: icon2html(src, user), the assembly's icon in the chat line (chat icons, not-translated.md 76)	src/Core/Tg/modules/recycling/conveyor.cs:802	
-Dm.Deferred	247	code/modules/power/cable.dm:654	A	suit sensors are live: the cable's sensor repair	clothing elements	try_heal_loop: repairing a jumpsuit's broken suit sensors (suit sensors, M10+)	src/Core/Tg/modules/power/cable.cs:1037	LO5
 Dm.Deferred	248	code/modules/power/apc/apc_main.dm:446	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		connect_remote_access: icon2html(src, remote_control_user), the APC's icon in the chat line (chat icons, M10+)	src/Core/Tg/modules/power/apc/apc_main.cs:420	
 Dm.Deferred	249	code/modules/power/apc/apc_main.dm:463	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		disconnect_remote_access: icon2html(src, remote_control_user), the APC's icon in the chat line (chat icons, M10+)	src/Core/Tg/modules/power/apc/apc_main.cs:445	
 Dm.Deferred	250	code/modules/power/apc/apc_appearance.dm:50	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the lock light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:91	
@@ -231,27 +226,10 @@ Dm.Deferred	283	code/modules/tgui/states.dm:107	A	the machine remote is live: it
 Dm.Deferred	284	code/modules/lootpanel/search_object.dm:72	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		generate_icon: costly_icon2html, the item's whole appearance as an inline picture (the chat icons; the window draws the base icon file and state)	src/Core/Tg/modules/lootpanel/search_object.cs:83	
 Dm.Deferred	285	code/modules/security_levels/keycard_authentication.dm:178	C	logs, statistics and profiling (rules 13)		make_maint_all_access: the blackbox tally (statistics, M10+)	src/Core/Tg/modules/security_levels/keycard_authentication.cs:295	
 Dm.Deferred	286	code/modules/security_levels/keycard_authentication.dm:190	C	logs, statistics and profiling (rules 13)		revoke_maint_all_access: the blackbox tally (statistics, M10+)	src/Core/Tg/modules/security_levels/keycard_authentication.cs:318	
-Dm.Deferred	287	code/modules/clothing/clothing.dm:77	A	attack_equip element: dressing others by attacking	inventory elements	Initialize: AddElement(/datum/element/attack_equip): equipping clothing on others by attacking (inventory, M4a)	src/Core/Tg/modules/clothing/clothing.cs:130	LO5
 Dm.Deferred	288	code/modules/clothing/clothing.dm:669	C	DV12: emissives are the client's lighting (D24)		get_blood_overlay: the emissive overlay of glowing blood (emissives, D24)	src/Core/Tg/modules/clothing/clothing.cs:851	
-Dm.Deferred	289	code/modules/clothing/suits/utility.dm:206	A	clothing_dirt: the pepper spray on a visor	clothing elements	Initialize: AddComponent(/datum/component/clothing_dirt, \"rad_dirt\"), the visor's pepper spray tint (chemistry, M8)	src/Core/Tg/modules/clothing/suits/utility.cs:27	LO5
-Dm.Deferred	290	code/modules/clothing/suits/utility.dm:207	A	equipment_bodypart_texture	clothing elements	Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_HEAD, ...), the mesh texture on the head (bodypart textures, M10+)	src/Core/Tg/modules/clothing/suits/utility.cs:28	LO5
-Dm.Deferred	291	code/modules/clothing/suits/utility.dm:239	A	equipment_bodypart_texture	clothing elements	Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, ...), the mesh texture on the chest (bodypart textures, M10+)	src/Core/Tg/modules/clothing/suits/utility.cs:42	LO5
-Dm.Deferred	292	code/modules/clothing/suits/armor.dm:481	A	equipment_bodypart_texture	clothing elements	Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, texture_type): the mesh texture on the chest (bodypart textures, M10+)	src/Core/Tg/modules/clothing/suits/armor.cs:175	LO5
 Dm.Deferred	293	code/modules/clothing/suits/jobs.dm:471	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the atmospherics overalls' lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/jobs.cs:114	
 Dm.Deferred	294	code/modules/clothing/suits/wintercoats.dm:551	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the engineering coat's lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/wintercoats.cs:282	
 Dm.Deferred	295	code/modules/clothing/suits/wintercoats.dm:564	C	DV12: emissives are the client's lighting (D24)		worn_overlays: emissive_appearance of the engineering hood's lights (DEVIATION DV12)	src/Core/Tg/modules/clothing/suits/wintercoats.cs:300	
-Dm.Deferred	296	code/modules/clothing/gloves/plasmaman.dm:86	A	swabable is live: the clown cell lines	clothing elements	Initialize: AddElement(/datum/element/swabable, CELL_LINE_TABLE_CLOWN, ...): the cell lines (the sample swab, not ported)	src/Core/Tg/modules/clothing/gloves/plasmaman.cs:22	LO5
-Dm.Deferred	297	code/modules/clothing/spacesuits/_spacesuits.dm:50	A	clothing_dirt: the pepper spray on a visor	clothing elements	Initialize: AddComponent(/datum/component/clothing_dirt), the visor dirtied by pepper spray (chemistry, M8)	src/Core/Tg/modules/clothing/spacesuits/_spacesuits.cs:36	LO5
-Dm.Deferred	298	code/modules/clothing/spacesuits/_spacesuits.dm:54	A	equipment_bodypart_texture	clothing elements	Initialize: AddElement(/datum/element/equipment_bodypart_texture), the mesh texture on the wearer's head (bodypart textures, M10+)	src/Core/Tg/modules/clothing/spacesuits/_spacesuits.cs:45	LO5
-Dm.Deferred	299	code/modules/clothing/spacesuits/_spacesuits.dm:136	A	equipment_bodypart_texture	clothing elements	Initialize: AddElement(/datum/element/equipment_bodypart_texture), the mesh texture on the wearer's chest (bodypart textures, M10+)	src/Core/Tg/modules/clothing/spacesuits/_spacesuits.cs:113	LO5
-Dm.Deferred	300	code/modules/clothing/spacesuits/plasmamen.dm:426	A	swabable is live: the clown cell lines	clothing elements	Initialize: AddElement(/datum/element/swabable, CELL_LINE_TABLE_CLOWN, ...): the cell lines (the sample swab, not ported)	src/Core/Tg/modules/clothing/spacesuits/plasmamen.cs:293	LO5
-Dm.Deferred	301	code/modules/clothing/shoes/costume.dm:93	A	gags_recolorable: the spray can's recolouring	clothing elements	Initialize: AddElement(/datum/element/gags_recolorable): the spray can's GAGS recolouring (M10+)	src/Core/Tg/modules/clothing/shoes/costume.cs:49	LO5
-Dm.Deferred	302	code/modules/clothing/shoes/clown.dm:17	A	ignites_matches is live: the clown shoes	clothing elements	Initialize: AddElement(/datum/element/ignites_matches): the matches (J3, smoking)	src/Core/Tg/modules/clothing/shoes/clown.cs:27	LO5
-Dm.Deferred	303	code/modules/clothing/under/skirt_dress.dm:12	A	gags_recolorable	clothing elements	Initialize: AddElement(/datum/element/gags_recolorable): the spray can's GAGS recolouring (M10+)	src/Core/Tg/modules/clothing/under/skirt_dress.cs:22	LO5
-Dm.Deferred	305	code/modules/clothing/under/_under.dm:59	A	update_icon_updates_onmob is live: the jumpsuit	clothing elements	Initialize: AddElement(/datum/element/update_icon_updates_onmob): redrawing the wearer when the jumpsuit's icon changes (clothing, M4a)	src/Core/Tg/modules/clothing/under/_under.cs:101	LO5
-Dm.Deferred	306	code/modules/clothing/under/costume.dm:509	A	gags_recolorable	clothing elements	Initialize: AddElement(/datum/element/gags_recolorable), the spray can recolouring (the element is not ported)	src/Core/Tg/modules/clothing/under/costume.cs:45	LO5
-Dm.Deferred	307	code/modules/clothing/under/jobs/Plasmaman/civilian_service.dm:154	A	swabable is live	clothing elements	Initialize: AddElement(/datum/element/swabable, CELL_LINE_TABLE_CLOWN, ...): the cell lines (the sample swab, not ported)	src/Core/Tg/modules/clothing/under/jobs/Plasmaman/civilian_service.cs:108	LO5
-Dm.Deferred	308	code/modules/clothing/masks/gasmask.dm:48	A	clothing_dirt: the pepper spray on a visor	clothing elements	Initialize: AddComponent(/datum/component/clothing_dirt, dirt_state), the pepper spray's dirt on a visor	src/Core/Tg/modules/clothing/masks/gasmask.cs:45	LO5
 Dm.Deferred	309	code/modules/modular_computers/file_system/programs/virtual_pet.dm:197	A	NtOS image files (virtual pet photo)	ntos image files	on_photo_captured: the photo as an image file (NtOS's image files)	src/Core/Tg/modules/modular_computers/file_system/programs/virtual_pet.cs:215	LO12
 Dm.Deferred	310	code/modules/modular_computers/file_system/programs/portrait_printer.dm:83	A	NtOS image files (NanoPaint download)	ntos image files	download_painting: a painting as an image file (the NanoPaint image files, not ported)	src/Core/Tg/modules/modular_computers/file_system/programs/portrait_printer.cs:120	LO12
 Dm.Deferred	311	code/modules/photography/camera/other.dm:12	B	4: antag: revenant		steal_souls: the revenant's revealed and paralyzed statuses (the revenant, antagonists)	src/Core/Tg/modules/photography/camera/other.cs:28	
@@ -304,7 +282,6 @@ Dm.Deferred	360	code/modules/mining/equipment/mineral_scanner.dm:80	B	3: offstat
 Dm.Deferred	361	code/modules/mining/equipment/miningradio.dm:13	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the radio (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/miningradio.cs:22	
 Dm.Deferred	362	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:117	
 Dm.Deferred	363	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:173	
-Dm.Deferred	364	code/modules/mining/equipment/explorer_gear.dm:203	A	equipment_bodypart_texture	clothing elements	Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/drake), the drake mesh texture on the chest (bodypart text	src/Core/Tg/modules/mining/equipment/explorer_gear.cs:166	LO5
 Dm.Deferred	365	code/modules/religion/burdened/psyker.dm:20	A	the psyker's echolocation (allowed by D359; a 3D design choice)	echolocation	on_mob_insert: the echolocation component (blindness and the echo images), the first-person view's own decision	src/Core/Tg/modules/religion/burdened/psyker.cs:27	LO28
 Dm.Deferred	366	code/modules/religion/burdened/psyker.dm:403	C	2D field of view: the first-person view is its own FOV (presentation)		spawn_wall: play_fov_effect (presentation)	src/Core/Tg/modules/religion/burdened/psyker.cs:458	
 Dm.Deferred	367	code/modules/bitrunning/antagonists/netguardian.dm:81	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the netguardian's lights (DEVIATION DV12)	src/Core/Tg/modules/bitrunning/antagonists/netguardian.cs:53	
@@ -488,8 +465,6 @@ Dm.Deferred	561	code/modules/client/client_procs.dm:647	C	SSmouse_entered and SS
 Dm.Deferred	562	code/modules/client/client_procs.dm:1024	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		set_eye: the parallax of the default map follows the eye (/atom/movable/screen/parallax_home; parallax is 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/client/client_procs.cs:594	
 Dm.Deferred	563	code/modules/client/client_procs.dm:1132	B	2: tg's stat panel (verbs)		init_verbs: the verb list of the stat panel (verbs and the stat panel, M10+)	src/Core/Tg/modules/client/client_procs.cs:692	
 Dm.Deferred	564	code/modules/client/client_procs.dm:1181	C	the BYOND skin and hub (rules 13)		set_right_click_menu_mode: winset of the map's right-click mode and the Shift macros (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.cs:701	
-Dm.Deferred	566	code/modules/mod/mod_clothes.dm:19	A	equipment_bodypart_texture	clothing elements	Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_HEAD, /datum/bodypart_texture/mesh/space), the mesh texture on the head (bodypart textures, M1	src/Core/Tg/modules/mod/mod_clothes.cs:30	LO5
-Dm.Deferred	567	code/modules/mod/mod_clothes.dm:44	A	equipment_bodypart_texture	clothing elements	Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/space), the mesh texture on the chest (bodypart textures, 	src/Core/Tg/modules/mod/mod_clothes.cs:44	LO5
 Dm.Deferred	569	code/modules/paperwork/paper.dm:83	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		Initialize: LAZYADD(SSpersistence.queued_message_bottles, src), the message in a bottle kept between rounds (SSpersistence is not translated)	src/Core/Tg/modules/paperwork/paper.cs:44	
 Dm.Deferred	570	code/modules/mod/modules/modules_maint.dm:89	B	2: interface: achievements (SSachievements and its window; allowed by D359)		snap_shut: client.give_award(/datum/award/achievement/misc/springlock) (the achievements, D332)	src/Core/Tg/modules/mod/modules/modules_maint.cs:128	
 Dm.Deferred	571	code/modules/paperwork/paperwork.dm:65	B	4: antag: chameleon kit		item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)	src/Core/Tg/modules/paperwork/paperwork.cs:63	
@@ -986,7 +961,6 @@ not-translated s1	line 124	code/_onclick/item_attack.dm:252	SITE	the register ro
 not-translated s1	line 125	code/game/objects/items/devices/scanners/health_analyzer.dm:181	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 126	code/game/objects/items/devices/scanners/health_analyzer.dm:215	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 127	code/game/objects/items/devices/scanners/health_analyzer.dm:472	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 128	code/game/objects/items/storage/backpack.dm:33	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 130	code/game/objects/items/storage/toolboxes/_toolbox.dm:49	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 131	code/game/machinery/suit_storage_unit.dm:185	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 132	code/game/machinery/suit_storage_unit.dm:517	SITE	the register row of a current Dm.Deferred site				
@@ -1020,11 +994,8 @@ not-translated s1	line 159	code/modules/surgery/bodyparts/default_parts.dm:202	S
 not-translated s1	line 160	code/modules/surgery/organs/internal/eyes/_eyes.dm:146	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 163	code/modules/surgery/organs/internal/lungs/_lungs.dm:1142	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 164	code/modules/surgery/organs/internal/lungs/_lungs.dm:1144	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 165	code/game/objects/items/tools/engineering/weldingtool.dm:64	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 167	code/game/objects/items/tools/engineering/weldingtool.dm:201	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 173	code/modules/clothing/clothing.dm:77	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 174	code/modules/clothing/under/_under.dm:58	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 175	code/modules/clothing/under/_under.dm:59	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 176	code/modules/jobs/job_types/_job.dm:388	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 177	code/modules/mob/living/carbon/human/human_update_icons.dm:441	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 181	code/datums/screentips/screentips.dm:8	SITE	the register row of a current Dm.Deferred site				
@@ -1058,13 +1029,9 @@ not-translated s1	line 214	code/game/objects/effects/decals/decal.dm:16	SITE	the
 not-translated s1	line 227	code/datums/status_effects/debuffs/fire_stacks.dm:299	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 229	code/modules/mob/living/living.dm:1930	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 230	code/game/machinery/buttons.dm:118	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 231	code/modules/clothing/spacesuits/_spacesuits.dm:50	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 232	code/modules/clothing/spacesuits/_spacesuits.dm:54	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 233	code/modules/clothing/spacesuits/_spacesuits.dm:136	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 234	code/datums/materials/_material.dm:265	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 235	code/game/objects/items/stacks/sheets/sheet_types.dm:190`, `rods.dm:64`, `tiles/tile_iron.dm:111	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 236	code/game/objects/items/stacks/stack_recipe.dm:67	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 237	code/modules/power/cable.dm:654	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 239	code/game/objects/items/weaponry/ranged/flamethrower.dm:243	SITE	the register row of a current Dm.Deferred site				
 not-translated s5		`code/modules/reagents/chemistry/reagents/other_reagents.dm:180`, `:184`	A	water expose_obj: hairless hide -> wethide (wethide live); carp part done	wet hide		other_reagents.dm:184; modules/reagents/chemistry/reagents/other_reagents.cs	LO8
 not-translated s6		`code/modules/mob/living/carbon/human/human.dm:874`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
@@ -1125,13 +1092,10 @@ not-translated s28		the panels of plasma glass, titanium glass and plastitanium 
 not-translated s28		tgui-core's `NumberInput` dragging (`step`, `stepPixelSize`, `tickWhileDragging`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui-core NumberInput; godot/scripts/Hud/Tgui/TguiRender.cs	
 not-translated s29		`code/datums/components/irradiated.dm:184`; `code/game/objects/items/devices/gei	SITE	irradiated.dm:184, geiger_counter.dm:111 sites (icon2html)				
 not-translated s29		`code/modules/mob/living/carbon/human/_species.dm:718`	SITE	_species.dm:718 site (radiation mutation)				
-not-translated s29		`code/modules/clothing/suits/utility.dm:206`	SITE	utility.dm:206 site (clothing_dirt)				
-not-translated s29		`code/modules/clothing/suits/utility.dm:207`, `:239`	SITE	utility.dm:207, :239 sites (bodypart texture)				
 not-translated s30		`code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:1	SITE	thermomachine.dm:138 site (emissive DV12)				
 not-translated s30		`code/modules/atmospherics/machinery/other/meter.dm:153`	SITE	meter.dm:153 site (emissive DV12)				
 not-translated s31		`code/modules/unit_tests/mouse_bite_cable.dm`	A	mice and their cable chewing live (mouse.cs); tg's unit test not ported	mouse cable test		unit_tests/mouse_bite_cable.dm; tests (none), modules/mob/living/basic/vermin/mouse.cs	LO20
 not-translated s32		`code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living	B	2: debug tools (field debug multitool inert); drone and uplink multitools are live				
-not-translated s32		`code/game/objects/items/storage/belt.dm:32-33`	SITE	belt.dm:32-33 sites (attack_equip, strip storage)				
 not-translated s32		`code/game/objects/items/storage/belt.dm:56-77`, `:79-98`, `:120-138`, `:140-158	A	SSwardrobe still an inert stub (wardrobe.cs:34): no stock, queue, recycling	wardrobe stock		controllers/subsystem/wardrobe.dm; controllers/subsystem/wardrobe.cs	LO14
 not-translated s32		`code/__DEFINES/inventory.dm:350`	A	GLOB.tool_items still the toolbox's local copy (_toolbox.cs:182 tool_items__gap)	GLOB tool_items		__DEFINES/inventory.dm:350; game/objects/items/storage/toolboxes/_toolbox.cs	LO14
 not-translated s33		`code/datums/beam.dm:470-527`, `:529-598`	B	4: antag: heretic beams; /datum/beam/held and ebeam/reacting live				
@@ -1231,7 +1195,7 @@ not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client compositi
 not-translated s64		(port) `DragGestures.Applies`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/DragGestures.cs	
 not-translated s64		(port) `RadialExtras.Of`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/RadialExtras.cs	
 not-translated s67		`code/modules/mob/living/carbon/human/human_stripping.dm:26`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
-not-translated s67		`code/datums/status_effects/cuffed_item.dm:254`, `code/datums/elements/strip_acc	A	cuffed_item status effect and strip_accessible_storage still inert	cuffable items		cuffed_item.dm:254, strip_accessible_storage.dm:20; (none)	LO10
+not-translated s67		`code/datums/status_effects/cuffed_item.dm:254`	A	cuffed_item status effect still inert (strip_accessible_storage came with LO5)	cuffable items		cuffed_item.dm:254; (none)	LO10
 not-translated s67		`code/modules/mob/living/carbon/human/human_stripping.dm:139`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			human_stripping.dm:139; modules/tgui_input/list.cs	
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
@@ -1417,12 +1381,11 @@ not-translated s110		`food_storage`, `elements/consumable_mob.dm`, `raptor_food.
 not-translated s110		`generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_ins	A	instrument AI behaviours still inert; instruments and playable_synthesizer live	AI instrument behaviours		generic_behaviors/*instrument*.dm; targeting_strategies/playable_synthesizer.cs	LO15
 not-translated s111		`code/modules/mob/living/carbon/human/species_types/monkeys.dm:46`, `:50`	SITE	monkeys.dm:46, :50 sites (race mutation)				
 not-translated s111		`generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_ins	A	instrument AI behaviours still inert; instruments live	AI instrument behaviours		generic_behaviors/*instrument*.dm; (none)	LO15
-not-translated s111		`code/modules/clothing/head/mind_monkey_helmet.dm`, `modules/antagonists/syndica	B	4: antag: syndicate monkey agent, sentience helmet, monkey gun case				
+not-translated s111		`modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `st	B	4: antag: syndicate monkey agent, monkey gun case (the sentience helmet came with LO5)				
 not-translated s111		`code/modules/mob/living/carbon/human/monkey.dm:92`	C	legacy Punpun.sav converter: no such file				
 not-translated s111		`code/modules/paperwork/desk_bell.dm:196`	SITE	desk_bell.dm:196 site (wheelchair bell)				
 not-translated s112		`game/objects/structures/detectiveboard.dm:107`	SITE	detectiveboard.dm:107 site (photo browse_rsc)				
 not-translated s112		`code/game/objects/items/weaponry/shields.dm:47`, `storage/lockbox.dm:25` (with 	SITE	shields.dm:47, lockbox.dm:25, briefcase.dm:26 sites (cuffable_item)				
-not-translated s112		`code/modules/clothing/suits/armor.dm:315`, `clothing/head/helmet.dm:265`, `clot	SITE	armor.dm site (equipment_bodypart_texture, now armor.dm:481)				
 not-translated s112		`code/modules/photography/photos/album.dm:20`, `:45`, `:50`, `:75`	SITE	album.dm:20, :45, :50, :75 sites (persistence)				
 not-translated s112		`code/modules/clothing/masks/hailer.dm:64`	C	DV262: ffmpeg voice filter graphs played plain				
 not-translated s112		live-partial rows of section "Gaps J4"	B	4: antag: traitor objectives; screentips D264; fantasy grenades and megaphone suicide portable				
@@ -1436,7 +1399,6 @@ not-translated s106		`code/modules/library/bibles.dm:325`	SITE	bibles.dm:325 sit
 not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullrod_core.dm:14, :32 sites				
 not-translated s106		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm`	SITE	chaplain_nullrod.dm:106-429 sites (variant components)				
 not-translated s106		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5`	A	carp-sie plush and holy skateboard rods still inert (divine bow, katana live)	null rod variants		chaplain_nullrod.dm:5; modules/jobs/job_types/chaplain/chaplain_nullrod.cs	LO11
-not-translated s106		`code/modules/clothing/masks/gasmask.dm:48`, `:51`, `:333`; `code/modules/clothi	SITE	gasmask.dm:48, clown.dm:17 and the other sites (clothing dirt, matches)				
 not-translated s106		`code/modules/hydroponics/plant_genes.dm:79`	A	plant_genes still reads the reagent name from its type; GLOB.chemical_reagents_list is built now	plant gene reagent name		hydroponics/plant_genes.dm:79; modules/hydroponics/plant_genes.cs	LO13
 not-translated s106		`code/modules/jobs/job_types/prisoner.dm:77`	SITE	prisoner.dm:77 site (prison tattoos)				
 not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp impressions drawn from bureaucracy.dmi				
@@ -1444,7 +1406,6 @@ not-translated s106		`tgui/.../MarkdownViewer.tsx`	B	2: interface: the tgui kit 
 not-translated s106		`code/modules/jobs/job_types/_job.dm:465`	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s114		`code/game/objects/items/devices/scanners/sequence_scanner.dm:37`, `:60`, `:92`,	SITE	sequence_scanner.dm:96 site; gene_scan and get_display_name translated				
 not-translated s114		`code/game/objects/items/tanks/watertank.dm:370`	A	/obj/item/reagent_containers/chemtank still inert; chemistry and the watertank ported	chemtank		tanks/watertank.dm:370; (none)	LO8
-not-translated s114		`code/modules/clothing/suits/bio.dm:22`, `suits/utility.dm:41`, `:153`, `head/ha	A	clothing_dirt component and equipment_bodypart_texture element still inert	clothing dirt		components/clothing_dirt.dm, elements/equipment_bodypart_texture.dm; modules/clothing/job_gear_j5.cs	LO5
 not-translated s114		`code/game/objects/items/storage/lockbox.dm:25`, `code/game/objects/items/pet_ca	SITE	lockbox.dm:25 and pet_carrier cuffable_item sites				
 not-translated s114		`code/modules/clothing/masks/bandana.dm:62`	C	3D client billboards: the neckerchief's sprite widening transform				
 not-translated s114		`code/game/objects/items/wiki_manuals.dm:43`	C	no web view in the client (wiki manual display_content)				
@@ -1465,7 +1426,7 @@ not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)
 not-translated s119		`effects/glowshroom.dm:263`	A	glowshroom acid_act still a live-partial stub; /atom acid_act translated	glowshroom acid		effects/glowshroom.dm:263; Generated/LivePartial	LO13
 not-translated s119		`hydroponics.dm:494-513`, `biogenerator.dm:184-191`	C	DV12: tray and biogenerator emissive twins				
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
-not-translated s119		`germ_sensitive` (germs), `bugkiller_reagent`, `equipment_bodypart_texture` (the	A	bugkiller_reagent element and the beekeeper suit's bodypart texture still inert; germ_sensitive live	bugkiller element		elements/bugkiller_reagent.dm; (inert)	LO8
+not-translated s119		`germ_sensitive` (germs), `bugkiller_reagent`	A	bugkiller_reagent element still inert; germ_sensitive live (the beekeeper suit's bodypart texture came with LO5)	bugkiller element		elements/bugkiller_reagent.dm; (inert)	LO8
 not-translated s119		the products of the genes and mutations that are other packages' types	A	plant mutation products of other packages (walking tree, spiderlings, worms...): per-item sweep	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	LO13
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
@@ -1594,7 +1555,6 @@ not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion
 not-translated s147		cqc.dm:43	SITE					
 not-translated s147		plasma_fist.dm:109, :129	SITE					
 not-translated s147		plasma_fist.dm:100, :109, :129	SITE					
-not-translated s147		costume.dm:509	SITE					
 not-translated s147		datums/martial/_martial.dm:308-311	A	table slams ported (gaps L1) but nothing sends COMSIG_LIVING_TABLE_(LIMB_)SLAMMING; only _martial.cs registers it	table slam signals		_martial.dm:308-311, tables_racks.dm slam procs; datums/martial/_martial.cs, tables_racks.cs	LO19
 not-translated s147		datums/martial/_martial.dm:46-53	SITE					
 not-translated s148		_nuclear_bomb.dm:600-604; nuclear_authentication_disk.dm:30	B	2: minimap (blips)				
@@ -1694,7 +1654,6 @@ not-translated s178		events/earthquake.dm:179	B	2: interface: achievements (SSac
 not-translated s178		events/portal_storm.dm:24-31 /datum/round_event/portal_storm/portal_storm_narsie	B	4: antag: cult (constructs)				
 not-translated s179		events/stray_cargo.dm, shuttle_catastrophe.dm, shuttle_loan_event.dm /datum/even	B	2: admin verbs (forced event options)				
 not-translated s179		shuttle_catastrophe.dm:44-48	B	3: offstation: shuttles (Scrapheap modular maps, Arena level; D356 left the Arena for later)				
-not-translated s179		mineral_walls.dm:176, misc_floor.dm:276	D	stale: the wood wall (mineral_walls.cs), the rust element (datums/elements/rust.cs) and the rusted plating are live; the row is removed (LO6)	mail strike turfs		mineral_walls.dm:176, misc_floor.dm:276; mineral_walls.cs, misc_floor.cs	
 not-translated s180		events/carp_migration.dm, heart_attack.dm, mass_hallucination.dm, wisdomcow.dm /	B	2: admin verbs (forced event options)				
 not-translated s180		events/heart_attack.dm:72	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*	B	2: admin verbs (forced event options)				
@@ -1709,7 +1668,6 @@ not-translated s184		neutral_traits.dm:77, components/multiple_lives.dm	SITE
 not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)				
 not-translated s184		positive_traits.dm:316	SITE					
 not-translated s184		__DEFINES/mood.dm:109 (landmarks.dm:577, :584)	B	3: personalities				
-not-translated s184		wallets.dm:17	SITE					
 not-translated s184		wallets.dm:79, :83	SITE					
 not-translated s184		(the traits' gear)	A	station traits ported; their gear arrives as props: recount which items are live now	station trait gear		station traits' gear; (generated, inert)	LO14
 not-translated s186		screen_objects/credits.dm:11-22	SITE					
@@ -1778,16 +1736,10 @@ not-translated s207		abandoned_crates_loot.dm:126-136	A	crate mimic live (BR2); 
 not-translated s208		storage/dufflebags.dm:109-121	A	cursed duffel bag and the curse of hunger component inert	curse of hunger		dufflebags.dm:109-121, components/curse_of_hunger.dm; dufflebags.cs	LO19
 not-translated s208		datums/storage/subtypes/others/ (carpskin_bag.dm, fish_case.dm, misc.dm's Easter	A	storage kinds outside items/storage (carpskin bag and Easter basket live now; recount)	storage kinds		datums/storage/subtypes/others/; storage subtypes	LO19
 not-translated s208		species_types/snail.dm, events/holiday/easter.dm, heretic/items/unfathomable_cur	A	storage types outside items/storage (snail shell, Easter basket, tape box...); the heretic curio and hunters' gear are 4	storage kinds		snail.dm, easter.dm, ...; (generated)	LO19
-not-translated s209		suits/ethereal.dm, under/ethereal.dm	A	ethereal species live; raincoat and lustrous jumpsuit inert	ethereal clothing		suits/ethereal.dm, under/ethereal.dm; (none yet)	LO5
-not-translated s209		neck/horrific_necktie.dm	A	SSpolling ported (X2); horrific necktie (tie/disco) inert	ghost-poll clothing		neck/horrific_necktie.dm; (none yet)	LO5
-not-translated s209		head/mind_monkey_helmet.dm	A	SSpolling ported (X2); monkey mind magnification helmet inert	ghost-poll clothing		head/mind_monkey_helmet.dm; (none yet)	LO5
 not-translated s209		neck/collar_bomb.dm	A	traitors and wires ported; collar bomb and its wires inert	collar bomb		neck/collar_bomb.dm, wires/collar_bomb.dm; (none yet)	LO23
 not-translated s209		clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm)	B	2: admin tools (admin and VV outfits); 3: offstation: CentCom ERT				
-not-translated s209		neck/pearl.dm	A	/datum/species/human/cerulean is live (SP2); the pearl necklace (inert) swaps the legs for a fish tail	pearl necklace		neck/pearl.dm; (none yet)	LO5
 not-translated s209		shoes/wheelys.dm	A	riding ported; wheelys/rollerskates skateboard inert	vehicle riding		shoes/wheelys.dm; (none yet)	LO18
 not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass				
-not-translated s209		shoes/costume.dm:93, under/skirt_dress.dm:12	SITE					
-not-translated s209		suits/armor.dm:481	SITE					
 not-translated s209		mob/living/carbon/human/human_defense.dm:79	A	/mob/living/carbon/human check_block not declared; the balloon vest, durability suits hit_reaction wait for it	human check_block		human_defense.dm:79; modules/mob/living/carbon/human/human_defense.cs	LO16
 not-translated s210		guillotine.dm:249-252	C	models: required-models.md (guillotine)				
 not-translated s211		weaponry/melee/sabre.dm:28, :136	SITE					
@@ -1829,7 +1781,6 @@ not-translated s218		dna_probe.dm:189-193	B	4: antag: space dragon (mob inert)
 not-translated s218		game/machinery/flatpacker.dm, modules/vending/mail.dm	A	fabricators and cargo ported; the flatpacker (inert) and the mail sorter (/obj/machinery/mailsorter)	flatpacker and mail sorter		game/machinery/flatpacker.dm, modules/vending/mail.dm; (generated)	LO14
 not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				
 not-translated s219		mod_core.dm:501-656, mod_types.dm:18 (TEMPORARY SEAM, D132)	B	4: antags: cult, heretic, wizard (soul shard core)				
-not-translated s219		mod_clothes.dm:19, :44	SITE					
 not-translated s219		mod_clothes.dm:51	C	server-side icon blending (cerulean modsuit cut, D104)				
 not-translated s219		modules_general.dm:983	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s219		mod_theme.dm:94-104	C	UNIT_TESTS-only check, inactive as in tg				
@@ -1877,8 +1828,8 @@ not-translated s227		modules/antagonists/nightmare/nightmare.dm	B	4: antag: nigh
 not-translated s227		antagonists/wizard/equipment/artefact.dm, grand_ritual/finales/cheese.dm, projec	B	4: antag: wizard (moods)				
 not-translated s227		antagonists/pirate/pirate_roles.dm, antagonists/survivalist/survivalist.dm, anta	B	4: antags: pirates, survivalists, blood worm, abductors (moods)				
 not-translated s227		jobs/job_types/chaplain/chaplain_vorpal_scythe.dm	A	chapel ported (CH1); the vorpal scythe and its moods inert	vorpal scythe		chaplain_vorpal_scythe.dm; (not translated)	LO11
-not-translated s227		clothing/neck/pearl.dm, status_effects/debuffs/choke.dm, elements/art.dm:70-86 (	A	pearl necklace (cerulean: 4), choking and the proletarian art's moods	moods leftovers		status_effects/debuffs/choke.dm, elements/art.dm:70-86; (not translated)	LO8
-not-translated s227		clothing/neck/pearl.dm, clothing/suits/reactive_armour.dm, status_effects/debuff	A	duplicate of the previous row (the reactive armour's came with gaps OR2)	moods leftovers		status_effects/debuffs/choke.dm, elements/art.dm:70-86; (not translated)	LO8
+not-translated s227		status_effects/debuffs/choke.dm, elements/art.dm:70-86 (the commoner's art, inert)	A	choking and the proletarian art's moods (the pearl necklace's came with LO5)	moods leftovers		status_effects/debuffs/choke.dm, elements/art.dm:70-86; (not translated)	LO8
+not-translated s227		clothing/suits/reactive_armour.dm, status_effects/debuffs/choke.dm, elements/art.	A	duplicate of the previous row (the reactive armour's came with gaps OR2)	moods leftovers		status_effects/debuffs/choke.dm, elements/art.dm:70-86; (not translated)	LO8
 not-translated s227		modules/mob/living/living.dm:2248	B	2: admin VV (Add Mood Event)				
 not-translated s227		carbon/life.dm:322-391	A	/mob/living/carbon check_breath is a skeleton (the human's is full)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	LO8
 not-translated s228		datums/quirks/negative_quirks/chronic_illness.dm	B	3: quirks (chronic illness)				
@@ -1919,12 +1870,10 @@ not-translated s232		the shells' 3D models	C	models: required-models.md (circuit
 not-translated s233		wiremod/components/action/camera.dm:62-120 (circuit_component/mod_program/camera	A	photography ported (DV685); the camera app's circuit component waits for NtOS image files	NtOS image files		wiremod/components/action/camera.dm:62-120; (inert)	LO12
 not-translated s233		messenger_program.dm:633-636	C	logs (talk log)				
 not-translated s233		the BCI's and the circuit implant's 3D model	C	models: required-models.md (BCI chip)				
-not-translated s234		explorer_gear.dm:201	A	bone armour live now; equipment_bodypart_texture inert	bodypart textures		explorer_gear.dm:201, elements/equipment_bodypart_texture.dm; explorer_gear.cs	LO5
 not-translated s234		kheiral_cuffs.dm:103-110	C	DV12: emissives				
 not-translated s234		grapple_gun.dm:114-123	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			grapple_gun.dm:114-123; equipment/grapple_gun.cs	
 not-translated s234		laborshuttle.dm:25	C	tg's bug kept				
 not-translated s234		the gear's 3D models	C	models: required-models.md (mining gear)				
-not-translated s235		explorer_gear.dm:203	SITE					
 not-translated s235		goliath.dm:186, tentacle.dm:102, watcher.dm:72, legion.dm:95, legion_brood.dm:13	SITE					
 not-translated s235		the fauna's 3D models	C	models: required-models.md (Lavaland fauna)				
 not-translated s241		game/machinery/sleepers.dm:118	A	the sleeper (allowed by D359, revising D216)	sleeper			LO27
@@ -1942,7 +1891,6 @@ not-translated s236		clever_girl.dm:17	SITE
 not-translated s236		raptor_dex.dm:32, :43-47, raptordex.dm:23, :34-38	C	DV619: the client draws the pictures from icon states				
 not-translated s236		the mobs' 3D models	C	models: required-models.md (Lavaland and ice moon mobs)				
 not-translated s237		_megafauna.dm:69, boss.dm:44	C	seethrough_mob: a 2D large-sprite trick (DV499)				
-not-translated s237		mining_loot/megafauna/ash_drake.dm:43, :53	A	drake armour and helm: equipment_bodypart_texture inert	bodypart textures		mining_loot/megafauna/ash_drake.dm:43, :53; ash_drake.cs	LO5
 not-translated s237		simple_animal/hostile/ooze.dm	A	cytology ported (XB1); the gelatinous and grape oozes inert	oozes		simple_animal/hostile/ooze.dm; (inert)	LO16
 not-translated s237		_maps/map_files/IceBoxStation, the ice moon's ruins	B	3: offstation: ice moon (not loaded)				
 not-translated s237		_onclick/hud/soulscythe.dm	B	2: interface: other mobs' HUDs (the soulscythe spirit)			_onclick/hud/soulscythe.dm; (inert)	
@@ -2031,7 +1979,6 @@ not-translated s257		frame.dm:80, :93, :98, :113, camera.dm:386	SITE
 not-translated s257		(client)	C	DV683: deliberate deviation				
 not-translated s258		greyscale_modify_menu.dm:190, :208, :217	SITE					
 not-translated s258		greyscale_modify_menu.dm:299-316	C	D104, DV686				
-not-translated s258		greyscale_modify_menu.dm:354	A	the spray can GAGS recolouring (gags_recolorable, spraycan/gags not ported)	GAGS recolouring		greyscale_modify_menu.dm:354, elements/gags_recolorable.dm; (generated)	LO5
 not-translated s258		(client)	C	DV687: deliberate subset of BYOND particles				
 not-translated s258		concrete_walls.dm:118	B	4: antag: heretic (rust_turf stubs)				
 PORT-CHECKLIST/types		/datum/reagent/romerol (reagents/other_reagents.dm; PORT-CHECKLIST 5.2)	A	the zombie infection organ and the zombie species are live	zombie reagent		modules/reagents/chemistry/reagents/other_reagents.cs	LO8

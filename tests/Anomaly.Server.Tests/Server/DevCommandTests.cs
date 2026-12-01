@@ -262,6 +262,13 @@ public class DevCommandTests
         Assert.Equal("east", ro3.Mode);
         Assert.False(DevCommandLine.TryParse("rotate #42 up", out _, out _));
         Assert.False(DevCommandLine.TryParse("rotate", out _, out _));
+        // tg's set_greyscale on a GAGS thing or a mob's held item
+        Assert.True(DevCommandLine.TryParse("greyscale me #C02020#2040c0", out DevCommand gr, out _));
+        Assert.Equal((DevVerb.Greyscale, "me", "#c02020#2040c0"), (gr.Verb, gr.Who, gr.Mode));
+        Assert.True(DevCommandLine.TryParse("recolor #42 #ffffff", out DevCommand gr2, out _));
+        Assert.Equal((DevVerb.Greyscale, "#42"), (gr2.Verb, gr2.Who));
+        Assert.False(DevCommandLine.TryParse("greyscale me red", out _, out _));
+        Assert.False(DevCommandLine.TryParse("greyscale #ffffff", out _, out _));
         // the owner's mount tool (2026-10-30, DV56): a side of a wall
         Assert.True(DevCommandLine.TryParse("mount #42 3 4 2 EAST", out DevCommand mo, out _));
         Assert.Equal((DevVerb.Mount, "#42", 3, 4, 2, "east"), (mo.Verb, mo.Who, mo.X.Value, mo.Y.Value, mo.Z.Value, mo.Mode));

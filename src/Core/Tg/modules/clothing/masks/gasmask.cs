@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: /obj/item/clothing/mask/gas whole (M4a clothing, gaps J2 D298: the filters, the cigarette slot's clicks, examine), the
 // clown's and the mime's masks; gaps CL1 (D333): the welding mask (its visor up and down with tg's visor sounds and its icon, the tint
 // through update_tint) and the tiki mask's radial of faces. The other subtypes are var-only. The fishing difficulty and the visor's
-// dirt are Deferred leaves (not-translated.md 106).
+// dirt (clothing_dirt) are live.
 
 // tg: code/modules/clothing/masks/gasmask.dm:1
 public partial class datum_controller_global_vars : datum_controller
@@ -42,7 +42,7 @@ public partial class obj_item_clothing_mask_gas : obj_item_clothing_mask
         object dot = base.Initialize(mapload, __extra);
 
         if (Dm.truthy(Dm.bitand(flags_cover, PEPPERPROOF)) && Dm.truthy(pepper_tint))
-            Dm.Deferred("code/modules/clothing/masks/gasmask.dm:48", "Initialize: AddComponent(/datum/component/clothing_dirt, dirt_state), the pepper spray's dirt on a visor");
+            Waiting.NoSleep(AddComponent(typeof(datum_component_clothing_dirt), dirt_state));
 
         if (Dm.truthy(fishing_modifier))
             Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), fishing_modifier));

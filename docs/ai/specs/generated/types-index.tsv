@@ -5349,8 +5349,8 @@ proc	/datum/action/innate/dash/hierophant	charge	code/modules/mining/lavaland/mi
 type	/datum/action/innate/end_holocall	/datum/action/innate	code/datums/holocall.dm:189	live	datum_action_innate_end_holocall	1	0
 proc	/datum/action/innate/end_holocall	New	code/datums/holocall.dm:194	Target,HC	yes	full	proc
 proc	/datum/action/innate/end_holocall	Activate	code/datums/holocall.dm:198		yes	full	proc
-type	/datum/action/innate/change_name	/datum/action/innate	code/datums/actions/items/change_name.dm:2	inert	datum_action_innate_change_name	0	0
-proc	/datum/action/innate/change_name	Activate	code/datums/actions/items/change_name.dm:5		no	-	proc
+type	/datum/action/innate/change_name	/datum/action/innate	code/datums/actions/items/change_name.dm:2	live	datum_action_innate_change_name	1	0
+proc	/datum/action/innate/change_name	Activate	code/datums/actions/items/change_name.dm:5		yes	full	proc
 type	/datum/action/innate/sign_language	/datum/action/innate	code/datums/actions/mobs/sign_language.dm:13	live	datum_action_innate_sign_language	1	0
 proc	/datum/action/innate/sign_language	is_action_active	code/datums/actions/mobs/sign_language.dm:19	current_button	yes	full	proc
 proc	/datum/action/innate/sign_language	Grant	code/datums/actions/mobs/sign_language.dm:22	grant_to	yes	full	proc
@@ -17196,24 +17196,24 @@ proc	/datum/bodypart_texture	icon_render_key	code/datums/bodypart_overlays/textu
 proc	/datum/bodypart_texture	can_texture_bodypart	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:27	bodypart_owner	yes	full	proc root
 type	/datum/bodypart_texture/spacey	/datum/bodypart_texture	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:34	live	datum_bodypart_texture_spacey	0	0
 type	/datum/bodypart_texture/carpskin	/datum/bodypart_texture	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:39	live	datum_bodypart_texture_carpskin	0	0
-type	/datum/bodypart_texture/checkered	/datum/bodypart_texture	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:44	inert	datum_bodypart_texture_checkered	0	0
-proc	/datum/bodypart_texture/checkered	modify_bodypart_appearance	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:48	appearance,overlay_flags	no	-	proc
+type	/datum/bodypart_texture/checkered	/datum/bodypart_texture	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:44	live	datum_bodypart_texture_checkered	1	0
+proc	/datum/bodypart_texture/checkered	modify_bodypart_appearance	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:48	appearance,overlay_flags	yes	full	proc
 type	/datum/bodypart_texture/fishscale	/datum/bodypart_texture	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:53	live	datum_bodypart_texture_fishscale	0	0
-type	/datum/bodypart_texture/mesh	/datum/bodypart_texture	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:58	inert	datum_bodypart_texture_mesh	0	0
-proc	/datum/bodypart_texture/mesh	New	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:78		no	-	proc
-proc	/datum/bodypart_texture/mesh	modify_bodypart_appearance	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:83	appearance,overlay_flags	no	-	proc
-type	/datum/bodypart_texture/mesh/black	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:103	inert	datum_bodypart_texture_mesh_black	0	0
-type	/datum/bodypart_texture/mesh/white	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:107	inert	datum_bodypart_texture_mesh_white	0	0
-type	/datum/bodypart_texture/mesh/biosuit	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:111	inert	datum_bodypart_texture_mesh_biosuit	0	0
-type	/datum/bodypart_texture/mesh/biosuit_dark	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:115	inert	datum_bodypart_texture_mesh_biosuit_dark	0	0
-type	/datum/bodypart_texture/mesh/bombsuit	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:119	inert	datum_bodypart_texture_mesh_bombsuit	0	0
-type	/datum/bodypart_texture/mesh/bombsuit_white	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:123	inert	datum_bodypart_texture_mesh_bombsuit_white	0	0
-type	/datum/bodypart_texture/mesh/bombsuit_red	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:127	inert	datum_bodypart_texture_mesh_bombsuit_red	0	0
-type	/datum/bodypart_texture/mesh/firesuit	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:131	inert	datum_bodypart_texture_mesh_firesuit	0	0
-type	/datum/bodypart_texture/mesh/drake	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:135	inert	datum_bodypart_texture_mesh_drake	0	0
-type	/datum/bodypart_texture/mesh/cult	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:139	inert	datum_bodypart_texture_mesh_cult	0	0
-type	/datum/bodypart_texture/mesh/heretic	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:143	inert	datum_bodypart_texture_mesh_heretic	0	0
-type	/datum/bodypart_texture/mesh/space	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:147	inert	datum_bodypart_texture_mesh_space	0	0
+type	/datum/bodypart_texture/mesh	/datum/bodypart_texture	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:58	live	datum_bodypart_texture_mesh	1	0
+proc	/datum/bodypart_texture/mesh	New	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:78		yes	full	proc
+proc	/datum/bodypart_texture/mesh	modify_bodypart_appearance	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:83	appearance,overlay_flags	yes	full	proc
+type	/datum/bodypart_texture/mesh/black	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:103	live	datum_bodypart_texture_mesh_black	0	0
+type	/datum/bodypart_texture/mesh/white	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:107	live	datum_bodypart_texture_mesh_white	0	0
+type	/datum/bodypart_texture/mesh/biosuit	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:111	live	datum_bodypart_texture_mesh_biosuit	0	0
+type	/datum/bodypart_texture/mesh/biosuit_dark	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:115	live	datum_bodypart_texture_mesh_biosuit_dark	0	0
+type	/datum/bodypart_texture/mesh/bombsuit	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:119	live	datum_bodypart_texture_mesh_bombsuit	0	0
+type	/datum/bodypart_texture/mesh/bombsuit_white	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:123	live	datum_bodypart_texture_mesh_bombsuit_white	0	0
+type	/datum/bodypart_texture/mesh/bombsuit_red	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:127	live	datum_bodypart_texture_mesh_bombsuit_red	0	0
+type	/datum/bodypart_texture/mesh/firesuit	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:131	live	datum_bodypart_texture_mesh_firesuit	0	0
+type	/datum/bodypart_texture/mesh/drake	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:135	live	datum_bodypart_texture_mesh_drake	0	0
+type	/datum/bodypart_texture/mesh/cult	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:139	live	datum_bodypart_texture_mesh_cult	0	0
+type	/datum/bodypart_texture/mesh/heretic	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:143	live	datum_bodypart_texture_mesh_heretic	0	0
+type	/datum/bodypart_texture/mesh/space	/datum/bodypart_texture/mesh	code/datums/bodypart_overlays/texture_bodypart_overlay.dm:147	live	datum_bodypart_texture_mesh_space	0	0
 type	/datum/bodypart_texture/cerulean_abyss	/datum/bodypart_texture	code/modules/mob/living/carbon/human/species_types/cerulean.dm:280	live	datum_bodypart_texture_cerulean_abyss	1	0
 proc	/datum/bodypart_texture/cerulean_abyss	modify_bodypart_appearance	code/modules/mob/living/carbon/human/species_types/cerulean.dm:280	appearance	yes	full	proc
 proc	/datum/bodypart_texture/cerulean_abyss	can_texture_bodypart	code/modules/mob/living/carbon/human/species_types/cerulean.dm:285	bodypart_owner	yes	full	proc
@@ -18081,23 +18081,23 @@ proc	/datum/component/clickbox	on_vv_modify_transform	code/datums/components/cli
 proc	/datum/component/clickbox	on_update_transform	code/datums/components/clickbox.dm:90	source,previous_size	yes	full	proc root
 proc	/datum/component/clickbox	on_death	code/datums/components/clickbox.dm:94	source	yes	full	proc root
 proc	/datum/component/clickbox	on_revive	code/datums/components/clickbox.dm:98	source	yes	full	proc root
-type	/datum/component/clothing_dirt	/datum/component	code/datums/components/clothing_dirt.dm:5	inert	datum_component_clothing_dirt	0	0
-proc	/datum/component/clothing_dirt	Initialize	code/datums/components/clothing_dirt.dm:13	dirt_state	no	-	proc
-proc	/datum/component/clothing_dirt	RegisterWithParent	code/datums/components/clothing_dirt.dm:18		no	-	proc
-proc	/datum/component/clothing_dirt	UnregisterFromParent	code/datums/components/clothing_dirt.dm:28		no	-	proc
-proc	/datum/component/clothing_dirt	process	code/datums/components/clothing_dirt.dm:48	seconds_per_tick	no	-	proc
-proc	/datum/component/clothing_dirt	on_equip	code/datums/components/clothing_dirt.dm:61	source,user,slot	no	-	proc root
-proc	/datum/component/clothing_dirt	on_drop	code/datums/components/clothing_dirt.dm:70	source,holder	no	-	proc root
-proc	/datum/component/clothing_dirt	on_examine	code/datums/components/clothing_dirt.dm:76	source,user,examine_list	no	-	proc root
-proc	/datum/component/clothing_dirt	on_overlays_updated	code/datums/components/clothing_dirt.dm:82	source,overlays	no	-	proc root
-proc	/datum/component/clothing_dirt	on_separate_worn_overlays	code/datums/components/clothing_dirt.dm:92	source,overlays,standing,draw_target,isinhands,icon_file,bodyshape	no	-	proc root
-proc	/datum/component/clothing_dirt	on_expose	code/datums/components/clothing_dirt.dm:102	target,reagents,source,methods	no	-	proc root
-proc	/datum/component/clothing_dirt	is_protected	code/datums/components/clothing_dirt.dm:129	wearer	no	-	proc root
-proc	/datum/component/clothing_dirt	remove_tint	code/datums/components/clothing_dirt.dm:133	updates	no	-	proc root
-proc	/datum/component/clothing_dirt	apply_tint	code/datums/components/clothing_dirt.dm:148	updates	no	-	proc root
-proc	/datum/component/clothing_dirt	on_spraypaint	code/datums/components/clothing_dirt.dm:163	wearer,user,spraycan	no	-	proc root
-proc	/datum/component/clothing_dirt	on_clean	code/datums/components/clothing_dirt.dm:184	source,clean_types	no	-	proc root
-proc	/datum/component/clothing_dirt	on_visor_move	code/datums/components/clothing_dirt.dm:195	source,up	no	-	proc root
+type	/datum/component/clothing_dirt	/datum/component	code/datums/components/clothing_dirt.dm:5	live	datum_component_clothing_dirt	1	0
+proc	/datum/component/clothing_dirt	Initialize	code/datums/components/clothing_dirt.dm:13	dirt_state	yes	full	proc
+proc	/datum/component/clothing_dirt	RegisterWithParent	code/datums/components/clothing_dirt.dm:18		yes	full	proc
+proc	/datum/component/clothing_dirt	UnregisterFromParent	code/datums/components/clothing_dirt.dm:28		yes	full	proc
+proc	/datum/component/clothing_dirt	process	code/datums/components/clothing_dirt.dm:48	seconds_per_tick	yes	full	proc
+proc	/datum/component/clothing_dirt	on_equip	code/datums/components/clothing_dirt.dm:61	source,user,slot	yes	full	proc root
+proc	/datum/component/clothing_dirt	on_drop	code/datums/components/clothing_dirt.dm:70	source,holder	yes	full	proc root
+proc	/datum/component/clothing_dirt	on_examine	code/datums/components/clothing_dirt.dm:76	source,user,examine_list	yes	full	proc root
+proc	/datum/component/clothing_dirt	on_overlays_updated	code/datums/components/clothing_dirt.dm:82	source,overlays	yes	full	proc root
+proc	/datum/component/clothing_dirt	on_separate_worn_overlays	code/datums/components/clothing_dirt.dm:92	source,overlays,standing,draw_target,isinhands,icon_file,bodyshape	yes	full	proc root
+proc	/datum/component/clothing_dirt	on_expose	code/datums/components/clothing_dirt.dm:102	target,reagents,source,methods	yes	full	proc root
+proc	/datum/component/clothing_dirt	is_protected	code/datums/components/clothing_dirt.dm:129	wearer	yes	full	proc root
+proc	/datum/component/clothing_dirt	remove_tint	code/datums/components/clothing_dirt.dm:133	updates	yes	full	proc root
+proc	/datum/component/clothing_dirt	apply_tint	code/datums/components/clothing_dirt.dm:148	updates	yes	full	proc root
+proc	/datum/component/clothing_dirt	on_spraypaint	code/datums/components/clothing_dirt.dm:163	wearer,user,spraycan	yes	full	proc root
+proc	/datum/component/clothing_dirt	on_clean	code/datums/components/clothing_dirt.dm:184	source,clean_types	yes	full	proc root
+proc	/datum/component/clothing_dirt	on_visor_move	code/datums/components/clothing_dirt.dm:195	source,up	yes	full	proc root
 type	/datum/component/clothing_fov_visor	/datum/component	code/datums/components/clothing_fov_visor.dm:4	inert	datum_component_clothing_fov_visor	0	0
 proc	/datum/component/clothing_fov_visor	Initialize	code/datums/components/clothing_fov_visor.dm:12	fov_angle	no	-	proc
 proc	/datum/component/clothing_fov_visor	RegisterWithParent	code/datums/components/clothing_fov_visor.dm:20		no	-	proc
@@ -23714,11 +23714,11 @@ type	/datum/element/atmos_sensitive	/datum/element	code/datums/elements/atmos_se
 proc	/datum/element/atmos_sensitive	Attach	code/datums/elements/atmos_sensitive.dm:8	target,mapload	yes	full	proc
 proc	/datum/element/atmos_sensitive	Detach	code/datums/elements/atmos_sensitive.dm:21	source	yes	full	proc
 proc	/datum/element/atmos_sensitive	react_to_move	code/datums/elements/atmos_sensitive.dm:31	source,oldloc,direction,forced	yes	full	proc root
-type	/datum/element/attack_equip	/datum/element	code/datums/elements/attack_equip.dm:8	inert	datum_element_attack_equip	0	0
-proc	/datum/element/attack_equip	Attach	code/datums/elements/attack_equip.dm:8	target	no	-	proc
-proc	/datum/element/attack_equip	Detach	code/datums/elements/attack_equip.dm:14	source	no	-	proc
-proc	/datum/element/attack_equip	on_item_attack	code/datums/elements/attack_equip.dm:19	attire,target,user	no	-	proc root
-proc	/datum/element/attack_equip	equip	code/datums/elements/attack_equip.dm:35	attire,sharp_dresser,user	no	-	proc root
+type	/datum/element/attack_equip	/datum/element	code/datums/elements/attack_equip.dm:8	live	datum_element_attack_equip	1	0
+proc	/datum/element/attack_equip	Attach	code/datums/elements/attack_equip.dm:8	target	yes	full	proc
+proc	/datum/element/attack_equip	Detach	code/datums/elements/attack_equip.dm:14	source	yes	full	proc
+proc	/datum/element/attack_equip	on_item_attack	code/datums/elements/attack_equip.dm:19	attire,target,user	yes	full	proc root
+proc	/datum/element/attack_equip	equip	code/datums/elements/attack_equip.dm:35	attire,sharp_dresser,user	yes	full	proc root
 type	/datum/element/attack_zone_randomiser	/datum/element	code/datums/elements/attack_zone_randomiser.dm:3	live	datum_element_attack_zone_randomiser	1	0
 proc	/datum/element/attack_zone_randomiser	Attach	code/datums/elements/attack_zone_randomiser.dm:8	target,valid_attack_zones	yes	full	proc
 proc	/datum/element/attack_zone_randomiser	Detach	code/datums/elements/attack_zone_randomiser.dm:15	source	yes	full	proc
@@ -24099,14 +24099,14 @@ proc	/datum/element/envenomable_casing	Detach	code/datums/elements/envenomable_c
 proc	/datum/element/envenomable_casing	handle_interaction	code/datums/elements/envenomable_casing.dm:26	casing,user,target,modifiers	yes	full	proc root
 proc	/datum/element/envenomable_casing	on_examine_before_dip	code/datums/elements/envenomable_casing.dm:49	casing,user,examine_list	yes	full	proc root
 proc	/datum/element/envenomable_casing	on_examine_after_dip	code/datums/elements/envenomable_casing.dm:54	casing,user,examine_list	yes	full	proc root
-type	/datum/element/equipment_bodypart_texture	/datum/element	code/datums/elements/equipment_bodypart_texture.dm:3	inert	datum_element_equipment_bodypart_texture	0	0
-proc	/datum/element/equipment_bodypart_texture	Attach	code/datums/elements/equipment_bodypart_texture.dm:11	target,body_zone,bodypart_overlay_type	no	-	proc
-proc	/datum/element/equipment_bodypart_texture	Detach	code/datums/elements/equipment_bodypart_texture.dm:26	source	no	-	proc
-proc	/datum/element/equipment_bodypart_texture	item_equipped	code/datums/elements/equipment_bodypart_texture.dm:35	equipped_item,equipper,slot	no	-	proc root
-proc	/datum/element/equipment_bodypart_texture	item_dropped	code/datums/elements/equipment_bodypart_texture.dm:48	dropped_item,dropper	no	-	proc root
-proc	/datum/element/equipment_bodypart_texture	limb_removed	code/datums/elements/equipment_bodypart_texture.dm:59	limb_owner,removed_limb	no	-	proc root
-proc	/datum/element/equipment_bodypart_texture	limb_added	code/datums/elements/equipment_bodypart_texture.dm:64	limb_owner,added_limb	no	-	proc root
-proc	/datum/element/equipment_bodypart_texture	check_ignored_bodyshapes	code/datums/elements/equipment_bodypart_texture.dm:69	equipper,item_to_check	no	-	proc root
+type	/datum/element/equipment_bodypart_texture	/datum/element	code/datums/elements/equipment_bodypart_texture.dm:3	live	datum_element_equipment_bodypart_texture	1	0
+proc	/datum/element/equipment_bodypart_texture	Attach	code/datums/elements/equipment_bodypart_texture.dm:11	target,body_zone,bodypart_overlay_type	yes	full	proc
+proc	/datum/element/equipment_bodypart_texture	Detach	code/datums/elements/equipment_bodypart_texture.dm:26	source	yes	full	proc
+proc	/datum/element/equipment_bodypart_texture	item_equipped	code/datums/elements/equipment_bodypart_texture.dm:35	equipped_item,equipper,slot	yes	full	proc root
+proc	/datum/element/equipment_bodypart_texture	item_dropped	code/datums/elements/equipment_bodypart_texture.dm:48	dropped_item,dropper	yes	full	proc root
+proc	/datum/element/equipment_bodypart_texture	limb_removed	code/datums/elements/equipment_bodypart_texture.dm:59	limb_owner,removed_limb	yes	full	proc root
+proc	/datum/element/equipment_bodypart_texture	limb_added	code/datums/elements/equipment_bodypart_texture.dm:64	limb_owner,added_limb	yes	full	proc root
+proc	/datum/element/equipment_bodypart_texture	check_ignored_bodyshapes	code/datums/elements/equipment_bodypart_texture.dm:69	equipper,item_to_check	yes	full	proc root
 type	/datum/element/examine_lore	/datum/element	code/datums/elements/examine_lore.dm:4	live	datum_element_examine_lore	1	0
 proc	/datum/element/examine_lore	Attach	code/datums/elements/examine_lore.dm:11	target,lore_hint,lore	yes	full	proc
 proc	/datum/element/examine_lore	Detach	code/datums/elements/examine_lore.dm:25	source	yes	full	proc
@@ -24176,12 +24176,12 @@ proc	/datum/element/frozen	on_unfreeze	code/datums/elements/frozen.dm:53	source	
 proc	/datum/element/frozen	shatter_on_throw	code/datums/elements/frozen.dm:57	source,hit_atom,throwing_datum,caught	yes	full	proc root
 proc	/datum/element/frozen	shatter_on_landed	code/datums/elements/frozen.dm:63	target,throwingdatum	yes	full	proc root
 proc	/datum/element/frozen	on_moved	code/datums/elements/frozen.dm:76	target	yes	full	proc root
-type	/datum/element/gags_recolorable	/datum/element	code/datums/elements/gags_recolorable.dm:4	inert	datum_element_gags_recolorable	0	0
-proc	/datum/element/gags_recolorable	Attach	code/datums/elements/gags_recolorable.dm:4	target	no	-	proc
-proc	/datum/element/gags_recolorable	on_examine	code/datums/elements/gags_recolorable.dm:11	source,user,examine_text	no	-	proc root
-proc	/datum/element/gags_recolorable	on_item_interaction	code/datums/elements/gags_recolorable.dm:15	source,user,item,modifiers	no	-	proc root
-proc	/datum/element/gags_recolorable	open_ui	code/datums/elements/gags_recolorable.dm:31	user,can,target	no	-	proc root
-proc	/datum/element/gags_recolorable	recolor	code/datums/elements/gags_recolorable.dm:55	user,can,target,menu	no	-	proc root
+type	/datum/element/gags_recolorable	/datum/element	code/datums/elements/gags_recolorable.dm:4	live	datum_element_gags_recolorable	1	0
+proc	/datum/element/gags_recolorable	Attach	code/datums/elements/gags_recolorable.dm:4	target	yes	full	proc
+proc	/datum/element/gags_recolorable	on_examine	code/datums/elements/gags_recolorable.dm:11	source,user,examine_text	yes	full	proc root
+proc	/datum/element/gags_recolorable	on_item_interaction	code/datums/elements/gags_recolorable.dm:15	source,user,item,modifiers	yes	full	proc root
+proc	/datum/element/gags_recolorable	open_ui	code/datums/elements/gags_recolorable.dm:31	user,can,target	yes	full	proc root
+proc	/datum/element/gags_recolorable	recolor	code/datums/elements/gags_recolorable.dm:55	user,can,target,menu	yes	full	proc root
 type	/datum/element/give_turf_traits	/datum/element	code/datums/elements/give_turf_traits.dm:3	live	datum_element_give_turf_traits	1	0
 proc	/datum/element/give_turf_traits	Attach	code/datums/elements/give_turf_traits.dm:10	target,traits	yes	full	proc
 proc	/datum/element/give_turf_traits	Detach	code/datums/elements/give_turf_traits.dm:21	source	yes	full	proc
@@ -24698,13 +24698,13 @@ proc	/datum/element/squish	Detach	code/datums/elements/squish.dm:31	target,was_l
 type	/datum/element/squish_sound	/datum/element	code/datums/elements/squish_sound.dm:3	live	datum_element_squish_sound	1	0
 proc	/datum/element/squish_sound	Attach	code/datums/elements/squish_sound.dm:8	target,sound	yes	full	proc
 proc	/datum/element/squish_sound	on_cross	code/datums/elements/squish_sound.dm:17	source,crossed	yes	full	proc root
-type	/datum/element/strip_accessible_storage	/datum/element	code/datums/elements/strip_accessible_storage.dm:4	inert	datum_element_strip_accessible_storage	0	0
-proc	/datum/element/strip_accessible_storage	Attach	code/datums/elements/strip_accessible_storage.dm:4	target	no	-	proc
-proc	/datum/element/strip_accessible_storage	Detach	code/datums/elements/strip_accessible_storage.dm:13	source	no	-	proc
-proc	/datum/element/strip_accessible_storage	get_strippable_alternate_actions	code/datums/elements/strip_accessible_storage.dm:20	source,owner,user,alt_actions	no	-	proc root
-proc	/datum/element/strip_accessible_storage	do_strippable_action	code/datums/elements/strip_accessible_storage.dm:26	source,owner,user,action_key	no	-	proc root
-proc	/datum/element/strip_accessible_storage	can_access_storage	code/datums/elements/strip_accessible_storage.dm:36	source,owner,user	no	-	proc root
-proc	/datum/element/strip_accessible_storage	attempt_access	code/datums/elements/strip_accessible_storage.dm:47	source,owner,user	no	-	proc root
+type	/datum/element/strip_accessible_storage	/datum/element	code/datums/elements/strip_accessible_storage.dm:4	live	datum_element_strip_accessible_storage	1	0
+proc	/datum/element/strip_accessible_storage	Attach	code/datums/elements/strip_accessible_storage.dm:4	target	yes	full	proc
+proc	/datum/element/strip_accessible_storage	Detach	code/datums/elements/strip_accessible_storage.dm:13	source	yes	full	proc
+proc	/datum/element/strip_accessible_storage	get_strippable_alternate_actions	code/datums/elements/strip_accessible_storage.dm:20	source,owner,user,alt_actions	yes	full	proc root
+proc	/datum/element/strip_accessible_storage	do_strippable_action	code/datums/elements/strip_accessible_storage.dm:26	source,owner,user,action_key	yes	full	proc root
+proc	/datum/element/strip_accessible_storage	can_access_storage	code/datums/elements/strip_accessible_storage.dm:36	source,owner,user	yes	full	proc root
+proc	/datum/element/strip_accessible_storage	attempt_access	code/datums/elements/strip_accessible_storage.dm:47	source,owner,user	yes	full	proc root
 type	/datum/element/strippable	/datum/element	code/datums/elements/strippable.dm:3	live	datum_element_strippable	1	0
 proc	/datum/element/strippable	Attach	code/datums/elements/strippable.dm:17	target,items,should_strip_proc_path	yes	full	proc
 proc	/datum/element/strippable	Detach	code/datums/elements/strippable.dm:27	source	yes	full	proc
@@ -33395,9 +33395,9 @@ proc	/datum/greyscale_modify_menu	refresh_preview	code/modules/admin/greyscale_m
 proc	/datum/greyscale_modify_menu	Unlock	code/modules/admin/greyscale_modify_menu.dm:330		yes	full	proc root
 proc	/datum/greyscale_modify_menu	DefaultApply	code/modules/admin/greyscale_modify_menu.dm:334		yes	full	proc root
 proc	/datum/greyscale_modify_menu	SetupConfigOwner	code/modules/admin/greyscale_modify_menu.dm:339		yes	full	proc root
-type	/datum/greyscale_modify_menu/spray_paint	/datum/greyscale_modify_menu	code/modules/admin/greyscale_modify_menu.dm:354	inert	datum_greyscale_modify_menu_spray_paint	0	0
-proc	/datum/greyscale_modify_menu/spray_paint	New	code/modules/admin/greyscale_modify_menu.dm:356	target,user,allowed_configs,apply_callback,starting_icon_state,starting_config,starting_colors,used_spraycan	no	-	proc
-proc	/datum/greyscale_modify_menu/spray_paint	ui_status	code/modules/admin/greyscale_modify_menu.dm:360	user,state	no	-	proc
+type	/datum/greyscale_modify_menu/spray_paint	/datum/greyscale_modify_menu	code/modules/admin/greyscale_modify_menu.dm:354	live	datum_greyscale_modify_menu_spray_paint	1	0
+proc	/datum/greyscale_modify_menu/spray_paint	New	code/modules/admin/greyscale_modify_menu.dm:356	target,user,allowed_configs,apply_callback,starting_icon_state,starting_config,starting_colors,used_spraycan	yes	full	proc
+proc	/datum/greyscale_modify_menu/spray_paint	ui_status	code/modules/admin/greyscale_modify_menu.dm:360	user,state	yes	full	proc
 type	/datum/known_alts	/datum	code/modules/admin/known_alts.dm:4	inert	datum_known_alts	0	0
 proc	/datum/known_alts	Topic	code/modules/admin/known_alts.dm:7	href,href_list	no	-	proc
 proc	/datum/known_alts	load_known_alts	code/modules/admin/known_alts.dm:129		no	-	proc root
@@ -54325,10 +54325,10 @@ type	/mob/living/basic/fake_crewman/boss/ce	/mob/living/basic/fake_crewman/boss	
 proc	/mob/living/basic/fake_crewman/boss/ce	Initialize	code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:193	mapload	yes	full	proc
 type	/mob/living/basic/fake_crewman/boss/hos	/mob/living/basic/fake_crewman/boss	code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:198	live	mob_living_basic_fake_crewman_boss_hos	1	0
 proc	/mob/living/basic/fake_crewman/boss/hos	Initialize	code/modules/bitrunning/virtual_domain/domains/heretic_hunt.dm:204	mapload	yes	full	proc
-type	/mob/living/basic/tie	/mob/living/basic	code/modules/clothing/neck/horrific_necktie.dm:117	inert	mob_living_basic_tie	0	0
-proc	/mob/living/basic/tie	Initialize	code/modules/clothing/neck/horrific_necktie.dm:124	mapload	no	-	proc
-proc	/mob/living/basic/tie	Login	code/modules/clothing/neck/horrific_necktie.dm:128		no	-	proc
-proc	/mob/living/basic/tie	Logout	code/modules/clothing/neck/horrific_necktie.dm:134		no	-	proc
+type	/mob/living/basic/tie	/mob/living/basic	code/modules/clothing/neck/horrific_necktie.dm:117	live	mob_living_basic_tie	1	0
+proc	/mob/living/basic/tie	Initialize	code/modules/clothing/neck/horrific_necktie.dm:124	mapload	yes	full	proc
+proc	/mob/living/basic/tie	Login	code/modules/clothing/neck/horrific_necktie.dm:128		yes	full	proc
+proc	/mob/living/basic/tie	Logout	code/modules/clothing/neck/horrific_necktie.dm:134		yes	full	proc
 type	/mob/living/basic/mining	/mob/living/basic	code/modules/mob/living/basic/lavaland/mining.dm:3	live	mob_living_basic_mining	1	0
 proc	/mob/living/basic/mining	Initialize	code/modules/mob/living/basic/lavaland/mining.dm:27	mapload	yes	full	proc
 proc	/mob/living/basic/mining	add_ranged_armour	code/modules/mob/living/basic/lavaland/mining.dm:49	vulnerable_projectiles	yes	full	proc root
@@ -56787,7 +56787,7 @@ proc	/obj/item	animate_attack	code/game/objects/items.dm:1604	attacker,attacked_
 proc	/obj/item	pick_painting_tool_color	code/game/objects/items.dm:1771	user,default_color	yes	full	proc root
 proc	/obj/item	set_painting_tool_color	code/game/objects/items.dm:1777	chosen_color	yes	full	proc root
 proc	/obj/item	get_writing_implement_details	code/game/objects/items.dm:1784		yes	full	proc root
-proc	/obj/item	compare_zone_to_item_slot	code/game/objects/items.dm:1791	zone	yes	skeleton	proc root
+proc	/obj/item	compare_zone_to_item_slot	code/game/objects/items.dm:1791	zone	yes	full	proc root
 proc	/obj/item	item_start_equip	code/game/objects/items.dm:1813	target,equipping,user,show_visible_message	yes	full	proc root
 proc	/obj/item	update_atom_colour	code/game/objects/items.dm:1846		no	-	proc
 proc	/obj/item	modify_fantasy_variable	code/game/objects/items.dm:1851	variable_key,value,bonus,minimum	yes	skeleton	proc root
@@ -57252,16 +57252,16 @@ type	/obj/item/clothing/head/helmet/durability/holymelon/fire_resist	/obj/item/c
 type	/obj/item/clothing/head/helmet/durability/barrelmelon	/obj/item/clothing/head/helmet/durability	code/modules/clothing/head/helmet.dm:742	live	obj_item_clothing_head_helmet_durability_barrelmelon	0	0
 type	/obj/item/clothing/head/helmet/durability/barrelmelon/fire_resist	/obj/item/clothing/head/helmet/durability/barrelmelon	code/modules/clothing/head/helmet.dm:752	live	obj_item_clothing_head_helmet_durability_barrelmelon_fire_resist	0	0
 type	/obj/item/clothing/head/helmet/dragoon	/obj/item/clothing/head/helmet	code/modules/clothing/head/helmet.dm:774	live	obj_item_clothing_head_helmet_dragoon	0	0
-type	/obj/item/clothing/head/helmet/monkey_sentience	/obj/item/clothing/head/helmet	code/modules/clothing/head/mind_monkey_helmet.dm:5	inert	obj_item_clothing_head_helmet_monkey_sentience	0	0
-proc	/obj/item/clothing/head/helmet/monkey_sentience	Initialize	code/modules/clothing/head/mind_monkey_helmet.dm:18	mapload	no	-	proc
-proc	/obj/item/clothing/head/helmet/monkey_sentience	examine	code/modules/clothing/head/mind_monkey_helmet.dm:23	user	no	-	proc
-proc	/obj/item/clothing/head/helmet/monkey_sentience	update_icon_state	code/modules/clothing/head/mind_monkey_helmet.dm:33		no	-	proc
-proc	/obj/item/clothing/head/helmet/monkey_sentience	equipped	code/modules/clothing/head/mind_monkey_helmet.dm:37	user,slot	no	-	proc
-proc	/obj/item/clothing/head/helmet/monkey_sentience	Destroy	code/modules/clothing/head/mind_monkey_helmet.dm:105		no	-	proc
-proc	/obj/item/clothing/head/helmet/monkey_sentience	disconnect	code/modules/clothing/head/mind_monkey_helmet.dm:109		no	-	proc root
-proc	/obj/item/clothing/head/helmet/monkey_sentience	malfunction	code/modules/clothing/head/mind_monkey_helmet.dm:126	target	no	-	proc root
-proc	/obj/item/clothing/head/helmet/monkey_sentience	dropped	code/modules/clothing/head/mind_monkey_helmet.dm:139	user	no	-	proc
-proc	/obj/item/clothing/head/helmet/monkey_sentience	make_fall_off	code/modules/clothing/head/mind_monkey_helmet.dm:144		no	-	proc root
+type	/obj/item/clothing/head/helmet/monkey_sentience	/obj/item/clothing/head/helmet	code/modules/clothing/head/mind_monkey_helmet.dm:5	live	obj_item_clothing_head_helmet_monkey_sentience	1	0
+proc	/obj/item/clothing/head/helmet/monkey_sentience	Initialize	code/modules/clothing/head/mind_monkey_helmet.dm:18	mapload	yes	full	proc
+proc	/obj/item/clothing/head/helmet/monkey_sentience	examine	code/modules/clothing/head/mind_monkey_helmet.dm:23	user	yes	full	proc
+proc	/obj/item/clothing/head/helmet/monkey_sentience	update_icon_state	code/modules/clothing/head/mind_monkey_helmet.dm:33		yes	full	proc
+proc	/obj/item/clothing/head/helmet/monkey_sentience	equipped	code/modules/clothing/head/mind_monkey_helmet.dm:37	user,slot	yes	full	proc
+proc	/obj/item/clothing/head/helmet/monkey_sentience	Destroy	code/modules/clothing/head/mind_monkey_helmet.dm:105		yes	full	proc
+proc	/obj/item/clothing/head/helmet/monkey_sentience	disconnect	code/modules/clothing/head/mind_monkey_helmet.dm:109		yes	full	proc root
+proc	/obj/item/clothing/head/helmet/monkey_sentience	malfunction	code/modules/clothing/head/mind_monkey_helmet.dm:126	target	yes	full	proc root
+proc	/obj/item/clothing/head/helmet/monkey_sentience	dropped	code/modules/clothing/head/mind_monkey_helmet.dm:139	user	yes	full	proc
+proc	/obj/item/clothing/head/helmet/monkey_sentience	make_fall_off	code/modules/clothing/head/mind_monkey_helmet.dm:144		yes	full	proc root
 type	/obj/item/clothing/head/helmet/perceptomatrix	/obj/item/clothing/head/helmet	code/modules/clothing/head/perceptomatrix.dm:3	live	obj_item_clothing_head_helmet_perceptomatrix	1	0
 proc	/obj/item/clothing/head/helmet/perceptomatrix	Initialize	code/modules/clothing/head/perceptomatrix.dm:69	mapload	yes	full	proc
 proc	/obj/item/clothing/head/helmet/perceptomatrix	equipped	code/modules/clothing/head/perceptomatrix.dm:76	user,slot	yes	full	proc
@@ -57411,8 +57411,8 @@ proc	/obj/item/clothing/head/hooded/shork_hood	Initialize	code/modules/clothing/
 type	/obj/item/clothing/head/hooded/human_head	/obj/item/clothing/head/hooded	code/modules/clothing/suits/costume.dm:481	live	obj_item_clothing_head_hooded_human_head	0	0
 type	/obj/item/clothing/head/hooded/mysticrobe	/obj/item/clothing/head/hooded	code/modules/clothing/suits/costume.dm:599	live	obj_item_clothing_head_hooded_mysticrobe	0	0
 type	/obj/item/clothing/head/hooded/ethereal_rainhood	/obj/item/clothing/head/hooded	code/modules/clothing/suits/ethereal.dm:50	live	obj_item_clothing_head_hooded_ethereal_rainhood	0	0
-type	/obj/item/clothing/head/hooded/ethereal_rainhood/trailwarden	/obj/item/clothing/head/hooded/ethereal_rainhood	code/modules/clothing/suits/ethereal.dm:60	inert	obj_item_clothing_head_hooded_ethereal_rainhood_trailwarden	0	0
-proc	/obj/item/clothing/head/hooded/ethereal_rainhood/trailwarden	Initialize	code/modules/clothing/suits/ethereal.dm:60	mapload	no	-	proc
+type	/obj/item/clothing/head/hooded/ethereal_rainhood/trailwarden	/obj/item/clothing/head/hooded/ethereal_rainhood	code/modules/clothing/suits/ethereal.dm:60	live	obj_item_clothing_head_hooded_ethereal_rainhood_trailwarden	1	0
+proc	/obj/item/clothing/head/hooded/ethereal_rainhood/trailwarden	Initialize	code/modules/clothing/suits/ethereal.dm:60	mapload	yes	full	proc
 type	/obj/item/clothing/head/hooded/techpriest	/obj/item/clothing/head/hooded	code/modules/clothing/suits/jobs.dm:420	live	obj_item_clothing_head_hooded_techpriest	0	0
 type	/obj/item/clothing/head/hooded/winterhood	/obj/item/clothing/head/hooded	code/modules/clothing/suits/wintercoats.dm:68	live	obj_item_clothing_head_hooded_winterhood	0	0
 type	/obj/item/clothing/head/hooded/winterhood/eva	/obj/item/clothing/head/hooded/winterhood	code/modules/clothing/suits/wintercoats.dm:113	live	obj_item_clothing_head_hooded_winterhood_eva	0	0
@@ -58551,13 +58551,13 @@ type	/obj/item/clothing/suit/hooded/shork_costume	/obj/item/clothing/suit/hooded
 proc	/obj/item/clothing/suit/hooded/shork_costume	Initialize	code/modules/clothing/suits/costume.dm:449	mapload	yes	full	proc
 type	/obj/item/clothing/suit/hooded/bloated_human	/obj/item/clothing/suit/hooded	code/modules/clothing/suits/costume.dm:468	live	obj_item_clothing_suit_hooded_bloated_human	0	0
 type	/obj/item/clothing/suit/hooded/mysticrobe	/obj/item/clothing/suit/hooded	code/modules/clothing/suits/costume.dm:587	live	obj_item_clothing_suit_hooded_mysticrobe	0	0
-type	/obj/item/clothing/suit/hooded/ethereal_raincoat	/obj/item/clothing/suit/hooded	code/modules/clothing/suits/ethereal.dm:2	inert	obj_item_clothing_suit_hooded_ethereal_raincoat	0	0
-proc	/obj/item/clothing/suit/hooded/ethereal_raincoat	Initialize	code/modules/clothing/suits/ethereal.dm:16	mapload	no	-	proc
-proc	/obj/item/clothing/suit/hooded/ethereal_raincoat	worn_overlays	code/modules/clothing/suits/ethereal.dm:21	standing,isinhands,icon_file,bodyshape	no	-	proc
-proc	/obj/item/clothing/suit/hooded/ethereal_raincoat	update_overlays	code/modules/clothing/suits/ethereal.dm:26		no	-	proc
-type	/obj/item/clothing/suit/hooded/ethereal_raincoat/trailwarden	/obj/item/clothing/suit/hooded/ethereal_raincoat	code/modules/clothing/suits/ethereal.dm:31	inert	obj_item_clothing_suit_hooded_ethereal_raincoat_trailwarden	0	0
-proc	/obj/item/clothing/suit/hooded/ethereal_raincoat/trailwarden	Initialize	code/modules/clothing/suits/ethereal.dm:37	mapload	no	-	proc
-proc	/obj/item/clothing/suit/hooded/ethereal_raincoat/trailwarden	equipped	code/modules/clothing/suits/ethereal.dm:41	user,slot	no	-	proc
+type	/obj/item/clothing/suit/hooded/ethereal_raincoat	/obj/item/clothing/suit/hooded	code/modules/clothing/suits/ethereal.dm:2	live	obj_item_clothing_suit_hooded_ethereal_raincoat	1	0
+proc	/obj/item/clothing/suit/hooded/ethereal_raincoat	Initialize	code/modules/clothing/suits/ethereal.dm:16	mapload	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/ethereal_raincoat	worn_overlays	code/modules/clothing/suits/ethereal.dm:21	standing,isinhands,icon_file,bodyshape	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/ethereal_raincoat	update_overlays	code/modules/clothing/suits/ethereal.dm:26		yes	full	proc
+type	/obj/item/clothing/suit/hooded/ethereal_raincoat/trailwarden	/obj/item/clothing/suit/hooded/ethereal_raincoat	code/modules/clothing/suits/ethereal.dm:31	live	obj_item_clothing_suit_hooded_ethereal_raincoat_trailwarden	1	0
+proc	/obj/item/clothing/suit/hooded/ethereal_raincoat/trailwarden	Initialize	code/modules/clothing/suits/ethereal.dm:37	mapload	yes	full	proc
+proc	/obj/item/clothing/suit/hooded/ethereal_raincoat/trailwarden	equipped	code/modules/clothing/suits/ethereal.dm:41	user,slot	yes	full	proc
 type	/obj/item/clothing/suit/hooded/techpriest	/obj/item/clothing/suit/hooded	code/modules/clothing/suits/jobs.dm:410	live	obj_item_clothing_suit_hooded_techpriest	0	0
 type	/obj/item/clothing/suit/hooded/wintercoat	/obj/item/clothing/suit/hooded	code/modules/clothing/suits/wintercoats.dm:3	base	obj_item_clothing_suit_hooded_wintercoat	1	1
 proc	/obj/item/clothing/suit/hooded/wintercoat	Initialize	code/modules/clothing/suits/wintercoats.dm:25	mapload	yes	full	proc
@@ -59559,12 +59559,12 @@ type	/obj/item/clothing/under/costume/captain	/obj/item/clothing/under/costume	c
 type	/obj/item/clothing/under/costume/captain/skirt	/obj/item/clothing/under/costume/captain	code/modules/clothing/under/costume.dm:570	live	obj_item_clothing_under_costume_captain_skirt	0	0
 type	/obj/item/clothing/under/costume/head_of_personnel	/obj/item/clothing/under/costume	code/modules/clothing/under/costume.dm:581	live	obj_item_clothing_under_costume_head_of_personnel	0	0
 type	/obj/item/clothing/under/costume/head_of_personnel/skirt	/obj/item/clothing/under/costume/head_of_personnel	code/modules/clothing/under/costume.dm:588	live	obj_item_clothing_under_costume_head_of_personnel_skirt	0	0
-type	/obj/item/clothing/under/ethereal_tunic	/obj/item/clothing/under	code/modules/clothing/under/ethereal.dm:2	inert	obj_item_clothing_under_ethereal_tunic	0	0
-proc	/obj/item/clothing/under/ethereal_tunic	Initialize	code/modules/clothing/under/ethereal.dm:14	mapload	no	-	proc
-proc	/obj/item/clothing/under/ethereal_tunic	worn_overlays	code/modules/clothing/under/ethereal.dm:18	standing,isinhands,icon_file,bodyshape	no	-	proc
-proc	/obj/item/clothing/under/ethereal_tunic	update_overlays	code/modules/clothing/under/ethereal.dm:23		no	-	proc
-type	/obj/item/clothing/under/ethereal_tunic/trailwarden	/obj/item/clothing/under/ethereal_tunic	code/modules/clothing/under/ethereal.dm:28	inert	obj_item_clothing_under_ethereal_tunic_trailwarden	0	0
-proc	/obj/item/clothing/under/ethereal_tunic/trailwarden	equipped	code/modules/clothing/under/ethereal.dm:33	user,slot	no	-	proc
+type	/obj/item/clothing/under/ethereal_tunic	/obj/item/clothing/under	code/modules/clothing/under/ethereal.dm:2	live	obj_item_clothing_under_ethereal_tunic	1	0
+proc	/obj/item/clothing/under/ethereal_tunic	Initialize	code/modules/clothing/under/ethereal.dm:14	mapload	yes	full	proc
+proc	/obj/item/clothing/under/ethereal_tunic	worn_overlays	code/modules/clothing/under/ethereal.dm:18	standing,isinhands,icon_file,bodyshape	yes	full	proc
+proc	/obj/item/clothing/under/ethereal_tunic	update_overlays	code/modules/clothing/under/ethereal.dm:23		yes	full	proc
+type	/obj/item/clothing/under/ethereal_tunic/trailwarden	/obj/item/clothing/under/ethereal_tunic	code/modules/clothing/under/ethereal.dm:28	live	obj_item_clothing_under_ethereal_tunic_trailwarden	1	0
+proc	/obj/item/clothing/under/ethereal_tunic/trailwarden	equipped	code/modules/clothing/under/ethereal.dm:33	user,slot	yes	full	proc
 type	/obj/item/clothing/under/misc	/obj/item/clothing/under	code/modules/clothing/under/miscellaneous.dm:2	live	obj_item_clothing_under_misc	0	1
 type	/obj/item/clothing/under/misc/pj	/obj/item/clothing/under/misc	code/modules/clothing/under/miscellaneous.dm:7	live	obj_item_clothing_under_misc_pj	0	0
 type	/obj/item/clothing/under/misc/pj/red	/obj/item/clothing/under/misc/pj	code/modules/clothing/under/miscellaneous.dm:13	live	obj_item_clothing_under_misc_pj_red	0	0
@@ -59689,17 +59689,17 @@ type	/obj/item/clothing/neck/tie/black	/obj/item/clothing/neck/tie	code/modules/
 type	/obj/item/clothing/neck/tie/black/tied	/obj/item/clothing/neck/tie/black	code/modules/clothing/neck/_neck.dm:191	live	obj_item_clothing_neck_tie_black_tied	0	0
 type	/obj/item/clothing/neck/tie/horrible	/obj/item/clothing/neck/tie	code/modules/clothing/neck/_neck.dm:195	live	obj_item_clothing_neck_tie_horrible	0	0
 type	/obj/item/clothing/neck/tie/detective	/obj/item/clothing/neck/tie	code/modules/clothing/neck/_neck.dm:224	live	obj_item_clothing_neck_tie_detective	0	0
-type	/obj/item/clothing/neck/tie/disco	/obj/item/clothing/neck/tie	code/modules/clothing/neck/horrific_necktie.dm:2	inert	obj_item_clothing_neck_tie_disco	0	0
-proc	/obj/item/clothing/neck/tie/disco	Destroy	code/modules/clothing/neck/horrific_necktie.dm:19		no	-	proc
-proc	/obj/item/clothing/neck/tie/disco	examine	code/modules/clothing/neck/horrific_necktie.dm:26	user	no	-	proc
-proc	/obj/item/clothing/neck/tie/disco	equipped	code/modules/clothing/neck/horrific_necktie.dm:31	user,slot	no	-	proc
-proc	/obj/item/clothing/neck/tie/disco	dropped	code/modules/clothing/neck/horrific_necktie.dm:39	user	no	-	proc
-proc	/obj/item/clothing/neck/tie/disco	attack_self	code/modules/clothing/neck/horrific_necktie.dm:45	user,modifiers	no	-	proc
-proc	/obj/item/clothing/neck/tie/disco	attack_ghost	code/modules/clothing/neck/horrific_necktie.dm:73	hopeful_ghost	no	-	proc
-proc	/obj/item/clothing/neck/tie/disco	became_player_controlled	code/modules/clothing/neck/horrific_necktie.dm:85	suddenly_new_tie	no	-	proc root
-proc	/obj/item/clothing/neck/tie/disco	on_deleting	code/modules/clothing/neck/horrific_necktie.dm:94	source,force	no	-	proc root
-proc	/obj/item/clothing/neck/tie/disco	create_ghost	code/modules/clothing/neck/horrific_necktie.dm:100	new_ghost	no	-	proc root
-proc	/obj/item/clothing/neck/tie/disco	on_speech_sent	code/modules/clothing/neck/horrific_necktie.dm:109	source,listeners	no	-	proc root
+type	/obj/item/clothing/neck/tie/disco	/obj/item/clothing/neck/tie	code/modules/clothing/neck/horrific_necktie.dm:2	live	obj_item_clothing_neck_tie_disco	1	0
+proc	/obj/item/clothing/neck/tie/disco	Destroy	code/modules/clothing/neck/horrific_necktie.dm:19		yes	full	proc
+proc	/obj/item/clothing/neck/tie/disco	examine	code/modules/clothing/neck/horrific_necktie.dm:26	user	yes	full	proc
+proc	/obj/item/clothing/neck/tie/disco	equipped	code/modules/clothing/neck/horrific_necktie.dm:31	user,slot	yes	full	proc
+proc	/obj/item/clothing/neck/tie/disco	dropped	code/modules/clothing/neck/horrific_necktie.dm:39	user	yes	full	proc
+proc	/obj/item/clothing/neck/tie/disco	attack_self	code/modules/clothing/neck/horrific_necktie.dm:45	user,modifiers	yes	full	proc
+proc	/obj/item/clothing/neck/tie/disco	attack_ghost	code/modules/clothing/neck/horrific_necktie.dm:73	hopeful_ghost	yes	full	proc
+proc	/obj/item/clothing/neck/tie/disco	became_player_controlled	code/modules/clothing/neck/horrific_necktie.dm:85	suddenly_new_tie	yes	full	proc root
+proc	/obj/item/clothing/neck/tie/disco	on_deleting	code/modules/clothing/neck/horrific_necktie.dm:94	source,force	yes	full	proc root
+proc	/obj/item/clothing/neck/tie/disco	create_ghost	code/modules/clothing/neck/horrific_necktie.dm:100	new_ghost	yes	full	proc root
+proc	/obj/item/clothing/neck/tie/disco	on_speech_sent	code/modules/clothing/neck/horrific_necktie.dm:109	source,listeners	yes	full	proc root
 type	/obj/item/clothing/neck/robe_cape	/obj/item/clothing/neck	code/modules/clothing/neck/_neck.dm:206	live	obj_item_clothing_neck_robe_cape	1	0
 proc	/obj/item/clothing/neck/robe_cape	Initialize	code/modules/clothing/neck/_neck.dm:219	mapload	yes	full	proc
 type	/obj/item/clothing/neck/stethoscope	/obj/item/clothing/neck	code/modules/clothing/neck/_neck.dm:235	live	obj_item_clothing_neck_stethoscope	1	1
@@ -59734,21 +59734,21 @@ type	/obj/item/clothing/neck/necklace/dope	/obj/item/clothing/neck/necklace	code
 type	/obj/item/clothing/neck/necklace/dope/merchant	/obj/item/clothing/neck/necklace/dope	code/modules/clothing/neck/_neck.dm:537	live	obj_item_clothing_neck_necklace_dope_merchant	1	0
 proc	/obj/item/clothing/neck/necklace/dope/merchant	attack_self	code/modules/clothing/neck/_neck.dm:543	user	yes	full	proc
 proc	/obj/item/clothing/neck/necklace/dope/merchant	interact_with_atom	code/modules/clothing/neck/_neck.dm:548	interacting_with,user,modifiers	yes	full	proc
-type	/obj/item/clothing/neck/necklace/pearl	/obj/item/clothing/neck/necklace	code/modules/clothing/neck/pearl.dm:6	inert	obj_item_clothing_neck_necklace_pearl	0	0
-proc	/obj/item/clothing/neck/necklace/pearl	equipped	code/modules/clothing/neck/pearl.dm:27	user,slot	no	-	proc
-proc	/obj/item/clothing/neck/necklace/pearl	dropped	code/modules/clothing/neck/pearl.dm:41	user	no	-	proc
-proc	/obj/item/clothing/neck/necklace/pearl	set_up	code/modules/clothing/neck/pearl.dm:57	user	no	-	proc root
-proc	/obj/item/clothing/neck/necklace/pearl	restore_owner	code/modules/clothing/neck/pearl.dm:69	user	no	-	proc root
-proc	/obj/item/clothing/neck/necklace/pearl	gift_leg	code/modules/clothing/neck/pearl.dm:94	user,zone	no	-	proc root
-proc	/obj/item/clothing/neck/necklace/pearl	on_wet	code/modules/clothing/neck/pearl.dm:110	user	no	-	proc root
-proc	/obj/item/clothing/neck/necklace/pearl	on_dry	code/modules/clothing/neck/pearl.dm:133	user	no	-	proc root
-proc	/obj/item/clothing/neck/necklace/pearl	attach_limbs	code/modules/clothing/neck/pearl.dm:150	user,ephemeral_limb	no	-	proc root
-proc	/obj/item/clothing/neck/necklace/pearl	detach_limbs	code/modules/clothing/neck/pearl.dm:164	user,ephemeral_limb	no	-	proc root
-proc	/obj/item/clothing/neck/necklace/pearl	clear_mood_events	code/modules/clothing/neck/pearl.dm:175	user	no	-	proc root
-proc	/obj/item/clothing/neck/necklace/pearl	update_healthdoll	code/modules/clothing/neck/pearl.dm:188	user	no	-	proc root
-proc	/obj/item/clothing/neck/necklace/pearl	remove_wibbly	code/modules/clothing/neck/pearl.dm:194	user	no	-	proc root
-type	/obj/item/clothing/neck/necklace/pearl/abyss	/obj/item/clothing/neck/necklace/pearl	code/modules/clothing/neck/pearl.dm:200	inert	obj_item_clothing_neck_necklace_pearl_abyss	0	0
-type	/obj/item/clothing/neck/necklace/pearl/skeleton	/obj/item/clothing/neck/necklace/pearl	code/modules/clothing/neck/pearl.dm:203	inert	obj_item_clothing_neck_necklace_pearl_skeleton	0	0
+type	/obj/item/clothing/neck/necklace/pearl	/obj/item/clothing/neck/necklace	code/modules/clothing/neck/pearl.dm:6	live	obj_item_clothing_neck_necklace_pearl	1	0
+proc	/obj/item/clothing/neck/necklace/pearl	equipped	code/modules/clothing/neck/pearl.dm:27	user,slot	yes	full	proc
+proc	/obj/item/clothing/neck/necklace/pearl	dropped	code/modules/clothing/neck/pearl.dm:41	user	yes	full	proc
+proc	/obj/item/clothing/neck/necklace/pearl	set_up	code/modules/clothing/neck/pearl.dm:57	user	yes	full	proc root
+proc	/obj/item/clothing/neck/necklace/pearl	restore_owner	code/modules/clothing/neck/pearl.dm:69	user	yes	full	proc root
+proc	/obj/item/clothing/neck/necklace/pearl	gift_leg	code/modules/clothing/neck/pearl.dm:94	user,zone	yes	full	proc root
+proc	/obj/item/clothing/neck/necklace/pearl	on_wet	code/modules/clothing/neck/pearl.dm:110	user	yes	full	proc root
+proc	/obj/item/clothing/neck/necklace/pearl	on_dry	code/modules/clothing/neck/pearl.dm:133	user	yes	full	proc root
+proc	/obj/item/clothing/neck/necklace/pearl	attach_limbs	code/modules/clothing/neck/pearl.dm:150	user,ephemeral_limb	yes	full	proc root
+proc	/obj/item/clothing/neck/necklace/pearl	detach_limbs	code/modules/clothing/neck/pearl.dm:164	user,ephemeral_limb	yes	full	proc root
+proc	/obj/item/clothing/neck/necklace/pearl	clear_mood_events	code/modules/clothing/neck/pearl.dm:175	user	yes	full	proc root
+proc	/obj/item/clothing/neck/necklace/pearl	update_healthdoll	code/modules/clothing/neck/pearl.dm:188	user	yes	full	proc root
+proc	/obj/item/clothing/neck/necklace/pearl	remove_wibbly	code/modules/clothing/neck/pearl.dm:194	user	yes	full	proc root
+type	/obj/item/clothing/neck/necklace/pearl/abyss	/obj/item/clothing/neck/necklace/pearl	code/modules/clothing/neck/pearl.dm:200	live	obj_item_clothing_neck_necklace_pearl_abyss	0	0
+type	/obj/item/clothing/neck/necklace/pearl/skeleton	/obj/item/clothing/neck/necklace/pearl	code/modules/clothing/neck/pearl.dm:203	live	obj_item_clothing_neck_necklace_pearl_skeleton	0	0
 type	/obj/item/clothing/neck/necklace/memento_mori	/obj/item/clothing/neck/necklace	code/modules/mining/lavaland/mining_loot/clothing.dm:3	live	obj_item_clothing_neck_necklace_memento_mori	1	0
 proc	/obj/item/clothing/neck/necklace/memento_mori	item_action_slot_check	code/modules/mining/lavaland/mining_loot/clothing.dm:12	slot	yes	full	proc
 proc	/obj/item/clothing/neck/necklace/memento_mori	dropped	code/modules/mining/lavaland/mining_loot/clothing.dm:15	user	yes	full	proc

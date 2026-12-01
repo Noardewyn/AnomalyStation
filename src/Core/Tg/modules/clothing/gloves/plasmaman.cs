@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps SP2a (D349): the clown envirogloves' swabbable cell line (the cell lines are not ported); the other envirogloves are var-only,
+// Gaps SP2a (D349): the clown envirogloves' swabbable cell line; the other envirogloves are var-only,
 // generated (D111).
 
 // tg: code/modules/clothing/gloves/plasmaman.dm:80
@@ -19,7 +19,7 @@ public partial class obj_item_clothing_gloves_color_plasmaman_clown : obj_item_c
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/clothing/gloves/plasmaman.dm:86", "Initialize: AddElement(/datum/element/swabable, CELL_LINE_TABLE_CLOWN, ...): the cell lines (the sample swab, not ported)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_swabable), CELL_LINE_TABLE_CLOWN, CELL_VIRUS_TABLE_GENERIC, rand(2, 3), 0));
         return dot;
     }
 }

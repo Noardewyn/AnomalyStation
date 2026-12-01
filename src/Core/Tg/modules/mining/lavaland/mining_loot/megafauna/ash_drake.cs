@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file. The var blocks are generated. The drake armour's and helm's drake mesh on the body (equipment_bodypart_texture)
-// is not ported and is a row, as the bone armour's is.
+// The whole file. The var blocks are generated. The drake armour and helm put the drake mesh on the wearer's limbs
+// (equipment_bodypart_texture), as the bone armour does.
 
 // Ash drake suit
 
@@ -40,7 +40,7 @@ public partial class obj_item_clothing_suit_hooded_cloak_drake : obj_item_clothi
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/drake): the body textures are a row
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, typeof(datum_bodypart_texture_mesh_drake)));
         allowed = GLOB.mining_suit_allowed;
         return dot;
     }
@@ -50,8 +50,12 @@ public partial class obj_item_clothing_suit_hooded_cloak_drake : obj_item_clothi
 public partial class obj_item_clothing_head_hooded_cloakhood_drake : obj_item_clothing_head_hooded_cloakhood
 {
     // tg: code/modules/mining/lavaland/mining_loot/megafauna/ash_drake.dm:63
-    // AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_HEAD, /datum/bodypart_texture/mesh/drake): the body textures are a row
-    public override object Initialize(object mapload = null, params object[] __extra) => base.Initialize(mapload, __extra);
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_HEAD, typeof(datum_bodypart_texture_mesh_drake)));
+        return dot;
+    }
 }
 
 // Spectral blade

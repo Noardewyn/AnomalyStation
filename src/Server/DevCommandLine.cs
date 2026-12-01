@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 using Anomaly.Core.Motion;
 using Anomaly.Core.Tg;
 using Anomaly.Protocol;
@@ -279,6 +280,11 @@ public enum DevVerb : byte
     /// <summary>D346: <c>givecontrol WHO PLAYER [delete] [force]</c> is tg's admin "Give Direct Control" (admin/verbs/debug.dm:187): PLAYER moves
     /// into WHO; <c>delete</c> deletes PLAYER's old mob (a ghost always is), <c>force</c> takes WHO from the player in it.</summary>
     GiveControl,
+
+    /// <summary><c>greyscale WHO|ID COLOURS</c> recolours a greyscale (GAGS) thing with tg's <c>set_greyscale</c>, as tg's admin
+    /// "Modify greyscale colors" menu does when it applies: the thing with that id, or the item in WHO's active hand. COLOURS is
+    /// tg's colour string, <c>#rrggbb</c> once per colour of the thing's config.</summary>
+    Greyscale,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -440,6 +446,7 @@ public static class DevCommandLine
         + "  weather NAME|stop [Z]                    tg's Run Weather: the weather NAME (rad_storm, rain_storm, snow_storm, sand_storm, ash_storm, ...) on level Z (yours), or stop it\n"
         + "  delete WHO|ID | delete X Y [Z]           tg's admin Delete: qdel of a thing (not a player's mob), ScrapeAway of a turf\n"
         + "  rotate WHO|ID [cw|ccw|north|south|east|west]  turns a thing a quarter (cw) or to a way (setDir), for the round\n"
+        + "  greyscale WHO|ID COLOURS                 tg's set_greyscale on a GAGS thing (or WHO's held item): COLOURS is #rrggbb once per colour\n"
         + "  mount WHO|ID X Y [Z] north|south|east|west  hangs a wall mount on that side of the wall at X Y, for the round\n"
         + "  mobinfo [WHO]                            WHO's health, damage, blood, organs, status effects, traits and dev switches\n"
         + "  effects [WHO]                            WHO's status effects with their time left\n"
@@ -970,6 +977,13 @@ public static class DevCommandLine
                 command = new DevCommand(verb, w[1], X: mx, Y: my, Z: level, Mode: side);
                 return true;
             }
+            case DevVerb.Greyscale:
+            {
+                usage = "usage: greyscale WHO|ID COLOURS (#rrggbb once per colour)";
+                if (w.Length != 3 || !Regex.IsMatch(w[2], "^(#[0-9a-fA-F]{6})+$")) return Fail(usage, out error);
+                command = new DevCommand(verb, w[1], Mode: w[2].ToLowerInvariant());
+                return true;
+            }
             case DevVerb.Delete:
             {
                 usage = "usage: delete WHO|ID | delete X Y [Z]";
@@ -1284,6 +1298,7 @@ public static class DevCommandLine
             case "delete": case "del": verb = DevVerb.Delete; return true;
             case "ceiling": verb = DevVerb.Ceiling; return true;
             case "rotate": case "rot": verb = DevVerb.Rotate; return true;
+            case "greyscale": case "recolor": verb = DevVerb.Greyscale; return true;
             case "mount": verb = DevVerb.Mount; return true;
             case "mobinfo": verb = DevVerb.MobInfo; return true;
             case "air": verb = DevVerb.Air; return true;

@@ -37,8 +37,9 @@ public class ClothingCL1MetaTests : IClassFixture<MetaWorldFixture>
     // the kinds left with a row (not-translated.md 209 and the earlier rows): their types stay inert
     private static readonly string[] LeftInert =
     {
-        "plasmaman", "ethereal", "chameleon", "horrific", "mind_monkey", "collar_bomb",
-        "necklace_pearl", "gloves_fishing", "wheelys", "wizrobe_paper", // the skill capes came with gaps SL1
+        "plasmaman", "chameleon", "collar_bomb",
+        "gloves_fishing", "wheelys", "wizrobe_paper", // the skill capes came with gaps SL1; the ethereal clothes, the horrific
+        // necktie, the monkey mind helmet and the pearl necklace are live
         // the chaplain's holiday priest robe (chaplain_costumes.dm, with the chapel): a random roll (one of the random costumes) that
         // shows on Meta since the mining gear's live types draw from the random stream at init
         "chaplainsuit_holidaypriest",

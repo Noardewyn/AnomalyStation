@@ -3984,9 +3984,9 @@ public partial class mob_living_basic_fake_crewman_boss_hos
     }
 }
 
-// tg: code/modules/clothing/neck/horrific_necktie.dm:117
-[DmPath("/mob/living/basic/tie"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_tie : mob_living_basic
+// tg: code/modules/clothing/neck/horrific_necktie.dm:117 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/tie")]
+public partial class mob_living_basic_tie
 {
     // tg: code/modules/clothing/neck/horrific_necktie.dm:117
     public mob_living_basic_tie()

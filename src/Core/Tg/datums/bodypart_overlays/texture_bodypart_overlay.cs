@@ -9,7 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps SP2c, D349): the base texture's procs (the cerulean's abyss texture derives from it); the mesh textures are not translated.
+// The whole file: the base texture's procs (gaps SP2c, D349: the cerulean's abyss texture derives from it), the checkered texture
+// and the mesh textures worn clothing puts on the limbs (equipment_bodypart_texture).
 // The type itself is declared here, in the earliest .dme file that declares it (rules 2.3).
 
 /// Bodypart overlays focused on texturing limbs
@@ -53,5 +54,55 @@ public partial class datum_bodypart_texture : datum
                 return FALSE;
         }
         return TRUE;
+    }
+}
+
+// tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:43
+public partial class datum_bodypart_texture_checkered : datum_bodypart_texture
+{
+    // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:48
+    public override void modify_bodypart_appearance(image appearance = null, object overlay_flags = null)
+    {
+        base.modify_bodypart_appearance(appearance, overlay_flags);
+        appearance.color = COLOR_WHITE;
+    }
+}
+
+// tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:57
+public partial class datum_bodypart_texture_mesh : datum_bodypart_texture
+{
+    // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:78
+    [DmParams()]
+    public override async DmTask New(params object[] __extra)
+    {
+        await base.New(__extra);
+        cached_displacement_icon = Dm.icon(displacement_icon, displacement_icon_state);
+        cached_lighting_icon = Dm.icon(lighting_icon, lighting_icon_state);
+    }
+
+    // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:83
+    public override void modify_bodypart_appearance(image appearance = null, object overlay_flags = null)
+    {
+        if (Dm.truthy(Dm.bitand(overlay_flags, LIMB_OVERLAY_CORE)))
+            return; // the bodypart itself doesn't need mesh
+
+        base.modify_bodypart_appearance(appearance, overlay_flags);
+        // adds an outline so the texture doesn't end abruptly
+        appearance.add_filter("outline", 3, outline_filter(1, outline_color, OUTLINE_SHARP) as DmList);
+        // forces white (blends better with the texture)
+        appearance.color = COLOR_WHITE;
+
+        float filter_width = ICON_SIZE_X * (Dm.truthy(Dm.bitand(overlay_flags, LIMB_OVERLAY_WIDE_ICON)) ? 3 : 1);
+        float filter_height = ICON_SIZE_Y * (Dm.truthy(Dm.bitand(overlay_flags, LIMB_OVERLAY_TALL_ICON)) ? 3 : 1);
+        for (float i = 0; i <= filter_width; i += ICON_SIZE_X)
+        {
+            for (float j = 0; j <= filter_height; j += ICON_SIZE_Y)
+            {
+                // adds a displacement map so the outline lines up with the bottom of the sprite
+                appearance.add_filter(Dm.text("displacement_[]/[]", i, j), 2, displacement_map_filter(cached_displacement_icon, x: i, y: j, size: 1) as DmList);
+                // adds a bit of lighting to make the texture look less flat
+                appearance.add_filter(Dm.text("lighting_[]/[]", i, j), 4, layering_filter(cached_lighting_icon, x: i, y: j, blend_mode: BLEND_MULTIPLY) as DmList);
+            }
+        }
     }
 }

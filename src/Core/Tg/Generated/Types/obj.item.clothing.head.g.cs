@@ -2545,9 +2545,9 @@ public partial class obj_item_clothing_head_helmet_dragoon : obj_item_clothing_h
     }
 }
 
-// tg: code/modules/clothing/head/mind_monkey_helmet.dm:5
-[DmPath("/obj/item/clothing/head/helmet/monkey_sentience"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_clothing_head_helmet
+// tg: code/modules/clothing/head/mind_monkey_helmet.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/helmet/monkey_sentience")]
+public partial class obj_item_clothing_head_helmet_monkey_sentience
 {
     public mob_living_carbon_human magnification; // tg: code/modules/clothing/head/mind_monkey_helmet.dm:10
     public float polling = 0; // tg: code/modules/clothing/head/mind_monkey_helmet.dm:11
@@ -4202,9 +4202,9 @@ public partial class obj_item_clothing_head_hooded_ethereal_rainhood : obj_item_
     }
 }
 
-// tg: code/modules/clothing/suits/ethereal.dm:60
-[DmPath("/obj/item/clothing/head/hooded/ethereal_rainhood/trailwarden"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_hooded_ethereal_rainhood_trailwarden : obj_item_clothing_head_hooded_ethereal_rainhood { }
+// tg: code/modules/clothing/suits/ethereal.dm:60 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/hooded/ethereal_rainhood/trailwarden")]
+public partial class obj_item_clothing_head_hooded_ethereal_rainhood_trailwarden { }
 
 // tg: code/modules/clothing/suits/jobs.dm:420
 [DmPath("/obj/item/clothing/head/hooded/techpriest"), DmGeneratedOnly]

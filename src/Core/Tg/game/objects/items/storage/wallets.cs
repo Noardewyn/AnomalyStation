@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Gaps R2 (D327): the whole file (the Misplaced Wallet and the Wallets! station traits hand them out): the wallet in the ID slot, its
 // front ID (the card with the most command access) shown on it, named after it and read for access, the random and the toilet
-// wallets. Deferred: the strip menu's reach into the wallet (/datum/element/strip_accessible_storage is not ported). The var blocks
-// are generated (D111).
+// wallets, and the strip menu's reach into the wallet. The var blocks are generated (D111).
 
 // tg: code/game/objects/items/storage/wallets.dm:1
 public partial class obj_item_storage_wallet : obj_item_storage
@@ -21,8 +20,7 @@ public partial class obj_item_storage_wallet : obj_item_storage
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddElement(/datum/element/strip_accessible_storage): the strip menu's reach into storage is not ported (inert)
-        Dm.Deferred("code/game/objects/items/storage/wallets.dm:17", "wallet Initialize: AddElement(/datum/element/strip_accessible_storage), the strip menu's storage access (not ported)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_strip_accessible_storage)));
         return dot;
     }
 

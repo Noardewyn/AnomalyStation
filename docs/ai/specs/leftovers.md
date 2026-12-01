@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 209 | 225 | 191 | 0 | 0 | 5 | 630 |
-| `live-partial.txt` rows | 100 | 156 | 29 | 0 | 0 | 0 | 285 |
-| `not-translated.md` rows | 194 | 370 | 175 | 0 | 438 | 0 | 1177 |
+| `Dm.Deferred` sites | 154 | 225 | 191 | 0 | 0 | 5 | 575 |
+| `live-partial.txt` rows | 99 | 156 | 29 | 0 | 0 | 0 | 284 |
+| `not-translated.md` rows | 178 | 371 | 175 | 0 | 396 | 0 | 1120 |
 | inert types of PORT-CHECKLIST rows, D356's items | 9 | 7 | 1 | 0 | 0 | 0 | 17 |
-| All | 512 | 758 | 396 | 0 | 438 | 5 | 2109 |
+| All | 440 | 759 | 396 | 0 | 396 | 5 | 1996 |
 
-Counted after LO1 to LO4 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO6 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO5 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO7 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -63,7 +63,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO2 | Screentips of the world: machines, structures, turfs, components (**done**, section 8) | 77 | 4 h | yes |
 | LO3 | Screentips of the items (**done**, section 8) | 92 | 4 h | yes |
 | LO4 | Particles: `generator()` and the deferred particle holders (**done**, section 8) | 98 | 4 h | yes |
-| LO5 | Clothing and inventory elements | 33 | 4 h | yes |
+| LO5 | Clothing and inventory elements (**done**, section 8) | 33 | 4 h | yes |
 | LO6 | Structure and turf elements, wall clicks, falling tools, water (**done**, section 8) | 38 | 4 h | yes |
 | LO7 | Atmospherics and engineering machines: pipe gas colours, canisters, the suit storage unit, wires, headsets | 29 | 4 h | yes |
 | LO8 | Medicine and chemistry: romerol, the inert reagents, the analyzer, the eyes, the brain | 31 | 4 h | yes |
@@ -758,6 +758,32 @@ body's smoke and a brewing coffee maker's steam with its generator reach a joine
 the map loads (`prob(2)`), and the new particle objects shift which; it now allows tg's broken tubes (at most two) and asks the others to be lit
 (`OutpostRoundTests`). The protocol change needs a release (`tools/release.sh`): until then `Anomaly.Protocol` builds with ANOMVER01 and
 `BuildInfoTests.TheVersionNamesTheProtocolItSpeaks` fails, as `docs/versioning.md` says.
+
+**LO5, the clothing and inventory elements (2026-12-01).** Six elements and a component are live as tg has them: `clothing_dirt`
+(pepper spray, sprayed or puffed, and spray paint in the face add up to three levels of dirt to a pepperproof visor's tint, so the
+wearer's view darkens through tg's "tint" fullscreen; a helmet over a mask shields it; the dirt overlay on the item and on the wearer;
+washing clears it; the gas masks, the space, bio, bomb and radiation hoods), `equipment_bodypart_texture` with the mesh textures (and
+the checkered one) whose filters the client's compositor draws on the limbs' textured overlays (the space suits and helmets, the MOD
+helmet and chestplate, the bio, bomb, fire and radiation suits and hoods, the atmospherics welding hardhat, the riot and heavy armour,
+the bone and drake armour; the beekeeper suit's, which already asked for it), `gags_recolorable` with the spray can's colour menu
+(`greyscale_modify_menu/spray_paint`; the glow shoes, the striped dress, the gi and Bubblegum's loot), `attack_equip` (clothing, belts
+and backpacks used on another, aimed at the slot's zone out of combat mode, dress them after the item's `equip_delay_other`;
+`compare_zone_to_item_slot` translated), `strip_accessible_storage` (the strip menu's "Open" on a worn backpack, belt or wallet opens it
+after the strip delay; the client's StripMenu already drew the button), and `update_icon_updates_onmob` on the welder and the jumpsuit.
+The cable coil mends broken suit sensors, the clown shoes light matches, the plasmamen's clown gloves, helmet and suit swab clown cell
+lines. Live types: the ethereal raincoat, hood and tunic with their trailwarden kinds (an ethereal's colour; their glow is DV12, a
+comment), the horrific necktie with its tie spirits and the change name action (their ghost poll, the spawners menu's entry, the
+speech only the wearer hears), the monkey mind magnification helmet (its poll, its failures' sparks, smoke and malfunctions), the
+pearl necklace (the legs swapped for a cerulean tail while wet). Kept from tg: the necktie's `equipped` compares the mob with a mind,
+so only a necktie nobody woke offers itself to ghosts; the spray can's menu opens unlocked (its `New` passes the can on as the base's
+`unlocked`). Outside the package's files: the spawners menu took its joinable entries as mobs (`each_cast<mob>`), which a necktie is
+not; it reads them as atoms, as tg's `as anything` does. `not-translated.md` lost 27 rows and narrowed five shared ones (the cuffed
+item's alternate action, the syndicate monkey row, the germs row, two mood rows); the inventory lost its 33 LO5 items and 19 SITE rows,
+and the LO8 and LO10 rows that named these elements were narrowed. No converter change, no deviation. Tests: core
+`ClothingElementsTests` (the visor's dirt, its shield and the spray paint, the mesh on and off and its filters, dressing by attack,
+the strip menu's reach, the spray can's recolouring, the sensors' repair, the pearl necklace, the monkey helmet, the trailwarden
+tunic, a sweep over the types made live); server `ClothingElementsGameplayTests` (pepper on a gas mask darkens the wearer's own
+client, the strip menu's Open on a worn backpack, shoes put on another by a click aimed at a leg).
 
 **LO6, the structure and turf elements, the wall clicks, the falling tools and the water (2026-12-01).** A click on the wall a light
 switch, a fire alarm, an airlock's or a morgue door's button hangs on reaches the thing (`redirect_attack_hand_from_turf`, with the

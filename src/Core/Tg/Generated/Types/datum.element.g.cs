@@ -153,9 +153,9 @@ public partial class datum_element_atmos_sensitive
     }
 }
 
-// tg: code/datums/elements/attack_equip.dm:8
-[DmPath("/datum/element/attack_equip"), DmGeneratedOnly, DmInert]
-public partial class datum_element_attack_equip : datum_element { }
+// tg: code/datums/elements/attack_equip.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/element/attack_equip")]
+public partial class datum_element_attack_equip { }
 
 // tg: code/datums/elements/attack_zone_randomiser.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/attack_zone_randomiser")]
@@ -995,9 +995,9 @@ public partial class datum_element_envenomable_casing
     }
 }
 
-// tg: code/datums/elements/equipment_bodypart_texture.dm:3
-[DmPath("/datum/element/equipment_bodypart_texture"), DmGeneratedOnly, DmInert]
-public partial class datum_element_equipment_bodypart_texture : datum_element
+// tg: code/datums/elements/equipment_bodypart_texture.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/equipment_bodypart_texture")]
+public partial class datum_element_equipment_bodypart_texture
 {
     public object body_zone; // tg: code/datums/elements/equipment_bodypart_texture.dm:7
     public object bodypart_overlay_type; // tg: code/datums/elements/equipment_bodypart_texture.dm:9
@@ -1174,9 +1174,9 @@ public partial class datum_element_forced_gravity
 [DmPath("/datum/element/frozen")]
 public partial class datum_element_frozen { }
 
-// tg: code/datums/elements/gags_recolorable.dm:4
-[DmPath("/datum/element/gags_recolorable"), DmGeneratedOnly, DmInert]
-public partial class datum_element_gags_recolorable : datum_element { }
+// tg: code/datums/elements/gags_recolorable.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/element/gags_recolorable")]
+public partial class datum_element_gags_recolorable { }
 
 // tg: code/datums/elements/give_turf_traits.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/give_turf_traits")]
@@ -2221,9 +2221,9 @@ public partial class datum_element_squish_sound
     }
 }
 
-// tg: code/datums/elements/strip_accessible_storage.dm:4
-[DmPath("/datum/element/strip_accessible_storage"), DmGeneratedOnly, DmInert]
-public partial class datum_element_strip_accessible_storage : datum_element { }
+// tg: code/datums/elements/strip_accessible_storage.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/element/strip_accessible_storage")]
+public partial class datum_element_strip_accessible_storage { }
 
 // tg: code/datums/elements/strippable.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/strippable")]

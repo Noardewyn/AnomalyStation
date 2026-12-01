@@ -129,9 +129,9 @@ public partial class datum_action_innate_end_holocall
     }
 }
 
-// tg: code/datums/actions/items/change_name.dm:2
-[DmPath("/datum/action/innate/change_name"), DmGeneratedOnly, DmInert]
-public partial class datum_action_innate_change_name : datum_action_innate
+// tg: code/datums/actions/items/change_name.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/innate/change_name")]
+public partial class datum_action_innate_change_name
 {
     // tg: code/datums/actions/items/change_name.dm:2
     public datum_action_innate_change_name()

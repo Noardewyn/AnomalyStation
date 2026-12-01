@@ -94,10 +94,7 @@ public partial class obj_item_clothing_under : obj_item_clothing
         update_wearer_status();
 
         register_context();
-        // AddElement(/datum/element/update_icon_updates_onmob, flags = ..., body = TRUE): the element is not declared; it
-        // redraws the wearer when the worn jumpsuit's icon changes (adjusting, damage, dyeing: clothing, M4a). An M2
-        // jumpsuit's icon does not change once it is worn.
-        Dm.Deferred("code/modules/clothing/under/_under.dm:59", "Initialize: AddElement(/datum/element/update_icon_updates_onmob): redrawing the wearer when the jumpsuit's icon changes (clothing, M4a)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_updates_onmob), Dm.named("flags", Dm.bitor(Dm.bitor(ITEM_SLOT_ICLOTHING, ITEM_SLOT_OCLOTHING), ITEM_SLOT_NECK)), Dm.named("body", TRUE)));
         return dot;
     }
 

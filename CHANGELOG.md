@@ -27,6 +27,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Particles: steam over coffee makers and pots, burnt bodies and burning things smoking, acid bubbles, stink lines, pollen, wet drips; sparks fade.
 - Particles: steam over coffee makers and pots, cold breath, burnt bodies smoking, acid bubbles, stink lines, pollen, wet drips; sparks fade.
 - Screentips: items name tg's actions too: jumpsuits, ties, cards, folders, books, pizza boxes, the transfer valve, iron stacks and more.
+- Clothing: pepper dirties visors, spray cans recolour clothes, dress others by clicking them, open worn bags from the strip menu.
 
 ### Changed
 

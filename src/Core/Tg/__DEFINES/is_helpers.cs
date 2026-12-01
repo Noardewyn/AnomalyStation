@@ -455,6 +455,12 @@ public static partial class GlobalProcs
         return Dm.truthy(is_species(A, typeof(datum_species_plasmaman)));
     }
 
+    // tg: code/__DEFINES/is_helpers.dm:148  (the trailwarden clothes take an ethereal wearer's colour)
+    public static bool isethereal(object A)
+    {
+        return Dm.truthy(is_species(A, typeof(datum_species_ethereal)));
+    }
+
     // tg: code/__DEFINES/is_helpers.dm:159  (the M7 supermatter slice: a larva's touch dusts it)
     public static bool islarva(object A)
     {

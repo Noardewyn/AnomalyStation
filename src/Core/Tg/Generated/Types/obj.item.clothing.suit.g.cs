@@ -651,9 +651,9 @@ public partial class obj_item_clothing_suit_hooded_mysticrobe : obj_item_clothin
     }
 }
 
-// tg: code/modules/clothing/suits/ethereal.dm:2
-[DmPath("/obj/item/clothing/suit/hooded/ethereal_raincoat"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_ethereal_raincoat : obj_item_clothing_suit_hooded
+// tg: code/modules/clothing/suits/ethereal.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/ethereal_raincoat")]
+public partial class obj_item_clothing_suit_hooded_ethereal_raincoat
 {
     // tg: code/modules/clothing/suits/ethereal.dm:2
     public obj_item_clothing_suit_hooded_ethereal_raincoat()
@@ -674,9 +674,9 @@ public partial class obj_item_clothing_suit_hooded_ethereal_raincoat : obj_item_
     }
 }
 
-// tg: code/modules/clothing/suits/ethereal.dm:31
-[DmPath("/obj/item/clothing/suit/hooded/ethereal_raincoat/trailwarden"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_ethereal_raincoat_trailwarden : obj_item_clothing_suit_hooded_ethereal_raincoat
+// tg: code/modules/clothing/suits/ethereal.dm:31 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/ethereal_raincoat/trailwarden")]
+public partial class obj_item_clothing_suit_hooded_ethereal_raincoat_trailwarden
 {
     // tg: code/modules/clothing/suits/ethereal.dm:31
     public obj_item_clothing_suit_hooded_ethereal_raincoat_trailwarden()

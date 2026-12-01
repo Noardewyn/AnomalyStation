@@ -1932,11 +1932,29 @@ public partial class obj_item : obj
         return null; // gaps S3
     }
 
+    /**
+     * When called on an item, and given a body targeting zone, this will return TRUE if the item slot matches the target zone, and FALSE otherwise.
+     * Currently supports the jumpsuit, outersuit, backpack, belt, gloves, hat, ears, neck, mask, eyes, and feet slots. All other slots will auto return FALSE.
+     */
     // tg: code/game/objects/items.dm:1791
     public virtual object compare_zone_to_item_slot(object zone = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:1791", "compare_zone_to_item_slot: M2 P2 (skeleton)");
-        return default;
+        float flags = Dm.num(slot_flags);
+        if (flags == ITEM_SLOT_ICLOTHING || flags == ITEM_SLOT_OCLOTHING || flags == ITEM_SLOT_BACK)
+            return Dm.eq(zone, BODY_ZONE_CHEST) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_BELT)
+            return Dm.eq(zone, BODY_ZONE_PRECISE_GROIN) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_GLOVES)
+            return Dm.eq(zone, BODY_ZONE_R_ARM) || Dm.eq(zone, BODY_ZONE_L_ARM) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_HEAD || flags == ITEM_SLOT_EARS || flags == ITEM_SLOT_NECK)
+            return Dm.eq(zone, BODY_ZONE_HEAD) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_MASK)
+            return Dm.eq(zone, BODY_ZONE_PRECISE_MOUTH) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_EYES)
+            return Dm.eq(zone, BODY_ZONE_PRECISE_EYES) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_FEET)
+            return Dm.eq(zone, BODY_ZONE_L_LEG) || Dm.eq(zone, BODY_ZONE_R_LEG) ? TRUE : FALSE;
+        return FALSE;
     }
 
     // tg: code/game/objects/items.dm:1813

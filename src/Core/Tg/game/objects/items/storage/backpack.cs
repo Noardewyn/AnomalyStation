@@ -17,14 +17,14 @@ namespace Anomaly.Core.Tg;
 [DmPath("/obj/item/storage/backpack")]
 public partial class obj_item_storage_backpack : obj_item_storage
 {
-    // M4a P3: the backpack's Initialize; its elements are deferred leaves (equipping by clicking a mob with it and
-    // the strip menu's storage: M9).
+    // M4a P3: the backpack's Initialize: put on another by attacking them with it, opened through the strip menu.
     // tg: code/game/objects/items/storage/backpack.dm:31
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = null;
         dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/storage/backpack.dm:33", "Initialize: AddElement(/datum/element/attack_equip) and AddElement(/datum/element/strip_accessible_storage) (equipping by click and the strip menu, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_attack_equip)));
+        Waiting.NoSleep(AddElement(typeof(datum_element_strip_accessible_storage)));
         return dot;
     }
 

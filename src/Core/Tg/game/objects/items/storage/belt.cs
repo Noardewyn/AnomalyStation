@@ -15,8 +15,8 @@ namespace Anomaly.Core.Tg;
 // mining vendor's, soulstone, abductor, assault, janitor and fannypack contents, the champion's belt, the snack rigs, the wand belts
 // and the wand bandolier, the sheaths (the alt-click draw, the -full sprites, the resheath cooldown) and their counterattack action
 // with its gun-powered kind. The belts that are var-only subtypes of the base come live with it and run tg's storage lists
-// (datums/storage/subtypes/belts.dm). The elements of Initialize (attack_equip, strip_accessible_storage) are deferred leaves, as the
-// backpack's (M9). The worn belt of a mob shows no tools in tg (human_update_icons.dm:348 draws the worn icon only): the tools show
+// (datums/storage/subtypes/belts.dm). A belt is put on another by attacking them with it (attack_equip) and opened through the strip
+// menu (strip_accessible_storage), as the backpack. The worn belt of a mob shows no tools in tg (human_update_icons.dm:348 draws the worn icon only): the tools show
 // on the belt object itself (update_overlays).
 
 // tg: code/game/objects/items/storage/belt.dm:2
@@ -39,7 +39,8 @@ public partial class obj_item_storage_belt : obj_item_storage
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/storage/belt.dm:32", "Initialize: AddElement(/datum/element/attack_equip) and AddElement(/datum/element/strip_accessible_storage) (equipping by click and the strip menu, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_attack_equip)));
+        Waiting.NoSleep(AddElement(typeof(datum_element_strip_accessible_storage)));
         update_appearance();
         return dot;
     }

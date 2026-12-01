@@ -123,6 +123,7 @@ public static class ConsoleCatalog
         new("smcrystal", ConsoleRoute.Dev, "smcrystal X Y [Z] status|power|damage [N]", "the supermatter crystal at X Y Z: sets its internal energy (MeV) or its damage (100 starts the countdown), or reports its energy, integrity, status and gas"),
         new("smdelam", ConsoleRoute.Dev, "smdelam X Y [Z] [cascade|singularity|tesla|explosive]", "tg's admin path: the supermatter crystal at X Y Z delaminates now, with that strategy or the one it would pick"),
         new("singularity", ConsoleRoute.Dev, "singularity X Y [Z [ENERGY]]", "a gravitational singularity at X Y Z (energy 600 by default: stage 3, it roams and eats)"),
+        new("greyscale", ConsoleRoute.Dev, "greyscale WHO|ID COLOURS", "tg's set_greyscale on a GAGS thing (or WHO's held item): COLOURS is #rrggbb once per colour"),
         new("weather", ConsoleRoute.Dev, "weather NAME|stop [Z]", "tg's admin Run Weather: the weather NAME (rad_storm, rain_storm, snow_storm, sand_storm, ash_storm, ...) on level Z (yours), or stop it there"),
         new("delete", ConsoleRoute.Dev, "delete WHO|X Y [Z]", "delete a thing (WHO: #id), or scrape away the turf at X Y Z (tg's admin Delete)", "del"),
         new("mount", ConsoleRoute.Dev, "mount WHO X Y [Z] north|south|east|west", "hang a wall mount (WHO: #id) on that side of the wall at X Y, for the round"),

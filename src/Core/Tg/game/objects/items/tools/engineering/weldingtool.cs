@@ -30,9 +30,7 @@ public partial class obj_item_weldingtool : obj_item
             RegisterSignal(middleman, COMSIG_LIGHT_MIDDLEMAN_UPDATED, nameof(light_updated));
             middleman.being_overriding_light();
         }
-        // AddElement(/datum/element/update_icon_updates_onmob): redrawing the holder's hand when the icon changes; the
-        // held item's inhand_icon_state replicates with the item (M4a P2's hands), so nothing reads the element.
-        Dm.Deferred("code/game/objects/items/tools/engineering/weldingtool.dm:64", "Initialize: AddElement(/datum/element/update_icon_updates_onmob), the holder's overlays (presentation, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_updates_onmob)));
         Waiting.NoSleep(AddElement(typeof(datum_element_tool_flash), light_range));
         Waiting.NoSleep(AddElement(typeof(datum_element_falling_hazard), Dm.named("damage", force), Dm.named("wound_bonus", wound_bonus), Dm.named("hardhat_safety", TRUE), Dm.named("crushes", FALSE), Dm.named("impact_sound", hitsound)));
 

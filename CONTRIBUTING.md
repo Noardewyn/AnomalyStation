@@ -22,6 +22,11 @@ as [SECURITY.md](SECURITY.md) explains, not in a public issue.
 - **Report bugs.** The easiest way to help: play the game and report what goes wrong in
   [GitHub Issues](https://github.com/Noardewyn/AnomalyStation/issues) (the bug report form asks for what we need).
 - **3D modelling and art.** We need 3D modellers and artists: many machines, items and creatures still need models.
+  If you want to make 3D models, two guides explain how:
+  - [Modeling station props](docs/guides/station-modeling-guide.md) is for artists and needs no programming: how to find
+    an object's sprite, model it in Blender, hand it in, and check and adjust it in the game.
+  - [Adding a 3D model to the game](docs/guides/adding-a-model.md) is for programmers: how to connect a handed-in model
+    to the game, check it and get it merged.
 - **Programming**: game mechanics, the client, the server and the tools.
 - **UI and UX design**: menus, the HUD and how the game feels to learn and play.
 - **Level design**: stations and maps, made with the map editor ([mapping guide](docs/mapping-guide.md)).
@@ -76,7 +81,7 @@ How the parts fit together, how tg's DM code is translated to C#, and how to por
 | `tests/` | xunit tests: the core, the server and the gameplay tests |
 | `tools/` | Converters, release scripts, bots and measurement tools |
 | `maps/` | The maps |
-| `docs/` | The guides: building, running, testing, hosting, mapping, versions, and the roadmap |
+| `docs/` | The guides: building, running, testing, hosting, mapping, versions, and the roadmap; `docs/guides/` holds the 3D model guides, for artists and for developers |
 
 The tgstation reference clone lives next to the repository as `../tgstation/`. It is read-only and not part of the
 repository.

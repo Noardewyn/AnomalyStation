@@ -37516,9 +37516,9 @@ public partial class obj_item_brass_spear : obj_item
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:32
-[DmPath("/obj/item/vorpalscythe"), DmGeneratedOnly, DmInert]
-public partial class obj_item_vorpalscythe : obj_item
+// tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:32 (the var block of a hand-written class)
+[DmPath("/obj/item/vorpalscythe")]
+public partial class obj_item_vorpalscythe
 {
     public float empowerment = 0; // tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:61
     public float bonus_force_multiplier = 2; // tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:63

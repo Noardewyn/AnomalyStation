@@ -271,23 +271,6 @@ Dm.Deferred	400	code/modules/projectiles/projectile/energy/stun.dm:155	A	mechs a
 Dm.Deferred	401	code/modules/jobs/job_types/_job.dm:388	B	3: jobs: playtime rewards		pre_equip: the veteran's playtime reward cloak (playtime and preferences, M10+)	src/Core/Tg/modules/jobs/job_types/_job.cs:137	
 Dm.Deferred	402	code/modules/jobs/job_types/prisoner.dm:77	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		post_equip: the prison tattoos (SSpersistence, /datum/component/tattoo)	src/Core/Tg/modules/jobs/job_types/prisoner.cs:75	
 Dm.Deferred	403	code/modules/jobs/job_types/station_trait/veteran_advisor.dm:57	B	3: quirks: paraplegic		after_spawn: the paraplegic quirk and its wheelchair wait for the quirks	src/Core/Tg/modules/jobs/job_types/station_trait/veteran_advisor.cs:47	
-Dm.Deferred	404	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:106	A	alternative_sharpness is live: the null rods	null rods	Initialize: AddComponent(/datum/component/alternative_sharpness, ...): the right-click's pointy attack	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:102	LO11
-Dm.Deferred	405	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:205	A	the spirit_holding component: the talking blade	null rods	Initialize: AddComponent(/datum/component/spirit_holding), the talking sword's ghost	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:139	LO11
-Dm.Deferred	407	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:278	A	alternative_sharpness is live	null rods	Initialize: AddComponent(/datum/component/alternative_sharpness, ...): the right-click's pointy attack	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:165	LO11
-Dm.Deferred	408	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:283	A	butchering is live	null rods	Initialize: AddComponent(/datum/component/butchering, ...): butchering	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:167	LO11
-Dm.Deferred	409	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:345	A	walking_aid is live	null rods	Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:213	LO11
-Dm.Deferred	410	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:403	A	kneejerk is live	null rods	Initialize: AddElement(/datum/element/kneejerk): the hammer's knee tap	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:246	LO11
-Dm.Deferred	411	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:429	A	prosthetic_icon is live	null rods	Initialize: AddElement(/datum/element/prosthetic_icon, ...) and the butchering component	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:258	LO11
-Dm.Deferred	412	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:443	A	make_item_prosthetic is live: the chainsaw arm	null rods	on_selected: make_item_prosthetic, the arm replaced by the chainsaw (the prosthetic items, not ported)	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:270	LO11
-Dm.Deferred	413	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:454	A	make_item_prosthetic is live	null rods	equipped: make_item_prosthetic, the arm replaced by the chainsaw (the prosthetic items, not ported)	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:282	LO11
-Dm.Deferred	414	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:500	A	kneejerk is live; chemical_transfer element	null rods	Initialize: AddElement(/datum/element/kneejerk) and AddElement(/datum/element/chemical_transfer, ...): the pride hammer's knee tap and reagent swap	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:293	LO11
-Dm.Deferred	415	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:578	A	butchering is live	null rods	Initialize: AddComponent(/datum/component/butchering, ...): butchering	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:317	LO11
-Dm.Deferred	416	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:638	A	walking_aid is live	null rods	Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:330	LO11
-Dm.Deferred	417	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:676	A	alternative_sharpness and butchering are live	null rods	Initialize: AddComponent(/datum/component/alternative_sharpness, ...) and the butchering component	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:366	LO11
-Dm.Deferred	418	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:716	A	walking_aid is live	null rods	Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:398	LO11
-Dm.Deferred	419	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:738	A	walking_aid is live	null rods	Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:410	LO11
-Dm.Deferred	420	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:782	A	walking_aid is live	null rods	Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:422	LO11
-Dm.Deferred	421	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:844	A	alternative_sharpness is live	null rods	Initialize: AddComponent(/datum/component/alternative_sharpness, ...): the right-click's pointy attack	src/Core/Tg/modules/jobs/job_types/chaplain/chaplain_nullrod.cs:436	LO11
 Dm.Deferred	422	code/modules/events/_event.dm:167	B	2: admin: the forced event's admin setup		run_event: an admin-forced event's options (/datum/event_admin_setup, the admin tools)	src/Core/Tg/modules/events/_event.cs:166	
 Dm.Deferred	426	code/modules/vending/wardrobes.dm:37	A	the creatures' AI is live (C1): the mothroach flees	creature leftovers	take_damage: the mothroach's AI flees the wardrobe (set_blackboard_key, the creatures' AI, C1)	src/Core/Tg/modules/vending/wardrobes.cs:73	LO15
 Dm.Deferred	427	code/modules/mob/login.dm:45	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Login: the parallax of the default map (/atom/movable/screen/parallax_home; 2D presentation, not drawn by the 3D client)	src/Core/Tg/modules/mob/login.cs:64	
@@ -483,7 +466,6 @@ Dm.Deferred	638	code/datums/components/overlay_lighting.dm:224	A	overlay_lightin
 Dm.Deferred	639	code/datums/components/overlay_lighting.dm:241	A	overlay_lighting is live: the holder's light signals	light leftovers	hide_from_holder: COMSIG_ATOM_OVERLAY_LIGHT_REMOVED and COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_REMOVED (their listeners are not translated)	src/Core/Tg/datums/components/overlay_lighting.cs:256	LO20
 Dm.Deferred	642	code/datums/components/transforming.dm:169	A	the detective scanner is live: a transforming item's note	forensics leftovers	on_scan: entry.add_data_entry(DETSCAN_CATEGORY_NOTES, ...), the detective scanner's note on a transforming item (the detective scanner, M10+)	src/Core/Tg/datums/components/transforming.cs:185	LO20
 Dm.Deferred	643	code/datums/components/ranged_attacks.dm:96	A	fade_into_nothing: a creature's spent casing	creature leftovers	async_fire_ranged_attack: the spent casing fades away (fade_into_nothing, a casing-firing creature)	src/Core/Tg/datums/components/ranged_attacks.cs:108	LO15
-Dm.Deferred	644	code/datums/components/walking_aid.dm:91	A	waddling is live: the walking aid's waddle	null rods	apply_support: AddElementTrait(TRAIT_WADDLING, REF(src), /datum/element/waddling): no walking aid of the port waddles yet	src/Core/Tg/datums/components/walking_aid.cs:121	LO11
 Dm.Deferred	645	code/datums/components/irradiated.dm:184	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		on_geiger_counter_scan: icon2html(geiger_counter, user), the counter's icon in the chat line (chat icons, M10+)	src/Core/Tg/datums/components/irradiated.cs:259	
 Dm.Deferred	647	code/datums/components/ingredients_holder.dm:143	C	D104: the server reads no icon pixels		get_fill: the filling's colour is the ingredient sprite's average colour (icon.GetPixel of a tg icon: the server reads no tg icon, D104)	src/Core/Tg/datums/components/ingredients_holder.cs:174	
 Dm.Deferred	650	code/datums/components/gunpoint.dm:79	B	2: interface: achievements (SSachievements and its window; allowed by D359)		Initialize: the nuclear operative rocket holdup achievement (nuke ops and achievements, M10+)	src/Core/Tg/datums/components/gunpoint.cs:85	
@@ -1273,7 +1255,7 @@ not-translated s113		`lightgeist.dm:69`	SITE	lightgeist.dm:69 site
 not-translated s106		`code/modules/library/bibles.dm:325`	SITE	bibles.dm:325 site (haunted blade)				
 not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullrod_core.dm:14, :32 sites				
 not-translated s106		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm`	SITE	chaplain_nullrod.dm:106-429 sites (variant components)				
-not-translated s106		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5`	A	carp-sie plush and holy skateboard rods still inert (divine bow, katana live)	null rod variants		chaplain_nullrod.dm:5; modules/jobs/job_types/chaplain/chaplain_nullrod.cs	LO11
+not-translated s269		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5`, `game/objects/items/skateboards.dm:50`	A	the null rods are live (LO11); the holy skateboard form is a skateboard: it waits for the skateboards and their riding	holy skateboard		chaplain_nullrod.dm:5; game/objects/items/skateboards.cs	LO18
 not-translated s106		`code/modules/hydroponics/plant_genes.dm:79`	A	plant_genes still reads the reagent name from its type; GLOB.chemical_reagents_list is built now	plant gene reagent name		hydroponics/plant_genes.dm:79; modules/hydroponics/plant_genes.cs	LO13
 not-translated s106		`code/modules/jobs/job_types/prisoner.dm:77`	SITE	prisoner.dm:77 site (prison tattoos)				
 not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp impressions drawn from bureaucracy.dmi				
@@ -1368,7 +1350,6 @@ not-translated s136		edit_complainer.dm:19	B	2: admin VV (COMSIG_GLOB_VAR_EDIT)
 not-translated s136		alternate_appearance.dm:126	SITE					
 not-translated s136		pda.dm:209-224	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s136		file_browser.dm:178	A	photography ported (DV685, PNG pictures); PRG_usbprint/PRG_print NotTranslated, /datum/computer_file/image inert	NtOS image files		file_browser.dm:177-178; programs/file_browser.cs	LO12
-not-translated s121		chaplain/chaplain_vorpal_scythe.dm:9	A	the chaplain is ported (gaps CH1); the vorpal scythe and its arm shard are inert	vorpal scythe		chaplain_vorpal_scythe.dm:9; cyberimp/augments_arms.cs	LO11
 not-translated s120		cat2_medicines.dm, medicine.dm, others.dm (the impure and overheated messages)	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s120		others.dm:1158	SITE					
 not-translated s120		pyrotechnics.dm:191 (holyboom)	B	4: antag: cult (IS_CULTIST)				
@@ -1686,7 +1667,6 @@ not-translated s227		modules/antagonists/heretic/ (influences.dm, items/ corrupt
 not-translated s227		modules/antagonists/nightmare/nightmare.dm	B	4: antag: nightmare (moods)				
 not-translated s227		antagonists/wizard/equipment/artefact.dm, grand_ritual/finales/cheese.dm, projec	B	4: antag: wizard (moods)				
 not-translated s227		antagonists/pirate/pirate_roles.dm, antagonists/survivalist/survivalist.dm, anta	B	4: antags: pirates, survivalists, blood worm, abductors (moods)				
-not-translated s227		jobs/job_types/chaplain/chaplain_vorpal_scythe.dm	A	chapel ported (CH1); the vorpal scythe and its moods inert	vorpal scythe		chaplain_vorpal_scythe.dm; (not translated)	LO11
 not-translated s227		modules/mob/living/living.dm:2248	B	2: admin VV (Add Mood Event)				
 not-translated s227		carbon/life.dm:322-391	C	never: dead code in tg: every carbon is a human or an alien and both override check_breath (human/life.dm:79, alien/life.dm:7)	carbon check_breath		carbon/life.dm:145, :322-391; modules/mob/living/carbon/life.cs	
 not-translated s228		datums/quirks/negative_quirks/chronic_illness.dm	B	3: quirks (chronic illness)				
@@ -1781,7 +1761,6 @@ not-translated s243		the 3D models	C	models: required-models.md (crossbreeds)
 not-translated s245		controllers/subsystem/dbcore.dm:266-301, :363, :371	C	rust-g / SQL (rules 13)				
 not-translated s245		lib_machines.dm:584	B	4: antag: cult				
 not-translated s245		Meta's library	B	4: antag: cult				
-not-translated s245		religion/burdened/psyker.dm:390	A	chapel ported (CH1); the psyker's psychic wall (forcewall) inert	psyker		religion/burdened/psyker.dm:390; (generated)	LO11
 not-translated s245		tgui/.../DSMBook.tsx, IDCBook.tsx	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			DSMBook.tsx, IDCBook.tsx; godot/scripts/Shared/Tgui/Interfaces/PaginatedBook	
 not-translated s245		tgui/.../LibraryConsole/screens/Forbidden.tsx	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			LibraryConsole/screens/Forbidden.tsx; godot/scripts/Shared/Tgui/Interfaces/LibraryConsole	
 not-translated s245		the 3D models	C	models: required-models.md (library scanner)				
@@ -1834,7 +1813,6 @@ not-translated s258		greyscale_modify_menu.dm:190, :208, :217	SITE
 not-translated s258		greyscale_modify_menu.dm:299-316	C	D104, DV686				
 not-translated s258		(client)	C	DV687: deliberate subset of BYOND particles				
 not-translated s258		concrete_walls.dm:118	B	4: antag: heretic (rust_turf stubs)				
-PORT-CHECKLIST/types		/obj/item/toy/plush/carpplushie/nullrod (the null rod's carp form)	A	inert type; plushies and the null rod are live	null rods		game/objects/items/plushes.cs	LO11
 PORT-CHECKLIST/types		/obj/item/toy/cards/deck/cas, /black (Cards Against Spess)	C	D343: Cards Against Spess taken out (licence)				
 PORT-CHECKLIST/types		/obj/machinery/flatpacker (Meta 2; win: Flatpacker; PORT-CHECKLIST 5.3)	A	inert machine; flatpacks are live (OD2)	flatpacker		game/machinery/flatpacker.cs	LO14
 PORT-CHECKLIST/types		/obj/vehicle/ridden/wheelchair (+ motorized, improved, gold)	A	inert; ridden vehicles are live (H4, SE1)	wheelchair		modules/vehicles/wheelchair.cs	LO18

@@ -118,7 +118,7 @@ public partial class datum_component_walking_aid : datum_component
         await user.update_usable_leg_status();
 
         if (Dm.truthy(waddling))
-            Dm.Deferred("code/datums/components/walking_aid.dm:91", "apply_support: AddElementTrait(TRAIT_WADDLING, REF(src), /datum/element/waddling): no walking aid of the port waddles yet");
+            await user.AddElementTrait(TRAIT_WADDLING, REF(this), typeof(datum_element_waddling));
     }
 
     // tg: code/datums/components/walking_aid.dm:93

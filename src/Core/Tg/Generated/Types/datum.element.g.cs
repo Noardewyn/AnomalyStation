@@ -489,9 +489,9 @@ public partial class datum_element_chain_lightning_attack : datum_element
     }
 }
 
-// tg: code/datums/elements/chemical_transfer.dm:15
-[DmPath("/datum/element/chemical_transfer"), DmGeneratedOnly, DmInert]
-public partial class datum_element_chemical_transfer : datum_element
+// tg: code/datums/elements/chemical_transfer.dm:15 (the var block of a hand-written class)
+[DmPath("/datum/element/chemical_transfer")]
+public partial class datum_element_chemical_transfer
 {
     public object transfer_prob; // tg: code/datums/elements/chemical_transfer.dm:18
     public object attacker_message; // tg: code/datums/elements/chemical_transfer.dm:20

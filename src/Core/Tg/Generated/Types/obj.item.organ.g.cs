@@ -4807,9 +4807,9 @@ public partial class obj_item_organ_cyberimp_arm_toolkit_shard
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:9
-[DmPath("/obj/item/organ/cyberimp/arm/toolkit/shard/scythe"), DmGeneratedOnly, DmInert]
-public partial class obj_item_organ_cyberimp_arm_toolkit_shard_scythe : obj_item_organ_cyberimp_arm_toolkit_shard
+// tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:9 (the var block of a hand-written class)
+[DmPath("/obj/item/organ/cyberimp/arm/toolkit/shard/scythe")]
+public partial class obj_item_organ_cyberimp_arm_toolkit_shard_scythe
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:9
     public obj_item_organ_cyberimp_arm_toolkit_shard_scythe()

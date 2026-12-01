@@ -1720,7 +1720,6 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:92` | the message thrown into the sea kept between rounds (`SSpersistence.save_message_bottle`) | a bottled message and water | M10+ (persistence) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
 | `code/modules/reagents/reagent_containers/cups/glassbottle.dm:243` | the torn outline of a broken bottle (an icon `Blend` and `SwapColor`, both in the shim since syndicate G4c): the broken bottle draws the whole bottle | a smashed bottle | M10+ (icon operations) | `modules/reagents/reagent_containers/cups/glassbottle.cs` |
 | `code/modules/photography/camera/other.dm:12` | the camera obscura's revenant statuses | a revenant on a photo | M10+ (antagonists) | `modules/photography/camera/other.cs` |
-| `code/datums/components/walking_aid.dm:91` | the waddling of a walking aid (no aid of the port waddles yet) | a waddling crutch | with its item | `datums/components/walking_aid.cs` |
 | live-partial rows of section "Gaps J3" | the key's `manual_suicide`, the balloon's `vv_edit_var`, the photo's Rename verb and `get_save_vars`, the picture's `Copy`, `log_to_file` and (de)serialization (the screentips are translated, leftovers LO3) | the verbs tab, admin tooling, persistence | M10+ | (generated stubs) |
 
 ## 108. Meta's pets (C2, D298)
@@ -1819,8 +1818,6 @@ Package J2 translates the job datums and outfits that were inert (security offic
 |---|---|---|---|---|
 | `code/modules/library/bibles.dm:325` | exorcising a bound haunted blade (the cult) | a bible on a haunted blade | cult | `modules/library/bibles.cs` |
 | `code/datums/elements/nullrod_core.dm:14`, `:32` | the effect_remover (runes), cult_kill_tracker and bane (spirits) components (`Dm.Deferred`; the cult and the spirits are not ported) | every null rod at init | cult | `datums/elements/nullrod_core.cs` |
-| `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm` | the variants' alternative_sharpness (the right-click's pointy attack), butchering, walking_aid, spirit_holding, kneejerk, prosthetic_icon and `make_item_prosthetic`, chemical_transfer | the variant's init | their own components | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
-| `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5` | the menu's non-rod variants stay inert items: the carp-sie plush, the divine bow, the vorpal scythe's shard, the holy skateboard, the hanzo katana, the energy sword rods | picking one from the menu | plushes, bows, cyberimps, skateboards, belts, energy weapons | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/hydroponics/plant_genes.dm:79` | `set_reagent` reads the reagent's name from its type: GLOB.chemical_reagents_list is not built (the holder's GAP) | every reagent gene | chemistry | `modules/hydroponics/plant_genes.cs` |
 | `code/modules/jobs/job_types/prisoner.dm:77` | the prison tattoos (`Dm.Deferred`; the tattoo kit and SSpersistence's art; the record's mugshot came with gaps SC2) | a prisoner joining | art | `modules/jobs/job_types/prisoner.cs` |
 | `code/modules/paperwork/stamps.dm:22` | `get_writing_implement_details`: the stamp's sheet class is the icon state; the PaperSheet window draws it from bureaucracy.dmi's `paper_<state>` impression, not tg's large stamp PNGs (DV44, DV300 proposed) | stamping a paper | DV300 | `modules/paperwork/stamps.cs` |
@@ -2168,11 +2165,7 @@ before its throw loop, so nothing is thrown; the connector passes the slot name 
 failing use find no brain and only play the slap; `insert_skillchip` shows `fail_string` for an activation failure; the energy blade's spark system is made with `new(5, FALSE, src)`, so it has
 no sparks (its cardinals flag, a number here, is TRUE where tg stores src); `los_check` leaves its dummy on a turf whose border blocks the
 first step. The leaves and what stays
-inert:
-
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `chaplain/chaplain_vorpal_scythe.dm:9` | the vorpal scythe's arm shard (a subtype of the toolkit with procs of its own; inert with the null rod's scythe; the cursed katana's shard is live since gaps LV5) | the chaplain's menu | with its package | (inert) |
+inert: none (the vorpal scythe and its arm shard came with leftovers LO11).
 
 ## 120. The chemistry machines and reactions (P5, D298)
 
@@ -4033,7 +4026,6 @@ moodless hugger is DV555. Left:
 | `modules/antagonists/nightmare/nightmare.dm` | the nightmare's moods | a nightmare | the nightmare (antagonist-only, D333) | (not translated) |
 | `antagonists/wizard/equipment/artefact.dm`, `grand_ritual/finales/cheese.dm`, `projectiles/projectile/magic.dm:346`, `status_effects/debuffs/tower_of_babel.dm`, `guns/magic/wands/wand_zap.dm` | the wizard's moods (the artefacts, the cheese finale, the tower of Babel's curse, the wand) | a wizard | the wizard (antagonist-only, D333) | (not translated) |
 | `antagonists/pirate/pirate_roles.dm`, `antagonists/survivalist/survivalist.dm`, `antagonists/blood_worm/blood_worm_tester.dm`, `brain_item.dm:600` (the abductor brain's peanut butter) | the pirates', survivalists', blood worm's and abductors' moods | those antagonists | their antagonists (antagonist-only, D333) | (not translated) |
-| `jobs/job_types/chaplain/chaplain_vorpal_scythe.dm` | the vorpal scythe's moods (the sects', rites' and sparring moods came with gaps CH1) | a chaplain | the chapel (gaps CH1, D339) | (not translated) |
 | `modules/mob/living/living.dm:2248` | the View Variables dropdown's "Add Mood Event" (VV is admin tooling; the admin procs it calls are translated) | an admin | the admin tools | `modules/mob/living/living.cs` |
 | `carbon/life.dm:322-391` | the smells' and the chemical euphoria's moods of a carbon breathing without a species' lungs (`check_breath` of carbons, section 1; the lungs give them to humans) | a monkey or alien breathing | with the carbon `check_breath` | `modules/mob/living/carbon/life.cs` |
 
@@ -4529,7 +4521,6 @@ news post without a news network says so and goes on into it; the check-out's pe
 | `controllers/subsystem/dbcore.dm:266-301`, `:363`, `:371` | the SQL connection pool (rust-g, rules 13) | `SQL_ENABLED` in the config | never (rules 13) | `controllers/subsystem/dbcore.cs` |
 | `lib_machines.dm:584` | the forbidden lore's cult dagger (`/obj/item/melee/cultblade/dagger`) is inert | an emagged console's lore | the cult (antagonists, D333) | (generated) |
 | Meta's library | the cult's archives in the library (`structures/destructible/cult/item_dispenser/archives/library`) are inert | always | the cult (antagonists, D333) | (generated) |
-| `religion/burdened/psyker.dm:390` | the psyker's psychic wall (a forcewall) stays inert with the psyker | a psyker | the chapel (gaps CH1) | (generated) |
 | `tgui/.../DSMBook.tsx`, `IDCBook.tsx` | a blank page's DeForest logo (an SVG mask in tg's stylesheet) is its name in text | an empty page | the kit | `godot/scripts/Shared/Tgui/Interfaces/PaginatedBook.cs` |
 | `tgui/.../LibraryConsole/screens/Forbidden.tsx` | the forbidden lore's cult font (tg's `LibraryComputer__CultText` styles) is red text | an emagged console | the kit | `godot/scripts/Shared/Tgui/Interfaces/LibraryConsole.cs` |
 | the 3D models | the scanner's open panel (`bigscanner2`) has no hatch on its model; the visitor and admin consoles share the old computer's model | always | the models | `godot/assets/models/models.json` |
@@ -4888,3 +4879,15 @@ hypospray live. What is left:
 | `other_reagents.dm:3611` | polyjuice's random transformation: `/mob/living/proc/wabbajack` (`living.dm:1489`, 268 lines, the staff of change's polymorph into a random mob) is not translated (`Dm.Deferred`) | polyjuice past its cycle | the wizard (D333) | `reagents/other_reagents.cs` |
 | `status_effects/debuffs/choke.dm:220` | the Heimlich's samaritan achievement (`give_award`, `Dm.Deferred`) | saving a choking player | the achievements (D333) | `datums/status_effects/debuffs/choke.cs` |
 
+
+## 269. The chaplain's leftovers left (leftovers LO11, D358)
+
+Leftovers LO11 makes the null rod's forms whole: the right click's pointy stab (alternative_sharpness), butchering, the walking-aid
+staves and canes with the crutch's waddle, the knee-tapping war hammers, the chainsaw hand that replaces the arm (make_item_prosthetic),
+the pride hammer's reagent swap (`datums/elements/chemical_transfer.dm`), the possessed blade's spirit (`datums/components/spirit_holding.dm`),
+the carp-sie plushie with its blessing (`datums/components/faction_granter.dm`) and the sinister shard with the vorpal scythe and its death
+knell (`chaplain_vorpal_scythe.dm`). The psyker's psychic wall was live already (its rows were stale). Left:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5`, `game/objects/items/skateboards.dm:50` | the holy skateboard form stays inert: it is a skateboard (`/obj/item/melee/skateboard`'s `attack_self` puts it on its wheels as the hoverboard `holyboarded`, ridden with flight and anti-magic), and the skateboards and their riding are inert | picking it from the menu | the skateboards (leftovers LO18) | `game/objects/items/skateboards.cs` |

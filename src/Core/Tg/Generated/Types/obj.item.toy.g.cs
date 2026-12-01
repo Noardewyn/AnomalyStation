@@ -251,9 +251,9 @@ public partial class obj_item_toy_plush_carpplushie_dehy_carp_peaceful : obj_ite
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:595
-[DmPath("/obj/item/toy/plush/carpplushie/nullrod"), DmGeneratedOnly, DmInert]
-public partial class obj_item_toy_plush_carpplushie_nullrod : obj_item_toy_plush_carpplushie
+// tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:595 (the var block of a hand-written class)
+[DmPath("/obj/item/toy/plush/carpplushie/nullrod")]
+public partial class obj_item_toy_plush_carpplushie_nullrod
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:595
     public obj_item_toy_plush_carpplushie_nullrod()

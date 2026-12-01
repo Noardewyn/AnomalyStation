@@ -1278,3 +1278,13 @@ the kits' in `supplies.dmi`). Meanwhile tg's sprites, with the fish drawn into t
   `frame-monkey`, `frame-fruit`, `frame-rat`, `frame-ratvar`): a flat wall frame that shows the framed photo's picture (its small icon)
   or a portrait; MetaStation has five. Meanwhile the client draws tg's sprite in 2D on the wall.
 
+
+## The chaplain's null rod forms
+The null rod's forms (leftovers LO11, `jobs/job_types/chaplain/chaplain_nullrod.dm`), drawn as tg's 2D sprites until their models exist:
+- **The forms** (`icons/obj/weapons/sword.dmi`, `hammer.dmi`, `staff.dmi`, `chainsaw.dmi`, `khopesh.dmi`, `whip.dmi`, `spear.dmi` and the
+  rest; 33 forms): claymores and blades, war hammers, staves and canes, the chainsaw hand (mounted on the arm, `mounted_` in-hand
+  states), the armblade and tentacle, the whip, the fedora, the pitchfork and spear; a generic weapon model of each kind serves.
+- **The vorpal scythe** (`chaplain_vorpal_scythe.dm`, `icons/obj/weapons/staff.dmi` `vorpalscythe`, 64x64 in-hands): a long black
+  scythe with a pale green edge, conjured from the arm.
+- **The psychic forcefield** (`effects/forcefields.dm:90`, `icons/effects/effects.dmi` `psychic`): a translucent violet wall of
+  psychic energy, one tile wide, that fades in ten seconds.

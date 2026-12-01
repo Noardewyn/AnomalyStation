@@ -9,10 +9,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps J2 (D298): the null rod, the holy weapon menu and the variants' procs. Rows and Deferred leaves (not-translated.md 106): the
-// components that wait for their own packages (the alternative sharpness, butchering, walking aid, spirit holding, kneejerk, prosthetic
-// icon, chemical transfer); the menu's non-rod variants (the plush, the bow, the shard, the skateboard, the katana, the energy sword)
-// are inert items until theirs.
+// The null rod, the holy weapon menu and the variants' procs, with the components and elements the forms carry (the right click's
+// pointy attack, butchering, the walking aid, the spirit holding, the knee tap, the chainsaw hand's prosthetic arm, the pride hammer's
+// chemical transfer). The carp-sie plushie's Initialize is at the end of the file; the menu's holy skateboard waits for the
+// skateboards (not-translated.md 269).
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:3
 public partial class datum_controller_global_vars : datum_controller
@@ -99,7 +99,7 @@ public partial class obj_item_nullrod_claymore : obj_item_nullrod
         object dot = base.Initialize(mapload, __extra);
         alt_continuous = string_list(alt_continuous) as DmList;
         alt_simple = string_list(alt_simple) as DmList;
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:106", "Initialize: AddComponent(/datum/component/alternative_sharpness, ...): the right-click's pointy attack");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_alternative_sharpness), SHARP_POINTY, alt_continuous, alt_simple, -3));
         return dot;
     }
 
@@ -136,7 +136,7 @@ public partial class obj_item_nullrod_claymore_talking : obj_item_nullrod_claymo
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:205", "Initialize: AddComponent(/datum/component/spirit_holding), the talking sword's ghost");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_spirit_holding)));
         return dot;
     }
 }
@@ -165,9 +165,9 @@ public partial class obj_item_nullrod_vibro : obj_item_nullrod
         object dot = base.Initialize(mapload, __extra);
         alt_continuous = string_list(alt_continuous) as DmList;
         alt_simple = string_list(alt_simple) as DmList;
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:278", "Initialize: AddComponent(/datum/component/alternative_sharpness, ...): the right-click's pointy attack");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_alternative_sharpness), SHARP_POINTY, alt_continuous, alt_simple, -3));
         Waiting.NoSleep(AddComponent(typeof(datum_component_two_handed), Dm.named("force_unwielded", 10), Dm.named("force_wielded", 18)));
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:283", "Initialize: AddComponent(/datum/component/butchering, ...): butchering");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_butchering), Dm.named("speed", 7 * SECONDS), Dm.named("effectiveness", 110)));
         return dot;
     }
 
@@ -213,7 +213,7 @@ public partial class obj_item_nullrod_staff : obj_item_nullrod
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:345", "Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_walking_aid)));
         return dot;
     }
 
@@ -246,7 +246,7 @@ public partial class obj_item_nullrod_hammer : obj_item_nullrod
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:403", "Initialize: AddElement(/datum/element/kneejerk): the hammer's knee tap");
+        Waiting.NoSleep(AddElement(typeof(datum_element_kneejerk)));
         return dot;
     }
 }
@@ -258,7 +258,12 @@ public partial class obj_item_nullrod_chainsaw : obj_item_nullrod
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:429", "Initialize: AddElement(/datum/element/prosthetic_icon, ...) and the butchering component");
+        Waiting.NoSleep(AddElement(typeof(datum_element_prosthetic_icon), "mounted", 180));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_butchering),
+            Dm.named("speed", 3 * SECONDS),
+            Dm.named("effectiveness", 100),
+            Dm.named("bonus_modifier", 0),
+            Dm.named("butcher_sound", hitsound)));
         RegisterSignal(this, COMSIG_ITEM_SUBTYPE_PICKER_SELECTED, nameof(on_selected));
         return dot;
     }
@@ -270,7 +275,9 @@ public partial class obj_item_nullrod_chainsaw : obj_item_nullrod
         if (!iscarbon(picker))
             return;
         to_chat(picker, span_warning(I18n.T("[] takes the place of your arm!", this)));
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:443", "on_selected: make_item_prosthetic, the arm replaced by the chainsaw (the prosthetic items, not ported)");
+        obj_item_bodypart active = picker.get_active_hand() as obj_item_bodypart;
+        mob_living_carbon new_hero = picker as mob_living_carbon;
+        Waiting.NoSleep(new_hero.make_item_prosthetic(this, Dm.str(active.body_zone)));
     }
 
     // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:447
@@ -282,18 +289,27 @@ public partial class obj_item_nullrod_chainsaw : obj_item_nullrod
         if (!Dm.truthy(Dm.bitand(slot, ITEM_SLOT_HANDS)))
             return;
         to_chat(user, span_warning(I18n.T("As you lay your hands on [], it latches onto your arm!", this)));
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:454", "equipped: make_item_prosthetic, the arm replaced by the chainsaw (the prosthetic items, not ported)");
+        obj_item_bodypart active = user.get_active_hand() as obj_item_bodypart;
+        await ((mob_living_carbon)user).make_item_prosthetic(this, Dm.str(active.body_zone));
     }
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:479
 public partial class obj_item_nullrod_pride_hammer : obj_item_nullrod
 {
+    // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:476 (a file-local #define)
+    private const float CHEMICAL_TRANSFER_CHANCE = 30;
+
     // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:498
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:500", "Initialize: AddElement(/datum/element/kneejerk) and AddElement(/datum/element/chemical_transfer, ...): the pride hammer's knee tap and reagent swap");
+        Waiting.NoSleep(AddElement(typeof(datum_element_kneejerk)));
+        Waiting.NoSleep(AddElement(
+            typeof(datum_element_chemical_transfer),
+            span_notice(I18n.T("Your pride reflects on %VICTIM.")),
+            span_userdanger(I18n.T("You feel insecure, taking on %ATTACKER's burden.")),
+            CHEMICAL_TRANSFER_CHANCE));
         return dot;
     }
 }
@@ -317,7 +333,21 @@ public partial class obj_item_nullrod_armblade : obj_item_nullrod
     {
         object dot = base.Initialize(mapload, __extra);
         ADD_TRAIT(this, TRAIT_NODROP, HAND_REPLACEMENT_TRAIT);
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:578", "Initialize: AddComponent(/datum/component/butchering, ...): butchering");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_butchering), Dm.named("speed", 8 * SECONDS), Dm.named("effectiveness", 70)));
+        return dot;
+    }
+}
+
+// Carp-sie Plushie - Gives you the carp faction so that you can be friends with carp.
+// tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:595
+public partial class obj_item_toy_plush_carpplushie_nullrod : obj_item_toy_plush_carpplushie
+{
+    // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:606
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_nullrod_core)));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_faction_granter), FACTION_CARP, Dm.named("holy_role_required", HOLY_ROLE_PRIEST), Dm.named("grant_message", span_boldnotice(I18n.T("You are blessed by Carp-Sie. Wild space carp will no longer attack you.")))));
         return dot;
     }
 }
@@ -330,7 +360,7 @@ public partial class obj_item_nullrod_bostaff : obj_item_nullrod
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddComponent(typeof(datum_component_two_handed), Dm.named("force_unwielded", 14), Dm.named("force_wielded", 18)));
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:638", "Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_walking_aid)));
         return dot;
     }
 
@@ -366,7 +396,8 @@ public partial class obj_item_nullrod_tribal_knife : obj_item_nullrod
         START_PROCESSING(SSobj, this);
         alt_continuous = string_list(alt_continuous) as DmList;
         alt_simple = string_list(alt_simple) as DmList;
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:676", "Initialize: AddComponent(/datum/component/alternative_sharpness, ...) and the butchering component");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_alternative_sharpness), SHARP_POINTY, alt_continuous, alt_simple, -3));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_butchering), Dm.named("speed", 5 * SECONDS), Dm.named("effectiveness", 100)));
         return dot;
     }
 
@@ -398,7 +429,7 @@ public partial class obj_item_nullrod_pitchfork : obj_item_nullrod
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:716", "Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_walking_aid)));
         return dot;
     }
 }
@@ -410,7 +441,7 @@ public partial class obj_item_nullrod_egyptian : obj_item_nullrod
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:738", "Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_walking_aid)));
         return dot;
     }
 }
@@ -422,7 +453,7 @@ public partial class obj_item_nullrod_spear : obj_item_nullrod
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:782", "Initialize: AddComponent(/datum/component/walking_aid): the cane's walking aid");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_walking_aid)));
         return dot;
     }
 }
@@ -436,7 +467,7 @@ public partial class obj_item_nullrod_nullblade : obj_item_nullrod
         object dot = base.Initialize(mapload, __extra);
         alt_continuous = string_list(alt_continuous) as DmList;
         alt_simple = string_list(alt_simple) as DmList;
-        Dm.Deferred("code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:844", "Initialize: AddComponent(/datum/component/alternative_sharpness, ...): the right-click's pointy attack");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_alternative_sharpness), SHARP_POINTY, alt_continuous, alt_simple));
         return dot;
     }
 

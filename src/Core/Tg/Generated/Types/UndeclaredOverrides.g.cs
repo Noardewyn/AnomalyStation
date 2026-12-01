@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 366 rows over 215 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 363 rows over 214 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -246,9 +246,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_greentext), "dropped"), // /obj/item/greentext (tg: code/modules/events/wizard/greentext.dm:61)
         (typeof(obj_item_greentext), "equipped"), // /obj/item/greentext (tg: code/modules/events/wizard/greentext.dm:50)
         (typeof(obj_item_upgradescroll), "pre_attack"), // /obj/item/upgradescroll (tg: code/modules/events/wizard/rpgloot.dm:37)
-        (typeof(obj_item_vorpalscythe), "attack"), // /obj/item/vorpalscythe (tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:86)
-        (typeof(obj_item_vorpalscythe), "attack_secondary"), // /obj/item/vorpalscythe (tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:102)
-        (typeof(obj_item_vorpalscythe), "pre_attack"), // /obj/item/vorpalscythe (tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:95)
         (typeof(obj_item_golem_shell), "item_interaction"), // /obj/item/golem_shell (tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:36)
         (typeof(obj_item_eyesnatcher), "attack"), // /obj/item/eyesnatcher (tg: code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:21)
         (typeof(obj_item_hilbertshotel), "attack"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:37)

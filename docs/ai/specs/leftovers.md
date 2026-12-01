@@ -69,7 +69,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO8 | Medicine and chemistry: romerol, the inert reagents, the analyzer, the eyes, the brain (**done**, section 8) | 31 | 4 h | yes |
 | LO9 | Suicide: every item's `suicide_act` (**done**, section 8) | 45 | 3 h | yes |
 | LO10 | Cuffable items: cuffing an item to the wrist (**done**, section 8) | 26 | 3 h | yes |
-| LO11 | The chaplain: the null rods' forms and the psyker's wall | 23 | 3 h | yes |
+| LO11 | The chaplain: the null rods' forms and the psyker's wall (**done**, section 8) | 23 | 3 h | yes |
 | LO12 | NtOS and photos: image files, printing, disks, the apps left | 18 | 4 h | yes |
 | LO13 | Service: the holodeck, the holidays, crayons, toys, botany, the custom vendor, the tattoo kit | 19 | 4 h | yes |
 | LO14 | Station life and cargo: station traits, SSwardrobe, the flatpacker and mail sorter, the cargo packs | 20 | 4 h | yes |
@@ -896,3 +896,19 @@ No converter change, no deviation. Tests: core `CuffedItemTests` (cuffing, the s
 the alert's click, the strip menu, the refusals, the end on the item's destruction, a sweep over the hosts); server
 `CuffedItemGameplayTests` (a joined player cuffs a held briefcase with a right click, his client draws the alert with the
 briefcase and the cuffs, a stun and a shove leave it chained, the alert's click frees it).
+
+**LO11, the chaplain (2026-12-01).** The null rod's forms are whole: the claymore, the high frequency blade, the tribal knife and the
+nullblade stab with the point on a right click (`alternative_sharpness`, the force less three); the high frequency blade, the
+armblade, the tribal knife, the chainsaw hand and the vorpal scythe butcher; the staves, the bo staff, the pitchfork, the egyptian
+staff, the spear and the scythe are walking aids, and a waddling aid (the crutch) makes its user waddle (`walking_aid.dm:91`); the
+war hammers tap knees; the chainsaw hand takes the arm's place when picked or held (`make_item_prosthetic`, the `mounted` in-hand
+state); the pride hammer passes its wielder's reagents to the victim three times in ten (`datums/elements/chemical_transfer.dm`
+whole, DV838). The possessed blade polls the ghosts for its spirit, a shade inside the blade that names itself and speaks, and a
+bible exorcises it (`datums/components/spirit_holding.dm` whole; DV839, and DV841: the polled ghost's key moves into the shade). The carp-sie plushie blesses a priest with the carp's
+friendship (`datums/components/faction_granter.dm` whole). The sinister shard conjures the vorpal scythe, which bites a reaper who
+sheathes it hungry, is sated by a hit and empowered by the death knell (a right click on a head: the beheading, the haunted head
+of a mindless victim, the morbid reaper's mood; `chaplain_vorpal_scythe.dm` whole, DV840). Found stale: the psyker's psychic wall
+(`psyker.dm:390`) was live already, with its forcefield. Left (not-translated.md section 269): the holy skateboard form, a
+skateboard that waits for the skateboards and their riding (LO18). Tests: core `NullRodFormsTests`; server `NullRodGameplayTests`
+(a joined chaplain picks the possessed blade from the radial, an observer becomes its spirit and speaks to him, he cuts a dummy,
+then picks the war hammer from a second null rod and hits with it).

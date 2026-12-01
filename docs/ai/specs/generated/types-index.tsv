@@ -18560,12 +18560,12 @@ proc	/datum/component/face_decal/splat	Initialize	code/datums/components/face_de
 proc	/datum/component/face_decal/splat	get_normal_overlay	code/datums/components/face_decal.dm:136		yes	full	proc
 proc	/datum/component/face_decal/splat	RegisterWithParent	code/datums/components/face_decal.dm:139		yes	full	proc
 proc	/datum/component/face_decal/splat	UnregisterFromParent	code/datums/components/face_decal.dm:145		yes	full	proc
-type	/datum/component/faction_granter	/datum/component	code/datums/components/faction_granter.dm:9	inert	datum_component_faction_granter	0	0
-proc	/datum/component/faction_granter	Initialize	code/datums/components/faction_granter.dm:19	faction_to_grant,holy_role_required,grant_message	no	-	proc
-proc	/datum/component/faction_granter	RegisterWithParent	code/datums/components/faction_granter.dm:28		no	-	proc
-proc	/datum/component/faction_granter	UnregisterFromParent	code/datums/components/faction_granter.dm:32		no	-	proc
-proc	/datum/component/faction_granter	on_examine	code/datums/components/faction_granter.dm:36	source,user,examine_list	no	-	proc root
-proc	/datum/component/faction_granter	on_self_attack	code/datums/components/faction_granter.dm:44	source,user	no	-	proc root
+type	/datum/component/faction_granter	/datum/component	code/datums/components/faction_granter.dm:9	live	datum_component_faction_granter	1	0
+proc	/datum/component/faction_granter	Initialize	code/datums/components/faction_granter.dm:19	faction_to_grant,holy_role_required,grant_message	yes	full	proc
+proc	/datum/component/faction_granter	RegisterWithParent	code/datums/components/faction_granter.dm:28		yes	full	proc
+proc	/datum/component/faction_granter	UnregisterFromParent	code/datums/components/faction_granter.dm:32		yes	full	proc
+proc	/datum/component/faction_granter	on_examine	code/datums/components/faction_granter.dm:36	source,user,examine_list	yes	full	proc root
+proc	/datum/component/faction_granter	on_self_attack	code/datums/components/faction_granter.dm:44	source,user	yes	full	proc root
 type	/datum/component/fertile_egg	/datum/component	code/datums/components/fertile_egg.dm:12	live	datum_component_fertile_egg	1	0
 proc	/datum/component/fertile_egg	Initialize	code/datums/components/fertile_egg.dm:35	embryo_type,minimum_growth_rate,maximum_growth_rate,total_growth_required,current_growth,location_allowlist,spoilable,examine_message,post_hatch	yes	full	proc
 proc	/datum/component/fertile_egg	Destroy	code/datums/components/fertile_egg.dm:51		yes	full	proc
@@ -20109,21 +20109,21 @@ type	/datum/component/spinny	/datum/component	code/datums/components/spinny.dm:7
 proc	/datum/component/spinny	Initialize	code/datums/components/spinny.dm:13	steps,reverse	yes	full	proc
 proc	/datum/component/spinny	Destroy	code/datums/components/spinny.dm:21	force	yes	full	proc
 proc	/datum/component/spinny	process	code/datums/components/spinny.dm:25	seconds_per_tick	yes	full	proc
-type	/datum/component/spirit_holding	/datum/component	code/datums/components/spirit_holding.dm:8	inert	datum_component_spirit_holding	0	0
-proc	/datum/component/spirit_holding	Initialize	code/datums/components/spirit_holding.dm:18	soul_to_bind,awakener,allow_renaming,allow_channeling,allow_exorcism	no	-	proc
-proc	/datum/component/spirit_holding	Destroy	code/datums/components/spirit_holding.dm:27	force	no	-	proc
-proc	/datum/component/spirit_holding	RegisterWithParent	code/datums/components/spirit_holding.dm:32		no	-	proc
-proc	/datum/component/spirit_holding	UnregisterFromParent	code/datums/components/spirit_holding.dm:37		no	-	proc
-proc	/datum/component/spirit_holding	on_examine	code/datums/components/spirit_holding.dm:41	source,user,examine_list	no	-	proc root
-proc	/datum/component/spirit_holding	on_attack_self	code/datums/components/spirit_holding.dm:49	source,user	no	-	proc root
-proc	/datum/component/spirit_holding	get_ghost	code/datums/components/spirit_holding.dm:53	user	no	-	proc root
-proc	/datum/component/spirit_holding	affix_spirit	code/datums/components/spirit_holding.dm:80	awakener,ghost	no	-	proc root
-proc	/datum/component/spirit_holding	bind_the_soule	code/datums/components/spirit_holding.dm:106	chosen_spirit,awakener,name_override	no	-	proc root
-proc	/datum/component/spirit_holding	custom_name	code/datums/components/spirit_holding.dm:122	awakener,iteration	no	-	proc root
-proc	/datum/component/spirit_holding	block_buckle_message	code/datums/components/spirit_holding.dm:132	source,user,direction	no	-	proc root
-proc	/datum/component/spirit_holding	on_bible_smacked	code/datums/components/spirit_holding.dm:136	source,user	no	-	proc root
-proc	/datum/component/spirit_holding	attempt_exorcism	code/datums/components/spirit_holding.dm:147	exorcist	no	-	proc root
-proc	/datum/component/spirit_holding	on_destroy	code/datums/components/spirit_holding.dm:166	source	no	-	proc root
+type	/datum/component/spirit_holding	/datum/component	code/datums/components/spirit_holding.dm:8	live	datum_component_spirit_holding	1	0
+proc	/datum/component/spirit_holding	Initialize	code/datums/components/spirit_holding.dm:18	soul_to_bind,awakener,allow_renaming,allow_channeling,allow_exorcism	yes	full	proc
+proc	/datum/component/spirit_holding	Destroy	code/datums/components/spirit_holding.dm:27	force	yes	full	proc
+proc	/datum/component/spirit_holding	RegisterWithParent	code/datums/components/spirit_holding.dm:32		yes	full	proc
+proc	/datum/component/spirit_holding	UnregisterFromParent	code/datums/components/spirit_holding.dm:37		yes	full	proc
+proc	/datum/component/spirit_holding	on_examine	code/datums/components/spirit_holding.dm:41	source,user,examine_list	yes	full	proc root
+proc	/datum/component/spirit_holding	on_attack_self	code/datums/components/spirit_holding.dm:49	source,user	yes	full	proc root
+proc	/datum/component/spirit_holding	get_ghost	code/datums/components/spirit_holding.dm:53	user	yes	full	proc root
+proc	/datum/component/spirit_holding	affix_spirit	code/datums/components/spirit_holding.dm:80	awakener,ghost	yes	full	proc root
+proc	/datum/component/spirit_holding	bind_the_soule	code/datums/components/spirit_holding.dm:106	chosen_spirit,awakener,name_override	yes	full	proc root
+proc	/datum/component/spirit_holding	custom_name	code/datums/components/spirit_holding.dm:122	awakener,iteration	yes	full	proc root
+proc	/datum/component/spirit_holding	block_buckle_message	code/datums/components/spirit_holding.dm:132	source,user,direction	yes	full	proc root
+proc	/datum/component/spirit_holding	on_bible_smacked	code/datums/components/spirit_holding.dm:136	source,user	yes	full	proc root
+proc	/datum/component/spirit_holding	attempt_exorcism	code/datums/components/spirit_holding.dm:147	exorcist	yes	full	proc root
+proc	/datum/component/spirit_holding	on_destroy	code/datums/components/spirit_holding.dm:166	source	yes	full	proc root
 type	/datum/component/splat	/datum/component	code/datums/components/splat.dm:3	live	datum_component_splat	1	0
 proc	/datum/component/splat	Initialize	code/datums/components/splat.dm:17	icon_state,layer,memory_type,smudge_type,moodlet_type,splat_color,hit_callback	yes	full	proc
 proc	/datum/component/splat	Destroy	code/datums/components/splat.dm:38		yes	full	proc
@@ -23860,11 +23860,11 @@ proc	/datum/element/chain_lightning_attack	Attach	code/datums/elements/chain_lig
 proc	/datum/element/chain_lightning_attack	Detach	code/datums/elements/chain_lightning_attack.dm:22	source	no	-	proc
 proc	/datum/element/chain_lightning_attack	try_chain	code/datums/elements/chain_lightning_attack.dm:26	source,hit,user	no	-	proc root
 proc	/datum/element/chain_lightning_attack	do_chain	code/datums/elements/chain_lightning_attack.dm:33	source,next_target,last_target,dont_hit	no	-	proc root
-type	/datum/element/chemical_transfer	/datum/element	code/datums/elements/chemical_transfer.dm:15	inert	datum_element_chemical_transfer	0	0
-proc	/datum/element/chemical_transfer	Attach	code/datums/elements/chemical_transfer.dm:24	target,attacker_message,victim_message,transfer_prob	no	-	proc
-proc	/datum/element/chemical_transfer	Detach	code/datums/elements/chemical_transfer.dm:34	target	no	-	proc
-proc	/datum/element/chemical_transfer	on_examine	code/datums/elements/chemical_transfer.dm:39	target,user,examine_list	no	-	proc root
-proc	/datum/element/chemical_transfer	on_attack	code/datums/elements/chemical_transfer.dm:54	target,transfer_victim,transfer_attacker	no	-	proc root
+type	/datum/element/chemical_transfer	/datum/element	code/datums/elements/chemical_transfer.dm:15	live	datum_element_chemical_transfer	1	0
+proc	/datum/element/chemical_transfer	Attach	code/datums/elements/chemical_transfer.dm:24	target,attacker_message,victim_message,transfer_prob	yes	full	proc
+proc	/datum/element/chemical_transfer	Detach	code/datums/elements/chemical_transfer.dm:34	target	yes	full	proc
+proc	/datum/element/chemical_transfer	on_examine	code/datums/elements/chemical_transfer.dm:39	target,user,examine_list	yes	full	proc root
+proc	/datum/element/chemical_transfer	on_attack	code/datums/elements/chemical_transfer.dm:54	target,transfer_victim,transfer_attacker	yes	full	proc root
 type	/datum/element/chewable	/datum/element	code/datums/elements/chewable.dm:4	live	datum_element_chewable	1	0
 proc	/datum/element/chewable	Attach	code/datums/elements/chewable.dm:17	target,metabolization_amount,slots_to_check	yes	full	proc
 proc	/datum/element/chewable	Detach	code/datums/elements/chewable.dm:36	source,force	yes	full	proc
@@ -69511,8 +69511,8 @@ proc	/obj/item/toy/plush/carpplushie/dehy_carp	suicide_act	code/game/objects/ite
 proc	/obj/item/toy/plush/carpplushie/dehy_carp	spawn_carp	code/game/objects/items/dehy_carp.dm:56		yes	full	proc root
 proc	/obj/item/toy/plush/carpplushie/dehy_carp	owner_deleted	code/game/objects/items/dehy_carp.dm:69	source	yes	full	proc root
 type	/obj/item/toy/plush/carpplushie/dehy_carp/peaceful	/obj/item/toy/plush/carpplushie/dehy_carp	code/game/objects/items/dehy_carp.dm:76	live	obj_item_toy_plush_carpplushie_dehy_carp_peaceful	0	0
-type	/obj/item/toy/plush/carpplushie/nullrod	/obj/item/toy/plush/carpplushie	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:595	inert	obj_item_toy_plush_carpplushie_nullrod	0	0
-proc	/obj/item/toy/plush/carpplushie/nullrod	Initialize	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:605	mapload	no	-	proc
+type	/obj/item/toy/plush/carpplushie/nullrod	/obj/item/toy/plush/carpplushie	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:595	live	obj_item_toy_plush_carpplushie_nullrod	1	0
+proc	/obj/item/toy/plush/carpplushie/nullrod	Initialize	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:605	mapload	yes	full	proc
 type	/obj/item/toy/plush/bubbleplush	/obj/item/toy/plush	code/game/objects/items/plushes.dm:409	live	obj_item_toy_plush_bubbleplush	0	0
 type	/obj/item/toy/plush/ratplush	/obj/item/toy/plush	code/game/objects/items/plushes.dm:417	live	obj_item_toy_plush_ratplush	1	0
 proc	/obj/item/toy/plush/ratplush	Moved	code/game/objects/items/plushes.dm:425	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
@@ -74393,9 +74393,9 @@ proc	/obj/item/organ/cyberimp/arm/toolkit	ui_action_click	code/modules/surgery/o
 type	/obj/item/organ/cyberimp/arm/toolkit/shard	/obj/item/organ/cyberimp/arm/toolkit	code/modules/mining/lavaland/mining_loot/cursed_katana.dm:9	live	obj_item_organ_cyberimp_arm_toolkit_shard	1	0
 proc	/obj/item/organ/cyberimp/arm/toolkit/shard	attack_self	code/modules/mining/lavaland/mining_loot/cursed_katana.dm:18	user,modifiers	yes	full	proc
 proc	/obj/item/organ/cyberimp/arm/toolkit/shard	screwdriver_act	code/modules/mining/lavaland/mining_loot/cursed_katana.dm:27	user,screwtool	yes	full	proc
-type	/obj/item/organ/cyberimp/arm/toolkit/shard/scythe	/obj/item/organ/cyberimp/arm/toolkit/shard	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:9	inert	obj_item_organ_cyberimp_arm_toolkit_shard_scythe	0	0
-proc	/obj/item/organ/cyberimp/arm/toolkit/shard/scythe	Initialize	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:14	mapload	no	-	proc
-proc	/obj/item/organ/cyberimp/arm/toolkit/shard/scythe	Retract	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:19		no	-	proc
+type	/obj/item/organ/cyberimp/arm/toolkit/shard/scythe	/obj/item/organ/cyberimp/arm/toolkit/shard	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:9	live	obj_item_organ_cyberimp_arm_toolkit_shard_scythe	1	0
+proc	/obj/item/organ/cyberimp/arm/toolkit/shard/scythe	Initialize	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:14	mapload	yes	full	proc
+proc	/obj/item/organ/cyberimp/arm/toolkit/shard/scythe	Retract	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:19		yes	full	proc
 type	/obj/item/organ/cyberimp/arm/toolkit/shard/katana	/obj/item/organ/cyberimp/arm/toolkit/shard	code/modules/mining/lavaland/mining_loot/cursed_katana.dm:31	live	obj_item_organ_cyberimp_arm_toolkit_shard_katana	1	0
 proc	/obj/item/organ/cyberimp/arm/toolkit/shard/katana	Retract	code/modules/mining/lavaland/mining_loot/cursed_katana.dm:35		yes	full	proc
 type	/obj/item/organ/cyberimp/arm/toolkit/gun	/obj/item/organ/cyberimp/arm/toolkit	code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:235	live	obj_item_organ_cyberimp_arm_toolkit_gun	1	0
@@ -81723,14 +81723,14 @@ type	/obj/item/instrument/piano_synth/headphones/spacepods	/obj/item/instrument/
 type	/obj/item/instrument/bilehorn	/obj/item/instrument	code/modules/mob/living/basic/lavaland/bileworm/bileworm_instrument.dm:2	live	obj_item_instrument_bilehorn	0	0
 type	/obj/item/brass_spear	/obj/item	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:787	inert	obj_item_brass_spear	0	0
 proc	/obj/item/brass_spear	Initialize	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:807	mapload	no	-	proc
-type	/obj/item/vorpalscythe	/obj/item	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:32	inert	obj_item_vorpalscythe	0	0
-proc	/obj/item/vorpalscythe	examine	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:65	user	no	-	proc
-proc	/obj/item/vorpalscythe	Initialize	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:79	mapload	no	-	proc
-proc	/obj/item/vorpalscythe	attack	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:86	target,user,modifiers,attack_modifiers	no	-	proc
-proc	/obj/item/vorpalscythe	pre_attack	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:95	target,user,modifiers,attack_modifiers	no	-	proc
-proc	/obj/item/vorpalscythe	attack_secondary	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:102	victim,user,params	no	-	proc
-proc	/obj/item/vorpalscythe	scythe_empowerment	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:172	potential_empowerment	no	-	proc root
-proc	/obj/item/vorpalscythe	scythe_empowerment_end	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:184		no	-	proc root
+type	/obj/item/vorpalscythe	/obj/item	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:32	live	obj_item_vorpalscythe	1	0
+proc	/obj/item/vorpalscythe	examine	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:65	user	yes	full	proc
+proc	/obj/item/vorpalscythe	Initialize	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:79	mapload	yes	full	proc
+proc	/obj/item/vorpalscythe	attack	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:86	target,user,modifiers,attack_modifiers	yes	full	proc
+proc	/obj/item/vorpalscythe	pre_attack	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:95	target,user,modifiers,attack_modifiers	yes	full	proc
+proc	/obj/item/vorpalscythe	attack_secondary	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:102	victim,user,params	yes	full	proc
+proc	/obj/item/vorpalscythe	scythe_empowerment	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:172	potential_empowerment	yes	full	proc root
+proc	/obj/item/vorpalscythe	scythe_empowerment_end	code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:184		yes	full	proc root
 type	/obj/item/secure_camera_console_pod	/obj/item	code/modules/jobs/job_types/station_trait/human_ai.dm:163	live	obj_item_secure_camera_console_pod	1	0
 proc	/obj/item/secure_camera_console_pod	attack_self	code/modules/jobs/job_types/station_trait/human_ai.dm:171	user,modifiers	yes	full	proc
 type	/obj/item/language_manual	/obj/item	code/modules/language/_language_manuals.dm:2	live	obj_item_language_manual	1	0

@@ -1832,9 +1832,9 @@ public partial class datum_component_face_decal_splat
     public Type mood_event_type; // tg: code/datums/components/face_decal.dm:124
 }
 
-// tg: code/datums/components/faction_granter.dm:9
-[DmPath("/datum/component/faction_granter"), DmGeneratedOnly, DmInert]
-public partial class datum_component_faction_granter : datum_component
+// tg: code/datums/components/faction_granter.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/component/faction_granter")]
+public partial class datum_component_faction_granter
 {
     public object faction_to_grant; // tg: code/datums/components/faction_granter.dm:11
     public object holy_role_required; // tg: code/datums/components/faction_granter.dm:13
@@ -3966,9 +3966,9 @@ public partial class datum_component_spinny
     }
 }
 
-// tg: code/datums/components/spirit_holding.dm:8
-[DmPath("/datum/component/spirit_holding"), DmGeneratedOnly, DmInert]
-public partial class datum_component_spirit_holding : datum_component
+// tg: code/datums/components/spirit_holding.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/component/spirit_holding")]
+public partial class datum_component_spirit_holding
 {
     public float attempting_awakening = 0; // tg: code/datums/components/spirit_holding.dm:8
     public float allow_renaming = 1; // tg: code/datums/components/spirit_holding.dm:10

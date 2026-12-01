@@ -12,8 +12,7 @@ namespace Anomaly.Core.Tg;
 // Gaps TP1 (D333's station order: the bridge's teleporter): the whole file. The teleporter hub (the walk-in pad that sends what
 // bumps it to the console's target, its accuracy from its matter bins, the uncalibrated jump's fly mutation) and the teleporter
 // station (linking its hub and console at the map load, engaged by hand, linked to other stations by a multitool for the gate
-// regime). Deviation: in Moth Week tg turns an uncalibrated jumper into a moth; the moth species is not ported yet, so the fly
-// stands in (not-translated.md). The var blocks are generated (D111).
+// regime); in Moth Week the uncalibrated jump makes a moth instead of a fly. The var blocks are generated (D111).
 
 // tg: code/game/machinery/teleporter.dm:6
 public partial class obj_machinery_teleport_hub : obj_machinery_teleport
@@ -138,8 +137,8 @@ public partial class obj_machinery_teleport_hub : obj_machinery_teleport
             if (!Dm.truthy(Dm.bitand(human.mob_biotypes, Dm.bitor(Dm.bitor(Dm.bitor(MOB_ROBOTIC, MOB_MINERAL), MOB_UNDEAD), MOB_SPIRIT))))
             {
                 Type species_to_transform = typeof(datum_species_fly);
-                // tg: if(check_holidays(MOTH_WEEK)) species_to_transform = /datum/species/moth
-                // DEFERRED (not-translated.md): the moth species is not ported, so in Moth Week the fly stands in.
+                if (Dm.truthy(check_holidays(MOTH_WEEK)))
+                    species_to_transform = typeof(datum_species_moth);
                 if (human.dna != null && !Dm.eq((human.dna.species as datum_species)?.id, Dm.initial(species_to_transform, (datum_species s) => s.id)))
                 {
                     to_chat(M, span_hear(I18n.T("You hear a buzzing in your ears.")));

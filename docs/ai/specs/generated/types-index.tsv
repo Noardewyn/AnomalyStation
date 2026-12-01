@@ -18353,22 +18353,22 @@ proc	/datum/component/damage_chain	Destroy	code/datums/components/damage_chain.d
 proc	/datum/component/damage_chain	end_beam	code/datums/components/damage_chain.dm:73		yes	full	proc root
 proc	/datum/component/damage_chain	process	code/datums/components/damage_chain.dm:77	seconds_per_tick	yes	full	proc
 proc	/datum/component/damage_chain	reset_feedback	code/datums/components/damage_chain.dm:110		yes	full	proc root
-type	/datum/component/dart_insert	/datum/component	code/datums/components/dart_insert.dm:10	inert	datum_component_dart_insert	0	0
-proc	/datum/component/dart_insert	Initialize	code/datums/components/dart_insert.dm:26	_casing_overlay_icon,_casing_overlay_icon_state,_projectile_overlay_icon,_projectile_overlay_icon_state,_modifier_getter	no	-	proc
-proc	/datum/component/dart_insert	RegisterWithParent	code/datums/components/dart_insert.dm:35		no	-	proc
-proc	/datum/component/dart_insert	UnregisterFromParent	code/datums/components/dart_insert.dm:40		no	-	proc
-proc	/datum/component/dart_insert	on_preattack	code/datums/components/dart_insert.dm:49	source,target,user,modifiers	no	-	proc root
-proc	/datum/component/dart_insert	on_reskin	code/datums/components/dart_insert.dm:63	source,skin	no	-	proc root
-proc	/datum/component/dart_insert	add_to_dart	code/datums/components/dart_insert.dm:67	dart,user	no	-	proc root
-proc	/datum/component/dart_insert	remove_from_dart	code/datums/components/dart_insert.dm:91	dart,projectile,user	no	-	proc root
-proc	/datum/component/dart_insert	on_dart_attack_self	code/datums/components/dart_insert.dm:110	source,user	no	-	proc root
-proc	/datum/component/dart_insert	on_dart_examine_more	code/datums/components/dart_insert.dm:114	source,user,examine_list	no	-	proc root
-proc	/datum/component/dart_insert	on_leave_dart	code/datums/components/dart_insert.dm:118		no	-	proc root
-proc	/datum/component/dart_insert	on_spawn_drop	code/datums/components/dart_insert.dm:122	source,new_casing	no	-	proc root
-proc	/datum/component/dart_insert	on_casing_update_overlays	code/datums/components/dart_insert.dm:127	source,new_overlays	no	-	proc root
-proc	/datum/component/dart_insert	on_projectile_update_overlays	code/datums/components/dart_insert.dm:131	source,new_overlays	no	-	proc root
-proc	/datum/component/dart_insert	apply_var_modifiers	code/datums/components/dart_insert.dm:135	projectile	no	-	proc root
-proc	/datum/component/dart_insert	remove_var_modifiers	code/datums/components/dart_insert.dm:148	projectile	no	-	proc root
+type	/datum/component/dart_insert	/datum/component	code/datums/components/dart_insert.dm:10	live	datum_component_dart_insert	1	0
+proc	/datum/component/dart_insert	Initialize	code/datums/components/dart_insert.dm:26	_casing_overlay_icon,_casing_overlay_icon_state,_projectile_overlay_icon,_projectile_overlay_icon_state,_modifier_getter	yes	full	proc
+proc	/datum/component/dart_insert	RegisterWithParent	code/datums/components/dart_insert.dm:35		yes	full	proc
+proc	/datum/component/dart_insert	UnregisterFromParent	code/datums/components/dart_insert.dm:40		yes	full	proc
+proc	/datum/component/dart_insert	on_preattack	code/datums/components/dart_insert.dm:49	source,target,user,modifiers	yes	full	proc root
+proc	/datum/component/dart_insert	on_reskin	code/datums/components/dart_insert.dm:63	source,skin	yes	full	proc root
+proc	/datum/component/dart_insert	add_to_dart	code/datums/components/dart_insert.dm:67	dart,user	yes	full	proc root
+proc	/datum/component/dart_insert	remove_from_dart	code/datums/components/dart_insert.dm:91	dart,projectile,user	yes	full	proc root
+proc	/datum/component/dart_insert	on_dart_attack_self	code/datums/components/dart_insert.dm:110	source,user	yes	full	proc root
+proc	/datum/component/dart_insert	on_dart_examine_more	code/datums/components/dart_insert.dm:114	source,user,examine_list	yes	full	proc root
+proc	/datum/component/dart_insert	on_leave_dart	code/datums/components/dart_insert.dm:118		yes	full	proc root
+proc	/datum/component/dart_insert	on_spawn_drop	code/datums/components/dart_insert.dm:122	source,new_casing	yes	full	proc root
+proc	/datum/component/dart_insert	on_casing_update_overlays	code/datums/components/dart_insert.dm:127	source,new_overlays	yes	full	proc root
+proc	/datum/component/dart_insert	on_projectile_update_overlays	code/datums/components/dart_insert.dm:131	source,new_overlays	yes	full	proc root
+proc	/datum/component/dart_insert	apply_var_modifiers	code/datums/components/dart_insert.dm:135	projectile	yes	full	proc root
+proc	/datum/component/dart_insert	remove_var_modifiers	code/datums/components/dart_insert.dm:148	projectile	yes	full	proc root
 type	/datum/component/deadchat_control	/datum/component	code/datums/components/deadchat_control.dm:8	live	datum_component_deadchat_control	1	0
 proc	/datum/component/deadchat_control	Initialize	code/datums/components/deadchat_control.dm:27	_deadchat_mode,_inputs,_input_cooldown,_on_removal	yes	full	proc
 proc	/datum/component/deadchat_control	Destroy	code/datums/components/deadchat_control.dm:56	force	yes	full	proc
@@ -20307,15 +20307,15 @@ proc	/datum/component/tameable	try_tame	code/datums/components/tameable.dm:30	so
 proc	/datum/component/tameable	already_friends	code/datums/components/tameable.dm:49	potential_friend	yes	full	proc root
 proc	/datum/component/tameable	on_tame	code/datums/components/tameable.dm:56	source,tamer,food,inform_tamer	yes	full	proc root
 proc	/datum/component/tameable	rename_pet	code/datums/components/tameable.dm:74	animal,tamer	yes	full	proc root
-type	/datum/component/tattoo	/datum/component	code/datums/components/tattoo.dm:10	inert	datum_component_tattoo	0	0
-proc	/datum/component/tattoo	Initialize	code/datums/components/tattoo.dm:12	tattoo_description	no	-	proc
-proc	/datum/component/tattoo	Destroy	code/datums/components/tattoo.dm:28	force	no	-	proc
-proc	/datum/component/tattoo	RegisterWithParent	code/datums/components/tattoo.dm:37		no	-	proc
-proc	/datum/component/tattoo	UnregisterFromParent	code/datums/components/tattoo.dm:40		no	-	proc
-proc	/datum/component/tattoo	on_examine	code/datums/components/tattoo.dm:43	source,user,examine_list	no	-	proc root
-proc	/datum/component/tattoo	setup_tatted_owner	code/datums/components/tattoo.dm:47	new_owner	no	-	proc root
-proc	/datum/component/tattoo	clear_tatted_owner	code/datums/components/tattoo.dm:50	old_owner	no	-	proc root
-proc	/datum/component/tattoo	on_bodypart_owner_examine	code/datums/components/tattoo.dm:53	bodypart_owner,user,examine_list	no	-	proc root
+type	/datum/component/tattoo	/datum/component	code/datums/components/tattoo.dm:10	live	datum_component_tattoo	1	0
+proc	/datum/component/tattoo	Initialize	code/datums/components/tattoo.dm:12	tattoo_description	yes	full	proc
+proc	/datum/component/tattoo	Destroy	code/datums/components/tattoo.dm:28	force	yes	full	proc
+proc	/datum/component/tattoo	RegisterWithParent	code/datums/components/tattoo.dm:37		yes	full	proc
+proc	/datum/component/tattoo	UnregisterFromParent	code/datums/components/tattoo.dm:40		yes	full	proc
+proc	/datum/component/tattoo	on_examine	code/datums/components/tattoo.dm:43	source,user,examine_list	yes	full	proc root
+proc	/datum/component/tattoo	setup_tatted_owner	code/datums/components/tattoo.dm:47	new_owner	yes	full	proc root
+proc	/datum/component/tattoo	clear_tatted_owner	code/datums/components/tattoo.dm:50	old_owner	yes	full	proc root
+proc	/datum/component/tattoo	on_bodypart_owner_examine	code/datums/components/tattoo.dm:53	bodypart_owner,user,examine_list	yes	full	proc root
 type	/datum/component/technointrovert	/datum/component	code/datums/components/technointrovert.dm:3	inert	datum_component_technointrovert	0	0
 proc	/datum/component/technointrovert	Initialize	code/datums/components/technointrovert.dm:9	whitelist,message	no	-	proc
 proc	/datum/component/technointrovert	RegisterWithParent	code/datums/components/technointrovert.dm:16		no	-	proc
@@ -21991,7 +21991,7 @@ type	/datum/crafting_recipe/bone_rod	/datum/crafting_recipe	code/datums/componen
 type	/datum/crafting_recipe/sinew_line	/datum/crafting_recipe	code/datums/components/crafting/tools.dm:70	live	datum_crafting_recipe_sinew_line	0	0
 type	/datum/crafting_recipe/bone_hook	/datum/crafting_recipe	code/datums/components/crafting/tools.dm:77	live	datum_crafting_recipe_bone_hook	0	0
 type	/datum/crafting_recipe/shuttle_blueprints	/datum/crafting_recipe	code/datums/components/crafting/tools.dm:84	live	datum_crafting_recipe_shuttle_blueprints	1	0
-proc	/datum/crafting_recipe/shuttle_blueprints	check_tools	code/datums/components/crafting/tools.dm:104	user,collected_tools,final_check	yes	partial	proc
+proc	/datum/crafting_recipe/shuttle_blueprints	check_tools	code/datums/components/crafting/tools.dm:104	user,collected_tools,final_check	yes	full	proc
 type	/datum/crafting_recipe/makeshift_radio_jammer	/datum/crafting_recipe	code/datums/components/crafting/tools.dm:113	live	datum_crafting_recipe_makeshift_radio_jammer	0	0
 type	/datum/crafting_recipe/jaws_of_recovery	/datum/crafting_recipe	code/datums/components/crafting/tools.dm:123	inert	datum_crafting_recipe_jaws_of_recovery	0	0
 proc	/datum/crafting_recipe/jaws_of_recovery	New	code/datums/components/crafting/tools.dm:134		no	-	proc
@@ -54597,10 +54597,10 @@ proc	/mob/living/basic/festivus	attack_hand	code/modules/mob/living/basic/festiv
 type	/mob/living/basic/revolutionary	/mob/living/basic	code/modules/mob/living/basic/revolutionary.dm:2	live	mob_living_basic_revolutionary	1	0
 proc	/mob/living/basic/revolutionary	Initialize	code/modules/mob/living/basic/revolutionary.dm:75	mapload	yes	full	proc
 proc	/mob/living/basic/revolutionary	get_unconscious_appearance	code/modules/mob/living/basic/revolutionary.dm:110		yes	full	proc
-type	/mob/living/basic/tree	/mob/living/basic	code/modules/mob/living/basic/tree.dm:2	inert	mob_living_basic_tree	0	0
-proc	/mob/living/basic/tree	Initialize	code/modules/mob/living/basic/tree.dm:55	mapload	no	-	proc
-proc	/mob/living/basic/tree	Life	code/modules/mob/living/basic/tree.dm:62	seconds_per_tick	no	-	proc
-proc	/mob/living/basic/tree	melee_attack	code/modules/mob/living/basic/tree.dm:78	target,modifiers,ignore_cooldown	no	-	proc
+type	/mob/living/basic/tree	/mob/living/basic	code/modules/mob/living/basic/tree.dm:2	live	mob_living_basic_tree	1	0
+proc	/mob/living/basic/tree	Initialize	code/modules/mob/living/basic/tree.dm:55	mapload	yes	full	proc
+proc	/mob/living/basic/tree	Life	code/modules/mob/living/basic/tree.dm:62	seconds_per_tick	yes	full	proc
+proc	/mob/living/basic/tree	melee_attack	code/modules/mob/living/basic/tree.dm:78	target,modifiers,ignore_cooldown	yes	full	proc
 type	/mob/living/basic/alien	/mob/living/basic	code/modules/mob/living/basic/alien/_alien.dm:2	live	mob_living_basic_alien	1	0
 proc	/mob/living/basic/alien	Initialize	code/modules/mob/living/basic/alien/_alien.dm:59	mapload	yes	full	proc
 proc	/mob/living/basic/alien	get_butt_sprite	code/modules/mob/living/basic/alien/_alien.dm:67		yes	full	proc
@@ -57361,12 +57361,12 @@ type	/obj/item/clothing/head/helmet/space/orange	/obj/item/clothing/head/helmet/
 type	/obj/item/clothing/head/helmet/chaplain	/obj/item/clothing/head/helmet	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:155	live	obj_item_clothing_head_helmet_chaplain	0	0
 type	/obj/item/clothing/head/helmet/chaplain/clock	/obj/item/clothing/head/helmet/chaplain	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:134	live	obj_item_clothing_head_helmet_chaplain_clock	0	0
 type	/obj/item/clothing/head/helmet/chaplain/cage	/obj/item/clothing/head/helmet/chaplain	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:180	live	obj_item_clothing_head_helmet_chaplain_cage	0	0
-type	/obj/item/clothing/head/helmet/chaplain/ancient	/obj/item/clothing/head/helmet/chaplain	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:188	inert	obj_item_clothing_head_helmet_chaplain_ancient	0	0
-proc	/obj/item/clothing/head/helmet/chaplain/ancient	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:193	mapload	no	-	proc
+type	/obj/item/clothing/head/helmet/chaplain/ancient	/obj/item/clothing/head/helmet/chaplain	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:188	live	obj_item_clothing_head_helmet_chaplain_ancient	1	0
+proc	/obj/item/clothing/head/helmet/chaplain/ancient	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:193	mapload	yes	full	proc
 type	/obj/item/clothing/head/helmet/chaplain/witchunter_hat	/obj/item/clothing/head/helmet/chaplain	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:210	live	obj_item_clothing_head_helmet_chaplain_witchunter_hat	0	0
 type	/obj/item/clothing/head/helmet/chaplain/adept	/obj/item/clothing/head/helmet/chaplain	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:218	live	obj_item_clothing_head_helmet_chaplain_adept	0	0
-type	/obj/item/clothing/head/helmet/chaplain/heretic	/obj/item/clothing/head/helmet/chaplain	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:262	inert	obj_item_clothing_head_helmet_chaplain_heretic	0	0
-proc	/obj/item/clothing/head/helmet/chaplain/heretic	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:269	mapload	no	-	proc
+type	/obj/item/clothing/head/helmet/chaplain/heretic	/obj/item/clothing/head/helmet/chaplain	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:262	live	obj_item_clothing_head_helmet_chaplain_heretic	1	0
+proc	/obj/item/clothing/head/helmet/chaplain/heretic	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:269	mapload	yes	full	proc
 type	/obj/item/clothing/head/changeling	/obj/item/clothing/head	code/modules/antagonists/changeling/powers/transform.dm:60	live	obj_item_clothing_head_changeling	1	0
 proc	/obj/item/clothing/head/changeling	attack_hand	code/modules/antagonists/changeling/powers/transform.dm:66	user,modifiers	yes	full	proc
 proc	/obj/item/clothing/head/changeling	attack_paw	code/modules/antagonists/changeling/powers/transform.dm:73	user,modifiers	yes	full	proc
@@ -58615,13 +58615,13 @@ type	/obj/item/clothing/suit/hooded/wintercoat/zipup	/obj/item/clothing/suit/hoo
 proc	/obj/item/clothing/suit/hooded/wintercoat/zipup	worn_overlays	code/modules/clothing/suits/wintercoats.dm:764	standing,isinhands,icon_file,bodyshape	yes	full	proc
 proc	/obj/item/clothing/suit/hooded/wintercoat/zipup	set_greyscale	code/modules/clothing/suits/wintercoats.dm:784	colors,new_config,new_worn_config,new_inhand_left,new_inhand_right	yes	full	proc
 proc	/obj/item/clothing/suit/hooded/wintercoat/zipup	on_hood_created	code/modules/clothing/suits/wintercoats.dm:792	hood	yes	full	proc
-type	/obj/item/clothing/suit/hooded/chaplainsuit	/obj/item/clothing/suit/hooded	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:31	inert	obj_item_clothing_suit_hooded_chaplainsuit	0	0
-proc	/obj/item/clothing/suit/hooded/chaplainsuit	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:33	mapload	no	-	proc
-type	/obj/item/clothing/suit/hooded/chaplainsuit/monkhabit	/obj/item/clothing/suit/hooded/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:87	inert	obj_item_clothing_suit_hooded_chaplainsuit_monkhabit	0	0
-type	/obj/item/clothing/suit/hooded/chaplain_hoodie	/obj/item/clothing/suit/hooded	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:285	inert	obj_item_clothing_suit_hooded_chaplain_hoodie	0	0
-proc	/obj/item/clothing/suit/hooded/chaplain_hoodie	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:296	mapload	no	-	proc
-type	/obj/item/clothing/suit/hooded/chaplain_hoodie/leader	/obj/item/clothing/suit/hooded/chaplain_hoodie	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:310	inert	obj_item_clothing_suit_hooded_chaplain_hoodie_leader	0	0
-type	/obj/item/clothing/suit/hooded/chaplain_hoodie/divine_archer	/obj/item/clothing/suit/hooded/chaplain_hoodie	code/modules/jobs/job_types/chaplain/chaplain_divine_archer.dm:15	inert	obj_item_clothing_suit_hooded_chaplain_hoodie_divine_archer	0	0
+type	/obj/item/clothing/suit/hooded/chaplainsuit	/obj/item/clothing/suit/hooded	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:31	live	obj_item_clothing_suit_hooded_chaplainsuit	1	0
+proc	/obj/item/clothing/suit/hooded/chaplainsuit	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:33	mapload	yes	full	proc
+type	/obj/item/clothing/suit/hooded/chaplainsuit/monkhabit	/obj/item/clothing/suit/hooded/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:87	live	obj_item_clothing_suit_hooded_chaplainsuit_monkhabit	0	0
+type	/obj/item/clothing/suit/hooded/chaplain_hoodie	/obj/item/clothing/suit/hooded	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:285	live	obj_item_clothing_suit_hooded_chaplain_hoodie	1	0
+proc	/obj/item/clothing/suit/hooded/chaplain_hoodie	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:296	mapload	yes	full	proc
+type	/obj/item/clothing/suit/hooded/chaplain_hoodie/leader	/obj/item/clothing/suit/hooded/chaplain_hoodie	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:310	live	obj_item_clothing_suit_hooded_chaplain_hoodie_leader	0	0
+type	/obj/item/clothing/suit/hooded/chaplain_hoodie/divine_archer	/obj/item/clothing/suit/hooded/chaplain_hoodie	code/modules/jobs/job_types/chaplain/chaplain_divine_archer.dm:15	live	obj_item_clothing_suit_hooded_chaplain_hoodie_divine_archer	0	0
 type	/obj/item/clothing/suit/hooded/explorer	/obj/item/clothing/suit/hooded	code/modules/mining/equipment/explorer_gear.dm:3	live	obj_item_clothing_suit_hooded_explorer	1	0
 proc	/obj/item/clothing/suit/hooded/explorer	get_general_color	code/modules/mining/equipment/explorer_gear.dm:21	base_icon	yes	full	proc
 proc	/obj/item/clothing/suit/hooded/explorer	Initialize	code/modules/mining/equipment/explorer_gear.dm:49	mapload	yes	full	proc
@@ -59126,32 +59126,32 @@ proc	/obj/item/clothing/suit/mothcoat/original	Initialize	code/modules/clothing/
 type	/obj/item/clothing/suit/mothcoat/winter	/obj/item/clothing/suit/mothcoat	code/modules/clothing/suits/moth.dm:28	live	obj_item_clothing_suit_mothcoat_winter	0	0
 type	/obj/item/clothing/suit/caution	/obj/item/clothing/suit	code/modules/clothing/suits/wetfloor.dm:2	live	obj_item_clothing_suit_caution	1	0
 proc	/obj/item/clothing/suit/caution	Initialize	code/modules/clothing/suits/wetfloor.dm:33	mapload	yes	full	proc
-type	/obj/item/clothing/suit/chaplainsuit	/obj/item/clothing/suit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:4	inert	obj_item_clothing_suit_chaplainsuit	0	0
-proc	/obj/item/clothing/suit/chaplainsuit	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:9	mapload	no	-	proc
-type	/obj/item/clothing/suit/chaplainsuit/armor	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:14	inert	obj_item_clothing_suit_chaplainsuit_armor	0	0
-type	/obj/item/clothing/suit/chaplainsuit/armor/studentuni	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:72	inert	obj_item_clothing_suit_chaplainsuit_armor_studentuni	0	0
-type	/obj/item/clothing/suit/chaplainsuit/armor/witchhunter	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:80	inert	obj_item_clothing_suit_chaplainsuit_armor_witchhunter	0	0
-type	/obj/item/clothing/suit/chaplainsuit/armor/clock	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:143	inert	obj_item_clothing_suit_chaplainsuit_armor_clock	0	0
-proc	/obj/item/clothing/suit/chaplainsuit/armor/clock	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:149	mapload	no	-	proc
-type	/obj/item/clothing/suit/chaplainsuit/armor/templar	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:168	inert	obj_item_clothing_suit_chaplainsuit_armor_templar	0	0
-proc	/obj/item/clothing/suit/chaplainsuit/armor/templar	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:174	mapload	no	-	proc
-type	/obj/item/clothing/suit/chaplainsuit/armor/ancient	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:198	inert	obj_item_clothing_suit_chaplainsuit_armor_ancient	0	0
-proc	/obj/item/clothing/suit/chaplainsuit/armor/ancient	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:204	mapload	no	-	proc
-type	/obj/item/clothing/suit/chaplainsuit/armor/adept	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:226	inert	obj_item_clothing_suit_chaplainsuit_armor_adept	0	0
-type	/obj/item/clothing/suit/chaplainsuit/armor/crusader	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:233	inert	obj_item_clothing_suit_chaplainsuit_armor_crusader	0	0
-proc	/obj/item/clothing/suit/chaplainsuit/armor/crusader	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:241	mapload	no	-	proc
-type	/obj/item/clothing/suit/chaplainsuit/armor/crusader/red	/obj/item/clothing/suit/chaplainsuit/armor/crusader	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:256	inert	obj_item_clothing_suit_chaplainsuit_armor_crusader_red	0	0
-type	/obj/item/clothing/suit/chaplainsuit/armor/crusader/blue	/obj/item/clothing/suit/chaplainsuit/armor/crusader	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:259	inert	obj_item_clothing_suit_chaplainsuit_armor_crusader_blue	0	0
-type	/obj/item/clothing/suit/chaplainsuit/armor/heretic	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:274	inert	obj_item_clothing_suit_chaplainsuit_armor_heretic	0	0
-proc	/obj/item/clothing/suit/chaplainsuit/armor/heretic	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:280	mapload	no	-	proc
-type	/obj/item/clothing/suit/chaplainsuit/holidaypriest	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:39	inert	obj_item_clothing_suit_chaplainsuit_holidaypriest	0	0
-type	/obj/item/clothing/suit/chaplainsuit/nun	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:47	inert	obj_item_clothing_suit_chaplainsuit_nun	0	0
-type	/obj/item/clothing/suit/chaplainsuit/habit	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:55	inert	obj_item_clothing_suit_chaplainsuit_habit	0	0
-type	/obj/item/clothing/suit/chaplainsuit/bishoprobe	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:64	inert	obj_item_clothing_suit_chaplainsuit_bishoprobe	0	0
-type	/obj/item/clothing/suit/chaplainsuit/monkrobeeast	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:108	inert	obj_item_clothing_suit_chaplainsuit_monkrobeeast	0	0
-type	/obj/item/clothing/suit/chaplainsuit/whiterobe	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:117	inert	obj_item_clothing_suit_chaplainsuit_whiterobe	0	0
-type	/obj/item/clothing/suit/chaplainsuit/clownpriest	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:125	inert	obj_item_clothing_suit_chaplainsuit_clownpriest	0	0
-type	/obj/item/clothing/suit/chaplainsuit/shrinehand	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:322	inert	obj_item_clothing_suit_chaplainsuit_shrinehand	0	0
+type	/obj/item/clothing/suit/chaplainsuit	/obj/item/clothing/suit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:4	live	obj_item_clothing_suit_chaplainsuit	1	0
+proc	/obj/item/clothing/suit/chaplainsuit	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:9	mapload	yes	full	proc
+type	/obj/item/clothing/suit/chaplainsuit/armor	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:14	live	obj_item_clothing_suit_chaplainsuit_armor	0	0
+type	/obj/item/clothing/suit/chaplainsuit/armor/studentuni	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:72	live	obj_item_clothing_suit_chaplainsuit_armor_studentuni	0	0
+type	/obj/item/clothing/suit/chaplainsuit/armor/witchhunter	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:80	live	obj_item_clothing_suit_chaplainsuit_armor_witchhunter	0	0
+type	/obj/item/clothing/suit/chaplainsuit/armor/clock	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:143	live	obj_item_clothing_suit_chaplainsuit_armor_clock	1	0
+proc	/obj/item/clothing/suit/chaplainsuit/armor/clock	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:149	mapload	yes	full	proc
+type	/obj/item/clothing/suit/chaplainsuit/armor/templar	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:168	live	obj_item_clothing_suit_chaplainsuit_armor_templar	1	0
+proc	/obj/item/clothing/suit/chaplainsuit/armor/templar	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:174	mapload	yes	full	proc
+type	/obj/item/clothing/suit/chaplainsuit/armor/ancient	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:198	live	obj_item_clothing_suit_chaplainsuit_armor_ancient	1	0
+proc	/obj/item/clothing/suit/chaplainsuit/armor/ancient	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:204	mapload	yes	full	proc
+type	/obj/item/clothing/suit/chaplainsuit/armor/adept	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:226	live	obj_item_clothing_suit_chaplainsuit_armor_adept	0	0
+type	/obj/item/clothing/suit/chaplainsuit/armor/crusader	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:233	live	obj_item_clothing_suit_chaplainsuit_armor_crusader	1	0
+proc	/obj/item/clothing/suit/chaplainsuit/armor/crusader	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:241	mapload	yes	full	proc
+type	/obj/item/clothing/suit/chaplainsuit/armor/crusader/red	/obj/item/clothing/suit/chaplainsuit/armor/crusader	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:256	live	obj_item_clothing_suit_chaplainsuit_armor_crusader_red	0	0
+type	/obj/item/clothing/suit/chaplainsuit/armor/crusader/blue	/obj/item/clothing/suit/chaplainsuit/armor/crusader	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:259	live	obj_item_clothing_suit_chaplainsuit_armor_crusader_blue	0	0
+type	/obj/item/clothing/suit/chaplainsuit/armor/heretic	/obj/item/clothing/suit/chaplainsuit/armor	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:274	live	obj_item_clothing_suit_chaplainsuit_armor_heretic	1	0
+proc	/obj/item/clothing/suit/chaplainsuit/armor/heretic	Initialize	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:280	mapload	yes	full	proc
+type	/obj/item/clothing/suit/chaplainsuit/holidaypriest	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:39	live	obj_item_clothing_suit_chaplainsuit_holidaypriest	0	0
+type	/obj/item/clothing/suit/chaplainsuit/nun	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:47	live	obj_item_clothing_suit_chaplainsuit_nun	0	0
+type	/obj/item/clothing/suit/chaplainsuit/habit	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:55	live	obj_item_clothing_suit_chaplainsuit_habit	0	0
+type	/obj/item/clothing/suit/chaplainsuit/bishoprobe	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:64	live	obj_item_clothing_suit_chaplainsuit_bishoprobe	0	0
+type	/obj/item/clothing/suit/chaplainsuit/monkrobeeast	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:108	live	obj_item_clothing_suit_chaplainsuit_monkrobeeast	0	0
+type	/obj/item/clothing/suit/chaplainsuit/whiterobe	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:117	live	obj_item_clothing_suit_chaplainsuit_whiterobe	0	0
+type	/obj/item/clothing/suit/chaplainsuit/clownpriest	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:125	live	obj_item_clothing_suit_chaplainsuit_clownpriest	0	0
+type	/obj/item/clothing/suit/chaplainsuit/shrinehand	/obj/item/clothing/suit/chaplainsuit	code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:322	live	obj_item_clothing_suit_chaplainsuit_shrinehand	0	0
 type	/obj/item/clothing/suit/mod	/obj/item/clothing/suit	code/modules/mod/mod_clothes.dm:22	live	obj_item_clothing_suit_mod	1	0
 proc	/obj/item/clothing/suit/mod	Initialize	code/modules/mod/mod_clothes.dm:41	mapload	yes	full	proc
 proc	/obj/item/clothing/suit/mod	handle_cerulean_modsuit	code/modules/mod/mod_clothes.dm:51	base_icon,key,greyscale_colors,physique	yes	skeleton	proc root
@@ -65919,12 +65919,12 @@ type	/obj/item/storage/pod/directional/north	/obj/item/storage/pod/directional	c
 type	/obj/item/storage/pod/directional/south	/obj/item/storage/pod/directional	code/modules/shuttle/mobile_port/variants/emergency/pods.dm:147	live	obj_item_storage_pod_directional_south	0	0
 type	/obj/item/storage/pod/directional/east	/obj/item/storage/pod/directional	code/modules/shuttle/mobile_port/variants/emergency/pods.dm:147	live	obj_item_storage_pod_directional_east	0	0
 type	/obj/item/storage/pod/directional/west	/obj/item/storage/pod/directional	code/modules/shuttle/mobile_port/variants/emergency/pods.dm:147	live	obj_item_storage_pod_directional_west	0	0
-type	/obj/item/tattoo_kit	/obj/item	code/datums/memory/tattoo_kit.dm:3	inert	obj_item_tattoo_kit	0	0
-proc	/obj/item/tattoo_kit	Initialize	code/datums/memory/tattoo_kit.dm:12	mapload	no	-	proc
-proc	/obj/item/tattoo_kit	add_context	code/datums/memory/tattoo_kit.dm:16	source,context,held_item,user	no	-	proc
-proc	/obj/item/tattoo_kit	examine	code/datums/memory/tattoo_kit.dm:22	tattoo_artist	no	-	proc
-proc	/obj/item/tattoo_kit	item_interaction	code/datums/memory/tattoo_kit.dm:30	user,ink_cart,modifiers	no	-	proc
-proc	/obj/item/tattoo_kit	attack	code/datums/memory/tattoo_kit.dm:47	tattoo_holder,tattoo_artist,modifiers,attack_modifiers	no	-	proc
+type	/obj/item/tattoo_kit	/obj/item	code/datums/memory/tattoo_kit.dm:3	live	obj_item_tattoo_kit	1	0
+proc	/obj/item/tattoo_kit	Initialize	code/datums/memory/tattoo_kit.dm:12	mapload	yes	full	proc
+proc	/obj/item/tattoo_kit	add_context	code/datums/memory/tattoo_kit.dm:16	source,context,held_item,user	yes	full	proc
+proc	/obj/item/tattoo_kit	examine	code/datums/memory/tattoo_kit.dm:22	tattoo_artist	yes	full	proc
+proc	/obj/item/tattoo_kit	item_interaction	code/datums/memory/tattoo_kit.dm:30	user,ink_cart,modifiers	yes	full	proc
+proc	/obj/item/tattoo_kit	attack	code/datums/memory/tattoo_kit.dm:47	tattoo_holder,tattoo_artist,modifiers,attack_modifiers	yes	full	proc
 type	/obj/item/implant	/obj/item	code/game/objects/items/implants/implant.dm:5	live	obj_item_implant	1	0
 proc	/obj/item/implant	activate	code/game/objects/items/implants/implant.dm:32		yes	full	proc root
 proc	/obj/item/implant	ui_action_click	code/game/objects/items/implants/implant.dm:35		yes	full	proc
@@ -76411,8 +76411,8 @@ type	/obj/item/vending_refill/clothing	/obj/item/vending_refill	code/modules/ven
 type	/obj/item/vending_refill/coffee	/obj/item/vending_refill	code/modules/vending/coffee.dm:33	live	obj_item_vending_refill_coffee	0	0
 type	/obj/item/vending_refill/cola	/obj/item/vending_refill	code/modules/vending/cola.dm:86	live	obj_item_vending_refill_cola	0	0
 type	/obj/item/vending_refill/cola/shamblers	/obj/item/vending_refill/cola	code/modules/vending/cola.dm:168	live	obj_item_vending_refill_cola_shamblers	0	0
-type	/obj/item/vending_refill/custom	/obj/item/vending_refill	code/modules/vending/custom.dm:317	inert	obj_item_vending_refill_custom	0	0
-proc	/obj/item/vending_refill/custom	get_part_rating	code/modules/vending/custom.dm:321		no	-	proc
+type	/obj/item/vending_refill/custom	/obj/item/vending_refill	code/modules/vending/custom.dm:317	live	obj_item_vending_refill_custom	1	0
+proc	/obj/item/vending_refill/custom	get_part_rating	code/modules/vending/custom.dm:321		yes	full	proc
 type	/obj/item/vending_refill/cytopro	/obj/item/vending_refill	code/modules/vending/cytopro.dm:34	live	obj_item_vending_refill_cytopro	0	0
 type	/obj/item/vending_refill/donksnackvendor	/obj/item/vending_refill	code/modules/vending/donk.dm:40	live	obj_item_vending_refill_donksnackvendor	0	0
 type	/obj/item/vending_refill/dinnerware	/obj/item/vending_refill	code/modules/vending/drinnerware.dm:74	live	obj_item_vending_refill_dinnerware	0	0
@@ -85409,8 +85409,8 @@ proc	/obj/machinery/vending	ui_act	code/modules/vending/vendor/ui_data.dm:138	ac
 proc	/obj/machinery/vending	_vend_greyscale	code/modules/vending/vendor/ui_data.dm:178	params,user,menu	yes	full	proc root
 type	/obj/machinery/vending/hotdog	/obj/machinery/vending	code/modules/vending/hotdog.dm:3	live	obj_machinery_vending_hotdog	1	0
 proc	/obj/machinery/vending/hotdog	on_dispense	code/modules/vending/hotdog.dm:54	vended_item,dispense_returned	yes	full	proc
-type	/obj/machinery/vending/hotdog/museum	/obj/machinery/vending/hotdog	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:162	inert	obj_machinery_vending_hotdog_museum	0	0
-proc	/obj/machinery/vending/hotdog/museum	Initialize	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:164	mapload	no	-	proc
+type	/obj/machinery/vending/hotdog/museum	/obj/machinery/vending/hotdog	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:162	live	obj_machinery_vending_hotdog_museum	1	0
+proc	/obj/machinery/vending/hotdog/museum	Initialize	code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:164	mapload	yes	full	proc
 type	/obj/machinery/vending/medical	/obj/machinery/vending	code/modules/vending/medical.dm:2	live	obj_machinery_vending_medical	0	1
 type	/obj/machinery/vending/medical/syndicate	/obj/machinery/vending/medical	code/modules/vending/medical.dm:50	live	obj_machinery_vending_medical_syndicate	0	0
 type	/obj/machinery/vending/medical/syndicate/cybersun	/obj/machinery/vending/medical/syndicate	code/modules/mapfluff/ruins/spaceruin_code/forgottenship.dm:17	live	obj_machinery_vending_medical_syndicate_cybersun	0	0
@@ -85441,28 +85441,28 @@ type	/obj/machinery/vending/cola/pwr_game	/obj/machinery/vending/cola	code/modul
 type	/obj/machinery/vending/cola/shamblers	/obj/machinery/vending/cola	code/modules/vending/cola.dm:145	live	obj_machinery_vending_cola_shamblers	1	0
 proc	/obj/machinery/vending/cola/shamblers	Initialize	code/modules/vending/cola.dm:171	mapload	yes	full	proc
 proc	/obj/machinery/vending/cola/shamblers	speak	code/modules/vending/cola.dm:175	message	yes	full	proc
-type	/obj/machinery/vending/custom	/obj/machinery/vending	code/modules/vending/custom.dm:5	inert	obj_machinery_vending_custom	0	0
-proc	/obj/machinery/vending/custom	on_deconstruction	code/modules/vending/custom.dm:23	disassembled	no	-	proc
-proc	/obj/machinery/vending/custom	add_context	code/modules/vending/custom.dm:44	source,context,held_item,user	no	-	proc
-proc	/obj/machinery/vending/custom	examine	code/modules/vending/custom.dm:61	user	no	-	proc
-proc	/obj/machinery/vending/custom	Exited	code/modules/vending/custom.dm:66	gone,direction	no	-	proc
-proc	/obj/machinery/vending/custom	loaded_items	code/modules/vending/custom.dm:79		no	-	proc root
-proc	/obj/machinery/vending/custom	canLoadItem	code/modules/vending/custom.dm:87	loaded_item,user,send_message	no	-	proc
-proc	/obj/machinery/vending/custom	loadingAttempt	code/modules/vending/custom.dm:102	inserted_item,user	no	-	proc
-proc	/obj/machinery/vending/custom	RefreshParts	code/modules/vending/custom.dm:123		no	-	proc
-proc	/obj/machinery/vending/custom	restock	code/modules/vending/custom.dm:128	canister	no	-	proc
-proc	/obj/machinery/vending/custom	post_restock	code/modules/vending/custom.dm:164	user,restocked	no	-	proc
-proc	/obj/machinery/vending/custom	crowbar_act	code/modules/vending/custom.dm:171	user,attack_item	no	-	proc
-proc	/obj/machinery/vending/custom	compartmentLoadAccessCheck	code/modules/vending/custom.dm:187	user	no	-	proc
-proc	/obj/machinery/vending/custom	item_interaction	code/modules/vending/custom.dm:196	user,attack_item,modifiers	no	-	proc
-proc	/obj/machinery/vending/custom	descformat	code/modules/vending/custom.dm:213	input,user	no	-	proc
-proc	/obj/machinery/vending/custom	collect_records_for_static_data	code/modules/vending/custom.dm:222	records,categories,premium	no	-	proc
-proc	/obj/machinery/vending/custom	ui_interact	code/modules/vending/custom.dm:251	user,ui	no	-	proc
-proc	/obj/machinery/vending/custom	ui_data	code/modules/vending/custom.dm:257	user	no	-	proc
-proc	/obj/machinery/vending/custom	vend	code/modules/vending/custom.dm:269	params,user,greyscale_colors	no	-	proc
-type	/obj/machinery/vending/custom/unbreakable	/obj/machinery/vending/custom	code/modules/vending/custom.dm:327	inert	obj_machinery_vending_custom_unbreakable	0	0
-type	/obj/machinery/vending/custom/greed	/obj/machinery/vending/custom	code/modules/vending/custom.dm:332	inert	obj_machinery_vending_custom_greed	0	0
-proc	/obj/machinery/vending/custom/greed	Initialize	code/modules/vending/custom.dm:341	mapload	no	-	proc
+type	/obj/machinery/vending/custom	/obj/machinery/vending	code/modules/vending/custom.dm:5	live	obj_machinery_vending_custom	1	0
+proc	/obj/machinery/vending/custom	on_deconstruction	code/modules/vending/custom.dm:23	disassembled	yes	full	proc
+proc	/obj/machinery/vending/custom	add_context	code/modules/vending/custom.dm:44	source,context,held_item,user	yes	full	proc
+proc	/obj/machinery/vending/custom	examine	code/modules/vending/custom.dm:61	user	yes	full	proc
+proc	/obj/machinery/vending/custom	Exited	code/modules/vending/custom.dm:66	gone,direction	yes	full	proc
+proc	/obj/machinery/vending/custom	loaded_items	code/modules/vending/custom.dm:79		yes	full	proc root
+proc	/obj/machinery/vending/custom	canLoadItem	code/modules/vending/custom.dm:87	loaded_item,user,send_message	yes	full	proc
+proc	/obj/machinery/vending/custom	loadingAttempt	code/modules/vending/custom.dm:102	inserted_item,user	yes	full	proc
+proc	/obj/machinery/vending/custom	RefreshParts	code/modules/vending/custom.dm:123		yes	full	proc
+proc	/obj/machinery/vending/custom	restock	code/modules/vending/custom.dm:128	canister	yes	full	proc
+proc	/obj/machinery/vending/custom	post_restock	code/modules/vending/custom.dm:164	user,restocked	yes	full	proc
+proc	/obj/machinery/vending/custom	crowbar_act	code/modules/vending/custom.dm:171	user,attack_item	yes	full	proc
+proc	/obj/machinery/vending/custom	compartmentLoadAccessCheck	code/modules/vending/custom.dm:187	user	yes	full	proc
+proc	/obj/machinery/vending/custom	item_interaction	code/modules/vending/custom.dm:196	user,attack_item,modifiers	yes	full	proc
+proc	/obj/machinery/vending/custom	descformat	code/modules/vending/custom.dm:213	input,user	yes	full	proc
+proc	/obj/machinery/vending/custom	collect_records_for_static_data	code/modules/vending/custom.dm:222	records,categories,premium	yes	full	proc
+proc	/obj/machinery/vending/custom	ui_interact	code/modules/vending/custom.dm:251	user,ui	yes	full	proc
+proc	/obj/machinery/vending/custom	ui_data	code/modules/vending/custom.dm:257	user	yes	full	proc
+proc	/obj/machinery/vending/custom	vend	code/modules/vending/custom.dm:269	params,user,greyscale_colors	yes	full	proc
+type	/obj/machinery/vending/custom/unbreakable	/obj/machinery/vending/custom	code/modules/vending/custom.dm:327	live	obj_machinery_vending_custom_unbreakable	0	0
+type	/obj/machinery/vending/custom/greed	/obj/machinery/vending/custom	code/modules/vending/custom.dm:332	live	obj_machinery_vending_custom_greed	1	0
+proc	/obj/machinery/vending/custom/greed	Initialize	code/modules/vending/custom.dm:341	mapload	yes	full	proc
 type	/obj/machinery/vending/cytopro	/obj/machinery/vending	code/modules/vending/cytopro.dm:2	live	obj_machinery_vending_cytopro	0	1
 type	/obj/machinery/vending/donksnack	/obj/machinery/vending	code/modules/vending/donk.dm:2	live	obj_machinery_vending_donksnack	0	0
 type	/obj/machinery/vending/dinnerware	/obj/machinery/vending	code/modules/vending/drinnerware.dm:2	live	obj_machinery_vending_dinnerware	0	1
@@ -85501,10 +85501,10 @@ type	/obj/machinery/vending/snack/orange	/obj/machinery/vending/snack	code/modul
 type	/obj/machinery/vending/snack/green	/obj/machinery/vending/snack	code/modules/vending/snack.dm:70	live	obj_machinery_vending_snack_green	0	0
 type	/obj/machinery/vending/snack/teal	/obj/machinery/vending/snack	code/modules/vending/snack.dm:74	live	obj_machinery_vending_snack_teal	0	0
 type	/obj/machinery/vending/sovietsoda	/obj/machinery/vending	code/modules/vending/sovietsoda.dm:2	live	obj_machinery_vending_sovietsoda	0	0
-type	/obj/machinery/vending/subtype_vendor	/obj/machinery/vending	code/modules/vending/subtype.dm:3	inert	obj_machinery_vending_subtype_vendor	0	0
-proc	/obj/machinery/vending/subtype_vendor	Initialize	code/modules/vending/subtype.dm:18	mapload,type_to_vend	no	-	proc
-proc	/obj/machinery/vending/subtype_vendor	RefreshParts	code/modules/vending/subtype.dm:24		no	-	proc
-proc	/obj/machinery/vending/subtype_vendor	attack_hand_secondary	code/modules/vending/subtype.dm:32	user,modifiers	no	-	proc
+type	/obj/machinery/vending/subtype_vendor	/obj/machinery/vending	code/modules/vending/subtype.dm:3	live	obj_machinery_vending_subtype_vendor	1	0
+proc	/obj/machinery/vending/subtype_vendor	Initialize	code/modules/vending/subtype.dm:18	mapload,type_to_vend	yes	full	proc
+proc	/obj/machinery/vending/subtype_vendor	RefreshParts	code/modules/vending/subtype.dm:24		yes	full	proc
+proc	/obj/machinery/vending/subtype_vendor	attack_hand_secondary	code/modules/vending/subtype.dm:32	user,modifiers	yes	full	proc
 type	/obj/machinery/vending/sustenance	/obj/machinery/vending	code/modules/vending/sustenance.dm:2	live	obj_machinery_vending_sustenance	1	1
 proc	/obj/machinery/vending/sustenance	interact	code/modules/vending/sustenance.dm:29	living_user	yes	full	proc
 type	/obj/machinery/vending/sustenance/labor_camp	/obj/machinery/vending/sustenance	code/modules/vending/sustenance.dm:47	live	obj_machinery_vending_sustenance_labor_camp	1	0

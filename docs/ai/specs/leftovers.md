@@ -71,7 +71,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO10 | Cuffable items: cuffing an item to the wrist (**done**, section 8) | 26 | 3 h | yes |
 | LO11 | The chaplain: the null rods' forms and the psyker's wall (**done**, section 8) | 23 | 3 h | yes |
 | LO12 | NtOS and photos: image files, printing, disks, the apps left (**done**, section 8) | 18 | 4 h | yes |
-| LO13 | Service: the holodeck, the holidays, crayons, toys, botany, the custom vendor, the tattoo kit | 19 | 4 h | yes |
+| LO13 | Service: the holodeck, the holidays, crayons, toys, botany, the custom vendor, the tattoo kit (**done**, section 8) | 19 | 4 h | yes |
 | LO14 | Station life and cargo: station traits, SSwardrobe, the flatpacker and mail sorter, the cargo packs | 20 | 4 h | yes |
 | LO15 | The creatures and their AI | 21 | 4 h | yes |
 | LO16 | Bodies and species: transformations, telekinesis, butchering, emotes | 34 | 4 h | yes |
@@ -940,3 +940,31 @@ the printout's pixels, the camera app, the messenger's photo, the records' previ
 live) and `PaperThroughCameraTests`; server `NtosPhotoGameplayTests` (a joined player scans a photo into his PDA and prints it from
 the file manager's window; the restock tracker's window lists a half-empty vendor) and the client's `NtosWindowsTests` (the
 messenger's photos, NanoPaint) and `PhotoClientTests` (a page's logo picture).
+
+**LO13, service (2026-12-01).** The custom vendor (`modules/vending/custom.dm` whole): an ID swipe links it to its owner's
+account (and unlinks it), the owner loads items that carry a custom price through its compartment (the hologram, the stack and
+the unpriced item refused with its spoken line, twenty at most), the products are keyed by tg's item hash (name, price, type) and
+drawn in tg's Vending window from the stored item's sprite (DV846), a buyer's account pays the owner's at the owner's price with
+the vendor's thanks and the bank card's message, the owner takes his own stock for free, the departmental card is refused, an
+unlinked vendor taken apart puts its stock in its canister (and a canister refills a new one), a linked one taken apart with a
+crowbar warns and blows up; the greed sect's consecrated vendor (its rite spawns it live now) and the indestructible one; the
+admins' subtype vendor (`vending/subtype.dm`) and the museum's hotdog vendor (`museum.dm:162`). The tattoo kit and the tattoo
+component (`datums/memory/tattoo_kit.dm`, `components/tattoo.dm`): a memory chosen in a list is engraved on the selected limb after
+five seconds, shown in the limb's examine and, uncovered, in its owner's, the limb counting as art; toner refills it. The spray
+can's paint in a face (the face decal, on suicide too) and its restyling of a robotic limb by tg's radial of the four augment
+styles; the crayon outline of a non-human copies its overlays; the crude shuttle blueprints' crayon check. The dart insert
+component (`components/dart_insert.dm` whole): a pen or a syringe pushed into a modified foam dart rides in its projectile with
+its overlays and its damage, speed, wounds and embedding, comes out by using the dart in hand and follows the dart a projectile
+drops. The holographic fish join the holodeck's spawned list (derezzed with the program, the suicide's user too); in Moth Week the
+uncalibrated teleporter makes a moth; the chapel's robes, hoodies and holy armours (`chaplain_costumes.dm` whole: the suit
+storage list, the armours' rustle and limb textures; the holodeck's chapel court has them live); the walking pine tree
+(`basic/tree.dm`: its oxygen, its knockdown). Found done already (stale): the morgue's creamatorium, the calendar's holidays, the
+bat's and the poster's April Fools' odds, the glowshroom's acid, the gene's reagent name (read from the type, DV309), 69 of the
+70 arcade prizes (the wheelys are LO18's). Left: the runic vendor (4: the wizard), a tray's hunter spiderlings (4: the spiders)
+and the jungle's seedling (3: creatures). `not-translated.md` lost 9 rows (sections 11, 101, 106, 117, 119, 137, 199, 244, 247)
+and narrowed three (sections 103, 119, 183); the inventory lost 14 LO13 items, reclassified three as stale and two as blocked.
+No converter change; DV846. Tests: core `ServiceTests` (the custom vendor linked, stocked, bought from at the owner's price,
+taken back free and emptied into its canister; a tattoo engraved, shown and hidden by a jumpsuit; a face sprayed and a robotic
+arm restyled; the blueprints' crayon check; a syringe in a foam dart and out; a sweep of the live types); server
+`CustomVendorGameplayTests` (a joined player stocks a custom vendor and another buys from its window drawn in her client, then a
+spray can paints her face in both clients).

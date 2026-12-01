@@ -54,9 +54,6 @@ Dm.Deferred	76	code/game/objects/items/charter.dm:60	B	2: admin: the charter's R
 Dm.Deferred	78	code/game/objects/items/plushes.dm:237	B	2: interface: achievements (SSachievements and its window; allowed by D359)		love: user.client.give_award(/datum/award/achievement/misc/rule8, user) (the achievements)	src/Core/Tg/game/objects/items/plushes.cs:273	
 Dm.Deferred	79	code/game/objects/items/cigarettes.dm:291	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_consume: cigarette_eaters and the achievement of 500 eaten cigarettes (awards not ported)	src/Core/Tg/game/objects/items/cigarettes.cs:294	
 Dm.Deferred	82	code/game/objects/items/puzzle_pieces.dm:266	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of a lit light (DEVIATION DV12)	src/Core/Tg/game/objects/items/puzzle_pieces.cs:248	
-Dm.Deferred	84	code/game/objects/items/crayons.dm:867	A	face_decal is live: the crayon's sprayed face	crayon leftovers	suicide_act: AddComponent(/datum/component/face_decal, ...): the sprayed face's overlay (the face decal component)	src/Core/Tg/game/objects/items/crayons.cs:725	LO13
-Dm.Deferred	85	code/game/objects/items/crayons.dm:925	A	face_decal is live: the crayon's sprayed face	crayon leftovers	use_on: AddComponent(/datum/component/face_decal, ...): the sprayed face's overlay (the face decal component)	src/Core/Tg/game/objects/items/crayons.cs:803	LO13
-Dm.Deferred	86	code/game/objects/items/crayons.dm:1022	A	robotic limbs are live (J5, P1): restyling them with a spray can	crayon leftovers	color_limb: restyling a robotic limb by a radial menu (with the robotic limbs, J5 and P1)	src/Core/Tg/game/objects/items/crayons.cs:912	LO13
 Dm.Deferred	87	code/game/objects/items/hand_items.dm:582	A	parriable_projectile is live: the hand item's parry	parry	Initialize: AddComponent(/datum/component/parriable_projectile) (parrying, M10+)	src/Core/Tg/game/objects/items/hand_items.cs:696	LO19
 Dm.Deferred	88	code/game/objects/items/toys.dm:1759	B	2: interface: achievements (SSachievements and its window; allowed by D359)		process_end: user.client.get_award_status and give_award(/datum/award/score/intento_score): the achievements (D332)	src/Core/Tg/game/objects/items/toys.cs:1595	
 Dm.Deferred	89	code/game/objects/items/tcg/tcg_machines.dm:189	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_name_chaser: icon2html of the card's flat icon, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg_machines.cs:227	
@@ -93,7 +90,6 @@ Dm.Deferred	159	code/game/objects/effects/decals/cleanable/blood.dm:122	C	DV12: 
 Dm.Deferred	160	code/game/objects/effects/decals/cleanable/blood.dm:743	C	DV12: emissives are the client's lighting (D24)		update_overlays: the emissive footprint of glowing blood (emissives, D24)	src/Core/Tg/game/objects/effects/decals/cleanable/blood.cs:685	
 Dm.Deferred	161	code/game/objects/effects/decals/cleanable/blood.dm:758	C	DV12: emissives are the client's lighting (D24)		update_overlays: the emissive footprint of glowing blood (emissives, D24)	src/Core/Tg/game/objects/effects/decals/cleanable/blood.cs:703	
 Dm.Deferred	162	code/game/objects/effects/decals/cleanable/blood.dm:773	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		examine: icon2html of the shoe, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/objects/effects/decals/cleanable/blood.cs:725	
-Dm.Deferred	163	code/game/objects/effects/decals/crayon.dm:60	A	the crayon outline of a non-human (copy_overlays)	crayon leftovers	create_outline: copy_overlays of an outlined non-human: only humans get an outline here (interact_with_atom)	src/Core/Tg/game/objects/effects/decals/crayon.cs:105	LO13
 Dm.Deferred	164	code/game/objects/effects/decals/crayon.dm:64	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		create_outline: the alpha mask of the flat icon (getFlatIcon of a whole mob, the chat icons gap, section 76): the chalk outline shows the body in the chalk's colour	src/Core/Tg/game/objects/effects/decals/crayon.cs:111	
 Dm.Deferred	166	code/game/gamemodes/objective.dm:665	B	2: admin: the type picker (pick_closest_path)		admin_edit: a custom steal target by type search (pick_closest_path, the admin type picker, D275)	src/Core/Tg/game/gamemodes/objective.cs:890	
 Dm.Deferred	168	code/game/machinery/lightswitch.dm:71	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the switch's glow (DEVIATION DV12)	src/Core/Tg/game/machinery/lightswitch.cs:94	
@@ -182,8 +178,6 @@ Dm.Deferred	270	code/modules/hallucination/station_message.dm:85	B	4: antag: her
 Dm.Deferred	271	code/modules/fishing/fish_mount.dm:56	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		load_trophy_fish: SSpersistence.load_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:62	
 Dm.Deferred	272	code/modules/fishing/fish_mount.dm:80	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		add_first_fish: SSpersistence.save_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:94	
 Dm.Deferred	273	code/modules/fishing/fish_mount.dm:137	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		add_fish: SSpersistence.save_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:176	
-Dm.Deferred	274	code/modules/fishing/fish/types/holographic.dm:28	A	the holodeck is live (RC1): the holographic fish	holodeck leftovers	Initialize: the holodeck computer's add_to_spawned (the holodeck)	src/Core/Tg/modules/fishing/fish/types/holographic.cs:31	LO13
-Dm.Deferred	275	code/modules/fishing/fish/types/holographic.dm:45	A	the holodeck is live: the holographic fish's suicide	holodeck leftovers	suicide_act: the holodeck computer's add_to_spawned of the user (the holodeck)	src/Core/Tg/modules/fishing/fish/types/holographic.cs:65	LO13
 Dm.Deferred	276	code/modules/transport/elevator/elev_panel.dm:392	C	DV12: emissives are the client's lighting (D24)		update_overlays: the panel's light mask emissive_appearance (DEVIATION DV12)	src/Core/Tg/modules/transport/elevator/elev_panel.cs:463	
 Dm.Deferred	277	code/modules/transport/elevator/elev_indicator.dm:156	C	DV12: emissives are the client's lighting (D24)		update_overlays: the display's emissive_appearance (DEVIATION DV12)	src/Core/Tg/modules/transport/elevator/elev_indicator.cs:173	
 Dm.Deferred	278	code/modules/keybindings/bindings_client.dm:70	B	2: interface: tg's keybinding datums (hotkeys)		keyDown: the keybinding datums bound to the key (prefs.key_bindings_by_key, GLOB.keybindings_by_name and their down(), which send the COMSIG_KB_* signals; client preferen	src/Core/Tg/modules/keybindings/bindings_client.cs:125	
@@ -355,7 +349,6 @@ Dm.Deferred	520	code/modules/reagents/chemistry/reagents/cat2_medicine_reagents.
 Dm.Deferred	521	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1091	B	4: antag: slaughter demon (blood crawl)		on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:845	
 Dm.Deferred	522	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:1096	B	4: antag: slaughter demon (blood crawl)		on_bloodcrawl_consumed: crawl.exit_blood_effect(source) (the blood crawl spell and the slaughter demon are not ported)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:852	
 Dm.Deferred	523	code/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.dm:3457	B	4: antag: heretic (dreams)		on_mob_metabolize: apply_status_effect(/datum/status_effect/grouped/heretic_dreams) (the heretic's dreams: the heretic is not ported, D333)	src/Core/Tg/modules/reagents/chemistry/reagents/drinks/alcohol_reagents.cs:2299	
-Dm.Deferred	524	code/modules/reagents/reagent_containers/syringes.dm:29	A	the dart_insert component: a syringe in a foam dart	toy leftovers	Initialize: AddComponent(/datum/component/dart_insert): a syringe loaded into a toy foam dart (toys, later)	src/Core/Tg/modules/reagents/reagent_containers/syringes.cs:26	LO13
 Dm.Deferred	525	code/modules/reagents/reagent_containers/pill.dm:401	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_consumption: the maintenance pill score (achievements, M10+)	src/Core/Tg/modules/reagents/reagent_containers/pill.cs:273	
 Dm.Deferred	531	code/modules/client/client_procs.dm:937	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:122	
 Dm.Deferred	532	code/modules/client/client_procs.dm:939	C	the BYOND skin and hub (rules 13)		client/Click: winset of the text bar's focus (the BYOND skin, not ported; the 3D client has its own input)	src/Core/Tg/modules/client/client_procs.click.cs:125	
@@ -915,7 +908,6 @@ not-translated s8		`code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic
 not-translated s10		`code/game/objects/structures/beds_chairs/chair.dm:106`	SITE	chair.dm:105 site				
 not-translated s10		`code/game/machinery/pipe/construction.dm:220`	B	2: verb panel/right-click verb menu (Invert Pipe GAME_VERB NotTranslated; the client has no verb menu)				
 not-translated s11		`code/datums/components/crafting/_crafting.dm:381`	B	4: per inert result type (GAP D112 in _crafting.cs:449, ends as the result types port)				
-not-translated s11		`code/datums/components/crafting/tools.dm:108`	A	crayons live; the crude shuttle blueprints' check_tools still NotTranslated	crayon crafting tool		crafting/tools.dm:108; datums/components/crafting/tools.cs	LO13
 not-translated s11		`code/game/objects/items/handcuffs.dm:236`, `pillow.dm:48`, `w	SITE	flashlight.dm:53, handcuffs.dm:227 and the other hosts' sites				
 not-translated s12		`code/controllers/subsystem/explosions.dm:47`	SITE	explosions.dm:47 site				
 not-translated s12		`code/controllers/subsystem/explosions.dm:375`	SITE	explosions.dm:375 site				
@@ -1162,13 +1154,12 @@ not-translated s99		`code/game/turfs/open/floor/glass.dm:51`	SITE	glass.dm:51 si
 not-translated s99		`code/game/turfs/closed/minerals.dm:216`	SITE	minerals.dm:216 site (emissive blocker DV12)				
 not-translated s100		`code/modules/mapping/mapping_helpers.dm:693`	A	area.contents lists turfs only (RULE-GAP, Builtin/area.builtin.cs); the engine's computed view is due	area contents view		mapping_helpers.dm:693; Builtin/area.builtin.cs, modules/mapping/mapping_helpers.cs	LO20
 not-translated s101		`code/datums/mind/_mind.dm:561`	SITE	_mind.dm:561 site (achievement)				
-not-translated s101		`code/datums/memory/tattoo_kit.dm`	A	tattoo kit and tattoo component still inert; memories ported	tattoo kit		datums/memory/tattoo_kit.dm, components/tattoo.dm; (not declared)	LO13
 not-translated s101		the memory callers of types that are not live: `antag.dm:145-170`, `_mind.dm:427	B	4: antagonists and other hosts' memory callers (revolution, brother, battlecruiser...)				
 not-translated s103		`code/modules/vending/vendor/_vending.dm:396`	C	DV12: vendor light mask emissive				
 not-translated s103		`code/modules/vending/vendor/tilting.dm:234`	SITE	tilting.dm:234 site (achievement)				
 not-translated s103		`code/modules/asset_cache/assets/vending.dm`	C	DV44: vending sprite sheet				
 not-translated s103		`code/modules/vending/wardrobes.dm:37`	SITE	wardrobes.dm:37 site (mothroach AI; mothroach live now)				
-not-translated s103		`code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/rui	A	custom vendor (players' stock and prices) still inert; economy ported. Runic vendor waits for 4: wizard	custom vendor		vending/custom.dm; (inert)	LO13
+not-translated s103		`code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/rui	B	4: wizard: the runic vendor (the custom, subtype and museum vendors are live, LO13)	custom vendor		vending/custom.dm; (inert)	
 not-translated s105		`code/modules/clothing/suits/wintercoats.dm:551`, `:564`, `suits/jobs.dm:471`	SITE	wintercoats.dm:551, :564, suits/jobs.dm:471 sites (emissive DV12)				
 not-translated s105		`code/modules/clothing/head/soft_caps.dm:24`	B	2: verb menu (Flip cap verb; the alt-click flip translated)				
 not-translated s105		`code/game/gamemodes/objective_items.dm:267`, `:437`	B	4: antag: traitor stealing objectives (lawyer's badge, captain's medal)				
@@ -1241,8 +1232,8 @@ not-translated s113		`lightgeist.dm:69`	SITE	lightgeist.dm:69 site
 not-translated s106		`code/modules/library/bibles.dm:325`	SITE	bibles.dm:325 site (haunted blade)				
 not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullrod_core.dm:14, :32 sites				
 not-translated s106		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm`	SITE	chaplain_nullrod.dm:106-429 sites (variant components)				
+not-translated s106		`code/modules/hydroponics/plant_genes.dm:79`	D	stale: src/Core/Tg/modules/hydroponics/plant_genes.cs set_reagent reads the type's name, which the list's datum keeps (DV309 keeps the list lazy)	plant gene reagent name		hydroponics/plant_genes.dm:79; modules/hydroponics/plant_genes.cs	LO13
 not-translated s269		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5`, `game/objects/items/skateboards.dm:50`	A	the null rods are live (LO11); the holy skateboard form is a skateboard: it waits for the skateboards and their riding	holy skateboard		chaplain_nullrod.dm:5; game/objects/items/skateboards.cs	LO18
-not-translated s106		`code/modules/hydroponics/plant_genes.dm:79`	A	plant_genes still reads the reagent name from its type; GLOB.chemical_reagents_list is built now	plant gene reagent name		hydroponics/plant_genes.dm:79; modules/hydroponics/plant_genes.cs	LO13
 not-translated s106		`code/modules/jobs/job_types/prisoner.dm:77`	SITE	prisoner.dm:77 site (prison tattoos)				
 not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp impressions drawn from bureaucracy.dmi				
 not-translated s106		`tgui/.../MarkdownViewer.tsx`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui MarkdownViewer.tsx; godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs	
@@ -1263,10 +1254,10 @@ not-translated s116		`wizard` colourful smoke, `blob` foam, foam darts, Foam For
 not-translated s116		`effects_foam.dm`, the foamed metal	C	DV247: foam drawn as a 3D volume				
 not-translated s119		`grown/replicapod.dm:179`	SITE	replicapod.dm:179 site (pod species live now)				
 not-translated s119		`_bee.dm:67`	SITE	_bee.dm:67 site (2D clickbox)				
-not-translated s119		`effects/glowshroom.dm:263`	A	glowshroom acid_act still a live-partial stub; /atom acid_act translated	glowshroom acid		effects/glowshroom.dm:263; Generated/LivePartial	LO13
+not-translated s119		`effects/glowshroom.dm:263`	D	stale: src/Core/Tg/game/objects/effects/glowshroom.cs:33 (acid_act translated)	glowshroom acid		effects/glowshroom.dm:263; Generated/LivePartial	LO13
 not-translated s119		`hydroponics.dm:494-513`, `biogenerator.dm:184-191`	C	DV12: tray and biogenerator emissive twins				
 not-translated s119		`grown/replicapod.dm:224`	C	logs: investigate log of a cloned podman				
-not-translated s119		the products of the genes and mutations that are other packages' types	A	plant mutation products of other packages (walking tree, spiderlings, worms...): per-item sweep	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	LO13
+not-translated s119		the products of the genes and mutations that are other packages' types	B	4: the spiders (a tray's hunter spiderlings); 3: creatures (the jungle's seedling); the walking tree is live (LO13), the other products were live already	plant mutation products		modules/hydroponics/grown/*.dm; (inert)	
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
 not-translated s118		`operations/_operation.dm:921`	SITE	_operation.dm:921 site (achievement)				
@@ -1277,7 +1268,6 @@ not-translated s118		`operation_asthma.dm:43`, `:57`	SITE	operation_asthma.dm:43
 not-translated s118		`cyberimp/augments_internal.dm:73`, `:431`, `:439`	SITE	augments_internal.dm:73, :439 sites				
 not-translated s118		`OperatingComputer.tsx` (the operations' search)	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			OperatingComputer.tsx; godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs	
 not-translated s117		`paper.dm:83`, `:91`	SITE	paper.dm:83 site (message bottle queue)				
-not-translated s117		`pen.dm:43`, `:88-104`, `:300-331`, `:379-433`, `:505-528`	A	dart_insert component still inert; pen dart procs translated	foam dart insert		paperwork/pen.dm:43; paperwork/pen.cs	LO13
 not-translated s117		`paperwork.dm:65`	SITE	paperwork.dm:65 site (chameleon stamp)				
 not-translated s117		`fax.dm:366`	SITE	fax.dm:366 site (admin fax)				
 not-translated s117		`ticketmachine.dm:171`, `:256`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			ticketmachine.dm:171,:256; paperwork/ticketmachine.cs, protocol	
@@ -1366,7 +1356,7 @@ not-translated s145		code/modules/transport/elevator/elev_indicator.dm:156, 164,
 not-translated s137		uplink_items/job.dm:41	B	3: round: random events (bureaucratic error force_event)				
 not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syndicate MMI MISSING				
 not-translated s137		live-partial rows of section "Syndicate G4a"	B	2: admin VV (the DNA injector's vv_edit_var); the baguette's screentip is A-able				
-not-translated s137		_globalvars/arcade.dm:2	A	arcade prizes: 50 of 70 inert toys; toys ported (gaps TY1)	toys		_globalvars/arcade.dm:2; arcade.cs	LO13
+not-translated s137		_globalvars/arcade.dm:2	D	stale: 69 of the 70 prizes are live; the wheelys are section 209's row (LO18)	toys		_globalvars/arcade.dm:2; arcade.cs	LO13
 not-translated s137		live-partial rows of section "Syndicate G4b"	A	fantasy affixes of the magic guns; VV part is 2: admin VV; transfer valve screentips	fantasy affixes		_fantasy.dm; Generated/LivePartial	LO25
 not-translated s137		pneumatic_cannon.dm:86	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			pneumatic_cannon.dm:86; pneumatic_cannon.cs	
 not-translated s137		transfer_valve.dm:96	SITE					
@@ -1491,7 +1481,6 @@ not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*
 not-translated s181		vine_controller.dm:49, :54	B	2: admin VV (vv_get_dropdown)				
 not-translated s182		admin/verbs/debug.dm:499, admin/topic.dm:1040	B	2: admin verbs (station goals panel)				
 not-translated s183		components/listen_prayers.dm:59	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
-not-translated s183		morgue.dm:434, signs_interactive.dm:24, baseball_bat.dm:36, posters/official.dm:	A	holidays on (D332, gaps R3); the other files' check_holidays / GLOB.holidays reads (morgue, sign, bat, poster, teleporte	holiday reads		morgue.dm:434, signs_interactive.dm:24, baseball_bat.dm:36, posters/official.dm:262, teleporter.dm:89; those files	LO13
 not-translated s184		controllers/subsystem/radioactive_nebula.dm, machinery/nebula_shielding.dm, nega	SITE					
 not-translated s184		negative_traits.dm:477, station.dm:29	SITE					
 not-translated s184		neutral_traits.dm:558, :566, basic/pets/pet_designer.dm	SITE					
@@ -1541,7 +1530,6 @@ not-translated s198		computer/records/records.dm:11	B	2: admin ghost AI (isAdmin
 not-translated s198		effects/wanted_poster.dm:71 (DV498)	A	the wanted poster's picture size (DV498; allowed by D359)	wanted poster			LO29
 not-translated s198		effects/wanted_poster.dm:76-78	C	D104: the port's /icon holds one state				
 not-translated s198		modules_ninja.dm:222, :232, :246	B	4: antag: ninja				
-not-translated s199		machinery/teleporter.dm:87-88	A	/datum/species/moth is live and holidays are on: the Moth Week jump can make a moth	holiday reads		teleporter.dm:87-88; game/machinery/teleporter.cs	LO13
 not-translated s201		antagonists/blood_worm/blood_worm_mob.dm:285	B	4: antag: blood worms				
 not-translated s200		communications.dm:122-135	B	4: antag: nukies' battlecruiser				
 not-translated s200		modules_ninja.dm:389-406	B	4: antag: ninja				
@@ -1727,7 +1715,6 @@ not-translated s244		psyker.dm:20	SITE
 not-translated s244		psyker.dm:403	SITE					
 not-translated s244		soulstone.dm:265	SITE					
 not-translated s244		religion_sects.dm:660 (/datum/religion_sect/dreams/vv_edit_var)	B	2: admin VV				
-not-translated s244		rites.dm:226	A	chapel ported (CH1); the greed sect's custom vendor (/obj/machinery/vending/custom/greed) inert	custom vendor		rites.dm:226, vending/custom.dm; (inert)	LO13
 not-translated s244		the chapel's 3D models	C	models: required-models.md (chapel)				
 not-translated s238		tendril.dm:120	SITE					
 not-translated s238		elites/elite.dm:34	C	seethrough_mob: a 2D large-sprite trick (DV499)				
@@ -1759,7 +1746,6 @@ not-translated s240		the ruins' 3D models	C	models: required-models.md (ruins)
 not-translated s246		job_types/cook.dm:56, bartender.dm:38	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s246		the restaurant's 3D models	C	models: required-models.md (restaurant)				
 not-translated s247		holodeck/items.dm:167-173	A	riding ported; the holographic skateboard (scooters and skateboards inert)	vehicle riding		holodeck/items.dm:167-173; (generated)	LO18
-not-translated s247		the holodeck's programs	A	holodeck ported; chaplain suit (chaplainsuit inert); the shuttle bar table and mass driver are live now	holodeck props		holodeck programs; (generated)	LO13
 not-translated s247		arcade/_arcade.dm:90, orion.dm:132	SITE					
 not-translated s247		tcg.dm:65, :69, tcg_machines.dm:189	SITE					
 not-translated s247		tcgsetup.dm:154-185	C	rules 10.7: no vars list				

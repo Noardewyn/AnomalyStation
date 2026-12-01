@@ -5615,9 +5615,9 @@ public partial class mob_living_basic_revolutionary
     }
 }
 
-// tg: code/modules/mob/living/basic/tree.dm:2
-[DmPath("/mob/living/basic/tree"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_tree : mob_living_basic
+// tg: code/modules/mob/living/basic/tree.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/tree")]
+public partial class mob_living_basic_tree
 {
     public DmList infuriating_objects; // tg: code/modules/mob/living/basic/tree.dm:47
     public float paralyze_prob = 15; // tg: code/modules/mob/living/basic/tree.dm:49

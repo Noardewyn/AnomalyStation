@@ -1873,9 +1873,9 @@ public partial class obj_item_staff_stick : obj_item_staff
     }
 }
 
-// tg: code/datums/memory/tattoo_kit.dm:3
-[DmPath("/obj/item/tattoo_kit"), DmGeneratedOnly, DmInert]
-public partial class obj_item_tattoo_kit : obj_item
+// tg: code/datums/memory/tattoo_kit.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/tattoo_kit")]
+public partial class obj_item_tattoo_kit
 {
     public float uses = 1; // tg: code/datums/memory/tattoo_kit.dm:8
     public float max_uses = 5; // tg: code/datums/memory/tattoo_kit.dm:10
@@ -16917,9 +16917,9 @@ public partial class obj_item_vending_refill_cola_shamblers : obj_item_vending_r
     }
 }
 
-// tg: code/modules/vending/custom.dm:317
-[DmPath("/obj/item/vending_refill/custom"), DmGeneratedOnly, DmInert]
-public partial class obj_item_vending_refill_custom : obj_item_vending_refill
+// tg: code/modules/vending/custom.dm:317 (the var block of a hand-written class)
+[DmPath("/obj/item/vending_refill/custom")]
+public partial class obj_item_vending_refill_custom
 {
     // tg: code/modules/vending/custom.dm:317
     public obj_item_vending_refill_custom()

@@ -297,7 +297,6 @@ leave for later:
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/datums/components/crafting/_crafting.dm:381` | `construct_item`: an inert result (D132) keeps its type's declared `custom_materials` instead of its parts' (`set_custom_materials` would remove material effects its skipped Initialize never applied); a part made of a material SSmaterials does not create (meat, pizza: DV25) adds nothing to the result's materials | a craft whose result or parts are not ported | with each result's type; M8 (food materials) | `datums/components/crafting/_crafting.cs` |
-| `code/datums/components/crafting/tools.dm:108` | `/datum/crafting_recipe/shuttle_blueprints/check_tools`: the crayon's `use_charges` and `check_empty` (crayons are not translated): the crude shuttle blueprints never pass their tool check | the window's craftability of that recipe | M9 (crayons) | `datums/components/crafting/tools.cs` |
 | `code/game/objects/items/handcuffs.dm:236`, `pillow.dm:48`, `weaponry/ranged/flamethrower.dm:46`, `weaponry/melee/spear.dm:79`, `:405`, `:500`, `:524`, `weaponry/shields.dm:186`, `storage/backpack.dm:57`, `devices/flashlight.dm:64`, `devices/radio/radio.dm:123`, `scanners/gas_analyzer.dm:44`, `machinery/pipe/construction.dm:177`, `research/anomaly/anomaly_core.dm:187`, `wizard/equipment/soulstone.dm:37`, `clothing/glasses/_glasses.dm:416`, `:437`, `clothing/head/jobs.dm:439`, `clothing/glasses/hud.dm:115`, `:159`, `:205`, `clothing/gloves/boxing.dm:20`, `color.dm:18`, `:50`, `surgery/surgery_tools.dm:309`, `guns/energy/kinetic_accelerator.dm:35`, `laser.dm:19`, `energy_gun.dm:21`, `ammunition/ballistic/shotgun.dm:200`, `cups/glassbottle.dm:36`, `cups/soda.dm:34`, `crafting/guncrafting.dm:25`, `:41`, `:55` | the other slapcrafting hosts: their `Initialize` is not translated (their types are inert or their own init waits for its milestone), so they get the element with it; their recipes are listed in the window | the host's init | each host's milestone | (the hosts' files) |
 
 ## 12. Explosions left for later (M5x slice 1, 2026-10-15)
@@ -1623,7 +1622,6 @@ background (the stars of the memories' qualities).
 | tg | What | When it runs | Milestone | Where |
 |---|---|---|---|---|
 | `code/datums/mind/_mind.dm:561` | `witnessed_death`: the desensitized achievement (`Dm.Deferred`) | the 36th human death a mind sees | M10+ (achievements) | `datums/mind/_mind.cs` |
-| `code/datums/memory/tattoo_kit.dm` | the tattoo kit (inert, a maintenance loot item): its `attack` picks a memory (`select_memory("tattoo")`) and gives the limb the tattoo component (`datums/components/tattoo.dm`) with the art element (`datums/elements/art.dm`), both inert | a tattoo | M10+ (the art) | not declared |
 | the memory callers of types that are not live: `antag.dm:145-170`, `_mind.dm:427`, `revolution.dm:309`, `revolution_handler.dm:75`, `:105`, `enemy_of_the_state.dm:25`, `battlecruiser.dm:62`, `brother.dm:115`, `heretic_knowledge.dm:751`, `absorb.dm:89-92`, `paradox_clone.dm:58`, `positronic.dm:202`, `robot_parts.dm:312`, `syndicatebomb.dm:314`, `wires/syndicatebomb.dm:62`, `:112`, `:136`, `slotmachine.dm:428`, `dna_infuser.dm:95`, `_fish_source.dm:288`, `deck.dm:138`, `:217`, `lost_crew_manager.dm:92`, `bibles.dm:133`, `cargo_gorilla.dm:39`, `falling_hazard.dm:80`, `spill.dm:71`, `face_decal.dm:133`, `kill_achievement.dm:57`, `_operation.dm:1150`, the quirks' (`allergic.dm:64`, `addict.dm:146`, `:214`, `family_heirloom.dm:55`) | their memories come with their hosts (antagonists, cyborgs, bombs, games, fishing, food, surgery operations, quirks) | | with each host | not declared |
 
 ## 102. Eating, drinking and hunger with the nutrition HUD (S1, D291)
@@ -1656,7 +1654,8 @@ vendor of Meta, 92 machines), 7 left inert. The live-partial rows are in `live-p
 | `code/modules/vending/vendor/tilting.dm:234` | `post_crush_living`: the crushed player's achievement (`give_award`, achievements; the witnesses' memory is given since the merge) | a vendor that crushes a player | M10+ | `modules/vending/vendor/tilting.cs` |
 | `code/modules/asset_cache/assets/vending.dm` | the vending sprite sheet (DEVIATION DV44): `collect_records_for_static_data` gives a GAGS product its client-composed GAGS name (DV19) and tg's preview state, and a coloured icon its icon and state, drawn without the colour | the Vending window | (DV44) | `modules/vending/vendor/ui_data.cs` |
 | `code/modules/vending/wardrobes.dm:37` | `take_damage`: the mothroaches flee through their AI's blackboard (`Dm.Deferred`; the mothroach is inert, the creatures' AI is C1); they still leave the wardrobe | a damaged wardrobe with mothroaches (5% of rounds, one wardrobe) | C1 | `modules/vending/wardrobes.cs` |
-| `code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/ruins/objects_and_mobs/museum.dm:162` | inert types, none on Meta: the custom vendor and its greed and unbreakable subtypes (players' own stock and prices; the economy came with gaps P4a, the vendor waits for its own package), the runic vendor (the wizard), the subtype vendor (admin), the museum's hotdog vendor | an admin spawn | their own package, the antagonists, the gulag | (inert) |
+| `runic_vendor.dm` | the runic vendor, an inert type, none on Meta (the custom vendor, the subtype vendor and the museum's hotdog vendor are live now) | the wizard's spell | 4: the wizard | (inert) |
+| `modules/modular_computers/file_system/programs/restock_tracker.dm` | the NtosRestock program (the vendors' restock tracker; the Coupon Master came with gaps P4b) | a PDA, the cargo interfacing console | the PDA's apps | (inert) |
 
 ## 105. The clothing every job starts in (J1, D298)
 
@@ -1810,7 +1809,8 @@ Package J2 translates the job datums and outfits that were inert (security offic
 |---|---|---|---|---|
 | `code/modules/library/bibles.dm:325` | exorcising a bound haunted blade (the cult) | a bible on a haunted blade | cult | `modules/library/bibles.cs` |
 | `code/datums/elements/nullrod_core.dm:14`, `:32` | the effect_remover (runes), cult_kill_tracker and bane (spirits) components (`Dm.Deferred`; the cult and the spirits are not ported) | every null rod at init | cult | `datums/elements/nullrod_core.cs` |
-| `code/modules/hydroponics/plant_genes.dm:79` | `set_reagent` reads the reagent's name from its type: GLOB.chemical_reagents_list is not built (the holder's GAP) | every reagent gene | chemistry | `modules/hydroponics/plant_genes.cs` |
+| `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm` | the variants' alternative_sharpness (the right-click's pointy attack), butchering, walking_aid, spirit_holding, kneejerk, prosthetic_icon and `make_item_prosthetic`, chemical_transfer | the variant's init | their own components | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
+| `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5` | the menu's non-rod variants stay inert items: the carp-sie plush, the divine bow, the vorpal scythe's shard, the holy skateboard, the hanzo katana, the energy sword rods | picking one from the menu | plushes, bows, cyberimps, skateboards, belts, energy weapons | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/jobs/job_types/prisoner.dm:77` | the prison tattoos (`Dm.Deferred`; the tattoo kit and SSpersistence's art; the record's mugshot came with gaps SC2) | a prisoner joining | art | `modules/jobs/job_types/prisoner.cs` |
 | `code/modules/paperwork/stamps.dm:22` | `get_writing_implement_details`: the stamp's sheet class is the icon state; the PaperSheet window draws it from bureaucracy.dmi's `paper_<state>` impression, not tg's large stamp PNGs (DV44, DV300 proposed) | stamping a paper | DV300 | `modules/paperwork/stamps.cs` |
 | `tgui/.../MarkdownViewer.tsx` | the book's window draws its markdown as source text (the kit has no html node) | reading a book | the kit | `godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs` |
@@ -1874,11 +1874,10 @@ honeycomb raid and nutriment's grown tastes. The deferred leaves and what stays 
 |---|---|---|---|---|
 | `grown/replicapod.dm:179` | the pod person (`Dm.Deferred`): `/datum/species/pod` and the random chemical blood type are inert; the harvest makes the seeds only | a replica pod with a blood sample and a mind | the pod species | `modules/hydroponics/grown/replicapod.cs` |
 | `_bee.dm:67` | the bee's clickbox (`Dm.Deferred`): a bigger 2D click target | always | never as such (3D clicks) | `modules/mob/living/basic/farm_animals/bee/_bee.cs` |
-| `effects/glowshroom.dm:263` | a glowshroom melting in acid: the acid root `/atom/proc/acid_act` comes with chemistry's acid (a live-partial row) | acid on a glowshroom | chemistry (M8) | (stub) |
 | `hydroponics.dm:494-513`, `biogenerator.dm:184-191` | the emissive twins of the tray's status lights and auto-grow overlay and of the biogenerator's screen (DV12) | always | DV12 | `hydroponics.cs`, `biogenerator.cs` |
 | `grown/replicapod.dm:224` | the investigate log of a podman cloned from a pod (the pod person is not made, `Dm.Deferred`) | a pod grown with a cloned mind | M10+ (admin logs) | `modules/hydroponics/grown/replicapod.cs` |
 | `germ_sensitive` (germs) | inert elements and components the package adds: they do nothing yet (the beekeeper suit's mesh came with leftovers LO5, the bug killer with LO8) | germs, the pest killer on bugs | their packages | (inert) |
-| the products of the genes and mutations that are other packages' types | the walking tree and the hunter spiderlings of a tray's mutations, the worms of the shovel and the apple, raw opium, the chanterelle hat, imitation carp meat, the potato battery, the snap-pop, the pod organs of the organ tree, the colourful powders, the lavaland flora's produce: inert objects (their reagents still react and apply in trays) | those plants | their packages (C, kitchen, L, chemistry) | (inert) |
+| the products of the genes and mutations that are other packages' types | the hunter spiderlings of a tray's mutation (the giant spiders) and the seedling of the jungle's seeds: inert mobs (the walking tree, the worms, raw opium, the chanterelle hat, imitation carp meat, the potato battery, the snap-pop, the pod organs and the lavaland flora's produce are live) | those plants | 4: the spiders; 3: the jungle's creatures | (inert) |
 | `research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543` | the designs' GAGS pictures and colour transforms (the sheet draws the file's state as it is, DV44); the research web's unlocking of biogenerator designs (DV306: every BIOGENERATOR design of the initial category is offered) | the biogenerator's window | research | `godot/scripts/Shared/Tgui/RapidDeviceSheets.cs`, `biogenerator.cs` |
 | `grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`) | a plant whose distill reagent is no booze (the barrelmelon's antihol) reads `initial(booze.boozepwr)` of a non-ethanol path: a runtime in tg; the port skips it (provisional, open question) | barrelmelon in a barrel | open question | `modules/hydroponics/grown.cs` |
 
@@ -1928,7 +1927,6 @@ NoticeBoard, Photocopier, Fax, NtosFaxBond. The deferred leaves and what stays i
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `paper.dm:83`, `:91` | the message in a bottle's queue (`SSpersistence.queued_message_bottles`, `Dm.Deferred` and a comment): the random roll stays | a paper made after the map load | M10+ (persistence) | `paperwork/paper.cs` |
-| `pen.dm:43`, `:88-104`, `:300-331`, `:379-433`, `:505-528` | a pen in a foam dart (`/datum/component/dart_insert` is inert: AddComponent does nothing); the dart procs are translated and wait | a pen in a foam dart | the toy guns | `paperwork/pen.cs` |
 | `paperwork.dm:65` | the chameleon stamp's `update_look` (`Dm.Deferred`): the chameleon actions are inert | a chameleon stamp on paperwork | antagonists | `paperwork/paperwork.cs` |
 | `fax.dm:366` | `send_special`'s request manager entry and the admins' fax message (`Dm.Deferred`; the forced fax in a supply pod came with gaps P4d) | a fax to CentCom or the Syndicate | admin tooling | `paperwork/fax.cs` |
 | `ticketmachine.dm:171`, `:256` | the machine's and the tickets' numbers are BYOND maptext, which the world's appearances do not carry (protocol 18: the HUD's only); the number is in the examine and the machine says it (DV301 proposed) | the HoP's queue | the world's maptext | `paperwork/ticketmachine.cs` |
@@ -2339,7 +2337,6 @@ criminal check counts a missing record as wanted), and the mode button of the ma
 | `uplink_items/job.dm:41` | the organic capital disturbance virus's `force_event` of the bureaucratic error event: the round events are not ported, so the entry stays hidden (section 131) | the head of personnel's and quartermaster's uplink | the round events | `uplink_items/job.cs` |
 | `uplink_items/job.dm:88`, `:280` | the syndicate MMI (the silicons) and the clown car (the vehicles): out of this campaign (the owner), their entries stay hidden (the springlock module's is sold since gaps MO2) | those jobs' uplinks | their campaigns | (generated) |
 | live-partial rows of section "Syndicate G4a" | the DNA injector's `vv_edit_var` (the variable editor, D275; the baguette's screentips are translated, leftovers LO3) | an admin's var edit | M10+ | the generated stubs |
-| `_globalvars/arcade.dm:2` | 50 of the 70 arcade prizes are inert types, so a toy spawner often leaves an inert toy | a toy spawner (a mail goodie, Meta's maintenance) | the toys and the arcade | `arcade.cs` |
 | live-partial rows of section "Syndicate G4b" | the fantasy affixes of the magic guns (the reagent gun's came with gaps GU1), the magic gun's `vv_edit_var` (the variable editor, D275); the transfer valve's screentips are translated (leftovers LO3) | an admin's var edit or event item | M10+ | the generated stubs |
 | `pneumatic_cannon.dm:86` | the pie cannon's hold-to-fire (`CanItemAutoclick` is translated, but the host sends no mouse down, so tg's autoclick never starts): it fires one pie per click | holding the trigger | the autoclick (full-auto weapons) | `pneumatic_cannon.cs` |
 | `transfer_valve.dm:96` | the wheelchair bomb (the valve attached to a wheelchair; wheelchairs are vehicles; `Dm.Deferred`) | the valve used on a wheelchair | the vehicles | `transfer_valve.cs` |
@@ -3130,7 +3127,7 @@ no holidays.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `components/listen_prayers.dm:59` | the prayer's symbol in the listener's chat line (`icon2html`) | Santa hearing a prayer | the chat icons (section 70) | `datums/components/listen_prayers.cs` |
-| `morgue.dm:434`, `signs_interactive.dm:24`, `baseball_bat.dm:36`, `posters/official.dm:262`, `teleporter.dm:89`, `arcade/battle.dm:150-168`, `brainwashing.dm:26`, `energy_katana.dm:93`, `revolution.dm:234`, `abductor.dm:212`, `cult/runes.dm:315`, `ghostsheet.dm`, `whoopee.dm`, `perceptomatrix.dm`, `loadout_items.dm`, `janitor.dm`, `_customer.dm`, `icecream_vat.dm`, the dullahan, skeleton, zombie, ghost and vampire species, `demon_subtypes.dm`, `basic/clown/clown.dm`, `modules_antag.dm` | their files' `check_holidays` and `GLOB.holidays` reads (the creamatorium, the holiday sign, April Fools' odds, the moth week teleporter, the arcade's seasonal enemies, the seasonal species and costumes) | their files | with their files (each calls the translated `check_holidays`) | none |
+| `arcade/battle.dm:150-168`, `brainwashing.dm:26`, `energy_katana.dm:93`, `revolution.dm:234`, `abductor.dm:212`, `cult/runes.dm:315`, `ghostsheet.dm`, `whoopee.dm`, `perceptomatrix.dm`, `loadout_items.dm`, `janitor.dm`, `_customer.dm`, `icecream_vat.dm`, the dullahan, skeleton, zombie, ghost and vampire species, `demon_subtypes.dm`, `basic/clown/clown.dm`, `modules_antag.dm` | their files' `check_holidays` and `GLOB.holidays` reads (the arcade's seasonal enemies, the seasonal species and costumes) | their files | with their files (each calls the translated `check_holidays`) | none |
 
 ## 184. The station traits (gaps R2, D327)
 
@@ -3408,11 +3405,7 @@ pictures; the list defines `PHYSICAL_STATUSES`, `MENTAL_STATUSES` and `WANTED_ST
 ## 199. The teleporter (gaps TP1, D333)
 
 Translated: `machinery/teleporter.dm`, `computer/teleporter.dm` (:1-264), `items/teleportation.dm`, `species_types/flypeople.dm`,
-`__HELPERS/game.dm`'s `try_move_adjacent`. Leaves:
-
-| tg reference | what | when it matters | ported with | C# file |
-|---|---|---|---|---|
-| `machinery/teleporter.dm:87-88` | in Moth Week (`check_holidays(MOTH_WEEK)`) the uncalibrated jump makes a moth: the moth species is not ported, so the fly stands in | an uncalibrated jump in Moth Week (July) | the moth species | `game/machinery/teleporter.cs` |
+`__HELPERS/game.dm`'s `try_move_adjacent`; in Moth Week the uncalibrated jump makes a moth (service, leftovers LO13). Nothing is left.
 
 ## 201. The limb grower, the organ harvester and the lazarus injector (gaps MD3, D333)
 
@@ -4425,7 +4418,6 @@ of a random sound. Left:
 | `psyker.dm:403` | the psychic wall's field-of-view effect (`play_fov_effect`) | the psychic wall | presentation (FOV) | `modules/religion/burdened/psyker.cs` |
 | `soulstone.dm:265` | the soulful toolbox's achievement | a shade forced into a toolbox | the achievements (D332) | `modules/antagonists/wizard/equipment/soulstone.cs` |
 | `religion_sects.dm:660` (`/datum/religion_sect/dreams/vv_edit_var`) | the admin's variable editor of the dream sect | an admin | admin tooling | (live-partial) |
-| `rites.dm:226` | the greed sect's custom vendor rite spawns `/obj/machinery/vending/custom/greed`, which stays inert | the greed sect's rite | the custom vendor's package | (inert) |
 | the chapel's 3D models | the altar of the gods in its sects' colours, the ritual totem, the ceremonial blade, the scrolls, the chaplain's revolver, the festival violin, the psyker head and brain, the soulstones, the shade (required-models.md) | always | the models | `godot/assets/models/models.json` |
 
 ## 238. The tendrils, the necropolis and the elites (gaps LV5, D339, D353)
@@ -4594,7 +4586,6 @@ second argument to `give_payout`, which takes one; `datum_card`'s numbers are te
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `holodeck/items.dm:167-173` | the holographic skateboard's `pick_up_board` (the skateboards of `scooter.dm` are not translated): the skate park's board is inert | the skate park program | the scooters and skateboards (vehicles) | (generated) |
-| the holodeck's programs | inert things on three programs: the chapel court's robes (`chaplainsuit`), the lounge's shuttle bar table (`table/wood/shuttle_bar`), the Kobayashi Maru's mass driver | those programs | the chapel's clothing, the tables, the mass driver | (generated) |
 | `arcade/_arcade.dm:90`, `orion.dm:132` | the pulse rifle prize's and the Orion Trail gamer's achievements (`give_award`, `Dm.Deferred`) | a prize; reporting a killer | the achievements (D332) | `arcade/_arcade.cs`, `arcade/orion.cs` |
 | `tcg.dm:65`, `:69`, `tcg_machines.dm:189` | the card's picture in its examine line (`icon2html` of `getFlatIcon`, `Dm.Deferred`) | examining a card or summon | the chat icons (M10+) | `tcg/tcg.cs`, `tcg/tcg_machines.cs` |
 | `tcgsetup.dm:154-185` | `check_card_datums`, the admins' check of every card's vars against their defaults (`vars`, rules 10.7; `Dm.NotTranslated`) | an admin's card check | never (rules 10.7) | `controllers/subsystem/tcgsetup.cs` |

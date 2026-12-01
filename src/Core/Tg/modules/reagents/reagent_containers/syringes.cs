@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M8 slice C: the whole file (injecting and drawing, the blood sample, the fill states and overlay, the syringe's
-// embedding with its slow injection, the station subtypes). Deferred leaves: the self-injection's attack log (game logs,
-// M10) and the foam dart insert (the toy foam darts, later). The var blocks are generated.
+// embedding with its slow injection, the station subtypes). Deferred leaf: the self-injection's attack log (game logs,
+// M10); the syringe rides in a foam dart (datums/components/dart_insert.cs). The var blocks are generated.
 
 // tg: code/modules/reagents/reagent_containers/syringes.dm:1
 public partial class obj_item_reagent_containers_syringe : obj_item_reagent_containers
@@ -21,9 +21,12 @@ public partial class obj_item_reagent_containers_syringe : obj_item_reagent_cont
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_updates_onmob)));
-        // AddComponent(/datum/component/dart_insert, dart_insert_icon, dart_insert_casing_icon_state, dart_insert_icon,
-        // dart_insert_projectile_icon_state, CALLBACK(src, PROC_REF(get_dart_var_modifiers)))
-        Dm.Deferred("code/modules/reagents/reagent_containers/syringes.dm:29", "Initialize: AddComponent(/datum/component/dart_insert): a syringe loaded into a toy foam dart (toys, later)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_dart_insert),
+            dart_insert_icon,
+            dart_insert_casing_icon_state,
+            dart_insert_icon,
+            dart_insert_projectile_icon_state,
+            Dm.@new<datum_callback>(this, nameof(get_dart_var_modifiers))));
         RegisterSignal(this, COMSIG_ITEM_IN_UNWRAPPED_TRAITOR_MAIL, nameof(on_mail_unwrap));
         return dot;
     }

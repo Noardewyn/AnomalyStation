@@ -1398,9 +1398,9 @@ public partial class datum_component_damage_chain
     public datum_beam chain; // tg: code/datums/components/damage_chain.dm:25
 }
 
-// tg: code/datums/components/dart_insert.dm:10
-[DmPath("/datum/component/dart_insert"), DmGeneratedOnly, DmInert]
-public partial class datum_component_dart_insert : datum_component
+// tg: code/datums/components/dart_insert.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/component/dart_insert")]
+public partial class datum_component_dart_insert
 {
     public DmList var_modifiers; // tg: code/datums/components/dart_insert.dm:10
     public obj_item_ammo_casing holder_casing; // tg: code/datums/components/dart_insert.dm:12
@@ -4213,9 +4213,9 @@ public partial class datum_component_tameable
     public object current_tame_chance; // tg: code/datums/components/tameable.dm:10
 }
 
-// tg: code/datums/components/tattoo.dm:10
-[DmPath("/datum/component/tattoo"), DmGeneratedOnly, DmInert]
-public partial class datum_component_tattoo : datum_component
+// tg: code/datums/components/tattoo.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/component/tattoo")]
+public partial class datum_component_tattoo
 {
     public object tattoo_description; // tg: code/datums/components/tattoo.dm:10
 }

@@ -126,9 +126,9 @@ public partial class obj_machinery_vending_hotdog
     }
 }
 
-// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:162
-[DmPath("/obj/machinery/vending/hotdog/museum"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_vending_hotdog_museum : obj_machinery_vending_hotdog
+// tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:162 (the var block of a hand-written class)
+[DmPath("/obj/machinery/vending/hotdog/museum")]
+public partial class obj_machinery_vending_hotdog_museum
 {
     // tg: code/modules/mapfluff/ruins/objects_and_mobs/museum.dm:162
     public obj_machinery_vending_hotdog_museum()
@@ -646,9 +646,9 @@ public partial class obj_machinery_vending_cola_shamblers
     }
 }
 
-// tg: code/modules/vending/custom.dm:5
-[DmPath("/obj/machinery/vending/custom"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_vending_custom : obj_machinery_vending
+// tg: code/modules/vending/custom.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/machinery/vending/custom")]
+public partial class obj_machinery_vending_custom
 {
     public float max_loaded_items = 20; // tg: code/modules/vending/custom.dm:17
     public datum_bank_account linked_account; // tg: code/modules/vending/custom.dm:19
@@ -670,7 +670,7 @@ public partial class obj_machinery_vending_custom : obj_machinery_vending
 }
 
 // tg: code/modules/vending/custom.dm:327
-[DmPath("/obj/machinery/vending/custom/unbreakable"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/vending/custom/unbreakable"), DmGeneratedOnly]
 public partial class obj_machinery_vending_custom_unbreakable : obj_machinery_vending_custom
 {
     // tg: code/modules/vending/custom.dm:327
@@ -682,9 +682,9 @@ public partial class obj_machinery_vending_custom_unbreakable : obj_machinery_ve
     }
 }
 
-// tg: code/modules/vending/custom.dm:332
-[DmPath("/obj/machinery/vending/custom/greed"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_vending_custom_greed : obj_machinery_vending_custom
+// tg: code/modules/vending/custom.dm:332 (the var block of a hand-written class)
+[DmPath("/obj/machinery/vending/custom/greed")]
+public partial class obj_machinery_vending_custom_greed
 {
     // tg: code/modules/vending/custom.dm:332
     public obj_machinery_vending_custom_greed()
@@ -1406,9 +1406,9 @@ public partial class obj_machinery_vending_sovietsoda : obj_machinery_vending
     }
 }
 
-// tg: code/modules/vending/subtype.dm:3
-[DmPath("/obj/machinery/vending/subtype_vendor"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_vending_subtype_vendor : obj_machinery_vending
+// tg: code/modules/vending/subtype.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/machinery/vending/subtype_vendor")]
+public partial class obj_machinery_vending_subtype_vendor
 {
     public Type type_to_vend = typeof(obj_item_food_grown_citrus); // tg: code/modules/vending/subtype.dm:15
 

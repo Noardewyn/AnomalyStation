@@ -71,7 +71,8 @@ public partial class datum_plant_gene_reagent : datum_plant_gene
     {
         reagent_id = new_reagent_id as Type;
 
-        // GLOB.chemical_reagents_list is not built (the holder's GAP, _globalvars/lists/reagents.cs): the reagent's name from its type
+        // tg reads the name from GLOB.chemical_reagents_list's datum of the type, which keeps its type's name: the name is read from the
+        // type, so that a seed made at the map load does not build the list early and move the boot's random sequence (DV309)
         name = Dm.str(Dm.initial(reagent_id, "name"));
     }
 

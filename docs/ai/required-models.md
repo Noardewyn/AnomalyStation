@@ -111,6 +111,9 @@ the client draws meanwhile.
   Meanwhile the client draws tg's sprite upright and the vines as beams.
 - **Venus human trap** (`/mob/living/basic/venus_human_trap`, state `venus_human_trap`): the man-eating plant the bud bears, a mob.
   Meanwhile the client draws tg's sprite as a standing picture.
+- **Walking pine tree** (leftovers LO13, `basic/tree.dm` `/mob/living/basic/tree`, `icons/obj/fluff/flora/pinetrees.dmi` state `pine_1`):
+  a hydroponics tray's mutation and a gold slime's hostile spawn, the pine tree's model as a mob that walks and bites (its trunk as
+  legs, its crown leaning in to bite). Meanwhile the client draws tg's sprite as a standing picture.
 - **Trees** (gaps ST1, `structures/flora.dm` `/obj/structure/flora/tree`): dense trees a player walks around and chops down, one model
   per look: the pine trees (`icons/obj/fluff/flora/pinetrees.dmi` `pine_1`-`pine_3`, 64x96), the decorated Christmas tree (`pine_c`) and
   the one with presents under it (`pinepresents`), the dead trees (`deadtrees.dmi` `tree_1`-`tree_6`, 64x64), the jungle trees

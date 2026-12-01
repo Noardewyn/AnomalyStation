@@ -1226,9 +1226,9 @@ public partial class obj_item_clothing_suit_hooded_wintercoat_zipup
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:31
-[DmPath("/obj/item/clothing/suit/hooded/chaplainsuit"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_chaplainsuit : obj_item_clothing_suit_hooded
+// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:31 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/chaplainsuit")]
+public partial class obj_item_clothing_suit_hooded_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:31
     protected internal override void dm_init_vars()
@@ -1239,7 +1239,7 @@ public partial class obj_item_clothing_suit_hooded_chaplainsuit : obj_item_cloth
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:87
-[DmPath("/obj/item/clothing/suit/hooded/chaplainsuit/monkhabit"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/hooded/chaplainsuit/monkhabit"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_hooded_chaplainsuit_monkhabit : obj_item_clothing_suit_hooded_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:87
@@ -1257,9 +1257,9 @@ public partial class obj_item_clothing_suit_hooded_chaplainsuit_monkhabit : obj_
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:285
-[DmPath("/obj/item/clothing/suit/hooded/chaplain_hoodie"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_hooded_chaplain_hoodie : obj_item_clothing_suit_hooded
+// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:285 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/hooded/chaplain_hoodie")]
+public partial class obj_item_clothing_suit_hooded_chaplain_hoodie
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:285
     public obj_item_clothing_suit_hooded_chaplain_hoodie()
@@ -1284,7 +1284,7 @@ public partial class obj_item_clothing_suit_hooded_chaplain_hoodie : obj_item_cl
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:310
-[DmPath("/obj/item/clothing/suit/hooded/chaplain_hoodie/leader"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/hooded/chaplain_hoodie/leader"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_hooded_chaplain_hoodie_leader : obj_item_clothing_suit_hooded_chaplain_hoodie
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:310
@@ -1299,7 +1299,7 @@ public partial class obj_item_clothing_suit_hooded_chaplain_hoodie_leader : obj_
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_divine_archer.dm:15
-[DmPath("/obj/item/clothing/suit/hooded/chaplain_hoodie/divine_archer"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/hooded/chaplain_hoodie/divine_archer"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_hooded_chaplain_hoodie_divine_archer : obj_item_clothing_suit_hooded_chaplain_hoodie
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_divine_archer.dm:15
@@ -6812,9 +6812,9 @@ public partial class obj_item_clothing_suit_caution
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:4
-[DmPath("/obj/item/clothing/suit/chaplainsuit"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_chaplainsuit : obj_item_clothing_suit
+// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/chaplainsuit")]
+public partial class obj_item_clothing_suit_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:5
     public obj_item_clothing_suit_chaplainsuit()
@@ -6833,7 +6833,7 @@ public partial class obj_item_clothing_suit_chaplainsuit : obj_item_clothing_sui
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:14
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_armor : obj_item_clothing_suit_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:14
@@ -6849,7 +6849,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor : obj_item_clothi
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:72
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/studentuni"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/studentuni"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_armor_studentuni : obj_item_clothing_suit_chaplainsuit_armor
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:72
@@ -6865,7 +6865,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor_studentuni : obj_
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:80
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/witchhunter"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/witchhunter"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_armor_witchhunter : obj_item_clothing_suit_chaplainsuit_armor
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:80
@@ -6879,9 +6879,9 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor_witchhunter : obj
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:143
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/clock"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_chaplainsuit_armor_clock : obj_item_clothing_suit_chaplainsuit_armor
+// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:143 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/clock")]
+public partial class obj_item_clothing_suit_chaplainsuit_armor_clock
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:143
     public obj_item_clothing_suit_chaplainsuit_armor_clock()
@@ -6894,9 +6894,9 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor_clock : obj_item_
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:168
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/templar"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_chaplainsuit_armor_templar : obj_item_clothing_suit_chaplainsuit_armor
+// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:168 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/templar")]
+public partial class obj_item_clothing_suit_chaplainsuit_armor_templar
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:168
     public obj_item_clothing_suit_chaplainsuit_armor_templar()
@@ -6909,9 +6909,9 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor_templar : obj_ite
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:198
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/ancient"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_chaplainsuit_armor_ancient : obj_item_clothing_suit_chaplainsuit_armor
+// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:198 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/ancient")]
+public partial class obj_item_clothing_suit_chaplainsuit_armor_ancient
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:198
     public obj_item_clothing_suit_chaplainsuit_armor_ancient()
@@ -6925,7 +6925,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor_ancient : obj_ite
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:226
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/adept"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/adept"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_armor_adept : obj_item_clothing_suit_chaplainsuit_armor
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:226
@@ -6939,9 +6939,9 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor_adept : obj_item_
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:233
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/crusader"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_chaplainsuit_armor_crusader : obj_item_clothing_suit_chaplainsuit_armor
+// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:233 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/crusader")]
+public partial class obj_item_clothing_suit_chaplainsuit_armor_crusader
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:233
     public obj_item_clothing_suit_chaplainsuit_armor_crusader()
@@ -6957,7 +6957,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor_crusader : obj_it
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:256
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/crusader/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/crusader/red"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_armor_crusader_red : obj_item_clothing_suit_chaplainsuit_armor_crusader
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:256
@@ -6968,7 +6968,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor_crusader_red : ob
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:259
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/crusader/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/crusader/blue"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_armor_crusader_blue : obj_item_clothing_suit_chaplainsuit_armor_crusader
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:259
@@ -6978,9 +6978,9 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor_crusader_blue : o
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:274
-[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/heretic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_suit_chaplainsuit_armor_heretic : obj_item_clothing_suit_chaplainsuit_armor
+// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:274 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/suit/chaplainsuit/armor/heretic")]
+public partial class obj_item_clothing_suit_chaplainsuit_armor_heretic
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:274
     public obj_item_clothing_suit_chaplainsuit_armor_heretic()
@@ -6994,7 +6994,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_armor_heretic : obj_ite
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:39
-[DmPath("/obj/item/clothing/suit/chaplainsuit/holidaypriest"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/holidaypriest"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_holidaypriest : obj_item_clothing_suit_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:39
@@ -7010,7 +7010,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_holidaypriest : obj_ite
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:47
-[DmPath("/obj/item/clothing/suit/chaplainsuit/nun"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/nun"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_nun : obj_item_clothing_suit_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:47
@@ -7026,7 +7026,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_nun : obj_item_clothing
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:55
-[DmPath("/obj/item/clothing/suit/chaplainsuit/habit"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/habit"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_habit : obj_item_clothing_suit_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:55
@@ -7043,7 +7043,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_habit : obj_item_clothi
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:64
-[DmPath("/obj/item/clothing/suit/chaplainsuit/bishoprobe"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/bishoprobe"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_bishoprobe : obj_item_clothing_suit_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:64
@@ -7059,7 +7059,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_bishoprobe : obj_item_c
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:108
-[DmPath("/obj/item/clothing/suit/chaplainsuit/monkrobeeast"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/monkrobeeast"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_monkrobeeast : obj_item_clothing_suit_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:108
@@ -7076,7 +7076,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_monkrobeeast : obj_item
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:117
-[DmPath("/obj/item/clothing/suit/chaplainsuit/whiterobe"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/whiterobe"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_whiterobe : obj_item_clothing_suit_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:117
@@ -7092,7 +7092,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_whiterobe : obj_item_cl
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:125
-[DmPath("/obj/item/clothing/suit/chaplainsuit/clownpriest"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/clownpriest"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_clownpriest : obj_item_clothing_suit_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:125
@@ -7115,7 +7115,7 @@ public partial class obj_item_clothing_suit_chaplainsuit_clownpriest : obj_item_
 }
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:322
-[DmPath("/obj/item/clothing/suit/chaplainsuit/shrinehand"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/suit/chaplainsuit/shrinehand"), DmGeneratedOnly]
 public partial class obj_item_clothing_suit_chaplainsuit_shrinehand : obj_item_clothing_suit_chaplainsuit
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:322

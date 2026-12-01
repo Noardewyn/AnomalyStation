@@ -270,7 +270,6 @@ public partial class datum_religion_rites_greed_custom_vending : datum_religion_
     {
         await base.invoke_effect(user, religious_tool);
         object altar_turf = get_turf(religious_tool);
-        // the custom vendor itself is inert until its own package (not-translated.md section 244)
         Dm.@new<obj_machinery_vending_custom_greed>(altar_turf);
         playsound(get_turf(religious_tool), Dm.resource("sound/effects/cashregister.ogg"), 60, TRUE);
         return TRUE;

@@ -1,0 +1,659 @@
+# The leftovers campaign: what is left inside the systems already ported (plan, 2026-11-30, D358)
+
+The owner's porting order of 2026-11-30 (D358) puts the rest of the port in four groups: (1) the leftovers inside the systems
+already ported; (2) the interface and the admin tools; (3) jobs and the character, the creatures, the round and off-station;
+(4) everything else, the antagonists last. This is group 1's plan. It classifies every deferred leaf (`Dm.Deferred` in
+`src/Core/Tg`, the generated `LivePartial` stubs aside), every row of `live-partial.txt`, every table row of
+`not-translated.md` and the inert types that PORT-CHECKLIST's partial rows of sections 5 to 9 still name, each checked against
+the code, the types index (`docs/ai/specs/generated/types-index.tsv`) and tg's source, not by its row's text alone; many rows
+said "not ported" of things ported since (the pAI, the exosuits, the instruments, the ore silo, riding, butchering, the GPS).
+
+Every item, with its class, its reason or evidence and its package, is in `docs/ai/specs/leftovers-inventory.tsv`. A package
+takes its rows from there, and its landing removes them (the leaves it translates) or reclassifies them.
+
+The rules for a package are the gaps campaign's (`docs/ai/specs/gaps.md`, after `docs/ai/specs/engineering.md` sections 2 and
+3): one package a session on its own branch; the lead checks the branch and lands it on `leftovers-campaign`; nothing goes to
+`main` without the owner's word. A package ports its mechanic with its visuals and sounds (D142): tg's icon states, overlays,
+`flick`s and sounds that show the mechanic's state. It removes the `Dm.Deferred` calls it translates, their rows in
+`not-translated.md` and the rows of `live-partial.txt` it translates (a regen of the types when it removes `live-partial.txt`
+rows or adds a type: `tools/convert-tg.sh`), ticks its PORT-CHECKLIST rows and recounts the checklist with
+`python3 tools/checklist/refresh-port-checklist.py`. A mechanic a player uses gets a gameplay test on a real server
+(`tests/Anomaly.Server.Tests`, the sandbox world); a leaf with no player-facing use gets a core test. The estimates are the
+lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each package is one session's work.
+
+## 1. The classes
+
+- **A, portable now**: everything it needs is ported; the work is the leaf itself (or a small inert type, element or
+  component that nothing else blocks). These are group 1's work, in the packages of section 3.
+- **B, blocked**: it waits for a system of a later group, named as "group: system". Section 4 lists them for those campaigns.
+- **C, never or not now**: a seam (rules 13: the database, rust-g, TGS, the BYOND skin and hub, logs and statistics), 2D
+  presentation the 3D client replaces (emissives DV12, the field of view, plane masters, parallax, the see-through fades), the
+  3D models still to make (art in `required-models.md`, not code), a licence rule (D80's Goon code, D343's Cards Against
+  Spess) or a question the owner has answered (D355's MOD drill). Since D359 no owner deferral stays here: the deferred pieces
+  are A or B like the rest. Section 5.
+- **D, stale**: the row is done or obsolete; the evidence is the file that does it now. Section 6, cleaned up by LO0.
+- **SITE**: a `not-translated.md` row that is only the register line of a current `Dm.Deferred` site; the site carries its
+  class. **X**: the inert guard's dynamic `Dm.Deferred` (D132, DV27), a mechanism and not a leaf.
+
+## 2. The counts
+
+| Source | A | B | C | D | SITE | X | All |
+|---|---|---|---|---|---|---|---|
+| `Dm.Deferred` sites | 345 | 225 | 188 | 0 | 0 | 5 | 763 |
+| `live-partial.txt` rows | 214 | 156 | 29 | 0 | 0 | 0 | 399 |
+| `not-translated.md` rows | 229 | 369 | 173 | 0 | 475 | 0 | 1246 |
+| inert types of PORT-CHECKLIST rows, D356's items | 9 | 7 | 1 | 0 | 0 | 0 | 17 |
+| All | 797 | 757 | 391 | 0 | 475 | 5 | 2425 |
+
+Counted after LO0 (section 8): it removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+LO23). A `not-translated.md` row is counted once even when it names several sites; a live-partial row is one proc. The A
+items are 797 in all, in 28 packages (LO0 to LO29; LO21 and LO22 moved to group 2 by D359, section 4).
+
+## 3. The packages (in order)
+
+The order is what a MetaStation player sees or uses most, then dependency. The packages' files are disjoint: where two themes
+touch one file, they are in one package. "Sites and rows" is generated from the inventory; the tg file of a site is its tg
+`file:line`, the port file is the same path under `src/Core/Tg` with `.cs`.
+
+| Id | What | Items | Estimate | Regen |
+|---|---|---|---|---|
+| LO0 | The register cleanup: the stale rows (D) and the drifted lines (**done**, section 8) | 408 rows | 2 h | no |
+| LO1 | The data HUDs, the cameras' visibility and the ghosts' leftovers | 19 | 3 h | yes |
+| LO2 | Screentips of the world: machines, structures, turfs, components | 77 | 4 h | yes |
+| LO3 | Screentips of the items | 92 | 4 h | yes |
+| LO4 | Particles: `generator()` and the deferred particle holders | 98 | 4 h | yes |
+| LO5 | Clothing and inventory elements | 33 | 4 h | yes |
+| LO6 | Structure and turf elements, wall clicks, falling tools, water | 38 | 4 h | yes |
+| LO7 | Atmospherics and engineering machines: pipe gas colours, canisters, the suit storage unit, wires, headsets | 29 | 4 h | yes |
+| LO8 | Medicine and chemistry: romerol, the inert reagents, the analyzer, the eyes, the brain | 31 | 4 h | yes |
+| LO9 | Suicide: every item's `suicide_act` | 45 | 3 h | yes |
+| LO10 | Cuffable items: cuffing an item to the wrist | 26 | 3 h | yes |
+| LO11 | The chaplain: the null rods' forms and the psyker's wall | 23 | 3 h | yes |
+| LO12 | NtOS and photos: image files, printing, disks, the apps left | 18 | 4 h | yes |
+| LO13 | Service: the holodeck, the holidays, crayons, toys, botany, the custom vendor, the tattoo kit | 19 | 4 h | yes |
+| LO14 | Station life and cargo: station traits, SSwardrobe, the flatpacker and mail sorter, the cargo packs | 20 | 4 h | yes |
+| LO15 | The creatures and their AI | 21 | 4 h | yes |
+| LO16 | Bodies and species: transformations, telekinesis, butchering, emotes | 34 | 4 h | yes |
+| LO17 | Exosuits, bots and the AI | 20 | 4 h | yes |
+| LO18 | Vehicles and riding: wheelchairs, skateboards, bicycles, the golf cart, the bots' riding | 15 | 4 h | yes |
+| LO19 | Combat and items: projectiles, parries, rigs, assemblies, storages | 23 | 4 h | yes |
+| LO20 | The world and effects: anomalies, hallucinations, lights, shuttles, cryo, bitrunning's domains | 35 | 4 h | yes |
+| LO23 | The leftovers of the ported antagonists' systems (traitor, nukies, malf AI) | 21 | 4 h | yes |
+| LO24 | The legacy skeleton stubs sweep | 2 rows (about 85 stubs) | 3 h | yes |
+| LO25 | Fantasy affixes | 39 | 3 h | yes |
+| LO26 | The fireman carry and the piggyback (D359) | 7 | 3 h | yes |
+| LO27 | The sleeper (D359, revising D216) | 3 | 3 h | yes |
+| LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself | 4 | 4 h | no |
+| LO29 | The library archive, the MIDI instruments' sound, the wanted poster's picture | 3 | 3 h | yes |
+
+About 101 hours in all. LO26 to LO29 are the pieces the owner had deferred, allowed by D359; LO28 and LO29 each wait for an
+owner design choice, proposed in their entries.
+
+### LO0. The register cleanup (first: small, and it makes the registers true for the rest)
+
+- **What**: `not-translated.md` section 1's 106 rows whose tg line no `Dm.Deferred` names any more (translated since):
+  remove them; the 29 whose line drifted from their site's (the site sits a few lines off): fix the line. The later sections'
+  stale rows (section 6's list): remove them, or close the section where nothing is left. The site texts that name a blocker
+  ported since (the pAI, the exosuits, the instruments, "not ported" of a live type: the inventory's A sites name them) are
+  reworded by their own packages, not here.
+- **Tests**: none (docs); the build and `tools/test-quick.sh` stay green (a test reads `not-translated.md`).
+- **PORT-CHECKLIST**: section 1's deferred leaves row gets its numbers recounted.
+- **Regen**: no. **Estimate**: 2 h.
+
+### LO1. The data HUDs, the cameras' visibility and the ghosts' leftovers
+
+- **The player sees**: the medical HUD's health bar and status icon follow a hurt or healed body at once (`living.dm:832`'s
+  `med_hud_set_health` and `med_hud_set_status` in `updatehealth`, the heart attack's status); a ghost's data HUDs toggle; the
+  launch pad's target indicator on the diagnostic HUD; the bots' path HUD. The AI's and the camera consoles' view loses and
+  regains what an opaque object hides as it is built, opened or destroyed (SScameras' `update_visibility`, the turf change's
+  chunk refresh) and a monitored area's motion alarm. A ghost's jump-to-interact, its darkness and ghost-vision toggles, the
+  revival alert with its source, the orbiters following a mind.
+- **tg to read**: `game/data_huds.dm`, `modules/mob/living/living.dm` (updatehealth), `controllers/subsystem/cameras.dm`,
+  `datums/components/monitored_area.dm`, `modules/mob/dead/observer/observer.dm`, `datums/mind/_mind.dm` (transfer_to).
+- **Tests**: gameplay: a medical HUD wearer sees a beaten body's health image change; an AI's camera view through a closet
+  that opens; a ghost's toggles. Core: SScameras' visibility refresh on an opacity change.
+- **PORT-CHECKLIST**: section 1's deferred leaves; section 4's ghosts row where it names the ghost toggles.
+- **Sites and rows**:
+  - Deferred sites (13): `game/area/areas.dm:228`; `game/turfs/change_turf.dm:198`; `game/objects/objs.dm:70,76`; `game/machinery/launch_pad.dm:39,59`; `modules/lighting/lighting_atom.dm:88`; `modules/mob/living/living.dm:832`; `modules/mob/dead/observer/observer.dm:822,827`; `datums/mind/_mind.dm:192`; `datums/status_effects/debuffs/heart_attack.dm:61,133`
+  - not-translated.md rows (6): section 16: `code/modules/mob/dead/observer/observer.dm:801` (jump_to_interact: target.attack_ghost still NotTranslated; attack_ghost is live since E2); section 16: `code/modules/mob/dead/observer/observer.dm:421-433` (send_revival_notification with a source still NotTranslated; notify_ghosts translated); section 16: `code/modules/mob/dead/observer/observer.dm:497-536`, `:667-685`, `:725-760` (toggle_ghostsee, toggle_darkness, _pointed still not declared; ghost menu and pointing ported); section 55: `code/game/data_huds.dm:490-513` (/image get_cached_width/height still not declared (DV108)); section 84: ghosts beyond D151's scope (orbit, the spawners menu, observing through eyes, de (ghost leftovers beyond D151 (observing through eyes, dead chat notices); orbit, spawners menu done); section 109: `bot_hud.dm:35` (diagnostic HUD bot path built on the server, not drawn by the client)
+
+### LO2. Screentips of the world
+
+Screentips are live (`register_context` in about 175 files, the radial's entries D125 and the hints of the crosshair, PRs #18
+to #23). The owner (D359) makes LO2 and LO3 group 1's work: they finish tg's screentips (`add_context`) for the remaining types
+on top of them, lifting D264's and D291's deferral.
+- **The player sees**: the crosshair's hints and the radial's entries on the machines, structures and turfs below (the
+  conveyors, the plumbing, the chemistry machines, the tram, the air alarms, the closets, the signs, the walls, the tables).
+- **tg to read**: each type's `add_context`, `datums/screentips/`, `datums/elements/contextual_screentip_*.dm`.
+- **Tests**: core: a sweep test that every live type with `register_context` answers `add_context` for a held tool and an empty
+  hand; gameplay: the radial over a conveyor switch and a chem master lists tg's labels.
+- **PORT-CHECKLIST**: section 1's owner-deferred row (the screentips part). **Regen**: yes (live-partial rows).
+- **Sites and rows**:
+  - Deferred sites (22): `game/turfs/closed/walls.dm:62`; `game/atom/_atom.dm:979`; `game/objects/structures/railings.dm:75`; `game/objects/structures/safe.dm:53`; `game/objects/structures/grille.dm:34`; `game/objects/structures/tables_racks.dm:80,83`; `game/machinery/PDApainter.dm:40`; `game/machinery/portagrav.dm:53`; `game/machinery/deployable.dm:81`; `game/machinery/photobooth.dm:45`; `game/machinery/spaceheater.dm:59`; `game/machinery/firealarm.dm:77`; `game/machinery/computer/atmos_computers/_air_sensor.dm:30,174`; `modules/power/lighting/light.dm:117`; `modules/surgery/surgery_tray.dm:36`; `modules/atmospherics/machinery/components/unary_devices/outlet_injector.dm:24`; `modules/atmospherics/machinery/components/unary_devices/vent_pump.dm:53`; `modules/atmospherics/machinery/air_alarm/_air_alarm.dm:135`; `datums/screentips/screentips.dm:8,30`
+  - live-partial rows (55): `/obj/structure/grille add_context`; `/turf/closed/wall add_context`; `/obj/structure/table/reinforced add_context`; `/obj/structure/sign/poster add_context`; `/obj/machinery/atmospherics/components/unary/outlet_injector add_context`; `/obj/machinery/airalarm add_context`; `/obj/machinery/portable_atmospherics add_context`; `/obj/machinery/portable_atmospherics/canister add_context`; `/obj/machinery/atmos_shield_gen add_context`; `/obj/machinery/atmospherics/components/binary/crystallizer add_context`; `/obj/machinery/electrolyzer add_context`; `/obj/machinery/big_manipulator add_context`; `/obj/machinery/plumbing add_context`; `/obj/machinery/plumbing/buffer add_context`; `/obj/machinery/plumbing/disposer add_context`; `/obj/machinery/iv_drip/plumbing add_context`; `/obj/machinery/vending add_context`; `/datum/component/toggle_icon on_adding_context`; `/datum/component/butchering add_item_context`; `/obj/structure/desk_bell add_context`; `/datum/element/disarm_attack add_item_context`; `/obj/structure/closet/body_bag add_context`; `/obj/structure/closet/crate/grave add_context`; `/obj/machinery/smoke_machine add_context`; `/obj/machinery/hydroponics add_context`; `/obj/machinery/hydroponics/constructable add_context`; `/obj/machinery/seed_extractor add_context`; `/obj/structure/fermenting_barrel add_context`; `/obj/machinery/fax add_context`; `/obj/effect/weakpoint add_context`; `/atom/movable/screen/alert/poll_alert add_context`; `/obj/machinery/chem_heater add_context`; `/obj/machinery/chem_mass_spec add_context`; `/obj/machinery/chem_master add_context`; `/obj/machinery/reagentgrinder add_context`; `/obj/structure/chem_separator add_context`; `/obj/machinery/medipen_refiller add_context`; `/datum/component/effect_remover add_item_context`; `/obj/structure/bedsheetbin add_context`; `/obj/machinery/conveyor add_context`; `/obj/machinery/conveyor_switch add_context`; `/obj/machinery/ai_law_rack add_context`; `/obj/machinery/transport add_context`; `/obj/machinery/transport/tram_controller add_context`; `/obj/machinery/transport/destination_sign/indicator add_context`; `/obj/machinery/transport/crossing_signal add_context`; `/obj/machinery/transport/guideway_sensor add_context`; `/obj/structure/tram add_context`; `/obj/structure/tram/spoiler add_context`; `/obj/structure/sign/tram_plate add_context`; `/obj/machinery/ltsrbt add_context`; `/obj/machinery/computer/camera_advanced/xenobio add_context`; `/obj/machinery/restaurant_portal add_context`; `/obj/machinery/pdapainter add_context`; `/obj/machinery/photobooth add_context`
+
+### LO3. Screentips of the items
+
+- **The player sees**: the hints and the held-item strip of the items below (clothing, storage, toys, folders, the PDA, the
+  surgery tray, the grenades' and the transfer valve's).
+- **tg to read**: each item's `add_item_context` and `add_context`.
+- **Tests**: core: the sweep test of LO2 over items; gameplay: the strip over a transfer valve in hand.
+- **Sites and rows**:
+  - Deferred sites (6): `game/objects/items/handcuffs.dm:227`; `game/objects/items/holosign_creator.dm:161`; `game/objects/items/stacks/rods.dm:64`; `game/objects/items/stacks/sheets/sheet_types.dm:190`; `game/objects/items/stacks/tiles/tile_iron.dm:111`; `modules/clothing/under/_under.dm:58`
+  - live-partial rows (59): `/obj/item/air_sensor add_context`; `/obj/item/stack/ducts add_context`; `/obj/item/stack/ducts add_item_context`; `/obj/item/clothing/accessory add_context`; `/obj/item/clothing/head/fedora/det_hat add_context`; `/obj/item/clothing/neck/tie add_context`; `/obj/item/storage/fancy/cigarettes add_context`; `/obj/item/toy/crayon/spraycan add_context`; `/obj/item/toy/crayon/spraycan add_item_context`; `/obj/item/reagent_containers/cup/glass/bottle add_context`; `/obj/item/reagent_containers/cup/glass/bottle add_item_context`; `/obj/item/camera add_context`; `/obj/item/barcodescanner add_context`; `/obj/item/barcodescanner add_item_context`; `/obj/item/plant_analyzer add_item_context`; `/obj/item/inhand_desk_bell add_item_context`; `/obj/item/book add_context`; `/obj/item/card/id/advanced/prisoner add_context`; `/obj/item/card/id/advanced/plainclothes add_context`; `/obj/item/storage/lockbox add_context`; `/obj/item/pet_carrier add_context`; `/obj/item/universal_scanner add_context`; `/obj/item/grown/log add_context`; `/obj/item/storage/bag/plants/portaseeder add_context`; `/obj/item/surgery_tray add_context`; `/obj/item/folder add_item_context`; `/obj/item/folder add_context`; `/obj/item/folder/biscuit add_context`; `/obj/item/folder/biscuit/unsealed add_context`; `/obj/item/papercutter add_context`; `/obj/item/melee/energy/sword/surplus add_context`; `/obj/item/storage/toolbox/guncase/traitor add_context`; `/obj/item/food/pizza add_context`; `/obj/item/pizzabox add_context`; `/obj/item/earthcracker add_context`; `/obj/item/jammer add_context`; `/obj/item/storage/portable_chem_mixer add_context`; `/obj/item/bedsheet add_context`; `/obj/item/bedsheet add_item_context`; `/obj/item/slimepotion/sentience add_context`; `/obj/item/transfer_valve add_context`; `/obj/item/transfer_valve add_item_context`; `/obj/item/food/baguette add_context`; `/obj/item/toy/singlecard add_context`; `/obj/item/toy/cards/deck add_context`; `/obj/item/toy/cards/cardhand add_context`; `/obj/item/syndicrate_key add_item_context`; `/obj/item/borg/cyborg_omnitool add_context`; `/obj/item/assembly/control/transport/remote add_context`; `/obj/item/newspaper add_context`; `/obj/item/clothing/shoes add_context`; `/obj/item/clothing/under add_context`; `/obj/item/boombox add_context`; `/obj/item/vaporizer add_context`; `/obj/item/machine_remote add_context`; `/obj/item/fishing_rod add_context`; `/obj/item/fishing_rod add_item_context`; `/obj/item/survivalcapsule/fishing add_context`; `/obj/item/modular_computer/laptop add_context`
+  - not-translated.md rows (27): section 76: the `add_context` of objects tagged M9 (airlocks, fire doors, windoors, windows, (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 77: objects' `add_context` and `register_context`, the tool and bare-hand screentip (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 88: `turbine.dm:60`, `:422` (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 89: `atmos_field_gen.dm:58` (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 94: `big_manipulator.dm:179` (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 96: `code/modules/plumbing/plumbers/_plumb_machinery.dm:37`, `destroyer.dm:27`, `plu (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 105: `code/datums/components/toggle_suit.dm:74` (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 105: `code/modules/clothing/under/accessories/_accessories.dm:216`, `head/jobs.dm:222 (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 111: live-partial rows of section "Gaps C5" (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 116: `smoke_machine.dm:47` (`add_context`) (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 119: the hovering screentips (`contextual_screentip_item_typechecks`) and `add_contex (screentips are live (register_context in ~175 files, the hints); D264/D291's deferral to confirm); section 135: screentips (add_context) of the surplus sword, gun case, pizza, pizza box, earth (screentips system ported (register_context, PR #18); these are live-partial add_context stubs); section 139: alert.dm:999 (screentips system ported; poll alert add_context stub); section 136: live-partial rows of section "Syndicate G3c" (screentips system ported; poster, bedsheet, intelligence potion, linen bin add_context stubs); section 136: live-partial rows of section "Syndicate G3d" (screentips system ported; card, deck, hand of cards add_context stubs); section 120: live-partial rows of section "Gaps P5" (screentips system ported; chem machines add_context stubs (the condiment suicide_act: suicide verb ported too)); section 137: live-partial rows of section "Syndicate G4c" (screentips system ported; syndicrate key add_context stub); section 152: ai_core/law.dm:66, :198 (screentips of the law rack (its VV part: 2: admin VV)); section 154: robot/items/tools.dm (screentips of the omnitool); section 163: the add_context of the tram's machines, structures, remote and plate and the con (screentips of the tram's machines (the controller's VV: 2: admin VV)); section 170: market_telepad.dm:75 (screentips of the LTSRBT); section 171: newspaper.dm:60, :73 (screentips of the newspaper (its suicide: suicide verb ported)); section 174: beacon.dm:26 (screentips of the beacon); section 209: shoes/_shoes.dm:38, under/_under.dm:74 (screentips system ported; shoes and under add_context stubs); section 242: xenobio_camera.dm:79 (screentips of the xenobiology console); section 251: fishing_rod.dm:101, :109, fishing_equipment.dm:606 (screentips of the fishing rod and capsule); section 256: machinery/PDApainter.dm:100, computers/item/laptop.dm:40 (screentips of the PDA painter and laptop)
+
+### LO4. Particles
+
+DV687 draws a particle set at its atom, but `generator()` is not made (72 initializers of the particle types defer it) and the
+leaves below never create their holders.
+- **The player sees**: the steam over the coffee makers' and the stove's pots, breath fog in the cold, the smoke of a burning
+  body and turf, the acid and the toxic acid's bubbles, the food's stink lines, the wet stacks' drops, the mushroom pollen, the
+  boombox's notes, the MOD pollen, the gravity field's particles; the sparks' light fading through its middleman (DV688).
+- **Work**: `generator()` in the shim (`/generator` is a registered type) and the types converter (the 72 generated
+  initializers), sent with the particle set (a protocol change: the client draws each particle's value from the generator's
+  distribution, box, circle, sphere, vector, num); then the holders.
+- **tg to read**: `game/objects/effects/particles/*.dm`, `shared_particle_holder.dm`, the sites' files; BYOND's reference on
+  `generator()`.
+- **Tests**: core: generator() draws inside its bounds; the coffee maker's steam holder exists while brewing. Gameplay: a
+  burning human carries the burning particles; a screenshot of the steam to the owner.
+- **Regen**: yes (the converter). **Protocol**: yes.
+- **Sites and rows**:
+  - Deferred sites (96): `game/objects/items/devices/boombox/boombox.dm:118`; `game/objects/effects/effect_system/effects_sparks.dm:33,58`; `game/objects/effects/decals/cleanable/toxic.dm:50`; `modules/surgery/organs/internal/lungs/_lungs.dm:830,850`; `modules/atmospherics/gasmixtures/reactions.dm:1196`; `modules/food_and_drinks/machinery/stove_component.dm:269`; `modules/food_and_drinks/machinery/coffeemaker.dm:418,670`; `modules/mob/living/living_defense.dm:631`; `modules/mob/living/carbon/human/species_types/mushpeople.dm:84`; `modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:203,261,262,263`; `modules/mob/living/basic/guardian/guardian_types/gaseous.dm:133`; `modules/mod/mod_core.dm:478`; `modules/mod/modules/modules_supply.dm:778,794`; `datums/components/burning.dm:34,37`; `datums/components/food/decomposition.dm:112`; `datums/components/acid.dm:77,82`; `datums/proximity_monitor/fields/gravity.dm:95,103`; `datums/status_effects/debuffs/fire_stacks.dm:355`; `datums/components/unusual_effect.dm:13,14,16,18`; `datums/weather/weather_types/ash_storm.dm:41,44,49`; `datums/weather/weather_types/rain_storm.dm:82,85`; `game/objects/effects/particles/acid.dm:14,15,24,25,28`; `game/objects/effects/particles/brimdust.dm:12,13,15,17`; `game/objects/effects/particles/echo.dm:12,13,14`; `game/objects/effects/particles/fire.dm:13,14,16,18,32,33,34,35,48,49,50`; `game/objects/effects/particles/food.dm:12`; `game/objects/effects/particles/gravity.dm:11,28,42,43`; `game/objects/effects/particles/note_particles.dm:22,23`; `game/objects/effects/particles/plant.dm:13,14,16,18`; `game/objects/effects/particles/slime.dm:14,15,22`; `game/objects/effects/particles/smoke.dm:13,84,85,128,129,130,131`; `game/objects/effects/particles/water.dm:12,13`; `modules/antagonists/heretic/items/crimson_cleaver.dm:426,427`; `modules/antagonists/voidwalker/voidwalker_particles.dm:11,12,27,28`; `modules/antagonists/voidwalker/voidwalker_window.dm:27,28,29`; `modules/antagonists/wizard/equipment/teleport_rod.dm:235,236,243,244`
+  - not-translated.md rows (2): section 107: `code/game/objects/items/cigarettes.dm:533`, `:645`, `:650`, `:340` (cigarette smoke particles: particle_holder skeleton, the client draws no particles); section 119: `hydroponics.dm` (pollen), `beekeeping/bee_smoker.dm` (bee smoke) (pollen and bee smoker smoke: no particles in the client)
+
+### LO5. Clothing and inventory elements
+
+- **The player sees**: pepper spray dirtying a visor (`clothing_dirt`, its tint), the mesh texture on the head and chest under
+  space suits and MOD parts (`equipment_bodypart_texture`, drawn on the composed body), the spray can recolouring GAGS
+  clothes, the clown's shoes lighting matches, swabbing clown cell lines, dressing another by attacking with clothing
+  (`attack_equip`), reaching into a worn bag through the strip menu (`strip_accessible_storage`), the welder's worn overlay,
+  the suit sensors' repair with a cable, the ethereal clothes, the horrific necktie and the monkey mind helmet (their ghost
+  polls), the pearl necklace.
+- **tg to read**: `datums/components/clothing_dirt.dm`, `datums/elements/equipment_bodypart_texture.dm`,
+  `datums/elements/gags_recolorable.dm`, `attack_equip.dm`, `strip_accessible_storage.dm`, the sites' clothing files.
+- **Tests**: gameplay: spraying pepper at a gas mask wearer dims the view; strip menu storage access; dressing by attack.
+- **PORT-CHECKLIST**: section 8's clothing rows.
+- **Sites and rows**:
+  - Deferred sites (25): `game/objects/items/tools/engineering/weldingtool.dm:64`; `game/objects/items/storage/belt.dm:32`; `game/objects/items/storage/wallets.dm:17`; `game/objects/items/storage/backpack.dm:33`; `modules/power/cable.dm:654`; `modules/clothing/clothing.dm:77`; `modules/clothing/suits/utility.dm:206,207,239`; `modules/clothing/suits/armor.dm:481`; `modules/clothing/gloves/plasmaman.dm:86`; `modules/clothing/spacesuits/_spacesuits.dm:50,54,136`; `modules/clothing/spacesuits/plasmamen.dm:426`; `modules/clothing/shoes/costume.dm:93`; `modules/clothing/shoes/clown.dm:17`; `modules/clothing/under/skirt_dress.dm:12`; `modules/clothing/under/_under.dm:59`; `modules/clothing/under/costume.dm:509`; `modules/clothing/under/jobs/Plasmaman/civilian_service.dm:154`; `modules/clothing/masks/gasmask.dm:48`; `modules/mining/equipment/explorer_gear.dm:203`; `modules/mod/mod_clothes.dm:19,44`
+  - not-translated.md rows (8): section 114: `code/modules/clothing/suits/bio.dm:22`, `suits/utility.dm:41`, `:153`, `head/ha (clothing_dirt component and equipment_bodypart_texture element still inert); section 209: suits/ethereal.dm, under/ethereal.dm (ethereal species live; raincoat and lustrous jumpsuit inert); section 209: neck/horrific_necktie.dm (SSpolling ported (X2); horrific necktie (tie/disco) inert); section 209: head/mind_monkey_helmet.dm (SSpolling ported (X2); monkey mind magnification helmet inert); section 209: neck/pearl.dm (/datum/species/human/cerulean is live (SP2); the pearl necklace (inert) swaps the legs for a fish tail); section 234: explorer_gear.dm:201 (bone armour live now; equipment_bodypart_texture inert); section 237: mining_loot/megafauna/ash_drake.dm:43, :53 (drake armour and helm: equipment_bodypart_texture inert); section 258: greyscale_modify_menu.dm:354 (the spray can GAGS recolouring (gags_recolorable, spraycan/gags not ported))
+
+### LO6. Structure and turf elements, wall clicks, falling tools, water
+
+- **The player sees**: clicking a light switch, a fire alarm or an airlock from the tile beside it
+  (`redirect_attack_hand_from_turf`); the tables' and crates' elevation traits (what lava, foam and swimming read; DV154 keeps
+  the drawing), the tables' turf traits, the soapbox crate, the all-in-one mainframe's blocked tools; shoving someone into a
+  locker and the knock unlock signal; a tool falling on a head from above (`falling_hazard`); the water turfs' wetting,
+  scooping and swimming with drowning (`watery_tile`, `reagent_scoopable_atom`, `swimming_tile`), the water hater; the
+  diamond, uranium and snow walls; the generated shuttle ceiling; the improvised coolant's slapcrafting.
+- **tg to read**: `datums/components/redirect_attack_hand_from_turf.dm`, `datums/elements/elevation.dm`, `give_turf_traits.dm`,
+  `datums/components/soapbox.dm`, `falling_hazard.dm`, `watery_tile.dm`, `swimming_tile.dm`, `reagent_scoopable_atom.dm`,
+  `game/turfs/open/water.dm`, `closed/wall/mineral_walls.dm`.
+- **Tests**: gameplay: a light switch toggled from beside it; a wrench dropped down an open space hits a head; a mob in deep
+  water swims and tires.
+- **Sites and rows**:
+  - Deferred sites (29): `game/turfs/change_turf.dm:127`; `game/turfs/open/water.dm:48,53,76`; `game/objects/structures/safe.dm:65`; `game/objects/structures/tables_racks.dm:96,110,552,1029,1352`; `game/objects/structures/crates_lockers/closets.dm:165`; `game/objects/structures/crates_lockers/crates.dm:45,66,122,134`; `game/objects/items/crayons.dm:811`; `game/objects/items/tools/engineering/screwdriver.dm:64`; `game/objects/items/tools/engineering/crowbar.dm:35`; `game/objects/items/tools/engineering/weldingtool.dm:66`; `game/objects/items/tools/engineering/wrench.dm:35`; `game/objects/items/tools/engineering/wirecutters.dm:58`; `game/objects/items/storage/toolboxes/_toolbox.dm:48`; `game/objects/effects/spawners/random/structure.dm:138`; `game/machinery/lightswitch.dm:28`; `game/machinery/telecomms/machines/allinone.dm:70`; `game/machinery/doors/door.dm:710`; `game/machinery/doors/airlock.dm:187`; `modules/atmospherics/machinery/portable/portable_atmospherics.dm:64`; `modules/reagents/reagent_dispenser.dm:63`
+  - live-partial rows (1): `/obj/machinery/door/airlock on_magic_unlock`
+  - not-translated.md rows (8): section 7: `code/game/turfs/closed/wall/mineral_walls.dm`, `misc_walls.dm`, `material_walls (most mineral and cult walls live; diamond, uranium, snow walls and cult/artificer still inert); section 179: mineral_walls.dm:176, misc_floor.dm:276 (wood wall (/turf/closed/wall/mineral/wood) and rust element (/datum/element/rust, plating/rust) are live now; ); section 221: swimming_tile.dm:96, :99, :152 (skills ported (SL1); the swimming tile element (/datum/element/swimming_tile) inert); section 223: turfs/open/water.dm:292, :315 (water turfs are base (skeleton); the water hater's dislike); section 227: game/turfs/open/water.dm:293-318 (the hot spring, inert) (the hot spring turf (/turf/open/water/hot_spring) inert, water turfs base); section 227: machinery/computer/arcade/_arcade.dm, machinery/roulette_machine.dm, machinery/s (recreation ported (RC1); the hot spring's mood is the one left (row duplicates the previous)); section 240: turfs/open/water.dm:225-330 (the hot spring turf inert; water turfs are base); section 251: game/turfs/open/water.dm:213-330 (hot springs (/turf/open/water/hot_spring) inert; fishing ported)
+
+### LO7. Atmospherics and engineering machines
+
+- **The player sees**: pipes tinted by the gas in them (the gas visuals: a client change, the pipe model's colour); a canister's
+  shielding cell put in and pried out, a damaged canister leaking and exploding, the window's access check; the suit storage
+  unit's wires, its grid charging and its access-type list; the radio's, the C4's and the APC's wires windows; the bowman
+  headsets' ear protection and the mining headset's callouts; the tram collision count on the incident display; the engine
+  goggles' shuttle mode; the telecomms frequency colour picker.
+- **tg to read**: `modules/atmospherics/machinery/datum_pipeline.dm` (gas visuals), `portable/canister.dm`,
+  `game/machinery/suit_storage_unit.dm`, `datums/wires/suit_storage_unit.dm`, `radio.dm`, `apc.dm`, `devices/radio/headset.dm`,
+  `datums/components/callouts.dm`, `tgui_input/list.dm`.
+- **Tests**: gameplay: a pipe with plasma draws its colour; a pulsed wire of the suit storage unit; a bowman headset blocks a
+  flashbang's bang. Core: the canister's cell (a GAP(types) fix: the generated var holds a type, needs the regen).
+- **PORT-CHECKLIST**: section 5.1's rows that name these.
+- **Sites and rows**:
+  - Deferred sites (21): `game/objects/items/devices/radio/headset.dm:179,203,286,312,353,396`; `game/objects/items/devices/radio/radio.dm:200`; `game/machinery/suit_storage_unit.dm:185,517,566,664,693`; `modules/tgui_input/alert.dm:30`; `modules/atmospherics/machinery/portable/canister.dm:63,79,83,115,419`; `modules/atmospherics/machinery/datum_pipeline.dm:307,319,325`
+  - live-partial rows (1): `/datum/wires/radio interactable`
+  - not-translated.md rows (7): section 10: `code/modules/atmospherics/machinery/portable/canister.dm:440` (canister crowbar_act: shielding cell removal still NotTranslated; power cells ported); section 14: `code/game/objects/items/grenades/plastic.dm:63` (C4 attackby wires.interact still NotTranslated; the wires window is live (_wires.cs ui_interact)); section 27: `code/datums/wires/apc.dm:18`, `:25`, `:89` (APC wires interactable and get_status translated; can_reveal_wires still not declared); section 41: `code/modules/clothing/glasses/engine_goggles.dm:104` (show_shuttle still NotTranslated; shuttles ported (section 80)); section 73: `devices/radio/radio.dm:143`, `:200`, `intercom.dm:125-135`, `:170`, `wires/radi (radio wires interactable still a stub (wires window live); saboteur handgun absent from the index); section 73: `machine_interactions.dm:316`, `:335` (frequency colour still NotTranslated; tgui_color_picker translated now); section 85: `incident_display.dm:102` (incident display tram collision count not registered (incident_display.cs:79); SStransport and trams live now)
+
+### LO8. Medicine and chemistry
+
+- **The player sees**: romerol turning the dead into zombies (the reagent and the Romerol surgery's tumour; the zombie species
+  is live, SP3) and the uplink's Romerol kit; the mutation toxins of the species live since D349; the inert reagents' own
+  effects and the bugkiller; the health analyzer's husk lines and time of death, the sequence scanner's mutations; eye damage
+  into nearsightedness and blindness, the eye blur and washing the eyes; the brain item's use and the brain mob's emotes; the
+  choke on a cigarette, the bronchodilation alerts, a disabled hand dropping what it holds, fire spreading on touch and oil
+  blood that a flame lights; the CMO's hypospray and the chemical backpack tank; the moods and the lost crew's rolls left.
+- **tg to read**: `modules/reagents/chemistry/reagents/other_reagents.dm` (romerol, mutation toxins), `toxin_reagents.dm`,
+  `organs/zombie_infection`, `health_analyzer.dm`, `_eyes.dm`, `brain_item.dm`, `status_effects/debuffs/choke.dm`, `_lungs.dm`.
+- **Tests**: gameplay: romerol in a body that dies rises as a zombie; the analyzer's time of death; eye damage blurs the view.
+- **PORT-CHECKLIST**: section 5.2's reagents row (romerol), the medical rows.
+- **Sites and rows**:
+  - Deferred sites (12): `game/objects/items/cigarettes.dm:320`; `game/objects/items/devices/scanners/health_analyzer.dm:181,472`; `game/objects/items/devices/scanners/sequence_scanner.dm:96`; `modules/surgery/organs/internal/lungs/_lungs.dm:1142,1144`; `modules/surgery/operations/operation_zombie.dm:71`; `modules/surgery/bodyparts/default_parts.dm:202`; `modules/mob/living/living.dm:187`; `modules/mob/living/blood_types.dm:311`; `modules/reagents/chemistry/recipes/others.dm:1158`; `modules/reagents/chemistry/reagents/other_reagents.dm:3611`
+  - not-translated.md rows (16): section 5: `code/modules/reagents/chemistry/reagents/other_reagents.dm:180`, `:184` (water expose_obj: hairless hide -> wethide (wethide live); carp part done); section 54: `effects_chemspray.dm` (`blob_act`), the `suicide_act` of the medipen, the clean (live-partial stubs: suicide_acts (suicide is live), freezer crate air, DNA syringe gun; blob_act waits for 4: ); section 55: `code/modules/mob/living/brain/brain_item.dm:204-300` (brain item attackby, feel_for_damage, attack still not declared (examine done); surgery ported); section 77: vision (eye damage into nearsightedness and blindness, the eye blur, washing the (eye damage into nearsightedness/blindness, eye blur, washing eyes (FOV is C)); section 114: `code/game/objects/items/tanks/watertank.dm:370` (/obj/item/reagent_containers/chemtank still inert; chemistry and the watertank ported); section 119: `germ_sensitive` (germs), `bugkiller_reagent`, `equipment_bodypart_texture` (the (bugkiller_reagent element and the beekeeper suit's bodypart texture still inert; germ_sensitive live); section 136: uplink_kits.dm:578 (the zombie species is live (SP3); romerol inert, so the Romerol kit waits); section 120: the reagents' own procs (chemistry/reagents/*.dm: the few inert ones left are ro (chemistry ported; the inert reagents' own effects are leftovers (rows of section 226)); section 223: reagents/other_reagents.dm:695-760 (species live now; mutation toxins whose species was inert (GAP(D338))); section 224: alcohol_reagents.dm:2227 (bugkiller_reagent element inert (toxins ported)); section 226: other_reagents.dm:695-760 (species live now; mutation toxins whose species was inert (GAP(D338))); section 226: other_reagents.dm:2679-2720 (the zombie species is live (SP3); romerol and its zombie infection organ inert); section 227: clothing/neck/pearl.dm, status_effects/debuffs/choke.dm, elements/art.dm:70-86 ( (pearl necklace (cerulean: 4), choking and the proletarian art's moods); section 227: clothing/neck/pearl.dm, clothing/suits/reactive_armour.dm, status_effects/debuff (duplicate of the previous row (the reactive armour's came with gaps OR2)); section 227: carbon/life.dm:322-391 (/mob/living/carbon check_breath is a skeleton (the human's is full)); section 229: lost_crew/character/_character.dm:13-16, scenarios.dm:56, flavor.dm:13, damages/ (ethereal, moth, pod species live now (DV561 left them out); quirk flavour is 3, heretic blades 4)
+  - inert types (3): `/datum/reagent/romerol (reagents/other_reagents.dm; PORT-CHECKLIST 5.2)`; `/obj/item/reagent_containers/hypospray/cmo (hypospray.dm:93; the CMO's locker)`; `/obj/item/reagent_containers/chemtank (tanks/watertank.dm:371)`
+
+### LO9. Suicide
+
+The suicide verb is live (`modules/client/verbs/suicide.cs`); the items' own `suicide_act`s are stubs.
+- **The player sees and hears**: each item's suicide message, sound and effect in place of the generic one (the medical
+  wrench, the signaler and timer, the airlock painter, the guardian, the brain).
+- **tg to read**: each type's `suicide_act` and `manual_suicide`, `client/verbs/suicide.dm`.
+- **Tests**: a sweep core test that every live `suicide_act` returns a damage type; gameplay: a suicide with a held wrench.
+- **PORT-CHECKLIST**: section 1's MetaStation row (the medical wrench's suicide).
+- **Sites and rows**:
+  - Deferred sites (1): `modules/mob/living/living.dm:903`
+  - live-partial rows (36): `/obj/item/storage/toolbox suicide_act`; `/obj/item/storage/box suicide_act`; `/obj/item/weldingtool suicide_act`; `/obj/item/wrench suicide_act`; `/obj/item/screwdriver suicide_act`; `/obj/item/crowbar suicide_act`; `/obj/item/wirecutters suicide_act`; `/obj/item/tank suicide_act`; `/obj/item/clothing/head/helmet/space suicide_act`; `/obj/item/extinguisher suicide_act`; `/obj/item/tank/jetpack suicide_act`; `/obj/item/pipe suicide_act`; `/obj/item/assembly/igniter suicide_act`; `/obj/item/grenade suicide_act`; `/obj/item/grenade/c4 suicide_act`; `/obj/item/storage/belt suicide_act`; `/obj/item/reagent_containers/hypospray/medipen suicide_act`; `/obj/item/reagent_containers/spray/cleaner suicide_act`; `/obj/item/reagent_containers/spray/pepper suicide_act`; `/obj/item/storage/medkit/regular suicide_act`; `/obj/item/storage/medkit/fire suicide_act`; `/obj/item/storage/medkit/toxin suicide_act`; `/obj/item/storage/medkit/o2 suicide_act`; `/obj/item/storage/medkit/brute suicide_act`; `/obj/item/storage/pill_bottle suicide_act`; `/obj/item/assembly/signaler suicide_act`; `/obj/item/assembly/signaler manual_suicide`; `/obj/item/airlock_painter suicide_act`; `/mob/living/basic/guardian can_suicide`; `/obj/item/reagent_containers/condiment suicide_act`; `/obj/item/reagent_containers/condiment/saltshaker suicide_act`; `/obj/item/newspaper suicide_act`; `/obj/item/assembly/timer suicide_act`; `/obj/item/assembly/timer manual_suicide`; `/obj/item/assembly/signaler/anomaly manual_suicide`; `/obj/item/wrench/medical suicide_act`
+  - not-translated.md rows (8): section 22: `code/modules/mob/living/brain/brain.dm:43-50`, `:55`, `:94`, `:104` (brain suicide procs not declared (suicide is live); blob_act waits for 4: blob); section 73: `modules/assembly/signaler.dm:32`, `:40`, `:189`, `:177` (signaler suicide_act still a stub (suicide live); mail translated; chat icon owner later); section 84: suicides (the suicide verb, `suicide_act`) (item suicide_acts (44 stubs); the suicide verb is live); section 93: `code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73`, `:120 (airlock painter suicide_act still a stub; its examine and the blueprints objective translated); section 139: guardian.dm:377 (the suicide verb is ported (/mob/living can_suicide full); the guardian's is a live-partial stub); section 228: spacesuits/_spacesuits.dm:393 (the suicide verb is ported (/mob/living can_suicide full); the space helmet's suicide); section 254: research/anomaly/anomaly_core.dm:27 (the suicide verb is ported; the anomaly core's manual_suicide stub); section 255: tools/engineering/wrench.dm:70 (the suicide verb is ported; the medical wrench's suicide_act stub)
+
+### LO10. Cuffable items
+
+- **The player sees**: handcuffing a briefcase, a toolbox, a medkit, a cane or a drink to a wrist (`cuffable_item`,
+  `cuffed_item`, `chained_together`), its alert and its examine; the cutlass.
+- **tg to read**: `datums/elements/cuffable_item.dm`, `datums/status_effects/cuffed_item.dm`, `game/objects/items/handcuffs.dm`.
+- **Tests**: gameplay: cuffing a briefcase to a wrist keeps it in hand through a disarm and stun, and uncuffing.
+- **Sites and rows**:
+  - Deferred sites (22): `game/objects/structures/beds_chairs/chair.dm:419`; `game/objects/items/plushes.dm:51`; `game/objects/items/tools/medical/cane.dm:49,72`; `game/objects/items/weaponry/melee/sabre.dm:28,136`; `game/objects/items/weaponry/shields.dm:47`; `game/objects/items/storage/medkit.dm:32`; `game/objects/items/storage/lockbox.dm:25`; `game/objects/items/storage/briefcase.dm:26`; `game/objects/items/storage/basket.dm:12`; `game/objects/items/storage/toolboxes/_toolbox.dm:49`; `game/objects/items/devices/transfer_valve.dm:27`; `game/objects/items/devices/flashlight.dm:53`; `modules/mining/equipment/mining_tools.dm:79`; `modules/jobs/job_types/chaplain/chaplain_nullrod.dm:224`; `modules/reagents/reagent_containers/cups/_cup.dm:618`; `modules/reagents/reagent_containers/jerrycan.dm:74`; `modules/reagents/reagent_containers/cups/drinks.dm:182,81,97`; `modules/reagents/reagent_containers/cups/mauna_mug.dm:17`
+  - not-translated.md rows (4): section 46: `code/datums/elements/cuffable_item.dm`, `code/datums/status_effects/cuffed_item (cuffable_item, cuffed_item, chained_together still inert; handcuffs and their hosts ported); section 67: `code/datums/status_effects/cuffed_item.dm:254`, `code/datums/elements/strip_acc (cuffed_item status effect and strip_accessible_storage still inert); section 115: `cuffable_item.dm` on the drill and the lockbox (cuffable_item on the drill and lockbox (element and status effect inert)); section 206: weaponry/melee/claymore.dm:55-79, :107-260 (cutlass inert (cuffable_item); the highlander claymore is 2: admin events)
+
+### LO11. The chaplain
+
+- **The player sees**: the null rod's forms whole: the right click's pointy attack, the talking blade's spirit, butchering, the
+  walking-aid canes with their waddle, the knee-jerk hammers, the chainsaw arm, the carp plushie and the vorpal scythe; the
+  psyker's psychic wall.
+- **tg to read**: `modules/jobs/job_types/chaplain/chaplain_nullrod.dm`, `chaplain_vorpal_scythe.dm`,
+  `datums/components/spirit_holding.dm`, `datums/elements/chemical_transfer.dm`, `religion/burdened/psyker.dm`.
+- **Tests**: gameplay: each form picked from the null rod's radial with its attack.
+- **PORT-CHECKLIST**: section 5.4's chapel row.
+- **Sites and rows**:
+  - Deferred sites (18): `modules/jobs/job_types/chaplain/chaplain_nullrod.dm:106,205,278,283,345,403,429,443,454,500,578,638,676,716,738,782,844`; `datums/components/walking_aid.dm:91`
+  - not-translated.md rows (4): section 106: `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5` (carp-sie plush and holy skateboard rods still inert (divine bow, katana live)); section 121: chaplain/chaplain_vorpal_scythe.dm:9 (the chaplain is ported (gaps CH1); the vorpal scythe and its arm shard are inert); section 227: jobs/job_types/chaplain/chaplain_vorpal_scythe.dm (chapel ported (CH1); the vorpal scythe and its moods inert); section 245: religion/burdened/psyker.dm:390 (chapel ported (CH1); the psyker's psychic wall (forcewall) inert)
+  - inert types (1): `/obj/item/toy/plush/carpplushie/nullrod (the null rod's carp form)`
+
+### LO12. NtOS and photos
+
+- **The player sees**: photos and paintings as NtOS image files (the camera app, NanoPaint, the virtual pet's photo), printing
+  from the file manager, disks' file operations and the photo scan-in, the flashlight colour, the restock tracker, betting and
+  the maintenance camera apps; the detective board's and the records' photos (DV685's pictures); reading a paper through a
+  camera; the command report's printout at the consoles and its logo.
+- **tg to read**: `modules/modular_computers/file_system/` (`image_file.dm`, `programs/`), `computer.dm`, `file_browser.dm`,
+  `__HELPERS/priority_announce.dm:119`.
+- **Tests**: gameplay: a photo saved to a PDA and printed; the restock tracker's window.
+- **PORT-CHECKLIST**: section 13's NtOS windows it draws.
+- **Sites and rows**:
+  - Deferred sites (3): `game/objects/structures/detectiveboard.dm:107`; `modules/modular_computers/file_system/programs/virtual_pet.dm:197`; `modules/modular_computers/file_system/programs/portrait_printer.dm:83`
+  - live-partial rows (2): `/datum/computer_file/program/filemanager try_print`; `/datum/sprite_editor_workspace to_icon`
+  - not-translated.md rows (13): section 20: `code/modules/mob/living/carbon/carbon.dm:141` (carbon Topic show_paper_note still NotTranslated; paper and AI cameras live); section 73: `__HELPERS/priority_announce.dm:119` (command report printout at the comms consoles left out (priority_announce.cs:13); consoles live); section 74: the other `file_system/programs/*.dm` (66 NtOS programs live; betting, nanopaint, restock tracker, maintenance camera still inert); section 74: `computer.dm:935`, `:949`, `:1087`, `computer_files.dm:88`, `:108`, `:128`, `pro (photo scan-in and computer disk file ops still NotTranslated; disks live); section 74: `computer_ui.dm:172` (NtOS flashlight colour still NotTranslated; tgui_color_picker translated now); section 74: `file_browser.dm` `try_print` (NtOS try_print still NotTranslated; the printer and paper live (gaps S3)); section 80: the round-start command report's logo picture (the report itself with SSdynamic' (round-start command report's logo picture); section 103: `modules/modular_computers/file_system/programs/restock_tracker.dm` (NtosRestock program still inert); section 136: file_browser.dm:178 (photography ported (DV685, PNG pictures); PRG_usbprint/PRG_print NotTranslated, /datum/computer_file/image ine); section 164: maintenance/camera.dm, nanopaint.dm, file_system/image_file.dm (photography ported (DV685); camera app and NanoPaint image files (computer_file/image, camera, nanopaint inert); section 170: restock_tracker.dm (cargo and vending ported; restock tracker app (ui_data not declared)); section 198: computer/records/records.dm:137-160 (photos are PNG pictures (DV685); the records window, photos and poster mugshot still draw a mob appearance); section 233: wiremod/components/action/camera.dm:62-120 (circuit_component/mod_program/camera (photography ported (DV685); the camera app's circuit component waits for NtOS image files)
+
+### LO13. Service
+
+- **The player sees**: the holodeck's fish and props, the holidays' reads (the morgue, the signs, the bat, the posters, the
+  Moth Week teleporter), the crayons' face spray, robotic limb restyling, outlines and crafting tool, the arcade's prizes,
+  the foam dart insert, the botany leftovers (plant mutation products, the glowshroom acid, the gene's
+  reagent name), the custom vendor with its owner's stock and prices, the tattoo kit.
+- **tg to read**: `modules/holodeck/`, `modules/holiday/`, `game/objects/items/crayons.dm`,
+  `modules/vending/custom.dm`, `datums/memory/tattoo_kit.dm`, `modules/hydroponics/`.
+- **Tests**: gameplay: a custom vendor stocked and bought from; a tattoo; a crayon's face spray.
+- **PORT-CHECKLIST**: section 5.4's recreation and service rows.
+- **Sites and rows**:
+  - Deferred sites (7): `game/objects/items/crayons.dm:867,925,1022`; `game/objects/effects/decals/crayon.dm:60`; `modules/fishing/fish/types/holographic.dm:28,45`; `modules/reagents/reagent_containers/syringes.dm:29`
+  - not-translated.md rows (12): section 11: `code/datums/components/crafting/tools.dm:108` (crayons live; the crude shuttle blueprints' check_tools still NotTranslated); section 101: `code/datums/memory/tattoo_kit.dm` (tattoo kit and tattoo component still inert; memories ported); section 103: `code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/rui (custom vendor (players' stock and prices) still inert; economy ported. Runic vendor waits for 4: wizard); section 106: `code/modules/hydroponics/plant_genes.dm:79` (plant_genes still reads the reagent name from its type; GLOB.chemical_reagents_list is built now); section 119: `effects/glowshroom.dm:263` (glowshroom acid_act still a live-partial stub; /atom acid_act translated); section 119: the products of the genes and mutations that are other packages' types (plant mutation products of other packages (walking tree, spiderlings, worms...): per-item sweep); section 117: `pen.dm:43`, `:88-104`, `:300-331`, `:379-433`, `:505-528` (dart_insert component still inert; pen dart procs translated); section 137: _globalvars/arcade.dm:2 (arcade prizes: 50 of 70 inert toys; toys ported (gaps TY1)); section 183: morgue.dm:434, signs_interactive.dm:24, baseball_bat.dm:36, posters/official.dm: (holidays on (D332, gaps R3); the other files' check_holidays / GLOB.holidays reads (morgue, sign, bat, poster,); section 199: machinery/teleporter.dm:87-88 (/datum/species/moth is live and holidays are on: the Moth Week jump can make a moth); section 244: rites.dm:226 (chapel ported (CH1); the greed sect's custom vendor (/obj/machinery/vending/custom/greed) inert); section 247: the holodeck's programs (holodeck ported; chaplain suit (chaplainsuit inert); the shuttle bar table and mass driver are live now)
+
+### LO14. Station life and cargo
+
+- **The player sees**: the radioactive nebula trait (its subsystem, immunity and shielder), Ian's extra lives, the cybernetic
+  revolution's organ, the traits' gear; SSwardrobe's stock and recycling (the belts' and the dummies'); the flatpacker and the
+  mail sorter; the cargo packs' own fills; the RCD's ore silo link; the flat satchels under the floor; the toolbox's
+  `GLOB.tool_items`.
+- **tg to read**: `datums/station_traits/`, `controllers/subsystem/radioactive_nebula.dm`, `wardrobe.dm`,
+  `game/machinery/flatpacker.dm`, `modules/vending/mail.dm`, `modules/cargo/packs/`.
+- **Tests**: gameplay: a flatpack made and unpacked; the RCD reads the silo. Core: the nebula trait's irradiation.
+- **PORT-CHECKLIST**: section 2's station traits, 5.3's flatpacker, 5.5's cargo.
+- **Sites and rows**:
+  - Deferred sites (13): `game/objects/items/rcd/RHD.dm:55,126`; `modules/mob/living/carbon/human/dummy.dm:35,42,69,141`; `controllers/subsystem/minor_mapping.dm:63`; `datums/station_traits/positive_traits.dm:316`; `datums/station_traits/negative_traits.dm:626,635,650,681`; `datums/station_traits/neutral_traits.dm:77`
+  - not-translated.md rows (6): section 32: `code/game/objects/items/storage/belt.dm:56-77`, `:79-98`, `:120-138`, `:140-158 (SSwardrobe still an inert stub (wardrobe.cs:34): no stock, queue, recycling); section 32: `code/__DEFINES/inventory.dm:350` (GLOB.tool_items still the toolbox's local copy (_toolbox.cs:182 tool_items__gap)); section 84: station life: holidays, station traits, the round-start command report (the RETA (station life leftovers (7 sites): holidays and traits live; the command report bits left); section 168: livestock.dm, imports.dm:92, :138, :380, costumes_toys.dm:294, organic.dm:209 (cargo ported; the packs' own fills (critters, dumpster corpse, imports, gift crate, pizza anomalies)); section 184: (the traits' gear) (station traits ported; their gear arrives as props: recount which items are live now); section 218: game/machinery/flatpacker.dm, modules/vending/mail.dm (fabricators and cargo ported; the flatpacker (inert) and the mail sorter (/obj/machinery/mailsorter))
+  - inert types (1): `/obj/machinery/flatpacker (Meta 2; win: Flatpacker; PORT-CHECKLIST 5.3)`
+
+### LO15. The creatures and their AI
+
+- **The player sees**: the vibebot playing the piano, the bots' pAI slot, the carp with the disk, a player lightgeist's ghost,
+  the butter bear and the bread dog's players, a mothroach fleeing the wardrobe, a creature's spent casing fading, the paw
+  attacks on floors and airlocks, the consumable mobs, the cake cat, the minebot's sentience, the player rats' posters and the
+  spiders' player elements, a player mob's full auto; the AI's instrument, targeted-ability and hydroponics behaviours.
+- **tg to read**: `datums/ai/generic_behaviors/`, `basic_mobs/targeting_strategies/`, `mob/living/basic/` files of the sites.
+- **Tests**: gameplay: the vibebot plays; a monkey's paw on an airlock.
+- **Sites and rows**:
+  - Deferred sites (5): `modules/vending/wardrobes.dm:37`; `modules/mob/living/basic/space_fauna/carp/carp.dm:250`; `modules/mob/living/basic/space_fauna/lightgeist.dm:69`; `modules/mob/living/basic/pets/dog/dog_subtypes.dm:102`; `datums/components/ranged_attacks.dm:96`
+  - live-partial rows (4): `/turf/open/floor attack_paw`; `/obj/machinery/door/airlock attack_animal`; `/obj/machinery/door/airlock attack_paw`; `/mob/living/basic/bear/butter on_craft_completion`
+  - not-translated.md rows (12): section 104: `code/datums/ai/generic_behaviors/hunt_target.dm:76`, `pet_commands/pet_use_targ (targeted-ability AI leaves still inert (/datum/action/cooldown is live)); section 104: `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_ins (instrument AI behaviours and two ventcrawl behaviours still inert; instruments live (SI6c), paper and eye heal); section 104: `basic_mobs/targeting_strategies/` `beamable_hydro`, `befriendable_cultist`, `em (beamable/sniffable/treatable hydro and finished_stove strategies inert; hydroponics live (befriendable_cultist); section 108: `code/modules/mob/living/basic/pets/cat/keeki.dm`, `datums/ai/basic_mobs/targeti (the cake cat (keeki) and the finished_stove strategy still inert; ovens live); section 108: `code/datums/elements/nerfed_pulling.dm`, `cliff_walker.dm`, `basic_allergenic_a (nerfed_pulling inert, cliff_walker absent; allergenic attack and web ability live); section 110: `components/ranged_mob_full_auto.dm` (ranged_mob_full_auto live, but COMSIG_CLIENT_MOUSEDOWN still NotTranslated (client sends left MouseDown)); section 110: `components/ghost_direct_control.dm`, `poster_tearer.dm` (poster_tearer still inert; ghost_direct_control live); section 110: `elements/swabbable.dm`, `food_storage`, `elements/consumable_mob.dm`, `mood_eve (consumable_mob inert, swabbable absent; food_storage live); section 110: `food_storage`, `elements/consumable_mob.dm`, `raptor_food.dm`, `mood_events` (consumable_mob inert (butter bear); food_storage and raptor food live); section 110: `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_ins (instrument AI behaviours still inert; instruments and playable_synthesizer live); section 111: `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_ins (instrument AI behaviours still inert; instruments live); section 242: minebots/minebot_upgrades.dm:40 (minebots and Lavaland gear ported (LV1); the minebot's sentience potion upgrade)
+
+### LO16. Bodies and species
+
+- **The player sees**: the instability meltdowns' corgi, crab, slime and organ-vomit transformations, the plasma fist's
+  apotheosis, the pod person from the replica pod, the monkey mutation, radiation's random mutation; telekinesis on walls,
+  filing cabinets and the loot panel; butchering a person's limb, the neck slice, the bloodletter; the moth's wings emote, the
+  ink spit's cooldown, the hulk's punch on a turret cover, the human's `check_block`; the golem's food and shell, the species
+  organs and the oozes.
+- **tg to read**: `modules/mob/transform_procs.dm`, `datums/instability_meltdown.dm`, `datums/components/butchering.dm`,
+  `datums/mutations/telekinesis.dm`, `golem_food/`.
+- **Tests**: gameplay: a corgize meltdown; telekinesis pulls a paper from a cabinet.
+- **Sites and rows**:
+  - Deferred sites (11): `modules/hydroponics/grown/replicapod.dm:179`; `modules/mob/living/carbon/human/_species.dm:718`; `modules/mob/living/carbon/human/species_types/monkeys.dm:46,50`; `datums/instability_meltdown.dm:34,55,87,101`; `datums/martial/plasma_fist.dm:109`; `datums/components/butchering.dm:128,305`
+  - live-partial rows (10): `/turf/closed/wall attack_tk`; `/obj/item/gun animate_atom_living`; `/obj/item/knife/bloodletter afterattack`; `/datum/component/butchering create_replacement_limb`; `/obj/structure/filingcabinet attack_tk`; `/obj/structure/filingcabinet attack_self_tk`; `/obj/structure/filingcabinet/security attack_tk`; `/obj/structure/filingcabinet/medical attack_tk`; `/datum/golem_food_buff/gibtonite apply_effects`; `/datum/golem_food_buff/bluespace apply_effects`
+  - not-translated.md rows (13): section 71: `code/modules/mob/living/carbon/human/emote.dm:207`, `:284`, `:300`, `:317` (wing emote still inert (moth live); glow live); section 71: the emotes of the silicons, the slimes, the brain and the animals (the imaginary (brain mob emotes inert (silicon and slime emotes live)); section 75: `living/emote.dm:296` (ink spit cooldown still NotTranslated; ink_spit action and mutations live); section 98: `code/modules/lootpanel/_lootpanel.dm:85` (lootpanel telekinesis branch still a GAP (_lootpanel.cs:115); mutations live); section 143: code/modules/surgery/organs/external/wings/moth_wings.dm:34 (/datum/species/moth is live (SP2) and falls are ported (D325): burnt moth wings soften no fall); section 137: live-partial rows of section "Syndicate G4d" (turret cover hulk punch stub; genetics (hulk) ported); section 209: mob/living/carbon/human/human_defense.dm:79 (/mob/living/carbon/human check_block not declared; the balloon vest, durability suits hit_reaction wait for it); section 214: stacks/golem_food/ (golem_food_buff.dm, golem_hand_actions.dm, golem_status_effe (golem species live; golem food mostly full: gibtonite hand, bluespace finger, two buffs left; stack.cs Deferre); section 229: brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire (species live now (cerulean, mushpeople...); recount the species' organs; antagonists' organs are 4, Lavaland's); section 237: simple_animal/hostile/ooze.dm (cytology ported (XB1); the gelatinous and grape oozes inert); section 242: cell_lines/common.dm gelatinous and grape oozes (cytology ported; the oozes inert); section 243: charged.dm:271 (golems live (SP3); the golem servant ghost role spawner inert); section 240: ghost_roles/golem_roles.dm, species_types/golems.dm, podpeople.dm (golem and pod species live (SP3); the free golems' shells and the lifebringer's spawners)
+
+### LO17. Exosuits, bots and the AI
+
+- **The player sees**: an AI taking an exosuit (and the malf AI's domination), an MMI pilot, recovering an AI from a wreck,
+  building a chassis from its parts (the construction paths), the mech syringe gun, the mech taser; riding the ED-209 and the
+  MULE (with LO18's riding).
+- **tg to read**: `modules/vehicles/mecha/mecha_ai_interaction.dm`, `mecha_mob_interaction.dm`, `mecha_construction_paths.dm`,
+  `mecha_wreckage.dm`.
+- **Tests**: gameplay: an AI carded into a Ripley drives it; a chassis built step by step.
+- **PORT-CHECKLIST**: section 5.3's robotics row (the mechs' parts and equipment).
+- **Sites and rows**:
+  - Deferred sites (7): `modules/projectiles/projectile/energy/stun.dm:155`; `modules/mob/living/basic/bots/_bots.dm:698,738`; `modules/mob/living/basic/bots/ed209/ed209.dm:58`; `modules/mob/living/basic/bots/mulebot/mulebot.dm:74`; `modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:25`; `modules/mob/living/silicon/ai/ai.dm:476`
+  - live-partial rows (7): `/obj/vehicle/sealed/mecha attack_ai`; `/obj/vehicle/sealed/mecha transfer_ai`; `/obj/vehicle/sealed/mecha ai_enter_mech`; `/obj/vehicle/sealed/mecha mmi_move_inside`; `/obj/vehicle/sealed/mecha mmi_moved_inside`; `/obj/vehicle/sealed/mecha/odysseus mmi_moved_inside`; `/obj/structure/mecha_wreckage transfer_ai`
+  - not-translated.md rows (6): section 54: `code/modules/projectiles/ammunition/special/syringe.dm:35` (mech syringe gun ready_proj still NotTranslated; mechs ported); section 140: mecha_ai_interaction.dm (attack_ai, transfer_ai, ai_enter_mech), mecha_wreckage. (mechs and the AI are live; attack_ai, transfer_ai, ai_enter_mech are live-partial stubs); section 140: mecha_mob_interaction.dm:63-110 (mmi_move_inside, mmi_moved_inside), odysseus.dm (/obj/item/brain_processor live; mmi_move_inside, mmi_moved_inside stubs); section 140: mecha_construction_paths.dm (mechs ported; chassis construction from parts (mecha_construction_paths.dm) left); section 162: malf_ai_modules.dm:924 (mechs and malf AI live; mech domination (can_dominate_mechs, ai_enter_mech stubs)); section 195: random_scanning.dm:33 (mech construction paths (TRAIT_MECHA_CREATED_NORMALLY) not ported, mechs live)
+
+### LO18. Vehicles and riding
+
+- **The player sees**: wheelchairs (manual, motorized, gold; the cerulean's, the paraplegic meltdown's, the TTV and the bell on
+  them), skateboards, the hoverboard and the wheelys with their kickflips and falls, the scooter, the bicycle, the speedbike, the
+  golf cart; the bots' riding offsets.
+- **tg to read**: `modules/vehicles/` (`wheelchair.dm`, `scooter.dm`, `bicycle.dm`, `speedbike.dm`, `cars/golfcart/`),
+  `datums/components/riding/riding_vehicle.dm`, `riding_mob.dm`.
+- **Tests**: gameplay: a wheelchair driven by hand; a skateboard's kickflip; the holodeck skate park's board.
+- **Models**: wheelchairs, skateboards, bicycle and golf cart in `docs/ai/required-models.md` if missing.
+- **PORT-CHECKLIST**: section 5.4's recreation row (the skateboards).
+- **Sites and rows**:
+  - Deferred sites (4): `game/objects/items/devices/transfer_valve.dm:96`; `modules/mob/living/carbon/human/species_types/cerulean.dm:131`; `modules/paperwork/desk_bell.dm:196`; `datums/instability_meltdown.dm:27`
+  - not-translated.md rows (8): section 61: `code/modules/vehicles/wheelchair.dm`, `code/datums/components/riding/` (wheelchair still inert; riding component and the ridden vehicles live); section 109: `datums/components/riding/riding.dm`, `riding_mob.dm`, `datums/elements/ridable. (riding component live; mulebot and ED-209 riding components still inert); section 110: `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glu (human, mulebot, ED-209, leaper riding components inert (human ones are D263); vatbeast live); section 110: `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `gol (duplicate of the row above (mulebot, ED-209, leaper riding inert; human carry D263)); section 193: riding/riding_vehicle.dm:110-541 (but :355-377, the secway's, gaps SE1, and :143 (riding ported; vehicles partly live (ATV live; skateboards, wheelchairs inert): the other vehicles' riding); section 209: shoes/wheelys.dm (riding ported; wheelys/rollerskates skateboard inert); section 240: computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item (arcade, syndicate slot machine and dodgeball live now; left: the hoverboard (inert) and CAS (C, D343)); section 247: holodeck/items.dm:167-173 (riding ported; the holographic skateboard (scooters and skateboards inert))
+  - inert types (3): `/obj/vehicle/ridden/wheelchair (+ motorized, improved, gold)`; `/obj/vehicle/ridden/scooter and the skateboards (10 types; the holodeck's skate park)`; `/obj/vehicle/ridden/bicycle, speedbike (2), golfcart (3)`
+
+### LO19. Combat and items
+
+- **The player sees**: a projectile setting off a held grenade, the shot spread, the tracer's bounce, the flamethrower's tank
+  stopping a bullet, the rifles' bayonets, the parries of the slap and the kinetic accelerator, the rigged welder, CQC's hand
+  hit, the table slam signals, the jammed laser pointer's blink, the machine remote's range, an item hitting a mess, the
+  flasher's button, the trapdoor, the puzzle plates, the cursed duffel bag, the storage kinds, the crate mimic's loot.
+- **tg to read**: the sites' files; `datums/components/trapdoor.dm`, `curse_of_hunger.dm`, `datums/helper_datums/teleport.dm`.
+- **Tests**: gameplay: a shot held grenade detonates; a bayonet fixed to a rifle.
+- **Sites and rows**:
+  - Deferred sites (10): `game/objects/items/hand_items.dm:582`; `game/objects/items/tools/engineering/weldingtool.dm:201`; `game/objects/items/weaponry/ranged/flamethrower.dm:243`; `game/objects/items/devices/laserpointer.dm:112,143`; `modules/tgui/states.dm:107`; `modules/projectiles/guns/energy/kinetic_accelerator.dm:217`; `modules/projectiles/guns/ballistic/automatic.dm:90,52`; `datums/martial/cqc.dm:43`
+  - live-partial rows (3): `/obj/effect/decal/cleanable attackby`; `/obj/item/assembly/control/flasher activate`; `/obj/item/grenade hit_reaction`
+  - not-translated.md rows (10): section 34: `code/game/objects/items/grenades/_grenade.dm:286`, `code/game/objects/items/wea (grenade hit_reaction still a live-partial stub (flamethrower's translated)); section 45: `code/modules/projectiles/projectile.dm:1192` (`generate_tracer`) (hitscan tracer segments before a ricochet drawn with the restarted line (ShotGeometry.CopyLine)); section 47: `code/modules/projectiles/ammunition/_firing.dm:99` (spread still NotTranslated; gaussian() is translated now); section 147: datums/martial/_martial.dm:308-311 (table slams ported (gaps L1) but nothing sends COMSIG_LIVING_TABLE_(LIMB_)SLAMMING; only _martial.cs registers); section 205: datums/components/trapdoor.dm:330-380 (assemblies ported (gaps AS1); trapdoor component and trapdoor assembly inert); section 207: abandoned_crates_loot.dm:126-136 (crate mimic live (BR2); the mimic loot's crate still deletes itself); section 208: storage/dufflebags.dm:109-121 (cursed duffel bag and the curse of hunger component inert); section 208: datums/storage/subtypes/others/ (carpskin_bag.dm, fish_case.dm, misc.dm's Easter (storage kinds outside items/storage (carpskin bag and Easter basket live now; recount)); section 208: species_types/snail.dm, events/holiday/easter.dm, heretic/items/unfathomable_cur (storage types outside items/storage (snail shell, Easter basket, tape box...); the heretic curio and hunters' ); section 217: pressureplates.dm:107- (/obj/item/pressure_plate/puzzle) (puzzle pieces (gaps OD1) ported since? recheck the puzzle plate's doors and hologrid)
+
+### LO20. The world and effects
+
+- **The player sees**: the alternate appearances' overlays and ghost versions, the anomalies' leftovers (the disco floor, the
+  pyroclastic slime's player, the food themes), the mother hallucination and the fake shuttle alert, the farsight view, the
+  overlay lights' signals, the radar tower's GPS, the console's GPS imprint, the evac's cancel broadcast and the cargo shuttle's
+  trade blockades, the cryo cell's explosion and z-change, the detective scanner's note of a transforming item, the area
+  contents view, the virtual speaker's display signals, the greenscreen, the ordnance experiments, bitrunning's domain props and
+  terrain, the cytology swabs, the area godmode.
+- **Tests**: gameplay per item where a player reaches it (the farsight view, the trade blockade); core otherwise.
+- **PORT-CHECKLIST**: section 5.5's bitrunning row.
+- **Sites and rows**:
+  - Deferred sites (16): `game/atom/alternate_appearance.dm:117,126,159`; `game/objects/effects/anomalies/anomalies_dimensional_themes.dm:446`; `game/objects/effects/anomalies/anomalies_pyroclastic.dm:43,50`; `game/machinery/mining_weather_monitor.dm:77`; `modules/hallucination/mother.dm:22`; `modules/hallucination/station_message.dm:32`; `modules/client/client_procs.dm:591`; `controllers/subsystem/shuttle.dm:467`; `datums/mutations/farsight.dm:45,50`; `datums/components/overlay_lighting.dm:224,241`; `datums/components/transforming.dm:169`
+  - live-partial rows (6): `/obj/machinery/computer imprint_gps`; `/obj/machinery/cryo_cell contents_explosion`; `/obj/machinery/cryo_cell on_changed_z_level`; `/datum/controller/subsystem/shuttle registerTradeBlockade`; `/datum/controller/subsystem/shuttle clearTradeBlockade`; `/datum/controller/subsystem/shuttle checkTradeBlockade`
+  - not-translated.md rows (13): section 31: `code/modules/unit_tests/mouse_bite_cable.dm` (mice and their cable chewing live (mouse.cs); tg's unit test not ported); section 38: `code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:39`, `:232` (meat and pizza materials are live now, but the themes keep the GAP (no material on tiles)); section 44: `code/game/machinery/computer/_computer.dm:121` (computer imprint_gps still a live-partial stub; GPS component ported); section 57: `modules/atmospherics/machinery/components/unary_devices/cryo.dm:148` (cryo cell contents_explosion still a live-partial stub); section 100: `code/modules/mapping/mapping_helpers.dm:693` (area.contents lists turfs only (RULE-GAP, Builtin/area.builtin.cs); the engine's computed view is due); section 141: status_display.dm greenscreen types (greenscreen_location_indicator, greenscreen (greenscreen effects live (greenscreen_location_indicator); the captain-caster camera came with the brig timers); section 141: status_display.dm send_status_display_alert, post_status sources (/atom/movable/virtualspeaker is full now; the display signal's source can be one); section 195: types/ordnance.dm (scientific papers, doppler array and the NT Frontier app are live (OR1); recheck the ordnance experiments' com); section 230: the domains' maps: turfs/open/sand.dm, water.dm:107-120, grass.dm, planet.dm, ic (beach sand and jungle grass live now; recount the domains' terrain); section 230: the domains' maps (props of other systems on the maps; many live now (laptops, ATV, photobooth...): recount); section 230: the domains' maps (duplicate of the previous row); section 230: basic/alien/maid.dm:36-62 (the barmaid is live; the area-based godmode component inert); section 236: polar_bear.dm:46 (cytology ported (XB1) and swabable live; the polar bear's swab)
+
+### LO23. The leftovers of the ported antagonists' systems
+
+The traitor, the nuclear operatives, the malfunctioning AI and the uplink are ported (the syndicate and silicons campaigns);
+these are their leftovers, not new antagonists.
+- **The player sees**: the steal targets left (the CMO's hypospray, the black box, the functional AI, the supermatter sliver),
+  the destroy-the-AI objective, CRAB-17, the harpoon gun and the clandestine pistol, the bioterror darts and the ant dart, the
+  syndicate intelliCard, the collar bomb, brainwashing (the implant chair and the brainwash surgery's antag datum), the
+  plasmaman operatives' outfits, the emag acts of types live since, the meteor ruleset, the No Escape beacon's black hole, the
+  drone's chameleon, the black market uplink's recipe, the muffled spellcast.
+- **Tests**: gameplay: a brainwash surgery gives its objective; CRAB-17 drains accounts.
+- **Sites and rows**:
+  - not-translated.md rows (21): section 70: `code/datums/elements/muffles_speech.dm:52` (muffled spell invocation still NotTranslated; spells live (97 spell types)); section 130: objective.dm:483-498, :571-581, :866-897 (robot army and survive/malf full; only the destroy-the-AI objective is inert, the AI is live (SI4)); section 130: objective_items.dm:554-581 (the AI is live (SI4): functionalai steal target (inert); the supermatter sliver (nuke_core/supermatter_sliver ); section 130: objective_items.dm:181, :361, :399, :450, :461, :514, :613, :683, :740, :983 (most procs full now; left: CMO hypospray (:450, type inert) and the black box (:613, type inert)); section 130: objective_items.dm:361, :399, :450, :461, :489, :514, :613, :683, :740, :983 (duplicate of the previous row: left the CMO hypospray (:450) and the black box (:613)); section 135: syndicatebeacon.dm:194 the No Escape beacon's black hole (shuttle events live; the no_escape black hole subtype is inert (4 procs, blackhole.dm:35-71)); section 132: dynamic_ruleset_roundstart.dm:500-509 (Dynamic (A3) and the meteors (E2b) are ported; the meteor roundstart ruleset is inert); section 134: 54 emag_act procs of inert types (sleepers, pAIs, the tram, research consoles, . (emag ported (G1); 54 emag_act of inert types come with their machines; many machines ported since: recount); section 134: generic_chameleon_clothing.dm:159-170, :250-264, chameleon_drone.dm (drones ported (SI7); camogear hat and mask (chameleon/drone inert)); section 134: (client) (client GAGS compositing flicker during EMP scramble (open client bug)); section 148: outfits.dm:30-35, :49-54, :104-115 (/datum/species/plasmaman is live now; the plasmaman operatives' outfits); section 149: nukeops.dm (syndicate silicons ported (SI8, SI9); /obj/item/aicard/syndie inert, the AI upgrade disk entries hidden); section 167: account.dm:120-139 (traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared); section 170: crafting/recipes/radio_containing.dm (the black market uplink), disk/computer/bl (black market disk live; the uplink's crafting recipe (radio_containing.dm) not ported); section 209: neck/collar_bomb.dm (traitors and wires ported; collar bomb and its wires inert); section 215: guns/ballistic/rifle.dm:134-160 (traitor uplink kits ported (uplink_kits.dm gives it); harpoon gun inert); section 215: guns/ballistic/pistol.dm:74-125 (traitor kits ported (uplink_kits.dm); clandestine/fisher pistol inert); section 215: ammunition/ballistic/shotgun.dm:226 (nukies ported (N1-N2); bioterror dart shells inert); section 215: projectile/bullets/junk.dm:48-60 (/datum/reagent/ants live; the improvised ant dart projectile inert); section 216: implants/implant_abductor.dm, crab17.dm, devices/aicard_evil.dm (with /obj/item/ (traitor and syndicate silicons ported: CRAB-17 phone and checkout machine, syndicate intelliCard; the abductor); section 216: implantchair.dm:195 (/obj/machinery/implantchair/brainwash live; brainwash() and /datum/antagonist/brainwashed not ported)
+
+### LO24. The legacy skeleton stubs sweep
+
+- **What**: `not-translated.md` section 77's two catch-all rows: the about 85 skeleton stubs tagged "not in M2 (...)" in
+  `living.cs`, `human_helpers.cs`, `living_defense.cs`, `carbon.cs` and the "the rest" row; each is checked, translated where
+  its system is live now, or given its own row with its class.
+- **Tests**: per stub translated.
+- **Sites and rows**:
+  - not-translated.md rows (2): section 77: legacy `not in M2 (...)` tags naming M9 among other milestones (scars, heights, (mixed bag of legacy "not in M2" skeleton stubs (85); needs a per-site sweep); section 77: the rest: stripping a worn storage, attack_equip, the cuffable item, hats on hel (mixed rest (strip storage, attack_equip, cuffable items, hats on helmets, bag collection...): per-item sweep)
+
+### LO25. Fantasy affixes (late: no MetaStation player meets one but by a mythril item)
+
+- **The player sees**: a mythril coin's or sheet's fantasy affix (its name, its bonuses), the items' fantasy bonuses (grenades,
+  guns, clothing, mops, containers, restraints, storage, ID cards). The RPG loot event is the wizard's (group 4).
+- **tg to read**: `datums/components/fantasy/` (`_fantasy.dm`, `affix.dm`, `prefixes.dm`, `suffixes.dm`),
+  `datums/materials/basemats.dm:541`, the items' `apply_fantasy_bonuses`.
+- **Tests**: core: a mythril coin gets an affix and loses it; a grenade's bonuses applied and removed.
+- **Sites and rows**:
+  - Deferred sites (2): `datums/materials/basemats.dm:541,547`
+  - live-partial rows (30): `/obj/item/storage apply_fantasy_bonuses`; `/obj/item/storage remove_fantasy_bonuses`; `/obj/item/grenade apply_fantasy_bonuses`; `/obj/item/grenade remove_fantasy_bonuses`; `/obj/item/grenade apply_grenade_fantasy_bonuses`; `/obj/item/grenade remove_grenade_fantasy_bonuses`; `/obj/item/grenade/c4 apply_grenade_fantasy_bonuses`; `/obj/item/grenade/c4 remove_grenade_fantasy_bonuses`; `/obj/item/clothing/gloves apply_fantasy_bonuses`; `/obj/item/clothing/gloves remove_fantasy_bonuses`; `/obj/item/clothing/gloves/color/yellow apply_fantasy_bonuses`; `/obj/item/clothing/gloves/color/yellow remove_fantasy_bonuses`; `/obj/item/restraints/handcuffs apply_fantasy_bonuses`; `/obj/item/restraints/handcuffs remove_fantasy_bonuses`; `/obj/item/clothing/suit/armor apply_fantasy_bonuses`; `/obj/item/clothing/suit/armor remove_fantasy_bonuses`; `/obj/item/reagent_containers apply_fantasy_bonuses`; `/obj/item/reagent_containers remove_fantasy_bonuses`; `/obj/item/mop apply_fantasy_bonuses`; `/obj/item/mop remove_fantasy_bonuses`; `/obj/item/grenade/flashbang apply_grenade_fantasy_bonuses`; `/obj/item/grenade/flashbang remove_grenade_fantasy_bonuses`; `/obj/item/grenade/chem_grenade apply_grenade_fantasy_bonuses`; `/obj/item/grenade/chem_grenade remove_grenade_fantasy_bonuses`; `/obj/item/grenade/clusterbuster apply_grenade_fantasy_bonuses`; `/obj/item/grenade/clusterbuster remove_grenade_fantasy_bonuses`; `/obj/item/grenade/hypnotic apply_grenade_fantasy_bonuses`; `/obj/item/grenade/hypnotic remove_grenade_fantasy_bonuses`; `/obj/item/gun/magic apply_fantasy_bonuses`; `/obj/item/gun/magic remove_fantasy_bonuses`
+  - not-translated.md rows (7): section 46: `code/game/objects/items/handcuffs.dm` (handcuffs' fantasy bonuses still stubs; /datum/component/fantasy inert (leftover, D356); vv_edit_var waits for); section 54: `code/modules/reagents/reagent_containers.dm` (`apply_fantasy_bonuses`, `remove_ (reagent containers' fantasy bonuses still stubs; /datum/component/fantasy inert); section 84: fantasy affixes (fantasy affixes (16 stubs); /datum/component/fantasy inert); section 109: `game/objects/items/mop.dm:30` (mop fantasy bonuses (fantasy component inert)); section 137: live-partial rows of section "Syndicate G4b" (fantasy affixes of the magic guns; VV part is 2: admin VV; transfer valve screentips); section 167: cards_ids.dm:134, :704, :1034 (the card's fantasy bonuses (VV part: 2: admin VV; update_honorific partial)); section 215: game/objects/items.dm:1851, :1868 (modify_fantasy_variable and reset_fantasy_variable are skeletons; the fantasy component is inert)
+
+### LO26. The fireman carry and the piggyback (D359)
+
+- **The player sees**: tg's fireman carry of a lying body over the shoulders (the grab, the delay, the carrier's slowdown) and
+  the piggyback of a standing player, with tg's messages; the carried body moves with the carrier.
+- **tg to read**: `modules/mob/living/carbon/human/human.dm:871-931` (`fireman_carry`, `piggyback`, `can_be_firemanned`),
+  `datums/components/riding/riding_mob.dm` (`/datum/component/riding/creature/human`), `datums/elements/ridable.dm`.
+- **Design choice**: tg draws the carried body with pixel offsets on the carrier. Proposed: the client draws the carried
+  body's model at tg's offsets on the carrier, lying across the shoulders or on the back, and the carried player's eye rides
+  with the carrier (as a vehicle's rider does).
+- **Tests**: gameplay: a carrier picks up a lying body, walks slower, sets it down; a piggyback.
+- **PORT-CHECKLIST**: section 1's owner-deferred row (the fireman carry and piggyback).
+- **Sites and rows**:
+  - Deferred sites (1): `modules/mob/living/carbon/human/human.dm:27`
+  - not-translated.md rows (6): section 6: `code/modules/mob/living/carbon/human/human.dm:874` (the fireman carry and the piggyback (allowed by D359; riding and grabs are live)); section 61: `code/modules/mob/living/carbon/human/human.dm:874` (the fireman carry and the piggyback (allowed by D359; riding and grabs are live)); section 67: `code/modules/mob/living/carbon/human/human_stripping.dm:26` (the fireman carry and the piggyback (allowed by D359; riding and grabs are live)); section 75: `carbon/human/human.dm:871-891`, `datums/components/riding/riding_mob.dm` (the fireman carry and the piggyback (allowed by D359; riding and grabs are live)); section 77: leaning (the leanable component), the table slam, the fireman carry, the piggyba (the fireman carry and the piggyback (allowed by D359; riding and grabs are live)); section 221: human.dm:898, :931 (the fireman carry and the piggyback (allowed by D359; riding and grabs are live))
+
+### LO27. The sleeper (D359, revising D216)
+
+- **The player sees**: tg's sleeper (Lavaland's base and the ruins, the syndicate's; MetaStation maps none) with its Sleeper
+  window: the chems by the occupant's health, the door, the occupant's stasis; its icon states and sounds.
+- **tg to read**: `game/machinery/sleepers.dm`, tgui `Sleeper.tsx`.
+- **Tests**: gameplay: a body put in, a chem injected through the window.
+- **Models**: the sleeper in `required-models.md` if missing. **PORT-CHECKLIST**: section 12.2's sleepers row.
+- **Sites and rows**:
+  - not-translated.md rows (3): section 57: `code/game/machinery/sleepers.dm` (the sleeper (allowed by D359, revising D216)); section 241: game/machinery/sleepers.dm:118 (the sleeper (allowed by D359, revising D216)); section 240: game/machinery/sleepers.dm (the sleeper (allowed by D359, revising D216))
+
+### LO28. First-person design pieces (D359)
+
+Each needs an owner design choice for first person; the proposed answers:
+- **The psyker's echolocation** (`religion/burdened/psyker.dm:20`, `datums/components/echolocation.dm`): tg blinds the psyker
+  and shows fading echo images of what is around. Proposed: the view goes black but for the surfaces within the echo's range,
+  drawn as pale outlines (an edge shader over the 3D world) that fade over tg's echo time and refresh at each pulse.
+- **The riding minigame's arrows and hearts** (`riding_minigame.dm:44-61`, D356 (1)): tg shows the rider arrows to press and
+  hearts for the mount's mood. Proposed: the arrows and hearts as HUD images over the centre of the rider's screen, the keys
+  the movement keys.
+- **Climb in's two steps** (DV640, closets): proposed as tg's: Climb in steps the player onto the closet's tile and closes it
+  in one action, the two steps tg's drag makes.
+- **Drags onto oneself in first person** (section 6's row): tg drags a thing onto one's own sprite. Proposed: the radial's
+  entries for those receivers on the held or looked-at thing ("onto yourself"), as FX1 did for Climb in.
+- **Tests**: gameplay per piece; screenshots of the echolocation and the minigame to the owner.
+- **Sites and rows**:
+  - Deferred sites (1): `modules/religion/burdened/psyker.dm:20`
+  - not-translated.md rows (2): section 6: (first person) (drags onto oneself in first person (allowed by D359; a design choice)); section 241: game/objects/structures/crates_lockers/closets.dm:987 (Climb in's two steps (DV640; allowed by D359))
+  - inert types (1): `code/datums/components/riding/riding_minigame.dm:44-61`
+
+### LO29. The library archive, the MIDI instruments, the wanted poster (D359)
+
+- **The library archive** (D332, D356 (3); `library/random_books.dm:71-90`, the library computer): tg stores the books in
+  its SQL `library` table. Proposed: the server's SQLite (D76) holds the table, so the archive's uploads and random books last
+  across rounds.
+- **The MIDI instruments' sound** (DV391): proposed: the sound tool renders tg's MIDI instrument samples to Ogg once, so the
+  instruments play as the others do.
+- **The wanted poster's picture** (DV498): proposed: raise the resource size cap to fit the photo (the owner's earlier
+  alternative, flat pictures, stays the fallback).
+- **Tests**: gameplay: a book uploaded and found next round; a MIDI instrument plays a note; a wanted poster with its photo.
+- **Sites and rows**:
+  - not-translated.md rows (3): section 159: instrument_data/hardcoded.dm (the mid instruments), items.dm:131, :159, :190 (the MIDI instruments' sound (DV391; allowed by D359; a design choice)); section 198: effects/wanted_poster.dm:71 (DV498) (the wanted poster's picture size (DV498; allowed by D359)); section 204: library/random_books.dm:71-90 (the library archive without tg's SQL table (D332, D356 (3); allowed by D359; a storage choice))
+
+## 4. Blocked (B): for the later groups' campaigns
+
+The items wait for a system of a later group. Every item with its tg where is in the inventory (class B, the owner column).
+
+### Group 2: the interface and the admin tools (423 items)
+
+D359 adds to this group: the chat window's leftovers and the tgui kit's (planned as LO21 and LO22 before D359: tg's chat page
+editor, the chat settings and highlights, the log kept across sessions, the lines' tooltips and links, the Radio list and
+Message button; tgui's number drag, spinner, icon faces, markdown viewer, fuzzy search and window sizing, the preferences still
+read as defaults, the held item's flick, the stools' offsets, the signboards' hover text, the world maptext, the drag gestures,
+the radial's grab upgrade, the autoclick, the lighting cutoff, the title screens); the chat icons (`icon2html`, allowed by
+D359); the achievements (D332's, allowed by D359).
+- **Design choice, the chat icons**: tg inlines a picture made on the server. Proposed: the server puts the atom's icon file,
+  state and direction in the message (no picture: D104), and the client draws that sprite inline from its own copy of the
+  `.dmi`, as the HUD and the windows do.
+- **Design choice, the achievements**: tg keeps them in its database (`achievements` table, SSachievements, the medals on the
+  BYOND hub). Proposed: the server's SQLite database (D76, where D275's keys live) holds tg's table by key; the hub medals stay a
+  seam; the Achievements window and the round-end and award messages as tg's.
+
+| System | Items | Examples |
+|---|---|---|
+| interface: chat icons | 55 | `atom_examine.dm:202`, `cards_ids.dm:269`, `:273`, `_machine; `corgi.dm`, `poly.dm`, `runtime.dm`; `modules/emoji/emoji_parse.dm:7`, `:39`; `modules/emoji/emoji_parse.dm` ... |
+| admin: view variables | 46 | /datum/action/item_action vv_edit_var; /datum/admin_rank allow_mark_datum; /datum/admin_rank can_vv_mark; /datum/admin_rank vv_edit_var ... |
+| interface: achievements | 45 | /datum/job/bartender award_service; /datum/job/cook award_service; _onclick/item_attack.dm:252; `hand_items.dm:94`, `alert.dm:556` ... |
+| interface: the tgui kit and the client's presentation | 26 | (port) `DragGestures.Applies`; (port) `RadialExtras.Of`; `OperatingComputer.tsx` (the operations' search); `_onclick/hud/screen_objects/screen_objects.dm:636` ... |
+| admin verbs | 25 | admin/admin_verbs.dm (AdminCreateVirus, the give disease ver; admin/verbs/debug.dm:499, admin/topic.dm:1040; admin/verbs/jukebox_moderation.dm; check_antagonists.dm:98-117, :8, :10, :33 ... |
+| admin vv | 15 | _dynamic_ruleset.dm:120, dynamic_ruleset_latejoin.dm:11, _dy; `game/objects/effects/anomalies/_anomalies.dm:59`; `modules/mob/living/carbon/carbon.dm:955`, `:972`; `modules/projectiles/guns/ballistic.dm:256`, `objective_item ... |
+| admin: map export | 13 | /obj/item/photo get_save_vars; /obj/item/pipe get_save_vars; /obj/machinery/airalarm get_save_vars; /obj/machinery/atmospherics get_save_vars ... |
+| tg's stat panel | 11 | /datum/controller/subsystem/tts stat_entry; /datum/controller/subsystem/verbs serialize_verb; controllers/subsystem/ai_controllers.dm:66; controllers/subsystem/explosions.dm:47 ... |
+| interface: verbs | 9 | /obj/item/clothing/head/soft __gvb_flipcap; /obj/item/clothing/head/soft flipcap; /obj/item/photo __gvb_rename; /obj/item/photo rename ... |
+| admin: the path debugger's path maps | 8 | /datum/can_pass_info compare_against; /datum/controller/subsystem/pathfinder build_map; /datum/controller/subsystem/pathfinder can_pass_build_map; /datum/controller/subsystem/pathfinder get_valid_map ... |
+| minimap | 8 | _nuclear_bomb.dm:600-604; nuclear_authentication_disk.dm:30; game/objects/structures/stairs.dm:126-164, ladders.dm:200; gygax.dm:78, honker.dm:61, marauder.dm:196 (add_minimap_blip; implant_tacmap.dm ... |
+| admin ghost ai | 7 | _production.dm:458, autolathe.dm:448; budgetordering.dm:48; computer/records/records.dm:11; market_telepad.dm:275 ... |
+| interface: the chat window's leftovers | 6 | `modules/client/verbs/ooc.dm:77-93`, `modules/client/prefere; `tgui-panel/chat/ChatPageSettings.tsx`, `use-chat-pages.ts` ; `tgui-panel/chat/renderer.tsx` (`data-component` Tooltip, `l; `tgui-panel/chat/use-chat-persistence.ts`, `helpers.ts` `sav ... |
+| interface: the floor changer hud button | 6 | _onclick/hud/alien.dm:15; _onclick/hud/alien_larva.dm:7; _onclick/hud/ghost.dm:15; _onclick/hud/guardian.dm:4 ... |
+| admin | 5 | _nuclear_bomb.dm:676; `__HELPERS/hallucinations.dm:172`, `:225`, `:238`; brain_damage/imaginary_friend.dm:274, :366-373; clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm) ... |
+| admin: the event logger | 5 | /datum/ai_controller disable_evlogging; /datum/ai_controller enable_evlogging; /datum/ai_controller on_evlog_event_added; /datum/ai_controller on_pawn_evlogging_disabled ... |
+| admin: the atmos control panel | 4 | controllers/subsystem/air.dm:217; controllers/subsystem/air.dm:728; modules/atmospherics/environmental/LINDA_turf_tile.dm:555; modules/atmospherics/environmental/LINDA_turf_tile.dm:562 |
+| admin: the shuttle manipulator | 4 | /datum/controller/subsystem/shuttle ui_act; /datum/controller/subsystem/shuttle ui_data; /datum/controller/subsystem/shuttle ui_interact; /datum/controller/subsystem/shuttle ui_state |
+| interface: the navigate hud button | 4 | _onclick/hud/alien.dm:17; _onclick/hud/alien_larva.dm:12; _onclick/hud/pai.dm:9; _onclick/hud/robot.dm:9 |
+| admin: asay | 3 | datums/brain_damage/imaginary_friend.dm:234; modules/mob/living/living_say.dm:123; modules/tgui_input/say_modal/speech.dm:46 |
+| admin: sslag_switch | 3 | modules/mob/dead/observer/observer.dm:378; modules/mob/living/carbon/human/death.dm:44; modules/mob/living/death.dm:242 |
+| admin: the path debugger | 3 | /datum/controller/subsystem/pathfinder render_path_arrow; /datum/controller/subsystem/pathfinder render_path_images; /datum/controller/subsystem/pathfinder render_path_images_fu |
+| interface: other mobs' huds | 3 | _onclick/hud/living.dm:4; _onclick/hud/living.dm:6; _onclick/hud/soulscythe.dm |
+| interface: tg's keybinding datums | 3 | _globalvars/lists/keybindings.dm:2; modules/keybindings/bindings_client.dm:100; modules/keybindings/bindings_client.dm:70 |
+| verb panel/right-click verb menu | 3 | `game/machinery/pipe/construction.dm:220`; `modules/projectiles/guns/ballistic/revolver.dm:60`; `modules/reagents/reagent_containers/spray.dm:144`, `:147` |
+| admin shuttle manipulator | 2 | _maps/shuttles/emergency/emergency_pod.dmm, emergency_crampe; the shuttle manipulator (the shuttle purchases came with gap |
+| admin: datum serialization | 2 | /datum/memory serialize_list; datums/martial/_martial.dm:46 |
+| admin: dsay | 2 | datums/brain_damage/imaginary_friend.dm:238; modules/mob/living/living_say.dm:127 |
+| admin: fly shuttle | 2 | /obj/docking_port/mobile/arrivals admin_fly_shuttle; /obj/docking_port/mobile/emergency admin_fly_shuttle |
+| admin: interviews and requests | 2 | modules/client/client_procs.dm:288; modules/client/client_procs.dm:633 |
+| admin: mute | 2 | modules/client/client_procs.dm:210; modules/client/client_procs.dm:225 |
+| admin: the admin ghost's hotkeys | 2 | /mob/dead/observer CtrlClickOn; /mob/dead/observer CtrlShiftClickOn |
+| interface: the tgui chat panel's player info | 2 | datums/mind/_mind.dm:500; modules/mob/login.dm:132 |
+| minigames: basketball | 2 | datums/minigames_menu.dm:58; modules/basketball/controller.dm, basketball_map_loading.dm, |
+| minigames: ctf | 2 | capture_the_flag/ctf_equipment.dm, awaymissions/mission_stat; datums/minigames_menu.dm:52 |
+| minigames: deathmatch | 2 | datums/minigames_menu.dm:64; deathmatch_modifier.dm:600 |
+| stat panel | 2 | `modules/spells/spell.dm:112`, `:116`; controllers/subsystem/verbs.dm:77 |
+| one item each | 79 | admin ai event logger; admin ai tools; admin antag panel; admin filter editor; admin fly-shuttle verb and vv; admin ghost; admin ghost clicks and ai interaction; admin item; admin lag switch; admin logs, links and requests manager; admin mutes and bans; admin newscaster; admin path debugger; admin pod launcher; admin preferences; admin proc call; admin requests manager; admin speech tools; admin verbs and panels; admin vv, map export; admin vv, map saving, admin verbs and panels, debug items; admin: asay, dsay and puppet keys; admin: auto-deadmin; admin: dragging a ghost into a body; admin: follow; admin: logout notice; admin: messages; admin: ssban_cache; admin: the admin ghost's alt right click; admin: the admin ghost's closer look; admin: the atmos control panel's debug overlays; admin: the charter's reject link and admin message; admin: the fax request manager; admin: the forced event's admin setup; admin: the highlander event; admin: the map loader's verification report; admin: the mc overview window; admin: the permissions panel; admin: the player panel; admin: the type picker; admin: verbs; admin: verbs and memos; chat word filter config; command bar, ping, music widget; debug tooling; debug tools; debug verbs; debug windows; ghosts' doom list; hotkeys/keybinding preferences; hotkeys/keybinding preferences, motd, lobby music; hud cursor work; hud view bounds; interface: the action buttons' view bounds; interface: the chat filter; interface: the floor changer and area creator hud buttons; interface: the game preferences; interface: the ghost hud's scanner and data hud toggles; interface: the key-combo input window; interface: the motd; interface: the navigate and area creator hud buttons; interface: the pet customization; interface: the pet customization window; interface: the role policies; interface: the stat panel and the tgui chat panel at login; interface: verbs from config; minigames deathmatch modifier; navigate verb and hud button; other mobs' huds; round-end report action button and browser window; stat panel and verb menu; stat/verb panel; tg's stat panel and the tgui chat panel; tgui windows not drawn; the stat panel; tutorials; verb menu; verb panel/command bar argument picker; verbs |
+
+### Group 3: jobs and the character, the creatures, the round, off-station (103 items)
+
+D359 allows here what the owner had deferred: the quirks (the Quirks tab), the loadout and the personalities (jobs and the
+character); persistence between rounds (D332, the round: SSpersistence's paintings, photo albums and frames, trophy fish and
+cases, piggy banks, messages in bottles, engravings and tattoos, the persistent scars); the shuttles' hold is lifted: gaps SH1
+(D354, held by D356) is off-station's, with the Arena's and the Scrapheap's maps (DV188).
+- **Design choice, persistence**: tg keeps most of it in JSON files under `data/` and some in its database. Proposed: the
+  server keeps tg's JSON files in its own data folder (the host's, beside the config), the database parts in the server's
+  SQLite (D76); the tests' worlds keep none.
+
+| System | Items | Examples |
+|---|---|---|
+| round | 34 | /datum/picture deserialize_list; /datum/picture serialize_list; _persistence.dm; `controllers/subsystem/persistence/*.dm` but `counter_delami ... |
+| offstation | 29 | _maps/RandomRuins/SpaceRuins/abandonedzoo.dmm, dragoontomb.d; _maps/map_files/IceBoxStation, the ice moon's ruins; _maps/shuttles/emergency/emergency_arena.dmm, emergency.dm:1; _maps/shuttles/emergency/emergency_scrapheap.dmm, emergency. ... |
+| quirks | 16 | _sources.dm:43-209; _species.dm family_heirlooms, admin/topic.dm:824 species_coo; `datums/status_effects/debuffs/speech_debuffs.dm:113`; `negative_quirks/prosopagnosia.dm:1-20` ... |
+| personalities | 8 | __DEFINES/mood.dm:109 (landmarks.dm:577, :584); art/paintings.dm:651-654; art/statues.dm:416-419, :79, :94; datums/personality/ (every file), status_effects/neutral.dm: ... |
+| creatures | 4 | __HELPERS/mobs.dm:327 (create_random_mob); cell_lines/common.dm the tree, the mega arachnid; stabilized.dm:130; transformation.dm:299 (/datum/disease/transformation/morph) |
+| character | 2 | playtime_reward_cloak.dm:9, :15; the other species features (the hair, facial hair, underwear |
+| jobs | 2 | modules/jobs/job_types/_job.dm:388; modules/mob/living/basic/drone/drones_as_items.dm:42 |
+| one item each | 8 | duplicate of the row above; per inert type; per-type receivers; quirks and the hardcore random; quirks, personalities, dreams; species; species/organs; species/outfits |
+
+### Group 4: everything else, the antagonists last (231 items)
+
+| System | Items | Examples |
+|---|---|---|
+| antag: ninja | 40 | /mob/living/basic/bot ninjadrain_act; /mob/living/basic/bot/medbot ninjadrain_act; /mob/living/silicon/robot ninjadrain_act; /mob/living/silicon/robot ninjadrain_charge ... |
+| antag: wizard | 27 | /mob/living/basic/mimic/copy animate_atom_living; /obj/item/clothing/under/plasmaman/clown/magic Initialize; /obj/item/dice/d20/fate (8 types); /obj/item/food/pie/cream/magical ... |
+| antag: heretic | 25 | /obj/item/food/grown/flower/poppy/blessed; /obj/item/reagent_containers/cup/phylactery (eldritch flask); /obj/machinery/door/window rust_heretic_act; /turf/closed/wall rust_turf ... |
+| antag: cult | 23 | /datum/team/cult set_blood_target; /obj/item/reagent_containers/cup/beaker/unholywater; /obj/item/soulstone corrupt; /obj/machinery/door/airlock narsie_act ... |
+| antag: blob | 13 | /mob/living/basic blob_act; /obj/effect/decal blob_act; /obj/effect/decal/chempuff blob_act; /obj/effect/dummy/phased_mob can_blob_attack ... |
+| antag: abductors | 6 | abductor/equipment/glands/heal.dm, viral.dm; abductor/machinery/, abductor/abductor_structures.dm, abduct; abductor_ship.dm map; camera_advanced.dm:150; construction_console.dm ... |
+| antag: traitor stealing objectives | 6 | `game/gamemodes/objective_items.dm:143`, `:386`, `:823`; `game/gamemodes/objective_items.dm:267`, `:437`; `game/gamemodes/objective_items.dm:374`, `:805`, `:840`; `game/gamemodes/objective_items.dm:703` ... |
+| antag: pirates | 4 | antagonists/pirate/ silverscales, deathmatch/deathmatch_load; pirate_shuttle_equipment.dm:1-171, :423-end; pirates.dm map; structures/cannons/ (cannon.dm, cannonballs.dm, mounted_guns |
+| antag: revenant | 4 | `modules/mob/living/basic/space_fauna/revenant/_revenant.dm:; game/objects/structures/mirror.dm:68; modules/photography/camera/other.dm:12; revenant/revenant_abilities.dm:371-376 |
+| antag | 3 | dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, ; elements/nullrod_core.dm:39, living.dm:1747, zombie/organs.d; mod_types.dm (the ninja's, the wizard's, the syndicate's, th |
+| antag: brainwashed | 3 | modules/surgery/operations/operation_brainwash.dm:61; modules/surgery/operations/operation_lobotomy.dm:52; modules/surgery/operations/operation_organ_repair.dm:489 |
+| antag: cult constructs | 3 | modules/mob/living/basic/cult/constructs/_construct.dm:66; modules/mob/living/basic/cult/constructs/_construct.dm:67; modules/power/singularity/narsie.dm:153 |
+| antag: slaughter demon | 3 | game/objects/effects/decals/cleanable/food.dm; modules/reagents/chemistry/reagents/drinks/alcohol_reagents. |
+| antag: spiders | 3 | modules/reagents/chemistry/reagents/toxin_reagents.dm:1792; slime_extracts.dm:140 (slimemobspawn/spider); spiderwebs.dm:137-end, spider_abilities/web.dm:81-end |
+| antag: spy | 3 | guns/ballistic/shotgun.dm:121-190; spy_bounty.dm:228; uplink_items.dm:188-218 |
+| antag: wizard spells | 3 | datums/diseases/wizarditis.dm:101; datums/diseases/wizarditis.dm:61; datums/diseases/wizarditis.dm:96 |
+| antag: blood worms | 2 | antagonists/blood_worm/blood_worm_mob.dm:285; modules/antagonists/changeling/powers/expel_worm.dm:28 |
+| antag: cult and wizard constructs | 2 | /obj/item/soulstone check_menu; /obj/item/soulstone transfer_to_construct |
+| antag: nuclear operatives' minimap | 2 | modules/mob/living/basic/bots/medbot/medbot.dm:478; modules/research/xenobiology/xenobiology.dm:826 |
+| antag: nukies' battlecruiser | 2 | communications.dm:122-135; emags.dm:227-252, computer/communications.dm:122-135 |
+| antag: space dragon | 2 | dna_probe.dm:189-193; space_dragon.dm:112-127, meteor_deflection.dm:33, :61 |
+| per type | 2 | `controllers/subsystem/points_of_interest.dm` callers; `game/objects/effects/anomalies/anomalies_dimensional_themes |
+| the experimental cloner | 2 | experimental_cloning_record.dm:31, :66; game/machinery/experimental_cloner/experimental_cloner_scann |
+| one item each | 48 | antag' lazy templates; antag/events: morph, revenant, space dragon, demons, meteor ; antag: abductors, fugitive hunters; antag: chameleon kit; antag: cult barriers; antag: cult, heretic, wizard; antag: detomatix virus disks, rigged pda; antag: fugitive hunters; antag: fugitive hunters, cult; antag: fugitives; antag: heretic beams; antag: heretic rust; antag: heretic rust sower, clown ops' moustache grenade; antag: hop traitor objective, rust heretic on the spare id s; antag: nightmare; antag: ninja drain, nukies' battlecruiser card; antag: nuclear operatives; antag: pirates, heretics; antag: pirates, survivalists, blood worm, abductors; antag: revenant ectoplasm; antag: revolution; antag: space dragon, heretic; antag: spider ghost roles; antag: syndicate monkey agent, sentience helmet, monkey gun ; antag: the c4 suicide's syndicate cry; antag: the clown car; antag: traitor objectives; antag: void raptor's hull weakpoints; antag: voidwalker; antag: wizard animation; antag: wizard events; antag: wizard jaunt, nightmare shadow walk; antag: wizard smoke, blob foam; antag: wizard staves; antag: wizard, cult; antagonists and other hosts' memory callers; antagonists' and event outfits in outfit_sanity; antagonists' round-end data and report; antagonists' spells; antagonists, objectives, uplink, blob, wizard; dimensional reactive armour themes, antag: wizard conjure sp; martial arts; per inert result type; spiderlings/young spiders, supermatter sliver; the ballista; the cars come with the clown car; vehicles; vehicles: cars and golf cart |
+
+## 5. Never or not now (C)
+
+| Reason | Items | Examples |
+|---|---|---|
+| DV12: emissives (the client lights, D24) | 105 | /obj/item/clothing/head/utility/hardhat/welding/atmos worn_o; /obj/item/clothing/suit/hazardvest worn_overlays; /obj/item/clothing/suit/utility/fire worn_overlays; _onclick/hud/hud.dm:109 ... |
+| logs, statistics and profiling (rules 13) | 43 | /datum/picture log_to_file; __HELPERS/guid.dm:6; __HELPERS/roundend.dm:12; _onclick/hud/screen_objects/screen_objects.dm:829 ... |
+| 2D render planes, parallax, starlight (D24, rules 13) | 33 | (client); _onclick/hud/hud.dm:113; _onclick/hud/hud.dm:261; _onclick/hud/hud.dm:307 ... |
+| 3D models (required-models.md) | 29 | `modules/projectiles/projectile.dm:623` (`can_hit_target`); crossbreeding/_misc.dm:127 (icons/obj/science/slimecrossing.; fulton.dm:121-129, :138-196 (client); game/objects/structures/crates_lockers/closets.dm:314 ... |
+| D104, DV44: the server renders and sends no icons | 29 | /datum/paintable_decal_category generate_all_spritesheet_ico; /datum/paintable_decal_category generate_colored_decal_sprit; /datum/paintable_decal_category generate_independent_decal_s; /datum/paintable_decal_category/warning generate_colored_dec ... |
+| seams: TGS, rust-g, cross-server, ftp, the wiki, unreachable code (rules 13) | 22 | /datum/controller/subsystem/shuttle Recover; /datum/fish_source generate_wiki_contents; /datum/fish_source/aquarium generate_wiki_contents; /datum/fish_source/holographic generate_wiki_contents ... |
+| the BYOND skin and hub (rules 13) | 16 | Thermometer.jsx; __HELPERS/game.dm:204; `modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:7; controllers/subsystem/polling.dm:98 ... |
+| the 2D field of view (first person is its own) | 15 | /datum/component/scope process; datums/components/fearful/effects.dm:123; datums/components/fearful/effects.dm:133; datums/components/fearful/effects.dm:140 ... |
+| the database (rules 13) | 14 | /obj/docking_port/mobile/emergency ShuttleDBStuff; antag_datum.dm:308; antags.dm:67-75; controllers/subsystem/dbcore.dm:266-301, :363, :371 ... |
+| DV499, DV460: the 2D see-through fades | 10 | _megafauna.dm:69, boss.dm:44; `datums/components/seethrough_mob.dm`; elephantgraveyard.dm:15; elites/elite.dm:34 ... |
+| the client draws it (DV685, DV686, DV13, DV127, DV-F1a) | 7 | clothing.dm:545; datums/cogbar.dm:24; modules/admin/greyscale_modify_menu.dm:190; modules/admin/greyscale_modify_menu.dm:208 ... |
+| DV98: the scope zooms by the field of view | 6 | /atom/movable/screen/fullscreen/cursor_catcher MouseEntered; /atom/movable/screen/fullscreen/cursor_catcher MouseMove; /atom/movable/screen/fullscreen/cursor_catcher calculate_par; /atom/movable/screen/fullscreen/cursor_catcher/scope Click ... |
+| DV262: the clients synthesize speech | 4 | /datum/controller/subsystem/tts Shutdown; /datum/controller/subsystem/tts establish_connection_to_tts; /datum/controller/subsystem/tts fire; `modules/clothing/masks/hailer.dm:64` |
+| DV529: an /image has no ref() in the shim | 2 | pressureplates.dm:41; puzzle_pieces.dm:186 |
+| one item each | 56 | 2D scope view (pixel offset panning, cursor catcher): first-person cli; 3D client billboards: the neckerchief's sprite widening transform; 3D client composition limit (one held visual per holder); no ported ho; 3D client input: right/middle MouseDown not sent; no mechanic needs it; 3D client: batched map decals keep one picture; no ported caller anima; 3D sound placed by the client (threed_sound not needed); BYOND client version notice: the 3D client is no BYOND client; D127: the client draws the thrown tumble; D24: 3D client draws no see-invisible layers beyond the observer layer; D32: the client draws the weather; D343: Cards Against Spess taken out (licence); D343: Cards Against Spess taken out (license); D355 (3): the MOD drill digs as the pickaxe does, no bump dig (DV354); D80: Goon-derived (hulk swing); D80: Goon-derived (wrestling); DV106: dizziness wobble sent as a view turn; DV15 client prediction of a confused step, none planned; DV150: browse_rsc of the jewel icon; DV157: climber's aimed shot leaves from the floor-standing eye; DV217: input() is tgui's text prompt; DV247: foam drawn as a 3D volume; DV309: lazy chemical_reagents_list, deliberate deviation; DV358: tile view size has no first-person counterpart; DV619: the client draws the pictures from icon states; DV623: deliberate fix of a tg bug; DV624: deliberate deviation; DV675: deliberate deviation; DV683: deliberate deviation; DV687: deliberate subset of BYOND particles; DV7: SSgarbage hard deletes not ported; DV85, D24: the client draws the light; lighting object replaced by the; DmShim note: BYOND /icon procs added with their callers, not a mechani; SDQL2 not ported (admin query language); SSmouse_entered and SSping are BYOND client presentation and latency; TTS (paid/external service, not ported); UNIT_TESTS-only check, inactive as in tg; config: tg's config ships no word filter (rules 13 config); debug only: light sheet dump (never); debug only: lighting corner overlays (never); legacy Punpun.sav converter: no such file; not in the snapshot (sentient disease); one server: no linked servers (send2otherserver) and admin links never; presentation: 2D see-inside images; first-person view by design; presentation: z pillars (3D client draws every level); rules 10.7: no vars list; tg /client/Topic replaced by ClientSeam.Topic (rules 13, D154, DV59); tg runtime skipped on purpose; tg's bug kept; tg's own behaviour (bug) kept; tg's own behaviour kept (badge's accessory_equipped skips its parent); tg's own code disabled at the snapshot (TEMP DISABLED proximity field); tg's own gap (observer ClickOn sends alt-click to base_click_alt); tg's own runtime skipped (barrelmelon ferment; open question); tg's runtime bug (typepath read) kept out on purpose; the 2D hover outline filter (the client has its own highlight); the client's action bar draws no maptext (presentation) |
+
+## 6. Stale (D)
+
+LO0 removes these rows. The evidence of each later-section row (the file that does it now) is in the inventory. Done: LO0 removed
+them (section 8); the 29 "drifted" rows were translated too, and two later rows were only partly stale.
+
+| Evidence | Rows | Examples |
+|---|---|---|
+| later sections: stale rows (evidence per row in the inventory) | 273 | (the spawned things); AI, cyborgs and telekinesis; AI_modules/ai_upgrades.dm, hacked.dm:24 ... |
+| no Dm.Deferred site names this tg line any more: translated since | 106 | _globalvars/lists/mobs.dm:154; _globalvars/lists/mobs.dm:163; _onclick/click_alt.dm:116 ... |
+| the row's tg line drifted from its site's: rewrite the row | 29 | _onclick/hud/hud.dm:103; _onclick/hud/human.dm:16; game/area/areas.dm:236 ... |
+
+## 7. Open questions for the owner
+
+Answered by the owner on 2026-12-01 (D359): the screentips are group 1's (LO2, LO3); the client's chat and tgui leftovers
+(LO21, LO22) are group 2's; SH1 is back in group 3; every earlier deferral may be ported (LO26 to LO29 and section 4).
+
+The design choices of LO26, LO28, LO29 and section 4 (the echolocation, the riding minigame's arrows and hearts, the drags
+onto oneself, the MIDI sound, the wanted poster's size, the library archive's storage, the chat icons, the achievements'
+and persistence's storage): the owner accepted every proposed answer on 2026-12-01 (D360). Nothing is open.
+
+## 8. Results
+
+(one paragraph per package as it lands)
+
+**LO0, the register cleanup (2026-12-01).** Each row was checked against the code (`Dm.Deferred` sites, the translated procs and
+`types-index.tsv`). `not-translated.md` section 1 lost 135 rows: the 106 whose site is gone and the 29 counted as drifted. None of
+those 29 had drifted: each sat a few lines from another site that has its own row, and the leaf it named is translated (the
+client's preferences and its dead chat notices, `reload_huds`, the area's terrain generation, the starlight of a changed turf, the
+screentip object, the rest and sleep buttons, the strip menu, the death's clock, death rattle and medical HUD, the living's data
+HUDs, the eye stab, the table smash and the climbable elements of tables, crates, tanks and portable machines, the airlock's nav
+icon, the fire alarm's wires, the light blocking element and the turf's directional opacity); so no line was rewritten. The later
+sections lost 271 of their 273 stale rows, and ten sections are closed with a line saying why (4, 9, 13, 15, 19, 26, 40, 50, 65,
+155). Rows whose leftover is still inert but registered by another row were dropped as duplicates (the cult's barriers, the blob,
+the constructs, the tacmap and battle royale implants, the sleeper of D216, the energy katana, the highlander claymore and the
+cutlass, the uranium wall of section 7's mineral walls, the cycler shotgun and the bioterror dart of section 215, the console apps
+left). Two rows were only partly stale: narrowed to what is left and reclassified A in the inventory, section 110's spess knife
+(LO19) and section 152's infected AI module (LO23). The inventory lost its 406 D rows (one of them was section 1's row template,
+`code/path.dm:123`, not a row), and the ids of section 1's 212 SITE rows now give their rows' new lines. The register keeps 1,305
+table rows (it had 1,710); the inventory 2,424 items.

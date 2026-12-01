@@ -298,7 +298,7 @@ public partial class OptionsPanel : PanelContainer
         access.AddChild(Slider("Fullscreen effects strength", 0, 100, 5, options.FullscreenStrengthPercent, v => options.FullscreenStrengthPercent = (int)v, "%"));
 
         VBoxContainer developer = Tab(tabs, "Developer");
-        developer.AddChild(Check("Port status over things (green, yellow, red)", options.PortStatus, v => options.PortStatus = v));
+        developer.AddChild(Check("Port status: what you aim at (type, sprite) and coloured port balls", options.PortStatus, v => options.PortStatus = v));
         developer.AddChild(Slider("Dev windows scale", 50, 400, 10, options.DevUiScalePercent, v => options.DevUiScalePercent = (int)v, "%"));
 
         Vector2 screen = GetViewportRect().Size;

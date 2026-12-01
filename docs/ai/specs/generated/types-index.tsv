@@ -19289,12 +19289,12 @@ proc	/datum/component/mob_harvest	on_attackby	code/datums/components/mob_harvest
 proc	/datum/component/mob_harvest	on_update_icon_state	code/datums/components/mob_harvest.dm:120	source	yes	full	proc root
 proc	/datum/component/mob_harvest	remove_wait_time	code/datums/components/mob_harvest.dm:139	user	yes	full	proc root
 proc	/datum/component/mob_harvest	harvest_item	code/datums/components/mob_harvest.dm:153	user	yes	full	proc root
-type	/datum/component/monitored_area	/datum/component	code/datums/components/monitored_area.dm:3	inert	datum_component_monitored_area	0	0
-proc	/datum/component/monitored_area	Initialize	code/datums/components/monitored_area.dm:8		no	-	proc
-proc	/datum/component/monitored_area	RegisterWithParent	code/datums/components/monitored_area.dm:14		no	-	proc
-proc	/datum/component/monitored_area	UnregisterFromParent	code/datums/components/monitored_area.dm:21		no	-	proc
-proc	/datum/component/monitored_area	on_entered	code/datums/components/monitored_area.dm:26	_source,gain,_old_area	no	-	proc root
-proc	/datum/component/monitored_area	on_exited	code/datums/components/monitored_area.dm:30	_source,lost,_direction	no	-	proc root
+type	/datum/component/monitored_area	/datum/component	code/datums/components/monitored_area.dm:3	live	datum_component_monitored_area	1	0
+proc	/datum/component/monitored_area	Initialize	code/datums/components/monitored_area.dm:8		yes	full	proc
+proc	/datum/component/monitored_area	RegisterWithParent	code/datums/components/monitored_area.dm:14		yes	full	proc
+proc	/datum/component/monitored_area	UnregisterFromParent	code/datums/components/monitored_area.dm:21		yes	full	proc
+proc	/datum/component/monitored_area	on_entered	code/datums/components/monitored_area.dm:26	_source,gain,_old_area	yes	full	proc root
+proc	/datum/component/monitored_area	on_exited	code/datums/components/monitored_area.dm:30	_source,lost,_direction	yes	full	proc root
 type	/datum/component/multiple_lives	/datum/component	code/datums/components/multiple_lives.dm:6	inert	datum_component_multiple_lives	0	0
 proc	/datum/component/multiple_lives	Initialize	code/datums/components/multiple_lives.dm:11	lives_left	no	-	proc
 proc	/datum/component/multiple_lives	RegisterWithParent	code/datums/components/multiple_lives.dm:17		no	-	proc
@@ -21508,11 +21508,11 @@ type	/datum/jukebox/single_mob	/datum/jukebox	code/datums/components/jukebox.dm:
 proc	/datum/jukebox/single_mob	start_music	code/datums/components/jukebox.dm:395	solo_listener	yes	full	proc
 type	/datum/track	/datum	code/datums/components/jukebox.dm:405	live	datum_track	0	0
 type	/datum/track/default	/datum/track	code/datums/components/jukebox.dm:417	live	datum_track_default	0	0
-type	/datum/motion_group	/datum	code/datums/components/monitored_area.dm:38	inert	datum_motion_group	0	0
-proc	/datum/motion_group	track_camera	code/datums/components/monitored_area.dm:42	gain_camera	no	-	proc root
-proc	/datum/motion_group	untrack_camera	code/datums/components/monitored_area.dm:50	lost_camera	no	-	proc root
-proc	/datum/motion_group	track_mob	code/datums/components/monitored_area.dm:60	gain_mob	no	-	proc root
-proc	/datum/motion_group	untrack_mob	code/datums/components/monitored_area.dm:68	lost_mob	no	-	proc root
+type	/datum/motion_group	/datum	code/datums/components/monitored_area.dm:38	live	datum_motion_group	1	0
+proc	/datum/motion_group	track_camera	code/datums/components/monitored_area.dm:42	gain_camera	yes	full	proc root
+proc	/datum/motion_group	untrack_camera	code/datums/components/monitored_area.dm:50	lost_camera	yes	full	proc root
+proc	/datum/motion_group	track_mob	code/datums/components/monitored_area.dm:60	gain_mob	yes	full	proc root
+proc	/datum/motion_group	untrack_mob	code/datums/components/monitored_area.dm:68	lost_mob	yes	full	proc root
 type	/datum/puzzgrid	/datum	code/datums/components/puzzgrid.dm:243	inert	datum_puzzgrid	0	0
 proc	/datum/puzzgrid	populate	code/datums/components/puzzgrid.dm:248	from_json	no	-	proc root
 type	/datum/puzzgrid_group	/datum	code/datums/components/puzzgrid.dm:280	live	datum_puzzgrid_group	0	0
@@ -50379,8 +50379,8 @@ type	/atom/movable/screen/alert/newlaw	/atom/movable/screen/alert	code/_onclick/
 type	/atom/movable/screen/alert/hackingapc	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:881	inert	atom_movable_screen_alert_hackingapc	0	0
 proc	/atom/movable/screen/alert/hackingapc	Click	code/_onclick/hud/screen_objects/alert.dm:890		no	-	proc
 type	/atom/movable/screen/alert/low_mech_integrity	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:903	live	atom_movable_screen_alert_low_mech_integrity	0	0
-type	/atom/movable/screen/alert/revival	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:911	inert	atom_movable_screen_alert_revival	0	0
-proc	/atom/movable/screen/alert/revival	Click	code/_onclick/hud/screen_objects/alert.dm:917		no	-	proc
+type	/atom/movable/screen/alert/revival	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:911	live	atom_movable_screen_alert_revival	1	0
+proc	/atom/movable/screen/alert/revival	Click	code/_onclick/hud/screen_objects/alert.dm:917		yes	full	proc
 type	/atom/movable/screen/alert/notify_action	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:925	live	atom_movable_screen_alert_notify_action	1	0
 proc	/atom/movable/screen/alert/notify_action	Click	code/_onclick/hud/screen_objects/alert.dm:936		yes	full	proc
 type	/atom/movable/screen/alert/poll_alert	/atom/movable/screen/alert	code/_onclick/hud/screen_objects/alert.dm:954	live	atom_movable_screen_alert_poll_alert	1	0
@@ -56279,7 +56279,7 @@ proc	/mob/dead/observer	reenter_corpse	code/modules/mob/dead/observer/observer.d
 proc	/mob/dead/observer	do_not_resuscitate	code/modules/mob/dead/observer/observer.dm:384		yes	full	verb root
 proc	/mob/dead/observer	__gvb_do_not_resuscitate	code/modules/mob/dead/observer/observer.dm:384	structured_args	yes	full	proc root
 proc	/mob/dead/observer	stay_dead	code/modules/mob/dead/observer/observer.dm:394		yes	full	proc root
-proc	/mob/dead/observer	send_revival_notification	code/modules/mob/dead/observer/observer.dm:415	message,sound,source,flashwindow	yes	partial	proc root
+proc	/mob/dead/observer	send_revival_notification	code/modules/mob/dead/observer/observer.dm:415	message,sound,source,flashwindow	yes	full	proc root
 proc	/mob/dead/observer	dead_tele	code/modules/mob/dead/observer/observer.dm:438		yes	full	verb root
 proc	/mob/dead/observer	__gvb_dead_tele	code/modules/mob/dead/observer/observer.dm:438	structured_args	yes	full	proc root
 proc	/mob/dead/observer	__gvb_follow	code/modules/mob/dead/observer/observer.dm:465	structured_args	yes	full	proc root
@@ -56288,12 +56288,12 @@ proc	/mob/dead/observer	jumptomob	code/modules/mob/dead/observer/observer.dm:469
 proc	/mob/dead/observer	__gvb_jumptomob	code/modules/mob/dead/observer/observer.dm:469	structured_args	yes	full	proc root
 proc	/mob/dead/observer	change_view_range	code/modules/mob/dead/observer/observer.dm:497		no	-	verb root
 proc	/mob/dead/observer	__gvb_change_view_range	code/modules/mob/dead/observer/observer.dm:497	structured_args	no	-	proc root
-proc	/mob/dead/observer	toggle_ghostsee	code/modules/mob/dead/observer/observer.dm:514		no	-	verb root
-proc	/mob/dead/observer	__gvb_toggle_ghostsee	code/modules/mob/dead/observer/observer.dm:514	structured_args	no	-	proc root
-proc	/mob/dead/observer	toggle_darkness	code/modules/mob/dead/observer/observer.dm:520		no	-	verb root
-proc	/mob/dead/observer	__gvb_toggle_darkness	code/modules/mob/dead/observer/observer.dm:520	structured_args	no	-	proc root
-proc	/mob/dead/observer	view_manifest	code/modules/mob/dead/observer/observer.dm:534		no	-	verb root
-proc	/mob/dead/observer	__gvb_view_manifest	code/modules/mob/dead/observer/observer.dm:534	structured_args	no	-	proc root
+proc	/mob/dead/observer	toggle_ghostsee	code/modules/mob/dead/observer/observer.dm:514		yes	full	verb root
+proc	/mob/dead/observer	__gvb_toggle_ghostsee	code/modules/mob/dead/observer/observer.dm:514	structured_args	yes	full	proc root
+proc	/mob/dead/observer	toggle_darkness	code/modules/mob/dead/observer/observer.dm:520		yes	full	verb root
+proc	/mob/dead/observer	__gvb_toggle_darkness	code/modules/mob/dead/observer/observer.dm:520	structured_args	yes	full	proc root
+proc	/mob/dead/observer	view_manifest	code/modules/mob/dead/observer/observer.dm:534		yes	full	verb root
+proc	/mob/dead/observer	__gvb_view_manifest	code/modules/mob/dead/observer/observer.dm:534	structured_args	yes	full	proc root
 proc	/mob/dead/observer	observe	code/modules/mob/dead/observer/observer.dm:538		yes	full	verb root
 proc	/mob/dead/observer	__gvb_observe	code/modules/mob/dead/observer/observer.dm:538	structured_args	yes	full	proc root
 proc	/mob/dead/observer	__gvb_tray_view	code/modules/mob/dead/observer/observer.dm:567	structured_args	no	-	proc root
@@ -56318,10 +56318,10 @@ proc	/mob/dead/observer	boo	code/modules/mob/dead/observer/observer.dm:678		yes	
 proc	/mob/dead/observer	update_sight	code/modules/mob/dead/observer/observer.dm:686		yes	full	proc
 proc	/mob/dead/observer	updateghostimages	code/modules/mob/dead/observer/observer.dm:705		yes	full	proc root
 proc	/mob/dead/observer	possess	code/modules/mob/dead/observer/observer.dm:725		yes	full	proc root
-proc	/mob/dead/observer	_pointed	code/modules/mob/dead/observer/observer.dm:753	pointed_at	no	-	proc
+proc	/mob/dead/observer	_pointed	code/modules/mob/dead/observer/observer.dm:753	pointed_at	yes	full	proc
 proc	/mob/dead/observer	mouse_drop_dragged	code/modules/mob/dead/observer/observer.dm:760	over,user	stub	not_translated	proc
 proc	/mob/dead/observer	Topic	code/modules/mob/dead/observer/observer.dm:764	href,href_list	yes	full	proc
-proc	/mob/dead/observer	jump_to_interact	code/modules/mob/dead/observer/observer.dm:796	target	yes	partial	proc root
+proc	/mob/dead/observer	jump_to_interact	code/modules/mob/dead/observer/observer.dm:796	target	yes	full	proc root
 proc	/mob/dead/observer	observer_view	code/modules/mob/dead/observer/observer.dm:804	target	yes	full	proc root
 proc	/mob/dead/observer	mind_initialize	code/modules/mob/dead/observer/observer.dm:816		yes	full	proc
 proc	/mob/dead/observer	show_data_huds	code/modules/mob/dead/observer/observer.dm:819		yes	full	proc root

@@ -187,9 +187,12 @@ public partial class atom : datum
     {
         if (!Dm.truthy(base_pixel_x) && !Dm.truthy(base_pixel_y) && !Dm.truthy(base_pixel_w) && !Dm.truthy(base_pixel_z))
             return Dm.list(Dm.kv("x", 0), Dm.kv("y", 0));
-        // tg: :422-428  var/list/icon_dimensions = get_icon_dimensions(icon) ... return list("x" = ..., "y" = ...)
-        // DEVIATION(DV108): the core knows no .dmi metadata, so an icon counts as 32 by 32: nothing oversized to reverse (a beacon's pixel_z reached here, J6)
-        return Dm.list(Dm.kv("x", 0), Dm.kv("y", 0));
+        DmList icon_dimensions = get_icon_dimensions(icon);
+        float icon_width = Dm.num(icon_dimensions["width"]);
+        float icon_height = Dm.num(icon_dimensions["height"]);
+        return Dm.list(
+            Dm.kv("x", icon_width > ICON_SIZE_X && (Dm.truthy(base_pixel_x) || Dm.truthy(base_pixel_w)) ? (icon_width - ICON_SIZE_X) * 0.5f : 0),
+            Dm.kv("y", icon_height > ICON_SIZE_Y && (Dm.truthy(base_pixel_y) || Dm.truthy(base_pixel_z)) ? (icon_height - ICON_SIZE_Y) * 0.5f : 0));
     }
 }
 

@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 324 | 225 | 191 | 0 | 0 | 5 | 745 |
+| `Dm.Deferred` sites | 311 | 225 | 191 | 0 | 0 | 5 | 732 |
 | `live-partial.txt` rows | 157 | 156 | 29 | 0 | 0 | 0 | 342 |
-| `not-translated.md` rows | 221 | 370 | 173 | 0 | 459 | 0 | 1223 |
+| `not-translated.md` rows | 215 | 370 | 175 | 0 | 455 | 0 | 1215 |
 | inert types of PORT-CHECKLIST rows, D356's items | 9 | 7 | 1 | 0 | 0 | 0 | 17 |
-| All | 711 | 758 | 394 | 0 | 459 | 5 | 2327 |
+| All | 692 | 758 | 396 | 0 | 455 | 5 | 2306 |
 
-Counted after LO2 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
-LO23); before LO2 the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO1 and LO3 to LO29 (LO21 and LO22 moved to
+Counted after LO1 and LO2 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+LO23); before LO1 and LO2 the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
+even when it names several sites; a live-partial row is one proc. The A items left are in LO3 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -58,8 +58,8 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 
 | Id | What | Items | Estimate | Regen |
 |---|---|---|---|---|
+| LO1 | The data HUDs, the cameras' visibility and the ghosts' leftovers (**done**, section 8) | 19 | 3 h | yes |
 | LO0 | The register cleanup: the stale rows (D) and the drifted lines (**done**, section 8) | 408 rows | 2 h | no |
-| LO1 | The data HUDs, the cameras' visibility and the ghosts' leftovers | 19 | 3 h | yes |
 | LO2 | Screentips of the world: machines, structures, turfs, components (**done**, section 8) | 77 | 4 h | yes |
 | LO3 | Screentips of the items | 92 | 4 h | yes |
 | LO4 | Particles: `generator()` and the deferred particle holders | 98 | 4 h | yes |
@@ -643,6 +643,8 @@ and persistence's storage): the owner accepted every proposed answer on 2026-12-
 
 (one paragraph per package as it lands)
 
+
+
 **LO0, the register cleanup (2026-12-01).** Each row was checked against the code (`Dm.Deferred` sites, the translated procs and
 `types-index.tsv`). `not-translated.md` section 1 lost 135 rows: the 106 whose site is gone and the 29 counted as drifted. None of
 those 29 had drifted: each sat a few lines from another site that has its own row, and the leaf it named is translated (the
@@ -658,6 +660,20 @@ left). Two rows were only partly stale: narrowed to what is left and reclassifie
 (LO19) and section 152's infected AI module (LO23). The inventory lost its 406 D rows (one of them was section 1's row template,
 `code/path.dm:123`, not a row), and the ids of section 1's 212 SITE rows now give their rows' new lines. The register keeps 1,305
 table rows (it had 1,710); the inventory 2,424 items.
+
+**LO1, the data HUDs, the cameras' visibility and the ghosts' leftovers (2026-12-01).** Every living mob's medical HUD images follow its
+health at once (`updatehealth`), and a heart attack shows on the status when it becomes visible and goes away with it. SScameras
+follows what hides a tile: an opaque object made or deleted, an opacity change (an airlock opening and closing) and a turf change
+refresh the camera chunks, so the AI's static and the camera consoles' views lose and regain the tile; a motion-monitored area hands
+an intruder to its motion camera (`/datum/component/monitored_area`, `/datum/motion_group` live). The launch pad's target is on the
+diagnostic HUD, on its target tile, and the client lays it on the floor (DV798); the bots' paths reach the bot path HUD (the ghosts',
+an implant's, a visor's; tg's diagnostic glasses do not show them) and the client lays them flat too. The ghost: its data HUDs (the
+medical, security, diagnostic and bot path HUDs, on from the start and switched by the ghost menu), the ghost-see, darkness and
+manifest verbs, pointing in dead chat's colours, jump-to-interact (`attack_ghost`), the revival alert with its source's picture,
+and the ghosts orbiting a body follow its mind into a new one (a tg runtime in the transfer guarded, DV799). An atom's cached size
+for its HUD's offsets is its icon file's (`IconSizes`; DV108 retired). Left: the `/image` size procs (no caller but the human's wide
+sprites) and the view range verbs (DV390), as C rows. Tests: core `DataHudImagesTests`, `CameraVisibilityTests`,
+`GhostTogglesTests`; server `DataHudsGameplayTests`, `CameraVisibilityGameplayTests`, `GhostTogglesGameplayTests`.
 
 **LO2, the world's screentips (2026-12-01).** tg's `add_context` is translated, statement for statement, for the 55 world rows of
 `live-partial.txt` (the grille, the wall, the reinforced table, the poster, the outlet injector, the air alarm in its own mirror file

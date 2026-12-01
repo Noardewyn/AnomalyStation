@@ -1168,6 +1168,23 @@ public partial class atom_movable_screen_alert_poll_alert : atom_movable_screen_
     }
 }
 
+//GHOSTS
+
+// tg: code/_onclick/hud/screen_objects/alert.dm:910
+public partial class atom_movable_screen_alert_revival : atom_movable_screen_alert
+{
+    // tg: code/_onclick/hud/screen_objects/alert.dm:917
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        object dot = await base.Click(location, control, @params);
+        if (!Dm.truthy(dot))
+            return dot;
+        mob_dead_observer dead_owner = owner as mob_dead_observer;
+        dead_owner.reenter_corpse();
+        return dot;
+    }
+}
+
 // tg: code/_onclick/hud/screen_objects/alert.dm:924
 public partial class atom_movable_screen_alert_notify_action : atom_movable_screen_alert
 {

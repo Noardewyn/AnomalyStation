@@ -3953,9 +3953,9 @@ public partial class atom_movable_screen_alert_low_mech_integrity : atom_movable
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/alert.dm:911
-[DmPath("/atom/movable/screen/alert/revival"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_revival : atom_movable_screen_alert
+// tg: code/_onclick/hud/screen_objects/alert.dm:911 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/revival")]
+public partial class atom_movable_screen_alert_revival
 {
     // tg: code/_onclick/hud/screen_objects/alert.dm:911
     public atom_movable_screen_alert_revival()

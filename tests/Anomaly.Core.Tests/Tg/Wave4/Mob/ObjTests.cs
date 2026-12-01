@@ -109,7 +109,7 @@ public class ObjTests
     }
 
     [Fact]
-    public void DestroyDefersTheTguiAndCameraLeavesAndReportsNoRuntime()
+    public void DestroyClosesTheTguiAndUpdatesTheCamerasAndReportsNoRuntime()
     {
         var room = new MobRoom();
         room.In(() =>
@@ -120,8 +120,8 @@ public class ObjTests
             qdel(opaque);
             var sites = DmWorldState.Of(room.World).DeferredSites;
             Assert.DoesNotContain("code/game/objects/objs.dm:77", sites); // SStgui.close_uis: translated since M5 slice 7
-            Assert.Contains("code/game/objects/objs.dm:70", sites); // SScameras.update_visibility in Initialize (opacity)
-            Assert.Contains("code/game/objects/objs.dm:76", sites); // and in Destroy
+            Assert.DoesNotContain("code/game/objects/objs.dm:70", sites); // SScameras.update_visibility in Initialize (opacity): translated
+            Assert.DoesNotContain("code/game/objects/objs.dm:76", sites); // and in Destroy
         });
         Assert.Empty(room.RuntimeText);
     }
@@ -381,7 +381,7 @@ public class obj_test_mob_numeric_tag : obj
     }
 }
 
-/// <summary>An opaque obj: its Initialize and Destroy reach SScameras.update_visibility (M9, deferred).</summary>
+/// <summary>An opaque obj: its Initialize and Destroy reach SScameras.update_visibility.</summary>
 [DmPath("/obj/test_mob_opaque")]
 public class obj_test_mob_opaque : obj
 {

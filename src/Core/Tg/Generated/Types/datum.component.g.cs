@@ -2810,9 +2810,9 @@ public partial class datum_component_mob_harvest
     public object item_harvest_sound = Dm.resource("sound/items/tools/welder2.ogg"); // tg: code/datums/components/mob_harvest.dm:28
 }
 
-// tg: code/datums/components/monitored_area.dm:3
-[DmPath("/datum/component/monitored_area"), DmGeneratedOnly, DmInert]
-public partial class datum_component_monitored_area : datum_component
+// tg: code/datums/components/monitored_area.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/monitored_area")]
+public partial class datum_component_monitored_area
 {
     public datum_motion_group motion_group; // tg: code/datums/components/monitored_area.dm:6
 

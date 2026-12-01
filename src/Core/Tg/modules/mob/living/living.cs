@@ -1164,10 +1164,8 @@ public partial class mob_living : mob
             return;
         set_health(maxHealth - Dm.num(get_oxy_loss()) - Dm.num(get_tox_loss()) - Dm.num(get_fire_loss()) - Dm.num(get_brute_loss()));
         update_stat();
-        // tg: :832-833  med_hud_set_health()  med_hud_set_status()
-        // GAP(lead): /mob/living/proc/med_hud_set_health and med_hud_set_status (game/data_huds.dm:174, :179) are not
-        // declared; the medical data HUD (HUD glasses, M8).
-        Dm.Deferred("code/modules/mob/living/living.dm:832", "updatehealth: med_hud_set_health() and med_hud_set_status(), the medical data HUD (M8)");
+        med_hud_set_health();
+        med_hud_set_status();
         update_health_hud();
         await update_stamina();
         if (Dm.truthy(_listen_lookup?[COMSIG_LIVING_HEALTH_UPDATE]))

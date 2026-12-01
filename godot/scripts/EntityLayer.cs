@@ -1325,7 +1325,7 @@ public partial class EntityLayer : Node3D
     private bool UpdateFlatImage(Entry e, double now)
     {
         EntityState s = e.Entity.State;
-        if (Textures == null || s.Appearance.IsNone || !_tables.TryGetAppearance(s.Appearance, out AppearanceEntry root) || !FloorLayers.TryLift(root.Plane, root.Layer, null, out float lift))
+        if (Textures == null || s.Appearance.IsNone || !_tables.TryGetAppearance(s.Appearance, out AppearanceEntry root) || !FloorLayers.TryImageLift(root.Plane, root.Layer, out float lift))
             return false;
         byte dir = s.Dir == 0 ? ByondDir.South : s.Dir;
         if (!Textures.TryGet(_tables, s.Appearance, dir, now, out ComposedRaster raster, out GodotPicture picture, rootOpaque: true))

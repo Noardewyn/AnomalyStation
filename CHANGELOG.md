@@ -21,6 +21,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Hints: a case-by-case list names clicks tg left unnamed ("Spin chamber", "Eject magazine", "Browse"), with no new network messages.
 - Hints: more written names, for parts held to a gun ("Attach suppressor", "Load magazine", "Load bullets").
 - Screentips: doors, fire and blast doors, atmos pumps, valves, filters and mixers, and tracking beacons name their actions. /tg/ faithful.
+- Medical HUDs follow health at once; cameras lose sight behind closed doors; ghosts see data HUDs and bot paths; launch pads show their target.
 - Screentips: walls, tables, grilles, conveyors, chemistry and botany machines, vendors, plumbing, the tram and other machines name tg's actions.
 
 ### Changed

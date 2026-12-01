@@ -14,10 +14,10 @@ namespace Anomaly.Core.Tg;
 // living (set_invisibility, update_sight, the ghost images, toggle_ghost_hud_flag), with Destroy, examine, the light cutoff
 // and the perspective; M10x slice C (D281): Teleport, Orbit, Jump to Mob and Observe (the verbs' bodies), ManualFollow, the
 // orbit and its end, the chat links (Topic, observer_view), observe-through-eyes (do_observe, cleanup_observe) and the ghost in
-// the points of interest. Out of the scope and recorded (docs/ai/specs/not-translated.md section 16, live-partial.txt "Ghosts"):
-// the data HUDs and scans, DNR, the revival alert, the view range, darkness and ghost-see toggles, the manifest, boo, possess,
-// the spawners and minigames menus, the ghost appearance from preferences, the admin procs and the ghost's single clicks
-// (attack_ghost). The [DmPath] of /mob/dead/observer is on _onclick/click.cs (rules 2.3).
+// the points of interest. Since then: the ghost's data HUDs, the revival alert with its source's picture, the ghost-see, darkness and
+// manifest verbs, the ghost's pointing and jump-to-interact. Left and recorded (docs/ai/specs/not-translated.md section 16,
+// live-partial.txt "Ghosts"): the view range (DV390), the ghost appearance from preferences and the admin procs. The [DmPath] of
+// /mob/dead/observer is on _onclick/click.cs (rules 2.3).
 
 // tg: code/modules/mob/dead/observer/observer.dm:1
 public partial class datum_controller_global_vars : datum_controller
@@ -490,9 +490,21 @@ public partial class mob_dead_observer : mob_dead
             to_chat(this, span_ghostalert(Dm.text("[]", message)));
             if (source != null)
             {
-                // throw_alert("[REF(source)]_revival", /atom/movable/screen/alert/revival) with the source's picture and the
-                // preference's HUD style: no caller of the port passes a source (the defibrillator does not)
-                Dm.NotTranslated("code/modules/mob/dead/observer/observer.dm:421", "send_revival_notification: the revival alert with the source's picture (ghost alerts, M10+)");
+                atom_movable_screen_alert A = throw_alert(Dm.text("[]_revival", REF(source)), typeof(atom_movable_screen_alert_revival)) as atom_movable_screen_alert;
+                if (A != null)
+                {
+                    object ui_style = client?.prefs?.read_preference(typeof(datum_preference_choiced_ui_style));
+                    if (Dm.truthy(ui_style))
+                        A.icon = ui_style2icon(ui_style);
+                    A.desc = Dm.str(message);
+                    float old_layer = source.layer;
+                    float old_plane = source.plane;
+                    source.layer = FLOAT_LAYER;
+                    source.plane = FLOAT_PLANE;
+                    A.add_overlay(source);
+                    source.layer = old_layer;
+                    source.plane = old_plane;
+                }
             }
         }
         to_chat(this, span_ghostalert(Dm.text("<a href=byond://?src=[];reenter=1>(Click to re-enter)</a>", REF(this))));
@@ -605,6 +617,75 @@ public partial class mob_dead_observer : mob_dead
         if (resolved_caller.client == null)
             return;
         Waiting.Detach(__gvb_jumptomob(Dm.list()));
+    }
+
+    // tg: code/modules/mob/dead/observer/observer.dm:514  GAME_VERB(/mob/dead/observer, toggle_ghostsee, "Toggle Ghost Vision", null):
+    // the verb's body (the ghost menu's Ghost Vision switch does the same through toggle_ghost_hud_flag)
+    public virtual async DmTask __gvb_toggle_ghostsee(DmList structured_args = null)
+    {
+        await DmTask.CompletedTask;
+        toggle_ghost_hud_flag(GHOST_VISION);
+        update_sight();
+        to_chat(usr, span_boldnotice(Dm.truthy(Dm.bitand(ghost_hud_flags, GHOST_VISION)) ? I18n.T("You now have ghost vision.") : I18n.T("You no longer have ghost vision.")));
+    }
+
+    // tg: code/modules/mob/dead/observer/observer.dm:514  the verb (as reenter_corpse's): the body does not sleep
+    public virtual void toggle_ghostsee(params object[] __extra)
+    {
+        mob resolved_caller = usr ?? this;
+        if (resolved_caller.client == null)
+            return;
+        Waiting.NoSleep(__gvb_toggle_ghostsee(Dm.list()));
+    }
+
+    // tg: code/modules/mob/dead/observer/observer.dm:520  GAME_VERB(/mob/dead/observer, toggle_darkness, "Toggle Darkness", null):
+    // the verb's body, which cycles the lighting cutoff (the ghost menu sets a level, and the ghost's night-vision action sets its own
+    // cutoffs on top, DV174)
+    public virtual async DmTask __gvb_toggle_darkness(DmList structured_args = null)
+    {
+        await DmTask.CompletedTask;
+        switch (Dm.num(lighting_cutoff))
+        {
+            case LIGHTING_CUTOFF_VISIBLE:
+                lighting_cutoff = LIGHTING_CUTOFF_MEDIUM;
+                break;
+            case LIGHTING_CUTOFF_MEDIUM:
+                lighting_cutoff = LIGHTING_CUTOFF_HIGH;
+                break;
+            case LIGHTING_CUTOFF_HIGH:
+                lighting_cutoff = LIGHTING_CUTOFF_FULLBRIGHT;
+                break;
+            default:
+                lighting_cutoff = LIGHTING_CUTOFF_VISIBLE;
+                break;
+        }
+
+        update_sight();
+    }
+
+    // tg: code/modules/mob/dead/observer/observer.dm:520  the verb (as toggle_ghostsee's)
+    public virtual void toggle_darkness(params object[] __extra)
+    {
+        mob resolved_caller = usr ?? this;
+        if (resolved_caller.client == null)
+            return;
+        Waiting.NoSleep(__gvb_toggle_darkness(Dm.list()));
+    }
+
+    // tg: code/modules/mob/dead/observer/observer.dm:534  GAME_VERB(/mob/dead/observer, view_manifest, "View Crew Manifest", null): the
+    // verb's body (the ghost menu's Crew Manifest button opens the same window)
+    public virtual async DmTask __gvb_view_manifest(DmList structured_args = null)
+    {
+        await GLOB.manifest.ui_interact(this);
+    }
+
+    // tg: code/modules/mob/dead/observer/observer.dm:534  the verb (as dead_tele's)
+    public virtual void view_manifest(params object[] __extra)
+    {
+        mob resolved_caller = usr ?? this;
+        if (resolved_caller.client == null)
+            return;
+        Waiting.Detach(__gvb_view_manifest(Dm.list()));
     }
 
     // tg: code/modules/mob/dead/observer/observer.dm:538  GAME_VERB(/mob/dead/observer, observe, "Observe", null): the verb's body
@@ -769,6 +850,16 @@ public partial class mob_dead_observer : mob_dead
         }
     }
 
+    // tg: code/modules/mob/dead/observer/observer.dm:753
+    public override async DmTask<object> _pointed(atom pointing_at = null)
+    {
+        if (!Dm.truthy(await base._pointed(pointing_at)))
+            return FALSE;
+
+        visible_message(span_deadsay(I18n.T("<b>[]</b> points to [].", this, pointing_at)));
+        return null;
+    }
+
     // tg: code/modules/mob/dead/observer/observer.dm:764  (M10x slice C: the chat links of dead chat and the ghost alerts, D154)
     public override async DmTask<object> Topic(object href = null, DmList href_list = null)
     {
@@ -828,9 +919,7 @@ public partial class mob_dead_observer : mob_dead
             return;
 
         await ManualFollow(target as atom_movable);
-        // target.attack_ghost(usr) (:801): a ghost's interaction (_onclick/observer.dm; examine, the machines' windows to observers,
-        // the scans) is not declared; no link of the port's chat names "play" (the minigames and spawners)
-        Dm.NotTranslated("code/modules/mob/dead/observer/observer.dm:801", "jump_to_interact: target.attack_ghost(usr), a ghost's interaction (the ghost's clicks, M10+)");
+        await target.attack_ghost(usr as mob_dead_observer);
     }
 
     /// We orbit the target or jump if its a turf
@@ -857,13 +946,15 @@ public partial class mob_dead_observer : mob_dead
         return;
     }
 
+    // tg: code/modules/mob/dead/observer/observer.dm:73  var/static/list/observer_hud_traits (read only: a new list each read)
+    private static DmList observer_hud_traits => Dm.list(TRAIT_SECURITY_HUD, TRAIT_MEDICAL_HUD, TRAIT_DIAGNOSTIC_HUD, TRAIT_BOT_PATH_HUD);
+
     // tg: code/modules/mob/dead/observer/observer.dm:819
     [DmPrivate]
     public virtual void show_data_huds()
     {
         ghost_hud_flags = Dm.num(Dm.bitor(ghost_hud_flags, GHOST_DATA_HUDS)); // only for safety, it should be set already.
-        // tg: :822  add_traits(observer_hud_traits, REF(src))
-        Dm.Deferred("code/modules/mob/dead/observer/observer.dm:822", "show_data_huds: add_traits(observer_hud_traits, REF(src)), the security, medical, diagnostic and bot path HUDs of a ghost (the data HUDs, out of the minimal ghost scope, D151; M10+)");
+        add_traits(observer_hud_traits, REF(this));
     }
 
     // tg: code/modules/mob/dead/observer/observer.dm:824
@@ -871,8 +962,7 @@ public partial class mob_dead_observer : mob_dead
     public virtual void remove_data_huds()
     {
         ghost_hud_flags = Dm.num(Dm.bitand(ghost_hud_flags, Dm.bitnot(GHOST_DATA_HUDS))); // only for safety, it should be unset already.
-        // tg: :827  remove_traits(observer_hud_traits, REF(src))
-        Dm.Deferred("code/modules/mob/dead/observer/observer.dm:827", "remove_data_huds: remove_traits(observer_hud_traits, REF(src)), the ghost's data HUDs (the data HUDs, out of the minimal ghost scope, D151; M10+)");
+        remove_traits(observer_hud_traits, REF(this));
     }
 
     // tg: code/modules/mob/dead/observer/observer.dm:829

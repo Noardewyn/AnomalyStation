@@ -172,4 +172,20 @@ public static class FloorLayers
         lift = rank < 0f ? 0f : LiftOf(rank);
         return rank >= 0f;
     }
+
+    /// <summary>
+    /// DEVIATION(DV798): whether a private image on a tile (tg's client.images on a turf) lies flat on it, and how high: what <see cref="TryLift"/> lays flat, and an image of
+    /// the game plane at <c>ABOVE_NORMAL_TURF_LAYER</c> (the launch pad's target on the diagnostic HUD, a blessed tile's mark), a mark tg draws over the floor of its tile,
+    /// which lies over everything else on that floor as the navigation computer's zone does.
+    /// </summary>
+    public static bool TryImageLift(float plane, float layer, out float lift)
+    {
+        if (TryLift(plane, layer, null, out lift))
+            return true;
+        int truePlane = plane == 0f || plane == FloatPlane ? GamePlane : TruePlane(plane);
+        if (truePlane != GamePlane || layer < AboveNormalTurf - 0.005f || layer >= AboveNormalTurf + 0.005f)
+            return false;
+        lift = LiftOf(TopdownLayerCount - HighTurfOffset + 1 + 18);
+        return true;
+    }
 }

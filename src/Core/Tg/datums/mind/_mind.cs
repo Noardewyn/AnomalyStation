@@ -97,9 +97,7 @@ public partial class datum_mind : datum
         if (old_current != null)
         {
             //transfer anyone observing the old character to the new one
-            // old_current.transfer_observers_to(new_character) (datums/components/orbiter.dm:209): the orbiters (the ghosts'
-            // Orbit, not in D151's scope); no atom has one, so tg's proc returns at once
-            Dm.Deferred("code/datums/mind/_mind.dm:192", "transfer_to: transfer_observers_to, the orbiting ghosts follow the mind (orbit, after D151)");
+            await old_current.transfer_observers_to(new_character);
 
             // Offload all mind languages from the old holder to a temp one
             datum_language_holder_empty temp_holder = Dm.@new<datum_language_holder_empty>();

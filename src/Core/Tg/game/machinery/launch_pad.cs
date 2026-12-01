@@ -10,9 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The syndicate campaign G2 (D316): the bluespace launchpad, the briefcase launchpad and its remote (the LaunchpadRemote window):
-// set an offset within range, launch or pull what stands on the pad or the target, the beam and the sparks. The diagnostic HUD
-// with the target indicator (prepare_huds, the diagnostic hud and the hud image) is a deferred leaf, as for the airlocks; the
-// pad's USB port takes its circuit component; the logs are rows.
+// set an offset within range, launch or pull what stands on the pad or the target, the beam and the sparks, and the target
+// indicator a diagnostic HUD shows on the target tile; the pad's USB port takes its circuit component; the logs are rows.
 
 // tg: code/game/machinery/launch_pad.dm:3
 public partial class obj_machinery_launchpad : obj_machinery
@@ -24,8 +23,9 @@ public partial class obj_machinery_launchpad : obj_machinery
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // prepare_huds() and GLOB.huds[DATA_HUD_DIAGNOSTIC].add_atom_to_hud(src) (:39-41)
-        Dm.Deferred("code/game/machinery/launch_pad.dm:39", "Initialize: prepare_huds() and the diagnostic HUD (the target indicator, M10+ with the diagnostic HUD)");
+        prepare_huds();
+        datum_atom_hud_data_diagnostic diag_hud = GLOB.huds[DATA_HUD_DIAGNOSTIC] as datum_atom_hud_data_diagnostic;
+        diag_hud.add_atom_to_hud(this);
 
         Waiting.NoSleep(update_hud());
         return dot;
@@ -54,8 +54,8 @@ public partial class obj_machinery_launchpad : obj_machinery
     // tg: code/game/machinery/launch_pad.dm:58
     public override object Destroy(float? force = null)
     {
-        // GLOB.huds[DATA_HUD_DIAGNOSTIC].remove_atom_from_hud(src) (:59-60)
-        Dm.Deferred("code/game/machinery/launch_pad.dm:59", "Destroy: the diagnostic HUD (M10+ with the diagnostic HUD)");
+        datum_atom_hud_data_diagnostic diag_hud = GLOB.huds[DATA_HUD_DIAGNOSTIC] as datum_atom_hud_data_diagnostic;
+        diag_hud.remove_atom_from_hud(this);
         return base.Destroy(force);
     }
 
@@ -142,8 +142,10 @@ public partial class obj_machinery_launchpad : obj_machinery
     // tg: code/game/machinery/launch_pad.dm:111
     public virtual async DmTask update_hud()
     {
-        // var/image/holder = hud_list[DIAG_LAUNCHPAD_HUD]; holder.appearance = mutable_appearance('icons/effects/effects.dmi',
-        // "launchpad_target", ...) (:112-114): the diagnostic HUD's target image
+        image holder = hud_list[DIAG_LAUNCHPAD_HUD] as image;
+        mutable_appearance target = mutable_appearance(Dm.resource("icons/effects/effects.dmi"), "launchpad_target", ABOVE_NORMAL_TURF_LAYER, this, GAME_PLANE) as mutable_appearance;
+        holder.appearance = target;
+
         update_indicator();
 
         if (Dm.truthy(stationary))
@@ -165,7 +167,7 @@ public partial class obj_machinery_launchpad : obj_machinery
     {
         image holder = hud_list?[DIAG_LAUNCHPAD_HUD] as image;
         if (holder == null)
-            return; // the diagnostic HUD is a deferred leaf (Initialize), so the pad has no hud image to move
+            return; // the machine's Initialize can change its operational state before this Initialize prepares the HUD image
         turf target_turf = null;
         if (Dm.truthy(is_available()))
             target_turf = locate(x + x_offset, y + y_offset, z);

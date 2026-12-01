@@ -10544,9 +10544,9 @@ public partial class datum_track_default : datum_track
     }
 }
 
-// tg: code/datums/components/monitored_area.dm:38
-[DmPath("/datum/motion_group"), DmGeneratedOnly, DmInert]
-public partial class datum_motion_group : datum
+// tg: code/datums/components/monitored_area.dm:38 (the var block of a hand-written class)
+[DmPath("/datum/motion_group")]
+public partial class datum_motion_group
 {
     public DmList motion_cameras; // tg: code/datums/components/monitored_area.dm:38
     public DmList motion_targets; // tg: code/datums/components/monitored_area.dm:40

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M3 P2: the file, but what the port does not have yet: the camera chunks (SScameras), the shuttle ceilings (multi-z, D108) and the
+// M3 P2: the file, but what the port does not have yet: the shuttle ceilings (multi-z, D108) and the
 // open turf's wet floor (/turf/open/copyTurf). M4b slice 1 (the air that moves): the atmos adjacency, the active-turf
 // bookkeeping, the inherited air (CHANGETURF_INHERIT_AIR) and Assimilate_Air. M7 lumcount: the lighting corners and the
 // directional opacity (the lighting object is the turf's mark, DV85) and the space starlight. M10 slice G2: the global
@@ -329,10 +329,7 @@ public partial class turf : atom
         }
 
         if (old_opacity != new_turf.opacity && SSticker != null)
-        {
-            // tg: SScameras.bare_major_chunk_change(src): the cameras' visibility chunks (the camera network, a later milestone)
-            Dm.Deferred("code/game/turfs/change_turf.dm:198", "ChangeTurf: SScameras.bare_major_chunk_change (the camera network, a later milestone)");
-        }
+            SScameras?.bare_major_chunk_change(new_turf); // TURF-IDENTITY: src, the turf at this spot
 
         // We will only run this logic if the tile is not on the prime z layer, since we use area overlays to cover that
         if (Dm.truthy(SSmapping.z_level_to_plane_offset?[new_turf.z])) // TURF-IDENTITY: src.z, the new turf's

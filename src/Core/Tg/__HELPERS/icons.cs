@@ -149,6 +149,42 @@ public static partial class GlobalProcs
 
         amount<0 or amount>1 are allowed
      */
+    /*
+        Smooth blend between RGB colors interpreted as HSV
+
+        amount=0 is the first color
+        amount=1 is the second color
+        amount=0.5 is directly between the two colors
+
+        amount<0 or amount>1 are allowed
+     */
+    // tg: code/__HELPERS/icons.dm:299
+    public static object BlendHSV(object hsv1 = null, object hsv2 = null, object amount = null)
+    {
+        // return hsv_gradient(amount, 0, hsv1, 1, hsv2, "loop"): BYOND's gradient(list(0, hsv1, 1, hsv2, "loop", space =
+        // COLORSPACE_HSV), amount) (__DEFINES/gradient.dm:4), written inline as BlendRGB does: in "loop" mode the index wraps
+        // into [0, 1), saturation, value and alpha go linearly, and the hue goes the short way round the wheel (BYOND ref
+        // /proc/gradient; flagged for the BYOND oracle like BlendRGB's wrap).
+        DmList first = Dm.rgb2num(hsv1 as string, COLORSPACE_HSV);
+        DmList second = Dm.rgb2num(hsv2 as string, COLORSPACE_HSV);
+        if (first == null || second == null)
+            return null;
+        float index = Dm.num(amount);
+        index -= MathF.Floor(index);
+        float hue1 = Dm.num(first[1]), hue2 = Dm.num(second[1]);
+        float turn = hue2 - hue1;
+        if (turn > 180) turn -= 360;
+        else if (turn < -180) turn += 360;
+        float hue = hue1 + turn * index;
+        hue -= MathF.Floor(hue / 360) * 360;
+        float Channel(int i) => Dm.num(first[i]) + (Dm.num(second[i]) - Dm.num(first[i])) * index;
+        if (Dm.length(first) < 4 && Dm.length(second) < 4)
+            return Dm.rgb(hue, Channel(2), Channel(3), space: COLORSPACE_HSV);
+        float alpha1 = Dm.length(first) >= 4 ? Dm.num(first[4]) : 255;
+        float alpha2 = Dm.length(second) >= 4 ? Dm.num(second[4]) : 255;
+        return Dm.rgb(hue, Channel(2), Channel(3), alpha1 + (alpha2 - alpha1) * index, COLORSPACE_HSV);
+    }
+
     // tg: code/__HELPERS/icons.dm:311
     public static object BlendRGB(object rgb1 = null, object rgb2 = null, object amount = null)
     {

@@ -45,9 +45,7 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
     {
         if (Dm.truthy(is_wire_tool(item)))
         {
-            // tg: :63  wires.interact(user): the wires window, where cutting or pulsing any wire sets the charge off (wire
-            // hacking, M7, D150)
-            Dm.NotTranslated("code/game/objects/items/grenades/plastic.dm:63", "attackby: wires.interact(user), C4's wire panel (wire hacking, M7, D150)");
+            await wires.interact(user);
             return null;
         }
         else

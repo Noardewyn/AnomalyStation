@@ -121828,6 +121828,15 @@ public static partial class TypeOrder
 33966	salimiter=0.9,acompressor=threshold=0.2:ratio=20:attack=10:release=50:makeup=2,highpass=f=1000
 34332	shighpass=f=300,lowpass=f=3500,aecho=0.8:0.9:70|140:0.3|0.15,alimiter=0.9,acompressor=threshold=0.2:ratio=20:attack=10:release=50:makeup=2,highpass=f=1000
 37977	salimiter=0.9,acompressor=threshold=0.2:ratio=20:attack=10:release=50:makeup=2,highpass=f=1000
+#voiceline
+6122	f0
+6512	sSomething has gone wrong!
+6513	sHere!
+6514	sDanger there!
+6515	sHold this position!
+6516	sAttack there!
+6517	sDig here!
+6518	sReposition there!
 #volume
 3858	f50
 5075	f50

@@ -159,7 +159,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _textures = replica == null ? null : textures;
         _tables = replica == null ? null : textures?.TablesOf(replica);
         // The overlays drawn as models on what they are stuck to (a C-4 charge) are left out of the pictures of things drawn in 3D (Look).
-        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o));
+        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o));
         _tables = _stripper ?? _tables;
         bool pictures = _tables != null && IconPaths.Exists;
         _pictures = pictures;
@@ -1290,6 +1290,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     {
         int misses = _textures.Library.PendingMisses, pending = _models?.PendingTextures ?? 0;
         BuildOwnInstances(record);
+        if (record.Placed.Kind == PlacedKind.FloorDecal && record.Instances.Count > 0)
+            AddGasOverlays(record, TileCenter(record.Placed.X, record.Placed.Y, record.Placed.Z)); // DV822: a pipe's gas over its picture
         // a model rebuilt while it is carried (a transit pod turned by its tube on the way) glides from its new transforms (StepCarried)
         if (_carried.Contains(record))
         {
@@ -2187,7 +2189,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             StepAttachments();
         }
         using (Dev.FrameProbe.Scope("map/StepLooks"))
+        {
             StepLooks();
+            StepGasFades();
+        }
         StepTurfFrames();
         float dt = (float)delta;
         foreach (StaticRecord door in _doors)
@@ -2518,6 +2523,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 (moved ??= new List<StaticRecord>()).Add(record);
                 continue;
             }
+            if (s.GasColour != record.SeenGasColour)
+                NoteGasColour(record); // DV822: a pipe's gas colour fades to the new one
             // A wall mount hung on another face of the same cell (the dev mount and rotate tools, DV56).
             if (record.Placed.Kind == PlacedKind.WallDecal && (s.Dir != record.SeenDir || s.Appearance != record.SeenAppearance))
                 Remount(record, s);

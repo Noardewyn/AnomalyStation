@@ -138,8 +138,14 @@ public enum NetField : uint
     /// <summary>Version 81 (DV416): a movable's free motion (<see cref="Anomaly.Core.Motion.FlightArc"/>): a throw's arc, a fall, a slide, a rest point.</summary>
     Flight = 1 << 23,
 
-    /// <summary>The bits a change mask may hold (version 81): every field but <see cref="Id"/>, <see cref="Type"/> and <see cref="OwnMob"/>.</summary>
-    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight,
+    /// <summary>
+    /// Version 102: the colour of the gas in a pipe's pipenet (tg's gas visual, <c>datum_pipeline.dm:353</c>), which the client draws over
+    /// the pipe's gas overlay: 0 for none, otherwise <c>0x01RRGGBB</c> (<see cref="EntityState.GasColour"/>).
+    /// </summary>
+    GasColour = 1 << 24,
+
+    /// <summary>The bits a change mask may hold (version 102): every field but <see cref="Id"/>, <see cref="Type"/> and <see cref="OwnMob"/>.</summary>
+    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight | GasColour,
 
     /// <summary>Every field (version 34).</summary>
     All = Id | Type | Changeable | OwnMob,

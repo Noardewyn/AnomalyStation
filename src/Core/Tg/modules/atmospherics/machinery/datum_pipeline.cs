@@ -9,9 +9,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M4b slice 2 (the pipenets): the whole file but the gas visuals (GetGasVisual, UpdateGasVisuals, CalculateGasmixColor and
-// /obj/effect/abstract/gas_visual: the pipes' gas colour, with the gas visuals later in M4b), which are deferred leaves, and
-// the mapping log of pipes stacked into one pipenet (AREACOORD, the admin coordinates, M10). The var block is generated.
+// The whole file but the mapping log of pipes stacked into one pipenet (AREACOORD, the admin coordinates, M10). The gas
+// visuals (GetGasVisual, UpdateGasVisuals, CalculateGasmixColor and /obj/effect/abstract/gas_visual) colour a pipe by the gas
+// in its pipenet: the clients draw the pipe's gas overlay in the visual's colour (the entity's gas colour, protocol version 102).
+// The var block is generated.
 
 // tg: code/modules/atmospherics/machinery/datum_pipeline.dm:1
 public partial class datum_pipeline : datum
@@ -379,17 +380,28 @@ public partial class datum_pipeline : datum
      * The color is automatically kept up to date and expected to be used as a vis_contents object.
      */
     // tg: code/modules/atmospherics/machinery/datum_pipeline.dm:307
-    public virtual object GetGasVisual(icon icon_file = null)
+    public virtual obj_effect_abstract_gas_visual GetGasVisual(object icon_file = null)
     {
-        Dm.Deferred("code/modules/atmospherics/machinery/datum_pipeline.dm:307", "GetGasVisual: the pipes' gas colour overlay (the gas visuals, later in M4b)");
-        return null;
+        if (gas_visuals[icon_file] is obj_effect_abstract_gas_visual known)
+            return known;
+
+        obj_effect_abstract_gas_visual new_overlay = Dm.@new<obj_effect_abstract_gas_visual>();
+        new_overlay.icon = icon_file;
+        new_overlay.ChangeColor(gasmix_color);
+
+        gas_visuals[icon_file] = new_overlay;
+        return new_overlay;
     }
 
     /// Called when the gasmix color has changed and the gas visuals need to be updated.
     // tg: code/modules/atmospherics/machinery/datum_pipeline.dm:319
     public virtual void UpdateGasVisuals()
     {
-        Dm.Deferred("code/modules/atmospherics/machinery/datum_pipeline.dm:319", "UpdateGasVisuals: the pipes' gas colour overlay (the gas visuals, later in M4b)");
+        foreach (object source in Dm.each(gas_visuals))
+        {
+            obj_effect_abstract_gas_visual overlay = gas_visuals[source] as obj_effect_abstract_gas_visual;
+            overlay?.ChangeColor(gasmix_color);
+        }
     }
 
     /// After updating, this proc handles looking at the new gas mixture and blends the colors together according to percentage of the gas mix.
@@ -397,9 +409,36 @@ public partial class datum_pipeline : datum
     [SignalHandler]
     public virtual void CalculateGasmixColor(datum_gas_mixture source = null)
     {
-        // The weighted HSV blend of the gases' primary colours into gasmix_color (BlendHSV, hsv_gradient), read only by the
-        // gas visuals.
-        Dm.Deferred("code/modules/atmospherics/machinery/datum_pipeline.dm:325", "CalculateGasmixColor: the pipes' gas colour (the gas visuals, later in M4b)");
+        float current_weight = 0;
+        object current_color = null;
+        foreach ((object gas_path, object moles) in Dm.pairs(air.moles))
+        {
+            float gas_weight = Dm.num(moles);
+            if (!Dm.truthy(gas_weight))
+                continue;
+            object gas_color = Dm.initial(gas_path as Type, (datum_gas g) => g.primary_color);
+            current_weight += gas_weight;
+            if (!Dm.truthy(current_color))
+                current_color = gas_color;
+            else
+                current_color = BlendHSV(current_color, gas_color, gas_weight / current_weight);
+        }
+
+        if (!Dm.truthy(current_color))
+            current_color = COLOR_BLACK;
+        else
+        {
+            // Empty weight is prety much arbitrary, just tuned to make the color change from black reasonably quickly without hitting max color immediately
+            float empty_weight = (Dm.num(air.volume) * 1.5f - current_weight) / 10;
+            if (empty_weight > 0)
+                current_color = BlendHSV(COLOR_BLACK, current_color, current_weight / (empty_weight + current_weight));
+        }
+
+        if (!Dm.eq(gasmix_color, current_color))
+        {
+            gasmix_color = current_color;
+            UpdateGasVisuals();
+        }
     }
 }
 
@@ -438,4 +477,16 @@ public sealed partial class TgState
 {
     // tg: code/modules/atmospherics/machinery/datum_pipeline.dm:252  /datum/pipeline/proc/reconcile_air's var/static/process_id = 0
     internal float datum_pipeline__reconcile_air__process_id;
+}
+
+// tg: code/modules/atmospherics/machinery/datum_pipeline.dm:353
+public partial class obj_effect_abstract_gas_visual : obj_effect_abstract
+{
+    // tg: code/modules/atmospherics/machinery/datum_pipeline.dm:358
+    public virtual void ChangeColor(object new_color = null)
+    {
+        if (!Dm.truthy(new_color))
+            new_color = COLOR_BLACK;
+        animate(this, Dm.named("color", new_color), Dm.named("time", 0.5f * SECONDS));
+    }
 }

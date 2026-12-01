@@ -228,6 +228,11 @@ public readonly record struct EntityState(long Id, int Type, int X, int Y, int Z
 
     /// <summary><see cref="NetField.Flight"/>: the free motion (DV416): a moving segment, a rest point, or <see cref="Anomaly.Core.Motion.FlightArc.None"/>.</summary>
     public Anomaly.Core.Motion.FlightArc Flight { get; init; }
+
+    // ---- protocol version 102 ----
+
+    /// <summary><see cref="NetField.GasColour"/>: a pipe's gas colour, 0 for none, otherwise <c>0x01RRGGBB</c>.</summary>
+    public uint GasColour { get; init; }
 }
 
 /// <summary>
@@ -319,6 +324,11 @@ public struct EntityChange
 
     /// <summary><see cref="NetField.Flight"/>: the new free-motion segment or rest point, none when it ended (DV416).</summary>
     public Anomaly.Core.Motion.FlightArc Flight;
+
+    // ---- protocol version 102 ----
+
+    /// <summary><see cref="NetField.GasColour"/>: the pipe's new gas colour, 0 when it has none.</summary>
+    public uint GasColour;
 }
 
 /// <summary>

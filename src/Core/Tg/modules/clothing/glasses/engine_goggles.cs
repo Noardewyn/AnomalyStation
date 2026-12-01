@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M7 (D170): the engineering scanner goggles whole but their shuttle region view (show_shuttle: shuttles, M10) and the admin
-// goggles' blueprint view (show_blueprints: blueprints, M10+). The modes show their images to the wearer's client only
+// M7 (D170): the engineering scanner goggles whole but the admin goggles' blueprint view (show_blueprints: blueprints, M10+).
+// The shuttle mode shows the wearer's shuttle tiles in green and the rest of its areas in red. The modes show their images to the wearer's client only
 // (client.images, protocol versions 30 and 31): the T-ray pulse of t_scanner.dm, the pipe connection arrows and the thermal air
 // overlay; the meson mode is the meson trait and its sight (_glasses.dm, living.dm update_sight).
 
@@ -144,8 +144,31 @@ public partial class obj_item_clothing_glasses_meson_engine : obj_item_clothing_
     // tg: code/modules/clothing/glasses/engine_goggles.dm:104
     public virtual void show_shuttle()
     {
-        // the shuttle's areas around the wearer, drawn as green and red overlays: the shuttle region view (SSshuttle, shuttles, M10)
-        Dm.NotTranslated("code/modules/clothing/glasses/engine_goggles.dm:104", "show_shuttle: the shuttle region view (shuttles, M10+)");
+        mob_living_carbon_human user = loc as mob_living_carbon_human;
+        obj_docking_port_mobile port = SSshuttle?.get_containing_shuttle(user) as obj_docking_port_mobile;
+        if (port == null)
+            return;
+        DmList pics = Dm.list(); // DEVIATION(DV91): the overlays of this refresh, shown as one steady set below
+        DmList shuttle_areas = port.shuttle_areas;
+        foreach (area region in Dm.each<area>(shuttle_areas))
+        {
+            foreach (DmList zlevel_turfs in Dm.each<DmList>(region.get_zlevel_turf_lists() as DmList))
+            {
+                foreach (turf place in Dm.each<turf>(zlevel_turfs))
+                {
+                    if (get_dist(user, place) > 7)
+                        continue;
+                    image pic;
+                    // new /image(icon, loc, icon_state, layer)
+                    if (isshuttleturf(place))
+                        pic = image(Dm.resource("icons/turf/overlays.dmi"), place, "greenOverlay", AREA_LAYER);
+                    else
+                        pic = image(Dm.resource("icons/turf/overlays.dmi"), place, "redOverlay", AREA_LAYER);
+                    Dm.append(ref pics, pic);
+                }
+            }
+        }
+        steady_flick_overlay(user.client, "shuttle", pics, 8);
     }
 
     // tg: code/modules/clothing/glasses/engine_goggles.dm:122

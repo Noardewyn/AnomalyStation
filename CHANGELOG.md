@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Pipes show the colour of the gas in them; canisters take a shielding cell; suit storage units, radios and C4 have wires windows; bowman headsets block bangs.
 - Romerol raises the dead as zombies; cigarettes can choke you; the analyzer shows time of death; pest killer kills bugs; the chemical backpack injects.
 - Water wets you, deep water makes you swim, tire and drown; hot springs; tools fall on heads; a click on its wall works a light switch.
 - Settings > Interface: themes recolour the HUD, windows and chat, and draw /tg/ sprites across 9 HUD styles, unchanged. Classic is as before.

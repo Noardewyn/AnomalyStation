@@ -3601,3 +3601,25 @@ circular ease in; under 0.7 s straight to 0; `LightFade`). A fade of 0 with the 
 
 Tests: `Protocol/ProtocolV102ParticleGeneratorTests`, `Integration/ParticleGameplayTests` (server); `Particles/ParticleGeneratorTests`,
 `Particles/ParticleHolderTests` (core).
+
+## 106. Version 102, also (DV822: a pipe's gas colour)
+
+tg colours a pipe by the gas in its pipenet (`datum_pipeline.dm:298-361`): each pipenet has one gas visual (`/obj/effect/abstract/gas_visual`,
+the pipe's shape in `!pipe_gas_overlays.dmi`, `VIS_INHERIT_ICON_STATE`, `RESET_COLOR`) that every member pipe holds in its `vis_contents`
+(`pipes.dm:110`), coloured by the weighted HSV blend of the pipenet's gases (`CalculateGasmixColor`) and faded to each new colour over 0.5 s
+(`ChangeColor`). Flattened into each pipe's appearance in its colour, every new colour would be a new appearance for every pipe of the
+pipenet (the tables never shrink) and a new picture on the client. So the overlay stays in the pipe's appearance white (the holder's icon
+state, as `VIS_INHERIT_ICON_STATE` says), and its colour is a new entity field:
+
+```
+NetField.GasColour (bit 24): 0 for none, otherwise 0x01RRGGBB (bit 24 marks it, so black, an empty pipenet, is not none)
+entity record: the extension byte's bit 32, then [varuint colour] (never 0)
+change record: [varuint colour] (the change mask's last bit, after Flight)
+```
+
+A colour with other high bits is refused. The replicator reads it from the gas visual in a pipe's `vis_contents` (`ReplicatedFields.WireGasColour`);
+the visual's colour change re-reads its holders (the `vis_contents` index of section 19.2), so a pipenet's new colour is one small change per
+pipe in view and no new appearance. The client leaves the white overlay out of the pipe's picture and lays it over the pipe as its own quad
+(half a floor rank higher) in the entity's colour, fading to a new one over tg's 0.5 s (`MapRenderer.GasVisuals.cs`).
+
+Tests: `Integration/PipeGasAndWiresGameplayTests` (server); `Gaps/EngineeringMachineLeftoverTests` (core).

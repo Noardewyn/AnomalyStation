@@ -998,6 +998,14 @@ public sealed partial class Replicator : IReplicator
         if (!flight.IsMoving)
             _flights?.Forget(id);
 
+        // A pipe's gas colour (version 102, DV822): its pipenet's gas visual, re-read when the visual's colour changes (the vis_contents index).
+        uint gasColour = ReplicatedFields.WireGasColour(movable);
+        if (gasColour != s.GasColour)
+        {
+            s.GasColour = gasColour;
+            mask |= NetField.GasColour;
+        }
+
         // The running animate() chains (version 9): when a step was recorded since the last read, or the one sent has ended.
         // Version 74: with the maptext chains of its vis_contents children (tg's status display text), whenever it is read.
         if (_animations.TryTake(id, tick, s.OwnAnimation, out EntityAnimation animation))
@@ -1056,6 +1064,7 @@ public sealed partial class Replicator : IReplicator
             Ride = s.Ride,
             Tram = s.Tram,
             Flight = s.Flight,
+            GasColour = s.GasColour,
         };
         if (s.Layer == 0 && _interest == null)
             _delta.Changed.Add(record);
@@ -1320,6 +1329,7 @@ public sealed partial class Replicator : IReplicator
         Ride = s.Ride,
         Tram = s.Tram,
         Flight = s.Flight,
+        GasColour = s.GasColour,
     };
 
     private int SweepPerTick() => Math.Max(_minSweep, (_slotCount + _sweepDivisor - 1) / _sweepDivisor);
@@ -1660,10 +1670,10 @@ public sealed partial class Replicator : IReplicator
     {
         NetField.X, NetField.Y, NetField.Z, NetField.Dir, NetField.Name, NetField.GlideSize, NetField.LastMoveTick,
         NetField.Pos, NetField.Yaw, NetField.Posture, NetField.Appearance, NetField.Light, NetField.Flags, NetField.Flick, NetField.Animation,
-        NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight,
+        NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight, NetField.GasColour,
     };
 
-    private const int StampCount = 21;
+    private const int StampCount = 22;
 
     private static int StampIndex(NetField field)
     {
@@ -1706,6 +1716,7 @@ public sealed partial class Replicator : IReplicator
         public RideState Ride; // the announced level ride as last sent (version 77, DV371)
         public TramRide Tram; // a tram platform's announced trip as last sent (version 80, DV403)
         public FlightArc Flight; // the free motion as last sent (version 81, DV416)
+        public uint GasColour; // a pipe's gas colour as last sent, 0x01RRGGBB or 0 (version 102, DV822)
         public int MobListIndex; // position in the polled list, -1 for a non-mob
         public byte Layer; // version 22: 0 the shared body, 1 the observer layer (Replicator.Layer.cs)
         public int Area; // M10 slice C: the interest's index of the entity's area, -1 for none (Replicator.Interest.cs)

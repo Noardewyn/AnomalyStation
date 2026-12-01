@@ -10267,7 +10267,7 @@ public partial class obj_machinery_portable_atmospherics_canister
     public float release_pressure = 101.325f; // tg: code/modules/atmospherics/machinery/portable/canister.dm:34
     public image window; // tg: code/modules/atmospherics/machinery/portable/canister.dm:36
     public float shielding_powered = 0; // tg: code/modules/atmospherics/machinery/portable/canister.dm:38
-    public Type internal_cell; // tg: code/modules/atmospherics/machinery/portable/canister.dm:40
+    public obj_item_stock_parts_power_store internal_cell; // tg: code/modules/atmospherics/machinery/portable/canister.dm:40
     public object current_pressure_state; // tg: code/modules/atmospherics/machinery/portable/canister.dm:42
 
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:7

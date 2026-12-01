@@ -613,9 +613,9 @@ public partial class datum_component_butchering_mecha : datum_component_butcheri
 [DmPath("/datum/component/butchering/wearable")]
 public partial class datum_component_butchering_wearable { }
 
-// tg: code/datums/components/callouts.dm:7
-[DmPath("/datum/component/callouts"), DmGeneratedOnly, DmInert]
-public partial class datum_component_callouts : datum_component
+// tg: code/datums/components/callouts.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/component/callouts")]
+public partial class datum_component_callouts
 {
     public object item_slot; // tg: code/datums/components/callouts.dm:7
     public float? active = 1; // tg: code/datums/components/callouts.dm:9

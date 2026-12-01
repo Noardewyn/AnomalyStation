@@ -79,6 +79,7 @@ public static class ReplicatedFields
         new(NetField.VisHost, "tg's flick_overlay_view: an /atom/movable/flick_visual (or a gun's firing effect, M7x; a visual helper /atom/movable/visual, M8x; a unique vis overlay, M8y) in the vis_contents of a turf or an entity (the replicator's own index of the vis_contents writes): the host entity's dm_id, 0 for a turf; the visual stands at its host's turf", "appearance changed (VisContents) of the host, polled every tick while the visual lives"),
         new(NetField.Door, "M10 slice E: an airlock's req_access, req_one_access, unres_sides, emergency and whether a bump would open it now (the vars of door.dm and airlock.dm open's checks); none for any other entity", "read with the entity (a door's state change updates its icon, which hints it)"),
         new(NetField.Ride, "DV371: a level change tg makes after a wait, announced when the wait starts: the port's dm_ride_dz, dm_ride_end and dm_ride_ticks of a movable (LevelRides: an elevator's car and riders in linear_controller.move_after_delay, a ladder's climber over its do_after); none for any other", "polled every tick while LevelRides holds the movable"),
+        new(NetField.GasColour, "DV822: tg's gas visual (/obj/effect/abstract/gas_visual, datum_pipeline.dm:353) in a pipe's vis_contents: its color, the weighted blend of its pipenet's gases (CalculateGasmixColor); none for any other entity", "appearance changed of the visual, which re-reads its holders (the vis_contents index)"),
         new(NetField.Flight, "DV416: the port's dm_flight (FlightSeam): a thrown thing's ballistic arc, a fall, a slide the air pushes, the point it rests at; none off a turf or once tg moved it itself", "polled while FlightSeam announces it (a change, every tick while it moves)"),
         new(NetField.Tram, "DV403: a tram's trip, announced when it starts: the port's dm_tram_ride of the tram's platform (TramRides: dispatch_transport, a step off the schedule, the stops); none for any other movable", "polled every tick while TramRides holds the platform"),
         new(NetField.Shot, "D177: a shot's 3D line, the port's vars of tg's /obj/projectile (dm_origin_x, dm_origin_y, dm_origin_h, dm_slope and tg's angle) and of the effects a shot leaves (/obj/effect: its tracer, muzzle and impact); none for any other entity", "read with the entity (a projectile is read every tick it moves; the line changes on a turn in flight, set_angle)"),
@@ -213,6 +214,27 @@ public static class ReplicatedFields
     /// <c>animate()</c> chain.</remarks>
     public static bool IsHeldVisual(atom_movable v)
         => v is atom_movable_flick_visual or atom_movable_visual or obj_effect_aquarium || v is obj_effect_overlay_vis { cache_expiration: -1 };
+
+    /// <summary>
+    /// Version 102 (DV822): a pipe's gas colour, the colour of tg's gas visual its <c>vis_contents</c> hold (one per pipenet, shared by its pipes,
+    /// <c>pipes.dm:110</c>), as <c>0x01RRGGBB</c>; 0 when it holds none.
+    /// </summary>
+    public static uint WireGasColour(atom_movable a)
+    {
+        if (a is not obj_machinery_atmospherics_pipe) return 0;
+        DmList vis = a.vis_contents;
+        int count = vis?.Count ?? 0;
+        for (int i = 1; i <= count; i++)
+        {
+            if (vis[(float)i] is not obj_effect_abstract_gas_visual visual) continue;
+            string text = visual.color as string;
+            if (text == null || text.Length < 7 || text[0] != '#'
+                || !uint.TryParse(text.AsSpan(1, 6), System.Globalization.NumberStyles.HexNumber, null, out uint rgb))
+                return 0x01000000u; // tg's ChangeColor: no colour is black
+            return 0x01000000u | rgb;
+        }
+        return 0;
+    }
 
     // Whether the list holds the item (raw: no DM code runs).
     private static bool Holds(DmList list, object item)

@@ -10,9 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (M9 slice D: the radio): the headsets, their second key, the channel list on examine, the high-volume mode and
-// the languages their keys grant. Left out with a comment: the bowman headsets' ear protection (the wearer-targeting ear
-// protection component, with the flashbangs) and the mining headset's callouts (the callouts component, with mining). The var
-// blocks are generated (D111).
+// the languages their keys grant, the bowman headsets' ear protection and the mining headset's callouts. The var blocks are
+// generated (D111).
 
 public partial class datum_controller_global_vars
 {
@@ -339,8 +338,7 @@ public partial class obj_item_radio_headset_syndicate_alt : obj_item_radio_heads
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddComponent(/datum/component/wearertargeting/earprotection): the ear protection from the bangs (with the flashbangs)
-        Dm.Deferred("code/game/objects/items/devices/radio/headset.dm:179", "Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_wearertargeting_earprotection)));
         return dot;
     }
 }
@@ -352,7 +350,7 @@ public partial class obj_item_radio_headset_headset_sec_alt : obj_item_radio_hea
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/devices/radio/headset.dm:203", "Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_wearertargeting_earprotection)));
         return dot;
     }
 }
@@ -364,7 +362,7 @@ public partial class obj_item_radio_headset_heads_captain_alt : obj_item_radio_h
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/devices/radio/headset.dm:286", "Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_wearertargeting_earprotection)));
         return dot;
     }
 }
@@ -376,7 +374,7 @@ public partial class obj_item_radio_headset_heads_hos_alt : obj_item_radio_heads
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/devices/radio/headset.dm:312", "Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_wearertargeting_earprotection)));
         return dot;
     }
 }
@@ -388,8 +386,7 @@ public partial class obj_item_radio_headset_headset_cargo_mining : obj_item_radi
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddComponent(/datum/component/callouts, ITEM_SLOT_EARS, ...): the miners' callouts (with mining)
-        Dm.Deferred("code/game/objects/items/devices/radio/headset.dm:353", "Initialize: AddComponent(/datum/component/callouts), the mining headset's callouts (with mining)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_callouts), ITEM_SLOT_EARS, Dm.named("examine_text", span_info(I18n.T("Use ctrl-click to enable or disable callouts."))), Dm.named("active", FALSE)));
         return dot;
     }
 
@@ -417,7 +414,7 @@ public partial class obj_item_radio_headset_headset_cent_alt : obj_item_radio_he
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/devices/radio/headset.dm:396", "Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_wearertargeting_earprotection)));
         return dot;
     }
 }

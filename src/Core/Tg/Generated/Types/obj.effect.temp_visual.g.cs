@@ -236,9 +236,9 @@ public partial class obj_effect_temp_visual_point
     }
 }
 
-// tg: code/datums/components/callouts.dm:133
-[DmPath("/obj/effect/temp_visual/point/callout"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_temp_visual_point_callout : obj_effect_temp_visual_point
+// tg: code/datums/components/callouts.dm:133 (the var block of a hand-written class)
+[DmPath("/obj/effect/temp_visual/point/callout")]
+public partial class obj_effect_temp_visual_point_callout
 {
     // tg: code/datums/components/callouts.dm:133
     public obj_effect_temp_visual_point_callout()

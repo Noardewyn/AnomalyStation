@@ -95,16 +95,9 @@ Dm.Deferred	132	code/game/objects/items/devices/transfer_valve.dm:276	B	4: antag
 Dm.Deferred	133	code/game/objects/items/devices/geiger_counter.dm:111	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		scan: icon2html(src, user), the counter's icon in the chat line (chat icons, M10+)	src/Core/Tg/game/objects/items/devices/geiger_counter.cs:154	
 Dm.Deferred	134	code/game/objects/items/devices/flashlight.dm:53	A	restraints are live; the element and its status effect are inert	cuffable items	Initialize: AddElement(/datum/element/cuffable_item), handcuffing the flashlight to a hand (the element is not translated)	src/Core/Tg/game/objects/items/devices/flashlight.cs:38	LO10
 Dm.Deferred	135	code/game/objects/items/devices/lightreplacer.dm:384	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the bluespace firefly (DEVIATION DV12)	src/Core/Tg/game/objects/items/devices/lightreplacer.cs:486	
-Dm.Deferred	136	code/game/objects/items/devices/radio/headset.dm:179	A	earprotection is live: the bowman headsets	headsets	Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)	src/Core/Tg/game/objects/items/devices/radio/headset.cs:343	LO7
-Dm.Deferred	137	code/game/objects/items/devices/radio/headset.dm:203	A	earprotection is live: the bowman headsets	headsets	Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)	src/Core/Tg/game/objects/items/devices/radio/headset.cs:355	LO7
-Dm.Deferred	138	code/game/objects/items/devices/radio/headset.dm:286	A	earprotection is live: the bowman headsets	headsets	Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)	src/Core/Tg/game/objects/items/devices/radio/headset.cs:367	LO7
-Dm.Deferred	139	code/game/objects/items/devices/radio/headset.dm:312	A	earprotection is live: the bowman headsets	headsets	Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)	src/Core/Tg/game/objects/items/devices/radio/headset.cs:379	LO7
-Dm.Deferred	140	code/game/objects/items/devices/radio/headset.dm:353	A	the callouts component: the mining headset	headsets	Initialize: AddComponent(/datum/component/callouts), the mining headset's callouts (with mining)	src/Core/Tg/game/objects/items/devices/radio/headset.cs:392	LO7
-Dm.Deferred	141	code/game/objects/items/devices/radio/headset.dm:396	A	earprotection is live: the bowman headsets	headsets	Initialize: AddComponent(/datum/component/wearertargeting/earprotection), the bowman headset's ear protection (with the flashbangs)	src/Core/Tg/game/objects/items/devices/radio/headset.cs:420	LO7
 Dm.Deferred	143	code/game/objects/items/devices/laserpointer.dm:112	A	do_teleport (teleporters are live, TP1): the jammed laser pointer	teleport helpers	item_interaction: do_teleport, the jammed lens's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)	src/Core/Tg/game/objects/items/devices/laserpointer.cs:103	LO19
 Dm.Deferred	144	code/game/objects/items/devices/laserpointer.dm:143	A	do_teleport: the jammed laser pointer	teleport helpers	item_interaction: do_teleport, the jammed crystal's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)	src/Core/Tg/game/objects/items/devices/laserpointer.cs:145	LO19
 Dm.Deferred	146	code/game/objects/items/devices/scanners/health_analyzer.dm:215	B	3: quirks: the analyzer's quirk lines		healthscan: the quirk lines (quirks, M10+)	src/Core/Tg/game/objects/items/devices/scanners/health_analyzer.cs:358	
-Dm.Deferred	149	code/game/objects/items/devices/radio/radio.dm:200	A	wires are live: the radio's wires window	wires leftovers	interact: wires.interact(user), the unscrewed radio's wires window (the hacking interface, D162)	src/Core/Tg/game/objects/items/devices/radio/radio.cs:212	LO7
 Dm.Deferred	150	code/game/objects/items/devices/scanners/gas_analyzer.dm:222	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		atmos_scan: icon2html(icon, ...), the target's icon in the chat line (chat icons, M10+)	src/Core/Tg/game/objects/items/devices/scanners/gas_analyzer.cs:306	
 Dm.Deferred	151	code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:446	A	the light floor is live: the disco floor colour	anomaly leftovers	transform_floor: the disco floor's random colour (the light floor, light_floor.dm, is not translated; M10+)	src/Core/Tg/game/objects/effects/anomalies/anomalies_dimensional_themes.cs:350	LO20
 Dm.Deferred	152	code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:43	A	ghost polls are live (X2): the pyroclastic slime's player	anomaly leftovers	start_poll: the ghosts' poll for the pyroclastic slime's player (the ghosts' polls, M10+)	src/Core/Tg/game/objects/effects/anomalies/anomalies_pyroclastic.cs:65	LO20
@@ -120,11 +113,6 @@ Dm.Deferred	164	code/game/objects/effects/decals/crayon.dm:64	B	2: interface: ch
 Dm.Deferred	166	code/game/gamemodes/objective.dm:665	B	2: admin: the type picker (pick_closest_path)		admin_edit: a custom steal target by type search (pick_closest_path, the admin type picker, D275)	src/Core/Tg/game/gamemodes/objective.cs:890	
 Dm.Deferred	168	code/game/machinery/lightswitch.dm:71	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the switch's glow (DEVIATION DV12)	src/Core/Tg/game/machinery/lightswitch.cs:94	
 Dm.Deferred	172	code/game/machinery/autolathe.dm:352	B	2: interface: achievements (SSachievements and its window; allowed by D359)		ui_act: ui.user.client.give_award(/datum/award/achievement/misc/getting_an_upgrade, ui.user): the achievements (D332)	src/Core/Tg/game/machinery/autolathe.cs:450	
-Dm.Deferred	175	code/game/machinery/suit_storage_unit.dm:185	A	the suit storage unit's wires (hacking is live)	suit storage unit	Initialize: set_wires(new /datum/wires/suit_storage_unit(src)): the unit's wires (hacking: uv_super, the safeties, the zap; M7)	src/Core/Tg/game/machinery/suit_storage_unit.cs:74	LO7
-Dm.Deferred	176	code/game/machinery/suit_storage_unit.dm:517	A	the suit storage unit's wires	suit storage unit	cook: wires.cut_all(), the unit's wires (hacking, M7)	src/Core/Tg/game/machinery/suit_storage_unit.cs:553	LO7
-Dm.Deferred	177	code/game/machinery/suit_storage_unit.dm:566	A	power is live: charging a stored suit's cell	suit storage unit	process: charge_cell(charge_per_item, cell, grid_only = TRUE), charging a stored suit's cell from the grid (power, M7)	src/Core/Tg/game/machinery/suit_storage_unit.cs:629	LO7
-Dm.Deferred	178	code/game/machinery/suit_storage_unit.dm:664	A	tgui_input_list	tgui input list	item_interaction: tgui_input_list(user, \"Set Access Type\", \"Access Type\", list(\"Personal\", \"Departmental\", \"None\")), the card reader's access type (tgui, M10+):	src/Core/Tg/game/machinery/suit_storage_unit.cs:775	LO7
-Dm.Deferred	179	code/game/machinery/suit_storage_unit.dm:693	A	the suit storage unit's wires window	suit storage unit	item_interaction: is_wire_tool(tool) and wires.interact(user), the unit's wires window (hacking, M7; tgui, M10+)	src/Core/Tg/game/machinery/suit_storage_unit.cs:814	LO7
 Dm.Deferred	180	code/game/machinery/buttons.dm:118	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the button's light mask (DEVIATION DV12)	src/Core/Tg/game/machinery/buttons.cs:149	
 Dm.Deferred	181	code/game/machinery/_machinery.dm:1235	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		display_parts: icon2html(html_icon, user, icon_state), the part's icon in the chat line (chat icons, later by the owner)	src/Core/Tg/game/machinery/_machinery.cs:1404	
 Dm.Deferred	182	code/game/machinery/mining_weather_monitor.dm:24	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the screen (DEVIATION DV12)	src/Core/Tg/game/machinery/mining_weather_monitor.cs:45	
@@ -265,7 +253,6 @@ Dm.Deferred	351	code/modules/library/bibles.dm:134	B	2: interface: achievements 
 Dm.Deferred	352	code/modules/library/bibles.dm:325	B	4: antag: cult (haunted blade)		interact_with_atom: exorcising a bound haunted blade (the cult, not ported)	src/Core/Tg/modules/library/bibles.cs:392	
 Dm.Deferred	353	code/modules/mapfluff/ruins/lavalandruin_elephantgraveyard.dm:15	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the bone statue's fade for a top-down viewer behind it (DV499)	src/Core/Tg/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.cs:171	
 Dm.Deferred	354	code/modules/hydroponics/grown/replicapod.dm:179	A	the pod species is live (D349): the replica pod's pod person	species leftovers	harvest: the pod person (/datum/species/pod and the random chemical blood type are inert)	src/Core/Tg/modules/hydroponics/grown/replicapod.cs:215	LO16
-Dm.Deferred	355	code/modules/tgui_input/alert.dm:30	A	tgui_input_list	tgui input list	tgui_alert: more than 3 buttons fall back to tgui_input_list (the list input window, not translated yet)	src/Core/Tg/modules/tgui_input/alert.cs:62	LO7
 Dm.Deferred	356	code/modules/tgui_input/say_modal/speech.dm:46	B	2: admin: asay		delegate_speech: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/modules/tgui_input/say_modal/speech.cs:81	
 Dm.Deferred	357	code/modules/mining/lavaland/ash_flora.dm:219	C	DV12: emissives are the client's lighting (D24)		update_overlays: . += emissive_appearance(icon, \"[icon_state]e\", src, alpha = 120), the glowgrowth's glow on the emissive plane (DEVIATION DV12)	src/Core/Tg/modules/mining/lavaland/ash_flora.cs:182	
 Dm.Deferred	358	code/modules/mining/boulder_processing/boulder.dm:36	B	2: interface: achievements (SSachievements and its window; allowed by D359)		Initialize: the sisyphus_awarder component (the achievements are not ported)	src/Core/Tg/modules/mining/boulder_processing/boulder.cs:28	
@@ -283,15 +270,7 @@ Dm.Deferred	370	code/modules/spells/spell_types/touch/_touch.dm:311	B	2: interfa
 Dm.Deferred	372	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:545	B	2: admin: the atmos control panel's debug overlays		display_turfs: the excited groups' debug overlays (the admin atmos control panel, M10+)	src/Core/Tg/modules/atmospherics/environmental/LINDA_turf_tile.cs:846	
 Dm.Deferred	373	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:555	B	2: admin: the atmos control panel		hide_turfs: the excited groups' debug overlays (the admin atmos control panel, M10+)	src/Core/Tg/modules/atmospherics/environmental/LINDA_turf_tile.cs:852	
 Dm.Deferred	374	code/modules/atmospherics/environmental/LINDA_turf_tile.dm:562	B	2: admin: the atmos control panel		display_turf: the excited groups' debug overlays (the admin atmos control panel, M10+)	src/Core/Tg/modules/atmospherics/environmental/LINDA_turf_tile.cs:859	
-Dm.Deferred	375	code/modules/atmospherics/machinery/portable/canister.dm:63	A	GAP(types): the canister's shielding cell (needs a types regen)	canister	Initialize: internal_cell = new /obj/item/stock_parts/power_store/cell/high(src), the shielding's cell (GAP(types); tgui, M10+)	src/Core/Tg/modules/atmospherics/machinery/portable/canister.cs:50	LO7
-Dm.Deferred	376	code/modules/atmospherics/machinery/portable/canister.dm:79	A	volatile_gas_storage and gas_leaker are live: the damaged canister	canister	Initialize: the volatile_gas_storage element and the gas_leaker component (a damaged canister's explosion and leak, M5)	src/Core/Tg/modules/atmospherics/machinery/portable/canister.cs:68	LO7
-Dm.Deferred	377	code/modules/atmospherics/machinery/portable/canister.dm:83	A	the canister window's access check	canister	interact: the access check (allowed, M4a) after the tgui window opened	src/Core/Tg/modules/atmospherics/machinery/portable/canister.cs:78	LO7
-Dm.Deferred	378	code/modules/atmospherics/machinery/portable/canister.dm:115	A	GAP(types): the canister's shielding cell	canister	examine: internal_cell.percent(), the shielding's cell (GAP(types): the generated var is a Type, so there is never a cell)	src/Core/Tg/modules/atmospherics/machinery/portable/canister.cs:93	LO7
-Dm.Deferred	379	code/modules/atmospherics/machinery/portable/canister.dm:419	A	GAP(types): the shielding's cell put in	canister	item_interaction: the shielding's power cell put in through the open hatch (power cells, M7; GAP(types))	src/Core/Tg/modules/atmospherics/machinery/portable/canister.cs:635	LO7
 Dm.Deferred	380	code/modules/atmospherics/machinery/datum_pipeline.dm:107	C	logs, statistics and profiling (rules 13)		build_pipeline_blocking: the mapping log of pipes stacked into one pipenet (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/datum_pipeline.cs:152	
-Dm.Deferred	381	code/modules/atmospherics/machinery/datum_pipeline.dm:307	A	the pipes' gas colour (the gas visuals)	pipe gas colour	GetGasVisual: the pipes' gas colour overlay (the gas visuals, later in M4b)	src/Core/Tg/modules/atmospherics/machinery/datum_pipeline.cs:384	LO7
-Dm.Deferred	382	code/modules/atmospherics/machinery/datum_pipeline.dm:319	A	the pipes' gas colour	pipe gas colour	UpdateGasVisuals: the pipes' gas colour overlay (the gas visuals, later in M4b)	src/Core/Tg/modules/atmospherics/machinery/datum_pipeline.cs:392	LO7
-Dm.Deferred	383	code/modules/atmospherics/machinery/datum_pipeline.dm:325	A	the pipes' gas colour	pipe gas colour	CalculateGasmixColor: the pipes' gas colour (the gas visuals, later in M4b)	src/Core/Tg/modules/atmospherics/machinery/datum_pipeline.cs:402	LO7
 Dm.Deferred	384	code/modules/atmospherics/machinery/other/meter.dm:153	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the pressure bars and the buttons (DEVIATION DV12)	src/Core/Tg/modules/atmospherics/machinery/other/meter.cs:217	
 Dm.Deferred	386	code/modules/atmospherics/machinery/components/components_base.dm:70	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(icon, \"[icon_state]-emissive\", src), the device's emissive glow (DEVIATION DV12)	src/Core/Tg/modules/atmospherics/machinery/components/components_base.cs:79	
 Dm.Deferred	389	code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:138	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the lit screen (DEVIATION DV12)	src/Core/Tg/modules/atmospherics/machinery/components/unary_devices/thermomachine.cs:163	
@@ -679,7 +658,6 @@ live-partial	119	/obj/item/storage/medkit/brute suicide_act	A	the suicide verb i
 live-partial	120	/obj/item/storage/pill_bottle suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb (M10+)	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	121	/obj/machinery/cryo_cell contents_explosion	A	explosions are live: the cryo cell's beaker	cryo leftovers	the beaker inside a cryo cell taking its share of an explosion (D205: explosions out of M8x)	src/Core/Tg/Generated/LivePartial	LO20
 live-partial	122	/obj/machinery/cryo_cell on_changed_z_level	A	multi-z is live: the cryo occupant on a z change	cryo leftovers	the occupant visual's plane on a z-level change (one station z in the core version, D205)	src/Core/Tg/Generated/LivePartial	LO20
-live-partial	123	/datum/wires/radio interactable	A	wires are live: the radio's wires	wires leftovers	wires, hacking and electrification (M7; M4a for the hacking interface)	src/Core/Tg/Generated/LivePartial	LO7
 live-partial	124	/obj/item/assembly/signaler suicide_act	A	the suicide verb is live (client/verbs/suicide.cs)	suicide	the suicide verb	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	125	/obj/item/assembly/signaler manual_suicide	A	the suicide verb is live	suicide	the suicide verb	src/Core/Tg/Generated/LivePartial	LO9
 live-partial	126	/datum/computer_file/program/filemanager try_print	A	NtOS printing from the file manager	ntos image files	printing from NtOS (the parity tier after M10)	src/Core/Tg/Generated/LivePartial	LO12
@@ -864,7 +842,6 @@ not-translated s1	line 37	code/controllers/subsystem/air.dm:217	SITE	the registe
 not-translated s1	line 38	code/datums/materials/basemats.dm:541`, `:547	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 39	code/modules/tgui/external.dm:107	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 40	code/modules/tgui/states.dm:107	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 41	code/modules/tgui_input/alert.dm:30	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 42	code/controllers/subsystem/air.dm:456	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 43	code/controllers/subsystem/air.dm:609	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 44	code/controllers/subsystem/air.dm:728	SITE	the register row of a current Dm.Deferred site				
@@ -951,11 +928,6 @@ not-translated s1	line 125	code/game/objects/items/devices/scanners/health_analy
 not-translated s1	line 126	code/game/objects/items/devices/scanners/health_analyzer.dm:215	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 127	code/game/objects/items/devices/scanners/health_analyzer.dm:472	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 130	code/game/objects/items/storage/toolboxes/_toolbox.dm:49	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 131	code/game/machinery/suit_storage_unit.dm:185	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 132	code/game/machinery/suit_storage_unit.dm:517	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 133	code/game/machinery/suit_storage_unit.dm:566	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 134	code/game/machinery/suit_storage_unit.dm:664	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 135	code/game/machinery/suit_storage_unit.dm:693	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 136	code/modules/mob/living/carbon/carbon_update_icons.dm:343	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 137	code/modules/mob/living/carbon/carbon_update_icons.dm:360	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 138	code/modules/mob/living/carbon/human/human_update_icons.dm:980	SITE	the register row of a current Dm.Deferred site				
@@ -999,14 +971,6 @@ not-translated s1	line 192	code/modules/atmospherics/machinery/air_alarm/_air_al
 not-translated s1	line 193	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 194	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 195	code/modules/atmospherics/machinery/datum_pipeline.dm:107	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 196	code/modules/atmospherics/machinery/datum_pipeline.dm:307	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 197	code/modules/atmospherics/machinery/datum_pipeline.dm:319	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 198	code/modules/atmospherics/machinery/datum_pipeline.dm:325	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 199	code/modules/atmospherics/machinery/portable/canister.dm:63	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 200	code/modules/atmospherics/machinery/portable/canister.dm:79	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 201	code/modules/atmospherics/machinery/portable/canister.dm:115	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 202	code/modules/atmospherics/machinery/portable/canister.dm:419	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 203	code/modules/atmospherics/machinery/portable/canister.dm:83	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 205	code/game/objects/structures/crates_lockers/closets.dm:262	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 206	code/game/objects/structures/crates_lockers/closets.dm:275	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 207	code/game/objects/structures/crates_lockers/closets.dm:282	SITE	the register row of a current Dm.Deferred site				
@@ -1035,7 +999,6 @@ not-translated s8		`code/modules/mob/living/living.dm:532`	B	2: verb panel/comma
 not-translated s8		`code/modules/pai/shell.dm:7`, `code/modules/mob/living/basic/slime/slime.dm:227	B	4: spiderlings/young spiders, supermatter sliver (theft), ritual totem; pAI, repairbot, slime done				
 not-translated s10		`code/game/objects/structures/beds_chairs/chair.dm:106`, `:419`	SITE	chair.dm:105, :419 sites				
 not-translated s10		`code/game/machinery/pipe/construction.dm:220`	B	2: verb panel/right-click verb menu (Invert Pipe GAME_VERB NotTranslated; the client has no verb menu)				
-not-translated s10		`code/modules/atmospherics/machinery/portable/canister.dm:440`	A	canister crowbar_act: shielding cell removal still NotTranslated; power cells ported	canister cell		canister.dm:440, :63; modules/atmospherics/machinery/portable/canister.cs	LO7
 not-translated s11		`code/datums/components/crafting/_crafting.dm:381`	B	4: per inert result type (GAP D112 in _crafting.cs:449, ends as the result types port)				
 not-translated s11		`code/datums/components/crafting/tools.dm:108`	A	crayons live; the crude shuttle blueprints' check_tools still NotTranslated	crayon crafting tool		crafting/tools.dm:108; datums/components/crafting/tools.cs	LO13
 not-translated s11		`code/game/objects/items/handcuffs.dm:236`, `pillow.dm:48`, `w	SITE	flashlight.dm:53, handcuffs.dm:227 and the other hosts' sites				
@@ -1043,7 +1006,6 @@ not-translated s12		`code/controllers/subsystem/explosions.dm:47`	SITE	explosion
 not-translated s12		`code/controllers/subsystem/explosions.dm:375`	SITE	explosions.dm:375 site				
 not-translated s12		`code/controllers/subsystem/explosions.dm:470`	SITE	explosions.dm:470 site				
 not-translated s14		`code/game/objects/items/grenades/_grenade.dm:183`	SITE	_grenade.dm:183 site (heretic cosmic field)				
-not-translated s14		`code/game/objects/items/grenades/plastic.dm:63`	A	C4 attackby wires.interact still NotTranslated; the wires window is live (_wires.cs ui_interact)	C4 wire panel		grenades/plastic.dm:63; game/objects/items/grenades/plastic.cs	LO7
 not-translated s16		`code/modules/mob/dead/observer/observer.dm:469-495`, `:538-565`	B	2: stat/verb panel (Jump to Mob, Observe reached only from the verb panel and command bar)				
 not-translated s16		`code/controllers/subsystem/points_of_interest.dm` callers	B	4: per type (nuke disk, blob core, cult runes, his grace, CTF, deadchat control...)				
 not-translated s16		`_onclick/observer.dm:56`, `:76-85`, `computer.dm:414`, the observer rows of `li	B	2: admin ghost clicks and AI interaction (admin tooling)				
@@ -1075,7 +1037,6 @@ not-translated s24		(shim)	C	DmShim note: BYOND /icon procs added with their cal
 not-translated s25		`code/_onclick/item_attack.dm:452`	B	4: antag: revolution (deconversion by head trauma)				
 not-translated s25		(client)	C	DV15 client prediction of a confused step, none planned				
 not-translated s27		`code/modules/power/apc/apc_appearance.dm:50`, `:52`, `:57`, `:59`, `:61`	SITE	apc_appearance.dm:50-61 sites (emissive DV12)				
-not-translated s27		`code/datums/wires/apc.dm:18`, `:25`, `:89`	A	APC wires interactable and get_status translated; can_reveal_wires still not declared	APC wire reveal		datums/wires/apc.dm:89; datums/wires/apc.cs	LO7
 not-translated s28		the panels of plasma glass, titanium glass and plastitanium glass (`solar.dm:310	C	models: required-models.md (alloy glass solar panels)				
 not-translated s28		tgui-core's `NumberInput` dragging (`step`, `stepPixelSize`, `tickWhileDragging`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui-core NumberInput; godot/scripts/Hud/Tgui/TguiRender.cs	
 not-translated s29		`code/datums/components/irradiated.dm:184`; `code/game/objects/items/devices/gei	SITE	irradiated.dm:184, geiger_counter.dm:111 sites (icon2html)				
@@ -1114,7 +1075,6 @@ not-translated s38		`code/game/objects/effects/anomalies/anomalies_dimensional_t
 not-translated s38		`code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508`	B	4: per type (remaining inert theme floors, walls and airlocks: abductor, bronze...)				
 not-translated s38		`code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631`	B	3: species/organs: remaining inert organ and limb types (DV89, carbon_defense.cs:906)				
 not-translated s39		`code/game/machinery/lightswitch.dm:71`	SITE	lightswitch.dm:71 site (emissive DV12)				
-not-translated s41		`code/modules/clothing/glasses/engine_goggles.dm:104`	A	show_shuttle still NotTranslated; shuttles ported (section 80)	engine goggles shuttle mode		engine_goggles.dm:104; modules/clothing/glasses/engine_goggles.cs	LO7
 not-translated s41		`code/modules/clothing/glasses/engine_goggles.dm:189`	B	2: admin item (admin goggles' blueprint view)				
 not-translated s42		`code/modules/lighting/lighting_source.dm:297`, `:322`	C	debug only: light sheet dump (never)				
 not-translated s42		`code/modules/lighting/lighting_corner.dm:205`, `:219`, `:222`	C	debug only: lighting corner overlays (never)				
@@ -1195,8 +1155,8 @@ not-translated s70		`code/datums/status_effects/debuffs/speech_debuffs.dm:113`	B
 not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
 not-translated s71		`code/modules/mob/living/carbon/human/emote.dm:207`, `:284`, `:300`, `:317`	A	wing emote still inert (moth live); glow live	wing emote		human/emote.dm:207; modules/mob/living/carbon/human/emote.cs	LO16
-not-translated s71		the emotes of the silicons, the slimes, the brain and the animals (the imaginary	D	stale: the brain mob's emotes came with LO8 (modules/mob/living/brain/emote.cs); the silicon and slime emotes were live	brain emotes		modules/mob/living/brain/emote.dm; Generated/Types	
 not-translated s71		`code/_globalvars/lists/keybindings.dm:24`	B	2: hotkeys/keybinding preferences (init_emote_keybinds not declared)				
+not-translated s71		the emotes of the silicons, the slimes, the brain and the animals (the imaginary	A	the brain's emotes came with LO8 and the silicons' and slimes' were live: check the animals' emotes and close the row	brain emotes		modules/mob/living/brain/emote.dm; Generated/Types	LO16
 not-translated s71		`code/modules/mob/living/emote.dm:756-763`, `:773-801`	B	2: admin mutes and bans; chat word filter config				
 not-translated s72		`tgui-panel/chat/ChatPageSettings.tsx`, `use-chat-pages.ts` (add, remove, rename	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel ChatPageSettings.tsx; godot/scripts/Shared/Play/ChatLog.cs	
 not-translated s72		`tgui-panel/settings` (font, font size, line height, light theme, highlights and	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel settings, renderer.tsx; godot/scripts/Hud/ChatWindow.cs	
@@ -1205,9 +1165,6 @@ not-translated s72		`tgui-panel/chat/renderer.tsx` (`data-component` Tooltip, `l
 not-translated s72		`tgui-panel/verbs/CommandBar.tsx`, `ping`, `audio` (Now Playing), `Notifications	B	2: command bar, ping, music widget (admin verbs, verb layer)				
 not-translated s72		chat.md 3's Radio list and Message button	B	2: interface: the chat window's leftovers (was LO21; D359)			chat.md 3; godot/scripts/Hud/ChatWindow.cs	
 not-translated s72		tgui-core `Icon` (outline names, `-o`: Font Awesome's regular face; tg's `tg-` i	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui-core Icon; godot/scripts/Hud/Tgui/TguiTheme.cs	
-not-translated s73		`devices/radio/headset.dm:179`, `:203`, `:286`, `:312`, `:396`, `:353`	SITE	headset.dm:179, :203, :286, :312, :353, :396 sites				
-not-translated s73		`devices/radio/radio.dm:143`, `:200`, `intercom.dm:125-135`, `:170`, `wires/radi	A	radio wires interactable still a stub (wires window live); saboteur handgun absent from the index	radio wires window		datums/wires/radio.dm:12, radio.dm:143; game/objects/items/devices/radio/*.cs	LO7
-not-translated s73		`machine_interactions.dm:316`, `:335`	A	frequency colour still NotTranslated; tgui_color_picker translated now	telecomms freq colour		machine_interactions.dm:316,:335; game/machinery/telecomms/machine_interactions.cs	LO7
 not-translated s73		the blackbox's broadcast count	C	blackbox statistics (LogBroadcast)				
 not-translated s73		`__HELPERS/priority_announce.dm:119`	A	command report printout at the comms consoles left out (priority_announce.cs:13); consoles live	command report printout		__HELPERS/priority_announce.dm:119; __HELPERS/priority_announce.cs	LO12
 not-translated s73		`controllers/subsystem/processing/station.dm:29`	SITE	station.dm:29 site (parallax)				
@@ -1271,7 +1228,6 @@ not-translated s84		moods, memories, the honorifics, the lag switch (the skills 
 not-translated s84		shuttle consoles and navigation computers, shuttle construction, the goggles' sh	B	3: offstation: shuttle construction and navigation leftovers (DV188-DV190)				
 not-translated s84		the rest: the parity tier's beacons, safes and planets, alternate appearances, t	B	3: offstation: beacons, planets; alternate appearances; TGS hard reboot is C				
 not-translated s85		`controllers/subsystem/persistence/*.dm` but `counter_delamination.dm`, `inciden	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
-not-translated s85		`incident_display.dm:102`	A	incident display tram collision count not registered (incident_display.cs:79); SStransport and trams live now	tram collision count		incident_display.dm:102; game/machinery/incident_display.cs	LO7
 not-translated s85		`incident_display.dm:277`, `:288` and the other `emissive_appearance` sites	C	DV12: incident displays' emissive glow				
 not-translated s85		the inert types' own `attack_ghost` (portals, ladders, the gateway, the spawners	B	3/4: per inert type (gateway, portals, spawners) attack_ghost; live types already route it				
 not-translated s86		`code/modules/power/apc/apc_main.dm:446`, `:463`	SITE	apc_main.dm:446, :463 sites (icon2html)				
@@ -1821,7 +1777,6 @@ not-translated s228		wands/wand_plague.dm	B	4: antag: wizard
 not-translated s228		spacesuits/_spacesuits.dm:393	A	the suicide verb is ported (/mob/living can_suicide full); the space helmet's suicide	suicide verb		spacesuits/_spacesuits.dm:393; _spacesuits.cs	LO9
 not-translated s228		items/dice.dm:384	B	4: antag: wizard (Die of Fate)				
 not-translated s228		modules/antagonists/disease	C	not in the snapshot (sentient disease)				
-not-translated s229		lost_crew/character/_character.dm:13-16, scenarios.dm:56, flavor.dm:13, damages/	D	stale: the species are live (D349) and DV561's check reads the inert marks, so the ethereal, moth and pod corpses roll again; the quirk flavour and the heretic's blades stay out (DV561, quirks and the heretic, D333)	lost crew rolls		lost_crew/character/_character.dm:13-16, scenarios.dm:56, flavor.dm:13; lost_crew/	
 not-translated s229		lost_crew/character/flavor.dm:11	B	3: quirks (add_quirk)				
 not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	A	species live now (cerulean, mushpeople...); recount the species' organs; antagonists' organs are 4, Lavaland's 3	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
 not-translated s229		implants/implant_abductor.dm, implant_tacmap.dm, implant_battle_royale.dm	B	4: antag: abductors; 2: minimap; 2: admin battle royale				

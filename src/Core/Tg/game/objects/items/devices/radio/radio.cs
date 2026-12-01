@@ -208,8 +208,7 @@ public partial class obj_item_radio : obj_item
     {
         if (Dm.truthy(unscrewed) && !isAI(user))
         {
-            // tg: :200  wires.interact(user): the wires window (the hacking interface, D162)
-            Dm.Deferred("code/game/objects/items/devices/radio/radio.dm:200", "interact: wires.interact(user), the unscrewed radio's wires window (the hacking interface, D162)");
+            await wires.interact(user);
             add_fingerprint(user);
         }
         else

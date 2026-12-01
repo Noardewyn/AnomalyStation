@@ -43,12 +43,7 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
         object dot = base.Initialize(mapload, __extra);
 
         if (Dm.truthy(mapload))
-        {
-            // GAP(types): internal_cell = new /obj/item/stock_parts/power_store/cell/high(src): the generated var is a Type
-            // (types-converter.md 3.5), which the cell instance does not fit; the cell powers the shielding, which only the
-            // tgui window switches on (M9)
-            Dm.Deferred("code/modules/atmospherics/machinery/portable/canister.dm:63", "Initialize: internal_cell = new /obj/item/stock_parts/power_store/cell/high(src), the shielding's cell (GAP(types); tgui, M10+)");
-        }
+            internal_cell = Dm.@new<obj_item_stock_parts_power_store_cell_high>(this);
 
         if (!Dm.truthy(initial_gas_mix))
             create_gas();
@@ -63,9 +58,8 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
 
         update_appearance();
         Waiting.NoSleep(AddElement(typeof(datum_element_atmos_sensitive), mapload));
-        // AddElement(/datum/element/volatile_gas_storage) and AddComponent(/datum/component/gas_leaker, leak_rate=0.01): a
-        // damaged canister's explosion and leak (integrity and damage, explosions: M5)
-        Dm.Deferred("code/modules/atmospherics/machinery/portable/canister.dm:79", "Initialize: the volatile_gas_storage element and the gas_leaker component (a damaged canister's explosion and leak, M5)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_volatile_gas_storage)));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_gas_leaker), Dm.named("leak_rate", 0.01f)));
         return dot;
     }
 
@@ -73,9 +67,12 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
     public override async DmTask<object> interact(mob user = null, params object[] __extra)
     {
         object dot = await base.interact(user, __extra);
-        // if(!allowed(user)) { to_chat(user, span_alert("Error - Unauthorized User.")); playsound(...) }: the canister's access
-        // check after the base interact opened its tgui window (/obj/proc/allowed is not declared here: access, M4a)
-        Dm.Deferred("code/modules/atmospherics/machinery/portable/canister.dm:83", "interact: the access check (allowed, M4a) after the tgui window opened");
+        if (!Dm.truthy(await allowed__proc(user)))
+        {
+            to_chat(user, span_alert(I18n.T("Error - Unauthorized User.")));
+            playsound(this, Dm.resource("sound/machines/compiler/compiler-failure.ogg"), 50, TRUE);
+            return dot;
+        }
         return dot;
     }
 
@@ -115,10 +112,7 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
         Dm.append(ref dot, span_notice(I18n.T("A sticker on its side says <b>MAX SAFE PRESSURE: []; MAX SAFE TEMPERATURE: []</b>.", siunit_pressure(Dm.initial(this, (obj_machinery_portable_atmospherics_canister p) => p.pressure_limit), 0), siunit(temp_limit, "K", 0))));
         Dm.append(ref dot, span_notice(I18n.T("The hull is <b>welded</b> together and can be cut apart.")));
         if (internal_cell != null)
-        {
-            // internal_cell.percent(): GAP(types), the generated var is a Type (see Initialize), so no cell is ever inside and this branch is unreachable
-            Dm.Deferred("code/modules/atmospherics/machinery/portable/canister.dm:115", "examine: internal_cell.percent(), the shielding's cell (GAP(types): the generated var is a Type, so there is never a cell)");
-        }
+            Dm.append(ref dot, span_notice(I18n.T("The internal cell has []% of its total charge.", internal_cell.percent())));
         else
             Dm.append(ref dot, span_notice(I18n.T("Warning, no cell installed, use a screwdriver to open the hatch and insert one.")));
         if (Dm.truthy(panel_open))
@@ -279,9 +273,8 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
 
         if (Dm.truthy(powered__proc(AREA_USAGE_EQUIP, ignore_use_power: TRUE)))
             Waiting.NoSleep(use_energy(energy_consumed, channel: AREA_USAGE_EQUIP));
-        else
+        else if (!Dm.truthy(internal_cell != null ? Waiting.NoSleep(internal_cell.use(energy_consumed * 0.025f)) : null))
         {
-            // !internal_cell?.use(energy_consumed * 0.025): the shielding's cell (GAP(types), see Initialize): there is none
             shielding_powered = FALSE;
             SSair.start_processing_machine(this);
             // investigate_log("shielding turned off due to power loss"): tg passes no subject, so its investigate_log CRASHes and cuts the
@@ -408,8 +401,7 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
 
         dot.Add(Dm.list(
             Dm.kv("shielding", shielding_powered),
-            // internal_cell ? internal_cell.percent() : 0: the shielding's cell (GAP(types), see Initialize): there is none
-            Dm.kv("cellCharge", 0)
+            Dm.kv("cellCharge", internal_cell != null ? internal_cell.percent() : 0)
         ));
         return dot;
     }
@@ -657,10 +649,25 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
         if (tool is not obj_item_stock_parts_power_store_cell)
             return await base.item_interaction(user, tool, modifiers, __extra);
 
-        // the shielding's power cell through the open hatch (:419-433): internal_cell is generated as a Type (GAP(types)), and
-        // the shielding is power (M7)
-        Dm.Deferred("code/modules/atmospherics/machinery/portable/canister.dm:419", "item_interaction: the shielding's power cell put in through the open hatch (power cells, M7; GAP(types))");
-        return ITEM_INTERACT_BLOCKING;
+        obj_item_stock_parts_power_store_cell active_cell = (obj_item_stock_parts_power_store_cell)tool;
+        if (!Dm.truthy(panel_open))
+        {
+            balloon_alert(user, I18n.T("open hatch first!"));
+            return ITEM_INTERACT_BLOCKING;
+        }
+
+        if (!Dm.truthy(await user.transferItemToLoc(active_cell, this)))
+            return ITEM_INTERACT_BLOCKING;
+
+        if (internal_cell != null)
+        {
+            await user.put_in_hands(internal_cell);
+            balloon_alert(user, I18n.T("you replace the cell"));
+        }
+        else
+            balloon_alert(user, I18n.T("you install the cell"));
+        internal_cell = active_cell;
+        return ITEM_INTERACT_SUCCESS;
     }
 }
 
@@ -720,7 +727,8 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
             return null;
         }
         Dm.@new<obj_item_stack_sheet_iron>(drop_location(), 10);
-        // if(internal_cell) internal_cell.forceMove(drop_location()): the cell is GAP(types) (see Initialize): there is none
+        if (internal_cell != null)
+            await internal_cell.forceMove(drop_location() as atom);
         return null;
     }
 
@@ -733,10 +741,11 @@ public partial class obj_machinery_portable_atmospherics_canister : obj_machiner
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:436
     public override async DmTask<object> crowbar_act(mob_living user = null, obj_item tool = null)
     {
-        // internal_cell is GAP(types) (see Initialize): there is never a cell to remove
         if (!Dm.truthy(panel_open) || internal_cell == null)
             return ITEM_INTERACT_BLOCKING;
-        Dm.NotTranslated("code/modules/atmospherics/machinery/portable/canister.dm:440", "crowbar_act: internal_cell.forceMove(drop_location()), the shielding's cell (GAP(types))");
+
+        await internal_cell.forceMove(drop_location() as atom);
+        balloon_alert(user, I18n.T("cell removed"));
         return ITEM_INTERACT_SUCCESS;
     }
 

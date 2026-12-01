@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 154 | 225 | 191 | 0 | 0 | 5 | 575 |
-| `live-partial.txt` rows | 99 | 156 | 29 | 0 | 0 | 0 | 284 |
-| `not-translated.md` rows | 178 | 371 | 175 | 0 | 396 | 0 | 1120 |
-| inert types of PORT-CHECKLIST rows, D356's items | 9 | 7 | 1 | 0 | 0 | 0 | 17 |
-| All | 440 | 759 | 396 | 0 | 396 | 5 | 1996 |
+| `Dm.Deferred` sites | 121 | 226 | 191 | 0 | 0 | 5 | 543 |
+| `live-partial.txt` rows | 98 | 156 | 29 | 0 | 0 | 0 | 283 |
+| `not-translated.md` rows | 155 | 373 | 177 | 0 | 381 | 0 | 1086 |
+| inert types of PORT-CHECKLIST rows, D356's items | 6 | 7 | 1 | 0 | 0 | 0 | 14 |
+| All | 380 | 762 | 398 | 0 | 381 | 5 | 1926 |
 
-Counted after LO1 to LO6 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO8 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO7 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO9 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -63,9 +63,9 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO2 | Screentips of the world: machines, structures, turfs, components (**done**, section 8) | 77 | 4 h | yes |
 | LO3 | Screentips of the items (**done**, section 8) | 92 | 4 h | yes |
 | LO4 | Particles: `generator()` and the deferred particle holders (**done**, section 8) | 98 | 4 h | yes |
+| LO7 | Atmospherics and engineering machines: pipe gas colours, canisters, the suit storage unit, wires, headsets (**done**, section 8) | 29 | 4 h | yes |
 | LO5 | Clothing and inventory elements (**done**, section 8) | 33 | 4 h | yes |
 | LO6 | Structure and turf elements, wall clicks, falling tools, water (**done**, section 8) | 38 | 4 h | yes |
-| LO7 | Atmospherics and engineering machines: pipe gas colours, canisters, the suit storage unit, wires, headsets | 29 | 4 h | yes |
 | LO8 | Medicine and chemistry: romerol, the inert reagents, the analyzer, the eyes, the brain (**done**, section 8) | 31 | 4 h | yes |
 | LO9 | Suicide: every item's `suicide_act` | 45 | 3 h | yes |
 | LO10 | Cuffable items: cuffing an item to the wrist | 26 | 3 h | yes |
@@ -758,6 +758,27 @@ body's smoke and a brewing coffee maker's steam with its generator reach a joine
 the map loads (`prob(2)`), and the new particle objects shift which; it now allows tg's broken tubes (at most two) and asks the others to be lit
 (`OutpostRoundTests`). The protocol change needs a release (`tools/release.sh`): until then `Anomaly.Protocol` builds with ANOMVER01 and
 `BuildInfoTests.TheVersionNamesTheProtocolItSpeaks` fails, as `docs/versioning.md` says.
+
+**LO7, the atmospherics and engineering machines (2026-12-01).** The gas visuals are translated (`datum_pipeline.dm:298-361`:
+`GetGasVisual`, `UpdateGasVisuals`, `CalculateGasmixColor` with `BlendHSV`, the `/obj/effect/abstract/gas_visual` and its `ChangeColor`;
+the pipes put their pipenet's visual in their `vis_contents`, `pipes.dm:104`): a pipe's gas colour reaches the clients as an entity field
+(protocol version 102, `NetField.GasColour`, section 106 of protocol.md, DV822), and the client lays the pipe's white gas overlay over it as
+its own quad in that colour with tg's 0.5 s fade (`MapRenderer.GasVisuals.cs`). The canister's shielding cell is live (the converter's
+`ObjectHoldingVars` types `internal_cell` as its cell: a map's canister starts with a high-capacity cell, the hatch takes one and a crowbar
+pries it out, the examine, the window's charge and the shielding's draw read it), with its leak and volatile storage (`gas_leaker`,
+`volatile_gas_storage`) and its window's access check. The suit storage unit's wires (`datums/wires/suit_storage_unit.dm` whole), its
+wires window, the burnt wires of a hacked cycle, its stored cells' grid charging and its card reader's access type list; the radio's wires
+(`interactable`, the live-partial row) and the unscrewed radio's wires window; C4's wires window; the APC's wires `interactable`,
+`get_status` and `can_reveal_wires` (the APC wires were inert until then); `tgui_alert`'s fall back to `tgui_input_list`; the bowman
+headsets' ear protection; the mining headset's callouts (`datums/components/callouts.dm` whole: the shift-middle-click radial of markers and
+the coloured point visual); the incident display's tram collisions; the engine goggles' shuttle view (`show_shuttle`, drawn flat on the
+floor in the client, DV823) and the telecomms server's frequency colours (`tgui_color_picker`). Stale: the intercom's `attack_ai` and
+`attack_robot` (translated in silicons SI2; the file's comment said otherwise). `not-translated.md` lost 22 rows (sections 1, 10, 14, 27,
+41, 73, 85) and `live-partial.txt` one; the inventory lost its 29 LO7 items and 15 SITE rows. Tests: core
+`EngineeringMachineLeftoverTests` (the pipenet's colour and its visual, `BlendHSV`, the canister's cell in and out, the SSU's wires, a
+flashbang against a bowman headset, the radio's and APC's wires, the mining headset's callouts, a sweep over the types made live); server
+`PipeGasAndWiresGameplayTests` (a pipe with plasma sends its colour to a joined player; the SSU's wires window pulses its hack wire),
+`ProtocolV102GasColourTests`.
 
 **LO5, the clothing and inventory elements (2026-12-01).** Six elements and a component are live as tg has them: `clothing_dirt`
 (pepper spray, sprayed or puffed, and spray paint in the face add up to three levels of dirt to a pepperproof visor's tint, so the

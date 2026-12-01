@@ -9,7 +9,7 @@
 proc	/	AdminCreateVirus	code/datums/diseases/advance/advance.dm:402	user	yes	full	global
 proc	/	Advance_Mix	code/datums/diseases/advance/advance.dm:364	D_list	yes	full	global
 proc	/	AngleToHue	code/__HELPERS/icons.dm:324	angle	no	-	global
-proc	/	BlendHSV	code/__HELPERS/icons.dm:299	hsv1,hsv2,amount	no	-	global
+proc	/	BlendHSV	code/__HELPERS/icons.dm:299	hsv1,hsv2,amount	yes	full	global
 proc	/	BlendRGB	code/__HELPERS/icons.dm:311	rgb1,rgb2,amount	yes	full	global
 proc	/	CallMaterialName	code/modules/research/rdconsole.dm:46	ID	yes	full	global
 proc	/	CanHug	code/modules/mob/living/carbon/alien/special/facehugger.dm:279	M	yes	full	global
@@ -18011,17 +18011,17 @@ proc	/datum/component/butchering/wearable	UnregisterFromParent	code/datums/compo
 proc	/datum/component/butchering/wearable	worn_enable_butchering	code/datums/components/butchering.dm:571	source,user,slot	yes	full	proc root
 proc	/datum/component/butchering/wearable	worn_disable_butchering	code/datums/components/butchering.dm:580	source,user	yes	full	proc root
 proc	/datum/component/butchering/wearable	butcher_target	code/datums/components/butchering.dm:585	user,target,proximity	yes	full	proc root
-type	/datum/component/callouts	/datum/component	code/datums/components/callouts.dm:7	inert	datum_component_callouts	0	0
-proc	/datum/component/callouts	Initialize	code/datums/components/callouts.dm:23	item_slot,voiceline,radio_prefix,examine_text,active	no	-	proc
-proc	/datum/component/callouts	Destroy	code/datums/components/callouts.dm:48	force	no	-	proc
-proc	/datum/component/callouts	RegisterWithParent	code/datums/components/callouts.dm:52		no	-	proc
-proc	/datum/component/callouts	UnregisterFromParent	code/datums/components/callouts.dm:59		no	-	proc
-proc	/datum/component/callouts	on_ctrl_click	code/datums/components/callouts.dm:62	source,user	no	-	proc root
-proc	/datum/component/callouts	on_equipped	code/datums/components/callouts.dm:75	source,equipper,slot	no	-	proc root
-proc	/datum/component/callouts	on_dropped	code/datums/components/callouts.dm:85	source,user	no	-	proc root
-proc	/datum/component/callouts	on_examines	code/datums/components/callouts.dm:92	source,user,examine_list	no	-	proc root
-proc	/datum/component/callouts	on_click	code/datums/components/callouts.dm:97	user,clicked_atom,modifiers	no	-	proc root
-proc	/datum/component/callouts	callout_picker	code/datums/components/callouts.dm:116	user,clicked_atom	no	-	proc root
+type	/datum/component/callouts	/datum/component	code/datums/components/callouts.dm:7	live	datum_component_callouts	1	0
+proc	/datum/component/callouts	Initialize	code/datums/components/callouts.dm:23	item_slot,voiceline,radio_prefix,examine_text,active	yes	full	proc
+proc	/datum/component/callouts	Destroy	code/datums/components/callouts.dm:48	force	yes	full	proc
+proc	/datum/component/callouts	RegisterWithParent	code/datums/components/callouts.dm:52		yes	full	proc
+proc	/datum/component/callouts	UnregisterFromParent	code/datums/components/callouts.dm:59		yes	full	proc
+proc	/datum/component/callouts	on_ctrl_click	code/datums/components/callouts.dm:62	source,user	yes	full	proc root
+proc	/datum/component/callouts	on_equipped	code/datums/components/callouts.dm:75	source,equipper,slot	yes	full	proc root
+proc	/datum/component/callouts	on_dropped	code/datums/components/callouts.dm:85	source,user	yes	full	proc root
+proc	/datum/component/callouts	on_examines	code/datums/components/callouts.dm:92	source,user,examine_list	yes	full	proc root
+proc	/datum/component/callouts	on_click	code/datums/components/callouts.dm:97	user,clicked_atom,modifiers	yes	full	proc root
+proc	/datum/component/callouts	callout_picker	code/datums/components/callouts.dm:116	user,clicked_atom	yes	full	proc root
 type	/datum/component/caltrop	/datum/component	code/datums/components/caltrop.dm:8	live	datum_component_caltrop	1	0
 proc	/datum/component/caltrop	Initialize	code/datums/components/caltrop.dm:33	min_damage,max_damage,probability,paralyze_duration,flags,soundfile	yes	full	proc
 proc	/datum/component/caltrop	InheritComponent	code/datums/components/caltrop.dm:51	new_comp,original,min_damage,max_damage,probability,flags,soundfile	yes	full	proc
@@ -31174,13 +31174,13 @@ type	/datum/wires/airlock/ai	/datum/wires/airlock	code/datums/wires/airlock.dm:3
 type	/datum/wires/airlock/cargo	/datum/wires/airlock	code/datums/wires/airlock.dm:42	live	datum_wires_airlock_cargo	0	0
 type	/datum/wires/airlock/shell	/datum/wires/airlock	code/modules/wiremod/shell/airlock.dm:2	live	datum_wires_airlock_shell	1	0
 proc	/datum/wires/airlock/shell	on_cut	code/modules/wiremod/shell/airlock.dm:5	wire,mend,source	yes	full	proc
-type	/datum/wires/apc	/datum/wires	code/datums/wires/apc.dm:2	inert	datum_wires_apc	1	0
+type	/datum/wires/apc	/datum/wires	code/datums/wires/apc.dm:2	live	datum_wires_apc	1	0
 proc	/datum/wires/apc	New	code/datums/wires/apc.dm:5	holder	yes	full	proc
 proc	/datum/wires/apc	interactable	code/datums/wires/apc.dm:18	user	yes	full	proc
 proc	/datum/wires/apc	get_status	code/datums/wires/apc.dm:25		yes	full	proc
 proc	/datum/wires/apc	on_pulse	code/datums/wires/apc.dm:36	wire,user	yes	full	proc
 proc	/datum/wires/apc	on_cut	code/datums/wires/apc.dm:63	wire,mend,source	yes	full	proc
-proc	/datum/wires/apc	can_reveal_wires	code/datums/wires/apc.dm:89	user	no	-	proc
+proc	/datum/wires/apc	can_reveal_wires	code/datums/wires/apc.dm:89	user	yes	full	proc
 type	/datum/wires/atmosshieldgen	/datum/wires	code/datums/wires/atmosshieldgen.dm:2	live	datum_wires_atmosshieldgen	1	0
 proc	/datum/wires/atmosshieldgen	New	code/datums/wires/atmosshieldgen.dm:6	holder	yes	full	proc
 proc	/datum/wires/atmosshieldgen	on_pulse	code/datums/wires/atmosshieldgen.dm:10	wire	yes	full	proc
@@ -31290,7 +31290,7 @@ proc	/datum/wires/rnd	on_pulse	code/datums/wires/r_n_d.dm:28	wire	yes	full	proc
 proc	/datum/wires/rnd	on_cut	code/datums/wires/r_n_d.dm:37	wire,mend,source	yes	full	proc
 type	/datum/wires/radio	/datum/wires	code/datums/wires/radio.dm:2	live	datum_wires_radio	1	0
 proc	/datum/wires/radio	New	code/datums/wires/radio.dm:5	holder	yes	full	proc
-proc	/datum/wires/radio	interactable	code/datums/wires/radio.dm:12	user	stub	deferred	proc
+proc	/datum/wires/radio	interactable	code/datums/wires/radio.dm:12	user	yes	full	proc
 proc	/datum/wires/radio	on_pulse	code/datums/wires/radio.dm:18	index	yes	full	proc
 type	/datum/wires/robot	/datum/wires	code/datums/wires/robot.dm:2	live	datum_wires_robot	1	0
 proc	/datum/wires/robot	New	code/datums/wires/robot.dm:6	holder	yes	full	proc
@@ -31312,12 +31312,12 @@ proc	/datum/wires/scanner_gate	get_status	code/datums/wires/scanner_gate.dm:18		
 type	/datum/wires/shieldwallgen	/datum/wires	code/datums/wires/shieldwallgen.dm:2	live	datum_wires_shieldwallgen	1	0
 proc	/datum/wires/shieldwallgen	New	code/datums/wires/shieldwallgen.dm:6	holder	yes	full	proc
 proc	/datum/wires/shieldwallgen	on_pulse	code/datums/wires/shieldwallgen.dm:10	wire	yes	full	proc
-type	/datum/wires/suit_storage_unit	/datum/wires	code/datums/wires/suit_storage_unit.dm:2	inert	datum_wires_suit_storage_unit	0	0
-proc	/datum/wires/suit_storage_unit	New	code/datums/wires/suit_storage_unit.dm:5	holder	no	-	proc
-proc	/datum/wires/suit_storage_unit	interactable	code/datums/wires/suit_storage_unit.dm:13	user	no	-	proc
-proc	/datum/wires/suit_storage_unit	get_status	code/datums/wires/suit_storage_unit.dm:20		no	-	proc
-proc	/datum/wires/suit_storage_unit	on_pulse	code/datums/wires/suit_storage_unit.dm:27	wire	no	-	proc
-proc	/datum/wires/suit_storage_unit	on_cut	code/datums/wires/suit_storage_unit.dm:37	wire,mend,source	no	-	proc
+type	/datum/wires/suit_storage_unit	/datum/wires	code/datums/wires/suit_storage_unit.dm:2	live	datum_wires_suit_storage_unit	1	0
+proc	/datum/wires/suit_storage_unit	New	code/datums/wires/suit_storage_unit.dm:5	holder	yes	full	proc
+proc	/datum/wires/suit_storage_unit	interactable	code/datums/wires/suit_storage_unit.dm:13	user	yes	full	proc
+proc	/datum/wires/suit_storage_unit	get_status	code/datums/wires/suit_storage_unit.dm:20		yes	full	proc
+proc	/datum/wires/suit_storage_unit	on_pulse	code/datums/wires/suit_storage_unit.dm:27	wire	yes	full	proc
+proc	/datum/wires/suit_storage_unit	on_cut	code/datums/wires/suit_storage_unit.dm:37	wire,mend,source	yes	full	proc
 type	/datum/wires/syndicatebomb	/datum/wires	code/datums/wires/syndicatebomb.dm:2	live	datum_wires_syndicatebomb	1	0
 proc	/datum/wires/syndicatebomb	New	code/datums/wires/syndicatebomb.dm:6	holder	yes	full	proc
 proc	/datum/wires/syndicatebomb	setup_wires	code/datums/wires/syndicatebomb.dm:16	num_booms,num_duds	yes	full	proc root
@@ -37660,9 +37660,9 @@ proc	/datum/pipeline	temporarily_store_air	code/modules/atmospherics/machinery/d
 proc	/datum/pipeline	temperature_interact	code/modules/atmospherics/machinery/datum_pipeline.dm:213	target,share_volume,thermal_conductivity	yes	full	proc root
 proc	/datum/pipeline	return_air	code/modules/atmospherics/machinery/datum_pipeline.dm:233		yes	full	proc root
 proc	/datum/pipeline	reconcile_air	code/modules/atmospherics/machinery/datum_pipeline.dm:239		yes	full	proc root
-proc	/datum/pipeline	GetGasVisual	code/modules/atmospherics/machinery/datum_pipeline.dm:307	icon_file	yes	deferred	proc root
-proc	/datum/pipeline	UpdateGasVisuals	code/modules/atmospherics/machinery/datum_pipeline.dm:319		yes	deferred	proc root
-proc	/datum/pipeline	CalculateGasmixColor	code/modules/atmospherics/machinery/datum_pipeline.dm:325	source	yes	deferred	proc root
+proc	/datum/pipeline	GetGasVisual	code/modules/atmospherics/machinery/datum_pipeline.dm:307	icon_file	yes	full	proc root
+proc	/datum/pipeline	UpdateGasVisuals	code/modules/atmospherics/machinery/datum_pipeline.dm:319		yes	full	proc root
+proc	/datum/pipeline	CalculateGasmixColor	code/modules/atmospherics/machinery/datum_pipeline.dm:325	source	yes	full	proc root
 type	/datum/air_alarm_mode	/datum	code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:14	live	datum_air_alarm_mode	1	0
 proc	/datum/air_alarm_mode	apply	code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:27	applied	yes	full	proc root
 proc	/datum/air_alarm_mode	replace	code/modules/atmospherics/machinery/air_alarm/air_alarm_modes.dm:30	applied,pressure	yes	full	proc root
@@ -59926,7 +59926,7 @@ proc	/obj/item/clothing/glasses/meson/engine	Destroy	code/modules/clothing/glass
 proc	/obj/item/clothing/glasses/meson/engine	toggle_mode	code/modules/clothing/glasses/engine_goggles.dm:46	user,voluntary	yes	full	proc root
 proc	/obj/item/clothing/glasses/meson/engine	attack_self	code/modules/clothing/glasses/engine_goggles.dm:83	user	yes	full	proc
 proc	/obj/item/clothing/glasses/meson/engine	process	code/modules/clothing/glasses/engine_goggles.dm:86		yes	full	proc
-proc	/obj/item/clothing/glasses/meson/engine	show_shuttle	code/modules/clothing/glasses/engine_goggles.dm:104		yes	skeleton	proc root
+proc	/obj/item/clothing/glasses/meson/engine	show_shuttle	code/modules/clothing/glasses/engine_goggles.dm:104		yes	full	proc root
 proc	/obj/item/clothing/glasses/meson/engine	show_connections	code/modules/clothing/glasses/engine_goggles.dm:122		yes	full	proc root
 proc	/obj/item/clothing/glasses/meson/engine	update_icon_state	code/modules/clothing/glasses/engine_goggles.dm:146		yes	full	proc
 type	/obj/item/clothing/glasses/meson/engine/tray	/obj/item/clothing/glasses/meson/engine	code/modules/clothing/glasses/engine_goggles.dm:151	live	obj_item_clothing_glasses_meson_engine_tray	1	0
@@ -70531,7 +70531,7 @@ proc	/obj/item/grenade/c4	remove_grenade_fantasy_bonuses	code/game/objects/items
 proc	/obj/item/grenade/c4	Initialize	code/game/objects/items/grenades/plastic.dm:47	mapload	yes	full	proc
 proc	/obj/item/grenade/c4	Destroy	code/game/objects/items/grenades/plastic.dm:53		yes	full	proc
 proc	/obj/item/grenade/c4	screwdriver_act	code/game/objects/items/grenades/plastic.dm:57	user,tool	yes	full	proc
-proc	/obj/item/grenade/c4	attackby	code/game/objects/items/grenades/plastic.dm:61	item,user,modifiers,attack_modifiers	yes	partial	proc
+proc	/obj/item/grenade/c4	attackby	code/game/objects/items/grenades/plastic.dm:61	item,user,modifiers,attack_modifiers	yes	full	proc
 proc	/obj/item/grenade/c4	detonate	code/game/objects/items/grenades/plastic.dm:67	lanced_by	yes	full	proc
 proc	/obj/item/grenade/c4	receive_signal	code/game/objects/items/grenades/plastic.dm:96		yes	full	proc
 proc	/obj/item/grenade/c4	attack_self	code/game/objects/items/grenades/plastic.dm:99	user	yes	full	proc
@@ -91006,7 +91006,7 @@ type	/obj/machinery/telecomms/relay/preset/ruskie	/obj/machinery/telecomms/relay
 type	/obj/machinery/telecomms/relay/preset/auto	/obj/machinery/telecomms/relay/preset	code/game/machinery/telecomms/machines/relay.dm:101	live	obj_machinery_telecomms_relay_preset_auto	0	0
 type	/obj/machinery/telecomms/server	/obj/machinery/telecomms	code/game/machinery/telecomms/machines/server.dm:10	live	obj_machinery_telecomms_server	1	1
 proc	/obj/machinery/telecomms/server	add_option	code/game/machinery/telecomms/machine_interactions.dm:255		yes	full	proc
-proc	/obj/machinery/telecomms/server	add_act	code/game/machinery/telecomms/machine_interactions.dm:299	action,params	yes	partial	proc
+proc	/obj/machinery/telecomms/server	add_act	code/game/machinery/telecomms/machine_interactions.dm:299	action,params	yes	full	proc
 proc	/obj/machinery/telecomms/server	receive_information	code/game/machinery/telecomms/machines/server.dm:27	signal,machine_from	yes	full	proc
 type	/obj/machinery/telecomms/server/presets	/obj/machinery/telecomms/server	code/game/machinery/telecomms/machines/server.dm:87	live	obj_machinery_telecomms_server_presets	1	1
 proc	/obj/machinery/telecomms/server/presets	Initialize	code/game/machinery/telecomms/machines/server.dm:89	mapload	yes	full	proc
@@ -91791,7 +91791,7 @@ proc	/obj/machinery/portable_atmospherics/canister	atmos_expose	code/modules/atm
 proc	/obj/machinery/portable_atmospherics/canister	on_deconstruction	code/modules/atmospherics/machinery/portable/canister.dm:404	disassembled	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	item_interaction	code/modules/atmospherics/machinery/portable/canister.dm:415	user,tool,modifiers	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	screwdriver_act	code/modules/atmospherics/machinery/portable/canister.dm:435	user,screwdriver	yes	full	proc
-proc	/obj/machinery/portable_atmospherics/canister	crowbar_act	code/modules/atmospherics/machinery/portable/canister.dm:438	user,tool	yes	partial	proc
+proc	/obj/machinery/portable_atmospherics/canister	crowbar_act	code/modules/atmospherics/machinery/portable/canister.dm:438	user,tool	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	welder_act_secondary	code/modules/atmospherics/machinery/portable/canister.dm:446	user,I	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	Exited	code/modules/atmospherics/machinery/portable/canister.dm:462	gone,direction	yes	full	proc
 proc	/obj/machinery/portable_atmospherics/canister	take_damage	code/modules/atmospherics/machinery/portable/canister.dm:467	damage_amount,damage_type,damage_flag,sound_effect,attack_dir,armour_penetration	yes	full	proc
@@ -94486,8 +94486,8 @@ proc	/obj/effect/temp_visual/telegraphing/exclamation/animated	Initialize	code/m
 type	/obj/effect/temp_visual/telegraphing/big	/obj/effect/temp_visual/telegraphing	code/modules/mob/living/basic/boss/thing/thing_objects.dm:82	live	obj_effect_temp_visual_telegraphing_big	0	0
 type	/obj/effect/temp_visual/point	/obj/effect/temp_visual	code/modules/point/point.dm:73	live	obj_effect_temp_visual_point	1	0
 proc	/obj/effect/temp_visual/point	Initialize	code/modules/point/point.dm:79	mapload,set_invis	yes	full	proc
-type	/obj/effect/temp_visual/point/callout	/obj/effect/temp_visual/point	code/datums/components/callouts.dm:133	inert	obj_effect_temp_visual_point_callout	0	0
-proc	/obj/effect/temp_visual/point/callout	set_callout	code/datums/components/callouts.dm:138	creator,callout	no	-	proc root
+type	/obj/effect/temp_visual/point/callout	/obj/effect/temp_visual/point	code/datums/components/callouts.dm:133	live	obj_effect_temp_visual_point_callout	1	0
+proc	/obj/effect/temp_visual/point/callout	set_callout	code/datums/components/callouts.dm:138	creator,callout	yes	full	proc root
 type	/obj/effect/temp_visual/point/holo	/obj/effect/temp_visual/point	code/modules/point/point.dm:88	live	obj_effect_temp_visual_point_holo	1	0
 proc	/obj/effect/temp_visual/point/holo	Initialize	code/modules/point/point.dm:90	mapload,set_invis	yes	full	proc
 type	/obj/effect/temp_visual/curse_blast	/obj/effect/temp_visual	code/datums/elements/corrupted_organ.dm:54	inert	obj_effect_temp_visual_curse_blast	0	0
@@ -95086,8 +95086,8 @@ proc	/obj/effect/abstract/local_food_rain	process	code/modules/antagonists/wizar
 proc	/obj/effect/abstract/local_food_rain	create_food	code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:319	seconds_per_tick	no	-	proc root
 proc	/obj/effect/abstract/local_food_rain	drop_food	code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:334	landing_zone	no	-	proc root
 proc	/obj/effect/abstract/local_food_rain	end_rain	code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:345		no	-	proc root
-type	/obj/effect/abstract/gas_visual	/obj/effect/abstract	code/modules/atmospherics/machinery/datum_pipeline.dm:354	inert	obj_effect_abstract_gas_visual	0	0
-proc	/obj/effect/abstract/gas_visual	ChangeColor	code/modules/atmospherics/machinery/datum_pipeline.dm:358	new_color	no	-	proc root
+type	/obj/effect/abstract/gas_visual	/obj/effect/abstract	code/modules/atmospherics/machinery/datum_pipeline.dm:354	live	obj_effect_abstract_gas_visual	1	0
+proc	/obj/effect/abstract/gas_visual	ChangeColor	code/modules/atmospherics/machinery/datum_pipeline.dm:358	new_color	yes	full	proc root
 type	/obj/effect/abstract/tank_glass	/obj/effect/abstract	code/modules/atmospherics/machinery/components/tank.dm:359	live	obj_effect_abstract_tank_glass	1	0
 proc	/obj/effect/abstract/tank_glass	Initialize	code/modules/atmospherics/machinery/components/tank.dm:363	mapload,owner	yes	full	proc
 type	/obj/effect/abstract/tank_gas_holder	/obj/effect/abstract	code/modules/atmospherics/machinery/components/tank.dm:369	live	obj_effect_abstract_tank_gas_holder	1	0

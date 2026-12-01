@@ -446,19 +446,6 @@ public partial class datum_memory
     }
 }
 
-// tg: code/datums/wires/radio.dm:2
-public partial class datum_wires_radio
-{
-    // tg: code/datums/wires/radio.dm:12
-    // STUB(M7): docs/ai/specs/live-partial.txt, section M9
-    [DmGeneratedStub]
-    public override bool interactable(mob user = null)
-    {
-        Dm.Deferred("code/datums/wires/radio.dm:12", "interactable: wires, hacking and electrification (M7; M4a for the hacking interface) (M7)");
-        return default;
-    }
-}
-
 // tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99
 public partial class datum_golem_food_buff_gibtonite
 {

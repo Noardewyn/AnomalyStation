@@ -21953,7 +21953,7 @@ public partial class datum_wires_airlock_shell
 }
 
 // tg: code/datums/wires/apc.dm:2 (the var block of a hand-written class)
-[DmPath("/datum/wires/apc"), DmInert]
+[DmPath("/datum/wires/apc")]
 public partial class datum_wires_apc
 {
     // tg: code/datums/wires/apc.dm:2
@@ -22289,9 +22289,9 @@ public partial class datum_wires_shieldwallgen
     }
 }
 
-// tg: code/datums/wires/suit_storage_unit.dm:2
-[DmPath("/datum/wires/suit_storage_unit"), DmGeneratedOnly, DmInert]
-public partial class datum_wires_suit_storage_unit : datum_wires
+// tg: code/datums/wires/suit_storage_unit.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/wires/suit_storage_unit")]
+public partial class datum_wires_suit_storage_unit
 {
     // tg: code/datums/wires/suit_storage_unit.dm:2
     public datum_wires_suit_storage_unit()

@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only New (M7 slice 3: the APC's wire set, which its lock and its reset read), on_pulse (an EMP pulses the wires,
-// wires/_wires.dm:230) and on_cut. The panel availability and status indicators now use the shared wire window.
-// The var block is generated (D111).
+// The whole file: the APC's wires (its lock and its reset read them; an EMP pulses them, wires/_wires.dm:230) and its wires
+// window. The var block is generated (D111).
 
 // tg: code/datums/wires/apc.dm:1
 public partial class datum_wires_apc : datum_wires
@@ -120,17 +119,35 @@ public partial class datum_wires_apc : datum_wires
 
 public partial class datum_wires_apc
 {
-    public override DmList get_status()
+    // tg: code/datums/wires/apc.dm:18
+    public override bool interactable(mob user)
     {
-        var apc = (obj_machinery_power_apc)holder;
-        return Dm.list(Dm.truthy(apc.locked) ? "The interface light is red." : "The interface light is green.",
-            Dm.truthy(apc.shorted) ? "The short indicator is lit." : "The short indicator is off.",
-            Dm.truthy(apc.equipment) ? "The channel one light is on." : "The channel one light is off.",
-            Dm.truthy(apc.lighting) ? "The channel two light is on." : "The channel two light is off.",
-            Dm.truthy(apc.environ) ? "The channel three light is on." : "The channel three light is off.",
-            Dm.truthy(apc.aidisabled) ? "The AI connection light is off." : "The AI connection light is on.");
+        if (!base.interactable(user))
+            return false;
+        obj_machinery_power_apc A = (obj_machinery_power_apc)holder;
+        return Dm.truthy(A.panel_open) && !Dm.truthy(A.opened);
     }
 
-    public override bool interactable(mob user) => base.interactable(user)
-        && holder is obj_machinery_power_apc apc && Dm.truthy(apc.panel_open) && !Dm.truthy(apc.opened);
+    // tg: code/datums/wires/apc.dm:25
+    public override DmList get_status()
+    {
+        obj_machinery_power_apc A = (obj_machinery_power_apc)holder;
+        DmList status = Dm.list();
+        Dm.append(ref status, I18n.T("The interface light is [].", Dm.truthy(A.locked) ? "red" : "green"));
+        Dm.append(ref status, I18n.T("The short indicator is [].", Dm.truthy(A.shorted) ? "lit" : "off"));
+        Dm.append(ref status, I18n.T("The channel one light is [].", Dm.truthy(A.equipment) ? "on" : "off"));
+        Dm.append(ref status, I18n.T("The channel two light is [].", Dm.truthy(A.lighting) ? "on" : "off"));
+        Dm.append(ref status, I18n.T("The channel three light is [].", Dm.truthy(A.environ) ? "on" : "off"));
+        Dm.append(ref status, I18n.T("The AI connection light is [].", !Dm.truthy(A.aidisabled) ? "on" : "off"));
+        return status;
+    }
+
+    // tg: code/datums/wires/apc.dm:89
+    public override bool can_reveal_wires(mob user)
+    {
+        if (HAS_TRAIT(user, TRAIT_KNOW_ENGI_WIRES))
+            return true;
+
+        return base.can_reveal_wires(user);
+    }
 }

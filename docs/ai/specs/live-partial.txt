@@ -279,7 +279,6 @@
 ## M9 slice D (radio and telecomms)
 # The radios, headsets, intercoms, encryption keys, the radio wires and the telecomms machines made live (radio.cs, headset.cs,
 # intercom.cs, encryptionkey.cs, wires/radio.cs, telecomms/**): the procs left for their milestones.
-/datum/wires/radio	interactable	M7	deferred	wires, hacking and electrification (M7; M4a for the hacking interface)
 /obj/item/assembly/signaler	suicide_act	M10+	deferred	the suicide verb
 /obj/item/assembly/signaler	manual_suicide	M10+	deferred	the suicide verb
 

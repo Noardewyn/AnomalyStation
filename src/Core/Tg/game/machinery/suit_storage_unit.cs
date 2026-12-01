@@ -11,9 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // M4c slice 4: the whole file (Meta's EVA room, its eight standard units, and the heads' and departments' units on the map).
 // The player uses it through tg's radial (interact, show_radial_menu: protocol version 15, DV40); the unit has no tgui window
-// in this snapshot. Left out, with rows: the wires (set_wires, the hacking that turns uv_super or the safeties, M7), the
-// cells' charging (charge_cell, power M7), the black smoke of a hacked cycle
-// (smoke, M10+: fluid spread is not in the core version), tgui_input_list for the card reader's access type (tgui, M9). The MOD's modlink came with gaps MO1 (D333).
+// in this snapshot. Its wires (the hack, safety and zap wires), the stored cells' charging from the grid and the card reader's
+// access type list are translated too. The MOD's modlink came with gaps MO1 (D333).
 // The var block is generated (D111).
 //
 // GAP(types): tg's `suit` and `mask` vars (:19, :21) are generated as Types (V3: tg assigns typepaths to vars of those names
@@ -70,8 +69,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
         dot = base.Initialize(mapload, __extra);
 
         set_access();
-        // set_wires(new /datum/wires/suit_storage_unit(src)): the unit's wires (WIRE_HACK, WIRE_SAFETY, WIRE_ZAP, two duds)
-        Dm.Deferred("code/game/machinery/suit_storage_unit.dm:185", "Initialize: set_wires(new /datum/wires/suit_storage_unit(src)): the unit's wires (hacking: uv_super, the safeties, the zap; M7)");
+        set_wires(Dm.@new<datum_wires_suit_storage_unit>(this));
         if (Dm.truthy(suit_type))
             suit_value = Dm.@new(suit_type, this) as obj_item;
         if (Dm.truthy(helmet_type))
@@ -550,7 +548,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
                 QDEL_NULL(ref mod_value);
                 QDEL_NULL(ref storage);
                 // The wires get damaged too.
-                Dm.Deferred("code/game/machinery/suit_storage_unit.dm:517", "cook: wires.cut_all(), the unit's wires (hacking, M7)");
+                await wires.cut_all();
             }
             else
             {
@@ -624,10 +622,7 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
 
         float charge_per_item = (final_charge_rate * Dm.num(seconds_per_tick)) / cell_count;
         foreach (obj_item_stock_parts_power_store cell in Dm.each_cast<obj_item_stock_parts_power_store>(cells_to_charge))
-        {
-            // charge_cell(charge_per_item, cell, grid_only = TRUE) (modules/power/power.dm): the machine draws the charge from the grid
-            Dm.Deferred("code/game/machinery/suit_storage_unit.dm:566", "process: charge_cell(charge_per_item, cell, grid_only = TRUE), charging a stored suit's cell from the grid (power, M7)");
-        }
+            Waiting.NoSleep(charge_cell__proc(charge_per_item, cell, grid_only: TRUE));
         return null;
     }
 
@@ -770,10 +765,13 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
             }
 
             // change the access type
-            // var/static/list/choices = list("Personal", "Departmental", "None")
-            // var/choice = tgui_input_list(user, "Set Access Type", "Access Type", choices)
-            Dm.Deferred("code/game/machinery/suit_storage_unit.dm:664", "item_interaction: tgui_input_list(user, \"Set Access Type\", \"Access Type\", list(\"Personal\", \"Departmental\", \"None\")), the card reader's access type (tgui, M10+): no choice");
-            object choice = null;
+            // var/static/list/choices: the same three every time (rules 10.6: a constant list, made where it is read)
+            DmList choices = Dm.list(
+                "Personal",
+                "Departmental",
+                "None"
+            );
+            object choice = await tgui_input_list(user, I18n.T("Set Access Type"), I18n.T("Access Type"), choices);
             if (choice == null)
                 return ITEM_INTERACT_BLOCKING;
             id_card = null;
@@ -810,9 +808,12 @@ public partial class obj_machinery_suit_storage_unit : obj_machinery
 
         if (Dm.truthy(panel_open))
         {
-            // if(is_wire_tool(tool)) wires.interact(user); return ITEM_INTERACT_SUCCESS
-            Dm.Deferred("code/game/machinery/suit_storage_unit.dm:693", "item_interaction: is_wire_tool(tool) and wires.interact(user), the unit's wires window (hacking, M7; tgui, M10+)");
-            if (Dm.eq(tool.tool_behaviour, TOOL_CROWBAR))
+            if (Dm.truthy(is_wire_tool(tool)))
+            {
+                await wires.interact(user);
+                return ITEM_INTERACT_SUCCESS;
+            }
+            else if (Dm.eq(tool.tool_behaviour, TOOL_CROWBAR))
                 return await default_deconstruction_crowbar(user, tool);
         }
 

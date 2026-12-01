@@ -228,6 +228,8 @@ public static class ProtocolVersion
     /// Version 102 (DV687, DV688; docs/ai/specs/protocol.md section 105): a particle set's var may be a generator (BYOND's generator(): its type,
     /// extremes and distribution as a JSON object), from which the client draws each particle's value; a light state's flags byte has bit 2, the
     /// fade, followed by its length in deciseconds (a spark's light fading out).
+    /// Version 102, also (DV822; Codec.V102.cs, docs/ai/specs/protocol.md section 106): an entity's gas colour (<see cref="NetField.GasColour"/>,
+    /// the extension byte's bit 32 in a record): a pipe's pipenet colour, which the client puts on the pipe's white gas overlay.
     public const ushort Current = 102;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>

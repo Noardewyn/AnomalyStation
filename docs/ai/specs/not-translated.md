@@ -38,7 +38,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/datums/materials/basemats.dm:541`, `:547` | a mythril item's fantasy affixes (`AddComponent(/datum/component/fantasy)`, `TRAIT_INNATELY_FANTASTICAL_ITEM`): nothing reads an affix | a mythril coin's or sheet's Initialize; the first slot machine of a world makes one of every coin (`slotmachine.dm:99-102`); Lavaland's greed ruin holds a mythril coin | the fantasy component (a leftover, D356) | `datums/materials/basemats.cs` |
 | `code/modules/tgui/external.dm:107` | `/datum/ui_act` "change_ui_state": writes the tgui layout preference (the preferences are not translated: a window's layout choice is not kept) | any window's layout toggle (no translated interface has one) | M9 (the preferences) | `modules/tgui/external.cs` |
 | `code/modules/tgui/states.dm:107` | `shared_living_ui_distance`: the machine remote's controlled machine (`/obj/item/machine_remote` is generated only) | every living mob's window update with a remote in hand | M10+ (the machine remote) | `modules/tgui/states.cs` |
-| `code/modules/tgui_input/alert.dm:30` | `tgui_alert` with more than 3 buttons: tg falls back to `tgui_input_list` (not translated yet): null | a caller with 4 or more buttons (none in M5) | with tgui_input_list | `modules/tgui_input/alert.cs` |
 | `code/controllers/subsystem/air.dm:456` | `expand_pipeline`: the mapping log of pipes stacked into one pipenet (AREACOORD, M10) | `expand_pipeline` | M10 (the mapping log) | `controllers/subsystem/air.cs` |
 | `code/controllers/subsystem/air.dm:609` | `log_active_turfs`: the per-level mapping log and SSblackbox feedback of roundstart active turfs (M10) | `log_active_turfs` | M10 | `controllers/subsystem/air.cs` |
 | `code/controllers/subsystem/air.dm:728` | `setup_turf_visuals`: the excited groups' debug overlays (the admin atmos control panel, M10) | `setup_turf_visuals` | M10 (the admin atmos control panel) | `controllers/subsystem/air.cs` |
@@ -119,11 +118,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/_onclick/item_attack.dm:252` | `attack`: user.client.give_award(/datum/award/achievement/misc/selfouch, user) (achievements, M10) | `attack` | M10 (achievements) | `_onclick/item_attack.cs` |
 | `code/game/objects/items/devices/scanners/health_analyzer.dm:215` | `healthscan`: the quirk lines | the dev analyzer | M9 (quirks) | `game/objects/items/devices/scanners/health_analyzer.cs` |
 | `code/game/objects/items/storage/toolboxes/_toolbox.dm:49` | `Initialize`: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: the cuffed_item status effect, section 46) | `Initialize` | section 46 (the cuffed item effect) | `game/objects/items/storage/toolboxes/_toolbox.cs` |
-| `code/game/machinery/suit_storage_unit.dm:185` | `Initialize`: set_wires(new /datum/wires/suit_storage_unit(src)), the unit's wires (WIRE_HACK turns uv_super, WIRE_SAFETY the safeties, WIRE_ZAP a shock; two duds): `wires` stays null | `Initialize` | M7 (hacking) | `game/machinery/suit_storage_unit.cs` |
-| `code/game/machinery/suit_storage_unit.dm:517` | `cook`: wires.cut_all(), a hacked cycle burns the wires | `cook` (uv_super only) | M7 (hacking) | `game/machinery/suit_storage_unit.cs` |
-| `code/game/machinery/suit_storage_unit.dm:566` | `process`: charge_cell(charge_per_item, cell, grid_only = TRUE), charging a stored suit's cell from the grid (the EVA suit's cell is not charged) | `process` | M7 (power) | `game/machinery/suit_storage_unit.cs` |
-| `code/game/machinery/suit_storage_unit.dm:664` | `item_interaction`: tgui_input_list(user, "Set Access Type", ...), the card reader's access type (Personal, Departmental, None): no choice, nothing changes | `item_interaction` with an ID and a card reader installed | M9 (tgui) | `game/machinery/suit_storage_unit.cs` |
-| `code/game/machinery/suit_storage_unit.dm:693` | `item_interaction`: is_wire_tool(tool) and wires.interact(user), the wires window of an open panel | `item_interaction` with the panel open | M7 (hacking), M9 (tgui) | `game/machinery/suit_storage_unit.cs` |
 | `code/modules/mob/living/carbon/carbon_update_icons.dm:343` | `update_worn_handcuffs`: the emissive blocker of the handcuff overlay | `update_worn_handcuffs` (restraints) | never as such (emissives, DV12) | `modules/mob/living/carbon/carbon_update_icons.cs` |
 | `code/modules/mob/living/carbon/carbon_update_icons.dm:360` | `worn_overlays`: the emissive blocker of a worn item | `build_worn_icon` (every worn item) | never as such (emissives, DV12) | `modules/mob/living/carbon/carbon_update_icons.cs` |
 | `code/modules/mob/living/carbon/human/human_update_icons.dm:980` | human `update_body_parts`: the overlays' cached icon dimensions (`get_icon_dimensions`) | `update_body_parts` | M9 (runechat and atom HUD heights; .dmi metadata) | `modules/mob/living/carbon/human/human_update_icons.cs` |
@@ -162,14 +156,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722` | `setup_chamber_link`: the mapping log of a missing sensor (AREACOORD, M10) | `setup_chamber_link` | M10 (the mapping log) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
 | `code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725` | `setup_chamber_link`: the mapping log of a second sensor (AREACOORD, M10) | `setup_chamber_link` | M10 (the mapping log) | `modules/atmospherics/machinery/air_alarm/_air_alarm.cs` |
 | `code/modules/atmospherics/machinery/datum_pipeline.dm:107` | `build_pipeline_blocking`: the mapping log of pipes stacked into one pipenet (AREACOORD, M10) | `build_pipeline_blocking` | M10 (the mapping log) | `modules/atmospherics/machinery/datum_pipeline.cs` |
-| `code/modules/atmospherics/machinery/datum_pipeline.dm:307` | `GetGasVisual`: the pipes' gas colour overlay (the gas visuals, later in M4b) | `GetGasVisual` | M10+ (the pipes' gas colour overlays) | `modules/atmospherics/machinery/datum_pipeline.cs` |
-| `code/modules/atmospherics/machinery/datum_pipeline.dm:319` | `UpdateGasVisuals`: the pipes' gas colour overlay (the gas visuals, later in M4b) | `UpdateGasVisuals` | M10+ (the pipes' gas colour overlays) | `modules/atmospherics/machinery/datum_pipeline.cs` |
-| `code/modules/atmospherics/machinery/datum_pipeline.dm:325` | `CalculateGasmixColor`: the pipes' gas colour (the gas visuals, later in M4b) | `CalculateGasmixColor` | M10+ (the pipes' gas colour overlays) | `modules/atmospherics/machinery/datum_pipeline.cs` |
-| `code/modules/atmospherics/machinery/portable/canister.dm:63` | `Initialize`: internal_cell = new /obj/item/stock_parts/power_store/cell/high(src), the shielding's cell (GAP(types): the generated var is a typepath and the cell type is generated only; the canister's tgui window, M5 slice 3, shows "Missing Cell" where tg shows the charge) | `Initialize` | M7 (power cells) | `modules/atmospherics/machinery/portable/canister.cs` |
-| `code/modules/atmospherics/machinery/portable/canister.dm:79` | `Initialize`: the volatile_gas_storage element and the gas_leaker component (a damaged canister's explosion and leak, M5) | `Initialize` | M5x (explosions, D149) | `modules/atmospherics/machinery/portable/canister.cs` |
-| `code/modules/atmospherics/machinery/portable/canister.dm:115` | `examine`: "The internal cell has N% of its total charge" (`internal_cell` is generated as a Type, GAP(types): a canister never holds a cell, so its examine always says "no cell installed"; `Dm.Deferred`) | an examine of a canister | M7 (power cells and the shielding) | `modules/atmospherics/machinery/portable/canister.cs` |
-| `code/modules/atmospherics/machinery/portable/canister.dm:419` | `item_interaction`: the shielding's power cell put in through the open hatch (`internal_cell` is generated as a Type, GAP(types)) | a power cell used on a canister | M7 (power cells and the shielding) | `modules/atmospherics/machinery/portable/canister.cs` |
-| `code/modules/atmospherics/machinery/portable/canister.dm:83` | `interact`: the access check (allowed) after the base interact opened the tgui window | `interact` | M10+ (the canister's access lock, with the tgui access states) | `modules/atmospherics/machinery/portable/canister.cs` |
 | `code/game/objects/structures/crates_lockers/closets.dm:262` | `closet_update_overlays`: emissive_blocker over the open door overlay (DEVIATION DV12) | `closet_update_overlays` | never as such (emissives, DV12) | `game/objects/structures/crates_lockers/closets.cs` |
 | `code/game/objects/structures/crates_lockers/closets.dm:275` | `closet_update_overlays`: emissive_appearance of the broken lock (DEVIATION DV12) | `closet_update_overlays` | never as such (emissives, DV12) | `game/objects/structures/crates_lockers/closets.cs` |
 | `code/game/objects/structures/crates_lockers/closets.dm:282` | `closet_update_overlays`: emissive_appearance of the lock light (DEVIATION DV12) | `closet_update_overlays` | never as such (emissives, DV12) | `game/objects/structures/crates_lockers/closets.cs` |
@@ -304,7 +290,6 @@ for its milestone. The generated live-partial stubs are rows of `docs/ai/specs/l
 |---|---|---|---|---|
 | `code/game/objects/structures/beds_chairs/chair.dm:106`, `:419` | the armrest's emissive blocker (DV12; its colour filter is translated, M6 slice 7b), the chair item's `cuffable_item` element (M6) | a chair's init and overlays, the chair item's init | as noted | `game/objects/structures/beds_chairs/chair.cs` |
 | `code/game/machinery/pipe/construction.dm:220` | the Invert Pipe verb (`Dm.NotTranslated`) | the verb | M9 (verbs) | `game/machinery/pipe/construction.cs` |
-| `code/modules/atmospherics/machinery/portable/canister.dm:440` | `crowbar_act`: the shielding's cell removed (`internal_cell` is GAP(types), there is none; `Dm.NotTranslated`) | a crowbar on a canister with its hatch open | with the cell (M7, GAP(types)) | `modules/atmospherics/machinery/portable/canister.cs` |
 
 ## 11. Crafting left for later (M5 slice 8, 2026-10-15)
 
@@ -342,7 +327,6 @@ leaves:
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/game/objects/items/grenades/_grenade.dm:183` | `detonate`: a heretic's cosmic field within 2 tiles makes the grenade a dud (`GLOB.active_cosmic_fields` not declared; `Dm.Deferred`) | every grenade's detonation | M10 (antagonists) | `game/objects/items/grenades/_grenade.cs` |
-| `code/game/objects/items/grenades/plastic.dm:63` | `attackby`: `wires.interact(user)`, C4's wire panel, where cutting or pulsing any wire sets it off (`Dm.NotTranslated`) | wirecutters or an assembly used on a C4 (a multitool reaches the grenade's fuse list first) | M7 (wire hacking, D150) | `game/objects/items/grenades/plastic.cs` |
 
 ## 15. The singularity left for later (M5x slice 5, 2026-10-16)
 
@@ -524,7 +508,6 @@ milestones are generated stubs (`docs/ai/specs/live-partial.txt`, section M7 sli
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/modules/power/apc/apc_appearance.dm:50`, `:52`, `:57`, `:59`, `:61` | `update_overlays`: the `emissive_appearance` copies of the lock, charge and channel lights (DEVIATION DV12) | every APC appearance update | never as such (DV12: no emissive plane) | `modules/power/apc/apc_appearance.cs` |
-| `code/datums/wires/apc.dm:18`, `:25`, `:89` | the APC wires' `interactable`, `get_status` and `can_reveal_wires`: the hacking window (not declared: `/datum/wires` has no root for them yet) | the wires window | after the core version (D162) | `datums/wires/apc.cs` |
 
 ## 28. Solar arrays left for later (M7 slice G1, D163)
 
@@ -740,7 +723,6 @@ Measured: `engine_goggles.dm` is 217 lines; the engineer's, the atmospheric tech
 
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
-| `code/modules/clothing/glasses/engine_goggles.dm:104` | `/obj/item/clothing/glasses/meson/engine/show_shuttle`: the shuttle's areas around the wearer as green and red overlays (`SSshuttle.get_containing_shuttle`, `port.shuttle_areas`, `region.get_zlevel_turf_lists()`; `Dm.NotTranslated`) | the shuttle region scanner's mode, once a shuttle exists | M10 (shuttles) | `modules/clothing/glasses/engine_goggles.cs` |
 | `code/modules/clothing/glasses/engine_goggles.dm:189` | `show_blueprints`: the admin goggles' blueprint view, an overlay of each area's icon on the turfs in view (`SET_PLANE_EXPLICIT` on `ABOVE_GAME_PLANE`, `TOPDOWN_ABOVE_WATER_LAYER`; `Dm.NotTranslated`); the client has no layer for an overlay above the game plane | the admin goggles' area-blueprints mode (an admin item) | M10+ (blueprints) | `modules/clothing/glasses/engine_goggles.cs` |
 
 ## 42. The lighting module's presentation and debug (M7 lumcount, DV85)
@@ -1176,9 +1158,6 @@ and `convert_integer_to_words` (`__HELPERS/text.dm`), `_globalvars/lists/strings
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `devices/radio/headset.dm:179`, `:203`, `:286`, `:312`, `:396`, `:353` | the bowman headsets' ear protection (`/datum/component/wearertargeting/earprotection`) and the mining headset's callouts (`/datum/component/callouts`) (`Dm.Deferred`) | a bowman or mining headset | with the flashbangs and with mining | `game/objects/items/devices/radio/headset.cs` |
-| `devices/radio/radio.dm:143`, `:200`, `intercom.dm:125-135`, `:170`, `wires/radio.dm` `interactable` | the saboteur handgun's disruption, the wires window of an unscrewed radio, telekinesis, the silicons' clicks and the emag on an intercom (live-partial rows and comments) | those tools | M7 (the hacking interface), M10+ | `game/objects/items/devices/radio/*.cs` |
-| `machine_interactions.dm:316`, `:335` | a server's custom frequency colour (`tgui_color_picker`, the colour input window): an edited one keeps its colour, a new one is not added | the server's Frequencies Settings | with the colour input (spray cans, paint) | `game/machinery/telecomms/machine_interactions.cs` |
 | the blackbox's broadcast count | `SSblackbox.LogBroadcast(frequency)` of a broadcast (`broadcasting.dm:201`, the statistics; the telecomms and announcement game logs are written, gaps A1b) | a broadcast | M10 | `game/machinery/telecomms/broadcasting.cs` |
 | `__HELPERS/priority_announce.dm:119` | the command report's printout at the communications consoles (the announcements' newscaster articles came with silicons SI6b) | a command report | M10 (the communications console) | `__HELPERS/priority_announce.cs` |
 | `controllers/subsystem/processing/station.dm:29` | the parallax layer's global effects (`SSparallax.post_station_setup`: the radioactive nebula's green starlight; the station traits came with gaps R2) | the round start | the 3D space view (no parallax) | `controllers/subsystem/processing/station.cs` |
@@ -1420,7 +1399,6 @@ inquisitive ghost preference; the client's `Supermatter` and `NtosSupermatter` w
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `controllers/subsystem/persistence/*.dm` but `counter_delamination.dm`, `incident_display.dm:103`, `:183`, `:355` | SSpersistence: only `Initialize`, `collect_data`, the delamination counter (DV220) and the exploration drones' adventures (`load_adventures`, section 249) are translated; every other load and save (Poly, engravings, tattoos, trophies, recent maps, photos, outfits, recipes, scars, message bottles) and the tram counters (`tram_hits_this_round` and `tram_hits_last_round` stay 0: no trams) are left out with a comment | a round's start and end, a multitool's switch to tram mode | M10+ (round persistence) | `controllers/subsystem/persistence/_persistence.cs` |
-| `incident_display.dm:102` | the tram collisions (`SStransport`'s `COMSIG_TRAM_COLLISION`; no tram on MetaStation) | a tram display | with the trams | `game/machinery/incident_display.cs` |
 | `incident_display.dm:277`, `:288` and the other `emissive_appearance` sites | the displays' emissive glow (DEVIATION DV12) | every display | with the emissive plane | `game/machinery/incident_display.cs` |
 | the inert types' own `attack_ghost` (portals, ladders, the gateway, the spawners and others: section 16) | a ghost's click on them runs `/obj`'s (`attack_ghost` is not one of the inert seam's guarded procs) | a ghost's click on an inert prop | with their types | (none) |
 

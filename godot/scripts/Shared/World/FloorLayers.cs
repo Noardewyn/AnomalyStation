@@ -34,6 +34,9 @@ public static class FloorLayers
     /// <summary>tg's <c>LOWEST_EVER_PLANE</c> and <c>PLANE_RANGE</c> (<c>HIGHEST_EVER_PLANE - LOWEST_EVER_PLANE</c>, 57 - -50): a plane below the lowest is offset by a multiple of the range for a level of a multi-z stack.</summary>
     public const int LowestEverPlane = -50, PlaneRange = 107;
 
+    /// <summary>BYOND's <c>AREA_LAYER</c>: an image of a tile's tint (the engine goggles' shuttle view) is drawn on it.</summary>
+    public const float AreaLayer = 1f;
+
     /// <summary>tg's <c>TOPDOWN_LAYER</c>: the layers of the floor plane are this plus a small number.</summary>
     public const float TopdownLayer = 10000f;
 
@@ -183,6 +186,12 @@ public static class FloorLayers
         if (TryLift(plane, layer, null, out lift))
             return true;
         int truePlane = plane == 0f || plane == FloatPlane ? GamePlane : TruePlane(plane);
+        // BYOND's AREA_LAYER on the game plane: a tile's tint over everything of its floor (the engine goggles' shuttle view, engine_goggles.dm:117)
+        if (truePlane == GamePlane && layer > AreaLayer - 0.005f && layer < AreaLayer + 0.005f)
+        {
+            lift = LiftOf(TopdownLayerCount - HighTurfOffset + 1 + 19);
+            return true;
+        }
         if (truePlane != GamePlane || layer < AboveNormalTurf - 0.005f || layer >= AboveNormalTurf + 0.005f)
             return false;
         lift = LiftOf(TopdownLayerCount - HighTurfOffset + 1 + 18);

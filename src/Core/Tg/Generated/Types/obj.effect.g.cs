@@ -1390,9 +1390,9 @@ public partial class obj_effect_abstract_local_food_rain : obj_effect_abstract
     public float? range = 3; // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:302
 }
 
-// tg: code/modules/atmospherics/machinery/datum_pipeline.dm:354
-[DmPath("/obj/effect/abstract/gas_visual"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_abstract_gas_visual : obj_effect_abstract
+// tg: code/modules/atmospherics/machinery/datum_pipeline.dm:354 (the var block of a hand-written class)
+[DmPath("/obj/effect/abstract/gas_visual")]
+public partial class obj_effect_abstract_gas_visual
 {
     // tg: code/modules/atmospherics/machinery/datum_pipeline.dm:354
     public obj_effect_abstract_gas_visual()

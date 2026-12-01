@@ -496,9 +496,9 @@ public partial class obj_machinery_telecomms_server : obj_machinery_telecomms
                 // No color changing for channels with theme settings
                 if (!Dm.truthy(GLOB.freqtospan[Dm.text("[]", freq)]))
                 {
-                    // var/new_color = tgui_color_picker(usr, "Choose color for frequency", "Modifying Frequency Information", info["color"]):
-                    // the colour input window (not-translated.md 73); no colour is picked, so the colour stays
-                    Dm.NotTranslated("code/game/machinery/telecomms/machine_interactions.dm:316", "add_act: tgui_color_picker, the colour of an edited custom frequency (the colour input window)");
+                    object new_color = await tgui_color_picker(usr, I18n.T("Choose color for frequency"), I18n.T("Modifying Frequency Information"), info["color"]);
+                    if (Dm.truthy(new_color))
+                        info["color"] = new_color;
                 }
                 frequency_infos[@params["freq"]] = info;
                 dot = TRUE;
@@ -521,10 +521,14 @@ public partial class obj_machinery_telecomms_server : obj_machinery_telecomms
                 if (Dm.eq(channel["freq"], freq) || Dm.eq(channel["name"], name))
                     return dot;
             }
-            // var/color = tgui_color_picker(usr, "Choose color for frequency", "Adding Frequency Information"); if(!color) return:
-            // the colour input window (not-translated.md 73); without a colour tg adds nothing
-            Dm.NotTranslated("code/game/machinery/telecomms/machine_interactions.dm:335", "add_act: tgui_color_picker, the colour of a new custom frequency (the colour input window)");
-            return dot;
+            object color = await tgui_color_picker(usr, I18n.T("Choose color for frequency"), I18n.T("Adding Frequency Information"));
+            if (!Dm.truthy(color))
+                return dot;
+            frequency_infos[num2text(Dm.num(freq))] = Dm.list(
+                Dm.kv("name", name),
+                Dm.kv("color", color)
+            );
+            dot = TRUE;
         }
         else if (Dm.eq(sw__1, "delete_freq_info"))
         {

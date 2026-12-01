@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M9 slice D: the radio): the radio's wires (a pulse turns its listening or broadcasting; a cut TX wire silences it).
-// interactable is the wires window's check, which comes with the hacking interface (D162). The var block is generated (D111).
+// The whole file: the radio's wires (a pulse turns its listening or broadcasting; a cut TX wire silences it), reached through
+// the wires window of an unscrewed radio. The var block is generated (D111).
 
 // tg: code/datums/wires/radio.dm:1
 public partial class datum_wires_radio : datum_wires
@@ -24,6 +24,15 @@ public partial class datum_wires_radio : datum_wires
             WIRE_RX, WIRE_TX
         );
         await base.New(__extra);
+    }
+
+    // tg: code/datums/wires/radio.dm:12
+    public override bool interactable(mob user)
+    {
+        if (!base.interactable(user))
+            return false;
+        obj_item_radio R = (obj_item_radio)holder;
+        return Dm.truthy(R.unscrewed);
     }
 
     // tg: code/datums/wires/radio.dm:18

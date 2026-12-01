@@ -22,9 +22,10 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels its older run; on main every push keeps its run, so each commit gets a verdict.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   TG_COMMIT: 1d99bd7f599fcd687fd563cbe01370d0b020e46f
@@ -62,16 +63,27 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        # The two longest suites are split further: the gameplay tests by the first letter of their class (the last shard takes every
+        # letter the others leave), the tg tests by namespace. Each shard's filter is ANDed with Category!=Meta, so it is in parentheses.
         include:
-          - name: server (gameplay)
+          - name: server (gameplay A-G)
             project: tests/Anomaly.Server.Tests
-            filter: FullyQualifiedName~Anomaly.Server.Tests.Integration.
+            filter: (FullyQualifiedName~Anomaly.Server.Tests.Integration.A|FullyQualifiedName~Anomaly.Server.Tests.Integration.B|FullyQualifiedName~Anomaly.Server.Tests.Integration.C|FullyQualifiedName~Anomaly.Server.Tests.Integration.D|FullyQualifiedName~Anomaly.Server.Tests.Integration.E|FullyQualifiedName~Anomaly.Server.Tests.Integration.F|FullyQualifiedName~Anomaly.Server.Tests.Integration.G)
+          - name: server (gameplay H-M)
+            project: tests/Anomaly.Server.Tests
+            filter: (FullyQualifiedName~Anomaly.Server.Tests.Integration.H|FullyQualifiedName~Anomaly.Server.Tests.Integration.I|FullyQualifiedName~Anomaly.Server.Tests.Integration.J|FullyQualifiedName~Anomaly.Server.Tests.Integration.K|FullyQualifiedName~Anomaly.Server.Tests.Integration.L|FullyQualifiedName~Anomaly.Server.Tests.Integration.M)
+          - name: server (gameplay N-Z)
+            project: tests/Anomaly.Server.Tests
+            filter: (FullyQualifiedName~Anomaly.Server.Tests.Integration.&FullyQualifiedName!~Anomaly.Server.Tests.Integration.A&FullyQualifiedName!~Anomaly.Server.Tests.Integration.B&FullyQualifiedName!~Anomaly.Server.Tests.Integration.C&FullyQualifiedName!~Anomaly.Server.Tests.Integration.D&FullyQualifiedName!~Anomaly.Server.Tests.Integration.E&FullyQualifiedName!~Anomaly.Server.Tests.Integration.F&FullyQualifiedName!~Anomaly.Server.Tests.Integration.G&FullyQualifiedName!~Anomaly.Server.Tests.Integration.H&FullyQualifiedName!~Anomaly.Server.Tests.Integration.I&FullyQualifiedName!~Anomaly.Server.Tests.Integration.J&FullyQualifiedName!~Anomaly.Server.Tests.Integration.K&FullyQualifiedName!~Anomaly.Server.Tests.Integration.L&FullyQualifiedName!~Anomaly.Server.Tests.Integration.M)
           - name: server (the rest)
             project: tests/Anomaly.Server.Tests
             filter: FullyQualifiedName!~Anomaly.Server.Tests.Integration.
-          - name: core (tg)
+          - name: core (tg waves)
             project: tests/Anomaly.Core.Tests
-            filter: FullyQualifiedName~Anomaly.Core.Tests.Tg.
+            filter: FullyQualifiedName~Anomaly.Core.Tests.Tg.Wave
+          - name: core (tg the rest)
+            project: tests/Anomaly.Core.Tests
+            filter: (FullyQualifiedName~Anomaly.Core.Tests.Tg.&FullyQualifiedName!~Anomaly.Core.Tests.Tg.Wave)
           - name: core (gaps)
             project: tests/Anomaly.Core.Tests
             filter: FullyQualifiedName~Anomaly.Core.Tests.Gaps.
@@ -97,6 +109,10 @@ jobs:
       - name: Test
         working-directory: AnomalyStation
         env:
-          # A hosted runner has far less memory than the 32 GB the full parallel quick run wants (docs/testing.md#memory).
-          DOTNET_GCHeapHardLimit: "0x180000000"
-        run: dotnet test ${{ matrix.project }} --no-build --filter "Category!=Meta&${{ matrix.filter }}"
+          # A hosted runner has 16 GB, far less than the 32 GB the full parallel quick run wants (docs/testing.md#memory): 10 GB for the
+          # test process.
+          DOTNET_GCHeapHardLimit: "0x280000000"
+        # the compiler servers the builds left running would hold their memory through the tests
+        run: |
+          dotnet build-server shutdown
+          dotnet test ${{ matrix.project }} --no-build --filter "Category!=Meta&${{ matrix.filter }}"

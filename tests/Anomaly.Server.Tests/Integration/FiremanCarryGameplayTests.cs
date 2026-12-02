@@ -1,4 +1,6 @@
 using Anomaly.Client.Shared;
+using Anomaly.Client.Shared.Icons;
+using Anomaly.Client.Shared.World;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using Anomaly.Core.Motion;
@@ -60,12 +62,15 @@ public class FiremanCarryGameplayTests(ITestOutputHelper output)
     }
 
     // The radial the player's client builds for the hovered entity from the server's hints, and its entry labelled `label` (null when not offered).
-    private RadialEntry? Offered(RealHeadlessWorld w, RealHeadlessWorld.Player p, long target, string label)
+    private RadialEntry? Offered(RealHeadlessWorld w, RealHeadlessWorld.Player p, long target, string label) => Offered(w, p, Entity(target), label);
+
+    private RadialEntry? Offered(RealHeadlessWorld w, RealHeadlessWorld.Player p, ClickTarget hovered, string label)
     {
+        long target = hovered.Id;
         var hints = new List<ContextHintsMessage>();
         p.Client.ContextHintsReceived += hints.Add;
         p.Session.Rehover();
-        p.Session.Hover(Entity(target), w.Now);
+        p.Session.Hover(hovered, w.Now);
         w.Run(4);
         p.Client.ContextHintsReceived -= hints.Add;
         ContextHintsMessage answer = hints.LastOrDefault(h => h.Target == target);
@@ -176,6 +181,98 @@ public class FiremanCarryGameplayTests(ITestOutputHelper output)
         Assert.Null(In(w, () => rider.buckled));
         Assert.Contains(riderChat, t => t.Html.Contains(" off of ", StringComparison.Ordinal));
         Assert.Equal(0, In(w, () => Dm.each(rider.held_items).Count(i => i is obj_item_riding_offhand)));
+    }
+
+    [Fact]
+    public void A_grabbed_crewman_picks_piggyback_on_his_grabber_under_the_crosshair()
+    {
+        string root = Anomaly.Server.Tests.M3Maps.I1d.MetaPictureTests.IconRoot();
+        if (root == null)
+            return; // no tg icons here
+        using RealHeadlessWorld w = NewWorld(17901);
+        RealHeadlessWorld.Player carrierPlayer = w.Join("Carrier");
+        RealHeadlessWorld.Player riderPlayer = w.Join("Rider");
+        var carrier = (mob_living_carbon_human)w.MobOf(carrierPlayer);
+        var rider = (mob_living_carbon_human)w.MobOf(riderPlayer);
+        var riderChat = new List<ServerText>();
+        riderPlayer.Client.ServerTextReceived += riderChat.Add;
+        w.Run(Second);
+        Put(w, carrier, 18, 15);
+        Put(w, rider, 18, 16);
+        carrierPlayer.Yaw = 0; // the carrier faces north, at the rider
+        w.Run(Second);
+        GrabAggressively(w, carrierPlayer, rider);
+        riderPlayer.Yaw = Math.PI; // the rider turns south, to the carrier a tile away (tg turns him there too, set_pull_offsets)
+        w.Run(Second);
+
+        // From the chest down to the feet, and a pixel or so to either side of the carrier's middle line (the column left of it is clear between
+        // a human's legs), the crosshair finds the carrier, not the floor behind him: the rider's own body, drawn shifted toward him by the
+        // grab, is left out of the pick as the client leaves it out
+        PickHit atFeet = default;
+        foreach (double pitch in new[] { 0.0, -10, -20, -25, -30 })
+            foreach (double off in new[] { -1.5, -1, -0.5, -0.2, 0, 0.2, 0.5, 1, 1.5 })
+            {
+                PickHit hit = Crosshair(riderPlayer, root, Math.PI + off * Math.PI / 180, pitch * Math.PI / 180);
+                Assert.True(hit.Kind == TargetKind.Entity && hit.Id == carrier.dm_id,
+                    $"pitch {pitch}, {off} degrees off the middle: {hit.Kind} {hit.Id} at {hit.X},{hit.Y} icon {hit.IconX},{hit.IconY}");
+                if (pitch == -30 && off == 0)
+                    atFeet = hit;
+            }
+
+        // the radial opened on what the crosshair holds offers Piggyback, and choosing it climbs on
+        ClickTarget target = ClickTarget.Of(atFeet);
+        RadialEntry piggyback = Offered(w, riderPlayer, target, "Piggyback") ?? throw new Xunit.Sdk.XunitException("no Piggyback on the radial");
+        Assert.Equal(RadialKind.DropSelf, piggyback.Kind);
+        Assert.True(riderPlayer.Session.Drop(new DragRelease(Entity(riderPlayer.Client.OwnEntity), target, ClickButton.Left, ClickModifiers.None, 255)));
+        w.Run(3 * Second); // tg's piggyback delay, a second and a half
+        Assert.Contains(riderChat, t => t.Html.Contains(" starts to climb onto ", StringComparison.Ordinal));
+        Assert.Same(carrier, In(w, () => rider.buckled));
+    }
+
+    // What the player's crosshair picks at `yaw` (Godot's, radians) and `pitch` (radians, up positive), as the game scene's first-person pick does: the ray from the
+    // eye (the own drawn spot at the eye height, moved by the look down's turn about the neck), the mobs' standing pictures as the entity layer
+    // lays them out (the drawn spot, the ground offset of the root's pixel_x and pixel_y at the mob's scale, the frame for the eye's side, the body
+    // mask), the own body left out, through the world pick.
+    private static PickHit Crosshair(RealHeadlessWorld.Player p, string root, double yaw, double pitch)
+    {
+        ReplicaWorld seen = p.Session.Replica;
+        long own = p.Client.OwnEntity;
+        RenderPose eye = default;
+        Assert.True(seen.TryGet(own, out ReplicaEntity self) && p.Session.Poses.TryGetPose(self, out eye));
+        var tables = new ReplicaTables(seen);
+        var compositor = new AppearanceCompositor(new IconLibrary(new DirectoryIconFiles(root)));
+        var world = new Anomaly.Server.Tests.Client.Interaction.PickFixture { Width = 48, Height = 24 };
+        foreach (ReplicaEntity e in seen.Entities)
+        {
+            if (!e.IsMob() || e.IsVisual || !p.Session.Poses.TryGetPose(e, out RenderPose at) || Math.Abs(at.X - eye.X) > 3 || Math.Abs(at.Y - eye.Y) > 3
+                || !tables.TryGetAppearance(e.State.Appearance, out AppearanceEntry look))
+                continue;
+            int directions = compositor.Directions(tables, e.State.Appearance);
+            byte dir = BillboardMath.ChooseDir(at.Yaw, at.X, at.Y, eye.X, eye.Y, directions);
+            if (!compositor.TryCompose(tables, e.State.Appearance, dir, 0, out ComposedRaster picture))
+                continue;
+            float scale = e.MobDrawScale();
+            SpriteRect rect = AtlasBuilder.PictureRect(picture, false, scale, null, out _);
+            double pixel = TileSpace.TileSize / 32.0 * scale;
+            double east = TileSpace.WorldX(at.X) + look.PixelX * pixel, north = -TileSpace.WorldZ(at.Y) + look.PixelY * pixel;
+            PickShape shape = PickShape.StandingPicture(e.Id, PickSurface.Billboard, (int)Math.Round(at.X), (int)Math.Round(at.Y), at.Z, east, north, 0, rect, picture.Image, picture.OriginX, picture.OriginY);
+            shape.HitMask = BodyZoneAim.BodyMask(tables, compositor, e.State.Appearance, dir, picture);
+            world.Moving.Add(shape);
+        }
+        float eyeHeight = WorldScale.EyeHeight;
+        (double forward, double down) = LookDown.EyeOffset(pitch, eyeHeight);
+        (double de, double dn, double du) = RayPicker.Direction(yaw, pitch);
+        double ge = -Math.Sin(yaw), gn = Math.Cos(yaw);
+        var ray = new PickRay(TileSpace.WorldX(eye.X) + ge * forward, -TileSpace.WorldZ(eye.Y) + gn * forward, eyeHeight - down, eye.Z,
+            de, dn, du, WorldPicker.DefaultRange, de, dn, du, Math.Cos(yaw), Math.Sin(yaw));
+        return new WorldPicker(world).Pick(ray, own);
+    }
+
+    private sealed class ReplicaTables(ReplicaWorld replica) : IAppearanceSource
+    {
+        public bool TryGetAppearance(TableRef reference, out AppearanceEntry entry) => replica.TryGetAppearance(reference, out entry);
+        public string ResolveString(TableRef reference) => replica.ResolveString(reference);
+        public string ResolveResource(TableRef reference) => replica.ResolveResource(reference);
     }
 
     // Each frame: the carrier's own drawn pose, and (with a rider) the rider client's own drawn pose, the carrier as it draws him and the mount

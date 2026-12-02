@@ -308,7 +308,8 @@ public class BodyZoneProbeTests(ITestOutputHelper output)
         PickShape shape = ShapeOf(seen, body, false);
         var head = Pixels(seen).First(p => p.Y > 32 && Drawn(body, seen, p.X, p.Y));
         Assert.Equal(AimZone.Head, ClickedZone(shape, dressed, 1, head.X, head.Y));
-        var passes = Pixels(seen).Where(p => Drawn(seen.Image, seen, p.X, p.Y) && !Drawn(body, seen, p.X, p.Y)).ToList();
+        // (a drawn pixel in a narrow gap of the body, between body pixels of its row, is met as the body: DV910)
+        var passes = Pixels(seen).Where(p => Drawn(seen.Image, seen, p.X, p.Y) && !Drawn(body, seen, p.X, p.Y) && !InBodyGap(body, seen, p.X, p.Y)).ToList();
         Assert.Contains(passes, p => p.Y > 32); // the afro over the head
         Assert.Contains(passes, p => !Drawn(before.Image, before, p.X, p.Y)); // the crowbar, drawn only once it is in hand
         foreach ((int x, int y) in passes)
@@ -475,7 +476,8 @@ public class BodyZoneProbeTests(ITestOutputHelper output)
                 // the afro and the crowbar outside the body are drawn and not hit
                 ComposedRaster hair = Only(tables, look, dir, o => tables.TryGetAppearance(o, out AppearanceEntry e) && (tables.ResolveString(e.IconState) ?? "").StartsWith("hair", StringComparison.Ordinal));
                 ComposedRaster held = Only(tables, look, dir, o => tables.TryGetAppearance(o, out AppearanceEntry e) && (tables.ResolveResource(e.Icon) ?? "").Contains("inhands", StringComparison.Ordinal));
-                var passes = Pixels(picture).Where(p => Drawn(picture.Image, picture, p.X, p.Y) && !Drawn(mask, picture, p.X, p.Y)).ToList();
+                // (a drawn pixel in a narrow gap of the body, between body pixels of its row, is met as the body: DV910)
+                var passes = Pixels(picture).Where(p => Drawn(picture.Image, picture, p.X, p.Y) && !Drawn(mask, picture, p.X, p.Y) && !InBodyGap(mask, picture, p.X, p.Y)).ToList();
                 Assert.Contains(passes, p => Drawn(hair.Image, hair, p.X, p.Y));
                 Assert.Contains(passes, p => Drawn(held.Image, held, p.X, p.Y));
                 foreach ((int x, int y) in passes)
@@ -609,6 +611,10 @@ public class BodyZoneProbeTests(ITestOutputHelper output)
         int row = image.Height - 1 - fromBottom;
         return image.Pixels[(row * image.Width + col) * 4 + 3] >= BillboardMath.PickAlpha;
     }
+
+    // DV910: icon pixel (x, y) has body pixels of the mask on both sides of it in its row within PickShape.BodyGapReach (a clear one there is met as the body).
+    private static bool InBodyGap(Raster mask, ComposedRaster picture, int x, int y)
+        => Enumerable.Range(1, PickShape.BodyGapReach).Any(k => Drawn(mask, picture, x - k, y)) && Enumerable.Range(1, PickShape.BodyGapReach).Any(k => Drawn(mask, picture, x + k, y));
 
     private static string Grid(Tables tables, AppearanceCompositor compositor, TableRef look, byte dir, ComposedRaster picture)
     {

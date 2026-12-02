@@ -132,9 +132,9 @@ public partial class mob_living : mob
         obj_item item_in_hand = get_active_held_item() as obj_item;
         if (istype(item_in_hand, typeof(obj_item_machine_remote))) //snowflake, this lets you interact with all.
         {
-            // var/obj/item/machine_remote/remote = item_in_hand; if(remote.controlling_machine_or_bot == src_object) return UI_INTERACTIVE
-            // GAP(types): /obj/item/machine_remote is generated only (the machine remote, M10+); no remote controls anything.
-            Dm.Deferred("code/modules/tgui/states.dm:107", "shared_living_ui_distance: the machine remote's controlled machine (M10+)");
+            obj_item_machine_remote remote = (obj_item_machine_remote)item_in_hand;
+            if (remote.controlling_machine_or_bot == (object)src_object)
+                return UI_INTERACTIVE;
         }
 
         float dist = get_dist(src_object, this);

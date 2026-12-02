@@ -54,7 +54,6 @@
 # I1a: the maintenance loot spawners (effects/spawners/random/maintenance.dm)
 # I1a: the decal base and the cleanable decals (effects/decals/decal.dm, cleanable.dm)
 /obj/effect/decal	blob_act	M10+	deferred	a blob covering the decal deletes it (the blob, M10+)
-/obj/effect/decal/cleanable	attackby	M8	deferred	a hit with an item on a mess (cleaning, with the chemistry of mops and sprays)
 
 ## R4 (M3): the station's gravity generator (the owner's first walk on the real server)
 # The main generator's gravity path is translated (modules/power/gravitygenerator.cs); these are its later-milestone procs.
@@ -98,7 +97,6 @@
 # M4a P4b: the buttons, the assemblies and the door controllers (construction M5, tgui M9, the AI and shuttles later).
 /obj/machinery/button	get_save_vars	M10+	deferred	admin variable editing and map saving
 /obj/machinery/button	ninjadrain_act	M10+	deferred	the space ninja's drain (antagonists, after the core version)
-/obj/item/assembly/control/flasher	activate	M10+	not_translated	the flasher controller (after the core version)
 
 ## P5 (M4a): ID cards, trims, SSid_access, jobs, outfit
 # M4a P5: rows for the ID card types (holopay and money M10, chameleon and prisoner after the core version).
@@ -160,7 +158,6 @@
 /obj/item/grenade	remove_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 /obj/item/grenade	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 /obj/item/grenade	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
-/obj/item/grenade	hit_reaction	M10+	deferred	a projectile setting off a held grenade (the guns and grenades, after the core version; the projectile base is M7, D165)
 /obj/item/grenade/c4	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 /obj/item/grenade/c4	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 

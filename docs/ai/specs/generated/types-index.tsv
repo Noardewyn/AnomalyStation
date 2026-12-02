@@ -10880,8 +10880,8 @@ proc	/datum/movement_detector	Destroy	code/datums/movement_detector.dm:10		yes	f
 proc	/datum/movement_detector	track	code/datums/movement_detector.dm:17	target,listener	yes	full	proc root
 proc	/datum/movement_detector	untrack	code/datums/movement_detector.dm:27		yes	full	proc root
 proc	/datum/movement_detector	move_react	code/datums/movement_detector.dm:39	mover,oldloc,direction	yes	full	proc root
-type	/datum/numbered_display	/datum	code/datums/numbered_display.dm:3	inert	datum_numbered_display	0	0
-proc	/datum/numbered_display	New	code/datums/numbered_display.dm:6	sample,_number	no	-	proc
+type	/datum/numbered_display	/datum	code/datums/numbered_display.dm:3	live	datum_numbered_display	1	0
+proc	/datum/numbered_display	New	code/datums/numbered_display.dm:6	sample,_number	yes	full	proc
 type	/datum/outfit	/datum	code/datums/outfit.dm:18	base	datum_outfit	1	0
 proc	/datum/outfit	pre_equip	code/datums/outfit.dm:143	user,visuals_only	yes	full	proc root
 proc	/datum/outfit	post_equip	code/datums/outfit.dm:158	user,visuals_only	yes	full	proc root
@@ -14970,8 +14970,8 @@ proc	/datum/bt_node/ai_behavior	reset_tick_state	code/datums/ai/_ai_behavior.dm:
 type	/datum/bt_node/ai_behavior/throw_attack	/datum/bt_node/ai_behavior	code/datums/ai/_item_behaviors.dm:4	live	datum_bt_node_ai_behavior_throw_attack	1	0
 proc	/datum/bt_node/ai_behavior/throw_attack	perform	code/datums/ai/_item_behaviors.dm:12	seconds_per_tick,controller	yes	full	proc
 proc	/datum/bt_node/ai_behavior/throw_attack	on_throws_exhausted	code/datums/ai/_item_behaviors.dm:28	controller,throw_target,target_key,throw_count_key	yes	full	proc root
-type	/datum/bt_node/ai_behavior/throw_attack/cursed	/datum/bt_node/ai_behavior/throw_attack	code/datums/ai/cursed/cursed_behaviors.dm:4	inert	datum_bt_node_ai_behavior_throw_attack_cursed	0	0
-proc	/datum/bt_node/ai_behavior/throw_attack/cursed	on_throws_exhausted	code/datums/ai/cursed/cursed_behaviors.dm:4	controller,throw_target,target_key,throw_count_key	no	-	proc
+type	/datum/bt_node/ai_behavior/throw_attack/cursed	/datum/bt_node/ai_behavior/throw_attack	code/datums/ai/cursed/cursed_behaviors.dm:4	live	datum_bt_node_ai_behavior_throw_attack_cursed	1	0
+proc	/datum/bt_node/ai_behavior/throw_attack/cursed	on_throws_exhausted	code/datums/ai/cursed/cursed_behaviors.dm:4	controller,throw_target,target_key,throw_count_key	yes	full	proc
 type	/datum/bt_node/ai_behavior/throw_attack/haunted	/datum/bt_node/ai_behavior/throw_attack	code/datums/ai/hauntium/haunted_bt_nodes.dm:53	live	datum_bt_node_ai_behavior_throw_attack_haunted	1	0
 proc	/datum/bt_node/ai_behavior/throw_attack/haunted	perform	code/datums/ai/hauntium/haunted_bt_nodes.dm:58	seconds_per_tick,controller	yes	full	proc
 proc	/datum/bt_node/ai_behavior/throw_attack/haunted	on_throws_exhausted	code/datums/ai/hauntium/haunted_bt_nodes.dm:62	controller,throw_target,target_key,throw_count_key	yes	full	proc
@@ -16454,13 +16454,13 @@ type	/datum/ai_controller/basic_controller/cockroach/aggro	/datum/ai_controller/
 type	/datum/ai_controller/basic_controller/cockroach/glockroach	/datum/ai_controller/basic_controller/cockroach	code/modules/mob/living/basic/vermin/cockroach/cockroach_ai.dm:28	live	datum_ai_controller_basic_controller_cockroach_glockroach	0	0
 type	/datum/ai_controller/basic_controller/cockroach/mobroach	/datum/ai_controller/basic_controller/cockroach	code/modules/mob/living/basic/vermin/cockroach/cockroach_ai.dm:32	live	datum_ai_controller_basic_controller_cockroach_mobroach	0	0
 type	/datum/ai_controller/basic_controller/mothroach	/datum/ai_controller/basic_controller	code/modules/mob/living/basic/vermin/mothroach/mothroach_ai.dm:2	live	datum_ai_controller_basic_controller_mothroach	0	0
-type	/datum/ai_controller/cursed	/datum/ai_controller	code/datums/ai/cursed/cursed_controller.dm:9	inert	datum_ai_controller_cursed	0	0
-proc	/datum/ai_controller/cursed	TryPossessPawn	code/datums/ai/cursed/cursed_controller.dm:17	new_pawn	no	-	proc
-proc	/datum/ai_controller/cursed	UnpossessPawn	code/datums/ai/cursed/cursed_controller.dm:24		no	-	proc
-proc	/datum/ai_controller/cursed	on_throw_hit	code/datums/ai/cursed/cursed_controller.dm:29	source,hit_atom,throwing_datum,caught	no	-	proc root
-proc	/datum/ai_controller/cursed	on_equip	code/datums/ai/cursed/cursed_controller.dm:37	source,equipper,slot	no	-	proc root
-proc	/datum/ai_controller/cursed	try_equipping_to_target_slot	code/datums/ai/cursed/cursed_controller.dm:49	curse_victim,slot_already_in	no	-	proc root
-proc	/datum/ai_controller/cursed	what_a_horrible_night_to_have_a_curse	code/datums/ai/cursed/cursed_controller.dm:69		no	-	proc root
+type	/datum/ai_controller/cursed	/datum/ai_controller	code/datums/ai/cursed/cursed_controller.dm:9	live	datum_ai_controller_cursed	1	0
+proc	/datum/ai_controller/cursed	TryPossessPawn	code/datums/ai/cursed/cursed_controller.dm:17	new_pawn	yes	full	proc
+proc	/datum/ai_controller/cursed	UnpossessPawn	code/datums/ai/cursed/cursed_controller.dm:24		yes	full	proc
+proc	/datum/ai_controller/cursed	on_throw_hit	code/datums/ai/cursed/cursed_controller.dm:29	source,hit_atom,throwing_datum,caught	yes	full	proc root
+proc	/datum/ai_controller/cursed	on_equip	code/datums/ai/cursed/cursed_controller.dm:37	source,equipper,slot	yes	full	proc root
+proc	/datum/ai_controller/cursed	try_equipping_to_target_slot	code/datums/ai/cursed/cursed_controller.dm:49	curse_victim,slot_already_in	yes	full	proc root
+proc	/datum/ai_controller/cursed	what_a_horrible_night_to_have_a_curse	code/datums/ai/cursed/cursed_controller.dm:69		yes	full	proc root
 type	/datum/ai_controller/haunted	/datum/ai_controller	code/datums/ai/hauntium/haunted_controller.dm:3	live	datum_ai_controller_haunted	1	0
 proc	/datum/ai_controller/haunted	TryPossessPawn	code/datums/ai/hauntium/haunted_controller.dm:12	new_pawn	yes	full	proc
 proc	/datum/ai_controller/haunted	UnpossessPawn	code/datums/ai/hauntium/haunted_controller.dm:18		yes	full	proc
@@ -18317,17 +18317,17 @@ proc	/datum/component/cult_ritual_item	can_scribe_rune	code/datums/components/cu
 proc	/datum/component/cult_ritual_item	check_rune_turf	code/datums/components/cult_ritual_item.dm:450	target,cultist	no	-	proc root
 proc	/datum/component/cult_ritual_item	check_if_in_ritual_site	code/datums/components/cult_ritual_item.dm:473	cultist,cult_team,fail_if_last_site	no	-	proc root
 proc	/datum/component/cult_ritual_item	cleanup_shields	code/datums/components/cult_ritual_item.dm:493		no	-	proc root
-type	/datum/component/curse_of_hunger	/datum/component	code/datums/components/curse_of_hunger.dm:13	inert	datum_component_curse_of_hunger	0	0
-proc	/datum/component/curse_of_hunger	Initialize	code/datums/components/curse_of_hunger.dm:23	add_dropdel,max_health	no	-	proc
-proc	/datum/component/curse_of_hunger	RegisterWithParent	code/datums/components/curse_of_hunger.dm:31		no	-	proc
-proc	/datum/component/curse_of_hunger	UnregisterFromParent	code/datums/components/curse_of_hunger.dm:37		no	-	proc
-proc	/datum/component/curse_of_hunger	on_examine	code/datums/components/curse_of_hunger.dm:46	source,user,examine_list	no	-	proc root
-proc	/datum/component/curse_of_hunger	on_equip	code/datums/components/curse_of_hunger.dm:56	source,equipper,slot	no	-	proc root
-proc	/datum/component/curse_of_hunger	on_drop	code/datums/components/curse_of_hunger.dm:65	source,dropper	no	-	proc root
-proc	/datum/component/curse_of_hunger	the_curse_begins	code/datums/components/curse_of_hunger.dm:70	cursed	no	-	proc root
-proc	/datum/component/curse_of_hunger	the_curse_ends	code/datums/components/curse_of_hunger.dm:81	uncursed	no	-	proc root
-proc	/datum/component/curse_of_hunger	seek_new_target	code/datums/components/curse_of_hunger.dm:98		no	-	proc root
-proc	/datum/component/curse_of_hunger	process	code/datums/components/curse_of_hunger.dm:108	seconds_per_tick	no	-	proc
+type	/datum/component/curse_of_hunger	/datum/component	code/datums/components/curse_of_hunger.dm:13	live	datum_component_curse_of_hunger	1	0
+proc	/datum/component/curse_of_hunger	Initialize	code/datums/components/curse_of_hunger.dm:23	add_dropdel,max_health	yes	full	proc
+proc	/datum/component/curse_of_hunger	RegisterWithParent	code/datums/components/curse_of_hunger.dm:31		yes	full	proc
+proc	/datum/component/curse_of_hunger	UnregisterFromParent	code/datums/components/curse_of_hunger.dm:37		yes	full	proc
+proc	/datum/component/curse_of_hunger	on_examine	code/datums/components/curse_of_hunger.dm:46	source,user,examine_list	yes	full	proc root
+proc	/datum/component/curse_of_hunger	on_equip	code/datums/components/curse_of_hunger.dm:56	source,equipper,slot	yes	full	proc root
+proc	/datum/component/curse_of_hunger	on_drop	code/datums/components/curse_of_hunger.dm:65	source,dropper	yes	full	proc root
+proc	/datum/component/curse_of_hunger	the_curse_begins	code/datums/components/curse_of_hunger.dm:70	cursed	yes	full	proc root
+proc	/datum/component/curse_of_hunger	the_curse_ends	code/datums/components/curse_of_hunger.dm:81	uncursed	yes	full	proc root
+proc	/datum/component/curse_of_hunger	seek_new_target	code/datums/components/curse_of_hunger.dm:98		yes	full	proc root
+proc	/datum/component/curse_of_hunger	process	code/datums/components/curse_of_hunger.dm:108	seconds_per_tick	yes	full	proc
 type	/datum/component/curse_of_polymorph	/datum/component	code/datums/components/curse_of_polymorph.dm:7	inert	datum_component_curse_of_polymorph	0	0
 proc	/datum/component/curse_of_polymorph	Initialize	code/datums/components/curse_of_polymorph.dm:9	polymorph_type	no	-	proc
 proc	/datum/component/curse_of_polymorph	RegisterWithParent	code/datums/components/curse_of_polymorph.dm:15		no	-	proc
@@ -20452,31 +20452,31 @@ proc	/datum/component/transforming	set_active	code/datums/components/transformin
 proc	/datum/component/transforming	set_inactive	code/datums/components/transforming.dm:278	source	yes	full	proc root
 proc	/datum/component/transforming	clumsy_transform_effect	code/datums/components/transforming.dm:309	user	yes	full	proc root
 proc	/datum/component/transforming	on_sharpen	code/datums/components/transforming.dm:351	source,increment,max	yes	full	proc root
-type	/datum/component/trapdoor	/datum/component	code/datums/components/trapdoor.dm:14	inert	datum_component_trapdoor	0	0
-proc	/datum/component/trapdoor	Initialize	code/datums/components/trapdoor.dm:41	starts_open,trapdoor_turf_path,trapdoor_baseturfs,assembly,conspicuous,carried_decals,autoclose	no	-	proc
-proc	/datum/component/trapdoor	PostTransfer	code/datums/components/trapdoor.dm:68	new_parent	no	-	proc
-proc	/datum/component/trapdoor	is_under_shuttle	code/datums/components/trapdoor.dm:79		no	-	proc root
-proc	/datum/component/trapdoor	openspace_trapdoor_setup	code/datums/components/trapdoor.dm:85	trapdoor_turf_path,trapdoor_baseturfs	no	-	proc root
-proc	/datum/component/trapdoor	tile_trapdoor_setup	code/datums/components/trapdoor.dm:90		no	-	proc root
-proc	/datum/component/trapdoor	insert_trapdoor_skipover	code/datums/components/trapdoor.dm:99		no	-	proc root
-proc	/datum/component/trapdoor	RegisterWithParent	code/datums/components/trapdoor.dm:105		no	-	proc
-proc	/datum/component/trapdoor	UnregisterFromParent	code/datums/components/trapdoor.dm:118		no	-	proc
-proc	/datum/component/trapdoor	try_unlink	code/datums/components/trapdoor.dm:130	source,user,tool	no	-	proc root
-proc	/datum/component/trapdoor	try_link	code/datums/components/trapdoor.dm:143	source,user,tool	no	-	proc root
-proc	/datum/component/trapdoor	async_try_link	code/datums/components/trapdoor.dm:162	source,user,remote	no	-	proc root
-proc	/datum/component/trapdoor	async_try_unlink	code/datums/components/trapdoor.dm:177	source,user,tool	no	-	proc root
-proc	/datum/component/trapdoor	decal_detached	code/datums/components/trapdoor.dm:193	source,description,cleanable,directional,pic	no	-	proc root
-proc	/datum/component/trapdoor	reapply_all_decals	code/datums/components/trapdoor.dm:203		no	-	proc root
-proc	/datum/component/trapdoor	apply_decal	code/datums/components/trapdoor.dm:211	description,cleanable,directional,pic	no	-	proc root
-proc	/datum/component/trapdoor	on_link_requested	code/datums/components/trapdoor.dm:215	source,assembly	no	-	proc root
-proc	/datum/component/trapdoor	toggle_trapdoor	code/datums/components/trapdoor.dm:227	source	no	-	proc root
-proc	/datum/component/trapdoor	turf_changed_pre	code/datums/components/trapdoor.dm:237	source,path,new_baseturfs,flags,post_change_callbacks	no	-	proc root
-proc	/datum/component/trapdoor	carry_over_trapdoor	code/datums/components/trapdoor.dm:259	trapdoor_turf_path,trapdoor_baseturfs,conspicuous,assembly,new_turf	no	-	proc root
-proc	/datum/component/trapdoor	on_examine	code/datums/components/trapdoor.dm:267	source,user,examine_text	no	-	proc root
-proc	/datum/component/trapdoor	try_opening	code/datums/components/trapdoor.dm:280		no	-	proc root
-proc	/datum/component/trapdoor	try_closing	code/datums/components/trapdoor.dm:302		no	-	proc root
-proc	/datum/component/trapdoor	should_move_special	code/datums/components/trapdoor.dm:319	source	no	-	proc root
-proc	/datum/component/trapdoor	on_move_special	code/datums/components/trapdoor.dm:324	source,new_turf	no	-	proc root
+type	/datum/component/trapdoor	/datum/component	code/datums/components/trapdoor.dm:14	live	datum_component_trapdoor	1	0
+proc	/datum/component/trapdoor	Initialize	code/datums/components/trapdoor.dm:41	starts_open,trapdoor_turf_path,trapdoor_baseturfs,assembly,conspicuous,carried_decals,autoclose	yes	full	proc
+proc	/datum/component/trapdoor	PostTransfer	code/datums/components/trapdoor.dm:68	new_parent	yes	full	proc
+proc	/datum/component/trapdoor	is_under_shuttle	code/datums/components/trapdoor.dm:79		yes	full	proc root
+proc	/datum/component/trapdoor	openspace_trapdoor_setup	code/datums/components/trapdoor.dm:85	trapdoor_turf_path,trapdoor_baseturfs	yes	full	proc root
+proc	/datum/component/trapdoor	tile_trapdoor_setup	code/datums/components/trapdoor.dm:90		yes	full	proc root
+proc	/datum/component/trapdoor	insert_trapdoor_skipover	code/datums/components/trapdoor.dm:99		yes	full	proc root
+proc	/datum/component/trapdoor	RegisterWithParent	code/datums/components/trapdoor.dm:105		yes	full	proc
+proc	/datum/component/trapdoor	UnregisterFromParent	code/datums/components/trapdoor.dm:118		yes	full	proc
+proc	/datum/component/trapdoor	try_unlink	code/datums/components/trapdoor.dm:130	source,user,tool	yes	full	proc root
+proc	/datum/component/trapdoor	try_link	code/datums/components/trapdoor.dm:143	source,user,tool	yes	full	proc root
+proc	/datum/component/trapdoor	async_try_link	code/datums/components/trapdoor.dm:162	source,user,remote	yes	full	proc root
+proc	/datum/component/trapdoor	async_try_unlink	code/datums/components/trapdoor.dm:177	source,user,tool	yes	full	proc root
+proc	/datum/component/trapdoor	decal_detached	code/datums/components/trapdoor.dm:193	source,description,cleanable,directional,pic	yes	full	proc root
+proc	/datum/component/trapdoor	reapply_all_decals	code/datums/components/trapdoor.dm:203		yes	full	proc root
+proc	/datum/component/trapdoor	apply_decal	code/datums/components/trapdoor.dm:211	description,cleanable,directional,pic	yes	full	proc root
+proc	/datum/component/trapdoor	on_link_requested	code/datums/components/trapdoor.dm:215	source,assembly	yes	full	proc root
+proc	/datum/component/trapdoor	toggle_trapdoor	code/datums/components/trapdoor.dm:227	source	yes	full	proc root
+proc	/datum/component/trapdoor	turf_changed_pre	code/datums/components/trapdoor.dm:237	source,path,new_baseturfs,flags,post_change_callbacks	yes	full	proc root
+proc	/datum/component/trapdoor	carry_over_trapdoor	code/datums/components/trapdoor.dm:259	trapdoor_turf_path,trapdoor_baseturfs,conspicuous,assembly,new_turf	yes	full	proc root
+proc	/datum/component/trapdoor	on_examine	code/datums/components/trapdoor.dm:267	source,user,examine_text	yes	full	proc root
+proc	/datum/component/trapdoor	try_opening	code/datums/components/trapdoor.dm:280		yes	full	proc root
+proc	/datum/component/trapdoor	try_closing	code/datums/components/trapdoor.dm:302		yes	full	proc root
+proc	/datum/component/trapdoor	should_move_special	code/datums/components/trapdoor.dm:319	source	yes	full	proc root
+proc	/datum/component/trapdoor	on_move_special	code/datums/components/trapdoor.dm:324	source,new_turf	yes	full	proc root
 type	/datum/component/tree_climber	/datum/component	code/datums/components/tree_climber.dm:6	live	datum_component_tree_climber	1	0
 proc	/datum/component/tree_climber	Initialize	code/datums/components/tree_climber.dm:10	climbing_distance	yes	full	proc
 proc	/datum/component/tree_climber	RegisterWithParent	code/datums/components/tree_climber.dm:17		yes	full	proc
@@ -23951,9 +23951,9 @@ proc	/datum/element/curse_announcement	Detach	code/datums/elements/curse_announc
 proc	/datum/element/curse_announcement	on_equipped	code/datums/elements/curse_announcement.dm:38	cursed_item,equipper,slot	no	-	proc root
 proc	/datum/element/curse_announcement	on_pickup	code/datums/elements/curse_announcement.dm:43	cursed_item,grabber	no	-	proc root
 proc	/datum/element/curse_announcement	announce	code/datums/elements/curse_announcement.dm:47	cursed_item,cursed	no	-	proc root
-type	/datum/element/cursed	/datum/element	code/datums/elements/cursed.dm:8	inert	datum_element_cursed	0	0
-proc	/datum/element/cursed	Attach	code/datums/elements/cursed.dm:8	target,slot	no	-	proc
-proc	/datum/element/cursed	Detach	code/datums/elements/cursed.dm:19	source	no	-	proc
+type	/datum/element/cursed	/datum/element	code/datums/elements/cursed.dm:8	live	datum_element_cursed	1	0
+proc	/datum/element/cursed	Attach	code/datums/elements/cursed.dm:8	target,slot	yes	full	proc
+proc	/datum/element/cursed	Detach	code/datums/elements/cursed.dm:19	source	yes	full	proc
 type	/datum/element/damage_threshold	/datum/element	code/datums/elements/damage_threshold.dm:5	live	datum_element_damage_threshold	1	0
 proc	/datum/element/damage_threshold	Attach	code/datums/elements/damage_threshold.dm:10	target,threshold	yes	full	proc
 proc	/datum/element/damage_threshold	Detach	code/datums/elements/damage_threshold.dm:20	source	yes	full	proc
@@ -30876,10 +30876,10 @@ type	/datum/storage/tcg	/datum/storage	code/datums/storage/subtypes/others/cards
 proc	/datum/storage/tcg	New	code/datums/storage/subtypes/others/cards.dm:9	parent,max_slots,max_specific_storage,max_total_storage	yes	full	proc
 proc	/datum/storage/tcg	show_contents	code/datums/storage/subtypes/others/cards.dm:18	to_show	yes	full	proc
 proc	/datum/storage/tcg	hide_contents	code/datums/storage/subtypes/others/cards.dm:32	to_hide	yes	full	proc
-type	/datum/storage/carpskin_bag	/datum/storage	code/datums/storage/subtypes/others/carpskin_bag.dm:2	inert	datum_storage_carpskin_bag	0	0
-proc	/datum/storage/carpskin_bag	New	code/datums/storage/subtypes/others/carpskin_bag.dm:6	parent,max_slots,max_specific_storage,max_total_storage,rustle_sound,remove_rustle_sound	no	-	proc
-proc	/datum/storage/carpskin_bag	process_numerical_display	code/datums/storage/subtypes/others/carpskin_bag.dm:18		no	-	proc
-proc	/datum/storage/carpskin_bag	remove_single	code/datums/storage/subtypes/others/carpskin_bag.dm:46	removing,thing,remove_to_loc,silent	no	-	proc
+type	/datum/storage/carpskin_bag	/datum/storage	code/datums/storage/subtypes/others/carpskin_bag.dm:2	live	datum_storage_carpskin_bag	1	0
+proc	/datum/storage/carpskin_bag	New	code/datums/storage/subtypes/others/carpskin_bag.dm:6	parent,max_slots,max_specific_storage,max_total_storage,rustle_sound,remove_rustle_sound	yes	full	proc
+proc	/datum/storage/carpskin_bag	process_numerical_display	code/datums/storage/subtypes/others/carpskin_bag.dm:18		yes	full	proc
+proc	/datum/storage/carpskin_bag	remove_single	code/datums/storage/subtypes/others/carpskin_bag.dm:46	removing,thing,remove_to_loc,silent	yes	full	proc
 type	/datum/storage/extract_inventory	/datum/storage	code/datums/storage/subtypes/others/extract_inventory.dm:2	live	datum_storage_extract_inventory	1	0
 proc	/datum/storage/extract_inventory	New	code/datums/storage/subtypes/others/extract_inventory.dm:13	parent,max_slots,max_specific_storage,max_total_storage	yes	full	proc
 proc	/datum/storage/extract_inventory	processCubes	code/datums/storage/subtypes/others/extract_inventory.dm:27	user	yes	full	proc root
@@ -30931,11 +30931,11 @@ type	/datum/storage/drone	/datum/storage	code/datums/storage/subtypes/others/mis
 proc	/datum/storage/drone	New	code/datums/storage/subtypes/others/misc.dm:98	parent,max_slots,max_specific_storage,max_total_storage,rustle_sound,remove_rustle_sound	yes	full	proc
 proc	/datum/storage/drone	dump_content_at	code/datums/storage/subtypes/others/misc.dm:113	dest_object,dump_loc,user	yes	full	proc
 type	/datum/storage/basket	/datum/storage	code/datums/storage/subtypes/others/misc.dm:118	live	datum_storage_basket	0	0
-type	/datum/storage/basket/easter	/datum/storage/basket	code/datums/storage/subtypes/others/misc.dm:121	inert	datum_storage_basket_easter	0	0
-proc	/datum/storage/basket/easter	New	code/datums/storage/subtypes/others/misc.dm:121	parent,max_slots,max_specific_storage,max_total_storage,rustle_sound,remove_rustle_sound	no	-	proc
-proc	/datum/storage/basket/easter	handle_enter	code/datums/storage/subtypes/others/misc.dm:130	source,arrived	no	-	proc
-proc	/datum/storage/basket/easter	countEggs	code/datums/storage/subtypes/others/misc.dm:134	basket	no	-	proc root
-proc	/datum/storage/basket/easter	handle_exit	code/datums/storage/subtypes/others/misc.dm:139	source,gone	no	-	proc
+type	/datum/storage/basket/easter	/datum/storage/basket	code/datums/storage/subtypes/others/misc.dm:121	live	datum_storage_basket_easter	1	0
+proc	/datum/storage/basket/easter	New	code/datums/storage/subtypes/others/misc.dm:121	parent,max_slots,max_specific_storage,max_total_storage,rustle_sound,remove_rustle_sound	yes	full	proc
+proc	/datum/storage/basket/easter	handle_enter	code/datums/storage/subtypes/others/misc.dm:130	source,arrived	yes	full	proc
+proc	/datum/storage/basket/easter	countEggs	code/datums/storage/subtypes/others/misc.dm:134	basket	yes	full	proc root
+proc	/datum/storage/basket/easter	handle_exit	code/datums/storage/subtypes/others/misc.dm:139	source,gone	yes	full	proc
 type	/datum/storage/briefcase	/datum/storage	code/datums/storage/subtypes/others/misc.dm:145	live	datum_storage_briefcase	0	0
 type	/datum/storage/briefcase/gun	/datum/storage/briefcase	code/datums/storage/subtypes/others/misc.dm:148	live	datum_storage_briefcase_gun	1	0
 proc	/datum/storage/briefcase/gun	can_insert	code/datums/storage/subtypes/others/misc.dm:153	to_insert,user,messages,force	yes	full	proc
@@ -61282,7 +61282,7 @@ type	/obj/item/gun/ballistic/rifle/sks/chekhov	/obj/item/gun/ballistic/rifle/sks
 type	/obj/item/gun/ballistic/rifle/sks/empty	/obj/item/gun/ballistic/rifle/sks	code/modules/projectiles/guns/ballistic/rifle.dm:603	live	obj_item_gun_ballistic_rifle_sks_empty	0	0
 type	/obj/item/gun/ballistic/automatic	/obj/item/gun/ballistic	code/modules/projectiles/guns/ballistic/automatic.dm:2	live	obj_item_gun_ballistic_automatic	0	1
 type	/obj/item/gun/ballistic/automatic/c20r	/obj/item/gun/ballistic/automatic	code/modules/projectiles/guns/ballistic/automatic.dm:38	live	obj_item_gun_ballistic_automatic_c20r	1	0
-proc	/obj/item/gun/ballistic/automatic/c20r	add_bayonet_point	code/modules/projectiles/guns/ballistic/automatic.dm:51		yes	deferred	proc
+proc	/obj/item/gun/ballistic/automatic/c20r	add_bayonet_point	code/modules/projectiles/guns/ballistic/automatic.dm:51		yes	full	proc
 proc	/obj/item/gun/ballistic/automatic/c20r	update_overlays	code/modules/projectiles/guns/ballistic/automatic.dm:54		yes	full	proc
 proc	/obj/item/gun/ballistic/automatic/c20r	Initialize	code/modules/projectiles/guns/ballistic/automatic.dm:62	mapload	yes	full	proc
 type	/obj/item/gun/ballistic/automatic/c20r/sc_c20r	/obj/item/gun/ballistic/automatic/c20r	code/modules/awaymissions/mission_code/stationCollision.dm:51	inert	obj_item_gun_ballistic_automatic_c20r_sc_c20r	0	0
@@ -61356,7 +61356,7 @@ proc	/obj/item/gun/ballistic/automatic/proto	Initialize	code/modules/projectiles
 type	/obj/item/gun/ballistic/automatic/proto/unrestricted	/obj/item/gun/ballistic/automatic/proto	code/modules/projectiles/guns/ballistic/automatic.dm:35	live	obj_item_gun_ballistic_automatic_proto_unrestricted	0	0
 type	/obj/item/gun/ballistic/automatic/wt550	/obj/item/gun/ballistic/automatic	code/modules/projectiles/guns/ballistic/automatic.dm:67	live	obj_item_gun_ballistic_automatic_wt550	1	0
 proc	/obj/item/gun/ballistic/automatic/wt550	Initialize	code/modules/projectiles/guns/ballistic/automatic.dm:85	mapload	yes	full	proc
-proc	/obj/item/gun/ballistic/automatic/wt550	add_bayonet_point	code/modules/projectiles/guns/ballistic/automatic.dm:89		yes	deferred	proc
+proc	/obj/item/gun/ballistic/automatic/wt550	add_bayonet_point	code/modules/projectiles/guns/ballistic/automatic.dm:89		yes	full	proc
 type	/obj/item/gun/ballistic/automatic/smartgun	/obj/item/gun/ballistic/automatic	code/modules/projectiles/guns/ballistic/automatic.dm:93	live	obj_item_gun_ballistic_automatic_smartgun	1	0
 proc	/obj/item/gun/ballistic/automatic/smartgun	fire_sounds	code/modules/projectiles/guns/ballistic/automatic.dm:116		yes	full	proc
 type	/obj/item/gun/ballistic/automatic/mini_uzi	/obj/item/gun/ballistic/automatic	code/modules/projectiles/guns/ballistic/automatic.dm:121	live	obj_item_gun_ballistic_automatic_mini_uzi	0	0
@@ -62104,9 +62104,9 @@ proc	/obj/item/assembly	screwdriver_act	code/modules/assembly/assembly.dm:154	us
 proc	/obj/item/assembly	examine	code/modules/assembly/assembly.dm:162	user	yes	full	proc
 proc	/obj/item/assembly	ui_host	code/modules/assembly/assembly.dm:166	user	yes	full	proc
 proc	/obj/item/assembly	ui_state	code/modules/assembly/assembly.dm:174	user	yes	full	proc
-type	/obj/item/assembly/trapdoor	/obj/item/assembly	code/datums/components/trapdoor.dm:331	inert	obj_item_assembly_trapdoor	0	0
-proc	/obj/item/assembly/trapdoor	pulsed	code/datums/components/trapdoor.dm:344	pulser	no	-	proc
-proc	/obj/item/assembly/trapdoor	attempt_link_up	code/datums/components/trapdoor.dm:355		no	-	proc root
+type	/obj/item/assembly/trapdoor	/obj/item/assembly	code/datums/components/trapdoor.dm:331	live	obj_item_assembly_trapdoor	1	0
+proc	/obj/item/assembly/trapdoor	pulsed	code/datums/components/trapdoor.dm:344	pulser	yes	full	proc
+proc	/obj/item/assembly/trapdoor	attempt_link_up	code/datums/components/trapdoor.dm:355		yes	full	proc root
 type	/obj/item/assembly/control	/obj/item/assembly	code/modules/assembly/doorcontrol.dm:2	live	obj_item_assembly_control	1	0
 proc	/obj/item/assembly/control	Initialize	code/modules/assembly/doorcontrol.dm:18	mapload	yes	full	proc
 proc	/obj/item/assembly/control	add_context	code/modules/assembly/doorcontrol.dm:22	source,context,held_item,user	yes	full	proc
@@ -62134,8 +62134,8 @@ proc	/obj/item/assembly/control/massdriver	activate_stage2	code/modules/assembly
 proc	/obj/item/assembly/control/massdriver	activate_stage3	code/modules/assembly/doorcontrol.dm:201		yes	full	proc root
 type	/obj/item/assembly/control/igniter	/obj/item/assembly/control	code/modules/assembly/doorcontrol.dm:210	live	obj_item_assembly_control_igniter	1	0
 proc	/obj/item/assembly/control/igniter	activate	code/modules/assembly/doorcontrol.dm:216		yes	full	proc
-type	/obj/item/assembly/control/flasher	/obj/item/assembly/control	code/modules/assembly/doorcontrol.dm:231	live	obj_item_assembly_control_flasher	0	0
-proc	/obj/item/assembly/control/flasher	activate	code/modules/assembly/doorcontrol.dm:234		stub	not_translated	proc
+type	/obj/item/assembly/control/flasher	/obj/item/assembly/control	code/modules/assembly/doorcontrol.dm:231	live	obj_item_assembly_control_flasher	1	0
+proc	/obj/item/assembly/control/flasher	activate	code/modules/assembly/doorcontrol.dm:234		yes	full	proc
 type	/obj/item/assembly/control/crematorium	/obj/item/assembly/control	code/modules/assembly/doorcontrol.dm:246	live	obj_item_assembly_control_crematorium	1	0
 proc	/obj/item/assembly/control/crematorium	activate	code/modules/assembly/doorcontrol.dm:249		yes	full	proc
 type	/obj/item/assembly/control/ticket_machine	/obj/item/assembly/control	code/modules/paperwork/ticketmachine.dm:124	live	obj_item_assembly_control_ticket_machine	1	0
@@ -62443,18 +62443,18 @@ proc	/obj/item/assembly/wiremod	on_detached	code/modules/wiremod/shell/assembly.
 proc	/obj/item/assembly/wiremod	override_circuit_power_usage	code/modules/wiremod/shell/assembly.dm:60	source,power_to_use	yes	full	proc root
 proc	/obj/item/assembly/wiremod	examine	code/modules/wiremod/shell/assembly.dm:87	user	yes	full	proc
 proc	/obj/item/assembly/wiremod	screwdriver_act_secondary	code/modules/wiremod/shell/assembly.dm:92	user,tool	yes	full	proc
-type	/obj/item/trapdoor_remote	/obj/item	code/datums/components/trapdoor.dm:376	inert	obj_item_trapdoor_remote	0	0
-proc	/obj/item/trapdoor_remote	examine	code/datums/components/trapdoor.dm:385	user	no	-	proc
-proc	/obj/item/trapdoor_remote	screwdriver_act	code/datums/components/trapdoor.dm:402	user,tool	no	-	proc
-proc	/obj/item/trapdoor_remote	item_interaction	code/datums/components/trapdoor.dm:411	user,assembly,modifiers	no	-	proc
-proc	/obj/item/trapdoor_remote	attack_self	code/datums/components/trapdoor.dm:422	user,modifiers	no	-	proc
-proc	/obj/item/trapdoor_remote	item_ctrl_click	code/datums/components/trapdoor.dm:453	user	no	-	proc
-type	/obj/item/trapdoor_remote/preloaded	/obj/item/trapdoor_remote	code/datums/components/trapdoor.dm:468	inert	obj_item_trapdoor_remote_preloaded	0	0
-proc	/obj/item/trapdoor_remote/preloaded	Initialize	code/datums/components/trapdoor.dm:470	mapload	no	-	proc
-type	/obj/item/trapdoor_kit	/obj/item	code/datums/components/trapdoor.dm:476	inert	obj_item_trapdoor_kit	0	0
-proc	/obj/item/trapdoor_kit	Initialize	code/datums/components/trapdoor.dm:483	mapload	no	-	proc
-proc	/obj/item/trapdoor_kit	handle_openspace_click	code/datums/components/trapdoor.dm:487	target,user,modifiers	no	-	proc
-proc	/obj/item/trapdoor_kit	interact_with_atom	code/datums/components/trapdoor.dm:490	interacting_with,user,modifiers	no	-	proc
+type	/obj/item/trapdoor_remote	/obj/item	code/datums/components/trapdoor.dm:376	live	obj_item_trapdoor_remote	1	0
+proc	/obj/item/trapdoor_remote	examine	code/datums/components/trapdoor.dm:385	user	yes	full	proc
+proc	/obj/item/trapdoor_remote	screwdriver_act	code/datums/components/trapdoor.dm:402	user,tool	yes	full	proc
+proc	/obj/item/trapdoor_remote	item_interaction	code/datums/components/trapdoor.dm:411	user,assembly,modifiers	yes	full	proc
+proc	/obj/item/trapdoor_remote	attack_self	code/datums/components/trapdoor.dm:422	user,modifiers	yes	full	proc
+proc	/obj/item/trapdoor_remote	item_ctrl_click	code/datums/components/trapdoor.dm:453	user	yes	full	proc
+type	/obj/item/trapdoor_remote/preloaded	/obj/item/trapdoor_remote	code/datums/components/trapdoor.dm:468	live	obj_item_trapdoor_remote_preloaded	1	0
+proc	/obj/item/trapdoor_remote/preloaded	Initialize	code/datums/components/trapdoor.dm:470	mapload	yes	full	proc
+type	/obj/item/trapdoor_kit	/obj/item	code/datums/components/trapdoor.dm:476	live	obj_item_trapdoor_kit	1	0
+proc	/obj/item/trapdoor_kit	Initialize	code/datums/components/trapdoor.dm:483	mapload	yes	full	proc
+proc	/obj/item/trapdoor_kit	handle_openspace_click	code/datums/components/trapdoor.dm:487	target,user,modifiers	yes	full	proc
+proc	/obj/item/trapdoor_kit	interact_with_atom	code/datums/components/trapdoor.dm:490	interacting_with,user,modifiers	yes	full	proc
 type	/obj/item/offhand	/obj/item	code/datums/components/twohanded.dm:456	live	obj_item_offhand	1	0
 proc	/obj/item/offhand	Initialize	code/datums/components/twohanded.dm:464	mapload	yes	full	proc
 proc	/obj/item/offhand	Destroy	code/datums/components/twohanded.dm:468		yes	full	proc
@@ -65437,8 +65437,8 @@ proc	/obj/item/storage/backpack/duffelbag	attack_hand_secondary	code/game/object
 proc	/obj/item/storage/backpack/duffelbag	zipper_matches	code/game/objects/items/storage/dufflebags.dm:84	matching_value	yes	full	proc root
 proc	/obj/item/storage/backpack/duffelbag	set_zipper	code/game/objects/items/storage/dufflebags.dm:87	new_zip	yes	full	proc root
 proc	/obj/item/storage/backpack/duffelbag	on_speed_potioned	code/game/objects/items/storage/dufflebags.dm:104	source	yes	full	proc root
-type	/obj/item/storage/backpack/duffelbag/cursed	/obj/item/storage/backpack/duffelbag	code/game/objects/items/storage/dufflebags.dm:110	inert	obj_item_storage_backpack_duffelbag_cursed	0	0
-proc	/obj/item/storage/backpack/duffelbag/cursed	Initialize	code/game/objects/items/storage/dufflebags.dm:119	mapload	no	-	proc
+type	/obj/item/storage/backpack/duffelbag/cursed	/obj/item/storage/backpack/duffelbag	code/game/objects/items/storage/dufflebags.dm:110	live	obj_item_storage_backpack_duffelbag_cursed	1	0
+proc	/obj/item/storage/backpack/duffelbag/cursed	Initialize	code/game/objects/items/storage/dufflebags.dm:119	mapload	yes	full	proc
 type	/obj/item/storage/backpack/duffelbag/captain	/obj/item/storage/backpack/duffelbag	code/game/objects/items/storage/dufflebags.dm:124	live	obj_item_storage_backpack_duffelbag_captain	0	0
 type	/obj/item/storage/backpack/duffelbag/med	/obj/item/storage/backpack/duffelbag	code/game/objects/items/storage/dufflebags.dm:130	live	obj_item_storage_backpack_duffelbag_med	0	0
 type	/obj/item/storage/backpack/duffelbag/chief_medic	/obj/item/storage/backpack/duffelbag	code/game/objects/items/storage/dufflebags.dm:136	live	obj_item_storage_backpack_duffelbag_chief_medic	0	0
@@ -70369,7 +70369,7 @@ proc	/obj/item/grenade	screwdriver_act	code/game/objects/items/grenades/_grenade
 proc	/obj/item/grenade	multitool_act	code/game/objects/items/grenades/_grenade.dm:233	user,tool	yes	full	proc
 proc	/obj/item/grenade	change_det_time	code/game/objects/items/grenades/_grenade.dm:259	time	yes	full	proc root
 proc	/obj/item/grenade	attack_paw	code/game/objects/items/grenades/_grenade.dm:283	user,modifiers	yes	full	proc
-proc	/obj/item/grenade	hit_reaction	code/game/objects/items/grenades/_grenade.dm:286	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	stub	deferred	proc
+proc	/obj/item/grenade	hit_reaction	code/game/objects/items/grenades/_grenade.dm:286	owner,hitby,attack_text,final_block_chance,damage,attack_type,damage_type	yes	full	proc
 proc	/obj/item/grenade	ranged_interact_with_atom	code/game/objects/items/grenades/_grenade.dm:300	interacting_with,user,modifiers	yes	full	proc
 type	/obj/item/grenade/barrier	/obj/item/grenade	code/game/machinery/deployable.dm:150	live	obj_item_grenade_barrier	1	0
 proc	/obj/item/grenade/barrier	examine	code/game/machinery/deployable.dm:158	user	yes	full	proc
@@ -79013,14 +79013,14 @@ type	/obj/item/inducer/cyborg	/obj/item/inducer	code/game/objects/items/tools/in
 proc	/obj/item/inducer/cyborg	examine_hints	code/game/objects/items/tools/inducer.dm:258	user	yes	full	proc
 proc	/obj/item/inducer/cyborg	add_context	code/game/objects/items/tools/inducer.dm:270	source,context,held_item,user	yes	full	proc
 proc	/obj/item/inducer/cyborg	interact_with_atom	code/game/objects/items/tools/inducer.dm:273	interacting_with,user,modifiers	yes	full	proc
-type	/obj/item/spess_knife	/obj/item	code/game/objects/items/tools/spess_knife.dm:4	inert	obj_item_spess_knife	0	0
-proc	/obj/item/spess_knife	get_all_tool_behaviours	code/game/objects/items/tools/spess_knife.dm:27		no	-	proc
-proc	/obj/item/spess_knife	Initialize	code/game/objects/items/tools/spess_knife.dm:30	mapload	no	-	proc
-proc	/obj/item/spess_knife	attack_self	code/game/objects/items/tools/spess_knife.dm:44	user,modifiers	no	-	proc
-proc	/obj/item/spess_knife	pick_tool	code/game/objects/items/tools/spess_knife.dm:75		no	-	proc root
-proc	/obj/item/spess_knife	update_tool_parameters	code/game/objects/items/tools/spess_knife.dm:87		no	-	proc root
-proc	/obj/item/spess_knife	examine	code/game/objects/items/tools/spess_knife.dm:127	user	no	-	proc
-proc	/obj/item/spess_knife	update_icon_state	code/game/objects/items/tools/spess_knife.dm:135		no	-	proc
+type	/obj/item/spess_knife	/obj/item	code/game/objects/items/tools/spess_knife.dm:4	live	obj_item_spess_knife	1	0
+proc	/obj/item/spess_knife	get_all_tool_behaviours	code/game/objects/items/tools/spess_knife.dm:27		yes	full	proc
+proc	/obj/item/spess_knife	Initialize	code/game/objects/items/tools/spess_knife.dm:30	mapload	yes	full	proc
+proc	/obj/item/spess_knife	attack_self	code/game/objects/items/tools/spess_knife.dm:44	user,modifiers	yes	full	proc
+proc	/obj/item/spess_knife	pick_tool	code/game/objects/items/tools/spess_knife.dm:75		yes	full	proc root
+proc	/obj/item/spess_knife	update_tool_parameters	code/game/objects/items/tools/spess_knife.dm:87		yes	full	proc root
+proc	/obj/item/spess_knife	examine	code/game/objects/items/tools/spess_knife.dm:127	user	yes	full	proc
+proc	/obj/item/spess_knife	update_icon_state	code/game/objects/items/tools/spess_knife.dm:135		yes	full	proc
 type	/obj/item/nuke_core_container	/obj/item	code/game/objects/items/tools/theft_tools.dm:44	live	obj_item_nuke_core_container	1	0
 proc	/obj/item/nuke_core_container	Destroy	code/game/objects/items/tools/theft_tools.dm:53		yes	full	proc
 proc	/obj/item/nuke_core_container	load	code/game/objects/items/tools/theft_tools.dm:57	ncore,user	yes	full	proc root
@@ -79369,7 +79369,7 @@ proc	/obj/item/flamethrower	on_craft_completion	code/game/objects/items/weaponry
 proc	/obj/item/flamethrower	flame_turf	code/game/objects/items/weaponry/ranged/flamethrower.dm:208	turflist	yes	full	proc root
 proc	/obj/item/flamethrower	default_ignite	code/game/objects/items/weaponry/ranged/flamethrower.dm:227	target,release_amount	yes	full	proc root
 proc	/obj/item/flamethrower	Initialize	code/game/objects/items/weaponry/ranged/flamethrower.dm:241	mapload	yes	full	proc
-proc	/obj/item/flamethrower	intercepted_bullet_reaction	code/game/objects/items/weaponry/ranged/flamethrower.dm:271	holder,bullet	yes	skeleton	proc root
+proc	/obj/item/flamethrower	intercepted_bullet_reaction	code/game/objects/items/weaponry/ranged/flamethrower.dm:271	holder,bullet	yes	full	proc root
 proc	/obj/item/flamethrower	check_tank	code/game/objects/items/weaponry/ranged/flamethrower.dm:278		yes	full	proc root
 proc	/obj/item/flamethrower	instant_refill	code/game/objects/items/weaponry/ranged/flamethrower.dm:287		yes	full	proc root
 type	/obj/item/flamethrower/full	/obj/item/flamethrower	code/game/objects/items/weaponry/ranged/flamethrower.dm:265	live	obj_item_flamethrower_full	0	0
@@ -96373,7 +96373,7 @@ proc	/obj/effect/decal/cleanable	lazy_init_reagents	code/game/objects/effects/de
 proc	/obj/effect/decal/cleanable	init_reagents	code/game/objects/effects/decals/cleanable.dm:87	reagent,amount	yes	full	proc root
 proc	/obj/effect/decal/cleanable	item_interaction	code/game/objects/effects/decals/cleanable.dm:97	user,tool,modifiers	yes	full	proc
 proc	/obj/effect/decal/cleanable	can_bloodcrawl_in	code/game/objects/effects/decals/cleanable.dm:116		yes	full	proc root
-proc	/obj/effect/decal/cleanable	attackby	code/game/objects/effects/decals/cleanable.dm:126	weapon,user,modifiers,attack_modifiers	stub	deferred	proc
+proc	/obj/effect/decal/cleanable	attackby	code/game/objects/effects/decals/cleanable.dm:126	weapon,user,modifiers,attack_modifiers	yes	full	proc
 type	/obj/effect/decal/cleanable/crayon	/obj/effect/decal/cleanable	code/game/objects/effects/decals/crayon.dm:2	live	obj_effect_decal_cleanable_crayon	1	0
 proc	/obj/effect/decal/cleanable/crayon	Initialize	code/game/objects/effects/decals/crayon.dm:15	mapload,main,type,e_name,graf_rot,alt_icon,desc_override,color_strength	yes	full	proc
 proc	/obj/effect/decal/cleanable/crayon	NeverShouldHaveComeHere	code/game/objects/effects/decals/crayon.dm:43	here_turf	yes	full	proc
@@ -98766,8 +98766,8 @@ proc	/obj/effect/mapping_helpers/iannewyear	LateInitialize	code/modules/mapping/
 proc	/obj/effect/mapping_helpers/iannewyear	fireworks	code/modules/mapping/mapping_helpers.dm:1116		yes	full	proc root
 type	/obj/effect/mapping_helpers/airlock_note_placer	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1145	live	obj_effect_mapping_helpers_airlock_note_placer	1	0
 proc	/obj/effect/mapping_helpers/airlock_note_placer	LateInitialize	code/modules/mapping/mapping_helpers.dm:1152		yes	full	proc
-type	/obj/effect/mapping_helpers/trapdoor_placer	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1194	inert	obj_effect_mapping_helpers_trapdoor_placer	0	0
-proc	/obj/effect/mapping_helpers/trapdoor_placer	LateInitialize	code/modules/mapping/mapping_helpers.dm:1198		no	-	proc
+type	/obj/effect/mapping_helpers/trapdoor_placer	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1194	live	obj_effect_mapping_helpers_trapdoor_placer	1	0
+proc	/obj/effect/mapping_helpers/trapdoor_placer	LateInitialize	code/modules/mapping/mapping_helpers.dm:1198		yes	full	proc
 type	/obj/effect/mapping_helpers/circuit_spawner	/obj/effect/mapping_helpers	code/modules/mapping/mapping_helpers.dm:1218	inert	obj_effect_mapping_helpers_circuit_spawner	0	0
 proc	/obj/effect/mapping_helpers/circuit_spawner	Initialize	code/modules/mapping/mapping_helpers.dm:1227	mapload	no	-	proc
 proc	/obj/effect/mapping_helpers/circuit_spawner	spawn_circuit	code/modules/mapping/mapping_helpers.dm:1231		no	-	proc root

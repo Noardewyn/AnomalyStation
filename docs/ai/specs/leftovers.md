@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 30 | 226 | 190 | 0 | 0 | 5 | 451 |
-| `live-partial.txt` rows | 39 | 155 | 29 | 0 | 0 | 0 | 223 |
-| `not-translated.md` rows | 69 | 380 | 179 | 0 | 370 | 0 | 998 |
+| `Dm.Deferred` sites | 20 | 226 | 190 | 0 | 0 | 5 | 441 |
+| `live-partial.txt` rows | 36 | 155 | 29 | 0 | 0 | 0 | 220 |
+| `not-translated.md` rows | 58 | 380 | 180 | 0 | 370 | 0 | 988 |
 | inert types of PORT-CHECKLIST rows, D356's items | 1 | 7 | 1 | 0 | 0 | 0 | 9 |
-| All | 139 | 768 | 399 | 0 | 370 | 5 | 1681 |
+| All | 115 | 768 | 400 | 0 | 370 | 5 | 1658 |
 
-Counted after LO1 to LO18 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO19 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO19 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO20 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -77,7 +77,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO16 | Bodies and species: transformations, telekinesis, butchering, emotes (**done**, section 8) | 34 | 4 h | yes |
 | LO17 | Exosuits, bots and the AI (**done**, section 8) | 20 | 4 h | yes |
 | LO18 | Vehicles and riding: wheelchairs, skateboards, bicycles, the golf cart, the bots' riding (**done**, branch `lo18`: 0b69c9ae, 774ded9d and the vehicles commit) | 15 | 4 h | yes |
-| LO19 | Combat and items: projectiles, parries, rigs, assemblies, storages | 23 | 4 h | yes |
+| LO19 | Combat and items: projectiles, parries, rigs, assemblies, storages (**done**, section 8) | 23 | 4 h | yes |
 | LO20 | The world and effects: anomalies, hallucinations, lights, shuttles, cryo, bitrunning's domains | 35 | 4 h | yes |
 | LO23 | The leftovers of the ported antagonists' systems (traitor, nukies, malf AI) | 21 | 4 h | yes |
 | LO24 | The legacy skeleton stubs sweep | 2 rows (about 85 stubs) | 3 h | yes |
@@ -1085,3 +1085,24 @@ gold chair of `put_in_wheelchair` and the tram surfer award (the achievements, D
 (5), `SkateboardTests` (7), `GolfCartAndBikesTests` (8), each with a sweep over the types made live; server
 `WheelchairGameplayTests` (a joined player drags himself onto a chair and drives it with his keys) and `SkateboardGameplayTests`
 (a kickflip through the HUD button; the holodeck skate park's board).
+
+**LO19, combat and items (2026-12-02).** A shot that hits a man holding a grenade can set it off (15 %, a damaging projectile,
+not stamina) and bursts a held flamethrower's tank; the C-20r and the WT-550 take a knife as a bayonet and stab with it; the kinetic
+accelerator's bolt and the blown kiss are parriable projectiles (only the style meter, not ported, grants the miners' parry); a hitscan
+tracer that turned off a floor or ceiling draws each segment with its own line (`ShotGeometry.MarkPoint`). The trapdoor is whole
+(`datums/components/trapdoor.dm`: the remote links a trapdoor within four tiles, drops it open to the level below, shuts it after five
+seconds unless autoclose is off, a lattice jams it, a conspicuous one shows its black border; the parts kit and the mapped placer);
+the flasher button flashes its id's flashers; a jammed laser pointer blinks its user or itself away; a machine remote keeps its
+machine's window interactive at any range. A welder rigged with plasma blows up when switched on; a CQC user twists a touch spell
+back onto its caster; an item swung at a mess in combat mode stops there; the living duffel bag carries the curse of hunger
+(`curse_of_hunger.dm`, `elements/cursed.dm` and the cursed item AI whole: the bag sticks, makes its wearer clumsy and peaceful, eats
+the food it holds or he carries, bites him when there is none, and lets go, vomiting, when poisoned food has made it sick twice); the
+spess knife is whole (its radial unfolds a knife, screwdriver or wirecutters, now and then the wrong tool); the carpskin bag and the
+Easter basket have their storage kinds, and the storages' numbered view gets its entries (`datums/numbered_display.dm`, inert
+before: a numerically stacked storage listed no samples). Stale: the crate mimic's loot, the puzzle plates, the table slam signals
+(the table smash element sends them; a CQC slam breaks the table), the snail shell, the music tape box and the Easter basket among
+the storage types outside `items/storage/`. Never: tg's casing `spread()` (`_firing.dm:99`, nothing calls it; our reworked 3D spread
+is kept). Left in not-translated.md section 277: the wizard's duffel bag curse spell, the fantasy affix of hunger, the heretic's
+curio and void cloak pockets, the poster boy's box. No deviations (DV870-DV873 unused), no converter change. Tests: core
+`CombatItemLeftoverTests`, `TrapdoorTests`, `MachineButtonLeftoverTests`, `ItemAndStorageLeftoverTests` (each with a sweep over the
+types made live); server `HeldGrenadeAndBayonetGameplayTests` (a shot held grenade detonates, a bayonet fixed to a rifle).

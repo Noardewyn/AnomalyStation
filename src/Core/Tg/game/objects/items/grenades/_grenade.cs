@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M5x slice 4 (D149: C4, the one explosive of M5x, is a grenade): the grenade base. The suicide is translated; left in docs/ai/specs/live-partial.txt: the
-// fantasy bonuses (M10) and the projectile that sets off a held grenade (hit_reaction: projectiles, M6). The
+// fantasy bonuses (M10). The
 // grenade subtypes (flashbangs, chem and frag grenades, ...) stay inert with their own procs. The var block is generated.
 
 /**
@@ -311,6 +311,32 @@ public partial class obj_item_grenade : obj_item
     public override async DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
     {
         return await attack_hand(user, modifiers);
+    }
+
+    /// A shot that hits a man holding a grenade may set it off in his hand: the grenade takes the hit and goes off.
+    // tg: code/game/objects/items/grenades/_grenade.dm:286
+    public override async DmTask<object> hit_reaction(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null, string damage_type = null)
+    {
+        attack_text ??= "the attack";
+        final_block_chance ??= 0;
+        damage ??= 0;
+        attack_type ??= MELEE_ATTACK;
+        damage_type ??= BRUTE;
+        if (Dm.truthy(damage) && Dm.eq(attack_type, PROJECTILE_ATTACK) && damage_type != STAMINA && prob(15))
+        {
+            owner.visible_message(span_danger(I18n.T("[] hits []'s [], setting it off! What a shot!", attack_text, owner, this)));
+            turf source_turf = get_turf(this);
+            string logmsg = Dm.text("held a grenade detonated by a projectile ([]) at []", hitby, COORD(source_turf));
+            owner.log_message(logmsg, LOG_GAME);
+            owner.log_message(logmsg, LOG_VICTIM, log_globally: FALSE);
+            message_admins(Dm.text("A projectile ([]) detonated a grenade held by [] at []", hitby, key_name_admin(owner), ADMIN_COORDJMP(source_turf)));
+            await detonate();
+
+            if (!QDELETED(this)) // some grenades don't detonate but we want them destroyed
+                qdel(this);
+            return TRUE; //It hit the grenade, not them
+        }
+        return null;
     }
 
     // tg: code/game/objects/items/grenades/_grenade.dm:300

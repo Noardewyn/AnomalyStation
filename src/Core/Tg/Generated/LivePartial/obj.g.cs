@@ -216,19 +216,6 @@ public partial class obj_item_gun_magic
     }
 }
 
-// tg: code/modules/assembly/doorcontrol.dm:231
-public partial class obj_item_assembly_control_flasher
-{
-    // tg: code/modules/assembly/doorcontrol.dm:234
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> activate(mob activator = null)
-    {
-        Dm.NotTranslated("code/modules/assembly/doorcontrol.dm:234", "activate: the flasher controller (after the core version) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/game/objects/items/storage/storage.dm:2
 public partial class obj_item_storage
 {
@@ -321,15 +308,6 @@ public partial class obj_item_grenade
     public virtual void remove_grenade_fantasy_bonuses(object quality = null)
     {
         Dm.Deferred("code/game/objects/items/grenades/_grenade.dm:97", "remove_grenade_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-    }
-
-    // tg: code/game/objects/items/grenades/_grenade.dm:286
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public override DmTask<object> hit_reaction(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null, string damage_type = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/_grenade.dm:286", "hit_reaction: a projectile setting off a held grenade (the guns and grenades, after the core version; the projectile base is M7, D165) (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -1221,19 +1199,6 @@ public partial class obj_effect_decal_chempuff
     public override DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
     {
         Dm.Deferred("code/game/objects/effects/decals/chemspray.dm:24", "blob_act: blobs (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/effects/decals/cleanable.dm:2
-public partial class obj_effect_decal_cleanable
-{
-    // tg: code/game/objects/effects/decals/cleanable.dm:126
-    // STUB(M8): docs/ai/specs/live-partial.txt, section I1
-    [DmGeneratedStub]
-    public override DmTask<object> attackby(obj_item attacking_item = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
-    {
-        Dm.Deferred("code/game/objects/effects/decals/cleanable.dm:126", "attackby: a hit with an item on a mess (cleaning, with the chemistry of mops and sprays) (M8)");
         return DmTask<object>.FromResult(default);
     }
 }

@@ -74,6 +74,32 @@ public partial class obj_effect
     public float dm_shot_angle;
 }
 
+/// <summary>
+/// A hitscan shot's keypoint (tg's beam points, projectile.dm:1119-1139) keeps the line the shot flew on from it: a ricochet, a
+/// reflection or a bounce off a floor starts the line again, and the tracer segment that starts at the point is drawn with the line
+/// it had there, not the one it ends with.
+/// </summary>
+public partial class datum_point
+{
+    /// <summary>The point holds a line (the shot's was set when the point was made).</summary>
+    public bool dm_shot;
+
+    /// <summary>The line's start, absolute tile pixels east.</summary>
+    public float dm_origin_x;
+
+    /// <summary>The line's start, absolute tile pixels north.</summary>
+    public float dm_origin_y;
+
+    /// <summary>The height at the start, tile pixels.</summary>
+    public float dm_origin_h;
+
+    /// <summary>Height pixels per horizontal pixel.</summary>
+    public float dm_slope;
+
+    /// <summary>The shot's heading, degrees clockwise from north.</summary>
+    public float dm_shot_angle;
+}
+
 /// <summary>The 3D geometry of an aimed shot (D177).</summary>
 public static class ShotGeometry
 {
@@ -416,6 +442,9 @@ public static class ShotGeometry
         if (p.impact_effect_type != null && !Dm.truthy(p.hitscan))
             MarkImpact(p, Dm.@new(p.impact_effect_type, here, p.pixel_x, p.pixel_y) as atom);
         p.dm_slope = -p.dm_slope;
+        // a hitscan shot's tracer breaks at the bounce, as at a ricochet's turn (set_angle): the segment after it has the turned line
+        if (Dm.truthy(p.hitscan) && p.beam_points != null)
+            p.create_hitscan_point();
         // tg: impact()'s ricochet block (projectile.dm:487)
         p.on_ricochet(here);
         p.impacted = Dm.list();
@@ -503,6 +532,37 @@ public static class ShotGeometry
         fx.dm_origin_h = p.dm_origin_h;
         fx.dm_slope = p.dm_slope;
         fx.dm_shot_angle = Dm.num(p.angle);
+    }
+
+    /// <summary>A hitscan keypoint of <paramref name="p"/>: the line the shot flies on from it.</summary>
+    public static void MarkPoint(obj_projectile p, datum_point point)
+    {
+        if (point == null || !p.dm_shot)
+            return;
+        point.dm_shot = true;
+        point.dm_origin_x = p.dm_origin_x;
+        point.dm_origin_y = p.dm_origin_y;
+        point.dm_origin_h = p.dm_origin_h;
+        point.dm_slope = p.dm_slope;
+        point.dm_shot_angle = Dm.num(p.angle);
+    }
+
+    /// <summary>A tracer segment of <paramref name="p"/> that starts at <paramref name="from"/>: the line the shot had there.</summary>
+    public static void CopyLine(obj_projectile p, atom effect, datum_point from)
+    {
+        if (from == null || !from.dm_shot)
+        {
+            CopyLine(p, effect);
+            return;
+        }
+        if (effect is not obj_effect fx)
+            return;
+        fx.dm_shot = true;
+        fx.dm_origin_x = from.dm_origin_x;
+        fx.dm_origin_y = from.dm_origin_y;
+        fx.dm_origin_h = from.dm_origin_h;
+        fx.dm_slope = from.dm_slope;
+        fx.dm_shot_angle = from.dm_shot_angle;
     }
 
     /// <summary>How far to the side of a mech's heading its arms are, tile pixels (DV361: a mech fills its tile).</summary>

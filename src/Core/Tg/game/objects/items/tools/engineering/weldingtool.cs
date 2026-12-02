@@ -219,10 +219,14 @@ public partial class obj_item_weldingtool : obj_item
     // tg: code/game/objects/items/tools/engineering/weldingtool.dm:200
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        // if(reagents.spark_act(0, SPARK_ACT_ENCLOSED, banned_reagents = /datum/reagent/fuel) & SPARK_ACT_DESTRUCTIVE):
-        // a rigged welder (a reagent other than fuel in its tank) blowing up. Only refuelling and the open tank (the
-        // flamethrower screwdriver, M5; transfers, M8) put another reagent in, so spark_act always returns NONE in M4a.
-        Dm.Deferred("code/game/objects/items/tools/engineering/weldingtool.dm:201", "attack_self: reagents.spark_act, the rigged welder (reagent transfers, M8)");
+        // A rigged welder: a reagent other than fuel in its tank (plasma, for one) reacts to the spark of switching it on.
+        if (Dm.truthy(Dm.bitand(await ((datum_reagents)reagents).spark_act(0, SPARK_ACT_ENCLOSED, banned_reagents: typeof(datum_reagent_fuel)), SPARK_ACT_DESTRUCTIVE)))
+        {
+            message_admins(Dm.text("[] activated a rigged welder at [].", ADMIN_LOOKUPFLW(user), AREACOORD(user)));
+            user.log_message("activated a rigged welder", LOG_VICTIM);
+            qdel(this);
+            return null;
+        }
 
         switched_on(user);
         update_appearance();

@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: only the pill bottle's storage (M8 slice C), the crayon box's (gaps J3), the surgery tray's (gaps P1) and the portable
 // chem mixer's (gaps P5), the implant's (syndicate G3), the briefcase gun's (syndicate G4a), the dice bag's (gaps DE1); the test
-// tube rack's, the organ box's and the can ring's (gaps SR1); the toilet bong's (gaps ST5); the trading card binder's; the file's other storages come with
+// tube rack's, the organ box's and the can ring's (gaps SR1); the toilet bong's (gaps ST5); the trading card binder's; the Easter basket's; the file's other storages come with
 // their items.
 
 ///Surgery tray
@@ -302,5 +302,45 @@ public partial class datum_storage_toiletbong : datum_storage
     {
         await base.New(__extra);
         set_holdable(typeof(obj_item_food));
+    }
+}
+
+///Easter basket
+// tg: code/datums/storage/subtypes/others/misc.dm:121  (the Easter basket: eggs only, and the eggs show in it)
+public partial class datum_storage_basket_easter : datum_storage_basket
+{
+    // tg: code/datums/storage/subtypes/others/misc.dm:122
+    [DmParams("parent", "max_slots", "max_specific_storage", "max_total_storage", "rustle_sound", "remove_rustle_sound")]
+    public override async DmTask New(params object[] __extra)
+    {
+        await base.New(__extra);
+        set_holdable(Dm.list(
+            typeof(obj_item_food_egg),
+            typeof(obj_item_food_chocolateegg),
+            typeof(obj_item_food_boiledegg),
+            typeof(obj_item_surprise_egg)
+        ));
+    }
+
+    // tg: code/datums/storage/subtypes/others/misc.dm:131
+    public override void handle_enter(datum source = null, obj_item arrived = null)
+    {
+        base.handle_enter(source, arrived);
+        countEggs(source as obj_item_storage_basket_easter);
+    }
+
+    // tg: code/datums/storage/subtypes/others/misc.dm:135
+    public virtual void countEggs(obj_item_storage_basket_easter basket)
+    {
+        basket.cut_overlays();
+        basket.add_overlay("basket-grass");
+        basket.add_overlay(Dm.text("basket-egg[]", min(basket.contents.len, 5)));
+    }
+
+    // tg: code/datums/storage/subtypes/others/misc.dm:140
+    public override void handle_exit(datum source = null, obj_item gone = null)
+    {
+        base.handle_exit(source, gone);
+        countEggs(source as obj_item_storage_basket_easter);
     }
 }

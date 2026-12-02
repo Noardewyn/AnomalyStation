@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Shots set off held grenades, rifles take bayonets, trapdoors drop people a level, and the living duffel bag and the spess knife arrive.
 - Ride wheelchairs, skateboards (ollie, kickflip, grind), the scooter, wheelys, the bicycle, the speedbike and the golf cart, or an emagged ED-209.
 - Exosuits are built from their chassis step by step; carded AIs and MMIs pilot them, malf AIs seize them; their syringe guns and tasers work.
 - Bodies and species: meltdowns make corgis and crabs, pods grow people, telekinetics search cabinets, held shields block, golem shells wake, oozes grow.

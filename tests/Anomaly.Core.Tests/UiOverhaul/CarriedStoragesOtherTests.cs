@@ -290,38 +290,23 @@ public class CarriedStoragesOtherTests
     }
 
     [Fact]
-    public void ATrashBagWhoseOpeningThrewThenDeletedLeavesNoOpenStorageBehindOnTheNextStep()
+    public void ATrashBagOpenedThenDeletedLeavesNoOpenStorageBehindOnTheNextStep()
     {
-        // the port's show_contents sets active_storage, then throws in orient_storage for a numbered-stack storage (/datum/numbered_display/New is
-        // not translated), so she is not among the bag's is_using and its Destroy does not close it for her
+        // a numbered-stack storage opens (show_contents and orient_storage build its numbered displays), she is among its is_using, and its
+        // Destroy closes it for her
         var g = Build(9812);
         obj_item bag = Make<obj_item_storage_bag_trash>(g, 5, 3), tool = Make<obj_item_screwdriver>(g);
         Store(g, bag, tool);
-        Exception thrown = null;
-        g.R.In(() =>
-        {
-            try
-            {
-                Waiting.NoSleep(bag.atom_storage.open_storage(g.Alice));
-            }
-            catch (Exception e)
-            {
-                thrown = e;
-            }
-        });
-        Assert.NotNull(thrown); // the gap as it is today
+        g.R.In(() => Waiting.NoSleep(bag.atom_storage.open_storage(g.Alice)));
         Assert.Same(bag.atom_storage, g.R.In(() => g.Alice.active_storage));
-        Assert.Null(Other(g)); // not among its is_using: never listed
-        datum_storage stale = g.R.In(() => g.Alice.active_storage);
+        Assert.True(g.R.In(() => Dm.@in(g.Alice, bag.atom_storage.is_using)));
         g.R.In(() => qdel(bag));
         g.R.Step(1);
-        Assert.Null(stale.parent);
+        Assert.Null(g.R.In(() => g.Alice.active_storage));
         g.R.In(() => Waiting.Detach(g.Alice.Move(locate(4, 4, 1), NORTH)));
         g.R.Step(4);
         Assert.Equal(4f, g.R.In(() => Dm.num(g.Alice.y)));
         Assert.Null(g.R.In(() => g.Alice.active_storage));
-        g.R.In(() => Waiting.Detach(g.Alice.Move(locate(4, 3, 1), SOUTH)));
-        g.R.Step(4);
         g.R.AssertNoRuntimes();
     }
 

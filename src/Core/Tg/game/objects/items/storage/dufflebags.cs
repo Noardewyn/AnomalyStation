@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // The base duffel bag (M10x): zipped at spawn, unzipped by clicking it (attack_hand) or its action button, slower while open.
 // The vars, the type's defaults and the other duffel bag types' var blocks are generated; syndicate N2b (D316): the operatives'
 // ammunition, explosives, medical and firestarter bags; N3: the clown operatives' clown costume bag; gaps SR1 (D333): the other
-// bags' contents. Left: the living duffel bag (its curse_of_hunger component, not-translated.md section 208).
+// bags' contents; the living duffel bag (its curse of hunger is curse_of_hunger.cs).
 
 // tg: code/game/objects/items/storage/dufflebags.dm:1
 [DmPath("/obj/item/storage/backpack/duffelbag")]
@@ -148,6 +148,18 @@ public partial class obj_item_storage_backpack_duffelbag : obj_item_storage_back
     {
         // Don't need to touch the actual slowdown here, since the speed potion does it for us
         zip_slowdown = 0;
+    }
+}
+
+// tg: code/game/objects/items/storage/dufflebags.dm:109
+public partial class obj_item_storage_backpack_duffelbag_cursed : obj_item_storage_backpack_duffelbag
+{
+    // tg: code/game/objects/items/storage/dufflebags.dm:119
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddComponent(typeof(datum_component_curse_of_hunger), Dm.named("add_dropdel", TRUE)));
+        return dot;
     }
 }
 

@@ -2105,9 +2105,9 @@ public partial class obj_effect_mapping_helpers_airlock_note_placer
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1194
-[DmPath("/obj/effect/mapping_helpers/trapdoor_placer"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_trapdoor_placer : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1194 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/trapdoor_placer")]
+public partial class obj_effect_mapping_helpers_trapdoor_placer
 {
     // tg: code/modules/mapping/mapping_helpers.dm:1194
     public obj_effect_mapping_helpers_trapdoor_placer()

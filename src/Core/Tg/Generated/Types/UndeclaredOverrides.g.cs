@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 321 rows over 192 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 317 rows over 189 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -97,9 +97,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_gun_magic_midas_hand), "interact_with_atom_secondary"), // /obj/item/gun/magic/midas_hand (tg: code/modules/projectiles/guns/special/hand_of_midas.dm:40)
         (typeof(obj_item_gun_magic_midas_hand), "item_interaction"), // /obj/item/gun/magic/midas_hand (tg: code/modules/projectiles/guns/special/hand_of_midas.dm:78)
         (typeof(obj_item_gun_magic_midas_hand), "ranged_interact_with_atom_secondary"), // /obj/item/gun/magic/midas_hand (tg: code/modules/projectiles/guns/special/hand_of_midas.dm:45)
-        (typeof(obj_item_trapdoor_remote), "attack_self"), // /obj/item/trapdoor_remote (tg: code/datums/components/trapdoor.dm:422)
-        (typeof(obj_item_trapdoor_remote), "item_interaction"), // /obj/item/trapdoor_remote (tg: code/datums/components/trapdoor.dm:411)
-        (typeof(obj_item_trapdoor_kit), "interact_with_atom"), // /obj/item/trapdoor_kit (tg: code/datums/components/trapdoor.dm:490)
         (typeof(obj_item_food_grown_flower_poppy_blessed), "dropped"), // /obj/item/food/grown/flower/poppy/blessed (tg: code/modules/antagonists/heretic/items/blessed_poppy.dm:30)
         (typeof(obj_item_food_grown_flower_poppy_blessed), "equipped"), // /obj/item/food/grown/flower/poppy/blessed (tg: code/modules/antagonists/heretic/items/blessed_poppy.dm:24)
         (typeof(obj_item_food_grown_flower_poppy_blessed), "interact_with_atom"), // /obj/item/food/grown/flower/poppy/blessed (tg: code/modules/antagonists/heretic/items/blessed_poppy.dm:101)
@@ -171,7 +168,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_radio_headset_psyker), "dropped"), // /obj/item/radio/headset/psyker (tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:231)
         (typeof(obj_item_radio_headset_psyker), "equipped"), // /obj/item/radio/headset/psyker (tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:224)
         (typeof(obj_item_analyzer_hilbertsanalyzer), "interact_with_atom"), // /obj/item/analyzer/hilbertsanalyzer (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579)
-        (typeof(obj_item_spess_knife), "attack_self"), // /obj/item/spess_knife (tg: code/game/objects/items/tools/spess_knife.dm:44)
         (typeof(obj_item_hemostat_supermatter), "interact_with_atom"), // /obj/item/hemostat/supermatter (tg: code/game/objects/items/tools/theft_tools.dm:307)
         (typeof(obj_item_hemostat_supermatter), "throw_impact"), // /obj/item/hemostat/supermatter (tg: code/game/objects/items/tools/theft_tools.dm:319)
         (typeof(obj_item_throwing_star_stamina_ninja), "throw_impact"), // /obj/item/throwing_star/stamina/ninja (tg: code/modules/mod/modules/modules_ninja.dm:149)

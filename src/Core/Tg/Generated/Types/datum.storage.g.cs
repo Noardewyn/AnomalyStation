@@ -1509,9 +1509,9 @@ public partial class datum_storage_tcg
     }
 }
 
-// tg: code/datums/storage/subtypes/others/carpskin_bag.dm:2
-[DmPath("/datum/storage/carpskin_bag"), DmGeneratedOnly, DmInert]
-public partial class datum_storage_carpskin_bag : datum_storage
+// tg: code/datums/storage/subtypes/others/carpskin_bag.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/storage/carpskin_bag")]
+public partial class datum_storage_carpskin_bag
 {
     public float forced_pickup = 0; // tg: code/datums/storage/subtypes/others/carpskin_bag.dm:4
 
@@ -1800,9 +1800,9 @@ public partial class datum_storage_basket : datum_storage
     }
 }
 
-// tg: code/datums/storage/subtypes/others/misc.dm:121
-[DmPath("/datum/storage/basket/easter"), DmGeneratedOnly, DmInert]
-public partial class datum_storage_basket_easter : datum_storage_basket { }
+// tg: code/datums/storage/subtypes/others/misc.dm:121 (the var block of a hand-written class)
+[DmPath("/datum/storage/basket/easter")]
+public partial class datum_storage_basket_easter { }
 
 // tg: code/datums/storage/subtypes/others/misc.dm:145
 [DmPath("/datum/storage/briefcase"), DmGeneratedOnly]

@@ -948,9 +948,9 @@ public partial class obj_item_storage_backpack_duffelbag
     }
 }
 
-// tg: code/game/objects/items/storage/dufflebags.dm:110
-[DmPath("/obj/item/storage/backpack/duffelbag/cursed"), DmGeneratedOnly, DmInert]
-public partial class obj_item_storage_backpack_duffelbag_cursed : obj_item_storage_backpack_duffelbag
+// tg: code/game/objects/items/storage/dufflebags.dm:110 (the var block of a hand-written class)
+[DmPath("/obj/item/storage/backpack/duffelbag/cursed")]
+public partial class obj_item_storage_backpack_duffelbag_cursed
 {
     // tg: code/game/objects/items/storage/dufflebags.dm:110
     public obj_item_storage_backpack_duffelbag_cursed()

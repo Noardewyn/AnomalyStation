@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // Gaps J6 (D298): the file whole: the proto-kinetic accelerator, its bolt, the pressure rule (a quarter damage where
 // lavaland_equipment_pressure_check fails, so on the station's air; full damage in thin air and space), the modkits' base and every
 // modkit. Live-partial rows: the cyborg upgrade procs (AI and cyborgs), the screentip elements' rows stay where they were; gaps GU1
-// (D333): the fantasy bonuses (the fantasy component that calls them is not ported) and the seclight mount. The projectile's parry waits for its trait's source (the parry component stays inert).
+// (D333): the fantasy bonuses (the fantasy component that calls them is not ported) and the seclight mount. The projectile is parriable (parry.cs); only the style meter, not ported, grants the trait.
 
 // tg: code/modules/projectiles/guns/energy/kinetic_accelerator.dm:1
 public static partial class GlobalProcs
@@ -246,9 +246,8 @@ public partial class obj_projectile_kinetic : obj_projectile
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddComponent(/datum/component/parriable_projectile, parry_callback = CALLBACK(src, on_parry)): the mining parry; nothing in the
-        // port grants TRAIT_MINING_PARRYING yet (the component stays inert), so it is a row (not-translated.md 115)
-        Dm.Deferred("code/modules/projectiles/guns/energy/kinetic_accelerator.dm:217", "Initialize: AddComponent(/datum/component/parriable_projectile): the mining parry");
+        // the mining parry: a miner with TRAIT_MINING_PARRYING (the style meter's) clicks the shot's turf to hit it back
+        Waiting.NoSleep(AddComponent(typeof(datum_component_parriable_projectile), Dm.named("parry_callback", Dm.@new<datum_callback>(this, nameof(on_parry)))));
         return dot;
     }
 

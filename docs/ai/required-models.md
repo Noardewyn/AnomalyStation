@@ -510,6 +510,12 @@ sprite, a standing picture turned by its `dir`, until its model exists.
 - **Fishing toolbox and ammo boxes** (gaps SR1, `toolboxes/fishing.dm`, `toolboxes/weapons.dm`, `icons/obj/storage/toolbox.dmi` states
   `teal`, `ammobox`): the teal fishing tackle box and the military ammo can. Meanwhile the client draws tg's sprites (the other
   toolboxes' models are not made yet either).
+- **The living duffel bag** (leftovers LO19, `storage/dufflebags.dm:110`, `icons/obj/storage/backpack.dmi` and the worn
+  `icons/mob/clothing/back/backpack.dmi` state `duffel-curse`): the clown's cursed duffel bag with its teeth, on the floor and on a back.
+  Meanwhile the client draws tg's sprites.
+- **The Easter basket's eggs** (leftovers LO19, `storage/subtypes/others/misc.dm:121`, `icons/obj/storage/basket.dmi` overlays
+  `basket-grass` and `basket-egg0` to `basket-egg5`): the grass and up to five eggs in the wicker basket. Meanwhile the client draws
+  tg's overlays on the basket's sprite.
 
 ## Clothing leftovers
 
@@ -545,6 +551,9 @@ sprite, a standing picture turned by its `dir`, until its model exists.
 - **Melee weapons** (gaps WP1: `chainsaw.dm` `chainsaw` on and off, `chainsawdual`, the doomslayer's; `sabre.dm` `sabre`, the parsnip sabre; `katana.dm`; `chainofcommand.dm`; `baseball_bat.dm` `baseball_bat`, `baseball_bat_metal`, `baseball_bat_home`, `baseball_bat_brit`; `high_frequency_blade.dm`; `supermatter_sword.dm`; the stunsword, teleprods and nunchaku of `baton.dm`): Meanwhile tg's held sprites in 2D.
 - **Shields** (gaps WP1, `shields.dm`: the strobe shield `flashshield`, in hand `flashshield_flash` when it flashes, the ballistic shield `ballistic`): Meanwhile tg's sprites in 2D.
 - **Canes** (gaps WP1, `items/tools/medical/cane.dm`: `cane`, `stick`, the crutches `crutch_med` and `crutch_wood`, the white cane `cane_white` folded and extended): Meanwhile tg's sprites in 2D.
+- **The spess knife** (leftovers LO19, `tools/spess_knife.dm`, `icons/obj/tools.dmi` states `spess_knife`, `spess_knife_knife`,
+  `spess_knife_screwdriver`, `spess_knife_cutters` and the slips' `_wrench`, `_shovel`, `_saw`, `_rollingpin`; inhands `spess_knife`
+  and `spess_knife_unfolded`): a folding multi-tool, folded and with each tool out. Meanwhile the client draws tg's sprites.
 
 ## Toys
 

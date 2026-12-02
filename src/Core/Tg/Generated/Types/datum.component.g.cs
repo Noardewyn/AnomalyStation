@@ -1330,9 +1330,9 @@ public partial class datum_component_cult_ritual_item : datum_component
     public datum_weakref linked_action_ref; // tg: code/datums/components/cult_ritual_item.dm:19
 }
 
-// tg: code/datums/components/curse_of_hunger.dm:13
-[DmPath("/datum/component/curse_of_hunger"), DmGeneratedOnly, DmInert]
-public partial class datum_component_curse_of_hunger : datum_component
+// tg: code/datums/components/curse_of_hunger.dm:13 (the var block of a hand-written class)
+[DmPath("/datum/component/curse_of_hunger")]
+public partial class datum_component_curse_of_hunger
 {
     public object add_dropdel; // tg: code/datums/components/curse_of_hunger.dm:13
     public float awakened = 0; // tg: code/datums/components/curse_of_hunger.dm:15
@@ -4394,9 +4394,9 @@ public partial class datum_component_transforming
     public float transform_cooldown = 0; // tg: code/datums/components/transforming.dm:54
 }
 
-// tg: code/datums/components/trapdoor.dm:14
-[DmPath("/datum/component/trapdoor"), DmGeneratedOnly, DmInert]
-public partial class datum_component_trapdoor : datum_component
+// tg: code/datums/components/trapdoor.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/component/trapdoor")]
+public partial class datum_component_trapdoor
 {
     public obj_item_assembly_trapdoor assembly; // tg: code/datums/components/trapdoor.dm:16
     public object trapdoor_turf_path; // tg: code/datums/components/trapdoor.dm:18

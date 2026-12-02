@@ -54,7 +54,6 @@ Dm.Deferred	76	code/game/objects/items/charter.dm:60	B	2: admin: the charter's R
 Dm.Deferred	78	code/game/objects/items/plushes.dm:237	B	2: interface: achievements (SSachievements and its window; allowed by D359)		love: user.client.give_award(/datum/award/achievement/misc/rule8, user) (the achievements)	src/Core/Tg/game/objects/items/plushes.cs:273	
 Dm.Deferred	79	code/game/objects/items/cigarettes.dm:291	B	2: interface: achievements (SSachievements and its window; allowed by D359)		on_consume: cigarette_eaters and the achievement of 500 eaten cigarettes (awards not ported)	src/Core/Tg/game/objects/items/cigarettes.cs:294	
 Dm.Deferred	82	code/game/objects/items/puzzle_pieces.dm:266	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of a lit light (DEVIATION DV12)	src/Core/Tg/game/objects/items/puzzle_pieces.cs:248	
-Dm.Deferred	87	code/game/objects/items/hand_items.dm:582	A	parriable_projectile is live: the hand item's parry	parry	Initialize: AddComponent(/datum/component/parriable_projectile) (parrying, M10+)	src/Core/Tg/game/objects/items/hand_items.cs:696	LO19
 Dm.Deferred	88	code/game/objects/items/toys.dm:1759	B	2: interface: achievements (SSachievements and its window; allowed by D359)		process_end: user.client.get_award_status and give_award(/datum/award/score/intento_score): the achievements (D332)	src/Core/Tg/game/objects/items/toys.cs:1595	
 Dm.Deferred	89	code/game/objects/items/tcg/tcg_machines.dm:189	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_name_chaser: icon2html of the card's flat icon, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg_machines.cs:227	
 Dm.Deferred	90	code/game/objects/items/cardboard_cutouts.dm:40	B	3: species/outfits: the cutouts whose outfit or species is not live (DV372)		Dm.text("LateInitialize: the [] cutout (its outfit or species is not ported yet, DV372)", starting_cutout)	src/Core/Tg/game/objects/items/cardboard_cutouts.cs:54	
@@ -63,10 +62,8 @@ Dm.Deferred	96	code/game/objects/items/cards_ids.dm:271	B	2: interface: chat ico
 Dm.Deferred	97	code/game/objects/items/cards_ids.dm:274	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html of the card's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/cards_ids.cs:310	
 Dm.Deferred	98	code/game/objects/items/cards_ids.dm:2193	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_id_examine_strings: icon2html of the cardboard card's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/cards_ids.cs:2260	
 Dm.Deferred	99	code/game/objects/items/cards_ids.dm:2196	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html of the cardboard card's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/cards_ids.cs:2267	
-Dm.Deferred	103	code/game/objects/items/tools/engineering/weldingtool.dm:201	A	reagents' spark_act: the rigged welder	rigged items	attack_self: reagents.spark_act, the rigged welder (reagent transfers, M8)	src/Core/Tg/game/objects/items/tools/engineering/weldingtool.cs:222	LO19
 Dm.Deferred	104	code/game/objects/items/tcg/tcg.dm:65	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_name_chaser: icon2html of the card's flat icon, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg.cs:83	
 Dm.Deferred	105	code/game/objects/items/tcg/tcg.dm:69	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the card's picture for the chat (chat icons, M10+)	src/Core/Tg/game/objects/items/tcg/tcg.cs:92	
-Dm.Deferred	115	code/game/objects/items/weaponry/ranged/flamethrower.dm:243	A	bullet_intercepting is live: the flamethrower tank	projectile components	Initialize: AddComponent(/datum/component/bullet_intercepting, ...), the tank that stops a bullet and bursts (projectiles, after the core version)	src/Core/Tg/game/objects/items/weaponry/ranged/flamethrower.cs:326	LO19
 Dm.Deferred	118	code/game/objects/items/weaponry/melee/his_grace.dm:316	B	2: interface: achievements (SSachievements and its window; allowed by D359)		ascend: client.give_award(/datum/award/achievement/misc/ascension) (the achievements)	src/Core/Tg/game/objects/items/weaponry/melee/his_grace.cs:424	
 Dm.Deferred	124	code/game/objects/items/storage/wallets.dm:79	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the wallet's picture in chat (the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:117	
 Dm.Deferred	125	code/game/objects/items/storage/wallets.dm:83	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html of the wallet's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:125	
@@ -74,8 +71,6 @@ Dm.Deferred	129	code/game/objects/items/grenades/_grenade.dm:183	B	4: antag: her
 Dm.Deferred	132	code/game/objects/items/devices/transfer_valve.dm:276	B	4: antag: heretic (cosmic field)		merge_gases: a heretic's cosmic field near the valve makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:355	
 Dm.Deferred	133	code/game/objects/items/devices/geiger_counter.dm:111	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		scan: icon2html(src, user), the counter's icon in the chat line (chat icons, M10+)	src/Core/Tg/game/objects/items/devices/geiger_counter.cs:154	
 Dm.Deferred	135	code/game/objects/items/devices/lightreplacer.dm:384	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the bluespace firefly (DEVIATION DV12)	src/Core/Tg/game/objects/items/devices/lightreplacer.cs:486	
-Dm.Deferred	143	code/game/objects/items/devices/laserpointer.dm:112	A	do_teleport (teleporters are live, TP1): the jammed laser pointer	teleport helpers	item_interaction: do_teleport, the jammed lens's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)	src/Core/Tg/game/objects/items/devices/laserpointer.cs:103	LO19
-Dm.Deferred	144	code/game/objects/items/devices/laserpointer.dm:143	A	do_teleport: the jammed laser pointer	teleport helpers	item_interaction: do_teleport, the jammed crystal's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)	src/Core/Tg/game/objects/items/devices/laserpointer.cs:145	LO19
 Dm.Deferred	146	code/game/objects/items/devices/scanners/health_analyzer.dm:215	B	3: quirks: the analyzer's quirk lines		healthscan: the quirk lines (quirks, M10+)	src/Core/Tg/game/objects/items/devices/scanners/health_analyzer.cs:358	
 Dm.Deferred	150	code/game/objects/items/devices/scanners/gas_analyzer.dm:222	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		atmos_scan: icon2html(icon, ...), the target's icon in the chat line (chat icons, M10+)	src/Core/Tg/game/objects/items/devices/scanners/gas_analyzer.cs:306	
 Dm.Deferred	151	code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:446	A	the light floor is live: the disco floor colour	anomaly leftovers	transform_floor: the disco floor's random colour (the light floor, light_floor.dm, is not translated; M10+)	src/Core/Tg/game/objects/effects/anomalies/anomalies_dimensional_themes.cs:350	LO20
@@ -182,7 +177,6 @@ Dm.Deferred	279	code/modules/keybindings/bindings_client.dm:100	B	2: interface: 
 Dm.Deferred	280	code/modules/tgui/external.dm:107	B	2: interface: the game preferences (tgui layout)		ui_act: change_ui_state writes the tgui layout preference (the preferences, M10+)	src/Core/Tg/modules/tgui/external.cs:142	
 Dm.Deferred	281	code/modules/keybindings/setup.dm:14	C	the BYOND skin and hub (rules 13)		erase_all_macros: winget and winset of the skin's macros (the BYOND skin, not ported; the 3D client sends its key events itself)	src/Core/Tg/modules/keybindings/setup.cs:53	
 Dm.Deferred	282	code/modules/keybindings/setup.dm:34	C	the BYOND skin and hub (rules 13)		set_macros: winset of one skin macro (the BYOND skin, not ported; the 3D client sends its key events itself)	src/Core/Tg/modules/keybindings/setup.cs:75	
-Dm.Deferred	283	code/modules/tgui/states.dm:107	A	the machine remote is live: its controlled machine's ui distance	machine remote	shared_living_ui_distance: the machine remote's controlled machine (M10+)	src/Core/Tg/modules/tgui/states.cs:137	LO19
 Dm.Deferred	284	code/modules/lootpanel/search_object.dm:72	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		generate_icon: costly_icon2html, the item's whole appearance as an inline picture (the chat icons; the window draws the base icon file and state)	src/Core/Tg/modules/lootpanel/search_object.cs:83	
 Dm.Deferred	285	code/modules/security_levels/keycard_authentication.dm:178	C	logs, statistics and profiling (rules 13)		make_maint_all_access: the blackbox tally (statistics, M10+)	src/Core/Tg/modules/security_levels/keycard_authentication.cs:295	
 Dm.Deferred	286	code/modules/security_levels/keycard_authentication.dm:190	C	logs, statistics and profiling (rules 13)		revoke_maint_all_access: the blackbox tally (statistics, M10+)	src/Core/Tg/modules/security_levels/keycard_authentication.cs:318	
@@ -250,10 +244,7 @@ Dm.Deferred	391	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:570	
 Dm.Deferred	392	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:722	C	logs, statistics and profiling (rules 13)		setup_chamber_link: the mapping log of a missing sensor (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/air_alarm/_air_alarm.cs:898	
 Dm.Deferred	393	code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:725	C	logs, statistics and profiling (rules 13)		setup_chamber_link: the mapping log of a second sensor (AREACOORD, M10+)	src/Core/Tg/modules/atmospherics/machinery/air_alarm/_air_alarm.cs:904	
 Dm.Deferred	395	code/modules/lighting/lighting_area.dm:39	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		update_base_lighting: the area's base lighting overlays are lighting, not ported (D24, rules 13); area_has_base_lighting stays FALSE	src/Core/Tg/modules/lighting/lighting_area.cs:37	
-Dm.Deferred	396	code/modules/projectiles/guns/energy/kinetic_accelerator.dm:217	A	parriable_projectile is live: the mining parry	parry	Initialize: AddComponent(/datum/component/parriable_projectile): the mining parry	src/Core/Tg/modules/projectiles/guns/energy/kinetic_accelerator.cs:251	LO19
 Dm.Deferred	397	code/modules/projectiles/projectile.dm:809	C	2D field of view: the first-person view is its own FOV (presentation)		fire: play_fov_effect, the field-of-view flash of a shot (the FOV component, not in the port)	src/Core/Tg/modules/projectiles/projectile.cs:826	
-Dm.Deferred	398	code/modules/projectiles/guns/ballistic/automatic.dm:90	A	bayonet_attachable is live: the rifles' bayonets	projectile components	add_bayonet_point: AddComponent(/datum/component/bayonet_attachable, ...), the bayonet mount (M10+)	src/Core/Tg/modules/projectiles/guns/ballistic/automatic.cs:32	LO19
-Dm.Deferred	399	code/modules/projectiles/guns/ballistic/automatic.dm:52	A	bayonet_attachable is live	projectile components	add_bayonet_point: AddComponent(/datum/component/bayonet_attachable, ...), the bayonet mount (M10+)	src/Core/Tg/modules/projectiles/guns/ballistic/automatic.cs:42	LO19
 Dm.Deferred	401	code/modules/jobs/job_types/_job.dm:388	B	3: jobs: playtime rewards		pre_equip: the veteran's playtime reward cloak (playtime and preferences, M10+)	src/Core/Tg/modules/jobs/job_types/_job.cs:137	
 Dm.Deferred	402	code/modules/jobs/job_types/prisoner.dm:77	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		post_equip: the prison tattoos (SSpersistence, /datum/component/tattoo)	src/Core/Tg/modules/jobs/job_types/prisoner.cs:75	
 Dm.Deferred	403	code/modules/jobs/job_types/station_trait/veteran_advisor.dm:57	B	3: quirks: paraplegic		after_spawn: the paraplegic quirk and its wheelchair wait for the quirks	src/Core/Tg/modules/jobs/job_types/station_trait/veteran_advisor.cs:47	
@@ -402,7 +393,6 @@ Dm.Deferred	614	code/datums/minigames_menu.dm:64	B	2: minigames: deathmatch		dea
 Dm.Deferred	615	code/controllers/subsystem/movement/newtonian_movement.dm:11	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/movement/newtonian_movement.cs:40	
 Dm.Deferred	617	code/datums/chatmessage.dm:177	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		generate_image: the language's icon over the speaker's head (the chat spritesheet, section 76)	src/Core/Tg/datums/chatmessage.cs:135	
 Dm.Deferred	618	code/datums/martial/_martial.dm:46	B	2: admin: datum serialization		serialize_list: the datum serialization (datum.cs) (M10+)	src/Core/Tg/datums/martial/_martial.cs:24	
-Dm.Deferred	620	code/datums/martial/cqc.dm:43	A	touch spells are live: CQC's hand hit	martial leftovers	on_attackby: the touch spell's do_hand_hit on its caster (the touch spells are not ported)	src/Core/Tg/datums/martial/cqc.cs:56	LO19
 Dm.Deferred	621	code/datums/materials/basemats.dm:541	A	the fantasy component and affixes (mythril)	fantasy affixes	on_applied: AddComponent(/datum/component/fantasy) and TRAIT_INNATELY_FANTASTICAL_ITEM (the fantasy affixes)	src/Core/Tg/datums/materials/basemats.cs:347	LO25
 Dm.Deferred	622	code/datums/materials/basemats.dm:547	A	the fantasy component and affixes (mythril)	fantasy affixes	on_removed: REMOVE_TRAIT(TRAIT_INNATELY_FANTASTICAL_ITEM) and the fantasy component (the fantasy affixes)	src/Core/Tg/datums/materials/basemats.cs:355	LO25
 Dm.Deferred	623	code/datums/materials/_material.dm:265	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		setup_glow: the starlight of a transparent material turf over space (starlight, as space's own, D24 lighting pass)	src/Core/Tg/datums/materials/_material.cs:310	
@@ -475,7 +465,6 @@ live-partial	25	/obj/machinery/atmospherics vv_edit_var	B	2: admin: view variabl
 live-partial	26	/obj/structure/cable ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	27	/obj/structure/cable ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	29	/obj/effect/decal blob_act	B	4: antag: blob		a blob covering the decal deletes it (the blob, M10+)	src/Core/Tg/Generated/LivePartial	
-live-partial	30	/obj/effect/decal/cleanable attackby	A	cleaning is live: an item hitting a mess	cleaning	a hit with an item on a mess (cleaning, with the chemistry of mops and sprays)	src/Core/Tg/Generated/LivePartial	LO19
 live-partial	31	/obj/machinery/atmospherics/components get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	33	/obj/machinery/door/firedoor ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	34	/obj/machinery/airalarm get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
@@ -485,7 +474,6 @@ live-partial	40	/obj/item/storage apply_fantasy_bonuses	A	the fantasy component	
 live-partial	41	/obj/item/storage remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	51	/obj/machinery/button get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	52	/obj/machinery/button ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
-live-partial	53	/obj/item/assembly/control/flasher activate	A	the flasher button controller (flashes are live)	assemblies	the flasher controller (after the core version)	src/Core/Tg/Generated/LivePartial	LO19
 live-partial	56	/obj/item/stock_parts/power_store/cell ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	57	/obj/item/stock_parts/power_store/cell ninjadrain_charge	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	58	/datum/action/item_action vv_edit_var	B	2: admin: view variables		admin variable editing (the button icon component follows a VV edit)	src/Core/Tg/Generated/LivePartial	
@@ -495,7 +483,6 @@ live-partial	66	/obj/item/grenade apply_fantasy_bonuses	A	the fantasy component	
 live-partial	67	/obj/item/grenade remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	68	/obj/item/grenade apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	69	/obj/item/grenade remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	70	/obj/item/grenade hit_reaction	A	a projectile setting off a held grenade	projectile components	a projectile setting off a held grenade (the guns and grenades, after the core version; the projectile base is M7, D165)	src/Core/Tg/Generated/LivePartial	LO19
 live-partial	71	/obj/item/grenade/c4 apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	72	/obj/item/grenade/c4 remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	75	/mob/dead/observer CtrlClickOn	B	2: admin: the admin ghost's hotkeys		an admin observer's control click (the admin spawn hotkeys, admin tooling)	src/Core/Tg/Generated/LivePartial	
@@ -896,7 +883,6 @@ not-translated s33		`code/modules/vehicles/ridden.dm:76`, `vehicles/bicycle.dm:1
 not-translated s33		`code/modules/power/singularity/field_generator.dm:179`	B	4: antag: blob (field generator blob_act)				
 not-translated s33		`code/modules/shuttle/misc/special.dm:6-25`	B	3: offstation: special emergency shuttles (energycannon inert, wabbajack statue)				
 not-translated s34		`code/modules/projectiles/projectile.dm:809`	SITE	projectile.dm:809 site (FOV effect)				
-not-translated s34		`code/game/objects/items/grenades/_grenade.dm:286`, `code/game/objects/items/wea	A	grenade hit_reaction still a live-partial stub (flamethrower's translated)	held grenade shot		grenades/_grenade.dm:286; game/objects/items/grenades/_grenade.cs	LO19
 not-translated s34		`code/modules/mob/living/living.dm:3130`	B	4: martial arts (sleeping carp), antag: cult blocking (block_projectile_effects NotTranslated)				
 not-translated s35		`code/game/objects/items/devices/lightreplacer.dm:384`	SITE	lightreplacer.dm:384 site (emissive DV12)				
 not-translated s36		`code/modules/power/supermatter/supermatter.dm:367`, `:577`	SITE	supermatter.dm:367 site (achievement, ghost alert)				
@@ -931,14 +917,13 @@ not-translated s45		`code/modules/projectiles/projectile.dm:623` (`can_hit_targe
 not-translated s45		`code/_onclick/drag_drop.dm:128`, `:141`	B	2: HUD cursor work (mouse_pointer_icon of press/release)				
 not-translated s45		(BYOND's mouse)	C	3D client input: right/middle MouseDown not sent; no mechanic needs it				
 not-translated s45		`code/modules/projectiles/projectile.dm:934` (`process_movement`)	C	unreachable: no floor type has flags_ricochet (DV97)				
-not-translated s45		`code/modules/projectiles/projectile.dm:1192` (`generate_tracer`)	A	hitscan tracer segments before a ricochet drawn with the restarted line (ShotGeometry.CopyLine)	tracer bounce line		projectile.dm:1192; Infrastructure/ShotGeometry.cs	LO19
 not-translated s46		`code/game/objects/items/handcuffs.dm:227`	SITE	handcuffs.dm:227 site (screentips)				
 not-translated s46		`code/game/objects/items/handcuffs.dm`	A	handcuffs' fantasy bonuses still stubs; /datum/component/fantasy inert (leftover, D356); vv_edit_var waits for 2: admin 	fantasy affixes		handcuffs.dm:68; Generated/LivePartial (game/objects/items/handcuffs.cs)	LO25
 not-translated s46		`code/game/objects/items/weaponry/melee/baton.dm`	B	4: antag: traitor stealing objectives (baton fantasy bonuses translated)				
 not-translated s46		`code/datums/components/transforming.dm:169`	SITE	transforming.dm:169 site (detective scanner)				
 not-translated s47		`code/modules/projectiles/guns/magic/staff.dm:171`	B	4: antag: wizard staves (staff of healing inert)				
 not-translated s47		`code/modules/projectiles/gun.dm:525`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			gun.dm:525; modules/projectiles/gun.cs	
-not-translated s47		`code/modules/projectiles/ammunition/_firing.dm:99`	A	spread still NotTranslated; gaussian() is translated now	shot spread		ammunition/_firing.dm:99; modules/projectiles/ammunition/_firing.cs	LO19
+not-translated s47		`code/modules/projectiles/ammunition/_firing.dm:99`	C	never: nothing in tg calls the casing's spread(); the guns' spread is our own reworked 3D cone (ShotGeometry.Scatter), kept	shot spread		ammunition/_firing.dm:99; modules/projectiles/ammunition/_firing.cs	LO19
 not-translated s47		`code/modules/projectiles/guns/energy.dm:331`, `:574` (modules_ninja.dm)	B	2: admin VV; 4: antag: ninja (energy guns' vv_edit_var, ninjadrain_act)				
 not-translated s47		`code/game/gamemodes/objective_items.dm:374`, `:805`, `:840`	B	4: antag: traitor stealing objectives				
 not-translated s47		`code/game/machinery/recharger.dm:231`	C	DV12: recharger emissive overlay				
@@ -1125,7 +1110,6 @@ not-translated s110		`space_fauna/` `morph.dm`, `revenant/`, `space_dragon/`, `d
 not-translated s110		`modules/mob/living/basic/slime/`	B	2: other mobs' HUDs (player slime HUD and power display)				
 not-translated s110		`controllers/subsystem/minor_mapping.dm:63`, `:108`	SITE	minor_mapping.dm:63, :108 sites				
 not-translated s110		`datums/components/butchering.dm` recycler, mecha, wearable (a person's limb and the neck slice came with LO16)	SITE	butchering.dm recycler, mecha and wearable variants				
-not-translated s110		`code/game/objects/items/tools/spess_knife.dm:32`	A	partly stale (LO0): of the butchering hosts only the spess knife stays inert (types-index); the cutlass is live (LO10), the highlander is section 206's row, the cult's weapons the cult's	spess knife		spess_knife.dm:32; Generated/Types (inert)	LO19
 not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glu	B	3: creatures (the jungle leaper's riding comes with the leaper); the human riding is the fireman carry's (LO26); the bots' riding is live (LO18: riding_mob.cs mulebot, ed_bot)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	
 not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `gol	B	3: creatures (the jungle leaper's riding comes with the leaper); the human riding is the fireman carry's (LO26); the bots' riding is live (LO18: riding_mob.cs mulebot, ed_bot)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	
 not-translated s110		`space_fauna/carp/carp.dm:232`, `:244`, `:250`, `magicarp.dm`, `projectiles/proj	SITE	carp.dm:232, :244, :250 sites (Cayenne)				
@@ -1284,7 +1268,6 @@ not-translated s147		datums/martial/wrestling.dm (the Wrestling and its champion
 not-translated s147		cqc.dm:43	SITE					
 not-translated s147		plasma_fist.dm:109, :129	SITE					
 not-translated s147		plasma_fist.dm:100, :109, :129	SITE					
-not-translated s147		datums/martial/_martial.dm:308-311	A	table slams ported (gaps L1) but nothing sends COMSIG_LIVING_TABLE_(LIMB_)SLAMMING; only _martial.cs registers it	table slam signals		_martial.dm:308-311, tables_racks.dm slam procs; datums/martial/_martial.cs, tables_racks.cs	LO19
 not-translated s147		datums/martial/_martial.dm:46-53	SITE					
 not-translated s148		_nuclear_bomb.dm:600-604; nuclear_authentication_disk.dm:30	B	2: minimap (blips)				
 not-translated s148		_nuclear_bomb.dm:676	B	2: admin tools (SSlag_switch, inert)				
@@ -1448,13 +1431,8 @@ not-translated s203		structures/flora.dm:1144 (DV12)	SITE
 not-translated s204		controllers/subsystem/persistence/trophies.dm:78-89	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s204		library/random_books.dm:71-90	A	the library archive without tg's SQL table (D332, D356 (3); allowed by D359; a storage choice)	library archive			LO29
 not-translated s204		modules/basketball/controller.dm, basketball_map_loading.dm, basketball_teams.dm	B	2: minigames: basketball				
-not-translated s205		datums/components/trapdoor.dm:330-380	A	assemblies ported (gaps AS1); trapdoor component and trapdoor assembly inert	trapdoor		trapdoor.dm:330-380; datums/components/trapdoor.cs	LO19
 not-translated s206		items/granters/magic/ (the wizard's)	B	4: antag: wizard (spellbooks)				
 not-translated s207		crates_lockers/closet_see_inside.dm (the datum whole)	C	presentation: 2D see-inside images; first-person view by design				
-not-translated s207		abandoned_crates_loot.dm:126-136	A	crate mimic live (BR2); the mimic loot's crate still deletes itself	crate mimic		abandoned_crates_loot.dm:126-136; abandoned_crates_loot.cs	LO19
-not-translated s208		storage/dufflebags.dm:109-121	A	cursed duffel bag and the curse of hunger component inert	curse of hunger		dufflebags.dm:109-121, components/curse_of_hunger.dm; dufflebags.cs	LO19
-not-translated s208		datums/storage/subtypes/others/ (carpskin_bag.dm, fish_case.dm, misc.dm's Easter	A	storage kinds outside items/storage (carpskin bag and Easter basket live now; recount)	storage kinds		datums/storage/subtypes/others/; storage subtypes	LO19
-not-translated s208		species_types/snail.dm, events/holiday/easter.dm, heretic/items/unfathomable_cur	A	storage types outside items/storage (snail shell, Easter basket, tape box...); the heretic curio and hunters' gear are 4	storage kinds		snail.dm, easter.dm, ...; (generated)	LO19
 not-translated s209		neck/collar_bomb.dm	A	traitors and wires ported; collar bomb and its wires inert	collar bomb		neck/collar_bomb.dm, wires/collar_bomb.dm; (none yet)	LO23
 not-translated s209		clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm)	B	2: admin tools (admin and VV outfits); 3: offstation: CentCom ERT				
 not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass				
@@ -1489,7 +1467,6 @@ not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the
 not-translated s217		items/scrolls.dm	B	4: antag: wizard (teleport scroll)				
 not-translated s217		puzzle_pieces.dm:266	SITE					
 not-translated s217		puzzle_pieces.dm:186	C	DV529: an /image has no ref() in the shim				
-not-translated s217		pressureplates.dm:107- (/obj/item/pressure_plate/puzzle)	A	puzzle pieces (gaps OD1) ported since? recheck the puzzle plate's doors and hologrid	puzzle plates		pressureplates.dm:107-, puzzle_pieces.dm; pressureplates.cs	LO19
 not-translated s218		piggy_bank.dm:47, :64, :98	SITE					
 not-translated s218		dna_probe.dm:189-193	B	4: antag: space dragon (mob inert)				
 not-translated s219		mod_types.dm:23-25, mod_control.dm:109, :619 (TEMPORARY SEAM, D132; narrowed by 	B	4: antag: ninja (MOD modules)				

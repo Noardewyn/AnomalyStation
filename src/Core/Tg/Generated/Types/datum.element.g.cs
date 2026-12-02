@@ -655,9 +655,9 @@ public partial class datum_element_curse_announcement : datum_element
     }
 }
 
-// tg: code/datums/elements/cursed.dm:8
-[DmPath("/datum/element/cursed"), DmGeneratedOnly, DmInert]
-public partial class datum_element_cursed : datum_element { }
+// tg: code/datums/elements/cursed.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/element/cursed")]
+public partial class datum_element_cursed { }
 
 // tg: code/datums/elements/damage_threshold.dm:5 (the var block of a hand-written class)
 [DmPath("/datum/element/damage_threshold")]

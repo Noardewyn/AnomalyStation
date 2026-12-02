@@ -374,9 +374,9 @@ public partial class obj_item_assembly
     public float use_base_icon_for_holder = 0; // tg: code/modules/assembly/assembly.dm:32
 }
 
-// tg: code/datums/components/trapdoor.dm:331
-[DmPath("/obj/item/assembly/trapdoor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_assembly_trapdoor : obj_item_assembly
+// tg: code/datums/components/trapdoor.dm:331 (the var block of a hand-written class)
+[DmPath("/obj/item/assembly/trapdoor")]
+public partial class obj_item_assembly_trapdoor
 {
     public float search_cooldown = 0; // tg: code/datums/components/trapdoor.dm:336
     public float search_cooldown_time = 100; // tg: code/datums/components/trapdoor.dm:338
@@ -538,9 +538,9 @@ public partial class obj_item_assembly_control_igniter
     }
 }
 
-// tg: code/modules/assembly/doorcontrol.dm:231
-[DmPath("/obj/item/assembly/control/flasher"), DmGeneratedOnly]
-public partial class obj_item_assembly_control_flasher : obj_item_assembly_control
+// tg: code/modules/assembly/doorcontrol.dm:231 (the var block of a hand-written class)
+[DmPath("/obj/item/assembly/control/flasher")]
+public partial class obj_item_assembly_control_flasher
 {
     // tg: code/modules/assembly/doorcontrol.dm:231
     public obj_item_assembly_control_flasher()
@@ -1321,9 +1321,9 @@ public partial class obj_item_assembly_wiremod
     }
 }
 
-// tg: code/datums/components/trapdoor.dm:376
-[DmPath("/obj/item/trapdoor_remote"), DmGeneratedOnly, DmInert]
-public partial class obj_item_trapdoor_remote : obj_item
+// tg: code/datums/components/trapdoor.dm:376 (the var block of a hand-written class)
+[DmPath("/obj/item/trapdoor_remote")]
+public partial class obj_item_trapdoor_remote
 {
     public float trapdoor_cooldown = 0; // tg: code/datums/components/trapdoor.dm:380
     public float trapdoor_cooldown_time = 20; // tg: code/datums/components/trapdoor.dm:382
@@ -1346,9 +1346,9 @@ public partial class obj_item_trapdoor_remote : obj_item
     }
 }
 
-// tg: code/datums/components/trapdoor.dm:468
-[DmPath("/obj/item/trapdoor_remote/preloaded"), DmGeneratedOnly, DmInert]
-public partial class obj_item_trapdoor_remote_preloaded : obj_item_trapdoor_remote
+// tg: code/datums/components/trapdoor.dm:468 (the var block of a hand-written class)
+[DmPath("/obj/item/trapdoor_remote/preloaded")]
+public partial class obj_item_trapdoor_remote_preloaded
 {
     // tg: code/datums/components/trapdoor.dm:468
     protected internal override void dm_init_vars()
@@ -1358,9 +1358,9 @@ public partial class obj_item_trapdoor_remote_preloaded : obj_item_trapdoor_remo
     }
 }
 
-// tg: code/datums/components/trapdoor.dm:476
-[DmPath("/obj/item/trapdoor_kit"), DmGeneratedOnly, DmInert]
-public partial class obj_item_trapdoor_kit : obj_item
+// tg: code/datums/components/trapdoor.dm:476 (the var block of a hand-written class)
+[DmPath("/obj/item/trapdoor_kit")]
+public partial class obj_item_trapdoor_kit
 {
     public float in_use = 0; // tg: code/datums/components/trapdoor.dm:481
 
@@ -26097,9 +26097,9 @@ public partial class obj_item_inducer_cyborg
     }
 }
 
-// tg: code/game/objects/items/tools/spess_knife.dm:4
-[DmPath("/obj/item/spess_knife"), DmGeneratedOnly, DmInert]
-public partial class obj_item_spess_knife : obj_item
+// tg: code/game/objects/items/tools/spess_knife.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/spess_knife")]
+public partial class obj_item_spess_knife
 {
     public DmList options; // tg: code/game/objects/items/tools/spess_knife.dm:23
     public float wrong_tool_prob = 10; // tg: code/game/objects/items/tools/spess_knife.dm:25

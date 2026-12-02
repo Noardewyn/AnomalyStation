@@ -45,9 +45,9 @@ public partial class datum_bt_node_ai_behavior_throw_attack
     public object throw_count_key; // tg: code/datums/ai/_item_behaviors.dm:10
 }
 
-// tg: code/datums/ai/cursed/cursed_behaviors.dm:4
-[DmPath("/datum/bt_node/ai_behavior/throw_attack/cursed"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_throw_attack_cursed : datum_bt_node_ai_behavior_throw_attack { }
+// tg: code/datums/ai/cursed/cursed_behaviors.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/throw_attack/cursed")]
+public partial class datum_bt_node_ai_behavior_throw_attack_cursed { }
 
 // tg: code/datums/ai/hauntium/haunted_bt_nodes.dm:53 (the var block of a hand-written class)
 [DmPath("/datum/bt_node/ai_behavior/throw_attack/haunted")]

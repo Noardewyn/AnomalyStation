@@ -7019,9 +7019,9 @@ public partial class datum_movement_packet
     }
 }
 
-// tg: code/datums/numbered_display.dm:3
-[DmPath("/datum/numbered_display"), DmGeneratedOnly, DmInert]
-public partial class datum_numbered_display : datum
+// tg: code/datums/numbered_display.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/numbered_display")]
+public partial class datum_numbered_display
 {
     public obj_item sample_object; // tg: code/datums/numbered_display.dm:3
     public object number; // tg: code/datums/numbered_display.dm:4

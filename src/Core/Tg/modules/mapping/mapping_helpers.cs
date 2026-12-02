@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // (the locks, accesses, thresholds, sensor links and the surgery scrubbers); gaps G3 (D291): the APC helpers, the lights-off
 // helper, the dead body placer (its bodies deferred: the morgue is inert), Ian's birthday and new year helpers and the request
 // console helpers. The injectors and the file's other helpers stay inert (D112) until their milestones.
-// Gaps BR1 (D339): the baseturf helper (:6-46). The var blocks are generated (D111).
+// Gaps BR1 (D339): the baseturf helper (:6-46). The trapdoor placer (:1193). The var blocks are generated (D111).
 
 // Gaps BR1 (D339): the baseturf helper, the virtual domains lay their binary floor under every tile of their area
 // tg: code/modules/mapping/mapping_helpers.dm:6
@@ -1352,6 +1352,25 @@ public partial class obj_effect_mapping_helpers_airlock_note_placer : obj_effect
             return;
         }
         log_mapping(Dm.text("[] at [],[] could not find an airlock on current turf, cannot place paper note.", this, x, y));
+        qdel(this);
+    }
+}
+
+/// Makes the floor under it a hidden trapdoor (no overlay, no examine hint), opened by a trapdoor remote linked to it.
+// tg: code/modules/mapping/mapping_helpers.dm:1193
+public partial class obj_effect_mapping_helpers_trapdoor_placer : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1198
+    // set waitfor = FALSE (inherited from /atom/LateInitialize): the trapdoor component's setup changes the turf's baseturfs
+    public override void LateInitialize(params object[] __extra)
+    {
+        Waiting.WaitforFalse(LateInitialize__body());
+    }
+
+    private async DmTask LateInitialize__body()
+    {
+        turf component_target = get_turf(this);
+        await component_target.AddComponent(typeof(datum_component_trapdoor), Dm.named("starts_open", FALSE), Dm.named("conspicuous", FALSE));
         qdel(this);
     }
 }

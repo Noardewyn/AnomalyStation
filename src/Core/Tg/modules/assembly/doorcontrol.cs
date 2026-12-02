@@ -372,3 +372,24 @@ public partial class obj_item_assembly_control_igniter : obj_item_assembly_contr
         return null;
     }
 }
+
+// tg: code/modules/assembly/doorcontrol.dm:230
+public partial class obj_item_assembly_control_flasher : obj_item_assembly_control
+{
+    // tg: code/modules/assembly/doorcontrol.dm:234  (the brig's and the armory's flash buttons)
+    public override async DmTask<object> activate(mob activator = null)
+    {
+        if (Dm.truthy(cooldown))
+            return null;
+        cooldown = TRUE;
+        foreach (obj_machinery_flasher M in Dm.each_cast<obj_machinery_flasher>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_flasher))))
+        {
+            if (Dm.eq(M.id, id))
+                Waiting.Detach(M.flash()); // INVOKE_ASYNC(M, TYPE_PROC_REF(/obj/machinery/flasher, flash))
+        }
+
+        // VARSET_CALLBACK(src, cooldown, FALSE): see the GAP(lead) in the file header
+        _addtimer(Dm.@new<datum_callback>(this, nameof(cooldown__varset), FALSE), 5 * SECONDS, file: "code/modules/assembly/doorcontrol.dm", line: 242);
+        return null;
+    }
+}

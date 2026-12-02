@@ -592,7 +592,8 @@ public sealed partial class ReplicaWorld
             foreach (ReplicaEntity e in _world.Entities)
             {
                 EntityState s = e.State;
-                if (!s.HasPos || s.Id == exclude || s.Z != z || PostureBits.IsLying(s.Posture))
+                // DV892: a mob riding a mob (its mount, version 103) moves with its mount, whose capsule stands for both
+                if (!s.HasPos || s.Id == exclude || s.Z != z || PostureBits.IsLying(s.Posture) || s.Mount != 0)
                     continue;
                 int px = s.PosX, py = s.PosY;
                 if (_frameTick != long.MinValue && _world.TramTrips.Count > 0)

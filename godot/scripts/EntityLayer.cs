@@ -271,6 +271,19 @@ public partial class EntityLayer : Node3D
         _selfPublished = true;
     }
 
+    /// <summary>
+    /// DV890: how far the picture of the entity <paramref name="id"/> is raised on the mob it rides (metres, as last drawn), so the own eye rises
+    /// with a carried body; false when it rides none.
+    /// </summary>
+    public bool TryRiderLift(long id, out float metres)
+    {
+        metres = 0f;
+        if (!_entries.TryGetValue(id, out Entry e) || e.Mount == null)
+            return false;
+        metres = e.RiderLift;
+        return true;
+    }
+
     /// <summary>Places every entity at <paramref name="renderTick"/>.</summary>
     public void Update(double renderTick, double nowSeconds, long ownId, bool hideOwn, bool showNames)
     {
@@ -337,8 +350,11 @@ public partial class EntityLayer : Node3D
                 }
                 pointedAt = PointedEntry(e, pointX, pointY, pose.Z);
             }
+            // DV890: a mob riding a mob (version 103's mount) is drawn on it (RiderPose); its picture does not step
+            long mountId = e.Entity.IsMob() ? RiderPose.MountId(e.Entity.State) : 0;
+            e.Mount = mountId != 0 && _entries.TryGetValue(mountId, out Entry mountEntry) && mountEntry.Entity.IsMob() ? mountEntry : null;
             // DV434: a standing mob's picture steps as it moves over the ground
-            bool steps = e.Entity.IsMob() && !PostureBits.IsLying(pose.Posture) && !PostureBits.IsIncorporeal(pose.Posture);
+            bool steps = e.Entity.IsMob() && e.Mount == null && !PostureBits.IsLying(pose.Posture) && !PostureBits.IsIncorporeal(pose.Posture);
             if (steps && e.HasPose && deltaSeconds > 0)
                 (e.Walk ??= new WalkSway()).Step(Math.Sqrt((pose.X - e.Pose.X) * (pose.X - e.Pose.X) + (pose.Y - e.Pose.Y) * (pose.Y - e.Pose.Y)) * TileSpace.TileSize, deltaSeconds,
                     e.Entity.IsExosuit() ? WalkSway.ExosuitStepMetres : e.Entity.HasPos ? WalkSway.CapsuleStepMetres : WalkSway.TileStepMetres);
@@ -369,7 +385,7 @@ public partial class EntityLayer : Node3D
             }
             // DEVIATION(DV127): a body lying on a bed, a stretcher or a table lies on its top (by the tile it is drawn over, so a patient wheeled on a stretcher stays on it)
             // (a buckled one by its server tile, its bed's: drawn with the bed mid-step, the tile it is drawn over may not be the bed's yet)
-            else if (LieOn != null && e.Entity.IsMob() && PostureBits.IsLying(pose.Posture)
+            else if (LieOn != null && e.Entity.IsMob() && e.Mount == null && PostureBits.IsLying(pose.Posture)
                 && (PostureBits.IsBuckled(e.Entity.State.Posture)
                     ? LieOn(e.Entity.State.X, e.Entity.State.Y, e.Entity.State.Z, out float lieHeight)
                     : LieOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out lieHeight)))
@@ -377,8 +393,9 @@ public partial class EntityLayer : Node3D
                 position += new Vector3(0f, lieHeight, 0f);
                 e.LiesOnTop = true;
             }
-            // DEVIATION(DV154): a standing mob on a table, a crate or another structure he climbed stands on its top (tg's elevation)
-            else if (StandOn != null && e.Entity.IsMob() && !PostureBits.IsLying(pose.Posture) && !PostureBits.IsIncorporeal(pose.Posture)
+            // DEVIATION(DV154): a standing mob on a table, a crate or another structure he climbed stands on its top (tg's elevation); a rider
+            // (DV890), lying or not, is raised with his carrier's tile
+            else if (StandOn != null && e.Entity.IsMob() && (e.Mount != null || !PostureBits.IsLying(pose.Posture)) && !PostureBits.IsIncorporeal(pose.Posture)
                 && (e.Entity.Id != ownId || OwnCanStandOn?.Invoke() != false)
                 && StandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float standHeight))
                 position += new Vector3(0f, standHeight, 0f);
@@ -787,7 +804,7 @@ public partial class EntityLayer : Node3D
         byte yaw = e.Entity.IsMob() ? e.Facing.Update(lying, pose.Yaw, held: (pose.Posture & (PostureBits.Limp | PostureBits.Buckled)) != 0) : pose.Yaw;
         if (liesFlat || (!e.Entity.HasPos && !e.Entity.IsMob()) || !hasViewer) // a mob with an AI has no capsule, only its dir, and is seen from each side too (its yaw is the dir's)
             dir = pose.Dir == 0 ? ByondDir.South : pose.Dir;
-        else if (lying)
+        else if (lying && e.Mount == null) // DV890: a body carried over the shoulders shows the side its carrier shows (tg turns it to his dir)
             dir = BillboardMath.ChooseLyingDir(yaw, pose.X, pose.Y, viewerX, viewerY, Textures.Directions(tables, appearance), PostureBits.IsLimp(pose.Posture), lyingBuckled, turnedFaceUp);
         else if (PropKinds.IsItem(e.Entity.TypePath))
             dir = BillboardMath.ChooseSideDir(yaw, pose.X, pose.Y, viewerX, viewerY, Textures.Directions(tables, appearance));
@@ -867,7 +884,7 @@ public partial class EntityLayer : Node3D
         bool looseItem = !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath);
         e.Billboard.SetDepthRank(e.IsVisual ? DepthRank.Of(float.PositiveInfinity, e.Entity.Id) : DepthRank.Of(_tables.TryGetAppearance(own, out AppearanceEntry layered) ? layered.Layer : 0f, e.Entity.Id), !onMob && !looseItem);
         // the owner (2026-11-20): a lying body faces the eye as an item does, tilted back about its lowest pixels; a standing one turns about the vertical
-        e.Billboard.FacesEye = looseItem || lying && e.Entity.IsMob() && !e.IsVisual;
+        e.Billboard.FacesEye = looseItem || lying && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
         e.DrawnDir = dir;
         e.Billboard.Visible = true;
         // The root appearance's own pixel_x and pixel_y are not in the picture (M3 R2): they are the ground offset of the node's picture, east = +x,
@@ -907,6 +924,17 @@ public partial class EntityLayer : Node3D
             // across the view, at its drawn scale; its pixel_y stays a ground offset
             ground.X = 0f;
             across = root.PixelX * (TileSpace.TileSize / 32f) * scale;
+        }
+        e.RiderLift = 0f;
+        if (e.Mount != null && hasRoot && !e.IsVisual)
+        {
+            // DEVIATION(DV890): a rider on a mob: its frame raised as tg raises it over the carrier's, on a human behind him (RiderPose)
+            float m = TileSpace.TileSize / 32f * scale;
+            (float east, float north) = RiderPose.OnBack(e.Mount.Entity.TypePath) ? RiderPose.Back(pose.Dir, lying) : (root.PixelX, 0f);
+            int lift = RiderPose.LiftPixels(e.Billboard.BottomTrim, e.Mount.Billboard?.BottomTrim ?? 0, root.PixelY, root.PixelZ);
+            e.RiderLift = lift * m;
+            ground = new Vector3(east * m, e.RiderLift, -north * m);
+            across = 0f;
         }
         e.Billboard.ShiftAcross(across);
         if (liesFlat)
@@ -2482,6 +2510,8 @@ public partial class EntityLayer : Node3D
         /// <summary>Drawn on a resting slot (a closet's shelf): its own pixel offset is not used.</summary>
         public bool OnSlot;
         public bool LiesOnTop; // lying on a bed's or a table's top (DV127): tg's lying pixel_y is not its ground offset
+        public Entry Mount; // DV890: the mob it rides this frame (version 103), null for none
+        public float RiderLift; // DV890: how far its picture is raised on its mount (metres), 0 for none
 
         public ReplicaEntity Entity;
         public Node3D Node;

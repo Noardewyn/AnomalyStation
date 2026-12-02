@@ -5110,9 +5110,9 @@ public partial class datum_component_riding_creature
     }
 }
 
-// tg: code/datums/components/riding/riding_mob.dm:218
-[DmPath("/datum/component/riding/creature/human"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_creature_human : datum_component_riding_creature
+// tg: code/datums/components/riding/riding_mob.dm:218 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/creature/human")]
+public partial class datum_component_riding_creature_human
 {
     // tg: code/datums/components/riding/riding_mob.dm:218
     public datum_component_riding_creature_human()

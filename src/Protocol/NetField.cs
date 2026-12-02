@@ -144,8 +144,15 @@ public enum NetField : uint
     /// </summary>
     GasColour = 1 << 24,
 
-    /// <summary>The bits a change mask may hold (version 102): every field but <see cref="Id"/>, <see cref="Type"/> and <see cref="OwnMob"/>.</summary>
-    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight | GasColour,
+    /// <summary>
+    /// Version 103 (DV890): the world id of the mob this mob is buckled to (tg's <c>buckled</c> when it is a mob: a body carried over the
+    /// shoulders, a piggyback rider, a rider on a borg or a creature), 0 for none (<see cref="EntityState.Mount"/>). The client draws the rider
+    /// on that mob, and the rider's own eye rides with it.
+    /// </summary>
+    Mount = 1 << 25,
+
+    /// <summary>The bits a change mask may hold (version 103): every field but <see cref="Id"/>, <see cref="Type"/> and <see cref="OwnMob"/>.</summary>
+    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight | GasColour | Mount,
 
     /// <summary>Every field (version 34).</summary>
     All = Id | Type | Changeable | OwnMob,

@@ -68,6 +68,18 @@ public enum RadialExtra : byte
     /// (<see cref="LocomotionSeam.TurnAround"/>); a lying one has <see cref="TurnOver"/>.
     /// </summary>
     TurnAround = 14,
+
+    /// <summary>
+    /// DV891: the lying body the user holds in an aggressive grab lifted over his shoulders: tg's drag of that body onto oneself
+    /// (<c>/mob/living/carbon/human/mouse_buckle_handling</c>, human.dm:870, which starts <c>fireman_carry</c>).
+    /// </summary>
+    Carry = 15,
+
+    /// <summary>
+    /// DV891: oneself onto the back of the human who holds him in an aggressive grab: tg's drag of oneself onto that human
+    /// (<c>mouse_buckle_handling</c>, which starts <c>piggyback</c>).
+    /// </summary>
+    Piggyback = 16,
 }
 
 public static class RadialExtras
@@ -80,8 +92,9 @@ public static class RadialExtras
     /// (a thing he can buckle himself to, as tg's <c>is_user_buckle_possible</c> of a drag), Unbuckle (a thing with someone buckled to it,
     /// his active hand empty), Climb in or Climb on (a thing whose tg drop of him would take him, DV639, or an open closet, DV640), Climb (a climbable tg's drag would start climbing), Pull (a thing tg lets him pull) or Stop pulling (the thing he pulls), and Strip (a human whose strip menu
     /// tg's drag of him onto oneself would open: <c>should_strip</c> and <c>can_perform_action</c>), Offer item (slice E: a living mob tg's
-    /// <c>give</c> would offer his held item to, <see cref="CanOffer"/>), and Turn over (DV690: a lying carbon). Only for a movable on a turf next to
-    /// him (tg's <c>Adjacent</c>); none for a mob he would buckle to (tg's grabs, M9) or for himself. Before them (DV694): an own item's action
+    /// <c>give</c> would offer his held item to, <see cref="CanOffer"/>), Turn over (DV690: a lying carbon), and Carry and Piggyback (DV891: the
+    /// human carries, <see cref="CanCarry"/> and <see cref="CanPiggyback"/>). Only for a movable on a turf next to him (tg's <c>Adjacent</c>);
+    /// none for himself. Before them (DV694): an own item's action
     /// buttons, and the thing's tg verbs he could use on it where it is (<see cref="TargetVerbs"/>, an item of his inventory too). Called in the tick (the hover).
     /// </summary>
     public static List<(RadialExtra Kind, string Label)> Of(mob user, atom target)
@@ -136,8 +149,38 @@ public static class RadialExtras
             entries.Add((RadialExtra.Offer, OfferLabel));
         if (thing is mob_living lying && lying.dm_can_be_turned_over) // DEVIATION(DV690)
             entries.Add((RadialExtra.TurnOver, I18n.T("Turn over")));
+        // DEVIATION(DV891): the drags tg starts the carries with go onto the own sprite, which first person never shows
+        if (living is mob_living_carbon_human holder && thing is mob_living_carbon carried && CanCarry(holder, carried))
+            entries.Add((RadialExtra.Carry, CarryLabel));
+        if (thing is mob_living_carbon_human carrier && living is mob_living_carbon rider && CanPiggyback(rider, carrier))
+            entries.Add((RadialExtra.Piggyback, PiggybackLabel));
         return entries;
     }
+
+    /// <summary>The label of <see cref="RadialExtra.Carry"/>.</summary>
+    public static string CarryLabel => I18n.T("Carry");
+
+    /// <summary>The label of <see cref="RadialExtra.Piggyback"/>.</summary>
+    public static string PiggybackLabel => I18n.T("Piggyback");
+
+    /// <summary>
+    /// DV891: whether <paramref name="holder"/>'s drag of <paramref name="body"/> onto himself would start tg's fireman carry now, asked quietly:
+    /// the drag's checks (drag_drop.dm:27; the body's strip menu stays shut, as <c>should_strip</c> says no to a carrier, human_stripping.dm:26)
+    /// and <c>mouse_buckle_handling</c>'s way to <c>fireman_carry</c> (human.dm:870): he holds the body in an aggressive grab, is conscious, and
+    /// the body is a lying human that rides no one.
+    /// </summary>
+    public static bool CanCarry(mob_living_carbon_human holder, mob_living_carbon body)
+        => holder != body && holder.pulling == body && holder.grab_state == GRAB_AGGRESSIVE && !IS_UNCONSCIOUS_OR_CRIT(holder)
+            && body.buckled == null && Dm.truthy(holder.can_be_firemanned(body)) && ClimbIn.DragPasses(holder, body, holder);
+
+    /// <summary>
+    /// DV891: whether <paramref name="rider"/>'s drag of himself onto <paramref name="carrier"/> would start tg's piggyback now, asked quietly: the
+    /// drag's checks (<see cref="ClimbIn.DropPasses"/>) and <c>mouse_buckle_handling</c>'s way to <c>piggyback</c> (human.dm:870): the carrier
+    /// holds him in an aggressive grab and is conscious, and <c>can_piggyback</c> takes him; one who rides already is not offered it.
+    /// </summary>
+    public static bool CanPiggyback(mob_living_carbon rider, mob_living_carbon_human carrier)
+        => rider != carrier && carrier.pulling == rider && carrier.grab_state == GRAB_AGGRESSIVE && !IS_UNCONSCIOUS_OR_CRIT(carrier)
+            && rider.buckled == null && Dm.truthy(carrier.can_piggyback(rider)) && ClimbIn.DropPasses(rider, carrier);
 
     /// <summary>
     /// DV503, DV640, DV703: the radial's entry <paramref name="label"/> that is no click (<c>ContextHintAction.Extra</c>: Flip, a closet's Climb in) picked on <paramref name="target"/>: run only

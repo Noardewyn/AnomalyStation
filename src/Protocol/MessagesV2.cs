@@ -171,8 +171,9 @@ public static class PostureBits
     public const byte Incorporeal = 16;
 
     /// <summary>
-    /// Bit 5: buckled to an object (tg's <c>buckled</c>: a bed, a chair, a vehicle; not a mob): the client draws the mob where it draws that object, so
-    /// a dragged bed carries its patient (the owner, 2026-11-20: the patient trailed the bed and jumped onto it now and then).
+    /// Bit 5: buckled (tg's <c>buckled</c>): to an object (a bed, a chair, a vehicle), which the client draws the mob where it draws, so a dragged
+    /// bed carries its patient (the owner, 2026-11-20: the patient trailed the bed and jumped onto it now and then); or to a mob (DV890: a body
+    /// carried over the shoulders, a piggyback rider, a rider on a borg or a creature), which the client draws on that mob at tg's riding offsets.
     /// </summary>
     public const byte Buckled = 32;
 
@@ -196,7 +197,7 @@ public static class PostureBits
     /// <summary>The side a turned lying body lies on (<see cref="SideFixed"/>, <see cref="FaceUp"/>): true face up, false back up, null when not turned.</summary>
     public static bool? TurnedFaceUp(byte posture) => (posture & SideFixed) != 0 ? (posture & FaceUp) != 0 : null;
 
-    /// <summary>True when the byte says buckled to an object (<see cref="Buckled"/>).</summary>
+    /// <summary>True when the byte says buckled to an object or a mob (<see cref="Buckled"/>).</summary>
     public static bool IsBuckled(byte posture) => (posture & Buckled) != 0;
 
     /// <summary>True when the byte says incorporeal (<see cref="Incorporeal"/>).</summary>

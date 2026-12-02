@@ -214,6 +214,7 @@ internal static class Msg
             if ((e.Mask & NetField.Tram) != 0) Assert.Equal(e.Tram, a.Tram); // version 80
             if ((e.Mask & NetField.Flight) != 0) Assert.Equal(e.Flight, a.Flight); // version 81
             if ((e.Mask & NetField.GasColour) != 0) Assert.Equal(e.GasColour, a.GasColour); // version 102
+            if ((e.Mask & NetField.Mount) != 0) Assert.Equal(e.Mount, a.Mount); // version 103
         }
     }
 

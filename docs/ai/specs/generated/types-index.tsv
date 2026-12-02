@@ -20952,16 +20952,16 @@ proc	/datum/component/riding/creature	setup_abilities	code/datums/components/rid
 proc	/datum/component/riding/creature	remove_abilities	code/datums/components/riding/riding_mob.dm:190	rider	yes	full	proc root
 proc	/datum/component/riding/creature	riding_can_z_move	code/datums/components/riding/riding_mob.dm:202	movable_parent,direction,start,destination,z_move_flags,rider	yes	full	proc
 proc	/datum/component/riding/creature	handle_buckle	code/datums/components/riding/riding_mob.dm:233	rider	yes	full	proc
-type	/datum/component/riding/creature/human	/datum/component/riding/creature	code/datums/components/riding/riding_mob.dm:218	inert	datum_component_riding_creature_human	0	0
-proc	/datum/component/riding/creature/human	Initialize	code/datums/components/riding/riding_mob.dm:220	riding_mob,force,ride_check_flags	no	-	proc
-proc	/datum/component/riding/creature/human	RegisterWithParent	code/datums/components/riding/riding_mob.dm:243		no	-	proc
-proc	/datum/component/riding/creature/human	log_riding	code/datums/components/riding/riding_mob.dm:248	living_parent,rider	no	-	proc
-proc	/datum/component/riding/creature/human	vehicle_mob_unbuckle	code/datums/components/riding/riding_mob.dm:259	source,former_rider,force	no	-	proc
-proc	/datum/component/riding/creature/human	on_host_unarmed_melee	code/datums/components/riding/riding_mob.dm:267	source,target,proximity,modifiers	no	-	proc root
-proc	/datum/component/riding/creature/human	check_carrier_fall_over	code/datums/components/riding/riding_mob.dm:276	human_parent	no	-	proc root
-proc	/datum/component/riding/creature/human	get_rider_offsets_and_layers	code/datums/components/riding/riding_mob.dm:293	pass_index,offsetter	no	-	proc
-proc	/datum/component/riding/creature/human	get_parent_offsets_and_layers	code/datums/components/riding/riding_mob.dm:311		no	-	proc
-proc	/datum/component/riding/creature/human	force_dismount	code/datums/components/riding/riding_mob.dm:319	rider,throw_range,throw_speed,gentle	no	-	proc
+type	/datum/component/riding/creature/human	/datum/component/riding/creature	code/datums/components/riding/riding_mob.dm:218	live	datum_component_riding_creature_human	1	0
+proc	/datum/component/riding/creature/human	Initialize	code/datums/components/riding/riding_mob.dm:220	riding_mob,force,ride_check_flags	yes	full	proc
+proc	/datum/component/riding/creature/human	RegisterWithParent	code/datums/components/riding/riding_mob.dm:243		yes	full	proc
+proc	/datum/component/riding/creature/human	log_riding	code/datums/components/riding/riding_mob.dm:248	living_parent,rider	yes	full	proc
+proc	/datum/component/riding/creature/human	vehicle_mob_unbuckle	code/datums/components/riding/riding_mob.dm:259	source,former_rider,force	yes	full	proc
+proc	/datum/component/riding/creature/human	on_host_unarmed_melee	code/datums/components/riding/riding_mob.dm:267	source,target,proximity,modifiers	yes	full	proc root
+proc	/datum/component/riding/creature/human	check_carrier_fall_over	code/datums/components/riding/riding_mob.dm:276	human_parent	yes	full	proc root
+proc	/datum/component/riding/creature/human	get_rider_offsets_and_layers	code/datums/components/riding/riding_mob.dm:293	pass_index,offsetter	yes	full	proc
+proc	/datum/component/riding/creature/human	get_parent_offsets_and_layers	code/datums/components/riding/riding_mob.dm:311		yes	full	proc
+proc	/datum/component/riding/creature/human	force_dismount	code/datums/components/riding/riding_mob.dm:319	rider,throw_range,throw_speed,gentle	yes	full	proc
 type	/datum/component/riding/creature/cyborg	/datum/component/riding/creature	code/datums/components/riding/riding_mob.dm:332	live	datum_component_riding_creature_cyborg	1	0
 proc	/datum/component/riding/creature/cyborg	ride_check	code/datums/components/riding/riding_mob.dm:334	user,consequences	yes	full	proc
 proc	/datum/component/riding/creature/cyborg	get_rider_offsets_and_layers	code/datums/components/riding/riding_mob.dm:343	pass_index,offsetter	yes	full	proc
@@ -52593,12 +52593,12 @@ proc	/mob/living/carbon/human	vv_edit_var	code/modules/mob/living/carbon/human/h
 proc	/mob/living/carbon/human	vv_get_dropdown	code/modules/mob/living/carbon/human/human.dm:727		no	-	proc
 proc	/mob/living/carbon/human	vv_do_topic	code/modules/mob/living/carbon/human/human.dm:738	href_list	no	-	proc
 proc	/mob/living/carbon/human	limb_attack_self	code/modules/mob/living/carbon/human/human.dm:864		yes	full	proc
-proc	/mob/living/carbon/human	mouse_buckle_handling	code/modules/mob/living/carbon/human/human.dm:870	M,user	yes	partial	proc
-proc	/mob/living/carbon/human	can_piggyback	code/modules/mob/living/carbon/human/human.dm:885	target	yes	skeleton	proc root
-proc	/mob/living/carbon/human	can_be_firemanned	code/modules/mob/living/carbon/human/human.dm:888	target	yes	skeleton	proc root
-proc	/mob/living/carbon/human	fireman_carry	code/modules/mob/living/carbon/human/human.dm:891	target	yes	skeleton	proc root
-proc	/mob/living/carbon/human	piggyback	code/modules/mob/living/carbon/human/human.dm:935	target	yes	skeleton	proc root
-proc	/mob/living/carbon/human	is_buckle_possible	code/modules/mob/living/carbon/human/human.dm:951	target,force,check_loc	no	-	proc
+proc	/mob/living/carbon/human	mouse_buckle_handling	code/modules/mob/living/carbon/human/human.dm:870	M,user	yes	full	proc
+proc	/mob/living/carbon/human	can_piggyback	code/modules/mob/living/carbon/human/human.dm:885	target	yes	full	proc root
+proc	/mob/living/carbon/human	can_be_firemanned	code/modules/mob/living/carbon/human/human.dm:888	target	yes	full	proc root
+proc	/mob/living/carbon/human	fireman_carry	code/modules/mob/living/carbon/human/human.dm:891	target	yes	full	proc root
+proc	/mob/living/carbon/human	piggyback	code/modules/mob/living/carbon/human/human.dm:935	target	yes	full	proc root
+proc	/mob/living/carbon/human	is_buckle_possible	code/modules/mob/living/carbon/human/human.dm:951	target,force,check_loc	yes	full	proc
 proc	/mob/living/carbon/human	updatehealth	code/modules/mob/living/carbon/human/human.dm:960		yes	full	proc
 proc	/mob/living/carbon/human	get_exp_list	code/modules/mob/living/carbon/human/human.dm:968	minutes	yes	full	proc
 proc	/mob/living/carbon/human	add_eye_color_left	code/modules/mob/living/carbon/human/human.dm:973	color,color_priority,update_body	yes	full	proc root

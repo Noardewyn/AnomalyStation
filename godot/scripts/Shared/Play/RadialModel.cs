@@ -106,9 +106,9 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
         RadialKind.SwapHand => "exchange-alt",
         RadialKind.ThingsHere => "boxes",
         RadialKind.Cancel => "times",
-        RadialKind.DropSelf => ClimbsIn(Label) ? "sign-in-alt" : "chair",
+        RadialKind.DropSelf => ClimbsIn(Label) ? "sign-in-alt" : Label == PiggybackLabel ? "user-friends" : "chair",
         RadialKind.StopPulling => "unlink",
-        RadialKind.DropOntoSelf => "tshirt",
+        RadialKind.DropOntoSelf => Label == CarryLabel ? "people-carry" : "tshirt",
         RadialKind.Sleep => "bed",
         RadialKind.Succumb => "skull",
         RadialKind.Emote => "smile",
@@ -125,6 +125,13 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
         ("insert", "box"), ("put", "box"), ("place", "box"), ("load", "box"), ("toggle", "power-off"), ("turn", "power-off"),
         ("activate", "power-off"), ("examine", "eye"), ("look", "eye"), ("throw", "paper-plane"), ("fix", "wrench"), ("repair", "wrench"),
     };
+
+    // DV891: the server's Carry (a drop of the grabbed body onto oneself) and Piggyback (a drop of oneself onto the grabber), told apart from
+    // Strip and Buckle by their English labels (RadialExtras.cs), as InteractToSit tells Buckle
+    private const string CarryLabel = "Carry", PiggybackLabel = "Piggyback";
+
+    /// <summary>DV891: the server's Carry, a drop of the grabbed body onto oneself that lifts him (no strip window opens for it).</summary>
+    public bool Carries => Kind == RadialKind.DropOntoSelf && Label == CarryLabel;
 
     // DV639: the server's Climb in and Climb on (into a machine, a bin, a vehicle, a closet, onto a photocopier or a tray)
     private static bool ClimbsIn(string label) => label is "Climb in" or "Climb on";

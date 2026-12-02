@@ -540,7 +540,7 @@ public class StasisBedTests
     }
 
     [Fact]
-    public void APatientBuckledToABedInStasisIsNotLiftedByTheElevationButOneBuckledToAMobIs()
+    public void APatientBuckledToABedInStasisIsNotLiftedByTheElevationButOneRidingAMobIsAndByTheRide()
     {
         var g = Build(8918);
         mob_living_carbon_human pat = g.R.Dummy(BedX + 1, BedY);
@@ -562,7 +562,8 @@ public class StasisBedTests
             Waiting.NoSleep(rider.Move(locate(BedX, BedY, 1), WEST));
             Assert.Equal(6f, Lift(rider));
             Assert.True(Dm.truthy(Waiting.NoSleep(pat.buckle_mob(rider, force: TRUE, check_loc: FALSE))));
-            Assert.Equal(6f, Lift(rider));
+            // the elevation stays, and the human's riding component raises a standing rider 8 more pixels (riding_mob.dm)
+            Assert.Equal(14f, Lift(rider));
         });
         g.R.AssertNoRuntimes();
     }

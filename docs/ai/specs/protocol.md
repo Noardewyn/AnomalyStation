@@ -3623,3 +3623,24 @@ pipe in view and no new appearance. The client leaves the white overlay out of t
 (half a floor rank higher) in the entity's colour, fading to a new one over tg's 0.5 s (`MapRenderer.GasVisuals.cs`).
 
 Tests: `Integration/PipeGasAndWiresGameplayTests` (server); `Gaps/EngineeringMachineLeftoverTests` (core).
+
+## 107. Version 103 (DV890: the mob a mob rides)
+
+tg's riding draws a rider on the mob it is buckled to by pixel offsets (`riding.dm:177`, the rider's `pixel_z`): a body carried over the
+shoulders (`fireman_carry`, 12 pixels up with the lying offset undone), a piggyback rider (8 up, 6 behind an east or west facing carrier), a
+rider on a borg or a ridable creature. The posture byte's buckled bit (section 90 of version 90, DV573) is now set for a mob buckled to a mob
+too, but the client found a buckled mob's host by its tile, the newest object there; a carrier walks over tables, beds and machines, and
+another mob may stand on his tile, so the tile cannot name him. The mob ridden is a new entity field:
+
+```
+NetField.Mount (bit 25): the world id of the mob this mob is buckled to, 0 for none
+entity record: the extension byte's bit 64, then [varuint id] (never 0, never the entity itself)
+change record: [varuint id] (the change mask's last bit, after GasColour), 0 when it rides none now
+```
+
+The replicator reads it from `buckled` (`ReplicatedFields.WireMount`), polled with the posture. The client draws a mob with a mount at the
+mount's drawn spot (`PoseSource`), its picture raised by its `pixel_y` and `pixel_z` over the mount's and, on a human, moved back from the
+carrier's facing (`RiderPose`, `EntityLayer`); the own mob with a mount has its eye there too, so a carried player's view rides with his carrier
+instead of stepping from tile to tile with his snapped capsule (DV187). An object host stays the tile's (DV573).
+
+Tests: `Protocol/ProtocolV103MountTests`, `Replication/ReplicatorV2Tests` (server); `Client/Play/RiderPoseTests` (client).

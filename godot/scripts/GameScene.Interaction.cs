@@ -1476,8 +1476,8 @@ public partial class GameScene
             case RadialKind.DropOntoSelf:
                 // version 37 (D238): Strip, tg's drag of the mob onto oneself (the doll in first person) opens his strip window
                 if (_feed.OwnEntity != 0 && _session.Drop(new DragRelease(target, new ClickTarget(TargetKind.Entity, _feed.OwnEntity, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None, 255))
-                    && target.Kind == TargetKind.Entity)
-                    StripDropSent(target.Id); // slice 4D-1: tg's way of opening the strip window
+                    && target.Kind == TargetKind.Entity && !choice.Carries)
+                    StripDropSent(target.Id); // slice 4D-1: tg's way of opening the strip window (the Carry's drop lifts the body instead)
                 break;
             case RadialKind.Extra:
                 _session.ContextPick(target, choice.Label); // version 86 (DV503): the table's Flip; DV694: an item's action button

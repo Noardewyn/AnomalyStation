@@ -874,6 +874,13 @@ public sealed partial class Replicator : IReplicator
                 s.Posture = posture;
                 mask |= NetField.Posture;
             }
+            // version 103 (DV890): the mob it is buckled to, polled with the posture that says it is buckled
+            long mount = ReplicatedFields.WireMount(living);
+            if (mount != s.Mount)
+            {
+                s.Mount = mount;
+                mask |= NetField.Mount;
+            }
         }
 
         // A capsule mob's continuous position and yaw. Once an entity has been a capsule it keeps sending Pos (the tile centre
@@ -1065,6 +1072,7 @@ public sealed partial class Replicator : IReplicator
             Tram = s.Tram,
             Flight = s.Flight,
             GasColour = s.GasColour,
+            Mount = s.Mount,
         };
         if (s.Layer == 0 && _interest == null)
             _delta.Changed.Add(record);
@@ -1207,7 +1215,11 @@ public sealed partial class Replicator : IReplicator
         };
         s.PosX = s.X * MotionMath.SubunitsPerTile;
         s.PosY = s.Y * MotionMath.SubunitsPerTile;
-        if (movable is mob_living living) s.Posture = ReplicatedFields.WirePosture(living);
+        if (movable is mob_living living)
+        {
+            s.Posture = ReplicatedFields.WirePosture(living);
+            s.Mount = ReplicatedFields.WireMount(living); // version 103 (DV890)
+        }
         if (s.IsMob)
         {
             if (_locomotion.TryGetCapsule(_world, id, out MotionState state))
@@ -1330,6 +1342,7 @@ public sealed partial class Replicator : IReplicator
         Tram = s.Tram,
         Flight = s.Flight,
         GasColour = s.GasColour,
+        Mount = s.Mount,
     };
 
     private int SweepPerTick() => Math.Max(_minSweep, (_slotCount + _sweepDivisor - 1) / _sweepDivisor);
@@ -1670,10 +1683,10 @@ public sealed partial class Replicator : IReplicator
     {
         NetField.X, NetField.Y, NetField.Z, NetField.Dir, NetField.Name, NetField.GlideSize, NetField.LastMoveTick,
         NetField.Pos, NetField.Yaw, NetField.Posture, NetField.Appearance, NetField.Light, NetField.Flags, NetField.Flick, NetField.Animation,
-        NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight, NetField.GasColour,
+        NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight, NetField.GasColour, NetField.Mount,
     };
 
-    private const int StampCount = 22;
+    private const int StampCount = 23;
 
     private static int StampIndex(NetField field)
     {
@@ -1717,6 +1730,7 @@ public sealed partial class Replicator : IReplicator
         public TramRide Tram; // a tram platform's announced trip as last sent (version 80, DV403)
         public FlightArc Flight; // the free motion as last sent (version 81, DV416)
         public uint GasColour; // a pipe's gas colour as last sent, 0x01RRGGBB or 0 (version 102, DV822)
+        public long Mount; // the mob it is buckled to as last sent, 0 for none (version 103, DV890)
         public int MobListIndex; // position in the polled list, -1 for a non-mob
         public byte Layer; // version 22: 0 the shared body, 1 the observer layer (Replicator.Layer.cs)
         public int Area; // M10 slice C: the interest's index of the entity's area, -1 for none (Replicator.Interest.cs)

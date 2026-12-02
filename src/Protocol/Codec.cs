@@ -54,8 +54,8 @@ public static partial class Codec
     private const int MinTurfRunBytes = 2;
 
     // The most bytes one list item takes, for the size estimates (ids at 10 bytes, every count at its widest).
-    private const int MaxEntityStateFixedBytes = 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 1 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 5 + 10 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes;
-    private const int MaxEntityChangeFixedBytes = 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes;
+    private const int MaxEntityStateFixedBytes = 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 1 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 5 + 10 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10;
+    private const int MaxEntityChangeFixedBytes = 10 + 5 + 5 + 5 + 5 + 1 + 10 + 4 + 10 + 2 + 2 + 1 + 1 + 5 + MaxLightBytes + 1 + 10 + MaxShotBytes + MaxRideBytes + MaxTramBytes + MaxFlightBytes + 5 + 10;
     private const int MaxDespawnBytes = 10;
     private const int MaxTurfRunBytes = 5 + 5;
 
@@ -936,7 +936,7 @@ public static partial class Codec
             w.WriteSingle(e.GlideSize);
             WriteMoveTick(ref w, e.LastMoveTick, tick);
             CheckEntityFlags(e.Flags);
-            w.WriteByte((byte)((e.HasPos ? 1 : 0) | (e.Posture != 0 ? 2 : 0) | (e.Light.IsNone ? 0 : 4) | (e.Flags != EntityFlags.None ? 8 : 0) | (e.FlickAppearance.IsNone ? 0 : 16) | (e.Animation == null ? 0 : 32) | (e.IsVisual ? 64 : 0) | (e.Shot.HasValue || e.Door != null || !e.Ride.IsNone || !e.Tram.IsNone || !e.Flight.IsNone || e.GasColour != 0 ? 128 : 0)));
+            w.WriteByte((byte)((e.HasPos ? 1 : 0) | (e.Posture != 0 ? 2 : 0) | (e.Light.IsNone ? 0 : 4) | (e.Flags != EntityFlags.None ? 8 : 0) | (e.FlickAppearance.IsNone ? 0 : 16) | (e.Animation == null ? 0 : 32) | (e.IsVisual ? 64 : 0) | (e.Shot.HasValue || e.Door != null || !e.Ride.IsNone || !e.Tram.IsNone || !e.Flight.IsNone || e.GasColour != 0 || e.Mount != 0 ? 128 : 0)));
             if (e.HasPos)
             {
                 WritePos(ref w, e.PosX, e.PosY);
@@ -962,8 +962,8 @@ public static partial class Codec
                 WriteVisHost(ref w, e.VisHost, e.Id);
             else if (e.VisHost != 0)
                 throw Bad("an entity that is no visual has a visual's host");
-            if (e.Shot.HasValue || e.Door != null || !e.Ride.IsNone || !e.Tram.IsNone || !e.Flight.IsNone || e.GasColour != 0)
-                w.WriteByte((byte)((e.Shot.HasValue ? EntityExtShot : 0) | (e.Door != null ? EntityExtDoor : 0) | (e.Ride.IsNone ? 0 : EntityExtRide) | (e.Tram.IsNone ? 0 : EntityExtTram) | (e.Flight.IsNone ? 0 : EntityExtFlight) | (e.GasColour == 0 ? 0 : EntityExtGasColour))); // version 43, 77, 80, 81, 102
+            if (e.Shot.HasValue || e.Door != null || !e.Ride.IsNone || !e.Tram.IsNone || !e.Flight.IsNone || e.GasColour != 0 || e.Mount != 0)
+                w.WriteByte((byte)((e.Shot.HasValue ? EntityExtShot : 0) | (e.Door != null ? EntityExtDoor : 0) | (e.Ride.IsNone ? 0 : EntityExtRide) | (e.Tram.IsNone ? 0 : EntityExtTram) | (e.Flight.IsNone ? 0 : EntityExtFlight) | (e.GasColour == 0 ? 0 : EntityExtGasColour) | (e.Mount == 0 ? 0 : EntityExtMount))); // version 43, 77, 80, 81, 102, 103
             if (e.Shot.HasValue)
                 WriteShot(ref w, e.Shot.Value);
             if (e.Door != null)
@@ -976,6 +976,8 @@ public static partial class Codec
                 WriteFlight(ref w, e.Flight, tick);
             if (e.GasColour != 0)
                 WriteGasColour(ref w, e.GasColour);
+            if (e.Mount != 0)
+                WriteMount(ref w, e.Mount, e.Id);
         }
     }
 
@@ -1050,7 +1052,7 @@ public static partial class Codec
             if ((flags & 64) != 0)
                 visHost = ReadVisHost(ref r, id);
             byte ext = (flags & 128) != 0 ? r.ReadByte() : (byte)0;
-            if ((flags & 128) != 0 && (ext == 0 || (ext & ~(EntityExtShot | EntityExtDoor | EntityExtRide | EntityExtTram | EntityExtFlight | EntityExtGasColour)) != 0))
+            if ((flags & 128) != 0 && (ext == 0 || (ext & ~(EntityExtShot | EntityExtDoor | EntityExtRide | EntityExtTram | EntityExtFlight | EntityExtGasColour | EntityExtMount)) != 0))
                 throw Bad("an entity record's extension byte is empty or sets bits that are not defined");
             ShotState? shot = (ext & EntityExtShot) != 0 ? ReadShot(ref r) : null;
             DoorState door = (ext & EntityExtDoor) != 0 ? ReadDoor(ref r) : null;
@@ -1066,6 +1068,9 @@ public static partial class Codec
             uint gasColour = (ext & EntityExtGasColour) != 0 ? ReadGasColour(ref r) : 0;
             if ((ext & EntityExtGasColour) != 0 && gasColour == 0)
                 throw Bad("an entity record flags a gas colour and it has none");
+            long mount = (ext & EntityExtMount) != 0 ? ReadMount(ref r, id) : 0;
+            if ((ext & EntityExtMount) != 0 && mount == 0)
+                throw Bad("an entity record flags a mount and it has none");
 
             list.Add(new EntityState(id, type, x, y, z, dir, name, glide, lastMove)
             {
@@ -1088,6 +1093,7 @@ public static partial class Codec
                 Tram = tram,
                 Flight = flight,
                 GasColour = gasColour,
+                Mount = mount,
             });
         }
     }
@@ -1108,7 +1114,7 @@ public static partial class Codec
         NetField.Pos, NetField.Yaw, NetField.X, NetField.Y, NetField.Z, NetField.Dir, NetField.LastMoveTick,
         NetField.Appearance, NetField.Posture, NetField.Name, NetField.GlideSize, NetField.Light, NetField.Flags, NetField.Flick,
         NetField.Animation, NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight,
-        NetField.GasColour,
+        NetField.GasColour, NetField.Mount,
     };
 
     private static uint ToWireMask(NetField mask)
@@ -1195,6 +1201,8 @@ public static partial class Codec
             WriteFlight(ref w, change.Flight, tick);
         if ((mask & NetField.GasColour) != 0)
             WriteGasColour(ref w, change.GasColour);
+        if ((mask & NetField.Mount) != 0)
+            WriteMount(ref w, change.Mount, change.Id);
     }
 
     // Version 10: a visual's host is the id of the entity it is drawn on, or 0 for its own turf; never itself, never negative.
@@ -1302,6 +1310,8 @@ public static partial class Codec
             change.Flight = ReadFlight(ref r, tick);
         if ((mask & NetField.GasColour) != 0)
             change.GasColour = ReadGasColour(ref r);
+        if ((mask & NetField.Mount) != 0)
+            change.Mount = ReadMount(ref r, change.Id);
 
         return change;
     }

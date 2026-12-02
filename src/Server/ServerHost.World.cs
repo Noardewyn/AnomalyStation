@@ -1132,17 +1132,17 @@ public sealed partial class ServerHost
                 message.Hints.Insert(0, new ContextHint(ClickButton.Left, ClickModifiers.None, step));
             }
 
-            // D230 (version 36), D238: the radial's Buckle, Unbuckle, Climb in, Climb, Pull and Stop pulling after tg's entries, a label tg gives not repeated.
+            // D230 (version 36), D238: the radial's Buckle, Unbuckle, Climb in, Climb, Pull and Stop pulling (and the rest of RadialExtras.Of) after tg's entries, a label tg gives not repeated.
             foreach ((RadialExtra kind, string label) in outOfReach ? Enumerable.Empty<(RadialExtra, string)>() : QuietExtras(s, viewer.mob, target))
             {
                 if (message.Hints.Count >= Limits.MaxContextHints) break;
                 if (message.Hints.Exists(h => string.Equals(h.Label, label, StringComparison.OrdinalIgnoreCase))) continue;
                 message.Hints.Add(kind switch
                 {
-                    RadialExtra.Buckle or RadialExtra.Climb or RadialExtra.Enter => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.DropSelf),
+                    RadialExtra.Buckle or RadialExtra.Climb or RadialExtra.Enter or RadialExtra.Piggyback => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.DropSelf),
                     RadialExtra.Pull => new ContextHint(ClickButton.Left, ClickModifiers.Ctrl, label),
                     RadialExtra.StopPulling => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.StopPulling),
-                    RadialExtra.Strip => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.DropOntoSelf),
+                    RadialExtra.Strip or RadialExtra.Carry => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.DropOntoSelf), // DV891: tg's drags start the carries
                     RadialExtra.Flip or RadialExtra.StepIn or RadialExtra.TurnOver or RadialExtra.Offer or RadialExtra.ItemAction or RadialExtra.Verb or RadialExtra.TurnAround => new ContextHint(ClickButton.Left, ClickModifiers.None, label, ContextHintAction.Extra), // version 86 (DV503, DV640); 100 (DV690); DV139 slice E; DV694's item actions and verbs; 101 (DV703)
                     _ => new ContextHint(ClickButton.Left, ClickModifiers.None, label), // Unbuckle: the empty hand's click
                 });

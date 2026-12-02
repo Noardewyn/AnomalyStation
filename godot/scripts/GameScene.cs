@@ -700,6 +700,9 @@ public partial class GameScene : Node3D
             // DEVIATION(DV370): on the stairs the eye rises with the flight, to the level above at its far edge
             if (_map.TryRampOn(pose.X, pose.Y, (int)MathF.Round(pose.Z), out float ramp))
                 standHeight = ramp;
+            // DEVIATION(DV890): carried over the shoulders or on a back, the eye rises with the body drawn on the carrier (whose spot the pose is)
+            else if (_entities != null && _entities.TryRiderLift(own, out float riderLift))
+                standHeight = Math.Max(0f, riderLift);
             else if (_session.Prediction.Params.OnClimbable && !_session.Prediction.Params.NoClip && !PostureBits.IsLying(pose.Posture) && _map.TryStandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float h))
                 standHeight = Math.Clamp(h, 0f, WorldScale.WallHeight - (WorldScale.MinWallHeight - WorldScale.MaxEyeHeight) - WorldScale.EyeHeight);
             // DV127: lying on a bed or a table the eye rises with the body drawn on its top (EntityLayer's LieOn)

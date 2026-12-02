@@ -230,7 +230,11 @@ public static class ProtocolVersion
     /// fade, followed by its length in deciseconds (a spark's light fading out).
     /// Version 102, also (DV822; Codec.V102.cs, docs/ai/specs/protocol.md section 106): an entity's gas colour (<see cref="NetField.GasColour"/>,
     /// the extension byte's bit 32 in a record): a pipe's pipenet colour, which the client puts on the pipe's white gas overlay.
-    public const ushort Current = 102;
+    /// Version 103 (DV890; Codec.V103.cs, docs/ai/specs/protocol.md section 107): an entity's mount (<see cref="NetField.Mount"/>, the extension
+    /// byte's bit 64 in a record), the world id of the mob it is buckled to: the client draws a body carried over the shoulders or a piggyback
+    /// rider on its carrier at tg's riding offsets, and the rider's own eye rides with the carrier. The posture byte's
+    /// <see cref="PostureBits.Buckled"/> is set for a mob buckled to a mob too.
+    public const ushort Current = 103;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

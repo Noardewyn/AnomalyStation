@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 2 | 222 | 191 | 0 | 0 | 5 | 420 |
+| `Dm.Deferred` sites | 1 | 222 | 191 | 0 | 0 | 5 | 419 |
 | `live-partial.txt` rows | 0 | 155 | 29 | 0 | 0 | 0 | 184 |
-| `not-translated.md` rows | 17 | 383 | 180 | 0 | 366 | 0 | 946 |
+| `not-translated.md` rows | 11 | 383 | 180 | 0 | 366 | 0 | 940 |
 | inert types of PORT-CHECKLIST rows, D356's items | 1 | 7 | 1 | 0 | 0 | 0 | 9 |
-| All | 20 | 767 | 401 | 0 | 366 | 5 | 1559 |
+| All | 13 | 767 | 401 | 0 | 366 | 5 | 1552 |
 
 Counted after LO1 to LO27 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO26 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO28 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -82,7 +82,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO23 | The leftovers of the ported antagonists' systems (traitor, nukies, malf AI) (**done**, section 8) | 21 | 4 h | yes |
 | LO24 | The legacy skeleton stubs sweep (**done**, section 8) | 2 rows (about 85 stubs) | 3 h | yes |
 | LO25 | Fantasy affixes (**done**, section 8) | 39 | 3 h | yes |
-| LO26 | The fireman carry and the piggyback (D359) | 7 | 3 h | yes |
+| LO26 | The fireman carry and the piggyback (D359) (**done**, section 8) | 7 | 3 h | yes |
 | LO27 | The sleeper (D359, revising D216) (**done**, section 8) | 3 | 3 h | yes |
 | LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself | 4 | 4 h | no |
 | LO29 | The library archive, the MIDI instruments' sound, the wanted poster's picture | 3 | 3 h | yes |
@@ -1219,3 +1219,24 @@ A tg bug is kept: the "You climb out" message goes to the sleeper itself, so onl
 EMP, the hatch, the party pod, a sweep over the eight types), `ClimbInTests`; server `SleeperWindowTests` (3) and
 `SleeperGameplayTests` (a doctor drags a hurt patient in, both clients see the pod shut with its flick, morphine is injected
 through the window and the door button lets him out).
+
+**LO26, the fireman carry and the piggyback (2026-12-02).** In three parts. Every human is ridable (`human.dm:27`, the ridable
+element: dead men cannot be buckled to). tg's `mouse_buckle_handling`, `can_piggyback`, `can_be_firemanned`, `fireman_carry`,
+`piggyback` and `is_buckle_possible` are translated (`human.dm:870-958`), with tg's checks, traits, messages and delays: the carry
+of a lying body held in an aggressive grab takes five seconds (less with the quick-carry traits, the athletics level and a
+spine implant, and it trains athletics), the climb onto a grabber's back a second and a half. The human riding component
+(`riding_mob.dm:217-327`, `/datum/component/riding/creature/human` whole): the carrier's `human_carry` slowdown (0.35), the carried
+body lying (`buckle_lying` 90) and the piggyback rider upright and undense, tg's offsets (on the rider's `pixel_z`: 12 over a lying
+body's -6, 8 on the back), the carrier's right click that shoves a rider off, the carrier's fall that brings the rider down, the
+offhands (one for the carrier, two for the piggyback rider) whose drop sets the body down, `force_dismount`. Drawing (protocol 103,
+DV890): the server names the mob a mob rides (`NetField.Mount`) and sets the posture's buckled bit for it, because a carrier's tile
+cannot tell him from a table, a bed or a passer-by there; the client draws the rider at the carrier's drawn spot, raised by tg's
+offsets and moved behind the carrier's facing, and the carried player's own body and eye ride there too, so his view glides with
+the carrier instead of stepping with his snapped capsule; a rider is no capsule obstacle, its mount's capsule stands for both
+(DV892: a piggyback rider's standing capsule held his carrier in place). How a player starts them (DV891, LO28's accepted proposal for the drags
+onto oneself, D360): the radial offers Carry on a lying human held in an aggressive grab and Piggyback on the human who holds the
+player in one; each sends tg's drag, so the server checks it all again. Left: none. Tests: core `FiremanCarryTests` (8, with the
+radial's entries and their drops) and tg's `mutant_hands_consistency`; server `ProtocolV103MountTests` (2), `RiderPoseTests` (8),
+and `FiremanCarryGameplayTests` (2: a carrier grabs a lying player, picks Carry, walks at tg's slower speed with the body and sets
+it down by dropping the offhand; a grabbed player picks Piggyback, rides and is shoved off; in both the carried client draws its
+own body where it draws the carrier every frame, moving evenly).

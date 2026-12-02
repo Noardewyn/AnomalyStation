@@ -324,6 +324,11 @@ public static partial class LocomotionSeam
                     continue;
                 if (c.Mob.gc_destroyed != null || c.Mob.dm_loc_raw is not turf)
                     continue;
+                // DEVIATION(DV892): a mob riding a mob (a body carried over the shoulders, a piggyback rider, a cyborg's or a bot's rider) shares
+                // its mount's tile and moves with it (tg's CanAllowThrough lets the mount through its buckled mobs): the mount's capsule stands
+                // for both, so the rider blocks neither the mount nor anyone else
+                if (c.Mob.buckled is mob)
+                    continue;
                 if (Math.Abs(c.State.X - x) > range || Math.Abs(c.State.Y - y) > range)
                     continue;
                 into.Add(new CapsuleObstacle(c.Id, c.State.X, c.State.Y, MotionMath.DefaultRadius));

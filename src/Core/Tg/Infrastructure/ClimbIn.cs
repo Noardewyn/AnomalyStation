@@ -44,15 +44,25 @@ public static class ClimbIn
         if (LocomotionSeam.ListenerOf<datum_element_climbable>(thing, COMSIG_MOUSEDROPPED_ONTO) != null
             && (HAS_TRAIT(user, TRAIT_FENCE_CLIMBER) || HAS_TRAIT(user, TRAIT_CAN_HOLD_ITEMS)))
             return false;
-        object combined_atom_flags = Dm.bitor(user.interaction_flags_atom, thing.interaction_flags_atom);
+        return DragPasses(user, user, thing);
+    }
+
+    /// <summary>
+    /// Whether the checks of tg's <c>base_mouse_drop_handler</c> (drag_drop.dm:27) after its signals let <paramref name="user"/>'s drag of
+    /// <paramref name="dropped"/> onto <paramref name="over"/> through: both within reach and the user able to act (<c>can_perform_action</c>
+    /// with both sides' mouse drop flags), asked without the messages. The signals are the caller's to rule out.
+    /// </summary>
+    public static bool DragPasses(mob_living user, atom_movable dropped, atom over)
+    {
+        object combined_atom_flags = Dm.bitor(dropped.interaction_flags_atom, over.interaction_flags_atom);
         if (Dm.truthy(Dm.bitand(combined_atom_flags, INTERACT_ATOM_MOUSEDROP_IGNORE_CHECKS)))
             return true;
         if (!Dm.truthy(Dm.bitand(combined_atom_flags, INTERACT_ATOM_MOUSEDROP_IGNORE_ADJACENT))
-            && (!Dm.truthy(Waiting.NoSleep(user.IsReachableBy(user))) || !Dm.truthy(Waiting.NoSleep(thing.IsReachableBy(user)))))
+            && (!Dm.truthy(Waiting.NoSleep(dropped.IsReachableBy(user))) || !Dm.truthy(Waiting.NoSleep(over.IsReachableBy(user)))))
             return false;
         if (Dm.truthy(Dm.bitand(combined_atom_flags, INTERACT_ATOM_MOUSEDROP_IGNORE_USABILITY)))
             return true;
-        return CanAct(user, Dm.bitor(Dm.bitor(user.interaction_flags_mouse_drop, thing.interaction_flags_mouse_drop), BYPASS_ADJACENCY));
+        return CanAct(user, Dm.bitor(Dm.bitor(dropped.interaction_flags_mouse_drop, over.interaction_flags_mouse_drop), BYPASS_ADJACENCY));
     }
 
     // tg's /mob/living/can_perform_action (living.dm:1361) of the user on himself with BYPASS_ADJACENCY, without its messages; the

@@ -260,7 +260,6 @@ Dm.Deferred	453	code/modules/mob/living/carbon/carbon_defense.dm:425	B	2: interf
 Dm.Deferred	454	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:68	C	DV12: emissives are the client's lighting (D24)		update_worn_handcuffs: the emissive blocker of the alien's handcuff overlay (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:117	
 Dm.Deferred	455	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:87	C	DV12: emissives are the client's lighting (D24)		update_held_items: the emissive blocker of the royal's left inhand (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:145	
 Dm.Deferred	456	code/modules/mob/living/carbon/alien/adult/adult_update_icons.dm:97	C	DV12: emissives are the client's lighting (D24)		update_held_items: the emissive blocker of the royal's right inhand (DV12)	src/Core/Tg/modules/mob/living/carbon/alien/adult/adult_update_icons.cs:157	
-Dm.Deferred	457	code/modules/mob/living/carbon/human/human.dm:27	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry	Initialize: AddElement(/datum/element/ridable, /datum/component/riding/creature/human): riding (M10+)	src/Core/Tg/modules/mob/living/carbon/human/human.cs:60	LO26
 Dm.Deferred	458	code/modules/mob/living/carbon/human/human_helpers.dm:149	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		increment_scar_slot: the persistent scars' savefile (BYOND's /savefile)	src/Core/Tg/modules/mob/living/carbon/human/human_helpers.cs:201	
 Dm.Deferred	459	code/modules/mob/living/carbon/human/human_helpers.dm:196	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		load_persistent_scars: the persistent scars' savefile (BYOND's /savefile)	src/Core/Tg/modules/mob/living/carbon/human/human_helpers.cs:223	
 Dm.Deferred	460	code/modules/mob/living/carbon/carbon_update_icons.dm:343	C	DV12: emissives are the client's lighting (D24)		update_worn_handcuffs: the emissive blocker of the handcuff overlay (DV12)	src/Core/Tg/modules/mob/living/carbon/carbon_update_icons.cs:299	
@@ -762,7 +761,6 @@ not-translated s1	line 234	code/datums/materials/_material.dm:265	SITE	the regis
 not-translated s1	line 235	code/game/objects/items/stacks/sheets/sheet_types.dm:190`, `rods.dm:64`, `tiles/tile_iron.dm:111	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 236	code/game/objects/items/stacks/stack_recipe.dm:67	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 239	code/game/objects/items/weaponry/ranged/flamethrower.dm:243	SITE	the register row of a current Dm.Deferred site				
-not-translated s6		`code/modules/mob/living/carbon/human/human.dm:874`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
 not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	3/4: per-type receivers (sleeper inert, others per milestone); DNA scanner, implant chair, pet carrier live				
 not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	3/4: duplicate of the row above (per-type receivers)				
 not-translated s6		(first person)	A	drags onto oneself in first person (allowed by D359; a design choice)	self drags			LO28
@@ -893,12 +891,10 @@ not-translated s57		`modules/atmospherics/machinery/components/unary_devices/cry
 not-translated s59		`code/modules/mob/living/ventcrawling.dm:139-171`	SITE	ventcrawling.dm:139 site (pipe vision)				
 not-translated s61		`code/game/objects/structures/beds_chairs/bed.dm:208`, `:211`, `tables_racks.dm:	C	DV12: medical bed brakes and operating table emissives				
 not-translated s61		`code/game/objects/structures/beds_chairs/chair.dm:335`, `:374`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			beds_chairs/chair.dm:335,:374; godot/scripts/EntityLayer.cs	
-not-translated s61		`code/modules/mob/living/carbon/human/human.dm:874`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
 not-translated s62		`modules/mining/equipment/survival_pod.dm:203`	B	3: offstation: Lavaland (survival pod stasis unit, no map places it)				
 not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client composition limit (one held visual per holder); no ported holder keeps two				
 not-translated s64		(port) `DragGestures.Applies`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/DragGestures.cs	
 not-translated s64		(port) `RadialExtras.Of`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/RadialExtras.cs	
-not-translated s67		`code/modules/mob/living/carbon/human/human_stripping.dm:26`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
 not-translated s67		`code/modules/mob/living/carbon/human/human_stripping.dm:139`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			human_stripping.dm:139; modules/tgui_input/list.cs	
 not-translated s67		`code/datums/elements/strippable.dm:344`	C	DV44, DV150: tgui asset datum (client draws its own pictures)				
 not-translated s68		(port) `ShotGeometry`	C	DV157: climber's aimed shot leaves from the floor-standing eye				
@@ -925,7 +921,6 @@ not-translated s73		`code/modules/mob/living/blood_types.dm:311`	SITE	blood_type
 not-translated s74		`pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, 	B	4: antag: detomatix virus disks, rigged PDA; silicon camera picture				
 not-translated s74		`__HELPERS/chat_filter.dm:67`, `:79`	B	2: chat word filter config (LoadChatFilter, /regex)				
 not-translated s74		`modules/emoji/emoji_parse.dm:7`, `:39`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
-not-translated s75		`carbon/human/human.dm:871-891`, `datums/components/riding/riding_mob.dm`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
 not-translated s75		`hand_items.dm:582`	SITE	hand_items.dm:582 site (parriable projectile)				
 not-translated s75		`hand_items.dm:94`, `alert.dm:556`	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s76		`atom_examine.dm:202`, `cards_ids.dm:269`, `:273`, `_machinery.dm:1235` (the res	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
@@ -935,7 +930,6 @@ not-translated s77		tgui windows and inputs of machines and items (the tank's re
 not-translated s77		memories, personalities, dreams and quirks (the skills came with gaps SL1, secti	B	3: quirks, personalities, dreams (memories, skills, moods done)				
 not-translated s77		client preferences, key bindings, the savefile, the lobby music, the changelog n	B	2: hotkeys/keybinding preferences, MOTD, lobby music (preferences menu ported)				
 not-translated s77		verbs and the stat panel (the Pull, Sleep, Toggle Open, Invert Pipe, magboots, s	B	2: stat panel and verb menu				
-not-translated s77		leaning (the leanable component), the table slam, the fireman carry, the piggyba	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
 not-translated s77		chat icons (`icon2html`)	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s77		vision (eye damage into nearsightedness and blindness, the eye blur, washing the	C	the 2D field of view only (FOV is C): eye damage into nearsightedness and blindness, the eye blur and the face wash are live (_eyes.cs, screen_blur.cs; LO8 found them done)	eye damage vision		_eyes.cs, living.cs	
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				
@@ -1038,8 +1032,8 @@ not-translated s110		`space_fauna/` `morph.dm`, `revenant/`, `space_dragon/`, `d
 not-translated s110		`modules/mob/living/basic/slime/`	B	2: other mobs' HUDs (player slime HUD and power display)				
 not-translated s110		`controllers/subsystem/minor_mapping.dm:63`, `:108`	SITE	minor_mapping.dm:63, :108 sites				
 not-translated s110		`datums/components/butchering.dm` recycler, mecha, wearable (a person's limb and the neck slice came with LO16)	SITE	butchering.dm recycler, mecha and wearable variants				
-not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glu	B	3: creatures (the jungle leaper's riding comes with the leaper); the human riding is the fireman carry's (LO26); the bots' riding is live (LO18: riding_mob.cs mulebot, ed_bot)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	
-not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `gol	B	3: creatures (the jungle leaper's riding comes with the leaper); the human riding is the fireman carry's (LO26); the bots' riding is live (LO18: riding_mob.cs mulebot, ed_bot)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	
+not-translated s110		`components/riding/riding_mob.dm` `mulebot`, `ed_bot`, `vatbeast`, `glutton`, `g	B	3: creatures (the jungle leaper's riding comes with the leaper); the human riding is live (LO26: riding_mob.cs creature/human); the bots' riding is live (LO18: riding_mob.cs mulebot, ed_bot)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	
+not-translated s110		`components/riding/riding_mob.dm` `mulebot`, `ed_bot`, `guardian`, `goldgrub`, `	B	3: creatures (the jungle leaper's riding comes with the leaper); the human riding is live (LO26: riding_mob.cs creature/human); the bots' riding is live (LO18: riding_mob.cs mulebot, ed_bot)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	
 not-translated s110		`space_fauna/carp/carp.dm:232`, `:244`, `:250`, `magicarp.dm`, `projectiles/proj	SITE	carp.dm:232, :244, :250 sites (Cayenne)				
 not-translated s110		`modules/events/wizard/petsplosion.dm`, `magicarp.dm`	B	4: antag: wizard events (petsplosion inert)				
 not-translated s111		`code/modules/mob/living/carbon/human/species_types/monkeys.dm:46`, `:50`	SITE	monkeys.dm:46, :50 sites (race mutation)				
@@ -1391,7 +1385,6 @@ not-translated s221		granters/magic/barnyard.dm:24, blind.dm:16, charge.dm:17, f
 not-translated s221		playtime_reward_cloak.dm:9, :15	B	3: character: preferences (playtime reward cloak)				
 not-translated s221		experimental_cloning_record.dm:31, :66	B	4: the experimental cloner (inert)				
 not-translated s221		space_dragon.dm:112-127, meteor_deflection.dm:33, :61	B	4: antag: space dragon; meteor deflection's athletics (recheck)				
-not-translated s221		human.dm:898, :931	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry		human.dm:891-931; modules/mob/living/carbon/human/human.cs	LO26
 not-translated s221		deathmatch_modifier.dm:600	B	2: minigames: deathmatch				
 not-translated s222		modules_maint.dm:89	SITE					
 not-translated s222		module_kinesis.dm:80-92	C	DV98: the cursor catcher's 3D aim				

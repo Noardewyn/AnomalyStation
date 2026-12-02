@@ -79,6 +79,7 @@ public static class ReplicatedFields
         new(NetField.VisHost, "tg's flick_overlay_view: an /atom/movable/flick_visual (or a gun's firing effect, M7x; a visual helper /atom/movable/visual, M8x; a unique vis overlay, M8y) in the vis_contents of a turf or an entity (the replicator's own index of the vis_contents writes): the host entity's dm_id, 0 for a turf; the visual stands at its host's turf", "appearance changed (VisContents) of the host, polled every tick while the visual lives"),
         new(NetField.Door, "M10 slice E: an airlock's req_access, req_one_access, unres_sides, emergency and whether a bump would open it now (the vars of door.dm and airlock.dm open's checks); none for any other entity", "read with the entity (a door's state change updates its icon, which hints it)"),
         new(NetField.Ride, "DV371: a level change tg makes after a wait, announced when the wait starts: the port's dm_ride_dz, dm_ride_end and dm_ride_ticks of a movable (LevelRides: an elevator's car and riders in linear_controller.move_after_delay, a ladder's climber over its do_after); none for any other", "polled every tick while LevelRides holds the movable"),
+        new(NetField.Mount, "DV890: tg's buckled of a living mob when it is a mob (a fireman carry, a piggyback, a borg's or a creature's rider): that mob's world id", "polled with the posture (buckle_mob and unbuckle_mob change both)"),
         new(NetField.GasColour, "DV822: tg's gas visual (/obj/effect/abstract/gas_visual, datum_pipeline.dm:353) in a pipe's vis_contents: its color, the weighted blend of its pipenet's gases (CalculateGasmixColor); none for any other entity", "appearance changed of the visual, which re-reads its holders (the vis_contents index)"),
         new(NetField.Flight, "DV416: the port's dm_flight (FlightSeam): a thrown thing's ballistic arc, a fall, a slide the air pushes, the point it rests at; none off a turf or once tg moved it itself", "polled while FlightSeam announces it (a change, every tick while it moves)"),
         new(NetField.Tram, "DV403: a tram's trip, announced when it starts: the port's dm_tram_ride of the tram's platform (TramRides: dispatch_transport, a step off the schedule, the stops); none for any other movable", "polled every tick while TramRides holds the platform"),
@@ -214,6 +215,9 @@ public static class ReplicatedFields
     /// <c>animate()</c> chain.</remarks>
     public static bool IsHeldVisual(atom_movable v)
         => v is atom_movable_flick_visual or atom_movable_visual or obj_effect_aquarium || v is obj_effect_overlay_vis { cache_expiration: -1 };
+
+    /// <summary>Version 103 (DV890): the world id of the mob <paramref name="mob"/> is buckled to (tg's <c>buckled</c>, when it is a mob), 0 for none.</summary>
+    public static long WireMount(mob_living mob) => mob.buckled is mob_living mount ? mount.dm_id : 0;
 
     /// <summary>
     /// Version 102 (DV822): a pipe's gas colour, the colour of tg's gas visual its <c>vis_contents</c> hold (one per pipenet, shared by its pipes,
@@ -503,7 +507,7 @@ public static class ReplicatedFields
         float angle = mob.lying_angle;
         int quarter = float.IsFinite(angle) ? (int)(angle / 90f) : 0;
         return PostureBits.Encode(lying, lying ? quarter * 90 : 0, limp: Dm.num(mob.stat) != 0, // stat 0 is conscious (tg has no define for it);
-            incorporeal: mob.incorporeal_move != 0, buckled: mob.buckled is not null and not mob_living,
+            incorporeal: mob.incorporeal_move != 0, buckled: mob.buckled is not null, // an object or a mob (DV890: a carried body)
             turnedFaceUp: mob.dm_turned_face_up); // version 100 (DV690): the side the radial's Turn over put it on
     }
 

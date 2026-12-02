@@ -271,15 +271,29 @@ public partial class obj : atom_movable
     // tg: code/game/objects/objs.dm:171
     public override object vv_get_dropdown()
     {
-        Dm.NotTranslated("code/game/objects/objs.dm:171", "vv_get_dropdown: VV is admin tooling (translation-rules.md 13)");
-        return null;
+        object dot = base.vv_get_dropdown();
+        var dotList = (DmList)dot;
+        VV_DROPDOWN_OPTION(dotList, "", "--- /obj ---");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_MASS_DEL_TYPE, "Delete all of type");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_OSAY, "Object Say");
+        return dot;
     }
 
     // tg: code/game/objects/objs.dm:177
     public override async DmTask<object> vv_do_topic(DmList href_list = null)
     {
-        Dm.NotTranslated("code/game/objects/objs.dm:177", "vv_do_topic: VV is admin tooling (translation-rules.md 13)");
-        return null;
+        object dot = await base.vv_do_topic(href_list);
+
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (Dm.truthy(href_list[VV_HK_OSAY]))
+            Dm.Deferred("code/game/objects/objs.dm:183", "VV_HK_OSAY: the object_say verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_MASS_DEL_TYPE]))
+            Dm.Deferred("code/game/objects/objs.dm:186", "VV_HK_MASS_DEL_TYPE: walking every obj of the world (for(var/obj/Obj in world)) comes with the admin tools' later slices");
+
+        return dot;
     }
 
     // tg: code/game/objects/objs.dm:223

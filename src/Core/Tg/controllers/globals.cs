@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Not translated: stat_entry (stat panels, rules 13) and the VV procs vv_edit_var (:37) and vv_get_var (:42) (VV, rules 13;
-// their /datum roots do not exist in the port). The [DmPath] of /datum/controller/global_vars is here: globals.dm declares the
+// Not translated: stat_entry (stat panels, rules 13). The [DmPath] of /datum/controller/global_vars is here: globals.dm declares the
 // type in its own text, and the GLOBAL_* macro expansions in earlier files do not count (rules 2.3).
 
 // See initialization order in /code/game/world.dm
@@ -98,4 +97,26 @@ public sealed partial class TgState
 {
     // tg: code/controllers/globals.dm:7  /datum/controller/global_vars var/static/list/gvars_datum_protected_varlist
     internal DmList datum_controller_global_vars__gvars_datum_protected_varlist;
+}
+
+public partial class datum_controller_global_vars
+{
+    // tg: code/controllers/globals.dm:37
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.truthy(gvars_datum_protected_varlist[var_name]))
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+
+    // tg: code/controllers/globals.dm:42
+    public override object vv_get_var(object var_name = null)
+    {
+        switch (var_name)
+        {
+            case "vars":
+                return debug_variable(var_name, Dm.list(), 0, this);
+        }
+        return debug_variable(var_name, Dm.get_var(this, Dm.str(var_name)), 0, this, display_flags: VV_ALWAYS_CONTRACT_LIST);
+    }
 }

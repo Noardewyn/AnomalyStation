@@ -12,6 +12,30 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-02 — D358: the admin tools campaign, slice AD2a (View Variables)
+
+- **Done:** tg's View Variables in `modules/admin/view_variables/` (view_variables, debug_variables, topic, topic_basic,
+  topic_list, get_variables, modify_variables, mark_datum, tag_datum, admin_delete, `admin/tag.dm`'s procs) and `datumvars.dm`
+  whole; the verbs View Variables, Mark Object and Tag Datum (`admin-verb debug_variables <who|#id>`). DV799: the HTML page is
+  the client's ViewVariables tgui window (`vv_panel.cs`, port-own `/datum/vv_panel`; client `Tgui/Interfaces/ViewVariables.cs`);
+  `debug_variable` returns a row. DmShim: `Dm.var_names` (rules 10.7 updated). Helpers: `type_processing.dm`, `pick_closest_path`,
+  `bitfields.dm`, `string2listofvars`, `get_all_of_type`, `GLOB.color_vars`. The dropdown, header and topic overrides of atom,
+  movable, obj, item, mob, living, carbon, human and weakref (handlers whose callees are not ported are `Dm.Deferred`).
+  tg's guards: `/client`, `/datum/admins`, `/datum/admin_rank`, `/datum/controller/global_vars` vv procs.
+- **Delegated:** research (Explore, sonnet); the helpers, the dropdown overrides and the client window (general-purpose, sonnet):
+  checked by the build, the regen tests, the window's 6 render tests and the gameplay test. Review (opus): its two security
+  findings (rights raised through a client's or admin's vars; protected globals) are fixed, and the turf delete reopens the
+  replacing turf.
+- **Tests:** `Integration/ViewVariablesGameplayTests` (open, sorted rows, edit through tg's text prompt, mark, tag, links, a
+  moderator without +VAREDIT, list nulls/dupes, delete with confirmation, the guards), `Client/Tgui/ViewVariablesTests`.
+- **Next, AD2b (the review's open findings):** about 37 generated `vv_edit_var` stubs in `Generated/LivePartial/*.g.cs`
+  (basic mobs, atmos machinery, vending, guns, SSsun, SStts...) return null without calling `..()`: an edit there fails but
+  is logged as done; translate them (most are `. = ..()` plus a setter). The core `vv_edit_var` overrides are missing
+  (`/atom` atom_vv.dm:214, `/atom/movable`, `/obj`, `/turf` with its x/y/z guard, `/obj/machinery`, `/datum/mind`,
+  `/datum/controller/subsystem`): edits of opacity, lights, colour and positions write the raw field. atom_vv.cs's spin
+  prompts round (use the unrounded number prompt). Then Mass Edit (`mass_edit_variables.dm`), View Tags, the header links of
+  topic.dm (rename, rotate, adjust damage, item tweaks). Not checked: the window in the real Godot client.
+
 ## 2026-12-02 — D358: the admin tools campaign, slice AD1 (the verb registry)
 
 - **The campaign** (`docs/ai/specs/admin.md`): the owner asked to port the rest of tg's admin and debug functionality; tg has 298

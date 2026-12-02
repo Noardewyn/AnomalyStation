@@ -1786,15 +1786,100 @@ public partial class mob : atom_movable
     // tg: code/modules/mob/mob.dm:1343
     public override object vv_get_dropdown()
     {
-        Dm.NotTranslated("code/modules/mob/mob.dm:1343", "vv_get_dropdown: VV is admin tooling (translation-rules.md 13)");
-        return null;
+        object dot = base.vv_get_dropdown();
+        var dotList = (DmList)dot;
+        VV_DROPDOWN_OPTION(dotList, "", "--- /mob ---");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIB, "Gib");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_AI, "Give AI Controller");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_AI_SPEECH, "Give Random AI Speech");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_SPELL, "Give Spell");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_REMOVE_SPELL, "Remove Spell");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_MOB_ACTION, "Give Mob Ability");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_REMOVE_MOB_ACTION, "Remove Mob Ability");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_DISEASE, "Give Disease");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GODMODE, "Toggle Godmode");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_DROP_ALL, "Drop Everything");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_REGEN_ICONS, "Regenerate Icons");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_REGEN_ICONS_FULL, "Regenerate Icons & Clear Stuck Overlays");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_PLAYER_PANEL, "Show player panel");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_BUILDMODE, "Toggle Buildmode");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_DIRECT_CONTROL, "Assume Direct Control");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_DIRECT_CONTROL, "Give Direct Control");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_OFFER_GHOSTS, "Offer Control to Ghosts");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_VIEW_PLANES, "View/Edit Planes");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_ACCESS, "Give Access");
+        return dot;
     }
 
     // tg: code/modules/mob/mob.dm:1366
     public override async DmTask<object> vv_do_topic(DmList href_list = null)
     {
-        Dm.NotTranslated("code/modules/mob/mob.dm:1366", "vv_do_topic: VV is admin tooling (translation-rules.md 13)");
-        return null;
+        object dot = await base.vv_do_topic(href_list);
+
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (Dm.truthy(href_list[VV_HK_REGEN_ICONS]))
+            await regenerate_icons();
+
+        if (Dm.truthy(href_list[VV_HK_REGEN_ICONS_FULL]))
+        {
+            cut_overlays();
+            await regenerate_icons();
+        }
+
+        if (Dm.truthy(href_list[VV_HK_PLAYER_PANEL]))
+            Dm.Deferred("code/modules/mob/mob.dm:1376", "VV_HK_PLAYER_PANEL: the show_player_panel verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_GODMODE]))
+            Dm.Deferred("code/modules/mob/mob.dm:1379", "VV_HK_GODMODE: client.cmd_admin_godmode comes with the admin tools' later slices");
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_AI]))
+            Dm.Deferred("code/modules/mob/mob.dm:1384", "VV_HK_GIVE_AI: the give_ai_controller verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_MOB_ACTION]))
+            Dm.Deferred("code/modules/mob/mob.dm:1387", "VV_HK_GIVE_MOB_ACTION: the give_mob_action verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_REMOVE_MOB_ACTION]))
+            Dm.Deferred("code/modules/mob/mob.dm:1390", "VV_HK_REMOVE_MOB_ACTION: the remove_mob_action verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_SPELL]))
+            Dm.Deferred("code/modules/mob/mob.dm:1393", "VV_HK_GIVE_SPELL: the give_spell verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_REMOVE_SPELL]))
+            Dm.Deferred("code/modules/mob/mob.dm:1396", "VV_HK_REMOVE_SPELL: the remove_spell verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_DISEASE]))
+            Dm.Deferred("code/modules/mob/mob.dm:1399", "VV_HK_GIVE_DISEASE: the give_disease verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_GIB]))
+            Dm.Deferred("code/modules/mob/mob.dm:1402", "VV_HK_GIB: the gib_them verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_BUILDMODE]))
+            Dm.Deferred("code/modules/mob/mob.dm:1405", "VV_HK_BUILDMODE: togglebuildmode (build mode) comes with the admin tools' later slices");
+
+        if (Dm.truthy(href_list[VV_HK_DROP_ALL]))
+            Dm.Deferred("code/modules/mob/mob.dm:1410", "VV_HK_DROP_ALL: the drop_everything verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_DIRECT_CONTROL]))
+            Dm.Deferred("code/modules/mob/mob.dm:1413", "VV_HK_DIRECT_CONTROL: the cmd_assume_direct_control verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_DIRECT_CONTROL]))
+            Dm.Deferred("code/modules/mob/mob.dm:1416", "VV_HK_GIVE_DIRECT_CONTROL: the cmd_give_direct_control verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_OFFER_GHOSTS]))
+            Dm.Deferred("code/modules/mob/mob.dm:1419", "VV_HK_OFFER_GHOSTS: offer_control (the ghost control poll) comes with the admin tools' later slices");
+
+        if (Dm.truthy(href_list[VV_HK_VIEW_PLANES]))
+            Dm.NotTranslated("code/modules/mob/mob.dm:1422", "VV_HK_VIEW_PLANES: the plane masters editor edits BYOND's renderer planes (rules 13)");
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_ACCESS]))
+        {
+            await AddComponent(typeof(datum_component_simple_access), SSid_access.get_region_access_list(Dm.list(REGION_ALL_GLOBAL)));
+            to_chat(usr, span_notice("Access granted."));
+        }
+
+        return dot;
     }
 
     // tg: code/modules/mob/mob.dm:1436  /mob/vv_get_var(var_name) and :1442 /mob/vv_auto_rename(new_name): not declared,

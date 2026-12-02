@@ -74,6 +74,38 @@ internal static class DmVars
         return value;
     }
 
+    private static readonly ConcurrentDictionary<Type, string[]> s_names = new();
+
+    /// <summary>
+    /// The names of the DM vars an object of <paramref name="type"/> has, for VV's walk over <c>thing.vars</c> (rules 10.7): the
+    /// engine's <c>type</c>, <c>parent_type</c> and <c>vars</c>, then every public instance field and readable public property
+    /// from the root type down, each name once. Empty for a type that is not a DM class.
+    /// </summary>
+    internal static string[] Names(Type type) => s_names.GetOrAdd(type, BuildNames);
+
+    private static string[] BuildNames(Type type)
+    {
+        if (!DmTypes.Registry.IsDmClass(type)) return [];
+        var names = new List<string> { "type", "parent_type", "vars" };
+        var seen = new HashSet<string>(names, StringComparer.Ordinal);
+        var levels = new List<Type>();
+        for (Type level = type; level != null && level != typeof(object); level = level.BaseType) levels.Add(level);
+        levels.Reverse();
+        const BindingFlags flags = BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly;
+        foreach (Type level in levels)
+        {
+            IEnumerable<string> members = level.GetFields(flags).Where(f => !f.IsSpecialName).Select(f => f.Name)
+                .Concat(level.GetProperties(flags).Where(p => p.GetIndexParameters().Length == 0).Select(p => p.Name));
+            foreach (string name in members)
+            {
+                if (seen.Contains(name) || Find(type, name).Get == null) continue;
+                seen.Add(name);
+                names.Add(name);
+            }
+        }
+        return names.ToArray();
+    }
+
     private static DmRuntimeException UndefinedVar(object obj, string name)
         => new("undefined variable " + Describe(obj) + "." + name);
 

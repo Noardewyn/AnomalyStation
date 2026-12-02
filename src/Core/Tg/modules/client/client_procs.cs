@@ -756,3 +756,25 @@ public sealed partial class TgState
     // tg: code/modules/client/client_procs.dm:174  /client/proc/is_localhost(): var/static/localhost_addresses (rules 10.6)
     internal DmList client__is_localhost__localhost_addresses = Dm.list("127.0.0.1", "::1", null);
 }
+
+public partial class client
+{
+    // tg: code/modules/client/client_procs.dm:1000
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        switch (var_name)
+        {
+            case "holder":
+                return FALSE;
+            case "ckey":
+                return FALSE;
+            case "key":
+                return FALSE;
+            case "view":
+                // view_size.setDefault(var_value): the client's view size datum (view.dm) is not translated, so the edit is refused
+                Dm.Deferred("code/modules/client/client_procs.dm:1008", "a VV edit of the client's view: view_size.setDefault (view.dm)");
+                return FALSE;
+        }
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

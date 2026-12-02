@@ -304,3 +304,27 @@ public static partial class GlobalProcs
         return dbfail;
     }
 }
+
+public partial class datum_admin_rank
+{
+    // tg: code/modules/admin/admin_ranks.dm:51
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        await DmTask.CompletedTask;
+        return FALSE;
+    }
+
+    // tg: code/modules/admin/admin_ranks.dm:54
+    public override object allow_mark_datum()
+    {
+        Dm.Deferred("code/modules/admin/admin_ranks.dm:54", "alert_to_permissions_elevation_attempt (the admin proc call verbs, AD13)");
+        return FALSE;
+    }
+
+    // tg: code/modules/admin/admin_ranks.dm:58
+    public override object can_vv_mark()
+    {
+        Dm.Deferred("code/modules/admin/admin_ranks.dm:58", "alert_to_permissions_elevation_attempt (the admin proc call verbs, AD13)");
+        return FALSE;
+    }
+}

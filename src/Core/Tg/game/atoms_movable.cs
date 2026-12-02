@@ -2474,15 +2474,98 @@ public partial class atom_movable : atom
     // tg: code/game/atoms_movable.dm:1771
     public override object vv_get_dropdown()
     {
-        Dm.NotTranslated("code/game/atoms_movable.dm:1771", "vv_get_dropdown: view variables are admin tooling (M10+, rules 13)");
-        return null;
+        object dot = base.vv_get_dropdown();
+        var dotList = (DmList)dot;
+        VV_DROPDOWN_OPTION(dotList, "", "--- /movable ---");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_OBSERVE_FOLLOW, "Observe Follow");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GET_MOVABLE, "Get Movable");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GET_FACTIONS, "Get Factions");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_ADD_REMOVE_FACTION, "Add/Remove Faction");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_EDIT_PARTICLES, "Edit Particles");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_DEADCHAT_PLAYS, "Start/Stop Deadchat Plays");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_ADD_FANTASY_AFFIX, "Add Fantasy Affix");
+        if (Dm.truthy(SStts.tts_enabled))
+            VV_DROPDOWN_OPTION(dotList, VV_HK_SET_TTS_VOICE, "Modify TTS Voice");
+        return dot;
     }
 
     // tg: code/game/atoms_movable.dm:1784
     public override async DmTask<object> vv_do_topic(DmList href_list = null)
     {
-        Dm.NotTranslated("code/game/atoms_movable.dm:1784", "vv_do_topic: view variables are admin tooling (M10+, rules 13)");
-        return null;
+        object dot = await base.vv_do_topic(href_list);
+
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (Dm.truthy(href_list[VV_HK_OBSERVE_FOLLOW]))
+            Dm.Deferred("code/game/atoms_movable.dm:1791", "VV_HK_OBSERVE_FOLLOW: client.admin_follow (the admin ghost follow) comes with the admin tools' later slices");
+
+        if (Dm.truthy(href_list[VV_HK_GET_MOVABLE]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return dot;
+            if (QDELETED(this))
+                return dot;
+            await forceMove(get_turf(usr) as atom);
+        }
+
+        if (Dm.truthy(href_list[VV_HK_ADD_REMOVE_FACTION]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return dot;
+            if (QDELETED(this))
+                return dot;
+            if (Dm.truthy(await edit_faction(usr as mob)))
+            {
+                object factions_printout = faction_to_text();
+                to_chat(usr, span_notice(Dm.text("Factions updated for []:[]", this, factions_printout)));
+            }
+        }
+
+        if (Dm.truthy(href_list[VV_HK_GET_FACTIONS]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return dot;
+            if (QDELETED(this))
+                return dot;
+            object factions_printout = faction_to_text();
+            to_chat(usr, span_notice(span_notice(Dm.text("Factions for []:[]", this, factions_printout))));
+        }
+
+        if (Dm.truthy(href_list[VV_HK_EDIT_PARTICLES]))
+            Dm.NotTranslated("code/game/atoms_movable.dm:1818", "VV_HK_EDIT_PARTICLES: the particle editor edits BYOND's particle sets (rules 13)");
+
+        if (Dm.truthy(href_list[VV_HK_DEADCHAT_PLAYS]))
+        {
+            if (!Dm.truthy(check_rights(R_FUN)))
+                return dot;
+            if (!Dm.eq(await tgui_alert(usr, Dm.text("Allow deadchat to control [] via chat commands?", this), Dm.text("Deadchat Plays []", this), Dm.list("Allow", "Cancel")), "Allow"))
+                return dot;
+            // Alert is async, so quick sanity check to make sure we should still be doing this.
+            if (QDELETED(this))
+                return dot;
+            // This should never happen, but if it does it should not be silent.
+            if (Dm.eq(await deadchat_plays(), COMPONENT_INCOMPATIBLE))
+            {
+                to_chat(usr, span_warning(Dm.text("Deadchat control not compatible with [].", this)));
+                throw Dm.CRASH(Dm.text("deadchat_control component incompatible with object of type: []", type), "code/game/atoms_movable.dm", 1834);
+            }
+            to_chat(usr, span_notice(Dm.text("Deadchat now control [].", this)));
+            log_admin(Dm.text("[] has added deadchat control to []", key_name(usr), this));
+            message_admins(span_notice(Dm.text("[] has added deadchat control to []", key_name(usr), this)));
+        }
+
+        if (Dm.truthy(href_list[VV_HK_SET_TTS_VOICE]))
+        {
+            object chosen_voice = await tgui_input_list(usr, "Choose a voice to use.", "Choose a voice.", SStts.available_speakers);
+            if (!Dm.truthy(chosen_voice))
+                return dot;
+            voice = chosen_voice;
+            log_admin(Dm.text("[] has set []'s voice as [].", key_name(usr), this, chosen_voice));
+            message_admins(span_notice(Dm.text("[] has set []'s voice as [].", key_name(usr), this, chosen_voice)));
+        }
+
+        return dot;
     }
 
     /**

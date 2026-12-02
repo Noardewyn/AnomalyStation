@@ -318,9 +318,6 @@
 /obj/machinery/computer/communications	ninjadrain_charge	M10+	deferred	the space ninja's drain of the console (the ninja is not ported, D333)
 
 ## M10 slice I (D275): the admin rank's admin-tool procs (the admins' variable editor and the permissions panel, not ported)
-/datum/admin_rank	vv_edit_var	M10+	deferred	the admins' variable editor (admin tools, not ported)
-/datum/admin_rank	allow_mark_datum	M10+	deferred	the admins' variable editor's datum marking (admin tools, not ported)
-/datum/admin_rank	can_vv_mark	M10+	deferred	the admins' variable editor's datum marking (admin tools, not ported)
 /datum/admin_rank	pretty_print_source	M10+	deferred	the permissions panel's rank source (admin tools, not ported)
 
 

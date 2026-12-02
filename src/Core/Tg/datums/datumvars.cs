@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only vv_var_blacklist, can_vv_get and vv_edit_var translated (the circuits' Get and Set Variable components read
-// them) and the slot roots that /datum/weakref overrides declared, with the signatures of docs/ai/specs/generated/slots.tsv;
-// the rest is the VV, view variables, admin tooling (translation-rules.md 13).
+// The whole file but CanProcCall (the proc call verbs, AD13). VV's HTML is data for the client's View Variables window (DV799):
+// vv_get_var returns a row, VV_DROPDOWN_OPTION adds a (href key, name) pair.
 
 public partial class datum_controller_global_vars
 {
@@ -51,6 +50,20 @@ public partial class datum
         return TRUE;
     }
 
+    // tg: code/datums/datumvars.dm:22
+    public virtual object vv_get_var(object var_name = null)
+    {
+        switch (var_name)
+        {
+            case "vars":
+                return debug_variable(var_name, Dm.list(), 0, this);
+        }
+        return debug_variable(var_name, Dm.get_var(this, Dm.str(var_name)), 0, this);
+    }
+
+    // tg: code/datums/datumvars.dm:28
+    public virtual object can_vv_mark() => TRUE;
+
     /**
      * Gets all the dropdown options in the vv menu.
      * When overriding, make sure to call . = ..() first and append to the result, that way parent items are always at the top and child items are further down.
@@ -60,8 +73,17 @@ public partial class datum
     [ShouldCallParent]
     public virtual object vv_get_dropdown()
     {
-        Dm.NotTranslated("code/datums/datumvars.dm:37", "vv_get_dropdown: VV is admin tooling (translation-rules.md 13)");
-        return default;
+        DmList dot = Dm.list();
+        VV_DROPDOWN_OPTION(dot, VV_HK_CALLPROC, "Call Proc");
+        VV_DROPDOWN_OPTION(dot, VV_HK_MARK, "Mark Object");
+        VV_DROPDOWN_OPTION(dot, VV_HK_TAG, "Tag Datum");
+        VV_DROPDOWN_OPTION(dot, VV_HK_DELETE, "Delete");
+        VV_DROPDOWN_OPTION(dot, VV_HK_EXPOSE, "Show VV To Player");
+        VV_DROPDOWN_OPTION(dot, VV_HK_ADDCOMPONENT, "Add Component/Element");
+        VV_DROPDOWN_OPTION(dot, VV_HK_REMOVECOMPONENT, "Remove Component/Element");
+        VV_DROPDOWN_OPTION(dot, VV_HK_MASS_REMOVECOMPONENT, "Mass Remove Component/Element");
+        VV_DROPDOWN_OPTION(dot, VV_HK_MODIFY_TRAITS, "Modify Traits");
+        return dot;
     }
 
     /**
@@ -72,7 +94,25 @@ public partial class datum
     // tg: code/datums/datumvars.dm:56
     public virtual async DmTask<object> vv_do_topic(DmList href_list = null)
     {
-        Dm.NotTranslated("code/datums/datumvars.dm:56", "vv_do_topic: VV is admin tooling (translation-rules.md 13)");
-        return default;
+        if (usr == null || usr.client == null || usr.client.holder == null || !Dm.truthy(check_rights(R_VAREDIT)))
+            return FALSE; //This is VV, not to be called by anything else.
+        object signal_result = !Dm.truthy(_listen_lookup?[COMSIG_VV_TOPIC]) ? NONE : _SendSignal(COMSIG_VV_TOPIC, Dm.list(this, usr, href_list));
+        if (Dm.truthy(Dm.bitand(signal_result, COMPONENT_VV_HANDLED)))
+            return FALSE;
+        if (Dm.truthy(href_list[VV_HK_MODIFY_TRAITS]))
+            Dm.Deferred("code/datums/datumvars.dm:62", "Modify Traits: the trait editor window (datum/admins/modify_traits) comes with the admin tools' later slices (D358)");
+        if (Dm.truthy(href_list[VV_HK_DEBUG_APPEARANCE])) // On base datum as it is shared by atoms and mutable_appearance/image VVs
+            Dm.NotTranslated("code/datums/datumvars.dm:64", "the appearance debugger: BYOND's appearances and planes (rules 13)");
+        await DmTask.CompletedTask;
+        return TRUE;
+    }
+
+    // tg: code/datums/datumvars.dm:68
+    public virtual object vv_get_header()
+    {
+        DmList dot = Dm.list();
+        if (Dm.has_var(this, "name") && !isatom(this))
+            dot.Add(Dm.text("[]", Dm.get_var(this, "name")));
+        return dot;
     }
 }

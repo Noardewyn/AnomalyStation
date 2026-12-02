@@ -545,3 +545,51 @@ public static partial class GlobalProcs
         return Dm.bitand(get_dir(start, end), rand() * (dx + dy) < dy ? 3 : 12);
     }
 }
+
+// tg: code/__HELPERS/atoms.dm:275
+public static partial class GlobalProcs
+{
+    ///Returns a chosen path that is the closest to a list of matches
+    // tg: code/__HELPERS/atoms.dm:275
+    // DEVIATION(DV217): input() becomes the tgui input windows (BYOND's native dialog has no counterpart in the client).
+    public static async DmTask<object> pick_closest_path(object value = null, DmList matches = null)
+    {
+        matches ??= get_fancy_list_of_atom_types() as DmList;
+        if (Dm.eq(value, FALSE)) //nothing should be calling us with a number, so this is safe
+        {
+            value = await tgui_input_text(usr, "Enter type to find (blank for all, cancel to cancel)", "Search for type");
+            if (value == null)
+                return null;
+        }
+        value = trim(value);
+
+        bool random = false;
+        if (Dm.truthy(findtext(value, "?")))
+        {
+            value = replacetext(value, "?", "");
+            random = true;
+        }
+
+        if (value != null && !Dm.eq(value, ""))
+            matches = filter_fancy_list(matches, value) as DmList;
+
+        if (length(matches) == 0)
+            return null;
+
+        object chosen;
+        if (length(matches) == 1)
+            chosen = matches[1];
+        else if (random)
+        {
+            chosen = pick(matches);
+            if (!Dm.truthy(chosen))
+                chosen = null;
+        }
+        else
+            chosen = await tgui_input_list(usr, "Select a type", "Pick Type", sort_list(matches) as DmList, matches[1]);
+        if (!Dm.truthy(chosen))
+            return null;
+        chosen = matches[chosen];
+        return chosen;
+    }
+}

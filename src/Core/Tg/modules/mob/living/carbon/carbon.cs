@@ -957,6 +957,168 @@ public partial class mob_living_carbon : mob_living
         return default;
     }
 
+    // tg: code/modules/mob/living/carbon/carbon.dm:899
+    public override object vv_get_dropdown()
+    {
+        object dot = base.vv_get_dropdown();
+        var dotList = (DmList)dot;
+        VV_DROPDOWN_OPTION(dotList, "", "--- /carbon ---");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_MODIFY_BODYPART, "Modify bodypart");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_MODIFY_ORGANS, "Modify organs");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_MARTIAL_ART, "Give Martial Arts");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_TRAUMA, "Give Brain Trauma");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_CURE_TRAUMA, "Cure Brain Traumas");
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/carbon/carbon.dm:908
+    public override async DmTask<object> vv_do_topic(DmList href_list = null)
+    {
+        object dot = await base.vv_do_topic(href_list);
+
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (Dm.truthy(href_list[VV_HK_MODIFY_BODYPART]))
+        {
+            if (!Dm.truthy(check_rights(R_SPAWN)))
+                return dot;
+
+            object edit_action = await tgui_alert(usr, "What would you like to do?", "Modify Body Part", Dm.list("Replace", "Remove"));
+            if (!Dm.truthy(edit_action))
+                return dot;
+
+            DmList limb_list = Dm.list();
+            if (Dm.eq(edit_action, "Remove"))
+            {
+                foreach (obj_item_bodypart iter_part in Dm.each_cast<obj_item_bodypart>(get_bodyparts()))
+                {
+                    object zone = iter_part.body_zone;
+                    if (!Dm.eq(zone, BODY_ZONE_CHEST))
+                        limb_list[parse_zone_with_bodypart(zone)] = zone;
+                }
+            }
+            else
+            {
+                foreach (object zone in Dm.each(GLOB.all_body_zones))
+                    limb_list[parse_zone(zone)] = zone;
+            }
+
+            object result = await tgui_input_list(usr, Dm.text("Please choose which bodypart to []", lowertext(edit_action)), Dm.text("[] Bodypart", edit_action), sort_list(limb_list) as DmList);
+            if (!Dm.truthy(result))
+                return dot;
+
+            result = limb_list[result];
+            obj_item_bodypart part = get_bodypart(Dm.str(result)) as obj_item_bodypart;
+            DmList limbtypes = Dm.list();
+            if (Dm.eq(result, BODY_ZONE_CHEST))
+                limbtypes = typesof(typeof(obj_item_bodypart_chest)) as DmList;
+            else if (Dm.eq(result, BODY_ZONE_R_ARM))
+                limbtypes = typesof(typeof(obj_item_bodypart_arm_right)) as DmList;
+            else if (Dm.eq(result, BODY_ZONE_L_ARM))
+                limbtypes = typesof(typeof(obj_item_bodypart_arm_left)) as DmList;
+            else if (Dm.eq(result, BODY_ZONE_HEAD))
+                limbtypes = typesof(typeof(obj_item_bodypart_head)) as DmList;
+            else if (Dm.eq(result, BODY_ZONE_L_LEG))
+                limbtypes = typesof(typeof(obj_item_bodypart_leg_left)) as DmList;
+            else if (Dm.eq(result, BODY_ZONE_R_LEG))
+                limbtypes = typesof(typeof(obj_item_bodypart_leg_right)) as DmList;
+
+            if (Dm.eq(edit_action, "Remove"))
+            {
+                if (part != null)
+                {
+                    await part.drop_limb();
+                    admin_ticket_log(Dm.text("[] has removed []'s []", key_name_admin(usr), this, part.plaintext_zone));
+                }
+                else
+                {
+                    to_chat(usr, span_boldwarning(Dm.text("[] doesn't have such bodypart.", this)));
+                    admin_ticket_log(Dm.text("[] has attempted to modify the bodyparts of []", key_name_admin(usr), this));
+                }
+                return dot;
+            }
+
+            DmList limb_picks = Dm.list();
+            foreach (object part_type in Dm.each(sort_list(limbtypes, "/proc/" + nameof(cmp_typepaths_asc))))
+                limb_picks[replacetext(Dm.text("[]", part_type), "/obj/item/bodypart/", ":")] = part_type;
+
+            object choice = await tgui_input_list(usr, "Select a bodypart type to add", "Add/Replace Bodypart", limb_picks);
+            if (!Dm.truthy(choice))
+                return dot;
+
+            object limb2add = limb_picks[choice];
+            obj_item_bodypart new_bp = Dm.@new((Type)limb2add) as obj_item_bodypart;
+            if (Dm.truthy(await new_bp.replace_limb(this)))
+            {
+                admin_ticket_log(Dm.text("key_name_admin(usr)] has replaced []'s [] with []", this, part != null ? part.type : "missing limb", new_bp.type));
+                qdel(part);
+            }
+            else
+            {
+                to_chat(usr, "Failed to replace bodypart! They might be incompatible.");
+                admin_ticket_log(Dm.text("[] has attempted to modify the bodyparts of []", key_name_admin(usr), this));
+            }
+        }
+
+        if (Dm.truthy(href_list[VV_HK_MODIFY_ORGANS]))
+            Dm.Deferred("code/modules/mob/living/carbon/carbon.dm:966", "VV_HK_MODIFY_ORGANS: the manipulate_organs verb's body comes with the admin verbs (SSadmin_verbs.dynamic_invoke_verb)");
+
+        if (Dm.truthy(href_list[VV_HK_MARTIAL_ART]))
+        {
+            DmList artpaths = subtypesof(typeof(datum_martial_art)) as DmList;
+            DmList artnames = Dm.list();
+            foreach (object i in Dm.each(artpaths))
+                artnames[Dm.initial(i, "name")] = i;
+            object result = await tgui_input_list(usr, "Choose the martial art to teach", "JUDO CHOP", sort_list(artnames, "/proc/" + nameof(cmp_typepaths_asc)) as DmList);
+            if (usr == null)
+                return dot;
+            if (QDELETED(this))
+            {
+                to_chat(usr, span_boldwarning("Mob doesn't exist anymore."));
+                return dot;
+            }
+            if (Dm.truthy(result))
+            {
+                object chosenart = artnames[result];
+                datum_martial_art MA = Dm.@new((Type)chosenart, this) as datum_martial_art;
+                await MA.teach(this);
+                log_admin(Dm.text("[] has taught [] to [].", key_name(usr), MA, key_name(this)));
+                message_admins(span_notice(Dm.text("[] has taught [] to [].", key_name_admin(usr), MA, key_name_admin(this))));
+            }
+        }
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_TRAUMA]))
+        {
+            DmList traumas = subtypesof(typeof(datum_brain_trauma)) as DmList;
+            object result = await tgui_input_list(usr, "Choose the brain trauma to apply", "Traumatize", sort_list(traumas, "/proc/" + nameof(cmp_typepaths_asc)) as DmList);
+            if (usr == null)
+                return dot;
+            if (QDELETED(this))
+            {
+                to_chat(usr, "Mob doesn't exist anymore");
+                return dot;
+            }
+            if (!Dm.truthy(result))
+                return dot;
+            datum_brain_trauma BT = await gain_trauma(result) as datum_brain_trauma;
+            if (BT != null)
+            {
+                log_admin(Dm.text("[] has traumatized [] with []", key_name(usr), key_name(this), BT.name));
+                message_admins(span_notice(Dm.text("[] has traumatized [] with [].", key_name_admin(usr), key_name_admin(this), BT.name)));
+            }
+        }
+
+        if (Dm.truthy(href_list[VV_HK_CURE_TRAUMA]))
+        {
+            cure_all_traumas(TRAUMA_RESILIENCE_ABSOLUTE);
+            log_admin(Dm.text("[] has cured all traumas from [].", key_name(usr), key_name(this)));
+            message_admins(span_notice(Dm.text("[] has cured all traumas from [].", key_name_admin(usr), key_name_admin(this))));
+        }
+
+        return dot;
+    }
+
     // tg: code/modules/mob/living/carbon/carbon.dm:1021
     public override object can_resist()
     {

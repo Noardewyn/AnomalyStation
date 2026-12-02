@@ -400,4 +400,47 @@ public static partial class GlobalProcs
             return ICON_SUBTRACT;
         return ICON_OVERLAY;
     }
+
+    //Takes a string and a datum
+    //The string is well, obviously the string being checked
+    //The datum is used as a source for var names, to check validity
+    //Otherwise every single word could technically be a variable!
+    // tg: code/__HELPERS/type2type.dm:296
+    public static object string2listofvars(object t_string = null, datum var_source = null)
+    {
+        if (!Dm.truthy(t_string) || var_source == null)
+            return Dm.list();
+
+        DmList dot = Dm.list();
+
+        float var_found = findtext(t_string, "["); //Not the actual variables, just a generic "should we even bother" check
+        if (Dm.truthy(var_found))
+        {
+            //Find var names
+
+            // "A dog said hi [name]!"
+            // splittext() --> list("A dog said hi ","name]!"
+            // jointext() --> "A dog said hi name]!"
+            // splittext() --> list("A","dog","said","hi","name]!")
+
+            t_string = replacetext(t_string, "[", "[ "); //Necessary to resolve "word[var_name]" scenarios
+            DmList list_value = splittext(t_string, "[");
+            string intermediate_stage = jointext(list_value, null);
+
+            list_value = splittext(intermediate_stage, " ");
+            foreach (object value in Dm.each(list_value))
+            {
+                if (Dm.truthy(findtext(value, "]")))
+                {
+                    DmList names = splittext(value, "]"); //"name]!" --> list("name","!")
+                    foreach (object A in Dm.each(names))
+                    {
+                        if (Dm.has_var(var_source, A as string))
+                            Dm.append(dot, A);
+                    }
+                }
+            }
+        }
+        return dot;
+    }
 }

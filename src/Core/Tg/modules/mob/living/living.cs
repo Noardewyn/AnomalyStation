@@ -2449,6 +2449,90 @@ public partial class mob_living : mob
         Dm.Deferred("code/modules/mob/living/ventcrawling.dm:139", "update_pipe_vision: the ventcrawler's pipe images and plane masters (ventcrawling)");
     }
 
+    // tg: code/modules/mob/living/living.dm:2211
+    public override object vv_get_header()
+    {
+        object dot = base.vv_get_header();
+        var dotList = (DmList)dot;
+        dotList.Add(Dm.text("[] / []", Dm.truthy(ckey) ? ckey : "no ckey", Dm.truthy(real_name) ? real_name : "no real name"));
+        dotList.Add(Dm.text("BRUTE: [] FIRE: [] TOXIN: [] OXY: [] BRAIN: [] STAMINA: []", get_brute_loss(), get_fire_loss(), get_tox_loss(), get_oxy_loss(), get_organ_loss(ORGAN_SLOT_BRAIN), get_stamina_loss()));
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/living.dm:2226
+    public override object vv_get_dropdown()
+    {
+        object dot = base.vv_get_dropdown();
+        var dotList = (DmList)dot;
+        VV_DROPDOWN_OPTION(dotList, "", "--- /living ---");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_SPEECH_IMPEDIMENT, "Impede Speech (Slurring, stuttering, etc)");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_ADD_MOOD, "Add Mood Event");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_REMOVE_MOOD, "Remove Mood Event");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_HALLUCINATION, "Give Hallucination");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_DELUSION_HALLUCINATION, "Give Delusion Hallucination");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_GIVE_GUARDIAN_SPIRIT, "Give Guardian Spirit");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_ADMIN_RENAME, "Force Change Name");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_NAVIGATE_TO_MARKED_OBJECT, "Navigate To Marked Object");
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/living.dm:2238
+    public override async DmTask<object> vv_do_topic(DmList href_list = null)
+    {
+        object dot = await base.vv_do_topic(href_list);
+
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_SPEECH_IMPEDIMENT]))
+            await admin_give_speech_impediment(usr as mob);
+
+        if (Dm.truthy(href_list[VV_HK_ADD_MOOD]))
+            await admin_add_mood_event(usr as mob);
+
+        if (Dm.truthy(href_list[VV_HK_REMOVE_MOOD]))
+            await admin_remove_mood_event(usr as mob);
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_HALLUCINATION]))
+            await admin_give_hallucination(usr as mob);
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_DELUSION_HALLUCINATION]))
+            await admin_give_delusion(usr as mob);
+
+        if (Dm.truthy(href_list[VV_HK_GIVE_GUARDIAN_SPIRIT]))
+            await admin_give_guardian(usr as mob);
+
+        if (Dm.truthy(href_list[VV_HK_ADMIN_RENAME]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return dot;
+
+            object old_name = real_name;
+            object new_name = await sanitize_name(await tgui_input_text(usr, "Enter the new name.", "Admin Rename", real_name));
+            if (!Dm.truthy(new_name) || Dm.eq(new_name, real_name))
+                return dot;
+
+            await fully_replace_character_name(real_name, new_name);
+            bool replace_preferences = client != null && Dm.eq(await tgui_alert(usr, "Would you like to update the client's preference with the new name?", "Pref Overwrite", Dm.list("Yes", "No")), "Yes");
+            if (replace_preferences)
+                client.prefs.write_preference(GLOB.preference_entries[typeof(datum_preference_name_real_name)] as datum_preference, new_name);
+
+            log_admin("forced rename", Dm.list(
+                Dm.kv("admin", key_name(usr)),
+                Dm.kv("player", key_name(this)),
+                Dm.kv("old_name", old_name),
+                Dm.kv("new_name", new_name),
+                Dm.kv("updated_prefs", replace_preferences ? TRUE : FALSE)
+            ));
+            message_admins(Dm.text("[] has forcibly changed the real name of [] from '[]' to '[]'[]", key_name_admin(usr), key_name(this), old_name, real_name, replace_preferences ? " and their preferences" : ""));
+        }
+
+        if (Dm.truthy(href_list[VV_HK_NAVIGATE_TO_MARKED_OBJECT]))
+            Dm.Deferred("code/modules/mob/living/living.dm:2279", "VV_HK_NAVIGATE_TO_MARKED_OBJECT: create_navigation_line (the admin navigation line) comes with the admin tools' later slices");
+
+        return dot;
+    }
+
     // tg: code/modules/mob/living/living.dm:2297
     public virtual async DmTask move_to_error_room()
     {

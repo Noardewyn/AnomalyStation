@@ -2341,6 +2341,15 @@ public partial class obj_item : obj
         return catch_multiplier;
     }
 
+    // tg: code/game/objects/items.dm:2188
+    public override object vv_get_header()
+    {
+        object dot = base.vv_get_header();
+        var dotList = (DmList)dot;
+        dotList.Add(Dm.text("DAMTYPE: [] FORCE: [] WOUND: [] BARE WOUND: []", uppertext(damtype), force, wound_bonus, exposed_wound_bonus));
+        return dot;
+    }
+
     /// Fetches, or lazyloads, our embedding datum
     // tg: code/game/objects/items.dm:2200
     public virtual object get_embed()
@@ -2545,6 +2554,20 @@ public partial class obj_item : obj
         }
         await attack_paw(ayy, modifiers);
         return null;
+    }
+
+    // tg: code/game/objects/items.dm:488
+    public override async DmTask<object> vv_do_topic(DmList href_list = null)
+    {
+        object dot = await base.vv_do_topic(href_list);
+
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (Dm.truthy(href_list[VV_HK_ADD_FANTASY_AFFIX]))
+            Dm.Deferred("code/game/objects/items.dm:491", "VV_HK_ADD_FANTASY_AFFIX: the fantasy affixes (datum/fantasy_affix validate and the fantasy component) are not translated yet");
+
+        return dot;
     }
 
     // tg: code/game/objects/items.dm:540

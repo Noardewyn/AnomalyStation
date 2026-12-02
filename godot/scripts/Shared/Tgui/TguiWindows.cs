@@ -323,6 +323,7 @@ public static class TguiInterfaces
         ["DynamicTester"] = DynamicTester.Render, // syndicate package A3
         ["Secrets"] = Secrets.Render, // the station's power and lights (DV351)
         ["AdminVerbPanel"] = AdminVerbPanel.Render, // the admin verb panel
+        ["ViewVariables"] = ViewVariables.Render, // the admin's View Variables window
         ["StationTraitsPanel"] = StationTraitsPanel.Render, // gaps R2: the admins' Modify Station Traits
         ["PortableTurret"] = PortableTurret.Render, // syndicate package G4d
         ["TurretControl"] = TurretControl.Render, // syndicate package G4d

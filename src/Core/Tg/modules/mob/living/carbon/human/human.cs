@@ -755,6 +755,164 @@ public partial class mob_living_carbon_human : mob_living_carbon
     }
 
     // gaps package P6: the empty hand's use (Z) reaches the arm, whose implants open their tools' radial (augments_arms.dm:110)
+    // tg: code/modules/mob/living/carbon/human/human.dm:727
+    public override object vv_get_dropdown()
+    {
+        object dot = base.vv_get_dropdown();
+        var dotList = (DmList)dot;
+        VV_DROPDOWN_OPTION(dotList, "", "--- /human ---");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_COPY_OUTFIT, "Copy Outfit");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_MOD_MUTATIONS, "Add/Remove Mutation");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_MOD_QUIRKS, "Add/Remove Quirks");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_SET_SPECIES, "Set Species");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_PURRBATION, "Toggle Purrbation");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_APPLY_DNA_INFUSION, "Apply DNA Infusion");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_TURN_INTO_MMI, "Turn into MMI");
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:738
+    public override async DmTask<object> vv_do_topic(DmList href_list = null)
+    {
+        object dot = await base.vv_do_topic(href_list);
+
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (Dm.truthy(href_list[VV_HK_COPY_OUTFIT]))
+            Dm.Deferred("code/modules/mob/living/carbon/human/human.dm:742", "VV_HK_COPY_OUTFIT: copy_outfit (the outfit copy into a custom outfit) comes with the admin tools' later slices");
+
+        if (Dm.truthy(href_list[VV_HK_MOD_MUTATIONS]))
+        {
+            if (!Dm.truthy(check_rights(R_SPAWN)))
+                return dot;
+            DmList options = Dm.list(Dm.kv("Clear", "Clear"));
+            foreach (object x in Dm.each(sort_list(subtypesof(typeof(datum_mutation)), "/proc/" + nameof(cmp_typepaths_asc))))
+            {
+                object name = Dm.initial(x, "name");
+                options[Dm.truthy(dna.check_mutation(x)) ? Dm.text("[] (Remove)", name) : Dm.text("[] (Add)", name)] = x;
+            }
+
+            object result = await tgui_input_list(usr, "Choose mutation to add/remove", "Mutation Mod", options);
+            if (!Dm.truthy(result))
+                return dot;
+
+            if (Dm.eq(result, "Clear"))
+            {
+                foreach (datum_mutation mutation in Dm.each_cast<datum_mutation>(dna.mutations))
+                    await dna.remove_mutation(mutation, mutation.sources);
+                return dot;
+            }
+
+            object mut = options[result];
+            if (Dm.truthy(dna.check_mutation(mut)))
+            {
+                datum_mutation mutation = dna.get_mutation(mut) as datum_mutation;
+                await dna.remove_mutation(mut, mutation.sources);
+            }
+            else
+                await dna.add_mutation(mut, MUTATION_SOURCE_VV);
+        }
+
+        if (Dm.truthy(href_list[VV_HK_MOD_QUIRKS]))
+        {
+            if (!Dm.truthy(check_rights(R_SPAWN)))
+                return dot;
+            DmList options = Dm.list(Dm.kv("Clear", "Clear"));
+            foreach (object type in Dm.each(sort_list(valid_subtypesof(typeof(datum_quirk)) as DmList, "/proc/" + nameof(cmp_typepaths_asc))))
+            {
+                object qname = Dm.initial(type, "name");
+                options[Dm.truthy(has_quirk(type)) ? Dm.text("[] (Remove)", qname) : Dm.text("[] (Add)", qname)] = type;
+            }
+
+            object result = await tgui_input_list(usr, "Choose quirk to add/remove", "Quirk Mod", options);
+            if (!Dm.truthy(result))
+                return dot;
+
+            if (Dm.eq(result, "Clear"))
+            {
+                foreach (datum_quirk quirk in Dm.each_cast<datum_quirk>(quirks))
+                    remove_quirk(quirk.type);
+                return dot;
+            }
+
+            object selected = options[result];
+            if (Dm.truthy(has_quirk(selected)))
+                remove_quirk(selected);
+            else
+                await add_quirk((Type)selected);
+        }
+
+        if (Dm.truthy(href_list[VV_HK_SET_SPECIES]))
+        {
+            if (!Dm.truthy(check_rights(R_SPAWN)))
+                return dot;
+            object result = await tgui_input_list(usr, "Please choose a new species", "Species", sortTim(GLOB.species_list, "/proc/" + nameof(cmp_text_asc)) as DmList);
+            if (Dm.truthy(result))
+            {
+                object newtype = GLOB.species_list[result];
+                admin_ticket_log(Dm.text("[] has modified the bodyparts of [] to []", key_name_admin(usr), this, result));
+                set_species(newtype);
+            }
+        }
+
+        if (Dm.truthy(href_list[VV_HK_PURRBATION]))
+        {
+            if (!Dm.truthy(check_rights(R_SPAWN)))
+                return dot;
+            object success = await purrbation_toggle(this);
+            if (Dm.truthy(success))
+            {
+                to_chat(usr, Dm.text("Put [] on purrbation.", this));
+                log_admin(Dm.text("[] has put [] on purrbation.", key_name(usr), key_name(this)));
+                object msg = span_notice(Dm.text("[] has put [] on purrbation.", key_name_admin(usr), key_name(this)));
+                message_admins(msg);
+                admin_ticket_log(this, msg);
+            }
+            else
+            {
+                to_chat(usr, Dm.text("Removed [] from purrbation.", this));
+                log_admin(Dm.text("[] has removed [] from purrbation.", key_name(usr), key_name(this)));
+                object msg = span_notice(Dm.text("[] has removed [] from purrbation.", key_name_admin(usr), key_name(this)));
+                message_admins(msg);
+                admin_ticket_log(this, msg);
+            }
+        }
+
+        if (Dm.truthy(href_list[VV_HK_APPLY_DNA_INFUSION]))
+            Dm.Deferred("code/modules/mob/living/carbon/human/human.dm:823", "VV_HK_APPLY_DNA_INFUSION: client.grant_dna_infusion (the infusion picker) comes with the admin tools' later slices");
+
+        if (Dm.truthy(href_list[VV_HK_TURN_INTO_MMI]))
+        {
+            if (!Dm.truthy(check_rights(R_DEBUG)))
+                return dot;
+
+            object result = await tgui_alert(usr, "This will delete the mob, are you sure?", "Turn into MMI", Dm.list("Yes", "No"));
+            if (!Dm.eq(result, "Yes"))
+                return dot;
+
+            obj_item_organ_brain target_brain = get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+
+            if (target_brain == null)
+            {
+                to_chat(usr, "This mob has no brain to insert into an MMI.");
+                return dot;
+            }
+
+            obj_item_brain_processor_organic new_mmi = Dm.@new(typeof(obj_item_brain_processor_organic), get_turf(this)) as obj_item_brain_processor_organic;
+
+            await target_brain.Remove(this);
+            await new_mmi.insert_brain(target_brain);
+
+            to_chat(usr, Dm.text("Turned [] into an MMI.", this));
+            log_admin(Dm.text("[] turned [] into an MMI.", key_name(usr), key_name_and_tag(this)));
+
+            qdel(this);
+        }
+
+        return dot;
+    }
+
     // tg: code/modules/mob/living/carbon/human/human.dm:864
     public override async DmTask limb_attack_self()
     {

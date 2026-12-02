@@ -4242,9 +4242,9 @@ public partial class datum_admin_verb_sdql2_query : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/view_variables/mark_datum.dm:13
-[DmPath("/datum/admin_verb/mark_datum"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_mark_datum : datum_admin_verb
+// tg: code/modules/admin/view_variables/mark_datum.dm:13 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/mark_datum")]
+public partial class datum_admin_verb_mark_datum
 {
     // tg: code/modules/admin/view_variables/mark_datum.dm:13
     public datum_admin_verb_mark_datum()
@@ -4257,9 +4257,9 @@ public partial class datum_admin_verb_mark_datum : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/view_variables/tag_datum.dm:15
-[DmPath("/datum/admin_verb/tag_datum"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_tag_datum : datum_admin_verb
+// tg: code/modules/admin/view_variables/tag_datum.dm:15 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/tag_datum")]
+public partial class datum_admin_verb_tag_datum
 {
     // tg: code/modules/admin/view_variables/tag_datum.dm:15
     public datum_admin_verb_tag_datum()
@@ -4272,9 +4272,9 @@ public partial class datum_admin_verb_tag_datum : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/view_variables/view_variables.dm:4
-[DmPath("/datum/admin_verb/debug_variables"), DmGeneratedOnly, DmInert]
-public partial class datum_admin_verb_debug_variables : datum_admin_verb
+// tg: code/modules/admin/view_variables/view_variables.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb/debug_variables")]
+public partial class datum_admin_verb_debug_variables
 {
     // tg: code/modules/admin/view_variables/view_variables.dm:4
     public datum_admin_verb_debug_variables()

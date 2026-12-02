@@ -25,6 +25,7 @@ public class NoStaticStateTests
         (typeof(DmBinder), "s_targets"),
         (typeof(DmBinder), "s_factories"),
         (typeof(DmVars), "s_cache"),
+        (typeof(DmVars), "s_names"), // D358 AD2: the var names of each type, for View Variables
         // M5x slice 1: the interaction guard's answers per type and proc (DV27), computed from the types alone
         (typeof(InertSeam), "UndeclaredCache"),
         (typeof(InertSeam), "StubCache"),

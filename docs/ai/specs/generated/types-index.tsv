@@ -82,7 +82,7 @@ proc	/	_ckey	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:24	Key	no	-	globa
 proc	/	_ckeyEx	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:27	Key	no	-	global
 proc	/	_copytext	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:30	T,Start,End	no	-	global
 proc	/	_cos	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:33	X	no	-	global
-proc	/	_debug_variable_value	code/modules/admin/view_variables/debug_variables.dm:35	name,value,level,owner,sanitize,display_flags	no	-	global
+proc	/	_debug_variable_value	code/modules/admin/view_variables/debug_variables.dm:35	name,value,level,owner,sanitize,display_flags	yes	full	global
 proc	/	_export_loop	code/modules/cargo/exports.dm:81	exported_atom,apply_elastic,dry_run,external_report,export_markets	yes	full	global
 proc	/	_findtext	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:36	Haystack,Needle,Start,End	no	-	global
 proc	/	_findtextEx	code/modules/admin/verbs/SDQL2/SDQL_2_wrappers.dm:39	Haystack,Needle,Start,End	no	-	global
@@ -456,7 +456,7 @@ proc	/	daysSince	code/__HELPERS/time.dm:107	realtimev	yes	full	global
 proc	/	deadchat_broadcast	code/__HELPERS/mobs.dm:255	message,source,follow_target,turf_target,speaker_key,message_type,admin_only,original_message	yes	full	global
 proc	/	debug_hallucination_weighted_list	code/__HELPERS/hallucinations.dm:163		yes	full	global
 proc	/	debug_light_sources	code/modules/admin/verbs/light_debug.dm:2		no	-	global
-proc	/	debug_variable	code/modules/admin/view_variables/debug_variables.dm:3	name,value,level,owner,sanitize,display_flags	no	-	global
+proc	/	debug_variable	code/modules/admin/view_variables/debug_variables.dm:3	name,value,level,owner,sanitize,display_flags	yes	full	global
 proc	/	deconstruct_block	code/datums/dna/dna.dm:674	value,values,blocksize	yes	full	global
 proc	/	deep_compare_list	code/__HELPERS/_lists.dm:1150	list_1,list_2	yes	full	global
 proc	/	deep_copy_list	code/__HELPERS/_lists.dm:892	inserted_list	yes	full	global
@@ -543,7 +543,7 @@ proc	/	fill_holidays	code/controllers/subsystem/events.dm:186		yes	full	global
 proc	/	fill_with_ones	code/__HELPERS/_lists.dm:587	list_to_pad	yes	full	global
 proc	/	filter_appearance_recursive	code/__HELPERS/colors.dm:250	filter,filter_to_apply	yes	full	global
 proc	/	filter_chain_step	code/datums/datum.dm:453	params,duration,easing,flags	yes	full	global
-proc	/	filter_fancy_list	code/__HELPERS/type_processing.dm:134	L,filter	no	-	global
+proc	/	filter_fancy_list	code/__HELPERS/type_processing.dm:134	L,filter	yes	full	global
 proc	/	filter_filename_pda	code/__HELPERS/text.dm:293	name	yes	full	global
 proc	/	filter_illegal_filename_chars	code/__HELPERS/text.dm:289	name	yes	full	global
 proc	/	filter_name_ic	code/__HELPERS/text.dm:278	name	yes	full	global
@@ -596,7 +596,7 @@ proc	/	generate_and_hash_rsc_file	code/__HELPERS/icons.dm:835	file,dmi_file_path
 proc	/	generate_armor_type_cache	code/datums/armor/_armor.dm:4		yes	full	global
 proc	/	generate_asset_name	code/__HELPERS/icons.dm:849	file	no	-	global
 proc	/	generate_autowiki_output	code/modules/autowiki/autowiki.dm:18		no	-	global
-proc	/	generate_bitfields	code/_globalvars/bitfields.dm:12		no	-	global
+proc	/	generate_bitfields	code/_globalvars/bitfields.dm:12		yes	full	global
 proc	/	generate_changeling_meteor	code/modules/meteors/meteor_spawning.dm:80	player_mind	yes	full	global
 proc	/	generate_chemwiki_line	code/modules/reagents/chemistry/chem_wiki_render.dm:45	reagent,reaction	no	-	global
 proc	/	generate_chromosome	code/game/objects/items/chromosome.dm:48		yes	full	global
@@ -667,7 +667,7 @@ proc	/	get_admin_counts	code/modules/admin/verbs/adminhelp.dm:872	requiredflags	
 proc	/	get_airlock_overlay	code/game/machinery/doors/airlock.dm:25	icon_state,icon_file,offset_spokesman,em_block	yes	full	global
 proc	/	get_alien_type	code/modules/mob/living/carbon/alien/adult/adult.dm:68	alien_path,ignored	yes	full	global
 proc	/	get_all_antag_flags	code/modules/client/preferences/middleware/antags.dm:105		yes	full	global
-proc	/	get_all_of_type	code/modules/admin/view_variables/mass_edit_variables.dm:200	T,subtypes	no	-	global
+proc	/	get_all_of_type	code/modules/admin/view_variables/mass_edit_variables.dm:200	T,subtypes	yes	full	global
 proc	/	get_all_slots	code/modules/surgery/organs/_organ.dm:538		yes	full	global
 proc	/	get_allowed_instrument_ids	code/modules/instruments/instrument_data/_instrument_data.dm:4		yes	full	global
 proc	/	get_angle	code/__HELPERS/maths.dm:2	start,end	yes	full	global
@@ -717,8 +717,8 @@ proc	/	get_edge_target_turf	code/__HELPERS/turfs.dm:131	target_atom,direction	ye
 proc	/	get_element_by_var	code/__HELPERS/_lists.dm:881	inserted_list,varname,value	yes	skeleton	global
 proc	/	get_emote_sound_from_list	code/__HELPERS/mobs.dm:737	sound,user	yes	full	global
 proc	/	get_exp_format	code/modules/jobs/job_exp.dm:59	expnum	yes	full	global
-proc	/	get_fancy_list_of_atom_types	code/__HELPERS/type_processing.dm:120		no	-	global
-proc	/	get_fancy_list_of_datum_types	code/__HELPERS/type_processing.dm:127		no	-	global
+proc	/	get_fancy_list_of_atom_types	code/__HELPERS/type_processing.dm:120		yes	full	global
+proc	/	get_fancy_list_of_datum_types	code/__HELPERS/type_processing.dm:127		yes	full	global
 proc	/	get_first_open_turf_in_area	code/__HELPERS/areas.dm:251	target	no	-	global
 proc	/	get_flat_existing_human_icon	code/__HELPERS/icons.dm:808	existing_human,directions_to_output	no	-	global
 proc	/	get_flat_human_icon	code/__HELPERS/icons.dm:771	icon_id,job,prefs,dummy_key,showDirs,outfit_override,no_anim	yes	full	global
@@ -749,7 +749,7 @@ proc	/	get_loc_from_mousepos	code/__HELPERS/turfs.dm:307	mousepos_x,mousepos_y,s
 proc	/	get_loose_container	code/__HELPERS/atoms.dm:320	loose,container_flags	yes	full	global
 proc	/	get_lowest_turf	code/modules/mapping/space_management/multiz_helpers.dm:31	ref	yes	full	global
 proc	/	get_malf_modules	code/modules/antagonists/malf_ai/malf_ai_module_picker.dm:10		yes	full	global
-proc	/	get_matching_bitflags	code/_globalvars/bitfields.dm:31	var_name,value	no	-	global
+proc	/	get_matching_bitflags	code/_globalvars/bitfields.dm:31	var_name,value	yes	full	global
 proc	/	get_message_output	code/modules/admin/sql_message_system.dm:645	type,target_ckey,show_secret,after_timestamp	no	-	global
 proc	/	get_messenger_name	code/modules/modular_computers/file_system/programs/messenger/messenger_data.dm:42	messenger	yes	full	global
 proc	/	get_minimap_blip	code/modules/minimap/_minimap.dm:14	tag,object	no	-	global
@@ -785,7 +785,7 @@ proc	/	get_radio_name	code/game/say.dm:336	freq,freq_name	yes	full	global
 proc	/	get_radio_span	code/game/say.dm:330	freq	yes	full	global
 proc	/	get_rand_frequency	code/game/sound/sound.dm:209		yes	full	global
 proc	/	get_rand_frequency_low_range	code/game/sound/sound.dm:213		yes	full	global
-proc	/	get_random_bitflag	code/_globalvars/bitfields.dm:23	var_name	no	-	global
+proc	/	get_random_bitflag	code/_globalvars/bitfields.dm:23	var_name	yes	full	global
 proc	/	get_random_coin	code/__HELPERS/randoms.dm:38		yes	full	global
 proc	/	get_random_drink	code/__HELPERS/randoms.dm:13		yes	full	global
 proc	/	get_random_food	code/__HELPERS/randoms.dm:2		yes	full	global
@@ -822,7 +822,7 @@ proc	/	get_transit_angle	code/game/turfs/open/space/transit.dm:118	T	yes	full	gl
 proc	/	get_transit_state	code/game/turfs/open/space/transit.dm:101	T	yes	full	global
 proc	/	get_turf_in_angle	code/__DEFINES/maths.dm:188	angle,starting,increments	yes	full	global
 proc	/	get_turf_pixel	code/__HELPERS/turfs.dm:214	checked_atom	yes	full	global
-proc	/	get_valid_bitflags	code/_globalvars/bitfields.dm:20	var_name	no	-	global
+proc	/	get_valid_bitflags	code/_globalvars/bitfields.dm:20	var_name	yes	full	global
 proc	/	get_valid_screen_location	code/__HELPERS/screen_objs.dm:81	target_loc,target_offset,view	no	-	global
 proc	/	get_valid_teleport_turf	code/datums/helper_datums/teleport.dm:225	origin,center,range,skip_restrictions	yes	full	global
 proc	/	get_visual_offset	code/__HELPERS/turfs.dm:231	checked_atom	yes	full	global
@@ -912,7 +912,7 @@ proc	/	init_scan_conditions	code/modules/explorer_drone/scanner_array.dm:10		yes
 proc	/	init_slime_auto_activate_reaction_list	code/modules/research/xenobiology/xenobiology.dm:118		yes	full	global
 proc	/	init_sm_gas	code/modules/power/supermatter/supermatter_gas.dm:1		yes	full	global
 proc	/	init_smites	code/_globalvars/admin.dm:5		no	-	global
-proc	/	init_special_list_names	code/_globalvars/admin.dm:22		no	-	global
+proc	/	init_special_list_names	code/_globalvars/admin.dm:22		yes	full	global
 proc	/	init_species_list	code/_globalvars/lists/mobs.dm:83		yes	full	global
 proc	/	init_species_prototypes	code/_globalvars/lists/mobs.dm:89		yes	full	global
 proc	/	init_subtypes	code/__HELPERS/global_lists.dm:138	prototype,L	yes	full	global
@@ -1088,7 +1088,7 @@ proc	/	make_mutable_appearance_directional	code/datums/mutable_appearance.dm:55	
 proc	/	make_new_construct	code/modules/antagonists/wizard/equipment/soulstone.dm:526	ctype,target,stoner,cultoverride,loc_override,ghost_activated	no	-	global
 proc	/	make_new_construct_from_class	code/modules/antagonists/wizard/equipment/soulstone.dm:482	construct_class,theme,target,creator,cultoverride,loc_override	no	-	global
 proc	/	make_tuple	code/__HELPERS/maths.dm:209	number	yes	full	global
-proc	/	make_types_fancy	code/__HELPERS/type_processing.dm:93	types	no	-	global
+proc	/	make_types_fancy	code/__HELPERS/type_processing.dm:93	types	yes	full	global
 proc	/	mass_immerse	code/modules/admin/verbs/admin.dm:257	remove	no	-	global
 proc	/	mass_purrbation	code/modules/mob/living/carbon/human/species_types/felinid.dm:39		yes	full	global
 proc	/	mass_remove_purrbation	code/modules/mob/living/carbon/human/species_types/felinid.dm:44		yes	full	global
@@ -1157,7 +1157,7 @@ proc	/	pathflatten	code/__HELPERS/files.dm:105	path	no	-	global
 proc	/	pathwalk	code/__HELPERS/files.dm:80	path,extensions_filter	no	-	global
 proc	/	peek	code/__HELPERS/_lists.dm:651	target_list	yes	full	global
 proc	/	permissive_sanitize_name	code/__HELPERS/text.dm:259	value	yes	full	global
-proc	/	pick_closest_path	code/__HELPERS/atoms.dm:275	value,matches	no	-	global
+proc	/	pick_closest_path	code/__HELPERS/atoms.dm:275	value,matches	yes	full	global
 proc	/	pick_n	code/__HELPERS/_lists.dm:565	list_to_pick,n	yes	full	global
 proc	/	pick_n_take	code/__HELPERS/_lists.dm:637	list_to_pick	yes	full	global
 proc	/	pick_recursive	code/__HELPERS/_lists.dm:1395		yes	full	global
@@ -1307,7 +1307,7 @@ proc	/	retrieve_ban_cache	code/modules/admin/sql_ban_system.dm:125	player_client
 proc	/	return_atmos_handbooks	code/__HELPERS/atmospherics.dm:129		yes	full	global
 proc	/	return_escape_shuttle	code/modules/admin/verbs/secrets.dm:758	make_announcement	no	-	global
 proc	/	return_generator_args	code/__HELPERS/generators.dm:7	target	no	-	global
-proc	/	return_typenames	code/__HELPERS/type_processing.dm:172	type	no	-	global
+proc	/	return_typenames	code/__HELPERS/type_processing.dm:172	type	yes	full	global
 proc	/	return_unused_frequency	code/__HELPERS/radio.dm:24	free	yes	full	global
 proc	/	reverse_junction	code/__HELPERS/icon_smoothing.dm:414	junction	yes	full	global
 proc	/	reverse_ndir	code/__HELPERS/icon_smoothing.dm:434	ndir	yes	full	global
@@ -1464,7 +1464,7 @@ proc	/	stickyban2list	code/modules/admin/stickyban.dm:436	ban,strictdb	no	-	glob
 proc	/	stifled	code/modules/mob/mob_helpers.dm:123	phrase,definitive_limit	yes	full	global
 proc	/	stop_broadcasting_network	code/game/machinery/computer/telescreen.dm:187	camera_net,announcement	yes	full	global
 proc	/	stoplag	code/__HELPERS/stoplag.dm:7	initial_delay	yes	full	global
-proc	/	string2listofvars	code/__HELPERS/type2type.dm:296	t_string,var_source	no	-	global
+proc	/	string2listofvars	code/__HELPERS/type2type.dm:296	t_string,var_source	yes	full	global
 proc	/	string_list	code/__HELPERS/string_lists.dm:6	values	yes	full	global
 proc	/	stringmerge	code/__HELPERS/text.dm:385	text,compare,replace	no	-	global
 proc	/	stringpercent	code/__HELPERS/text.dm:413	text,character	no	-	global
@@ -1584,7 +1584,7 @@ proc	/	valid_typesof	code/__HELPERS/abstract_types.dm:25	sometype	yes	full	globa
 proc	/	view_to_pixels	code/__HELPERS/view.dm:22	view	yes	full	global
 proc	/	visible_hallucination_pulse	code/__HELPERS/hallucinations.dm:85	center,radius,hallucination_duration,hallucination_max_duration,optional_messages	yes	full	global
 proc	/	voice_of_god	code/datums/voice_of_god_command.dm:29	message,user,span_list,base_multiplier,include_speaker,forced,ignore_spam	yes	full	global
-proc	/	vv_varname_lockcheck	code/modules/admin/view_variables/modify_variables.dm:280	param_var_name	no	-	global
+proc	/	vv_varname_lockcheck	code/modules/admin/view_variables/modify_variables.dm:280	param_var_name	yes	full	global
 proc	/	warning	code/__HELPERS/logging/_logging.dm:3	msg	yes	full	global
 proc	/	wave_filter	code/__HELPERS/filters.dm:328	x,y,size,offset,flags	yes	full	global
 proc	/	weakref_filter_list	code/__HELPERS/weakref.dm:5	things,refs	yes	full	global
@@ -1754,11 +1754,11 @@ proc	/datum	dump_harddel_info	code/datums/datum.dm:538		yes	full	proc root
 proc	/datum	CanProcCall	code/datums/datumvars.dm:1	procname	no	-	proc root
 proc	/datum	can_vv_get	code/datums/datumvars.dm:8	var_name	yes	full	proc root
 proc	/datum	vv_edit_var	code/datums/datumvars.dm:16	var_name,var_value	yes	full	proc root
-proc	/datum	vv_get_var	code/datums/datumvars.dm:23	var_name	no	-	proc root
-proc	/datum	can_vv_mark	code/datums/datumvars.dm:29		no	-	proc root
-proc	/datum	vv_get_dropdown	code/datums/datumvars.dm:37		yes	skeleton	proc root
-proc	/datum	vv_do_topic	code/datums/datumvars.dm:56	href_list	yes	skeleton	proc root
-proc	/datum	vv_get_header	code/datums/datumvars.dm:68		no	-	proc root
+proc	/datum	vv_get_var	code/datums/datumvars.dm:23	var_name	yes	full	proc root
+proc	/datum	can_vv_mark	code/datums/datumvars.dm:29		yes	full	proc root
+proc	/datum	vv_get_dropdown	code/datums/datumvars.dm:37		yes	full	proc root
+proc	/datum	vv_do_topic	code/datums/datumvars.dm:56	href_list	yes	partial	proc root
+proc	/datum	vv_get_header	code/datums/datumvars.dm:68		yes	full	proc root
 proc	/datum	_AddElement	code/datums/elements/_element.dm:58	arguments	yes	full	proc root
 proc	/datum	_RemoveElement	code/datums/elements/_element.dm:75	arguments	yes	full	proc root
 proc	/datum	AddElementTrait	code/datums/elements/_element.dm:91	trait,source,eletype	yes	full	proc root
@@ -1769,8 +1769,8 @@ proc	/datum	_SendSignal	code/datums/signals.dm:113	sigtype,arguments	yes	full	pr
 proc	/datum	create_weakref	code/datums/weakrefs.dm:12		yes	full	proc root
 proc	/datum	enable_evlogging	code/modules/admin/event_logger.dm:5	display_on	no	-	proc root
 proc	/datum	disable_evlogging	code/modules/admin/event_logger.dm:14		no	-	proc root
-proc	/datum	debug_variable_value	code/modules/admin/view_variables/debug_variables.dm:115	name,level,owner,sanitize,display_flags	no	-	proc root
-proc	/datum	allow_mark_datum	code/modules/admin/view_variables/mark_datum.dm:23		no	-	proc root
+proc	/datum	debug_variable_value	code/modules/admin/view_variables/debug_variables.dm:115	name,level,owner,sanitize,display_flags	yes	full	proc root
+proc	/datum	allow_mark_datum	code/modules/admin/view_variables/mark_datum.dm:23		yes	full	proc root
 proc	/datum	ref_search_details	code/modules/admin/view_variables/reference_tracking.dm:274		no	-	proc root
 proc	/datum	key_down	code/modules/keybindings/setup.dm:3	key,user,full_key	yes	full	proc root
 proc	/datum	key_up	code/modules/keybindings/setup.dm:6	key,user	yes	full	proc root
@@ -1933,7 +1933,7 @@ proc	/datum/controller/global_vars	InitGlobalbinary	code/__HELPERS/text.dm:442		
 proc	/datum/controller/global_vars	InitGlobalmidnight_rollovers	code/__HELPERS/time.dm:17		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalrollovercheck_last_timeofday	code/__HELPERS/time.dm:18		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalmodulo_angle_to_dir	code/__HELPERS/type2type.dm:64		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalfancy_type_replacements	code/__HELPERS/type_processing.dm:2		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalfancy_type_replacements	code/__HELPERS/type_processing.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobaltypelists	code/__HELPERS/typelists.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalis_http_protocol	code/_globalvars/_regexes.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalis_website	code/_globalvars/_regexes.dm:4		yes	full	proc root
@@ -1954,13 +1954,13 @@ proc	/datum/controller/global_vars	InitGlobalstickybanadmintexts	code/_globalvar
 proc	/datum/controller/global_vars	InitGlobalstickbanadminexemptiontimerid	code/_globalvars/admin.dm:3		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsmites	code/_globalvars/admin.dm:12		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobaladmin_notice	code/_globalvars/admin.dm:14		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalvv_special_lists	code/_globalvars/admin.dm:17		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalvv_special_lists	code/_globalvars/admin.dm:17		yes	full	proc root
 proc	/datum/controller/global_vars	InitGloballogout_timer_set	code/_globalvars/admin.dm:20		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalspanname_to_formatting	code/_globalvars/admin.dm:36		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalarcade_prize_pool	code/_globalvars/arcade.dm:2		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalbitfields	code/_globalvars/bitfields.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalbitfields	code/_globalvars/bitfields.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalblood_worm_team	code/_globalvars/blood_worms.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalcolor_vars	code/_globalvars/colorvars.dm:1		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalcolor_vars	code/_globalvars/colorvars.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalrevdata	code/_globalvars/configuration.dm:4		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalhost	code/_globalvars/configuration.dm:6		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalstation_name	code/_globalvars/configuration.dm:7		yes	full	proc root
@@ -2365,8 +2365,8 @@ proc	/datum/controller/global_vars	InitGlobalradial_menus	code/_onclick/hud/scre
 proc	/datum/controller/global_vars	New	code/controllers/globals.dm:11		yes	full	proc
 proc	/datum/controller/global_vars	Destroy	code/controllers/globals.dm:28	force	yes	full	proc
 proc	/datum/controller/global_vars	stat_entry	code/controllers/globals.dm:33	msg	yes	skeleton	proc
-proc	/datum/controller/global_vars	vv_edit_var	code/controllers/globals.dm:37	var_name,var_value	no	-	proc
-proc	/datum/controller/global_vars	vv_get_var	code/controllers/globals.dm:42	var_name	no	-	proc
+proc	/datum/controller/global_vars	vv_edit_var	code/controllers/globals.dm:37	var_name,var_value	yes	full	proc
+proc	/datum/controller/global_vars	vv_get_var	code/controllers/globals.dm:42	var_name	yes	full	proc
 proc	/datum/controller/global_vars	Initialize	code/controllers/globals.dm:48		yes	full	proc
 proc	/datum/controller/global_vars	InitGlobalcolored_turfs	code/controllers/subsystem/air.dm:726		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalcolored_images	code/controllers/subsystem/air.dm:727		no	-	proc root
@@ -2605,14 +2605,14 @@ proc	/datum/controller/global_vars	InitGlobalplayer_ticket_history	code/modules/
 proc	/datum/controller/global_vars	InitGlobalweb_sound_cooldown	code/modules/admin/verbs/playsound.dm:67		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobaleveryone_an_antag	code/modules/admin/verbs/secrets.dm:1		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalsprite_auditor	code/modules/admin/verbs/sprite_auditor.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalVVlocked	code/modules/admin/view_variables/modify_variables.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalVVlocked	code/modules/admin/view_variables/modify_variables.dm:2		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalVVicon_edit_lock	code/modules/admin/view_variables/modify_variables.dm:3		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalVVicon_edit_lock	code/modules/admin/view_variables/modify_variables.dm:4		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalVVckey_edit	code/modules/admin/view_variables/modify_variables.dm:5		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalVVckey_edit	code/modules/admin/view_variables/modify_variables.dm:6		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalVVpixelmovement	code/modules/admin/view_variables/modify_variables.dm:7		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalVVpixelmovement	code/modules/admin/view_variables/modify_variables.dm:8		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalVVlocked	code/modules/admin/view_variables/modify_variables.dm:1		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalVVlocked	code/modules/admin/view_variables/modify_variables.dm:2		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalVVicon_edit_lock	code/modules/admin/view_variables/modify_variables.dm:3		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalVVicon_edit_lock	code/modules/admin/view_variables/modify_variables.dm:4		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalVVckey_edit	code/modules/admin/view_variables/modify_variables.dm:5		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalVVckey_edit	code/modules/admin/view_variables/modify_variables.dm:6		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalVVpixelmovement	code/modules/admin/view_variables/modify_variables.dm:7		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalVVpixelmovement	code/modules/admin/view_variables/modify_variables.dm:8		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalwhitelist	code/modules/admin/whitelist.dm:3		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalantagonists	code/modules/antagonists/_common/antag_datum.dm:4		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalhas_antagonist_huds	code/modules/antagonists/_common/antag_hud.dm:2		yes	full	proc root
@@ -5035,12 +5035,12 @@ type	/datum/admin_verb/lua_editor	/datum/admin_verb	code/modules/admin/verbs/lua
 proc	/datum/admin_verb/lua_editor	__avd_do_verb	code/modules/admin/verbs/lua/lua_editor.dm:285	user,structured_args	no	-	proc
 type	/datum/admin_verb/sdql2_query	/datum/admin_verb	code/modules/admin/verbs/SDQL2/SDQL_2.dm:198	inert	datum_admin_verb_sdql2_query	0	0
 proc	/datum/admin_verb/sdql2_query	__avd_do_verb	code/modules/admin/verbs/SDQL2/SDQL_2.dm:198	user,structured_args	no	-	proc
-type	/datum/admin_verb/mark_datum	/datum/admin_verb	code/modules/admin/view_variables/mark_datum.dm:13	inert	datum_admin_verb_mark_datum	0	0
-proc	/datum/admin_verb/mark_datum	__avd_do_verb	code/modules/admin/view_variables/mark_datum.dm:13	user,structured_args	no	-	proc
-type	/datum/admin_verb/tag_datum	/datum/admin_verb	code/modules/admin/view_variables/tag_datum.dm:15	inert	datum_admin_verb_tag_datum	0	0
-proc	/datum/admin_verb/tag_datum	__avd_do_verb	code/modules/admin/view_variables/tag_datum.dm:15	user,structured_args	no	-	proc
-type	/datum/admin_verb/debug_variables	/datum/admin_verb	code/modules/admin/view_variables/view_variables.dm:4	inert	datum_admin_verb_debug_variables	0	0
-proc	/datum/admin_verb/debug_variables	__avd_do_verb	code/modules/admin/view_variables/view_variables.dm:4	user,structured_args	no	-	proc
+type	/datum/admin_verb/mark_datum	/datum/admin_verb	code/modules/admin/view_variables/mark_datum.dm:13	live	datum_admin_verb_mark_datum	1	0
+proc	/datum/admin_verb/mark_datum	__avd_do_verb	code/modules/admin/view_variables/mark_datum.dm:13	user,structured_args	yes	full	proc
+type	/datum/admin_verb/tag_datum	/datum/admin_verb	code/modules/admin/view_variables/tag_datum.dm:15	live	datum_admin_verb_tag_datum	1	0
+proc	/datum/admin_verb/tag_datum	__avd_do_verb	code/modules/admin/view_variables/tag_datum.dm:15	user,structured_args	yes	full	proc
+type	/datum/admin_verb/debug_variables	/datum/admin_verb	code/modules/admin/view_variables/view_variables.dm:4	live	datum_admin_verb_debug_variables	1	0
+proc	/datum/admin_verb/debug_variables	__avd_do_verb	code/modules/admin/view_variables/view_variables.dm:4	user,structured_args	yes	full	proc
 type	/datum/admin_verb/generate_pipe_spritesheet	/datum/admin_verb	code/modules/atmospherics/machinery/pipes/pipe_spritesheet_helper.dm:1	inert	datum_admin_verb_generate_pipe_spritesheet	0	0
 proc	/datum/admin_verb/generate_pipe_spritesheet	__avd_do_verb	code/modules/atmospherics/machinery/pipes/pipe_spritesheet_helper.dm:1	user,structured_args	no	-	proc
 type	/datum/admin_verb/centcom_podlauncher	/datum/admin_verb	code/modules/cargo/centcom_podlauncher.dm:19	inert	datum_admin_verb_centcom_podlauncher	0	0
@@ -12275,9 +12275,9 @@ proc	/datum/weakref	New	code/datums/weakrefs.dm:58	thing	yes	full	proc
 proc	/datum/weakref	Destroy	code/datums/weakrefs.dm:61	force	yes	full	proc
 proc	/datum/weakref	resolve	code/datums/weakrefs.dm:75		yes	full	proc root
 proc	/datum/weakref	hard_resolve	code/datums/weakrefs.dm:93		yes	full	proc root
-proc	/datum/weakref	vv_get_dropdown	code/datums/weakrefs.dm:97		yes	skeleton	proc
-proc	/datum/weakref	vv_do_topic	code/datums/weakrefs.dm:102	href_list	yes	skeleton	proc
-proc	/datum/weakref	debug_variable_value	code/modules/admin/view_variables/debug_variables.dm:121	name,level,owner,sanitize,display_flags	no	-	proc
+proc	/datum/weakref	vv_get_dropdown	code/datums/weakrefs.dm:97		yes	full	proc
+proc	/datum/weakref	vv_do_topic	code/datums/weakrefs.dm:102	href_list	yes	full	proc
+proc	/datum/weakref	debug_variable_value	code/modules/admin/view_variables/debug_variables.dm:121	name,level,owner,sanitize,display_flags	yes	full	proc
 type	/datum/world_topic	/datum	code/datums/world_topic.dm:23	inert	datum_world_topic	0	0
 proc	/datum/world_topic	TryRun	code/datums/world_topic.dm:29	input	no	-	proc root
 proc	/datum/world_topic	Run	code/datums/world_topic.dm:43	input	no	-	proc root
@@ -33235,7 +33235,7 @@ proc	/datum/admins	check_antagonists	code/modules/admin/check_antagonists.dm:93	
 proc	/datum/admins	forceEvent	code/modules/admin/force_event.dm:6		no	-	proc root
 proc	/datum/admins	New	code/modules/admin/holder2.dm:56	ranks,ckey,force_active,protected	yes	partial	proc
 proc	/datum/admins	Destroy	code/modules/admin/holder2.dm:82		no	-	proc
-proc	/datum/admins	can_vv_get	code/modules/admin/holder2.dm:89	var_name	no	-	proc
+proc	/datum/admins	can_vv_get	code/modules/admin/holder2.dm:89	var_name	yes	full	proc
 proc	/datum/admins	activate	code/modules/admin/holder2.dm:94		yes	partial	proc root
 proc	/datum/admins	deactivate	code/modules/admin/holder2.dm:107		yes	partial	proc root
 proc	/datum/admins	associate	code/modules/admin/holder2.dm:127	client	yes	partial	proc root
@@ -33252,7 +33252,7 @@ proc	/datum/admins	rank_names	code/modules/admin/holder2.dm:424		yes	full	proc r
 proc	/datum/admins	rank_flags	code/modules/admin/holder2.dm:428		yes	full	proc root
 proc	/datum/admins	can_edit_rights_flags	code/modules/admin/holder2.dm:437		yes	full	proc root
 proc	/datum/admins	try_give_profiling	code/modules/admin/holder2.dm:445		no	-	proc root
-proc	/datum/admins	vv_edit_var	code/modules/admin/holder2.dm:458	var_name,var_value	no	-	proc
+proc	/datum/admins	vv_edit_var	code/modules/admin/holder2.dm:458	var_name,var_value	yes	full	proc
 proc	/datum/admins	save_outfit	code/modules/admin/outfits.dm:4	admin,O	no	-	proc root
 proc	/datum/admins	delete_outfit	code/modules/admin/outfits.dm:8	admin,O	no	-	proc root
 proc	/datum/admins	load_outfit	code/modules/admin/outfits.dm:14	admin	no	-	proc root
@@ -33289,9 +33289,9 @@ proc	/datum/admins	notify_all_banned_players	code/modules/admin/sql_ban_system.d
 proc	/datum/admins	stickyban	code/modules/admin/stickyban.dm:1	action,data	no	-	proc root
 proc	/datum/admins	stickyban_gethtml	code/modules/admin/stickyban.dm:345	ckey	no	-	proc root
 proc	/datum/admins	stickyban_show	code/modules/admin/stickyban.dm:378		no	-	proc root
-proc	/datum/admins	add_tagged_datum	code/modules/admin/tag.dm:7	target_datum	no	-	proc root
-proc	/datum/admins	handle_tagged_del	code/modules/admin/tag.dm:20	source	no	-	proc root
-proc	/datum/admins	remove_tagged_datum	code/modules/admin/tag.dm:34	target_datum,silent	no	-	proc root
+proc	/datum/admins	add_tagged_datum	code/modules/admin/tag.dm:7	target_datum	yes	full	proc root
+proc	/datum/admins	handle_tagged_del	code/modules/admin/tag.dm:20	source	yes	full	proc root
+proc	/datum/admins	remove_tagged_datum	code/modules/admin/tag.dm:34	target_datum,silent	yes	full	proc root
 proc	/datum/admins	team_listing	code/modules/admin/team_panel.dm:2		yes	full	proc root
 proc	/datum/admins	check_teams	code/modules/admin/team_panel.dm:25		yes	full	proc root
 proc	/datum/admins	admin_create_team	code/modules/admin/team_panel.dm:34	user	yes	full	proc root
@@ -33313,7 +33313,7 @@ proc	/datum/admins	list_dna	code/modules/admin/verbs/list_exposer.dm:33		no	-	pr
 proc	/datum/admins	list_fingerprints	code/modules/admin/verbs/list_exposer.dm:46		no	-	proc root
 proc	/datum/admins	show_manifest	code/modules/admin/verbs/list_exposer.dm:59		no	-	proc root
 proc	/datum/admins	output_ai_laws	code/modules/admin/verbs/list_exposer.dm:65		no	-	proc root
-proc	/datum/admins	handle_marked_del	code/modules/admin/view_variables/mark_datum.dm:17	source	no	-	proc root
+proc	/datum/admins	handle_marked_del	code/modules/admin/view_variables/mark_datum.dm:17	source	yes	full	proc root
 type	/datum/fax_panel_interface	/datum	code/modules/admin/admin_fax_panel.dm:8	inert	datum_fax_panel_interface	0	0
 proc	/datum/fax_panel_interface	New	code/modules/admin/admin_fax_panel.dm:20		no	-	proc
 proc	/datum/fax_panel_interface	get_fax_by_name	code/modules/admin/admin_fax_panel.dm:42	name	no	-	proc root
@@ -33329,9 +33329,9 @@ proc	/datum/admin_pda_panel	ui_act	code/modules/admin/admin_pda_message.dm:41	ac
 type	/datum/admin_rank	/datum	code/modules/admin/admin_ranks.dm:9	live	datum_admin_rank	1	0
 proc	/datum/admin_rank	New	code/modules/admin/admin_ranks.dm:21	init_name,init_source,init_rights,init_exclude_rights,init_edit_rights	yes	partial	proc
 proc	/datum/admin_rank	Destroy	code/modules/admin/admin_ranks.dm:45		yes	partial	proc
-proc	/datum/admin_rank	vv_edit_var	code/modules/admin/admin_ranks.dm:51	var_name,var_value	stub	deferred	proc
-proc	/datum/admin_rank	allow_mark_datum	code/modules/admin/admin_ranks.dm:54		stub	deferred	proc
-proc	/datum/admin_rank	can_vv_mark	code/modules/admin/admin_ranks.dm:58		stub	deferred	proc
+proc	/datum/admin_rank	vv_edit_var	code/modules/admin/admin_ranks.dm:51	var_name,var_value	yes	full	proc
+proc	/datum/admin_rank	allow_mark_datum	code/modules/admin/admin_ranks.dm:54		yes	deferred	proc
+proc	/datum/admin_rank	can_vv_mark	code/modules/admin/admin_ranks.dm:58		yes	deferred	proc
 proc	/datum/admin_rank	process_keyword	code/modules/admin/admin_ranks.dm:63	group,group_count,previous_rank	yes	partial	proc root
 proc	/datum/admin_rank	pretty_print_source	code/modules/admin/admin_ranks.dm:124		stub	deferred	proc root
 type	/datum/admin_verb_panel	/datum	code/modules/admin/admin_verb_panel.dm:13	base	datum_admin_verb_panel	1	0
@@ -49505,9 +49505,9 @@ proc	/atom	welder_act	code/game/atom/atom_tool_acts.dm:312	user,tool	yes	full	pr
 proc	/atom	welder_act_secondary	code/game/atom/atom_tool_acts.dm:316	user,tool	yes	full	proc root
 proc	/atom	analyzer_act	code/game/atom/atom_tool_acts.dm:320	user,tool	yes	full	proc root
 proc	/atom	analyzer_act_secondary	code/game/atom/atom_tool_acts.dm:324	user,tool	yes	full	proc root
-proc	/atom	vv_get_dropdown	code/game/atom/atom_vv.dm:6		no	-	proc
-proc	/atom	vv_do_topic	code/game/atom/atom_vv.dm:30	href_list	no	-	proc
-proc	/atom	vv_get_header	code/game/atom/atom_vv.dm:197		no	-	proc
+proc	/atom	vv_get_dropdown	code/game/atom/atom_vv.dm:6		yes	full	proc
+proc	/atom	vv_do_topic	code/game/atom/atom_vv.dm:30	href_list	yes	partial	proc
+proc	/atom	vv_get_header	code/game/atom/atom_vv.dm:197		yes	full	proc
 proc	/atom	vv_edit_var	code/game/atom/atom_vv.dm:214	var_name,var_value	no	-	proc
 proc	/atom	vv_auto_rename	code/game/atom/atom_vv.dm:315	newname	no	-	proc root
 proc	/atom	New	code/game/atom/atoms_initializing_EXPENSIVE.dm:65	loc	yes	full	proc
@@ -49688,8 +49688,8 @@ proc	/atom/movable	get_cell	code/game/atoms_movable.dm:1720	interface,user	yes	f
 proc	/atom/movable	can_be_pulled	code/game/atoms_movable.dm:1723	user,force	yes	full	proc root
 proc	/atom/movable	setGrabState	code/game/atoms_movable.dm:1739	newstate	yes	full	proc root
 proc	/atom/movable	deadchat_plays	code/game/atoms_movable.dm:1768	mode,cooldown	yes	full	proc root
-proc	/atom/movable	vv_get_dropdown	code/game/atoms_movable.dm:1771		yes	skeleton	proc
-proc	/atom/movable	vv_do_topic	code/game/atoms_movable.dm:1784	href_list	yes	skeleton	proc
+proc	/atom/movable	vv_get_dropdown	code/game/atoms_movable.dm:1771		yes	full	proc
+proc	/atom/movable	vv_do_topic	code/game/atoms_movable.dm:1784	href_list	yes	partial	proc
 proc	/atom/movable	keybind_face_direction	code/game/atoms_movable.dm:1852	direction	yes	full	proc root
 proc	/atom/movable	used_in_craft	code/game/atoms_movable.dm:1856	result,current_recipe	yes	full	proc root
 proc	/atom/movable	faction_check_atom	code/game/atoms_movable.dm:1878	target,exact_match	yes	full	proc root
@@ -51344,8 +51344,8 @@ proc	/mob	is_literate	code/modules/mob/mob.dm:1270		yes	full	proc root
 proc	/mob	can_write	code/modules/mob/mob.dm:1279	writing_instrument,silent_if_not_writing_tool	yes	full	proc root
 proc	/mob	has_light_nearby	code/modules/mob/mob.dm:1313	light_amount	yes	full	proc root
 proc	/mob	can_read	code/modules/mob/mob.dm:1327	viewed_atom,reading_check_flags,silent	yes	full	proc root
-proc	/mob	vv_get_dropdown	code/modules/mob/mob.dm:1343		yes	skeleton	proc
-proc	/mob	vv_do_topic	code/modules/mob/mob.dm:1366	href_list	yes	skeleton	proc
+proc	/mob	vv_get_dropdown	code/modules/mob/mob.dm:1343		yes	full	proc
+proc	/mob	vv_do_topic	code/modules/mob/mob.dm:1366	href_list	yes	partial	proc
 proc	/mob	vv_get_var	code/modules/mob/mob.dm:1436	var_name	no	-	proc
 proc	/mob	vv_auto_rename	code/modules/mob/mob.dm:1442	new_name	no	-	proc
 proc	/mob	adjust_nutrition	code/modules/mob/mob.dm:1447	change,forced	yes	full	proc root
@@ -51834,9 +51834,9 @@ proc	/mob/living	get_static_viruses	code/modules/mob/living/living.dm:2133		yes	
 proc	/mob/living	reset_perspective	code/modules/mob/living/living.dm:2142	A	yes	full	proc
 proc	/mob/living	update_fullscreen	code/modules/mob/living/living.dm:2150		yes	full	proc root
 proc	/mob/living	vv_edit_var	code/modules/mob/living/living.dm:2157	var_name,var_value	no	-	proc
-proc	/mob/living	vv_get_header	code/modules/mob/living/living.dm:2211		no	-	proc
-proc	/mob/living	vv_get_dropdown	code/modules/mob/living/living.dm:2226		no	-	proc
-proc	/mob/living	vv_do_topic	code/modules/mob/living/living.dm:2238	href_list	no	-	proc
+proc	/mob/living	vv_get_header	code/modules/mob/living/living.dm:2211		yes	full	proc
+proc	/mob/living	vv_get_dropdown	code/modules/mob/living/living.dm:2226		yes	full	proc
+proc	/mob/living	vv_do_topic	code/modules/mob/living/living.dm:2238	href_list	yes	full	proc
 proc	/mob/living	move_to_error_room	code/modules/mob/living/living.dm:2297		yes	skeleton	proc root
 proc	/mob/living	set_lying_angle	code/modules/mob/living/living.dm:2317	new_lying	yes	full	proc root
 proc	/mob/living	add_body_temperature_change	code/modules/mob/living/living.dm:2337	key_name,amount	yes	full	proc root
@@ -52236,8 +52236,8 @@ proc	/mob/living/carbon	add_bodypart	code/modules/mob/living/carbon/carbon.dm:81
 proc	/mob/living/carbon	remove_bodypart	code/modules/mob/living/carbon/carbon.dm:844	old_bodypart,special	yes	full	proc root
 proc	/mob/living/carbon	update_bodypart_speed_modifier	code/modules/mob/living/carbon/carbon.dm:887		yes	full	proc root
 proc	/mob/living/carbon	get_footprint_sprite	code/modules/mob/living/carbon/carbon.dm:896		yes	skeleton	proc root
-proc	/mob/living/carbon	vv_get_dropdown	code/modules/mob/living/carbon/carbon.dm:899		no	-	proc
-proc	/mob/living/carbon	vv_do_topic	code/modules/mob/living/carbon/carbon.dm:908	href_list	no	-	proc
+proc	/mob/living/carbon	vv_get_dropdown	code/modules/mob/living/carbon/carbon.dm:899		yes	full	proc
+proc	/mob/living/carbon	vv_do_topic	code/modules/mob/living/carbon/carbon.dm:908	href_list	yes	full	proc
 proc	/mob/living/carbon	can_resist	code/modules/mob/living/carbon/carbon.dm:1021		yes	full	proc
 proc	/mob/living/carbon	wash	code/modules/mob/living/carbon/carbon.dm:1024	clean_types	no	-	proc
 proc	/mob/living/carbon	is_bleeding	code/modules/mob/living/carbon/carbon.dm:1042		yes	full	proc root
@@ -52590,8 +52590,8 @@ proc	/mob/living/carbon/human	update_health_hud	code/modules/mob/living/carbon/h
 proc	/mob/living/carbon/human	fully_heal	code/modules/mob/living/carbon/human/human.dm:688	heal_flags	yes	full	proc
 proc	/mob/living/carbon/human	vomit	code/modules/mob/living/carbon/human/human.dm:701	vomit_flags,vomit_type,lost_nutrition,distance,purge_ratio	no	-	proc
 proc	/mob/living/carbon/human	vv_edit_var	code/modules/mob/living/carbon/human/human.dm:717	var_name,var_value	no	-	proc
-proc	/mob/living/carbon/human	vv_get_dropdown	code/modules/mob/living/carbon/human/human.dm:727		no	-	proc
-proc	/mob/living/carbon/human	vv_do_topic	code/modules/mob/living/carbon/human/human.dm:738	href_list	no	-	proc
+proc	/mob/living/carbon/human	vv_get_dropdown	code/modules/mob/living/carbon/human/human.dm:727		yes	full	proc
+proc	/mob/living/carbon/human	vv_do_topic	code/modules/mob/living/carbon/human/human.dm:738	href_list	yes	full	proc
 proc	/mob/living/carbon/human	limb_attack_self	code/modules/mob/living/carbon/human/human.dm:864		yes	full	proc
 proc	/mob/living/carbon/human	mouse_buckle_handling	code/modules/mob/living/carbon/human/human.dm:870	M,user	yes	partial	proc
 proc	/mob/living/carbon/human	can_piggyback	code/modules/mob/living/carbon/human/human.dm:885	target	yes	skeleton	proc root
@@ -56611,8 +56611,8 @@ proc	/obj	handle_internal_lifeform	code/game/objects/objs.dm:141	lifeform_inside
 proc	/obj	attack_ghost	code/game/objects/objs.dm:154	user	yes	full	proc
 proc	/obj	singularity_pull	code/game/objects/objs.dm:161	singularity,current_size	yes	full	proc
 proc	/obj	get_dumping_location	code/game/objects/objs.dm:168		yes	full	proc
-proc	/obj	vv_get_dropdown	code/game/objects/objs.dm:171		yes	skeleton	proc
-proc	/obj	vv_do_topic	code/game/objects/objs.dm:177	href_list	yes	skeleton	proc
+proc	/obj	vv_get_dropdown	code/game/objects/objs.dm:171		yes	full	proc
+proc	/obj	vv_do_topic	code/game/objects/objs.dm:177	href_list	yes	full	proc
 proc	/obj	examine	code/game/objects/objs.dm:223	user	yes	full	proc
 proc	/obj	examine_tags	code/game/objects/objs.dm:228	user	yes	full	proc
 proc	/obj	analyzer_act	code/game/objects/objs.dm:235	user,tool	yes	full	proc
@@ -56695,7 +56695,7 @@ proc	/obj/item	examine	code/game/objects/items.dm:438	user	yes	full	proc
 proc	/obj/item	examine_more	code/game/objects/items.dm:445	user	yes	full	proc
 proc	/obj/item	research_scan	code/game/objects/items.dm:450	user	yes	full	proc root
 proc	/obj/item	ui_act	code/game/objects/items.dm:484	action,params,ui,state	no	-	proc
-proc	/obj/item	vv_do_topic	code/game/objects/items.dm:488	href_list	no	-	proc
+proc	/obj/item	vv_do_topic	code/game/objects/items.dm:488	href_list	yes	full	proc
 proc	/obj/item	attack_hand	code/game/objects/items.dm:540	user,modifiers	yes	full	proc
 proc	/obj/item	attempt_pickup	code/game/objects/items.dm:546	user,skip_grav	yes	full	proc root
 proc	/obj/item	can_mob_unequip	code/game/objects/items.dm:594	user	yes	full	proc root
@@ -56809,7 +56809,7 @@ proc	/obj/item	get_material_force_modifier	code/game/objects/items.dm:2077	mater
 proc	/obj/item	get_material_throwforce_modifier	code/game/objects/items.dm:2109	material,item_sharpness	yes	full	proc root
 proc	/obj/item	get_proxy_attacker_for	code/game/objects/items.dm:2148	target,user	yes	full	proc root
 proc	/obj/item	check_bait	code/game/objects/items.dm:2154	fish	yes	full	proc root
-proc	/obj/item	vv_get_header	code/game/objects/items.dm:2188		no	-	proc
+proc	/obj/item	vv_get_header	code/game/objects/items.dm:2188		yes	full	proc
 proc	/obj/item	get_embed	code/game/objects/items.dm:2200		yes	full	proc root
 proc	/obj/item	set_embed	code/game/objects/items.dm:2212	new_embed	yes	full	proc root
 proc	/obj/item	force_embed	code/game/objects/items.dm:2227	victim,target_limb	yes	full	proc root
@@ -111349,31 +111349,31 @@ proc	/client	__gvb_readmin	code/modules/admin/verbs/special_verbs.dm:11	structur
 proc	/client	admin_2fa_verify	code/modules/admin/verbs/special_verbs.dm:33		no	-	proc root
 proc	/client	__gvb_admin_2fa_verify	code/modules/admin/verbs/special_verbs.dm:33	structured_args	no	-	proc root
 proc	/client	__avd_sprite_auditor	code/modules/admin/verbs/sprite_auditor.dm:38		no	-	proc root
-proc	/client	admin_delete	code/modules/admin/view_variables/admin_delete.dm:1	D	no	-	proc root
+proc	/client	admin_delete	code/modules/admin/view_variables/admin_delete.dm:1	D	yes	full	proc root
 proc	/client	open_color_matrix_editor	code/modules/admin/view_variables/color_matrix_editor.dm:80	in_atom	no	-	proc root
-proc	/client	vv_get_class	code/modules/admin/view_variables/get_variables.dm:1	var_name,var_value	no	-	proc root
-proc	/client	vv_get_value	code/modules/admin/view_variables/get_variables.dm:56	class,default_class,current_value,restricted_classes,extra_classes,classes,var_name	no	-	proc root
-proc	/client	mark_datum	code/modules/admin/view_variables/mark_datum.dm:1	D	no	-	proc root
+proc	/client	vv_get_class	code/modules/admin/view_variables/get_variables.dm:1	var_name,var_value	yes	full	proc root
+proc	/client	vv_get_value	code/modules/admin/view_variables/get_variables.dm:56	class,default_class,current_value,restricted_classes,extra_classes,classes,var_name	yes	partial	proc root
+proc	/client	mark_datum	code/modules/admin/view_variables/mark_datum.dm:1	D	yes	full	proc root
 proc	/client	__avd_mark_datum	code/modules/admin/view_variables/mark_datum.dm:13	__context_target	no	-	proc root
 proc	/client	cmd_mass_modify_object_variables	code/modules/admin/view_variables/mass_edit_variables.dm:1	target,var_name	no	-	proc root
 proc	/client	massmodify_variables	code/modules/admin/view_variables/mass_edit_variables.dm:16	target,var_name,strict_type	no	-	proc root
-proc	/client	vv_parse_text	code/modules/admin/view_variables/modify_variables.dm:10	O,new_var	no	-	proc root
-proc	/client	vv_subtype_prompt	code/modules/admin/view_variables/modify_variables.dm:20	type	no	-	proc root
-proc	/client	vv_reference_list	code/modules/admin/view_variables/modify_variables.dm:35	type,subtypes	no	-	proc root
-proc	/client	mod_list_add_ass	code/modules/admin/view_variables/modify_variables.dm:67	O	no	-	proc root
-proc	/client	mod_list_add	code/modules/admin/view_variables/modify_variables.dm:82	L,O,original_name,objectvar	no	-	proc root
-proc	/client	mod_list	code/modules/admin/view_variables/modify_variables.dm:110	L,O,original_name,objectvar,index,autodetect_class	no	-	proc root
-proc	/client	modify_variables	code/modules/admin/view_variables/modify_variables.dm:292	O,param_var_name,autodetect_class	no	-	proc root
+proc	/client	vv_parse_text	code/modules/admin/view_variables/modify_variables.dm:10	O,new_var	yes	full	proc root
+proc	/client	vv_subtype_prompt	code/modules/admin/view_variables/modify_variables.dm:20	type	yes	full	proc root
+proc	/client	vv_reference_list	code/modules/admin/view_variables/modify_variables.dm:35	type,subtypes	yes	full	proc root
+proc	/client	mod_list_add_ass	code/modules/admin/view_variables/modify_variables.dm:67	O	yes	full	proc root
+proc	/client	mod_list_add	code/modules/admin/view_variables/modify_variables.dm:82	L,O,original_name,objectvar	yes	full	proc root
+proc	/client	mod_list	code/modules/admin/view_variables/modify_variables.dm:110	L,O,original_name,objectvar,index,autodetect_class	yes	full	proc root
+proc	/client	modify_variables	code/modules/admin/view_variables/modify_variables.dm:292	O,param_var_name,autodetect_class	yes	full	proc root
 proc	/client	open_matrix_tester	code/modules/admin/view_variables/nobody_wants_to_learn_matrix_math.dm:77	in_atom	no	-	proc root
-proc	/client	tag_datum	code/modules/admin/view_variables/tag_datum.dm:1	target_datum	no	-	proc root
-proc	/client	toggle_tag_datum	code/modules/admin/view_variables/tag_datum.dm:6	target_datum	no	-	proc root
+proc	/client	tag_datum	code/modules/admin/view_variables/tag_datum.dm:1	target_datum	yes	full	proc root
+proc	/client	toggle_tag_datum	code/modules/admin/view_variables/tag_datum.dm:6	target_datum	yes	full	proc root
 proc	/client	__avd_tag_datum	code/modules/admin/view_variables/tag_datum.dm:15	__context_target	no	-	proc root
-proc	/client	view_var_Topic	code/modules/admin/view_variables/topic.dm:3	href,href_list,hsrc	no	-	proc root
-proc	/client	vv_do_basic	code/modules/admin/view_variables/topic_basic.dm:2	target,href_list	no	-	proc root
-proc	/client	vv_do_list	code/modules/admin/view_variables/topic_list.dm:2	target,href_list	no	-	proc root
+proc	/client	view_var_Topic	code/modules/admin/view_variables/topic.dm:3	href,href_list,hsrc	yes	full	proc root
+proc	/client	vv_do_basic	code/modules/admin/view_variables/topic_basic.dm:2	target,href_list	yes	full	proc root
+proc	/client	vv_do_list	code/modules/admin/view_variables/topic_list.dm:2	target,href_list	yes	full	proc root
 proc	/client	__avd_debug_variables	code/modules/admin/view_variables/view_variables.dm:4	__context_target	no	-	proc root
-proc	/client	debug_variables	code/modules/admin/view_variables/view_variables.dm:9	thing	no	-	proc root
-proc	/client	vv_update_display	code/modules/admin/view_variables/view_variables.dm:352	thing,span,content	no	-	proc root
+proc	/client	debug_variables	code/modules/admin/view_variables/view_variables.dm:9	thing	yes	full	proc root
+proc	/client	vv_update_display	code/modules/admin/view_variables/view_variables.dm:352	thing,span,content	yes	full	proc root
 proc	/client	__avd_whitelist_player	code/modules/admin/whitelist.dm:22		no	-	proc root
 proc	/client	asset_cache_confirm_arrival	code/modules/asset_cache/asset_cache_client.dm:3	job_id	no	-	proc root
 proc	/client	asset_cache_preload_data	code/modules/asset_cache/asset_cache_client.dm:14	data	no	-	proc root
@@ -111399,7 +111399,7 @@ proc	/client	add_verbs_from_config	code/modules/client/client_procs.dm:945		no	-
 proc	/client	is_afk	code/modules/client/client_procs.dm:958	duration	yes	full	proc root
 proc	/client	send_resources	code/modules/client/client_procs.dm:965		no	-	proc root
 proc	/client	setDir	code/modules/client/client_procs.dm:997	newdir	no	-	proc root
-proc	/client	vv_edit_var	code/modules/client/client_procs.dm:1000	var_name,var_value	no	-	proc
+proc	/client	vv_edit_var	code/modules/client/client_procs.dm:1000	var_name,var_value	yes	full	proc
 proc	/client	rescale_view	code/modules/client/client_procs.dm:1013	change,min,max	no	-	proc root
 proc	/client	set_eye	code/modules/client/client_procs.dm:1016	new_eye	yes	full	proc root
 proc	/client	update_special_keybinds	code/modules/client/client_procs.dm:1036	direct_prefs	yes	partial	proc root

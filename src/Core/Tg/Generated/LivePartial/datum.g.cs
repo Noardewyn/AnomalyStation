@@ -578,33 +578,6 @@ public partial class datum_paintable_decal_category_warning
 // tg: code/modules/admin/admin_ranks.dm:9
 public partial class datum_admin_rank
 {
-    // tg: code/modules/admin/admin_ranks.dm:51
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/admin/admin_ranks.dm:51", "vv_edit_var: the admins' variable editor (admin tools, not ported) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/modules/admin/admin_ranks.dm:54
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual object allow_mark_datum()
-    {
-        Dm.Deferred("code/modules/admin/admin_ranks.dm:54", "allow_mark_datum: the admins' variable editor's datum marking (admin tools, not ported) (M10+)");
-        return default;
-    }
-
-    // tg: code/modules/admin/admin_ranks.dm:58
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual object can_vv_mark()
-    {
-        Dm.Deferred("code/modules/admin/admin_ranks.dm:58", "can_vv_mark: the admins' variable editor's datum marking (admin tools, not ported) (M10+)");
-        return default;
-    }
-
     // tg: code/modules/admin/admin_ranks.dm:124
     // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
     [DmGeneratedStub]

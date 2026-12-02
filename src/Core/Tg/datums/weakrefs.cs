@@ -150,14 +150,28 @@ public partial class datum_weakref : datum
     // tg: code/datums/weakrefs.dm:97
     public override object vv_get_dropdown()
     {
-        Dm.NotTranslated("code/datums/weakrefs.dm:97", "vv_get_dropdown: VV is admin tooling (translation-rules.md 13)");
-        return default;
+        object dot = base.vv_get_dropdown();
+        var dotList = (DmList)dot;
+        VV_DROPDOWN_OPTION(dotList, "", "--- /weakref ---");
+        VV_DROPDOWN_OPTION(dotList, VV_HK_WEAKREF_RESOLVE, "Go to reference");
+        return dot;
     }
 
     // tg: code/datums/weakrefs.dm:102
     public override async DmTask<object> vv_do_topic(DmList href_list = null)
     {
-        Dm.NotTranslated("code/datums/weakrefs.dm:102", "vv_do_topic: VV is admin tooling (translation-rules.md 13)");
-        return default;
+        object dot = await base.vv_do_topic(href_list);
+
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (Dm.truthy(href_list[VV_HK_WEAKREF_RESOLVE]))
+        {
+            datum R = resolve() as datum;
+            if (R != null)
+                await usr.client.debug_variables(R);
+        }
+
+        return dot;
     }
 }

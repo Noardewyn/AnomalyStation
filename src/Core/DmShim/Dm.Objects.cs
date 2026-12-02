@@ -210,6 +210,13 @@ public static partial class Dm
     /// <summary>DM <c>name in obj.vars</c> (syndicate A3: Dynamic's config check, _dynamic_ruleset.dm:96): whether <paramref name="obj"/> declares the var, without reading it (rules 10.7: <c>vars</c> itself is not translated).</summary>
     public static bool has_var(object obj, string var) => obj != null && (var is "type" or "parent_type" or "vars" || DmVars.Find(obj.GetType(), DmBinder.DmName(var)).Get != null);
 
+    /// <summary>
+    /// DM <c>for(var/name in thing.vars)</c> (rules 10.7: <c>vars</c> itself is not translated): a new list of the names of the vars
+    /// <paramref name="obj"/> has (the engine's <c>type</c>, <c>parent_type</c> and <c>vars</c> first, then the declared ones from
+    /// the root type down); empty for null and for a value with no DM vars. Read each with <see cref="get_var"/>.
+    /// </summary>
+    public static DmList var_names(object obj) => obj == null ? list() : list(DmVars.Names(obj.GetType()));
+
     /// <summary>DM <c>a?:b</c> (rules 4.8): null for a null <paramref name="obj"/>, else <see cref="get_var"/>.</summary>
     public static object get_var_or_null(object obj, string var) => obj == null ? null : DmVars.Read(obj, var);
 

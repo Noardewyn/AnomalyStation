@@ -352,3 +352,21 @@ public static partial class GlobalProcs
         return dot;
     }
 }
+
+public partial class datum_admins
+{
+    // tg: code/modules/admin/holder2.dm:89
+    public override object can_vv_get(object var_name = null)
+    {
+        if (Dm.eq(var_name, "href_token"))
+            return FALSE;
+        return base.can_vv_get(var_name);
+    }
+
+    // tg: code/modules/admin/holder2.dm:458
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        await DmTask.CompletedTask;
+        return FALSE; //nice try trialmin
+    }
+}

@@ -118,6 +118,7 @@ public static class TguiInterfaces
         ["ChemSynthesizer"] = ChemSynthesizer.Render, // engineering package E15
         ["PowerMonitor"] = PowerMonitor.Render,
         ["Cryo"] = Cryo.Render,
+        ["Sleeper"] = Sleeper.Render,
         ["CommunicationsConsole"] = CommunicationsConsole.Render,
         ["LockedSafe"] = LockedSafe.Render,
         ["BrigTimer"] = BrigTimer.Render, // syndicate brig timers (D316)

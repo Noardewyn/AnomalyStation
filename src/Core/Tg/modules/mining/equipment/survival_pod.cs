@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // The bluespace shelter capsules: used, a capsule shakes for five seconds, then loads its shelter template centred on itself (SSmapping's
 // shelter templates, the converted _maps/templates/shelter_*.dmm) if the ground allows it, throwing back whoever stood too close, with
 // tg's phase-in sound and a puff of smoke. The pod's furniture: the pod computer (a GPS), the survival storage unit and the forgery.
-// The pod's sleeper waits for the sleeper itself, which is not ported (its overlay is translated with it).
+// The pod's sleeper is the sleeper (sleepers.cs) with its cover drawn over it while closed.
 
 /*****************************Survival Pod********************************/
 

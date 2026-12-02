@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Sleepers: shut a patient inside and inject chems from its window; the syndicate, old and party pods come too, and an emag scrambles the buttons.
 - Trash bags scoop up a whole pile, blocked shots flash, the tram's slam breaks floors, slips drop held items, sheets or cable mend robotic limbs.
 - Fantasy affixes: mythril items roll a +N or -N quality and magic words in their name; cursed items show a coloured outline, great ones a glow.
 - Traitor gear: CRAB-17 crashes the market, the collar bomb, brainwashing, the syndiCard, supermatter sliver theft, the harpoon gun and the Ansem/SC.

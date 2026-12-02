@@ -957,11 +957,9 @@ hallucination anomaly's, the delamination's and the proto-nitrate BZ response's 
 ## 57. The cryo cell left for later (M8x slice A, D205, D209)
 
 `machine_connector.dm`, `cryo.dm` but the rows below, cryoxadone's and pyroxadone's `on_mob_life` and `/mob/living/carbon/get_organic_health`
-are translated; the two GAPs of a body in a cell (`human/life.dm:109`, `_species.dm:1048`) are closed. Marked leaves:
+are translated; the two GAPs of a body in a cell (`human/life.dm:109`, `_species.dm:1048`) are closed.
 
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `code/game/machinery/sleepers.dm` | the sleeper, its syndicate variants and its tgui window: not ported (the owner, D216: MetaStation maps none) | none on Meta | not planned | `Generated/Types/obj.machinery.g.cs` |
+No rows are left: the sleeper, its variants and its Sleeper window came with the leftovers (LO27, D359).
 
 ## 59. The cryo cell's client side left for later (M8x slice C, D210)
 
@@ -2283,7 +2281,7 @@ regulator, the modular computer console and the modular computer itself (the PDA
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `emags.dm:227-252`, `computer/communications.dm:122-135` | the battlecruiser card and its branch of the communications console's `emag_act`: `summon_battlecruiser` loads the Starfury's map and the battlecruiser team's ghost spawners, none of them ported; the card stays inert and the console answers FALSE to it | only an admin spawns the card | the nuclear operatives (N1) or later | `emags.cs`, `communications.cs` |
-| 5 `emag_act` procs of inert types (recounted, LO23): the sleeper's (`sleepers.dm:259`, with the sleeper, LO27), the clown car's (`clowncar.dm:180`, with the cars), the wizard's magical energy cannon's (`shuttle/misc/special.dm:69`), the fat sucker's (`fat_sucker.dm:204`) and the luxury shuttle's scanner gate's (`shuttle/misc/special.dm:255`); every other type with an `emag_act` is live | they come with their machines; until then those machines are inert and an emag does nothing to them | an emag on one of them | their packages | (generated) |
+| 4 `emag_act` procs of inert types (recounted, LO23; the sleeper's is live with the sleeper, LO27): the clown car's (`clowncar.dm:180`, with the cars), the wizard's magical energy cannon's (`shuttle/misc/special.dm:69`), the fat sucker's (`fat_sucker.dm:204`) and the luxury shuttle's scanner gate's (`shuttle/misc/special.dm:255`); every other type with an `emag_act` is live | they come with their machines; until then those machines are inert and an emag does nothing to them | an emag on one of them | their packages | (generated) |
 
 Translated (stage G1b): `clothing/chameleon/` but the drones' camogear: the chameleon change action (`_chameleon_action.dm` whole: the
 disguise list, the look copied from the picked type with its greyscale icons, the EMP's 30 seconds of random looks), the outfit action
@@ -4114,7 +4112,6 @@ mining shelters, SSmapping's `preloadShelterTemplates`, the pod computer, the su
 the ore vent's GPS signal (`ore_vent.dm:513`); the pickaxe's and shovel's suicides (`mining_tools.dm:23`, `:144`); the labour camp's sustenance vendor (`sustenance.dm:56-75`, labour points); the "No ERP"
 poster of Lavaland's base (`posters/official.dm:261`). DV611 (the shelters the host mounted), DV612 (the capsule's throw under DV416).
 
-| `survival_pod.dm:192-199`, `game/machinery/sleepers.dm` | the pod's sleeper: its overlay is translated, but the sleeper itself is not ported, so `/obj/machinery/sleeper/survival_pod` stays inert (no shelter template places one) | an admin spawn | the sleepers (medical) | `equipment/survival_pod.cs` |
 | `kheiral_cuffs.dm:103-110` | the cuffs' glow, worn and lying (`emissive_appearance`) | always | DV12 | `equipment/kheiral_cuffs.cs` |
 | `grapple_gun.dm:114-123` | the zipliner's body turned along the line (`animate(transform)`) is sent as tg's transform; whether the client tilts a first-person body is not checked | a grapple | the client's mob transforms | `equipment/grapple_gun.cs` |
 | `laborshuttle.dm:25` | tg compares the docked port's `name` (Lavaland's "labor camp") with the id "laborcamp_away", so "Shuttle is already at the outpost!" never shows; the console is locked there anyway (no destination left). A tg bug, kept | the camp's console with the shuttle docked | (tg) | `laborcamp/laborshuttle.cs` |
@@ -4163,7 +4160,6 @@ lizard and an ash walker with digitigrade legs, standing and lying, and his seve
 report); no 2D limb is a human's, so the owner's "own limbs" is asked back as the 3D models' question (D338). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `game/machinery/sleepers.dm:118` | the sleeper's Climb in: the sleeper is not ported (D216) | a sleeper | not planned (D216) | (generated) |
 | `game/machinery/experimental_cloner/experimental_cloner_scanner.dm:136` | the experimental cloner scanner's Climb in: the cloner is inert | the experimental cloner | with the cloner | (generated) |
 | `vehicles/cars/car.dm:27`, `cars/golfcart/golfcart.dm:207`, `golfcart_rear.dm:172` | the cars' Climb in (the clown car's kidnapping too) and the golf cart's drop: the cars are inert | the clown car, the golf cart | the vehicles' campaign | (generated) |
 | `antagonists/abductor/machinery/experiment.dm:26`, `antagonists/fugitive/hunters/hunter_gear.dm:16` | the abductors' experiment machine and the fugitive hunters' capture device: inert | their antagonists | their antagonists (D333) | (generated) |
@@ -4410,7 +4406,6 @@ draw as an argument `update_use_power` ignores, the firepit's `Initialize` toggl
 | `abductor/machinery/`, `abductor/abductor_structures.dm`, `abductor/equipment/gear/abductor_items.dm:284` | the crashed UFO's experiment machine, gland dispenser, pad, operating table and guide are inert | the UFO crash ruin | the abductors (antagonist-only, D333) | (inert) |
 | `wizard/equipment/artefact.dm:29`, `guns/magic/staff.dm`, `items/dice.dm:279`, `machinery/wishgranter.dm` | the veal render, the staff of the honk, the one-use die of fate (greed's bag of money gives one) and the wish granter (its wish makes an antagonist) are inert | the clown biodome, greed's slot machine, the cube ruin | the wizard and the wish granter's antagonist (D333) | (inert) |
 | `computer/arcade/battle.dm`, `orion.dm`, `slotmachine.dm:736`, `cards/deck/cas.dm`, `holodeck/items.dm:61` | the arcade cabinets, the syndicate slot machine, the Cards Against Spess decks and the dodgeball are inert | the syndicate base, the golem ship, the beach biodome | recreation (gaps RC1), the holodeck | (inert) |
-| `game/machinery/sleepers.dm` | the syndicate base's and the survival pod ruin's sleepers are inert (D216: the sleeper is not ported, as MetaStation maps none; the ruins do) | the syndicate base, the survival pod ruin | an owner question (D216) | (inert) |
 | `spawners/message_in_a_bottle.dm` | the beach's message in a bottle reads the persistent messages | the beach biodome | persistence (D332, owner-deferred) | (inert) |
 | `cursed_slot_machine.dm:55`, `surface.dm:20` | the slot machine's screen glow (DV12) and the dead god's see-through (DV499) | always | DV12, DV499 | `cursed_slot_machine.cs`, `surface.cs` |
 | `step_triggers.dm:47-190`, `:238-` | the thrower, the stopper and the teleporting step triggers (no Lavaland ruin places them) | away missions, the shuttles | with their maps | `game/objects/effects/step_triggers.cs` |

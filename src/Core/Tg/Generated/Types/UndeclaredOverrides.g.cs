@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 296 rows over 174 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 294 rows over 173 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -238,8 +238,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_machinery_dish_drive), "item_interaction"), // /obj/machinery/dish_drive (tg: code/game/machinery/dish_drive.dm:89)
         (typeof(obj_machinery_fat_sucker), "click_alt"), // /obj/machinery/fat_sucker (tg: code/game/machinery/fat_sucker.dm:100)
         (typeof(obj_machinery_scanner_gate_luxury_shuttle), "item_interaction"), // /obj/machinery/scanner_gate/luxury_shuttle (tg: code/modules/shuttle/misc/special.dm:252)
-        (typeof(obj_machinery_sleeper), "click_alt"), // /obj/machinery/sleeper (tg: code/game/machinery/sleepers.dm:152)
-        (typeof(obj_machinery_sleeper), "mouse_drop_receive"), // /obj/machinery/sleeper (tg: code/game/machinery/sleepers.dm:118)
         (typeof(obj_machinery_wish_granter), "attack_hand"), // /obj/machinery/wish_granter (tg: code/game/machinery/wishgranter.dm:13)
         (typeof(obj_machinery_experimental_cloner), "on_deconstruction"), // /obj/machinery/experimental_cloner (tg: code/game/machinery/experimental_cloner/experimental_cloner_pod.dm:53)
         (typeof(obj_machinery_experimental_cloner_scanner), "mouse_drop_receive"), // /obj/machinery/experimental_cloner_scanner (tg: code/game/machinery/experimental_cloner/experimental_cloner_scanner.dm:136)

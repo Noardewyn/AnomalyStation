@@ -6,10 +6,10 @@ in section 12; they will most likely not be ported.
 
 Sources:
 - tg's snapshot `1d99bd7f` (2026-10-04) in `../tgstation/`;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-02): 46,051 tg types, of them 41,721
-  live and 4,320 inert; 65,645 tg procs, of them 54,315 translated (82%) and 187 stubbed;
+- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-02): 46,051 tg types, of them 41,729
+  live and 4,312 inert; 65,645 tg procs, of them 54,341 translated (82%) and 187 stubbed;
 - MetaStation's map (`_maps/map_files/MetaStation/MetaStation.dmm`): how many of each type it places;
-- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 356 of tg's 444 interfaces;
+- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 357 of tg's 444 interfaces;
 - `docs/ROADMAP.md`, `docs/ai/DECISIONS.md`, `docs/ai/specs/not-translated.md` for what is planned, deferred or cut by the owner.
 
 How to read a row:
@@ -30,13 +30,13 @@ How to read a row:
 ## 0. Overview by tg area
 
 Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-02 by
-`tools/checklist/refresh-port-checklist.py`. All of `code/`: 54,502/65,645 (83%). An area at 100% can still have leaves in
+`tools/checklist/refresh-port-checklist.py`. All of `code/`: 54,528/65,645 (83%). An area at 100% can still have leaves in
 `not-translated.md`; the rows below say what of it runs.
 
 | State | Areas (procs declared / tg procs) |
 |---|---|
 | Done (100%) | AI modules 71/71, art 98/98, brain traumas 216/216, detective work 36/36, dna 104/104, dna infuser 174/174, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, holodeck 65/65, hydroponics 529/529, instruments 97/97, library 228/228, lost crew 38/38, mafia 124/124, materials 197/197, memory 188/188, meteors 78/78, mining 947/947, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, simple animals 448/448, skills 13/13, species (`carbon/human/species_types`) 273/273, station goals 94/94, TCG 67/67, telecomms 123/123, transit tubes 74/74, water structures 60/60, weather 66/66, wounds 182/182 |
-| Mostly ported (70-99%) | fishing 785/787, modular computers 749/751, storage 216/217, transport 366/368, computers 522/525, explorer drones 205/207, bitrunning 274/277, structures 1,368/1,383, reagents 2,018/2,041, stacks 393/398, station traits 136/138, language 64/65, surgery dir (bodyparts, organs) 1,591/1,616, pai 121/123, items 1,256/1,280, tools 254/259, wiremod 1,042/1,063, manufactorio 95/97, atmospherics 1,151/1,178, devices 706/724, clothing 1,143/1,173, wires 190/195, doors 362/372, weaponry 414/426, diseases 299/308, cards 59/61, movespeed and actionspeed 27/28, photography 102/106, carbon 1,129/1,182, machinery 1,634/1,715, vending 141/148, `mob/living` base 599/631, vehicles and mechs 831/876, uplink 55/58, AI controllers 806/853, tgui 136/144, turfs 708/761, MODsuits 817/882, cargo 368/398, status effects 687/755, actions 222/246, elements 1,051/1,200, martial arts 143/164, jobs 218/251, mapping 341/393, components 3,032/3,579, lobby menu 26/31, effects 726/876, projectiles 952/1,153, implants 131/160, basic mobs 2,174/2,756, `__HELPERS` 824/1,108, subsystems 1,155/1,578, `_onclick` 679/935, shuttles 285/401, events 398/564 |
+| Mostly ported (70-99%) | fishing 785/787, modular computers 749/751, storage 216/217, transport 366/368, computers 522/525, explorer drones 205/207, bitrunning 274/277, structures 1,368/1,383, reagents 2,018/2,041, stacks 393/398, station traits 136/138, language 64/65, surgery dir (bodyparts, organs) 1,591/1,616, pai 121/123, items 1,256/1,280, tools 254/259, wiremod 1,042/1,063, manufactorio 95/97, atmospherics 1,151/1,178, devices 706/724, clothing 1,143/1,173, wires 190/195, doors 362/372, weaponry 414/426, diseases 299/308, machinery 1,660/1,715, cards 59/61, movespeed and actionspeed 27/28, photography 102/106, carbon 1,129/1,182, vending 141/148, `mob/living` base 599/631, vehicles and mechs 831/876, uplink 55/58, AI controllers 806/853, tgui 136/144, turfs 708/761, MODsuits 817/882, cargo 368/398, status effects 687/755, actions 222/246, elements 1,051/1,200, martial arts 143/164, jobs 218/251, mapping 341/393, components 3,032/3,579, lobby menu 26/31, effects 726/876, projectiles 952/1,153, implants 131/160, basic mobs 2,174/2,756, `__HELPERS` 824/1,108, subsystems 1,155/1,578, `_onclick` 679/935, shuttles 285/401, events 398/564 |
 | Partly (2-69%) | mob spawners 78/116, basketball 29/51, awaymissions 74/136, client 384/737, mapfluff 135/268, spells 203/426, keybindings 28/71, antagonists 949/3,715, admin 196/1,643, admin verbs 86/975, quirks 11/287 |
 | Not started (0-1%) | achievements 1/72, minimap 1/127, buildmode 0/102, CTF 0/101, deathmatch 0/113, tutorials 0/48 |
 
@@ -394,7 +394,7 @@ ruins, the CentCom level and the transit and reserved levels. The port runs the 
 
 ### 11.1 Interface and HUD
 
-- [ ] The tgui windows the client does not draw: 88 of tg's 444; the full index is section 13
+- [ ] The tgui windows the client does not draw: 87 of tg's 444; the full index is section 13
 - [ ] The HUDs of other mobs (`/datum/hud`: pAI (done, silicons SI6), alien and larva (done, gaps X5), blob overmind, revenant, guardian and dextrous (done, syndicate X2), soulscythe); the human and ghost HUDs are live (the robot's: silicons SI2, the AI's: SI4)
 - [ ] Action buttons: item actions (`/datum/action/item_action` 118/125 live); spells (226), innate actions (`/datum/action/innate` 114/162) and vehicle actions (`/datum/action/vehicle` 33/43) come with their owners
 - [ ] The remaining screen alerts (`/atom/movable/screen/alert` 192/201 live)
@@ -441,7 +441,7 @@ removed them. Short notes only, no checkboxes; move a row into the main list if 
 ### 12.2 In tg's code but not mapped on MetaStation
 
 A MetaStation round can still meet them (built from boards, ordered or found in ruins), but the map places none:
-- Sleepers (0/8, win: Sleeper): tg's MetaStation maps stasis beds instead (D216).
+- [x] Sleepers (`/obj/machinery/sleeper` 8/8, win: Sleeper; done, LO27): the sleeper with its Sleeper window, and its syndicate, Nanotrasen, self-controlled, old and party pod variants (D359, revising D216); tg's MetaStation maps stasis beds instead.
 - New machines of this snapshot that Meta does not map: the mail sorter (done, LO14), the produce teleporter, the dish drive, the lipid extractor, the robotic factory that turns people into cyborgs, the reconnaissance platform (minimap table), the nebula shielding machine (done, LO14; its station trait has weight 0 and is never rolled at random).
 - The experimental cloner (`game/machinery/experimental_cloner` 0/64; win: ExperimentalCloner): a ruin's prototype of the outlawed cloning pods.
 
@@ -476,7 +476,7 @@ Well-known SS13 mechanics that are not in tg any more; nothing to port. Checked 
 
 ## 13. Index of the tgui windows not drawn yet
 
-396 of tg's 444 windows (the client drew 48 when this index was made); 310 of the 396 are ticked now. One row per
+396 of tg's 444 windows (the client drew 48 when this index was made); 311 of the 396 are ticked now. One row per
 window, grouped by where its mechanic sits above; tick it when the client draws it (a registration in TguiWindows.cs), in the
 package that draws it. Windows of section 12 are listed for completeness.
 
@@ -912,7 +912,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [ ] DeathmatchPanel
 - [x] MafiaPanel
 
-### Not for MetaStation (section 12): 15 (6 drawn)
+### Not for MetaStation (section 12): 15 (7 drawn)
 
 - [x] ChemDebugSynthesizer
 - [ ] ChemRecipeDebug
@@ -923,7 +923,7 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [ ] EngravedMessage
 - [ ] ExperimentalCloner
 - [ ] Puzzgrid
-- [ ] Sleeper
+- [x] Sleeper (LO27)
 - [ ] Terminal
 - [x] TramControl (the tram port)
 - [x] TramController (the tram port)

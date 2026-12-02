@@ -7,7 +7,7 @@ namespace Anomaly.Server.Tests.Client.Tgui;
 
 /// <summary>
 /// M8x slice B: the client's Cryo and BeakerDisplay windows (tg's Cryo.tsx and common/BeakerDisplay.tsx) without the engine; the
-/// payloads follow cryo.dm:543-585. The window reads the keys the TSX reads and sends tg's acts. (The sleeper is not ported, D216.)
+/// payloads follow cryo.dm:543-585. The window reads the keys the TSX reads and sends tg's acts.
 /// </summary>
 public class CryoWindowTests
 {

@@ -12,10 +12,10 @@ namespace Anomaly.Core.Tests.Gaps;
 
 /// <summary>
 /// The radial's Climb in (DV639, DV640) and the MOD drill's dig (DV354) in a booted toy room with Bob as a player. Each live receiver
-/// of tg's drag of a player's own mob onto it is offered when that drag would take him (a DNA scanner, a disposal bin, a suit storage
-/// unit, the hypnochair and the implant chair, the photocopier and a morgue tray, an open closet) and not when it would not (a closed
-/// machine, a cluttered unit, a buckled or cuffed player, a full closet, a crate over a standing man, a machine whose receiver is not
-/// ported); the choice puts him in through tg's own drag (or, for a closet, tg's step and close). The drill no longer digs the rock its
+/// of tg's drag of a player's own mob onto it is offered when that drag would take him (a DNA scanner, a sleeper, a disposal bin, a suit
+/// storage unit, the hypnochair and the implant chair, the photocopier and a morgue tray, an open closet) and not when it would not (a
+/// closed machine, a cluttered unit, a buckled or cuffed player, a full closet, a crate over a standing man); the choice puts him in
+/// through tg's own drag (or, for a closet, tg's step and close). The drill no longer digs the rock its
 /// wearer walks into; it digs on its click while the button is held, and the sphere's excavation still digs on the bump.
 /// </summary>
 public class ClimbInTests
@@ -209,12 +209,20 @@ public class ClimbInTests
     }
 
     [Fact]
-    public void A_machine_whose_receiver_is_not_ported_and_a_cryo_cell_for_an_able_man_offer_nothing()
+    public void Bob_climbs_into_an_open_sleeper_and_a_cryo_cell_for_an_able_man_offers_nothing()
     {
         var (r, feed, bob) = Room(13709);
-        // the sleeper is not ported (D216); its drag would be refused
+        // the sleeper takes a carbon dropped on it while it is open (sleepers.dm:118, :103)
         var sleeper = Place<obj_machinery_sleeper>(r, 5, 4);
-        Assert.False(OffersClimbIn(r, bob, sleeper));
+        Assert.Contains((RadialExtra.Enter, "Climb in"), Offered(r, bob, sleeper));
+        DropSelf(r, bob, sleeper, 1);
+        r.In(() =>
+        {
+            Assert.Same(sleeper, bob.loc);
+            Assert.False(Dm.truthy(sleeper.state_open), "the sleeper closed on him");
+        });
+        r.In(() => Waiting.NoSleep(sleeper.open_machine()));
+        r.Step(2);
         // the cryo cell takes only an incapacitated carbon (cryo.dm:645), whom tg's drag lets act
         var cryo = Place<obj_machinery_cryo_cell>(r, 3, 4);
         r.In(() => Waiting.NoSleep(cryo.open_machine()));

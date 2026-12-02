@@ -890,7 +890,6 @@ not-translated s56		`modules/hallucination/eyes_in_dark.dm:75-76`	C	DV12: emissi
 not-translated s56		`game/atom/alternate_appearance.dm:117`, `:126`, `:159` and the kinds `everyone`	SITE	alternate_appearance.dm:117, :126, :159 sites				
 not-translated s56		`modules/spells/spell_types/right_and_wrong.dm`	B	4: antag: wizard (summon spells, spellbook summon entries inert)				
 not-translated s57		`modules/atmospherics/machinery/components/unary_devices/cryo.dm:320`	C	plane of the occupant visual on a z change (planes, D24)				
-not-translated s57		`code/game/machinery/sleepers.dm`	A	the sleeper (allowed by D359, revising D216)	sleeper			LO27
 not-translated s59		`code/modules/mob/living/ventcrawling.dm:139-171`	SITE	ventcrawling.dm:139 site (pipe vision)				
 not-translated s61		`code/game/objects/structures/beds_chairs/bed.dm:208`, `:211`, `tables_racks.dm:	C	DV12: medical bed brakes and operating table emissives				
 not-translated s61		`code/game/objects/structures/beds_chairs/chair.dm:335`, `:374`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			beds_chairs/chair.dm:335,:374; godot/scripts/EntityLayer.cs	
@@ -1461,7 +1460,6 @@ not-translated s234		laborshuttle.dm:25	C	tg's bug kept
 not-translated s234		the gear's 3D models	C	models: required-models.md (mining gear)				
 not-translated s235		goliath.dm:186, tentacle.dm:102, watcher.dm:72, legion.dm:95, legion_brood.dm:13	SITE					
 not-translated s235		the fauna's 3D models	C	models: required-models.md (Lavaland fauna)				
-not-translated s241		game/machinery/sleepers.dm:118	A	the sleeper (allowed by D359, revising D216)	sleeper			LO27
 not-translated s241		game/machinery/experimental_cloner/experimental_cloner_scanner.dm:136	B	4: the experimental cloner (inert)				
 not-translated s241		vehicles/cars/car.dm:27, cars/golfcart/golfcart.dm:207, golfcart_rear.dm:172	B	4: vehicles: cars and golf cart (inert)				
 not-translated s241		antagonists/abductor/machinery/experiment.dm:26, antagonists/fugitive/hunters/hu	B	4: antags: abductors, fugitive hunters				
@@ -1513,7 +1511,6 @@ not-translated s240		cult/runes.dm, cult/cult_items.dm, cult/cult_structure_pylo
 not-translated s240		abductor/machinery/, abductor/abductor_structures.dm, abductor/equipment/gear/ab	B	4: antag: abductors				
 not-translated s240		wizard/equipment/artefact.dm:29, guns/magic/staff.dm, items/dice.dm:279, machine	B	4: antag: wizard (artefacts, staff of honk, die of fate, wish granter)				
 not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item	C	CAS decks (C, D343); the arcade, slots and dodgeball live, the hoverboard live since LO18	hoverboard		items/skateboards.dm:17; (inert)	
-not-translated s240		game/machinery/sleepers.dm	A	the sleeper (allowed by D359, revising D216)	sleeper			LO27
 not-translated s240		spawners/message_in_a_bottle.dm	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s240		cursed_slot_machine.dm:55, surface.dm:20	C	DV12 and DV499				
 not-translated s240		step_triggers.dm:47-190, :238-	B	3: offstation: ruins' maps (step triggers)				

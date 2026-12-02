@@ -87992,40 +87992,40 @@ proc	/obj/machinery/shieldwall	take_damage	code/game/machinery/shieldgen.dm:599	
 proc	/obj/machinery/shieldwall	drain_power	code/game/machinery/shieldgen.dm:605	drain_amount	yes	full	proc root
 proc	/obj/machinery/shieldwall	block_singularity	code/game/machinery/shieldgen.dm:611		yes	full	proc root
 proc	/obj/machinery/shieldwall	CanAllowThrough	code/game/machinery/shieldgen.dm:616	mover,border_dir	yes	full	proc
-type	/obj/machinery/sleeper	/obj/machinery	code/game/machinery/sleepers.dm:2	inert	obj_machinery_sleeper	0	0
-proc	/obj/machinery/sleeper	Initialize	code/game/machinery/sleepers.dm:56	mapload	no	-	proc
-proc	/obj/machinery/sleeper	RefreshParts	code/game/machinery/sleepers.dm:65		no	-	proc
-proc	/obj/machinery/sleeper	update_icon_state	code/game/machinery/sleepers.dm:80		no	-	proc
-proc	/obj/machinery/sleeper	container_resist_act	code/game/machinery/sleepers.dm:84	user	no	-	proc
-proc	/obj/machinery/sleeper	Exited	code/game/machinery/sleepers.dm:89	gone,direction	no	-	proc
-proc	/obj/machinery/sleeper	relaymove	code/game/machinery/sleepers.dm:94	user,direction	no	-	proc
-proc	/obj/machinery/sleeper	open_machine	code/game/machinery/sleepers.dm:98	drop,density_to_set	no	-	proc
-proc	/obj/machinery/sleeper	close_machine	code/game/machinery/sleepers.dm:103	user,density_to_set	no	-	proc
-proc	/obj/machinery/sleeper	emp_act	code/game/machinery/sleepers.dm:111	severity	no	-	proc
-proc	/obj/machinery/sleeper	mouse_drop_receive	code/game/machinery/sleepers.dm:118	target,user,params	no	-	proc
-proc	/obj/machinery/sleeper	screwdriver_act	code/game/machinery/sleepers.dm:123	user,I	no	-	proc
-proc	/obj/machinery/sleeper	wrench_act	code/game/machinery/sleepers.dm:132	user,I	no	-	proc
-proc	/obj/machinery/sleeper	crowbar_act	code/game/machinery/sleepers.dm:135	user,I	no	-	proc
-proc	/obj/machinery/sleeper	can_crowbar_pry_open	code/game/machinery/sleepers.dm:138		no	-	proc
-proc	/obj/machinery/sleeper	ui_state	code/game/machinery/sleepers.dm:141	user	no	-	proc
-proc	/obj/machinery/sleeper	ui_interact	code/game/machinery/sleepers.dm:146	user,ui	no	-	proc
-proc	/obj/machinery/sleeper	click_alt	code/game/machinery/sleepers.dm:152	user	no	-	proc
-proc	/obj/machinery/sleeper	examine	code/game/machinery/sleepers.dm:159	user	no	-	proc
-proc	/obj/machinery/sleeper	process	code/game/machinery/sleepers.dm:163		no	-	proc
-proc	/obj/machinery/sleeper	ui_data	code/game/machinery/sleepers.dm:166		no	-	proc
-proc	/obj/machinery/sleeper	ui_act	code/game/machinery/sleepers.dm:235	action,params,ui,state	no	-	proc
-proc	/obj/machinery/sleeper	emag_act	code/game/machinery/sleepers.dm:259	user,emag_card	no	-	proc
-proc	/obj/machinery/sleeper	inject_chem	code/game/machinery/sleepers.dm:271	chem,user	no	-	proc root
-proc	/obj/machinery/sleeper	chem_allowed	code/game/machinery/sleepers.dm:278	chem	no	-	proc root
-proc	/obj/machinery/sleeper	reset_chem_buttons	code/game/machinery/sleepers.dm:286		no	-	proc root
-type	/obj/machinery/sleeper/syndie	/obj/machinery/sleeper	code/game/machinery/sleepers.dm:297	inert	obj_machinery_sleeper_syndie	0	0
-type	/obj/machinery/sleeper/syndie/fullupgrade	/obj/machinery/sleeper/syndie	code/game/machinery/sleepers.dm:306	inert	obj_machinery_sleeper_syndie_fullupgrade	0	0
-type	/obj/machinery/sleeper/syndie/fullupgrade/nt	/obj/machinery/sleeper/syndie/fullupgrade	code/game/machinery/sleepers.dm:311	inert	obj_machinery_sleeper_syndie_fullupgrade_nt	0	0
-type	/obj/machinery/sleeper/self_control	/obj/machinery/sleeper	code/game/machinery/sleepers.dm:317	inert	obj_machinery_sleeper_self_control	0	0
-type	/obj/machinery/sleeper/old	/obj/machinery/sleeper	code/game/machinery/sleepers.dm:320	inert	obj_machinery_sleeper_old	0	0
-type	/obj/machinery/sleeper/party	/obj/machinery/sleeper	code/game/machinery/sleepers.dm:324	inert	obj_machinery_sleeper_party	0	0
-proc	/obj/machinery/sleeper/party	inject_chem	code/game/machinery/sleepers.dm:360	chem,user	no	-	proc
-type	/obj/machinery/sleeper/survival_pod	/obj/machinery/sleeper	code/modules/mining/equipment/survival_pod.dm:192	inert	obj_machinery_sleeper_survival_pod	1	0
+type	/obj/machinery/sleeper	/obj/machinery	code/game/machinery/sleepers.dm:2	live	obj_machinery_sleeper	1	0
+proc	/obj/machinery/sleeper	Initialize	code/game/machinery/sleepers.dm:56	mapload	yes	full	proc
+proc	/obj/machinery/sleeper	RefreshParts	code/game/machinery/sleepers.dm:65		yes	full	proc
+proc	/obj/machinery/sleeper	update_icon_state	code/game/machinery/sleepers.dm:80		yes	full	proc
+proc	/obj/machinery/sleeper	container_resist_act	code/game/machinery/sleepers.dm:84	user	yes	full	proc
+proc	/obj/machinery/sleeper	Exited	code/game/machinery/sleepers.dm:89	gone,direction	yes	full	proc
+proc	/obj/machinery/sleeper	relaymove	code/game/machinery/sleepers.dm:94	user,direction	yes	full	proc
+proc	/obj/machinery/sleeper	open_machine	code/game/machinery/sleepers.dm:98	drop,density_to_set	yes	full	proc
+proc	/obj/machinery/sleeper	close_machine	code/game/machinery/sleepers.dm:103	user,density_to_set	yes	full	proc
+proc	/obj/machinery/sleeper	emp_act	code/game/machinery/sleepers.dm:111	severity	yes	full	proc
+proc	/obj/machinery/sleeper	mouse_drop_receive	code/game/machinery/sleepers.dm:118	target,user,params	yes	full	proc
+proc	/obj/machinery/sleeper	screwdriver_act	code/game/machinery/sleepers.dm:123	user,I	yes	full	proc
+proc	/obj/machinery/sleeper	wrench_act	code/game/machinery/sleepers.dm:132	user,I	yes	full	proc
+proc	/obj/machinery/sleeper	crowbar_act	code/game/machinery/sleepers.dm:135	user,I	yes	full	proc
+proc	/obj/machinery/sleeper	can_crowbar_pry_open	code/game/machinery/sleepers.dm:138		yes	full	proc
+proc	/obj/machinery/sleeper	ui_state	code/game/machinery/sleepers.dm:141	user	yes	full	proc
+proc	/obj/machinery/sleeper	ui_interact	code/game/machinery/sleepers.dm:146	user,ui	yes	full	proc
+proc	/obj/machinery/sleeper	click_alt	code/game/machinery/sleepers.dm:152	user	yes	full	proc
+proc	/obj/machinery/sleeper	examine	code/game/machinery/sleepers.dm:159	user	yes	full	proc
+proc	/obj/machinery/sleeper	process	code/game/machinery/sleepers.dm:163		yes	full	proc
+proc	/obj/machinery/sleeper	ui_data	code/game/machinery/sleepers.dm:166		yes	full	proc
+proc	/obj/machinery/sleeper	ui_act	code/game/machinery/sleepers.dm:235	action,params,ui,state	yes	full	proc
+proc	/obj/machinery/sleeper	emag_act	code/game/machinery/sleepers.dm:259	user,emag_card	yes	full	proc
+proc	/obj/machinery/sleeper	inject_chem	code/game/machinery/sleepers.dm:271	chem,user	yes	full	proc root
+proc	/obj/machinery/sleeper	chem_allowed	code/game/machinery/sleepers.dm:278	chem	yes	full	proc root
+proc	/obj/machinery/sleeper	reset_chem_buttons	code/game/machinery/sleepers.dm:286		yes	full	proc root
+type	/obj/machinery/sleeper/syndie	/obj/machinery/sleeper	code/game/machinery/sleepers.dm:297	live	obj_machinery_sleeper_syndie	0	0
+type	/obj/machinery/sleeper/syndie/fullupgrade	/obj/machinery/sleeper/syndie	code/game/machinery/sleepers.dm:306	live	obj_machinery_sleeper_syndie_fullupgrade	0	0
+type	/obj/machinery/sleeper/syndie/fullupgrade/nt	/obj/machinery/sleeper/syndie/fullupgrade	code/game/machinery/sleepers.dm:311	live	obj_machinery_sleeper_syndie_fullupgrade_nt	0	0
+type	/obj/machinery/sleeper/self_control	/obj/machinery/sleeper	code/game/machinery/sleepers.dm:317	live	obj_machinery_sleeper_self_control	0	0
+type	/obj/machinery/sleeper/old	/obj/machinery/sleeper	code/game/machinery/sleepers.dm:320	live	obj_machinery_sleeper_old	0	0
+type	/obj/machinery/sleeper/party	/obj/machinery/sleeper	code/game/machinery/sleepers.dm:324	live	obj_machinery_sleeper_party	1	0
+proc	/obj/machinery/sleeper/party	inject_chem	code/game/machinery/sleepers.dm:360	chem,user	yes	full	proc
+type	/obj/machinery/sleeper/survival_pod	/obj/machinery/sleeper	code/modules/mining/equipment/survival_pod.dm:192	live	obj_machinery_sleeper_survival_pod	1	0
 proc	/obj/machinery/sleeper/survival_pod	update_overlays	code/modules/mining/equipment/survival_pod.dm:196		yes	full	proc
 type	/obj/machinery/space_heater	/obj/machinery	code/game/machinery/spaceheater.dm:8	live	obj_machinery_space_heater	1	1
 proc	/obj/machinery/space_heater	get_cell	code/game/machinery/spaceheater.dm:49		yes	full	proc

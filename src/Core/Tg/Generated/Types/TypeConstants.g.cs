@@ -76071,6 +76071,8 @@ public static partial class TypeOrder
 6582	i10
 6583	i20
 6584	i109
+#min_health
+34598	f-25
 #mine_experience
 29007	f5
 29011	f6

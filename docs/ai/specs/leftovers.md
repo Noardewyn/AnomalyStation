@@ -41,11 +41,11 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 |---|---|---|---|---|---|---|---|
 | `Dm.Deferred` sites | 2 | 222 | 191 | 0 | 0 | 5 | 420 |
 | `live-partial.txt` rows | 0 | 155 | 29 | 0 | 0 | 0 | 184 |
-| `not-translated.md` rows | 20 | 383 | 180 | 0 | 366 | 0 | 949 |
+| `not-translated.md` rows | 17 | 383 | 180 | 0 | 366 | 0 | 946 |
 | inert types of PORT-CHECKLIST rows, D356's items | 1 | 7 | 1 | 0 | 0 | 0 | 9 |
-| All | 23 | 767 | 401 | 0 | 366 | 5 | 1562 |
+| All | 20 | 767 | 401 | 0 | 366 | 5 | 1559 |
 
-Counted after LO1 to LO25 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO27 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
 even when it names several sites; a live-partial row is one proc. The A items left are in LO26 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
@@ -83,7 +83,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO24 | The legacy skeleton stubs sweep (**done**, section 8) | 2 rows (about 85 stubs) | 3 h | yes |
 | LO25 | Fantasy affixes (**done**, section 8) | 39 | 3 h | yes |
 | LO26 | The fireman carry and the piggyback (D359) | 7 | 3 h | yes |
-| LO27 | The sleeper (D359, revising D216) | 3 | 3 h | yes |
+| LO27 | The sleeper (D359, revising D216) (**done**, section 8) | 3 | 3 h | yes |
 | LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself | 4 | 4 h | no |
 | LO29 | The library archive, the MIDI instruments' sound, the wanted poster's picture | 3 | 3 h | yes |
 
@@ -1201,3 +1201,21 @@ admin_give procs (B, admin VV), the quirks and personalities (B, D359), the carb
 dead code in tg), the fireman carry and piggyback (B), the blackbox's manifest reports (C, the SQL database); the tutorials and
 the revival's taskbar flash keep their rows. Deviation DV882 (DV883-DV885 unused); no converter change. Tests: core
 `MobEarlyStubTests` (25 facts, seeds 17201-17225) and two in `ConfigurationTests` (the policy loaded, a broken policy file).
+
+**LO27, the sleeper (2026-12-02).** `game/machinery/sleepers.dm` is translated whole: the parts set the chems (the servos' tiers of
+`possible_chems`), the dose cap (`20 * efficiency`, the matter bins) and the minimum health below which only epinephrine is given;
+the door opens and shuts with the `-anim` flick and greets the occupant, the occupant resists or moves out, an EMP throws him out,
+the maintenance hatch needs the pod shut and empty, the wrench turns it and the crowbar pries it; the emag scrambles the buttons
+(each injects another of the pod's chems, and the window warns now and then). The syndicate, Nanotrasen (fully upgraded and
+self-controlled), old and party pods are live, the party pod with its lead acetate and its spray chems given by vapour with
+`spray2.ogg`; so is the survival pod's sleeper. Climb in puts a player in an open sleeper (`mouse_drop_receive`). The client draws
+the Sleeper window (tg's `Sleeper.jsx`: the occupant's state, the health bar from the dead threshold, the four damages and the brain,
+and a button per chem, sorted by name, off while the occupant may not take it), and tg's sprites with the flick; the open base
+sleeper is drawn by the showcase's damaged cryo exhibit model (required-models.md asks for the pod's own). tg's sleeper has no
+stasis (no stasis trait, beaker or syringe at 1d99bd7f, as D206 found): the occupant only lies inside, so none was added. The
+window's chem names come from the reagent types' initial names (tg reads `GLOB.chemical_reagents_list`, built lazily here, DV309).
+A tg bug is kept: the "You climb out" message goes to the sleeper itself, so only witnesses see one. No deviation and no row left
+(the rows of sections 57, 234, 240 and 241 closed). Tests: core `SleeperTests` (16: the chems by tier and health, the cap, the door, the emag, the
+EMP, the hatch, the party pod, a sweep over the eight types), `ClimbInTests`; server `SleeperWindowTests` (3) and
+`SleeperGameplayTests` (a doctor drags a hurt patient in, both clients see the pod shut with its flick, morphine is injected
+through the window and the door button lets him out).

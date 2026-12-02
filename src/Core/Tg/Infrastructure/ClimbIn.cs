@@ -167,6 +167,13 @@ public partial class obj_machinery_dna_scannernew
         => user is mob_living_carbon && Dm.truthy(state_open) && ClimbIn.Enclosable(user) ? ClimbIn.Into : null;
 }
 
+// tg: code/game/machinery/sleepers.dm:118 (close_machine, :103: open, its panel shut)
+public partial class obj_machinery_sleeper
+{
+    public override string dm_climb_in_label(mob_living user)
+        => user is mob_living_carbon && Dm.truthy(state_open) && !Dm.truthy(panel_open) && ClimbIn.Enclosable(user) ? ClimbIn.Into : null;
+}
+
 // tg: code/game/machinery/suit_storage_unit.dm:450
 public partial class obj_machinery_suit_storage_unit
 {

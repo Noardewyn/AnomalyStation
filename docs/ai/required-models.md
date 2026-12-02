@@ -247,6 +247,14 @@ the client draws meanwhile.
   screen): the visitor console and the book management console. Meanwhile both are drawn by the old library computer's model
   (`station_props/station_equipment/library_console.glb`), as the admins' console is.
 
+- **Sleeper** (LO27, `game/machinery/sleepers.dm`, `icons/obj/machines/sleeper.dmi` states `sleeper`, `sleeper-open`, `sleeper-o` and
+  the `sleeper-anim` flick; the old pod's `oldpod`, `oldpod-open`, `oldpod-o`, `oldpod-anim` and the party pod's `partypod`,
+  `partypod-open`, `partypod-o`, `partypod-anim`): a body-length medical pod whose glass canopy shuts over the patient lying inside and
+  lifts to let him out, its maintenance panel open on `-o`; the old pod is a worn, rusty one and the party pod a gaudy one. Meanwhile
+  the closed pods and both variants are tg's sprites standing on the tile, and the open sleeper (`sleeper-open`) is drawn by the damaged
+  cryo exhibit model of the showcase (the catalog's `old_sleeper_exhibit`), so the base sleeper changes from a sprite to a model as its
+  door opens. The syndicate sleeper (`sleeper_s*`) has its model.
+
 ## Security
 
 - **Secway** (gaps SE1, `vehicles/secway.dm`, `icons/mob/rideables/vehicles.dmi` state `secway`): the security officer's ridden

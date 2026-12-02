@@ -12,8 +12,9 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: the M2 subset (the types this file declares first in .dme order, rules 2.3, and the roots of its slots, from the
 // M2 contracts step; P2's translations), and the visible name (M2 F1): update_visible_name, get_visible_name, get_face_name
 // and get_id_name of the human; the assignment and authentication names (M9 slice G); randomize_human_appearance (syndicate N1c,
-// D316: the lone operative); calculate_fitness (gaps SL1, D333). The other helpers stay Dm.NotTranslated
-// with their milestone.
+// D316: the lone operative); calculate_fitness (gaps SL1, D333); the scars' formatting and loading, the full copy of a human
+// and the item heal of robotic limbs. The persistent scars' savefile (increment_scar_slot, load_persistent_scars,
+// save_persistent_scars) is Dm.Deferred: the scars are not kept between rounds (not-translated.md 79).
 
 // tg: code/modules/mob/living/carbon/human/human_helpers.dm:9
 public partial class mob_living_carbon_human : mob_living_carbon
@@ -204,15 +205,39 @@ public partial class mob_living_carbon_human : mob_living_carbon
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:166
     public virtual object format_scars()
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human_helpers.dm:166", "format_scars: not in M2 (M10+ identity, M8 scars)");
-        return default;
+        DmList missing_bodyparts = get_missing_limbs() as DmList;
+        if (!Dm.truthy(all_scars) && !Dm.truthy(Dm.length(missing_bodyparts)))
+            return null;
+        string scars = "";
+        foreach (object i in Dm.each(missing_bodyparts))
+        {
+            datum_scar scaries = Dm.@new<datum_scar>();
+            scars += Dm.text("[]", scaries.format_amputated(i));
+        }
+        foreach (datum_scar iter_scar in Dm.each<datum_scar>(all_scars))
+        {
+            if (!Dm.truthy(iter_scar.fake))
+                scars += Dm.text("[];", iter_scar.format());
+        }
+        return scars;
     }
 
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:180
     public virtual object load_scar(object scar_line = null, object specified_char_index = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human_helpers.dm:180", "load_scar: not in M2 (M10+ identity, M8 scars)");
-        return default;
+        DmList scar_data = splittext(scar_line, "|");
+        if (LAZYLEN(scar_data) != SCAR_SAVE_LENGTH)
+            return null; // invalid, should delete
+        float? version = text2num(scar_data[SCAR_SAVE_VERS]);
+        if (!Dm.truthy(version) || version != SCAR_CURRENT_VERSION) // get rid of scars using a incompatable version
+            return null;
+        if (Dm.truthy(specified_char_index) && !Dm.eq(mind?.original_character_slot_index, specified_char_index))
+            return null;
+        if (text2num(scar_data[SCAR_SAVE_BIOLOGY]) == null)
+            return null;
+        obj_item_bodypart the_part = get_bodypart(Dm.text("[]", scar_data[SCAR_SAVE_ZONE])) as obj_item_bodypart;
+        datum_scar scaries = Dm.@new<datum_scar>();
+        return scaries.load(the_part, scar_data[SCAR_SAVE_VERS], scar_data[SCAR_SAVE_DESC], scar_data[SCAR_SAVE_PRECISE_LOCATION], text2num(scar_data[SCAR_SAVE_SEVERITY]), text2num(scar_data[SCAR_SAVE_BIOLOGY]), text2num(scar_data[SCAR_SAVE_CHAR_SLOT]), text2num(scar_data[SCAR_SAVE_CHECK_ANY_BIO]));
     }
 
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:196
@@ -227,7 +252,9 @@ public partial class mob_living_carbon_human : mob_living_carbon
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:222
     public virtual async DmTask save_persistent_scars(float? nuke = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human_helpers.dm:222", "save_persistent_scars: not in M2 (M10+ identity, M8 scars)");
+        // The round end calls it for every survivor: the scars written to the player's BYOND savefile (scars.sav, /savefile: a
+        // shim gap). The persistent scars are not kept (not-translated.md 79), so none are saved.
+        Dm.Deferred("code/modules/mob/living/carbon/human/human_helpers.dm:222", "save_persistent_scars: the persistent scars' savefile (BYOND's /savefile)");
     }
 
     ///copies over clothing preferences like underwear to another human
@@ -296,8 +323,28 @@ public partial class mob_living_carbon_human : mob_living_carbon
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:308
     public virtual async DmTask<object> make_full_human_copy(turf location = null, client quirk_client = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human_helpers.dm:308", "make_full_human_copy: not in M2 (M10+ identity, M8 scars)");
-        return default;
+        mob_living_carbon_human clone = await Dm.new_async<mob_living_carbon_human>(location);
+
+        await clone.fully_replace_character_name(null, dna.real_name);
+        copy_clothing_prefs(clone);
+        clone.age = age;
+        clone.voice = voice;
+        clone.pitch = pitch;
+        await dna.copy_dna(clone.dna, COPY_DNA_SE | COPY_DNA_SPECIES | COPY_DNA_MUTATIONS);
+
+        await clone.dress_up_as_job(SSjob.get_job(job) as datum_job);
+
+        // No quirk or personality is given yet (the quirks and the personalities wait for the character setup), so both
+        // lists are empty and the two loops do nothing until they come.
+        foreach (datum_quirk original_quircks in Dm.each<datum_quirk>(quirks))
+            await clone.add_quirk(original_quircks.type, override_client: client, announce: FALSE);
+
+        foreach (object personality_type in Dm.each(personalities))
+            await clone.add_personality(personality_type);
+
+        await clone.updateappearance(mutcolor_update: TRUE, mutations_overlay_update: TRUE);
+
+        return clone;
     }
 
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:332  (gaps SL1, D333: the fitness a novice athlete sees on examine)
@@ -338,8 +385,35 @@ public partial class mob_living_carbon_human : mob_living_carbon
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:362
     public virtual async DmTask<object> item_heal(mob user = null, object brute_heal = null, object burn_heal = null, object heal_message_brute = null, object heal_message_burn = null, object required_bodytype = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human_helpers.dm:362", "item_heal: not in M2 (M10+ identity, M8 scars)");
-        return default;
+        obj_item_bodypart affecting = get_bodypart(check_zone(user.zone_selected) as string) as obj_item_bodypart;
+        if (affecting == null || !Dm.truthy(Dm.bitand(affecting.bodytype, required_bodytype)))
+        {
+            to_chat(user, span_warning(I18n.T("[] is already in good condition!", affecting)));
+            return FALSE;
+        }
+
+        bool brute_damaged = affecting.brute_dam > 0;
+        bool burn_damaged = affecting.burn_dam > 0;
+
+        bool nothing_to_heal = ((Dm.num(brute_heal) <= 0 || !brute_damaged) && (Dm.num(burn_heal) <= 0 || !burn_damaged));
+        if (nothing_to_heal)
+        {
+            to_chat(user, span_notice(I18n.T("[] is already in good condition!", affecting)));
+            return FALSE;
+        }
+
+        await update_damage_overlays();
+        string message;
+        if ((brute_damaged && Dm.num(brute_heal) > 0) && (burn_damaged && Dm.num(burn_heal) > 0))
+            message = I18n.T("[] and [] on", heal_message_brute, heal_message_burn);
+        else if (brute_damaged && Dm.num(brute_heal) > 0)
+            message = I18n.T("[] on", heal_message_brute);
+        else
+            message = I18n.T("[] on", heal_message_burn);
+        await affecting.heal_damage(brute_heal, burn_heal, required_bodytype: required_bodytype);
+        user.visible_message(span_notice(I18n.T("[] fixes some of the [] []'s [].", user, message, this, affecting.name)),
+            span_notice(I18n.T("You fix some of the [] [] [].", message, this == user ? I18n.T("your") : I18n.T("[]'s", this), affecting.name)));
+        return TRUE;
     }
 
     // tg: code/modules/mob/living/carbon/human/human_helpers.dm:391

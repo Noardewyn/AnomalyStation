@@ -2130,9 +2130,9 @@ public partial class datum_element_skill_reward_veteran
     }
 }
 
-// tg: code/datums/elements/skittish.dm:7
-[DmPath("/datum/element/skittish"), DmGeneratedOnly, DmInert]
-public partial class datum_element_skittish : datum_element { }
+// tg: code/datums/elements/skittish.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/element/skittish")]
+public partial class datum_element_skittish { }
 
 // tg: code/datums/elements/slapcrafting.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/slapcrafting")]

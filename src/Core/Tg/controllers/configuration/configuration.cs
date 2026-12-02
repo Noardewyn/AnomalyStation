@@ -492,7 +492,20 @@ public partial class datum_controller_configuration : datum_controller
     // tg: code/controllers/configuration/configuration.dm:366
     public virtual void LoadPolicy()
     {
-        Dm.Deferred("code/controllers/configuration/configuration.dm:366", "LoadPolicy: the role policy texts (shown to players, M10+)");
+        policy = Dm.list();
+        object json_path = Get(typeof(datum_config_entry_string_policy_json_path)); // CONFIG_GET, on this configuration
+        object rawpolicy = Dm.file2text(Dm.text("[]/[]", directory, json_path));
+        if (Dm.truthy(rawpolicy))
+        {
+            object parsed = safe_json_decode(rawpolicy);
+            if (!Dm.truthy(parsed))
+            {
+                log_config(Dm.text("JSON parsing failure for policy.json {[]}", json_path));
+                DelayedMessageAdmins(Dm.text("JSON parsing failure for policy.json {[]}", json_path));
+            }
+            else
+                policy = parsed;
+        }
     }
 
     // tg: code/controllers/configuration/configuration.dm:378

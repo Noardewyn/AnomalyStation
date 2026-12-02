@@ -387,9 +387,7 @@ public partial class mob_living : mob
     [SignalHandler]
     public virtual void on_skittish_trait_gain(datum source = null)
     {
-        // tg: :285  AddElement(/datum/element/skittish)
-        // GAP(lead): /datum/element/skittish (datums/elements/skittish.dm) is not declared (a quirk and some species, M9).
-        Dm.NotTranslated("code/modules/mob/living/init_signals.dm:285", "on_skittish_trait_gain: AddElement(/datum/element/skittish) (the skittish element, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_skittish)));
     }
 
     /// Called when [TRAIT_SKITTISH] is removed from the mob.
@@ -397,9 +395,7 @@ public partial class mob_living : mob
     [SignalHandler]
     public virtual void on_skittish_trait_loss(datum source = null)
     {
-        // tg: :290  RemoveElement(/datum/element/skittish)
-        // GAP(lead): as above (M9).
-        Dm.NotTranslated("code/modules/mob/living/init_signals.dm:290", "on_skittish_trait_loss: RemoveElement(/datum/element/skittish) (the skittish element, M10+)");
+        RemoveElement(typeof(datum_element_skittish));
     }
 
     /// Called when [TRAIT_NEGATES_GRAVITY] is gained or lost

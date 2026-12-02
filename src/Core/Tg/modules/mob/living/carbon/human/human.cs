@@ -774,28 +774,28 @@ public partial class mob_living_carbon_human : mob_living_carbon
     // tg: code/modules/mob/living/carbon/human/human.dm:885
     public virtual object can_piggyback(mob_living_carbon target = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:885", "can_piggyback: not in M2 (M4a/M8/M10+ rest)");
+        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:885", "can_piggyback: the fireman carry and the piggyback");
         return default;
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:888
     public virtual object can_be_firemanned(mob_living_carbon target = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:888", "can_be_firemanned: not in M2 (M4a/M8/M10+ rest)");
+        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:888", "can_be_firemanned: the fireman carry and the piggyback");
         return default;
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:891
     public virtual async DmTask<object> fireman_carry(mob_living_carbon target = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:891", "fireman_carry: not in M2 (M4a/M8/M10+ rest)");
+        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:891", "fireman_carry: the fireman carry and the piggyback");
         return default;
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:935
     public virtual async DmTask<object> piggyback(mob_living_carbon target = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:935", "piggyback: not in M2 (M4a/M8/M10+ rest)");
+        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:935", "piggyback: the fireman carry and the piggyback");
         return default;
     }
 
@@ -808,6 +808,22 @@ public partial class mob_living_carbon_human : mob_living_carbon
             await add_or_update_variable_movespeed_modifier(typeof(datum_movespeed_modifier_damage_slowdown), TRUE, multiplicative_slowdown: health_deficiency / 75);
         else
             remove_movespeed_modifier(typeof(datum_movespeed_modifier_damage_slowdown));
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:968
+    public override object get_exp_list(object minutes = null)
+    {
+        DmList dot = base.get_exp_list(minutes) as DmList;
+        if (Dm.@in(mind.assigned_role.title, SSjob?.name_occupations))
+            dot[mind.assigned_role.title] = minutes;
+        return dot;
+    }
+
+    //Used specifically for the clown box suicide act
+    // tg: code/modules/mob/living/living.dm:2710
+    public override object will_escape_storage()
+    {
+        return TRUE;
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:973
@@ -1024,7 +1040,7 @@ public partial class mob_living_carbon_human_species : mob_living_carbon_human
     }
 }
 
-// tg: code/modules/mob/living/carbon/human/human.dm:400 (gaps S3: the photocopier's copy of a butt)
+// tg: code/modules/mob/living/carbon/human/human.dm:400 (gaps S3: the photocopier's copy of a butt; the footprint sprite)
 public partial class mob_living_carbon_human : mob_living_carbon
 {
     // tg: code/modules/mob/living/carbon/human/human.dm:400
@@ -1032,5 +1048,12 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         obj_item_bodypart_chest chest = get_bodypart(BODY_ZONE_CHEST) as obj_item_bodypart_chest;
         return chest?.get_butt_sprite();
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:404
+    public override object get_footprint_sprite()
+    {
+        obj_item_bodypart_leg leg = (get_bodypart(BODY_ZONE_R_LEG) is var or__1 && Dm.truthy(or__1) ? or__1 : get_bodypart(BODY_ZONE_L_LEG)) as obj_item_bodypart_leg;
+        return (get_item_by_slot(ITEM_SLOT_FEET) as obj_item_clothing_shoes)?.footprint_sprite is var or__2 && Dm.truthy(or__2) ? or__2 : leg?.footprint_sprite;
     }
 }

@@ -461,6 +461,19 @@ public static partial class GlobalProcs
         return "#" + Dm.str(random_string(6, GLOB.hex_characters));
     }
 
+    // tg: code/__HELPERS/text.dm:1050
+    public static object safe_json_decode(object data = null)
+    {
+        try
+        {
+            return Dm.json_decode(data);
+        }
+        catch (Exception)
+        {
+            return null;
+        }
+    }
+
     /// Formats a number to human readable form with the appropriate SI unit.
     // tg: code/__HELPERS/text.dm:1078
     public static object siunit(object value = null, object unit = null, float? maxdecimals = null)

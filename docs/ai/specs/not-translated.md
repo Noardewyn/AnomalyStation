@@ -29,7 +29,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/__HELPERS/guid.dm:6` | `GUID`: a GUID-like id from md5 of BYOND's hub, address and port vars (the shim has neither md5 nor those vars) | `/world/proc/Genesis` (`game/world.dm:91`), naming the temporary config_error log | when md5 and the hub/address world vars reach the shim (M1 server, or M10) | `__HELPERS/guid.cs` |
 | `code/_globalvars/lists/keybindings.dm:2` | `init_keybindings`: the keybinding datums (client input preferences) | `make_datum_reference_lists` (`__HELPERS/global_lists.dm:8`) | M9 (client preferences) | `_globalvars/lists/keybindings.cs` |
 | `code/controllers/configuration/configuration.dm:327` | `LoadMOTD`: the message of the day | `/datum/controller/configuration/proc/Load` (`configuration.dm:110`) | M9 (client login) | `controllers/configuration/configuration.cs` |
-| `code/controllers/configuration/configuration.dm:366` | `LoadPolicy`: the role policy texts | `Load` (`configuration.dm:111`) | M9 | `controllers/configuration/configuration.cs` |
 | `code/controllers/configuration/configuration.dm:378` | `loadmaplist`: the map rotation list and its map configs (`maps.txt`) | `Load` (`configuration.dm:109`) | M10 (the map vote and rotation; M3 loads the host's selected map, D108) | `controllers/configuration/configuration.cs` |
 | `code/controllers/configuration/configuration.dm:443` | `LoadChatFilter`: the IC/OOC word filter (needs `/regex`) | `Load` (`configuration.dm:112`) | M9 (chat) | `controllers/configuration/configuration.cs` |
 | `code/game/world.dm:163` | `ConfigLoaded`: `load_poll_data()`, the player polls (database) | `ConfigLoaded` | M10 | `game/world.cs` |
@@ -605,7 +604,6 @@ sounds, wall dents and impact visuals, range (`reduce_range`, `on_range`), embed
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/modules/projectiles/projectile.dm:809` | `fire`: `play_fov_effect`, the field-of-view flash of a shot for the mobs that cannot see it (`living_fov.dm`, the FOV component; `Dm.Deferred`) | every shot | with the field of view (after the core version) | `modules/projectiles/projectile.cs` |
-| `code/modules/mob/living/living.dm:3130` | `block_projectile_effects`: the parry of a mob that cannot be hit by projectiles (`Dm.NotTranslated`) | a shot at a mob with `TRAIT_UNHITTABLE_BY_PROJECTILES` (the sleeping carp, a blocking cultist) | M10+ (martial arts, antagonists) | `modules/mob/living/living.cs` |
 
 ## 35. The power helper tools (M7 tools slice, D164)
 
@@ -1182,7 +1180,6 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 
 | Topic | Sites | Milestone | Where |
 |---|---|---|---|
-| legacy `not in M2 (...)` tags naming M9 among other milestones (scars, heights, appearance copies, inner armor and the rest) | 85 | M10+ for M9's share | `living.cs`, `human_helpers.cs`, `living_defense.cs`, `carbon.cs` |
 | sprite accessories (hair, facial hair, underwear, socks), species worn offsets, bodypart overlays and textures, eye colours, colour matrices (the markings, the digitigrade clothing and underwear and the lizard's and felinid's parts came with gaps SP1, section 223) | 61 | M10+ (the character setup and the 3D pass, C2) | `_species.cs`, `human_update_icons.cs`, `head_hair_and_lips.cs`, `dummy.cs` |
 | tgui windows and inputs of machines and items (the tank's release valve, the generator's breaker, the greyscale menu, the loot panel, keycombo input; the assemblies' host and state since gaps AS1) | 56 | M10+ (tgui windows, translation-rules 13: each with its machine) | `Generated/LivePartial/obj.g.cs` and the machines' files |
 | memories, personalities, dreams and quirks (the skills came with gaps SL1, section 221; the moods and the beauty element with gaps MS1, section 227) | 46 | M10+ (with M9x station life, D249) | `living.cs`, `status_procs.cs`, `debuffs.cs`, `death.cs` |
@@ -1193,7 +1190,6 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 | vision: the field of view (eye damage into nearsightedness and blindness, the eye blur and washing the eyes are live, leftovers LO8) | 8 | C (first person) | `_eyes.cs`, `living.cs` |
 | the view's bounds of the HUD (screentip width, action buttons in a changed view) | 6 | M10+ | `hud.cs`, `action_button.cs` |
 | the word filter (configuration's IC/OOC filters; tg's config has none) | 5 | M10+ | `configuration.cs` |
-| the rest: stripping a worn storage, attack_equip, hats on helmets, the bags' collection, smoking from a candle, cooking, the anomaly cores' signalers, the tutorials, ethereals, suit sensors, the skittish element, the wardrobe, the crew manifest's minds, the role policies, the taskbar flash, other species' blood | 28 | M10+ | the files `grep "M10+"` lists |
 
 ## 78. Security cameras and the camera console (M10 slice D, D268)
 
@@ -4801,3 +4797,35 @@ bonuses (FantasyItemBonusTests). The dev command `fantasy` (DevCommandLine) stan
 |---|---|---|---|---|
 | `game/objects/items.dm:487-538` | the view variables menu's Add Fantasy Affix on an item (`VV_HK_ADD_FANTASY_AFFIX`); the dev command `fantasy` does the same | an admin's view variables | 2: admin (view variables) | `game/objects/items.cs` (not declared) |
 | `modules/events/wizard/rpgloot.dm` | the RPG loot event (every item gets a random fantasy component) and its upgrade scroll | the wizard's summon events | the wizard (D333) | (generated, inert) |
+## 280. The legacy skeleton stubs left (leftovers LO24, D358)
+The sweep of section 77's legacy `not in M2 (...)` stubs from the first port of the mob tree and of its "the rest" row (done;
+both catch-all rows are closed). Translated: the
+carbon's accident with a held item, throwing up a bite without a stomach, the footprint sprite (with the human's), touching acid and
+burning things, the hand of a held item, the scars' save string and loading (`format_scars`, `load_scar`), the full copy of a human,
+the item heal of a limb, the death log's reagents readout, the skeleton, the slap's glove, the relic mobs' count and a gas
+mixture's string. Left, each waiting for its owner:
+mixture's string; then the living procs: the camera tracking (`can_track`), the error room, escaping a storage (with the human's),
+the experience list (with the human's and `GLOB.exp_specialmap`), the tram's slam through plating and lattices, the ominous
+nosebleed (with the carbon's), a shot's block (the matrix taunt skillchip reaches it) and the painful scream; then "the rest":
+the bags' collection (`handle_mass_pickup`, `collect_on_turf`, `collect_on_turf_loop`: a click with a trash bag, a satchel or
+any quick-gather storage on a pile collects it), the role policy texts (`LoadPolicy` with `safe_json_decode`, `text.dm:1050`:
+`get_policy` was live and read nothing), the skittish element (a running mob with `TRAIT_SKITTISH` dives into a locker it
+bumps) and the blood of slimes, plants, lizards and robotic mobs (`get_bloodtype`, `blood.dm:516-523`). The rest of that row
+was ported since by other work: stripping a worn storage (`carbon_stripping.cs`, `human_stripping.cs`), attack_equip
+(`elements/attack_equip.cs`), hats on helmets (`components/hat_stabilizer.cs`), smoking from a candle (`flashlight.cs`),
+cooking (`food_and_drinks/machinery/`), the anomaly cores' signalers (`research/anomaly/anomaly_core.cs`), ethereals
+(`species_types/ethereal.cs`), suit sensors (`_globalvars/lists/clothing.cs`, the crew monitor) and the wardrobe
+(`subsystem/wardrobe.cs`); the tutorials (`item_attack.dm:79`, section 1's row) and the revival's taskbar flash
+(`observer.dm:417`, section 53's row) keep their rows. Left, each waiting for its owner:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `code/modules/mob/living/carbon/human/human_helpers.dm:222` | `save_persistent_scars`: the scars written to the player's savefile at the round end (BYOND's `/savefile`), with section 79's persistent scars | the round end | B, 3: round: persistence between rounds (SSpersistence) | `modules/mob/living/carbon/human/human_helpers.cs` |
+| `code/modules/mob/living/living.dm:1489`, `:1757` | `wabbajack` and `on_wabbajacked`: the polymorph into a random mob (268 lines; polyjuice's call is section 266's row) | the staff of change, polyjuice, the magic mirror | B, 4: the wizard (D333) | `modules/mob/living/living.cs` |
+| `code/modules/mob/living/living.dm:2431`, `:2438`, `:2455`, `:2472`, `:2498`, `:3044`, `:3061` | looking up and down: `can_look_up`, `end_look`, `look_up`, `get_looking_turf`, `look_down` and the Look Up and Look Down verbs | the keys, the verbs, the floor changer's right click | C: DV882 (the first-person camera's pitch looks at the levels the client draws) | `modules/mob/living/living.cs` |
+| `code/modules/mob/living/living.dm:2972`, `:2988`, `:3002` | `admin_give_hallucination`, `admin_give_delusion`, `admin_give_guardian`: the View Variables dropdown's give hallucination, delusion and guardian spirit (their tgui pickers, the ghost poll) | an admin | B, 2: admin VV | `modules/mob/living/living.cs` |
+| `code/modules/mob/living/status_procs.dm:458`, `:470`, `:529` | `add_quirk`, `remove_quirk`, `transfer_quirk_datums`: the quirks (their datums are skeletons; every caller finds the quirks list empty) | the quirks, a clone, a slime's body swap | B, 3: quirks (D359) | `modules/mob/living/status_procs.cs` |
+| `code/modules/mob/living/status_procs.dm:541`, `:546`, `:551`, `:561` | `add_personality`, `add_personalities`, `remove_personality`, `get_parsonality_string`: the personalities | the preferences, a nuclear operative, a clone, the mood window | B, 3: personalities (D359) | `modules/mob/living/status_procs.cs` |
+| `code/modules/mob/living/carbon/life.dm:145`, `:401` | the carbon `check_breath` and its `handle_suffocation`: dead code in tg (every carbon is a human or an alien, and both override `check_breath`; section 227's row) | nothing | C: never | `modules/mob/living/carbon/life.cs` |
+| `code/modules/mob/living/carbon/human/human.dm:885`, `:888`, `:891`, `:935` | `can_piggyback`, `can_be_firemanned`, `fireman_carry`, `piggyback`: the fireman carry and the piggyback (section 6's row) | a grab on a human | B: the fireman carry and the piggyback (D359) | `modules/mob/living/carbon/human/human.cs` |
+| `code/__HELPERS/logging/manifest.dm:10`, `code/datums/records/manifest.dm:24` | `SSblackbox.ReportManifest` and `ReportRoundstartManifest`: the crew manifest's rows in the database's manifest table (comments) | a latejoin, the round start | C: never (the SQL database, translation-rules 13) | `__HELPERS/logging/manifest.cs`, `datums/records/manifest.cs` |

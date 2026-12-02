@@ -346,7 +346,6 @@ Dm.Deferred	572	code/modules/paperwork/fax.dm:366	B	2: admin: the fax request ma
 Dm.Deferred	574	code/modules/uplink/uplink_purchase_log.dm:88	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		set_item: icon2base64html, the purchase's picture in the round-end report (the chat icons)	src/Core/Tg/modules/uplink/uplink_purchase_log.cs:153	
 Dm.Deferred	575	code/controllers/master.dm:251	B	2: admin: the MC overview window		SStgui.update_uis(src): the MC overview UI (tgui, M10+); nothing in M0 sets overview_fast_update	src/Core/Tg/controllers/master.cs:242	
 Dm.Deferred	576	code/controllers/configuration/configuration.dm:327	B	2: interface: the MOTD		LoadMOTD: the message of the day (client login, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:470	
-Dm.Deferred	577	code/controllers/configuration/configuration.dm:366	B	2: interface: the role policies		LoadPolicy: the role policy texts (shown to players, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:495	
 Dm.Deferred	578	code/controllers/configuration/configuration.dm:378	B	3: round: the map rotation and vote		loadmaplist: the map rotation list (map configs, M3)	src/Core/Tg/controllers/configuration/configuration.cs:501	
 Dm.Deferred	579	code/controllers/configuration/configuration.dm:443	B	2: interface: the chat filter		LoadChatFilter: the IC/OOC word filter (chat, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:507	
 Dm.Deferred	580	code/controllers/subsystem/npcpool.dm:9	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/npcpool.cs:36	
@@ -612,7 +611,6 @@ not-translated s1	line 28	code/controllers/master.dm:251	SITE	the register row o
 not-translated s1	line 29	code/__HELPERS/guid.dm:6	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 30	code/_globalvars/lists/keybindings.dm:2	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 31	code/controllers/configuration/configuration.dm:327	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 32	code/controllers/configuration/configuration.dm:366	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 33	code/controllers/configuration/configuration.dm:378	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 34	code/controllers/configuration/configuration.dm:443	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 35	code/game/world.dm:163	SITE	the register row of a current Dm.Deferred site				
@@ -826,7 +824,6 @@ not-translated s33		`code/modules/vehicles/ridden.dm:76`, `vehicles/bicycle.dm:1
 not-translated s33		`code/modules/power/singularity/field_generator.dm:179`	B	4: antag: blob (field generator blob_act)				
 not-translated s33		`code/modules/shuttle/misc/special.dm:6-25`	B	3: offstation: special emergency shuttles (energycannon inert, wabbajack statue)				
 not-translated s34		`code/modules/projectiles/projectile.dm:809`	SITE	projectile.dm:809 site (FOV effect)				
-not-translated s34		`code/modules/mob/living/living.dm:3130`	B	4: martial arts (sleeping carp), antag: cult blocking (block_projectile_effects NotTranslated)				
 not-translated s35		`code/game/objects/items/devices/lightreplacer.dm:384`	SITE	lightreplacer.dm:384 site (emissive DV12)				
 not-translated s36		`code/modules/power/supermatter/supermatter.dm:367`, `:577`	SITE	supermatter.dm:367 site (achievement, ghost alert)				
 not-translated s36		`code/modules/power/supermatter/supermatter.dm:526`, `:529`, `:531`	C	DV12: supermatter emissive masks				
@@ -934,7 +931,6 @@ not-translated s75		`hand_items.dm:582`	SITE	hand_items.dm:582 site (parriable p
 not-translated s75		`hand_items.dm:94`, `alert.dm:556`	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s76		`atom_examine.dm:202`, `cards_ids.dm:269`, `:273`, `_machinery.dm:1235` (the res	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s76		`negative_quirks/prosopagnosia.dm:1-20`	B	3: quirks (prosopagnosia)				
-not-translated s77		legacy `not in M2 (...)` tags naming M9 among other milestones (scars, heights, 	A	mixed bag of legacy "not in M2" skeleton stubs (85); needs a per-site sweep	legacy M2 stubs		living.cs, human_helpers.cs, living_defense.cs, carbon.cs	LO24
 not-translated s77		sprite accessories (hair, facial hair, underwear, socks), species worn offsets, 	C	models: 3D character pass (sprite accessories, worn offsets, bodypart textures; required-models.md)				
 not-translated s77		tgui windows and inputs of machines and items (the tank's release valve, the gen	B	2: tgui windows not drawn (machines' and items' windows and inputs)				
 not-translated s77		memories, personalities, dreams and quirks (the skills came with gaps SL1, secti	B	3: quirks, personalities, dreams (memories, skills, moods done)				
@@ -945,7 +941,6 @@ not-translated s77		chat icons (`icon2html`)	B	2: interface: chat icons (icon2ht
 not-translated s77		vision (eye damage into nearsightedness and blindness, the eye blur, washing the	C	the 2D field of view only (FOV is C): eye damage into nearsightedness and blindness, the eye blur and the face wash are live (_eyes.cs, screen_blur.cs; LO8 found them done)	eye damage vision		_eyes.cs, living.cs	
 not-translated s77		the view's bounds of the HUD (screentip width, action buttons in a changed view)	B	2: HUD view bounds (screentip width, action buttons in a changed view)				
 not-translated s77		the word filter (configuration's IC/OOC filters; tg's config has none)	C	config: tg's config ships no word filter (rules 13 config)				
-not-translated s77		the rest: stripping a worn storage, attack_equip, hats on helmets	A	mixed rest (strip storage, attack_equip, hats on helmets, bag collection...): per-item sweep	mixed M10+ rest		the files grep "M10+" lists	LO24
 not-translated s78		the map view's popup plane master groups and the map's parallax	C	2D presentation: map view popup plane masters and parallax (D24)				
 not-translated s78		the other consoles that show a map view (the gateway, NtOS camera app; the advan	B	3: offstation: away missions (gateway map view); NtOS camera app, advanced camera console live				
 not-translated s79		the antag roles of the manifest log (SSdynamic's rulesets and the forced and pre	C	logs: antag roles of the manifest log				

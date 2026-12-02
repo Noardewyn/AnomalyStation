@@ -11,7 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: only GLOB.dead_players_during_shift and the human's death translated (M2 P2, scope.md 2e "human": a human dies
 // of its damage), and the gib animation (M6 slice 5); gaps K1: the changeling's Drain (an absorbed body husked, its DNA ruined, its
-// blood drained). Dust, the death logs' readout and skeletons are M6, M8 and M10.
+// blood drained); the reagents' readout of the death log and makeSkeleton. The death logs themselves and the blackbox entry
+// (:33) are the admins' logs, left Dm.Deferred.
 
 public partial class datum_controller_global_vars
 {
@@ -92,15 +93,29 @@ public partial class mob_living_carbon_human : mob_living_carbon
     // tg: code/modules/mob/living/carbon/human/death.dm:46
     public virtual object reagents_readout()
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/death.dm:46", "reagents_readout: not in M2 (M6 gib/dust, M10+ logs)");
-        return default;
+        string readout = Dm.text("[]stream:", (get_bloodtype() as datum_blood_type)?.get_blood_name() is var or__1 && Dm.truthy(or__1) ? or__1 : "Blood");
+        foreach (datum_reagent reagent in Dm.each<datum_reagent>((reagents as datum_reagents)?.reagent_list))
+            readout += Dm.text("<br>[] units of []", round(Dm.num(reagent.volume), 0.001f), reagent.name);
+
+        readout += "<br>Stomach:";
+        obj_item_organ_stomach belly = get_organ_slot(ORGAN_SLOT_STOMACH) as obj_item_organ_stomach;
+        foreach (datum_reagent bile in Dm.each<datum_reagent>((belly?.reagents as datum_reagents)?.reagent_list))
+        {
+            if (!Dm.truthy(belly.food_reagents?[bile.type]))
+                readout += Dm.text("<br>[] units of []", round(Dm.num(bile.volume), 0.001f), bile.name);
+        }
+
+        return readout;
     }
 
     // tg: code/modules/mob/living/carbon/human/death.dm:59
     public virtual object makeSkeleton()
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/death.dm:59", "makeSkeleton: not in M2 (M6 gib/dust, M10+ logs)");
-        return default;
+        set_species(typeof(datum_species_skeleton));
+        obj_item_bodypart head = get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart;
+        if (head != null)
+            ADD_TRAIT(head, TRAIT_DISFIGURED, INNATE_TRAIT);
+        return TRUE;
     }
 }
 

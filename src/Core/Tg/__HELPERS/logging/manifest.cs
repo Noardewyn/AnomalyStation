@@ -21,6 +21,6 @@ public static partial class GlobalProcs
         logger.Log(LOG_CATEGORY_MANIFEST, message, Dm.list(
             Dm.kv("mind", mind), Dm.kv("body", body), Dm.kv("latejoin", latejoin)));
         // Roundstart happens with SSblackbox.ReportRoundstartManifest
-        // if(latejoin) SSblackbox.ReportManifest(...): the database's manifest table (SSdbcore, M10+)
+        // if(latejoin) SSblackbox.ReportManifest(...): the database's manifest table (the SQL database: never, translation-rules 13)
     }
 }

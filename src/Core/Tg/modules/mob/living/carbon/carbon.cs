@@ -299,7 +299,42 @@ public partial class mob_living_carbon : mob_living
     // tg: code/modules/mob/living/carbon/carbon.dm:259
     public virtual async DmTask accident(obj_item I = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/carbon.dm:259", "accident: not in M2 (M4a items in hands)");
+        if (I == null || Dm.truthy(Dm.bitand(I.item_flags, ABSTRACT)) || HAS_TRAIT(I, TRAIT_NODROP))
+            return;
+
+        await dropItemToGround(I);
+
+        float modifier = 0;
+        if (HAS_TRAIT(this, TRAIT_CLUMSY))
+            modifier -= 40; //Clumsy people are more likely to hit themselves -Honk!
+
+        float roll = rand(1, 100) + modifier; //91-100=Nothing special happens
+        if (roll <= 0) //attack yourself
+        {
+            Waiting.Detach(I.attack__proc(this, this));
+        }
+        else if (roll <= 30) //throw it at yourself
+        {
+            I.throw_impact(this);
+        }
+        else if (roll <= 60) //Throw object in facing direction
+        {
+            turf target = get_turf(loc);
+            float range = rand(2, I.throw_range);
+            for (int i = 1; i <= range - 1; i++)
+            {
+                turf new_turf = get_step(target, dir);
+                target = new_turf;
+                if (Dm.truthy(new_turf?.density))
+                    break;
+            }
+            await I.throw_at(target, I.throw_range, I.throw_speed, this);
+        }
+        else if (roll <= 90) //throw it down to the floor
+        {
+            turf target = get_turf(loc);
+            await I.safe_throw_at(target, I.throw_range, I.throw_speed, this, force: move_force);
+        }
     }
 
     // tg: code/modules/mob/living/carbon/carbon.dm:293
@@ -415,7 +450,12 @@ public partial class mob_living_carbon : mob_living
     // tg: code/modules/mob/living/carbon/carbon.dm:385
     public virtual async DmTask expel_ingested(atom bite = null, object amount = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/carbon.dm:385", "expel_ingested: not in M2 (M8 reagents)");
+        visible_message(span_danger(I18n.T("[] throws up all over []self!", this, p_them())),
+            span_userdanger(I18n.T("You are unable to keep the [] down without a stomach!", bite)));
+
+        turf floor = get_turf(this);
+        obj_effect_decal_cleanable_vomit spew = Dm.@new<obj_effect_decal_cleanable_vomit>(floor, await get_static_viruses());
+        await ((datum_reagents)bite.reagents).trans_to(spew, Dm.num(amount), transferred_by: this);
     }
 
     // tg: code/modules/mob/living/carbon/carbon.dm:393
@@ -956,8 +996,7 @@ public partial class mob_living_carbon : mob_living
     // tg: code/modules/mob/living/carbon/carbon.dm:896
     public virtual object get_footprint_sprite()
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/carbon.dm:896", "get_footprint_sprite: not in M2 (M3 footprints)");
-        return default;
+        return FOOTPRINT_SPRITE_PAWS;
     }
 
     // tg: code/modules/mob/living/carbon/carbon.dm:1021
@@ -1132,15 +1171,23 @@ public partial class mob_living_carbon : mob_living
     // tg: code/modules/mob/living/carbon/carbon.dm:1184
     public virtual object can_touch_acid(atom acided_atom = null, object acid_power = null, object acid_volume = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/carbon.dm:1184", "can_touch_acid: not in M2 (M5 acid)");
-        return default;
+        // So people can take their own clothes off
+        if ((acided_atom == this) || (acided_atom.loc == this))
+            return TRUE;
+        if ((Dm.num(acid_power) * Dm.num(acid_volume)) < ACID_LEVEL_HANDBURN)
+            return TRUE;
+        return FALSE;
     }
 
     // tg: code/modules/mob/living/carbon/carbon.dm:1195
     public virtual object can_touch_burning(atom burning_atom = null, object acid_power = null, object acid_volume = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/carbon.dm:1195", "can_touch_burning: not in M2 (M4b fire)");
-        return default;
+        // So people can take their own clothes off
+        if ((burning_atom == this) || (burning_atom.loc == this))
+            return TRUE;
+        if (HAS_TRAIT(this, TRAIT_RESISTHEAT) || HAS_TRAIT(this, TRAIT_RESISTHEATHANDS))
+            return TRUE;
+        return FALSE;
     }
 
     /// Goes through the organs and bodyparts of the mob and updates their blood_dna_info, in case their blood type has changed (via set_species() or otherwise)
@@ -1202,6 +1249,25 @@ public partial class mob_living_carbon : mob_living
         if (unwagged == null)
             return FALSE;
         return await unwagged.stop_wag(this);
+    }
+
+    // tg: code/modules/mob/living/carbon/carbon.dm:1260
+    public override void ominous_nosebleed()
+    {
+        obj_item_bodypart head = get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart;
+        if (head == null)
+        {
+            base.ominous_nosebleed();
+            return;
+        }
+        if (!Dm.truthy(can_bleed()))
+        {
+            to_chat(this, span_notice(I18n.T("You get a headache.")));
+            return;
+        }
+        float add_stacks = HAS_TRAIT(this, TRAIT_BLOOD_FOUNTAIN) ? 7 : 5;
+        head.adjustBleedStacks(add_stacks);
+        visible_message(span_notice(I18n.T("[] gets a nosebleed.", this)), span_warning(I18n.T("You get a nosebleed.")));
     }
 
     // tg: code/modules/mob/living/carbon/carbon.dm:1271  (the M7 projectiles slice)

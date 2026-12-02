@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 2 | 223 | 191 | 0 | 0 | 5 | 421 |
+| `Dm.Deferred` sites | 2 | 222 | 191 | 0 | 0 | 5 | 420 |
 | `live-partial.txt` rows | 0 | 155 | 29 | 0 | 0 | 0 | 184 |
-| `not-translated.md` rows | 22 | 384 | 180 | 0 | 367 | 0 | 953 |
+| `not-translated.md` rows | 20 | 383 | 180 | 0 | 366 | 0 | 949 |
 | inert types of PORT-CHECKLIST rows, D356's items | 1 | 7 | 1 | 0 | 0 | 0 | 9 |
-| All | 25 | 769 | 401 | 0 | 367 | 5 | 1567 |
+| All | 23 | 767 | 401 | 0 | 366 | 5 | 1562 |
 
 Counted after LO1 to LO25 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO24 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO26 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -80,7 +80,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO19 | Combat and items: projectiles, parries, rigs, assemblies, storages (**done**, section 8) | 23 | 4 h | yes |
 | LO20 | The world and effects: anomalies, hallucinations, lights, shuttles, cryo, bitrunning's domains (**done**, section 8) | 35 | 4 h | yes |
 | LO23 | The leftovers of the ported antagonists' systems (traitor, nukies, malf AI) (**done**, section 8) | 21 | 4 h | yes |
-| LO24 | The legacy skeleton stubs sweep | 2 rows (about 85 stubs) | 3 h | yes |
+| LO24 | The legacy skeleton stubs sweep (**done**, section 8) | 2 rows (about 85 stubs) | 3 h | yes |
 | LO25 | Fantasy affixes (**done**, section 8) | 39 | 3 h | yes |
 | LO26 | The fireman carry and the piggyback (D359) | 7 | 3 h | yes |
 | LO27 | The sleeper (D359, revising D216) | 3 | 3 h | yes |
@@ -1179,3 +1179,25 @@ Y Z QUALITY [AFFIX]` stands in for the admin's Add Fantasy Affix. Left (section 
 loot event; the curse of polymorph's transformation waits for the wabbajack (section 266). Tests: core `FantasyAffixTests` (11),
 `FantasySuffixTests` (10), `FantasyItemBonusTests` (11, with tg's unit test `modify_fantasy_variable` over the item types that
 declare their own bonuses); server `DevCommandTests`.
+
+**LO24, the legacy skeleton stubs sweep (2026-12-02).** `not-translated.md` section 77's two catch-all rows are closed: the 51
+`not in M2 (...)` stubs from the first port of the mob tree (the row said about 85) and its "the rest" row, each checked against
+the code. Translated (tg's procs whole): the carbon's accident with a held item (a slip drops it), throwing up a bite without a
+stomach, the footprint sprite (with the human's), touching acid and burning things, the hand of a held item, the scars' save
+string and loading, the full copy of a human, the item heal of a limb (sheets and cable mend robotic limbs), the death log's
+reagents readout, the skeleton, the slap's glove, the relic mobs' count, a gas mixture's string; the camera tracking
+(`can_track`), the error room, escaping a storage (with the human's), the experience list (with the human's and
+`GLOB.exp_specialmap`), the tram's slam (it smashes plating and lattices and hurts the chest), the ominous nosebleed (with the
+carbon's, which was missing), a shot's block (`block_projectile_effects`: the matrix taunt skillchip reaches it, so section 34's
+row closed; blocking.dmi's overlay with a fwoosh) and the painful scream; then the bags' collection (`handle_mass_pickup`,
+`collect_on_turf`, `collect_on_turf_loop`: a trash bag or satchel clicked on a pile collects it, or only its type, with a
+rustle), the role policy texts (`LoadPolicy` with `safe_json_decode`: `get_policy` was live and read nothing; a class B row of
+the interface group, done here because its reader was live), the skittish element (a running mob with `TRAIT_SKITTISH` dives
+into a locker it bumps and shuts it) and the blood of slimes, plants, lizards and robotic mobs (`get_bloodtype`). The rest of
+"the rest" was ported since by other work (stripping a worn storage, attack_equip, hats on helmets, the candle, cooking, the
+anomaly cores' signalers, ethereals, suit sensors, the wardrobe). Left, in section 280: saving the persistent scars (B,
+persistence), the wabbajack (B, the wizard), looking up and down (C, DV882: the first-person camera's pitch), the three
+admin_give procs (B, admin VV), the quirks and personalities (B, D359), the carbon `check_breath` and `handle_suffocation` (C,
+dead code in tg), the fireman carry and piggyback (B), the blackbox's manifest reports (C, the SQL database); the tutorials and
+the revival's taskbar flash keep their rows. Deviation DV882 (DV883-DV885 unused); no converter change. Tests: core
+`MobEarlyStubTests` (25 facts, seeds 17201-17225) and two in `ConfigurationTests` (the policy loaded, a broken policy file).

@@ -9,8 +9,48 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only get_full_job_name translated (gaps B1: the voice of god finds the jobs its speaker names); GLOB.exp_specialmap comes
-// with the job playtime tracking.
+// PARTIAL: get_full_job_name translated (gaps B1: the voice of god finds the jobs its speaker names) and GLOB.exp_specialmap
+// (the special roles a living mob's get_exp_list counts).
+
+public partial class datum_controller_global_vars
+{
+    // tg: code/modules/jobs/jobs.dm:2  GLOBAL_LIST_INIT(exp_specialmap, list(...))
+    public DmList exp_specialmap;
+
+    // tg: code/modules/jobs/jobs.dm:2  GLOBAL_PROTECT(exp_specialmap) (:31, __DEFINES/__globals.dm:15)
+    public virtual void InitGlobalexp_specialmap()
+    {
+        exp_specialmap = Dm.list(
+            Dm.kv(EXP_TYPE_LIVING, Dm.list()), // all living mobs
+            Dm.kv(EXP_TYPE_ANTAG, Dm.list()),
+            Dm.kv(EXP_TYPE_SPECIAL, Dm.list(
+                ROLE_LIFEBRINGER,
+                ROLE_ASHWALKER,
+                ROLE_EXILE,
+                ROLE_SERVANT_GOLEM,
+                ROLE_FREE_GOLEM,
+                ROLE_HERMIT,
+                ROLE_ESCAPED_PRISONER,
+                ROLE_HOTEL_STAFF,
+                ROLE_SPACE_SYNDICATE,
+                ROLE_ANCIENT_CREW,
+                ROLE_SPACE_DOCTOR,
+                ROLE_SPACE_BARTENDER,
+                ROLE_BEACH_BUM,
+                ROLE_SKELETON,
+                ROLE_ZOMBIE,
+                ROLE_SPACE_BAR_PATRON,
+                ROLE_LAVALAND_SYNDICATE,
+                ROLE_MAINTENANCE_DRONE,
+                ROLE_DERELICT_DRONE,
+                ROLE_SYNDICATE_DRONE,
+                ROLE_VENUSHUMANTRAP,
+                ROLE_GHOST_ROLE)), // Ghost roles
+            Dm.kv(EXP_TYPE_GHOST, Dm.list())); // dead people, observers
+        Dm.append(ref gvars_datum_init_order, "exp_specialmap");
+        gvars_datum_protected_varlist["exp_specialmap"] = TRUE;
+    }
+}
 
 public static partial class GlobalProcs
 {

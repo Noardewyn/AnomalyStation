@@ -1328,7 +1328,7 @@ proc	/	rustg_read_toml_file	code/__DEFINES/rust_g.dm:555	path	yes	full	global
 proc	/	rustg_sound_length	code/__DEFINES/rust_g.dm:488	file_path	no	-	global
 proc	/	rustg_toml_encode	code/__DEFINES/rust_g.dm:564	value	no	-	global
 proc	/	rustg_unix_timestamp	code/__DEFINES/rust_g.dm:550		yes	full	global
-proc	/	safe_json_decode	code/__HELPERS/text.dm:1050	data	no	-	global
+proc	/	safe_json_decode	code/__HELPERS/text.dm:1050	data	yes	full	global
 proc	/	safe_read_pref	code/modules/client/preferences.dm:477	prefs_holder,pref_to_read	yes	full	global
 proc	/	sanitize	code/__HELPERS/text.dm:37	text	yes	full	global
 proc	/	sanitize_color	code/__HELPERS/sanitize_values.dm:97	color	no	-	global
@@ -2732,8 +2732,8 @@ proc	/datum/controller/global_vars	InitGlobalcolored_assistant	code/modules/jobs
 proc	/datum/controller/global_vars	InitGlobalnullrod_variants	code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:3		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalavailable_depts	code/modules/jobs/job_types/security_officer.dm:51		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalsecurity_officer_distribution	code/modules/jobs/job_types/security_officer.dm:59		yes	full	proc root
-proc	/datum/controller/global_vars	InitGlobalexp_specialmap	code/modules/jobs/jobs.dm:2		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalexp_specialmap	code/modules/jobs/jobs.dm:31		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalexp_specialmap	code/modules/jobs/jobs.dm:2		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalexp_specialmap	code/modules/jobs/jobs.dm:31		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalprototype_language_holders	code/modules/language/_language_holder.dm:340		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalbiblenames	code/modules/library/bibles.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalbiblestates	code/modules/library/bibles.dm:24		yes	full	proc root
@@ -3694,8 +3694,8 @@ proc	/datum/controller/subsystem/mobs	New	code/controllers/subsystem/mobs.dm:1		
 proc	/datum/controller/subsystem/mobs	stat_entry	code/controllers/subsystem/mobs.dm:16	msg	yes	skeleton	proc
 proc	/datum/controller/subsystem/mobs	MaxZChanged	code/controllers/subsystem/mobs.dm:20		yes	full	proc root
 proc	/datum/controller/subsystem/mobs	fire	code/controllers/subsystem/mobs.dm:30	resumed	yes	full	proc
-proc	/datum/controller/subsystem/mobs	register_relic_mob	code/controllers/subsystem/mobs.dm:47	spawned	yes	skeleton	proc root
-proc	/datum/controller/subsystem/mobs	relic_mob_deleted	code/controllers/subsystem/mobs.dm:51	source	yes	skeleton	proc root
+proc	/datum/controller/subsystem/mobs	register_relic_mob	code/controllers/subsystem/mobs.dm:47	spawned	yes	full	proc root
+proc	/datum/controller/subsystem/mobs	relic_mob_deleted	code/controllers/subsystem/mobs.dm:51	source	yes	full	proc root
 type	/datum/controller/subsystem/mouse_entered	/datum/controller/subsystem	code/controllers/subsystem/mouse_entered.dm:3	live	datum_controller_subsystem_mouse_entered	1	0
 proc	/datum/controller/subsystem/mouse_entered	New	code/controllers/subsystem/mouse_entered.dm:2		yes	full	proc
 proc	/datum/controller/subsystem/mouse_entered	fire	code/controllers/subsystem/mouse_entered.dm:11		yes	full	proc
@@ -4357,7 +4357,7 @@ proc	/datum/controller/configuration	stat_entry	code/controllers/configuration/c
 proc	/datum/controller/configuration	Get	code/controllers/configuration/configuration.dm:301	entry_type	yes	partial	proc root
 proc	/datum/controller/configuration	Set	code/controllers/configuration/configuration.dm:314	entry_type,new_val	yes	partial	proc root
 proc	/datum/controller/configuration	LoadMOTD	code/controllers/configuration/configuration.dm:327		yes	deferred	proc root
-proc	/datum/controller/configuration	LoadPolicy	code/controllers/configuration/configuration.dm:366		yes	deferred	proc root
+proc	/datum/controller/configuration	LoadPolicy	code/controllers/configuration/configuration.dm:366		yes	full	proc root
 proc	/datum/controller/configuration	loadmaplist	code/controllers/configuration/configuration.dm:378	filename	yes	deferred	proc root
 proc	/datum/controller/configuration	LoadChatFilter	code/controllers/configuration/configuration.dm:443		yes	deferred	proc root
 proc	/datum/controller/configuration	load_legacy_chat_filter	code/controllers/configuration/configuration.dm:466		yes	skeleton	proc root
@@ -24665,10 +24665,10 @@ proc	/datum/element/skill_reward	drop_if_unworthy	code/datums/elements/skill_rew
 proc	/datum/element/skill_reward	check_equippable	code/datums/elements/skill_reward.dm:38	user	yes	full	proc root
 type	/datum/element/skill_reward/veteran	/datum/element/skill_reward	code/datums/elements/skill_reward.dm:46	live	datum_element_skill_reward_veteran	1	0
 proc	/datum/element/skill_reward/veteran	check_equippable	code/datums/elements/skill_reward.dm:48	user	yes	full	proc
-type	/datum/element/skittish	/datum/element	code/datums/elements/skittish.dm:7	inert	datum_element_skittish	0	0
-proc	/datum/element/skittish	Attach	code/datums/elements/skittish.dm:7	target	no	-	proc
-proc	/datum/element/skittish	Detach	code/datums/elements/skittish.dm:14	target	no	-	proc
-proc	/datum/element/skittish	Bump	code/datums/elements/skittish.dm:18	scooby,target	no	-	proc root
+type	/datum/element/skittish	/datum/element	code/datums/elements/skittish.dm:7	live	datum_element_skittish	1	0
+proc	/datum/element/skittish	Attach	code/datums/elements/skittish.dm:7	target	yes	full	proc
+proc	/datum/element/skittish	Detach	code/datums/elements/skittish.dm:14	target	yes	full	proc
+proc	/datum/element/skittish	Bump	code/datums/elements/skittish.dm:18	scooby,target	yes	full	proc root
 type	/datum/element/slapcrafting	/datum/element	code/datums/elements/slapcrafting.dm:3	live	datum_element_slapcrafting	1	0
 proc	/datum/element/slapcrafting	Attach	code/datums/elements/slapcrafting.dm:18	target,slapcraft_recipes	yes	full	proc
 proc	/datum/element/slapcrafting	Detach	code/datums/elements/slapcrafting.dm:35	source	yes	full	proc
@@ -30614,7 +30614,7 @@ proc	/datum/storage	get_exception_count	code/datums/storage/storage.dm:476		yes	
 proc	/datum/storage	get_total_weight	code/datums/storage/storage.dm:484		yes	full	proc root
 proc	/datum/storage	attempt_insert	code/datums/storage/storage.dm:500	to_insert,user,override,force,messages	yes	full	proc root
 proc	/datum/storage	mousedrop_receive	code/datums/storage/storage.dm:524	dropped_onto,target,user,params	yes	full	proc root
-proc	/datum/storage	handle_mass_pickup	code/datums/storage/storage.dm:559	user,pick_up_type,thing_loc,rejections,progress,success	yes	skeleton	proc root
+proc	/datum/storage	handle_mass_pickup	code/datums/storage/storage.dm:559	user,pick_up_type,thing_loc,rejections,progress,success	yes	full	proc root
 proc	/datum/storage	item_insertion_feedback	code/datums/storage/storage.dm:591	user,thing,override	yes	full	proc root
 proc	/datum/storage	attempt_remove	code/datums/storage/storage.dm:622	thing,remove_to_loc,silent,visual_updates	yes	full	proc root
 proc	/datum/storage	remove_all	code/datums/storage/storage.dm:654	drop_loc,update_storage	yes	full	proc root
@@ -30624,8 +30624,8 @@ proc	/datum/storage	mass_empty	code/datums/storage/storage.dm:713	source,user	ye
 proc	/datum/storage	return_inv	code/datums/storage/storage.dm:727	recursive	yes	full	proc root
 proc	/datum/storage	on_emp_act	code/datums/storage/storage.dm:738	source,severity,protection	yes	full	proc root
 proc	/datum/storage	on_preattack	code/datums/storage/storage.dm:748	source,thing,user,modifiers	yes	full	proc root
-proc	/datum/storage	collect_on_turf	code/datums/storage/storage.dm:770	thing,user	yes	skeleton	proc root
-proc	/datum/storage	collect_on_turf_loop	code/datums/storage/storage.dm:787	holder,user,progress,rejections,pick_up_type,success	yes	skeleton	proc root
+proc	/datum/storage	collect_on_turf	code/datums/storage/storage.dm:770	thing,user	yes	full	proc root
+proc	/datum/storage	collect_on_turf_loop	code/datums/storage/storage.dm:787	holder,user,progress,rejections,pick_up_type,success	yes	full	proc root
 proc	/datum/storage	on_mousedrop_onto	code/datums/storage/storage.dm:801	source,over_object,user	yes	full	proc root
 proc	/datum/storage	dump_content_at	code/datums/storage/storage.dm:857	dest_object,dump_loc,user	yes	full	proc root
 proc	/datum/storage	on_mousedropped_onto	code/datums/storage/storage.dm:888	source,dropping,user	yes	full	proc root
@@ -37493,7 +37493,7 @@ proc	/datum/gas_mixture	gas_pressure_approximate	code/modules/atmospherics/gasmi
 proc	/datum/gas_mixture	pump_gas_to	code/modules/atmospherics/gasmixtures/gas_mixture.dm:696	output_air,target_pressure,specific_gas,output_pipenet_air	yes	full	proc root
 proc	/datum/gas_mixture	release_gas_to	code/modules/atmospherics/gasmixtures/gas_mixture.dm:718	output_air,target_pressure,rate,output_pipenet_air	yes	full	proc root
 proc	/datum/gas_mixture	electrolyze	code/modules/atmospherics/gasmixtures/gas_mixture.dm:748	working_power,electrolyzer_args	yes	full	proc root
-proc	/datum/gas_mixture	to_string	code/modules/atmospherics/gasmixtures/gas_mixture.dm:761		yes	skeleton	proc root
+proc	/datum/gas_mixture	to_string	code/modules/atmospherics/gasmixtures/gas_mixture.dm:761		yes	full	proc root
 proc	/datum/gas_mixture	check_gases	code/modules/atmospherics/gasmixtures/gas_mixture.dm:790	acceptable_gas_bounds,extraneous_gas_limit	yes	full	proc root
 type	/datum/gas_mixture/turf	/datum/gas_mixture	code/modules/atmospherics/gasmixtures/gas_mixture.dm:94	base	datum_gas_mixture_turf	1	0
 proc	/datum/gas_mixture/turf	heat_capacity	code/modules/atmospherics/gasmixtures/gas_mixture.dm:94		yes	full	proc
@@ -51598,7 +51598,7 @@ proc	/mob/living	restore_blood	code/modules/mob/living/blood.dm:356		yes	full	pr
 proc	/mob/living	transfer_blood_to	code/modules/mob/living/blood.dm:370	receiver,amount,ignore_low_blood,ignore_incompatibility,transfer_viruses	yes	full	proc root
 proc	/mob/living	on_blood_created	code/modules/mob/living/blood.dm:430	blood_type,new_blood	yes	full	proc root
 proc	/mob/living	get_blood_data	code/modules/mob/living/blood.dm:433		yes	full	proc root
-proc	/mob/living	get_bloodtype	code/modules/mob/living/blood.dm:509		yes	partial	proc root
+proc	/mob/living	get_bloodtype	code/modules/mob/living/blood.dm:509		yes	full	proc root
 proc	/mob/living	get_blood_reagent	code/modules/mob/living/blood.dm:532		yes	full	proc root
 proc	/mob/living	can_bleed	code/modules/mob/living/blood.dm:540	bleed_flag	yes	full	proc root
 proc	/mob/living	get_blood_compatibility	code/modules/mob/living/blood.dm:619	donor	yes	full	proc root
@@ -51694,8 +51694,8 @@ proc	/mob/living	on_nodeath	code/modules/mob/living/init_signals.dm:255		yes	ful
 proc	/mob/living	update_succumb_action	code/modules/mob/living/init_signals.dm:265		yes	full	proc root
 proc	/mob/living	on_movement_type_flag_enabled	code/modules/mob/living/init_signals.dm:272	source,flag,old_movement_type	yes	full	proc root
 proc	/mob/living	on_movement_type_flag_disabled	code/modules/mob/living/init_signals.dm:277	source,flag,old_movement_type	yes	full	proc root
-proc	/mob/living	on_skittish_trait_gain	code/modules/mob/living/init_signals.dm:283	source	yes	skeleton	proc root
-proc	/mob/living	on_skittish_trait_loss	code/modules/mob/living/init_signals.dm:288	source	yes	skeleton	proc root
+proc	/mob/living	on_skittish_trait_gain	code/modules/mob/living/init_signals.dm:283	source	yes	full	proc root
+proc	/mob/living	on_skittish_trait_loss	code/modules/mob/living/init_signals.dm:288	source	yes	full	proc root
 proc	/mob/living	on_negate_gravity	code/modules/mob/living/init_signals.dm:293	source	yes	full	proc root
 proc	/mob/living	on_ignore_gravity	code/modules/mob/living/init_signals.dm:302	source	yes	full	proc root
 proc	/mob/living	on_force_gravity	code/modules/mob/living/init_signals.dm:307	source	yes	full	proc root
@@ -51797,7 +51797,7 @@ proc	/mob/living	resist_restraints	code/modules/mob/living/living.dm:1258		yes	f
 proc	/mob/living	update_gravity	code/modules/mob/living/living.dm:1261	gravity	yes	full	proc root
 proc	/mob/living	singularity_pull	code/modules/mob/living/living.dm:1307	singularity,current_size	yes	full	proc
 proc	/mob/living	get_temperature	code/modules/mob/living/living.dm:1316	environment	yes	full	proc root
-proc	/mob/living	can_track	code/modules/mob/living/living.dm:1333	user	yes	skeleton	proc root
+proc	/mob/living	can_track	code/modules/mob/living/living.dm:1333	user	yes	full	proc root
 proc	/mob/living	harvest	code/modules/mob/living/living.dm:1355	user	yes	full	proc root
 proc	/mob/living	can_hold_items	code/modules/mob/living/living.dm:1358	I	yes	full	proc
 proc	/mob/living	can_perform_action	code/modules/mob/living/living.dm:1361	target,action_bitflags	yes	full	proc
@@ -51837,7 +51837,7 @@ proc	/mob/living	vv_edit_var	code/modules/mob/living/living.dm:2157	var_name,var
 proc	/mob/living	vv_get_header	code/modules/mob/living/living.dm:2211		no	-	proc
 proc	/mob/living	vv_get_dropdown	code/modules/mob/living/living.dm:2226		no	-	proc
 proc	/mob/living	vv_do_topic	code/modules/mob/living/living.dm:2238	href_list	no	-	proc
-proc	/mob/living	move_to_error_room	code/modules/mob/living/living.dm:2297		yes	skeleton	proc root
+proc	/mob/living	move_to_error_room	code/modules/mob/living/living.dm:2297		yes	full	proc root
 proc	/mob/living	set_lying_angle	code/modules/mob/living/living.dm:2317	new_lying	yes	full	proc root
 proc	/mob/living	add_body_temperature_change	code/modules/mob/living/living.dm:2337	key_name,amount	yes	full	proc root
 proc	/mob/living	remove_body_temperature_change	code/modules/mob/living/living.dm:2348	key_name	yes	full	proc root
@@ -51862,16 +51862,16 @@ proc	/mob/living	update_usable_leg_status	code/modules/mob/living/living.dm:2648
 proc	/mob/living	set_num_hands	code/modules/mob/living/living.dm:2676	new_value	yes	full	proc root
 proc	/mob/living	set_usable_hands	code/modules/mob/living/living.dm:2684	new_value	yes	full	proc root
 proc	/mob/living	perform_hand_swap	code/modules/mob/living/living.dm:2698	held_index	no	-	proc
-proc	/mob/living	will_escape_storage	code/modules/mob/living/living.dm:2706		yes	skeleton	proc root
+proc	/mob/living	will_escape_storage	code/modules/mob/living/living.dm:2706		yes	full	proc root
 proc	/mob/living	set_body_position	code/modules/mob/living/living.dm:2714	new_value	yes	full	proc root
 proc	/mob/living	on_floored_start	code/modules/mob/living/living.dm:2730		yes	full	proc root
 proc	/mob/living	on_floored_end	code/modules/mob/living/living.dm:2737		yes	full	proc root
 proc	/mob/living	on_handsblocked_start	code/modules/mob/living/living.dm:2743		yes	full	proc root
 proc	/mob/living	on_handsblocked_end	code/modules/mob/living/living.dm:2751		yes	full	proc root
 proc	/mob/living	get_attack_type	code/modules/mob/living/living.dm:2756		yes	full	proc root
-proc	/mob/living	get_exp_list	code/modules/mob/living/living.dm:2765	minutes	yes	skeleton	proc root
-proc	/mob/living	tram_slam_land	code/modules/mob/living/living.dm:2785		yes	skeleton	proc root
-proc	/mob/living	ominous_nosebleed	code/modules/mob/living/living.dm:2803		yes	skeleton	proc root
+proc	/mob/living	get_exp_list	code/modules/mob/living/living.dm:2765	minutes	yes	full	proc root
+proc	/mob/living	tram_slam_land	code/modules/mob/living/living.dm:2785		yes	full	proc root
+proc	/mob/living	ominous_nosebleed	code/modules/mob/living/living.dm:2803		yes	full	proc root
 proc	/mob/living	Write_Memory	code/modules/mob/living/living.dm:2811	dead,gibbed	yes	full	proc root
 proc	/mob/living	admin_give_speech_impediment	code/modules/mob/living/living.dm:2821	admin	yes	skeleton	proc root
 proc	/mob/living	admin_add_mood_event	code/modules/mob/living/living.dm:2842	admin	yes	full	proc root
@@ -51895,10 +51895,10 @@ proc	/mob/living	tally_physical_credits	code/modules/mob/living/living.dm:3081		
 proc	/mob/living	calculate_fitness	code/modules/mob/living/living.dm:3096		yes	full	proc root
 proc	/mob/living	compare_fitness	code/modules/mob/living/living.dm:3103	scouter	yes	full	proc root
 proc	/mob/living	bee_friendly	code/modules/mob/living/living.dm:3119		yes	full	proc root
-proc	/mob/living	block_projectile_effects	code/modules/mob/living/living.dm:3130		yes	skeleton	proc root
-proc	/mob/living	end_block_effects	code/modules/mob/living/living.dm:3146	selected_overlay	yes	skeleton	proc root
+proc	/mob/living	block_projectile_effects	code/modules/mob/living/living.dm:3130		yes	full	proc root
+proc	/mob/living	end_block_effects	code/modules/mob/living/living.dm:3146	selected_overlay	yes	full	proc root
 proc	/mob/living	check_hit_limb_zone_name	code/modules/mob/living/living.dm:3152	hit_zone	yes	full	proc root
-proc	/mob/living	painful_scream	code/modules/mob/living/living.dm:3156	force	yes	skeleton	proc root
+proc	/mob/living	painful_scream	code/modules/mob/living/living.dm:3156	force	yes	full	proc root
 proc	/mob/living	set_pull_force	code/modules/mob/living/living.dm:3161	new_pull_force	yes	full	proc root
 proc	/mob/living	pull_force_change	code/modules/mob/living/living.dm:3167		yes	full	proc root
 proc	/mob/living	get_generic_humanoid_static_appearance	code/modules/mob/living/living.dm:3174		yes	full	proc root
@@ -51946,7 +51946,7 @@ proc	/mob/living	flash_act	code/modules/mob/living/living_defense.dm:688	intensi
 proc	/mob/living	soundbang_act	code/modules/mob/living/living_defense.dm:708	intensity,stun_pwr,damage_pwr,deafen_pwr,ignore_deafness,send_sound	yes	full	proc root
 proc	/mob/living	damage_clothes	code/modules/mob/living/living_defense.dm:742	damage_amount,damage_type,damage_flag,def_zone	yes	full	proc root
 proc	/mob/living	do_attack_animation	code/modules/mob/living/living_defense.dm:746	A,visual_effect_icon,used_item,no_effect	yes	full	proc
-proc	/mob/living	do_slap_animation	code/modules/mob/living/living_defense.dm:759	slapped	yes	skeleton	proc root
+proc	/mob/living	do_slap_animation	code/modules/mob/living/living_defense.dm:759	slapped	yes	full	proc root
 proc	/mob/living	expose_reagents	code/modules/mob/living/living_defense.dm:776	reagents,source,methods,volume_modifier,show_message	yes	full	proc
 proc	/mob/living	handle_ricochet	code/modules/mob/living/living_defense.dm:791	ricocheting_projectile	no	-	proc
 proc	/mob/living	disarm	code/modules/mob/living/living_defense.dm:802	target,weapon	yes	full	proc root
@@ -52205,10 +52205,10 @@ proc	/mob/living/carbon	get_all_attached_restraints	code/modules/mob/living/carb
 proc	/mob/living/carbon	cuff_resist	code/modules/mob/living/carbon/carbon.dm:207	cuffs,breakouttime,cuff_break	yes	full	proc root
 proc	/mob/living/carbon	uncuff	code/modules/mob/living/carbon/carbon.dm:236	break_strength	yes	full	proc root
 proc	/mob/living/carbon	clear_cuffs	code/modules/mob/living/carbon/carbon.dm:243	I,cuff_break	yes	full	proc root
-proc	/mob/living/carbon	accident	code/modules/mob/living/carbon/carbon.dm:259	I	yes	skeleton	proc root
+proc	/mob/living/carbon	accident	code/modules/mob/living/carbon/carbon.dm:259	I	yes	full	proc root
 proc	/mob/living/carbon	attack_ui	code/modules/mob/living/carbon/carbon.dm:287	slot,params	no	-	proc
 proc	/mob/living/carbon	vomit	code/modules/mob/living/carbon/carbon.dm:293	vomit_flags,vomit_type,lost_nutrition,distance,purge_ratio	yes	full	proc root
-proc	/mob/living/carbon	expel_ingested	code/modules/mob/living/carbon/carbon.dm:385	bite,amount	yes	skeleton	proc root
+proc	/mob/living/carbon	expel_ingested	code/modules/mob/living/carbon/carbon.dm:385	bite,amount	yes	full	proc root
 proc	/mob/living/carbon	spew_organ	code/modules/mob/living/carbon/carbon.dm:393	power,amt	yes	full	proc root
 proc	/mob/living/carbon	fully_replace_character_name	code/modules/mob/living/carbon/carbon.dm:405	oldname,newname,log_new_name	yes	full	proc
 proc	/mob/living/carbon	set_body_position	code/modules/mob/living/carbon/carbon.dm:415	new_value	yes	full	proc
@@ -52235,7 +52235,7 @@ proc	/mob/living/carbon	on_lost_hand	code/modules/mob/living/carbon/carbon.dm:80
 proc	/mob/living/carbon	add_bodypart	code/modules/mob/living/carbon/carbon.dm:811	new_bodypart,special,lazy	yes	full	proc root
 proc	/mob/living/carbon	remove_bodypart	code/modules/mob/living/carbon/carbon.dm:844	old_bodypart,special	yes	full	proc root
 proc	/mob/living/carbon	update_bodypart_speed_modifier	code/modules/mob/living/carbon/carbon.dm:887		yes	full	proc root
-proc	/mob/living/carbon	get_footprint_sprite	code/modules/mob/living/carbon/carbon.dm:896		yes	skeleton	proc root
+proc	/mob/living/carbon	get_footprint_sprite	code/modules/mob/living/carbon/carbon.dm:896		yes	full	proc root
 proc	/mob/living/carbon	vv_get_dropdown	code/modules/mob/living/carbon/carbon.dm:899		no	-	proc
 proc	/mob/living/carbon	vv_do_topic	code/modules/mob/living/carbon/carbon.dm:908	href_list	no	-	proc
 proc	/mob/living/carbon	can_resist	code/modules/mob/living/carbon/carbon.dm:1021		yes	full	proc
@@ -52252,15 +52252,15 @@ proc	/mob/living/carbon	vv_edit_var	code/modules/mob/living/carbon/carbon.dm:114
 proc	/mob/living/carbon	get_attack_type	code/modules/mob/living/carbon/carbon.dm:1161		no	-	proc
 proc	/mob/living/carbon	attach_rot	code/modules/mob/living/carbon/carbon.dm:1167		yes	full	proc root
 proc	/mob/living/carbon	get_photo_description	code/modules/mob/living/carbon/carbon.dm:1174	camera	no	-	proc
-proc	/mob/living/carbon	can_touch_acid	code/modules/mob/living/carbon/carbon.dm:1184	acided_atom,acid_power,acid_volume	yes	skeleton	proc root
-proc	/mob/living/carbon	can_touch_burning	code/modules/mob/living/carbon/carbon.dm:1195	burning_atom,acid_power,acid_volume	yes	skeleton	proc root
+proc	/mob/living/carbon	can_touch_acid	code/modules/mob/living/carbon/carbon.dm:1184	acided_atom,acid_power,acid_volume	yes	full	proc root
+proc	/mob/living/carbon	can_touch_burning	code/modules/mob/living/carbon/carbon.dm:1195	burning_atom,acid_power,acid_volume	yes	full	proc root
 proc	/mob/living/carbon	update_cached_blood_dna_info	code/modules/mob/living/carbon/carbon.dm:1204		yes	full	proc root
 proc	/mob/living/carbon	set_blood_type	code/modules/mob/living/carbon/carbon.dm:1212	new_blood_type,update_cached_blood_dna_info	yes	full	proc root
 proc	/mob/living/carbon	dropItemToGround	code/modules/mob/living/carbon/carbon.dm:1231	to_drop,force,silent,invdrop,newloc	no	-	proc
 proc	/mob/living/carbon	wag_tail	code/modules/mob/living/carbon/carbon.dm:1239	timeout	yes	full	proc root
 proc	/mob/living/carbon	unwag_tail	code/modules/mob/living/carbon/carbon.dm:1247		yes	full	proc root
 proc	/mob/living/carbon	itch	code/modules/mob/living/carbon/carbon.dm:1253	target_part,damage,can_scratch,silent	yes	full	proc
-proc	/mob/living/carbon	ominous_nosebleed	code/modules/mob/living/carbon/carbon.dm:1260		no	-	proc
+proc	/mob/living/carbon	ominous_nosebleed	code/modules/mob/living/carbon/carbon.dm:1260		yes	full	proc
 proc	/mob/living/carbon	check_hit_limb_zone_name	code/modules/mob/living/carbon/carbon.dm:1271	hit_zone	yes	full	proc
 proc	/mob/living/carbon	get_bloodtype	code/modules/mob/living/carbon/carbon.dm:1277		yes	full	proc
 proc	/mob/living/carbon	update_nutrition	code/modules/mob/living/carbon/carbon.dm:1283		yes	full	proc
@@ -52479,7 +52479,7 @@ proc	/mob/living/carbon	get_active_hand	code/modules/surgery/bodyparts/helpers.d
 proc	/mob/living/carbon	get_inactive_hand	code/modules/surgery/bodyparts/helpers.dm:119		yes	full	proc
 proc	/mob/living/carbon	has_left_hand	code/modules/surgery/bodyparts/helpers.dm:129	check_disabled	yes	full	proc
 proc	/mob/living/carbon	has_right_hand	code/modules/surgery/bodyparts/helpers.dm:145	check_disabled	yes	full	proc
-proc	/mob/living/carbon	get_hand_of_item	code/modules/surgery/bodyparts/helpers.dm:157	I	yes	skeleton	proc root
+proc	/mob/living/carbon	get_hand_of_item	code/modules/surgery/bodyparts/helpers.dm:157	I	yes	full	proc root
 proc	/mob/living/carbon	get_all_limbs	code/modules/surgery/bodyparts/helpers.dm:166		yes	full	proc
 proc	/mob/living/carbon	get_missing_limbs	code/modules/surgery/bodyparts/helpers.dm:174		yes	full	proc root
 proc	/mob/living/carbon	get_disabled_limbs	code/modules/surgery/bodyparts/helpers.dm:191		yes	full	proc
@@ -52555,8 +52555,8 @@ proc	/mob/living/carbon/human	set_tox_loss	code/modules/mob/living/carbon/human/
 proc	/mob/living/carbon/human	gib_animation	code/modules/mob/living/carbon/human/death.dm:2		yes	full	proc
 proc	/mob/living/carbon/human	spawn_dust	code/modules/mob/living/carbon/human/death.dm:5	just_ash	yes	full	proc
 proc	/mob/living/carbon/human	death	code/modules/mob/living/carbon/human/death.dm:17	gibbed	yes	full	proc
-proc	/mob/living/carbon/human	reagents_readout	code/modules/mob/living/carbon/human/death.dm:46		yes	skeleton	proc root
-proc	/mob/living/carbon/human	makeSkeleton	code/modules/mob/living/carbon/human/death.dm:59		yes	skeleton	proc root
+proc	/mob/living/carbon/human	reagents_readout	code/modules/mob/living/carbon/human/death.dm:46		yes	full	proc root
+proc	/mob/living/carbon/human	makeSkeleton	code/modules/mob/living/carbon/human/death.dm:59		yes	full	proc root
 proc	/mob/living/carbon/human	get_medhud_examine_info	code/modules/mob/living/carbon/human/examine.dm:2	user,target_record	yes	full	proc
 proc	/mob/living/carbon/human	Initialize	code/modules/mob/living/carbon/human/human.dm:1	mapload,species	yes	full	proc
 proc	/mob/living/carbon/human	get_unconscious_appearance	code/modules/mob/living/carbon/human/human.dm:40		no	-	proc
@@ -52572,7 +52572,7 @@ proc	/mob/living/carbon/human	canUseHUD	code/modules/mob/living/carbon/human/hum
 proc	/mob/living/carbon/human	can_inject	code/modules/mob/living/carbon/human/human.dm:377	user,target_zone,injection_flags	yes	full	proc
 proc	/mob/living/carbon/human	try_inject	code/modules/mob/living/carbon/human/human.dm:395	user,target_zone,injection_flags	yes	full	proc
 proc	/mob/living/carbon/human	get_butt_sprite	code/modules/mob/living/carbon/human/human.dm:400		yes	full	proc
-proc	/mob/living/carbon/human	get_footprint_sprite	code/modules/mob/living/carbon/human/human.dm:404		no	-	proc
+proc	/mob/living/carbon/human	get_footprint_sprite	code/modules/mob/living/carbon/human/human.dm:404		yes	full	proc
 proc	/mob/living/carbon/human	assess_threat	code/modules/mob/living/carbon/human/human.dm:410	judgement_criteria,lasercolor,weaponcheck	no	-	proc
 proc	/mob/living/carbon/human	set_cloned_appearance	code/modules/mob/living/carbon/human/human.dm:483		yes	full	proc root
 proc	/mob/living/carbon/human	singularity_pull	code/modules/mob/living/carbon/human/human.dm:492	singularity,current_size	yes	full	proc
@@ -52600,7 +52600,7 @@ proc	/mob/living/carbon/human	fireman_carry	code/modules/mob/living/carbon/human
 proc	/mob/living/carbon/human	piggyback	code/modules/mob/living/carbon/human/human.dm:935	target	yes	skeleton	proc root
 proc	/mob/living/carbon/human	is_buckle_possible	code/modules/mob/living/carbon/human/human.dm:951	target,force,check_loc	no	-	proc
 proc	/mob/living/carbon/human	updatehealth	code/modules/mob/living/carbon/human/human.dm:960		yes	full	proc
-proc	/mob/living/carbon/human	get_exp_list	code/modules/mob/living/carbon/human/human.dm:968	minutes	no	-	proc
+proc	/mob/living/carbon/human	get_exp_list	code/modules/mob/living/carbon/human/human.dm:968	minutes	yes	full	proc
 proc	/mob/living/carbon/human	add_eye_color_left	code/modules/mob/living/carbon/human/human.dm:973	color,color_priority,update_body	yes	full	proc root
 proc	/mob/living/carbon/human	add_eye_color_right	code/modules/mob/living/carbon/human/human.dm:978	color,color_priority,update_body	yes	full	proc root
 proc	/mob/living/carbon/human	add_eye_color	code/modules/mob/living/carbon/human/human.dm:983	color,color_priority,update_body	yes	full	proc root
@@ -52658,18 +52658,18 @@ proc	/mob/living/carbon/human	check_chunky_fingers	code/modules/mob/living/carbo
 proc	/mob/living/carbon/human	get_policy_keywords	code/modules/mob/living/carbon/human/human_helpers.dm:139		no	-	proc
 proc	/mob/living/carbon/human	get_eye_scars	code/modules/mob/living/carbon/human/human_helpers.dm:143		yes	full	proc root
 proc	/mob/living/carbon/human	increment_scar_slot	code/modules/mob/living/carbon/human/human_helpers.dm:149		yes	deferred	proc root
-proc	/mob/living/carbon/human	format_scars	code/modules/mob/living/carbon/human/human_helpers.dm:166		yes	skeleton	proc root
-proc	/mob/living/carbon/human	load_scar	code/modules/mob/living/carbon/human/human_helpers.dm:180	scar_line,specified_char_index	yes	skeleton	proc root
+proc	/mob/living/carbon/human	format_scars	code/modules/mob/living/carbon/human/human_helpers.dm:166		yes	full	proc root
+proc	/mob/living/carbon/human	load_scar	code/modules/mob/living/carbon/human/human_helpers.dm:180	scar_line,specified_char_index	yes	full	proc root
 proc	/mob/living/carbon/human	load_persistent_scars	code/modules/mob/living/carbon/human/human_helpers.dm:196		yes	deferred	proc root
-proc	/mob/living/carbon/human	save_persistent_scars	code/modules/mob/living/carbon/human/human_helpers.dm:222	nuke	yes	skeleton	proc root
+proc	/mob/living/carbon/human	save_persistent_scars	code/modules/mob/living/carbon/human/human_helpers.dm:222	nuke	yes	deferred	proc root
 proc	/mob/living/carbon/human	copy_clothing_prefs	code/modules/mob/living/carbon/human/human_helpers.dm:244	destination	yes	full	proc root
 proc	/mob/living/carbon/human	randomize_human_appearance	code/modules/mob/living/carbon/human/human_helpers.dm:253	randomize_flags	yes	full	proc root
 proc	/mob/living/carbon/human	set_mob_height	code/modules/mob/living/carbon/human/human_helpers.dm:271	new_height,update_dna	yes	full	proc root
 proc	/mob/living/carbon/human	update_mob_height	code/modules/mob/living/carbon/human/human_helpers.dm:284		yes	full	proc root
 proc	/mob/living/carbon/human	get_base_mob_height	code/modules/mob/living/carbon/human/human_helpers.dm:297		yes	full	proc root
-proc	/mob/living/carbon/human	make_full_human_copy	code/modules/mob/living/carbon/human/human_helpers.dm:308	location,quirk_client	yes	skeleton	proc root
+proc	/mob/living/carbon/human	make_full_human_copy	code/modules/mob/living/carbon/human/human_helpers.dm:308	location,quirk_client	yes	full	proc root
 proc	/mob/living/carbon/human	calculate_fitness	code/modules/mob/living/carbon/human/human_helpers.dm:332		yes	full	proc
-proc	/mob/living/carbon/human	item_heal	code/modules/mob/living/carbon/human/human_helpers.dm:362	user,brute_heal,burn_heal,heal_message_brute,heal_message_burn,required_bodytype	yes	skeleton	proc root
+proc	/mob/living/carbon/human	item_heal	code/modules/mob/living/carbon/human/human_helpers.dm:362	user,brute_heal,burn_heal,heal_message_brute,heal_message_burn,required_bodytype	yes	full	proc root
 proc	/mob/living/carbon/human	set_eye_color	code/modules/mob/living/carbon/human/human_helpers.dm:391	color_left,color_right	yes	full	proc root
 proc	/mob/living/carbon/human	get_movespeed_modifiers	code/modules/mob/living/carbon/human/human_movement.dm:1		yes	full	proc
 proc	/mob/living/carbon/human	slip	code/modules/mob/living/carbon/human/human_movement.dm:12	knockdown_amount,slipped_on,lube_flags,paralyze,daze,force_drop	yes	full	proc
@@ -52770,7 +52770,7 @@ proc	/mob/living/carbon/human	cure_husk	code/modules/mob/living/carbon/human/sta
 proc	/mob/living/carbon/human	spec_stun	code/modules/mob/living/carbon/human/status_procs.dm:34	amount	yes	full	proc root
 proc	/mob/living/carbon/human	delayed_suicide	code/modules/mob/living/carbon/human/suicides.dm:1		no	-	proc root
 proc	/mob/living/carbon/human	send_death_moodlets	code/modules/mob/living/death.dm:210	dusted,gibbed	yes	full	proc
-proc	/mob/living/carbon/human	will_escape_storage	code/modules/mob/living/living.dm:2710		no	-	proc
+proc	/mob/living/carbon/human	will_escape_storage	code/modules/mob/living/living.dm:2710		yes	full	proc
 proc	/mob/living/carbon/human	notify_ventcrawler_on_login	code/modules/mob/living/ventcrawling.dm:9		yes	full	proc
 proc	/mob/living/carbon/human	finish_humanize	code/modules/mob/transform_procs.dm:81	species	yes	full	proc
 proc	/mob/living/carbon/human	slow_psykerize	code/modules/religion/burdened/psyker.dm:51		yes	full	proc root

@@ -17,7 +17,7 @@ namespace Anomaly.Core.Tg;
 // plasma, M4b slice 3, reactions.dm). M4b slice 2 (the machines): the pump transfers (gas_pressure_minimum_transfer,
 // gas_pressure_calculate with its quadratic and Newton solvers, pump_gas_to, release_gas_to) and check_gases. The gas
 // visuals' return_visuals came with M4b slice 3. Electrolysis (electrolyze, the M7 zaps slice: a tesla zap's). The string form
-// (to_string, the map export of M10) stays not translated.
+// (to_string, the gas string of a portable machine's and a map export's initial_gas_mix).
 
 public partial class datum_controller_global_vars
 {
@@ -970,8 +970,25 @@ public partial class datum_gas_mixture : datum
     // tg: code/modules/atmospherics/gasmixtures/gas_mixture.dm:761
     public virtual object to_string()
     {
-        Dm.NotTranslated("code/modules/atmospherics/gasmixtures/gas_mixture.dm:761", "to_string: not in M2 (M4b share/react/pumps)");
-        return default;
+        DmList cached_moles = moles;
+        float rounded_temp = round(temperature, 0.01f);
+
+        DmList atmos_contents = Dm.list();
+        string temperature_str = Dm.text("TEMP=[]", num2text(rounded_temp));
+
+        if (!Dm.truthy(Dm.length(cached_moles)) || Dm.num(total_moles()) < 0.01f)
+            return temperature_str;
+
+        DmList cached_gas_id = (DmList)GLOB.meta_gas_info[META_GAS_ID]; // GAS_META[META_GAS_ID]
+        foreach ((object gas_id, object moles_value) in Dm.pairs(cached_moles))
+        {
+            float gas_moles = round(Dm.num(moles_value), 0.01f);
+            if (gas_moles >= 0.01f)
+                Dm.append(ref atmos_contents, Dm.text("[]=[]", cached_gas_id[gas_id], num2text(gas_moles)));
+        }
+
+        Dm.append(ref atmos_contents, temperature_str);
+        return atmos_contents.Join(";");
     }
 
     /**

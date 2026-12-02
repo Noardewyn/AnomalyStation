@@ -639,14 +639,14 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/status_procs.dm:458
     public virtual async DmTask<object> add_quirk(Type quirktype = null, client override_client = null, float? add_unique = null, float? announce = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:458", "add_quirk: not in M2 (M8 husk/quirks, M10+ personalities/drunk)");
+        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:458", "add_quirk: the quirks (their datums are skeletons)");
         return default;
     }
 
     // tg: code/modules/mob/living/status_procs.dm:470
     public virtual object remove_quirk(object quirktype = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:470", "remove_quirk: not in M2 (M8 husk/quirks, M10+ personalities/drunk)");
+        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:470", "remove_quirk: the quirks (their datums are skeletons)");
         return default;
     }
 
@@ -721,25 +721,25 @@ public partial class mob_living : mob
         // no quirk datum is translated, so a mob's quirks list is always empty and the loop of tg has nothing to move (gaps SP2c)
         if (length(quirks) == 0)
             return;
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:529", "transfer_quirk_datums: not in M2 (M8 husk/quirks, M10+ personalities/drunk)");
+        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:529", "transfer_quirk_datums: the quirks (their datums are skeletons)");
     }
 
     // tg: code/modules/mob/living/status_procs.dm:541
     public virtual async DmTask add_personality(object personality_type = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:541", "add_personality: not in M2 (M8 husk/quirks, M10+ personalities/drunk)");
+        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:541", "add_personality: the personalities");
     }
 
     // tg: code/modules/mob/living/status_procs.dm:546
     public virtual async DmTask add_personalities(DmList new_personalities = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:546", "add_personalities: not in M2 (M8 husk/quirks, M10+ personalities/drunk)");
+        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:546", "add_personalities: the personalities");
     }
 
     // tg: code/modules/mob/living/status_procs.dm:551
     public virtual void remove_personality(object personality_type = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:551", "remove_personality: not in M2 (M8 husk/quirks, M10+ personalities/drunk)");
+        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:551", "remove_personality: the personalities");
     }
 
     /// Helper to clear all personalities from a mob
@@ -753,7 +753,7 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/status_procs.dm:561
     public virtual object get_parsonality_string()
     {
-        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:561", "get_parsonality_string: not in M2 (M8 husk/quirks, M10+ personalities/drunk)");
+        Dm.NotTranslated("code/modules/mob/living/status_procs.dm:561", "get_parsonality_string: the personalities");
         return default;
     }
 

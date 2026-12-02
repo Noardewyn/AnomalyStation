@@ -27,7 +27,9 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   ops are ported); /area is listed in not-translated.md. Also: the client export build missed `using System.Linq` (AD1).
 - **Tests:** `ViewVariablesGameplayTests` gains an x edit that teleports the mob and a Mass Edit of two crowbars' names.
 - **Next, AD2c:** View Tags (tg's `tag.dm` HTML panel becomes a client window, as DV799), the header links of topic.dm
-  (rename, rotate, adjust damage, item tweaks). Then the AD1 leftovers and AD3. Not checked: the windows in the real Godot client.
+  (rename, rotate, adjust damage, item tweaks; topic.dm:18-95, the headers in atom_vv.cs, items.cs, living.cs are plain
+  text and need link data in the ViewVariables window), then the AD1 leftovers (ASay, DSay, Admin notice, Stop All Sounds,
+  DeAdmin/ReAdmin, Reload Admins). Then stop: AD3 waits for the owner's go-ahead. Not checked: the real Godot client.
 
 ## 2026-12-02 — D358: the admin tools campaign, slice AD2a (View Variables)
 

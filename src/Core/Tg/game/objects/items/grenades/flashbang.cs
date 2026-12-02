@@ -14,6 +14,19 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/objects/items/grenades/flashbang.dm:2
 public partial class obj_item_grenade_flashbang : obj_item_grenade
 {
+
+    // tg: code/game/objects/items/grenades/flashbang.dm:15
+    public override void apply_grenade_fantasy_bonuses(object quality = null)
+    {
+        flashbang_range = Dm.num(modify_fantasy_variable("flashbang_range", flashbang_range, quality));
+    }
+
+    // tg: code/game/objects/items/grenades/flashbang.dm:18
+    public override void remove_grenade_fantasy_bonuses(object quality = null)
+    {
+        flashbang_range = Dm.num(reset_fantasy_variable("flashbang_range", flashbang_range));
+    }
+
     // tg: code/game/objects/items/grenades/flashbang.dm:21
     public override async DmTask arm_grenade(mob user = null, object delayoverride = null, float? msg = null, float? volume = null)
     {

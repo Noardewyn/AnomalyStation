@@ -12613,10 +12613,10 @@ proc	/datum/status_effect/organ_set_bonus/stoat	tick	code/game/machinery/dna_inf
 type	/datum/status_effect/organ_set_bonus/strongarm	/datum/status_effect/organ_set_bonus	code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:618	live	datum_status_effect_organ_set_bonus_strongarm	1	0
 proc	/datum/status_effect/organ_set_bonus/strongarm	enable_bonus	code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:624	inserted_organ	yes	full	proc
 proc	/datum/status_effect/organ_set_bonus/strongarm	disable_bonus	code/modules/surgery/organs/internal/cyberimp/augments_arms.dm:630	removed_organ	yes	full	proc
-type	/datum/status_effect/cd_slow	/datum/status_effect	code/datums/elements/slow_target_click_cd_attack.dm:30	inert	datum_status_effect_cd_slow	0	0
-proc	/datum/status_effect/cd_slow	on_creation	code/datums/elements/slow_target_click_cd_attack.dm:40	new_owner,reduction,source	no	-	proc
-proc	/datum/status_effect/cd_slow	on_apply	code/datums/elements/slow_target_click_cd_attack.dm:45		no	-	proc
-proc	/datum/status_effect/cd_slow	nextmove_adjust	code/datums/elements/slow_target_click_cd_attack.dm:53		no	-	proc
+type	/datum/status_effect/cd_slow	/datum/status_effect	code/datums/elements/slow_target_click_cd_attack.dm:30	live	datum_status_effect_cd_slow	1	0
+proc	/datum/status_effect/cd_slow	on_creation	code/datums/elements/slow_target_click_cd_attack.dm:40	new_owner,reduction,source	yes	full	proc
+proc	/datum/status_effect/cd_slow	on_apply	code/datums/elements/slow_target_click_cd_attack.dm:45		yes	full	proc
+proc	/datum/status_effect/cd_slow	nextmove_adjust	code/datums/elements/slow_target_click_cd_attack.dm:53		yes	full	proc
 type	/datum/status_effect/surgery_prepped	/datum/status_effect	code/datums/elements/surgery_aid.dm:61	live	datum_status_effect_surgery_prepped	1	0
 proc	/datum/status_effect/surgery_prepped	on_creation	code/datums/elements/surgery_aid.dm:74	new_owner,target_zone,aid_name	yes	full	proc
 proc	/datum/status_effect/surgery_prepped	refresh	code/datums/elements/surgery_aid.dm:80	new_owner,target_zone,aid_name	yes	full	proc
@@ -18328,11 +18328,11 @@ proc	/datum/component/curse_of_hunger	the_curse_begins	code/datums/components/cu
 proc	/datum/component/curse_of_hunger	the_curse_ends	code/datums/components/curse_of_hunger.dm:81	uncursed	yes	full	proc root
 proc	/datum/component/curse_of_hunger	seek_new_target	code/datums/components/curse_of_hunger.dm:98		yes	full	proc root
 proc	/datum/component/curse_of_hunger	process	code/datums/components/curse_of_hunger.dm:108	seconds_per_tick	yes	full	proc
-type	/datum/component/curse_of_polymorph	/datum/component	code/datums/components/curse_of_polymorph.dm:7	inert	datum_component_curse_of_polymorph	0	0
-proc	/datum/component/curse_of_polymorph	Initialize	code/datums/components/curse_of_polymorph.dm:9	polymorph_type	no	-	proc
-proc	/datum/component/curse_of_polymorph	RegisterWithParent	code/datums/components/curse_of_polymorph.dm:15		no	-	proc
-proc	/datum/component/curse_of_polymorph	UnregisterFromParent	code/datums/components/curse_of_polymorph.dm:20		no	-	proc
-proc	/datum/component/curse_of_polymorph	on_equip	code/datums/components/curse_of_polymorph.dm:27	source,equipper,slot	no	-	proc root
+type	/datum/component/curse_of_polymorph	/datum/component	code/datums/components/curse_of_polymorph.dm:7	live	datum_component_curse_of_polymorph	1	0
+proc	/datum/component/curse_of_polymorph	Initialize	code/datums/components/curse_of_polymorph.dm:9	polymorph_type	yes	full	proc
+proc	/datum/component/curse_of_polymorph	RegisterWithParent	code/datums/components/curse_of_polymorph.dm:15		yes	full	proc
+proc	/datum/component/curse_of_polymorph	UnregisterFromParent	code/datums/components/curse_of_polymorph.dm:20		yes	full	proc
+proc	/datum/component/curse_of_polymorph	on_equip	code/datums/components/curse_of_polymorph.dm:27	source,equipper,slot	yes	full	proc root
 type	/datum/component/custom_area	/datum/component	code/datums/components/custom_area.dm:6	live	datum_component_custom_area	1	0
 proc	/datum/component/custom_area	Initialize	code/datums/components/custom_area.dm:8		yes	full	proc
 proc	/datum/component/custom_area	RegisterWithParent	code/datums/components/custom_area.dm:12		yes	full	proc
@@ -18906,14 +18906,14 @@ proc	/datum/component/houlihan_teleport	get_me_outta_here	code/datums/components
 proc	/datum/component/houlihan_teleport	handle_generic_attack	code/datums/components/houlihan_teleport.dm:61	source,user,modifiers	yes	full	proc root
 proc	/datum/component/houlihan_teleport	handle_attack_hand	code/datums/components/houlihan_teleport.dm:73	source,user,modifiers	yes	full	proc root
 proc	/datum/component/houlihan_teleport	handle_attackby	code/datums/components/houlihan_teleport.dm:86	source,item,user,modifiers	yes	full	proc root
-type	/datum/component/igniter	/datum/component	code/datums/components/igniter.dm:2	inert	datum_component_igniter	0	0
-proc	/datum/component/igniter	Initialize	code/datums/components/igniter.dm:5	fire_stacks,fire_type	no	-	proc
-proc	/datum/component/igniter	RegisterWithParent	code/datums/components/igniter.dm:12		no	-	proc
-proc	/datum/component/igniter	UnregisterFromParent	code/datums/components/igniter.dm:20		no	-	proc
-proc	/datum/component/igniter	item_afterattack	code/datums/components/igniter.dm:23	source,target,user,modifiers	no	-	proc root
-proc	/datum/component/igniter	unarmed_attack	code/datums/components/igniter.dm:28	source,target,proximity,modifiers	no	-	proc root
-proc	/datum/component/igniter	projectile_hit	code/datums/components/igniter.dm:33	fired_from,firer,target,Angle	no	-	proc root
-proc	/datum/component/igniter	do_igniter	code/datums/components/igniter.dm:38	target	no	-	proc root
+type	/datum/component/igniter	/datum/component	code/datums/components/igniter.dm:2	live	datum_component_igniter	1	0
+proc	/datum/component/igniter	Initialize	code/datums/components/igniter.dm:5	fire_stacks,fire_type	yes	full	proc
+proc	/datum/component/igniter	RegisterWithParent	code/datums/components/igniter.dm:12		yes	full	proc
+proc	/datum/component/igniter	UnregisterFromParent	code/datums/components/igniter.dm:20		yes	full	proc
+proc	/datum/component/igniter	item_afterattack	code/datums/components/igniter.dm:23	source,target,user,modifiers	yes	full	proc root
+proc	/datum/component/igniter	unarmed_attack	code/datums/components/igniter.dm:28	source,target,proximity,modifiers	yes	full	proc root
+proc	/datum/component/igniter	projectile_hit	code/datums/components/igniter.dm:33	fired_from,firer,target,Angle	yes	full	proc root
+proc	/datum/component/igniter	do_igniter	code/datums/components/igniter.dm:38	target	yes	full	proc root
 type	/datum/component/infective	/datum/component	code/datums/components/infective.dm:2	live	datum_component_infective	1	0
 proc	/datum/component/infective	Initialize	code/datums/components/infective.dm:11	diseases,expire_in,weak,weak_infection_chance	yes	full	proc
 proc	/datum/component/infective	Destroy	code/datums/components/infective.dm:39		yes	full	proc
@@ -19252,12 +19252,12 @@ proc	/datum/component/mindbound_martial_arts	RegisterWithParent	code/datums/comp
 proc	/datum/component/mindbound_martial_arts	UnregisterFromParent	code/datums/components/mind_martial_art.dm:22		yes	full	proc
 proc	/datum/component/mindbound_martial_arts	Destroy	code/datums/components/mind_martial_art.dm:28		yes	full	proc
 proc	/datum/component/mindbound_martial_arts	mind_transferred	code/datums/components/mind_martial_art.dm:34	source,old_body	yes	full	proc root
-type	/datum/component/mirv	/datum/component	code/datums/components/mirv.dm:2	inert	datum_component_mirv	0	0
-proc	/datum/component/mirv	Initialize	code/datums/components/mirv.dm:6	projectile_type,radius,override_projectile_range	no	-	proc
-proc	/datum/component/mirv	RegisterWithParent	code/datums/components/mirv.dm:17		no	-	proc
-proc	/datum/component/mirv	UnregisterFromParent	code/datums/components/mirv.dm:21		no	-	proc
-proc	/datum/component/mirv	projectile_hit	code/datums/components/mirv.dm:24	fired_from,firer,target,Angle	no	-	proc root
-proc	/datum/component/mirv	do_shrapnel	code/datums/components/mirv.dm:29	firer,target	no	-	proc root
+type	/datum/component/mirv	/datum/component	code/datums/components/mirv.dm:2	live	datum_component_mirv	1	0
+proc	/datum/component/mirv	Initialize	code/datums/components/mirv.dm:6	projectile_type,radius,override_projectile_range	yes	full	proc
+proc	/datum/component/mirv	RegisterWithParent	code/datums/components/mirv.dm:17		yes	full	proc
+proc	/datum/component/mirv	UnregisterFromParent	code/datums/components/mirv.dm:21		yes	full	proc
+proc	/datum/component/mirv	projectile_hit	code/datums/components/mirv.dm:24	fired_from,firer,target,Angle	yes	full	proc root
+proc	/datum/component/mirv	do_shrapnel	code/datums/components/mirv.dm:29	firer,target	yes	full	proc root
 type	/datum/component/mob_chain	/datum/component	code/datums/components/mob_chain.dm:8	inert	datum_component_mob_chain	0	0
 proc	/datum/component/mob_chain	Initialize	code/datums/components/mob_chain.dm:17	front,pass_damage_back,vary_icon_state	no	-	proc
 proc	/datum/component/mob_chain	Destroy	code/datums/components/mob_chain.dm:31	force	no	-	proc
@@ -20018,15 +20018,15 @@ proc	/datum/component/soapbox	on_loc_exited	code/datums/components/soapbox.dm:27
 proc	/datum/component/soapbox	parent_moved	code/datums/components/soapbox.dm:34	source	yes	full	proc root
 proc	/datum/component/soapbox	soapbox_speech	code/datums/components/soapbox.dm:41	source,speech_args	yes	full	proc root
 proc	/datum/component/soapbox	add_connect_loc_behalf_to_parent	code/datums/components/soapbox.dm:45		yes	full	proc root
-type	/datum/component/soul_stealer	/datum/component	code/datums/components/soul_stealer.dm:8	inert	datum_component_soul_stealer	0	0
-proc	/datum/component/soul_stealer	Initialize	code/datums/components/soul_stealer.dm:12	soulstone_type	no	-	proc
-proc	/datum/component/soul_stealer	Destroy	code/datums/components/soul_stealer.dm:18		no	-	proc
-proc	/datum/component/soul_stealer	RegisterWithParent	code/datums/components/soul_stealer.dm:22		no	-	proc
-proc	/datum/component/soul_stealer	UnregisterFromParent	code/datums/components/soul_stealer.dm:27		no	-	proc
-proc	/datum/component/soul_stealer	on_examine	code/datums/components/soul_stealer.dm:31	source,user,examine_list	no	-	proc root
-proc	/datum/component/soul_stealer	on_afterattack	code/datums/components/soul_stealer.dm:45	source,target,user,modifiers	no	-	proc root
-proc	/datum/component/soul_stealer	try_transfer_soul	code/datums/components/soul_stealer.dm:51	source,user,target,modifiers	no	-	proc root
-proc	/datum/component/soul_stealer	try_capture	code/datums/components/soul_stealer.dm:64	victim,captor	no	-	proc root
+type	/datum/component/soul_stealer	/datum/component	code/datums/components/soul_stealer.dm:8	live	datum_component_soul_stealer	1	0
+proc	/datum/component/soul_stealer	Initialize	code/datums/components/soul_stealer.dm:12	soulstone_type	yes	full	proc
+proc	/datum/component/soul_stealer	Destroy	code/datums/components/soul_stealer.dm:18		yes	full	proc
+proc	/datum/component/soul_stealer	RegisterWithParent	code/datums/components/soul_stealer.dm:22		yes	full	proc
+proc	/datum/component/soul_stealer	UnregisterFromParent	code/datums/components/soul_stealer.dm:27		yes	full	proc
+proc	/datum/component/soul_stealer	on_examine	code/datums/components/soul_stealer.dm:31	source,user,examine_list	yes	full	proc root
+proc	/datum/component/soul_stealer	on_afterattack	code/datums/components/soul_stealer.dm:45	source,target,user,modifiers	yes	full	proc root
+proc	/datum/component/soul_stealer	try_transfer_soul	code/datums/components/soul_stealer.dm:51	source,user,target,modifiers	yes	full	proc root
+proc	/datum/component/soul_stealer	try_capture	code/datums/components/soul_stealer.dm:64	victim,captor	yes	full	proc root
 type	/datum/component/soulstoned	/datum/component	code/datums/components/soulstoned.dm:3	live	datum_component_soulstoned	1	0
 proc	/datum/component/soulstoned	Initialize	code/datums/components/soulstoned.dm:5	container	yes	full	proc
 proc	/datum/component/soulstoned	free_prisoner	code/datums/components/soulstoned.dm:18		yes	full	proc root
@@ -20214,15 +20214,15 @@ proc	/datum/component/subtype_picker	on_attack_self	code/datums/components/subty
 proc	/datum/component/subtype_picker	build_radial_list	code/datums/components/subtype_picker.dm:46		yes	full	proc root
 proc	/datum/component/subtype_picker	pick_subtype	code/datums/components/subtype_picker.dm:66	target,picker	yes	full	proc root
 proc	/datum/component/subtype_picker	check_menu	code/datums/components/subtype_picker.dm:87	target,user	yes	full	proc root
-type	/datum/component/summoning	/datum/component	code/datums/components/summoning.dm:3	inert	datum_component_summoning	0	0
-proc	/datum/component/summoning	Initialize	code/datums/components/summoning.dm:21	mob_types,spawn_chance,max_mobs,spawn_delay,spawn_text,spawn_sound,faction	no	-	proc
-proc	/datum/component/summoning	RegisterWithParent	code/datums/components/summoning.dm:41		no	-	proc
-proc	/datum/component/summoning	UnregisterFromParent	code/datums/components/summoning.dm:49		no	-	proc
-proc	/datum/component/summoning	item_afterattack	code/datums/components/summoning.dm:52	source,target,user,modifiers	no	-	proc root
-proc	/datum/component/summoning	hostile_attackingtarget	code/datums/components/summoning.dm:57	attacker,target,success	no	-	proc root
-proc	/datum/component/summoning	projectile_hit	code/datums/components/summoning.dm:64	fired_from,firer,target,Angle	no	-	proc root
-proc	/datum/component/summoning	do_spawn_mob	code/datums/components/summoning.dm:69	spawn_location,summoner	no	-	proc root
-proc	/datum/component/summoning	on_spawned_death	code/datums/components/summoning.dm:85	killed,gibbed	no	-	proc root
+type	/datum/component/summoning	/datum/component	code/datums/components/summoning.dm:3	live	datum_component_summoning	1	0
+proc	/datum/component/summoning	Initialize	code/datums/components/summoning.dm:21	mob_types,spawn_chance,max_mobs,spawn_delay,spawn_text,spawn_sound,faction	yes	full	proc
+proc	/datum/component/summoning	RegisterWithParent	code/datums/components/summoning.dm:41		yes	full	proc
+proc	/datum/component/summoning	UnregisterFromParent	code/datums/components/summoning.dm:49		yes	full	proc
+proc	/datum/component/summoning	item_afterattack	code/datums/components/summoning.dm:52	source,target,user,modifiers	yes	full	proc root
+proc	/datum/component/summoning	hostile_attackingtarget	code/datums/components/summoning.dm:57	attacker,target,success	yes	full	proc root
+proc	/datum/component/summoning	projectile_hit	code/datums/components/summoning.dm:64	fired_from,firer,target,Angle	yes	full	proc root
+proc	/datum/component/summoning	do_spawn_mob	code/datums/components/summoning.dm:69	spawn_location,summoner	yes	full	proc root
+proc	/datum/component/summoning	on_spawned_death	code/datums/components/summoning.dm:85	killed,gibbed	yes	full	proc root
 type	/datum/component/supermatter_crystal	/datum/component	code/datums/components/supermatter_crystal.dm:4	live	datum_component_supermatter_crystal	1	0
 proc	/datum/component/supermatter_crystal	Initialize	code/datums/components/supermatter_crystal.dm:13	tool_act_callback,consume_callback	yes	full	proc
 proc	/datum/component/supermatter_crystal	Destroy	code/datums/components/supermatter_crystal.dm:31	force	yes	full	proc
@@ -20697,19 +20697,19 @@ proc	/datum/component/personal_crafting	build_crafting_data	code/datums/componen
 type	/datum/component/personal_crafting/machine	/datum/component/personal_crafting	code/datums/components/crafting/_crafting.dm:798	live	datum_component_personal_crafting_machine	1	0
 proc	/datum/component/personal_crafting/machine	get_environment	code/datums/components/crafting/_crafting.dm:800	crafter,blacklist,radius_range	yes	full	proc
 proc	/datum/component/personal_crafting/machine	check_tools	code/datums/components/crafting/_crafting.dm:812	source,recipe,surroundings,final_check	yes	full	proc
-type	/datum/component/fantasy	/datum/component	code/datums/components/fantasy/_fantasy.dm:2	inert	datum_component_fantasy	0	0
-proc	/datum/component/fantasy	Initialize	code/datums/components/fantasy/_fantasy.dm:16	quality,affixes,canFail,announce	no	-	proc
-proc	/datum/component/fantasy	Destroy	code/datums/components/fantasy/_fantasy.dm:33		no	-	proc
-proc	/datum/component/fantasy	RegisterWithParent	code/datums/components/fantasy/_fantasy.dm:38		no	-	proc
-proc	/datum/component/fantasy	try_merge_stack	code/datums/components/fantasy/_fantasy.dm:44	to_merge,in_hand	no	-	proc root
-proc	/datum/component/fantasy	UnregisterFromParent	code/datums/components/fantasy/_fantasy.dm:48		no	-	proc
-proc	/datum/component/fantasy	InheritComponent	code/datums/components/fantasy/_fantasy.dm:51	newComp,original,quality,affixes,canFail,announce	no	-	proc
-proc	/datum/component/fantasy	random_quality	code/datums/components/fantasy/_fantasy.dm:63		no	-	proc root
-proc	/datum/component/fantasy	random_affixes	code/datums/components/fantasy/_fantasy.dm:70	force	no	-	proc root
-proc	/datum/component/fantasy	set_affixes	code/datums/components/fantasy/_fantasy.dm:101	force	no	-	proc root
-proc	/datum/component/fantasy	modify	code/datums/components/fantasy/_fantasy.dm:109		no	-	proc root
-proc	/datum/component/fantasy	unmodify	code/datums/components/fantasy/_fantasy.dm:131		no	-	proc root
-proc	/datum/component/fantasy	announce	code/datums/components/fantasy/_fantasy.dm:142		no	-	proc root
+type	/datum/component/fantasy	/datum/component	code/datums/components/fantasy/_fantasy.dm:2	live	datum_component_fantasy	1	0
+proc	/datum/component/fantasy	Initialize	code/datums/components/fantasy/_fantasy.dm:16	quality,affixes,canFail,announce	yes	full	proc
+proc	/datum/component/fantasy	Destroy	code/datums/components/fantasy/_fantasy.dm:33		yes	full	proc
+proc	/datum/component/fantasy	RegisterWithParent	code/datums/components/fantasy/_fantasy.dm:38		yes	full	proc
+proc	/datum/component/fantasy	try_merge_stack	code/datums/components/fantasy/_fantasy.dm:44	to_merge,in_hand	yes	full	proc root
+proc	/datum/component/fantasy	UnregisterFromParent	code/datums/components/fantasy/_fantasy.dm:48		yes	full	proc
+proc	/datum/component/fantasy	InheritComponent	code/datums/components/fantasy/_fantasy.dm:51	newComp,original,quality,affixes,canFail,announce	yes	full	proc
+proc	/datum/component/fantasy	random_quality	code/datums/components/fantasy/_fantasy.dm:63		yes	full	proc root
+proc	/datum/component/fantasy	random_affixes	code/datums/components/fantasy/_fantasy.dm:70	force	yes	full	proc root
+proc	/datum/component/fantasy	set_affixes	code/datums/components/fantasy/_fantasy.dm:101	force	yes	full	proc root
+proc	/datum/component/fantasy	modify	code/datums/components/fantasy/_fantasy.dm:109		yes	full	proc root
+proc	/datum/component/fantasy	unmodify	code/datums/components/fantasy/_fantasy.dm:131		yes	full	proc root
+proc	/datum/component/fantasy	announce	code/datums/components/fantasy/_fantasy.dm:142		yes	full	proc root
 type	/datum/component/fearful	/datum/component	code/datums/components/fearful/fearful.dm:5	live	datum_component_fearful	1	0
 proc	/datum/component/fearful	Initialize	code/datums/components/fearful/fearful.dm:21	handler_types,initial_buildup,add_defaults	yes	full	proc
 proc	/datum/component/fearful	Destroy	code/datums/components/fearful/fearful.dm:37	force	yes	full	proc
@@ -22982,74 +22982,74 @@ type	/datum/crafting_recipe/microscope	/datum/crafting_recipe	code/modules/resea
 type	/datum/crafting_recipe/oar	/datum/crafting_recipe	code/modules/vehicles/lavaboat.dm:52	live	datum_crafting_recipe_oar	0	0
 type	/datum/crafting_recipe/boat	/datum/crafting_recipe	code/modules/vehicles/lavaboat.dm:59	live	datum_crafting_recipe_boat	0	0
 type	/datum/crafting_recipe/boat/plasma	/datum/crafting_recipe/boat	code/modules/vehicles/lavaboat.dm:74	live	datum_crafting_recipe_boat_plasma	0	0
-type	/datum/fantasy_affix	/datum	code/datums/components/fantasy/affix.dm:3	inert	datum_fantasy_affix	0	0
-proc	/datum/fantasy_affix	validate	code/datums/components/fantasy/affix.dm:9	attached	no	-	proc root
-proc	/datum/fantasy_affix	apply	code/datums/components/fantasy/affix.dm:12	comp,newName	no	-	proc root
-proc	/datum/fantasy_affix	remove	code/datums/components/fantasy/affix.dm:15	comp	no	-	proc root
-type	/datum/fantasy_affix/cosmetic_prefixes	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:2	inert	datum_fantasy_affix_cosmetic_prefixes	0	0
-proc	/datum/fantasy_affix/cosmetic_prefixes	New	code/datums/components/fantasy/prefixes.dm:9		no	-	proc
-proc	/datum/fantasy_affix/cosmetic_prefixes	apply	code/datums/components/fantasy/prefixes.dm:36	comp,newName	no	-	proc
-type	/datum/fantasy_affix/tactical	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:43	inert	datum_fantasy_affix_tactical	0	0
-proc	/datum/fantasy_affix/tactical	apply	code/datums/components/fantasy/prefixes.dm:48	comp,newName	no	-	proc
-type	/datum/fantasy_affix/pyromantic	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:54	inert	datum_fantasy_affix_pyromantic	0	0
-proc	/datum/fantasy_affix/pyromantic	apply	code/datums/components/fantasy/prefixes.dm:58	comp,newName	no	-	proc
-type	/datum/fantasy_affix/vampiric	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:64	inert	datum_fantasy_affix_vampiric	0	0
-proc	/datum/fantasy_affix/vampiric	validate	code/datums/components/fantasy/prefixes.dm:69	attached	no	-	proc
-proc	/datum/fantasy_affix/vampiric	apply	code/datums/components/fantasy/prefixes.dm:72	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/vampiric	remove	code/datums/components/fantasy/prefixes.dm:77	comp	no	-	proc
-type	/datum/fantasy_affix/beautiful	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:82	inert	datum_fantasy_affix_beautiful	0	0
-proc	/datum/fantasy_affix/beautiful	apply	code/datums/components/fantasy/prefixes.dm:86	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/beautiful	remove	code/datums/components/fantasy/prefixes.dm:91	comp	no	-	proc
-type	/datum/fantasy_affix/ugly	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:96	inert	datum_fantasy_affix_ugly	0	0
-proc	/datum/fantasy_affix/ugly	apply	code/datums/components/fantasy/prefixes.dm:100	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/ugly	remove	code/datums/components/fantasy/prefixes.dm:105	comp	no	-	proc
-type	/datum/fantasy_affix/venomous	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:110	inert	datum_fantasy_affix_venomous	0	0
-proc	/datum/fantasy_affix/venomous	validate	code/datums/components/fantasy/prefixes.dm:114	attached	no	-	proc
-proc	/datum/fantasy_affix/venomous	apply	code/datums/components/fantasy/prefixes.dm:117	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/venomous	remove	code/datums/components/fantasy/prefixes.dm:144	comp	no	-	proc
-type	/datum/fantasy_affix/soul_stealer	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:149	inert	datum_fantasy_affix_soul_stealer	0	0
-proc	/datum/fantasy_affix/soul_stealer	validate	code/datums/components/fantasy/prefixes.dm:153	attached	no	-	proc
-proc	/datum/fantasy_affix/soul_stealer	apply	code/datums/components/fantasy/prefixes.dm:160	comp,newName	no	-	proc
-type	/datum/fantasy_affix/thunderfury	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:167	inert	datum_fantasy_affix_thunderfury	0	0
-proc	/datum/fantasy_affix/thunderfury	apply	code/datums/components/fantasy/prefixes.dm:172	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/thunderfury	remove	code/datums/components/fantasy/prefixes.dm:176	comp	no	-	proc
-proc	/datum/fantasy_affix/thunderfury	get_damage	code/datums/components/fantasy/prefixes.dm:179	comp	no	-	proc root
-proc	/datum/fantasy_affix/thunderfury	get_range	code/datums/components/fantasy/prefixes.dm:182	comp	no	-	proc root
-proc	/datum/fantasy_affix/thunderfury	get_limit	code/datums/components/fantasy/prefixes.dm:185	comp	no	-	proc root
-type	/datum/fantasy_affix/cosmetic_suffixes	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:2	inert	datum_fantasy_affix_cosmetic_suffixes	0	0
-proc	/datum/fantasy_affix/cosmetic_suffixes	New	code/datums/components/fantasy/suffixes.dm:9		no	-	proc
-proc	/datum/fantasy_affix/cosmetic_suffixes	apply	code/datums/components/fantasy/suffixes.dm:43	comp,newName	no	-	proc
-type	/datum/fantasy_affix/bane	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:58	inert	datum_fantasy_affix_bane	0	0
-proc	/datum/fantasy_affix/bane	apply	code/datums/components/fantasy/suffixes.dm:62	comp,newName	no	-	proc
-type	/datum/fantasy_affix/summoning	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:89	inert	datum_fantasy_affix_summoning	0	0
-proc	/datum/fantasy_affix/summoning	apply	code/datums/components/fantasy/suffixes.dm:94	comp,newName	no	-	proc
-type	/datum/fantasy_affix/shrapnel	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:131	inert	datum_fantasy_affix_shrapnel	0	0
-proc	/datum/fantasy_affix/shrapnel	validate	code/datums/components/fantasy/suffixes.dm:135	attached	no	-	proc
-proc	/datum/fantasy_affix/shrapnel	apply	code/datums/components/fantasy/suffixes.dm:140	comp,newName	no	-	proc
-type	/datum/fantasy_affix/strength	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:167	inert	datum_fantasy_affix_strength	0	0
-proc	/datum/fantasy_affix/strength	apply	code/datums/components/fantasy/suffixes.dm:171	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/strength	remove	code/datums/components/fantasy/suffixes.dm:177	comp	no	-	proc
-type	/datum/fantasy_affix/fool	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:184	inert	datum_fantasy_affix_fool	0	0
-proc	/datum/fantasy_affix/fool	apply	code/datums/components/fantasy/suffixes.dm:188	comp,newName	no	-	proc
-type	/datum/fantasy_affix/curse_of_hunger	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:195	inert	datum_fantasy_affix_curse_of_hunger	0	0
-proc	/datum/fantasy_affix/curse_of_hunger	validate	code/datums/components/fantasy/suffixes.dm:200	attached	no	-	proc
-proc	/datum/fantasy_affix/curse_of_hunger	apply	code/datums/components/fantasy/suffixes.dm:207	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/curse_of_hunger	remove	code/datums/components/fantasy/suffixes.dm:216	comp	no	-	proc
-type	/datum/fantasy_affix/curse_of_polymorph	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:221	inert	datum_fantasy_affix_curse_of_polymorph	0	0
-proc	/datum/fantasy_affix/curse_of_polymorph	validate	code/datums/components/fantasy/suffixes.dm:225	attached	no	-	proc
-proc	/datum/fantasy_affix/curse_of_polymorph	apply	code/datums/components/fantasy/suffixes.dm:233	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/curse_of_polymorph	remove	code/datums/components/fantasy/suffixes.dm:250	comp	no	-	proc
-type	/datum/fantasy_affix/speed	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:255	inert	datum_fantasy_affix_speed	0	0
-proc	/datum/fantasy_affix/speed	validate	code/datums/components/fantasy/suffixes.dm:259	attached	no	-	proc
-proc	/datum/fantasy_affix/speed	apply	code/datums/components/fantasy/suffixes.dm:264	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/speed	remove	code/datums/components/fantasy/suffixes.dm:270	comp	no	-	proc
-type	/datum/fantasy_affix/doot	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:275	inert	datum_fantasy_affix_doot	0	0
-proc	/datum/fantasy_affix/doot	apply	code/datums/components/fantasy/suffixes.dm:280	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/doot	remove	code/datums/components/fantasy/suffixes.dm:285	comp	no	-	proc
-type	/datum/fantasy_affix/windseeker	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:290	inert	datum_fantasy_affix_windseeker	0	0
-proc	/datum/fantasy_affix/windseeker	apply	code/datums/components/fantasy/suffixes.dm:295	comp,newName	no	-	proc
-proc	/datum/fantasy_affix/windseeker	remove	code/datums/components/fantasy/suffixes.dm:299	comp	no	-	proc
-proc	/datum/fantasy_affix/windseeker	get_cd_penalty	code/datums/components/fantasy/suffixes.dm:302	comp	no	-	proc root
+type	/datum/fantasy_affix	/datum	code/datums/components/fantasy/affix.dm:3	live	datum_fantasy_affix	1	0
+proc	/datum/fantasy_affix	validate	code/datums/components/fantasy/affix.dm:9	attached	yes	full	proc root
+proc	/datum/fantasy_affix	apply	code/datums/components/fantasy/affix.dm:12	comp,newName	yes	full	proc root
+proc	/datum/fantasy_affix	remove	code/datums/components/fantasy/affix.dm:15	comp	yes	full	proc root
+type	/datum/fantasy_affix/cosmetic_prefixes	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:2	live	datum_fantasy_affix_cosmetic_prefixes	1	0
+proc	/datum/fantasy_affix/cosmetic_prefixes	New	code/datums/components/fantasy/prefixes.dm:9		yes	full	proc
+proc	/datum/fantasy_affix/cosmetic_prefixes	apply	code/datums/components/fantasy/prefixes.dm:36	comp,newName	yes	full	proc
+type	/datum/fantasy_affix/tactical	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:43	live	datum_fantasy_affix_tactical	1	0
+proc	/datum/fantasy_affix/tactical	apply	code/datums/components/fantasy/prefixes.dm:48	comp,newName	yes	full	proc
+type	/datum/fantasy_affix/pyromantic	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:54	live	datum_fantasy_affix_pyromantic	1	0
+proc	/datum/fantasy_affix/pyromantic	apply	code/datums/components/fantasy/prefixes.dm:58	comp,newName	yes	full	proc
+type	/datum/fantasy_affix/vampiric	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:64	live	datum_fantasy_affix_vampiric	1	0
+proc	/datum/fantasy_affix/vampiric	validate	code/datums/components/fantasy/prefixes.dm:69	attached	yes	full	proc
+proc	/datum/fantasy_affix/vampiric	apply	code/datums/components/fantasy/prefixes.dm:72	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/vampiric	remove	code/datums/components/fantasy/prefixes.dm:77	comp	yes	full	proc
+type	/datum/fantasy_affix/beautiful	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:82	live	datum_fantasy_affix_beautiful	1	0
+proc	/datum/fantasy_affix/beautiful	apply	code/datums/components/fantasy/prefixes.dm:86	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/beautiful	remove	code/datums/components/fantasy/prefixes.dm:91	comp	yes	full	proc
+type	/datum/fantasy_affix/ugly	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:96	live	datum_fantasy_affix_ugly	1	0
+proc	/datum/fantasy_affix/ugly	apply	code/datums/components/fantasy/prefixes.dm:100	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/ugly	remove	code/datums/components/fantasy/prefixes.dm:105	comp	yes	full	proc
+type	/datum/fantasy_affix/venomous	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:110	live	datum_fantasy_affix_venomous	1	0
+proc	/datum/fantasy_affix/venomous	validate	code/datums/components/fantasy/prefixes.dm:114	attached	yes	full	proc
+proc	/datum/fantasy_affix/venomous	apply	code/datums/components/fantasy/prefixes.dm:117	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/venomous	remove	code/datums/components/fantasy/prefixes.dm:144	comp	yes	full	proc
+type	/datum/fantasy_affix/soul_stealer	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:149	live	datum_fantasy_affix_soul_stealer	1	0
+proc	/datum/fantasy_affix/soul_stealer	validate	code/datums/components/fantasy/prefixes.dm:153	attached	yes	full	proc
+proc	/datum/fantasy_affix/soul_stealer	apply	code/datums/components/fantasy/prefixes.dm:160	comp,newName	yes	full	proc
+type	/datum/fantasy_affix/thunderfury	/datum/fantasy_affix	code/datums/components/fantasy/prefixes.dm:167	live	datum_fantasy_affix_thunderfury	1	0
+proc	/datum/fantasy_affix/thunderfury	apply	code/datums/components/fantasy/prefixes.dm:172	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/thunderfury	remove	code/datums/components/fantasy/prefixes.dm:176	comp	yes	full	proc
+proc	/datum/fantasy_affix/thunderfury	get_damage	code/datums/components/fantasy/prefixes.dm:179	comp	yes	full	proc root
+proc	/datum/fantasy_affix/thunderfury	get_range	code/datums/components/fantasy/prefixes.dm:182	comp	yes	full	proc root
+proc	/datum/fantasy_affix/thunderfury	get_limit	code/datums/components/fantasy/prefixes.dm:185	comp	yes	full	proc root
+type	/datum/fantasy_affix/cosmetic_suffixes	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:2	live	datum_fantasy_affix_cosmetic_suffixes	1	0
+proc	/datum/fantasy_affix/cosmetic_suffixes	New	code/datums/components/fantasy/suffixes.dm:9		yes	full	proc
+proc	/datum/fantasy_affix/cosmetic_suffixes	apply	code/datums/components/fantasy/suffixes.dm:43	comp,newName	yes	full	proc
+type	/datum/fantasy_affix/bane	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:58	live	datum_fantasy_affix_bane	1	0
+proc	/datum/fantasy_affix/bane	apply	code/datums/components/fantasy/suffixes.dm:62	comp,newName	yes	full	proc
+type	/datum/fantasy_affix/summoning	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:89	live	datum_fantasy_affix_summoning	1	0
+proc	/datum/fantasy_affix/summoning	apply	code/datums/components/fantasy/suffixes.dm:94	comp,newName	yes	full	proc
+type	/datum/fantasy_affix/shrapnel	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:131	live	datum_fantasy_affix_shrapnel	1	0
+proc	/datum/fantasy_affix/shrapnel	validate	code/datums/components/fantasy/suffixes.dm:135	attached	yes	full	proc
+proc	/datum/fantasy_affix/shrapnel	apply	code/datums/components/fantasy/suffixes.dm:140	comp,newName	yes	full	proc
+type	/datum/fantasy_affix/strength	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:167	live	datum_fantasy_affix_strength	1	0
+proc	/datum/fantasy_affix/strength	apply	code/datums/components/fantasy/suffixes.dm:171	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/strength	remove	code/datums/components/fantasy/suffixes.dm:177	comp	yes	full	proc
+type	/datum/fantasy_affix/fool	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:184	live	datum_fantasy_affix_fool	1	0
+proc	/datum/fantasy_affix/fool	apply	code/datums/components/fantasy/suffixes.dm:188	comp,newName	yes	full	proc
+type	/datum/fantasy_affix/curse_of_hunger	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:195	live	datum_fantasy_affix_curse_of_hunger	1	0
+proc	/datum/fantasy_affix/curse_of_hunger	validate	code/datums/components/fantasy/suffixes.dm:200	attached	yes	full	proc
+proc	/datum/fantasy_affix/curse_of_hunger	apply	code/datums/components/fantasy/suffixes.dm:207	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/curse_of_hunger	remove	code/datums/components/fantasy/suffixes.dm:216	comp	yes	full	proc
+type	/datum/fantasy_affix/curse_of_polymorph	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:221	live	datum_fantasy_affix_curse_of_polymorph	1	0
+proc	/datum/fantasy_affix/curse_of_polymorph	validate	code/datums/components/fantasy/suffixes.dm:225	attached	yes	full	proc
+proc	/datum/fantasy_affix/curse_of_polymorph	apply	code/datums/components/fantasy/suffixes.dm:233	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/curse_of_polymorph	remove	code/datums/components/fantasy/suffixes.dm:250	comp	yes	full	proc
+type	/datum/fantasy_affix/speed	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:255	live	datum_fantasy_affix_speed	1	0
+proc	/datum/fantasy_affix/speed	validate	code/datums/components/fantasy/suffixes.dm:259	attached	yes	full	proc
+proc	/datum/fantasy_affix/speed	apply	code/datums/components/fantasy/suffixes.dm:264	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/speed	remove	code/datums/components/fantasy/suffixes.dm:270	comp	yes	full	proc
+type	/datum/fantasy_affix/doot	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:275	live	datum_fantasy_affix_doot	1	0
+proc	/datum/fantasy_affix/doot	apply	code/datums/components/fantasy/suffixes.dm:280	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/doot	remove	code/datums/components/fantasy/suffixes.dm:285	comp	yes	full	proc
+type	/datum/fantasy_affix/windseeker	/datum/fantasy_affix	code/datums/components/fantasy/suffixes.dm:290	live	datum_fantasy_affix_windseeker	1	0
+proc	/datum/fantasy_affix/windseeker	apply	code/datums/components/fantasy/suffixes.dm:295	comp,newName	yes	full	proc
+proc	/datum/fantasy_affix/windseeker	remove	code/datums/components/fantasy/suffixes.dm:299	comp	yes	full	proc
+proc	/datum/fantasy_affix/windseeker	get_cd_penalty	code/datums/components/fantasy/suffixes.dm:302	comp	yes	full	proc root
 type	/datum/terror_handler	/datum	code/datums/components/fearful/terror_handler.dm:5	live	datum_terror_handler	1	0
 proc	/datum/terror_handler	New	code/datums/components/fearful/terror_handler.dm:17	new_owner,new_component	yes	full	proc
 proc	/datum/terror_handler	Destroy	code/datums/components/fearful/terror_handler.dm:22	force	yes	full	proc
@@ -23855,11 +23855,11 @@ type	/datum/element/caseless	/datum/element	code/datums/elements/caseless.dm:7	l
 proc	/datum/element/caseless	Attach	code/datums/elements/caseless.dm:11	target,reusable	yes	full	proc
 proc	/datum/element/caseless	on_ready_projectile	code/datums/elements/caseless.dm:20	shell,target,user,quiet,zone_override,fired_from	yes	full	proc root
 proc	/datum/element/caseless	on_fired_casing	code/datums/elements/caseless.dm:29	shell,target,user,fired_from,randomspread,spread,zone_override,params,distro,proj	yes	full	proc root
-type	/datum/element/chain_lightning_attack	/datum/element	code/datums/elements/chain_lightning_attack.dm:3	inert	datum_element_chain_lightning_attack	0	0
-proc	/datum/element/chain_lightning_attack	Attach	code/datums/elements/chain_lightning_attack.dm:12	target,shock_damage,shock_range,chain_limit	no	-	proc
-proc	/datum/element/chain_lightning_attack	Detach	code/datums/elements/chain_lightning_attack.dm:22	source	no	-	proc
-proc	/datum/element/chain_lightning_attack	try_chain	code/datums/elements/chain_lightning_attack.dm:26	source,hit,user	no	-	proc root
-proc	/datum/element/chain_lightning_attack	do_chain	code/datums/elements/chain_lightning_attack.dm:33	source,next_target,last_target,dont_hit	no	-	proc root
+type	/datum/element/chain_lightning_attack	/datum/element	code/datums/elements/chain_lightning_attack.dm:3	live	datum_element_chain_lightning_attack	1	0
+proc	/datum/element/chain_lightning_attack	Attach	code/datums/elements/chain_lightning_attack.dm:12	target,shock_damage,shock_range,chain_limit	yes	full	proc
+proc	/datum/element/chain_lightning_attack	Detach	code/datums/elements/chain_lightning_attack.dm:22	source	yes	full	proc
+proc	/datum/element/chain_lightning_attack	try_chain	code/datums/elements/chain_lightning_attack.dm:26	source,hit,user	yes	full	proc root
+proc	/datum/element/chain_lightning_attack	do_chain	code/datums/elements/chain_lightning_attack.dm:33	source,next_target,last_target,dont_hit	yes	full	proc root
 type	/datum/element/chemical_transfer	/datum/element	code/datums/elements/chemical_transfer.dm:15	live	datum_element_chemical_transfer	1	0
 proc	/datum/element/chemical_transfer	Attach	code/datums/elements/chemical_transfer.dm:24	target,attacker_message,victim_message,transfer_prob	yes	full	proc
 proc	/datum/element/chemical_transfer	Detach	code/datums/elements/chemical_transfer.dm:34	target	yes	full	proc
@@ -23945,12 +23945,12 @@ type	/datum/element/cult_eyes	/datum/element	code/datums/elements/cult_eyes.dm:8
 proc	/datum/element/cult_eyes	Attach	code/datums/elements/cult_eyes.dm:8	target,initial_delay	no	-	proc
 proc	/datum/element/cult_eyes	set_eyes	code/datums/elements/cult_eyes.dm:21	target	no	-	proc root
 proc	/datum/element/cult_eyes	Detach	code/datums/elements/cult_eyes.dm:40	target	no	-	proc
-type	/datum/element/curse_announcement	/datum/element	code/datums/elements/curse_announcement.dm:9	inert	datum_element_curse_announcement	0	0
-proc	/datum/element/curse_announcement	Attach	code/datums/elements/curse_announcement.dm:20	target,announcement_message,filter_color,new_name,fantasy_component	no	-	proc
-proc	/datum/element/curse_announcement	Detach	code/datums/elements/curse_announcement.dm:34	target	no	-	proc
-proc	/datum/element/curse_announcement	on_equipped	code/datums/elements/curse_announcement.dm:38	cursed_item,equipper,slot	no	-	proc root
-proc	/datum/element/curse_announcement	on_pickup	code/datums/elements/curse_announcement.dm:43	cursed_item,grabber	no	-	proc root
-proc	/datum/element/curse_announcement	announce	code/datums/elements/curse_announcement.dm:47	cursed_item,cursed	no	-	proc root
+type	/datum/element/curse_announcement	/datum/element	code/datums/elements/curse_announcement.dm:9	live	datum_element_curse_announcement	1	0
+proc	/datum/element/curse_announcement	Attach	code/datums/elements/curse_announcement.dm:20	target,announcement_message,filter_color,new_name,fantasy_component	yes	full	proc
+proc	/datum/element/curse_announcement	Detach	code/datums/elements/curse_announcement.dm:34	target	yes	full	proc
+proc	/datum/element/curse_announcement	on_equipped	code/datums/elements/curse_announcement.dm:38	cursed_item,equipper,slot	yes	full	proc root
+proc	/datum/element/curse_announcement	on_pickup	code/datums/elements/curse_announcement.dm:43	cursed_item,grabber	yes	full	proc root
+proc	/datum/element/curse_announcement	announce	code/datums/elements/curse_announcement.dm:47	cursed_item,cursed	yes	full	proc root
 type	/datum/element/cursed	/datum/element	code/datums/elements/cursed.dm:8	live	datum_element_cursed	1	0
 proc	/datum/element/cursed	Attach	code/datums/elements/cursed.dm:8	target,slot	yes	full	proc
 proc	/datum/element/cursed	Detach	code/datums/elements/cursed.dm:19	source	yes	full	proc
@@ -24677,10 +24677,10 @@ proc	/datum/element/slapcrafting	slapcraft_async	code/datums/elements/slapcrafti
 proc	/datum/element/slapcrafting	get_examine_info	code/datums/elements/slapcrafting.dm:111	source,user,examine_list	yes	full	proc root
 proc	/datum/element/slapcrafting	get_examine_more_info	code/datums/elements/slapcrafting.dm:128	source,user,examine_list	yes	full	proc root
 proc	/datum/element/slapcrafting	topic_handler	code/datums/elements/slapcrafting.dm:135	source,user,href_list	yes	full	proc root
-type	/datum/element/slow_target_click_cd_attack	/datum/element	code/datums/elements/slow_target_click_cd_attack.dm:3	inert	datum_element_slow_target_click_cd_attack	0	0
-proc	/datum/element/slow_target_click_cd_attack	Attach	code/datums/elements/slow_target_click_cd_attack.dm:8	target,reduction	no	-	proc
-proc	/datum/element/slow_target_click_cd_attack	Detach	code/datums/elements/slow_target_click_cd_attack.dm:16	source	no	-	proc
-proc	/datum/element/slow_target_click_cd_attack	try_slow	code/datums/elements/slow_target_click_cd_attack.dm:20	source,hit,user	no	-	proc root
+type	/datum/element/slow_target_click_cd_attack	/datum/element	code/datums/elements/slow_target_click_cd_attack.dm:3	live	datum_element_slow_target_click_cd_attack	1	0
+proc	/datum/element/slow_target_click_cd_attack	Attach	code/datums/elements/slow_target_click_cd_attack.dm:8	target,reduction	yes	full	proc
+proc	/datum/element/slow_target_click_cd_attack	Detach	code/datums/elements/slow_target_click_cd_attack.dm:16	source	yes	full	proc
+proc	/datum/element/slow_target_click_cd_attack	try_slow	code/datums/elements/slow_target_click_cd_attack.dm:20	source,hit,user	yes	full	proc root
 type	/datum/element/soft_landing	/datum/element	code/datums/elements/soft_landing.dm:7	live	datum_element_soft_landing	1	0
 proc	/datum/element/soft_landing	Attach	code/datums/elements/soft_landing.dm:9	target	yes	full	proc
 proc	/datum/element/soft_landing	Detach	code/datums/elements/soft_landing.dm:15	target	yes	full	proc
@@ -56790,10 +56790,10 @@ proc	/obj/item	get_writing_implement_details	code/game/objects/items.dm:1784		ye
 proc	/obj/item	compare_zone_to_item_slot	code/game/objects/items.dm:1791	zone	yes	full	proc root
 proc	/obj/item	item_start_equip	code/game/objects/items.dm:1813	target,equipping,user,show_visible_message	yes	full	proc root
 proc	/obj/item	update_atom_colour	code/game/objects/items.dm:1846		no	-	proc
-proc	/obj/item	modify_fantasy_variable	code/game/objects/items.dm:1851	variable_key,value,bonus,minimum	yes	skeleton	proc root
-proc	/obj/item	reset_fantasy_variable	code/game/objects/items.dm:1868	variable_key,current_value	yes	skeleton	proc root
-proc	/obj/item	apply_fantasy_bonuses	code/game/objects/items.dm:1880	bonus	yes	skeleton	proc root
-proc	/obj/item	remove_fantasy_bonuses	code/game/objects/items.dm:1889	bonus	yes	skeleton	proc root
+proc	/obj/item	modify_fantasy_variable	code/game/objects/items.dm:1851	variable_key,value,bonus,minimum	yes	full	proc root
+proc	/obj/item	reset_fantasy_variable	code/game/objects/items.dm:1868	variable_key,current_value	yes	full	proc root
+proc	/obj/item	apply_fantasy_bonuses	code/game/objects/items.dm:1880	bonus	yes	full	proc root
+proc	/obj/item	remove_fantasy_bonuses	code/game/objects/items.dm:1889	bonus	yes	full	proc root
 proc	/obj/item	get_all_tool_behaviours	code/game/objects/items.dm:1899		yes	full	proc root
 proc	/obj/item	animate_atom_living	code/game/objects/items.dm:1904	owner	yes	full	proc
 proc	/obj/item	update_weight_class	code/game/objects/items.dm:1917	new_w_class	yes	full	proc root
@@ -56883,8 +56883,8 @@ proc	/obj/item/clothing	remove_fantasy_bonuses	code/modules/clothing/clothing.dm
 proc	/obj/item/clothing	get_blood_overlay	code/modules/clothing/clothing.dm:656	blood_state,bodyshape	yes	full	proc root
 proc	/obj/item/clothing	get_general_color	code/modules/mob/living/carbon/human/human_update_icons.dm:507	base_icon	no	-	proc
 type	/obj/item/clothing/gloves	/obj/item/clothing	code/modules/clothing/gloves/_gloves.dm:2	live	obj_item_clothing_gloves	1	1
-proc	/obj/item/clothing/gloves	apply_fantasy_bonuses	code/modules/clothing/gloves/_gloves.dm:30	bonus	stub	deferred	proc
-proc	/obj/item/clothing/gloves	remove_fantasy_bonuses	code/modules/clothing/gloves/_gloves.dm:34	bonus	stub	deferred	proc
+proc	/obj/item/clothing/gloves	apply_fantasy_bonuses	code/modules/clothing/gloves/_gloves.dm:30	bonus	yes	full	proc
+proc	/obj/item/clothing/gloves	remove_fantasy_bonuses	code/modules/clothing/gloves/_gloves.dm:34	bonus	yes	full	proc
 proc	/obj/item/clothing/gloves	wash	code/modules/clothing/gloves/_gloves.dm:38	clean_types	yes	full	proc
 proc	/obj/item/clothing/gloves	suicide_act	code/modules/clothing/gloves/_gloves.dm:44	user	yes	full	proc
 proc	/obj/item/clothing/gloves	worn_overlays	code/modules/clothing/gloves/_gloves.dm:48	standing,isinhands,icon_file,bodyshape	yes	full	proc
@@ -56904,8 +56904,8 @@ type	/obj/item/clothing/gloves/color	/obj/item/clothing/gloves	code/modules/clot
 type	/obj/item/clothing/gloves/color/yellow	/obj/item/clothing/gloves/color	code/modules/clothing/gloves/insulated.dm:7	live	obj_item_clothing_gloves_color_yellow	1	1
 proc	/obj/item/clothing/gloves/color/yellow	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:628		yes	full	proc
 proc	/obj/item/clothing/gloves/color/yellow	Initialize	code/modules/clothing/gloves/insulated.dm:19	mapload	yes	full	proc
-proc	/obj/item/clothing/gloves/color/yellow	apply_fantasy_bonuses	code/modules/clothing/gloves/insulated.dm:23	bonus	stub	deferred	proc
-proc	/obj/item/clothing/gloves/color/yellow	remove_fantasy_bonuses	code/modules/clothing/gloves/insulated.dm:28	bonus	stub	deferred	proc
+proc	/obj/item/clothing/gloves/color/yellow	apply_fantasy_bonuses	code/modules/clothing/gloves/insulated.dm:23	bonus	yes	full	proc
+proc	/obj/item/clothing/gloves/color/yellow	remove_fantasy_bonuses	code/modules/clothing/gloves/insulated.dm:28	bonus	yes	full	proc
 type	/obj/item/clothing/gloves/color/yellow/heavy	/obj/item/clothing/gloves/color/yellow	code/modules/clothing/gloves/insulated.dm:38	live	obj_item_clothing_gloves_color_yellow_heavy	0	0
 type	/obj/item/clothing/gloves/color/yellow/sprayon	/obj/item/clothing/gloves/color/yellow	code/modules/clothing/gloves/insulated.dm:65	live	obj_item_clothing_gloves_color_yellow_sprayon	1	0
 proc	/obj/item/clothing/gloves/color/yellow/sprayon	Initialize	code/modules/clothing/gloves/insulated.dm:75	mapload	yes	full	proc
@@ -58645,8 +58645,8 @@ proc	/obj/item/clothing/suit/hooded/hostile_environment	Initialize	code/modules/
 proc	/obj/item/clothing/suit/hooded/hostile_environment	process	code/modules/mining/lavaland/mining_loot/megafauna/bubblegum.dm:64	seconds_per_tick	yes	full	proc
 type	/obj/item/clothing/suit/armor	/obj/item/clothing/suit	code/modules/clothing/suits/armor.dm:2	live	obj_item_clothing_suit_armor	1	0
 proc	/obj/item/clothing/suit/armor	Initialize	code/modules/clothing/suits/armor.dm:28	mapload	yes	full	proc
-proc	/obj/item/clothing/suit/armor	apply_fantasy_bonuses	code/modules/clothing/suits/armor.dm:33	bonus	stub	deferred	proc
-proc	/obj/item/clothing/suit/armor	remove_fantasy_bonuses	code/modules/clothing/suits/armor.dm:40	bonus	stub	deferred	proc
+proc	/obj/item/clothing/suit/armor	apply_fantasy_bonuses	code/modules/clothing/suits/armor.dm:33	bonus	yes	full	proc
+proc	/obj/item/clothing/suit/armor	remove_fantasy_bonuses	code/modules/clothing/suits/armor.dm:40	bonus	yes	full	proc
 type	/obj/item/clothing/suit/armor/reactive	/obj/item/clothing/suit/armor	code/modules/clothing/suits/reactive_armour.dm:35	live	obj_item_clothing_suit_armor_reactive	1	0
 proc	/obj/item/clothing/suit/armor/reactive	Initialize	code/modules/clothing/suits/reactive_armour.dm:61	mapload	yes	full	proc
 proc	/obj/item/clothing/suit/armor/reactive	update_icon_state	code/modules/clothing/suits/reactive_armour.dm:65		yes	full	proc
@@ -61743,8 +61743,8 @@ proc	/obj/item/gun/energy/wiremod_gun	Initialize	code/modules/wiremod/shell/gun.
 proc	/obj/item/gun/energy/wiremod_gun	on_circuit_attached	code/modules/wiremod/shell/gun.dm:68	source	yes	full	proc root
 type	/obj/item/gun/magic	/obj/item/gun	code/modules/projectiles/guns/magic.dm:2	live	obj_item_gun_magic	1	0
 proc	/obj/item/gun/magic	Initialize	code/modules/projectiles/guns/magic.dm:38	mapload	yes	full	proc
-proc	/obj/item/gun/magic	apply_fantasy_bonuses	code/modules/projectiles/guns/magic.dm:42	bonus	stub	deferred	proc
-proc	/obj/item/gun/magic	remove_fantasy_bonuses	code/modules/projectiles/guns/magic.dm:48	bonus	stub	deferred	proc
+proc	/obj/item/gun/magic	apply_fantasy_bonuses	code/modules/projectiles/guns/magic.dm:42	bonus	yes	full	proc
+proc	/obj/item/gun/magic	remove_fantasy_bonuses	code/modules/projectiles/guns/magic.dm:48	bonus	yes	full	proc
 proc	/obj/item/gun/magic	fire_sounds	code/modules/projectiles/guns/magic.dm:54		yes	full	proc
 proc	/obj/item/gun/magic	on_magic_charge	code/modules/projectiles/guns/magic.dm:73	source,spell,caster	yes	full	proc root
 proc	/obj/item/gun/magic	process_fire	code/modules/projectiles/guns/magic.dm:92	target,user,message,params,zone_override,bonus_spread	yes	full	proc
@@ -64448,8 +64448,8 @@ proc	/obj/item/storage	canStrip	code/game/objects/items/storage/storage.dm:47	wh
 proc	/obj/item/storage	doStrip	code/game/objects/items/storage/storage.dm:50	who	yes	full	proc
 proc	/obj/item/storage	AllowDrop	code/game/objects/items/storage/storage.dm:56		yes	full	proc
 proc	/obj/item/storage	emptyStorage	code/game/objects/items/storage/storage.dm:60		yes	full	proc root
-proc	/obj/item/storage	apply_fantasy_bonuses	code/game/objects/items/storage/storage.dm:65	bonus	stub	deferred	proc
-proc	/obj/item/storage	remove_fantasy_bonuses	code/game/objects/items/storage/storage.dm:82	bonus	stub	deferred	proc
+proc	/obj/item/storage	apply_fantasy_bonuses	code/game/objects/items/storage/storage.dm:65	bonus	yes	full	proc
+proc	/obj/item/storage	remove_fantasy_bonuses	code/game/objects/items/storage/storage.dm:82	bonus	yes	full	proc
 proc	/obj/item/storage	get_types_to_preload	code/game/objects/items/storage/storage.dm:97		yes	full	proc root
 proc	/obj/item/storage	used_in_craft	code/game/objects/items/storage/storage.dm:100	result,current_recipe	yes	full	proc
 proc	/obj/item/storage	quick_remove_item	code/game/objects/items/storage/storage.dm:107	grabbies,user,equip_to_mouth	yes	full	proc root
@@ -68464,8 +68464,8 @@ proc	/obj/item/tank/internals/emergency_oxygen/double/empty	populate_gas	code/ga
 type	/obj/item/tank/internals/generic	/obj/item/tank/internals	code/game/objects/items/tanks/tank_types.dm:218	live	obj_item_tank_internals_generic	1	0
 proc	/obj/item/tank/internals/generic	populate_gas	code/game/objects/items/tanks/tank_types.dm:227		yes	full	proc
 type	/obj/item/reagent_containers	/obj/item	code/modules/reagents/reagent_containers.dm:2	live	obj_item_reagent_containers	1	1
-proc	/obj/item/reagent_containers	apply_fantasy_bonuses	code/modules/reagents/reagent_containers.dm:61	bonus	stub	deferred	proc
-proc	/obj/item/reagent_containers	remove_fantasy_bonuses	code/modules/reagents/reagent_containers.dm:67	bonus	stub	deferred	proc
+proc	/obj/item/reagent_containers	apply_fantasy_bonuses	code/modules/reagents/reagent_containers.dm:61	bonus	yes	full	proc
+proc	/obj/item/reagent_containers	remove_fantasy_bonuses	code/modules/reagents/reagent_containers.dm:67	bonus	yes	full	proc
 proc	/obj/item/reagent_containers	Initialize	code/modules/reagents/reagent_containers.dm:73	mapload,vol	yes	full	proc
 proc	/obj/item/reagent_containers	examine	code/modules/reagents/reagent_containers.dm:87	user	yes	full	proc
 proc	/obj/item/reagent_containers	create_reagents	code/modules/reagents/reagent_containers.dm:98	max_vol,flags	yes	full	proc
@@ -70352,10 +70352,10 @@ type	/obj/item/grenade	/obj/item	code/game/objects/items/grenades/_grenade.dm:5	
 proc	/obj/item/grenade	Initialize	code/game/objects/items/grenades/_grenade.dm:62	mapload	yes	full	proc
 proc	/obj/item/grenade	suicide_act	code/game/objects/items/grenades/_grenade.dm:67	user	yes	full	proc
 proc	/obj/item/grenade	atom_deconstruct	code/game/objects/items/grenades/_grenade.dm:75	disassembled	yes	full	proc
-proc	/obj/item/grenade	apply_fantasy_bonuses	code/game/objects/items/grenades/_grenade.dm:79	bonus	stub	deferred	proc
-proc	/obj/item/grenade	remove_fantasy_bonuses	code/game/objects/items/grenades/_grenade.dm:83	bonus	stub	deferred	proc
-proc	/obj/item/grenade	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/_grenade.dm:87	quality	stub	deferred	proc root
-proc	/obj/item/grenade	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/_grenade.dm:97	quality	stub	deferred	proc root
+proc	/obj/item/grenade	apply_fantasy_bonuses	code/game/objects/items/grenades/_grenade.dm:79	bonus	yes	full	proc
+proc	/obj/item/grenade	remove_fantasy_bonuses	code/game/objects/items/grenades/_grenade.dm:83	bonus	yes	full	proc
+proc	/obj/item/grenade	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/_grenade.dm:87	quality	yes	full	proc root
+proc	/obj/item/grenade	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/_grenade.dm:97	quality	yes	full	proc root
 proc	/obj/item/grenade	botch_check	code/game/objects/items/grenades/_grenade.dm:108	user	yes	full	proc root
 proc	/obj/item/grenade	examine	code/game/objects/items/grenades/_grenade.dm:123	user	yes	full	proc
 proc	/obj/item/grenade	attack_self	code/game/objects/items/grenades/_grenade.dm:133	user	yes	full	proc
@@ -70392,8 +70392,8 @@ proc	/obj/item/grenade/gas_crystal/crystal_foam	detonate	code/game/objects/items
 type	/obj/item/grenade/chem_grenade	/obj/item/grenade	code/game/objects/items/grenades/chem_grenade.dm:2	live	obj_item_grenade_chem_grenade	1	1
 proc	/obj/item/grenade/chem_grenade	Initialize	code/game/objects/items/grenades/chem_grenade.dm:31	mapload	yes	full	proc
 proc	/obj/item/grenade/chem_grenade	Destroy	code/game/objects/items/grenades/chem_grenade.dm:38	force	yes	full	proc
-proc	/obj/item/grenade/chem_grenade	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/chem_grenade.dm:43	quality	stub	deferred	proc
-proc	/obj/item/grenade/chem_grenade	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/chem_grenade.dm:46	quality	stub	deferred	proc
+proc	/obj/item/grenade/chem_grenade	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/chem_grenade.dm:43	quality	yes	full	proc
+proc	/obj/item/grenade/chem_grenade	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/chem_grenade.dm:46	quality	yes	full	proc
 proc	/obj/item/grenade/chem_grenade	examine	code/game/objects/items/grenades/chem_grenade.dm:49	user	yes	full	proc
 proc	/obj/item/grenade/chem_grenade	update_name	code/game/objects/items/grenades/chem_grenade.dm:75	updates	yes	full	proc
 proc	/obj/item/grenade/chem_grenade	update_desc	code/game/objects/items/grenades/chem_grenade.dm:85	updates	yes	full	proc
@@ -70456,8 +70456,8 @@ proc	/obj/item/grenade/chem_grenade/rust_sower	Initialize	code/modules/antagonis
 proc	/obj/item/grenade/chem_grenade/rust_sower	detonate	code/modules/antagonists/heretic/items/heretic_grenade.dm:40	lanced_by	no	-	proc
 proc	/obj/item/grenade/chem_grenade/rust_sower	on_try_grind	code/modules/antagonists/heretic/items/heretic_grenade.dm:46		no	-	proc root
 type	/obj/item/grenade/clusterbuster	/obj/item/grenade	code/game/objects/items/grenades/clusterbuster.dm:9	live	obj_item_grenade_clusterbuster	1	0
-proc	/obj/item/grenade/clusterbuster	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/clusterbuster.dm:20	quality	stub	deferred	proc
-proc	/obj/item/grenade/clusterbuster	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/clusterbuster.dm:24	quality	stub	deferred	proc
+proc	/obj/item/grenade/clusterbuster	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/clusterbuster.dm:20	quality	yes	full	proc
+proc	/obj/item/grenade/clusterbuster	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/clusterbuster.dm:24	quality	yes	full	proc
 proc	/obj/item/grenade/clusterbuster	detonate	code/game/objects/items/grenades/clusterbuster.dm:28	lanced_by	yes	full	proc
 type	/obj/item/grenade/clusterbuster/segment	/obj/item/grenade/clusterbuster	code/game/objects/items/grenades/clusterbuster.dm:53	live	obj_item_grenade_clusterbuster_segment	1	0
 proc	/obj/item/grenade/clusterbuster/segment	Initialize	code/game/objects/items/grenades/clusterbuster.dm:59	mapload,base	yes	full	proc
@@ -70480,8 +70480,8 @@ proc	/obj/item/grenade/clusterbuster/random	Initialize	code/game/objects/items/g
 type	/obj/item/grenade/clusterbuster/slime	/obj/item/grenade/clusterbuster	code/game/objects/items/grenades/clusterbuster.dm:192	live	obj_item_grenade_clusterbuster_slime	0	0
 type	/obj/item/grenade/clusterbuster/slime/volatile	/obj/item/grenade/clusterbuster/slime	code/game/objects/items/grenades/clusterbuster.dm:199	live	obj_item_grenade_clusterbuster_slime_volatile	0	0
 type	/obj/item/grenade/flashbang	/obj/item/grenade	code/game/objects/items/grenades/flashbang.dm:2	live	obj_item_grenade_flashbang	1	0
-proc	/obj/item/grenade/flashbang	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/flashbang.dm:15	quality	stub	deferred	proc
-proc	/obj/item/grenade/flashbang	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/flashbang.dm:18	quality	stub	deferred	proc
+proc	/obj/item/grenade/flashbang	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/flashbang.dm:15	quality	yes	full	proc
+proc	/obj/item/grenade/flashbang	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/flashbang.dm:18	quality	yes	full	proc
 proc	/obj/item/grenade/flashbang	arm_grenade	code/game/objects/items/grenades/flashbang.dm:21	user,delayoverride,msg,volume	yes	full	proc
 proc	/obj/item/grenade/flashbang	detonate	code/game/objects/items/grenades/flashbang.dm:29	lanced_by	yes	full	proc
 proc	/obj/item/grenade/flashbang	bang	code/game/objects/items/grenades/flashbang.dm:51	turf,living_mob,soundbang	yes	full	proc root
@@ -70521,13 +70521,13 @@ proc	/obj/item/grenade/iedcasing	detonate	code/game/objects/items/grenades/ghett
 proc	/obj/item/grenade/iedcasing	Destroy	code/game/objects/items/grenades/ghettobomb.dm:162		yes	full	proc
 type	/obj/item/grenade/iedcasing/spawned	/obj/item/grenade/iedcasing	code/game/objects/items/grenades/ghettobomb.dm:167	live	obj_item_grenade_iedcasing_spawned	0	0
 type	/obj/item/grenade/hypnotic	/obj/item/grenade	code/game/objects/items/grenades/hypno.dm:2	live	obj_item_grenade_hypnotic	1	0
-proc	/obj/item/grenade/hypnotic	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/hypno.dm:10	quality	stub	deferred	proc
-proc	/obj/item/grenade/hypnotic	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/hypno.dm:13	quality	stub	deferred	proc
+proc	/obj/item/grenade/hypnotic	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/hypno.dm:10	quality	yes	full	proc
+proc	/obj/item/grenade/hypnotic	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/hypno.dm:13	quality	yes	full	proc
 proc	/obj/item/grenade/hypnotic	detonate	code/game/objects/items/grenades/hypno.dm:16	lanced_by	yes	full	proc
 proc	/obj/item/grenade/hypnotic	bang	code/game/objects/items/grenades/hypno.dm:32	turf,living_mob	yes	full	proc root
 type	/obj/item/grenade/c4	/obj/item/grenade	code/game/objects/items/grenades/plastic.dm:2	live	obj_item_grenade_c4	1	0
-proc	/obj/item/grenade/c4	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/plastic.dm:34	quality	stub	deferred	proc
-proc	/obj/item/grenade/c4	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/plastic.dm:42	quality	stub	deferred	proc
+proc	/obj/item/grenade/c4	apply_grenade_fantasy_bonuses	code/game/objects/items/grenades/plastic.dm:34	quality	yes	full	proc
+proc	/obj/item/grenade/c4	remove_grenade_fantasy_bonuses	code/game/objects/items/grenades/plastic.dm:42	quality	yes	full	proc
 proc	/obj/item/grenade/c4	Initialize	code/game/objects/items/grenades/plastic.dm:47	mapload	yes	full	proc
 proc	/obj/item/grenade/c4	Destroy	code/game/objects/items/grenades/plastic.dm:53		yes	full	proc
 proc	/obj/item/grenade/c4	screwdriver_act	code/game/objects/items/grenades/plastic.dm:57	user,tool	yes	full	proc
@@ -75449,8 +75449,8 @@ proc	/obj/item/hand_item/self_grasp	grasp_limb	code/modules/mob/living/carbon/ca
 type	/obj/item/restraints	/obj/item	code/game/objects/items/handcuffs.dm:12	live	obj_item_restraints	1	1
 proc	/obj/item/restraints	suicide_act	code/game/objects/items/handcuffs.dm:17	user	yes	full	proc
 type	/obj/item/restraints/handcuffs	/obj/item/restraints	code/game/objects/items/handcuffs.dm:34	live	obj_item_restraints_handcuffs	1	1
-proc	/obj/item/restraints/handcuffs	apply_fantasy_bonuses	code/game/objects/items/handcuffs.dm:68	bonus	stub	deferred	proc
-proc	/obj/item/restraints/handcuffs	remove_fantasy_bonuses	code/game/objects/items/handcuffs.dm:72	bonus	stub	deferred	proc
+proc	/obj/item/restraints/handcuffs	apply_fantasy_bonuses	code/game/objects/items/handcuffs.dm:68	bonus	yes	full	proc
+proc	/obj/item/restraints/handcuffs	remove_fantasy_bonuses	code/game/objects/items/handcuffs.dm:72	bonus	yes	full	proc
 proc	/obj/item/restraints/handcuffs	attack	code/game/objects/items/handcuffs.dm:80	target_mob,user	yes	full	proc
 proc	/obj/item/restraints/handcuffs	attempt_to_cuff	code/game/objects/items/handcuffs.dm:87	victim,user	yes	full	proc root
 proc	/obj/item/restraints/handcuffs	get_handcuff_time	code/game/objects/items/handcuffs.dm:132	user	yes	full	proc root
@@ -75827,8 +75827,8 @@ type	/obj/item/stock_parts/subspace/transmitter	/obj/item/stock_parts/subspace	c
 type	/obj/item/stock_parts/card_reader	/obj/item/stock_parts	code/modules/research/stock_parts.dm:239	live	obj_item_stock_parts_card_reader	0	0
 type	/obj/item/stock_parts/water_recycler	/obj/item/stock_parts	code/modules/research/stock_parts.dm:245	live	obj_item_stock_parts_water_recycler	0	0
 type	/obj/item/mop	/obj/item	code/game/objects/items/mop.dm:2	live	obj_item_mop	1	1
-proc	/obj/item/mop	apply_fantasy_bonuses	code/game/objects/items/mop.dm:30	bonus	stub	deferred	proc
-proc	/obj/item/mop	remove_fantasy_bonuses	code/game/objects/items/mop.dm:34	bonus	stub	deferred	proc
+proc	/obj/item/mop	apply_fantasy_bonuses	code/game/objects/items/mop.dm:30	bonus	yes	full	proc
+proc	/obj/item/mop	remove_fantasy_bonuses	code/game/objects/items/mop.dm:34	bonus	yes	full	proc
 proc	/obj/item/mop	Initialize	code/game/objects/items/mop.dm:38	mapload	yes	full	proc
 proc	/obj/item/mop	Destroy	code/game/objects/items/mop.dm:45	force	yes	full	proc
 proc	/obj/item/mop	should_clean	code/game/objects/items/mop.dm:50	cleaning_source,atom_to_clean,cleaner	yes	full	proc root

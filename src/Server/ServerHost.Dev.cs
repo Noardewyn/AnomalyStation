@@ -377,6 +377,36 @@ public sealed partial class ServerHost
                 Waiting.NoSleep(thing.set_greyscale(dev.Mode));
                 return $"greyscale: {Dm.str(thing.name)} #{thing.dm_id} is {Dm.str(thing.greyscale_colors)}";
             }
+            case DevVerb.Fantasy:
+            {
+                // What tg's admin "Add Fantasy Affix" does (items.dm:494-538): the fantasy component with the chosen affix, never
+                // failing and without the announcement; here with any quality, and with no affix the random roll of the RPG loot event.
+                atom thing;
+                if (dev.X != null)
+                {
+                    thing = Dm.each<obj_item>(locate(dev.X.Value, dev.Y.Value, dev.Z ?? 1)?.contents).LastOrDefault();
+                    if (thing == null) return $"fantasy: no item at ({dev.X},{dev.Y},{dev.Z ?? 1})";
+                }
+                else
+                {
+                    atom_movable found = string.Equals(dev.Who, "me", StringComparison.OrdinalIgnoreCase) ? requester : FindMovable(dev.Who, out _);
+                    if (found == null) return $"fantasy: no player or thing '{dev.Who}'";
+                    thing = found is mob holder ? holder.get_active_held_item() as atom : found;
+                    if (thing == null) return $"fantasy: {Dm.str(found.name)} holds nothing in the active hand";
+                }
+                if (thing is not obj_item item) return $"fantasy: {Dm.str(thing.name)} #{thing.dm_id} is not an item";
+                DmList affixes = null;
+                if (dev.Mode != null)
+                {
+                    Type affixType = typeof(datum_fantasy_affix).Assembly.GetType("Anomaly.Core.Tg.datum_fantasy_affix_" + dev.Mode);
+                    if (affixType == null || !typeof(datum_fantasy_affix).IsAssignableFrom(affixType)) return $"fantasy: no affix '{dev.Mode}'";
+                    affixes = Dm.list(Dm.@new(affixType));
+                }
+                Waiting.NoSleep(item.AddComponent(typeof(datum_component_fantasy), (int)dev.Number, affixes, 0, 0));
+                if (item.GetComponent(typeof(datum_component_fantasy)) == null)
+                    return $"fantasy: {Dm.str(item.name)} #{item.dm_id} cannot take the fantasy component";
+                return $"fantasy: #{item.dm_id} is now {Dm.str(item.name)}";
+            }
             case DevVerb.Delete:
             {
                 atom victim;

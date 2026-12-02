@@ -15,6 +15,26 @@ namespace Anomaly.Core.Tg;
 [DmPath("/obj/item/grenade/c4")]
 public partial class obj_item_grenade_c4 : obj_item_grenade
 {
+
+    // tg: code/game/objects/items/grenades/plastic.dm:34
+    public override void apply_grenade_fantasy_bonuses(object quality = null)
+    {
+        float devIncrease = Dm.round(Dm.num(quality) / 10);
+        float heavyIncrease = Dm.round(Dm.num(quality) / 5);
+        float lightIncrease = Dm.round(Dm.num(quality) / 2);
+        boom_sizes[1] = modify_fantasy_variable("devIncrease", boom_sizes[1], devIncrease);
+        boom_sizes[2] = modify_fantasy_variable("heavyIncrease", boom_sizes[2], heavyIncrease);
+        boom_sizes[3] = modify_fantasy_variable("lightIncrease", boom_sizes[3], lightIncrease);
+    }
+
+    // tg: code/game/objects/items/grenades/plastic.dm:42
+    public override void remove_grenade_fantasy_bonuses(object quality = null)
+    {
+        boom_sizes[1] = reset_fantasy_variable("devIncrease", boom_sizes[1]);
+        boom_sizes[2] = reset_fantasy_variable("heavyIncrease", boom_sizes[2]);
+        boom_sizes[3] = reset_fantasy_variable("lightIncrease", boom_sizes[3]);
+    }
+
     // tg: code/game/objects/items/grenades/plastic.dm:47
     public override object Initialize(object mapload = null, params object[] __extra)
     {

@@ -11107,9 +11107,9 @@ public partial class datum_aas_config_entry_vendomat_age_control : datum_aas_con
     }
 }
 
-// tg: code/datums/components/fantasy/affix.dm:3
-[DmPath("/datum/fantasy_affix"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix : datum
+// tg: code/datums/components/fantasy/affix.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix")]
+public partial class datum_fantasy_affix
 {
     public string name = "SOMEONE DIDN'T SET AN ADMIN NAME FOR THIS"; // tg: code/datums/components/fantasy/affix.dm:3
     public object placement; // tg: code/datums/components/fantasy/affix.dm:4
@@ -11117,9 +11117,9 @@ public partial class datum_fantasy_affix : datum
     public float weight = 10; // tg: code/datums/components/fantasy/affix.dm:6
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:2
-[DmPath("/datum/fantasy_affix/cosmetic_prefixes"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_cosmetic_prefixes : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/cosmetic_prefixes")]
+public partial class datum_fantasy_affix_cosmetic_prefixes
 {
     public DmList goodPrefixes; // tg: code/datums/components/fantasy/prefixes.dm:6
     public DmList badPrefixes; // tg: code/datums/components/fantasy/prefixes.dm:7
@@ -11133,9 +11133,9 @@ public partial class datum_fantasy_affix_cosmetic_prefixes : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:43
-[DmPath("/datum/fantasy_affix/tactical"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_tactical : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:43 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/tactical")]
+public partial class datum_fantasy_affix_tactical
 {
     // tg: code/datums/components/fantasy/prefixes.dm:43
     public datum_fantasy_affix_tactical()
@@ -11147,9 +11147,9 @@ public partial class datum_fantasy_affix_tactical : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:54
-[DmPath("/datum/fantasy_affix/pyromantic"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_pyromantic : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:54 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/pyromantic")]
+public partial class datum_fantasy_affix_pyromantic
 {
     // tg: code/datums/components/fantasy/prefixes.dm:54
     public datum_fantasy_affix_pyromantic()
@@ -11160,9 +11160,9 @@ public partial class datum_fantasy_affix_pyromantic : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:64
-[DmPath("/datum/fantasy_affix/vampiric"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_vampiric : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:64 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/vampiric")]
+public partial class datum_fantasy_affix_vampiric
 {
     // tg: code/datums/components/fantasy/prefixes.dm:64
     public datum_fantasy_affix_vampiric()
@@ -11174,9 +11174,9 @@ public partial class datum_fantasy_affix_vampiric : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:82
-[DmPath("/datum/fantasy_affix/beautiful"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_beautiful : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:82 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/beautiful")]
+public partial class datum_fantasy_affix_beautiful
 {
     // tg: code/datums/components/fantasy/prefixes.dm:82
     public datum_fantasy_affix_beautiful()
@@ -11187,9 +11187,9 @@ public partial class datum_fantasy_affix_beautiful : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:96
-[DmPath("/datum/fantasy_affix/ugly"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_ugly : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:96 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/ugly")]
+public partial class datum_fantasy_affix_ugly
 {
     // tg: code/datums/components/fantasy/prefixes.dm:96
     public datum_fantasy_affix_ugly()
@@ -11200,9 +11200,9 @@ public partial class datum_fantasy_affix_ugly : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:110
-[DmPath("/datum/fantasy_affix/venomous"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_venomous : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:110 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/venomous")]
+public partial class datum_fantasy_affix_venomous
 {
     // tg: code/datums/components/fantasy/prefixes.dm:110
     public datum_fantasy_affix_venomous()
@@ -11213,9 +11213,9 @@ public partial class datum_fantasy_affix_venomous : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:149
-[DmPath("/datum/fantasy_affix/soul_stealer"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_soul_stealer : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:149 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/soul_stealer")]
+public partial class datum_fantasy_affix_soul_stealer
 {
     // tg: code/datums/components/fantasy/prefixes.dm:149
     public datum_fantasy_affix_soul_stealer()
@@ -11226,9 +11226,9 @@ public partial class datum_fantasy_affix_soul_stealer : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:167
-[DmPath("/datum/fantasy_affix/thunderfury"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_thunderfury : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:167 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/thunderfury")]
+public partial class datum_fantasy_affix_thunderfury
 {
     // tg: code/datums/components/fantasy/prefixes.dm:167
     public datum_fantasy_affix_thunderfury()
@@ -11240,9 +11240,9 @@ public partial class datum_fantasy_affix_thunderfury : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:2
-[DmPath("/datum/fantasy_affix/cosmetic_suffixes"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_cosmetic_suffixes : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/cosmetic_suffixes")]
+public partial class datum_fantasy_affix_cosmetic_suffixes
 {
     public DmList goodSuffixes; // tg: code/datums/components/fantasy/suffixes.dm:6
     public DmList badSuffixes; // tg: code/datums/components/fantasy/suffixes.dm:7
@@ -11256,9 +11256,9 @@ public partial class datum_fantasy_affix_cosmetic_suffixes : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:58
-[DmPath("/datum/fantasy_affix/bane"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_bane : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:58 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/bane")]
+public partial class datum_fantasy_affix_bane
 {
     // tg: code/datums/components/fantasy/suffixes.dm:58
     public datum_fantasy_affix_bane()
@@ -11269,9 +11269,9 @@ public partial class datum_fantasy_affix_bane : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:89
-[DmPath("/datum/fantasy_affix/summoning"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_summoning : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:89 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/summoning")]
+public partial class datum_fantasy_affix_summoning
 {
     // tg: code/datums/components/fantasy/suffixes.dm:89
     public datum_fantasy_affix_summoning()
@@ -11283,9 +11283,9 @@ public partial class datum_fantasy_affix_summoning : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:131
-[DmPath("/datum/fantasy_affix/shrapnel"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_shrapnel : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:131 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/shrapnel")]
+public partial class datum_fantasy_affix_shrapnel
 {
     // tg: code/datums/components/fantasy/suffixes.dm:131
     public datum_fantasy_affix_shrapnel()
@@ -11296,9 +11296,9 @@ public partial class datum_fantasy_affix_shrapnel : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:167
-[DmPath("/datum/fantasy_affix/strength"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_strength : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:167 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/strength")]
+public partial class datum_fantasy_affix_strength
 {
     // tg: code/datums/components/fantasy/suffixes.dm:167
     public datum_fantasy_affix_strength()
@@ -11309,9 +11309,9 @@ public partial class datum_fantasy_affix_strength : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:184
-[DmPath("/datum/fantasy_affix/fool"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_fool : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:184 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/fool")]
+public partial class datum_fantasy_affix_fool
 {
     // tg: code/datums/components/fantasy/suffixes.dm:184
     public datum_fantasy_affix_fool()
@@ -11322,9 +11322,9 @@ public partial class datum_fantasy_affix_fool : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:195
-[DmPath("/datum/fantasy_affix/curse_of_hunger"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_curse_of_hunger : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:195 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/curse_of_hunger")]
+public partial class datum_fantasy_affix_curse_of_hunger
 {
     // tg: code/datums/components/fantasy/suffixes.dm:195
     public datum_fantasy_affix_curse_of_hunger()
@@ -11336,9 +11336,9 @@ public partial class datum_fantasy_affix_curse_of_hunger : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:221
-[DmPath("/datum/fantasy_affix/curse_of_polymorph"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_curse_of_polymorph : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:221 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/curse_of_polymorph")]
+public partial class datum_fantasy_affix_curse_of_polymorph
 {
     // tg: code/datums/components/fantasy/suffixes.dm:221
     public datum_fantasy_affix_curse_of_polymorph()
@@ -11349,9 +11349,9 @@ public partial class datum_fantasy_affix_curse_of_polymorph : datum_fantasy_affi
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:255
-[DmPath("/datum/fantasy_affix/speed"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_speed : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:255 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/speed")]
+public partial class datum_fantasy_affix_speed
 {
     // tg: code/datums/components/fantasy/suffixes.dm:255
     public datum_fantasy_affix_speed()
@@ -11362,9 +11362,9 @@ public partial class datum_fantasy_affix_speed : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:275
-[DmPath("/datum/fantasy_affix/doot"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_doot : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:275 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/doot")]
+public partial class datum_fantasy_affix_doot
 {
     // tg: code/datums/components/fantasy/suffixes.dm:275
     public datum_fantasy_affix_doot()
@@ -11376,9 +11376,9 @@ public partial class datum_fantasy_affix_doot : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:290
-[DmPath("/datum/fantasy_affix/windseeker"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_windseeker : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:290 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/windseeker")]
+public partial class datum_fantasy_affix_windseeker
 {
     // tg: code/datums/components/fantasy/suffixes.dm:290
     public datum_fantasy_affix_windseeker()

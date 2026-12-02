@@ -19,6 +19,25 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/clothing/suits/armor.dm:1
 public partial class obj_item_clothing_suit_armor : obj_item_clothing_suit
 {
+
+    // tg: code/modules/clothing/suits/armor.dm:33
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        slowdown = Dm.num(modify_fantasy_variable("slowdown", slowdown, -Dm.num(bonus) * 0.1f, 0));
+        if (loc is mob wearer)
+            await wearer.update_equipment_speed_mods();
+    }
+
+    // tg: code/modules/clothing/suits/armor.dm:40
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        slowdown = Dm.num(reset_fantasy_variable("slowdown", slowdown));
+        if (loc is mob wearer)
+            await wearer.update_equipment_speed_mods();
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
     // tg: code/modules/clothing/suits/armor.dm:29
     public override object Initialize(object mapload = null, params object[] __extra)
     {

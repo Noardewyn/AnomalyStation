@@ -39,13 +39,13 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 4 | 223 | 191 | 0 | 0 | 5 | 423 |
-| `live-partial.txt` rows | 30 | 155 | 29 | 0 | 0 | 0 | 214 |
-| `not-translated.md` rows | 28 | 384 | 180 | 0 | 367 | 0 | 959 |
+| `Dm.Deferred` sites | 2 | 223 | 191 | 0 | 0 | 5 | 421 |
+| `live-partial.txt` rows | 0 | 155 | 29 | 0 | 0 | 0 | 184 |
+| `not-translated.md` rows | 22 | 384 | 180 | 0 | 367 | 0 | 953 |
 | inert types of PORT-CHECKLIST rows, D356's items | 1 | 7 | 1 | 0 | 0 | 0 | 9 |
-| All | 63 | 769 | 401 | 0 | 367 | 5 | 1605 |
+| All | 25 | 769 | 401 | 0 | 367 | 5 | 1567 |
 
-Counted after LO1 to LO23 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO25 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
 even when it names several sites; a live-partial row is one proc. The A items left are in LO24 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
@@ -81,7 +81,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO20 | The world and effects: anomalies, hallucinations, lights, shuttles, cryo, bitrunning's domains (**done**, section 8) | 35 | 4 h | yes |
 | LO23 | The leftovers of the ported antagonists' systems (traitor, nukies, malf AI) (**done**, section 8) | 21 | 4 h | yes |
 | LO24 | The legacy skeleton stubs sweep | 2 rows (about 85 stubs) | 3 h | yes |
-| LO25 | Fantasy affixes | 39 | 3 h | yes |
+| LO25 | Fantasy affixes (**done**, section 8) | 39 | 3 h | yes |
 | LO26 | The fireman carry and the piggyback (D359) | 7 | 3 h | yes |
 | LO27 | The sleeper (D359, revising D216) | 3 | 3 h | yes |
 | LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself | 4 | 4 h | no |
@@ -1161,3 +1161,21 @@ user is gone still drains), DV880 (the No Escape black hole spawns at most once 
 `Crab17Tests` (3), `CollarBombTests` (3), `BrainwashingTests` (3), `AntagonistLeftoverItemsTests` (9), each with a sweep over the
 types made live; server `BrainwashSurgeryGameplayTests` (the directive typed into the surgery shows in the victim's window) and
 `Crab17GameplayTests` (the market drains a joined player's account, its overlays reach the client, the cash is printed).
+
+**LO25, fantasy affixes (2026-12-02).** The fantasy component is live (`datums/components/fantasy/` whole): an item's quality, rolled
+by tg's weights or given, raises or lowers its force, throw force, wound bonuses and tool speed through `modify_fantasy_variable`
+(`items.dm:1851-1895`), puts +N or -N after its name, and its affixes add words and components: the 9 prefixes (with the igniter, soul
+stealer and chain lightning they need) and the 11 suffixes (with the summoning, MIRV and curse of polymorph components, the curse
+announcement and its outline, the slow-click element and its status effect). A mythril item rolls its own and keeps its bonuses
+against other magic (`basemats.dm:541`, `:547`); the cosmetic suffix's glow (`unusual_effect`, particles at +15) and the curses'
+outlines are drawn by the client. Every item's own bonuses are live: storage's slots and sizes, the grenade base's blast with C4's, the
+flashbang's and hypnotic grenade's range, the chem grenade's threat scale, the clusterbuster's count, the gloves' conductivity, the
+handcuffs' speed, the armor's slowdown (its wearer is updated at once), the containers' volume,
+the mop's speed and the magic guns' charges; the ID card's (and the other items' that came before) were translated already. tg's
+quirks are kept: storage's -15 branch is never reached after the -10 one, venomous', the curses' and the insulated gloves'
+`RemoveElement` without arguments leave the venom, re-announce and keep the gloves' fishing malus, the curse announcement puts "The" before an improper name, the click-delay slows stack.
+DV886 (the bane suffix's check as a callback) and DV887 (summoning picks only written mobs, as DV25). The dev command `fantasy WHO|ID|X
+Y Z QUALITY [AFFIX]` stands in for the admin's Add Fantasy Affix. Left (section 281): that view variables entry and the wizard's RPG
+loot event; the curse of polymorph's transformation waits for the wabbajack (section 266). Tests: core `FantasyAffixTests` (11),
+`FantasySuffixTests` (10), `FantasyItemBonusTests` (11, with tg's unit test `modify_fantasy_variable` over the item types that
+declare their own bonuses); server `DevCommandTests`.

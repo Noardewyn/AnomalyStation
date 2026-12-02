@@ -31,8 +31,7 @@ internal static class VarBlockLeaves
         // inert (D112) and their init skips both leaves (types-converter.md 7), so their rows are gone. A package that makes
         // one of them live adds its row back while its leaf is untranslated.
         // The mythril coin's and sheet's material, and the slot machine's first Initialize, which makes one of every coin
-        // (slotmachine.dm:99-102), reach a mythril item's fantasy affixes (basemats.dm:541): a deferred leaf (not-translated.md
-        // section 1), no runtime, so their rows are gone.
+        // (slotmachine.dm:99-102), reach a mythril item's fantasy affixes (basemats.dm:541), translated since: no rows.
     };
 
     /// <summary>

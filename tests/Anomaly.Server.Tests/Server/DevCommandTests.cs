@@ -269,6 +269,17 @@ public class DevCommandTests
         Assert.Equal((DevVerb.Greyscale, "#42"), (gr2.Verb, gr2.Who));
         Assert.False(DevCommandLine.TryParse("greyscale me red", out _, out _));
         Assert.False(DevCommandLine.TryParse("greyscale #ffffff", out _, out _));
+        // tg's admin Add Fantasy Affix: on a held item or a thing by id, or on the item on top of a tile
+        Assert.True(DevCommandLine.TryParse("fantasy me -5 Curse_Of_Hunger", out DevCommand fa, out _));
+        Assert.Equal((DevVerb.Fantasy, "me", -5f, "curse_of_hunger"), (fa.Verb, fa.Who, fa.Number, fa.Mode));
+        Assert.True(DevCommandLine.TryParse("enchant #42 3", out DevCommand fa2, out _));
+        Assert.Equal((DevVerb.Fantasy, "#42", 3f, (string)null), (fa2.Verb, fa2.Who, fa2.Number, fa2.Mode));
+        Assert.True(DevCommandLine.TryParse("fantasy 3 6 1 15 cosmetic_suffixes", out DevCommand fa3, out _));
+        Assert.Equal((DevVerb.Fantasy, 3, 6, 1, 15f, "cosmetic_suffixes"), (fa3.Verb, fa3.X.Value, fa3.Y.Value, fa3.Z.Value, fa3.Number, fa3.Mode));
+        Assert.False(DevCommandLine.TryParse("fantasy me", out _, out _));
+        Assert.False(DevCommandLine.TryParse("fantasy me lots", out _, out _));
+        Assert.False(DevCommandLine.TryParse("fantasy 3 6 15", out _, out _));
+        Assert.False(DevCommandLine.TryParse("fantasy me 5 ../x", out _, out _));
         // the owner's mount tool (2026-10-30, DV56): a side of a wall
         Assert.True(DevCommandLine.TryParse("mount #42 3 4 2 EAST", out DevCommand mo, out _));
         Assert.Equal((DevVerb.Mount, "#42", 3, 4, 2, "east"), (mo.Verb, mo.Who, mo.X.Value, mo.Y.Value, mo.Z.Value, mo.Mode));

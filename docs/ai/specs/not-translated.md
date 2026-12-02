@@ -35,7 +35,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/game/world.dm:163` | `ConfigLoaded`: `load_poll_data()`, the player polls (database) | `ConfigLoaded` | M10 | `game/world.cs` |
 | `code/game/world.dm:263` | `SetupLogs`: `log_runtime(GLOB.revdata.get_log_message())`, the commit info for the runtime log (`/datum/getrev`) | `SetupLogs` | M10 | `game/world.cs` |
 | `code/controllers/subsystem/air.dm:217` | `fire`: SStgui.update_uis(SSair): the admin atmos control panel (tgui, M10) | `fire` | M10 (tgui) | `controllers/subsystem/air.cs` |
-| `code/datums/materials/basemats.dm:541`, `:547` | a mythril item's fantasy affixes (`AddComponent(/datum/component/fantasy)`, `TRAIT_INNATELY_FANTASTICAL_ITEM`): nothing reads an affix | a mythril coin's or sheet's Initialize; the first slot machine of a world makes one of every coin (`slotmachine.dm:99-102`); Lavaland's greed ruin holds a mythril coin | the fantasy component (a leftover, D356) | `datums/materials/basemats.cs` |
 | `code/modules/tgui/external.dm:107` | `/datum/ui_act` "change_ui_state": writes the tgui layout preference (the preferences are not translated: a window's layout choice is not kept) | any window's layout toggle (no translated interface has one) | M9 (the preferences) | `modules/tgui/external.cs` |
 | `code/controllers/subsystem/air.dm:456` | `expand_pipeline`: the mapping log of pipes stacked into one pipenet (AREACOORD, M10) | `expand_pipeline` | M10 (the mapping log) | `controllers/subsystem/air.cs` |
 | `code/controllers/subsystem/air.dm:609` | `log_active_turfs`: the per-level mapping log and SSblackbox feedback of roundstart active turfs (M10) | `log_active_turfs` | M10 | `controllers/subsystem/air.cs` |
@@ -783,8 +782,8 @@ name-wide V3 rule had made it a `Type`. Leaves:
 
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
-| `code/game/objects/items/handcuffs.dm` | `apply_fantasy_bonuses`, `remove_fantasy_bonuses` of the handcuffs, `vv_edit_var` of the cable restraints (live-partial stubs) | the fantasy component, the admin variable editor | M10+ | (generated stubs) |
-| `code/game/objects/items/weaponry/melee/baton.dm` | `apply_fantasy_bonuses`, `remove_fantasy_bonuses`, `add_stealing_item_objective` of the batons (live-partial stubs) | the fantasy component, an item's examine, the traitors' objectives | M10+ | (generated stubs) |
+| `code/game/objects/items/handcuffs.dm` | `vv_edit_var` of the cable restraints (a live-partial stub; the handcuffs' fantasy bonuses are translated, leftovers LO25) | the admin variable editor | M10+ | (generated stubs) |
+| `code/game/objects/items/weaponry/melee/baton.dm` | `add_stealing_item_objective` of the batons (live-partial stubs; their fantasy bonuses are translated) | an item's examine, the traitors' objectives | M10+ | (generated stubs) |
 
 ## 47. The gun core, the energy guns, the pins and the recharger left for later (M7x slice B)
 
@@ -922,7 +921,6 @@ the living's container flags, the item's `doMove` out of an inventory (`items.dm
 
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
-| `code/modules/reagents/reagent_containers.dm` (`apply_fantasy_bonuses`, `remove_fantasy_bonuses`; the syringe gun's came with gaps GU1) | fantasy affixes (live-partial stubs) | a fantasy affix | M10 | (generated) |
 | `code/modules/reagents/reagent_containers/syringes.dm:29` | `Initialize`: the `dart_insert` component (`Dm.Deferred`) | a syringe in a foam dart | toys, later | `syringes.cs:26` |
 | `code/modules/reagents/reagent_containers/pill.dm:401` | `on_consumption`: the maintenance pill score (`Dm.Deferred`) | a maintenance pill swallowed | M10 (achievements) | `pill.cs:276` |
 | `code/modules/reagents/reagent_containers/spray.dm:144`, `:147` | the Empty Spray Bottle verb and its `tgui_alert` (`Dm.NotTranslated`) | the verb | M9 (verbs) | `spray.cs:185`, `:194` |
@@ -1337,7 +1335,6 @@ What is left, by topic (about the number of sites):
 |---|---|---|---|
 | admin tooling: view variables and map saving, the admin verbs and panels, debug items | 226 | M10+ (section 83: the console commands stand in) | the machines' and items' files, `Generated/LivePartial/*.g.cs` |
 | antagonists, objectives, the uplink, the blob, the wizard | 27 | the alpha (ROADMAP section 9) | their sites |
-| fantasy affixes | 16 | M10+ | the items' rows |
 | round statistics, achievements, medals, persistence, playtime | 16 | M10+ | `blackbox.cs`, `supermatter.cs`, `_job.cs` |
 | moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, section 221) | 11 | M10+ | `living.cs`, `death.cs`, `observer.cs` |
 | shuttle consoles and navigation computers, shuttle construction, the goggles' shuttle view | 8 | M10+ (DV188-DV190) | `airlock.cs`, `poddoor.cs`, `_open.cs`, `engine_goggles.cs` |
@@ -1692,11 +1689,10 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `modules/mob/living/basic/bots/medbot/medbot.dm:478` | the nukie medbot's tactical map (the research upgrades since silicons SI3) | nuke ops | the nuke ops | `medbot/medbot.cs` |
-| `game/objects/items/mop.dm:30` | the mop's fantasy bonuses (the cleaning skill's speed and experience came with gaps SL1, section 221) | a fantasy-affixed mop | with the fantasy affixes | `game/objects/items/mop.cs` |
 | `modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/cooldown_action.dm:80` | the action button's maptext (a shortcut's prefix, the seconds left): the client's bar draws no maptext | a player bot's bar | M10+ | `bot_announcement.cs` |
 | `medbot.dm:220`, `:223` | the medbot's emissive overlays (DV12) | a medbot | none | `medbot/medbot.cs` |
 | `modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and ghost control's logs | admin logs | | M10+ | the mirror files |
-| live-partial rows of section "Gaps C3" | the cleanbot's `vv_edit_var`, the ninja's `ninjadrain_act`, the mop's fantasy bonuses | admin tooling, antagonists | M10+ | (generated stubs) |
+| live-partial rows of section "Gaps C3" | the cleanbot's `vv_edit_var`, the ninja's `ninjadrain_act` (the mop's fantasy bonuses are translated, leftovers LO25) | admin tooling, antagonists | M10+ | (generated stubs) |
 
 ## 110. Vermin, space fauna and farm animals (C4, D298)
 
@@ -1736,7 +1732,7 @@ Package J4 makes live the detective's work (`modules/detectivework/` whole, the 
 | `game/objects/structures/detectiveboard.dm:107` | an evidence photo's picture in the window (`browse_rsc` of the photo's image into a tgui window: the client's tgui pictures take no browse_rsc names yet; the card shows its name and description) | a photo on the board | with the tgui pictures' browse_rsc names | `game/objects/structures/detectiveboard.cs` |
 | `code/modules/photography/photos/album.dm:20`, `:45`, `:50`, `:75` | albums kept between rounds (`SSpersistence.photo_albums_database`, `load_photo_from_disk`): a picture has no image yet | a photo in an album | with the camera's image | `modules/photography/photos/album.cs` |
 | `code/modules/clothing/masks/hailer.dm:64` | the hailer mask's voice filter, an ffmpeg filter graph: the client plays filter graphs plain (DV262) | speaking through it | when filter graphs are rebuilt | `modules/clothing/masks/hailer.cs` |
-| live-partial rows of section "Gaps J4" | the traitor's steal objectives, the fantasy grenade bonuses, the megaphone's suicide (the screentips are translated, leftovers LO3) | their systems | M10+ | generated stubs |
+| live-partial rows of section "Gaps J4" | the traitor's steal objectives, the megaphone's suicide (the grenades' fantasy bonuses are translated, leftovers LO25) (the screentips are translated, leftovers LO3) | their systems | M10+ | generated stubs |
 
 ## 113. The last creatures (C6, D298)
 
@@ -1924,7 +1920,6 @@ and flash, `machinery/launch_pad.dm` with the briefcase launchpad (`storage/brie
 | `icon2html` in the bomb's, training bomb's, wires', pizza bomb's and power fist's lines | the item's picture in the chat line | always | chat icons (section 76) | comments |
 | `syndicatebomb.dm:74` GLOB.active_cosmic_fields | a heretic's cosmic field defusing a bomb | the heretic | the heretics | GAP local |
 | `syndicatebomb.dm:687`, `:710` | tg reads `chosen_theme?.name` on a typepath (a runtime in tg): the dimensional core's examine line and balloon after a theme is picked are skipped | a dimensional core with a theme | tg's bug | guards |
-| the hypnotic grenade's fantasy bonuses (the screentips of the surplus sword, gun case, pizza, pizza box, earthcracker and jammer are translated, leftovers LO3) | | always | M10+ | live-partial rows |
 
 ## 131. The traitor and the uplink (syndicate A2, D316)
 
@@ -2270,7 +2265,7 @@ criminal check counts a missing record as wanted), and the mode button of the ma
 | `uplink_items/job.dm:41` | the organic capital disturbance virus's `force_event` of the bureaucratic error event: the round events are not ported, so the entry stays hidden (section 131) | the head of personnel's and quartermaster's uplink | the round events | `uplink_items/job.cs` |
 | `uplink_items/job.dm:88`, `:280` | the syndicate MMI (the silicons) and the clown car (the vehicles): out of this campaign (the owner), their entries stay hidden (the springlock module's is sold since gaps MO2) | those jobs' uplinks | their campaigns | (generated) |
 | live-partial rows of section "Syndicate G4a" | the DNA injector's `vv_edit_var` (the variable editor, D275; the baguette's screentips are translated, leftovers LO3) | an admin's var edit | M10+ | the generated stubs |
-| live-partial rows of section "Syndicate G4b" | the fantasy affixes of the magic guns (the reagent gun's came with gaps GU1), the magic gun's `vv_edit_var` (the variable editor, D275); the transfer valve's screentips are translated (leftovers LO3) | an admin's var edit or event item | M10+ | the generated stubs |
+| live-partial rows of section "Syndicate G4b" | the magic gun's `vv_edit_var` (the variable editor, D275; the magic guns' fantasy bonuses are translated, leftovers LO25); the transfer valve's screentips are translated (leftovers LO3) | an admin's var edit or event item | M10+ | the generated stubs |
 | `pneumatic_cannon.dm:86` | the pie cannon's hold-to-fire (`CanItemAutoclick` is translated, but the host sends no mouse down, so tg's autoclick never starts): it fires one pie per click | holding the trigger | the autoclick (full-auto weapons) | `pneumatic_cannon.cs` |
 | `transfer_valve.dm:276` | a heretic's cosmic field that keeps the valve shut (`GLOB.active_cosmic_fields` not declared; `Dm.Deferred`, as the grenade's) | opening the valve near one | the heretics (antagonists) | `transfer_valve.cs` |
 | `his_grace.dm:316` | the ascension achievement (`give_award`, the achievements) (`Dm.Deferred`; the ghosts' alert of an awakened His Grace since gaps E1a) | His 25th soul | the achievements | `his_grace.cs` |
@@ -2757,9 +2752,8 @@ client's NtosPay, AccountingConsole, BankMachine and HoloPay windows.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `basemats.dm:541`, `:547` | (a deferred leaf since 2026-11-27, section 1) a mythril item's fantasy affixes (`/datum/component/fantasy`): a mythril coin's Initialize reaches the not-translated leaf, and so does a mythril sheet's (gaps SK1) and the first slot machine's of a world, which makes one of every coin to learn their values (`slotmachine.dm:99-102`, gaps RC1) | a mythril coin or sheet; a slot machine | the fantasy affixes | `datums/materials/basemats.cs` |
 | `account.dm:253-290` | the bank card's picture before its chat line (`icon2html`, chat icons) | every card message | chat icons (section 76) | `modules/economy/account.cs` |
-| `cards_ids.dm:134`, `:704`, `:1034` | the card's fantasy bonuses, its admin var edits and the honorific toggle (`item_ctrl_click`) | — | the fantasy affixes, admin tooling, the honorifics | `game/objects/items/cards_ids.cs` |
+| `account.dm:120-139` | the CRAB-17's drain (`/obj/structure/checkoutmachine`: `dumpeet` and `stop_dump` are translated, the machine is inert) | a traitor's CRAB-17 | the traitor's uplink items | `modules/economy/account.cs` |
 
 ## 168. Cargo with the economy (gaps P4b, D327)
 
@@ -3588,7 +3582,6 @@ Leaves:
 | `guns/ballistic/rifle.dm:449-470` | the enchanted rifle of the wizard's arcane barrage | the wizard's spell | the wizard (D333) | (generated) |
 | `guns/ballistic/shotgun.dm:121-190` | the cycler shotgun (`automatic/dual_tube`, its bounty and deadly kinds) | the fugitive hunters, the spy's uplink | the antagonists (D333) | (generated) |
 | `projectile/beams.dm:430` | the abductors' alien shrink bolt (a var block under the inert magic bolts) | the abductors' shrink ray | the abductors (D333) | (generated) |
-| `game/objects/items.dm:1851`, `:1868` | `modify_fantasy_variable`, `reset_fantasy_variable` (skeletons): the guns' fantasy bonuses are translated and call them | the fantasy component (inert) | M10+ | `game/objects/items.cs` |
 | `capture_the_flag/ctf_equipment.dm`, `awaymissions/mission_code/stationCollision.dm:51-60`, `awaymissions/cold_stuff.dm:28-33`, `heretic/items/hunter_rifle.dm`, `heretic_gateway_guns.dm`, `cult/cult_items.dm`, `abductor_items.dm:237-250` | the guns defined outside `modules/projectiles` (22 CTF guns, the away missions' four, the heretics', the cult's and the abductors' guns with the abductor pin; the psyker chaplain's revolver is live with the chapel, section 244, the crossbreeds' blood chiller with section 243) | capture the flag, the away missions, the antagonists | with those packages (the antagonists: D333) | (generated) |
 
 ## 216. Devices, implants, the RCD family and the disks (gaps DV2, D333)
@@ -4742,6 +4735,7 @@ hypospray live. What is left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `other_reagents.dm:3611` | polyjuice's random transformation: `/mob/living/proc/wabbajack` (`living.dm:1489`, 268 lines, the staff of change's polymorph into a random mob) is not translated (`Dm.Deferred`) | polyjuice past its cycle | the wizard (D333) | `reagents/other_reagents.cs` |
+| `components/curse_of_polymorph.dm:35` | the curse of polymorph's transformation (the fantasy suffix "curse of polymorph" and the wizard's curse): wearing the cursed item drops it, then calls the same untranslated `wabbajack` (`living.dm:1489`), whose stub reports a runtime | a cursed item worn | the wizard (D333) | `components/curse_of_polymorph.cs` |
 | `status_effects/debuffs/choke.dm:220` | the Heimlich's samaritan achievement (`give_award`, `Dm.Deferred`) | saving a choking player | the achievements (D333) | `datums/status_effects/debuffs/choke.cs` |
 
 
@@ -4789,6 +4783,21 @@ storages with numerical stacking show). Found done already: the crate mimic's
 loot, the puzzle plates, the table slam signals (`elements/table_smash.dm` sends them), and the snail shell, the music tape box and the
 Easter basket among the storage types outside `items/storage/`. Left, each waiting for its owner:
 | `spells/spell_types/touch/duffelbag_curse.dm` | the wizard's Bestow Cursed Duffel Bag spell and its touch hand (the bag it conjures is live) | a wizard's spellbook | the wizard (D333) | (generated, inert) |
-| `components/fantasy/suffixes.dm:194-220` | the fantasy affix "of hunger", which gives an item the curse of hunger (the curse is live) | a fantasy item | the fantasy component | (generated, inert) |
 | `datums/storage/subtypes/pockets.dm:220-235`, `heretic/items/unfathomable_curio.dm` | the void cloak's pockets and the heretic's curio belt | a heretic | the heretic (D333) | (generated, inert) |
 | `quirks/positive_quirks/poster_boy.dm:15-30` | the poster boy's box of posters (`add_quirk_posters`) | the Poster Boy quirk | the quirks (D359) | (generated, inert) |
+
+## 281. Fantasy affixes left (leftovers LO25, D358)
+
+Translated: the fantasy component (`datums/components/fantasy/_fantasy.dm`, `affix.dm`, `prefixes.dm` and `suffixes.dm` whole: the
+quality, the 9 prefixes and 11 suffixes), the item's `modify_fantasy_variable`, `reset_fantasy_variable` and base bonuses
+(`items.dm:1851-1895`), the mythril material's affix (`basemats.dm:541`, `:547`), the dependencies the affixes reach (the igniter,
+soul stealer, summoning, MIRV and curse of polymorph components, the chain lightning, curse announcement and slow-click elements),
+and every item's own `apply_fantasy_bonuses` and `remove_fantasy_bonuses` (storage, the grenade base with C4, the flashbang, the chem
+grenade, the clusterbuster and the hypnotic grenade, the gloves and insulated gloves, the handcuffs, the armor, the reagent
+containers, the mop and the magic guns); tg's unit test `modify_fantasy_variable.dm` runs on the item types that declare their own
+bonuses (FantasyItemBonusTests). The dev command `fantasy` (DevCommandLine) stands in for the admin's Add Fantasy Affix. Left:
+
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `game/objects/items.dm:487-538` | the view variables menu's Add Fantasy Affix on an item (`VV_HK_ADD_FANTASY_AFFIX`); the dev command `fantasy` does the same | an admin's view variables | 2: admin (view variables) | `game/objects/items.cs` (not declared) |
+| `modules/events/wizard/rpgloot.dm` | the RPG loot event (every item gets a random fantasy component) and its upgrade scroll | the wizard's summon events | the wizard (D333) | (generated, inert) |

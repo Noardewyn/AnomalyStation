@@ -16,6 +16,25 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/reagents/reagent_containers.dm:1
 public partial class obj_item_reagent_containers : obj_item
 {
+
+    // tg: code/modules/reagents/reagent_containers.dm:61
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        if (reagents != null)
+            ((datum_reagents)reagents).maximum_volume = Dm.num(modify_fantasy_variable("maximum_volume", ((datum_reagents)reagents).maximum_volume, Dm.num(bonus) * 10, minimum: 5));
+        volume = Dm.num(modify_fantasy_variable("maximum_volume_beaker", volume, Dm.num(bonus) * 10, minimum: 5));
+    }
+
+    // tg: code/modules/reagents/reagent_containers.dm:67
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        if (reagents != null)
+            ((datum_reagents)reagents).maximum_volume = Dm.num(reset_fantasy_variable("maximum_volume", ((datum_reagents)reagents).maximum_volume));
+        volume = Dm.num(reset_fantasy_variable("maximum_volume_beaker", volume));
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
     // tg: code/modules/reagents/reagent_containers.dm:73
     public override object Initialize(object mapload = null, params object[] __extra)
     {

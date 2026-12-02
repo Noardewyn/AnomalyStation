@@ -473,9 +473,9 @@ public partial class datum_element_caseless
     }
 }
 
-// tg: code/datums/elements/chain_lightning_attack.dm:3
-[DmPath("/datum/element/chain_lightning_attack"), DmGeneratedOnly, DmInert]
-public partial class datum_element_chain_lightning_attack : datum_element
+// tg: code/datums/elements/chain_lightning_attack.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/chain_lightning_attack")]
+public partial class datum_element_chain_lightning_attack
 {
     public object shock_damage; // tg: code/datums/elements/chain_lightning_attack.dm:6
     public object shock_range; // tg: code/datums/elements/chain_lightning_attack.dm:8
@@ -638,9 +638,9 @@ public partial class datum_element_cuffsnapping
 [DmPath("/datum/element/cult_eyes"), DmGeneratedOnly, DmInert]
 public partial class datum_element_cult_eyes : datum_element { }
 
-// tg: code/datums/elements/curse_announcement.dm:9
-[DmPath("/datum/element/curse_announcement"), DmGeneratedOnly, DmInert]
-public partial class datum_element_curse_announcement : datum_element
+// tg: code/datums/elements/curse_announcement.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/element/curse_announcement")]
+public partial class datum_element_curse_announcement
 {
     public object announcement_message; // tg: code/datums/elements/curse_announcement.dm:12
     public object filter_color; // tg: code/datums/elements/curse_announcement.dm:14
@@ -2155,9 +2155,9 @@ public partial class datum_element_slapcrafting
     }
 }
 
-// tg: code/datums/elements/slow_target_click_cd_attack.dm:3
-[DmPath("/datum/element/slow_target_click_cd_attack"), DmGeneratedOnly, DmInert]
-public partial class datum_element_slow_target_click_cd_attack : datum_element
+// tg: code/datums/elements/slow_target_click_cd_attack.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/slow_target_click_cd_attack")]
+public partial class datum_element_slow_target_click_cd_attack
 {
     public object reduction; // tg: code/datums/elements/slow_target_click_cd_attack.dm:6
 

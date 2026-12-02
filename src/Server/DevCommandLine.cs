@@ -285,6 +285,12 @@ public enum DevVerb : byte
     /// "Modify greyscale colors" menu does when it applies: the thing with that id, or the item in WHO's active hand. COLOURS is
     /// tg's colour string, <c>#rrggbb</c> once per colour of the thing's config.</summary>
     Greyscale,
+
+    /// <summary><c>fantasy WHO|ID QUALITY [AFFIX]</c> or <c>fantasy X Y Z QUALITY [AFFIX]</c> adds tg's fantasy component to an item, as
+    /// tg's admin "Add Fantasy Affix" (items.dm:494) does: the thing with that id, the item in WHO's active hand, or the item on top of
+    /// the tile. AFFIX names a /datum/fantasy_affix subtype (curse_of_hunger, cosmetic_suffixes, ...); without one the component rolls
+    /// its affixes as the RPG loot event does. QUALITY is the +N or -N after the name.</summary>
+    Fantasy,
 }
 
 /// <summary>A parsed dev command; the fields a verb does not use are default.</summary>
@@ -984,6 +990,24 @@ public static class DevCommandLine
                 command = new DevCommand(verb, w[1], Mode: w[2].ToLowerInvariant());
                 return true;
             }
+            case DevVerb.Fantasy:
+            {
+                usage = "usage: fantasy WHO|ID QUALITY [AFFIX] | fantasy X Y Z QUALITY [AFFIX]";
+                int at = Coordinate(w.Length > 1 ? w[1] : "", out _) ? 4 : 2;
+                if (w.Length != at + 1 && w.Length != at + 2) return Fail(usage, out error);
+                if (!int.TryParse(w[at], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int quality) || Math.Abs(quality) > 100)
+                    return Fail("the quality is a whole number from -100 to 100", out error);
+                string affix = w.Length == at + 2 ? w[at + 1].ToLowerInvariant() : null;
+                if (affix != null && !Regex.IsMatch(affix, "^[a-z_]+$")) return Fail(usage, out error);
+                if (at == 2)
+                {
+                    command = new DevCommand(verb, w[1], Number: quality, Mode: affix);
+                    return true;
+                }
+                if (!TryCoordinates(w, 1, out int? fx, out int? fy, out int? fz, out error)) return false;
+                command = new DevCommand(verb, X: fx, Y: fy, Z: fz, Number: quality, Mode: affix);
+                return true;
+            }
             case DevVerb.Delete:
             {
                 usage = "usage: delete WHO|ID | delete X Y [Z]";
@@ -1299,6 +1323,7 @@ public static class DevCommandLine
             case "ceiling": verb = DevVerb.Ceiling; return true;
             case "rotate": case "rot": verb = DevVerb.Rotate; return true;
             case "greyscale": case "recolor": verb = DevVerb.Greyscale; return true;
+            case "fantasy": case "enchant": verb = DevVerb.Fantasy; return true;
             case "mount": verb = DevVerb.Mount; return true;
             case "mobinfo": verb = DevVerb.MobInfo; return true;
             case "air": verb = DevVerb.Air; return true;

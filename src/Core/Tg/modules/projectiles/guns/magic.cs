@@ -15,6 +15,25 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/projectiles/guns/magic.dm:2
 public partial class obj_item_gun_magic : obj_item_gun
 {
+
+    // tg: code/modules/projectiles/guns/magic.dm:42
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        recharge_rate = Dm.num(modify_fantasy_variable("recharge_rate", recharge_rate, -Dm.num(bonus), minimum: 1));
+        max_charges = Dm.num(modify_fantasy_variable("max_charges", max_charges, bonus));
+        charges = Dm.num(modify_fantasy_variable("charges", charges, bonus));
+    }
+
+    // tg: code/modules/projectiles/guns/magic.dm:48
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        recharge_rate = Dm.num(reset_fantasy_variable("recharge_rate", recharge_rate));
+        max_charges = Dm.num(reset_fantasy_variable("max_charges", max_charges));
+        charges = Dm.num(reset_fantasy_variable("charges", charges));
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
     // The first definition of Initialize (tg defines it twice on this type; the second's ..() calls this one, rules 2.5).
     // tg: code/modules/projectiles/guns/magic.dm:38
     public virtual object Initialize__d0(object mapload = null, params object[] __extra)

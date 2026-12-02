@@ -29,6 +29,21 @@ public partial class obj_item_restraints : obj_item
 // tg: code/game/objects/items/handcuffs.dm:33
 public partial class obj_item_restraints_handcuffs : obj_item_restraints
 {
+
+    // tg: code/game/objects/items/handcuffs.dm:68
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        handcuff_time = Dm.num(modify_fantasy_variable("handcuff_time", handcuff_time, -Dm.num(bonus) * 2, minimum: 0.3f * SECONDS));
+    }
+
+    // tg: code/game/objects/items/handcuffs.dm:72
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        handcuff_time = Dm.num(reset_fantasy_variable("handcuff_time", handcuff_time));
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
     // tg: code/game/objects/items/handcuffs.dm:80
     [DmParams("target_mob", "user")]
     public override async DmTask<object> attack__proc(mob_living target_mob = null, mob_living user = null, DmList modifiers = null, object attack_modifiers = null, params object[] __extra)

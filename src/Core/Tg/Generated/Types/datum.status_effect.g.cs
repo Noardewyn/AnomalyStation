@@ -286,9 +286,9 @@ public partial class datum_status_effect_organ_set_bonus_strongarm
     }
 }
 
-// tg: code/datums/elements/slow_target_click_cd_attack.dm:30
-[DmPath("/datum/status_effect/cd_slow"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_cd_slow : datum_status_effect
+// tg: code/datums/elements/slow_target_click_cd_attack.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/cd_slow")]
+public partial class datum_status_effect_cd_slow
 {
     public object reduction; // tg: code/datums/elements/slow_target_click_cd_attack.dm:36
     public Type source; // tg: code/datums/elements/slow_target_click_cd_attack.dm:38

@@ -11,50 +11,6 @@ using Anomaly.Core.Kernel;
 
 namespace Anomaly.Core.Tg;
 
-// tg: code/modules/clothing/gloves/_gloves.dm:2
-public partial class obj_item_clothing_gloves
-{
-    // tg: code/modules/clothing/gloves/_gloves.dm:30
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override DmTask apply_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/modules/clothing/gloves/_gloves.dm:30", "apply_fantasy_bonuses: fantasy affixes (M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/clothing/gloves/_gloves.dm:34
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override DmTask remove_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/modules/clothing/gloves/_gloves.dm:34", "remove_fantasy_bonuses: fantasy affixes (M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/modules/clothing/gloves/insulated.dm:7
-public partial class obj_item_clothing_gloves_color_yellow
-{
-    // tg: code/modules/clothing/gloves/insulated.dm:23
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override DmTask apply_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/modules/clothing/gloves/insulated.dm:23", "apply_fantasy_bonuses: fantasy affixes (M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/clothing/gloves/insulated.dm:28
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override DmTask remove_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/modules/clothing/gloves/insulated.dm:28", "remove_fantasy_bonuses: fantasy affixes (M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/modules/clothing/head/hardhat.dm:207
 public partial class obj_item_clothing_head_utility_hardhat_welding_atmos
 {
@@ -85,28 +41,6 @@ public partial class obj_item_clothing_head_soft
     public virtual DmTask __gvb_flipcap(DmList structured_args = null)
     {
         Dm.Deferred("code/modules/clothing/head/soft_caps.dm:24", "__gvb_flipcap: the Flip cap verb (verbs, M10+); the alt-click flips the cap (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/modules/clothing/suits/armor.dm:2
-public partial class obj_item_clothing_suit_armor
-{
-    // tg: code/modules/clothing/suits/armor.dm:33
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7x
-    [DmGeneratedStub]
-    public override DmTask apply_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/modules/clothing/suits/armor.dm:33", "apply_fantasy_bonuses: the fantasy component (admin tooling) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/clothing/suits/armor.dm:40
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7x
-    [DmGeneratedStub]
-    public override DmTask remove_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/modules/clothing/suits/armor.dm:40", "remove_fantasy_bonuses: the fantasy component (admin tooling) (M10+)");
         return DmTask.CompletedTask;
     }
 }
@@ -188,24 +122,6 @@ public partial class obj_item_gun_energy
 // tg: code/modules/projectiles/guns/magic.dm:2
 public partial class obj_item_gun_magic
 {
-    // tg: code/modules/projectiles/guns/magic.dm:42
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override DmTask apply_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/modules/projectiles/guns/magic.dm:42", "apply_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/projectiles/guns/magic.dm:48
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override DmTask remove_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/modules/projectiles/guns/magic.dm:48", "remove_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
     // tg: code/modules/projectiles/guns/magic.dm:167
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
     [DmGeneratedStub]
@@ -213,50 +129,6 @@ public partial class obj_item_gun_magic
     {
         Dm.Deferred("code/modules/projectiles/guns/magic.dm:167", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
         return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/storage/storage.dm:2
-public partial class obj_item_storage
-{
-    // tg: code/game/objects/items/storage/storage.dm:65
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override DmTask apply_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/storage.dm:65", "apply_fantasy_bonuses: fantasy affixes (M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/game/objects/items/storage/storage.dm:82
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override DmTask remove_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/game/objects/items/storage/storage.dm:82", "remove_fantasy_bonuses: fantasy affixes (M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/modules/reagents/reagent_containers.dm:2
-public partial class obj_item_reagent_containers
-{
-    // tg: code/modules/reagents/reagent_containers.dm:61
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask apply_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/modules/reagents/reagent_containers.dm:61", "apply_fantasy_bonuses: fantasy affixes (M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/reagents/reagent_containers.dm:67
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask remove_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/modules/reagents/reagent_containers.dm:67", "remove_fantasy_bonuses: fantasy affixes (M10+) (M10+)");
-        return DmTask.CompletedTask;
     }
 }
 
@@ -270,144 +142,6 @@ public partial class obj_item_book_manual_wiki
     {
         Dm.Deferred("code/game/objects/items/wiki_manuals.dm:49", "display_content: the wiki page in a browser window; the client has no web view (no wikiurl is configured either) (M10+)");
         return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/game/objects/items/grenades/_grenade.dm:5
-public partial class obj_item_grenade
-{
-    // tg: code/game/objects/items/grenades/_grenade.dm:79
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public override DmTask apply_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/_grenade.dm:79", "apply_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/game/objects/items/grenades/_grenade.dm:83
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public override DmTask remove_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/_grenade.dm:83", "remove_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/game/objects/items/grenades/_grenade.dm:87
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public virtual void apply_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/_grenade.dm:87", "apply_grenade_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-    }
-
-    // tg: code/game/objects/items/grenades/_grenade.dm:97
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public virtual void remove_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/_grenade.dm:97", "remove_grenade_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-    }
-}
-
-// tg: code/game/objects/items/grenades/chem_grenade.dm:2
-public partial class obj_item_grenade_chem_grenade
-{
-    // tg: code/game/objects/items/grenades/chem_grenade.dm:43
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override void apply_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/chem_grenade.dm:43", "apply_grenade_fantasy_bonuses: the fantasy affix's grenade bonus (fantasy affixes are not ported) (M10+)");
-    }
-
-    // tg: code/game/objects/items/grenades/chem_grenade.dm:46
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override void remove_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/chem_grenade.dm:46", "remove_grenade_fantasy_bonuses: the fantasy affix's grenade bonus (fantasy affixes are not ported) (M10+)");
-    }
-}
-
-// tg: code/game/objects/items/grenades/clusterbuster.dm:9
-public partial class obj_item_grenade_clusterbuster
-{
-    // tg: code/game/objects/items/grenades/clusterbuster.dm:20
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override void apply_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/clusterbuster.dm:20", "apply_grenade_fantasy_bonuses: the fantasy affix's grenade bonus (fantasy affixes are not ported) (M10+)");
-    }
-
-    // tg: code/game/objects/items/grenades/clusterbuster.dm:24
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override void remove_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/clusterbuster.dm:24", "remove_grenade_fantasy_bonuses: the fantasy affix's grenade bonus (fantasy affixes are not ported) (M10+)");
-    }
-}
-
-// tg: code/game/objects/items/grenades/flashbang.dm:2
-public partial class obj_item_grenade_flashbang
-{
-    // tg: code/game/objects/items/grenades/flashbang.dm:15
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override void apply_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/flashbang.dm:15", "apply_grenade_fantasy_bonuses: the fantasy affix's grenade bonus (fantasy affixes are not ported) (M10+)");
-    }
-
-    // tg: code/game/objects/items/grenades/flashbang.dm:18
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override void remove_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/flashbang.dm:18", "remove_grenade_fantasy_bonuses: the fantasy affix's grenade bonus (fantasy affixes are not ported) (M10+)");
-    }
-}
-
-// tg: code/game/objects/items/grenades/hypno.dm:2
-public partial class obj_item_grenade_hypnotic
-{
-    // tg: code/game/objects/items/grenades/hypno.dm:10
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override void apply_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/hypno.dm:10", "apply_grenade_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-    }
-
-    // tg: code/game/objects/items/grenades/hypno.dm:13
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override void remove_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/hypno.dm:13", "remove_grenade_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-    }
-}
-
-// tg: code/game/objects/items/grenades/plastic.dm:2
-public partial class obj_item_grenade_c4
-{
-    // tg: code/game/objects/items/grenades/plastic.dm:34
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public override void apply_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/plastic.dm:34", "apply_grenade_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-    }
-
-    // tg: code/game/objects/items/grenades/plastic.dm:42
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public override void remove_grenade_fantasy_bonuses(object quality = null)
-    {
-        Dm.Deferred("code/game/objects/items/grenades/plastic.dm:42", "remove_grenade_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
     }
 }
 
@@ -450,28 +184,6 @@ public partial class obj_item_dnainjector
     }
 }
 
-// tg: code/game/objects/items/handcuffs.dm:34
-public partial class obj_item_restraints_handcuffs
-{
-    // tg: code/game/objects/items/handcuffs.dm:68
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7x
-    [DmGeneratedStub]
-    public override DmTask apply_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/game/objects/items/handcuffs.dm:68", "apply_fantasy_bonuses: the fantasy component (admin tooling) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/game/objects/items/handcuffs.dm:72
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7x
-    [DmGeneratedStub]
-    public override DmTask remove_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/game/objects/items/handcuffs.dm:72", "remove_fantasy_bonuses: the fantasy component (admin tooling) (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/game/objects/items/handcuffs.dm:202
 public partial class obj_item_restraints_handcuffs_cable
 {
@@ -503,28 +215,6 @@ public partial class obj_item_stock_parts_power_store_cell
     public virtual DmTask ninjadrain_charge(mob_living_carbon_human ninja = null, obj_item_mod_module_hacker hacking_module = null)
     {
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:333", "ninjadrain_charge: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/game/objects/items/mop.dm:2
-public partial class obj_item_mop
-{
-    // tg: code/game/objects/items/mop.dm:30
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask apply_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/game/objects/items/mop.dm:30", "apply_fantasy_bonuses: the enchanting's fantasy component (not ported) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/game/objects/items/mop.dm:34
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask remove_fantasy_bonuses(object bonus = null)
-    {
-        Dm.Deferred("code/game/objects/items/mop.dm:34", "remove_fantasy_bonuses: the enchanting's fantasy component (not ported) (M10+)");
         return DmTask.CompletedTask;
     }
 }

@@ -16,6 +16,19 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/objects/items/grenades/chem_grenade.dm:1
 public partial class obj_item_grenade_chem_grenade : obj_item_grenade
 {
+
+    // tg: code/game/objects/items/grenades/chem_grenade.dm:43
+    public override void apply_grenade_fantasy_bonuses(object quality = null)
+    {
+        threatscale = Dm.num(modify_fantasy_variable("threatscale", threatscale, Dm.num(quality) / 10));
+    }
+
+    // tg: code/game/objects/items/grenades/chem_grenade.dm:46
+    public override void remove_grenade_fantasy_bonuses(object quality = null)
+    {
+        threatscale = Dm.num(reset_fantasy_variable("threatscale", threatscale));
+    }
+
     // tg: code/game/objects/items/grenades/chem_grenade.dm:31
     public override object Initialize(object mapload = null, params object[] __extra)
     {

@@ -86,8 +86,6 @@
 
 ## P3 (M4a): storage, closets, crates
 # M4a P3: rows for Meta's closet, crate and storage item types (deconstruction M5, air M4b, resisting M9, admin M10; EMP translated in M7).
-/obj/item/storage	apply_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
-/obj/item/storage	remove_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
 
 ## P4 (M4a): tools, welder fuel, door, table and button acts
 # M4a P4: rows for the welder, the tools, the buttons and the assemblies (flamethrower M5, healing M6, igniting M4b,
@@ -154,12 +152,6 @@
 
 ## M5x slice 4: C4, the grenade base, the explosive wires and the list input
 # The grenade base and C4 made live (game/objects/items/grenades/_grenade.cs, plastic.cs); the explosive wires (datums/wires/explosive.cs).
-/obj/item/grenade	apply_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
-/obj/item/grenade	remove_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
-/obj/item/grenade	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
-/obj/item/grenade	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
-/obj/item/grenade/c4	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
-/obj/item/grenade/c4	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 
 ## M5x slice 5: the singularity
 # The singularity made live (modules/power/singularity/singularity.cs, datums/components/singularity.cs, SSsinguloprocess).
@@ -189,10 +181,6 @@
 ## M7 slice G1 (Meta's solars)
 /datum/controller/subsystem/sun	vv_edit_var	M10+	deferred	admin variable editing and map saving (the sun's azimuth edited in view variables moves it)
 ## M7 shocks slice (2026-10-20): the gloves turn live with the insulated ones (electrocute_mob reads their siemens_coefficient)
-/obj/item/clothing/gloves	apply_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
-/obj/item/clothing/gloves	remove_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
-/obj/item/clothing/gloves/color/yellow	apply_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
-/obj/item/clothing/gloves/color/yellow	remove_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
 
 ## M7 slice T1 (the electrical tool kit)
 
@@ -206,14 +194,10 @@
 ## M7 slice D172 (the pipes the rapid pipe dispenser dispenses: the pressure gate, the temperature gate, the temperature pump)
 ## M7 power monitor slice (S6, D162)
 ## M7x slice E (batons, flashes, restraints)
-/obj/item/restraints/handcuffs	apply_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
-/obj/item/restraints/handcuffs	remove_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
 /obj/item/restraints/handcuffs/cable	vv_edit_var	M10+	deferred	admin variable editing
 ## M7x slice B (gun core, energy guns, pins, recharger)
 /obj/item/gun/energy	ninjadrain_act	M10+	deferred	the ninja's power drain (antagonists, M10+)
 /obj/item/gun/energy	vv_edit_var	M10+	deferred	admin variable editing
-/obj/item/clothing/suit/armor	apply_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
-/obj/item/clothing/suit/armor	remove_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
 
 ## M7x slice C (ballistics: the base, revolvers, pistols, magazines)
 /obj/item/gun/ballistic	vv_edit_var	M10+	deferred	admin variable editing
@@ -229,8 +213,6 @@
 
 
 ## M8 slice C (reagent containers, syringes, pills, patches, medipens, sprays, medkits, blood packs, the IV drip, the syringe gun)
-/obj/item/reagent_containers	apply_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
-/obj/item/reagent_containers	remove_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
 /obj/effect/decal/chempuff	blob_act	M10+	deferred	blobs (M10+)
 
 ## M8x slice A (the cryo cell, its connector, cryoxadone and pyroxadone)
@@ -355,8 +337,6 @@
 /mob/living/basic/bot/cleanbot	vv_edit_var	M10+	deferred	admin variable editing
 /mob/living/basic/bot	ninjadrain_act	M10+	deferred	the ninja's draining gloves (antagonists)
 /mob/living/basic/bot/medbot	ninjadrain_act	M10+	deferred	the ninja's draining gloves (antagonists)
-/obj/item/mop	apply_fantasy_bonuses	M10+	deferred	the enchanting's fantasy component (not ported)
-/obj/item/mop	remove_fantasy_bonuses	M10+	deferred	the enchanting's fantasy component (not ported)
 
 ## Gaps C4 (D298): vermin, space fauna and farm animals
 /datum/component/mob_harvest	vv_edit_var	M10+	deferred	admin variable editing
@@ -371,8 +351,6 @@
 /datum/job/cook	award_service	M10+	deferred	the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1)
 
 ## Gaps J4 (D298): security and detective gear
-/obj/item/grenade/flashbang	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
-/obj/item/grenade/flashbang	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
 #
 # Gaps J5 (D298): the job gear of medical, science and engineering; not-translated.md section 114.
 /obj/item/clothing/suit/utility/fire	worn_overlays	M10+	deferred	the emissive stripe (DV12)
@@ -386,10 +364,6 @@
 # The reaction engine (the holder's reactions, the equilibria, the reaction datum, SSreagents), the foam fluids and do_foam, the
 # foam and smoke powder reactions, chem_splash, the smoke machine, the chem grenades, the clusterbusters and the gas crystals are
 # live; the procs they leave out:
-/obj/item/grenade/chem_grenade	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
-/obj/item/grenade/chem_grenade	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
-/obj/item/grenade/clusterbuster	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
-/obj/item/grenade/clusterbuster	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
 
 ## Lavaland L1 (D304): the level, lava and chasms
 /datum/material_container	vv_edit_var	M10+	deferred	admin variable editing and map saving
@@ -414,8 +388,6 @@
 
 
 ## Syndicate G2 (D316): the traitor's weapons and explosives; not-translated.md section 135.
-/obj/item/grenade/hypnotic	apply_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
-/obj/item/grenade/hypnotic	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 
 
 ## Syndicate A3 (D316): Dynamic, the round's mode
@@ -431,8 +403,6 @@
 ## Syndicate G3c (D316): the small syndicate items' systems (posters, bedsheets, the intelligence potion); not-translated.md section 136.
 
 ## Syndicate G4b (D316): the guns; not-translated.md section 137.
-/obj/item/gun/magic	apply_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
-/obj/item/gun/magic	remove_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 /obj/item/gun/magic	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 
 ## Syndicate G4a (D316): the small job items; not-translated.md section 137.

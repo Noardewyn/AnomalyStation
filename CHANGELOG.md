@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Fantasy affixes: mythril items roll a +N or -N quality and magic words in their name; cursed items show a coloured outline, great ones a glow.
 - Traitor gear: CRAB-17 crashes the market, the collar bomb, brainwashing, the syndiCard, supermatter sliver theft, the harpoon gun and the Ansem/SC.
 - Zoomed views (binoculars, scopes, farsight) see further; trade blockades strand the cargo shuttle; disco anomalies; domains' props and barmaid work.
 - Shots set off held grenades, rifles take bayonets, trapdoors drop people a level, and the living duffel bag and the spess knife arrive.

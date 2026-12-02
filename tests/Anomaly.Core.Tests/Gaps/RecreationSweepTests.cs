@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tests.Gaps;
 /// <summary>
 /// Every newly live recreation type made and deleted in a toy room: the arcade cabinets, the slot machines and their board, the
 /// roulette wheel and its beacon, the holodeck console, its effects and holographic items, the trading cards, packs, decks, binder,
-/// card holders, buttons and panel. Each is live, initializes, is deleted cleanly, and leaves no runtime but the slot machine's listed
-/// fantasy leaf of its mythril coin (VarBlockLeaves).
+/// card holders, buttons and panel. Each is live, initializes, is deleted cleanly, and leaves no runtime (the slot machine's mythril
+/// coin, VarBlockLeaves, gets its fantasy affix).
 /// </summary>
 public class RecreationSweepTests
 {

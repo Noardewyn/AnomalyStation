@@ -1341,9 +1341,9 @@ public partial class datum_component_curse_of_hunger
     public float current_health = 2; // tg: code/datums/components/curse_of_hunger.dm:21
 }
 
-// tg: code/datums/components/curse_of_polymorph.dm:7
-[DmPath("/datum/component/curse_of_polymorph"), DmGeneratedOnly, DmInert]
-public partial class datum_component_curse_of_polymorph : datum_component
+// tg: code/datums/components/curse_of_polymorph.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/component/curse_of_polymorph")]
+public partial class datum_component_curse_of_polymorph
 {
     public object polymorph_type; // tg: code/datums/components/curse_of_polymorph.dm:7
 }
@@ -2296,9 +2296,9 @@ public partial class datum_component_houlihan_teleport
     }
 }
 
-// tg: code/datums/components/igniter.dm:2
-[DmPath("/datum/component/igniter"), DmGeneratedOnly, DmInert]
-public partial class datum_component_igniter : datum_component
+// tg: code/datums/components/igniter.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/igniter")]
+public partial class datum_component_igniter
 {
     public object fire_stacks; // tg: code/datums/components/igniter.dm:2
     public Type fire_type; // tg: code/datums/components/igniter.dm:3
@@ -2774,9 +2774,9 @@ public partial class datum_component_mindbound_martial_arts
     }
 }
 
-// tg: code/datums/components/mirv.dm:2
-[DmPath("/datum/component/mirv"), DmGeneratedOnly, DmInert]
-public partial class datum_component_mirv : datum_component
+// tg: code/datums/components/mirv.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/mirv")]
+public partial class datum_component_mirv
 {
     public Type projectile_type; // tg: code/datums/components/mirv.dm:2
     public object radius; // tg: code/datums/components/mirv.dm:3
@@ -3791,9 +3791,9 @@ public partial class datum_component_soapbox
     public DmList soapboxers; // tg: code/datums/components/soapbox.dm:3
 }
 
-// tg: code/datums/components/soul_stealer.dm:8
-[DmPath("/datum/component/soul_stealer"), DmGeneratedOnly, DmInert]
-public partial class datum_component_soul_stealer : datum_component
+// tg: code/datums/components/soul_stealer.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/component/soul_stealer")]
+public partial class datum_component_soul_stealer
 {
     public Type soulstone_type; // tg: code/datums/components/soul_stealer.dm:8
     public DmList soulstones; // tg: code/datums/components/soul_stealer.dm:10
@@ -4083,9 +4083,9 @@ public partial class datum_component_subtype_picker
     public datum_callback on_picked_callback; // tg: code/datums/components/subtype_picker.dm:15
 }
 
-// tg: code/datums/components/summoning.dm:3
-[DmPath("/datum/component/summoning"), DmGeneratedOnly, DmInert]
-public partial class datum_component_summoning : datum_component
+// tg: code/datums/components/summoning.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/summoning")]
+public partial class datum_component_summoning
 {
     public DmList mob_types; // tg: code/datums/components/summoning.dm:3
     public object spawn_chance; // tg: code/datums/components/summoning.dm:5
@@ -4679,9 +4679,9 @@ public partial class datum_component_personal_crafting_machine
     }
 }
 
-// tg: code/datums/components/fantasy/_fantasy.dm:2
-[DmPath("/datum/component/fantasy"), DmGeneratedOnly, DmInert]
-public partial class datum_component_fantasy : datum_component
+// tg: code/datums/components/fantasy/_fantasy.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/fantasy")]
+public partial class datum_component_fantasy
 {
     public object quality; // tg: code/datums/components/fantasy/_fantasy.dm:4
     public object canFail; // tg: code/datums/components/fantasy/_fantasy.dm:6

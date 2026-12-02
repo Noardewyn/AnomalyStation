@@ -17,6 +17,21 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/clothing/gloves/_gloves.dm:1
 public partial class obj_item_clothing_gloves : obj_item_clothing
 {
+
+    // tg: code/modules/clothing/gloves/_gloves.dm:30
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        siemens_coefficient = Dm.num(modify_fantasy_variable("siemens_coefficient", siemens_coefficient, -Dm.num(bonus) / 10));
+    }
+
+    // tg: code/modules/clothing/gloves/_gloves.dm:34
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        siemens_coefficient = Dm.num(reset_fantasy_variable("siemens_coefficient", siemens_coefficient));
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
     // tg: code/modules/clothing/gloves/_gloves.dm:38  (M4b: the fire extinguisher's water washes what it reaches)
     public override async DmTask<object> wash(object clean_types = null, params object[] __extra)
     {

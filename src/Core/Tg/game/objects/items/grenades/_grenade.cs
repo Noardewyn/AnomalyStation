@@ -20,6 +20,43 @@ namespace Anomaly.Core.Tg;
 [DmPath("/obj/item/grenade")]
 public partial class obj_item_grenade : obj_item
 {
+
+    // tg: code/game/objects/items/grenades/_grenade.dm:79
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        apply_grenade_fantasy_bonuses(bonus);
+    }
+
+    // tg: code/game/objects/items/grenades/_grenade.dm:83
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        remove_grenade_fantasy_bonuses(bonus);
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
+    /// Scales the explosion of a grenade that has one with the affix quality.
+    // tg: code/game/objects/items/grenades/_grenade.dm:87
+    public virtual void apply_grenade_fantasy_bonuses(object quality = null)
+    {
+        if (ex_dev == 0 && ex_heavy == 0 && ex_light == 0 && ex_flame == 0)
+            return;
+        float devIncrease = Dm.round(Dm.num(quality) / 10);
+        float heavyIncrease = Dm.round(Dm.num(quality) / 5);
+        float lightIncrease = Dm.round(Dm.num(quality) / 2);
+        ex_dev = Dm.num(modify_fantasy_variable("ex_dev", ex_dev, devIncrease, 0));
+        ex_heavy = Dm.num(modify_fantasy_variable("ex_heavy", ex_heavy, heavyIncrease, 0));
+        ex_light = Dm.num(modify_fantasy_variable("ex_light", ex_light, lightIncrease, 0));
+    }
+
+    // tg: code/game/objects/items/grenades/_grenade.dm:97
+    public virtual void remove_grenade_fantasy_bonuses(object quality = null)
+    {
+        ex_dev = Dm.num(reset_fantasy_variable("ex_dev", ex_dev));
+        ex_heavy = Dm.num(reset_fantasy_variable("ex_heavy", ex_heavy));
+        ex_light = Dm.num(reset_fantasy_variable("ex_light", ex_light));
+    }
+
     // tg: code/game/objects/items/grenades/_grenade.dm:62
     public override object Initialize(object mapload = null, params object[] __extra)
     {

@@ -380,8 +380,6 @@ Dm.Deferred	614	code/datums/minigames_menu.dm:64	B	2: minigames: deathmatch		dea
 Dm.Deferred	615	code/controllers/subsystem/movement/newtonian_movement.dm:11	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/movement/newtonian_movement.cs:40	
 Dm.Deferred	617	code/datums/chatmessage.dm:177	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		generate_image: the language's icon over the speaker's head (the chat spritesheet, section 76)	src/Core/Tg/datums/chatmessage.cs:135	
 Dm.Deferred	618	code/datums/martial/_martial.dm:46	B	2: admin: datum serialization		serialize_list: the datum serialization (datum.cs) (M10+)	src/Core/Tg/datums/martial/_martial.cs:24	
-Dm.Deferred	621	code/datums/materials/basemats.dm:541	A	the fantasy component and affixes (mythril)	fantasy affixes	on_applied: AddComponent(/datum/component/fantasy) and TRAIT_INNATELY_FANTASTICAL_ITEM (the fantasy affixes)	src/Core/Tg/datums/materials/basemats.cs:347	LO25
-Dm.Deferred	622	code/datums/materials/basemats.dm:547	A	the fantasy component and affixes (mythril)	fantasy affixes	on_removed: REMOVE_TRAIT(TRAIT_INNATELY_FANTASTICAL_ITEM) and the fantasy component (the fantasy affixes)	src/Core/Tg/datums/materials/basemats.cs:355	LO25
 Dm.Deferred	623	code/datums/materials/_material.dm:265	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		setup_glow: the starlight of a transparent material turf over space (starlight, as space's own, D24 lighting pass)	src/Core/Tg/datums/materials/_material.cs:310	
 Dm.Deferred	624	code/datums/helper_datums/icon_snapshot.dm:14	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		makeImg: getFlatIcon of the snapshot (the flattened 2D picture is the presentation's, chat icons; the 3D client draws the snapshot's icon and overlays itself)	src/Core/Tg/datums/helper_datums/icon_snapshot.cs:29	
 Dm.Deferred	625	code/datums/brain_damage/imaginary_friend.dm:234	B	2: admin: asay		send_speech: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/datums/brain_damage/imaginary_friend.cs:305	
@@ -452,8 +450,6 @@ live-partial	33	/obj/machinery/door/firedoor ninjadrain_act	B	4: antag: ninja		a
 live-partial	34	/obj/machinery/airalarm get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	36	/obj/machinery/portable_atmospherics get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	38	/obj/machinery/portable_atmospherics/canister get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
-live-partial	40	/obj/item/storage apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	41	/obj/item/storage remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	51	/obj/machinery/button get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	52	/obj/machinery/button ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
 live-partial	56	/obj/item/stock_parts/power_store/cell ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
@@ -461,12 +457,6 @@ live-partial	57	/obj/item/stock_parts/power_store/cell ninjadrain_charge	B	4: an
 live-partial	58	/datum/action/item_action vv_edit_var	B	2: admin: view variables		admin variable editing (the button icon component follows a VV edit)	src/Core/Tg/Generated/LivePartial	
 live-partial	62	/obj/item/pipe get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	64	/obj/structure/reagent_dispensers/fueltank blob_act	B	4: antag: blob		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
-live-partial	66	/obj/item/grenade apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	67	/obj/item/grenade remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	68	/obj/item/grenade apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	69	/obj/item/grenade remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	71	/obj/item/grenade/c4 apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	72	/obj/item/grenade/c4 remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	75	/mob/dead/observer CtrlClickOn	B	2: admin: the admin ghost's hotkeys		an admin observer's control click (the admin spawn hotkeys, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	76	/mob/dead/observer CtrlShiftClickOn	B	2: admin: the admin ghost's hotkeys		an admin observer's control shift click (the admin spawn hotkeys and the admin's ghost interaction, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	77	/mob/dead/observer AltClickSecondaryOn	B	2: admin: the admin ghost's alt right click		an admin observer's alt right click (admin tooling)	src/Core/Tg/Generated/LivePartial	
@@ -477,20 +467,12 @@ live-partial	81	/obj/machinery/power/smes ninjadrain_charge	B	4: antag: ninja		a
 live-partial	82	/obj/machinery/power/apc ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonist gear, the parity tier after M10)	src/Core/Tg/Generated/LivePartial	
 live-partial	83	/obj/machinery/power/apc ninjadrain_charge	B	4: antag: ninja		the space ninja's drain (antagonist gear, the parity tier after M10)	src/Core/Tg/Generated/LivePartial	
 live-partial	84	/datum/controller/subsystem/sun vv_edit_var	B	2: admin: view variables		admin variable editing and map saving (the sun's azimuth edited in view variables moves it)	src/Core/Tg/Generated/LivePartial	
-live-partial	85	/obj/item/clothing/gloves apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	86	/obj/item/clothing/gloves remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	87	/obj/item/clothing/gloves/color/yellow apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	88	/obj/item/clothing/gloves/color/yellow remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	90	/obj/projectile vv_edit_var	B	2: admin: view variables		the admins' variable editor turning a projectile (admin tooling, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	91	/obj/item/lightreplacer vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	92	/obj/effect/anomaly vv_edit_var	B	2: admin: view variables		the admins' variable editor making an anomaly immortal stops its countdown (admin tooling, M10+)	src/Core/Tg/Generated/LivePartial	
-live-partial	94	/obj/item/restraints/handcuffs apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy component (admin tooling)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	95	/obj/item/restraints/handcuffs remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy component (admin tooling)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	96	/obj/item/restraints/handcuffs/cable vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	98	/obj/item/gun/energy ninjadrain_act	B	4: antag: ninja		the ninja's power drain (antagonists, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	99	/obj/item/gun/energy vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
-live-partial	100	/obj/item/clothing/suit/armor apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy component (admin tooling)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	101	/obj/item/clothing/suit/armor remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy component (admin tooling)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	102	/obj/item/gun/ballistic vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	103	/datum/component/scope process	C	DV98: the scope zooms by the field of view		the 2D view's panning to the cursor (DV98: the first-person camera zooms by the field of view instead)	src/Core/Tg/Generated/LivePartial	
 live-partial	104	/atom/movable/screen/fullscreen/cursor_catcher MouseEntered	C	DV98		the 2D cursor tracking of the scope's tracker (DV98)	src/Core/Tg/Generated/LivePartial	
@@ -498,8 +480,6 @@ live-partial	105	/atom/movable/screen/fullscreen/cursor_catcher MouseMove	C	DV98
 live-partial	106	/atom/movable/screen/fullscreen/cursor_catcher calculate_params	C	DV98		the cursor's pixel to a turf (DV98: the crosshair is the aim)	src/Core/Tg/Generated/LivePartial	
 live-partial	107	/atom/movable/screen/fullscreen/cursor_catcher/scope Click	C	DV98		the 2D cursor tracking of the scope's tracker (DV98)	src/Core/Tg/Generated/LivePartial	
 live-partial	108	/atom/movable/screen/fullscreen/cursor_catcher/scope calculate_params	C	DV98		the cursor's pixel to a turf, scaled by the range modifier (DV98)	src/Core/Tg/Generated/LivePartial	
-live-partial	109	/obj/item/reagent_containers apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	110	/obj/item/reagent_containers remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	114	/obj/effect/decal/chempuff blob_act	B	4: antag: blob		blobs (M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	130	/datum/controller/subsystem/shuttle Recover	C	the Master's subsystem Recover (rules 13: no MC restart)		the Master's restart of a subsystem (slice H)	src/Core/Tg/Generated/LivePartial	
 live-partial	131	/datum/controller/subsystem/shuttle ui_state	B	2: admin: the shuttle manipulator		the shuttle manipulator's window (admin tools, after M10)	src/Core/Tg/Generated/LivePartial	
@@ -562,24 +542,16 @@ live-partial	213	/mob/living/basic/parrot vv_edit_var	B	2: admin: view variables
 live-partial	214	/mob/living/basic/bot/cleanbot vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	215	/mob/living/basic/bot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	216	/mob/living/basic/bot/medbot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
-live-partial	217	/obj/item/mop apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the enchanting's fantasy component (not ported)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	218	/obj/item/mop remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the enchanting's fantasy component (not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	222	/datum/component/mob_harvest vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	223	/mob/living/basic/sheep vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	227	/obj/effect/decal/cleanable/ants vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	228	/obj/effect/dummy/phased_mob can_blob_attack	B	4: antag: blob		the blob (not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	229	/datum/job/bartender award_service	B	2: interface: achievements (SSachievements and its window; allowed by D359)		the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1)	src/Core/Tg/Generated/LivePartial	
 live-partial	230	/datum/job/cook award_service	B	2: interface: achievements (SSachievements and its window; allowed by D359)		the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1)	src/Core/Tg/Generated/LivePartial	
-live-partial	236	/obj/item/grenade/flashbang apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	237	/obj/item/grenade/flashbang remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	240	/obj/item/clothing/suit/utility/fire worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
 live-partial	241	/obj/item/clothing/head/utility/hardhat/welding/atmos worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
 live-partial	242	/obj/item/clothing/suit/hazardvest worn_overlays	C	DV12		the emissive stripe (DV12)	src/Core/Tg/Generated/LivePartial	
 live-partial	243	/obj/item/book/manual/wiki display_content	C	the wiki in a browser: no web view, no wikiurl (rules 13)		the wiki page in a browser window; the client has no web view (no wikiurl is configured either)	src/Core/Tg/Generated/LivePartial	
-live-partial	247	/obj/item/grenade/chem_grenade apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	248	/obj/item/grenade/chem_grenade remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	249	/obj/item/grenade/clusterbuster apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	250	/obj/item/grenade/clusterbuster remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affix's grenade bonus (fantasy affixes are not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	251	/datum/material_container vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	252	/obj/machinery/ore_silo on_object_saved	B	2: admin: map export		the admin map export (the silo's stored sheets written as map text)	src/Core/Tg/Generated/LivePartial	
 live-partial	253	/datum/controller/subsystem/tts vv_edit_var	B	2: admin: view variables		admin variable editing (tg keeps tts_enabled from being edited)	src/Core/Tg/Generated/LivePartial	
@@ -590,14 +562,10 @@ live-partial	257	/datum/controller/subsystem/tts fire	C	DV262		polls the HTTP re
 live-partial	271	/obj/item/label vv_edit_var	B	2: admin: view variables		admin variable editing (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	
 live-partial	276	/obj/structure/noticeboard on_object_saved	B	2: admin: map export		the admin map export (the pinned papers written as map text)	src/Core/Tg/Generated/LivePartial	
 live-partial	277	/obj/machinery/photocopier get_save_vars	B	2: admin: map export		the admin map export (the paper stack saved with the map)	src/Core/Tg/Generated/LivePartial	
-live-partial	280	/obj/item/grenade/hypnotic apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	281	/obj/item/grenade/hypnotic remove_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	287	/datum/dynamic_ruleset vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	288	/datum/dynamic_ruleset/latejoin vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	289	/datum/dynamic_tier vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	290	/datum/ui_state/admin_state vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
-live-partial	307	/obj/item/gun/magic apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	308	/obj/item/gun/magic remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	309	/obj/item/gun/magic vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	313	/obj/item/dnainjector vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	318	/obj/machinery/conveyor vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
@@ -891,7 +859,6 @@ not-translated s45		`code/_onclick/drag_drop.dm:128`, `:141`	B	2: HUD cursor wor
 not-translated s45		(BYOND's mouse)	C	3D client input: right/middle MouseDown not sent; no mechanic needs it				
 not-translated s45		`code/modules/projectiles/projectile.dm:934` (`process_movement`)	C	unreachable: no floor type has flags_ricochet (DV97)				
 not-translated s46		`code/game/objects/items/handcuffs.dm:227`	SITE	handcuffs.dm:227 site (screentips)				
-not-translated s46		`code/game/objects/items/handcuffs.dm`	A	handcuffs' fantasy bonuses still stubs; /datum/component/fantasy inert (leftover, D356); vv_edit_var waits for 2: admin 	fantasy affixes		handcuffs.dm:68; Generated/LivePartial (game/objects/items/handcuffs.cs)	LO25
 not-translated s46		`code/game/objects/items/weaponry/melee/baton.dm`	B	4: antag: traitor stealing objectives (baton fantasy bonuses translated)				
 not-translated s46		`code/datums/components/transforming.dm:169`	SITE	transforming.dm:169 site (detective scanner)				
 not-translated s47		`code/modules/projectiles/guns/magic/staff.dm:171`	B	4: antag: wizard staves (staff of healing inert)				
@@ -913,7 +880,6 @@ not-translated s52		`code/datums/status_effects/debuffs/heart_attack.dm:107`	B	2
 not-translated s52		`code/datums/status_effects/debuffs/dizziness.dm:68-81`	C	DV106: dizziness wobble sent as a view turn				
 not-translated s53		`code/modules/mob/dead/observer/observer.dm:417`	SITE	observer.dm:417 site (window_flash)				
 not-translated s53		`code/game/gamemodes/objective_items.dm:922`	B	4: antag: traitor stealing objectives (CMO's defibrillator)				
-not-translated s54		`code/modules/reagents/reagent_containers.dm` (`apply_fantasy_bonuses`, `remove_	A	reagent containers' fantasy bonuses still stubs; /datum/component/fantasy inert	fantasy affixes		reagent_containers.dm:61; Generated/LivePartial	LO25
 not-translated s54		`code/modules/reagents/reagent_containers/syringes.dm:29`	SITE	syringes.dm:29 site (dart_insert)				
 not-translated s54		`code/modules/reagents/reagent_containers/pill.dm:401`	SITE	pill.dm:401 site (maintenance pill score)				
 not-translated s54		`code/modules/reagents/reagent_containers/spray.dm:144`, `:147`	B	2: verb panel/right-click verb menu (Empty Spray Bottle verb; spray empty proc translated)				
@@ -1004,7 +970,6 @@ not-translated s83		role bans, sticky bans, the panic bunker, the whitelist, the
 not-translated s83		the talk logs (log_talk), the blackbox statistics, the round's data and log file	C	logs, blackbox, round data files, TGS relays				
 not-translated s84		admin tooling: view variables and map saving, the admin verbs and panels, debug 	B	2: admin VV, map saving, admin verbs and panels, debug items (226 sites)				
 not-translated s84		antagonists, objectives, the uplink, the blob, the wizard	B	4: antagonists, objectives, uplink, blob, wizard				
-not-translated s84		fantasy affixes	A	fantasy affixes (16 stubs); /datum/component/fantasy inert	fantasy affixes		the items' fantasy bonus stubs; Generated/LivePartial	LO25
 not-translated s84		round statistics, achievements, medals, persistence, playtime	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s84		moods, memories, the honorifics, the lag switch (the skills came with gaps SL1, 	B	2: admin lag switch (SSlag_switch inert); honorifics; moods and memories done				
 not-translated s84		shuttle consoles and navigation computers, shuttle construction, the goggles' sh	B	3: offstation: shuttle construction and navigation leftovers (DV188-DV190)				
@@ -1071,7 +1036,6 @@ not-translated s108		`dog_subtypes.dm:102`	SITE	dog_subtypes.dm:102 site (bread 
 not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s109		`modules/mob/living/basic/bots/medbot/medbot.dm:478`	SITE	medbot.dm:478 site (nukie tactical map)				
 not-translated s109		`modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:25`	SITE	vibebot_ai.dm:25 site (song; instruments live now)				
-not-translated s109		`game/objects/items/mop.dm:30`	A	mop fantasy bonuses (fantasy component inert)	fantasy affixes		mop.dm:30; game/objects/items/mop.cs	LO25
 not-translated s109		`modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/	SITE	bot_announcement.dm:197 site (action maptext)				
 not-translated s109		`medbot.dm:220`, `:223`	C	DV12: medbot emissive overlays				
 not-translated s109		`modules/mob/living/basic/bots/_bots.dm:248` (`log_silicon`), the tippable's and	C	logs: log_silicon and the bots' admin logs				
@@ -1208,7 +1172,6 @@ not-translated s145		code/modules/transport/elevator/elev_indicator.dm:156, 164,
 not-translated s137		uplink_items/job.dm:41	B	3: round: random events (bureaucratic error force_event)				
 not-translated s137		uplink_items/job.dm:88, :280	B	4: vehicles (clown car); syndicate MMI MISSING				
 not-translated s137		live-partial rows of section "Syndicate G4a"	B	2: admin VV (the DNA injector's vv_edit_var); the baguette's screentip is A-able				
-not-translated s137		live-partial rows of section "Syndicate G4b"	A	fantasy affixes of the magic guns; VV part is 2: admin VV; transfer valve screentips	fantasy affixes		_fantasy.dm; Generated/LivePartial	LO25
 not-translated s137		pneumatic_cannon.dm:86	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			pneumatic_cannon.dm:86; pneumatic_cannon.cs	
 not-translated s137		transfer_valve.dm:96	SITE					
 not-translated s137		transfer_valve.dm:276	SITE					
@@ -1282,7 +1245,7 @@ not-translated s165		quirks/negative_quirks/allergic.dm:25-end	B	3: quirks (medi
 not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the GIFs itself				
 not-translated s167		basemats.dm:541, :547	SITE					
 not-translated s167		account.dm:253-290	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
-not-translated s167		cards_ids.dm:134, :704, :1034	A	the card's fantasy bonuses (VV part: 2: admin VV; update_honorific partial)	fantasy affixes		cards_ids.dm:134, :704, :1034; cards_ids.cs	LO25
+not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
 not-translated s168		budgetordering.dm:48	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s169		pirate_shuttle_equipment.dm:1-171, :423-end	B	4: antag: pirates				
 not-translated s170		market_item.dm:61, market_telepad.dm:230	C	D104: the server renders no icons (market item pictures)				
@@ -1409,7 +1372,6 @@ not-translated s215		guns/special/hand_of_midas.dm	B	4: antags: pirates, heretic
 not-translated s215		guns/ballistic/rifle.dm:449-470	B	4: antag: wizard				
 not-translated s215		guns/ballistic/shotgun.dm:121-190	B	4: antag: spy (spy_unique uplink), fugitive hunters				
 not-translated s215		projectile/beams.dm:430	B	4: antag: abductors				
-not-translated s215		game/objects/items.dm:1851, :1868	A	modify_fantasy_variable and reset_fantasy_variable are skeletons; the fantasy component is inert	fantasy affixes		items.dm:1851, :1868; game/objects/items.cs	LO25
 not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/mission_code/stationCollision.dm	B	2: minigames: CTF; 3: offstation: away missions; 4: heretic, cult, abductor guns				
 not-translated s216		implants/implant_tacmap.dm	B	2: minimap (tacmap implant; owner question vs D315)				
 not-translated s216		implants/implant_abductor.dm	B	4: antag: abductors (the abductors' recall implant; CRAB-17 is live: crab17.cs)	abductor implant		implants/implant_abductor.dm; (generated, inert)	

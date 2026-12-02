@@ -20,6 +20,21 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/objects/items/grenades/clusterbuster.dm:8
 public partial class obj_item_grenade_clusterbuster : obj_item_grenade
 {
+
+    // tg: code/game/objects/items/grenades/clusterbuster.dm:20
+    public override void apply_grenade_fantasy_bonuses(object quality = null)
+    {
+        min_spawned = Dm.num(modify_fantasy_variable("min_spawned", min_spawned, Dm.round(Dm.num(quality) / 2)));
+        max_spawned = Dm.num(modify_fantasy_variable("max_spawned", max_spawned, Dm.round(Dm.num(quality) / 2)));
+    }
+
+    // tg: code/game/objects/items/grenades/clusterbuster.dm:24
+    public override void remove_grenade_fantasy_bonuses(object quality = null)
+    {
+        min_spawned = Dm.num(reset_fantasy_variable("min_spawned", min_spawned));
+        max_spawned = Dm.num(reset_fantasy_variable("max_spawned", max_spawned));
+    }
+
     // tg: code/game/objects/items/grenades/clusterbuster.dm:5  #define RANDOM_DETONATE_MIN_TIME (1.5 SECONDS) (file-local)
     public const float RANDOM_DETONATE_MIN_TIME = 1.5f * SECONDS;
     // tg: code/game/objects/items/grenades/clusterbuster.dm:6  #define RANDOM_DETONATE_MAX_TIME (6 SECONDS) (file-local)

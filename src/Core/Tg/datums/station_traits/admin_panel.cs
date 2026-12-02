@@ -221,3 +221,12 @@ public partial class datum_station_traits_panel : datum
         return null;
     }
 }
+
+// tg: code/datums/station_traits/admin_panel.dm:1  ADMIN_VERB(station_traits_panel, R_FUN, "Modify Station Traits", ...) (D358: the verb datum of the body above)
+public partial class datum_admin_verb_station_traits_panel : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await station_traits_panel(user);
+    }
+}

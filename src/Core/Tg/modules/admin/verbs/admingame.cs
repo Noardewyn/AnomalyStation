@@ -87,3 +87,50 @@ public partial class client : datum
         mob.update_sight();
     }
 }
+
+// tg: code/modules/admin/verbs/admingame.dm:404  ADMIN_VERB(combo_hud, R_ADMIN, "Toggle Combo HUD", ...) (D358: the verb datum of the body above)
+public partial class datum_admin_verb_combo_hud : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        user.toggle_combo_hud();
+        await DmTask.CompletedTask;
+    }
+}
+
+// tg: code/modules/admin/verbs/admingame.dm:450  ADMIN_VERB(show_traitor_panel, R_ADMIN, "Show Traitor Panel", ...) (D358: the verb datum of the body above)
+public partial class datum_admin_verb_show_traitor_panel : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_show_traitor_panel), "/datum/admin_verb/show_traitor_panel/proc/__avd_do_verb", "target_mob", VERB_ARG_TYPE_MOB, typeof(mob), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        var target_mob = structured_args["target_mob"] as mob;
+        datum_mind target_mind = target_mob?.mind;
+        if (target_mind == null)
+        {
+            to_chat(user, "This mob has no mind!", confidential: TRUE);
+            return;
+        }
+        // if(!istype(target_mob) && !istype(target_mind)): both are typed here
+        await target_mind.traitor_panel();
+        // BLACKBOX_LOG_ADMIN_VERB("Traitor Panel"): the blackbox (not translated)
+    }
+}
+
+// tg: code/modules/admin/verbs/admingame.dm:462  ADMIN_VERB(show_skill_panel, R_ADMIN, "Show Skill Panel", ...) (D358: the verb datum of the body above)
+public partial class datum_admin_verb_show_skill_panel : datum_admin_verb
+{
+    public override void __avd_register_args()
+    {
+        ____register_verb_arg(typeof(datum_admin_verb_show_skill_panel), "/datum/admin_verb/show_skill_panel/proc/__avd_do_verb", "target_mob", VERB_ARG_TYPE_MOB, typeof(mob), VERB_ARG_SOURCE_WORLD);
+    }
+
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await user.show_skill_panel(structured_args["target_mob"]);
+    }
+}

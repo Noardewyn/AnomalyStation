@@ -291,6 +291,12 @@ public enum ConsoleVerb : byte
 
     /// <summary><c>fishing-calculator</c>, tg's Fishing Calculator (the FishingCalculator window: a fishing spot's catches for a rod, hook, line and bait).</summary>
     FishingCalculator,
+
+    /// <summary>
+    /// D358: <c>admin-verb [VERB [ARG...]]</c>, any of tg's admin verbs that is ported, by the name of its <c>/datum/admin_verb</c> type
+    /// (<c>check_antagonists</c>); its arguments in order, the missing ones asked for in windows; with no verb, the Admin Verb Panel.
+    /// </summary>
+    AdminVerb,
 }
 
 /// <summary>A parsed console line.</summary>
@@ -336,6 +342,7 @@ public readonly record struct ConsoleCommand(ConsoleVerb Verb, IReadOnlyList<str
         + "  load-circuit JSON           a circuit loaded from its saved JSON at your feet\n"
         + "  adventures                  the exploration drones' adventures, each playable as a test (a window)\n"
         + "  fishing-calculator          a fishing spot's catches for a rod, hook, line and bait (a window)\n"
+        + "  admin-verb [VERB [ARG...]]  one of tg's admin verbs by its id (check_antagonists); none: the Admin Verb Panel\n"
         + "  dev-help                    the dev commands' syntax\n"
         + "  help                        this text";
 
@@ -345,7 +352,7 @@ public readonly record struct ConsoleCommand(ConsoleVerb Verb, IReadOnlyList<str
         or ConsoleVerb.Tickets or ConsoleVerb.Pm
         or ConsoleVerb.CheckAntagonists or ConsoleVerb.TraitorPanel or ConsoleVerb.CheckTeams or ConsoleVerb.ComboHud
         or ConsoleVerb.DynamicPanel or ConsoleVerb.DynamicTester or ConsoleVerb.Secrets or ConsoleVerb.StationTraits or ConsoleVerb.SkillPanel
-        or ConsoleVerb.Circuits or ConsoleVerb.LoadCircuit or ConsoleVerb.Adventures or ConsoleVerb.FishingCalculator;
+        or ConsoleVerb.Circuits or ConsoleVerb.LoadCircuit or ConsoleVerb.Adventures or ConsoleVerb.FishingCalculator or ConsoleVerb.AdminVerb;
 
     /// <summary>
     /// M10 slice I: a ban's DURATION, <c>perm</c> (null) or minutes (<c>30</c>, <c>30m</c>, <c>2h</c>, <c>7d</c>, <c>1w</c>); false for anything else.
@@ -421,6 +428,7 @@ public readonly record struct ConsoleCommand(ConsoleVerb Verb, IReadOnlyList<str
             "load-circuit" => ConsoleVerb.LoadCircuit,
             "adventures" => ConsoleVerb.Adventures,
             "fishing-calculator" => ConsoleVerb.FishingCalculator,
+            "admin-verb" or "admin-verbs" => ConsoleVerb.AdminVerb,
             _ when DevCommandLine.IsDevVerb(words[0]) => ConsoleVerb.Dev,
             _ => ConsoleVerb.Unknown,
         };
@@ -474,6 +482,9 @@ public readonly record struct ConsoleCommand(ConsoleVerb Verb, IReadOnlyList<str
                 break;
             case ConsoleVerb.LoadCircuit:
                 if (args.Length < 1) { error = "usage: load-circuit JSON"; return false; }
+                break;
+            case ConsoleVerb.AdminVerb:
+                if (args.Length > 0 && !args[0].All(c => char.IsAsciiLetterOrDigit(c) || c == '_')) { error = $"admin-verb: '{args[0]}' is not a verb id (letters, digits and _)"; return false; }
                 break;
             case ConsoleVerb.Dev:
                 // The console's "spawn" stays the general spawn above; the dev verbs parse in full here, so a bad line is

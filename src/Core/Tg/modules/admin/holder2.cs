@@ -191,8 +191,9 @@ public partial class datum_admins : datum
 
         owner = client;
         owner.holder = this;
-        // tg: :161-163  owner.add_admin_verbs(), UNASSIGN_GAME_VERB(owner, /client, readmin), owner.init_verbs(): the admin verbs (not
-        // ported; the port's admin commands are the server's console, D275)
+        owner.add_admin_verbs();
+        // tg: :162-163  UNASSIGN_GAME_VERB(owner, /client, readmin), owner.init_verbs(): the readmin verb and the stat panel's verb list (not
+        // ported)
         owner.update_special_keybinds();
         Dm.combine(ref GLOB.admins, client);
         // tg: :166  client.set_stat_panel(): the stat panel (not ported)
@@ -211,7 +212,7 @@ public partial class datum_admins : datum
         if (owner != null)
         {
             Dm.remove(ref GLOB.admins, owner);
-            // owner.remove_admin_verbs(): the admin verbs (not ported)
+            owner.remove_admin_verbs();
             owner.holder = null;
             owner = null;
         }

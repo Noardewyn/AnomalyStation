@@ -172,6 +172,7 @@ public sealed partial class ServerHost
         ConsoleVerb.LoadCircuit => R_VAREDIT,                                               // ADMIN_VERB(load_circuit, R_VAREDIT, ...)
         ConsoleVerb.Adventures => R_DEBUG,                                                  // ADMIN_VERB(adventure_manager, R_DEBUG, ...)
         ConsoleVerb.FishingCalculator => R_DEBUG,                                           // ADMIN_VERB(fishing_calculator, R_DEBUG, ...)
+        ConsoleVerb.AdminVerb => 0,                                                         // the verb's own rights, checked by SSadmin_verbs.dynamic_invoke_verb
         ConsoleVerb.Dev => !DevCommandLine.TryParse(line, out DevCommand dev, out _) ? R_DEBUG : dev.Verb switch
         {
             DevVerb.Shuttle => R_ADMIN, // Call Shuttle

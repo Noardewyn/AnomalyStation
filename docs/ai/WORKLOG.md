@@ -12,6 +12,32 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-02 — D358: the admin tools campaign, slice AD1 (the verb registry)
+
+- **The campaign** (`docs/ai/specs/admin.md`): the owner asked to port the rest of tg's admin and debug functionality; tg has 298
+  `ADMIN_VERB`s, about 40 were ported. The owner chose the client's own in-game windows for tg's HTML panels (View Variables, the
+  player and game panels, build mode). Slices AD1 to AD13.
+- **AD1, done:** tg's registry translated: `SSadmin_verbs` (`controllers/subsystem/admin_verbs.cs`), `/datum/admin_verb`
+  (`modules/admin/verb_datums/_admin_verb_datum.cs`), `add_admin_verbs`/`remove_admin_verbs` hooked into the holder's association,
+  the rank reload and `client/New`; the Admin Verb Panel (`modules/admin/admin_verb_panel.cs`, client
+  `Tgui/Interfaces/AdminVerbPanel.cs`); the console's `admin-verb [VERB [ARG...]]` (`ServerHost.Console.cs` `ApplyAdminVerb`) and a
+  dev menu button. The verbs already ported got their verb datums (`__avd_do_verb` partials beside their bodies): secrets, check
+  antagonists, traitor and skill panels, combo HUD, dynamic panel and tester, station traits, circuits, adventures, fishing
+  calculator. DV798: only the verbs with a translated body exist. Types regenerated.
+- **How a new verb is added from now on:** a `datum_admin_verb_<id>` partial beside the translated body with `__avd_do_verb`
+  (and `__avd_register_args` for its VERB_ARG lines), then a types regen; the panel and `admin-verb <id>` pick it up with its
+  rights. The old per-verb console commands (`secrets`, `skill-panel`, ...) still work.
+- **Delegated:** the research of the tgui window path (Explore, sonnet) and the client window with its render tests
+  (general-purpose, sonnet): checked by the build, its 4 tests and a gameplay test that sends the window's own `invoke` with
+  an argument. A review against tg (opus) ran before the commit.
+- **Tests:** `Integration/AdminVerbsGameplayTests` (rights per rank, the panel, invoke with and without arguments, the console
+  form), `Client/Tgui/AdminVerbPanelTests`.
+- **Left out of the window:** favourites and custom categories (tg keeps them in browser storage), the sound argument (a stub
+  in tg too), typepath autocompletion.
+- **Open question for the owner** (asked 2026-12-02, unanswered): leave out the scripting consoles (SDQL2, Lua, Advanced
+  ProcCall), the panels on tg's SQL schema, Play Internet Sound? They are slice AD13 and wait.
+- **Next:** AD2, View Variables (the client's own window, tg's `view_variables/*`).
+
 ## 2026-11-25 — D349: every species, Character Setup's species page
 
 Local branch `species-port` (from `combat_improvements` f5eb171 plus main's f5b532c; not pushed).

@@ -10,7 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Silicons SI4 (D326): the whole file. The var blocks are generated. The VERB_ARG statics that call ____register_verb_arg from the
-// verb bodies stay out (rules 10.6, living.cs's __gvb_succumb), so a verb's arguments are empty and invoke_verb prompts for none.
+// game verb bodies stay out (rules 10.6, living.cs's __gvb_succumb), so a game verb's arguments are empty and invoke_verb prompts for none;
+// an admin verb registers its own from __avd_register_args (D358, DV798).
 
 // tg: code/datums/verb_metadata.dm:1
 public partial class datum_verb_metadata : datum

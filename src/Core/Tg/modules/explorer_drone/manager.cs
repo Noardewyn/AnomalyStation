@@ -150,3 +150,12 @@ public partial class client : datum
         await browser.ui_interact(mob);
     }
 }
+
+// tg: code/modules/explorer_drone/manager.dm:86  ADMIN_VERB(adventure_manager, R_DEBUG, "Adventure Manager", ...) (D358: the verb datum of the body above)
+public partial class datum_admin_verb_adventure_manager : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await user.adventure_manager();
+    }
+}

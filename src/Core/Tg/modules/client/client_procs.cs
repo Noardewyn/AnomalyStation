@@ -407,9 +407,9 @@ public partial class client : datum
 
         if (Dm.truthy(holder))
         {
-            // tg: :508-510  add_admin_verbs(), display_admin_memos(src), adminGreet(): the admin verbs, the memos and the login notice (not
-            // ported: the port's admin commands are the server's console, D275)
-            Dm.Deferred("code/modules/client/client_procs.dm:508", "client/New: add_admin_verbs, display_admin_memos and adminGreet of an admin (admin verbs and memos, not ported)");
+            add_admin_verbs();
+            // tg: :509-510  display_admin_memos(src), adminGreet(): the memos and the login notice (not ported)
+            Dm.Deferred("code/modules/client/client_procs.dm:509", "client/New: display_admin_memos and adminGreet of an admin (memos, not ported)");
         }
         if (Dm.truthy(mob) && Dm.truthy(reconnecting))
         {

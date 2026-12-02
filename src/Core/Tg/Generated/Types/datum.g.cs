@@ -27996,6 +27996,7 @@ public partial class datum_fax_panel_interface : datum
 public partial class datum_admin_pda_panel : datum { }
 
 // tg: code/modules/admin/admin_verb_panel.dm:13 (the var block of a hand-written class)
+[DmPath("/datum/admin_verb_panel")]
 public partial class datum_admin_verb_panel
 {
     public client owner; // tg: code/modules/admin/admin_verb_panel.dm:13

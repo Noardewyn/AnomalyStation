@@ -126,9 +126,9 @@ public partial class datum_controller_subsystem_achievements : datum_controller_
     }
 }
 
-// tg: code/controllers/subsystem/admin_verbs.dm:4
-[DmPath("/datum/controller/subsystem/admin_verbs"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_admin_verbs : datum_controller_subsystem
+// tg: code/controllers/subsystem/admin_verbs.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/admin_verbs")]
+public partial class datum_controller_subsystem_admin_verbs
 {
     public DmList admin_verbs_by_type; // tg: code/controllers/subsystem/admin_verbs.dm:8
     public DmList admin_verbs_by_verb_path; // tg: code/controllers/subsystem/admin_verbs.dm:10

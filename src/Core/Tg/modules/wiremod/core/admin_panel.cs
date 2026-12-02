@@ -146,3 +146,12 @@ public partial class datum_circuit_admin_panel : datum
         return null;
     }
 }
+
+// tg: code/modules/wiremod/core/admin_panel.dm:2  ADMIN_VERB(view_all_circuits, R_ADMIN, "View All Circuits", ...) (D358: the verb datum of the body above)
+public partial class datum_admin_verb_view_all_circuits : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await user.view_all_circuits();
+    }
+}

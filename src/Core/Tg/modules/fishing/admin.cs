@@ -126,3 +126,12 @@ public partial class datum_fishing_calculator : datum
         return dot;
     }
 }
+
+// tg: code/modules/fishing/admin.dm:1  ADMIN_VERB(fishing_calculator, R_DEBUG, "Fishing Calculator", ...) (D358: the verb datum of the body above)
+public partial class datum_admin_verb_fishing_calculator : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await user.fishing_calculator();
+    }
+}

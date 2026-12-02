@@ -127,3 +127,12 @@ public partial class datum_secrets_menu : datum
         return dot;
     }
 }
+
+// tg: code/modules/admin/verbs/secrets.dm:3  ADMIN_VERB(secrets, R_NONE, "Secrets", ...) (D358: the verb datum of the body above)
+public partial class datum_admin_verb_secrets : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        await secrets(user);
+    }
+}

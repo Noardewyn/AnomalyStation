@@ -236,6 +236,7 @@ public sealed partial class ServerHost
                 or ConsoleVerb.DynamicPanel or ConsoleVerb.DynamicTester or ConsoleVerb.Secrets or ConsoleVerb.StationTraits
                 or ConsoleVerb.SkillPanel or ConsoleVerb.Circuits or ConsoleVerb.LoadCircuit or ConsoleVerb.Adventures
                 or ConsoleVerb.FishingCalculator: ApplyAntagonistConsole(command); break;
+            case ConsoleVerb.AdminVerb: ApplyAdminVerb(command); break;
         }
     }
 
@@ -525,6 +526,107 @@ public sealed partial class ServerHost
         log_admin(Dm.text("[] kicked [].", ConsoleActor, key_name(M)));
         qdel(M.client);
         Say($"kicked {who}");
+    }
+
+    // D358: one of tg's admin verbs, through SSadmin_verbs.dynamic_invoke_verb as the admin who typed it (its rights are checked there).
+    // The typed words are its positional arguments: an entity argument (a mob, an object, a turf) is looked up as FindMovable's NAME|ID
+    // (a turf: the found thing's turf), a number argument as a number, the rest as text; the missing ones are asked for in windows.
+    private void ApplyAdminVerb(in ConsoleCommand command)
+    {
+        client admin = _consoleRequester?.Client;
+        if (admin == null)
+        {
+            Say("admin-verb: an admin's command in the game (it may open windows)");
+            return;
+        }
+        if (admin.holder == null)
+        {
+            Say("admin-verb: you are not an admin");
+            return;
+        }
+        datum_controller_subsystem_admin_verbs registry = SSadmin_verbs;
+        if (registry == null || registry.admins_pending_subsytem_init != null)
+        {
+            Say("admin-verb: the admin verbs are still initializing");
+            return;
+        }
+        string id = command.Args.Count == 0 ? "admin_verb_panel" : command.Args[0].ToLowerInvariant();
+        Type verbType = DmTypes.FromPath("/datum/admin_verb/" + id);
+        if (verbType == null || registry.admin_verbs_by_type[verbType] is not datum_admin_verb verb)
+        {
+            Say($"admin-verb: no ported admin verb '{id}' (the Admin Verb Panel lists them: admin-verb)");
+            return;
+        }
+
+        DmList positional = Dm.list();
+        int argCount = (int)(verb.arguments?.len ?? 0);
+        for (int i = 1; i < command.Args.Count && i <= argCount; i++)
+        {
+            string word = command.Args[i];
+            var arg = verb.arguments[i] as datum_verb_arg_metadata;
+            int argType = (int)Dm.num(arg?.arg_type);
+            if ((argType & (int)(VERB_ARG_TYPE_SOUND | VERB_ARG_TYPE_ICON)) != 0)
+            {
+                Say($"admin-verb: the argument '{Dm.str(arg.name)}' is picked in its window, not typed");
+                return;
+            }
+            if ((argType & (int)VERB_ARG_TYPE_TYPEPATH) != 0)
+            {
+                // tg offers only typesof(type_path) (verb_metadata.dm:38)
+                Type path = Dm.text2path(word);
+                Type root = arg.type_path as Type;
+                if (path == null || (root != null && path != root && !path.IsSubclassOf(root)))
+                {
+                    Say($"admin-verb: '{word}' is not a type under {Dm.str(arg.type_path)}");
+                    return;
+                }
+                positional.Add(path);
+            }
+            else if ((argType & (int)VERB_ARG_TYPE_ENTITY) != 0)
+            {
+                atom_movable found = FindMovable(word, out _);
+                // the value the verb's prompt could have given (verb_metadata.dm:60-98): a mob, an object, the turf or area it stands in,
+                // of the argument's type
+                object value = found == null ? null
+                    : (argType & (int)VERB_ARG_TYPE_MOB) != 0 && found is mob ? found
+                    : (argType & (int)VERB_ARG_TYPE_OBJ) != 0 && found is obj ? found
+                    : (argType & (int)(VERB_ARG_TYPE_ATOM | VERB_ARG_TYPE_DATUM)) != 0 ? found
+                    : (argType & (int)VERB_ARG_TYPE_TURF) != 0 ? get_turf(found)
+                    : (argType & (int)VERB_ARG_TYPE_AREA) != 0 ? get_area(found)
+                    : null;
+                if (value != null && arg.type_path is Type wanted && !wanted.IsInstanceOfType(value))
+                    value = null;
+                if (value == null)
+                {
+                    Say($"admin-verb: '{word}' is no {Dm.str(arg.type_path) ?? "target"} for '{Dm.str(arg.name)}'");
+                    return;
+                }
+                positional.Add(value);
+            }
+            else if ((argType & (int)VERB_ARG_TYPE_NUM) != 0)
+            {
+                if (!float.TryParse(word, NumberStyles.Float, CultureInfo.InvariantCulture, out float number))
+                {
+                    Say($"admin-verb: '{word}' is not a number");
+                    return;
+                }
+                positional.Add(number);
+            }
+            else
+                positional.Add(i == argCount ? command.Rest(i) : word); // the verb's last argument takes the rest of the line
+        }
+
+        World world = World;
+        object callerUsr = world.usr;
+        try
+        {
+            world.usr = admin.mob;
+            Waiting.Detach(registry.dynamic_invoke_verb(admin, verbType, positional));
+        }
+        finally
+        {
+            world.usr = callerUsr;
+        }
     }
 
     // A player's mob by key (ckey match, the latest live session first) or any movable by its world id.

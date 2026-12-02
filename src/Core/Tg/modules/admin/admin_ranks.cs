@@ -276,7 +276,7 @@ public static partial class GlobalProcs
         GLOB.admin_datums.Cut();
         foreach (client C in Dm.each_cast<client>(GLOB.admins))
         {
-            // C.remove_admin_verbs(): the admin verbs (not ported)
+            C.remove_admin_verbs();
             C.holder = null;
         }
         GLOB.admins.Cut();

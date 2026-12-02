@@ -128,15 +128,6 @@ public partial class turf_open_floor
         return DmTask<object>.FromResult(default);
     }
 
-    // tg: code/game/turfs/open/floor.dm:100
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
-    {
-        Dm.Deferred("code/game/turfs/open/floor.dm:100", "attack_paw: attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/game/turfs/open/floor.dm:202
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
     [DmGeneratedStub]

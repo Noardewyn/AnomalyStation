@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Creatures: the vibebot plays songs, monkeys open airlocks, Cayenne carries the disk, a pAI drives a bot, a crafted butter bear wakes with a brain's mind.
 - The flatpacker packs machine boards into flatpacks; the mail sorter sorts mail; the radioactive nebula glows and irradiates; RCDs use the ore silo.
 - Custom vendors sell your priced items to others; tattoo kits engrave a memory; spray cans paint faces and robotic limbs; syringes ride in foam darts.
 - PDA photos: the camera app, scanning and printing photos, NanoPaint, photo attachments in messages; the restock tracker and space betting apps.

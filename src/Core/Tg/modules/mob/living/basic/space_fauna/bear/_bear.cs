@@ -97,6 +97,27 @@ public partial class mob_living_basic_bear_butter : mob_living_basic_bear //The 
         return dot;
     }
 
+    //Borrowed code from Cak, allows the brain used to actually control the bear.
+    // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:165
+    public override async DmTask on_craft_completion(DmList components = null, datum_crafting_recipe current_recipe = null, atom crafter = null)
+    {
+        await base.on_craft_completion(components, current_recipe, crafter);
+        obj_item_organ_brain candidate = Dm.locate<obj_item_organ_brain>(contents);
+        if (candidate?.brainmob?.mind == null)
+            return;
+        datum_mind candidate_mind = candidate.brainmob.mind;
+        await candidate_mind.transfer_to(this);
+        candidate_mind.grab_ghost();
+        to_chat(this, I18n.T("[]<b> You're a mostly harmless bear/butter hybrid that everyone loves. People can take bites out of you if they're hungry, but you regenerate health so quickly that it generally doesn't matter. You're remarkably resilient to any damage besides this and it's hard for you to really die at all. You should go around and bring happiness and free butter to the station!</b>", span_boldbig(I18n.T("You are a butter bear!"))));
+        object default_name = "Terrygold";
+        object new_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T("You are \\the []. Would you like to change your name to something else?", this), "Name change", default_name, MAX_NAME_LEN)), cap_after_symbols: FALSE);
+        if (Dm.truthy(new_name))
+        {
+            to_chat(this, span_notice(I18n.T("Your name is now <b>[]</b>!", new_name)));
+            name = Dm.str(new_name);
+        }
+    }
+
     //Makes the butter bear's attacks against vertical targets slip said targets
     // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:175
     public override async DmTask<object> UnarmedAttack(atom target = null, object proximity_flag = null, DmList modifiers = null)

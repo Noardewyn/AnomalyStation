@@ -1963,9 +1963,9 @@ public partial class mob_living_basic_pet_cat_feral : mob_living_basic_pet_cat
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/cat/keeki.dm:2
-[DmPath("/mob/living/basic/pet/cat/cak"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_pet_cat_cak : mob_living_basic_pet_cat
+// tg: code/modules/mob/living/basic/pets/cat/keeki.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/pet/cat/cak")]
+public partial class mob_living_basic_pet_cat_cak
 {
     // tg: code/modules/mob/living/basic/pets/cat/keeki.dm:2
     public mob_living_basic_pet_cat_cak()
@@ -5533,9 +5533,9 @@ public partial class mob_living_basic_slime_hilbert { }
 [DmPath("/mob/living/basic/slime/transformed_slime")]
 public partial class mob_living_basic_slime_transformed_slime { }
 
-// tg: code/modules/mob/living/basic/festivus_pole.dm:5
-[DmPath("/mob/living/basic/festivus"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_festivus : mob_living_basic
+// tg: code/modules/mob/living/basic/festivus_pole.dm:5 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/festivus")]
+public partial class mob_living_basic_festivus
 {
     // tg: code/modules/mob/living/basic/festivus_pole.dm:5
     public mob_living_basic_festivus()

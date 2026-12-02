@@ -1647,9 +1647,9 @@ vendor of Meta, 92 machines), 7 left inert. The live-partial rows are in `live-p
 | `code/modules/vending/vendor/_vending.dm:396` | `update_overlays`: the light mask's `emissive_appearance` (DEVIATION DV12; the client's vendor models light their masks themselves, `vending_light_layers.json`) | a powered vendor | (DV12) | `modules/vending/vendor/_vending.cs` |
 | `code/modules/vending/vendor/tilting.dm:234` | `post_crush_living`: the crushed player's achievement (`give_award`, achievements; the witnesses' memory is given since the merge) | a vendor that crushes a player | M10+ | `modules/vending/vendor/tilting.cs` |
 | `code/modules/asset_cache/assets/vending.dm` | the vending sprite sheet (DEVIATION DV44): `collect_records_for_static_data` gives a GAGS product its client-composed GAGS name (DV19) and tg's preview state, and a coloured icon its icon and state, drawn without the colour | the Vending window | (DV44) | `modules/vending/vendor/ui_data.cs` |
-| `code/modules/vending/wardrobes.dm:37` | `take_damage`: the mothroaches flee through their AI's blackboard (`Dm.Deferred`; the mothroach is inert, the creatures' AI is C1); they still leave the wardrobe | a damaged wardrobe with mothroaches (5% of rounds, one wardrobe) | C1 | `modules/vending/wardrobes.cs` |
 | `runic_vendor.dm` | the runic vendor, an inert type, none on Meta (the custom vendor, the subtype vendor and the museum's hotdog vendor are live now) | the wizard's spell | 4: the wizard | (inert) |
 | `modules/modular_computers/file_system/programs/restock_tracker.dm` | the NtosRestock program (the vendors' restock tracker; the Coupon Master came with gaps P4b) | a PDA, the cargo interfacing console | the PDA's apps | (inert) |
+| `code/modules/vending/custom.dm`, `runic_vendor.dm`, `subtype.dm`, `mapfluff/ruins/objects_and_mobs/museum.dm:162` | inert types, none on Meta: the custom vendor and its greed and unbreakable subtypes (players' own stock and prices; the economy came with gaps P4a, the vendor waits for its own package), the runic vendor (the wizard), the subtype vendor (admin), the museum's hotdog vendor | an admin spawn | their own package, the antagonists, the gulag | (inert) |
 
 ## 105. The clothing every job starts in (J1, D298)
 
@@ -1683,9 +1683,6 @@ The live-partial rows are in `live-partial.txt`'s C1 section.
 | `code/datums/ai/` (every `EVLOG_*`), `_ai_controller.dm:1037-1098` | the admin event logger's lines and the controller's snapshot for it | admin tooling | M10+ | the AI files |
 | `code/controllers/subsystem/ai_controllers.dm:66`, `:85-146` | the MC panel line and the pass statistics that feed it (rules 13) | the MC panel | none | `controllers/subsystem/ai_controllers.cs` |
 | `code/__HELPERS/paths/sssp.dm`, `path.dm:50`, `:63` | the path maps and `get_swarm_path_to`, `get_sssp` (only tg's admin path debugger calls them at the snapshot) | none | M10+ | none |
-| `code/datums/ai/generic_behaviors/hunt_target.dm:76`, `pet_commands/pet_use_targeted_ability.dm` | the leaves that fire `/datum/action/cooldown` abilities at a target (`InterceptClickOn`; the shapeshift variant of `use_mob_ability` is live since gaps XB2): `/datum/action/cooldown` is live since C2, each ability's own procs stay inert with its spell | a creature with an ability (the leaves `targeted_mob_ability`, `use_mob_ability` themselves are translated and fall back on `/datum/action`) | C3-C5, spells | none |
-| `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_instrument.dm`, `heal_eye_damage.dm`, `basic_ai_behaviors/ventcrawling.dm`, `write_on_paper.dm` | inert leaves whose hosts are not live (instruments, the eyeball, `/datum/pet_command`, ventcrawling, paper); a tree that uses one blocks there (no `perform`, RUNNING) | none yet | C4 (ventcrawling), S3 (paper); `stuff_in_disposal.dm` done with the disposal system (D325); `issue_pet_command.dm` done by C2 | none |
-| `basic_mobs/targeting_strategies/` `beamable_hydro`, `befriendable_cultist`, `empty_paper`, `finished_stove`, `playable_synthesizer`, `slime_food`, `sniffable_hydro`, `treatable_hydro` (the raptors' and the mooks' four are live since gaps LV3) | strategies reading hosts not live: inert, so they only check the distance (the base's `is_valid_target`). The package of the mob that uses one translates it | none yet | C3-C5 | none |
 | `code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:52-256`, `:372-436` | the gun mimics stay inert (the crate mimic with its storage and lock action: gaps BR2) | none on Meta | M10+ | none |
 | `code/modules/mob/living/basic/cult/constructs/_construct.dm:66`, `:67`, `:87` | a construct's `wall_tearer`, `healing_touch`, `structure_repair` and spells (`Dm.Deferred`): the proteon has none; the wraith, juggernaut, artificer and harvester stay inert with the cult | a player proteon (`smashes_walls`) | the cult | `modules/mob/living/basic/cult/constructs/_construct.cs` |
 | `code/datums/ai/telegraph_effects.dm:13` | the telegraph's emissive overlay (DV12) | a telegraph | none | the mirror files |
@@ -1716,9 +1713,6 @@ Package J3 makes live the job gear of smoking and the service tools: `game/objec
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult/` | `cultist_pet`: the pets a cult sacrifices into its own (inert: `AddElement` does nothing); the cult's commands and runes | a cult | the cult | the pets' files |
-| `code/modules/mob/living/basic/pets/cat/keeki.dm`, `datums/ai/basic_mobs/targeting_strategies/finished_stove.dm` | the cake cat (regenerator, consumable mob) stays inert; the stove strategy (a bread or cake cat's tree only; the ovens and donuts are live since gaps H2) | none on Meta | the cats' crafted kinds | none |
-| `code/datums/elements/nerfed_pulling.dm`, `cliff_walker.dm`, `basic_allergenic_attack.dm`, `space_fauna/spider/spider_abilities/web.dm` | a spider's player elements, the allergy (quirks), the web ability (his tree never webs) | a player spider, a tamed spider | C4, spells | `space_fauna/spider/spider.cs` |
-| `dog_subtypes.dm:102` | a crafted bread dog's brain and player (a pet in the washing machine: gaps H1; the corgi's `petrify` came with gaps ST5) | none yet | M10+ | `pets/dog/dog_subtypes.cs` |
 | `corgi.dm`, `poly.dm`, `runtime.dm` | the chat icon of the corgi's pinned card (section 76); the legacy `.sav` branches of Ian, Poly and Runtime (no such file here) | a meal | none | the mirror files |
 
 ## 109. The bots (C3, D298)
@@ -1727,10 +1721,8 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules/mob/living/basic/bots/_bots.dm:698`, `:738`, `:764`; `mulebot_control.dm` | the pAI host: `/mob/living/silicon/pai` and its card are not ported; the card is refused, nothing ever sits in the slot | a pAI card on a bot | with the pAI | `bots/_bots.cs` |
 | `datums/components/riding/riding.dm`, `riding_mob.dm`, `datums/elements/ridable.dm` | riding (the owner: not now, D263): a mob loaded on a MULE is buckled to it without the rider's offset; the ED-209 cannot be ridden | a mob dropped on a MULE, a click on an ED-209 | M10+ | `mulebot/mulebot.cs`, `ed209/ed209.cs` |
 | `modules/mob/living/basic/bots/medbot/medbot.dm:478` | the nukie medbot's tactical map (the research upgrades since silicons SI3) | nuke ops | the nuke ops | `medbot/medbot.cs` |
-| `modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:25` | the vibebot's song: `/datum/song` and the instruments are not ported (the piano is inert); it still parties and its mood event runs | a vibebot in a bad mood's reach | with the instruments | `vibebot/vibebot_ai.cs` |
 | `game/objects/items/mop.dm:30` | the mop's fantasy bonuses (the cleaning skill's speed and experience came with gaps SL1, section 221) | a fantasy-affixed mop | with the fantasy affixes | `game/objects/items/mop.cs` |
 | `modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/cooldown_action.dm:80` | the action button's maptext (a shortcut's prefix, the seconds left): the client's bar draws no maptext | a player bot's bar | M10+ | `bot_announcement.cs` |
 | `medbot.dm:220`, `:223` | the medbot's emissive overlays (DV12) | a medbot | none | `medbot/medbot.cs` |
@@ -1750,13 +1742,8 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | `code/game/objects/items/tools/spess_knife.dm:32` | the spess knife's butchering (`/obj/item/spess_knife` is inert, with its tool switching); the other weapons' butchering is live, the cutlass's is live and the highlander claymore is section 206's row and the cult's weapons wait for the cult | the spess knife | with its package | none |
 | `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glutton`, `guardian`, `leaper`, `riding_vehicle.dm` | riding people, robots and the leaper, vehicles (the goldgrub's, the raptors' and their minigame are live since gaps LV3, section 236): each with its host (mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
 | `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `goldgrub`, `leaper`, `raptor`, `riding_minigame.dm`, `riding_vehicle.dm` | riding people, robots and lavaland mounts, the raptors' minigame, vehicles: each with its host (mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
-| `components/ranged_mob_full_auto.dm` | holding the mouse to autofire as a player glockroach (`COMSIG_CLIENT_MOUSEDOWN` has no sender in the 3D client) | a player roach | M10+ | inert |
-| `components/ghost_direct_control.dm`, `poster_tearer.dm` | a ghost taking over a `regal_rat/controlled` (the rat stays on its tree; its ghosts' poll runs since syndicate X2), tearing posters as a player rat | a ghost, a player rat | ghost roles | `space_fauna/regal_rat/regal_rat.cs` |
-| `space_fauna/carp/carp.dm:232`, `:244`, `:250`, `magicarp.dm`, `projectiles/projectile/magic*` | Cayenne's disk, implant and achievement; the magic bolts are inert objects (a magicarp fires them, they only fly and hit) | the nuke team, a wizard | those antagonists | `space_fauna/carp/carp.cs` |
+| `space_fauna/carp/carp.dm:232`, `:244`, `magicarp.dm`, `projectiles/projectile/magic*` | Cayenne's tacmap implant and her disk achievement (she carries the disk since leftovers LO15); the magic bolts are inert objects (a magicarp fires them, they only fly and hit) | the nuke team, a wizard | those antagonists | `space_fauna/carp/carp.cs` |
 | `modules/events/wizard/petsplosion.dm`, `magicarp.dm` | the wizard's events that bring the animals (the carp migration and the wisdom cow came with gaps E4, the vent clogs with E1a, the scrubber overflows with syndicate N1c) | the wizard's events | the wizard | none |
-| `elements/swabbable.dm`, `food_storage`, `elements/consumable_mob.dm`, `mood_events` | the swab, hiding items in cheese, eating a butter bear, the blood mood (raptor food is live since gaps LV3): AddElement or AddComponent does nothing while inert | a swab, a cheese wedge, a bite of bear | cytology, M10+ | the mob files |
-| `food_storage`, `elements/consumable_mob.dm`, `raptor_food.dm`, `mood_events` | hiding items in cheese, eating a butter bear, raptor food, the blood mood: AddElement or AddComponent does nothing while inert | a cheese wedge, a bite of bear | M10+ | the mob files |
-| `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_instrument.dm` | (a dead goat falling off a cliff turf: live since gaps BR2's cliffs) the mouse playing a synth on the floor (instruments inert: the strategy refuses a synth with no song, DV-free guard) | a mouse near a synth | instruments | `targeting_strategies/playable_synthesizer.cs` |
 
 ## 111. The monkeys and Pun Pun (C5, D298)
 
@@ -1766,7 +1753,6 @@ Beyond the list, what a monkey's body needed: `/obj/item/organ/tail` and the tai
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/mob/living/carbon/human/species_types/monkeys.dm:46`, `:50` | `dna.add_mutation` and `remove_mutation` of `/datum/mutation/race` (a monkey's DNA console entry and the hook that makes it human when the mutation goes) | any monkey species gain or loss | P3 | `species_types/monkeys.cs` |
-| `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_instrument.dm` | the instruments are inert; `generic_play_instrument` only runs for a tamed monkey holding one, and then it blocks at the inert leaf | a player handing Pun Pun an instrument | music | none |
 | `modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `storage/toolboxes/weapons.dm:255` `monkeycase`, `shotgun.dm:421` | the syndicate monkey agent with its uplink, the monkey gun case (its monkeylock pin came with gaps GU1): antagonists and uplinks, none on Meta, each pulls in a host that is not live | an uplink, a science crate | antagonists | (inert) |
 | `code/modules/mob/living/carbon/human/monkey.dm:92` | the legacy `Punpun.sav` converter (tg's old format, no such file exists here) | none | never | `carbon/human/monkey.cs` |
 | `code/modules/paperwork/desk_bell.dm:196` | attaching a bell to a wheelchair (the wheelchair is inert) | a held bell on a wheelchair | vehicles | `paperwork/desk_bell.cs` |
@@ -1793,7 +1779,6 @@ Package J4 makes live the detective's work (`modules/detectivework/` whole, the 
 | `datums/components/seethrough_mob.dm` | the fugu's and a glanded mob's see-through toggle: an image for the mob's own client over a big sprite; AddComponent does nothing while inert | a player fugu | M10+ | inert |
 | `surgery_tools.dm:269`, `wiz_robe.dm:280`, `collectable.dm:37`, `dna_injector.dm:276`, `piano_synth.dm`, `pistol.dm:251`, `butcher_results` ants | the things these mobs drop or eat stay inert objects: the saw, the paper robe with its summoning, the paper hat, Frosty's injector, Hatsune's synth, the stickman's pistol; the mushroom's and eyeball's food works by type | those packages | surgery, wizard | none |
 | `gorilla.dm:144`, `obj/item/ectoplasm/revenant` | the Kong achievement; the revenant's ectoplasm (the atmos resin and the foam fluid are live since gaps F1) | a player gorilla, a revenant | M10+ | the mob files |
-| `lightgeist.dm:69` | a player lightgeist dying when it ghosts | a ghost role | M10+ | `space_fauna/lightgeist.cs` |
 
 ## 106. Every job's starting kit (J2, D298)
 
@@ -4373,7 +4358,7 @@ overlays are one static pair for every vat, the foam reaction's message is passe
 spells "violently !". Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `minebots/minebot_upgrades.dm:40` | the minebot's sentience potion (inert, its `after_success`) | a mining sentience potion | the minebots (Lavaland's gear, LV1-5, D353) | (generated) |
+| `minebots/minebot_upgrades.dm:40` | the minebot's sentience potion (its `after_success`: the AI upgrade's health, damage and gun cooldown); the minebot itself (`/mob/living/basic/mining_drone`) and its upgrades are still inert | a mining sentience potion on a minebot | the minebots (Lavaland's gear, LV1-5, D353) | (generated) |
 | `cell_lines/common.dm` blob spore, blobbernaut | the independent blob spore and blobbernaut a cell line grows are inert | a grown blob cell line | the blob (antagonists, D333) | (generated) |
 | `cell_lines/common.dm` gelatinous and grape oozes | the oozes (`simple_animal/hostile/ooze.dm`) are inert | a grown ooze cell line | the simple animals | (generated) |
 | `cell_lines/common.dm` the tree, the mega arachnid | `basic/tree.dm` and `basic/jungle/mega_arachnid/` are inert | a grown tree or arachnid cell line | the jungle and the tree mobs (M10+) | (generated) |

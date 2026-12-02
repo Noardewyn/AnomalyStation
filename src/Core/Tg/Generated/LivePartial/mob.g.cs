@@ -142,19 +142,6 @@ public partial class mob_living_basic_mimic_copy
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:121
-public partial class mob_living_basic_bear_butter
-{
-    // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:165
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask on_craft_completion(DmList components = null, datum_crafting_recipe current_recipe = null, atom crafter = null)
-    {
-        Dm.Deferred("code/modules/mob/living/basic/space_fauna/bear/_bear.dm:165", "on_craft_completion: the crafted butter bear's brain and player (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/modules/mob/dead/observer/observer.dm:7
 public partial class mob_dead_observer
 {

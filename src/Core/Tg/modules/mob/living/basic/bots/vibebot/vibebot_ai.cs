@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps package C3); playing the song is a deferred leaf (instruments, /datum/song, section 109).
+// The whole file (gaps package C3).
 
 // tg: code/modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:1
 public partial class datum_ai_controller_basic_controller_bot_vibebot : datum_ai_controller_basic_controller_bot
@@ -28,7 +28,23 @@ public partial class datum_ai_controller_basic_controller_bot_vibebot : datum_ai
     [SignalHandler]
     public virtual void play_music(datum source = null, object blackboard_key = null)
     {
-        Dm.Deferred("code/modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:25", "play_music: the song on the piano (/datum/song and the instruments are not ported, section 109)");
+        mob_living_basic_bot living_bot = (mob_living_basic_bot)pawn;
+        obj_item_instrument instrument = blackboard[BB_SONG_INSTRUMENT] as obj_item_instrument;
+        if (instrument == null)
+            return;
+        atom target = blackboard[blackboard_key] as atom;
+        datum_song song = instrument.song;
+        song.stop_playing();
+        object song_lines;
+        if (Dm.truthy(Dm.bitand(living_bot.bot_access_flags, BOT_COVER_EMAGGED)))
+            song_lines = blackboard[BB_VIBEBOT_GRIM_SONG];
+        else
+            song_lines = HAS_TRAIT(target, TRAIT_BIRTHDAY_BOY) ? blackboard[BB_VIBEBOT_BIRTHDAY_SONG] : blackboard[BB_VIBEBOT_HAPPY_SONG];
+        if (song_lines == null)
+            return;
+        song.ParseSong(new_song: song_lines);
+        song.start_playing(pawn);
+        _addtimer(Dm.@new<datum_callback>(song, nameof(datum_song.stop_playing)), 10 * SECONDS, file: "code/modules/mob/living/basic/bots/vibebot/vibebot_ai.dm", line: 40); //in 10 seconds, stop playing music
     }
 }
 

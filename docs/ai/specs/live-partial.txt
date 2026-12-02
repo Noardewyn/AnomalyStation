@@ -42,7 +42,6 @@
 /turf/closed/wall	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/closed/wall/r_wall	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/open/floor	blob_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/turf/open/floor	attack_paw	M10+	deferred	attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version)
 /turf/open/floor	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/open/floor	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 # M3 P4: the hidden infrastructure (pipes, cables, disposal pipes) is live for its undertile lines; the rest of their procs:
@@ -97,8 +96,6 @@
 # construction M5). The door family's M4a rows of "## P3 (M3)" move here when P4 translates them (the lead moves them).
 # M4a P4a: the welder's and the base tools' later procs (the welder, the wrench, the screwdriver, the crowbar and the
 # wirecutters are live).
-/obj/machinery/door/airlock	attack_animal	M10+	deferred	attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version)
-/obj/machinery/door/airlock	attack_paw	M10+	deferred	attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version)
 # M4a P4b: the buttons, the assemblies and the door controllers (construction M5, tgui M9, the AI and shuttles later).
 /obj/machinery/button	get_save_vars	M10+	deferred	admin variable editing and map saving
 /obj/machinery/button	ninjadrain_act	M10+	deferred	the space ninja's drain (antagonists, after the core version)
@@ -377,7 +374,6 @@
 /datum/component/butchering	create_replacement_limb	M10+	deferred	butchering a person's limb (butcher_limb's replacement)
 /datum/component/mob_harvest	vv_edit_var	M10+	deferred	admin variable editing
 /mob/living/basic/sheep	vv_edit_var	M10+	deferred	admin variable editing
-/mob/living/basic/bear/butter	on_craft_completion	M10+	deferred	the crafted butter bear's brain and player
 
 ## Gaps C5 (the monkeys and Pun Pun, D298)
 /obj/effect/decal/cleanable/ants	vv_edit_var	M10+	deferred	admin variable editing and map saving

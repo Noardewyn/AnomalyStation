@@ -560,9 +560,9 @@ public partial class datum_element_climbable
     }
 }
 
-// tg: code/datums/elements/consumable_mob.dm:5
-[DmPath("/datum/element/consumable_mob"), DmGeneratedOnly, DmInert]
-public partial class datum_element_consumable_mob : datum_element
+// tg: code/datums/elements/consumable_mob.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/element/consumable_mob")]
+public partial class datum_element_consumable_mob
 {
     public DmList reagents_list; // tg: code/datums/elements/consumable_mob.dm:8
 
@@ -1555,9 +1555,9 @@ public partial class datum_element_nav_computer_icon
     }
 }
 
-// tg: code/datums/elements/nerfed_pulling.dm:3
-[DmPath("/datum/element/nerfed_pulling"), DmGeneratedOnly, DmInert]
-public partial class datum_element_nerfed_pulling : datum_element
+// tg: code/datums/elements/nerfed_pulling.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/nerfed_pulling")]
+public partial class datum_element_nerfed_pulling
 {
     public DmList typecache; // tg: code/datums/elements/nerfed_pulling.dm:7
 
@@ -1764,9 +1764,9 @@ public partial class datum_element_point_of_interest
     }
 }
 
-// tg: code/datums/elements/poster_tearer.dm:3
-[DmPath("/datum/element/poster_tearer"), DmGeneratedOnly, DmInert]
-public partial class datum_element_poster_tearer : datum_element
+// tg: code/datums/elements/poster_tearer.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/poster_tearer")]
+public partial class datum_element_poster_tearer
 {
     public object tear_time; // tg: code/datums/elements/poster_tearer.dm:6
     public object interaction_key; // tg: code/datums/elements/poster_tearer.dm:8

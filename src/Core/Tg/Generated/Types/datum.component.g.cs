@@ -2850,9 +2850,9 @@ public partial class datum_component_mutant_hands
     }
 }
 
-// tg: code/datums/components/nuclear_bomb_operator.dm:15
-[DmPath("/datum/component/nuclear_bomb_operator"), DmGeneratedOnly, DmInert]
-public partial class datum_component_nuclear_bomb_operator : datum_component
+// tg: code/datums/components/nuclear_bomb_operator.dm:15 (the var block of a hand-written class)
+[DmPath("/datum/component/nuclear_bomb_operator")]
+public partial class datum_component_nuclear_bomb_operator
 {
     public datum_weakref disky; // tg: code/datums/components/nuclear_bomb_operator.dm:15
     public datum_callback on_disk_collected; // tg: code/datums/components/nuclear_bomb_operator.dm:17

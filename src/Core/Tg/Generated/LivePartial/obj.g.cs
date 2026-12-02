@@ -715,24 +715,6 @@ public partial class obj_machinery_door_airlock
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:412", "ninjadrain_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
         return DmTask<object>.FromResult(default);
     }
-
-    // tg: code/game/machinery/doors/airlock.dm:878
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> attack_animal(mob user = null, DmList modifiers = null)
-    {
-        Dm.Deferred("code/game/machinery/doors/airlock.dm:878", "attack_animal: attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/game/machinery/doors/airlock.dm:883
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
-    {
-        Dm.Deferred("code/game/machinery/doors/airlock.dm:883", "attack_paw: attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
 }
 
 // tg: code/game/machinery/doors/firedoor.dm:7

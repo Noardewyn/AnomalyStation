@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps package C3). The piano is inert until instruments: the vibebot's song is a row.
+// The whole file (gaps package C3).
 
 // tg: code/modules/mob/living/basic/bots/vibebot/vibebot.dm:1
 public partial class mob_living_basic_bot_vibebot : mob_living_basic_bot

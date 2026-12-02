@@ -104,6 +104,54 @@ public partial class datum_bt_node_ai_behavior_hunt_target_interact_with_target 
     }
 }
 
+/// Uses a cooldown ability from ability_key on the target.
+// tg: code/datums/ai/generic_behaviors/hunt_target.dm:77
+public partial class datum_bt_node_ai_behavior_hunt_target_use_ability_on_target : datum_bt_node_ai_behavior_hunt_target
+{
+    // tg: code/datums/ai/generic_behaviors/hunt_target.dm:84
+    public override object perform(object seconds_per_tick = null, datum_ai_controller controller = null)
+    {
+        object async_flags = handle_async();
+        if (Dm.truthy(async_flags))
+            return async_flags;
+
+        datum_action_cooldown ability = controller.blackboard[ability_key] as datum_action_cooldown;
+        if (ability == null || !Dm.truthy(Waiting.NoSleep(ability.IsAvailable())))
+            return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
+
+        atom hunted = controller.blackboard[target_key] as atom;
+        if (QDELETED(hunted))
+            return AI_BEHAVIOR_DELAY | AI_BEHAVIOR_FAILED;
+
+        hunt_async_target = hunted;
+        hunt_async_ability = ability;
+        return start_async();
+    }
+
+    // tg: code/datums/ai/generic_behaviors/hunt_target.dm:100
+    public override async DmTask<object> perform_async(datum_ai_controller controller = null)
+    {
+        await target_caught(controller.pawn as mob_living, hunt_async_target);
+        if (!Dm.truthy(async_still_valid()))
+            return null;
+        finish_async(AI_BEHAVIOR_SUCCEEDED);
+        return null;
+    }
+
+    // tg: code/datums/ai/generic_behaviors/hunt_target.dm:106
+    public override async DmTask finish_action(datum_ai_controller controller = null, object succeeded = null)
+    {
+        await base.finish_action(controller, succeeded);
+        hunt_async_ability = null;
+    }
+
+    // tg: code/datums/ai/generic_behaviors/hunt_target.dm:110
+    public override async DmTask<object> target_caught(mob_living hunter = null, atom hunted = null)
+    {
+        return await hunt_async_ability.InterceptClickOn(hunter, null, hunted);
+    }
+}
+
 /// Celebrates around the target with a spin animation.
 // tg: code/datums/ai/generic_behaviors/hunt_target.dm:114
 public partial class datum_bt_node_ai_behavior_hunt_target_snail_people : datum_bt_node_ai_behavior_hunt_target

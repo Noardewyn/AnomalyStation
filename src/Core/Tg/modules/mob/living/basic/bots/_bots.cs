@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The bot root (gaps package C3). The pAI host is a row: a pAI card stays inert (the pAI is not ported), so insertpai and ejectpai are translated and unreachable until it is.
+// The bot root (gaps package C3), with its pAI slot: a pAI card slotted into an open bot uploads the pAI into it.
 
 public static partial class GlobalProcs
 {
@@ -845,9 +845,48 @@ public partial class mob_living_basic_bot : mob_living_basic
     // tg: code/modules/mob/living/basic/bots/_bots.dm:698
     public virtual async DmTask<object> insertpai(mob user = null, obj_item_pai_card card = null)
     {
-        Dm.Deferred("code/modules/mob/living/basic/bots/_bots.dm:698", "insertpai: the pAI (/mob/living/silicon/pai, its card) is not ported: the slot refuses");
-        balloon_alert(user, "incompatible firmware!");
-        return null;
+        if (paicard != null)
+        {
+            balloon_alert(user, "slot occupied!");
+            return null;
+        }
+        if (key != null)
+        {
+            balloon_alert(user, "personality already present!");
+            return null;
+        }
+        if (!Dm.truthy(Dm.bitand(bot_access_flags, BOT_COVER_MAINTS_OPEN)))
+        {
+            balloon_alert(user, "slot inaccessible!");
+            return null;
+        }
+        if (!Dm.truthy(Dm.bitand(bot_mode_flags, BOT_MODE_CAN_BE_SAPIENT)))
+        {
+            balloon_alert(user, "incompatible firmware!");
+            return null;
+        }
+        if (card.pai?.mind == null)
+        {
+            balloon_alert(user, "pAI is inactive!");
+            return null;
+        }
+        if (!Dm.truthy(await user.transferItemToLoc(card, this)))
+            return null;
+        paicard = card;
+        disable_possession();
+        await paicard.pai.fold_in();
+        copy_languages(paicard.pai, source_override: LANGUAGE_PAI);
+        set_active_language(paicard.pai.get_selected_language());
+        user.visible_message(span_notice(I18n.T("[] inserts [] into []!", user, card, this)), span_notice(I18n.T("You insert [] into [].", card, this)));
+        await paicard.pai.mind.transfer_to(this);
+        to_chat(this, span_notice(I18n.T("You sense your form change as you are uploaded into [].", this)));
+        name = paicard.pai.name;
+        original_faction = get_faction() as DmList;
+        original_allies = allies;
+        set_faction(user.get_faction()); // SET_FACTION_AND_ALLIES_FROM (__DEFINES/mobfactions.dm:119), inline
+        set_allies(LAZYLISTDUPLICATE(user.allies));
+        log_combat(user, paicard.pai, Dm.text("uploaded to [],", Dm.initial(this, (mob_living_basic_bot p) => p.name)));
+        return TRUE;
     }
 
     // tg: code/modules/mob/living/basic/bots/_bots.dm:731
@@ -866,9 +905,34 @@ public partial class mob_living_basic_bot : mob_living_basic
     // tg: code/modules/mob/living/basic/bots/_bots.dm:738
     public virtual async DmTask ejectpai(mob user = null, float? announce = null)
     {
+        announce ??= TRUE;
         if (paicard == null)
             return;
-        Dm.Deferred("code/modules/mob/living/basic/bots/_bots.dm:738", "ejectpai: the pAI (/mob/living/silicon/pai, its card) is not ported: no card ever sits here");
+
+        if (paicard.pai != null)
+        {
+            // tg's check reads inverted (a bot without a mind would runtime on null.transfer_to); a bot a pAI was uploaded into
+            // always has the pAI's mind, so the player's key goes back to the card's pAI
+            if (mind == null)
+                await mind.transfer_to(paicard.pai);
+            else
+                paicard.pai.PossessByPlayer(key);
+        }
+        else
+            ghostize(FALSE); // The pAI card that just got ejected was dead.
+
+        key = null;
+        await paicard.forceMove(drop_location() as atom);
+        atom to_log = user != null ? user : this;
+        log_combat(to_log, paicard.pai, Dm.text("ejected [].", user != null ? Dm.text("from []", Dm.initial(this, (mob_living_basic_bot p) => p.name)) : ""));
+        if (Dm.truthy(announce))
+            to_chat(paicard.pai, span_notice(I18n.T("You feel your control fade as [] ejects from [].", paicard, Dm.initial(this, (mob_living_basic_bot p) => p.name))));
+        paicard = null;
+        name = Dm.initial(this, (mob_living_basic_bot p) => p.name);
+        set_faction(original_faction);
+        set_allies(original_allies);
+        remove_all_languages(source: LANGUAGE_PAI);
+        get_selected_language();
     }
 
     /// Ejects the pAI remotely.

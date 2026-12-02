@@ -15106,20 +15106,20 @@ type	/datum/bt_node/ai_behavior/use_mob_ability/random_honk	/datum/bt_node/ai_be
 proc	/datum/bt_node/ai_behavior/use_mob_ability/random_honk	perform	code/modules/mob/living/basic/bots/honkbots/honkbot_ai.dm:41	seconds_per_tick,controller	yes	full	proc
 type	/datum/bt_node/ai_behavior/use_mob_ability/domain	/datum/bt_node/ai_behavior/use_mob_ability	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_ai.dm:13	live	datum_bt_node_ai_behavior_use_mob_ability_domain	1	0
 proc	/datum/bt_node/ai_behavior/use_mob_ability/domain	perform	code/modules/mob/living/basic/space_fauna/regal_rat/regal_rat_ai.dm:13	seconds_per_tick,controller	yes	full	proc
-type	/datum/bt_node/ai_behavior/enter_vent	/datum/bt_node/ai_behavior	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:8	inert	datum_bt_node_ai_behavior_enter_vent	0	0
-proc	/datum/bt_node/ai_behavior/enter_vent	perform	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:14	seconds_per_tick,controller	no	-	proc
-proc	/datum/bt_node/ai_behavior/enter_vent	perform_ventcrawl_action	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:51	controller,entry_vent	no	-	proc root
-proc	/datum/bt_node/ai_behavior/enter_vent	finish_action	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:57	controller,succeeded	no	-	proc
-proc	/datum/bt_node/ai_behavior/enter_vent	is_vent_valid	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:65	vent	no	-	proc root
-proc	/datum/bt_node/ai_behavior/enter_vent	calculate_exit_vent	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:69	controller	no	-	proc root
-type	/datum/bt_node/ai_behavior/exit_vent	/datum/bt_node/ai_behavior	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:91	inert	datum_bt_node_ai_behavior_exit_vent	0	0
-proc	/datum/bt_node/ai_behavior/exit_vent	setup	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:98	controller	no	-	proc
-proc	/datum/bt_node/ai_behavior/exit_vent	perform	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:106	seconds_per_tick,controller	no	-	proc
-proc	/datum/bt_node/ai_behavior/exit_vent	perform_ventcrawl_action	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:146	controller,exit_vent	no	-	proc root
-proc	/datum/bt_node/ai_behavior/exit_vent	finish_action	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:153	controller,succeeded	no	-	proc
-proc	/datum/bt_node/ai_behavior/exit_vent	suicide_pill	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:162	pawn	no	-	proc root
-proc	/datum/bt_node/ai_behavior/exit_vent	is_vent_valid	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:168	vent	no	-	proc root
-proc	/datum/bt_node/ai_behavior/exit_vent	calculate_exit_vent	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:172	controller	no	-	proc root
+type	/datum/bt_node/ai_behavior/enter_vent	/datum/bt_node/ai_behavior	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:8	live	datum_bt_node_ai_behavior_enter_vent	1	0
+proc	/datum/bt_node/ai_behavior/enter_vent	perform	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:14	seconds_per_tick,controller	yes	full	proc
+proc	/datum/bt_node/ai_behavior/enter_vent	perform_ventcrawl_action	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:51	controller,entry_vent	yes	full	proc root
+proc	/datum/bt_node/ai_behavior/enter_vent	finish_action	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:57	controller,succeeded	yes	full	proc
+proc	/datum/bt_node/ai_behavior/enter_vent	is_vent_valid	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:65	vent	yes	full	proc root
+proc	/datum/bt_node/ai_behavior/enter_vent	calculate_exit_vent	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:69	controller	yes	full	proc root
+type	/datum/bt_node/ai_behavior/exit_vent	/datum/bt_node/ai_behavior	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:91	live	datum_bt_node_ai_behavior_exit_vent	1	0
+proc	/datum/bt_node/ai_behavior/exit_vent	setup	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:98	controller	yes	full	proc
+proc	/datum/bt_node/ai_behavior/exit_vent	perform	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:106	seconds_per_tick,controller	yes	full	proc
+proc	/datum/bt_node/ai_behavior/exit_vent	perform_ventcrawl_action	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:146	controller,exit_vent	yes	full	proc root
+proc	/datum/bt_node/ai_behavior/exit_vent	finish_action	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:153	controller,succeeded	yes	full	proc
+proc	/datum/bt_node/ai_behavior/exit_vent	suicide_pill	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:162	pawn	yes	full	proc root
+proc	/datum/bt_node/ai_behavior/exit_vent	is_vent_valid	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:168	vent	yes	full	proc root
+proc	/datum/bt_node/ai_behavior/exit_vent	calculate_exit_vent	code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:172	controller	yes	full	proc root
 type	/datum/bt_node/ai_behavior/write_on_paper	/datum/bt_node/ai_behavior	code/datums/ai/basic_mobs/basic_ai_behaviors/write_on_paper.dm:4	live	datum_bt_node_ai_behavior_write_on_paper	1	0
 proc	/datum/bt_node/ai_behavior/write_on_paper	perform	code/datums/ai/basic_mobs/basic_ai_behaviors/write_on_paper.dm:8	seconds_per_tick,controller	yes	full	proc
 proc	/datum/bt_node/ai_behavior/write_on_paper	finish_action	code/datums/ai/basic_mobs/basic_ai_behaviors/write_on_paper.dm:21	controller,succeeded	yes	full	proc
@@ -15314,11 +15314,11 @@ proc	/datum/bt_node/ai_behavior/hunt_target/interact_with_target/food_trough	fin
 type	/datum/bt_node/ai_behavior/hunt_target/interact_with_target/slime	/datum/bt_node/ai_behavior/hunt_target/interact_with_target	code/modules/mob/living/basic/slime/ai/behaviours.dm:3	live	datum_bt_node_ai_behavior_hunt_target_interact_with_target_slime	1	0
 proc	/datum/bt_node/ai_behavior/hunt_target/interact_with_target/slime	target_caught	code/modules/mob/living/basic/slime/ai/behaviours.dm:3	hunter,hunted	yes	full	proc
 proc	/datum/bt_node/ai_behavior/hunt_target/interact_with_target/slime	finish_action	code/modules/mob/living/basic/slime/ai/behaviours.dm:18	controller,succeeded	yes	full	proc
-type	/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target	/datum/bt_node/ai_behavior/hunt_target	code/datums/ai/generic_behaviors/hunt_target.dm:77	inert	datum_bt_node_ai_behavior_hunt_target_use_ability_on_target	0	0
-proc	/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target	perform	code/datums/ai/generic_behaviors/hunt_target.dm:83	seconds_per_tick,controller	no	-	proc
-proc	/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target	perform_async	code/datums/ai/generic_behaviors/hunt_target.dm:100	controller	no	-	proc
-proc	/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target	finish_action	code/datums/ai/generic_behaviors/hunt_target.dm:106	controller,succeeded	no	-	proc
-proc	/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target	target_caught	code/datums/ai/generic_behaviors/hunt_target.dm:110	hunter,hunted	no	-	proc
+type	/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target	/datum/bt_node/ai_behavior/hunt_target	code/datums/ai/generic_behaviors/hunt_target.dm:77	live	datum_bt_node_ai_behavior_hunt_target_use_ability_on_target	1	0
+proc	/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target	perform	code/datums/ai/generic_behaviors/hunt_target.dm:83	seconds_per_tick,controller	yes	full	proc
+proc	/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target	perform_async	code/datums/ai/generic_behaviors/hunt_target.dm:100	controller	yes	full	proc
+proc	/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target	finish_action	code/datums/ai/generic_behaviors/hunt_target.dm:106	controller,succeeded	yes	full	proc
+proc	/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target	target_caught	code/datums/ai/generic_behaviors/hunt_target.dm:110	hunter,hunted	yes	full	proc
 type	/datum/bt_node/ai_behavior/hunt_target/snail_people	/datum/bt_node/ai_behavior/hunt_target	code/datums/ai/generic_behaviors/hunt_target.dm:115	live	datum_bt_node_ai_behavior_hunt_target_snail_people	1	0
 proc	/datum/bt_node/ai_behavior/hunt_target/snail_people	target_caught	code/datums/ai/generic_behaviors/hunt_target.dm:117	hunter,hunted	yes	full	proc
 type	/datum/bt_node/ai_behavior/hunt_target/pull_target	/datum/bt_node/ai_behavior/hunt_target	code/datums/ai/generic_behaviors/hunt_target.dm:123	live	datum_bt_node_ai_behavior_hunt_target_pull_target	1	0
@@ -15349,8 +15349,8 @@ proc	/datum/bt_node/ai_behavior/hunt_target/repair_machines	target_caught	code/m
 type	/datum/bt_node/ai_behavior/issue_pet_command	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/issue_pet_command.dm:8	live	datum_bt_node_ai_behavior_issue_pet_command	1	0
 proc	/datum/bt_node/ai_behavior/issue_pet_command	setup	code/datums/ai/generic_behaviors/issue_pet_command.dm:18	controller	yes	full	proc
 proc	/datum/bt_node/ai_behavior/issue_pet_command	perform	code/datums/ai/generic_behaviors/issue_pet_command.dm:28	seconds_per_tick,controller	yes	full	proc
-type	/datum/bt_node/ai_behavior/keep_playing_instrument	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/keep_playing_instrument.dm:4	inert	datum_bt_node_ai_behavior_keep_playing_instrument	0	0
-proc	/datum/bt_node/ai_behavior/keep_playing_instrument	perform	code/datums/ai/generic_behaviors/keep_playing_instrument.dm:8	seconds_per_tick,controller	no	-	proc
+type	/datum/bt_node/ai_behavior/keep_playing_instrument	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/keep_playing_instrument.dm:4	live	datum_bt_node_ai_behavior_keep_playing_instrument	1	0
+proc	/datum/bt_node/ai_behavior/keep_playing_instrument	perform	code/datums/ai/generic_behaviors/keep_playing_instrument.dm:8	seconds_per_tick,controller	yes	full	proc
 type	/datum/bt_node/ai_behavior/maintain_distance	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/maintain_distance.dm:4	live	datum_bt_node_ai_behavior_maintain_distance	1	0
 proc	/datum/bt_node/ai_behavior/maintain_distance	setup	code/datums/ai/generic_behaviors/maintain_distance.dm:16	controller	yes	full	proc
 proc	/datum/bt_node/ai_behavior/maintain_distance	on_movement_failed	code/datums/ai/generic_behaviors/maintain_distance.dm:23	source	yes	full	proc root
@@ -15381,8 +15381,8 @@ proc	/datum/bt_node/ai_behavior/pick_random_ability	perform	code/datums/ai/gener
 type	/datum/bt_node/ai_behavior/pick_up	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/pick_up.dm:3	live	datum_bt_node_ai_behavior_pick_up	1	0
 proc	/datum/bt_node/ai_behavior/pick_up	setup	code/datums/ai/generic_behaviors/pick_up.dm:9	controller	yes	full	proc
 proc	/datum/bt_node/ai_behavior/pick_up	perform	code/datums/ai/generic_behaviors/pick_up.dm:13	seconds_per_tick,controller	yes	full	proc
-type	/datum/bt_node/ai_behavior/play_instrument	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/play_instrument.dm:3	inert	datum_bt_node_ai_behavior_play_instrument	0	0
-proc	/datum/bt_node/ai_behavior/play_instrument	perform	code/datums/ai/generic_behaviors/play_instrument.dm:7	seconds_per_tick,controller	no	-	proc
+type	/datum/bt_node/ai_behavior/play_instrument	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/play_instrument.dm:3	live	datum_bt_node_ai_behavior_play_instrument	1	0
+proc	/datum/bt_node/ai_behavior/play_instrument	perform	code/datums/ai/generic_behaviors/play_instrument.dm:7	seconds_per_tick,controller	yes	full	proc
 type	/datum/bt_node/ai_behavior/idle_random_walk	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/random_walk.dm:4	live	datum_bt_node_ai_behavior_idle_random_walk	1	0
 proc	/datum/bt_node/ai_behavior/idle_random_walk	can_move	code/datums/ai/generic_behaviors/random_walk.dm:6	living_pawn	yes	full	proc root
 proc	/datum/bt_node/ai_behavior/idle_random_walk	try_random_step	code/datums/ai/generic_behaviors/random_walk.dm:9	living_pawn,seconds_per_tick,step_walk_chance	yes	full	proc root
@@ -15407,8 +15407,8 @@ type	/datum/bt_node/ai_behavior/set_bb_cooldown	/datum/bt_node/ai_behavior	code/
 proc	/datum/bt_node/ai_behavior/set_bb_cooldown	perform	code/datums/ai/generic_behaviors/set_bb_cooldown.dm:8	seconds_per_tick,controller	yes	full	proc
 type	/datum/bt_node/ai_behavior/set_bb_key	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/set_bb_key.dm:4	live	datum_bt_node_ai_behavior_set_bb_key	1	0
 proc	/datum/bt_node/ai_behavior/set_bb_key	perform	code/datums/ai/generic_behaviors/set_bb_key.dm:8	seconds_per_tick,controller	yes	full	proc
-type	/datum/bt_node/ai_behavior/setup_instrument	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/setup_instrument.dm:4	inert	datum_bt_node_ai_behavior_setup_instrument	0	0
-proc	/datum/bt_node/ai_behavior/setup_instrument	perform	code/datums/ai/generic_behaviors/setup_instrument.dm:8	seconds_per_tick,controller	no	-	proc
+type	/datum/bt_node/ai_behavior/setup_instrument	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/setup_instrument.dm:4	live	datum_bt_node_ai_behavior_setup_instrument	1	0
+proc	/datum/bt_node/ai_behavior/setup_instrument	perform	code/datums/ai/generic_behaviors/setup_instrument.dm:8	seconds_per_tick,controller	yes	full	proc
 type	/datum/bt_node/ai_behavior/shove_target	/datum/bt_node/ai_behavior	code/datums/ai/generic_behaviors/shove_target.dm:5	live	datum_bt_node_ai_behavior_shove_target	1	0
 proc	/datum/bt_node/ai_behavior/shove_target	perform	code/datums/ai/generic_behaviors/shove_target.dm:9	seconds_per_tick,controller	yes	full	proc
 proc	/datum/bt_node/ai_behavior/shove_target	free_up_hand	code/datums/ai/generic_behaviors/shove_target.dm:38	living_pawn	yes	full	proc root
@@ -16271,7 +16271,7 @@ type	/datum/ai_controller/basic_controller/bot/secbot/super_beepsky	/datum/ai_co
 proc	/datum/ai_controller/basic_controller/bot/secbot/super_beepsky	on_target_set	code/modules/mob/living/basic/bots/secbot/super_beepsky_ai.dm:3		yes	full	proc
 type	/datum/ai_controller/basic_controller/bot/vibebot	/datum/ai_controller/basic_controller/bot	code/modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:2	live	datum_ai_controller_basic_controller_bot_vibebot	1	0
 proc	/datum/ai_controller/basic_controller/bot/vibebot	TryPossessPawn	code/modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:16	new_pawn	yes	full	proc
-proc	/datum/ai_controller/basic_controller/bot/vibebot	play_music	code/modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:22	source,blackboard_key	yes	deferred	proc root
+proc	/datum/ai_controller/basic_controller/bot/vibebot	play_music	code/modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:22	source,blackboard_key	yes	full	proc root
 type	/datum/ai_controller/basic_controller/clown	/datum/ai_controller/basic_controller	code/modules/mob/living/basic/clown/clown_ai.dm:2	live	datum_ai_controller_basic_controller_clown	0	0
 type	/datum/ai_controller/basic_controller/clown/murder	/datum/ai_controller/basic_controller/clown	code/modules/mob/living/basic/clown/clown_ai.dm:11	live	datum_ai_controller_basic_controller_clown_murder	0	0
 type	/datum/ai_controller/basic_controller/artificer	/datum/ai_controller/basic_controller	code/modules/mob/living/basic/cult/constructs/construct_ai.dm:8	live	datum_ai_controller_basic_controller_artificer	0	0
@@ -16804,10 +16804,10 @@ type	/datum/targeting_strategy/basic/mushroom	/datum/targeting_strategy/basic	co
 proc	/datum/targeting_strategy/basic/mushroom	faction_check	code/modules/mob/living/basic/space_fauna/mushroom.dm:70	controller,living_mob,the_target	yes	full	proc
 type	/datum/targeting_strategy/basic/eyeball	/datum/targeting_strategy/basic	code/modules/mob/living/basic/space_fauna/eyeball/eyeball_ai_subtree.dm:10	live	datum_targeting_strategy_basic_eyeball	1	0
 proc	/datum/targeting_strategy/basic/eyeball	is_valid_target	code/modules/mob/living/basic/space_fauna/eyeball/eyeball_ai_subtree.dm:10	owner,target,vision_range,controller	yes	full	proc
-type	/datum/targeting_strategy/beamable_hydro	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/beamable_hydro.dm:4	inert	datum_targeting_strategy_beamable_hydro	0	0
-proc	/datum/targeting_strategy/beamable_hydro	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/beamable_hydro.dm:4	living_mob,target,vision_range,controller	no	-	proc
-type	/datum/targeting_strategy/befriendable_cultist	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/befriendable_cultist.dm:4	inert	datum_targeting_strategy_befriendable_cultist	0	0
-proc	/datum/targeting_strategy/befriendable_cultist	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/befriendable_cultist.dm:4	living_mob,target,vision_range,controller	no	-	proc
+type	/datum/targeting_strategy/beamable_hydro	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/beamable_hydro.dm:4	live	datum_targeting_strategy_beamable_hydro	1	0
+proc	/datum/targeting_strategy/beamable_hydro	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/beamable_hydro.dm:4	living_mob,target,vision_range,controller	yes	full	proc
+type	/datum/targeting_strategy/befriendable_cultist	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/befriendable_cultist.dm:4	live	datum_targeting_strategy_befriendable_cultist	1	0
+proc	/datum/targeting_strategy/befriendable_cultist	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/befriendable_cultist.dm:4	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/cat_food	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/cat_food.dm:5	live	datum_targeting_strategy_cat_food	1	0
 proc	/datum/targeting_strategy/cat_food	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/cat_food.dm:5	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/chargeable_apc	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/chargeable_apc.dm:4	live	datum_targeting_strategy_chargeable_apc	1	0
@@ -16838,8 +16838,8 @@ type	/datum/targeting_strategy/drillable_ice	/datum/targeting_strategy	code/datu
 proc	/datum/targeting_strategy/drillable_ice	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/drillable_ice.dm:5	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/empty_paper	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/empty_paper.dm:4	live	datum_targeting_strategy_empty_paper	1	0
 proc	/datum/targeting_strategy/empty_paper	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/empty_paper.dm:4	living_mob,target,vision_range,controller	yes	full	proc
-type	/datum/targeting_strategy/finished_stove	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/finished_stove.dm:4	inert	datum_targeting_strategy_finished_stove	0	0
-proc	/datum/targeting_strategy/finished_stove	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/finished_stove.dm:4	living_mob,target,vision_range,controller	no	-	proc
+type	/datum/targeting_strategy/finished_stove	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/finished_stove.dm:4	live	datum_targeting_strategy_finished_stove	1	0
+proc	/datum/targeting_strategy/finished_stove	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/finished_stove.dm:4	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/pickup_item	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/pickup_item.dm:4	live	datum_targeting_strategy_pickup_item	1	0
 proc	/datum/targeting_strategy/pickup_item	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/pickup_item.dm:4	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/pickup_item/food_or_drink	/datum/targeting_strategy/pickup_item	code/datums/ai/basic_mobs/targeting_strategies/food_or_drink.dm:4	live	datum_targeting_strategy_pickup_item_food_or_drink	1	0
@@ -16880,12 +16880,12 @@ type	/datum/targeting_strategy/raptor_trough	/datum/targeting_strategy	code/datu
 proc	/datum/targeting_strategy/raptor_trough	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/raptor_trough.dm:4	living_mob,trough,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/slime_food	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/slime_food.dm:5	live	datum_targeting_strategy_slime_food	1	0
 proc	/datum/targeting_strategy/slime_food	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/slime_food.dm:5	living_mob,target,vision_range,controller	yes	full	proc
-type	/datum/targeting_strategy/sniffable_hydro	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/sniffable_hydro.dm:4	inert	datum_targeting_strategy_sniffable_hydro	0	0
-proc	/datum/targeting_strategy/sniffable_hydro	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/sniffable_hydro.dm:4	living_mob,target,vision_range,controller	no	-	proc
+type	/datum/targeting_strategy/sniffable_hydro	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/sniffable_hydro.dm:4	live	datum_targeting_strategy_sniffable_hydro	1	0
+proc	/datum/targeting_strategy/sniffable_hydro	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/sniffable_hydro.dm:4	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/stocked_beehive	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/stocked_beehive.dm:4	live	datum_targeting_strategy_stocked_beehive	1	0
 proc	/datum/targeting_strategy/stocked_beehive	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/stocked_beehive.dm:4	living_mob,target,vision_range,controller	yes	full	proc
-type	/datum/targeting_strategy/treatable_hydro	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/treatable_hydro.dm:5	inert	datum_targeting_strategy_treatable_hydro	0	0
-proc	/datum/targeting_strategy/treatable_hydro	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/treatable_hydro.dm:5	living_mob,target,vision_range,controller	no	-	proc
+type	/datum/targeting_strategy/treatable_hydro	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/treatable_hydro.dm:5	live	datum_targeting_strategy_treatable_hydro	1	0
+proc	/datum/targeting_strategy/treatable_hydro	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/treatable_hydro.dm:5	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/trough_with_ore	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/trough_with_ore.dm:4	live	datum_targeting_strategy_trough_with_ore	1	0
 proc	/datum/targeting_strategy/trough_with_ore	is_valid_target	code/datums/ai/basic_mobs/targeting_strategies/trough_with_ore.dm:4	living_mob,target,vision_range,controller	yes	full	proc
 type	/datum/targeting_strategy/unbroken_light	/datum/targeting_strategy	code/datums/ai/basic_mobs/targeting_strategies/unbroken_light.dm:4	live	datum_targeting_strategy_unbroken_light	1	0
@@ -19313,19 +19313,19 @@ proc	/datum/component/mutant_hands	remove_mutant_hands	code/datums/components/mu
 proc	/datum/component/mutant_hands	try_reapply_hands	code/datums/components/mutant_hands.dm:95	source	yes	full	proc root
 proc	/datum/component/mutant_hands	mob_equipped_item	code/datums/components/mutant_hands.dm:108	source,thing,slot	yes	full	proc root
 proc	/datum/component/mutant_hands	mob_dropped_item	code/datums/components/mutant_hands.dm:129	source,thing	yes	full	proc root
-type	/datum/component/nuclear_bomb_operator	/datum/component	code/datums/components/nuclear_bomb_operator.dm:15	inert	datum_component_nuclear_bomb_operator	0	0
-proc	/datum/component/nuclear_bomb_operator	Initialize	code/datums/components/nuclear_bomb_operator.dm:21	on_disk_collected,add_disk_overlays	no	-	proc
-proc	/datum/component/nuclear_bomb_operator	RegisterWithParent	code/datums/components/nuclear_bomb_operator.dm:30		no	-	proc
-proc	/datum/component/nuclear_bomb_operator	UnregisterFromParent	code/datums/components/nuclear_bomb_operator.dm:39		no	-	proc
-proc	/datum/component/nuclear_bomb_operator	Destroy	code/datums/components/nuclear_bomb_operator.dm:51	force	no	-	proc
-proc	/datum/component/nuclear_bomb_operator	drop_disky	code/datums/components/nuclear_bomb_operator.dm:58		no	-	proc root
-proc	/datum/component/nuclear_bomb_operator	on_examine	code/datums/components/nuclear_bomb_operator.dm:69	parent_atom,examiner,examine_list	no	-	proc root
-proc	/datum/component/nuclear_bomb_operator	on_death	code/datums/components/nuclear_bomb_operator.dm:78	parent_atom	no	-	proc root
-proc	/datum/component/nuclear_bomb_operator	owner_attacked_atom	code/datums/components/nuclear_bomb_operator.dm:83	parent_atom,attacked_target,proximity,modifiers	no	-	proc root
-proc	/datum/component/nuclear_bomb_operator	try_pick_up_disk	code/datums/components/nuclear_bomb_operator.dm:101	potential_disky	no	-	proc root
-proc	/datum/component/nuclear_bomb_operator	try_put_down_disk	code/datums/components/nuclear_bomb_operator.dm:112	held_disk,attacked_target	no	-	proc root
-proc	/datum/component/nuclear_bomb_operator	atom_exited_owner	code/datums/components/nuclear_bomb_operator.dm:126	parent_atom,gone	no	-	proc root
-proc	/datum/component/nuclear_bomb_operator	on_update_overlays	code/datums/components/nuclear_bomb_operator.dm:136	parent_atom,overlays	no	-	proc root
+type	/datum/component/nuclear_bomb_operator	/datum/component	code/datums/components/nuclear_bomb_operator.dm:15	live	datum_component_nuclear_bomb_operator	1	0
+proc	/datum/component/nuclear_bomb_operator	Initialize	code/datums/components/nuclear_bomb_operator.dm:21	on_disk_collected,add_disk_overlays	yes	full	proc
+proc	/datum/component/nuclear_bomb_operator	RegisterWithParent	code/datums/components/nuclear_bomb_operator.dm:30		yes	full	proc
+proc	/datum/component/nuclear_bomb_operator	UnregisterFromParent	code/datums/components/nuclear_bomb_operator.dm:39		yes	full	proc
+proc	/datum/component/nuclear_bomb_operator	Destroy	code/datums/components/nuclear_bomb_operator.dm:51	force	yes	full	proc
+proc	/datum/component/nuclear_bomb_operator	drop_disky	code/datums/components/nuclear_bomb_operator.dm:58		yes	full	proc root
+proc	/datum/component/nuclear_bomb_operator	on_examine	code/datums/components/nuclear_bomb_operator.dm:69	parent_atom,examiner,examine_list	yes	full	proc root
+proc	/datum/component/nuclear_bomb_operator	on_death	code/datums/components/nuclear_bomb_operator.dm:78	parent_atom	yes	full	proc root
+proc	/datum/component/nuclear_bomb_operator	owner_attacked_atom	code/datums/components/nuclear_bomb_operator.dm:83	parent_atom,attacked_target,proximity,modifiers	yes	full	proc root
+proc	/datum/component/nuclear_bomb_operator	try_pick_up_disk	code/datums/components/nuclear_bomb_operator.dm:101	potential_disky	yes	full	proc root
+proc	/datum/component/nuclear_bomb_operator	try_put_down_disk	code/datums/components/nuclear_bomb_operator.dm:112	held_disk,attacked_target	yes	full	proc root
+proc	/datum/component/nuclear_bomb_operator	atom_exited_owner	code/datums/components/nuclear_bomb_operator.dm:126	parent_atom,gone	yes	full	proc root
+proc	/datum/component/nuclear_bomb_operator	on_update_overlays	code/datums/components/nuclear_bomb_operator.dm:136	parent_atom,overlays	yes	full	proc root
 type	/datum/component/object_possession	/datum/component	code/datums/components/object_possession.dm:3	inert	datum_component_object_possession	0	0
 proc	/datum/component/object_possession	Initialize	code/datums/components/object_possession.dm:17	target	no	-	proc
 proc	/datum/component/object_possession	Destroy	code/datums/components/object_possession.dm:32		no	-	proc
@@ -23904,10 +23904,10 @@ proc	/datum/element/connect_loc	Detach	code/datums/elements/connect_loc.dm:20	li
 proc	/datum/element/connect_loc	update_signals	code/datums/elements/connect_loc.dm:25	listener	yes	full	proc root
 proc	/datum/element/connect_loc	unregister_signals	code/datums/elements/connect_loc.dm:34	listener,old_loc	yes	full	proc root
 proc	/datum/element/connect_loc	on_moved	code/datums/elements/connect_loc.dm:40	listener,old_loc	yes	full	proc root
-type	/datum/element/consumable_mob	/datum/element	code/datums/elements/consumable_mob.dm:5	inert	datum_element_consumable_mob	0	0
-proc	/datum/element/consumable_mob	Attach	code/datums/elements/consumable_mob.dm:10	target,reagents_list	no	-	proc
-proc	/datum/element/consumable_mob	Detach	code/datums/elements/consumable_mob.dm:20	target	no	-	proc
-proc	/datum/element/consumable_mob	on_consume	code/datums/elements/consumable_mob.dm:24	source,consumer	no	-	proc root
+type	/datum/element/consumable_mob	/datum/element	code/datums/elements/consumable_mob.dm:5	live	datum_element_consumable_mob	1	0
+proc	/datum/element/consumable_mob	Attach	code/datums/elements/consumable_mob.dm:10	target,reagents_list	yes	full	proc
+proc	/datum/element/consumable_mob	Detach	code/datums/elements/consumable_mob.dm:20	target	yes	full	proc
+proc	/datum/element/consumable_mob	on_consume	code/datums/elements/consumable_mob.dm:24	source,consumer	yes	full	proc root
 type	/datum/element/content_barfer	/datum/element	code/datums/elements/content_barfer.dm:8	live	datum_element_content_barfer	1	0
 proc	/datum/element/content_barfer	Attach	code/datums/elements/content_barfer.dm:8	target	yes	full	proc
 proc	/datum/element/content_barfer	Detach	code/datums/elements/content_barfer.dm:16	target	yes	full	proc
@@ -24385,12 +24385,12 @@ type	/datum/element/nav_computer_icon	/datum/element	code/datums/elements/nav_co
 proc	/datum/element/nav_computer_icon	Attach	code/datums/elements/nav_computer_icon.dm:11	target,use_icon,use_icon_state,only_show_on_shuttle_edge	yes	full	proc
 proc	/datum/element/nav_computer_icon	provide_image	code/datums/elements/nav_computer_icon.dm:22	source,images_out	yes	full	proc root
 proc	/datum/element/nav_computer_icon	Detach	code/datums/elements/nav_computer_icon.dm:42	source	yes	full	proc
-type	/datum/element/nerfed_pulling	/datum/element	code/datums/elements/nerfed_pulling.dm:3	inert	datum_element_nerfed_pulling	0	0
-proc	/datum/element/nerfed_pulling	Attach	code/datums/elements/nerfed_pulling.dm:9	target,typecache	no	-	proc
-proc	/datum/element/nerfed_pulling	Detach	code/datums/elements/nerfed_pulling.dm:20	source	no	-	proc
-proc	/datum/element/nerfed_pulling	on_push_movable	code/datums/elements/nerfed_pulling.dm:28	source,being_pushed	no	-	proc root
-proc	/datum/element/nerfed_pulling	on_updating_pull_movespeed	code/datums/elements/nerfed_pulling.dm:37	source	no	-	proc root
-proc	/datum/element/nerfed_pulling	will_slow_down	code/datums/elements/nerfed_pulling.dm:46	input	no	-	proc root
+type	/datum/element/nerfed_pulling	/datum/element	code/datums/elements/nerfed_pulling.dm:3	live	datum_element_nerfed_pulling	1	0
+proc	/datum/element/nerfed_pulling	Attach	code/datums/elements/nerfed_pulling.dm:9	target,typecache	yes	full	proc
+proc	/datum/element/nerfed_pulling	Detach	code/datums/elements/nerfed_pulling.dm:20	source	yes	full	proc
+proc	/datum/element/nerfed_pulling	on_push_movable	code/datums/elements/nerfed_pulling.dm:28	source,being_pushed	yes	full	proc root
+proc	/datum/element/nerfed_pulling	on_updating_pull_movespeed	code/datums/elements/nerfed_pulling.dm:37	source	yes	full	proc root
+proc	/datum/element/nerfed_pulling	will_slow_down	code/datums/elements/nerfed_pulling.dm:46	input	yes	full	proc root
 type	/datum/element/no_crit_hitting	/datum/element	code/datums/elements/no_crit_hitting.dm:4	inert	datum_element_no_crit_hitting	0	0
 proc	/datum/element/no_crit_hitting	Attach	code/datums/elements/no_crit_hitting.dm:4	target	no	-	proc
 proc	/datum/element/no_crit_hitting	check_attack	code/datums/elements/no_crit_hitting.dm:12	attacker,attacked	no	-	proc root
@@ -24489,11 +24489,11 @@ proc	/datum/element/plant_backfire	plant_safety_check	code/datums/elements/plant
 type	/datum/element/point_of_interest	/datum/element	code/datums/elements/point_of_interest.dm:3	live	datum_element_point_of_interest	1	0
 proc	/datum/element/point_of_interest	Attach	code/datums/elements/point_of_interest.dm:5	target	yes	full	proc
 proc	/datum/element/point_of_interest	Detach	code/datums/elements/point_of_interest.dm:18	target	yes	full	proc
-type	/datum/element/poster_tearer	/datum/element	code/datums/elements/poster_tearer.dm:3	inert	datum_element_poster_tearer	0	0
-proc	/datum/element/poster_tearer	Attach	code/datums/elements/poster_tearer.dm:10	target,tear_time,interaction_key	no	-	proc
-proc	/datum/element/poster_tearer	Detach	code/datums/elements/poster_tearer.dm:20	source	no	-	proc
-proc	/datum/element/poster_tearer	on_attacked_poster	code/datums/elements/poster_tearer.dm:25	user,target,proximity_flag	no	-	proc root
-proc	/datum/element/poster_tearer	tear_it_down	code/datums/elements/poster_tearer.dm:38	user,target	no	-	proc root
+type	/datum/element/poster_tearer	/datum/element	code/datums/elements/poster_tearer.dm:3	live	datum_element_poster_tearer	1	0
+proc	/datum/element/poster_tearer	Attach	code/datums/elements/poster_tearer.dm:10	target,tear_time,interaction_key	yes	full	proc
+proc	/datum/element/poster_tearer	Detach	code/datums/elements/poster_tearer.dm:20	source	yes	full	proc
+proc	/datum/element/poster_tearer	on_attacked_poster	code/datums/elements/poster_tearer.dm:25	user,target,proximity_flag	yes	full	proc root
+proc	/datum/element/poster_tearer	tear_it_down	code/datums/elements/poster_tearer.dm:38	user,target	yes	full	proc root
 type	/datum/element/pressure_sensitive	/datum/element	code/datums/elements/pressure_sensitive.dm:3	inert	datum_element_pressure_sensitive	0	0
 proc	/datum/element/pressure_sensitive	Attach	code/datums/elements/pressure_sensitive.dm:16	target,min_pressure,max_pressure,low_pressure_damage,high_pressure_damage,mapload	no	-	proc
 proc	/datum/element/pressure_sensitive	Detach	code/datums/elements/pressure_sensitive.dm:35	target	no	-	proc
@@ -53689,7 +53689,7 @@ proc	/mob/living/basic/bot	update_icon_state	code/modules/mob/living/basic/bots/
 proc	/mob/living/basic/bot	topic_denied	code/modules/mob/living/basic/bots/_bots.dm:684	user	yes	full	proc root
 proc	/mob/living/basic/bot	insertpai	code/modules/mob/living/basic/bots/_bots.dm:698	user,card	yes	full	proc root
 proc	/mob/living/basic/bot	ghost	code/modules/mob/living/basic/bots/_bots.dm:731		yes	full	verb
-proc	/mob/living/basic/bot	ejectpai	code/modules/mob/living/basic/bots/_bots.dm:738	user,announce	yes	deferred	proc root
+proc	/mob/living/basic/bot	ejectpai	code/modules/mob/living/basic/bots/_bots.dm:738	user,announce	yes	full	proc root
 proc	/mob/living/basic/bot	eject_pai_remote	code/modules/mob/living/basic/bots/_bots.dm:764	user	yes	full	proc root
 proc	/mob/living/basic/bot	Login	code/modules/mob/living/basic/bots/_bots.dm:770		yes	full	proc
 proc	/mob/living/basic/bot	Logout	code/modules/mob/living/basic/bots/_bots.dm:780		yes	full	proc
@@ -54075,11 +54075,11 @@ type	/mob/living/basic/pet/cat/_proc	/mob/living/basic/pet/cat	code/modules/mob/
 type	/mob/living/basic/pet/cat/jerry	/mob/living/basic/pet/cat	code/modules/mob/living/basic/pets/cat/cat.dm:220	live	mob_living_basic_pet_cat_jerry	0	0
 type	/mob/living/basic/pet/cat/tabby	/mob/living/basic/pet/cat	code/modules/mob/living/basic/pets/cat/cat.dm:225	live	mob_living_basic_pet_cat_tabby	0	0
 type	/mob/living/basic/pet/cat/feral	/mob/living/basic/pet/cat	code/modules/mob/living/basic/pets/cat/feral.dm:2	live	mob_living_basic_pet_cat_feral	0	0
-type	/mob/living/basic/pet/cat/cak	/mob/living/basic/pet/cat	code/modules/mob/living/basic/pets/cat/keeki.dm:2	inert	mob_living_basic_pet_cat_cak	0	0
-proc	/mob/living/basic/pet/cat/cak	Initialize	code/modules/mob/living/basic/pets/cat/keeki.dm:27	mapload	no	-	proc
-proc	/mob/living/basic/pet/cat/cak	add_cell_sample	code/modules/mob/living/basic/pets/cat/keeki.dm:40		no	-	proc
-proc	/mob/living/basic/pet/cat/cak	on_craft_completion	code/modules/mob/living/basic/pets/cat/keeki.dm:43	components,current_recipe,crafter	no	-	proc
-proc	/mob/living/basic/pet/cat/cak	spin	code/modules/mob/living/basic/pets/cat/keeki.dm:60	spintime,speed	no	-	proc
+type	/mob/living/basic/pet/cat/cak	/mob/living/basic/pet/cat	code/modules/mob/living/basic/pets/cat/keeki.dm:2	live	mob_living_basic_pet_cat_cak	1	0
+proc	/mob/living/basic/pet/cat/cak	Initialize	code/modules/mob/living/basic/pets/cat/keeki.dm:27	mapload	yes	full	proc
+proc	/mob/living/basic/pet/cat/cak	add_cell_sample	code/modules/mob/living/basic/pets/cat/keeki.dm:40		yes	full	proc
+proc	/mob/living/basic/pet/cat/cak	on_craft_completion	code/modules/mob/living/basic/pets/cat/keeki.dm:43	components,current_recipe,crafter	yes	full	proc
+proc	/mob/living/basic/pet/cat/cak	spin	code/modules/mob/living/basic/pets/cat/keeki.dm:60	spintime,speed	yes	full	proc
 type	/mob/living/basic/pet/cat/runtime	/mob/living/basic/pet/cat	code/modules/mob/living/basic/pets/cat/runtime.dm:6	live	mob_living_basic_pet_cat_runtime	1	1
 proc	/mob/living/basic/pet/cat/runtime	Initialize	code/modules/mob/living/basic/pets/cat/runtime.dm:26	mapload	yes	full	proc
 proc	/mob/living/basic/pet/cat/runtime	after_birth	code/modules/mob/living/basic/pets/cat/runtime.dm:43	baby	yes	full	proc root
@@ -54591,9 +54591,9 @@ type	/mob/living/basic/slime/hilbert	/mob/living/basic/slime	code/modules/mob/li
 proc	/mob/living/basic/slime/hilbert	Initialize	code/modules/mob/living/basic/slime/slime.dm:174	mapload,new_colour,new_life_stage	yes	full	proc
 type	/mob/living/basic/slime/transformed_slime	/mob/living/basic/slime	code/modules/research/xenobiology/crossbreeding/_mobs.dm:35	live	mob_living_basic_slime_transformed_slime	1	0
 proc	/mob/living/basic/slime/transformed_slime	reproduce	code/modules/research/xenobiology/crossbreeding/_mobs.dm:35		yes	full	proc
-type	/mob/living/basic/festivus	/mob/living/basic	code/modules/mob/living/basic/festivus_pole.dm:5	inert	mob_living_basic_festivus	0	0
-proc	/mob/living/basic/festivus	Initialize	code/modules/mob/living/basic/festivus_pole.dm:46	mapload	no	-	proc
-proc	/mob/living/basic/festivus	attack_hand	code/modules/mob/living/basic/festivus_pole.dm:62	user,modifiers	no	-	proc
+type	/mob/living/basic/festivus	/mob/living/basic	code/modules/mob/living/basic/festivus_pole.dm:5	live	mob_living_basic_festivus	1	0
+proc	/mob/living/basic/festivus	Initialize	code/modules/mob/living/basic/festivus_pole.dm:46	mapload	yes	full	proc
+proc	/mob/living/basic/festivus	attack_hand	code/modules/mob/living/basic/festivus_pole.dm:62	user,modifiers	yes	full	proc
 type	/mob/living/basic/revolutionary	/mob/living/basic	code/modules/mob/living/basic/revolutionary.dm:2	live	mob_living_basic_revolutionary	1	0
 proc	/mob/living/basic/revolutionary	Initialize	code/modules/mob/living/basic/revolutionary.dm:75	mapload	yes	full	proc
 proc	/mob/living/basic/revolutionary	get_unconscious_appearance	code/modules/mob/living/basic/revolutionary.dm:110		yes	full	proc
@@ -55371,7 +55371,7 @@ proc	/mob/living/basic/killer_tomato	Initialize	code/modules/mob/living/basic/sp
 type	/mob/living/basic/lightgeist	/mob/living/basic	code/modules/mob/living/basic/space_fauna/lightgeist.dm:8	live	mob_living_basic_lightgeist	1	0
 proc	/mob/living/basic/lightgeist	Initialize	code/modules/mob/living/basic/space_fauna/lightgeist.dm:49	mapload	yes	full	proc
 proc	/mob/living/basic/lightgeist	melee_attack	code/modules/mob/living/basic/space_fauna/lightgeist.dm:63	target,modifiers,ignore_cooldown	yes	full	proc
-proc	/mob/living/basic/lightgeist	ghost	code/modules/mob/living/basic/space_fauna/lightgeist.dm:68		yes	deferred	verb
+proc	/mob/living/basic/lightgeist	ghost	code/modules/mob/living/basic/space_fauna/lightgeist.dm:68		yes	full	verb
 type	/mob/living/basic/morph	/mob/living/basic	code/modules/mob/living/basic/space_fauna/morph.dm:3	inert	mob_living_basic_morph	0	0
 proc	/mob/living/basic/morph	Initialize	code/modules/mob/living/basic/space_fauna/morph.dm:51	mapload	no	-	proc
 proc	/mob/living/basic/morph	examine	code/modules/mob/living/basic/space_fauna/morph.dm:64	user	no	-	proc
@@ -55430,7 +55430,7 @@ type	/mob/living/basic/bear/russian	/mob/living/basic/bear	code/modules/mob/livi
 type	/mob/living/basic/bear/butter	/mob/living/basic/bear	code/modules/mob/living/basic/space_fauna/bear/_bear.dm:121	live	mob_living_basic_bear_butter	1	0
 proc	/mob/living/basic/bear/butter	Initialize	code/modules/mob/living/basic/space_fauna/bear/_bear.dm:145	mapload	yes	full	proc
 proc	/mob/living/basic/bear/butter	attack_hand	code/modules/mob/living/basic/space_fauna/bear/_bear.dm:159	user,modifiers	yes	full	proc
-proc	/mob/living/basic/bear/butter	on_craft_completion	code/modules/mob/living/basic/space_fauna/bear/_bear.dm:165	components,current_recipe,crafter	stub	deferred	proc
+proc	/mob/living/basic/bear/butter	on_craft_completion	code/modules/mob/living/basic/space_fauna/bear/_bear.dm:165	components,current_recipe,crafter	yes	full	proc
 proc	/mob/living/basic/bear/butter	UnarmedAttack	code/modules/mob/living/basic/space_fauna/bear/_bear.dm:182	target,proximity_flag,modifiers	yes	full	proc
 type	/mob/living/basic/bear/fightpit	/mob/living/basic/bear	code/modules/shuttle/misc/special.dm:388	live	mob_living_basic_bear_fightpit	0	0
 type	/mob/living/basic/carp	/mob/living/basic	code/modules/mob/living/basic/space_fauna/carp/carp.dm:14	live	mob_living_basic_carp	1	0
@@ -55452,8 +55452,8 @@ type	/mob/living/basic/carp/pet/lia	/mob/living/basic/carp/pet	code/modules/mob/
 type	/mob/living/basic/carp/pet/cayenne	/mob/living/basic/carp/pet	code/modules/mob/living/basic/space_fauna/carp/carp.dm:241	live	mob_living_basic_carp_pet_cayenne	1	0
 proc	/mob/living/basic/carp/pet/cayenne	Initialize	code/modules/mob/living/basic/space_fauna/carp/carp.dm:250	mapload	yes	full	proc
 proc	/mob/living/basic/carp/pet/cayenne	apply_colour	code/modules/mob/living/basic/space_fauna/carp/carp.dm:258		yes	full	proc
-proc	/mob/living/basic/carp/pet/cayenne	got_disk	code/modules/mob/living/basic/space_fauna/carp/carp.dm:265	disky	yes	deferred	proc root
-proc	/mob/living/basic/carp/pet/cayenne	display_disk	code/modules/mob/living/basic/space_fauna/carp/carp.dm:271	new_overlays	yes	deferred	proc root
+proc	/mob/living/basic/carp/pet/cayenne	got_disk	code/modules/mob/living/basic/space_fauna/carp/carp.dm:265	disky	yes	full	proc root
+proc	/mob/living/basic/carp/pet/cayenne	display_disk	code/modules/mob/living/basic/space_fauna/carp/carp.dm:271	new_overlays	yes	full	proc root
 type	/mob/living/basic/carp/advanced	/mob/living/basic/carp	code/modules/mob/living/basic/space_fauna/carp/carp.dm:281	live	mob_living_basic_carp_advanced	0	0
 type	/mob/living/basic/carp/ella	/mob/living/basic/carp	code/modules/mob/living/basic/space_fauna/carp/carp.dm:289	live	mob_living_basic_carp_ella	1	0
 proc	/mob/living/basic/carp/ella	Initialize	code/modules/mob/living/basic/space_fauna/carp/carp.dm:294	mapload	yes	full	proc
@@ -83975,8 +83975,8 @@ proc	/obj/machinery/door/airlock	add_context	code/game/machinery/doors/airlock.d
 proc	/obj/machinery/door/airlock	attack_ai	code/game/machinery/doors/airlock.dm:809	user	yes	full	proc
 proc	/obj/machinery/door/airlock	check_hacking	code/game/machinery/doors/airlock.dm:823	user,success_message	yes	full	proc root
 proc	/obj/machinery/door/airlock	hack	code/game/machinery/doors/airlock.dm:843	user	yes	full	proc root
-proc	/obj/machinery/door/airlock	attack_animal	code/game/machinery/doors/airlock.dm:878	user,modifiers	stub	deferred	proc
-proc	/obj/machinery/door/airlock	attack_paw	code/game/machinery/doors/airlock.dm:883	user,modifiers	stub	deferred	proc
+proc	/obj/machinery/door/airlock	attack_animal	code/game/machinery/doors/airlock.dm:878	user,modifiers	yes	full	proc
+proc	/obj/machinery/door/airlock	attack_paw	code/game/machinery/doors/airlock.dm:883	user,modifiers	yes	full	proc
 proc	/obj/machinery/door/airlock	attack_hand	code/game/machinery/doors/airlock.dm:886	user,modifiers	yes	full	proc
 proc	/obj/machinery/door/airlock	attempt_wire_interaction	code/game/machinery/doors/airlock.dm:906	user	yes	full	proc
 proc	/obj/machinery/door/airlock	electrified_loop	code/game/machinery/doors/airlock.dm:912		yes	full	proc root
@@ -108655,7 +108655,7 @@ proc	/turf/open/floor	Destroy	code/game/turfs/open/floor.dm:43		yes	full	proc
 proc	/turf/open/floor	ex_act	code/game/turfs/open/floor.dm:48	severity,target	yes	full	proc
 proc	/turf/open/floor	is_explosion_shielded	code/game/turfs/open/floor.dm:89	severity	yes	full	proc
 proc	/turf/open/floor	blob_act	code/game/turfs/open/floor.dm:97	B	stub	deferred	proc
-proc	/turf/open/floor	attack_paw	code/game/turfs/open/floor.dm:100	user,modifiers	stub	deferred	proc
+proc	/turf/open/floor	attack_paw	code/game/turfs/open/floor.dm:100	user,modifiers	yes	full	proc
 proc	/turf/open/floor	break_tile_to_plating	code/game/turfs/open/floor.dm:103		yes	full	proc root
 proc	/turf/open/floor	make_plating	code/game/turfs/open/floor.dm:110	force	yes	full	proc root
 proc	/turf/open/floor	crush	code/game/turfs/open/floor.dm:114		yes	full	proc root

@@ -20,6 +20,12 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/turfs/open/floor.dm:2
 public partial class turf_open_floor : turf_open
 {
+    // tg: code/game/turfs/open/floor.dm:100  (a monkey's or an alien's paw on a floor works as a hand)
+    public override async DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
+    {
+        return await attack_hand(user, modifiers);
+    }
+
     // tg: code/game/turfs/open/floor.dm:128  (M4b: an item used on a floor, the extinguisher's spray at an adjacent tile)
     public override async DmTask<object> item_interaction(mob_living user = null, obj_item tool = null, DmList modifiers = null, params object[] __extra)
     {

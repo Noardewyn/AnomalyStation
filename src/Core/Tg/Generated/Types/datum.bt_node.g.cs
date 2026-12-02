@@ -476,18 +476,18 @@ public partial class datum_bt_node_ai_behavior_use_mob_ability_random_honk { }
 [DmPath("/datum/bt_node/ai_behavior/use_mob_ability/domain")]
 public partial class datum_bt_node_ai_behavior_use_mob_ability_domain { }
 
-// tg: code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:8
-[DmPath("/datum/bt_node/ai_behavior/enter_vent"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_enter_vent : datum_bt_node_ai_behavior
+// tg: code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/enter_vent")]
+public partial class datum_bt_node_ai_behavior_enter_vent
 {
     public string entry_vent_key = "BB_entry_vent_target"; // tg: code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:8
     public float is_starting_crawl = 0; // tg: code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:10
     public float failed_ventcrawl = 0; // tg: code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:12
 }
 
-// tg: code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:91
-[DmPath("/datum/bt_node/ai_behavior/exit_vent"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_exit_vent : datum_bt_node_ai_behavior
+// tg: code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:91 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/exit_vent")]
+public partial class datum_bt_node_ai_behavior_exit_vent
 {
     public float target_exit_time = 0; // tg: code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:92
     public float is_exiting_crawl = 0; // tg: code/datums/ai/basic_mobs/basic_ai_behaviors/ventcrawling.dm:94
@@ -1084,9 +1084,9 @@ public partial class datum_bt_node_ai_behavior_hunt_target_interact_with_target_
 [DmPath("/datum/bt_node/ai_behavior/hunt_target/interact_with_target/slime")]
 public partial class datum_bt_node_ai_behavior_hunt_target_interact_with_target_slime { }
 
-// tg: code/datums/ai/generic_behaviors/hunt_target.dm:77
-[DmPath("/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_hunt_target_use_ability_on_target : datum_bt_node_ai_behavior_hunt_target
+// tg: code/datums/ai/generic_behaviors/hunt_target.dm:77 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/hunt_target/use_ability_on_target")]
+public partial class datum_bt_node_ai_behavior_hunt_target_use_ability_on_target
 {
     public object ability_key; // tg: code/datums/ai/generic_behaviors/hunt_target.dm:79
     public datum_action_cooldown hunt_async_ability; // tg: code/datums/ai/generic_behaviors/hunt_target.dm:81
@@ -1237,9 +1237,9 @@ public partial class datum_bt_node_ai_behavior_issue_pet_command
     public float command_distance = 5; // tg: code/datums/ai/generic_behaviors/issue_pet_command.dm:16
 }
 
-// tg: code/datums/ai/generic_behaviors/keep_playing_instrument.dm:4
-[DmPath("/datum/bt_node/ai_behavior/keep_playing_instrument"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_keep_playing_instrument : datum_bt_node_ai_behavior
+// tg: code/datums/ai/generic_behaviors/keep_playing_instrument.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/keep_playing_instrument")]
+public partial class datum_bt_node_ai_behavior_keep_playing_instrument
 {
     public object song_instrument_key; // tg: code/datums/ai/generic_behaviors/keep_playing_instrument.dm:6
 
@@ -1336,9 +1336,9 @@ public partial class datum_bt_node_ai_behavior_pick_up
     }
 }
 
-// tg: code/datums/ai/generic_behaviors/play_instrument.dm:3
-[DmPath("/datum/bt_node/ai_behavior/play_instrument"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_play_instrument : datum_bt_node_ai_behavior
+// tg: code/datums/ai/generic_behaviors/play_instrument.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/play_instrument")]
+public partial class datum_bt_node_ai_behavior_play_instrument
 {
     public float? volume = 50; // tg: code/datums/ai/generic_behaviors/play_instrument.dm:3
     public object song_instrument_key; // tg: code/datums/ai/generic_behaviors/play_instrument.dm:5
@@ -1411,9 +1411,9 @@ public partial class datum_bt_node_ai_behavior_set_bb_key
     public object value; // tg: code/datums/ai/generic_behaviors/set_bb_key.dm:6
 }
 
-// tg: code/datums/ai/generic_behaviors/setup_instrument.dm:4
-[DmPath("/datum/bt_node/ai_behavior/setup_instrument"), DmGeneratedOnly, DmInert]
-public partial class datum_bt_node_ai_behavior_setup_instrument : datum_bt_node_ai_behavior
+// tg: code/datums/ai/generic_behaviors/setup_instrument.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/bt_node/ai_behavior/setup_instrument")]
+public partial class datum_bt_node_ai_behavior_setup_instrument
 {
     public object song_instrument_key; // tg: code/datums/ai/generic_behaviors/setup_instrument.dm:4
     public object song_lines_key; // tg: code/datums/ai/generic_behaviors/setup_instrument.dm:6

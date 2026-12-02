@@ -36,8 +36,6 @@ internal static partial class UndeclaredOverrides
         (typeof(atom_movable_render_step), "ex_act"), // /atom/movable/render_step (tg: code/modules/visuals/render_steps.dm:26)
         (typeof(mob_living_carbon), "wash"), // /mob/living/carbon (tg: code/modules/mob/living/carbon/carbon.dm:1024)
         (typeof(mob_living_carbon_human), "wash"), // /mob/living/carbon/human (tg: code/modules/mob/living/carbon/human/human.dm:621)
-        (typeof(mob_living_basic_pet_cat_cak), "on_craft_completion"), // /mob/living/basic/pet/cat/cak (tg: code/modules/mob/living/basic/pets/cat/keeki.dm:43)
-        (typeof(mob_living_basic_festivus), "attack_hand"), // /mob/living/basic/festivus (tg: code/modules/mob/living/basic/festivus_pole.dm:62)
         (typeof(mob_living_basic_construct_juggernaut), "projectile_hit"), // /mob/living/basic/construct/juggernaut (tg: code/modules/mob/living/basic/cult/constructs/juggernaut.dm:39)
         (typeof(mob_living_basic_leaper), "throw_impact"), // /mob/living/basic/leaper (tg: code/modules/mob/living/basic/jungle/leaper/leaper.dm:99)
         (typeof(mob_living_basic_seedling), "item_interaction"), // /mob/living/basic/seedling (tg: code/modules/mob/living/basic/jungle/seedling/seedling.dm:141)

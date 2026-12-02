@@ -73,7 +73,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO12 | NtOS and photos: image files, printing, disks, the apps left (**done**, section 8) | 18 | 4 h | yes |
 | LO13 | Service: the holodeck, the holidays, crayons, toys, botany, the custom vendor, the tattoo kit (**done**, section 8) | 19 | 4 h | yes |
 | LO14 | Station life and cargo: station traits, SSwardrobe, the flatpacker and mail sorter, the cargo packs (**done**, section 8) | 20 | 4 h | yes |
-| LO15 | The creatures and their AI | 21 | 4 h | yes |
+| LO15 | The creatures and their AI (**done**, section 8) | 21 | 4 h | yes |
 | LO16 | Bodies and species: transformations, telekinesis, butchering, emotes | 34 | 4 h | yes |
 | LO17 | Exosuits, bots and the AI | 20 | 4 h | yes |
 | LO18 | Vehicles and riding: wheelchairs, skateboards, bicycles, the golf cart, the bots' riding | 15 | 4 h | yes |
@@ -987,3 +987,30 @@ with the flaps' landmarks, the costume crate's clown tank, the toy, card and sti
 infinite box, bomb and romerol, the raw anomaly cores' packs. The RCD's ore silo link (`RHD.dm`; DV852: the silo's log names the typepath material tg's log runtimes on), the flat satchels under the floor
 (`minor_mapping.dm:63`), `GLOB.tool_items` and the consistent human's "John Doe". Left: the gimmick assistants' skateboard, wheelys
 (LO18) and wand of nothing (4: wizard). Tests: core `StationLifeCargoTests`, server `FlatpackerGameplayTests`.
+
+**LO15, the creatures and their AI (2026-12-02).** The AI's leaves are live: the instrument behaviours
+(`generic_behaviors/setup_instrument.dm`, `play_instrument.dm`, `keep_playing_instrument.dm`; the vibebot plays its song on a piano,
+a mouse finds a synthesizer on the floor and plays it), the targeted-ability leaf (`hunt_target.dm:76`, its pet command; the
+festivus pole, its only user, is live), the ventcrawling behaviours with their nearest-vent targeting, and the targeting strategies
+of the hydroponics (beamable, sniffable, treatable), the befriendable cultist and the finished stove. The paws: a monkey's paw opens
+an airlock and drags what it pulls onto a floor (`airlock.dm:883`, `floor.dm:100`), an animal claws an airlock after its shock check
+(`airlock.dm:878`). Cayenne carries the nuke disk in her mouth and shows it (`nuclear_bomb_operator.dm` whole, `carp.dm:250`); a
+creature's spent casing fades after 30 seconds (`ranged_attacks.dm:96`); the mothroaches flee a damaged wardrobe (`wardrobes.dm:37`);
+the edible mobs feed a biter (`consumable_mob.dm` whole); Keeki the cake cat regenerates and decorates the donuts beside her when she
+spins. The players' creatures: a pAI card slotted into a bot with its panel open uploads the pAI into the bot, and the bot ejects it
+(`_bots.dm:697`, `:738`); the butter bear, the cake cat and the bread dog crafted from a brain with a mind are played by that mind
+and may be renamed (their `on_craft_completion`); the regal rat tears posters down (`poster_tearer.dm` whole); a spider pulls and
+pushes canisters and dispensers slowly (`nerfed_pulling.dm` whole); a lightgeist dies when its player ghosts out of it (DV854: tg's
+override reads the Ghost verb's return value, always null since the verbs went through SSverbs, so tg's never dies). Found done
+already: `cliff_walker.dm` (gaps C4) and a player mob's full auto (the client sends MouseDown before each click; the click catcher
+branches stay with section 139). The bots' pAI slot and the vibebot's song were LO17's Deferred sites, done here because LO15 names
+them: their rows are marked stale. Left: the minebot's sentience upgrade (`minebot_upgrades.dm:40`): the minebot itself is inert and
+comes with Lavaland (LV1-5, D353), its row reclassified B. Kept from tg: an animal at an electrified airlock is never shocked
+(`electrocute_mob` shocks carbons only); the pAI eject's inverted mind check (`_bots.dm:743`). `not-translated.md` lost 18 rows
+(sections 104, 108, 109, 110, 111) and narrowed two (Cayenne's tacmap, the minebot); `live-partial.txt` lost the four paw and
+crafting rows; the inventory lost 20 LO15 items and reclassified six. No converter change. Tests: core `CreatureAiBehaviourTests`
+(the instrument plays a song, the targeted ability is used, the vent and hydroponics strategies, a sweep), `CreatureLeftoverTests`
+(the paws on an airlock and a floor, the bear at a shocked airlock, Cayenne's disk, the casing, the wardrobe, the edible mobs, Keeki)
+and `PlayerCreatureTests` (the pAI in a bot, the lightgeist's ghost, the three crafted mobs, the rat's poster, the spider's pull, a
+player trooper's full auto, a sweep); server `VibebotGameplayTests` (a joined player hears the vibebot play) and
+`MonkeyPawGameplayTests` (a player monkey opens an airlock with its paw).

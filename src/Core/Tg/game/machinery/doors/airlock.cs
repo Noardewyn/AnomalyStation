@@ -1153,6 +1153,20 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         }
     }
 
+    // tg: code/game/machinery/doors/airlock.dm:878  (an animal clicking an electrified airlock takes the shock first)
+    public override async DmTask<object> attack_animal(mob user = null, DmList modifiers = null)
+    {
+        if (Dm.truthy(isElectrified()) && Dm.truthy(await shock__proc(user as mob_living, 100)))
+            return null;
+        return await base.attack_animal(user, modifiers);
+    }
+
+    // tg: code/game/machinery/doors/airlock.dm:883  (a monkey's paw opens or bangs an airlock as a hand does)
+    public override async DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
+    {
+        return await attack_hand(user, modifiers);
+    }
+
     // tg: code/game/machinery/doors/airlock.dm:886
     public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
     {

@@ -105,7 +105,7 @@ public partial class datum_component_ranged_attacks : datum_component
             target_zone = ran_zone();
         await casing.fire_casing(target, firer, null, null, null, target_zone, 0, firer);
         casing.update_appearance();
-        Dm.Deferred("code/datums/components/ranged_attacks.dm:96", "async_fire_ranged_attack: the spent casing fades away (fade_into_nothing, a casing-firing creature)");
+        casing.fade_into_nothing(30 * SECONDS);
         if (Dm.truthy(parent._listen_lookup?[COMSIG_BASICMOB_POST_ATTACK_RANGED]))
             parent._SendSignal(COMSIG_BASICMOB_POST_ATTACK_RANGED, Dm.list(parent, target, modifiers));
     }

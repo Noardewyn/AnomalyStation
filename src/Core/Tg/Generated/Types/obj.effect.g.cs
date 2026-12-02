@@ -4206,9 +4206,9 @@ public partial class obj_effect_dumpeet_fall : obj_effect
     }
 }
 
-// tg: code/game/objects/items/crab17.dm:284
-[DmPath("/obj/effect/dumpeet_target"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_dumpeet_target : obj_effect
+// tg: code/game/objects/items/crab17.dm:284 (the var block of a hand-written class)
+[DmPath("/obj/effect/dumpeet_target")]
+public partial class obj_effect_dumpeet_target
 {
     public obj_effect_dumpeet_fall DF; // tg: code/game/objects/items/crab17.dm:290
     public obj_structure_checkoutmachine dump; // tg: code/game/objects/items/crab17.dm:291

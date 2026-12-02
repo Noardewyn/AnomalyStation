@@ -324,6 +324,26 @@ These are images only the patient sees (tg's client images, `override` on an inv
 - **Changeling egg** (gaps K1, `antagonists/changeling/headslug_eggs.dm`, the organ's `innards` sprite): the twitching egg a headslug
   plants in a corpse, an organ seen when it is taken out. Meanwhile the client draws tg's sprite in 2D.
 
+- **Supermatter theft tools** (the traitors' steal targets, `tools/theft_tools.dm`, `icons/obj/antags/syndicate_tools.dmi`): the
+  glowing supermatter sliver (`supermatter_sliver`, its pulse `supermatter_sliver_pulse`), the supermatter bin (`core_container_empty`,
+  `_loaded`, `_sealed`), the supermatter scalpel (`supermatter_scalpel`) and the extraction tongs, empty and holding the sliver
+  (`supermatter_tongs`, `_loaded`, with their inhands). Meanwhile the client draws tg's sprites in 2D.
+- **SyndiCard** (`devices/aicard_evil.dm`, `icons/obj/aicards.dmi`): the operatives' red intelliCard (`syndicard`) with its face
+  (`syndicard-full`, `-404`) and indicator (`-on`, `-off`) screens, and the AI upgrade data chip. Meanwhile the client draws tg's
+  sprites in 2D.
+- **CRAB-17** (`items/crab17.dm`, `icons/obj/machines/money_machine.dmi`, `money_machine_64.dmi`): the space-coin market machine
+  (`bogdanoff`) with its parts that open and unfold as it lands (`flaps`, `hatch`, `legs_retracted`, `legs_extending`,
+  `legs_extended`, `legs`), its screen (`screen`, `screen_lines`, `text`) and the hologram and holosign floating above it; the falling
+  pod (`missile_blur`); the suspicious phone (`icons/obj/antags/syndicate_tools.dmi`, `suspiciousphone`). The landing zone's target
+  circle stays a decal. Meanwhile the client draws tg's sprites in 2D.
+- **Collar bomb** (`neck/collar_bomb.dm`): the collar, held and worn on the neck (`icons/obj/clothing/neck.dmi` and
+  `icons/mob/clothing/neck.dmi`, `collar_bomb`), and its big yellow button (`icons/obj/devices/assemblies.dmi`, `bigyellow`).
+  Meanwhile the client draws tg's sprites in 2D.
+- **Infected AI module** (`AI_modules/hacked.dm:27`, `icons/obj/devices/circuitry_n_data.dmi` `std_mod` with its `damaged` overlay
+  once used): the virus board a traitor plugs into an AI core. Meanwhile the client draws tg's sprite in 2D.
+- **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
+  takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
+
 ## Xenomorphs
 
 The xenomorphs are carbon mobs drawn from tg's sheets (gaps X5, `modules/mob/living/carbon/alien/`): the client draws each as tg's
@@ -672,6 +692,9 @@ sprite, a standing picture turned by its `dir`, until its model exists.
   `foamcrossbow` and the toy shotgun; the magazines' `smg9mm-full`, `smg9mm-empty`, `c20r45-toy` and `c20r45-riot-base` with their
   `c20r45-foam-<colour>-<n>` darts, `a7mm-<n>`): bright plastic foam guns, the darts shown in the magazine. Meanwhile tg's sprites.
 - **Rounds** (gaps GU1, the harpoon, the healium rod `rod_healium`, the .310 casing): Meanwhile tg's sprites.
+- **The syndicate's last guns** (LO23, `guns/ballistic/rifle.dm:134`, `pistol.dm:74`, `icons/obj/weapons/guns/ballistic.dmi` states
+  `speargun` (the ballistic harpoon gun, with its inhands and back sprite) and `pistol_evil_fisher` (the Ansem/SC with its integral
+  suppressor and the underbarrel disruptor)), the bioterror shotgun dart and the ball of ants (`trashball`). Meanwhile tg's sprites.
 - **Firing pins** (gaps GU1, `pins.dm`, `icons/obj/devices/gunmod.dmi` `firing_pin_dna`, `firing_pin_explorer`, the gold-tinted paywall
   pin): small parts in the hand. Meanwhile tg's sprites.
 - **Energy projectiles** (gaps GU1, `icons/obj/weapons/guns/projectiles.dmi` `scatterlaser` (scaled as it flies), `flare`, `u_laser`,

@@ -11,9 +11,9 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (syndicate G4b, D316): the bolt rifle base and the rebar crossbows (the syndicate one of the uplink, the engineers'
 // handcrafted and stressed ones come with it); N2a: the anti-materiel sniper rifle (the operatives' one too); gaps GU1 (D333): the
-// Sakhno and its surplus, Zhihao and Donk kinds (jamming, the sawn-off Obrez), the pipe guns and pipe pistols, the SKS. Left
-// (docs/ai/specs/not-translated.md section 215): the ballistic harpoon gun's lore (rifle.dm:147, an uplink kit) and the enchanted rifle of
-// the wizard's summon guns (rifle.dm:449, D333). The var blocks are generated (D111). The crossbow's own rack and drop_bolt report the
+// Sakhno and its surplus, Zhihao and Donk kinds (jamming, the sawn-off Obrez), the pipe guns and pipe pistols, the SKS, the ballistic
+// harpoon gun of the Animal Rights Consortium kit. Left (docs/ai/specs/not-translated.md section 215): the enchanted rifle of the wizard's
+// summon guns (rifle.dm:449, D333). The var blocks are generated (D111). The crossbow's own rack and drop_bolt report the
 // first-person motion like the base's (DV213).
 
 // tg: code/modules/projectiles/guns/ballistic/rifle.dm:1
@@ -143,6 +143,17 @@ public partial class obj_item_gun_ballistic_rifle_boltaction : obj_item_gun_ball
             dot = TRUE;
         }
         return dot;
+    }
+}
+
+// tg: code/modules/projectiles/guns/ballistic/rifle.dm:134
+public partial class obj_item_gun_ballistic_rifle_boltaction_harpoon : obj_item_gun_ballistic_rifle_boltaction
+{
+    // tg: code/modules/projectiles/guns/ballistic/rifle.dm:147
+    public override async DmTask add_deep_lore()
+    {
+        await AddElement(typeof(datum_element_examine_lore),
+            Dm.named("lore", I18n.T("Breech-loaded spearguns aren't a common sight around Nanotrasen stations, because everything you could reasonably need a speargun for, like carp hunting, is better served by more available options, such as laser guns or toolboxes.<br><br>However, the Animal Rights Consortium intentionally sends some \"lucky\" operatives out with such weapons, as their uncommon nature makes it very unambiguous who sent the madmen who willingly use such weapons, and what drives them. Or, equally as likely, some other cell of the Syndicate pilfered it to paint the Consortium as responsible for whatever attack could be committed with a speargun.<br><br>Either way, having a ballistic harpoon stuck in a limb is widely regarded as being a drag.")));
     }
 }
 

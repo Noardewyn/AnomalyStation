@@ -1271,9 +1271,9 @@ public partial class datum_action_item_action_chameleon_change_scanner
 [DmPath("/datum/action/item_action/chameleon/drone"), DmGeneratedOnly]
 public partial class datum_action_item_action_chameleon_drone : datum_action_item_action_chameleon { }
 
-// tg: code/modules/clothing/chameleon/chameleon_drone.dm:2
-[DmPath("/datum/action/item_action/chameleon/drone/randomise"), DmGeneratedOnly, DmInert]
-public partial class datum_action_item_action_chameleon_drone_randomise : datum_action_item_action_chameleon_drone
+// tg: code/modules/clothing/chameleon/chameleon_drone.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/action/item_action/chameleon/drone/randomise")]
+public partial class datum_action_item_action_chameleon_drone_randomise
 {
     // tg: code/modules/clothing/chameleon/chameleon_drone.dm:2
     public datum_action_item_action_chameleon_drone_randomise()
@@ -1284,9 +1284,9 @@ public partial class datum_action_item_action_chameleon_drone_randomise : datum_
     }
 }
 
-// tg: code/modules/clothing/chameleon/chameleon_drone.dm:14
-[DmPath("/datum/action/item_action/chameleon/drone/togglehatmask"), DmGeneratedOnly, DmInert]
-public partial class datum_action_item_action_chameleon_drone_togglehatmask : datum_action_item_action_chameleon_drone
+// tg: code/modules/clothing/chameleon/chameleon_drone.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/action/item_action/chameleon/drone/togglehatmask")]
+public partial class datum_action_item_action_chameleon_drone_togglehatmask
 {
     // tg: code/modules/clothing/chameleon/chameleon_drone.dm:14
     public datum_action_item_action_chameleon_drone_togglehatmask()

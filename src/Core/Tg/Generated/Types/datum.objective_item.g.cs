@@ -880,9 +880,9 @@ public partial class datum_objective_item_steal_hdd_extraction
     }
 }
 
-// tg: code/game/gamemodes/objective_items.dm:539
-[DmPath("/datum/objective_item/steal/supermatter"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_item_steal_supermatter : datum_objective_item_steal
+// tg: code/game/gamemodes/objective_items.dm:539 (the var block of a hand-written class)
+[DmPath("/datum/objective_item/steal/supermatter")]
+public partial class datum_objective_item_steal_supermatter
 {
     // tg: code/game/gamemodes/objective_items.dm:539
     public datum_objective_item_steal_supermatter()
@@ -901,9 +901,9 @@ public partial class datum_objective_item_steal_supermatter : datum_objective_it
     }
 }
 
-// tg: code/game/gamemodes/objective_items.dm:554
-[DmPath("/datum/objective_item/steal/functionalai"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_item_steal_functionalai : datum_objective_item_steal
+// tg: code/game/gamemodes/objective_items.dm:554 (the var block of a hand-written class)
+[DmPath("/datum/objective_item/steal/functionalai")]
+public partial class datum_objective_item_steal_functionalai
 {
     // tg: code/game/gamemodes/objective_items.dm:554
     public datum_objective_item_steal_functionalai()

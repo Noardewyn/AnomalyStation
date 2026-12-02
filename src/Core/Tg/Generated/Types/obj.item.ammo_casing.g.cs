@@ -3535,9 +3535,9 @@ public partial class obj_item_ammo_casing_shotgun_dart_large : obj_item_ammo_cas
     }
 }
 
-// tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:227
-[DmPath("/obj/item/ammo_casing/shotgun/dart/bioterror"), DmGeneratedOnly, DmInert]
-public partial class obj_item_ammo_casing_shotgun_dart_bioterror : obj_item_ammo_casing_shotgun_dart
+// tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:227 (the var block of a hand-written class)
+[DmPath("/obj/item/ammo_casing/shotgun/dart/bioterror")]
+public partial class obj_item_ammo_casing_shotgun_dart_bioterror
 {
     // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:227
     public obj_item_ammo_casing_shotgun_dart_bioterror()

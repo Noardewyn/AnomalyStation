@@ -52,12 +52,13 @@ public class DynamicTests
             typeof(datum_dynamic_ruleset_roundstart_changeling), typeof(datum_dynamic_ruleset_latejoin_changeling), // gaps K1
             typeof(datum_dynamic_ruleset_midround_from_ghosts_space_changeling), typeof(datum_dynamic_ruleset_midround_from_ghosts_space_changeling_mass),
             typeof(datum_dynamic_ruleset_midround_from_ghosts_xenomorph),
+            typeof(datum_dynamic_ruleset_roundstart_meteor),
         })
             Assert.False(Attribute.IsDefined(type, typeof(DmInertAttribute), inherit: false), type.Name + " is inert");
         foreach (Type type in new[]
         {
             typeof(datum_dynamic_ruleset_roundstart_heretic),
-            typeof(datum_dynamic_ruleset_roundstart_meteor), typeof(datum_dynamic_ruleset_midround_from_ghosts_wizard),
+            typeof(datum_dynamic_ruleset_midround_from_ghosts_wizard),
         })
             Assert.True(Attribute.IsDefined(type, typeof(DmInertAttribute), inherit: false), type.Name + " is live");
     }

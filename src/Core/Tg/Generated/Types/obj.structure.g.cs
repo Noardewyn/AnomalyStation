@@ -1324,9 +1324,9 @@ public partial class obj_structure_alien_weeds_creature : obj_structure_alien_we
     }
 }
 
-// tg: code/game/objects/items/crab17.dm:41
-[DmPath("/obj/structure/checkoutmachine"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_checkoutmachine : obj_structure
+// tg: code/game/objects/items/crab17.dm:41 (the var block of a hand-written class)
+[DmPath("/obj/structure/checkoutmachine")]
+public partial class obj_structure_checkoutmachine
 {
     public DmList accounts_to_rob; // tg: code/game/objects/items/crab17.dm:52
     public datum_weakref bogdanoff; // tg: code/game/objects/items/crab17.dm:54

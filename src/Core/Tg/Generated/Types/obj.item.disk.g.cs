@@ -244,9 +244,9 @@ public partial class obj_item_disk_computer_hdd_theft
     }
 }
 
-// tg: code/game/objects/items/devices/aicard_evil.dm:120
-[DmPath("/obj/item/disk/computer/syndie_ai_upgrade"), DmGeneratedOnly, DmInert]
-public partial class obj_item_disk_computer_syndie_ai_upgrade : obj_item_disk_computer
+// tg: code/game/objects/items/devices/aicard_evil.dm:120 (the var block of a hand-written class)
+[DmPath("/obj/item/disk/computer/syndie_ai_upgrade")]
+public partial class obj_item_disk_computer_syndie_ai_upgrade
 {
     // tg: code/game/objects/items/devices/aicard_evil.dm:120
     public obj_item_disk_computer_syndie_ai_upgrade()

@@ -195,11 +195,8 @@ Dm.Deferred	332	code/modules/surgery/organs/internal/eyes/_eyes.dm:146	C	2D fiel
 Dm.Deferred	333	code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:73	C	DV12: emissives are the client's lighting (D24)		get_overlay: the augment's emissive appearance (emissives, DV12)	src/Core/Tg/modules/surgery/organs/internal/cyberimp/augments_internal.cs:100	
 Dm.Deferred	334	code/modules/surgery/organs/internal/cyberimp/augments_internal.dm:439	B	4: antag: heretic (forced combat)		emp_act: owner.apply_status_effect(/datum/status_effect/forced_combat, ...) (the heretic's forced combat status effect is inert)	src/Core/Tg/modules/surgery/organs/internal/cyberimp/augments_internal.cs:585	
 Dm.Deferred	335	code/modules/surgery/operations/_operation.dm:921	B	2: interface: achievements (SSachievements and its window; allowed by D359)		try_perform: surgeon.client?.give_award(/datum/award/achievement/jobs/sandman, surgeon) (achievements, M10+)	src/Core/Tg/modules/surgery/operations/_operation.cs:1075	
-Dm.Deferred	336	code/modules/surgery/operations/operation_brainwash.dm:61	B	4: antag: brainwashed (brainwashing)		on_brainwash: brainwash(brainwashed, objective), the brainwashed antagonist datum and its objective (the antagonists)	src/Core/Tg/modules/surgery/operations/operation_brainwash.cs:79	
 Dm.Deferred	338	code/modules/surgery/operations/operation_asthma.dm:43	B	3: quirks: asthma		on_success: asthma.adjust_inflammation(-inflammation_reduction) (the asthma quirk)	src/Core/Tg/modules/surgery/operations/operation_asthma.cs:54	
 Dm.Deferred	339	code/modules/surgery/operations/operation_asthma.dm:57	B	3: quirks: asthma		on_failure: asthma.adjust_inflammation(-inflammation_reduction) (the asthma quirk)	src/Core/Tg/modules/surgery/operations/operation_asthma.cs:73	
-Dm.Deferred	340	code/modules/surgery/operations/operation_lobotomy.dm:52	B	4: antag: brainwashed		on_success: mind?.remove_antag_datum(/datum/antagonist/brainwashed), the lobotomy clearing a brainwashing (the antagonists)	src/Core/Tg/modules/surgery/operations/operation_lobotomy.cs:58	
-Dm.Deferred	341	code/modules/surgery/operations/operation_organ_repair.dm:489	B	4: antag: brainwashed		on_success: mind?.remove_antag_datum(/datum/antagonist/brainwashed), the brain surgery clearing a brainwashing (the antagonists)	src/Core/Tg/modules/surgery/operations/operation_organ_repair.cs:470	
 Dm.Deferred	343	code/modules/surgery/bodyparts/_bodyparts.dm:451	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		check_for_injuries: icon2html of an embedded object, its picture in the chat line (chat icons, M10+)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.cs:662	
 Dm.Deferred	344	code/modules/surgery/bodyparts/_bodyparts.dm:457	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		check_for_injuries: icon2html of the tourniquet, its picture in the chat line (chat icons, M10+)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.cs:675	
 Dm.Deferred	345	code/modules/surgery/bodyparts/_bodyparts.dm:464	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		check_for_injuries: icon2html of the gauze, its picture in the chat line (chat icons, M10+)	src/Core/Tg/modules/surgery/bodyparts/_bodyparts.cs:686	
@@ -947,7 +944,6 @@ not-translated s69		`code/_onclick/hud/screen_objects/screen_objects.dm:636`	B	2
 not-translated s70		`code/game/say.dm:178`, `datums/chatmessage.dm:177`	SITE	say.dm:178, chatmessage.dm:177 sites (language icon)				
 not-translated s70		`code/modules/emoji/emoji_parse.dm`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s70		`code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/adm	B	2: admin speech tools (asay, dsay, mutes, bans, prayers); its sites listed separately				
-not-translated s70		`code/datums/elements/muffles_speech.dm:52`	A	muffled spell invocation still NotTranslated; spells live (97 spell types)	muffled spellcast		muffles_speech.dm:52; datums/elements/muffles_speech.cs	LO23
 not-translated s70		`code/datums/status_effects/debuffs/speech_debuffs.dm:113`	B	3: quirks (social anxiety inert)				
 not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
@@ -1131,8 +1127,6 @@ not-translated s119		the products of the genes and mutations that are other pack
 not-translated s119		`research_designs.dm` (the design sheet), `biogenerator.dm:52`, `:500`, `:543`	C	DV44, DV306: research design GAGS pictures and biogenerator design unlocking				
 not-translated s119		`grown.dm:128` (`ferment`, from `fermenting_barrel.dm:195`)	C	tg's own runtime skipped (barrelmelon ferment; open question)				
 not-translated s118		`operations/_operation.dm:921`	SITE	_operation.dm:921 site (achievement)				
-not-translated s118		`operation_brainwash.dm:61`	SITE	operation_brainwash.dm:61 site				
-not-translated s118		`operation_lobotomy.dm:52`, `operation_organ_repair.dm:489`	SITE	operation_lobotomy.dm:52, operation_organ_repair.dm:489 sites				
 not-translated s118		`operation_zombie.dm:71`	SITE	operation_zombie.dm:71 site				
 not-translated s118		`operation_asthma.dm:43`, `:57`	SITE	operation_asthma.dm:43, :57 sites				
 not-translated s118		`cyberimp/augments_internal.dm:73`, `:431`, `:439`	SITE	augments_internal.dm:73, :439 sites				
@@ -1147,22 +1141,16 @@ not-translated s117		`paper.dm:516`, `stamps.dm:22`	C	DV44, DV300: stamp and log
 not-translated s130		antag_datum.dm:308	C	DV194: role bans are SQL bans, not ported				
 not-translated s130		antag.dm:253	B	4: antag: wizard				
 not-translated s130		_mind.dm:256	SITE					
-not-translated s130		objective.dm:483-498, :571-581, :866-897	A	robot army and survive/malf full; only the destroy-the-AI objective is inert, the AI is live (SI4)	destroy-AI objective		objective.dm:866-897; game/gamemodes/objective.cs	LO23
 not-translated s130		objective.dm:937-961	B	4: antag: wizard (summon magic)				
 not-translated s130		objective.dm:665-673	SITE					
-not-translated s130		objective_items.dm:554-581	A	the AI is live (SI4): functionalai steal target (inert); the supermatter sliver (nuke_core/supermatter_sliver inert)	steal targets		objective_items.dm:554-581; objective_items.cs	LO23
-not-translated s130		objective_items.dm:181, :361, :399, :450, :461, :514, :613, :683, :740, :983	A	most procs full now; left: CMO hypospray (:450, type inert) and the black box (:613, type inert)	steal targets		objective_items.dm:450,:613; objective_items.cs	LO23
-not-translated s130		objective_items.dm:361, :399, :450, :461, :489, :514, :613, :683, :740, :983	A	duplicate of the previous row: left the CMO hypospray (:450) and the black box (:613)	steal targets		objective_items.dm:450,:613; objective_items.cs	LO23
 not-translated s135		icon2html in the bomb's, training bomb's, wires', pizza bomb's and power fist's 	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s135		syndicatebomb.dm:74 GLOB.active_cosmic_fields	B	4: antag: heretic (cosmic fields)				
-not-translated s135		syndicatebeacon.dm:194 the No Escape beacon's black hole	A	shuttle events live; the no_escape black hole subtype is inert (4 procs, blackhole.dm:35-71)	no-escape beacon		blackhole.dm:35-71, syndicatebeacon.dm:194; shuttle_events/blackhole.cs	LO23
 not-translated s135		syndicatebomb.dm:687, :710	C	tg's runtime bug (typepath read) kept out on purpose				
 not-translated s131		uplink_items/stealthy_tools.dm:124, :138, uplink_items/job.dm:41	B	3: round: random events (blackouts, bureaucratic error force_event)				
 not-translated s131		uplink_purchase_log.dm:88, datum_traitor.dm:277	SITE					
 not-translated s131		uplink_items.dm:188-218	B	4: antag: spy (the only caller left is spy_uplink.dm:161)				
 not-translated s131		check_antagonists.dm:98-117, :8, :10, :33	B	2: admin verbs (shuttle call, end round, CTF, player panel, FLW, VV)				
 not-translated s132		dynamic_ruleset_roundstart.dm, dynamic_ruleset_midround.dm, dynamic_ruleset_late	B	4: antags (heretic, wizard, cult, blob, ninja, spies, nations, pirates, spiders...)				
-not-translated s132		dynamic_ruleset_roundstart.dm:500-509	A	Dynamic (A3) and the meteors (E2b) are ported; the meteor roundstart ruleset is inert	meteor ruleset		dynamic_ruleset_roundstart.dm:500-509; dynamic_ruleset_roundstart.cs	LO23
 not-translated s132		dynamic_admin.dm:137	SITE					
 not-translated s132		_dynamic_ruleset.dm:120, dynamic_ruleset_latejoin.dm:11, _dynamic_tier.dm:106, t	B	2: admin VV (vv_edit_var)				
 not-translated s132		communications.dm:83	SITE					
@@ -1229,10 +1217,10 @@ not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)
 not-translated s137		portable_turret.dm:532	B	4: antag: blob				
 not-translated s137		portable_turret.dm:788, :789, :791	B	2: minimap (blip); the nav icon is done (portable_turret.cs:940 adds nav_computer_icon)				
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
-not-translated s134		54 emag_act procs of inert types (sleepers, pAIs, the tram, research consoles, .	A	emag ported (G1); 54 emag_act of inert types come with their machines; many machines ported since: recount	emag acts		various emag_act; Generated	LO23
-not-translated s134		generic_chameleon_clothing.dm:159-170, :250-264, chameleon_drone.dm	A	drones ported (SI7); camogear hat and mask (chameleon/drone inert)	drone chameleon		generic_chameleon_clothing.dm:159-170, :250-264, chameleon_drone.dm; generic_chameleon_clothing.cs	LO23
+not-translated s134		2 emag_act procs of inert machines: the fat sucker (fat_sucker.dm:204) and the luxury shuttle's scanner gate (shuttle/misc/special.dm:255)	A	recounted by LO23: of the 54, every type but five is live now; these two machines are portable whole (their emag acts come with them)	emag acts		fat_sucker.dm, shuttle/misc/special.dm:255; (generated)	
+not-translated s134		the magical energy cannon's emag_act (shuttle/misc/special.dm:69)	B	4: antag: the wizard (the wizard's shuttle cannon)	emag acts	recounted by LO23; the sleeper's emag_act is LO27's (sleepers.dm), the clown car's is the PORT-CHECKLIST/types clown car row	shuttle/misc/special.dm:69; (generated)	
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
-not-translated s134		(client)	A	client GAGS compositing flicker during EMP scramble (open client bug)	chameleon client		godot/scripts/Shared/Icons/	LO23
+not-translated s134		(client)	B	2: interface: the client's icon compositing (an open client bug, not a tg leftover: a just-picked chameleon look drawn as nothing for a moment under an EMP; needs a real-client repro)	chameleon client		godot/scripts/Shared/Icons/	
 not-translated s138		syndicate_contract.dm:256	SITE					
 not-translated s138		fulton.dm:121-129, :138-196 (client)	C	client static props: no animate chain on 3D models (DV377)				
 not-translated s138		lazy_template.dm:130-156	B	4: antags' lazy templates (nukie base, wizard den, abductor ships, heretic room, voidwalker)				
@@ -1246,19 +1234,16 @@ not-translated s148		_nuclear_bomb.dm:676	B	2: admin tools (SSlag_switch, inert)
 not-translated s148		operative.dm:48	SITE					
 not-translated s148		operative_team.dm:79	SITE					
 not-translated s148		outfits.dm:19, :44, :101; implants/implant_tacmap.dm	B	2: minimap (tg's tacmap vs D315's own minimap: owner question)				
-not-translated s148		outfits.dm:30-35, :49-54, :104-115	A	/datum/species/plasmaman is live now; the plasmaman operatives' outfits	plasmaman outfits		nuclear outfits.dm:30-35, :49-54, :104-115; outfits.cs	LO23
 not-translated s148		pray.dm:80	B	2: admin requests manager (/datum/request_manager inert)				
 not-translated s148		_event.dm:167	SITE					
 not-translated s148		camera_advanced.dm:150; construction_console.dm	B	4: antag: abductors (abductor console); the base construction consoles are live				
 not-translated s149		automatic.dm:51	SITE					
 not-translated s149		cannonball.dm:90-170	B	4: the ballista (mounted_gun/ballista, ballista_spear inert)				
-not-translated s149		nukeops.dm	A	syndicate silicons ported (SI8, SI9); /obj/item/aicard/syndie inert, the AI upgrade disk entries hidden	syndicate intelliCard		nukeops.dm:861-869; uplink_items.cs	LO23
 not-translated s150		implant_tacmap.dm	B	2: minimap (tacmap implant; owner question vs D315)				
 not-translated s150		effects.dm:123, :133, :140, :146	SITE					
 not-translated s150		fearful.dm:88	B	3: personalities				
 not-translated s150		_sources.dm:43-209	B	3: quirks (phobias)				
 not-translated s152		ion.dm:51	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
-not-translated s152		`code/game/objects/items/AI_modules/hacked.dm:27-110`	A	partly stale (LO0): the upgrade, combat and hacked law modules are live; the infected AI module (/obj/item/malf_board) stays inert (types-index)	infected AI module		AI_modules/hacked.dm:27-110; Generated/Types (inert)	LO23
 not-translated s152		ai_core/law.dm:198	B	2: admin VV (the rack's vv_edit_var; its screentips are translated, LO2)				
 not-translated s154		robot/robot_model.dm:935, :974, :1012, admin/verbs/highlander_datum.dm:99	B	2: minimap (syndicate models' blip), admin highlander				
 not-translated s154		modules_ninja.dm:494, :502	B	4: antag: ninja				
@@ -1297,7 +1282,6 @@ not-translated s165		quirks/negative_quirks/allergic.dm:25-end	B	3: quirks (medi
 not-translated s165		asset_cache/assets/genetics.dm	C	DV44: the client draws the GIFs itself				
 not-translated s167		basemats.dm:541, :547	SITE					
 not-translated s167		account.dm:253-290	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
-not-translated s167		account.dm:120-139	A	traitor uplink ported; CRAB-17 checkout machine (crab17.dm) not declared	CRAB-17		crab17.dm:62-260, account.dm:120-139; modules/economy/account.cs	LO23
 not-translated s167		cards_ids.dm:134, :704, :1034	A	the card's fantasy bonuses (VV part: 2: admin VV; update_honorific partial)	fantasy affixes		cards_ids.dm:134, :704, :1034; cards_ids.cs	LO25
 not-translated s168		budgetordering.dm:48	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s169		pirate_shuttle_equipment.dm:1-171, :423-end	B	4: antag: pirates				
@@ -1305,7 +1289,6 @@ not-translated s170		market_item.dm:61, market_telepad.dm:230	C	D104: the server
 not-translated s170		market_telepad.dm:275	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s170		spy_bounty.dm:228	B	4: antag: spy				
 not-translated s170		events/market_crash.dm, admin_verbs new_blackmarket_item	B	2: admin verbs (new black market item); /datum/round_event/market_crash is live				
-not-translated s170		crafting/recipes/radio_containing.dm (the black market uplink), disk/computer/bl	A	black market disk live; the uplink's crafting recipe (radio_containing.dm) not ported	black market uplink recipe		crafting/recipes/radio_containing.dm; (inert)	LO23
 not-translated s171		newscaster_data.dm:275, the windows' <Image>	SITE					
 not-translated s171		newscaster_data.dm:193-199, :229-235, newscaster_machine.dm:687-707, :717-735	C	one server: no linked servers (send2otherserver) and admin links never				
 not-translated s171		newspaper.dm:105, :154, :165	C	FOV cone (2D presentation)				
@@ -1403,7 +1386,10 @@ not-translated s204		library/random_books.dm:71-90	A	the library archive without
 not-translated s204		modules/basketball/controller.dm, basketball_map_loading.dm, basketball_teams.dm	B	2: minigames: basketball				
 not-translated s206		items/granters/magic/ (the wizard's)	B	4: antag: wizard (spellbooks)				
 not-translated s207		crates_lockers/closet_see_inside.dm (the datum whole)	C	presentation: 2D see-inside images; first-person view by design				
-not-translated s209		neck/collar_bomb.dm	A	traitors and wires ported; collar bomb and its wires inert	collar bomb		neck/collar_bomb.dm, wires/collar_bomb.dm; (none yet)	LO23
+not-translated s207		abandoned_crates_loot.dm:126-136	A	crate mimic live (BR2); the mimic loot's crate still deletes itself	crate mimic		abandoned_crates_loot.dm:126-136; abandoned_crates_loot.cs	LO19
+not-translated s208		storage/dufflebags.dm:109-121	A	cursed duffel bag and the curse of hunger component inert	curse of hunger		dufflebags.dm:109-121, components/curse_of_hunger.dm; dufflebags.cs	LO19
+not-translated s208		datums/storage/subtypes/others/ (carpskin_bag.dm, fish_case.dm, misc.dm's Easter	A	storage kinds outside items/storage (carpskin bag and Easter basket live now; recount)	storage kinds		datums/storage/subtypes/others/; storage subtypes	LO19
+not-translated s208		species_types/snail.dm, events/holiday/easter.dm, heretic/items/unfathomable_cur	A	storage types outside items/storage (snail shell, Easter basket, tape box...); the heretic curio and hunters' gear are 4	storage kinds		snail.dm, easter.dm, ...; (generated)	LO19
 not-translated s209		clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm)	B	2: admin tools (admin and VV outfits); 3: offstation: CentCom ERT				
 not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass				
 not-translated s210		guillotine.dm:249-252	C	models: required-models.md (guillotine)				
@@ -1420,19 +1406,14 @@ not-translated s214		stacks/sheets/runed_metal.dm	B	4: antag: cult (runed metal)
 not-translated s214		tiles/tile_types.dm:497, :507, :1335, :1339	C	DV12: emissives				
 not-translated s215		modules/projectiles/guns/magic/ (staff.dm, wand.dm, wands/*.dm, arcane_barrage.d	B	4: antag: wizard				
 not-translated s215		guns/special/hand_of_midas.dm	B	4: antags: pirates, heretics				
-not-translated s215		guns/ballistic/rifle.dm:134-160	A	traitor uplink kits ported (uplink_kits.dm gives it); harpoon gun inert	traitor guns		rifle.dm:134-160; (generated)	LO23
 not-translated s215		guns/ballistic/rifle.dm:449-470	B	4: antag: wizard				
-not-translated s215		guns/ballistic/pistol.dm:74-125	A	traitor kits ported (uplink_kits.dm); clandestine/fisher pistol inert	traitor guns		pistol.dm:74-125; (generated)	LO23
 not-translated s215		guns/ballistic/shotgun.dm:121-190	B	4: antag: spy (spy_unique uplink), fugitive hunters				
-not-translated s215		ammunition/ballistic/shotgun.dm:226	A	nukies ported (N1-N2); bioterror dart shells inert	nukie ammo		ammunition/ballistic/shotgun.dm:226; (generated)	LO23
-not-translated s215		projectile/bullets/junk.dm:48-60	A	/datum/reagent/ants live; the improvised ant dart projectile inert	ant dart		projectile/bullets/junk.dm:48-60; (generated)	LO23
 not-translated s215		projectile/beams.dm:430	B	4: antag: abductors				
 not-translated s215		game/objects/items.dm:1851, :1868	A	modify_fantasy_variable and reset_fantasy_variable are skeletons; the fantasy component is inert	fantasy affixes		items.dm:1851, :1868; game/objects/items.cs	LO25
 not-translated s215		capture_the_flag/ctf_equipment.dm, awaymissions/mission_code/stationCollision.dm	B	2: minigames: CTF; 3: offstation: away missions; 4: heretic, cult, abductor guns				
 not-translated s216		implants/implant_tacmap.dm	B	2: minimap (tacmap implant; owner question vs D315)				
-not-translated s216		implants/implant_abductor.dm, crab17.dm, devices/aicard_evil.dm (with /obj/item/	A	traitor and syndicate silicons ported: CRAB-17 phone and checkout machine, syndicate intelliCard; the abductor implant i	CRAB-17		crab17.dm, devices/aicard_evil.dm; (generated, inert)	LO23
+not-translated s216		implants/implant_abductor.dm	B	4: antag: abductors (the abductors' recall implant; CRAB-17 is live: crab17.cs)	abductor implant		implants/implant_abductor.dm; (generated, inert)	
 not-translated s216		devices/battle_royale.dm, implants/implant_battle_royale.dm	B	2: admin tooling (battle royale)				
-not-translated s216		implantchair.dm:195	A	/obj/machinery/implantchair/brainwash live; brainwash() and /datum/antagonist/brainwashed not ported	brainwashing		implantchair.dm:195, antagonists/brainwashing/brainwashing.dm; implantchair.cs	LO23
 not-translated s216		pressureplates.dm:41	C	DV529: an /image has no ref() in the shim				
 not-translated s217		items/scrolls.dm	B	4: antag: wizard (teleport scroll)				
 not-translated s217		puzzle_pieces.dm:266	SITE					

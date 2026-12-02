@@ -1,4 +1,5 @@
-// Translated from tgstation (snapshot 1d99bd7f): code/modules/shuttle/shuttle_events/_shuttle_events.dm, turbulence.dm, misc.dm, carp.dm, projectile.dm
+// Translated from tgstation (snapshot 1d99bd7f): code/modules/shuttle/shuttle_events/_shuttle_events.dm, turbulence.dm, misc.dm, carp.dm, projectile.dm,
+// blackhole.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -254,4 +255,80 @@ public partial class datum_shuttle_event_simple_spawner_carp_friendly : datum_sh
 {
     // tg: code/modules/shuttle/shuttle_events/carp.dm:35
     public override turf get_spawn_turf() => (turf)(prob(hit_the_shuttle_chance) ? pick(spawning_turfs_hit) : pick(spawning_turfs_miss));
+}
+
+/// No Escape traitor final objective: the black hole the syndicate's No Escape beacon draws to the escape shuttle in transit. Its chance
+/// starts below zero and climbs while the powered beacon rides the shuttle, and falls while the beacon is off, gone or spaced.
+// tg: code/modules/shuttle/shuttle_events/blackhole.dm:23
+public partial class datum_shuttle_event_simple_spawner_black_hole_no_escape : datum_shuttle_event_simple_spawner_black_hole
+{
+    // tg: code/modules/shuttle/shuttle_events/blackhole.dm:35
+    public virtual void announcement()
+    {
+        priority_announce(
+            text: I18n.T("Sensors indicate that a black hole's gravitational field is affecting the region of space we are heading through."),
+            title: "The Orion Trail",
+            sound: Dm.resource("sound/announcer/notice/notice1.ogg"),
+            has_important_message: TRUE,
+            sender_override: "Emergency Shuttle",
+            color_override: "red");
+    }
+
+    // tg: code/modules/shuttle/shuttle_events/blackhole.dm:45
+    public override object activate()
+    {
+        object dot = base.activate();
+        _addtimer(Dm.@new<datum_callback>(this, nameof(announcement)), 5 * SECONDS);
+        port.setTimer(Dm.num(port.timeLeft(1)) + 1 * MINUTES); // the singularity causes a time distortion
+        return dot;
+    }
+
+    // tg: code/modules/shuttle/shuttle_events/blackhole.dm:51
+    public override object event_process()
+    {
+        object dot = base.event_process();
+        if (!Dm.truthy(dot))
+            return dot;
+
+        if (Dm.eq(SSshuttle.emergency.mode, SHUTTLE_ESCAPE)) // only while shuttle is in transit
+        {
+            if (beacon != null && Dm.truthy(beacon.active))
+            {
+                area escape_shuttle_area = get_area(beacon) as area;
+                if (istype(escape_shuttle_area, typeof(area_shuttle_escape)) && Dm.truthy(SSshuttle.emergency.is_in_shuttle_bounds(beacon)))
+                    spawn_probability_per_process += probability_rate_of_change;
+                else // beacon is not on shuttle and likely got jettisoned in space
+                    // since the beacon is still powered and attracting the singularity it results in x2 rate of decrease
+                    spawn_probability_per_process -= probability_rate_of_change * 2;
+            }
+            else // beacon is unpowered or destroyed
+                spawn_probability_per_process -= probability_rate_of_change;
+        }
+
+        if (prob(spawn_probability_per_process))
+        {
+            // DEVIATION(DV880): the base's own roll above may already have spawned the black hole and emptied the list; tg then
+            // runtimes on `new null` and clears the event on the next process, here it is cleared at once
+            if (Dm.truthy(LAZYLEN(spawning_list)))
+                spawn_movable(get_type_to_spawn());
+            return SHUTTLE_EVENT_CLEAR;
+        }
+        return dot;
+    }
+
+    // tg: code/modules/shuttle/shuttle_events/blackhole.dm:71
+    public override turf get_spawn_turf()
+    {
+        if (beacon != null && Dm.truthy(beacon.active))
+        {
+            area escape_shuttle_area = get_area(beacon) as area;
+            if (istype(escape_shuttle_area, typeof(area_shuttle_escape)) && Dm.truthy(SSshuttle.emergency.is_in_shuttle_bounds(beacon)))
+                // beacon is active and on shuttle so singularity will directly hit the shuttle
+                return (turf)pick(spawning_turfs_hit);
+        }
+
+        // otherwise beacon is turned off, destroyed, or spaced so there is a chance to miss
+        // the singularity is 11x11 so even a miss can have a glancing hit against the shuttle
+        return (turf)pick(Dm.add(spawning_turfs_hit, spawning_turfs_miss));
+    }
 }

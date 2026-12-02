@@ -327,9 +327,9 @@ public partial class datum_antagonist_blood_worm_infestation : datum_antagonist_
     }
 }
 
-// tg: code/modules/antagonists/brainwashing/brainwashing.dm:31
-[DmPath("/datum/antagonist/brainwashed"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_brainwashed : datum_antagonist
+// tg: code/modules/antagonists/brainwashing/brainwashing.dm:31 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/brainwashed")]
+public partial class datum_antagonist_brainwashed
 {
     // tg: code/modules/antagonists/brainwashing/brainwashing.dm:31
     public datum_antagonist_brainwashed()

@@ -1536,7 +1536,7 @@ public partial class datum_element_moving_randomly
 }
 
 // tg: code/datums/elements/muffles_speech.dm:3 (the var block of a hand-written class)
-[DmPath("/datum/element/muffles_speech"), DmInert]
+[DmPath("/datum/element/muffles_speech")]
 public partial class datum_element_muffles_speech { }
 
 // tg: code/datums/elements/nav_computer_icon.dm:5 (the var block of a hand-written class)

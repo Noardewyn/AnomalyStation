@@ -5026,9 +5026,9 @@ public partial class obj_item_nuke_core
     }
 }
 
-// tg: code/game/objects/items/tools/theft_tools.dm:157
-[DmPath("/obj/item/nuke_core/supermatter_sliver"), DmGeneratedOnly, DmInert]
-public partial class obj_item_nuke_core_supermatter_sliver : obj_item_nuke_core
+// tg: code/game/objects/items/tools/theft_tools.dm:157 (the var block of a hand-written class)
+[DmPath("/obj/item/nuke_core/supermatter_sliver")]
+public partial class obj_item_nuke_core_supermatter_sliver
 {
     // tg: code/game/objects/items/tools/theft_tools.dm:157
     public obj_item_nuke_core_supermatter_sliver()
@@ -5117,9 +5117,9 @@ public partial class obj_item_blueprints_slime
     }
 }
 
-// tg: code/game/machinery/telecomms/machines/message_server.dm:64
-[DmPath("/obj/item/blackbox"), DmGeneratedOnly, DmInert]
-public partial class obj_item_blackbox : obj_item
+// tg: code/game/machinery/telecomms/machines/message_server.dm:64 (the var block of a hand-written class)
+[DmPath("/obj/item/blackbox")]
+public partial class obj_item_blackbox
 {
     // tg: code/game/machinery/telecomms/machines/message_server.dm:64
     public obj_item_blackbox()
@@ -9935,9 +9935,9 @@ public partial class obj_item_gavelblock
     }
 }
 
-// tg: code/game/objects/items/crab17.dm:2
-[DmPath("/obj/item/suspiciousphone"), DmGeneratedOnly, DmInert]
-public partial class obj_item_suspiciousphone : obj_item
+// tg: code/game/objects/items/crab17.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/suspiciousphone")]
+public partial class obj_item_suspiciousphone
 {
     public float dumped = 0; // tg: code/game/objects/items/crab17.dm:10
 
@@ -18206,9 +18206,9 @@ public partial class obj_item_ai_module_combat
     }
 }
 
-// tg: code/game/objects/items/AI_modules/hacked.dm:27
-[DmPath("/obj/item/malf_board"), DmGeneratedOnly, DmInert]
-public partial class obj_item_malf_board : obj_item
+// tg: code/game/objects/items/AI_modules/hacked.dm:27 (the var block of a hand-written class)
+[DmPath("/obj/item/malf_board")]
+public partial class obj_item_malf_board
 {
     public float functional = 1; // tg: code/game/objects/items/AI_modules/hacked.dm:45
 
@@ -18315,9 +18315,9 @@ public partial class obj_item_aicard_aispook
     }
 }
 
-// tg: code/game/objects/items/devices/aicard_evil.dm:3
-[DmPath("/obj/item/aicard/syndie"), DmGeneratedOnly, DmInert]
-public partial class obj_item_aicard_syndie : obj_item_aicard
+// tg: code/game/objects/items/devices/aicard_evil.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/aicard/syndie")]
+public partial class obj_item_aicard_syndie
 {
     // tg: code/game/objects/items/devices/aicard_evil.dm:3
     public obj_item_aicard_syndie()
@@ -18332,9 +18332,9 @@ public partial class obj_item_aicard_syndie : obj_item_aicard
     }
 }
 
-// tg: code/game/objects/items/devices/aicard_evil.dm:33
-[DmPath("/obj/item/aicard/syndie/loaded"), DmGeneratedOnly, DmInert]
-public partial class obj_item_aicard_syndie_loaded : obj_item_aicard_syndie
+// tg: code/game/objects/items/devices/aicard_evil.dm:33 (the var block of a hand-written class)
+[DmPath("/obj/item/aicard/syndie/loaded")]
+public partial class obj_item_aicard_syndie_loaded
 {
     public float finding_candidate = 0; // tg: code/game/objects/items/devices/aicard_evil.dm:33
 }
@@ -26154,9 +26154,9 @@ public partial class obj_item_nuke_core_container
     }
 }
 
-// tg: code/game/objects/items/tools/theft_tools.dm:240
-[DmPath("/obj/item/nuke_core_container/supermatter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_nuke_core_container_supermatter : obj_item_nuke_core_container
+// tg: code/game/objects/items/tools/theft_tools.dm:240 (the var block of a hand-written class)
+[DmPath("/obj/item/nuke_core_container/supermatter")]
+public partial class obj_item_nuke_core_container_supermatter
 {
     public obj_item_nuke_core_supermatter_sliver sliver; // tg: code/game/objects/items/tools/theft_tools.dm:242
 
@@ -26442,9 +26442,9 @@ public partial class obj_item_scalpel
     }
 }
 
-// tg: code/game/objects/items/tools/theft_tools.dm:269
-[DmPath("/obj/item/scalpel/supermatter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_scalpel_supermatter : obj_item_scalpel
+// tg: code/game/objects/items/tools/theft_tools.dm:269 (the var block of a hand-written class)
+[DmPath("/obj/item/scalpel/supermatter")]
+public partial class obj_item_scalpel_supermatter
 {
     public object usesLeft; // tg: code/game/objects/items/tools/theft_tools.dm:276
 
@@ -26605,9 +26605,9 @@ public partial class obj_item_hemostat
     }
 }
 
-// tg: code/game/objects/items/tools/theft_tools.dm:283
-[DmPath("/obj/item/hemostat/supermatter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_hemostat_supermatter : obj_item_hemostat
+// tg: code/game/objects/items/tools/theft_tools.dm:283 (the var block of a hand-written class)
+[DmPath("/obj/item/hemostat/supermatter")]
+public partial class obj_item_hemostat_supermatter
 {
     public obj_item_nuke_core_supermatter_sliver sliver; // tg: code/game/objects/items/tools/theft_tools.dm:292
 
@@ -34283,9 +34283,9 @@ public partial class obj_item_gas_filter_plasmaman : obj_item_gas_filter
     }
 }
 
-// tg: code/modules/clothing/neck/collar_bomb.dm:90
-[DmPath("/obj/item/collar_bomb_button"), DmGeneratedOnly, DmInert]
-public partial class obj_item_collar_bomb_button : obj_item
+// tg: code/modules/clothing/neck/collar_bomb.dm:90 (the var block of a hand-written class)
+[DmPath("/obj/item/collar_bomb_button")]
+public partial class obj_item_collar_bomb_button
 {
     public obj_item_clothing_neck_collar_bomb collar; // tg: code/modules/clothing/neck/collar_bomb.dm:99
 

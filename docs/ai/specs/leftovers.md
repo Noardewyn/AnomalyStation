@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 4 | 226 | 191 | 0 | 0 | 5 | 426 |
+| `Dm.Deferred` sites | 4 | 223 | 191 | 0 | 0 | 5 | 423 |
 | `live-partial.txt` rows | 30 | 155 | 29 | 0 | 0 | 0 | 214 |
-| `not-translated.md` rows | 45 | 381 | 180 | 0 | 369 | 0 | 975 |
+| `not-translated.md` rows | 28 | 384 | 180 | 0 | 367 | 0 | 959 |
 | inert types of PORT-CHECKLIST rows, D356's items | 1 | 7 | 1 | 0 | 0 | 0 | 9 |
-| All | 80 | 769 | 401 | 0 | 369 | 5 | 1624 |
+| All | 63 | 769 | 401 | 0 | 367 | 5 | 1605 |
 
-Counted after LO1 to LO20 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO23 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO23 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO24 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -79,7 +79,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO18 | Vehicles and riding: wheelchairs, skateboards, bicycles, the golf cart, the bots' riding (**done**, section 8) | 15 | 4 h | yes |
 | LO19 | Combat and items: projectiles, parries, rigs, assemblies, storages (**done**, section 8) | 23 | 4 h | yes |
 | LO20 | The world and effects: anomalies, hallucinations, lights, shuttles, cryo, bitrunning's domains (**done**, section 8) | 35 | 4 h | yes |
-| LO23 | The leftovers of the ported antagonists' systems (traitor, nukies, malf AI) | 21 | 4 h | yes |
+| LO23 | The leftovers of the ported antagonists' systems (traitor, nukies, malf AI) (**done**, section 8) | 21 | 4 h | yes |
 | LO24 | The legacy skeleton stubs sweep | 2 rows (about 85 stubs) | 3 h | yes |
 | LO25 | Fantasy affixes | 39 | 3 h | yes |
 | LO26 | The fireman carry and the piggyback (D359) | 7 | 3 h | yes |
@@ -1132,3 +1132,32 @@ the greenscreen were done already; tg's unit test `mouse_bite_cable.dm` is trans
 Against Spess decks on the domains' maps (the wizard; the recreation row). Tests: core `CryoAndGpsLeftoverTests` (4),
 `WorldEffectsLeftoverTests` (8), `DomainPropsLeftoverTests` (7), tg's `mouse_bite_cable`; server `TradeBlockadeGameplayTests`,
 `FarsightGameplayTests`, `ScopeZoomTests`.
+
+**LO23, the ported antagonists' leftovers (2026-12-02).** In three parts. The last steal targets and objectives: the supermatter
+sliver is scraped off the crystal with the supermatter scalpel, carried in the tongs (anything else it touches turns to dust with
+it) and sealed in its bin, which completes its steal; a carded AI completes the functional-AI steal while it lives; the black box
+and the CMO's hypospray are found by theirs; the destroy-the-AI objective targets the station's AI (`objective.dm:866-897`,
+`objective_items.dm:539-613`, `theft_tools.dm` whole). The syndiCard (`aicard_evil.dm` whole) brings a ghost in as the
+operatives' AI and its upgrade disk widens the AI's reach; the nukeops uplink shows both. CRAB-17 (`crab17.dm` whole): the phone
+calls the market down on its landing zone, the checkout machine unfolds and drains every crew account into its own until it is
+destroyed or its time is up, printing the money and paying out a swiped ID. The collar bomb (`neck/collar_bomb.dm`,
+`wires/collar_bomb.dm`): it locks on a neck, and its button or a pulsed wire counts five seconds down and takes the head off.
+Brainwashing (`brainwashing.dm`): global `brainwash()`, the brainwashed datum with its AntagInfoBrainwashed window (it serves the
+hypnotized victim too), reached by the brainwash surgery, the implant chair, the lobotomy and the organ repair's brain surgery.
+The weapons and the small leftovers: the ballistic harpoon gun's lore; the Ansem/SC, whose right click fires its underbarrel
+SC/FISHER and whose blows and throws disrupt lights; the bioterror dart with its five toxins; the ball of ants; the infected AI
+module (`AI_modules/hacked.dm` whole: a traitor makes an AI, or the first one linked to a core law rack, a malfunctioning AI serving
+them, with 50 more processing power, and the board breaks); the meteor roundstart ruleset (weight 0 as in tg) starts the meteor
+mode controller; the No Escape beacon's black hole (`shuttle_events/blackhole.dm`): a minute more of flight and the Orion Trail
+announcement, its chance climbing while the powered beacon rides the escape shuttle and falling otherwise; the snowflake drone's
+camogear hat and mask (undroppable, random at first) swap into each other and randomise every look (`chameleon_drone.dm` whole);
+the radio recipes (the radio gloves and the black market uplink) keep headsets and intercoms out; a muzzled caster's shouted or
+whispered spell fails with its garbled invocation and a two-second cooldown (`muffles_speech.dm` whole). Stale on arrival: the
+plasmaman operatives' outfits and the CMO's hypospray. The emag row is recounted: five inert types keep an `emag_act` (the
+sleeper's is LO27's, the clown car's waits with the cars, the magical energy cannon's with the wizard, and the fat sucker and the
+luxury shuttle's scanner gate are portable machines, a new A row); the client's chameleon flicker under an EMP is a client bug
+(B, interface). Deviations: DV878 (the syndiCard's AI is made on the card's turf, not in nullspace), DV879 (a market whose phone
+user is gone still drains), DV880 (the No Escape black hole spawns at most once a process, skipping tg's runtime). Left (`not-translated.md`): the abductors' implant (B, group 4). Tests: core `StealTargetsTests` (7),
+`Crab17Tests` (3), `CollarBombTests` (3), `BrainwashingTests` (3), `AntagonistLeftoverItemsTests` (9), each with a sweep over the
+types made live; server `BrainwashSurgeryGameplayTests` (the directive typed into the surgery shows in the victim's window) and
+`Crab17GameplayTests` (the market drains a joined player's account, its overlays reach the client, the cash is printed).

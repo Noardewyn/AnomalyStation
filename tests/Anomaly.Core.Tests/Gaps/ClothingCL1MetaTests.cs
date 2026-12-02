@@ -37,7 +37,7 @@ public class ClothingCL1MetaTests : IClassFixture<MetaWorldFixture>
     // the kinds left with a row (not-translated.md 209 and the earlier rows): their types stay inert
     private static readonly string[] LeftInert =
     {
-        "plasmaman", "chameleon", "collar_bomb",
+        "plasmaman", "chameleon",
         "gloves_fishing", "wizrobe_paper", // the skill capes came with gaps SL1; the ethereal clothes, the horrific necktie, the
         // monkey mind helmet, the pearl necklace, the chaplain's robes and the wheelys are live
     };

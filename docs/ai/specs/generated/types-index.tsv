@@ -241,7 +241,7 @@ proc	/	blend_weighted_lists	code/__HELPERS/_lists.dm:1404	listA,listB,blend	yes	
 proc	/	bloom_filter	code/__HELPERS/filters.dm:235	threshold,size,offset,alpha	yes	full	global
 proc	/	body_zone2cover_flags	code/__HELPERS/type2type.dm:180	def_zone	yes	full	global
 proc	/	border_diamond_range_turfs	code/__HELPERS/spatial_info.dm:368	center,radius	yes	full	global
-proc	/	brainwash	code/modules/antagonists/brainwashing/brainwashing.dm:1	brainwash_victim,directives	no	-	global
+proc	/	brainwash	code/modules/antagonists/brainwashing/brainwashing.dm:1	brainwash_victim,directives	yes	full	global
 proc	/	bring_doomsday	code/modules/antagonists/malf_ai/malf_ai_modules.dm:375	victim,source	yes	full	global
 proc	/	browse_messages	code/modules/admin/sql_message_system.dm:370	type,target_ckey,index,linkless,filter,agegate	no	-	global
 proc	/	build_ban_cache	code/modules/admin/sql_ban_system.dm:151	player_client	no	-	global
@@ -7755,12 +7755,12 @@ type	/datum/action/item_action/chameleon/change/scanner	/datum/action/item_actio
 proc	/datum/action/item_action/chameleon/change/scanner	initialize_blacklist	code/modules/clothing/chameleon/chameleon_action_subtypes.dm:343		yes	full	proc
 proc	/datum/action/item_action/chameleon/change/scanner	initialize_disguises	code/modules/clothing/chameleon/chameleon_action_subtypes.dm:360		yes	full	proc
 type	/datum/action/item_action/chameleon/drone	/datum/action/item_action/chameleon	(implied by a subtype's path)	live	datum_action_item_action_chameleon_drone	0	0
-type	/datum/action/item_action/chameleon/drone/randomise	/datum/action/item_action/chameleon/drone	code/modules/clothing/chameleon/chameleon_drone.dm:2	inert	datum_action_item_action_chameleon_drone_randomise	0	0
-proc	/datum/action/item_action/chameleon/drone/randomise	do_effect	code/modules/clothing/chameleon/chameleon_drone.dm:6	trigger_flags	no	-	proc
-type	/datum/action/item_action/chameleon/drone/togglehatmask	/datum/action/item_action/chameleon/drone	code/modules/clothing/chameleon/chameleon_drone.dm:14	inert	datum_action_item_action_chameleon_drone_togglehatmask	0	0
-proc	/datum/action/item_action/chameleon/drone/togglehatmask	New	code/modules/clothing/chameleon/chameleon_drone.dm:18	Target	no	-	proc
-proc	/datum/action/item_action/chameleon/drone/togglehatmask	IsAvailable	code/modules/clothing/chameleon/chameleon_drone.dm:25	feedback	no	-	proc
-proc	/datum/action/item_action/chameleon/drone/togglehatmask	do_effect	code/modules/clothing/chameleon/chameleon_drone.dm:28	trigger_flags	no	-	proc
+type	/datum/action/item_action/chameleon/drone/randomise	/datum/action/item_action/chameleon/drone	code/modules/clothing/chameleon/chameleon_drone.dm:2	live	datum_action_item_action_chameleon_drone_randomise	1	0
+proc	/datum/action/item_action/chameleon/drone/randomise	do_effect	code/modules/clothing/chameleon/chameleon_drone.dm:6	trigger_flags	yes	full	proc
+type	/datum/action/item_action/chameleon/drone/togglehatmask	/datum/action/item_action/chameleon/drone	code/modules/clothing/chameleon/chameleon_drone.dm:14	live	datum_action_item_action_chameleon_drone_togglehatmask	1	0
+proc	/datum/action/item_action/chameleon/drone/togglehatmask	New	code/modules/clothing/chameleon/chameleon_drone.dm:18	Target	yes	full	proc
+proc	/datum/action/item_action/chameleon/drone/togglehatmask	IsAvailable	code/modules/clothing/chameleon/chameleon_drone.dm:25	feedback	yes	full	proc
+proc	/datum/action/item_action/chameleon/drone/togglehatmask	do_effect	code/modules/clothing/chameleon/chameleon_drone.dm:28	trigger_flags	yes	full	proc
 type	/datum/action/item_action/switch_hud	/datum/action/item_action	code/modules/clothing/glasses/hud.dm:270	live	datum_action_item_action_switch_hud	0	0
 type	/datum/action/item_action/halt	/datum/action/item_action	code/modules/clothing/masks/hailer.dm:212	live	datum_action_item_action_halt	0	0
 type	/datum/action/item_action/toot	/datum/action/item_action	code/modules/clothing/masks/hailer.dm:231	live	datum_action_item_action_toot	0	0
@@ -9734,8 +9734,8 @@ type	/datum/dynamic_ruleset/roundstart/spies	/datum/dynamic_ruleset/roundstart	c
 proc	/datum/dynamic_ruleset/roundstart/spies	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:483	candidate	no	-	proc
 type	/datum/dynamic_ruleset/roundstart/extended	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:487	live	datum_dynamic_ruleset_roundstart_extended	1	0
 proc	/datum/dynamic_ruleset/roundstart/extended	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:494		yes	full	proc
-type	/datum/dynamic_ruleset/roundstart/meteor	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500	inert	datum_dynamic_ruleset_roundstart_meteor	0	0
-proc	/datum/dynamic_ruleset/roundstart/meteor	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:506		no	-	proc
+type	/datum/dynamic_ruleset/roundstart/meteor	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500	live	datum_dynamic_ruleset_roundstart_meteor	1	0
+proc	/datum/dynamic_ruleset/roundstart/meteor	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:506		yes	full	proc
 type	/datum/dynamic_ruleset/roundstart/nations	/datum/dynamic_ruleset/roundstart	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:511	inert	datum_dynamic_ruleset_roundstart_nations	0	0
 proc	/datum/dynamic_ruleset/roundstart/nations	execute	code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:518		no	-	proc
 type	/datum/dynamic_tier	/datum	code/controllers/subsystem/dynamic/_dynamic_tier.dm:11	live	datum_dynamic_tier	1	0
@@ -21739,10 +21739,10 @@ type	/datum/crafting_recipe/strobeshield	/datum/crafting_recipe	code/datums/comp
 proc	/datum/crafting_recipe/strobeshield	New	code/datums/components/crafting/equipment.dm:12		no	-	proc
 type	/datum/crafting_recipe/improvisedshield	/datum/crafting_recipe	code/datums/components/crafting/equipment.dm:17	live	datum_crafting_recipe_improvisedshield	0	0
 type	/datum/crafting_recipe/moonflowershield	/datum/crafting_recipe	code/datums/components/crafting/equipment.dm:27	live	datum_crafting_recipe_moonflowershield	0	0
-type	/datum/crafting_recipe/radio_containing	/datum/crafting_recipe	code/datums/components/crafting/equipment.dm:37	inert	datum_crafting_recipe_radio_containing	0	0
-proc	/datum/crafting_recipe/radio_containing	New	code/datums/components/crafting/equipment.dm:41		no	-	proc
-type	/datum/crafting_recipe/radio_containing/radiogloves	/datum/crafting_recipe/radio_containing	code/datums/components/crafting/equipment.dm:49	inert	datum_crafting_recipe_radio_containing_radiogloves	0	0
-type	/datum/crafting_recipe/radio_containing/blackmarket_uplink	/datum/crafting_recipe/radio_containing	code/modules/cargo/markets/market_uplink.dm:166	inert	datum_crafting_recipe_radio_containing_blackmarket_uplink	0	0
+type	/datum/crafting_recipe/radio_containing	/datum/crafting_recipe	code/datums/components/crafting/equipment.dm:37	live	datum_crafting_recipe_radio_containing	1	0
+proc	/datum/crafting_recipe/radio_containing	New	code/datums/components/crafting/equipment.dm:41		yes	full	proc
+type	/datum/crafting_recipe/radio_containing/radiogloves	/datum/crafting_recipe/radio_containing	code/datums/components/crafting/equipment.dm:49	live	datum_crafting_recipe_radio_containing_radiogloves	0	0
+type	/datum/crafting_recipe/radio_containing/blackmarket_uplink	/datum/crafting_recipe/radio_containing	code/modules/cargo/markets/market_uplink.dm:166	live	datum_crafting_recipe_radio_containing_blackmarket_uplink	0	0
 type	/datum/crafting_recipe/wheelchair	/datum/crafting_recipe	code/datums/components/crafting/equipment.dm:61	live	datum_crafting_recipe_wheelchair	0	0
 type	/datum/crafting_recipe/motorized_wheelchair	/datum/crafting_recipe	code/datums/components/crafting/equipment.dm:72	live	datum_crafting_recipe_motorized_wheelchair	0	0
 type	/datum/crafting_recipe/secured_freezer_cabinet	/datum/crafting_recipe	code/datums/components/crafting/equipment.dm:91	live	datum_crafting_recipe_secured_freezer_cabinet	0	0
@@ -24372,15 +24372,15 @@ proc	/datum/element/moving_randomly	Attach	code/datums/elements/moving_randomly.
 proc	/datum/element/moving_randomly	Detach	code/datums/elements/moving_randomly.dm:16	source	yes	full	proc
 proc	/datum/element/moving_randomly	New	code/datums/elements/moving_randomly.dm:21		yes	full	proc
 proc	/datum/element/moving_randomly	process	code/datums/elements/moving_randomly.dm:24	seconds_per_tick	yes	full	proc
-type	/datum/element/muffles_speech	/datum/element	code/datums/elements/muffles_speech.dm:3	inert	datum_element_muffles_speech	1	0
+type	/datum/element/muffles_speech	/datum/element	code/datums/elements/muffles_speech.dm:3	live	datum_element_muffles_speech	1	0
 proc	/datum/element/muffles_speech	Attach	code/datums/elements/muffles_speech.dm:3	target	yes	full	proc
 proc	/datum/element/muffles_speech	Detach	code/datums/elements/muffles_speech.dm:11	source	yes	full	proc
 proc	/datum/element/muffles_speech	equipped	code/datums/elements/muffles_speech.dm:15	source,user,slot	yes	full	proc root
 proc	/datum/element/muffles_speech	dropped	code/datums/elements/muffles_speech.dm:22	source,user	yes	full	proc root
 proc	/datum/element/muffles_speech	emote_override	code/datums/elements/muffles_speech.dm:26	source,key,params,type_override,intentional,emote	yes	full	proc root
 proc	/datum/element/muffles_speech	muzzle_talk	code/datums/elements/muffles_speech.dm:33	source,speech_args	yes	full	proc root
-proc	/datum/element/muffles_speech	try_spellcast	code/datums/elements/muffles_speech.dm:53	source,spell	yes	skeleton	proc root
-proc	/datum/element/muffles_speech	fail_spellcast	code/datums/elements/muffles_speech.dm:62	source,spell	no	-	proc root
+proc	/datum/element/muffles_speech	try_spellcast	code/datums/elements/muffles_speech.dm:53	source,spell	yes	full	proc root
+proc	/datum/element/muffles_speech	fail_spellcast	code/datums/elements/muffles_speech.dm:62	source,spell	yes	full	proc root
 type	/datum/element/nav_computer_icon	/datum/element	code/datums/elements/nav_computer_icon.dm:5	live	datum_element_nav_computer_icon	1	0
 proc	/datum/element/nav_computer_icon	Attach	code/datums/elements/nav_computer_icon.dm:11	target,use_icon,use_icon_state,only_show_on_shuttle_edge	yes	full	proc
 proc	/datum/element/nav_computer_icon	provide_image	code/datums/elements/nav_computer_icon.dm:22	source,images_out	yes	full	proc root
@@ -28660,10 +28660,10 @@ proc	/datum/antagonist/blood_worm	admin_add	code/modules/antagonists/blood_worm/
 proc	/datum/antagonist/blood_worm	get_preview_icon	code/modules/antagonists/blood_worm/blood_worm_antag.dm:83		no	-	proc
 proc	/datum/antagonist/blood_worm	ui_static_data	code/modules/antagonists/blood_worm/blood_worm_antag.dm:92	user	no	-	proc
 type	/datum/antagonist/blood_worm/infestation	/datum/antagonist/blood_worm	code/modules/antagonists/blood_worm/blood_worm_antag.dm:100	inert	datum_antagonist_blood_worm_infestation	0	0
-type	/datum/antagonist/brainwashed	/datum/antagonist	code/modules/antagonists/brainwashing/brainwashing.dm:31	inert	datum_antagonist_brainwashed	0	0
-proc	/datum/antagonist/brainwashed	ui_static_data	code/modules/antagonists/brainwashing/brainwashing.dm:43	user	no	-	proc
-proc	/datum/antagonist/brainwashed	farewell	code/modules/antagonists/brainwashing/brainwashing.dm:49		no	-	proc
-proc	/datum/antagonist/brainwashed	admin_add	code/modules/antagonists/brainwashing/brainwashing.dm:58	new_owner,admin	no	-	proc
+type	/datum/antagonist/brainwashed	/datum/antagonist	code/modules/antagonists/brainwashing/brainwashing.dm:31	live	datum_antagonist_brainwashed	1	0
+proc	/datum/antagonist/brainwashed	ui_static_data	code/modules/antagonists/brainwashing/brainwashing.dm:43	user	yes	full	proc
+proc	/datum/antagonist/brainwashed	farewell	code/modules/antagonists/brainwashing/brainwashing.dm:49		yes	full	proc
+proc	/datum/antagonist/brainwashed	admin_add	code/modules/antagonists/brainwashing/brainwashing.dm:58	new_owner,admin	yes	full	proc
 type	/datum/antagonist/brother	/datum/antagonist	code/modules/antagonists/brother/brother.dm:2	live	datum_antagonist_brother	1	0
 proc	/datum/antagonist/brother	create_team	code/modules/antagonists/brother/brother.dm:16	new_team	yes	full	proc
 proc	/datum/antagonist/brother	get_team	code/modules/antagonists/brother/brother.dm:24		yes	full	proc
@@ -31196,10 +31196,10 @@ proc	/datum/wires/big_manipulator	interactable	code/datums/wires/big_manipulator
 proc	/datum/wires/big_manipulator	get_status	code/datums/wires/big_manipulator.dm:21		yes	full	proc
 proc	/datum/wires/big_manipulator	on_pulse	code/datums/wires/big_manipulator.dm:29	wire	yes	full	proc
 proc	/datum/wires/big_manipulator	on_cut	code/datums/wires/big_manipulator.dm:37	wire,mend,source	yes	full	proc
-type	/datum/wires/collar_bomb	/datum/wires	code/datums/wires/collar_bomb.dm:2	inert	datum_wires_collar_bomb	0	0
-proc	/datum/wires/collar_bomb	interactable	code/datums/wires/collar_bomb.dm:7	user	no	-	proc
-proc	/datum/wires/collar_bomb	on_pulse	code/datums/wires/collar_bomb.dm:12	wire,user	no	-	proc
-proc	/datum/wires/collar_bomb	emp_pulse	code/datums/wires/collar_bomb.dm:32		no	-	proc
+type	/datum/wires/collar_bomb	/datum/wires	code/datums/wires/collar_bomb.dm:2	live	datum_wires_collar_bomb	1	0
+proc	/datum/wires/collar_bomb	interactable	code/datums/wires/collar_bomb.dm:7	user	yes	full	proc
+proc	/datum/wires/collar_bomb	on_pulse	code/datums/wires/collar_bomb.dm:12	wire,user	yes	full	proc
+proc	/datum/wires/collar_bomb	emp_pulse	code/datums/wires/collar_bomb.dm:32		yes	full	proc
 type	/datum/wires/conveyor	/datum/wires	code/datums/wires/conveyor.dm:2	live	datum_wires_conveyor	1	0
 proc	/datum/wires/conveyor	New	code/datums/wires/conveyor.dm:7	holder	yes	full	proc
 proc	/datum/wires/conveyor	on_pulse	code/datums/wires/conveyor.dm:11	wire	yes	full	proc
@@ -31758,11 +31758,11 @@ type	/datum/objective/absorb_most	/datum/objective	code/game/gamemodes/objective
 proc	/datum/objective/absorb_most	check_completion	code/game/gamemodes/objective.dm:826		yes	full	proc
 type	/datum/objective/absorb_changeling	/datum/objective	code/game/gamemodes/objective.dm:844	live	datum_objective_absorb_changeling	1	0
 proc	/datum/objective/absorb_changeling	check_completion	code/game/gamemodes/objective.dm:847		yes	full	proc
-type	/datum/objective/destroy	/datum/objective	code/game/gamemodes/objective.dm:866	inert	datum_objective_destroy	0	0
-proc	/datum/objective/destroy	find_target	code/game/gamemodes/objective.dm:869	dupe_search_range,blacklist	no	-	proc
-proc	/datum/objective/destroy	check_completion	code/game/gamemodes/objective.dm:877		no	-	proc
-proc	/datum/objective/destroy	update_explanation_text	code/game/gamemodes/objective.dm:882		no	-	proc
-proc	/datum/objective/destroy	admin_edit	code/game/gamemodes/objective.dm:889	admin	no	-	proc
+type	/datum/objective/destroy	/datum/objective	code/game/gamemodes/objective.dm:866	live	datum_objective_destroy	1	0
+proc	/datum/objective/destroy	find_target	code/game/gamemodes/objective.dm:869	dupe_search_range,blacklist	yes	full	proc
+proc	/datum/objective/destroy	check_completion	code/game/gamemodes/objective.dm:877		yes	full	proc
+proc	/datum/objective/destroy	update_explanation_text	code/game/gamemodes/objective.dm:882		yes	full	proc
+proc	/datum/objective/destroy	admin_edit	code/game/gamemodes/objective.dm:889	admin	yes	full	proc
 type	/datum/objective/steal_n_of_type	/datum/objective	code/game/gamemodes/objective.dm:899	live	datum_objective_steal_n_of_type	1	0
 proc	/datum/objective/steal_n_of_type	New	code/game/gamemodes/objective.dm:906		yes	full	proc
 proc	/datum/objective/steal_n_of_type	check_completion	code/game/gamemodes/objective.dm:910		yes	full	proc
@@ -31983,12 +31983,12 @@ type	/datum/objective_item/steal/nuke_core	/datum/objective_item/steal	code/game
 proc	/datum/objective_item/steal/nuke_core	New	code/game/gamemodes/objective_items.dm:517		yes	full	proc
 type	/datum/objective_item/steal/hdd_extraction	/datum/objective_item/steal	code/game/gamemodes/objective_items.dm:522	live	datum_objective_item_steal_hdd_extraction	1	0
 proc	/datum/objective_item/steal/hdd_extraction	New	code/game/gamemodes/objective_items.dm:533		yes	full	proc
-type	/datum/objective_item/steal/supermatter	/datum/objective_item/steal	code/game/gamemodes/objective_items.dm:539	inert	datum_objective_item_steal_supermatter	0	0
-proc	/datum/objective_item/steal/supermatter	New	code/game/gamemodes/objective_items.dm:545		no	-	proc
-proc	/datum/objective_item/steal/supermatter	target_exists	code/game/gamemodes/objective_items.dm:549		no	-	proc
-type	/datum/objective_item/steal/functionalai	/datum/objective_item/steal	code/game/gamemodes/objective_items.dm:554	inert	datum_objective_item_steal_functionalai	0	0
-proc	/datum/objective_item/steal/functionalai	New	code/game/gamemodes/objective_items.dm:559		no	-	proc
-proc	/datum/objective_item/steal/functionalai	check_special_completion	code/game/gamemodes/objective_items.dm:563	potential_storage	no	-	proc
+type	/datum/objective_item/steal/supermatter	/datum/objective_item/steal	code/game/gamemodes/objective_items.dm:539	live	datum_objective_item_steal_supermatter	1	0
+proc	/datum/objective_item/steal/supermatter	New	code/game/gamemodes/objective_items.dm:545		yes	full	proc
+proc	/datum/objective_item/steal/supermatter	target_exists	code/game/gamemodes/objective_items.dm:549		yes	full	proc
+type	/datum/objective_item/steal/functionalai	/datum/objective_item/steal	code/game/gamemodes/objective_items.dm:554	live	datum_objective_item_steal_functionalai	1	0
+proc	/datum/objective_item/steal/functionalai	New	code/game/gamemodes/objective_items.dm:559		yes	full	proc
+proc	/datum/objective_item/steal/functionalai	check_special_completion	code/game/gamemodes/objective_items.dm:563	potential_storage	yes	full	proc
 type	/datum/objective_item/steal/blueprints	/datum/objective_item/steal	code/game/gamemodes/objective_items.dm:583	live	datum_objective_item_steal_blueprints	1	0
 proc	/datum/objective_item/steal/blueprints	check_special_completion	code/game/gamemodes/objective_items.dm:595	I	yes	full	proc
 type	/datum/objective_item/steal/blackbox	/datum/objective_item/steal	code/game/gamemodes/objective_items.dm:605	live	datum_objective_item_steal_blackbox	0	0
@@ -47491,11 +47491,11 @@ proc	/datum/shuttle_event/simple_spawner	get_type_to_spawn	code/modules/shuttle/
 proc	/datum/shuttle_event/simple_spawner	post_spawn	code/modules/shuttle/shuttle_events/_shuttle_events.dm:146	spawnee	yes	full	proc root
 type	/datum/shuttle_event/simple_spawner/black_hole	/datum/shuttle_event/simple_spawner	code/modules/shuttle/shuttle_events/blackhole.dm:3	live	datum_shuttle_event_simple_spawner_black_hole	0	0
 type	/datum/shuttle_event/simple_spawner/black_hole/adminbus	/datum/shuttle_event/simple_spawner/black_hole	code/modules/shuttle/shuttle_events/blackhole.dm:15	live	datum_shuttle_event_simple_spawner_black_hole_adminbus	0	0
-type	/datum/shuttle_event/simple_spawner/black_hole/no_escape	/datum/shuttle_event/simple_spawner/black_hole	code/modules/shuttle/shuttle_events/blackhole.dm:23	inert	datum_shuttle_event_simple_spawner_black_hole_no_escape	0	0
-proc	/datum/shuttle_event/simple_spawner/black_hole/no_escape	announcement	code/modules/shuttle/shuttle_events/blackhole.dm:35		no	-	proc root
-proc	/datum/shuttle_event/simple_spawner/black_hole/no_escape	activate	code/modules/shuttle/shuttle_events/blackhole.dm:45		no	-	proc
-proc	/datum/shuttle_event/simple_spawner/black_hole/no_escape	event_process	code/modules/shuttle/shuttle_events/blackhole.dm:51		no	-	proc
-proc	/datum/shuttle_event/simple_spawner/black_hole/no_escape	get_spawn_turf	code/modules/shuttle/shuttle_events/blackhole.dm:71		no	-	proc
+type	/datum/shuttle_event/simple_spawner/black_hole/no_escape	/datum/shuttle_event/simple_spawner/black_hole	code/modules/shuttle/shuttle_events/blackhole.dm:23	live	datum_shuttle_event_simple_spawner_black_hole_no_escape	1	0
+proc	/datum/shuttle_event/simple_spawner/black_hole/no_escape	announcement	code/modules/shuttle/shuttle_events/blackhole.dm:35		yes	full	proc root
+proc	/datum/shuttle_event/simple_spawner/black_hole/no_escape	activate	code/modules/shuttle/shuttle_events/blackhole.dm:45		yes	full	proc
+proc	/datum/shuttle_event/simple_spawner/black_hole/no_escape	event_process	code/modules/shuttle/shuttle_events/blackhole.dm:51		yes	full	proc
+proc	/datum/shuttle_event/simple_spawner/black_hole/no_escape	get_spawn_turf	code/modules/shuttle/shuttle_events/blackhole.dm:71		yes	full	proc
 type	/datum/shuttle_event/simple_spawner/carp	/datum/shuttle_event/simple_spawner	code/modules/shuttle/shuttle_events/carp.dm:3	live	datum_shuttle_event_simple_spawner_carp	1	0
 proc	/datum/shuttle_event/simple_spawner/carp	post_spawn	code/modules/shuttle/shuttle_events/carp.dm:14	carpee	yes	full	proc
 type	/datum/shuttle_event/simple_spawner/carp/friendly	/datum/shuttle_event/simple_spawner/carp	code/modules/shuttle/shuttle_events/carp.dm:21	live	datum_shuttle_event_simple_spawner_carp_friendly	1	0
@@ -57575,8 +57575,8 @@ proc	/obj/item/clothing/head/utility/beekeeper_head	Initialize	code/modules/hydr
 type	/obj/item/clothing/head/chameleon	/obj/item/clothing/head	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:142	live	obj_item_clothing_head_chameleon	0	0
 type	/obj/item/clothing/head/chameleon/broken	/obj/item/clothing/head/chameleon	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:155	live	obj_item_clothing_head_chameleon_broken	1	0
 proc	/obj/item/clothing/head/chameleon/broken	Initialize	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:155	mapload	yes	full	proc
-type	/obj/item/clothing/head/chameleon/drone	/obj/item/clothing/head/chameleon	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:160	inert	obj_item_clothing_head_chameleon_drone	0	0
-proc	/obj/item/clothing/head/chameleon/drone	Initialize	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:166	mapload	no	-	proc
+type	/obj/item/clothing/head/chameleon/drone	/obj/item/clothing/head/chameleon	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:160	live	obj_item_clothing_head_chameleon_drone	1	0
+proc	/obj/item/clothing/head/chameleon/drone	Initialize	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:166	mapload	yes	full	proc
 type	/obj/item/clothing/head/beanie	/obj/item/clothing/head	code/modules/clothing/head/beanie.dm:7	live	obj_item_clothing_head_beanie	0	0
 type	/obj/item/clothing/head/beanie/black	/obj/item/clothing/head/beanie	code/modules/clothing/head/beanie.dm:21	live	obj_item_clothing_head_beanie_black	0	0
 type	/obj/item/clothing/head/beanie/black/dboy	/obj/item/clothing/head/beanie/black	code/modules/clothing/head/beanie.dm:74	live	obj_item_clothing_head_beanie_black_dboy	1	0
@@ -58165,9 +58165,9 @@ proc	/obj/item/clothing/mask/chameleon	after_input_check	code/modules/clothing/c
 proc	/obj/item/clothing/mask/chameleon	attack_self	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:201	user	yes	full	proc
 type	/obj/item/clothing/mask/chameleon/broken	/obj/item/clothing/mask/chameleon	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:246	live	obj_item_clothing_mask_chameleon_broken	1	0
 proc	/obj/item/clothing/mask/chameleon/broken	Initialize	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:246	mapload	yes	full	proc
-type	/obj/item/clothing/mask/chameleon/drone	/obj/item/clothing/mask/chameleon	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:251	inert	obj_item_clothing_mask_chameleon_drone	0	0
-proc	/obj/item/clothing/mask/chameleon/drone	Initialize	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:257	mapload	no	-	proc
-proc	/obj/item/clothing/mask/chameleon/drone	attack_self	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:263	user	no	-	proc
+type	/obj/item/clothing/mask/chameleon/drone	/obj/item/clothing/mask/chameleon	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:251	live	obj_item_clothing_mask_chameleon_drone	1	0
+proc	/obj/item/clothing/mask/chameleon/drone	Initialize	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:257	mapload	yes	full	proc
+proc	/obj/item/clothing/mask/chameleon/drone	attack_self	code/modules/clothing/chameleon/generic_chameleon_clothing.dm:263	user	yes	full	proc
 type	/obj/item/clothing/mask/chameleon/gps	/obj/item/clothing/mask/chameleon	code/modules/mob_spawn/ghost_roles/mining_roles.dm:339	live	obj_item_clothing_mask_chameleon_gps	1	0
 proc	/obj/item/clothing/mask/chameleon/gps	Initialize	code/modules/mob_spawn/ghost_roles/mining_roles.dm:339	mapload	yes	full	proc
 type	/obj/item/clothing/mask/animal	/obj/item/clothing/mask	code/modules/clothing/masks/animal_masks.dm:17	live	obj_item_clothing_mask_animal	1	1
@@ -59764,15 +59764,15 @@ type	/obj/item/clothing/neck/wreath	/obj/item/clothing/neck	code/modules/clothin
 proc	/obj/item/clothing/neck/wreath	worn_overlays	code/modules/clothing/neck/_neck.dm:587	standing,isinhands,icon_file,bodyshape	yes	full	proc
 type	/obj/item/clothing/neck/wreath/icewing	/obj/item/clothing/neck/wreath	code/modules/clothing/neck/_neck.dm:593	live	obj_item_clothing_neck_wreath_icewing	0	0
 type	/obj/item/clothing/neck/wreath/magmawing	/obj/item/clothing/neck/wreath	code/modules/clothing/neck/_neck.dm:599	live	obj_item_clothing_neck_wreath_magmawing	0	0
-type	/obj/item/clothing/neck/collar_bomb	/obj/item/clothing/neck	code/modules/clothing/neck/collar_bomb.dm:3	inert	obj_item_clothing_neck_collar_bomb	0	0
-proc	/obj/item/clothing/neck/collar_bomb	Initialize	code/modules/clothing/neck/collar_bomb.dm:23	mapload,button	no	-	proc
-proc	/obj/item/clothing/neck/collar_bomb	Destroy	code/modules/clothing/neck/collar_bomb.dm:30		no	-	proc
-proc	/obj/item/clothing/neck/collar_bomb	create_moth_snack	code/modules/clothing/neck/collar_bomb.dm:35		no	-	proc
-proc	/obj/item/clothing/neck/collar_bomb	examine	code/modules/clothing/neck/collar_bomb.dm:38	user	no	-	proc
-proc	/obj/item/clothing/neck/collar_bomb	item_interaction	code/modules/clothing/neck/collar_bomb.dm:44	user,tool,modifiers	no	-	proc
-proc	/obj/item/clothing/neck/collar_bomb	equipped	code/modules/clothing/neck/collar_bomb.dm:51	user,slot,initial	no	-	proc
-proc	/obj/item/clothing/neck/collar_bomb	dropped	code/modules/clothing/neck/collar_bomb.dm:56	user,silent	no	-	proc
-proc	/obj/item/clothing/neck/collar_bomb	explosive_countdown	code/modules/clothing/neck/collar_bomb.dm:60	ticks_left	no	-	proc root
+type	/obj/item/clothing/neck/collar_bomb	/obj/item/clothing/neck	code/modules/clothing/neck/collar_bomb.dm:3	live	obj_item_clothing_neck_collar_bomb	1	0
+proc	/obj/item/clothing/neck/collar_bomb	Initialize	code/modules/clothing/neck/collar_bomb.dm:23	mapload,button	yes	full	proc
+proc	/obj/item/clothing/neck/collar_bomb	Destroy	code/modules/clothing/neck/collar_bomb.dm:30		yes	full	proc
+proc	/obj/item/clothing/neck/collar_bomb	create_moth_snack	code/modules/clothing/neck/collar_bomb.dm:35		yes	full	proc
+proc	/obj/item/clothing/neck/collar_bomb	examine	code/modules/clothing/neck/collar_bomb.dm:38	user	yes	full	proc
+proc	/obj/item/clothing/neck/collar_bomb	item_interaction	code/modules/clothing/neck/collar_bomb.dm:44	user,tool,modifiers	yes	full	proc
+proc	/obj/item/clothing/neck/collar_bomb	equipped	code/modules/clothing/neck/collar_bomb.dm:51	user,slot,initial	yes	full	proc
+proc	/obj/item/clothing/neck/collar_bomb	dropped	code/modules/clothing/neck/collar_bomb.dm:56	user,silent	yes	full	proc
+proc	/obj/item/clothing/neck/collar_bomb	explosive_countdown	code/modules/clothing/neck/collar_bomb.dm:60	ticks_left	yes	full	proc root
 type	/obj/item/clothing/neck/cloak	/obj/item/clothing/neck	code/modules/clothing/suits/cloaks.dm:4	live	obj_item_clothing_neck_cloak	1	0
 proc	/obj/item/clothing/neck/cloak	Initialize	code/modules/clothing/suits/cloaks.dm:17	mapload	yes	full	proc
 proc	/obj/item/clothing/neck/cloak	suicide_act	code/modules/clothing/suits/cloaks.dm:21	user	yes	full	proc
@@ -60871,8 +60871,8 @@ proc	/obj/item/disk/computer	add_file	code/modules/modular_computers/computers/i
 proc	/obj/item/disk/computer	remove_file	code/modules/modular_computers/computers/item/disks/computer_disk.dm:41	file	yes	full	proc root
 type	/obj/item/disk/computer/hdd_theft	/obj/item/disk/computer	code/game/objects/items/tools/theft_tools.dm:134	live	obj_item_disk_computer_hdd_theft	1	0
 proc	/obj/item/disk/computer/hdd_theft	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:530		yes	full	proc
-type	/obj/item/disk/computer/syndie_ai_upgrade	/obj/item/disk/computer	code/game/objects/items/devices/aicard_evil.dm:120	inert	obj_item_disk_computer_syndie_ai_upgrade	0	0
-proc	/obj/item/disk/computer/syndie_ai_upgrade	pre_attack	code/game/objects/items/devices/aicard_evil.dm:126	target,user,modifiers,attack_modifiers	no	-	proc
+type	/obj/item/disk/computer/syndie_ai_upgrade	/obj/item/disk/computer	code/game/objects/items/devices/aicard_evil.dm:120	live	obj_item_disk_computer_syndie_ai_upgrade	1	0
+proc	/obj/item/disk/computer/syndie_ai_upgrade	pre_attack	code/game/objects/items/devices/aicard_evil.dm:126	target,user,modifiers,attack_modifiers	yes	full	proc
 type	/obj/item/disk/computer/advanced	/obj/item/disk/computer	code/modules/modular_computers/computers/item/disks/computer_disk.dm:50	live	obj_item_disk_computer_advanced	0	0
 type	/obj/item/disk/computer/super	/obj/item/disk/computer	code/modules/modular_computers/computers/item/disks/computer_disk.dm:56	live	obj_item_disk_computer_super	0	0
 type	/obj/item/disk/computer/maintenance	/obj/item/disk/computer	code/modules/modular_computers/computers/item/disks/maintenance_disks.dm:2	live	obj_item_disk_computer_maintenance	0	0
@@ -61232,8 +61232,8 @@ proc	/obj/item/gun/ballistic/rifle/boltaction	attack_self	code/modules/projectil
 proc	/obj/item/gun/ballistic/rifle/boltaction	process_fire	code/modules/projectiles/guns/ballistic/rifle.dm:119	target,user,message,params,zone_override,bonus_spread	yes	full	proc
 proc	/obj/item/gun/ballistic/rifle/boltaction	blow_up	code/modules/projectiles/guns/ballistic/rifle.dm:128	user	yes	full	proc
 type	/obj/item/gun/ballistic/rifle/boltaction/presawn	/obj/item/gun/ballistic/rifle/boltaction	code/modules/projectiles/guns/ballistic/rifle.dm:80	live	obj_item_gun_ballistic_rifle_boltaction_presawn	0	0
-type	/obj/item/gun/ballistic/rifle/boltaction/harpoon	/obj/item/gun/ballistic/rifle/boltaction	code/modules/projectiles/guns/ballistic/rifle.dm:135	inert	obj_item_gun_ballistic_rifle_boltaction_harpoon	0	0
-proc	/obj/item/gun/ballistic/rifle/boltaction/harpoon	add_deep_lore	code/modules/projectiles/guns/ballistic/rifle.dm:147		no	-	proc
+type	/obj/item/gun/ballistic/rifle/boltaction/harpoon	/obj/item/gun/ballistic/rifle/boltaction	code/modules/projectiles/guns/ballistic/rifle.dm:135	live	obj_item_gun_ballistic_rifle_boltaction_harpoon	1	0
+proc	/obj/item/gun/ballistic/rifle/boltaction/harpoon	add_deep_lore	code/modules/projectiles/guns/ballistic/rifle.dm:147		yes	full	proc
 type	/obj/item/gun/ballistic/rifle/boltaction/surplus	/obj/item/gun/ballistic/rifle/boltaction	code/modules/projectiles/guns/ballistic/rifle.dm:163	live	obj_item_gun_ballistic_rifle_boltaction_surplus	1	0
 proc	/obj/item/gun/ballistic/rifle/boltaction/surplus	add_bayonet_point	code/modules/projectiles/guns/ballistic/rifle.dm:176		yes	full	proc
 type	/obj/item/gun/ballistic/rifle/boltaction/prime	/obj/item/gun/ballistic/rifle/boltaction	code/modules/projectiles/guns/ballistic/rifle.dm:180	live	obj_item_gun_ballistic_rifle_boltaction_prime	1	0
@@ -61325,13 +61325,13 @@ type	/obj/item/gun/ballistic/automatic/pistol/suppressed	/obj/item/gun/ballistic
 proc	/obj/item/gun/ballistic/automatic/pistol/suppressed	Initialize	code/modules/projectiles/guns/ballistic/pistol.dm:50	mapload	yes	full	proc
 type	/obj/item/gun/ballistic/automatic/pistol/clandestine	/obj/item/gun/ballistic/automatic/pistol	code/modules/projectiles/guns/ballistic/pistol.dm:56	live	obj_item_gun_ballistic_automatic_pistol_clandestine	1	0
 proc	/obj/item/gun/ballistic/automatic/pistol/clandestine	add_deep_lore	code/modules/projectiles/guns/ballistic/pistol.dm:63		yes	full	proc
-type	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	/obj/item/gun/ballistic/automatic/pistol/clandestine	code/modules/projectiles/guns/ballistic/pistol.dm:75	inert	obj_item_gun_ballistic_automatic_pistol_clandestine_fisher	0	0
-proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	Initialize	code/modules/projectiles/guns/ballistic/pistol.dm:85	mapload	no	-	proc
-proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	add_deep_lore	code/modules/projectiles/guns/ballistic/pistol.dm:89		no	-	proc
-proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	Destroy	code/modules/projectiles/guns/ballistic/pistol.dm:104		no	-	proc
-proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	try_fire_gun	code/modules/projectiles/guns/ballistic/pistol.dm:108	target,user,params	no	-	proc
-proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	afterattack	code/modules/projectiles/guns/ballistic/pistol.dm:114	target,user,modifiers,attack_modifiers	no	-	proc
-proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	throw_impact	code/modules/projectiles/guns/ballistic/pistol.dm:121	hit_atom,throwingdatum	no	-	proc
+type	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	/obj/item/gun/ballistic/automatic/pistol/clandestine	code/modules/projectiles/guns/ballistic/pistol.dm:75	live	obj_item_gun_ballistic_automatic_pistol_clandestine_fisher	1	0
+proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	Initialize	code/modules/projectiles/guns/ballistic/pistol.dm:85	mapload	yes	full	proc
+proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	add_deep_lore	code/modules/projectiles/guns/ballistic/pistol.dm:89		yes	full	proc
+proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	Destroy	code/modules/projectiles/guns/ballistic/pistol.dm:104		yes	full	proc
+proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	try_fire_gun	code/modules/projectiles/guns/ballistic/pistol.dm:108	target,user,params	yes	full	proc
+proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	afterattack	code/modules/projectiles/guns/ballistic/pistol.dm:114	target,user,modifiers,attack_modifiers	yes	full	proc
+proc	/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher	throw_impact	code/modules/projectiles/guns/ballistic/pistol.dm:121	hit_atom,throwingdatum	yes	full	proc
 type	/obj/item/gun/ballistic/automatic/pistol/m1911	/obj/item/gun/ballistic/automatic/pistol	code/modules/projectiles/guns/ballistic/pistol.dm:130	live	obj_item_gun_ballistic_automatic_pistol_m1911	1	0
 proc	/obj/item/gun/ballistic/automatic/pistol/m1911	add_deep_lore	code/modules/projectiles/guns/ballistic/pistol.dm:141		yes	full	proc
 type	/obj/item/gun/ballistic/automatic/pistol/m1911/chimpgun	/obj/item/gun/ballistic/automatic/pistol/m1911	code/modules/projectiles/guns/ballistic/pistol.dm:158	live	obj_item_gun_ballistic_automatic_pistol_m1911_chimpgun	1	0
@@ -69447,14 +69447,14 @@ proc	/obj/item/nuke_core	Destroy	code/game/objects/items/tools/theft_tools.dm:22
 proc	/obj/item/nuke_core	item_interaction	code/game/objects/items/tools/theft_tools.dm:26	user,tool,modifiers	yes	full	proc
 proc	/obj/item/nuke_core	process	code/game/objects/items/tools/theft_tools.dm:32		yes	full	proc
 proc	/obj/item/nuke_core	suicide_act	code/game/objects/items/tools/theft_tools.dm:38	user	yes	full	proc
-type	/obj/item/nuke_core/supermatter_sliver	/obj/item/nuke_core	code/game/objects/items/tools/theft_tools.dm:157	inert	obj_item_nuke_core_supermatter_sliver	0	0
-proc	/obj/item/nuke_core/supermatter_sliver	Initialize	code/game/objects/items/tools/theft_tools.dm:164	mapload	no	-	proc
-proc	/obj/item/nuke_core/supermatter_sliver	on_hook	code/game/objects/items/tools/theft_tools.dm:168	source,rod,user	no	-	proc root
-proc	/obj/item/nuke_core/supermatter_sliver	attack_tk	code/game/objects/items/tools/theft_tools.dm:176	user	no	-	proc
-proc	/obj/item/nuke_core/supermatter_sliver	can_be_pulled	code/game/objects/items/tools/theft_tools.dm:179	user,force	no	-	proc
-proc	/obj/item/nuke_core/supermatter_sliver	item_interaction	code/game/objects/items/tools/theft_tools.dm:182	user,tool,modifiers	no	-	proc
-proc	/obj/item/nuke_core/supermatter_sliver	throw_impact	code/game/objects/items/tools/theft_tools.dm:204	hit_atom,throwingdatum	no	-	proc
-proc	/obj/item/nuke_core/supermatter_sliver	pickup	code/game/objects/items/tools/theft_tools.dm:227	user	no	-	proc
+type	/obj/item/nuke_core/supermatter_sliver	/obj/item/nuke_core	code/game/objects/items/tools/theft_tools.dm:157	live	obj_item_nuke_core_supermatter_sliver	1	0
+proc	/obj/item/nuke_core/supermatter_sliver	Initialize	code/game/objects/items/tools/theft_tools.dm:164	mapload	yes	full	proc
+proc	/obj/item/nuke_core/supermatter_sliver	on_hook	code/game/objects/items/tools/theft_tools.dm:168	source,rod,user	yes	full	proc root
+proc	/obj/item/nuke_core/supermatter_sliver	attack_tk	code/game/objects/items/tools/theft_tools.dm:176	user	yes	full	proc
+proc	/obj/item/nuke_core/supermatter_sliver	can_be_pulled	code/game/objects/items/tools/theft_tools.dm:179	user,force	yes	full	proc
+proc	/obj/item/nuke_core/supermatter_sliver	item_interaction	code/game/objects/items/tools/theft_tools.dm:182	user,tool,modifiers	yes	full	proc
+proc	/obj/item/nuke_core/supermatter_sliver	throw_impact	code/game/objects/items/tools/theft_tools.dm:204	hit_atom,throwingdatum	yes	full	proc
+proc	/obj/item/nuke_core/supermatter_sliver	pickup	code/game/objects/items/tools/theft_tools.dm:227	user	yes	full	proc
 type	/obj/item/blueprints	/obj/item	code/game/objects/items/blueprints.dm:20	live	obj_item_blueprints	1	0
 proc	/obj/item/blueprints	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:592		yes	full	proc
 proc	/obj/item/blueprints	Destroy	code/game/objects/items/blueprints.dm:46		yes	full	proc
@@ -69472,8 +69472,8 @@ type	/obj/item/blueprints/cyborg	/obj/item/blueprints	code/game/objects/items/bl
 type	/obj/item/blueprints/golem	/obj/item/blueprints	code/game/objects/items/blueprints.dm:234	live	obj_item_blueprints_golem	0	0
 type	/obj/item/blueprints/slime	/obj/item/blueprints	code/game/objects/items/blueprints.dm:241	live	obj_item_blueprints_slime	1	0
 proc	/obj/item/blueprints/slime	edit_area	code/game/objects/items/blueprints.dm:246	user	yes	full	proc
-type	/obj/item/blackbox	/obj/item	code/game/machinery/telecomms/machines/message_server.dm:64	inert	obj_item_blackbox	0	0
-proc	/obj/item/blackbox	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:613		no	-	proc
+type	/obj/item/blackbox	/obj/item	code/game/machinery/telecomms/machines/message_server.dm:64	live	obj_item_blackbox	1	0
+proc	/obj/item/blackbox	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:613		yes	full	proc
 type	/obj/item/toy	/obj/item	code/game/objects/items/toys.dm:32	live	obj_item_toy	1	1
 proc	/obj/item/toy	Initialize	code/game/objects/items/toys.dm:42	mapload	yes	full	proc
 type	/obj/item/toy/plush	/obj/item/toy	code/game/objects/items/plushes.dm:2	live	obj_item_toy_plush	1	1
@@ -75120,8 +75120,8 @@ proc	/obj/item/gavelhammer	Initialize	code/game/objects/items/courtroom.dm:19	ma
 proc	/obj/item/gavelhammer	suicide_act	code/game/objects/items/courtroom.dm:23	user	yes	full	proc
 type	/obj/item/gavelblock	/obj/item	code/game/objects/items/courtroom.dm:29	live	obj_item_gavelblock	1	1
 proc	/obj/item/gavelblock	item_interaction	code/game/objects/items/courtroom.dm:39	user,tool,modifiers	yes	full	proc
-type	/obj/item/suspiciousphone	/obj/item	code/game/objects/items/crab17.dm:2	inert	obj_item_suspiciousphone	0	0
-proc	/obj/item/suspiciousphone	attack_self	code/game/objects/items/crab17.dm:12	user	no	-	proc
+type	/obj/item/suspiciousphone	/obj/item	code/game/objects/items/crab17.dm:2	live	obj_item_suspiciousphone	1	0
+proc	/obj/item/suspiciousphone	attack_self	code/game/objects/items/crab17.dm:12	user	yes	full	proc
 type	/obj/item/holochip	/obj/item	code/game/objects/items/credit_holochip.dm:2	live	obj_item_holochip	1	0
 proc	/obj/item/holochip	Initialize	code/game/objects/items/credit_holochip.dm:14	mapload,amount	yes	full	proc
 proc	/obj/item/holochip	examine	code/game/objects/items/credit_holochip.dm:25	user	yes	full	proc
@@ -76609,12 +76609,12 @@ proc	/obj/item/ai_module/combat	log_install	code/game/objects/items/AI_modules/a
 proc	/obj/item/ai_module/combat	log_uninstall	code/game/objects/items/AI_modules/ai_upgrades.dm:73	user,rack	yes	full	proc
 proc	/obj/item/ai_module/combat	silicon_linked_to_installed	code/game/objects/items/AI_modules/ai_upgrades.dm:77	lawed	yes	full	proc
 proc	/obj/item/ai_module/combat	silicon_unlinked_from_installed	code/game/objects/items/AI_modules/ai_upgrades.dm:88	lawed	yes	full	proc
-type	/obj/item/malf_board	/obj/item	code/game/objects/items/AI_modules/hacked.dm:27	inert	obj_item_malf_board	0	0
-proc	/obj/item/malf_board	examine	code/game/objects/items/AI_modules/hacked.dm:47	user	no	-	proc
-proc	/obj/item/malf_board	interact_with_atom	code/game/objects/items/AI_modules/hacked.dm:53	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/malf_board	update_name	code/game/objects/items/AI_modules/hacked.dm:93	updates	no	-	proc
-proc	/obj/item/malf_board	update_desc	code/game/objects/items/AI_modules/hacked.dm:98	updates	no	-	proc
-proc	/obj/item/malf_board	update_overlays	code/game/objects/items/AI_modules/hacked.dm:103		no	-	proc
+type	/obj/item/malf_board	/obj/item	code/game/objects/items/AI_modules/hacked.dm:27	live	obj_item_malf_board	1	0
+proc	/obj/item/malf_board	examine	code/game/objects/items/AI_modules/hacked.dm:47	user	yes	full	proc
+proc	/obj/item/malf_board	interact_with_atom	code/game/objects/items/AI_modules/hacked.dm:53	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/malf_board	update_name	code/game/objects/items/AI_modules/hacked.dm:93	updates	yes	full	proc
+proc	/obj/item/malf_board	update_desc	code/game/objects/items/AI_modules/hacked.dm:98	updates	yes	full	proc
+proc	/obj/item/malf_board	update_overlays	code/game/objects/items/AI_modules/hacked.dm:103		yes	full	proc
 type	/obj/item/aicard	/obj/item	code/game/objects/items/devices/aicard.dm:2	live	obj_item_aicard	1	1
 proc	/obj/item/aicard	Initialize	code/game/objects/items/devices/aicard.dm:21	mapload	yes	full	proc
 proc	/obj/item/aicard	Destroy	code/game/objects/items/devices/aicard.dm:27	force	yes	full	proc
@@ -76640,15 +76640,15 @@ proc	/obj/item/aicard/aitater	update_overlays	code/game/objects/items/devices/ai
 type	/obj/item/aicard/aispook	/obj/item/aicard	code/game/objects/items/devices/aicard.dm:41	live	obj_item_aicard_aispook	1	0
 proc	/obj/item/aicard/aispook	update_icon_state	code/game/objects/items/devices/aicard.dm:232		yes	full	proc
 proc	/obj/item/aicard/aispook	update_overlays	code/game/objects/items/devices/aicard.dm:236		yes	full	proc
-type	/obj/item/aicard/syndie	/obj/item/aicard	code/game/objects/items/devices/aicard_evil.dm:3	inert	obj_item_aicard_syndie	0	0
-proc	/obj/item/aicard/syndie	update_icon_state	code/game/objects/items/devices/aicard_evil.dm:11		no	-	proc
-proc	/obj/item/aicard/syndie	update_overlays	code/game/objects/items/devices/aicard_evil.dm:15		no	-	proc
-type	/obj/item/aicard/syndie/loaded	/obj/item/aicard/syndie	code/game/objects/items/devices/aicard_evil.dm:33	inert	obj_item_aicard_syndie_loaded	0	0
-proc	/obj/item/aicard/syndie/loaded	examine	code/game/objects/items/devices/aicard_evil.dm:35	user	no	-	proc
-proc	/obj/item/aicard/syndie/loaded	attack_self	code/game/objects/items/devices/aicard_evil.dm:39	user,modifiers	no	-	proc
-proc	/obj/item/aicard/syndie/loaded	procure_ai	code/game/objects/items/devices/aicard_evil.dm:52	user	no	-	proc root
-proc	/obj/item/aicard/syndie/loaded	on_poll_concluded	code/game/objects/items/devices/aicard_evil.dm:69	user,op_datum,ghost	no	-	proc root
-proc	/obj/item/aicard/syndie/loaded	upload_ai	code/game/objects/items/devices/aicard_evil.dm:109	to_what,user	no	-	proc
+type	/obj/item/aicard/syndie	/obj/item/aicard	code/game/objects/items/devices/aicard_evil.dm:3	live	obj_item_aicard_syndie	1	0
+proc	/obj/item/aicard/syndie	update_icon_state	code/game/objects/items/devices/aicard_evil.dm:11		yes	full	proc
+proc	/obj/item/aicard/syndie	update_overlays	code/game/objects/items/devices/aicard_evil.dm:15		yes	full	proc
+type	/obj/item/aicard/syndie/loaded	/obj/item/aicard/syndie	code/game/objects/items/devices/aicard_evil.dm:33	live	obj_item_aicard_syndie_loaded	1	0
+proc	/obj/item/aicard/syndie/loaded	examine	code/game/objects/items/devices/aicard_evil.dm:35	user	yes	full	proc
+proc	/obj/item/aicard/syndie/loaded	attack_self	code/game/objects/items/devices/aicard_evil.dm:39	user,modifiers	yes	full	proc
+proc	/obj/item/aicard/syndie/loaded	procure_ai	code/game/objects/items/devices/aicard_evil.dm:52	user	yes	full	proc root
+proc	/obj/item/aicard/syndie/loaded	on_poll_concluded	code/game/objects/items/devices/aicard_evil.dm:69	user,op_datum,ghost	yes	full	proc root
+proc	/obj/item/aicard/syndie/loaded	upload_ai	code/game/objects/items/devices/aicard_evil.dm:109	to_what,user	yes	full	proc
 type	/obj/item/anomaly_neutralizer	/obj/item	code/game/objects/items/devices/anomaly_neutralizer.dm:2	live	obj_item_anomaly_neutralizer	1	0
 proc	/obj/item/anomaly_neutralizer	Initialize	code/game/objects/items/devices/anomaly_neutralizer.dm:15	mapload	yes	full	proc
 proc	/obj/item/anomaly_neutralizer	on_anomaly_neutralized	code/game/objects/items/devices/anomaly_neutralizer.dm:35	target,user	yes	full	proc root
@@ -78707,8 +78707,8 @@ type	/obj/item/ammo_casing/shotgun/dart	/obj/item/ammo_casing/shotgun	code/modul
 proc	/obj/item/ammo_casing/shotgun/dart	Initialize	code/modules/projectiles/ammunition/ballistic/shotgun.dm:212	mapload	yes	full	proc
 proc	/obj/item/ammo_casing/shotgun/dart	collect_into_box	code/modules/projectiles/ammunition/ballistic/shotgun.dm:217	user,box	yes	full	proc
 type	/obj/item/ammo_casing/shotgun/dart/large	/obj/item/ammo_casing/shotgun/dart	code/modules/projectiles/ammunition/ballistic/shotgun.dm:221	live	obj_item_ammo_casing_shotgun_dart_large	0	0
-type	/obj/item/ammo_casing/shotgun/dart/bioterror	/obj/item/ammo_casing/shotgun/dart	code/modules/projectiles/ammunition/ballistic/shotgun.dm:227	inert	obj_item_ammo_casing_shotgun_dart_bioterror	0	0
-proc	/obj/item/ammo_casing/shotgun/dart/bioterror	Initialize	code/modules/projectiles/ammunition/ballistic/shotgun.dm:232	mapload	no	-	proc
+type	/obj/item/ammo_casing/shotgun/dart/bioterror	/obj/item/ammo_casing/shotgun/dart	code/modules/projectiles/ammunition/ballistic/shotgun.dm:227	live	obj_item_ammo_casing_shotgun_dart_bioterror	1	0
+proc	/obj/item/ammo_casing/shotgun/dart/bioterror	Initialize	code/modules/projectiles/ammunition/ballistic/shotgun.dm:232	mapload	yes	full	proc
 type	/obj/item/ammo_casing/shotgun/breacher	/obj/item/ammo_casing/shotgun	code/modules/projectiles/ammunition/ballistic/shotgun.dm:241	live	obj_item_ammo_casing_shotgun_breacher	0	0
 type	/obj/item/ammo_casing/c46x30mm	/obj/item/ammo_casing	code/modules/projectiles/ammunition/ballistic/smg.dm:4	live	obj_item_ammo_casing_c46x30mm	0	0
 type	/obj/item/ammo_casing/c46x30mm/ap	/obj/item/ammo_casing/c46x30mm	code/modules/projectiles/ammunition/ballistic/smg.dm:10	live	obj_item_ammo_casing_c46x30mm_ap	0	0
@@ -79026,10 +79026,10 @@ proc	/obj/item/nuke_core_container	Destroy	code/game/objects/items/tools/theft_t
 proc	/obj/item/nuke_core_container	load	code/game/objects/items/tools/theft_tools.dm:57	ncore,user	yes	full	proc root
 proc	/obj/item/nuke_core_container	seal	code/game/objects/items/tools/theft_tools.dm:67		yes	full	proc root
 proc	/obj/item/nuke_core_container	item_interaction	code/game/objects/items/tools/theft_tools.dm:75	user,tool,modifiers	yes	full	proc
-type	/obj/item/nuke_core_container/supermatter	/obj/item/nuke_core_container	code/game/objects/items/tools/theft_tools.dm:240	inert	obj_item_nuke_core_container_supermatter	0	0
-proc	/obj/item/nuke_core_container/supermatter	Destroy	code/game/objects/items/tools/theft_tools.dm:244		no	-	proc
-proc	/obj/item/nuke_core_container/supermatter	load	code/game/objects/items/tools/theft_tools.dm:248	T,user	no	-	proc
-proc	/obj/item/nuke_core_container/supermatter	seal	code/game/objects/items/tools/theft_tools.dm:260		no	-	proc
+type	/obj/item/nuke_core_container/supermatter	/obj/item/nuke_core_container	code/game/objects/items/tools/theft_tools.dm:240	live	obj_item_nuke_core_container_supermatter	1	0
+proc	/obj/item/nuke_core_container/supermatter	Destroy	code/game/objects/items/tools/theft_tools.dm:244		yes	full	proc
+proc	/obj/item/nuke_core_container/supermatter	load	code/game/objects/items/tools/theft_tools.dm:248	T,user	yes	full	proc
+proc	/obj/item/nuke_core_container/supermatter	seal	code/game/objects/items/tools/theft_tools.dm:260		yes	full	proc
 type	/obj/item/screwdriver	/obj/item	code/game/objects/items/tools/engineering/screwdriver.dm:2	live	obj_item_screwdriver	1	1
 proc	/obj/item/screwdriver	suicide_act	code/game/objects/items/tools/engineering/screwdriver.dm:55	user	yes	full	proc
 proc	/obj/item/screwdriver	Initialize	code/game/objects/items/tools/engineering/screwdriver.dm:59	mapload	yes	full	proc
@@ -79052,8 +79052,8 @@ type	/obj/item/scalpel	/obj/item	code/modules/surgery/surgery_tools.dm:209	live	
 proc	/obj/item/scalpel	Initialize	code/modules/surgery/surgery_tools.dm:240	mapload	yes	full	proc
 proc	/obj/item/scalpel	get_surgery_tool_overlay	code/modules/surgery/surgery_tools.dm:252	tray_extended	yes	full	proc
 proc	/obj/item/scalpel	suicide_act	code/modules/surgery/surgery_tools.dm:255	user	yes	full	proc
-type	/obj/item/scalpel/supermatter	/obj/item/scalpel	code/game/objects/items/tools/theft_tools.dm:269	inert	obj_item_scalpel_supermatter	0	0
-proc	/obj/item/scalpel/supermatter	Initialize	code/game/objects/items/tools/theft_tools.dm:278	mapload	no	-	proc
+type	/obj/item/scalpel/supermatter	/obj/item/scalpel	code/game/objects/items/tools/theft_tools.dm:269	live	obj_item_scalpel_supermatter	1	0
+proc	/obj/item/scalpel/supermatter	Initialize	code/game/objects/items/tools/theft_tools.dm:278	mapload	yes	full	proc
 type	/obj/item/scalpel/alien	/obj/item/scalpel	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:569	live	obj_item_scalpel_alien	0	0
 type	/obj/item/scalpel/cyborg	/obj/item/scalpel	code/modules/surgery/surgery_tools.dm:260	live	obj_item_scalpel_cyborg	0	0
 type	/obj/item/scalpel/augment	/obj/item/scalpel	code/modules/surgery/surgery_tools.dm:265	live	obj_item_scalpel_augment	0	0
@@ -79067,13 +79067,13 @@ proc	/obj/item/scalpel/cruel	Initialize	code/modules/surgery/surgery_tools.dm:73
 type	/obj/item/scalpel/cruel/augment	/obj/item/scalpel/cruel	code/modules/surgery/surgery_tools.dm:790	live	obj_item_scalpel_cruel_augment	0	0
 type	/obj/item/hemostat	/obj/item	code/modules/surgery/surgery_tools.dm:33	live	obj_item_hemostat	1	1
 proc	/obj/item/hemostat	get_surgery_tool_overlay	code/modules/surgery/surgery_tools.dm:53	tray_extended	yes	full	proc
-type	/obj/item/hemostat/supermatter	/obj/item/hemostat	code/game/objects/items/tools/theft_tools.dm:283	inert	obj_item_hemostat_supermatter	0	0
-proc	/obj/item/hemostat/supermatter	Initialize	code/game/objects/items/tools/theft_tools.dm:294	mapload	no	-	proc
-proc	/obj/item/hemostat/supermatter	Destroy	code/game/objects/items/tools/theft_tools.dm:298		no	-	proc
-proc	/obj/item/hemostat/supermatter	update_icon_state	code/game/objects/items/tools/theft_tools.dm:302		no	-	proc
-proc	/obj/item/hemostat/supermatter	interact_with_atom	code/game/objects/items/tools/theft_tools.dm:307	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/hemostat/supermatter	throw_impact	code/game/objects/items/tools/theft_tools.dm:319	hit_atom,throwingdatum	no	-	proc
-proc	/obj/item/hemostat/supermatter	Consume	code/game/objects/items/tools/theft_tools.dm:327	AM,user	no	-	proc root
+type	/obj/item/hemostat/supermatter	/obj/item/hemostat	code/game/objects/items/tools/theft_tools.dm:283	live	obj_item_hemostat_supermatter	1	0
+proc	/obj/item/hemostat/supermatter	Initialize	code/game/objects/items/tools/theft_tools.dm:294	mapload	yes	full	proc
+proc	/obj/item/hemostat/supermatter	Destroy	code/game/objects/items/tools/theft_tools.dm:298		yes	full	proc
+proc	/obj/item/hemostat/supermatter	update_icon_state	code/game/objects/items/tools/theft_tools.dm:302		yes	full	proc
+proc	/obj/item/hemostat/supermatter	interact_with_atom	code/game/objects/items/tools/theft_tools.dm:307	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/hemostat/supermatter	throw_impact	code/game/objects/items/tools/theft_tools.dm:319	hit_atom,throwingdatum	yes	full	proc
+proc	/obj/item/hemostat/supermatter	Consume	code/game/objects/items/tools/theft_tools.dm:327	AM,user	yes	full	proc root
 type	/obj/item/hemostat/alien	/obj/item/hemostat	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:578	live	obj_item_hemostat_alien	0	0
 type	/obj/item/hemostat/augment	/obj/item/hemostat	code/modules/surgery/surgery_tools.dm:57	live	obj_item_hemostat_augment	0	0
 type	/obj/item/hemostat/cyborg	/obj/item/hemostat	code/modules/surgery/surgery_tools.dm:61	live	obj_item_hemostat_cyborg	0	0
@@ -80903,9 +80903,9 @@ proc	/obj/item/gas_filter	reduce_filter_status	code/modules/clothing/masks/gas_f
 type	/obj/item/gas_filter/damaged	/obj/item/gas_filter	code/modules/clothing/masks/gas_filter.dm:101	live	obj_item_gas_filter_damaged	1	0
 proc	/obj/item/gas_filter/damaged	Initialize	code/modules/clothing/masks/gas_filter.dm:105	mapload	yes	full	proc
 type	/obj/item/gas_filter/plasmaman	/obj/item/gas_filter	code/modules/clothing/masks/gas_filter.dm:110	live	obj_item_gas_filter_plasmaman	0	0
-type	/obj/item/collar_bomb_button	/obj/item	code/modules/clothing/neck/collar_bomb.dm:90	inert	obj_item_collar_bomb_button	0	0
-proc	/obj/item/collar_bomb_button	attack_self	code/modules/clothing/neck/collar_bomb.dm:101	user	no	-	proc
-proc	/obj/item/collar_bomb_button	Destroy	code/modules/clothing/neck/collar_bomb.dm:119		no	-	proc
+type	/obj/item/collar_bomb_button	/obj/item	code/modules/clothing/neck/collar_bomb.dm:90	live	obj_item_collar_bomb_button	1	0
+proc	/obj/item/collar_bomb_button	attack_self	code/modules/clothing/neck/collar_bomb.dm:101	user	yes	full	proc
+proc	/obj/item/collar_bomb_button	Destroy	code/modules/clothing/neck/collar_bomb.dm:119		yes	full	proc
 type	/obj/item/reactive_armor_shell	/obj/item	code/modules/clothing/suits/reactive_armour.dm:2	live	obj_item_reactive_armor_shell	1	0
 proc	/obj/item/reactive_armor_shell	item_interaction	code/modules/clothing/suits/reactive_armour.dm:9	user,tool,modifiers	yes	full	proc
 type	/obj/item/suit_sensor	/obj/item	code/modules/clothing/under/_suit_sensor.dm:3	live	obj_item_suit_sensor	1	0
@@ -91133,7 +91133,7 @@ proc	/obj/machinery/implantchair	close_machine	code/game/objects/items/implants/
 type	/obj/machinery/implantchair/genepurge	/obj/machinery/implantchair	code/game/objects/items/implants/implantchair.dm:157	live	obj_machinery_implantchair_genepurge	1	0
 proc	/obj/machinery/implantchair/genepurge	implant_action	code/game/objects/items/implants/implantchair.dm:164	human,user	yes	full	proc
 type	/obj/machinery/implantchair/brainwash	/obj/machinery/implantchair	code/game/objects/items/implants/implantchair.dm:174	live	obj_machinery_implantchair_brainwash	1	0
-proc	/obj/machinery/implantchair/brainwash	implant_action	code/game/objects/items/implants/implantchair.dm:184	C,user	yes	partial	proc
+proc	/obj/machinery/implantchair/brainwash	implant_action	code/game/objects/items/implants/implantchair.dm:184	C,user	yes	full	proc
 type	/obj/machinery/trading_card_holder	/obj/machinery	code/game/objects/items/tcg/tcg_machines.dm:9	live	obj_machinery_trading_card_holder	1	0
 proc	/obj/machinery/trading_card_holder	item_interaction	code/game/objects/items/tcg/tcg_machines.dm:27	user,tool,modifiers	yes	full	proc
 proc	/obj/machinery/trading_card_holder	attack_hand	code/game/objects/items/tcg/tcg_machines.dm:52	user	yes	full	proc
@@ -97450,10 +97450,10 @@ proc	/obj/effect/constructing_effect	attacked	code/game/objects/effects/temporar
 proc	/obj/effect/constructing_effect	attackby	code/game/objects/effects/temporary_visuals/miscellaneous.dm:593	weapon,user,modifiers,attack_modifiers	yes	full	proc
 proc	/obj/effect/constructing_effect	attack_hand	code/game/objects/effects/temporary_visuals/miscellaneous.dm:596	user,modifiers	yes	full	proc
 type	/obj/effect/dumpeet_fall	/obj/effect	code/game/objects/items/crab17.dm:274	live	obj_effect_dumpeet_fall	0	0
-type	/obj/effect/dumpeet_target	/obj/effect	code/game/objects/items/crab17.dm:284	inert	obj_effect_dumpeet_target	0	0
-proc	/obj/effect/dumpeet_target	Initialize	code/game/objects/items/crab17.dm:293	mapload,user,phone	no	-	proc
-proc	/obj/effect/dumpeet_target	startLaunch	code/game/objects/items/crab17.dm:303		no	-	proc root
-proc	/obj/effect/dumpeet_target	end_launch	code/game/objects/items/crab17.dm:314		no	-	proc root
+type	/obj/effect/dumpeet_target	/obj/effect	code/game/objects/items/crab17.dm:284	live	obj_effect_dumpeet_target	1	0
+proc	/obj/effect/dumpeet_target	Initialize	code/game/objects/items/crab17.dm:293	mapload,user,phone	yes	full	proc
+proc	/obj/effect/dumpeet_target	startLaunch	code/game/objects/items/crab17.dm:303		yes	full	proc root
+proc	/obj/effect/dumpeet_target	end_launch	code/game/objects/items/crab17.dm:314		yes	full	proc root
 type	/obj/effect/bug_moving	/obj/effect	code/game/objects/items/machine_wand.dm:148	live	obj_effect_bug_moving	1	0
 proc	/obj/effect/bug_moving	Initialize	code/game/objects/items/machine_wand.dm:162	mapload,controller,thing_moving_towards	yes	full	proc
 proc	/obj/effect/bug_moving	Destroy	code/game/objects/items/machine_wand.dm:174	force	yes	full	proc
@@ -102123,19 +102123,19 @@ proc	/obj/structure/alien/weeds/node	Destroy	code/game/objects/structures/aliens
 proc	/obj/structure/alien/weeds/node	process	code/game/objects/structures/aliens.dm:299		yes	full	proc
 proc	/obj/structure/alien/weeds/node	set_base_icon	code/game/objects/structures/aliens.dm:308		yes	full	proc
 type	/obj/structure/alien/weeds/creature	/obj/structure/alien/weeds	code/game/objects/structures/aliens.dm:312	live	obj_structure_alien_weeds_creature	0	0
-type	/obj/structure/checkoutmachine	/obj/structure	code/game/objects/items/crab17.dm:41	inert	obj_structure_checkoutmachine	0	0
-proc	/obj/structure/checkoutmachine	Initialize	code/game/objects/items/crab17.dm:62	mapload,user,evil_phone	no	-	proc
-proc	/obj/structure/checkoutmachine	examine	code/game/objects/items/crab17.dm:70	user	no	-	proc
-proc	/obj/structure/checkoutmachine	check_if_finished	code/game/objects/items/crab17.dm:78		no	-	proc root
-proc	/obj/structure/checkoutmachine	item_interaction	code/game/objects/items/crab17.dm:84	user,tool,modifiers	no	-	proc
-proc	/obj/structure/checkoutmachine	setup_siphoning	code/game/objects/items/crab17.dm:120		no	-	proc root
-proc	/obj/structure/checkoutmachine	startUp	code/game/objects/items/crab17.dm:131		no	-	proc root
-proc	/obj/structure/checkoutmachine	Destroy	code/game/objects/items/crab17.dm:194		no	-	proc
-proc	/obj/structure/checkoutmachine	start_dumping	code/game/objects/items/crab17.dm:208		no	-	proc root
-proc	/obj/structure/checkoutmachine	dump	code/game/objects/items/crab17.dm:218		no	-	proc root
-proc	/obj/structure/checkoutmachine	process	code/game/objects/items/crab17.dm:245		no	-	proc
-proc	/obj/structure/checkoutmachine	stop_dumping	code/game/objects/items/crab17.dm:253		no	-	proc root
-proc	/obj/structure/checkoutmachine	expel_cash	code/game/objects/items/crab17.dm:260		no	-	proc root
+type	/obj/structure/checkoutmachine	/obj/structure	code/game/objects/items/crab17.dm:41	live	obj_structure_checkoutmachine	1	0
+proc	/obj/structure/checkoutmachine	Initialize	code/game/objects/items/crab17.dm:62	mapload,user,evil_phone	yes	full	proc
+proc	/obj/structure/checkoutmachine	examine	code/game/objects/items/crab17.dm:70	user	yes	full	proc
+proc	/obj/structure/checkoutmachine	check_if_finished	code/game/objects/items/crab17.dm:78		yes	full	proc root
+proc	/obj/structure/checkoutmachine	item_interaction	code/game/objects/items/crab17.dm:84	user,tool,modifiers	yes	full	proc
+proc	/obj/structure/checkoutmachine	setup_siphoning	code/game/objects/items/crab17.dm:120		yes	full	proc root
+proc	/obj/structure/checkoutmachine	startUp	code/game/objects/items/crab17.dm:131		yes	full	proc root
+proc	/obj/structure/checkoutmachine	Destroy	code/game/objects/items/crab17.dm:194		yes	full	proc
+proc	/obj/structure/checkoutmachine	start_dumping	code/game/objects/items/crab17.dm:208		yes	full	proc root
+proc	/obj/structure/checkoutmachine	dump	code/game/objects/items/crab17.dm:218		yes	full	proc root
+proc	/obj/structure/checkoutmachine	process	code/game/objects/items/crab17.dm:245		yes	full	proc
+proc	/obj/structure/checkoutmachine	stop_dumping	code/game/objects/items/crab17.dm:253		yes	full	proc root
+proc	/obj/structure/checkoutmachine	expel_cash	code/game/objects/items/crab17.dm:260		yes	full	proc root
 type	/obj/structure/etherealball	/obj/structure	code/game/objects/items/etherealdiscoball.dm:14	live	obj_structure_etherealball	1	0
 proc	/obj/structure/etherealball	Initialize	code/game/objects/items/etherealdiscoball.dm:26	mapload	yes	full	proc
 proc	/obj/structure/etherealball	attack_hand	code/game/objects/items/etherealdiscoball.dm:32	user,modifiers	yes	full	proc
@@ -106655,8 +106655,8 @@ proc	/obj/projectile/bullet/dart/syringe	Initialize	code/modules/projectiles/pro
 proc	/obj/projectile/bullet/dart/syringe	on_range	code/modules/projectiles/projectile/bullets/dart_syringe.dm:50		yes	full	proc
 proc	/obj/projectile/bullet/dart/syringe	on_hit	code/modules/projectiles/projectile/bullets/dart_syringe.dm:55	target,blocked,pierce_hit	yes	full	proc
 type	/obj/projectile/bullet/dart/piercing	/obj/projectile/bullet/dart	code/modules/projectiles/projectile/bullets/dart_syringe.dm:61	live	obj_projectile_bullet_dart_piercing	0	0
-type	/obj/projectile/bullet/dart/ants	/obj/projectile/bullet/dart	code/modules/projectiles/projectile/bullets/junk.dm:49	inert	obj_projectile_bullet_dart_ants	0	0
-proc	/obj/projectile/bullet/dart/ants	Initialize	code/modules/projectiles/projectile/bullets/junk.dm:54	mapload	no	-	proc
+type	/obj/projectile/bullet/dart/ants	/obj/projectile/bullet/dart	code/modules/projectiles/projectile/bullets/junk.dm:49	live	obj_projectile_bullet_dart_ants	1	0
+proc	/obj/projectile/bullet/dart/ants	Initialize	code/modules/projectiles/projectile/bullets/junk.dm:54	mapload	yes	full	proc
 type	/obj/projectile/bullet/dnainjector	/obj/projectile/bullet	code/modules/projectiles/projectile/bullets/dnainjector.dm:2	live	obj_projectile_bullet_dnainjector	1	0
 proc	/obj/projectile/bullet/dnainjector	on_hit	code/modules/projectiles/projectile/bullets/dnainjector.dm:10	target,blocked,pierce_hit	yes	full	proc
 proc	/obj/projectile/bullet/dnainjector	Destroy	code/modules/projectiles/projectile/bullets/dnainjector.dm:24		yes	full	proc

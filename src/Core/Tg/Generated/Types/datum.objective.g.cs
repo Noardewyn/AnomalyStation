@@ -430,9 +430,9 @@ public partial class datum_objective_absorb_changeling
     }
 }
 
-// tg: code/game/gamemodes/objective.dm:866
-[DmPath("/datum/objective/destroy"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_destroy : datum_objective
+// tg: code/game/gamemodes/objective.dm:866 (the var block of a hand-written class)
+[DmPath("/datum/objective/destroy")]
+public partial class datum_objective_destroy
 {
     // tg: code/game/gamemodes/objective.dm:866
     public datum_objective_destroy()

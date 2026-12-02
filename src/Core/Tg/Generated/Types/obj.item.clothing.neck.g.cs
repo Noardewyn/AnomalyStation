@@ -940,9 +940,9 @@ public partial class obj_item_clothing_neck_wreath_magmawing : obj_item_clothing
     }
 }
 
-// tg: code/modules/clothing/neck/collar_bomb.dm:3
-[DmPath("/obj/item/clothing/neck/collar_bomb"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_neck_collar_bomb : obj_item_clothing_neck
+// tg: code/modules/clothing/neck/collar_bomb.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/neck/collar_bomb")]
+public partial class obj_item_clothing_neck_collar_bomb
 {
     public obj_item_collar_bomb_button button; // tg: code/modules/clothing/neck/collar_bomb.dm:14
     public float? active = 0; // tg: code/modules/clothing/neck/collar_bomb.dm:16

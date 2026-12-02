@@ -12,9 +12,9 @@ namespace Anomaly.Core.Tg;
 // Gaps DV2 (D333): the file whole. The mindshield implanter: an occupant dragged in (the door closes on them), implanted from tg's
 // ImplantChair window (the client's Interfaces/ImplantChair.cs) with one of its five implants, a minute to be ready again and ten to
 // make up each spent one; the "ready" light, the open and occupied pictures; an occupant kicks the door open in a minute. The
-// genetic purifier makes its occupant a plain human without mutations; the neural imprinter's brainwashing is the brainwashed
-// antagonist's (`brainwash()`, antagonists after the xenomorphs, D333: not-translated.md 216); the purifier's cat removal
-// (`purrbation_remove`) came with gaps SP1's felinids. The var blocks are generated (D111).
+// genetic purifier makes its occupant a plain human without mutations; the neural imprinter brainwashes its occupant with its
+// directive (`brainwash()`, antagonists/brainwashing/brainwashing.cs); the purifier's cat removal (`purrbation_remove`) came
+// with gaps SP1's felinids. The var blocks are generated (D111).
 
 // tg: code/game/objects/items/implants/implantchair.dm:1
 public partial class obj_machinery_implantchair : obj_machinery
@@ -267,8 +267,7 @@ public partial class obj_machinery_implantchair_brainwash : obj_machinery_implan
         }
         if (HAS_MIND_TRAIT(C, TRAIT_UNCONVERTABLE))
             return FALSE;
-        // brainwash(C, objective): the brainwashed antagonist (antagonists/brainwashing, after the xenomorphs, D333)
-        Dm.NotTranslated("code/game/objects/items/implants/implantchair.dm:195", "implant_action: brainwash(), the brainwashed antagonist (D333)");
+        await brainwash(C, objective);
         message_admins(Dm.text("[] brainwashed [] with objective '[]'.", ADMIN_LOOKUPFLW(user), key_name_admin(C), objective));
         user.log_message(Dm.text("has brainwashed [] with the objective '[]' using \\the []", key_name(C), objective, this), LOG_ATTACK);
         C.log_message(Dm.text("has been brainwashed with the objective '[]' by [] using \\the []", objective, key_name(user), this), LOG_VICTIM, log_globally: FALSE);

@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // The syndicate campaign G1b (D316): the chameleon clothing (jumpsuit, suit, glasses, gloves, hat, mask with its voice changer,
 // shoes and the no-slips, backpack, belt, headset, PDA, stamp, neck) and their broken variants (stuck randomising, EMP-proof).
-// PARTIAL: the drones' camogear hat and mask (generic_chameleon_clothing.dm:159-170, :250-264) stay inert with the drones
-// (not-translated.md section 134). The var blocks are generated (D111).
+// The drones' camogear hat and mask (a holographic projection that can't be dropped, starting on a random look) switch into each other
+// with their actions (chameleon_drone.cs). The var blocks are generated (D111).
 
 public static partial class GlobalProcs
 {
@@ -88,6 +88,21 @@ public partial class obj_item_clothing_head_chameleon_broken : obj_item_clothing
     {
         object dot = base.Initialize(mapload, __extra);
         BREAK_CHAMELEON_ACTION(this);
+        return dot;
+    }
+}
+
+// tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:159
+public partial class obj_item_clothing_head_chameleon_drone : obj_item_clothing_head_chameleon
+{
+    // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:166
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        ADD_TRAIT(this, TRAIT_NODROP, ABSTRACT_ITEM_TRAIT);
+        datum_action_item_action_chameleon_change_hat hat = Dm.locate<datum_action_item_action_chameleon_change_hat>(actions) as datum_action_item_action_chameleon_change_hat;
+        if (hat != null)
+            Waiting.NoSleep(hat.random_look());
         return dot;
     }
 }
@@ -177,6 +192,28 @@ public partial class obj_item_clothing_mask_chameleon_broken : obj_item_clothing
         object dot = base.Initialize(mapload, __extra);
         BREAK_CHAMELEON_ACTION(this);
         return dot;
+    }
+}
+
+// tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:250
+public partial class obj_item_clothing_mask_chameleon_drone : obj_item_clothing_mask_chameleon
+{
+    // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:257
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        ADD_TRAIT(this, TRAIT_NODROP, ABSTRACT_ITEM_TRAIT);
+        datum_action_item_action_chameleon_change_mask mask = Dm.locate<datum_action_item_action_chameleon_change_mask>(actions) as datum_action_item_action_chameleon_change_mask;
+        if (mask != null)
+            Waiting.NoSleep(mask.random_look());
+        return dot;
+    }
+
+    // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:263
+    public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
+    {
+        to_chat(user, span_notice(I18n.T("[] does not have a voice changer.", this)));
+        return null;
     }
 }
 

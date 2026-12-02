@@ -4431,9 +4431,9 @@ public partial class datum_dynamic_ruleset_roundstart_extended
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500
-[DmPath("/datum/dynamic_ruleset/roundstart/meteor"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_roundstart_meteor : datum_dynamic_ruleset_roundstart
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/roundstart/meteor")]
+public partial class datum_dynamic_ruleset_roundstart_meteor
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500
     public datum_dynamic_ruleset_roundstart_meteor()
@@ -22001,9 +22001,9 @@ public partial class datum_wires_big_manipulator
     }
 }
 
-// tg: code/datums/wires/collar_bomb.dm:2
-[DmPath("/datum/wires/collar_bomb"), DmGeneratedOnly, DmInert]
-public partial class datum_wires_collar_bomb : datum_wires
+// tg: code/datums/wires/collar_bomb.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/wires/collar_bomb")]
+public partial class datum_wires_collar_bomb
 {
     // tg: code/datums/wires/collar_bomb.dm:2
     public datum_wires_collar_bomb()
@@ -55171,9 +55171,9 @@ public partial class datum_shuttle_event_simple_spawner_black_hole_adminbus : da
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/blackhole.dm:23
-[DmPath("/datum/shuttle_event/simple_spawner/black_hole/no_escape"), DmGeneratedOnly, DmInert]
-public partial class datum_shuttle_event_simple_spawner_black_hole_no_escape : datum_shuttle_event_simple_spawner_black_hole
+// tg: code/modules/shuttle/shuttle_events/blackhole.dm:23 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/black_hole/no_escape")]
+public partial class datum_shuttle_event_simple_spawner_black_hole_no_escape
 {
     public float probability_rate_of_change = 0.125f; // tg: code/modules/shuttle/shuttle_events/blackhole.dm:31
     public obj_machinery_power_singularity_beacon_syndicate_no_escape beacon; // tg: code/modules/shuttle/shuttle_events/blackhole.dm:33

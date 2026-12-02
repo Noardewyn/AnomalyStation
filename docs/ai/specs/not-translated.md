@@ -1072,7 +1072,6 @@ and forced speech the earlier milestones had left as leaves (their rows in the s
 | `code/game/say.dm:178`, `datums/chatmessage.dm:177` | a language's icon in the chat line and over the speaker's head (`Dm.Deferred` since C5: the line goes out without it; the other language leaves of this row were translated in gaps L2, section 173) | a line in any language | with the chat icons (section 76, later by the owner) | `game/say.cs`, `datums/chatmessage.cs` |
 | `code/modules/emoji/emoji_parse.dm` | the chat emojis (`:ai:` as tg's chat spritesheet icon): the text is kept as typed | an OOC line with an emoji | after the core version | `modules/client/verbs/ooc.cs` |
 | `code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/admin/verbs/pray.dm:12`, `:19-49`, `tgui_input/say_modal/speech.dm:46`, `observer_say.dm:42`, `client_procs.dm:210`, `:225`, `:1052`, `living.dm:2821` | the admin side of speech: asay and dsay, an admin's OOC line and colours, the mutes and bans, the OOC and say logs, a prayer's type, signal, requests and the admins' boxed message, the automatic spam mute, the admin say macro and the speech impediment verb (`Dm.Deferred`, comments) | an admin; a prayer (the player's own line is shown) | M10 (the admin tools, D73) | `modules/client/verbs/ooc.cs`, `modules/admin/verbs/pray.cs` and the others named |
-| `code/datums/elements/muffles_speech.dm:52` | a muffled spell's failed invocation (`Dm.NotTranslated`) | a spell cast in a muzzle | after the core version (spells) | `datums/elements/muffles_speech.cs` |
 | `code/datums/status_effects/debuffs/speech_debuffs.dm:113` | the social anxiety quirk's stutter strength (`get_quirk`, the quirks) | the quirk | M8 quirks (not ported) | `datums/status_effects/debuffs/speech_debuffs.cs` |
 | `code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (DV161) | the preferences of speech: the key's heart and member badge, the ignore list, the runechat toggles, the chat toggles, the max chat length, the light mode and the typing indicator: every client reads tg's defaults | every speech | with the client preferences | `modules/client/preferences.cs` |
 | `code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78` | the tgui window of the say modal (its skin element, scripts, winset placement and the ui scale): the client's own window (D250, `Hud/SayWindow.cs`) | the say keys | never (rules 13) | `modules/tgui_input/say_modal/modal.cs` |
@@ -1850,8 +1849,6 @@ scanner's paper report (`autopsy_scanner.dm:51` `scan_cadaver`, gaps autopsy). T
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `operations/_operation.dm:921` | the sandman achievement of an operation on a sleeping patient (`Dm.Deferred`) | an operation on a sleeper | achievements (M10+) | `operations/_operation.cs` |
-| `operation_brainwash.dm:61` | the brainwashed antagonist and its objective (`Dm.Deferred`): the operation runs, its messages, logs and success, with no antagonist made (the sleeper protocol's conspiracy phobia came with gaps B1) | the brainwashing and sleeper protocol disks | the antagonists (M10+) | `operation_brainwash.cs` |
-| `operation_lobotomy.dm:52`, `operation_organ_repair.dm:489` | removing a brainwashing antagonist datum (`Dm.Deferred`) | a lobotomy or brain surgery on a brainwashed patient | the antagonists (M10+) | `operation_lobotomy.cs`, `operation_organ_repair.cs` |
 | `operation_asthma.dm:43`, `:57` | the asthma quirk's inflammation (`Dm.Deferred`; the quirk is inert) | the asthma operation | the quirks | `operation_asthma.cs` |
 | `cyberimp/augments_internal.dm:73`, `:431`, `:439` | the augment overlay's emissive (DV12), the surgical processor implant's forced combat (the heretic's inert status effect) (`Dm.Deferred`; its EMP insanity and moodlets are live since gaps MS1) | an EMP on a surgeon with the implant | DV12, the antagonists | `cyberimp/augments_internal.cs` |
 | `OperatingComputer.tsx` (the operations' search) | tg's fuzzy search is a substring search here, as the ore silo's (`OperatingComputer.cs`) | searching the window's catalog | provisional | `godot/scripts/Shared/Tgui/Interfaces/OperatingComputer.cs` |
@@ -1890,9 +1887,8 @@ info button and the AntagInfoGeneric window, the HUD hookup, the innate effects,
 report, the admin add and remove, storing and restoring; `/datum/antagonist/custom`, `/datum/action/antag_info`, `GLOB.antagonists`),
 `antag_team.dm` (`GLOB.antagonist_teams`), `antag_hud.dm` (the team HUD and every mind's combo HUD, SSantag_hud), `antag_helpers.dm`,
 the base `/obj/item/antag_spawner`; `datums/mind/antag.dm` but `give_uplink` and `make_wizard`; the mind's traitor panel Topic
-(`_mind.dm:236`), the antagonist HUD and body transfer of `transfer_to` and `mind_initialize`; `game/gamemodes/objective.dm` but the AI's
-and the wizard's objectives; `objective_items.dm` (the steal item handler, the steal targets and the live items'
-`add_stealing_item_objective`); SStraitor's Initialize (the steal targets); `__HELPERS/roundend.dm`'s antagonist part (section 82's
+(`_mind.dm:236`), the antagonist HUD and body transfer of `transfer_to` and `mind_initialize`; `game/gamemodes/objective.dm` but the
+wizard's objective; `objective_items.dm` (the steal item handler, every steal target and `add_stealing_item_objective`); SStraitor's Initialize (the steal targets); `__HELPERS/roundend.dm`'s antagonist part (section 82's
 antagonist rows: `gather_antag_data`, `antag_report`, `printplayer`, `printplayerlist`, `printobjectives`, `cmp_antag_category`, the
 antagonist HUD for all and the antagonists in the game log at the round's end); `considered_alive`, `considered_exiled`,
 `considered_afk`, `stripped_input`, `get_player_client`, `key_name`'s mind branch; the emergency shuttle's `elimination_hijack`; the mob's
@@ -1906,12 +1902,8 @@ these admin tools are tgui's prompts; the tools offer no inert antagonist or obj
 | `antag_datum.dm:308` | `replace_banned_player` polls the ghosts and hands the body over since syndicate X2 (SSpolling); the role bans are not ported (DV194), so `is_banned` is never true and nothing calls it | a role-banned antagonist | the role bans (not ported) | `antag_datum.cs` |
 | `antag.dm:253` | `make_wizard` (not declared) | the wizard | the wizard (no package) | `antag.cs` |
 | `_mind.dm:256` | the traitor panel's Open VV (`Dm.Deferred`): the variable editor is not ported | the panel's link | D275 | `_mind.cs` |
-| `objective.dm:483-498`, `:571-581`, `:866-897` | the robot army, the malfunctioning AI's survive and the destroy-the-AI objectives (inert) | Dynamic's malf AI and the traitor's objectives | the silicons (no package) | (inert) |
 | `objective.dm:937-961` | summon magic's objective (inert: `GLOB.summoned_magic_objectives` is the wizard's) | the wizard's summon magic | the wizard (no package) | (inert) |
 | `objective.dm:665-673` | a custom steal target by type search in the admin's objective edit (`pick_closest_path`, `make_types_fancy`: the admin type picker; `Dm.Deferred`, the objective is unchanged) | the admin's steal objective edit, "custom" | the admin tools (D275) | `objective.cs` |
-| `objective_items.dm:554-581` | the steal targets with their own procs whose items or systems are not ported (inert; SStraitor does not make them, DV340): the supermatter sliver with its kit (G3), a functional AI (the silicons); the research server's hard drive (`:520-535`) came with gaps RD2 | a steal objective's target pick | G3, the silicons | (inert) |
-| `objective_items.dm:181`, `:361`, `:399`, `:461`, `:514`, `:613`, `:683`, `:740`, `:983` | `add_stealing_item_objective` of the inert target items (the mech removal tool, the captain's laser, the hand teleporter, the nuclear disk, the nuclear core, the black box, the plushies, the space law book, Lamarr, the sabre sheath; the MOD units' came with gaps MO1, the reactive teleport armour's with gaps OR2): an inert item never initializes, so its target is never on the map and drops out at New, as in tg with the item missing | the map load | each item's package | (inert) |
-| `objective_items.dm:361`, `:399`, `:461`, `:489`, `:514`, `:613`, `:683`, `:740`, `:983` | `add_stealing_item_objective` of the inert target items (the captain's laser, the hand teleporter, the nuclear disk, the reactive armour, the nuclear core, the black box, the plushies, the space law book, Lamarr, the sabre sheath; the MOD units' came with gaps MO1): an inert item never initializes, so its target is never on the map and drops out at New, as in tg with the item missing | the map load | each item's package | (inert) |
 
 ## 135. The traitor's weapons and explosives (syndicate G2, D316)
 
@@ -1931,7 +1923,6 @@ and flash, `machinery/launch_pad.dm` with the briefcase launchpad (`storage/brie
 |---|---|---|---|---|
 | `icon2html` in the bomb's, training bomb's, wires', pizza bomb's and power fist's lines | the item's picture in the chat line | always | chat icons (section 76) | comments |
 | `syndicatebomb.dm:74` GLOB.active_cosmic_fields | a heretic's cosmic field defusing a bomb | the heretic | the heretics | GAP local |
-| `syndicatebeacon.dm:194` the No Escape beacon's black hole | the shuttle event `/datum/shuttle_event/simple_spawner/black_hole/no_escape` is created and stays inert | the No Escape final objective on the escape shuttle | the shuttle events and the final objectives (A2) | inert type |
 | `syndicatebomb.dm:687`, `:710` | tg reads `chosen_theme?.name` on a typepath (a runtime in tg): the dimensional core's examine line and balloon after a theme is picked are skipped | a dimensional core with a theme | tg's bug | guards |
 | the hypnotic grenade's fantasy bonuses (the screentips of the surplus sword, gun case, pizza, pizza box, earthcracker and jammer are translated, leftovers LO3) | | always | M10+ | live-partial rows |
 
@@ -1976,7 +1967,6 @@ not yet ported stay inert and weigh 0 (never picked, neither queued nor executed
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `dynamic_ruleset_roundstart.dm`, `dynamic_ruleset_midround.dm`, `dynamic_ruleset_latejoin.dm` (every other ruleset) | the rulesets of the antagonists not ported (inert, DV346): malfunctioning AI, blood brothers (X4), changelings (K1), blood worms, heretics, wizard, blood cult, nuclear and clown operatives (N1, N3), revolution, spies, nations; spiders, pirates, blob, xenomorphs, nightmare, space dragon, abductors, space ninja, revenant, space changelings (K1), paradox clone, voidwalker, fugitives, morph, slaughter demon, blob infection, obsessed; the latejoin changeling (K1) and revolution | Dynamic's picks | each antagonist's package (X4, N1, N3, K1; the others have none yet) | (inert) |
-| `dynamic_ruleset_roundstart.dm:500-509` | the meteor ruleset (inert; the meteor mode controller and `spawn_meteors` it starts are in since gaps E2b) | an admin's queue, its config weight | Dynamic (PORT-CHECKLIST 2) | (inert) |
 | `dynamic_admin.dm:137` | the panel's VV button (`debug_variables`, `Dm.Deferred`) | an admin's click | D275 | `dynamic_admin.cs` |
 | `_dynamic_ruleset.dm:120`, `dynamic_ruleset_latejoin.dm:11`, `_dynamic_tier.dm:106`, `tgui/states/admin.dm:28` | `vv_edit_var` (live-partial rows: the variable editor) | an admin's variable edit | D275 | (generated stubs) |
 | `communications.dm:83` | the round-start report's logo picture (the asset transport, DV44; the station goals came with gaps R1, the station traits' lines with gaps R2) | the round-start command report | DV44 | `datums/communications.cs` |
@@ -2302,7 +2292,7 @@ regulator, the modular computer console and the modular computer itself (the PDA
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `emags.dm:227-252`, `computer/communications.dm:122-135` | the battlecruiser card and its branch of the communications console's `emag_act`: `summon_battlecruiser` loads the Starfury's map and the battlecruiser team's ghost spawners, none of them ported; the card stays inert and the console answers FALSE to it | only an admin spawns the card | the nuclear operatives (N1) or later | `emags.cs`, `communications.cs` |
-| 54 `emag_act` procs of inert types (sleepers, pAIs, the tram, research consoles, ...; the MODsuit's and the DNA lock module's came with gaps MO1, the arcades', the slot machines' and their board's and the holodeck's with gaps RC1) | they come with their machines; until then those machines are inert and an emag does nothing to them | an emag on one of them | their packages | (generated) |
+| 5 `emag_act` procs of inert types (recounted, LO23): the sleeper's (`sleepers.dm:259`, with the sleeper, LO27), the clown car's (`clowncar.dm:180`, with the cars), the wizard's magical energy cannon's (`shuttle/misc/special.dm:69`), the fat sucker's (`fat_sucker.dm:204`) and the luxury shuttle's scanner gate's (`shuttle/misc/special.dm:255`); every other type with an `emag_act` is live | they come with their machines; until then those machines are inert and an emag does nothing to them | an emag on one of them | their packages | (generated) |
 
 Translated (stage G1b): `clothing/chameleon/` but the drones' camogear: the chameleon change action (`_chameleon_action.dm` whole: the
 disguise list, the look copied from the picked type with its greyscale icons, the EMP's 30 seconds of random looks), the outfit action
@@ -2312,11 +2302,11 @@ clothing and the broken kit's items that never stop changing (`generic_chameleon
 chameleon laser with its casing and harmless projectile (`chameleon_gun.dm`, `projectile/energy/chameleon.dm` whole), the chameleon
 scanner (`chameleon_scanner.dm` whole); the agent card of `cards_ids.dm` (its access theft from a card, a person or an item through
 its ChameleonCard window with the AccessList component, the forging, the camera tracking it hides) with the advanced card's
-`after_input_check`; `datum/outfit`'s `get_chameleon_disguise_info`. The chameleon kit and the broken one left `UplinkWaits`.
+`after_input_check`; `datum/outfit`'s `get_chameleon_disguise_info`. The chameleon kit and the broken one left `UplinkWaits`. The drones' camogear (`chameleon_drone.dm` whole, the
+hat and mask of `generic_chameleon_clothing.dm:159-170`, `:250-264`) came with the antagonists' leftovers (LO23).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `generic_chameleon_clothing.dm:159-170`, `:250-264`, `chameleon_drone.dm` | the drones' camogear hat and mask and their randomise and hat-to-mask actions | a maintenance drone's head slot | the drones (silicons) | (generated) |
 | `generic_chameleon_clothing.dm:207-237` | the chameleon mask's voice spoofing (crew manifest or any TTS voice): translated, but unreached while `SStts.tts_enabled` is off; the mask's voice changer still makes the voice match the worn ID | the chameleon mask's use | TTS | `generic_chameleon_clothing.cs` |
 
 Translated (stage G1c): the EMP flashlight (`flashlight.dm:814-866`), the polarized contacts (`_glasses.dm:483-503`), the mulligan serum
@@ -2430,7 +2420,6 @@ are hidden shuttles), `get_overlap`, `ISINRANGE_EX`, `get_linked_z_levels_in_ran
 | `operative.dm:48` | the operatives' callous personality (`add_personality`, the personalities) | an operative's gain | M10+ (personalities) | `operative.cs` |
 | `operative_team.dm:79` | the round-end report's badass icon (`icon2html`) for a team that nuked the station spending no telecrystal | the round's end | chat icons | `operative_team.cs` |
 | `outfits.dm:19`, `:44`, `:101`; `implants/implant_tacmap.dm` | the operatives' tactical map implant and its minimap blips (the operatives, the disk, the nuke): tg's minimap HUD (`modules/minimap/`) is not ported; the port's minimap is D315's own; the implant is inert in the operatives' bodies | an operative's outfit | the owner's decision (D315's minimap) | (generated) |
-| `outfits.dm:30-35`, `:49-54`, `:104-115` | the plasmaman operatives' outfits (the plasmaman species is not ported: an operative is human or the client's own species) | an operative of the plasmaman species | the plasmaman species | `outfits.cs` |
 | `pray.dm:80` | the nuke codes' request in the admins' requests manager (`GLOB.requests.nuke_request`) and the admins' links of its message (the request itself, its admins' message and the crew's announcement came with gaps CM1) | the communications console | the admin tools | `admin/verbs/pray.cs` |
 | `_event.dm:167` | an admin-forced event's options (`/datum/event_admin_setup`: the admin's prompts) | an admin forcing an event | the admin tools | `_event.cs` |
 | `camera_advanced.dm:150`; `construction_console.dm` | the abductor's and the base construction consoles (their own types, inert; the human AI's came with gaps JB1) | Meta's aux base console | their departments | (generated) |
@@ -2468,7 +2457,6 @@ silicon entries (the rows below; its MODsuit entries came with gaps MO2).
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `cannonball.dm:90-170` | the ballista's spears | the ballista | the ballista | (generated) |
-| `nukeops.dm` | the AI entries (the Syndicate intelliCard, the AI upgrade disk) stay hidden (the MODsuits and their modules are sold since gaps MO2) | the uplink | the syndicate silicons (SI8, SI9) | `uplink_items.cs` |
 
 ## 150. The clown operatives (syndicate N3, D316)
 
@@ -2534,7 +2522,6 @@ status effects; the silicon pronoun preference; the suicide verb (`client/verbs/
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/game/objects/items/AI_modules/hacked.dm:27-110` | the infected AI module (`/obj/item/malf_board`): inert, so it does not make an AI malfunction; the AI upgrade and combat modules and the hacked law module are live | the malf AI | after the core version | (inert) |
 | `ion.dm:51` | the toy AI's picture in its chat line (`icon2html`: the port's chat shows no inline icons) | the toy AI | presentation | `AI_modules/ion.cs` |
 | `ai_core/law.dm:198` | the rack's admin variable editing (D275; its context tips are translated, leftovers LO2) | admins | M10+ | live-partial |
 
@@ -2772,7 +2759,6 @@ client's NtosPay, AccountingConsole, BankMachine and HoloPay windows.
 |---|---|---|---|---|
 | `basemats.dm:541`, `:547` | (a deferred leaf since 2026-11-27, section 1) a mythril item's fantasy affixes (`/datum/component/fantasy`): a mythril coin's Initialize reaches the not-translated leaf, and so does a mythril sheet's (gaps SK1) and the first slot machine's of a world, which makes one of every coin to learn their values (`slotmachine.dm:99-102`, gaps RC1) | a mythril coin or sheet; a slot machine | the fantasy affixes | `datums/materials/basemats.cs` |
 | `account.dm:253-290` | the bank card's picture before its chat line (`icon2html`, chat icons) | every card message | chat icons (section 76) | `modules/economy/account.cs` |
-| `account.dm:120-139` | the CRAB-17's drain (`/obj/structure/checkoutmachine`: `dumpeet` and `stop_dump` are translated, the machine is inert) | a traitor's CRAB-17 | the traitor's uplink items | `modules/economy/account.cs` |
 | `cards_ids.dm:134`, `:704`, `:1034` | the card's fantasy bonuses, its admin var edits and the honorific toggle (`item_ctrl_click`) | — | the fantasy affixes, admin tooling, the honorifics | `game/objects/items/cards_ids.cs` |
 
 ## 168. Cargo with the economy (gaps P4b, D327)
@@ -2824,7 +2810,6 @@ windows. DV419.
 | `market_telepad.dm:275` | `isAdminGhostAI`: an admin ghost places goods without a fee (no admin ghosts, GAP(lead) in `is_helpers.cs`) | an admin ghost | admin tooling | `modules/cargo/markets/market_telepad.cs` |
 | `spy_bounty.dm:228` | the spies' fenced goods: `/datum/market_item/stolen_good` is translated, but no spy steals one | a spy's bounty | the spy (antagonists) | `modules/cargo/markets/market_items/stolen_goods.cs` |
 | `events/market_crash.dm`, `admin_verbs` `new_blackmarket_item` | the market crash event and the admin's new black market item | the random events, an admin | the random events, admin tooling | (inert) |
-| `crafting/recipes/radio_containing.dm` (the black market uplink), `disk/computer/black_market` | the uplink's crafting recipe and the black market app disk | crafting, a black market disk | crafting, the PDA apps | (inert) |
 
 ## 171. The newscaster (silicons SI6b, D326)
 
@@ -3062,7 +3047,7 @@ no holidays.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `components/listen_prayers.dm:59` | the prayer's symbol in the listener's chat line (`icon2html`) | Santa hearing a prayer | the chat icons (section 70) | `datums/components/listen_prayers.cs` |
-| `arcade/battle.dm:150-168`, `brainwashing.dm:26`, `energy_katana.dm:93`, `revolution.dm:234`, `abductor.dm:212`, `cult/runes.dm:315`, `ghostsheet.dm`, `whoopee.dm`, `perceptomatrix.dm`, `loadout_items.dm`, `janitor.dm`, `_customer.dm`, `icecream_vat.dm`, the dullahan, skeleton, zombie, ghost and vampire species, `demon_subtypes.dm`, `basic/clown/clown.dm`, `modules_antag.dm` | their files' `check_holidays` and `GLOB.holidays` reads (the arcade's seasonal enemies, the seasonal species and costumes) | their files | with their files (each calls the translated `check_holidays`) | none |
+| `arcade/battle.dm:150-168`, `energy_katana.dm:93`, `revolution.dm:234`, `abductor.dm:212`, `cult/runes.dm:315`, `ghostsheet.dm`, `whoopee.dm`, `perceptomatrix.dm`, `loadout_items.dm`, `janitor.dm`, `_customer.dm`, `icecream_vat.dm`, the dullahan, skeleton, zombie, ghost and vampire species, `demon_subtypes.dm`, `basic/clown/clown.dm`, `modules_antag.dm` | their files' `check_holidays` and `GLOB.holidays` reads (the arcade's seasonal enemies, the seasonal species and costumes) | their files | with their files (each calls the translated `check_holidays`) | none |
 
 ## 184. The station traits (gaps R2, D327)
 
@@ -3484,7 +3469,6 @@ The emissive overlays of the press vest, the security jacket, the glow shoes, th
 and the helmets are DV12. The moods the clothes give (the garland, the propeller hat, the fresh laundry, the clown's and mime's
 pins, the salesman's glasses) are live since gaps MS1 (section 227).
 | `clothing/chameleon/` (`chameleon.dm`, `chameleon_drone.dm`, `generic_chameleon_clothing.dm`) and every `*/chameleon` subtype | the chameleon kit: the disguise action that copies a chosen item's look, the EMP's random look, the drone's chameleon projector; traitor gear | the syndicate uplink's chameleon kit | with the traitors (D333: the antagonists are the xenomorphs alone) | (none yet) |
-| `neck/collar_bomb.dm` | the collar bomb and its button: its wires (`/datum/wires/collar_bomb`) are inert, and so the type with its cuffable item element (the element is live) | the uplink's collar bomb kit | with the traitors (D333) and the wire hacking | (none yet) |
 | `clothing/outfits/` (`standard.dm`, `ert.dm`, `vv_outfit.dm`, `vr.dm`) | the admin outfits, the ERT outfits, the outfit made from a mob's variables and the virtual reality outfits: no live job needs one | an admin's select-equipment, the ERT | with the admin tools and the ERT | (none yet) |
 | `clothing.dm:545` | `generate_female_clothing` (`GLOB.female_clothing_icons`, the female cut of a jumpsuit, `wear_female_version` deferred, DV-F1a) | a woman's jumpsuit drawn | the 3D pass of the bodies (C2) | `modules/clothing/clothing.cs` |
 
@@ -3601,12 +3585,8 @@ Leaves:
 |---|---|---|---|---|
 | `modules/projectiles/guns/magic/` (`staff.dm`, `wand.dm`, `wands/*.dm`, `arcane_barrage.dm`), `projectile/magic.dm`, `ammunition/special/magic.dm:12` | the wizard's staves and wands, their bolts and the polymorph casing (the magic gun base came with syndicate G4b) | the wizard's spellbook, summon magic | the wizard (D333) | (generated) |
 | `guns/special/hand_of_midas.dm` | the Hand of Midas and its gold-sucking round | the space pirates' outfit, the heretic gateway | the pirates and the heretics (D333) | (generated) |
-| `guns/ballistic/rifle.dm:134-160` | the harpoon gun (`boltaction/harpoon`, its lore; its harpoons are live) | the traitor kit, summon guns | the traitors and the wizard (D333) | (generated) |
 | `guns/ballistic/rifle.dm:449-470` | the enchanted rifle of the wizard's arcane barrage | the wizard's spell | the wizard (D333) | (generated) |
-| `guns/ballistic/pistol.dm:74-125` | the Ansem/SC pistol (`clandestine/fisher`) with its lightbreaker | a traitor kit, the fugitive hunters | the traitors (D333) | (generated) |
 | `guns/ballistic/shotgun.dm:121-190` | the cycler shotgun (`automatic/dual_tube`, its bounty and deadly kinds) | the fugitive hunters, the spy's uplink | the antagonists (D333) | (generated) |
-| `ammunition/ballistic/shotgun.dm:226` | the bioterror dart shells | the nuclear operatives' uplink | the operatives (D333) | (generated) |
-| `projectile/bullets/junk.dm:48-60` | the ant dart of an improvised shell | firing an ant-filled junk shell | with the ants reagent | (generated) |
 | `projectile/beams.dm:430` | the abductors' alien shrink bolt (a var block under the inert magic bolts) | the abductors' shrink ray | the abductors (D333) | (generated) |
 | `game/objects/items.dm:1851`, `:1868` | `modify_fantasy_variable`, `reset_fantasy_variable` (skeletons): the guns' fantasy bonuses are translated and call them | the fantasy component (inert) | M10+ | `game/objects/items.cs` |
 | `capture_the_flag/ctf_equipment.dm`, `awaymissions/mission_code/stationCollision.dm:51-60`, `awaymissions/cold_stuff.dm:28-33`, `heretic/items/hunter_rifle.dm`, `heretic_gateway_guns.dm`, `cult/cult_items.dm`, `abductor_items.dm:237-250` | the guns defined outside `modules/projectiles` (22 CTF guns, the away missions' four, the heretics', the cult's and the abductors' guns with the abductor pin; the psyker chaplain's revolver is live with the chapel, section 244, the crossbreeds' blood chiller with section 243) | capture the flag, the away missions, the antagonists | with those packages (the antagonists: D333) | (generated) |
@@ -3631,9 +3611,8 @@ the jammer's screentip. Leaves:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `implants/implant_tacmap.dm` | the tactical map implant and its nuclear operative, leader and off-base kinds: the minimap HUD action and its icons (`/datum/minimap`, the minimap system is not ported) and the operatives' base door denial | the tactical map implant case, the nuclear operatives' implants | the antagonists (D333), with the minimap system | (generated, inert) |
-| `implants/implant_abductor.dm`, `crab17.dm`, `devices/aicard_evil.dm` (with `/obj/item/disk/computer/syndie_ai_upgrade`) | the abductors' recall implant, the crab-17 phone with its checkout machine and the market crash, the syndicate intelliCard and its AI upgrade disk | the abductors, traitors' uplinks | the antagonists after the xenomorphs (D333) | (generated, inert) |
+| `implants/implant_abductor.dm` | the abductors' recall implant (the crab-17 phone with its checkout machine is live: `crab17.cs`; the syndicate intelliCard and its AI upgrade disk: `aicard_evil.cs`) | the abductors | the antagonists after the xenomorphs (D333) | (generated, inert) |
 | `devices/battle_royale.dm`, `implants/implant_battle_royale.dm` | the battle royale: its controller, the royale implanter and remote, the implant that kills its holder outside the zone | an admin event | the admin tooling (M10+) | (generated, inert) |
-| `implantchair.dm:195` | the neural imprinter's brainwash (`brainwash()`, `Dm.NotTranslated`) | an admin-spawned brainwashing chair | the antagonists (D333), with the brainwashed | `game/objects/items/implants/implantchair.cs` |
 | `pressureplates.dm:41` | the pressure plate's "pp_overlay" picture on the floor tile that hides it (DV529: an `/image` has no `ref()` in the port, and the undertile element is keyed by its arguments' refs) | a plate under a floor tile | an image ref in the shim (object-model.md section 3) | `game/objects/items/devices/pressureplates.cs` |
 
 ## 217. The items' odds (gaps OD1, D333)

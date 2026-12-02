@@ -1530,9 +1530,9 @@ public partial class datum_crafting_recipe_moonflowershield : datum_crafting_rec
     }
 }
 
-// tg: code/datums/components/crafting/equipment.dm:37
-[DmPath("/datum/crafting_recipe/radio_containing"), DmGeneratedOnly, DmInert]
-public partial class datum_crafting_recipe_radio_containing : datum_crafting_recipe
+// tg: code/datums/components/crafting/equipment.dm:37 (the var block of a hand-written class)
+[DmPath("/datum/crafting_recipe/radio_containing")]
+public partial class datum_crafting_recipe_radio_containing
 {
     // tg: code/datums/components/crafting/equipment.dm:37
     public datum_crafting_recipe_radio_containing()
@@ -1542,7 +1542,7 @@ public partial class datum_crafting_recipe_radio_containing : datum_crafting_rec
 }
 
 // tg: code/datums/components/crafting/equipment.dm:49
-[DmPath("/datum/crafting_recipe/radio_containing/radiogloves"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/crafting_recipe/radio_containing/radiogloves"), DmGeneratedOnly]
 public partial class datum_crafting_recipe_radio_containing_radiogloves : datum_crafting_recipe_radio_containing
 {
     // tg: code/datums/components/crafting/equipment.dm:49
@@ -1564,7 +1564,7 @@ public partial class datum_crafting_recipe_radio_containing_radiogloves : datum_
 }
 
 // tg: code/modules/cargo/markets/market_uplink.dm:166
-[DmPath("/datum/crafting_recipe/radio_containing/blackmarket_uplink"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/crafting_recipe/radio_containing/blackmarket_uplink"), DmGeneratedOnly]
 public partial class datum_crafting_recipe_radio_containing_blackmarket_uplink : datum_crafting_recipe_radio_containing
 {
     // tg: code/modules/cargo/markets/market_uplink.dm:166

@@ -45,6 +45,7 @@ public static class TguiInterfaces
         ["ReligiousTool"] = ReligiousTool.Render,
         ["SparringContract"] = SparringContract.Render,
         ["AntagInfoShade"] = AntagInfoShade.Render,
+        ["AntagInfoBrainwashed"] = AntagInfoBrainwashed.Render,
         ["Wires"] = Wires.Render,
         ["PersonalCrafting"] = PersonalCrafting.Render,
         ["AirAlarm"] = AirAlarm.Render,

@@ -664,8 +664,40 @@ public partial class mob_living_silicon_ai : mob_living_silicon
         }
         if (Dm.truthy(href_list["ai_take_control"])) //Mech domination
         {
-            // the mechs are inert (not this campaign): tg's mech domination (transfer_ai(AI_MECH_HACK)) has no mech to find
-            Dm.Deferred("code/modules/mob/living/silicon/ai/ai.dm:476", "Topic ai_take_control: the AI's mech domination (the mechs are not ported)");
+            obj_vehicle_sealed_mecha M = locate_ref_in(href_list["ai_take_control"], GLOB.mechas_list) as obj_vehicle_sealed_mecha;
+            if (M == null)
+                return null;
+
+            bool mech_has_controlbeacon = false;
+            foreach (obj_item_mecha_parts_mecha_tracking_ai_control A in Dm.each<obj_item_mecha_parts_mecha_tracking_ai_control>(M.trackers))
+            {
+                mech_has_controlbeacon = true;
+                break;
+            }
+            if (!Dm.truthy(can_dominate_mechs) && !mech_has_controlbeacon)
+            {
+                message_admins(Dm.text("Warning: possible href exploit by [] - attempted control of a mecha without can_dominate_mechs or a control beacon in the mech.", key_name(usr)));
+                usr.log_message("possibly attempting href exploit - attempted control of a mecha without can_dominate_mechs or a control beacon in the mech.", LOG_ADMIN);
+                return null;
+            }
+
+            if (controlled_equipment != null)
+            {
+                to_chat(this, span_warning(I18n.T("You are already loaded into an onboard computer!")));
+                return null;
+            }
+            if (!SScameras.is_visible_by_cameras(M))
+            {
+                to_chat(this, span_warning(I18n.T("Exosuit is no longer near active cameras.")));
+                return null;
+            }
+            if (!isturf(loc))
+            {
+                to_chat(this, span_warning(I18n.T("You aren't in your core!")));
+                return null;
+            }
+            if (M != null)
+                await M.transfer_ai(AI_MECH_HACK, this, usr as mob_living_silicon_ai); //Called om the mech itself.
         }
         if (Dm.truthy(href_list["show_paper_note"]))
         {

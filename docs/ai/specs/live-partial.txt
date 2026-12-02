@@ -459,13 +459,6 @@
 ## Exosuits (the owner, 2026-11-07): what the port leaves to systems not ported yet; not-translated.md
 /obj/vehicle/sealed/mecha	ninjadrain_act	M10+	deferred	the ninja's drain (the ninja, not ported)
 /obj/vehicle/sealed/mecha	ninjadrain_charge	M10+	deferred	the ninja's drain (the ninja, not ported)
-/obj/vehicle/sealed/mecha	attack_ai	M10+	deferred	an AI's control of an exosuit (the AI, not ported)
-/obj/vehicle/sealed/mecha	transfer_ai	M10+	deferred	an AI's control of an exosuit (the AI, not ported)
-/obj/vehicle/sealed/mecha	ai_enter_mech	M10+	deferred	an AI's control of an exosuit (the AI, not ported)
-/obj/vehicle/sealed/mecha	mmi_move_inside	M10+	deferred	the MMI pilot (/obj/item/brain_processor, not ported)
-/obj/vehicle/sealed/mecha	mmi_moved_inside	M10+	deferred	the MMI pilot (/obj/item/brain_processor, not ported)
-/obj/vehicle/sealed/mecha/odysseus	mmi_moved_inside	M10+	deferred	the MMI pilot (/obj/item/brain_processor, not ported)
-/obj/structure/mecha_wreckage	transfer_ai	M10+	deferred	an AI's recovery from the wreck (the AI, not ported)
 
 ## Multi-z elevators (D325, 2026-11-09): not-translated.md section 145
 /obj/machinery/elevator_control_panel	ninjadrain_act	M10+	deferred	the ninja's hack (the ninja, not ported)

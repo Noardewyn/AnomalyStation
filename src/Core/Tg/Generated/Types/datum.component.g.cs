@@ -914,9 +914,9 @@ public partial class datum_component_connect_range
     }
 }
 
-// tg: code/datums/components/construction.dm:2
-[DmPath("/datum/component/construction"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction : datum_component
+// tg: code/datums/components/construction.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/construction")]
+public partial class datum_component_construction
 {
     public DmList steps; // tg: code/datums/components/construction.dm:2
     public Type result; // tg: code/datums/components/construction.dm:3
@@ -924,16 +924,16 @@ public partial class datum_component_construction : datum_component
     public object desc; // tg: code/datums/components/construction.dm:5
 }
 
-// tg: code/datums/components/construction.dm:139
-[DmPath("/datum/component/construction/unordered"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_unordered : datum_component_construction { }
+// tg: code/datums/components/construction.dm:139 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/unordered")]
+public partial class datum_component_construction_unordered { }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:72
-[DmPath("/datum/component/construction/unordered/mecha_chassis"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_unordered_mecha_chassis : datum_component_construction_unordered { }
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/unordered/mecha_chassis")]
+public partial class datum_component_construction_unordered_mecha_chassis { }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:358
-[DmPath("/datum/component/construction/unordered/mecha_chassis/ripley"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/ripley"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_ripley : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:358
@@ -951,7 +951,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_ripley
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:401
-[DmPath("/datum/component/construction/unordered/mecha_chassis/gygax"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/gygax"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_gygax : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:401
@@ -969,7 +969,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_gygax 
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:432
-[DmPath("/datum/component/construction/unordered/mecha_chassis/clarke"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/clarke"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_clarke : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:432
@@ -987,7 +987,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_clarke
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:494
-[DmPath("/datum/component/construction/unordered/mecha_chassis/honker"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/honker"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_honker : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:494
@@ -1005,7 +1005,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_honker
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:625
-[DmPath("/datum/component/construction/unordered/mecha_chassis/durand"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/durand"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_durand : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:625
@@ -1023,7 +1023,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_durand
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:651
-[DmPath("/datum/component/construction/unordered/mecha_chassis/phazon"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/phazon"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_phazon : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:651
@@ -1041,7 +1041,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_phazon
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:793
-[DmPath("/datum/component/construction/unordered/mecha_chassis/savannah_ivanov"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/savannah_ivanov"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_savannah_ivanov : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:793
@@ -1059,7 +1059,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_savann
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:819
-[DmPath("/datum/component/construction/unordered/mecha_chassis/odysseus"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/odysseus"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_odysseus : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:819
@@ -1076,9 +1076,9 @@ public partial class datum_component_construction_unordered_mecha_chassis_odysse
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:3
-[DmPath("/datum/component/construction/mecha"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha : datum_component_construction
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha")]
+public partial class datum_component_construction_mecha
 {
     public object base_icon; // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:3
     public Type circuit_control; // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:12
@@ -1090,9 +1090,9 @@ public partial class datum_component_construction_mecha : datum_component_constr
     public object outer_plating_amount; // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:23
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:368
-[DmPath("/datum/component/construction/mecha/ripley"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha_ripley : datum_component_construction_mecha
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:368 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha/ripley")]
+public partial class datum_component_construction_mecha_ripley
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:368
     public datum_component_construction_mecha_ripley()
@@ -1108,9 +1108,9 @@ public partial class datum_component_construction_mecha_ripley : datum_component
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:412
-[DmPath("/datum/component/construction/mecha/gygax"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha_gygax : datum_component_construction_mecha
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:412 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha/gygax")]
+public partial class datum_component_construction_mecha_gygax
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:412
     public datum_component_construction_mecha_gygax()
@@ -1127,9 +1127,9 @@ public partial class datum_component_construction_mecha_gygax : datum_component_
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:441
-[DmPath("/datum/component/construction/mecha/clarke"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha_clarke : datum_component_construction_mecha
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:441 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha/clarke")]
+public partial class datum_component_construction_mecha_clarke
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:441
     public datum_component_construction_mecha_clarke()
@@ -1145,9 +1145,9 @@ public partial class datum_component_construction_mecha_clarke : datum_component
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:505
-[DmPath("/datum/component/construction/mecha/honker"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha_honker : datum_component_construction_mecha
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:505 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha/honker")]
+public partial class datum_component_construction_mecha_honker
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:505
     public datum_component_construction_mecha_honker()
@@ -1164,7 +1164,7 @@ public partial class datum_component_construction_mecha_honker : datum_component
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:636
-[DmPath("/datum/component/construction/mecha/durand"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/mecha/durand"), DmGeneratedOnly]
 public partial class datum_component_construction_mecha_durand : datum_component_construction_mecha
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:636
@@ -1182,9 +1182,9 @@ public partial class datum_component_construction_mecha_durand : datum_component
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:662
-[DmPath("/datum/component/construction/mecha/phazon"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha_phazon : datum_component_construction_mecha
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:662 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha/phazon")]
+public partial class datum_component_construction_mecha_phazon
 {
     public Type required_core = typeof(obj_item_assembly_signaler_anomaly_ectoplasm); // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:675
 
@@ -1204,7 +1204,7 @@ public partial class datum_component_construction_mecha_phazon : datum_component
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:804
-[DmPath("/datum/component/construction/mecha/savannah_ivanov"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/mecha/savannah_ivanov"), DmGeneratedOnly]
 public partial class datum_component_construction_mecha_savannah_ivanov : datum_component_construction_mecha
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:804
@@ -1223,7 +1223,7 @@ public partial class datum_component_construction_mecha_savannah_ivanov : datum_
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:830
-[DmPath("/datum/component/construction/mecha/odysseus"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/mecha/odysseus"), DmGeneratedOnly]
 public partial class datum_component_construction_mecha_odysseus : datum_component_construction_mecha
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:830

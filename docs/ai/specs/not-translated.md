@@ -860,7 +860,6 @@ the gunpoint, the recharger's battle rifle branch and the WT-550 and battle rifl
 | `code/game/gamemodes/objective_items.dm:143`, `:386`, `:823` | `add_stealing_item_objective` of the double-barrel, the compact combat shotgun and the riot shotgun (live-partial stubs) | the traitors' objectives | M10 | (generated stubs) |
 | `code/datums/components/scope.dm:59`, `:253`, `cursor_catcher.dm:41-66`, `scope.dm:217-231` | the 2D scope view: `process` (panning the client's pixel offsets), the tracker's cursor tracking (`MouseEntered`, `MouseMove`, `calculate_params`, the scope's `Click`) and `stop_zooming`'s pan back (live-partial rows); DV98 zooms the first-person field of view instead and `given_turf` stays null, so `on_gun_fire` never redirects a shot | never in the first-person client | the 2D client | `datums/components/scope.cs`, `game/objects/effects/cursor_catcher.cs` |
 | `code/datums/components/gunpoint.dm:79` | the nuclear operative's rocket holdup achievement (`Dm.Deferred`; the witnessed `/datum/memory/held_at_gunpoint` since G4) | a hold-up | M10+ (achievements) | `datums/components/gunpoint.cs` |
-| `code/modules/projectiles/projectile/energy/stun.dm:155` | the tase from a mecha's taser equipment (`do_tase_with`: the chassis' power, ejecting and disabled equipment; `Dm.Deferred`); a portable turret's tase came with syndicate G4d | a mecha tasing | M10+ (mechs) | `projectile/energy/stun.cs` |
 
 ## 50. The reagent holder and metabolism left for later (M8 slice A)
 
@@ -942,7 +941,6 @@ the living's container flags, the item's `doMove` out of an inventory (`items.dm
 | `code/modules/reagents/reagent_containers/spray.dm:144`, `:147` | the Empty Spray Bottle verb and its `tgui_alert` (`Dm.NotTranslated`) | the verb | M9 (verbs) | `spray.cs:185`, `:194` |
 | `effects_chemspray.dm` (`blob_act`), `crate/freezer` `process_internal_air`, `gun/syringe/dna` (`Initialize`, `item_interaction`), phlogiston's `on_spark_act` | live-partial stubs (`docs/ai/specs/live-partial.txt`, M8 slice C; the cyborgs' self-filling sprays came with silicons SI2) | blobs, the suicide verb, a freezer's air, genetics, a spark in a container | M9 to M10+ | (generated) |
 | `code/game/objects/items/storage/medkit.dm:32` | `Initialize`: the `cuffable_item` element (`Dm.Deferred`) | a medkit made | later (the element) | `game/objects/items/storage/medkit.cs:25` |
-| `code/modules/projectiles/ammunition/special/syringe.dm:35` | `ready_proj`: the mech syringe gun's dart (`Dm.NotTranslated`) | a mech's syringe gun | mechs, after the core version | `modules/projectiles/ammunition/special/syringe.cs:56` |
 
 ## 55. Data HUDs, implants and skillchips left for later (M8 slice F, D185, D186)
 
@@ -2169,17 +2167,16 @@ DM's two-colour `gradient`. The deferred leaves and what stays inert:
 Translated: `modules/vehicles/` (`_vehicle.dm`, `sealed.dm`, the vehicle actions the exosuits use), `modules/vehicles/mecha/` (the chassis
 files, `_mecha.dm`, movement, defense, damage, melee, actions, the UI's procs, helpers, the diagnostic HUD, the wreckage, `mecha_parts.dm`'s
 parts, the equipment and its tools and weapons), `datums/wires/mecha.dm`, `datums/components/armor_plate.dm`,
-`datums/status_effects/agent_pinpointer.dm`, `game/objects/effects/portals.dm`, the exosuit camera of `game/machinery/camera/presets.dm`.
-The walk is DV358.
+`datums/status_effects/agent_pinpointer.dm`, `game/objects/effects/portals.dm`, the exosuit camera of `game/machinery/camera/presets.dm`;
+the AI and MMI pilots (`mecha_ai_interaction.dm`, `mecha_mob_interaction.dm:63-110`, `odysseus.dm:25`, the wreck's AI recovery, the malf
+AI's domination: leftovers LO17); the construction paths (`datums/components/construction.dm`, `mecha_construction_paths.dm`: a
+chassis built from its limbs and step by step, leftovers LO17). The walk is DV358.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `mecha_ai_interaction.dm` (`attack_ai`, `transfer_ai`, `ai_enter_mech`), `mecha_wreckage.dm:103` | an AI's control of an exosuit and its recovery from the wreck: the exosuits are inert (live-partial rows) | an AI, an intelliCard | the mechs (M10+) | (generated stubs) |
-| `mecha_mob_interaction.dm:63-110` (`mmi_move_inside`, `mmi_moved_inside`), `odysseus.dm:25` | the MMI pilot: `/obj/item/brain_processor` is not ported (live-partial rows) | an MMI on a mech | the MMI (M10+) | (generated stubs) |
 | `modules_ninja.dm:464-480` | the ninja's drain | a ninja | the ninja (M10+) | (generated stubs) |
 | `gygax.dm:78`, `honker.dm:61`, `marauder.dm:196` (`add_minimap_blip`) | the syndicate mechs' blip on the station map | a syndicate mech | the minimap's blips | the chassis files |
 | `marauder.dm:131` (`view_size.setTo(4.5)`) | the zoom's view size: a tile view has no first-person counterpart (DV358) | the Marauder's zoom | never as such | `combat/marauder.cs` |
-| `mecha_construction_paths.dm` | building a chassis from its parts step by step | a chassis frame with its parts | D321's next stage | `mecha_construction_paths.cs` (to write) |
 
 ## 141. Status displays (gaps W1, D298)
 
@@ -2712,7 +2709,6 @@ MalfunctionModulePicker, AntagInfoMalf and AiVoiceChanger windows.
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `malf_ai_module_picker.dm:113` | `SSblackbox.record_feedback` (the statistics database, section 19) | a purchase | — | `malf_ai/malf_ai_module_picker.cs` |
-| `malf_ai_modules.dm:924` | mech domination itself: the upgrade sets `can_dominate_mechs`; the mechs are inert (vehicles and mechs 4/876) | an AI clicking a mech | with the mechs | — |
 
 ## 163. Trams (the tram port, 2026-11-12)
 
@@ -3338,7 +3334,6 @@ client's `ExperimentConfigure` (with its public `Experiment` and `TechwebServer`
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `types/ordnance.dm` | the ordnance experiments are completed by publishing a paper with the NT Frontier app (the doppler array's and the tank compressor's records, `_scipaper.dm`): the papers and the ordnance machines are not ported | the ordnance lab, NT Frontier | the papers and the ordnance lab | `experisci/experiment/types/ordnance.cs` |
-| `random_scanning.dm:33` | the exosuit load test counts only crew-built mechs (`TRAIT_MECHA_CREATED_NORMALLY`, given by the mech construction paths, `mecha_construction_paths.dm:35`, inert): none passes until mech construction comes | scanning an equipped mech | mech construction | `experisci/experiment/types/random_scanning.cs` |
 
 ## 196. The R&D consoles and servers (gaps RD2, D333)
 

@@ -10,9 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M7x slice B: the electrode projectile (stun.dm:1-66). M7x slice D: the /datum/status_effect/tased it applies (:72-322: the stamina drain
-// tethered to the taser), its alert and its reacting electrode beam (beam.dm:468). The mecha branch of
-// the effect is a deferred leaf (docs/ai/specs/not-translated.md section 49); the turret branches came with syndicate G4d. The var blocks
-// are generated (D111).
+// tethered to the taser), its alert and its reacting electrode beam (beam.dm:468), with the exosuit taser's branch (it draws
+// on the chassis' cell); the turret branches came with syndicate G4d. The var blocks are generated (D111).
 
 // tg: code/modules/projectiles/projectile/energy/stun.dm:1
 public partial class obj_projectile_energy_electrode : obj_projectile_energy
@@ -170,8 +169,15 @@ public partial class datum_status_effect_tased : datum_status_effect
 
         if (istype(taser, typeof(obj_item_mecha_parts_mecha_equipment)))
         {
-            Dm.Deferred("code/modules/projectiles/projectile/energy/stun.dm:155", "do_tase_with: a mecha's taser equipment (chassis power, ejecting, disabled equipment; mechs, M10+)");
-            return false;
+            obj_item_mecha_parts_mecha_equipment taser_equipment = taser as obj_item_mecha_parts_mecha_equipment;
+            if (taser_equipment.chassis == null
+                || !Dm.truthy(taser_equipment.active)
+                || Dm.num(taser_equipment.get_integrity()) <= 1
+                || Dm.truthy(taser_equipment.chassis.is_currently_ejecting)
+                || Dm.truthy(taser_equipment.chassis.equipment_disabled)
+                || !Dm.truthy(taser_equipment.chassis.use_energy(energy_drain * Dm.num(seconds_between_ticks))))
+                return false;
+            return true;
         }
 
         return true;

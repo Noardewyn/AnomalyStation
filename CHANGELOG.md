@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Exosuits are built from their chassis step by step; carded AIs and MMIs pilot them, malf AIs seize them; their syringe guns and tasers work.
 - Bodies and species: meltdowns make corgis and crabs, pods grow people, telekinetics search cabinets, held shields block, golem shells wake, oozes grow.
 - Creatures: the vibebot plays songs, monkeys open airlocks, Cayenne carries the disk, a pAI drives a bot, a crafted butter bear wakes with a brain's mind.
 - The flatpacker packs machine boards into flatpacks; the mail sorter sorts mail; the radioactive nebula glows and irradiates; RCDs use the ore silo.

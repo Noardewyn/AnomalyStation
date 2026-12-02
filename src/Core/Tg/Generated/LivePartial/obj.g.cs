@@ -1299,19 +1299,6 @@ public partial class obj_structure_reagent_dispensers_fueltank
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_wreckage.dm:7
-public partial class obj_structure_mecha_wreckage
-{
-    // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:103
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Exosuits
-    [DmGeneratedStub]
-    public override DmTask<object> transfer_ai(object interaction = null, mob user = null, mob_living_silicon_ai AI = null, obj_item_aicard card = null)
-    {
-        Dm.Deferred("code/modules/vehicles/mecha/mecha_wreckage.dm:103", "transfer_ai: an AI's recovery from the wreck (the AI, not ported) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/projectiles/projectile.dm:8
 public partial class obj_projectile
 {
@@ -1344,64 +1331,6 @@ public partial class obj_vehicle_sealed_mecha
     {
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:471", "ninjadrain_charge: the ninja's drain (the ninja, not ported) (M10+)");
         return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/vehicles/mecha/mecha_ai_interaction.dm:1
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Exosuits
-    [DmGeneratedStub]
-    public override DmTask<object> attack_ai(mob user = null)
-    {
-        Dm.Deferred("code/modules/vehicles/mecha/mecha_ai_interaction.dm:1", "attack_ai: an AI's control of an exosuit (the AI, not ported) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/modules/vehicles/mecha/mecha_ai_interaction.dm:40
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Exosuits
-    [DmGeneratedStub]
-    public override DmTask<object> transfer_ai(object interaction = null, mob user = null, mob_living_silicon_ai AI = null, obj_item_aicard card = null)
-    {
-        Dm.Deferred("code/modules/vehicles/mecha/mecha_ai_interaction.dm:40", "transfer_ai: an AI's control of an exosuit (the AI, not ported) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/modules/vehicles/mecha/mecha_ai_interaction.dm:111
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Exosuits
-    [DmGeneratedStub]
-    public virtual DmTask ai_enter_mech(mob_living_silicon_ai AI = null)
-    {
-        Dm.Deferred("code/modules/vehicles/mecha/mecha_ai_interaction.dm:111", "ai_enter_mech: an AI's control of an exosuit (the AI, not ported) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/vehicles/mecha/mecha_mob_interaction.dm:63
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Exosuits
-    [DmGeneratedStub]
-    public virtual DmTask<object> mmi_move_inside(obj_item_brain_processor brain_obj = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/vehicles/mecha/mecha_mob_interaction.dm:63", "mmi_move_inside: the MMI pilot (/obj/item/brain_processor, not ported) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/modules/vehicles/mecha/mecha_mob_interaction.dm:88
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Exosuits
-    [DmGeneratedStub]
-    public virtual DmTask<object> mmi_moved_inside(obj_item_brain_processor brain_obj = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/vehicles/mecha/mecha_mob_interaction.dm:88", "mmi_moved_inside: the MMI pilot (/obj/item/brain_processor, not ported) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/vehicles/mecha/medical/odysseus.dm:2
-public partial class obj_vehicle_sealed_mecha_odysseus
-{
-    // tg: code/modules/vehicles/mecha/medical/odysseus.dm:25
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Exosuits
-    [DmGeneratedStub]
-    public override DmTask<object> mmi_moved_inside(obj_item_brain_processor brain_obj = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/vehicles/mecha/medical/odysseus.dm:25", "mmi_moved_inside: the MMI pilot (/obj/item/brain_processor, not ported) (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 

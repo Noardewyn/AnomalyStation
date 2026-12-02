@@ -255,7 +255,6 @@ Dm.Deferred	396	code/modules/projectiles/guns/energy/kinetic_accelerator.dm:217	
 Dm.Deferred	397	code/modules/projectiles/projectile.dm:809	C	2D field of view: the first-person view is its own FOV (presentation)		fire: play_fov_effect, the field-of-view flash of a shot (the FOV component, not in the port)	src/Core/Tg/modules/projectiles/projectile.cs:826	
 Dm.Deferred	398	code/modules/projectiles/guns/ballistic/automatic.dm:90	A	bayonet_attachable is live: the rifles' bayonets	projectile components	add_bayonet_point: AddComponent(/datum/component/bayonet_attachable, ...), the bayonet mount (M10+)	src/Core/Tg/modules/projectiles/guns/ballistic/automatic.cs:32	LO19
 Dm.Deferred	399	code/modules/projectiles/guns/ballistic/automatic.dm:52	A	bayonet_attachable is live	projectile components	add_bayonet_point: AddComponent(/datum/component/bayonet_attachable, ...), the bayonet mount (M10+)	src/Core/Tg/modules/projectiles/guns/ballistic/automatic.cs:42	LO19
-Dm.Deferred	400	code/modules/projectiles/projectile/energy/stun.dm:155	A	mechs are live: the taser's mech equipment	mech leftovers	do_tase_with: a mecha's taser equipment (chassis power, ejecting, disabled equipment; mechs, M10+)	src/Core/Tg/modules/projectiles/projectile/energy/stun.cs:173	LO17
 Dm.Deferred	401	code/modules/jobs/job_types/_job.dm:388	B	3: jobs: playtime rewards		pre_equip: the veteran's playtime reward cloak (playtime and preferences, M10+)	src/Core/Tg/modules/jobs/job_types/_job.cs:137	
 Dm.Deferred	402	code/modules/jobs/job_types/prisoner.dm:77	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		post_equip: the prison tattoos (SSpersistence, /datum/component/tattoo)	src/Core/Tg/modules/jobs/job_types/prisoner.cs:75	
 Dm.Deferred	403	code/modules/jobs/job_types/station_trait/veteran_advisor.dm:57	B	3: quirks: paraplegic		after_spawn: the paraplegic quirk and its wheelchair wait for the quirks	src/Core/Tg/modules/jobs/job_types/station_trait/veteran_advisor.cs:47	
@@ -294,8 +293,8 @@ Dm.Deferred	466	code/modules/mob/living/carbon/human/human_update_icons.dm:441	C
 Dm.Deferred	467	code/modules/mob/living/carbon/human/death.dm:33	C	logs, statistics and profiling (rules 13)		death: the blackbox entry and the death logs (admins, M10+)	src/Core/Tg/modules/mob/living/carbon/human/death.cs:78	
 Dm.Deferred	468	code/modules/mob/living/carbon/human/death.dm:44	B	2: admin: SSlag_switch		death: the lag switch notice about ghost movement (ghosts, M10+)	src/Core/Tg/modules/mob/living/carbon/human/death.cs:82	
 Dm.Deferred	471	code/modules/mob/living/carbon/human/species_types/cerulean.dm:131	A	the wheelchair: the cerulean's	wheelchair	pre_equip_species_outfit: put_in_wheelchair, the wheelchair is not translated	src/Core/Tg/modules/mob/living/carbon/human/species_types/cerulean.cs:130	LO18
-Dm.Deferred	476	code/modules/mob/living/basic/bots/ed209/ed209.dm:58	A	riding is live: the ED-209	bot leftovers	Initialize: AddElement(ridable, ride_component): riding the ED-209 (datums/components/riding, section 109)	src/Core/Tg/modules/mob/living/basic/bots/ed209/ed209.cs:32	LO17
-Dm.Deferred	477	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:74	A	riding is live: the MULE's rider	bot leftovers	Initialize: AddElement(ridable, riding/creature/mulebot): the rider's offset on the platform (datums/components/riding, section 109)	src/Core/Tg/modules/mob/living/basic/bots/mulebot/mulebot.cs:79	LO17
+Dm.Deferred	476	code/modules/mob/living/basic/bots/ed209/ed209.dm:58	A	waits for the ED-209's riding component (riding/creature/ed_bot, inert; moved from LO17): riding the ED-209	bot leftovers	Initialize: AddElement(ridable, ride_component): riding the ED-209 (datums/components/riding, section 109)	src/Core/Tg/modules/mob/living/basic/bots/ed209/ed209.cs:32	LO18
+Dm.Deferred	477	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:74	A	waits for the MULE's riding component (riding/creature/mulebot, inert; moved from LO17): the MULE's rider	bot leftovers	Initialize: AddElement(ridable, riding/creature/mulebot): the rider's offset on the platform (datums/components/riding, section 109)	src/Core/Tg/modules/mob/living/basic/bots/mulebot/mulebot.cs:79	LO18
 Dm.Deferred	481	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:190	B	2: interface: achievements (SSachievements and its window; allowed by D359)		examine: the cleanboss achievement (awards)	src/Core/Tg/modules/mob/living/basic/bots/cleanbot/cleanbot.cs:182	
 Dm.Deferred	482	code/modules/mob/living/basic/bots/medbot/medbot.dm:478	B	4: antag: nuclear operatives' minimap		Initialize: the nuclear operatives' tactical map action and the minimap blip (nuke ops)	src/Core/Tg/modules/mob/living/basic/bots/medbot/medbot.cs:515	
 Dm.Deferred	483	code/modules/mob/living/basic/space_fauna/carp/carp.dm:232	B	2: minimap (tacmap implant; owner question vs D315); the bomb operator component is live since leftovers LO15		Initialize: Cayenne's tacmap implant (the nuclear operatives' minimap)	src/Core/Tg/modules/mob/living/basic/space_fauna/carp/carp.cs:214	
@@ -320,7 +319,6 @@ Dm.Deferred	505	code/modules/mob/living/basic/cult/constructs/_construct.dm:67	B
 Dm.Deferred	507	code/modules/mob/living/simple_animal/bot/bot_announcement.dm:197	C	the client's action bar draws no maptext (presentation)		apply_button_overlay: the line's prefix as maptext on the action button (the client's action bar draws no maptext)	src/Core/Tg/modules/mob/living/simple_animal/bot/bot_announcement.cs:252	
 Dm.Deferred	508	code/modules/mob/living/simple_animal/hostile/megafauna/legion.dm:114	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the small legion's eyes (DEVIATION DV12)	src/Core/Tg/modules/mob/living/simple_animal/hostile/megafauna/legion.cs:200	
 Dm.Deferred	509	code/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.dm:158	B	2: interface: achievements (SSachievements and its window; allowed by D359)		attackby: user.client?.give_award(/datum/award/achievement/jobs/frenching, user) (the achievements are not ported)	src/Core/Tg/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.cs:136	
-Dm.Deferred	510	code/modules/mob/living/silicon/ai/ai.dm:476	A	mechs are live: the AI's mech domination	mech leftovers	Topic ai_take_control: the AI's mech domination (the mechs are not ported)	src/Core/Tg/modules/mob/living/silicon/ai/ai.cs:668	LO17
 Dm.Deferred	512	code/modules/reagents/chemistry/equilibrium.dm:383	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		react_timestep: icon2html of the container in the chat line (the 3D client's chat is text: the chat icons)	src/Core/Tg/modules/reagents/chemistry/equilibrium.cs:447	
 Dm.Deferred	514	code/modules/reagents/chemistry/holder/reactions.dm:143	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		process: icon2html of the reacting container in the chat line (the 3D client's chat is text: the chat icons)	src/Core/Tg/modules/reagents/chemistry/holder/reactions.cs:211	
 Dm.Deferred	515	code/modules/reagents/chemistry/holder/reactions.dm:204	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		force_stop_reacting: icon2html of the container in the chat line (the 3D client's chat is text: the chat icons)	src/Core/Tg/modules/reagents/chemistry/holder/reactions.cs:286	
@@ -650,13 +648,6 @@ live-partial	320	/obj/machinery/conveyor_switch vv_edit_var	B	2: admin: view var
 live-partial	321	/datum/team/cult set_blood_target	B	4: antag: cult		the blood cult's target (the cult, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	322	/obj/vehicle/sealed/mecha ninjadrain_act	B	4: antag: ninja		the ninja's drain (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	323	/obj/vehicle/sealed/mecha ninjadrain_charge	B	4: antag: ninja		the ninja's drain (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	324	/obj/vehicle/sealed/mecha attack_ai	A	the AI is live (SI4): the AI in an exosuit	mech leftovers	an AI's control of an exosuit (the AI, not ported)	src/Core/Tg/Generated/LivePartial	LO17
-live-partial	325	/obj/vehicle/sealed/mecha transfer_ai	A	the AI is live: the AI in an exosuit	mech leftovers	an AI's control of an exosuit (the AI, not ported)	src/Core/Tg/Generated/LivePartial	LO17
-live-partial	326	/obj/vehicle/sealed/mecha ai_enter_mech	A	the AI is live	mech leftovers	an AI's control of an exosuit (the AI, not ported)	src/Core/Tg/Generated/LivePartial	LO17
-live-partial	327	/obj/vehicle/sealed/mecha mmi_move_inside	A	the MMI and brain processors are live: the MMI pilot	mech leftovers	the MMI pilot (/obj/item/brain_processor, not ported)	src/Core/Tg/Generated/LivePartial	LO17
-live-partial	328	/obj/vehicle/sealed/mecha mmi_moved_inside	A	the MMI pilot	mech leftovers	the MMI pilot (/obj/item/brain_processor, not ported)	src/Core/Tg/Generated/LivePartial	LO17
-live-partial	329	/obj/vehicle/sealed/mecha/odysseus mmi_moved_inside	A	the MMI pilot	mech leftovers	the MMI pilot (/obj/item/brain_processor, not ported)	src/Core/Tg/Generated/LivePartial	LO17
-live-partial	330	/obj/structure/mecha_wreckage transfer_ai	A	the AI is live: recovering it from a wreck	mech leftovers	an AI's recovery from the wreck (the AI, not ported)	src/Core/Tg/Generated/LivePartial	LO17
 live-partial	331	/obj/machinery/elevator_control_panel ninjadrain_act	B	4: antag: ninja		the ninja's hack (the ninja, not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	334	/obj/machinery/ai_law_rack vv_edit_var	B	2: admin: view variables		admin variable editing (the variable editor is not ported, D275)	src/Core/Tg/Generated/LivePartial	
 live-partial	335	/mob/living/silicon/robot ninjadrain_act	B	4: antag: ninja		the space ninja's drain (antagonists, after the core version)	src/Core/Tg/Generated/LivePartial	
@@ -975,7 +966,6 @@ not-translated s54		`code/modules/reagents/reagent_containers/syringes.dm:29`	SI
 not-translated s54		`code/modules/reagents/reagent_containers/pill.dm:401`	SITE	pill.dm:401 site (maintenance pill score)				
 not-translated s54		`code/modules/reagents/reagent_containers/spray.dm:144`, `:147`	B	2: verb panel/right-click verb menu (Empty Spray Bottle verb; spray empty proc translated)				
 not-translated s54		`effects_chemspray.dm` (`blob_act`)	B	4: blob (the chem puff's blob_act); the suicide_acts are translated (LO9); the freezer air, the DNA syringe gun and phlogiston's spark are live				
-not-translated s54		`code/modules/projectiles/ammunition/special/syringe.dm:35`	A	mech syringe gun ready_proj still NotTranslated; mechs ported	mech syringe gun		ammunition/special/syringe.dm:35; modules/projectiles/ammunition/special/syringe.cs	LO17
 not-translated s55		`code/game/data_huds.dm:490-513`	C	no caller: the /image procs serve only a human's wide sprites (human_update_icons.dm:980, a C row); the atom's read IconSizes since LO1	image visual size		data_huds.dm:490-513; game/data_huds.cs	
 not-translated s55		the tests	B	4: antagonists' and event outfits in outfit_sanity (tests)				
 not-translated s56		`__HELPERS/hallucinations.dm:172`, `:225`, `:238`	B	2: admin tooling (hallucination debug pickers, tgui)				
@@ -1268,12 +1258,9 @@ not-translated s120		chem_recipe_debug.dm (/obj/machinery/chem_recipe_debug, Che
 not-translated s120		the reagents' own procs (chemistry/reagents/*.dm: the few inert ones left are ro	B	4: the blob's reagents (blob) and heretic_rust (the heretic, D333) are the only inert reagents left; romerol came with LO8	reagent effects		chemistry/reagents/*.dm; Generated	
 not-translated s120		ui_data.dm window (Reagents/index.tsx)	C	BYOND verb (wiki button); window state by design				
 not-translated s120		Thermometer.jsx	C	BYOND winset (window transparency)				
-not-translated s140		mecha_ai_interaction.dm (attack_ai, transfer_ai, ai_enter_mech), mecha_wreckage.	A	mechs and the AI are live; attack_ai, transfer_ai, ai_enter_mech are live-partial stubs	mech AI control		mecha_ai_interaction.dm:1-111, mecha_wreckage.dm:103; Generated/LivePartial	LO17
-not-translated s140		mecha_mob_interaction.dm:63-110 (mmi_move_inside, mmi_moved_inside), odysseus.dm	A	/obj/item/brain_processor live; mmi_move_inside, mmi_moved_inside stubs	mech MMI pilot		mecha_mob_interaction.dm:63-110, odysseus.dm:25; Generated/LivePartial	LO17
 not-translated s140		modules_ninja.dm:464-480	B	4: antag: ninja				
 not-translated s140		gygax.dm:78, honker.dm:61, marauder.dm:196 (add_minimap_blip)	B	2: minimap (blips)				
 not-translated s140		marauder.dm:131 (view_size.setTo(4.5))	C	DV358: tile view size has no first-person counterpart				
-not-translated s140		mecha_construction_paths.dm	A	mechs ported; chassis construction from parts (mecha_construction_paths.dm) left	mech construction		mecha_construction_paths.dm; vehicles/mecha/mecha_construction_paths.cs	LO17
 not-translated s141		status_display.dm greenscreen types (greenscreen_location_indicator, greenscreen	A	greenscreen effects live (greenscreen_location_indicator); the captain-caster camera came with the brig timers' campaign	greenscreen		status_display.dm greenscreen; status_display.cs	LO20
 not-translated s141		status_display.dm send_status_display_alert, post_status sources	A	/atom/movable/virtualspeaker is full now; the display signal's source can be one	virtual speaker		status_display.dm send_status_display_alert, post_status; status_display.cs	LO20
 not-translated s142		datums/votes/map_vote.dm, controllers/subsystem/map_vote.dm	B	3: round: map rotation and map vote (loadmaplist)				
@@ -1347,7 +1334,6 @@ not-translated s160		basic/drone/_drone.dm:213	SITE
 not-translated s160		basic/drone/drones_as_items.dm:42	SITE					
 not-translated s161		robot/robot.dm make_scottish, claymore.dm (the highlander robot claymore)	B	2: admin verbs (highlander)				
 not-translated s162		malf_ai_module_picker.dm:113	C	statistics: SSblackbox				
-not-translated s162		malf_ai_modules.dm:924	A	mechs and malf AI live; mech domination (can_dominate_mechs, ai_enter_mech stubs)	mech AI control		malf_ai_modules.dm:924, mecha_ai_interaction.dm:111; Generated/LivePartial	LO17
 not-translated s163		code/modules/transport/tram/tram_controller.dm:765	C	3D sound placed by the client (threed_sound not needed)				
 not-translated s163		code/modules/transport/admin.dm	B	2: admin verbs (tram reset)				
 not-translated s163		the emissive overlays of the cabinet, the rectifier, the controls, the signs, th	C	DV12: emissives				
@@ -1448,7 +1434,6 @@ not-translated s194		autolathe.dm:349-353	SITE
 not-translated s194		_production.dm:458, autolathe.dm:448	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s194		_production.dm:238-256, autolathe.dm:142-184	C	DV44: the client's own design sheet				
 not-translated s195		types/ordnance.dm	A	scientific papers, doppler array and the NT Frontier app are live (OR1); recheck the ordnance experiments' completion	ordnance experiments		experisci/experiment/types/ordnance.dm; experiment/types/ordnance.cs	LO20
-not-translated s195		random_scanning.dm:33	A	mech construction paths (TRAIT_MECHA_CREATED_NORMALLY) not ported, mechs live	mech construction		random_scanning.dm:33, mecha_construction_paths.dm:35; random_scanning.cs	LO17
 not-translated s196		mod/modules/modules_ninja.dm:346-382	B	4: antag: ninja				
 not-translated s196		mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm	B	3: offstation: space ruins (old station)				
 not-translated s196		rdconsole.dm:202, programs/techweb.dm:40	C	DV44: the client's own spritesheets				

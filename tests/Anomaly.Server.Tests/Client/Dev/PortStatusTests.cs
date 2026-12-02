@@ -63,7 +63,7 @@ public class PortStatusTests
         _out.WriteLine($"{index.TypeCount} types in {watch.ElapsedMilliseconds} ms");
         Assert.True(index.TypeCount > 40000);
 
-        Assert.Equal(PortLevel.Red, index.Of("/obj/vehicle/sealed/mecha/ripley").Level); // inert at the index's commit (the vending machines were the example until S2, the holopad until silicons SI4)
+        Assert.Equal(PortLevel.Red, index.Of("/obj/item/spellbook").Level); // inert at the index's commit, the wizard's (the vending machines were the example until S2, the holopad until silicons SI4, the Ripley until its AI and MMI pilots)
         // the extinguisher cabinet was the example until gaps ST5 translated its attack_tk, the linen bin until the world's screentips, the
         // bedsheet until the items' screentips
         PortReport photo = index.Of("/obj/item/photo");

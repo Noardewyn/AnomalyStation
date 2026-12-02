@@ -29,5 +29,13 @@ public partial class obj_vehicle_sealed_mecha_odysseus : obj_vehicle_sealed_mech
         return await base.remove_occupant(M);
     }
 
-    // mmi_moved_inside (odysseus.dm:25) comes with the MMI: see docs/ai/specs/not-translated.md
+    // tg: code/modules/vehicles/mecha/medical/odysseus.dm:25
+    public override async DmTask<object> mmi_moved_inside(obj_item_brain_processor brain_obj = null, mob user = null)
+    {
+        object dot = await base.mmi_moved_inside(brain_obj, user);
+        if (!Dm.truthy(dot) || brain_obj.brainmob == null)
+            return dot;
+        ADD_TRAIT(brain_obj.brainmob, TRAIT_MEDICAL_HUD, VEHICLE_TRAIT);
+        return dot;
+    }
 }

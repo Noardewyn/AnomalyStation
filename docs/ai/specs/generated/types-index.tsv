@@ -18194,63 +18194,63 @@ proc	/datum/component/connect_range	handle_tracked_qdel	code/datums/components/c
 proc	/datum/component/connect_range	update_signals	code/datums/components/connect_range.dm:73	target,old_loc	yes	full	proc root
 proc	/datum/component/connect_range	unregister_signals	code/datums/components/connect_range.dm:100	location,remove_from	yes	full	proc root
 proc	/datum/component/connect_range	on_moved	code/datums/components/connect_range.dm:114	movable,old_loc	yes	full	proc root
-type	/datum/component/construction	/datum/component	code/datums/components/construction.dm:2	inert	datum_component_construction	0	0
-proc	/datum/component/construction	Initialize	code/datums/components/construction.dm:7		no	-	proc
-proc	/datum/component/construction	examine	code/datums/components/construction.dm:15	source,user,examine_list	no	-	proc root
-proc	/datum/component/construction	on_step	code/datums/components/construction.dm:21		no	-	proc root
-proc	/datum/component/construction	action	code/datums/components/construction.dm:27	source,I,user	no	-	proc root
-proc	/datum/component/construction	update_index	code/datums/components/construction.dm:33	diff	no	-	proc root
-proc	/datum/component/construction	check_step	code/datums/components/construction.dm:37	I,user	no	-	proc root
-proc	/datum/component/construction	is_right_key	code/datums/components/construction.dm:44	I	no	-	proc root
-proc	/datum/component/construction	check_used_item	code/datums/components/construction.dm:52	I,key	no	-	proc root
-proc	/datum/component/construction	custom_action	code/datums/components/construction.dm:64	I,user,diff	no	-	proc root
-proc	/datum/component/construction	spawn_result	code/datums/components/construction.dm:110		no	-	proc root
-proc	/datum/component/construction	update_parent	code/datums/components/construction.dm:120	step_index	no	-	proc root
-proc	/datum/component/construction	drop_location	code/datums/components/construction.dm:130		no	-	proc root
-type	/datum/component/construction/unordered	/datum/component/construction	code/datums/components/construction.dm:139	inert	datum_component_construction_unordered	0	0
-proc	/datum/component/construction/unordered	check_step	code/datums/components/construction.dm:139	I,user	no	-	proc
-proc	/datum/component/construction/unordered	on_step	code/datums/components/construction.dm:147		no	-	proc
-proc	/datum/component/construction/unordered	update_parent	code/datums/components/construction.dm:153	steps_left	no	-	proc
-proc	/datum/component/construction/unordered	custom_action	code/datums/components/construction.dm:156	I,user,typepath	no	-	proc
-type	/datum/component/construction/unordered/mecha_chassis	/datum/component/construction/unordered	code/modules/vehicles/mecha/mecha_construction_paths.dm:72	inert	datum_component_construction_unordered_mecha_chassis	0	0
-proc	/datum/component/construction/unordered/mecha_chassis	custom_action	code/modules/vehicles/mecha/mecha_construction_paths.dm:72	I,user,typepath	no	-	proc
-proc	/datum/component/construction/unordered/mecha_chassis	spawn_result	code/modules/vehicles/mecha/mecha_construction_paths.dm:80		no	-	proc
-type	/datum/component/construction/unordered/mecha_chassis/ripley	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:358	inert	datum_component_construction_unordered_mecha_chassis_ripley	0	0
-type	/datum/component/construction/unordered/mecha_chassis/gygax	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:401	inert	datum_component_construction_unordered_mecha_chassis_gygax	0	0
-type	/datum/component/construction/unordered/mecha_chassis/clarke	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:432	inert	datum_component_construction_unordered_mecha_chassis_clarke	0	0
-type	/datum/component/construction/unordered/mecha_chassis/honker	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:494	inert	datum_component_construction_unordered_mecha_chassis_honker	0	0
-type	/datum/component/construction/unordered/mecha_chassis/durand	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:625	inert	datum_component_construction_unordered_mecha_chassis_durand	0	0
-type	/datum/component/construction/unordered/mecha_chassis/phazon	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:651	inert	datum_component_construction_unordered_mecha_chassis_phazon	0	0
-type	/datum/component/construction/unordered/mecha_chassis/savannah_ivanov	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:793	inert	datum_component_construction_unordered_mecha_chassis_savannah_ivanov	0	0
-type	/datum/component/construction/unordered/mecha_chassis/odysseus	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:819	inert	datum_component_construction_unordered_mecha_chassis_odysseus	0	0
-type	/datum/component/construction/mecha	/datum/component/construction	code/modules/vehicles/mecha/mecha_construction_paths.dm:3	inert	datum_component_construction_mecha	0	0
-proc	/datum/component/construction/mecha	spawn_result	code/modules/vehicles/mecha/mecha_construction_paths.dm:25		no	-	proc
-proc	/datum/component/construction/mecha	get_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:41		no	-	proc root
-proc	/datum/component/construction/mecha	Initialize	code/modules/vehicles/mecha/mecha_construction_paths.dm:68		no	-	proc
-proc	/datum/component/construction/mecha	get_frame_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:88		no	-	proc root
-proc	/datum/component/construction/mecha	get_circuit_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:121		no	-	proc root
-proc	/datum/component/construction/mecha	get_circuit_weapon_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:157		no	-	proc root
-proc	/datum/component/construction/mecha	get_stockpart_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:182		no	-	proc root
-proc	/datum/component/construction/mecha	get_inner_plating_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:251		no	-	proc root
-proc	/datum/component/construction/mecha	get_outer_plating_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:295		no	-	proc root
-proc	/datum/component/construction/mecha	custom_action	code/modules/vehicles/mecha/mecha_construction_paths.dm:338	I,user,diff	no	-	proc
-type	/datum/component/construction/mecha/ripley	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:368	inert	datum_component_construction_mecha_ripley	0	0
-proc	/datum/component/construction/mecha/ripley	get_outer_plating_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:380		no	-	proc
-type	/datum/component/construction/mecha/gygax	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:412	inert	datum_component_construction_mecha_gygax	0	0
-proc	/datum/component/construction/mecha/gygax	action	code/modules/vehicles/mecha/mecha_construction_paths.dm:425	source,used_atom,user	no	-	proc
-type	/datum/component/construction/mecha/clarke	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:441	inert	datum_component_construction_mecha_clarke	0	0
-proc	/datum/component/construction/mecha/clarke	get_frame_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:453		no	-	proc
-type	/datum/component/construction/mecha/honker	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:505	inert	datum_component_construction_mecha_honker	0	0
-proc	/datum/component/construction/mecha/honker	get_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:604		no	-	proc
-proc	/datum/component/construction/mecha/honker	update_parent	code/modules/vehicles/mecha/mecha_construction_paths.dm:608	step_index	no	-	proc
-proc	/datum/component/construction/mecha/honker	custom_action	code/modules/vehicles/mecha/mecha_construction_paths.dm:615	I,user,diff	no	-	proc
-type	/datum/component/construction/mecha/durand	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:636	inert	datum_component_construction_mecha_durand	0	0
-type	/datum/component/construction/mecha/phazon	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:662	inert	datum_component_construction_mecha_phazon	0	0
-proc	/datum/component/construction/mecha/phazon	custom_action	code/modules/vehicles/mecha/mecha_construction_paths.dm:677	I,user,diff	no	-	proc
-proc	/datum/component/construction/mecha/phazon	get_stockpart_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:687		no	-	proc
-proc	/datum/component/construction/mecha/phazon	get_outer_plating_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:778		no	-	proc
-type	/datum/component/construction/mecha/savannah_ivanov	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:804	inert	datum_component_construction_mecha_savannah_ivanov	0	0
-type	/datum/component/construction/mecha/odysseus	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:830	inert	datum_component_construction_mecha_odysseus	0	0
+type	/datum/component/construction	/datum/component	code/datums/components/construction.dm:2	live	datum_component_construction	1	0
+proc	/datum/component/construction	Initialize	code/datums/components/construction.dm:7		yes	full	proc
+proc	/datum/component/construction	examine	code/datums/components/construction.dm:15	source,user,examine_list	yes	full	proc root
+proc	/datum/component/construction	on_step	code/datums/components/construction.dm:21		yes	full	proc root
+proc	/datum/component/construction	action	code/datums/components/construction.dm:27	source,I,user	yes	full	proc root
+proc	/datum/component/construction	update_index	code/datums/components/construction.dm:33	diff	yes	full	proc root
+proc	/datum/component/construction	check_step	code/datums/components/construction.dm:37	I,user	yes	full	proc root
+proc	/datum/component/construction	is_right_key	code/datums/components/construction.dm:44	I	yes	full	proc root
+proc	/datum/component/construction	check_used_item	code/datums/components/construction.dm:52	I,key	yes	full	proc root
+proc	/datum/component/construction	custom_action	code/datums/components/construction.dm:64	I,user,diff	yes	full	proc root
+proc	/datum/component/construction	spawn_result	code/datums/components/construction.dm:110		yes	full	proc root
+proc	/datum/component/construction	update_parent	code/datums/components/construction.dm:120	step_index	yes	full	proc root
+proc	/datum/component/construction	drop_location	code/datums/components/construction.dm:130		yes	full	proc root
+type	/datum/component/construction/unordered	/datum/component/construction	code/datums/components/construction.dm:139	live	datum_component_construction_unordered	1	0
+proc	/datum/component/construction/unordered	check_step	code/datums/components/construction.dm:139	I,user	yes	full	proc
+proc	/datum/component/construction/unordered	on_step	code/datums/components/construction.dm:147		yes	full	proc
+proc	/datum/component/construction/unordered	update_parent	code/datums/components/construction.dm:153	steps_left	yes	full	proc
+proc	/datum/component/construction/unordered	custom_action	code/datums/components/construction.dm:156	I,user,typepath	yes	full	proc
+type	/datum/component/construction/unordered/mecha_chassis	/datum/component/construction/unordered	code/modules/vehicles/mecha/mecha_construction_paths.dm:72	live	datum_component_construction_unordered_mecha_chassis	1	0
+proc	/datum/component/construction/unordered/mecha_chassis	custom_action	code/modules/vehicles/mecha/mecha_construction_paths.dm:72	I,user,typepath	yes	full	proc
+proc	/datum/component/construction/unordered/mecha_chassis	spawn_result	code/modules/vehicles/mecha/mecha_construction_paths.dm:80		yes	full	proc
+type	/datum/component/construction/unordered/mecha_chassis/ripley	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:358	live	datum_component_construction_unordered_mecha_chassis_ripley	0	0
+type	/datum/component/construction/unordered/mecha_chassis/gygax	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:401	live	datum_component_construction_unordered_mecha_chassis_gygax	0	0
+type	/datum/component/construction/unordered/mecha_chassis/clarke	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:432	live	datum_component_construction_unordered_mecha_chassis_clarke	0	0
+type	/datum/component/construction/unordered/mecha_chassis/honker	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:494	live	datum_component_construction_unordered_mecha_chassis_honker	0	0
+type	/datum/component/construction/unordered/mecha_chassis/durand	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:625	live	datum_component_construction_unordered_mecha_chassis_durand	0	0
+type	/datum/component/construction/unordered/mecha_chassis/phazon	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:651	live	datum_component_construction_unordered_mecha_chassis_phazon	0	0
+type	/datum/component/construction/unordered/mecha_chassis/savannah_ivanov	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:793	live	datum_component_construction_unordered_mecha_chassis_savannah_ivanov	0	0
+type	/datum/component/construction/unordered/mecha_chassis/odysseus	/datum/component/construction/unordered/mecha_chassis	code/modules/vehicles/mecha/mecha_construction_paths.dm:819	live	datum_component_construction_unordered_mecha_chassis_odysseus	0	0
+type	/datum/component/construction/mecha	/datum/component/construction	code/modules/vehicles/mecha/mecha_construction_paths.dm:3	live	datum_component_construction_mecha	1	0
+proc	/datum/component/construction/mecha	spawn_result	code/modules/vehicles/mecha/mecha_construction_paths.dm:25		yes	full	proc
+proc	/datum/component/construction/mecha	get_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:41		yes	full	proc root
+proc	/datum/component/construction/mecha	Initialize	code/modules/vehicles/mecha/mecha_construction_paths.dm:68		yes	full	proc
+proc	/datum/component/construction/mecha	get_frame_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:88		yes	full	proc root
+proc	/datum/component/construction/mecha	get_circuit_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:121		yes	full	proc root
+proc	/datum/component/construction/mecha	get_circuit_weapon_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:157		yes	full	proc root
+proc	/datum/component/construction/mecha	get_stockpart_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:182		yes	full	proc root
+proc	/datum/component/construction/mecha	get_inner_plating_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:251		yes	full	proc root
+proc	/datum/component/construction/mecha	get_outer_plating_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:295		yes	full	proc root
+proc	/datum/component/construction/mecha	custom_action	code/modules/vehicles/mecha/mecha_construction_paths.dm:338	I,user,diff	yes	full	proc
+type	/datum/component/construction/mecha/ripley	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:368	live	datum_component_construction_mecha_ripley	1	0
+proc	/datum/component/construction/mecha/ripley	get_outer_plating_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:380		yes	full	proc
+type	/datum/component/construction/mecha/gygax	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:412	live	datum_component_construction_mecha_gygax	1	0
+proc	/datum/component/construction/mecha/gygax	action	code/modules/vehicles/mecha/mecha_construction_paths.dm:425	source,used_atom,user	yes	full	proc
+type	/datum/component/construction/mecha/clarke	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:441	live	datum_component_construction_mecha_clarke	1	0
+proc	/datum/component/construction/mecha/clarke	get_frame_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:453		yes	full	proc
+type	/datum/component/construction/mecha/honker	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:505	live	datum_component_construction_mecha_honker	1	0
+proc	/datum/component/construction/mecha/honker	get_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:604		yes	full	proc
+proc	/datum/component/construction/mecha/honker	update_parent	code/modules/vehicles/mecha/mecha_construction_paths.dm:608	step_index	yes	full	proc
+proc	/datum/component/construction/mecha/honker	custom_action	code/modules/vehicles/mecha/mecha_construction_paths.dm:615	I,user,diff	yes	full	proc
+type	/datum/component/construction/mecha/durand	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:636	live	datum_component_construction_mecha_durand	0	0
+type	/datum/component/construction/mecha/phazon	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:662	live	datum_component_construction_mecha_phazon	1	0
+proc	/datum/component/construction/mecha/phazon	custom_action	code/modules/vehicles/mecha/mecha_construction_paths.dm:677	I,user,diff	yes	full	proc
+proc	/datum/component/construction/mecha/phazon	get_stockpart_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:687		yes	full	proc
+proc	/datum/component/construction/mecha/phazon	get_outer_plating_steps	code/modules/vehicles/mecha/mecha_construction_paths.dm:778		yes	full	proc
+type	/datum/component/construction/mecha/savannah_ivanov	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:804	live	datum_component_construction_mecha_savannah_ivanov	0	0
+type	/datum/component/construction/mecha/odysseus	/datum/component/construction/mecha	code/modules/vehicles/mecha/mecha_construction_paths.dm:830	live	datum_component_construction_mecha_odysseus	0	0
 type	/datum/component/convey	/datum/component	code/datums/components/conveyor_movement.dm:6	live	datum_component_convey	1	0
 proc	/datum/component/convey	Initialize	code/datums/components/conveyor_movement.dm:10	direction,speed,start_delay	yes	full	proc
 proc	/datum/component/convey	should_move	code/datums/components/conveyor_movement.dm:24	source	yes	full	proc root
@@ -78727,7 +78727,7 @@ type	/obj/item/ammo_casing/p50/penetrator	/obj/item/ammo_casing/p50	code/modules
 type	/obj/item/ammo_casing/p50/marksman	/obj/item/ammo_casing/p50	code/modules/projectiles/ammunition/ballistic/sniper.dm:33	live	obj_item_ammo_casing_p50_marksman	0	0
 type	/obj/item/ammo_casing/mm20x138	/obj/item/ammo_casing	code/modules/projectiles/ammunition/ballistic/sniper.dm:40	live	obj_item_ammo_casing_mm20x138	0	0
 type	/obj/item/ammo_casing/syringegun	/obj/item/ammo_casing	code/modules/projectiles/ammunition/special/syringe.dm:2	live	obj_item_ammo_casing_syringegun	1	0
-proc	/obj/item/ammo_casing/syringegun	ready_proj	code/modules/projectiles/ammunition/special/syringe.dm:9	target,user,quiet,zone_override	yes	partial	proc
+proc	/obj/item/ammo_casing/syringegun	ready_proj	code/modules/projectiles/ammunition/special/syringe.dm:9	target,user,quiet,zone_override	yes	full	proc
 proc	/obj/item/ammo_casing/syringegun	insert_syringe	code/modules/projectiles/ammunition/special/syringe.dm:45	syringe	yes	full	proc root
 type	/obj/item/ammo_casing/chemgun	/obj/item/ammo_casing	code/modules/projectiles/ammunition/special/syringe.dm:53	live	obj_item_ammo_casing_chemgun	1	0
 proc	/obj/item/ammo_casing/chemgun	ready_proj	code/modules/projectiles/ammunition/special/syringe.dm:58	target,user,quiet,zone_override	yes	full	proc
@@ -106354,7 +106354,7 @@ proc	/obj/structure/mecha_wreckage	examine	code/modules/vehicles/mecha/mecha_wre
 proc	/obj/structure/mecha_wreckage	welder_act	code/modules/vehicles/mecha/mecha_wreckage.dm:64	user,I	yes	full	proc
 proc	/obj/structure/mecha_wreckage	wirecutter_act	code/modules/vehicles/mecha/mecha_wreckage.dm:82	user,I	yes	full	proc
 proc	/obj/structure/mecha_wreckage	crowbar_act	code/modules/vehicles/mecha/mecha_wreckage.dm:92	user,I	yes	full	proc
-proc	/obj/structure/mecha_wreckage	transfer_ai	code/modules/vehicles/mecha/mecha_wreckage.dm:103	interaction,user,ai_mob,card	stub	deferred	proc
+proc	/obj/structure/mecha_wreckage	transfer_ai	code/modules/vehicles/mecha/mecha_wreckage.dm:103	interaction,user,ai_mob,card	yes	full	proc
 type	/obj/structure/mecha_wreckage/gygax	/obj/structure/mecha_wreckage	code/modules/vehicles/mecha/mecha_wreckage.dm:124	live	obj_structure_mecha_wreckage_gygax	0	0
 type	/obj/structure/mecha_wreckage/gygax/dark	/obj/structure/mecha_wreckage/gygax	code/modules/vehicles/mecha/mecha_wreckage.dm:137	live	obj_structure_mecha_wreckage_gygax_dark	0	0
 type	/obj/structure/mecha_wreckage/marauder	/obj/structure/mecha_wreckage	code/modules/vehicles/mecha/mecha_wreckage.dm:142	live	obj_structure_mecha_wreckage_marauder	0	0
@@ -107319,9 +107319,9 @@ proc	/obj/vehicle/sealed/mecha	toggle_lights	code/modules/vehicles/mecha/_mecha.
 proc	/obj/vehicle/sealed/mecha	melee_attack_effect	code/modules/vehicles/mecha/_mecha.dm:952	victim,heavy	yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	generate_action_type	code/modules/vehicles/mecha/mecha_actions.dm:3		yes	full	proc
 proc	/obj/vehicle/sealed/mecha	toggle_strafe	code/modules/vehicles/mecha/mecha_actions.dm:110		yes	full	proc root
-proc	/obj/vehicle/sealed/mecha	attack_ai	code/modules/vehicles/mecha/mecha_ai_interaction.dm:1	user	stub	deferred	proc
-proc	/obj/vehicle/sealed/mecha	transfer_ai	code/modules/vehicles/mecha/mecha_ai_interaction.dm:40	interaction,user,AI,card	stub	deferred	proc
-proc	/obj/vehicle/sealed/mecha	ai_enter_mech	code/modules/vehicles/mecha/mecha_ai_interaction.dm:111	AI	stub	deferred	proc root
+proc	/obj/vehicle/sealed/mecha	attack_ai	code/modules/vehicles/mecha/mecha_ai_interaction.dm:1	user	yes	full	proc
+proc	/obj/vehicle/sealed/mecha	transfer_ai	code/modules/vehicles/mecha/mecha_ai_interaction.dm:40	interaction,user,AI,card	yes	full	proc
+proc	/obj/vehicle/sealed/mecha	ai_enter_mech	code/modules/vehicles/mecha/mecha_ai_interaction.dm:111	AI	yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	get_armour_facing	code/modules/vehicles/mecha/mecha_damage.dm:17	relative_dir	yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	try_deal_internal_damage	code/modules/vehicles/mecha/mecha_damage.dm:26	damage	yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	try_repair_int_damage	code/modules/vehicles/mecha/mecha_damage.dm:38	user,flag_to_heal	yes	full	proc root
@@ -107352,7 +107352,7 @@ proc	/obj/vehicle/sealed/mecha	atmos_expose	code/modules/vehicles/mecha/mecha_de
 proc	/obj/vehicle/sealed/mecha	fire_act	code/modules/vehicles/mecha/mecha_defense.dm:215		yes	full	proc
 proc	/obj/vehicle/sealed/mecha	item_interaction_secondary	code/modules/vehicles/mecha/mecha_defense.dm:224	user,tool,modifiers	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	attackby	code/modules/vehicles/mecha/mecha_defense.dm:230	weapon,user,modifiers,attack_modifiers	yes	full	proc
-proc	/obj/vehicle/sealed/mecha	item_interaction	code/modules/vehicles/mecha/mecha_defense.dm:241	user,tool,modifiers	yes	partial	proc
+proc	/obj/vehicle/sealed/mecha	item_interaction	code/modules/vehicles/mecha/mecha_defense.dm:241	user,tool,modifiers	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	try_insert_part	code/modules/vehicles/mecha/mecha_defense.dm:284	tool,user	yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	attacked_by	code/modules/vehicles/mecha/mecha_defense.dm:351	attacking_item,user,modifiers,attack_modifiers	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	attack_generic	code/modules/vehicles/mecha/mecha_defense.dm:371	user,damage_amount,damage_type,damage_flag,effects,armor_penetration	yes	full	proc
@@ -107366,7 +107366,7 @@ proc	/obj/vehicle/sealed/mecha	narsie_act	code/modules/vehicles/mecha/mecha_defe
 proc	/obj/vehicle/sealed/mecha	do_attack_animation	code/modules/vehicles/mecha/mecha_defense.dm:489	A,visual_effect_icon,used_item,no_effect	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	ammo_resupply	code/modules/vehicles/mecha/mecha_defense.dm:498	ammo,user,fail_chat_override	yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	upgrade_rcd	code/modules/vehicles/mecha/mecha_defense.dm:564	rcd_upgrade,user	yes	full	proc root
-proc	/obj/vehicle/sealed/mecha	atom_destruction	code/modules/vehicles/mecha/mecha_defense.dm:571		yes	partial	proc
+proc	/obj/vehicle/sealed/mecha	atom_destruction	code/modules/vehicles/mecha/mecha_defense.dm:571		yes	full	proc
 proc	/obj/vehicle/sealed/mecha	has_charge	code/modules/vehicles/mecha/mecha_helpers.dm:4	amount	yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	get_charge	code/modules/vehicles/mecha/mecha_helpers.dm:7		yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	use_energy	code/modules/vehicles/mecha/mecha_helpers.dm:10	amount	yes	full	proc root
@@ -107376,12 +107376,12 @@ proc	/obj/vehicle/sealed/mecha	retrieve_access	code/modules/vehicles/mecha/mecha
 proc	/obj/vehicle/sealed/mecha	mob_try_enter	code/modules/vehicles/mecha/mecha_mob_interaction.dm:1	M	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	enter_checks	code/modules/vehicles/mecha/mecha_mob_interaction.dm:22	M	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	moved_inside	code/modules/vehicles/mecha/mecha_mob_interaction.dm:45	newoccupant	yes	full	proc root
-proc	/obj/vehicle/sealed/mecha	mmi_move_inside	code/modules/vehicles/mecha/mecha_mob_interaction.dm:63	brain_obj,user	stub	deferred	proc root
-proc	/obj/vehicle/sealed/mecha	mmi_moved_inside	code/modules/vehicles/mecha/mecha_mob_interaction.dm:88	brain_obj,user	stub	deferred	proc root
-proc	/obj/vehicle/sealed/mecha	mob_exit	code/modules/vehicles/mecha/mecha_mob_interaction.dm:114	M,silent,randomstep,forced	yes	partial	proc
+proc	/obj/vehicle/sealed/mecha	mmi_move_inside	code/modules/vehicles/mecha/mecha_mob_interaction.dm:63	brain_obj,user	yes	full	proc root
+proc	/obj/vehicle/sealed/mecha	mmi_moved_inside	code/modules/vehicles/mecha/mecha_mob_interaction.dm:88	brain_obj,user	yes	full	proc root
+proc	/obj/vehicle/sealed/mecha	mob_exit	code/modules/vehicles/mecha/mecha_mob_interaction.dm:114	M,silent,randomstep,forced	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	add_occupant	code/modules/vehicles/mecha/mecha_mob_interaction.dm:178	driver,control_flags	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	remove_occupant	code/modules/vehicles/mecha/mecha_mob_interaction.dm:186	driver	yes	full	proc
-proc	/obj/vehicle/sealed/mecha	container_resist_act	code/modules/vehicles/mecha/mecha_mob_interaction.dm:201	user	yes	partial	proc
+proc	/obj/vehicle/sealed/mecha	container_resist_act	code/modules/vehicles/mecha/mecha_mob_interaction.dm:201	user	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	setDir	code/modules/vehicles/mecha/mecha_movement.dm:2	newdir	yes	full	proc
 proc	/obj/vehicle/sealed/mecha	on_move	code/modules/vehicles/mecha/mecha_movement.dm:8		yes	full	proc root
 proc	/obj/vehicle/sealed/mecha	collect_ore	code/modules/vehicles/mecha/mecha_movement.dm:15		yes	full	proc root
@@ -107462,7 +107462,7 @@ proc	/obj/vehicle/sealed/mecha/savannah_ivanov	can_interact_with	code/modules/ve
 type	/obj/vehicle/sealed/mecha/odysseus	/obj/vehicle/sealed/mecha	code/modules/vehicles/mecha/medical/odysseus.dm:2	live	obj_vehicle_sealed_mecha_odysseus	1	0
 proc	/obj/vehicle/sealed/mecha/odysseus	moved_inside	code/modules/vehicles/mecha/medical/odysseus.dm:15	human	yes	full	proc
 proc	/obj/vehicle/sealed/mecha/odysseus	remove_occupant	code/modules/vehicles/mecha/medical/odysseus.dm:21	human	yes	full	proc
-proc	/obj/vehicle/sealed/mecha/odysseus	mmi_moved_inside	code/modules/vehicles/mecha/medical/odysseus.dm:25	MMI,user	stub	deferred	proc
+proc	/obj/vehicle/sealed/mecha/odysseus	mmi_moved_inside	code/modules/vehicles/mecha/medical/odysseus.dm:25	MMI,user	yes	full	proc
 type	/obj/vehicle/sealed/mecha/vim	/obj/vehicle/sealed/mecha	code/modules/vehicles/mecha/miniature/vim.dm:8	live	obj_vehicle_sealed_mecha_vim	1	0
 proc	/obj/vehicle/sealed/mecha/vim	mob_try_enter	code/modules/vehicles/mecha/miniature/vim.dm:61	entering	yes	full	proc
 proc	/obj/vehicle/sealed/mecha/vim	generate_actions	code/modules/vehicles/mecha/miniature/vim.dm:74		yes	full	proc

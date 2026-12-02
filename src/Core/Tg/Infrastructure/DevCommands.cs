@@ -852,6 +852,8 @@ public static class DevCommands
     /// <summary>
     /// The owner (2026-11-21, mech guns): <c>pilot WHO</c>, the target climbs into a free mech on or next to its tile as tg's
     /// <c>mob_try_enter</c> does after its wait (<c>mob_enter</c>, then <c>moved_inside</c>), or climbs out of the mech it is in (<c>mob_exit</c>).
+    /// An AI is uploaded instead, as an intelliCard's upload ends (mecha_ai_interaction.dm:104-108: <c>ai_enter_mech</c>), into an
+    /// AI-compatible mech only.
     /// </summary>
     public static string Pilot(mob_living target)
     {
@@ -865,6 +867,15 @@ public static class DevCommands
         {
             if (mech.gc_destroyed != null || Dm.num(LAZYLEN(mech.occupants)) >= Dm.num(mech.max_occupants))
                 continue;
+            if (target is mob_living_silicon_ai ai)
+            {
+                if (!Dm.truthy(Dm.bitand(mech.mecha_flags, AI_COMPATIBLE)))
+                    continue;
+                ai.set_control_disabled(Dm.FALSE);
+                ai.radio_enabled = 1;
+                Waiting.NoSleep(mech.ai_enter_mech(ai));
+                return Inv($"{Label(target)}: uploaded into {mech.name}");
+            }
             Waiting.NoSleep(mech.mob_enter(target)); // tg's mob_try_enter after its do_after: mob_enter, then moved_inside
             Waiting.NoSleep(mech.moved_inside(target));
             return Inv($"{Label(target)}: pilots {mech.name}");

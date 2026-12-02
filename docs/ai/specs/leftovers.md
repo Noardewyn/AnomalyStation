@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 38 | 226 | 190 | 0 | 0 | 5 | 459 |
-| `live-partial.txt` rows | 46 | 155 | 29 | 0 | 0 | 0 | 230 |
-| `not-translated.md` rows | 85 | 376 | 178 | 0 | 370 | 0 | 1009 |
+| `Dm.Deferred` sites | 36 | 226 | 190 | 0 | 0 | 5 | 457 |
+| `live-partial.txt` rows | 39 | 155 | 29 | 0 | 0 | 0 | 223 |
+| `not-translated.md` rows | 79 | 376 | 178 | 0 | 370 | 0 | 1003 |
 | inert types of PORT-CHECKLIST rows, D356's items | 4 | 7 | 1 | 0 | 0 | 0 | 12 |
-| All | 173 | 764 | 398 | 0 | 370 | 5 | 1710 |
+| All | 158 | 764 | 398 | 0 | 370 | 5 | 1695 |
 
-Counted after LO1 to LO16 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO17 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO17 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO18 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -75,7 +75,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO14 | Station life and cargo: station traits, SSwardrobe, the flatpacker and mail sorter, the cargo packs (**done**, section 8) | 20 | 4 h | yes |
 | LO15 | The creatures and their AI (**done**, section 8) | 21 | 4 h | yes |
 | LO16 | Bodies and species: transformations, telekinesis, butchering, emotes (**done**, section 8) | 34 | 4 h | yes |
-| LO17 | Exosuits, bots and the AI | 20 | 4 h | yes |
+| LO17 | Exosuits, bots and the AI (**done**, section 8) | 20 | 4 h | yes |
 | LO18 | Vehicles and riding: wheelchairs, skateboards, bicycles, the golf cart, the bots' riding | 15 | 4 h | yes |
 | LO19 | Combat and items: projectiles, parries, rigs, assemblies, storages | 23 | 4 h | yes |
 | LO20 | The world and effects: anomalies, hallucinations, lights, shuttles, cryo, bitrunning's domains | 35 | 4 h | yes |
@@ -366,7 +366,7 @@ The suicide verb is live (`modules/client/verbs/suicide.cs`); the items' own `su
 - **Models**: wheelchairs, skateboards, bicycle and golf cart in `docs/ai/required-models.md` if missing.
 - **PORT-CHECKLIST**: section 5.4's recreation row (the skateboards).
 - **Sites and rows**:
-  - Deferred sites (4): `game/objects/items/devices/transfer_valve.dm:96`; `modules/mob/living/carbon/human/species_types/cerulean.dm:131`; `modules/paperwork/desk_bell.dm:196`; `datums/instability_meltdown.dm:27`
+  - Deferred sites (6): `game/objects/items/devices/transfer_valve.dm:96`; `modules/mob/living/carbon/human/species_types/cerulean.dm:131`; `modules/paperwork/desk_bell.dm:196`; `datums/instability_meltdown.dm:27`; `modules/mob/living/basic/bots/ed209/ed209.dm:58`, `modules/mob/living/basic/bots/mulebot/mulebot.dm:74` (moved from LO17: they wait for the `ed_bot` and `mulebot` riding components)
   - not-translated.md rows (8): section 61: `code/modules/vehicles/wheelchair.dm`, `code/datums/components/riding/` (wheelchair still inert; riding component and the ridden vehicles live); section 109: `datums/components/riding/riding.dm`, `riding_mob.dm`, `datums/elements/ridable. (riding component live; mulebot and ED-209 riding components still inert); section 110: `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glu (human, mulebot, ED-209, leaper riding components inert (human ones are D263); vatbeast live); section 110: `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `gol (duplicate of the row above (mulebot, ED-209, leaper riding inert; human carry D263)); section 193: riding/riding_vehicle.dm:110-541 (but :355-377, the secway's, gaps SE1, and :143 (riding ported; vehicles partly live (ATV live; skateboards, wheelchairs inert): the other vehicles' riding); section 209: shoes/wheelys.dm (riding ported; wheelys/rollerskates skateboard inert); section 240: computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item (arcade, syndicate slot machine and dodgeball live now; left: the hoverboard (inert) and CAS (C, D343)); section 247: holodeck/items.dm:167-173 (riding ported; the holographic skateboard (scooters and skateboards inert))
   - inert types (3): `/obj/vehicle/ridden/wheelchair (+ motorized, improved, gold)`; `/obj/vehicle/ridden/scooter and the skateboards (10 types; the holodeck's skate park)`; `/obj/vehicle/ridden/bicycle, speedbike (2), golfcart (3)`
 
@@ -1040,3 +1040,20 @@ drop its meal), the gel cocoon's message naming the ooze twice, and the adamanti
 (its servant shell has no owner). No converter change. Tests: core `BodyTransformationTests`, `TelekinesisButcheringBlockTests`,
 `EmotesGolemsOozesTests` (each with a sweep over the types made live); server `TransformationGameplayTests` (a joined player's
 corgize meltdown: the client follows the corgi) and `TelekinesisGameplayTests` (a paper pulled from a cabinet at range).
+
+**LO17, exosuits, bots and the AI (2026-12-02).** An intelliCard uploads its AI into an AI-compatible exosuit (the Ripley MK-II and up:
+tg's MK-I is neither AI nor MMI compatible) and takes it back out through the open maintenance panel; the AI drives it with its
+movement keys and its eye rides inside (`mecha_ai_interaction.dm` whole). A malfunctioning AI with the domination module seizes an
+occupied exosuit its cameras see, throws its pilot out, leaves an inactive core behind and goes back to it when it leaves
+(`ai.dm:476`, the malf modules' domination). An MMI pilots an
+exosuit and the Odysseus (`mecha_mob_interaction.dm:63-110`, `odysseus.dm:25`); a wreck keeps its AI behind a recovery beacon until a
+card recovers it (`mecha_wreckage.dm`; DV862: `mmi_moved_inside` returns TRUE; DV863: a gibbed AI is not handed to the wreck). The
+chassis are built from their limbs in any order (each one a "+o" overlay) and then step by step along their construction paths
+(`datums/components/construction.dm`, `mecha_construction_paths.dm` whole: 19 component types live), each step drawn with
+mech_construction.dmi's state and played with its tool's sound, the H.O.N.K.'s horns honking; a mech built so carries
+TRAIT_MECHA_CREATED_NORMALLY for the scanning experiments. The Odysseus' syringe gun fills each dart from its own store, one
+syringe's volume at a time (`syringe.dm:35`), and the mounted taser's tase draws on the chassis' cell and lets go when the chassis
+ejects or its equipment is disabled (`stun.dm:155`). Riding the ED-209 and the MULE (`ed209.dm:58`, `mulebot.dm:74`) moved to LO18:
+they wait for the `ed_bot` and `mulebot` riding components. The bots' pAI slot and the vibebot's song came with LO15. The dev
+`pilot` command uploads an AI into the mech beside it. Tests: core `MechPilotTests` (5), `MechConstructionTests` (11), `MechWeaponsTests`
+(2); server `AiMechGameplayTests`, `MechConstructionGameplayTests`.

@@ -945,9 +945,9 @@ public partial class datum_objective_loot : datum_objective
     }
 }
 
-// tg: code/modules/antagonists/pyro_slime/pyro_slime.dm:19
-[DmPath("/datum/objective/pyro_slime"), DmGeneratedOnly, DmInert]
-public partial class datum_objective_pyro_slime : datum_objective
+// tg: code/modules/antagonists/pyro_slime/pyro_slime.dm:19 (the var block of a hand-written class)
+[DmPath("/datum/objective/pyro_slime")]
+public partial class datum_objective_pyro_slime
 {
     // tg: code/modules/antagonists/pyro_slime/pyro_slime.dm:19
     public datum_objective_pyro_slime()

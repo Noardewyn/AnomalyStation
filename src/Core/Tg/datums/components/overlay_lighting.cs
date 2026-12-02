@@ -238,7 +238,10 @@ public partial class datum_component_overlay_lighting : datum_component
         currently_displaying = TRUE;
         // These are very intentionally copies so recipients cannot
         // Accidentially brick lighting overlays by mutating them
-        Dm.Deferred("code/datums/components/overlay_lighting.dm:224", "show_to_holder: COMSIG_ATOM_OVERLAY_LIGHT_APPLIED and COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_APPLIED with the mask and cone copies (their listeners, the light middleman and the delusions, are not translated)");
+        mutable_appearance mask_clone = Dm.@new<mutable_appearance>(visible_mask);
+        mutable_appearance cone_clone = Dm.truthy(directional) ? Dm.@new<mutable_appearance>(cone) : null;
+        parent.SEND_SIGNAL(COMSIG_ATOM_OVERLAY_LIGHT_APPLIED, Dm.list(parent, mask_clone, cone_clone, current_holder));
+        current_holder.SEND_SIGNAL(COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_APPLIED, Dm.list(current_holder, mask_clone, cone_clone, parent));
     }
 
     /// Removes our overlay from our holder, assuming everything's setup proper
@@ -253,7 +256,8 @@ public partial class datum_component_overlay_lighting : datum_component
         // current_holder.underlays -= visible_mask (and -= cone): the presentation call, as in show_to_holder (DV61).
         currently_displaying = FALSE;
         holder_light_changed();
-        Dm.Deferred("code/datums/components/overlay_lighting.dm:241", "hide_from_holder: COMSIG_ATOM_OVERLAY_LIGHT_REMOVED and COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_REMOVED (their listeners are not translated)");
+        parent.SEND_SIGNAL(COMSIG_ATOM_OVERLAY_LIGHT_REMOVED, Dm.list(parent, current_holder));
+        current_holder.SEND_SIGNAL(COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_REMOVED, Dm.list(current_holder, parent));
     }
 
     /// Called to change the value of parent_attached_to.

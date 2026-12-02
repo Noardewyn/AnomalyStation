@@ -9,7 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps P3, D327): Farsight and its view toggle; the client's view size is a recorded leaf (not-translated section 165). The var blocks are generated (D111).
+// The whole file (gaps P3, D327): Farsight and its view toggle. The var blocks are generated (D111).
+// DEVIATION(DV875, D361): tg's view_size.setTo widens a 2D client's view; the first-person client zooms in instead, like binoculars, and draws
+// its distance fog back by the zoom (Infrastructure/ViewZoom.cs).
 
 // tg: code/datums/mutations/farsight.dm:1
 public partial class datum_mutation_farsight : datum_mutation
@@ -43,7 +45,7 @@ public partial class datum_action_cooldown_spell_farsight : datum_action_cooldow
             return;
         sight_range = Dm.num(new_value);
         if (Dm.truthy(active))
-            set_view(owner?.client); // owner?.client?.view_size.setTo(sight_range)
+            ViewZoom.SetViewSize(owner, sight_range); // owner?.client?.view_size.setTo(sight_range)
     }
 
     // tg: code/datums/mutations/farsight.dm:47
@@ -53,13 +55,13 @@ public partial class datum_action_cooldown_spell_farsight : datum_action_cooldow
         mob_living caster = cast_on as mob_living;
         if (Dm.truthy(active))
         {
-            reset_view(caster.client); // caster.client?.view_size.resetToDefault()
+            ViewZoom.ResetViewSize(caster); // caster.client?.view_size.resetToDefault()
             active = FALSE;
             cooldown_time *= 2;
         }
         else
         {
-            set_view(caster.client); // caster.client?.view_size.setTo(sight_range)
+            ViewZoom.SetViewSize(caster, sight_range); // caster.client?.view_size.setTo(sight_range)
             active = TRUE;
             cooldown_time *= 0.5f;
         }
@@ -85,23 +87,9 @@ public partial class datum_action_cooldown_spell_farsight : datum_action_cooldow
         await base.Remove(remove_from);
         if (Dm.truthy(active))
         {
-            reset_view(remove_from.client); // remove_from.client?.view_size.resetToDefault()
+            ViewZoom.ResetViewSize(remove_from); // remove_from.client?.view_size.resetToDefault()
             active = FALSE;
             cooldown_time *= 2;
         }
-    }
-
-    // The client's view size (/datum/view_data, view.dm's setTo and resetToDefault) is not declared: a client's view is the port's
-    // first-person camera, which the server does not size by tiles. Recorded leaves (not-translated section 165).
-    private static void set_view(client viewer)
-    {
-        if (viewer != null)
-            Dm.Deferred("code/datums/mutations/farsight.dm:45", "farsight: client.view_size.setTo (the client's view size)");
-    }
-
-    private static void reset_view(client viewer)
-    {
-        if (viewer != null)
-            Dm.Deferred("code/datums/mutations/farsight.dm:50", "farsight: client.view_size.resetToDefault (the client's view size)");
     }
 }

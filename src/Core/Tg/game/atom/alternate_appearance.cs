@@ -10,9 +10,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M8 slice G, D187): the atom's procs and the alternate appearance HUD with the basic one and the one-person kinds (the invisible
-// floating eyes and dust of the hallucinations: an override image shown to everyone but the seer). Marked leaves, not-translated.md section 56:
-// the copy of the target's overlays (AA_MATCH_TARGET_OVERLAYS), the ghost version (basic/everyone) and the kinds for AIs, observers,
-// cultists, antagonists and heretics (their roles: antagonists, M10); the blessed tiles' came with gaps RG3. The generated var `image` of the basic kind is a /type
+// floating eyes and dust of the hallucinations: an override image shown to everyone but the seer), the copy of the target's overlays
+// (AA_MATCH_TARGET_OVERLAYS) and the ghost version of the kind shown to everyone (basic/observers). Left, not-translated.md section 56:
+// the kinds for cultists, antagonists and heretics (their roles: antagonists, M10); the blessed tiles' came with gaps RG3. The generated var `image` of the basic kind is a /type
 // (the types tool read every `image = /path` of tg as a typepath var), so the image is `alt_image` here.
 
 public partial class datum_controller_global_vars
@@ -210,7 +210,7 @@ public partial class datum_atom_hud_alternate_appearance_basic : datum_atom_hud_
         target = (atom)I.loc;
         LAZYADD(ref target.update_on_z, alt_image);
         if (Dm.truthy(transfer_overlays))
-            Dm.Deferred("code/game/atom/alternate_appearance.dm:117", "New: I.copy_overlays(target), the copy of the target's overlays (AA_MATCH_TARGET_OVERLAYS; the alternate appearance's overlay copy, M10+)");
+            I.copy_overlays(target);
 
         add_atom_to_hud(target);
         target.set_hud_image_active(appearance_key, exclusive_hud: this);
@@ -218,7 +218,12 @@ public partial class datum_atom_hud_alternate_appearance_basic : datum_atom_hud_
         if (Dm.truthy(Dm.bitand(options, AA_TARGET_SEE_APPEARANCE)) && ismob(target))
             show_to((mob)target);
         if (Dm.truthy(add_ghost_version))
-            Dm.Deferred("code/game/atom/alternate_appearance.dm:126", "New: the ghost version of an alternate appearance (basic/observers, ghosts' sight of it, M10+)");
+        {
+            image ghost_image = image(icon: I.icon, icon_state: I.icon_state, loc: I.loc);
+            ghost_image.@override = FALSE;
+            ghost_image.alpha = 128;
+            ghost_appearance = Dm.@new<datum_atom_hud_alternate_appearance_basic_observers>(Dm.text("[]_observer", Dm.arg(__extra, 0)), ghost_image, NONE);
+        }
     }
 
     // tg: code/game/atom/alternate_appearance.dm:133
@@ -268,12 +273,12 @@ public partial class datum_atom_hud_alternate_appearance_basic : datum_atom_hud_
     // tg: code/game/atom/alternate_appearance.dm:158
     public override void copy_overlays(atom other = null, object cut_old = null)
     {
-        Dm.Deferred("code/game/atom/alternate_appearance.dm:159", "copy_overlays: image.copy_overlays(other, cut_old) (the overlay copy, M10+)");
+        alt_image.copy_overlays(other, cut_old);
     }
 }
 
-// Syndicate G3c (D316): the kind shown to everyone alive (the cardboard cutout's disguise). add_ghost_version is TRUE: the ghost
-// version is the leaf of basic's New above.
+// Syndicate G3c (D316): the kind shown to everyone alive (the cardboard cutout's disguise). add_ghost_version is TRUE: basic's New
+// above makes its ghost version.
 // tg: code/game/atom/alternate_appearance.dm:162
 public partial class datum_atom_hud_alternate_appearance_basic_everyone : datum_atom_hud_alternate_appearance_basic
 {
@@ -294,6 +299,18 @@ public partial class datum_atom_hud_alternate_appearance_basic_silicons : datum_
         if (issilicon(M))
             return TRUE;
         return FALSE;
+    }
+}
+
+// The ghost version of an alternate appearance shown to everyone alive: a half-transparent copy of its image that the ghosts see on
+// top of the true look (not an override).
+// tg: code/game/atom/alternate_appearance.dm:181
+public partial class datum_atom_hud_alternate_appearance_basic_observers : datum_atom_hud_alternate_appearance_basic
+{
+    // tg: code/game/atom/alternate_appearance.dm:184
+    public override object mobShouldSee(mob M = null)
+    {
+        return isobserver(M) ? TRUE : FALSE;
     }
 }
 

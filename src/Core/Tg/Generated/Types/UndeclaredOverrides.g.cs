@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 317 rows over 189 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 313 rows over 185 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -328,12 +328,8 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_structure_carp_rift), "play_attack_sound"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:193)
         (typeof(obj_structure_constructshell), "item_interaction"), // /obj/structure/constructshell (tg: code/modules/antagonists/wizard/equipment/soulstone.dm:292)
         (typeof(obj_structure_speaking_tile), "item_interaction"), // /obj/structure/speaking_tile (tg: code/modules/awaymissions/super_secret_room.dm:91)
-        (typeof(obj_structure_meateor_fluff), "play_attack_sound"), // /obj/structure/meateor_fluff (tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:50)
         (typeof(obj_structure_meateor_fluff_flesh_pod), "atom_destruction"), // /obj/structure/meateor_fluff/flesh_pod (tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:113)
         (typeof(obj_structure_meateor_fluff_flesh_pod), "item_interaction"), // /obj/structure/meateor_fluff/flesh_pod (tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:99)
-        (typeof(obj_structure_meateor_fluff_flesh_pod_open), "atom_destruction"), // /obj/structure/meateor_fluff/flesh_pod_open (tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:126)
-        (typeof(obj_structure_meateor_fluff_abandoned_headcrab_egg), "atom_destruction"), // /obj/structure/meateor_fluff/abandoned_headcrab_egg (tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:137)
-        (typeof(obj_structure_meateor_fluff_eyeball), "atom_destruction"), // /obj/structure/meateor_fluff/eyeball (tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_eyeball.dm:27)
         (typeof(obj_structure_energy_net), "atom_destruction"), // /obj/structure/energy_net (tg: code/modules/mod/modules/modules_ninja.dm:934)
         (typeof(obj_structure_energy_net), "play_attack_sound"), // /obj/structure/energy_net (tg: code/modules/mod/modules/modules_ninja.dm:930)
         (typeof(obj_vehicle_sealed_car), "atom_destruction"), // /obj/vehicle/sealed/car (tg: code/modules/vehicles/cars/car.dm:85)

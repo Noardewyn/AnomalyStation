@@ -792,19 +792,6 @@ public partial class obj_machinery_vending
     }
 }
 
-// tg: code/game/machinery/computer/_computer.dm:2
-public partial class obj_machinery_computer
-{
-    // tg: code/game/machinery/computer/_computer.dm:121
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public virtual DmTask imprint_gps(object gps_tag = null)
-    {
-        Dm.Deferred("code/game/machinery/computer/_computer.dm:121", "imprint_gps: the GPS tag of the circuit board (the GPS component, M10+; only the upload computers and the communications console call it) (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/game/machinery/computer/communications.dm:11
 public partial class obj_machinery_computer_communications
 {
@@ -1004,28 +991,6 @@ public partial class obj_machinery_airalarm
     {
         Dm.Deferred("code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:90", "get_save_vars: admin variable editing and map saving (M10+)");
         return default;
-    }
-}
-
-// tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:69
-public partial class obj_machinery_cryo_cell
-{
-    // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:148
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8x
-    [DmGeneratedStub]
-    public override DmTask contents_explosion(object severity = null, object target = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:148", "contents_explosion: the beaker inside a cryo cell taking its share of an explosion (D205: explosions out of M8x) (M10+)");
-        return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:320
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8x
-    [DmGeneratedStub]
-    public override DmTask on_changed_z_level(turf old_turf = null, turf new_turf = null, object same_z_layer = null, float? notify_contents = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:320", "on_changed_z_level: the occupant visual's plane on a z-level change (one station z in the core version, D205) (M10+)");
-        return DmTask.CompletedTask;
     }
 }
 

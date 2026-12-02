@@ -205,7 +205,6 @@
 /obj/effect/anomaly	vv_edit_var	M10+	deferred	the admins' variable editor making an anomaly immortal stops its countdown (admin tooling, M10+)
 ## M7 slice D172 (the pipes the rapid pipe dispenser dispenses: the pressure gate, the temperature gate, the temperature pump)
 ## M7 power monitor slice (S6, D162)
-/obj/machinery/computer	imprint_gps	M10+	deferred	the GPS tag of the circuit board (the GPS component, M10+; only the upload computers and the communications console call it)
 ## M7x slice E (batons, flashes, restraints)
 /obj/item/restraints/handcuffs	apply_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
 /obj/item/restraints/handcuffs	remove_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
@@ -235,8 +234,6 @@
 /obj/effect/decal/chempuff	blob_act	M10+	deferred	blobs (M10+)
 
 ## M8x slice A (the cryo cell, its connector, cryoxadone and pyroxadone)
-/obj/machinery/cryo_cell	contents_explosion	M10+	deferred	the beaker inside a cryo cell taking its share of an explosion (D205: explosions out of M8x)
-/obj/machinery/cryo_cell	on_changed_z_level	M10+	deferred	the occupant visual's plane on a z-level change (one station z in the core version, D205)
 
 ## M8y slice A (buckling, D218, D223)
 # The beds (bed.cs), the pews (pew.cs), the sofas (sofa.cs), the wooden chair, the shuttle seat and the operating table made live
@@ -251,9 +248,6 @@
 
 
 ## M10 slice G (D272): shuttles
-/datum/controller/subsystem/shuttle	registerTradeBlockade	M10+	deferred	the cargo shuttle's trade blockades (the cargo console, after M10)
-/datum/controller/subsystem/shuttle	clearTradeBlockade	M10+	deferred	the cargo shuttle's trade blockades (the cargo console, after M10)
-/datum/controller/subsystem/shuttle	checkTradeBlockade	M10+	deferred	the cargo shuttle's trade blockades (the cargo console, after M10)
 /datum/controller/subsystem/shuttle	Recover	M10+	deferred	the Master's restart of a subsystem (slice H)
 /datum/controller/subsystem/shuttle	ui_state	M10+	deferred	the shuttle manipulator's window (admin tools, after M10)
 /datum/controller/subsystem/shuttle	ui_interact	M10+	deferred	the shuttle manipulator's window (admin tools, after M10)

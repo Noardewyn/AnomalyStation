@@ -205,9 +205,9 @@ public partial class datum_component_arbitrary_item_organ
     public obj_item base_item; // tg: code/datums/components/arbitrary_item_organ.dm:5
 }
 
-// tg: code/datums/components/area_based_godmode.dm:11
-[DmPath("/datum/component/area_based_godmode"), DmGeneratedOnly, DmInert]
-public partial class datum_component_area_based_godmode : datum_component
+// tg: code/datums/components/area_based_godmode.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/component/area_based_godmode")]
+public partial class datum_component_area_based_godmode
 {
     public DmList sources_to_area_type; // tg: code/datums/components/area_based_godmode.dm:14
     public object allow_area_subtypes; // tg: code/datums/components/area_based_godmode.dm:17
@@ -2282,9 +2282,9 @@ public partial class datum_component_holographic_nature
     public float glitch_cooldown = 0; // tg: code/datums/components/holographic_nature.dm:9
 }
 
-// tg: code/datums/components/houlihan_teleport.dm:3
-[DmPath("/datum/component/houlihan_teleport"), DmGeneratedOnly, DmInert]
-public partial class datum_component_houlihan_teleport : datum_component
+// tg: code/datums/components/houlihan_teleport.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/houlihan_teleport")]
+public partial class datum_component_houlihan_teleport
 {
     public string question = "Travel back?"; // tg: code/datums/components/houlihan_teleport.dm:5
     public DmList zlevels; // tg: code/datums/components/houlihan_teleport.dm:7

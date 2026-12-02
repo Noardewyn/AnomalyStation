@@ -5495,9 +5495,9 @@ public partial class obj_structure_sign_poster_contraband_microwave_directional_
     }
 }
 
-// tg: code/game/objects/effects/posters/contraband.dm:630
-[DmPath("/obj/structure/sign/poster/contraband/blood_geometer"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_sign_poster_contraband_blood_geometer : obj_structure_sign_poster_contraband
+// tg: code/game/objects/effects/posters/contraband.dm:630 (the var block of a hand-written class)
+[DmPath("/obj/structure/sign/poster/contraband/blood_geometer")]
+public partial class obj_structure_sign_poster_contraband_blood_geometer
 {
     // tg: code/game/objects/effects/posters/contraband.dm:630
     public obj_structure_sign_poster_contraband_blood_geometer()
@@ -5509,7 +5509,7 @@ public partial class obj_structure_sign_poster_contraband_blood_geometer : obj_s
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:643
-[DmPath("/obj/structure/sign/poster/contraband/blood_geometer/directional"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/blood_geometer/directional"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_blood_geometer_directional : obj_structure_sign_poster_contraband_blood_geometer
 {
     // tg: code/game/objects/effects/posters/contraband.dm:643
@@ -5520,7 +5520,7 @@ public partial class obj_structure_sign_poster_contraband_blood_geometer_directi
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:643
-[DmPath("/obj/structure/sign/poster/contraband/blood_geometer/directional/north"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/blood_geometer/directional/north"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_blood_geometer_directional_north : obj_structure_sign_poster_contraband_blood_geometer_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:643
@@ -5532,7 +5532,7 @@ public partial class obj_structure_sign_poster_contraband_blood_geometer_directi
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:643
-[DmPath("/obj/structure/sign/poster/contraband/blood_geometer/directional/south"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/blood_geometer/directional/south"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_blood_geometer_directional_south : obj_structure_sign_poster_contraband_blood_geometer_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:643
@@ -5544,7 +5544,7 @@ public partial class obj_structure_sign_poster_contraband_blood_geometer_directi
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:643
-[DmPath("/obj/structure/sign/poster/contraband/blood_geometer/directional/east"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/blood_geometer/directional/east"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_blood_geometer_directional_east : obj_structure_sign_poster_contraband_blood_geometer_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:643
@@ -5556,7 +5556,7 @@ public partial class obj_structure_sign_poster_contraband_blood_geometer_directi
 }
 
 // tg: code/game/objects/effects/posters/contraband.dm:643
-[DmPath("/obj/structure/sign/poster/contraband/blood_geometer/directional/west"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/sign/poster/contraband/blood_geometer/directional/west"), DmGeneratedOnly]
 public partial class obj_structure_sign_poster_contraband_blood_geometer_directional_west : obj_structure_sign_poster_contraband_blood_geometer_directional
 {
     // tg: code/game/objects/effects/posters/contraband.dm:643

@@ -38,7 +38,7 @@ public partial class datum_emote_ai_emotion_display_friend_computer : datum_emot
             return dot;
 
         datum_signal status_signal = Dm.@new<datum_signal>(Dm.list(Dm.kv("command", "friendcomputer")));
-        frequency.post_signal(null, status_signal); // tg posts from the emote datum (src); the port's post_signal takes an obj source, and the displays never read it
+        frequency.post_signal(this, status_signal);
         return dot;
     }
 }

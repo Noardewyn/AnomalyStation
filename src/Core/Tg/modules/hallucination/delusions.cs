@@ -151,12 +151,11 @@ public partial class datum_hallucination_delusion : datum_hallucination
 
     // tg: code/modules/hallucination/delusions.dm:147
     [SignalHandler]
+    // DEVIATION(DV874): tg copies the holder's light masks onto the delusion's image so the light shows through it; here the client draws
+    // the holder's light from the holder's entity whatever image covers it, and has no light masks, so the copies stay off the image
+    // (put on it, they would be drawn as sprites).
     public virtual void on_mob_light_add(mob_living_carbon_human source = null, image visible_mask = null, image cone = null)
     {
-        image funny_image = delusions[source] as image;
-        Dm.combine(funny_image.underlays, visible_mask);
-        if (cone != null)
-            Dm.combine(funny_image.underlays, cone);
     }
 
     // tg: code/modules/hallucination/delusions.dm:154

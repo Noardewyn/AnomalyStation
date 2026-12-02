@@ -106,30 +106,6 @@ public partial class datum_controller_subsystem_pathfinder
 // tg: code/controllers/subsystem/shuttle.dm:13
 public partial class datum_controller_subsystem_shuttle
 {
-    // tg: code/controllers/subsystem/shuttle.dm:568
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual void registerTradeBlockade(datum bad = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/shuttle.dm:568", "registerTradeBlockade: the cargo shuttle's trade blockades (the cargo console, after M10) (M10+)");
-    }
-
-    // tg: code/controllers/subsystem/shuttle.dm:572
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual void clearTradeBlockade(datum bad = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/shuttle.dm:572", "clearTradeBlockade: the cargo shuttle's trade blockades (the cargo console, after M10) (M10+)");
-    }
-
-    // tg: code/controllers/subsystem/shuttle.dm:577
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual void checkTradeBlockade()
-    {
-        Dm.Deferred("code/controllers/subsystem/shuttle.dm:577", "checkTradeBlockade: the cargo shuttle's trade blockades (the cargo console, after M10) (M10+)");
-    }
-
     // tg: code/controllers/subsystem/shuttle.dm:776
     // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
     [DmGeneratedStub]

@@ -3270,9 +3270,9 @@ public partial class obj_item_crowbar_large_old
     }
 }
 
-// tg: code/game/objects/items/tools/engineering/crowbar.dm:75
-[DmPath("/obj/item/crowbar/hammer"), DmGeneratedOnly, DmInert]
-public partial class obj_item_crowbar_hammer : obj_item_crowbar
+// tg: code/game/objects/items/tools/engineering/crowbar.dm:75 (the var block of a hand-written class)
+[DmPath("/obj/item/crowbar/hammer")]
+public partial class obj_item_crowbar_hammer
 {
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:75
     public obj_item_crowbar_hammer()

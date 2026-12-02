@@ -2177,9 +2177,9 @@ public partial class obj_effect_mapping_helpers_broken_machine : obj_effect_mapp
     }
 }
 
-// tg: code/modules/mapping/mapping_helpers.dm:1335
-[DmPath("/obj/effect/mapping_helpers/damaged_window"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mapping_helpers_damaged_window : obj_effect_mapping_helpers
+// tg: code/modules/mapping/mapping_helpers.dm:1335 (the var block of a hand-written class)
+[DmPath("/obj/effect/mapping_helpers/damaged_window")]
+public partial class obj_effect_mapping_helpers_damaged_window
 {
     public float integrity_damage_min = 0.25f; // tg: code/modules/mapping/mapping_helpers.dm:1339
     public float integrity_damage_max = 0.85f; // tg: code/modules/mapping/mapping_helpers.dm:1341

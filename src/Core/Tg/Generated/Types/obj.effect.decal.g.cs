@@ -1021,9 +1021,9 @@ public partial class obj_effect_decal_cleanable_food : obj_effect_decal_cleanabl
     }
 }
 
-// tg: code/game/objects/effects/decals/cleanable/food.dm:7
-[DmPath("/obj/effect/decal/cleanable/food/tomato_smudge"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_decal_cleanable_food_tomato_smudge : obj_effect_decal_cleanable_food
+// tg: code/game/objects/effects/decals/cleanable/food.dm:7 (the var block of a hand-written class)
+[DmPath("/obj/effect/decal/cleanable/food/tomato_smudge")]
+public partial class obj_effect_decal_cleanable_food_tomato_smudge
 {
     // tg: code/game/objects/effects/decals/cleanable/food.dm:7
     public obj_effect_decal_cleanable_food_tomato_smudge()

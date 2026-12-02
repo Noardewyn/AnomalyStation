@@ -5770,9 +5770,9 @@ public partial class mob_living_basic_alien_maid
     }
 }
 
-// tg: code/modules/mob/living/basic/alien/maid.dm:37
-[DmPath("/mob/living/basic/alien/maid/barmaid"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_alien_maid_barmaid : mob_living_basic_alien_maid
+// tg: code/modules/mob/living/basic/alien/maid.dm:37 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/alien/maid/barmaid")]
+public partial class mob_living_basic_alien_maid_barmaid
 {
     public obj_item_card_id access_card; // tg: code/modules/mob/living/basic/alien/maid.dm:47
 

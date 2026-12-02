@@ -549,11 +549,8 @@ a live network), the grille (touch, hits, `is_shocked`, the powered grille's lig
 reinforced table, the light socket (a conductive item in a live empty socket, a broken one hit), the APC (`shock`,
 `fork_outlet_act`, the frame's terminal wiring and the power wires' `on_cut`), the terminal's cutting, the SMES terminal's
 building, the airlock (electrified by an EMP or the shock wire) and the air alarm. The insulated, budget and worn out
-gloves are live with the gloves (their `siemens_coefficient`, tg's random coefficients). The leaves left:
-
-| tg site | What | Reached by | Milestone | Port file |
-|---|---|---|---|---|
-| `code/modules/unit_tests/mouse_bite_cable.dm` | tg's unit test of a mouse biting a live cable (the mouse's AI and its cable chewing) | | M10+ (mice; not ported) | (none) |
+gloves are live with the gloves (their `siemens_coefficient`, tg's random coefficients). Nothing is left: tg's unit test of a mouse
+biting a live cable (`unit_tests/mouse_bite_cable.dm`) runs in `tests/Anomaly.Core.Tests/Tg/UnitTests/mouse_bite_cable.cs` (LO20).
 
 ## 32. The electrical tool kit left for later (M7 slice T1, D164)
 
@@ -653,7 +650,6 @@ pressure and volume pumps' tgui window (`pump.dm:69-102`, `volume_pump.dm:122-15
 | `code/modules/power/supermatter/supermatter.dm:526`, `:529`, `:531` | `update_overlays`: the emissive masks of the crystal and its holiday lights (DEVIATION(DV12): no emissive plane; the glow is its light and the rays filter) | every crystal | with the emissive plane (DV12) | `modules/power/supermatter/supermatter.cs` |
 | `code/modules/power/supermatter/supermatter_variants.dm:67` | the wizard's small crystal: its GPS signal and station announcement (`live-partial.txt` row) | the wizard's sword recipe | M10+ (the wizard) | (generated stub) |
 | `code/game/objects/effects/anomalies/_anomalies.dm:59` | the admins' variable editor (`vv_edit_var`, a `live-partial.txt` row; the orbit menu at `:31` translated in M10x slice C) | every anomaly made after the map load | M10 (admin tooling) | `game/objects/effects/anomalies/_anomalies.cs` |
-| `code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:43`, `:50` | the pyroclastic slime its detonation makes (the basic slime mob, enraged, adult, red or orange) and the ghost poll that picks its player (`Dm.Deferred`; the 500 moles of hot plasma and oxygen are translated) | a pyroclastic anomaly's end | M10 (the slimes, the ghosts' polls) | `game/objects/effects/anomalies/anomalies_pyroclastic.cs` |
 | `code/game/objects/effects/anomalies/anomalies_flux.dm:27` | the flux anomaly's emissive overlay (DEVIATION(DV12): no emissive plane; it glows by its light) | every flux anomaly | with the emissive plane (DV12) | `game/objects/effects/anomalies/anomalies_flux.cs` |
 | the client | the crystal is drawn with tg's sprite (`icons/obj/machines/engine/supermatter.dmi`) on a billboard; a 3D model of the crystal is the lead's (models.json has none) | | the models (the lead) | (client) |
 
@@ -687,8 +683,6 @@ bioscrambler and dimensional anomalies (`anomalies_vortex.dm`, `anomalies_bioscr
 |---|---|---|---|---|
 | `code/modules/security_levels/keycard_authentication.dm:178` | the blackbox tally of the maintenance access (`SSblackbox.record_feedback`; comments) | the maintenance access toggle | M10 (statistics) | `modules/security_levels/keycard_authentication.cs` |
 | `code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160` | the rift's arrival: the living who walk in land on CentCom's evacuation area, paralysed, bruised and flashed (`Dm.Deferred`: D108 loads no CentCom level, so its area has no turf where tg's do-while would pick forever; the living one stays by the rift; the messages are translated) | a living one walking into the rift | M10 (the CentCom level) | `modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs` |
-| `code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:446` | the disco theme's floor colour (`currentcolor = pick(coloredlights)`; `Dm.Deferred`: the light floor, `turf/open/floor/light_floor.dm`, is not translated, so it keeps its cyan) | a dimensional anomaly's disco theme | M10+ (the light floor) | `game/objects/effects/anomalies/anomalies_dimensional_themes.cs` |
-| `code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:39`, `:232` | the meat and pizza themes' material: SSmaterials makes no meat or pizza material (generated-only, DV25: food, M8), so these themes keep the default window colour and put no material on their tiles (a GAP at both sites) | a dimensional anomaly's meat or pizza theme | M8 (food) | `game/objects/effects/anomalies/anomalies_dimensional_themes.cs` |
 | `code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508` | the floors, walls, objects and random spawns the themes put in (grass, carpets, fake basalt and pits, bronze, abductor and light floors, wood, bamboo, snow, cult and bronze walls, wooden, bronze and material airlocks, platforms, flora, monkeys, goldgrubs, ...) are tg's types; those whose own code is not translated are made inert (D112: drawn with their sprite, their own behaviour waits for its milestone) | a dimensional anomaly | with each type's milestone (M8 to M10+) | (generated, inert) |
 | `code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631` | `bioscramble`: an inert organ or limb type picked is not put in (DEVIATION(DV89); 238 of 311 organ types, 46 of 140 bodypart types) | the bioscrambler anomaly's pulse | M8 and later (the species, organs and limbs) | `modules/mob/living/carbon/carbon_defense.cs` |
 
@@ -757,7 +751,6 @@ sort, the supply and demand bars, the two history lines and the channel boxes. L
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
 | `code/game/machinery/computer/_computer.dm:84` | `update_overlays`: `emissive_appearance(icon, icon_screen, src)`, the screen's glow on the emissive plane (`Dm.Deferred`, DV12; the client lights the screen with the console's light) | every powered computer | D24 (emissives) | `game/machinery/computer/_computer.cs` |
-| `code/game/machinery/computer/_computer.dm:121` | `imprint_gps`: the GPS component on the circuit board (a live-partial stub) | the upload computers and the communications console | M10 | (generated stub) |
 | `tgui/packages/tgui/interfaces/common/LoadingScreen.tsx:25` | the client's `LoadingScreen` toolbox does not spin (tgui's `Icon spin`; the kit has no animated icon) | a console with an empty history (not yet recorded, or no network) | with the animated icons of the kit | `godot/scripts/Shared/Tgui/Interfaces/PowerMonitor.cs` |
 
 ## 45. Aimed shots left for later (M7x slice A, D177)
@@ -792,7 +785,6 @@ name-wide V3 rule had made it a `Type`. Leaves:
 |---|---|---|---|---|
 | `code/game/objects/items/handcuffs.dm` | `apply_fantasy_bonuses`, `remove_fantasy_bonuses` of the handcuffs, `vv_edit_var` of the cable restraints (live-partial stubs) | the fantasy component, the admin variable editor | M10+ | (generated stubs) |
 | `code/game/objects/items/weaponry/melee/baton.dm` | `apply_fantasy_bonuses`, `remove_fantasy_bonuses`, `add_stealing_item_objective` of the batons (live-partial stubs) | the fantasy component, an item's examine, the traitors' objectives | M10+ | (generated stubs) |
-| `code/datums/components/transforming.dm:169` | `on_scan`: the detective scanner's note on a transforming item (`Dm.Deferred`) | the detective scanner | M10 (detective) | `datums/components/transforming.cs` |
 
 ## 47. The gun core, the energy guns, the pins and the recharger left for later (M7x slice B)
 
@@ -961,10 +953,9 @@ hallucination anomaly's, the delamination's and the proto-nitrate BZ response's 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `__HELPERS/hallucinations.dm:172`, `:225`, `:238` | the debug weights verb, `select_hallucination_type` and `create_delusion` (tgui pickers; `Dm.NotTranslated`) | admin tooling | M10 | `__HELPERS/hallucinations.cs` |
-| `modules/hallucination/station_message.dm:32`, `:85` | the fake shuttle dock (`SSshuttle`) and the fake heretic ascension (`generate_heretic_text`) (`priority_announce`; `Dm.Deferred`; the hallucination still runs and ends; the AI, cult and meteor fakes came with M9 slice D, the biohazard alert, which names the station, with slice D2) | the station message hallucinations | M10 (the shuttles, the heretics) | `modules/hallucination/station_message.cs` |
-| `modules/hallucination/mother.dm:22` | the leash that makes mother follow the hallucinator (`/datum/component/leash`, pathfinding; `Dm.Deferred`) | `your_mother` | M10 | `modules/hallucination/mother.cs` |
+| `modules/hallucination/station_message.dm:85` | the fake heretic ascension (`generate_heretic_text`) (`priority_announce`; `Dm.Deferred`; the hallucination still runs and ends; the AI, cult and meteor fakes came with M9 slice D, the biohazard alert, which names the station, with slice D2, the shuttle dock with the leftovers' world and effects) | the station message hallucinations | M10 (the heretics) | `modules/hallucination/station_message.cs` |
 | `modules/hallucination/eyes_in_dark.dm:75-76` | the emissive eyes (no emissive plane, DV12) | `eyes_in_dark` | with the lighting planes | `modules/hallucination/eyes_in_dark.cs` |
-| `game/atom/alternate_appearance.dm:117`, `:126`, `:159` and the kinds `everyone`, `ais`, `observers`, `noncult`, `has_antagonist/cult`, `blessed_aware`, `heretic`, `food_demands` | the copy of the target's overlays, the ghosts' version and the kinds for roles (the one-person kinds and the silicons' kind, gaps CL1, are translated) | alternate appearances | M10 | `game/atom/alternate_appearance.cs` |
+| `game/atom/alternate_appearance.dm` the kinds `noncult`, `has_antagonist/cult`, `heretic`, `food_demands` | the kinds for roles (the overlay copy, the ghosts' version, the one-person kinds and the kinds for everyone, silicons, AIs, observers and the blessed-aware are translated) | alternate appearances | M10 | `game/atom/alternate_appearance.cs` |
 | `modules/spells/spell_types/right_and_wrong.dm` | all but `summoned_guns`, `summoned_magic` and `summoned_special_magic` | the summon spells | M10 | `modules/spells/spell_types/right_and_wrong.cs` |
 
 ## 57. The cryo cell left for later (M8x slice A, D205, D209)
@@ -974,8 +965,6 @@ are translated; the two GAPs of a body in a cell (`human/life.dm:109`, `_species
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules/atmospherics/machinery/components/unary_devices/cryo.dm:148` | `contents_explosion`: the beaker's share of an explosion (`docs/ai/specs/live-partial.txt` row, D205) | an explosion over a cell | M10+ | `Generated/LivePartial` |
-| `modules/atmospherics/machinery/components/unary_devices/cryo.dm:320` | `on_changed_z_level`: the occupant visual's plane (`docs/ai/specs/live-partial.txt` row; one station z) | a cell moved between z-levels | M10+ | `Generated/LivePartial` |
 | `code/game/machinery/sleepers.dm` | the sleeper, its syndicate variants and its tgui window: not ported (the owner, D216: MetaStation maps none) | none on Meta | not planned | `Generated/Types/obj.machinery.g.cs` |
 
 ## 59. The cryo cell's client side left for later (M8x slice C, D210)
@@ -1484,7 +1473,6 @@ doppler radar tower with its AnomalousWeatherTower window) and `datums/component
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `mining_weather_monitor.dm:77`, `:303` | the radar tower's GPS component; the summon's ghost notice and admin logs (`Dm.Deferred`) | the tower's Initialize, a successful summon (none: no weather) | with the GPS (mining), admin logs | `game/machinery/mining_weather_monitor.cs` |
 | `_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_weather_monitor.dm:24`, `:101`, `:106` | the arrows', the field tile's, the monitor screen's and the radar tower's `emissive_appearance` (DEVIATION DV12) | the machines' overlays | with the emissive plane | the mirror files above |
 
 
@@ -1578,11 +1566,8 @@ global lists (`machinery/requests_console.dm`; its window and messages followed 
 (`spawners/random/mod.dm`), the deluxe garbage, grime and moisture trash spawners (`random/trash.dm:63`, `:225`, `:248`), the christmas tree spawner
 (`events/holiday/xmas.dm:58`), the surgery tray spawner (`surgery/surgery_tray.dm:239`), the AI upload's default lawset spawner
 (`AI_modules/_AI_modules.dm:245`) with the round's default lawset (`ai_laws.dm:5-111`); `is_multi_z_level`. No helper or spawner of
-Meta is left after its init.
-
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `code/modules/mapping/mapping_helpers.dm:693` | the lights-off helper's `locate(/obj/machinery/light_switch) in needed_area` walks the area's turfs (the port's `area.contents` lists only the turfs, `Builtin/area.builtin.cs` RULE-GAP); the first switch found is the same | the cargo warehouse's lights at map load | (the engine's area contents) | `modules/mapping/mapping_helpers.cs` |
+Meta is left after its init; the lights-off helper's `locate() in` its area walks the area's turfs and what stands on them, as BYOND's
+area contents (LO20). Nothing is left.
 
 ## 101. The memories and the memory panel (G4, D291)
 
@@ -2098,7 +2083,6 @@ blood-red sneaksuit of `under/syndicate.dm`. Stage G3d: `modules/cards` whole (t
 | `xenobiology.dm:826` | the syndicate potion's tactical map implant (`/obj/item/implant/tacmap/nuclear/cayenne`; `Dm.Deferred`; tg implants it into the potion itself) | a raised syndicate pony | the minimap (the operatives') | `xenobiology.cs` |
 | `plushes.dm:237` | the rule-8 achievement of a plush birth (`give_award`; `Dm.Deferred`) | two married plushes | the achievements (M10+) | `plushes.cs` |
 | `edit_complainer.dm:19` | the awakened plushie listens for `COMSIG_GLOB_VAR_EDIT`, which only the admins' variable editor sends (not ported): it says nothing yet | an admin's var edit | the admin tools (M10+) | `edit_complainer.cs` |
-| `alternate_appearance.dm:126` | the ghost version of the `basic/everyone` appearance (the cutout's disguise): ghosts see the holder (section 56's leaf) | a ghost near a disguised holder | M10+ | `alternate_appearance.cs` |
 | `pda.dm:209-224` | the target's clickbait achievement (comments) | a rigged PDA opened | the achievements (M10+) | `pda.cs` |
 
 ## 121. The cybernetic implants (P6, D298)
@@ -2173,12 +2157,9 @@ chassis built from its limbs and step by step, leftovers LO17). The walk is DV35
 
 Translated: `game/machinery/status_display.dm` (the base display, the shared text objects and their marquee, the evac, supply, shuttle
 and AI displays, the alert and status signal procs, `random_message`), `interface/fonts/fonts_datum.dm`'s `get_metrics`, the AI status
-display picture lists of `modules/mob/living/silicon/ai/_preferences.dm`. The emissive screen glow is DV12.
-
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `status_display.dm` greenscreen types (`greenscreen_location_indicator`, `greenscreen_appearance_holder`, `greenscreen_display`, `greenscreen_camera`) | the captain-caster's greenscreen; a display's `SD_GREENSCREEN` branches are translated and only that camera reaches them | the greenscreen camera | with the cameras (M9 leftovers) | `game/machinery/status_display.cs` |
-| `status_display.dm` `send_status_display_alert`, `post_status` sources | the signal's source is null, not tg's `virtualspeaker` (GAP(types)) | any status signal | the virtual speakers | `game/machinery/status_display.cs` |
+display picture lists of `modules/mob/living/silicon/ai/_preferences.dm`. The emissive screen glow is DV12. The greenscreen came with
+section 151; the alerts are posted from a virtual speaker and the status signals from tg's own senders (the program, the AI's emote,
+SSshuttle), the radio's source being any datum as in DM (LO20). Nothing is left.
 
 ## 142. Votes (the owner, 2026-11-08)
 
@@ -2754,7 +2735,7 @@ every mutation type (DV25 left it). The DNA infuser and its organ sets are their
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `farsight.dm:45`, `:50` | the farsight's wider view (`client.view_size`, `Dm.Deferred` leaves) | casting farsight | the client's view size | `datums/mutations/farsight.cs` |
+| `instability_meltdown.dm:27` | the paraplegic meltdown's wheelchair (its trauma came with gaps B1; the corgi, crab, slime and organ meltdowns came with leftovers LO16, the petrified statue of `:129` with gaps ST5, `slow_psykerize` with gaps CH1, the skeleton species of `:149` with gaps EX1) (a `Dm.Deferred` leaf) | a DNA meltdown at full instability | the ridden vehicles (leftovers LO18) | `datums/instability_meltdown.cs` |
 | `hulk.dm:97-251` | the hulk's tail swing (`check_swing`, `setup_swing`, `swing_loop`, `finish_swing`): based on Goonstation's wrestling swing, not taken (D80); declared with not-translated bodies and never registered | — | — (D80) | `datums/mutations/hulk.cs` |
 | `touch/_touch.dm:311` | the spicy handshake achievement (`Dm.Deferred` leaf) | a shock touch on a handshake | the achievements (M10) | `modules/spells/spell_types/touch/_touch.cs` |
 | `spiderwebs.dm:137-end`, `spider_abilities/web.dm:81-end` | the spiders' other webs and web abilities | the spiders | with the spiders | `game/objects/effects/spiderwebs.cs`, `.../spider_abilities/web.cs` |
@@ -3315,11 +3296,8 @@ Translated whole: `experisci/experiment/handlers/experiment_handler.dm`, `experi
 (`__DEFINES/maths.dm:21`), `GLOB.experiment_handlers`, `GLOB.scanned_fish_by_techweb` and `GLOB.exploration_sites`; the operating
 computer's autopsy experiment handler, list and window (`operating_computer.dm:49`, `:217`, `:256`, the deferred leaves retired). The
 client's `ExperimentConfigure` (with its public `Experiment` and `TechwebServer`, which the operating computer's window now draws) and
-`DestructiveAnalyzer` windows. Every experiment is a live datum; what completes some of them waits for other systems:
-
-| tg site | What is left | Reached by | Milestone | Mirror file |
-|---|---|---|---|---|
-| `types/ordnance.dm` | the ordnance experiments are completed by publishing a paper with the NT Frontier app (the doppler array's and the tank compressor's records, `_scipaper.dm`): the papers and the ordnance machines are not ported | the ordnance lab, NT Frontier | the papers and the ordnance lab | `experisci/experiment/types/ordnance.cs` |
+`DestructiveAnalyzer` windows. Every experiment is a live datum, the ordnance experiments completed by a paper published with the NT
+Frontier app since the ordnance lab (OR1; checked in LO20). Nothing is left.
 
 ## 196. The R&D consoles and servers (gaps RD2, D333)
 
@@ -4066,10 +4044,7 @@ SSicon_smooth (the beach bar's and the island's carts). Left:
 | `pirates.dm` map | the pirates' cannons, cannonballs, loot locator (the cutlasses are live) | the pirates domain | the pirates (D333) | (generated) |
 | `syndicate_assault.dm` map, `mapfluff/ruins/spaceruin_code/forgottenship.dm:2-14` | the Cybersun vault door (`password/voice/sfc`, inert: its password `GLOB.fscpassword` is generated at GLOB's start from tg's phonetic alphabet, which the test worlds that build GLOB without tg's strings lack) | the syndicate assault's vault | the space ruins (with a GLOB start that mounts tg's strings) | (generated) |
 | `stairs_and_cliffs.dm:22`, `turfs/open/lava.dm:463-490` | the glacier's plasma lava (`lava/plasma/virtual_domain`): its freezing burn | stepping into the glacier's plasma | the ice moon's terrain (gaps LV1-5) | (generated) |
-| the domains' maps: `turfs/open/sand.dm`, `water.dm:107-120`, `grass.dm`, `planet.dm`, `ice.dm`, `asteroid.dm:322-390`, `closed/wall/misc_walls.dm:49`, `mineral_walls.dm:161-200`, `reinf_walls.dm:263`, `indestructible.dm:215-230`, `floor/plating/misc_plating.dm:18-30` | the domains' terrain: the beach sand, coast and water, the grass and jungle, the ice and snow, the rust, wooden and Syndicate walls, the operatives' glass and the abductor plating are inert (drawn with tg's sprites; their own footprints, digging, shovelling and break states are not) | walking the beach, island, pirate, glacier and vaporwave domains | the terrain turfs (no package) | (generated) |
-| the domains' maps | the props of other systems on the maps (the laptops, arcades and roulette, the hoverboard, wheelchair and ATV, the card decks and dodgeball, the signpost, the deployable HMG, the PDA painter and photobooth button, the mass driver, the honk staff, the meateor fluff, picture frames and posters, the popsicles and seaweed, the mapping helpers) | the domains | their own systems | (generated) |
-| the domains' maps | the props of other systems on the maps (the laptops, arcades and roulette, the hoverboard, wheelchair and ATV, the card decks and dodgeball, the signpost (the deployable HMG is live since gaps JB1), the exoscanner, PDA painter and photobooth button, the mass driver, the honk staff, the meateor fluff, picture frames and posters, the popsicles and seaweed, the mapping helpers) | the domains | their own systems | (generated) |
-| `basic/alien/maid.dm:36-62` | the barmaid (the escape shuttle's, with its area-based godmode) | the escape shuttle's bar | the area-based godmode component | (generated) |
+| the domains' maps | the props of other systems left on the maps: the clown planet's staff of the honk and the beach bar's Cards Against Spess decks (the hoverboard and the wheelchair are live with the vehicles; the other props, the meateor's fluff, the signpost, the claw hammer, the old computer, the broken television, the tomato smudge, the damaged window helper and the Blood Geometer poster are live since LO20) | the clown planet, the beach bar | the wizard (D333); the recreation row of section 240 | (generated) |
 
 ## 231. The circuits' core and editor (gaps CI1, D333, D339, D341)
 Translated whole: `modules/wiremod/core/` (`integrated_circuit.dm` with the circuit's cell, shell, display name, variables, setters and
@@ -4259,7 +4234,6 @@ unregisters its door signal. Left:
 | `riding_minigame.dm:44-61`, `:112-137` | the riding minigame's arrows and hearts are `client.images` on the rider (`ABOVE_HUD_PLANE`), which the first-person client does not draw on one's own body (DV110), and its arrows name the world's directions while first-person movement is view-relative (D101): the minigame runs as tg's (a rider who steers the arrows' way tames the raptor, one who misses is thrown) but the rider sees neither the arrows nor the hearts | mounting a wild adult raptor | an owner decision: how first person shows the minigame (asked) | `datums/components/riding/riding_minigame.cs` |
 | `datums/mapgen/Cavegens/IcemoonCaves.dm`, `_maps/RandomRuins/IceRuins/` (the lodge, the abandoned homestead, the plasma facility, the frozen comms, outpost 31) | the ice moon's caves, which place its cave entrances and demonic portals (live since gaps LV5), and its ruins: the ice moon is not loaded with MetaStation, so its mobs spawn only where a live site places them | the ice moon | the ice moon's map (lavaland.md) | (not loaded) |
 | `_maps/RandomRuins/SpaceRuins/abandonedzoo.dmm`, `dragoontomb.dmm`, `shuttles/emergency/emergency_ark.dmm`, `emergency_dep_sup.dmm` | the space ruins and the emergency shuttles that carry raptors, gutlunchers, polar bears or wolves | the space level, those shuttles | gaps SH1 | (not loaded) |
-| `polar_bear.dm:46` | the polar bear's swab (`swabable`, inert) | a swab | cytology (gaps XB1-2) | `basic/icemoon/polar_bear/polar_bear.cs` |
 | `goldgrub.dm:151` | the goldgrub's emissive glow in the dark (DV12) | always | DV12 | `basic/lavaland/goldgrub/goldgrub.cs` |
 | `clever_girl.dm:17` | the "clever girl" achievement for a raptor opening a door | a raptor at a door | the achievements (D332) | `datums/elements/clever_girl.cs` |
 | `raptor_dex.dm:32`, `:43-47`, `raptordex.dm:23`, `:34-38` | the scan's raptor picture and friendship hearts as base64 pictures: the client draws them from their icon and icon states (DV619) | a raptor scanned | DV619 | `basic/lavaland/raptor/raptor_dex.cs` |

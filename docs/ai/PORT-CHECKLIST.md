@@ -6,8 +6,8 @@ in section 12; they will most likely not be ported.
 
 Sources:
 - tg's snapshot `1d99bd7f` (2026-10-04) in `../tgstation/`;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-02): 46,051 tg types, of them 41,625
-  live and 4,416 inert; 65,645 tg procs, of them 54,023 translated (82%) and 223 stubbed;
+- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-02): 46,051 tg types, of them 41,656
+  live and 4,385 inert; 65,645 tg procs, of them 54,074 translated (82%) and 217 stubbed;
 - MetaStation's map (`_maps/map_files/MetaStation/MetaStation.dmm`): how many of each type it places;
 - the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 355 of tg's 444 interfaces;
 - `docs/ROADMAP.md`, `docs/ai/DECISIONS.md`, `docs/ai/specs/not-translated.md` for what is planned, deferred or cut by the owner.
@@ -30,14 +30,14 @@ How to read a row:
 ## 0. Overview by tg area
 
 Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-02 by
-`tools/checklist/refresh-port-checklist.py`. All of `code/`: 54,246/65,645 (82%). An area at 100% can still have leaves in
+`tools/checklist/refresh-port-checklist.py`. All of `code/`: 54,291/65,645 (82%). An area at 100% can still have leaves in
 `not-translated.md`; the rows below say what of it runs.
 
 | State | Areas (procs declared / tg procs) |
 |---|---|
 | Done (100%) | art 98/98, brain traumas 216/216, detective work 36/36, dna 104/104, dna infuser 174/174, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, holodeck 65/65, hydroponics 529/529, instruments 97/97, library 228/228, lost crew 38/38, mafia 124/124, materials 197/197, memory 188/188, meteors 78/78, mining 947/947, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, simple animals 448/448, skills 13/13, species (`carbon/human/species_types`) 273/273, station goals 94/94, TCG 67/67, telecomms 123/123, transit tubes 74/74, water structures 60/60, weather 66/66, wounds 182/182 |
-| Mostly ported (70-99%) | fishing 785/787, modular computers 749/751, storage 216/217, transport 366/368, computers 522/525, explorer drones 205/207, bitrunning 274/277, structures 1,368/1,383, reagents 2,018/2,041, stacks 393/398, station traits 136/138, language 64/65, surgery dir (bodyparts, organs) 1,591/1,616, pai 121/123, wiremod 1,042/1,063, manufactorio 95/97, atmospherics 1,151/1,178, doors 362/372, weaponry 414/426, diseases 299/308, items 1,240/1,280, cards 59/61, movespeed and actionspeed 27/28, devices 698/724, photography 102/106, clothing 1,126/1,173, wires 187/195, machinery 1,634/1,715, vending 141/148, carbon 1,126/1,182, vehicles and mechs 831/876, uplink 55/58, `mob/living` base 598/631, AI controllers 806/853, tgui 136/144, AI modules 66/71, MODsuits 817/882, cargo 368/398, turfs 703/761, tools 236/259, status effects 687/755, actions 222/246, martial arts 143/164, jobs 216/251, mapping 338/393, elements 1,032/1,200, lobby menu 26/31, effects 724/876, implants 131/160, projectiles 943/1,153, components 2,927/3,579, basic mobs 2,167/2,756, `__HELPERS` 823/1,108, subsystems 1,154/1,578, `_onclick` 679/935, events 398/564, shuttles 281/401 |
-| Partly (2-69%) | mob spawners 78/116, basketball 29/51, awaymissions 71/136, client 384/737, mapfluff 129/268, spells 203/426, keybindings 28/71, antagonists 941/3,715, admin 196/1,643, admin verbs 86/975, quirks 11/287 |
+| Mostly ported (70-99%) | fishing 785/787, modular computers 749/751, storage 216/217, transport 366/368, computers 522/525, explorer drones 205/207, bitrunning 274/277, structures 1,368/1,383, reagents 2,018/2,041, stacks 393/398, station traits 136/138, language 64/65, surgery dir (bodyparts, organs) 1,591/1,616, pai 121/123, wiremod 1,042/1,063, manufactorio 95/97, atmospherics 1,151/1,178, doors 362/372, weaponry 414/426, diseases 299/308, items 1,240/1,280, cards 59/61, movespeed and actionspeed 27/28, devices 698/724, photography 102/106, clothing 1,126/1,173, wires 187/195, machinery 1,634/1,715, vending 141/148, carbon 1,126/1,182, vehicles and mechs 831/876, uplink 55/58, `mob/living` base 598/631, AI controllers 806/853, tgui 136/144, turfs 708/761, AI modules 66/71, MODsuits 817/882, cargo 368/398, tools 237/259, status effects 687/755, actions 222/246, martial arts 143/164, mapping 341/393, jobs 216/251, elements 1,032/1,200, lobby menu 26/31, effects 726/876, components 2,940/3,579, implants 131/160, projectiles 943/1,153, basic mobs 2,174/2,756, `__HELPERS` 823/1,108, subsystems 1,154/1,578, `_onclick` 679/935, events 398/564, shuttles 281/401 |
+| Partly (2-69%) | mob spawners 78/116, basketball 29/51, awaymissions 74/136, client 384/737, mapfluff 135/268, spells 203/426, keybindings 28/71, antagonists 945/3,715, admin 196/1,643, admin verbs 86/975, quirks 11/287 |
 | Not started (0-1%) | achievements 1/72, minimap 1/127, buildmode 0/102, CTF 0/101, deathmatch 0/113, tutorials 0/48 |
 
 ---
@@ -57,7 +57,7 @@ Live mechanics that still miss a window, a leaf or a piece the owner put off.
 - [x] Memory panel (gaps G4: the 54 memories and the HUD button; win: MemoryPanel; DV191 retired by gaps S3: the captain's code folder). The tattoo kit came with leftovers LO13. Left: the engravings (with the art), the memories of callers not yet live
 - [x] Floors with their own procs (gaps G2; the engine floor family, 35 types, Meta 496 tiles: engineering E4): wood (Meta 480), carpet (223), grass (68), large, circuit, the reinforced plating (`plating/reinforced`) and others (Meta's 24 floor types, 1,045 tiles); volcanic mineral turfs (9), plastitanium walls (5). Left inert, none on Meta: the tram's high-traction floor, the rusted and meat platings, the random, ore, gibtonite and biome rocks, the explosive plastitanium wall, snow, ice and lavaland floors
 - [x] Meta's untranslated mapping helpers and spawners (gaps G3; the dead body placer's cadavers came with gaps OG1; left: the holidays wait for `check_holidays`) (ROADMAP 3, M4 follow-up): request console helpers (Meta 64), mail sorting, `dead_body_placer`, Ian's birthday and new year, `turn_off_lights_with_lightswitch`, xmas trees, costumes, maintenance MOD, `round_default_module`
-- [ ] The deferred leaves of ported mechanics: `not-translated.md` (253 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (220 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
+- [ ] The deferred leaves of ported mechanics: `not-translated.md` (253 sections; 10 of them closed, 1,305 rows left after the stale ones were dropped; the sites tagged M10+) and `live-partial.txt` (214 lines); each names its milestone; classified and planned in `docs/ai/specs/leftovers.md` (D358: group 1 of the owner's order)
 - [ ] Owner-deferred pieces of ported milestones: screentips (M9 G, owner; the object examines and `examine_more` are done, D288: X1, X2, X3; the doors' and atmos devices' done, PR #18; the world's machines, structures, turfs and components done, leftovers LO2; the items' done, leftovers LO3); chat icons, icon2html (owner: later); the fireman carry and piggyback (M9 F, owner); leaning on walls, the table slam and the table flip (done, gaps L1); the hand-item emotes' leftovers
 - [x] M10x's slices (D281, D282, `docs/ai/specs/lobby.md`; done, released in 1.1.0-pre-alpha): G the Esc menu, bug reports and tg's admin help, D the character's looks, E the preview, I the closing; not now (owner): tg's server game preferences (stashed, D282), the Quirks, Loadout and Personality tabs, the polls (the Antagonists tab: syndicate A3, D316)
 - [x] M9x station life (D228, D249): eating, drinking and hunger with the nutrition HUD (done, gaps S1), vending machines (done, gaps S2: free until the economy, DV225), paper, pens, clipboards and the hand labeler (done, gaps S3), the PDA's job apps (done, gaps S4; the cargo apps, the budget orders, shipping and bounty board: gaps P4)
@@ -98,7 +98,7 @@ Already ported: the ticker, the lobby and the round start, late join, the emerge
 
 ---
 
-## 3. Antagonists (`modules/antagonists` 941/3,715; `/datum/antagonist` 45/142)
+## 3. Antagonists (`modules/antagonists` 945/3,715; `/datum/antagonist` 46/142)
 
 Each row means the antagonist with its datum, team, objectives, powers, items, HUD icon and info window.
 
@@ -126,9 +126,9 @@ Each row means the antagonist with its datum, team, objectives, powers, items, H
 - [ ] Fugitives and their hunters
 - [ ] Slaughter and laughter demons
 - [ ] Voidwalker and sunwalker (win: AntagInfoVoidwalker, AntagInfoSunwalker)
-- [ ] Minor antagonist datums: sentient creature (win: AntagInfoSentient; done), syndicate monkey (done, syndicate G4c), venus human trap (done, gaps E4b), pyroclastic anomaly, survivalist, highlander, valentines and the heartbreaker (done), magic servant, recovered crew (done, gaps OG1), the bitrunning glitch (done, gaps BR2: the cyber police, the cyber tactical unit, the netguardian prime and the domain ghost actor; win: AntagInfoGlitch), ash walkers
+- [ ] Minor antagonist datums: sentient creature (win: AntagInfoSentient; done), syndicate monkey (done, syndicate G4c), venus human trap (done, gaps E4b), pyroclastic anomaly (done, LO20), survivalist, highlander, valentines and the heartbreaker (done), magic servant, recovered crew (done, gaps OG1), the bitrunning glitch (done, gaps BR2: the cyber police, the cyber tactical unit, the netguardian prime and the domain ghost actor; win: AntagInfoGlitch), ash walkers
 - [ ] ERT and deathsquad (admin-called teams; `/datum/antagonist/ert` 0/40, `/datum/job/ert` live)
-- [x] Objectives (`/datum/objective` 60/98) and the antagonist HUD icons for all (syndicate A1; left: the silicons' and the wizard's objectives, five steal targets with their packages, not-translated 130)
+- [x] Objectives (`/datum/objective` 61/98) and the antagonist HUD icons for all (syndicate A1; left: the silicons' and the wizard's objectives, five steal targets with their packages, not-translated 130)
 - [x] Syndicate gear as a set: energy swords (done, syndicate G2), the emag and the doorjack (done, G1a), the agent ID and chameleon kit (win: ChameleonCard; done, G1b), radio jammer (done, G2), stealth and implant items (the suspicious autosurgeons and the antagonists' arm kits done, gaps P6), the syndicate bombs (training bomb on Meta 1; done, G2), the black market (win: BlackMarketUplink, LTSRBT; done, gaps P4d: the market uplinks, the LTSRBT and the market's items, `/datum/market_item` 79/79), the contractor (X1a: the contracts, the extraction and the holding facility, the tablet; win: SyndicateContractor done; X1b: the support unit and the fulton kit done)
 
 ---
@@ -265,7 +265,7 @@ scanner's mutations, eye damage, the brain item, the choke, the bronchodilation 
 - [x] **The labor camp**: the gulag teleporter and its console (Meta 1+1; win: GulagTeleporterConsole), the item reclaimer (Meta 1; win: GulagItemReclaimer), points and the claim console (win: LaborClaimConsole), the prison's plate press and produceporter (gaps LC1; the claim console and stacker: Lavaland L2b)
 - [x] The labor shuttle's flight (Meta 1; done, gaps LV1): the prisoners' trip to the labour camp and the guards' call back
 - [x] **The auxiliary base**: the construction console with its camera (Meta 1; done 2026-11-14: its drone kept in the aux base, the internal RCD, fans, turrets, Log out), the base's controller (win: AuxBaseConsole) and the base's landing (done, gaps LV1: the landing field designator, the drop to Lavaland with its blind drop, the turrets' controls, the mining shuttle beacon's landing site)
-- [ ] **Bitrunning** (`modules/bitrunning` 274/277): the netpods (done, gaps BR1; Meta 3; win: NetpodOutfits), the quantum server and its console (done, gaps BR1; Meta 1+1; win: QuantumConsole), the byteforge (done, gaps BR1; Meta 1), domains and avatars (the avatar, the safehouses and the test, gondola asteroid and grasslands hunt domains done, gaps BR1; win: AvatarHelp; the other domains with their mobs, spawners and secondary objectives done, gaps BR2; the six megafauna domains with their virtual megafauna done, gaps LV4), the bitrunning order console (done, gaps BR1), the glitch (section 3; done, gaps BR2; win: AntagInfoGlitch); left: `not-translated.md` section 230
+- [ ] **Bitrunning** (`modules/bitrunning` 274/277): the netpods (done, gaps BR1; Meta 3; win: NetpodOutfits), the quantum server and its console (done, gaps BR1; Meta 1+1; win: QuantumConsole), the byteforge (done, gaps BR1; Meta 1), domains and avatars (the avatar, the safehouses and the test, gondola asteroid and grasslands hunt domains done, gaps BR1; win: AvatarHelp; the other domains with their mobs, spawners and secondary objectives done, gaps BR2; the six megafauna domains with their virtual megafauna done, gaps LV4), the bitrunning order console (done, gaps BR1), the glitch (section 3; done, gaps BR2; win: AntagInfoGlitch), the domains' terrain and props of other systems (the windows, rock, hull, signposts, meateor fluff, barmaid and the rest; done, LO20); left: `not-translated.md` section 230 (the ability disks' spells, the heretic, abductor and pirate domains' gear with their antagonists, the vault door, the glacier's plasma lava, the staff of the honk and the Cards Against Spess decks)
 
 ### 5.6 Security
 
@@ -447,8 +447,8 @@ A MetaStation round can still meet them (built from boards, ordered or found in 
 
 ### 12.3 Away missions, ruins, admin and debug content
 
-- Away missions behind the gateway (`modules/awaymissions` 71/136, `_maps/RandomZLevels`): the away maps and their content. Meta's gateway itself is in the main list (5.7).
-- Ruin-only content (`modules/mapfluff` 129/268): the ruins' own machines, mobs, puzzles and loot (the vault controller, win: VaultController; the lore terminals, win: Terminal; the wish granter; the abstract puzzle gizmos; the anomalous crystals); Lavaland's ruins' code is done (gaps LV6, section 10).
+- Away missions behind the gateway (`modules/awaymissions` 74/136, `_maps/RandomZLevels`): the away maps and their content. Meta's gateway itself is in the main list (5.7).
+- Ruin-only content (`modules/mapfluff` 135/268): the ruins' own machines, mobs, puzzles and loot (the vault controller, win: VaultController; the lore terminals, win: Terminal; the wish granter; the abstract puzzle gizmos; the anomalous crystals); Lavaland's ruins' code is done (gaps LV6, section 10).
 - Admin-only and one-off: the highlander, the greentext, the admin's CentCom rooms; the pirates' data siphon comes with the pirates (section 3).
 - Debug tools: the debug chemical synthesizer and recipe debugger (win: ChemDebugSynthesizer, ChemRecipeDebug), the debug component printer, the cyborg boot debug (win: CyborgBootDebug), `modules/debugging`.
 

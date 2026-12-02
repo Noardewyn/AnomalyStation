@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: only the salt pile translated (gaps RG1: the table salt poured on a floor leaves it; the snails stop at it). The squid ink's
-// smear (the ink sac's and the squid ink can's splat) came with the restaurant. The tomato smudge's can_bloodcrawl_in is left. The var blocks are generated (D111).
+// smear (the ink sac's and the squid ink can's splat) came with the restaurant. The tomato smudge counts as blood to crawl in. The var blocks are generated (D111).
 
 // tg: code/game/objects/effects/decals/cleanable/food.dm:32
 public partial class obj_effect_decal_cleanable_food_salt : obj_effect_decal_cleanable_food
@@ -80,5 +80,15 @@ public partial class obj_effect_decal_cleanable_food_squid_ink : obj_effect_deca
     {
         icon_state = Dm.text("floor[]", rand(1, 7));
         return base.Initialize(mapload, __extra);
+    }
+}
+
+// tg: code/game/objects/effects/decals/cleanable/food.dm:6
+public partial class obj_effect_decal_cleanable_food_tomato_smudge : obj_effect_decal_cleanable_food
+{
+    // tg: code/game/objects/effects/decals/cleanable/food.dm:12
+    public override object can_bloodcrawl_in()
+    {
+        return TRUE; // why? why not.
     }
 }

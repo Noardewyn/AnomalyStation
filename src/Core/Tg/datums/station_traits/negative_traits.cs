@@ -732,9 +732,8 @@ public partial class datum_station_trait_nebula_hostile_radiation : datum_statio
         signal.data["command"] = "alert";
         signal.data["picture_state"] = "radiation";
 
-        // new /atom/movable/virtualspeaker(null) as the source: a speaker nowhere (the port's post_signal takes an /obj source; the
-        // range is not checked, so no source is the same)
-        frequency.post_signal(null, signal);
+        atom_movable_virtualspeaker virtual_speaker = Dm.@new<atom_movable_virtualspeaker>(null);
+        frequency.post_signal(virtual_speaker, signal);
         await DmTask.CompletedTask;
     }
 

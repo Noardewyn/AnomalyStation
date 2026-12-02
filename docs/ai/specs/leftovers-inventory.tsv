@@ -29,9 +29,6 @@ Dm.Deferred	27	code/game/turfs/change_turf.dm:203	C	2D render planes, parallax a
 Dm.Deferred	32	code/game/turfs/open/floor/fancy_floor.dm:550	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the test floor (DEVIATION DV12)	src/Core/Tg/game/turfs/open/floor/fancy_floor.cs:353	
 Dm.Deferred	33	code/game/turfs/open/floor/fancy_floor.dm:579	C	DV12: emissives are the client's lighting (D24)		Initialize: the neon carpet's emissive decal (DEVIATION DV12)	src/Core/Tg/game/turfs/open/floor/fancy_floor.cs:367	
 Dm.Deferred	34	code/game/atom/_atom.dm:979	C	presentation: the 3D client draws the screentip and its mouse-button chips itself (DV28, the hints: KeyChips); a 2D maptext leaf		set_hover_maptext: the screentip maptext measured on the client (client.MeasureText, maptext_y; presentation, DV28)	src/Core/Tg/game/atom/_atom.cs:1366	
-Dm.Deferred	37	code/game/atom/alternate_appearance.dm:117	A	alternate appearances' overlay copy (the image's overlays are replicated)	alternate appearances	New: I.copy_overlays(target), the copy of the target's overlays (AA_MATCH_TARGET_OVERLAYS; the alternate appearance's overlay copy, M10+)	src/Core/Tg/game/atom/alternate_appearance.cs:213	LO20
-Dm.Deferred	38	code/game/atom/alternate_appearance.dm:126	A	alternate appearances' ghost version (ghosts are live, D151)	alternate appearances	New: the ghost version of an alternate appearance (basic/observers, ghosts' sight of it, M10+)	src/Core/Tg/game/atom/alternate_appearance.cs:221	LO20
-Dm.Deferred	39	code/game/atom/alternate_appearance.dm:159	A	alternate appearances' overlay copy	alternate appearances	copy_overlays: image.copy_overlays(other, cut_old) (the overlay copy, M10+)	src/Core/Tg/game/atom/alternate_appearance.cs:271	LO20
 Dm.Deferred	40	code/game/objects/items.dm:1167	C	the 2D hover outline filter (the client has its own highlight)		MouseEntered: the hover outline (apply_outline, a filter; presentation)	src/Core/Tg/game/objects/items.cs:2653	
 Dm.Deferred	41	code/game/atom/atom_examine.dm:202	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html(src, user), the atom's icon in the chat line (__HELPERS/icons.dm, not declared; the 3D client's chat is text: chat icons, M10+)	src/Core/Tg/game/atom/atom_examine.cs:294	
 Dm.Deferred	42	code/game/objects/structures/containers.dm:17	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the shipping container's fade for a top-down viewer behind it (DV499)	src/Core/Tg/game/objects/structures/containers.cs:24	
@@ -73,9 +70,6 @@ Dm.Deferred	133	code/game/objects/items/devices/geiger_counter.dm:111	B	2: inter
 Dm.Deferred	135	code/game/objects/items/devices/lightreplacer.dm:384	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the bluespace firefly (DEVIATION DV12)	src/Core/Tg/game/objects/items/devices/lightreplacer.cs:486	
 Dm.Deferred	146	code/game/objects/items/devices/scanners/health_analyzer.dm:215	B	3: quirks: the analyzer's quirk lines		healthscan: the quirk lines (quirks, M10+)	src/Core/Tg/game/objects/items/devices/scanners/health_analyzer.cs:358	
 Dm.Deferred	150	code/game/objects/items/devices/scanners/gas_analyzer.dm:222	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		atmos_scan: icon2html(icon, ...), the target's icon in the chat line (chat icons, M10+)	src/Core/Tg/game/objects/items/devices/scanners/gas_analyzer.cs:306	
-Dm.Deferred	151	code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:446	A	the light floor is live: the disco floor colour	anomaly leftovers	transform_floor: the disco floor's random colour (the light floor, light_floor.dm, is not translated; M10+)	src/Core/Tg/game/objects/effects/anomalies/anomalies_dimensional_themes.cs:350	LO20
-Dm.Deferred	152	code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:43	A	ghost polls are live (X2): the pyroclastic slime's player	anomaly leftovers	start_poll: the ghosts' poll for the pyroclastic slime's player (the ghosts' polls, M10+)	src/Core/Tg/game/objects/effects/anomalies/anomalies_pyroclastic.cs:65	LO20
-Dm.Deferred	153	code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:50	A	slimes are live (C4, XB1): the pyroclastic slime	anomaly leftovers	makepyroslime: the enraged adult pyroclastic slime and its player (the slimes and the ghosts' polls, M10+)	src/Core/Tg/game/objects/effects/anomalies/anomalies_pyroclastic.cs:78	LO20
 Dm.Deferred	154	code/game/objects/effects/anomalies/_anomalies.dm:102	C	logs, statistics and profiling (rules 13)		anomalyNeutralize: the blackbox tally (statistics, M10+)	src/Core/Tg/game/objects/effects/anomalies/_anomalies.cs:141	
 Dm.Deferred	158	code/game/objects/effects/decals/decal.dm:16	C	logs, statistics and profiling (rules 13)		Initialize: the mapping error of a decal mapped on a bad turf (AREACOORD, the admin coordinates, M10+)	src/Core/Tg/game/objects/effects/decals/decal.cs:57	
 Dm.Deferred	159	code/game/objects/effects/decals/cleanable/blood.dm:122	C	DV12: emissives are the client's lighting (D24)		update_overlays: blood_emissive, the glow of glowing blood (emissives, D24)	src/Core/Tg/game/objects/effects/decals/cleanable/blood.cs:147	
@@ -89,7 +83,6 @@ Dm.Deferred	172	code/game/machinery/autolathe.dm:352	B	2: interface: achievement
 Dm.Deferred	180	code/game/machinery/buttons.dm:118	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the button's light mask (DEVIATION DV12)	src/Core/Tg/game/machinery/buttons.cs:149	
 Dm.Deferred	181	code/game/machinery/_machinery.dm:1235	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		display_parts: icon2html(html_icon, user, icon_state), the part's icon in the chat line (chat icons, later by the owner)	src/Core/Tg/game/machinery/_machinery.cs:1404	
 Dm.Deferred	182	code/game/machinery/mining_weather_monitor.dm:24	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the screen (DEVIATION DV12)	src/Core/Tg/game/machinery/mining_weather_monitor.cs:45	
-Dm.Deferred	183	code/game/machinery/mining_weather_monitor.dm:77	A	gps is live: the radar tower	mining leftovers	Initialize: AddComponent(/datum/component/gps, \"Radar Tower\"): the GPS (mining, not ported)	src/Core/Tg/game/machinery/mining_weather_monitor.cs:80	LO20
 Dm.Deferred	188	code/game/machinery/doors/door.dm:382	C	logs, statistics and profiling (rules 13)		attempt_delayed_unres_open: SSblackbox.record_feedback(\"tally\", \"unrestricted_airlock_usage\", ...), round statistics (M10+)	src/Core/Tg/game/machinery/doors/door.cs:419	
 Dm.Deferred	189	code/game/machinery/doors/door.dm:391	C	logs, statistics and profiling (rules 13)		attempt_delayed_unres_open: SSblackbox.record_feedback of the success, round statistics (M10+)	src/Core/Tg/game/machinery/doors/door.cs:429	
 Dm.Deferred	191	code/game/machinery/doors/firedoor.dm:662	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the hazard lights (DEVIATION DV12)	src/Core/Tg/game/machinery/doors/firedoor.cs:804	
@@ -164,8 +157,6 @@ Dm.Deferred	264	code/modules/mapping/space_management/traits.dm:5	C	the host-bui
 Dm.Deferred	265	code/modules/wiremod/core/admin_panel.dm:58	B	2: admin: follow		ui_act follow_circuit: the admins' follow (admin_follow, D275)	src/Core/Tg/modules/wiremod/core/admin_panel.cs:113	
 Dm.Deferred	266	code/modules/wiremod/core/admin_panel.dm:62	B	2: admin: view variables		ui_act vv_circuit: the variable editor (debug_variables, D275)	src/Core/Tg/modules/wiremod/core/admin_panel.cs:120	
 Dm.Deferred	267	code/modules/wiremod/core/admin_panel.dm:67	B	2: admin: the player panel		ui_act open_player_panel: the player panel (show_player_panel, D275)	src/Core/Tg/modules/wiremod/core/admin_panel.cs:127	
-Dm.Deferred	268	code/modules/hallucination/mother.dm:22	A	leash is live: the mother hallucination	hallucination leftovers	start: mother.AddComponent(/datum/component/leash, owner = hallucinator, distance = get_dist(hallucinator, mother)) (the leash component and its pathfinding, M10+)	src/Core/Tg/modules/hallucination/mother.cs:37	LO20
-Dm.Deferred	269	code/modules/hallucination/station_message.dm:32	A	the fake shuttle alert (the shuttle is live)	hallucination leftovers	do_fake_alert: priority_announce(the emergency shuttle has docked, players = list(hallucinator)), which names the shuttle and its dock time (SSshuttle, M10+)	src/Core/Tg/modules/hallucination/station_message.cs:60	LO20
 Dm.Deferred	270	code/modules/hallucination/station_message.dm:85	B	4: antag: heretic (the fake ascension text)		do_fake_alert: priority_announce(the fake ascension, players = list(hallucinator)), whose text is the heretics' (generate_heretic_text: the heretics, M10+)	src/Core/Tg/modules/hallucination/station_message.cs:104	
 Dm.Deferred	271	code/modules/fishing/fish_mount.dm:56	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		load_trophy_fish: SSpersistence.load_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:62	
 Dm.Deferred	272	code/modules/fishing/fish_mount.dm:80	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		add_first_fish: SSpersistence.save_trophy_fish, the trophy fish kept between rounds (persistence is owner-deferred, D332)	src/Core/Tg/modules/fishing/fish_mount.cs:94	
@@ -343,7 +334,7 @@ Dm.Deferred	553	code/modules/client/client_procs.dm:581	B	2: admin: messages		cl
 Dm.Deferred	554	code/modules/client/client_procs.dm:586	C	the database (rules 13, D76)		client/New: convert_notes_sql and display_admin_messages (admin notes in the database, never, rules 13)	src/Core/Tg/modules/client/client_procs.cs:477	
 Dm.Deferred	555	code/modules/client/client_procs.dm:589	C	the BYOND skin and hub (rules 13)		client/New: winexists(src, \"asset_cache_browser\"), the custom skin warning (the BYOND skin, not ported)	src/Core/Tg/modules/client/client_procs.cs:479	
 Dm.Deferred	556	code/modules/client/client_procs.dm:593	C	the BYOND skin and hub (rules 13)		client/New: check_ip_intel (disabled in tg's config)	src/Core/Tg/modules/client/client_procs.cs:484	
-Dm.Deferred	557	code/modules/client/client_procs.dm:591	A	the view size datum: client.view	view size	client/New: the view size datum (/datum/view_data: client.view; the view, M2)	src/Core/Tg/modules/client/client_procs.cs:495	LO20
+Dm.Deferred	557	code/modules/client/client_procs.dm:591	C	DV349, D361: a first-person client has no tile view size; the zooms (scopes, binoculars, farsight) go through ViewZoom (DV875)	view size	client/New: the view size datum (/datum/view_data: client.view; the view, M2)	src/Core/Tg/modules/client/client_procs.cs:495	LO20
 Dm.Deferred	558	code/modules/client/client_procs.dm:610	C	the BYOND skin and hub (rules 13)		client/New: set_fullscreen (the fullscreen preference and the window, the BYOND skin, M10+)	src/Core/Tg/modules/client/client_procs.cs:502	
 Dm.Deferred	559	code/modules/client/client_procs.dm:633	B	2: admin: interviews and requests		client/Destroy: the interviews and requests of the player (admin tooling, M10+) and SSserver_maint's hub status (the BYOND hub, not ported)	src/Core/Tg/modules/client/client_procs.cs:554	
 Dm.Deferred	560	code/modules/client/client_procs.dm:642	B	2: admin: logout notice		client/Destroy: handle_admin_logout (the admin logout notice and the TGS relay, not ported)	src/Core/Tg/modules/client/client_procs.cs:562	
@@ -363,7 +354,6 @@ Dm.Deferred	578	code/controllers/configuration/configuration.dm:378	B	3: round: 
 Dm.Deferred	579	code/controllers/configuration/configuration.dm:443	B	2: interface: the chat filter		LoadChatFilter: the IC/OOC word filter (chat, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:507	
 Dm.Deferred	580	code/controllers/subsystem/npcpool.dm:9	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/npcpool.cs:36	
 Dm.Deferred	581	code/controllers/subsystem/pathfinder.dm:20	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/pathfinder.cs:48	
-Dm.Deferred	582	code/controllers/subsystem/shuttle.dm:467	A	dead chat is live: the evac's cancel broadcast	shuttle leftovers	cancel_evac: deadchat_broadcast, the dead chat (beyond D151's ghosts)	src/Core/Tg/controllers/subsystem/shuttle.cs:509	LO20
 Dm.Deferred	583	code/controllers/subsystem/ai_controllers.dm:66	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/ai_controllers.cs:55	
 Dm.Deferred	584	code/controllers/subsystem/ticker.dm:516	B	3: quirks and the hardcore random		equip_characters: the hardcore random setup and SSquirks.AssignQuirks (the quirks)	src/Core/Tg/controllers/subsystem/ticker.cs:553	
 Dm.Deferred	585	code/controllers/subsystem/polling.dm:98	C	the BYOND skin and hub (rules 13)		poll_candidates: window_flash(client), the game window's taskbar flash (the client window)	src/Core/Tg/controllers/subsystem/polling.cs:123	
@@ -401,16 +391,11 @@ Dm.Deferred	625	code/datums/brain_damage/imaginary_friend.dm:234	B	2: admin: asa
 Dm.Deferred	626	code/datums/brain_damage/imaginary_friend.dm:238	B	2: admin: dsay		send_speech: the admins' dead chat (dsay; the admin tools, M10+)	src/Core/Tg/datums/brain_damage/imaginary_friend.cs:312	
 Dm.Deferred	627	code/inert guard: " + path + " " + proc	X	the inert guard's dynamic Deferred (D132, DV27): a mechanism, not a leaf		not ported yet: the storage type's own tg " + proc + " is not translated (D132, DV27)	src/Core/Tg/datums/storage/storage.cs:1385	
 Dm.Deferred	628	code/datums/achievements/_achievement_data.dm:14	B	2: interface: achievements (SSachievements and its window; allowed by D359)		achievement_data/New: InitializeData() once SSachievements is initialized (the achievements' database load; SSachievements, M10+, its database part never)	src/Core/Tg/datums/achievements/_achievement_data.cs:54	
-Dm.Deferred	629	code/datums/mutations/farsight.dm:45	A	the view size datum: farsight	view size	farsight: client.view_size.setTo (the client's view size)	src/Core/Tg/datums/mutations/farsight.cs:99	LO20
-Dm.Deferred	630	code/datums/mutations/farsight.dm:50	A	the view size datum: farsight	view size	farsight: client.view_size.resetToDefault (the client's view size)	src/Core/Tg/datums/mutations/farsight.cs:105	LO20
 Dm.Deferred	631	code/datums/storage/subtypes/others/bag_of_holding.dm:48	B	2: interface: achievements (SSachievements and its window; allowed by D359)		create_rift: user.client?.give_award(/datum/award/achievement/jobs/bag_of_holding, user): the achievements (D332)	src/Core/Tg/datums/storage/subtypes/others/bag_of_holding.cs:76	
 Dm.Deferred	632	code/datums/screentips/screentips.dm:8	C	presentation: the 3D client draws the screentip and its mouse-button chips itself (DV28, the hints: KeyChips); a 2D maptext leaf		prepare_screentip_context_icons: the cursor hint images of " + HINT_ICON_FILE + " (icon_states reads the .dmi; presentation: the 3D client draws the mouse buttons, DV28)	src/Core/Tg/datums/screentips/screentips.cs:27	
 Dm.Deferred	633	code/datums/screentips/screentips.dm:30	C	presentation: the 3D client draws the screentip and its mouse-button chips itself (DV28, the hints: KeyChips); a 2D maptext leaf		build_context: the \\icon of the mouse button's cursor hint (GLOB.screentip_context_icons is not declared; presentation: the 3D client draws the buttons, DV28)	src/Core/Tg/datums/screentips/screentips.cs:52	
 Dm.Deferred	636	code/datums/components/pellet_cloud.dm:407	B	2: interface: achievements (SSachievements and its window; allowed by D359)		finalize: client.give_award(/datum/award/achievement/misc/lookoutsir), the grenade martyr's achievement (achievements, M10+)	src/Core/Tg/datums/components/pellet_cloud.cs:290	
 Dm.Deferred	637	code/datums/components/leash.dm:182	C	logs, statistics and profiling (rules 13)		force_teleport_back: the blackbox tally (statistics)	src/Core/Tg/datums/components/leash.cs:226	
-Dm.Deferred	638	code/datums/components/overlay_lighting.dm:224	A	overlay_lighting is live: the holder's light signals	light leftovers	show_to_holder: COMSIG_ATOM_OVERLAY_LIGHT_APPLIED and COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_APPLIED with the mask and cone copies (their listeners, the light middleman and the	src/Core/Tg/datums/components/overlay_lighting.cs:241	LO20
-Dm.Deferred	639	code/datums/components/overlay_lighting.dm:241	A	overlay_lighting is live: the holder's light signals	light leftovers	hide_from_holder: COMSIG_ATOM_OVERLAY_LIGHT_REMOVED and COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_REMOVED (their listeners are not translated)	src/Core/Tg/datums/components/overlay_lighting.cs:256	LO20
-Dm.Deferred	642	code/datums/components/transforming.dm:169	A	the detective scanner is live: a transforming item's note	forensics leftovers	on_scan: entry.add_data_entry(DETSCAN_CATEGORY_NOTES, ...), the detective scanner's note on a transforming item (the detective scanner, M10+)	src/Core/Tg/datums/components/transforming.cs:185	LO20
 Dm.Deferred	645	code/datums/components/irradiated.dm:184	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		on_geiger_counter_scan: icon2html(geiger_counter, user), the counter's icon in the chat line (chat icons, M10+)	src/Core/Tg/datums/components/irradiated.cs:259	
 Dm.Deferred	647	code/datums/components/ingredients_holder.dm:143	C	D104: the server reads no icon pixels		get_fill: the filling's colour is the ingredient sprite's average colour (icon.GetPixel of a tg icon: the server reads no tg icon, D104)	src/Core/Tg/datums/components/ingredients_holder.cs:174	
 Dm.Deferred	650	code/datums/components/gunpoint.dm:79	B	2: interface: achievements (SSachievements and its window; allowed by D359)		Initialize: the nuclear operative rocket holdup achievement (nuke ops and achievements, M10+)	src/Core/Tg/datums/components/gunpoint.cs:85	
@@ -502,7 +487,6 @@ live-partial	88	/obj/item/clothing/gloves/color/yellow remove_fantasy_bonuses	A	
 live-partial	90	/obj/projectile vv_edit_var	B	2: admin: view variables		the admins' variable editor turning a projectile (admin tooling, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	91	/obj/item/lightreplacer vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
 live-partial	92	/obj/effect/anomaly vv_edit_var	B	2: admin: view variables		the admins' variable editor making an anomaly immortal stops its countdown (admin tooling, M10+)	src/Core/Tg/Generated/LivePartial	
-live-partial	93	/obj/machinery/computer imprint_gps	A	gps is live: the circuit board's GPS tag	mining leftovers	the GPS tag of the circuit board (the GPS component, M10+; only the upload computers and the communications console call it)	src/Core/Tg/Generated/LivePartial	LO20
 live-partial	94	/obj/item/restraints/handcuffs apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy component (admin tooling)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	95	/obj/item/restraints/handcuffs remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy component (admin tooling)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	96	/obj/item/restraints/handcuffs/cable vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
@@ -520,11 +504,6 @@ live-partial	108	/atom/movable/screen/fullscreen/cursor_catcher/scope calculate_
 live-partial	109	/obj/item/reagent_containers apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	110	/obj/item/reagent_containers remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	fantasy affixes (M10+)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	114	/obj/effect/decal/chempuff blob_act	B	4: antag: blob		blobs (M10+)	src/Core/Tg/Generated/LivePartial	
-live-partial	121	/obj/machinery/cryo_cell contents_explosion	A	explosions are live: the cryo cell's beaker	cryo leftovers	the beaker inside a cryo cell taking its share of an explosion (D205: explosions out of M8x)	src/Core/Tg/Generated/LivePartial	LO20
-live-partial	122	/obj/machinery/cryo_cell on_changed_z_level	A	multi-z is live: the cryo occupant on a z change	cryo leftovers	the occupant visual's plane on a z-level change (one station z in the core version, D205)	src/Core/Tg/Generated/LivePartial	LO20
-live-partial	127	/datum/controller/subsystem/shuttle registerTradeBlockade	A	the trade blockades of the cargo shuttle	shuttle leftovers	the cargo shuttle's trade blockades (the cargo console, after M10)	src/Core/Tg/Generated/LivePartial	LO20
-live-partial	128	/datum/controller/subsystem/shuttle clearTradeBlockade	A	the trade blockades	shuttle leftovers	the cargo shuttle's trade blockades (the cargo console, after M10)	src/Core/Tg/Generated/LivePartial	LO20
-live-partial	129	/datum/controller/subsystem/shuttle checkTradeBlockade	A	the trade blockades	shuttle leftovers	the cargo shuttle's trade blockades (the cargo console, after M10)	src/Core/Tg/Generated/LivePartial	LO20
 live-partial	130	/datum/controller/subsystem/shuttle Recover	C	the Master's subsystem Recover (rules 13: no MC restart)		the Master's restart of a subsystem (slice H)	src/Core/Tg/Generated/LivePartial	
 live-partial	131	/datum/controller/subsystem/shuttle ui_state	B	2: admin: the shuttle manipulator		the shuttle manipulator's window (admin tools, after M10)	src/Core/Tg/Generated/LivePartial	
 live-partial	132	/datum/controller/subsystem/shuttle ui_interact	B	2: admin: the shuttle manipulator		the shuttle manipulator's window (admin tools, after M10)	src/Core/Tg/Generated/LivePartial	
@@ -875,7 +854,6 @@ not-translated s29		`code/datums/components/irradiated.dm:184`; `code/game/objec
 not-translated s29		`code/modules/mob/living/carbon/human/_species.dm:718`	SITE	_species.dm:718 site (radiation mutation)				
 not-translated s30		`code/modules/atmospherics/machinery/components/unary_devices/thermomachine.dm:1	SITE	thermomachine.dm:138 site (emissive DV12)				
 not-translated s30		`code/modules/atmospherics/machinery/other/meter.dm:153`	SITE	meter.dm:153 site (emissive DV12)				
-not-translated s31		`code/modules/unit_tests/mouse_bite_cable.dm`	A	mice and their cable chewing live (mouse.cs); tg's unit test not ported	mouse cable test		unit_tests/mouse_bite_cable.dm; tests (none), modules/mob/living/basic/vermin/mouse.cs	LO20
 not-translated s32		`code/game/objects/items/devices/multitool.dm:327-340`, `code/modules/mob/living	B	2: debug tools (field debug multitool inert); drone and uplink multitools are live				
 not-translated s33		`code/datums/beam.dm:470-527`, `:529-598`	B	4: antag: heretic beams; /datum/beam/held and ebeam/reacting live				
 not-translated s33		`code/datums/beam.dm:345`	C	DV12: beam segments' emissive overlay (no emissive plane)				
@@ -900,7 +878,6 @@ not-translated s37		`code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpo
 not-translated s38		`code/modules/security_levels/keycard_authentication.dm:178`	SITE	keycard_authentication.dm:178 site (blackbox)				
 not-translated s38		`code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.d	SITE	cascade_delam_objects.dm:160 site (CentCom level)				
 not-translated s38		`code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:446`	SITE	anomalies_dimensional_themes.dm:446 site (the light floor is live now)				
-not-translated s38		`code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:39`, `:232`	A	meat and pizza materials are live now, but the themes keep the GAP (no material on tiles)	anomaly food themes		anomalies_dimensional_themes.dm:39,:232; game/objects/effects/anomalies/anomalies_dimensional_themes.cs	LO20
 not-translated s38		`code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508`	B	4: per type (remaining inert theme floors, walls and airlocks: abductor, bronze...)				
 not-translated s38		`code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631`	B	3: species/organs: remaining inert organ and limb types (DV89, carbon_defense.cs:906)				
 not-translated s39		`code/game/machinery/lightswitch.dm:71`	SITE	lightswitch.dm:71 site (emissive DV12)				
@@ -911,7 +888,6 @@ not-translated s42		`code/controllers/subsystem/lighting.dm:18`, `:133`	C	rules 
 not-translated s42		`code/modules/lighting/lighting_object.dm:1-123`, `code/controllers/subsystem/li	C	DV85, D24: the client draws the light; lighting object replaced by the turf's mark				
 not-translated s43		`code/game/gamemodes/objective_items.dm:703`	B	4: antag: traitor stealing objectives (stub's caller)				
 not-translated s44		`code/game/machinery/computer/_computer.dm:84`	SITE	_computer.dm:84 site (emissive DV12)				
-not-translated s44		`code/game/machinery/computer/_computer.dm:121`	A	computer imprint_gps still a live-partial stub; GPS component ported	console GPS imprint		_computer.dm:121; Generated/LivePartial (game/machinery/computer/_computer.cs)	LO20
 not-translated s44		`tgui/packages/tgui/interfaces/common/LoadingScreen.tsx:25`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui LoadingScreen.tsx:25; godot/scripts/Shared/Tgui/Interfaces/PowerMonitor.cs	
 not-translated s45		`code/modules/projectiles/projectile.dm:623` (`can_hit_target`)	C	models: non-carbon mob hit boxes wait for their 3D models (required-models.md)				
 not-translated s45		`code/_onclick/drag_drop.dm:128`, `:141`	B	2: HUD cursor work (mouse_pointer_icon of press/release)				
@@ -953,7 +929,6 @@ not-translated s56		`modules/hallucination/mother.dm:22`	SITE	mother.dm:22 site 
 not-translated s56		`modules/hallucination/eyes_in_dark.dm:75-76`	C	DV12: emissive eyes in the dark				
 not-translated s56		`game/atom/alternate_appearance.dm:117`, `:126`, `:159` and the kinds `everyone`	SITE	alternate_appearance.dm:117, :126, :159 sites				
 not-translated s56		`modules/spells/spell_types/right_and_wrong.dm`	B	4: antag: wizard (summon spells, spellbook summon entries inert)				
-not-translated s57		`modules/atmospherics/machinery/components/unary_devices/cryo.dm:148`	A	cryo cell contents_explosion still a live-partial stub	cryo beaker explosion		cryo.dm:148; Generated/LivePartial (cryo.cs)	LO20
 not-translated s57		`modules/atmospherics/machinery/components/unary_devices/cryo.dm:320`	C	plane of the occupant visual on a z change (planes, D24)				
 not-translated s57		`code/game/machinery/sleepers.dm`	A	the sleeper (allowed by D359, revising D216)	sleeper			LO27
 not-translated s59		`code/modules/mob/living/ventcrawling.dm:139-171`	SITE	ventcrawling.dm:139 site (pipe vision)				
@@ -1066,7 +1041,6 @@ not-translated s99		`code/game/turfs/open/floor/fancy_floor.dm:550`	SITE	fancy_f
 not-translated s99		`code/game/turfs/open/floor/fancy_floor.dm:579`	SITE	fancy_floor.dm:579 site (emissive DV12)				
 not-translated s99		`code/game/turfs/open/floor/glass.dm:51`	SITE	glass.dm:51 site (emissive DV12)				
 not-translated s99		`code/game/turfs/closed/minerals.dm:216`	SITE	minerals.dm:216 site (emissive blocker DV12)				
-not-translated s100		`code/modules/mapping/mapping_helpers.dm:693`	A	area.contents lists turfs only (RULE-GAP, Builtin/area.builtin.cs); the engine's computed view is due	area contents view		mapping_helpers.dm:693; Builtin/area.builtin.cs, modules/mapping/mapping_helpers.cs	LO20
 not-translated s101		`code/datums/mind/_mind.dm:561`	SITE	_mind.dm:561 site (achievement)				
 not-translated s101		the memory callers of types that are not live: `antag.dm:145-170`, `_mind.dm:427	B	4: antagonists and other hosts' memory callers (revolution, brother, battlecruiser...)				
 not-translated s103		`code/modules/vending/vendor/_vending.dm:396`	C	DV12: vendor light mask emissive				
@@ -1236,8 +1210,6 @@ not-translated s120		Thermometer.jsx	C	BYOND winset (window transparency)
 not-translated s140		modules_ninja.dm:464-480	B	4: antag: ninja				
 not-translated s140		gygax.dm:78, honker.dm:61, marauder.dm:196 (add_minimap_blip)	B	2: minimap (blips)				
 not-translated s140		marauder.dm:131 (view_size.setTo(4.5))	C	DV358: tile view size has no first-person counterpart				
-not-translated s141		status_display.dm greenscreen types (greenscreen_location_indicator, greenscreen	A	greenscreen effects live (greenscreen_location_indicator); the captain-caster camera came with the brig timers' campaign	greenscreen		status_display.dm greenscreen; status_display.cs	LO20
-not-translated s141		status_display.dm send_status_display_alert, post_status sources	A	/atom/movable/virtualspeaker is full now; the display signal's source can be one	virtual speaker		status_display.dm send_status_display_alert, post_status; status_display.cs	LO20
 not-translated s142		datums/votes/map_vote.dm, controllers/subsystem/map_vote.dm	B	3: round: map rotation and map vote (loadmaplist)				
 not-translated s143		code/datums/elements/turf_transparency.dm:201, :228	SITE					
 not-translated s143		code/datums/elements/turf_transparency.dm:1-174	C	presentation: z pillars (3D client draws every level)				
@@ -1318,7 +1290,6 @@ not-translated s164		mafia/controller.dm:403-409	SITE
 not-translated s164		datums/minigames_menu.dm:51-66	SITE					
 not-translated s164		procedural_mapping/mapGenerator.dm:139-206	B	2: debug verbs (map generator)				
 not-translated s165		instability_meltdown.dm:27, :34, :55, :68, :87, :94, :101, :149	SITE					
-not-translated s165		farsight.dm:45, :50	SITE					
 not-translated s165		hulk.dm:97-251	C	D80: Goon-derived (hulk swing)				
 not-translated s165		touch/_touch.dm:311	SITE					
 not-translated s165		spiderwebs.dm:137-end, spider_abilities/web.dm:81-end	B	4: antag: spiders (very sticky, passage, cocoon, spikes, effigy webs and abilities not declared)				
@@ -1407,7 +1378,6 @@ not-translated s193		janitor.dm:121, :125, :127	B	2: interface: chat icons (icon
 not-translated s194		autolathe.dm:349-353	SITE					
 not-translated s194		_production.dm:458, autolathe.dm:448	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s194		_production.dm:238-256, autolathe.dm:142-184	C	DV44: the client's own design sheet				
-not-translated s195		types/ordnance.dm	A	scientific papers, doppler array and the NT Frontier app are live (OR1); recheck the ordnance experiments' completion	ordnance experiments		experisci/experiment/types/ordnance.dm; experiment/types/ordnance.cs	LO20
 not-translated s196		mod/modules/modules_ninja.dm:346-382	B	4: antag: ninja				
 not-translated s196		mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm	B	3: offstation: space ruins (old station)				
 not-translated s196		rdconsole.dm:202, programs/techweb.dm:40	C	DV44: the client's own spritesheets				
@@ -1539,10 +1509,7 @@ not-translated s230		abductor_ship.dm map	B	4: antag: abductors
 not-translated s230		pirates.dm map	B	4: antag: pirates				
 not-translated s230		syndicate_assault.dm map, mapfluff/ruins/spaceruin_code/forgottenship.dm:2-14	B	3: offstation: space ruins (Cybersun vault door, GLOB.fscpassword)				
 not-translated s230		stairs_and_cliffs.dm:22, turfs/open/lava.dm:463-490	B	3: offstation: ice moon terrain (plasma lava)				
-not-translated s230		the domains' maps: turfs/open/sand.dm, water.dm:107-120, grass.dm, planet.dm, ic	A	beach sand and jungle grass live now; recount the domains' terrain	domain terrain		turfs/open/sand.dm, water.dm:107-120, grass.dm, ...; (generated)	LO20
-not-translated s230		the domains' maps	A	props of other systems on the maps; many live now (laptops, ATV, photobooth...): recount	domain props		bitrunning maps; (generated)	LO20
-not-translated s230		the domains' maps	A	duplicate of the previous row	domain props		bitrunning maps; (generated)	LO20
-not-translated s230		basic/alien/maid.dm:36-62	A	the barmaid is live; the area-based godmode component inert	area godmode		basic/alien/maid.dm:36-62, components/area_based_godmode.dm; (generated)	LO20
+not-translated s230		the domains' maps	B	left after LO20's recount: the clown planet's staff of the honk (the wizard, D333) and the beach bar's Cards Against Spess decks (s240's recreation row, LO18); the hoverboard and the wheelchair are live with the vehicles; every other prop is live	domain props		bitrunning maps; (generated)	
 not-translated s231		wiremod/core/integrated_circuit.dm:417, :680 (isAdminGhostAI)	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s232		wiremod/components/admin/proccall.dm	B	2: admin proc call				
 not-translated s232		wiremod/components/admin/sdql.dm	C	SDQL2 not ported (admin query language)				
@@ -1565,7 +1532,6 @@ not-translated s241		species_parts/lizard_bodyparts.dm	C	models: required-models
 not-translated s241		modules_supply.dm:192 bump_mine	C	D355 (3): the MOD drill digs as the pickaxe does, no bump dig (DV354)				
 not-translated s236		datums/mapgen/Cavegens/IcemoonCaves.dm, _maps/RandomRuins/IceRuins/ (the lodge, 	B	3: offstation: ice moon (caves and ruins)				
 not-translated s236		_maps/RandomRuins/SpaceRuins/abandonedzoo.dmm, dragoontomb.dmm, shuttles/emergen	B	3: offstation: space ruins and emergency shuttles (gaps SH1, D359)				
-not-translated s236		polar_bear.dm:46	A	cytology ported (XB1) and swabable live; the polar bear's swab	cytology swabs		polar_bear.dm:46; basic/icemoon/polar_bear/polar_bear.cs	LO20
 not-translated s236		goldgrub.dm:151	SITE					
 not-translated s236		clever_girl.dm:17	SITE					
 not-translated s236		raptor_dex.dm:32, :43-47, raptordex.dm:23, :34-38	C	DV619: the client draws the pictures from icon states				

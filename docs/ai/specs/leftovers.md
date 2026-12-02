@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 20 | 226 | 190 | 0 | 0 | 5 | 441 |
-| `live-partial.txt` rows | 36 | 155 | 29 | 0 | 0 | 0 | 220 |
-| `not-translated.md` rows | 58 | 380 | 180 | 0 | 370 | 0 | 988 |
+| `Dm.Deferred` sites | 4 | 226 | 191 | 0 | 0 | 5 | 426 |
+| `live-partial.txt` rows | 30 | 155 | 29 | 0 | 0 | 0 | 214 |
+| `not-translated.md` rows | 45 | 381 | 180 | 0 | 369 | 0 | 975 |
 | inert types of PORT-CHECKLIST rows, D356's items | 1 | 7 | 1 | 0 | 0 | 0 | 9 |
-| All | 115 | 768 | 400 | 0 | 370 | 5 | 1658 |
+| All | 80 | 769 | 401 | 0 | 369 | 5 | 1624 |
 
-Counted after LO1 to LO19 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO20 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO20 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO23 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -76,9 +76,9 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO15 | The creatures and their AI (**done**, section 8) | 21 | 4 h | yes |
 | LO16 | Bodies and species: transformations, telekinesis, butchering, emotes (**done**, section 8) | 34 | 4 h | yes |
 | LO17 | Exosuits, bots and the AI (**done**, section 8) | 20 | 4 h | yes |
-| LO18 | Vehicles and riding: wheelchairs, skateboards, bicycles, the golf cart, the bots' riding (**done**, branch `lo18`: 0b69c9ae, 774ded9d and the vehicles commit) | 15 | 4 h | yes |
+| LO18 | Vehicles and riding: wheelchairs, skateboards, bicycles, the golf cart, the bots' riding (**done**, section 8) | 15 | 4 h | yes |
 | LO19 | Combat and items: projectiles, parries, rigs, assemblies, storages (**done**, section 8) | 23 | 4 h | yes |
-| LO20 | The world and effects: anomalies, hallucinations, lights, shuttles, cryo, bitrunning's domains | 35 | 4 h | yes |
+| LO20 | The world and effects: anomalies, hallucinations, lights, shuttles, cryo, bitrunning's domains (**done**, section 8) | 35 | 4 h | yes |
 | LO23 | The leftovers of the ported antagonists' systems (traitor, nukies, malf AI) | 21 | 4 h | yes |
 | LO24 | The legacy skeleton stubs sweep | 2 rows (about 85 stubs) | 3 h | yes |
 | LO25 | Fantasy affixes | 39 | 3 h | yes |
@@ -1106,3 +1106,29 @@ is kept). Left in not-translated.md section 277: the wizard's duffel bag curse s
 curio and void cloak pockets, the poster boy's box. No deviations (DV870-DV873 unused), no converter change. Tests: core
 `CombatItemLeftoverTests`, `TrapdoorTests`, `MachineButtonLeftoverTests`, `ItemAndStorageLeftoverTests` (each with a sweep over the
 types made live); server `HeldGrenadeAndBayonetGameplayTests` (a shot held grenade detonates, a bayonet fixed to a rifle).
+
+**LO20, the world and effects (2026-12-02).** The cargo shuttle obeys trade blockades (`SSshuttle` registerTradeBlockade,
+clearTradeBlockade, checkTradeBlockade: a blockade strands it with tg's console message; the pirates' scrambler that raises one waits
+with the pirates). The dead hear the evac called and recalled (`shuttle.dm:392`, `:467`). The cryo cell passes an explosion to its
+occupant and lets go of it on a z-level change (`cryo.dm`); the radar tower and the consoles imprint their GPS signals
+(`mining_weather_monitor.dm:77`, `_computer.dm:121`). An alternate appearance copies its target's overlays when asked to, and one shown
+to everyone alive gives the ghosts a half-transparent version (`alternate_appearance.dm:117`, `:126`, `:159`; `basic/observers` live).
+The dimensional anomaly's disco theme lays light floors each of a random colour and the meat and pizza themes put their material on
+what they change; the pyroclastic anomaly polls the ghosts and leaves an enraged red or orange slime played by the volunteer, with its
+antagonist datum (`pyro_slime.dm` whole). Mother follows her hallucinator on a leash and the fake shuttle alert reads as the real one;
+overlay lights send their applied and removed signals to themselves and their holder (DV874: a delusion's image keeps the masks off,
+the client draws the light); the detective scanner notes that a transforming item changes state. Zoomed views see further (D361): the
+farsight mutation zooms like binoculars (tg's view growth, 1.2 for `setTo(1)`, through `ViewZoom`), and while any zoom is up (farsight,
+binoculars, the scopes) the client draws its distance fog and far plane back by the zoom (capped at 2.5) and the server widens the
+viewer's interest radius alike (DV875; `client_procs.dm:591` stays DV349). The status alerts are posted from a virtual speaker and the
+status signals from tg's own senders, the radio taking any datum as its source as DM does. The lights-off helper finds its switch with
+`locate() in` its area. The virtual domains' terrain and props are live: the abductor ship's plastitanium windows, the pirates' jungle
+rock, the Syndicate hull that refuses the RCD, the wasteland dirt (`planet.dm` whole), the claw hammer, the old computer, the broken
+television, the tomato smudge, the damaged window helper, the Blood Geometer poster, the signposts with the salvation signpost's way
+home (`houlihan_teleport.dm` whole), and the meateor's fluff with its lit, blinking beady eyes (`meteor_eyeball.dm` whole). The escape
+shuttle's barmaid holds the captain's access and is invulnerable while aboard (`area_based_godmode.dm` whole; the bardrone that also
+uses it waits with the special shuttles, section 240). The polar bear's biopsy gives the bear's cell line; the ordnance experiments and
+the greenscreen were done already; tg's unit test `mouse_bite_cable.dm` is translated. Left: the staff of the honk and the Cards
+Against Spess decks on the domains' maps (the wizard; the recreation row). Tests: core `CryoAndGpsLeftoverTests` (4),
+`WorldEffectsLeftoverTests` (8), `DomainPropsLeftoverTests` (7), tg's `mouse_bite_cable`; server `TradeBlockadeGameplayTests`,
+`FarsightGameplayTests`, `ScopeZoomTests`.

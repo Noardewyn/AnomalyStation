@@ -6751,9 +6751,9 @@ public partial class datum_atom_hud_alternate_appearance_basic_silicons { }
 [DmPath("/datum/atom_hud/alternate_appearance/basic/ais")]
 public partial class datum_atom_hud_alternate_appearance_basic_ais { }
 
-// tg: code/game/atom/alternate_appearance.dm:181
-[DmPath("/datum/atom_hud/alternate_appearance/basic/observers"), DmGeneratedOnly, DmInert]
-public partial class datum_atom_hud_alternate_appearance_basic_observers : datum_atom_hud_alternate_appearance_basic
+// tg: code/game/atom/alternate_appearance.dm:181 (the var block of a hand-written class)
+[DmPath("/datum/atom_hud/alternate_appearance/basic/observers")]
+public partial class datum_atom_hud_alternate_appearance_basic_observers
 {
     // tg: code/game/atom/alternate_appearance.dm:181
     public datum_atom_hud_alternate_appearance_basic_observers()

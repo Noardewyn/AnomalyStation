@@ -6658,9 +6658,9 @@ public partial class obj_machinery_computer_monitor
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_machines.dm:2
-[DmPath("/obj/machinery/computer/old"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_old : obj_machinery_computer
+// tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_machines.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/old")]
+public partial class obj_machinery_computer_old
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/oldstation/oldstation_machines.dm:2
     public obj_machinery_computer_old()

@@ -580,6 +580,15 @@ sprite, a standing picture turned by its `dir`, until its model exists.
 
 ## Structures' leftovers and the mines
 
+- **The meateor's fluff** (LO20, `spaceruin_code/meateor.dm`, `meteor_heart/meteor_eyeball.dm`, `icons/mob/simple/meteor_heart.dmi`
+  states `eyeball` with its `eyeball_blink` flick, `eggs`, `flesh_pod`, `flesh_pod_open`): a beady eyeball growing from a fleshy floor
+  (it lights the tiles round it soft yellow and blinks every 10 to 30 seconds), a clutch of meaty egg-shaped nodes and a quivering
+  flesh pod, whole or hollowed out. Meanwhile the client draws tg's sprites.
+- **The signpost** (LO20, `awaymissions/signpost.dm`, `icons/obj/fluff/general.dmi` `signpost`): a wooden post with arrow boards, lit
+  softly round its tile (the void's has no collision). Meanwhile tg's sprite.
+- **The claw hammer** (LO20, `tools/engineering/crowbar.dm:74`, `icons/obj/weapons/hammer.dmi` `clawhammer`, in-hands in
+  `hammers_lefthand.dmi`/`hammers_righthand.dmi`): a wooden-handled hammer with a pry claw at the back of its head. Meanwhile tg's
+  sprites (the crowbar's held model may serve).
 - **Landmines** (gaps ST5, `effects/mines.dm`, `icons/obj/weapons/grenade.dmi` states `landmine` and `landmine-inactive`, and the mine
   spawner `landmine_spawner`): a flat pressure-plate mine lying on the floor, its light off while it arms (the capspawn mine glows red
   once armed). Meanwhile the client draws tg's sprites flat on the floor.

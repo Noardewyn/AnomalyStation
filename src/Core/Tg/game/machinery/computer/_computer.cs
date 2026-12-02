@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // overlays, the light of the lit screen), the passage of projectiles over it, the screwdriver that takes the monitor out, the
 // glass sounds, breaking, the EMP, the frame it leaves, and the three tgui hooks (the keyboard clicks and the power use of an open
 // window). Var-only computers are live with it. Leaves: the emissive screen (DEVIATION DV12), the leaning component (M9) and the
-// computer voice of text to speech (M9); the GPS tag of imprint_gps is a live-partial row.
+// computer voice of text to speech (M9).
 
 // tg: code/game/machinery/computer/_computer.dm:2
 public partial class obj_machinery_computer : obj_machinery
@@ -162,6 +162,24 @@ public partial class obj_machinery_computer : obj_machinery
             await set_light(0);
         }
         return dot;
+    }
+
+    /// Puts a GPS tracker with the tag on the circuit board inside, once (the communications console's message to the syndicate).
+    // tg: code/game/machinery/computer/_computer.dm:121
+    public virtual async DmTask imprint_gps(object gps_tag = null)
+    {
+        if (!Dm.truthy(Dm.length(gps_tag))) // Don't give a null GPS signal if there is none
+            throw CRASH(Dm.text("[] called imprint_gps without setting gps_tag", this), "code/game/machinery/computer/_computer.dm", 123);
+        bool set_tracker = false;
+        foreach (obj_item_circuitboard_computer board in Dm.each<obj_item_circuitboard_computer>(contents))
+        {
+            if (board.GetComponent(typeof(datum_component_gps)) != null)
+                return;
+            await board.AddComponent(typeof(datum_component_gps), Dm.text("[]", gps_tag));
+            set_tracker = true;
+        }
+        if (set_tracker)
+            balloon_alert_to_viewers(I18n.T("board tracker enabled"), vision_distance: 1);
     }
 
     // tg: code/game/machinery/computer/_computer.dm:133

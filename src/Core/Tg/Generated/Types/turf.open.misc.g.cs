@@ -1038,9 +1038,9 @@ public partial class turf_open_misc_dirt_jungle_dark : turf_open_misc_dirt_jungl
     }
 }
 
-// tg: code/game/turfs/open/planet.dm:51
-[DmPath("/turf/open/misc/dirt/jungle/wasteland"), DmGeneratedOnly, DmInert]
-public partial class turf_open_misc_dirt_jungle_wasteland : turf_open_misc_dirt_jungle
+// tg: code/game/turfs/open/planet.dm:51 (the var block of a hand-written class)
+[DmPath("/turf/open/misc/dirt/jungle/wasteland")]
+public partial class turf_open_misc_dirt_jungle_wasteland
 {
     public float floor_variance = 15; // tg: code/game/turfs/open/planet.dm:57
 

@@ -130,6 +130,7 @@ public partial class GameScene : Node3D
     private string _appliedQuality;
     private RenderPreset _appliedGraphics;
     private float _viewDistance = 100f;
+    private float _fogReach = 1f; // D361: the reach the distance fog was last drawn back by
     private readonly DevConsoleModel _consoleModel = new();
 
     private AutoWalker _walker;
@@ -663,7 +664,7 @@ public partial class GameScene : Node3D
         // The preset's view distance is for walking about, the third-person view's too (it hangs a few metres back); the free camera
         // (inspection, screenshots) and a ghost's orbit see the whole map.
         if (_bench == null && _rig.Camera != null)
-            _rig.Camera.Far = _rig.Mode == CameraMode.FirstPerson ? _viewDistance
+            _rig.Camera.Far = _rig.Mode == CameraMode.FirstPerson ? ScopeZoom.FarPlane(_viewDistance, _scopeZoom) // D361: a zoomed view sees further (last frame's zoom)
                 : _rig.Mode == CameraMode.Orbit && !ghostView ? _viewDistance + _rig.OrbitDistance + CameraRig.OrbitAimLead
                 : Math.Max(_viewDistance, 700f);
         // the owner (2026-11-02): in hyperspace the view ends a little past the own ship, so the other ships and their gas on the
@@ -805,6 +806,13 @@ public partial class GameScene : Node3D
         _scopeZoom = ScopeZoom.Approach(_scopeZoom, _rig.Mode == CameraMode.FirstPerson ? ScopeZoom.Of(_feed.Replica) : 1f, (float)delta);
         _rig.FovDegrees = ScopeZoom.FovDegrees(_options.FovDegrees, _scopeZoom);
         _rig.MouseSensitivity = _options.MouseSensitivity / _scopeZoom;
+        // D361: and every zoom (a scope, binoculars, farsight) draws the dark distance fog back by as much, easing with it
+        float fogReach = ScopeZoom.Reach(_scopeZoom);
+        if (fogReach != _fogReach && !EditorOn)
+        {
+            Render.LookLayer.ApplyFogReach(Quality.Environment, _options, fogReach);
+            _fogReach = fogReach;
+        }
         _session.Camera.BodyEye = OwnBodyEye(own, ghost || observing, pose); // D346: a possessed corgi, a mouse or a cyborg sees from its own height
         _session.Camera.Kick.Scale = _viewModel?.RecoilScale ?? 1f; // DV96: the held gun's own recoil tuning
         CameraOffsets offsets = _session.CameraFrame(dt);
@@ -1207,6 +1215,7 @@ public partial class GameScene : Node3D
         _look?.Configure(_options);
         _outline?.Configure(_options.OutlineWidth, _options.OutlinePercent / 100f);
         Render.LookLayer.ApplyEnvironment(Quality.Environment, _options);
+        _fogReach = 1f; // the environment's fog is the unzoomed one again: the frame's zoom sets it back
         if (EditorOn && Quality.Environment != null)
             Quality.Environment.FogEnabled = false; // the map editor looks at a map from far above: the game's distance fog would hide it
     }

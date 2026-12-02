@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps RD3 (D333, the experiments): the whole file: the ordnance experiments, completed by publishing a paper with the NT Frontier
-// app (the doppler array's and the tank compressor's records, the papers and the app wait for the ordnance lab and the papers:
-// not-translated.md section 195). The var blocks are generated (D111).
+// The whole file: the ordnance experiments, completed by publishing a paper with the NT Frontier app from the doppler array's and
+// the tank compressor's records (research/ordnance/_scipaper.cs). The var blocks are generated (D111).
 
 /**
  * A ordnance experiment datum. What gives the science in the first place.

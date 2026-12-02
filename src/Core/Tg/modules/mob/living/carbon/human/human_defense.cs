@@ -10,7 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: get_emp_protection (M7 EMP), electrocute_act (the M7 shocks slice), the shove collision handlers (disarm_precollide, disarm_collision: a human shoved into a human, DV17) and
-// the covered mouth and eyes checks (the breath and vomit read them) translated (M2 P2), attack_hand (M2 T2) and
+// the covered mouth and eyes checks (the breath and vomit read them) translated (M2 P2), attack_hand (M2 T2), check_block (the
+// worn and held items' blocks) and
 // check_self_for_injuries's unconscious check (M2 integration: its report is a deferred leaf), expose_reagents (M4b, the
 // fire extinguisher); armour, attacks,
 // reflection and the rest of the defence procs are M4a-M5.
@@ -157,6 +158,40 @@ public partial class mob_living_carbon_human : mob_living_carbon
                 return TRUE;
         }
         return FALSE;
+    }
+
+    // A worn or held item may block the hit: its hit_reaction rolls its block chance (shields, energy swords, the balloon vest's
+    // pop, the durability suits' wear).
+    // tg: code/modules/mob/living/carbon/human/human_defense.dm:79
+    public override async DmTask<object> check_block(atom hit_by = null, object damage = null, string attack_text = null, float? attack_type = null, float? armour_penetration = null, string damage_type = null, params object[] __extra)
+    {
+        attack_text ??= "the attack";
+        attack_type ??= MELEE_ATTACK;
+        armour_penetration ??= 0;
+        damage_type ??= BRUTE;
+        object dot = await base.check_block(hit_by, damage, attack_text, attack_type, armour_penetration, damage_type, __extra);
+        if (Dm.eq(dot, SUCCESSFUL_BLOCK))
+            return SUCCESSFUL_BLOCK;
+
+        float block_chance_modifier = round(Dm.num(damage) / -3);
+        foreach (obj_item worn_thing in Dm.each<obj_item>(get_equipped_items(Dm.bitor(Dm.bitor(INCLUDE_HELD, INCLUDE_PROSTHETICS), INCLUDE_ABSTRACT))))
+        {
+            // Things that are supposed to be worn, being held = cannot block
+            if (isclothing(worn_thing))
+            {
+                if (Dm.@in(worn_thing, held_items))
+                    continue;
+            }
+            // Things that are supposed to be held, being worn = cannot block
+            else if (!Dm.@in(worn_thing, held_items))
+                continue;
+
+            float final_block_chance = worn_thing.block_chance - Dm.clamp((Dm.num(armour_penetration) - worn_thing.armour_penetration) / 2, 0, 100) + block_chance_modifier;
+            if (Dm.truthy(await worn_thing.hit_reaction(this, hit_by as atom_movable, attack_text, final_block_chance, Dm.num(damage), attack_type, damage_type)))
+                return SUCCESSFUL_BLOCK;
+        }
+
+        return FAILED_BLOCK;
     }
 
     // tg: code/modules/mob/living/carbon/human/human_defense.dm:127

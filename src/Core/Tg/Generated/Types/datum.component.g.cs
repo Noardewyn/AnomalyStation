@@ -2153,9 +2153,9 @@ public partial class datum_component_hat_stabilizer
     }
 }
 
-// tg: code/datums/components/hazard_area.dm:9
-[DmPath("/datum/component/hazard_area"), DmGeneratedOnly, DmInert]
-public partial class datum_component_hazard_area : datum_component
+// tg: code/datums/components/hazard_area.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/component/hazard_area")]
+public partial class datum_component_hazard_area
 {
     public DmList area_blacklist; // tg: code/datums/components/hazard_area.dm:9
     public DmList area_whitelist; // tg: code/datums/components/hazard_area.dm:11

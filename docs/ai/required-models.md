@@ -827,6 +827,16 @@ dye: a greyscale model tinted at run time).
   oversized fish tail that replaces the legs (a wide, tall, two-layer model behind and beside the torso, in the fish tail colour), the
   aquatic frills, and the abyss variant's translucent skeleton with its glow. Meanwhile tg's sprites.
 
+- **Golem shells** (LO16, `icons/mob/shells.dmi` `shell_unfinished`, `shell_complete`): the incomplete golem body an
+  autolathe prints (a bulky, rough stone torso and limbs) and the finished, lifeless shell a ghost takes (a whole standing
+  golem figure). Meanwhile tg's sprites.
+- **Golem hand items** (LO16, `icons/mob/inhands/golem_*hand.dmi` `gibtonite_hand`, `bluespace_hand`): the stone fist
+  closed around a glowing gibtonite ore, and the hand held up with a bluespace knot of light. Meanwhile tg's sprites.
+- **Oozes** (LO16, `icons/mob/vatgrowing.dmi` `gelatinous`, `grapes` and their `_dead` states): the gelatinous cube (a
+  wobbling translucent green cube that shows what it swallowed) and the Sholean grapes (a cluster of purple gel spheres),
+  with their collapsed corpses; the gel cocoon (`icons/obj/science/vatgrowing.dmi` `gel_cocoon`, a person-sized gel pod) and
+  the mending globule (`globule`, a small green gel drop). Meanwhile tg's sprites.
+
 ## Medicines and toxins
 - **Ice block** (gaps RG2, `xenobiology/crossbreeding/_misc.dm:127`, `icons/obj/science/slimecrossing.dmi` state `frozen`): a man-high
   block of clear, frosted ice with the frozen body dimly visible inside, standing on one tile; cryogelidia (the inverse of

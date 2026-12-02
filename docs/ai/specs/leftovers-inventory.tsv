@@ -227,7 +227,6 @@ Dm.Deferred	350	code/modules/surgery/bodyparts/_bodyparts.dm:1832	C	D104: .dmi m
 Dm.Deferred	351	code/modules/library/bibles.dm:134	B	2: interface: achievements (SSachievements and its window; allowed by D359)		user.client?.give_award(/datum/award/achievement/misc/gods_wrath, user): the achievements (D332)	src/Core/Tg/modules/library/bibles.cs:125	
 Dm.Deferred	352	code/modules/library/bibles.dm:325	B	4: antag: cult (haunted blade)		interact_with_atom: exorcising a bound haunted blade (the cult, not ported)	src/Core/Tg/modules/library/bibles.cs:392	
 Dm.Deferred	353	code/modules/mapfluff/ruins/lavalandruin_elephantgraveyard.dm:15	C	DV499: the 2D fade of a big sprite		Initialize: AddComponent(/datum/component/seethrough), the bone statue's fade for a top-down viewer behind it (DV499)	src/Core/Tg/modules/mapfluff/ruins/lavalandruin_code/elephantgraveyard.cs:171	
-Dm.Deferred	354	code/modules/hydroponics/grown/replicapod.dm:179	A	the pod species is live (D349): the replica pod's pod person	species leftovers	harvest: the pod person (/datum/species/pod and the random chemical blood type are inert)	src/Core/Tg/modules/hydroponics/grown/replicapod.cs:215	LO16
 Dm.Deferred	356	code/modules/tgui_input/say_modal/speech.dm:46	B	2: admin: asay		delegate_speech: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/modules/tgui_input/say_modal/speech.cs:81	
 Dm.Deferred	357	code/modules/mining/lavaland/ash_flora.dm:219	C	DV12: emissives are the client's lighting (D24)		update_overlays: . += emissive_appearance(icon, \"[icon_state]e\", src, alpha = 120), the glowgrowth's glow on the emissive plane (DEVIATION DV12)	src/Core/Tg/modules/mining/lavaland/ash_flora.cs:182	
 Dm.Deferred	358	code/modules/mining/boulder_processing/boulder.dm:36	B	2: interface: achievements (SSachievements and its window; allowed by D359)		Initialize: the sisyphus_awarder component (the achievements are not ported)	src/Core/Tg/modules/mining/boulder_processing/boulder.cs:28	
@@ -289,20 +288,14 @@ Dm.Deferred	458	code/modules/mob/living/carbon/human/human_helpers.dm:149	B	3: r
 Dm.Deferred	459	code/modules/mob/living/carbon/human/human_helpers.dm:196	B	3: round: persistence between rounds (SSpersistence; allowed by D359)		load_persistent_scars: the persistent scars' savefile (BYOND's /savefile)	src/Core/Tg/modules/mob/living/carbon/human/human_helpers.cs:223	
 Dm.Deferred	460	code/modules/mob/living/carbon/carbon_update_icons.dm:343	C	DV12: emissives are the client's lighting (D24)		update_worn_handcuffs: the emissive blocker of the handcuff overlay (DV12)	src/Core/Tg/modules/mob/living/carbon/carbon_update_icons.cs:299	
 Dm.Deferred	461	code/modules/mob/living/carbon/carbon_update_icons.dm:360	C	DV12: emissives are the client's lighting (D24)		worn_overlays: the emissive blocker of a worn item (DV12)	src/Core/Tg/modules/mob/living/carbon/carbon_update_icons.cs:654	
-Dm.Deferred	462	code/modules/mob/living/carbon/human/_species.dm:718	A	genetics is live: radiation's random mutation	species leftovers	handle_radiation: the random negative mutation (easy_random_mutate, domutcheck: genetics, M8; the gasp emote, M10+)	src/Core/Tg/modules/mob/living/carbon/human/_species.cs:973	LO16
 Dm.Deferred	464	code/modules/mob/living/carbon/alien/adult/queen.dm:25	C	DV460: the 2D see-through of a big mob		Initialize: AddComponent(/datum/component/seethrough_mob), the royal's see-through for its own top-down view (DV460)	src/Core/Tg/modules/mob/living/carbon/alien/adult/queen.cs:30	
 Dm.Deferred	465	code/modules/mob/living/carbon/human/human_update_icons.dm:980	C	D104: .dmi metadata is the client's		update_body_parts: the overlays' icon dimensions (get_icon_dimensions needs .dmi metadata; runechat and atom HUD heights, M10+)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:831	
 Dm.Deferred	466	code/modules/mob/living/carbon/human/human_update_icons.dm:441	C	DV-F1a: the client composes the female cut		wear_female_version: the female cut of a uniform (a server-side icon Blend; DV-F1a, the client composes icons)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:858	
 Dm.Deferred	467	code/modules/mob/living/carbon/human/death.dm:33	C	logs, statistics and profiling (rules 13)		death: the blackbox entry and the death logs (admins, M10+)	src/Core/Tg/modules/mob/living/carbon/human/death.cs:78	
 Dm.Deferred	468	code/modules/mob/living/carbon/human/death.dm:44	B	2: admin: SSlag_switch		death: the lag switch notice about ghost movement (ghosts, M10+)	src/Core/Tg/modules/mob/living/carbon/human/death.cs:82	
-Dm.Deferred	469	code/modules/mob/living/basic/bots/_bots.dm:698	D	stale: a pAI card slots into an open bot since leftovers LO15 (_bots.cs insertpai, PlayerCreatureTests)	bot leftovers	insertpai: the pAI (/mob/living/silicon/pai, its card) is not ported: the slot refuses	src/Core/Tg/modules/mob/living/basic/bots/_bots.cs:848	LO17
-Dm.Deferred	470	code/modules/mob/living/basic/bots/_bots.dm:738	D	stale: the bot ejects its pAI card since leftovers LO15 (_bots.cs ejectpai, PlayerCreatureTests)	bot leftovers	ejectpai: the pAI (/mob/living/silicon/pai, its card) is not ported: no card ever sits here	src/Core/Tg/modules/mob/living/basic/bots/_bots.cs:871	LO17
 Dm.Deferred	471	code/modules/mob/living/carbon/human/species_types/cerulean.dm:131	A	the wheelchair: the cerulean's	wheelchair	pre_equip_species_outfit: put_in_wheelchair, the wheelchair is not translated	src/Core/Tg/modules/mob/living/carbon/human/species_types/cerulean.cs:130	LO18
 Dm.Deferred	476	code/modules/mob/living/basic/bots/ed209/ed209.dm:58	A	riding is live: the ED-209	bot leftovers	Initialize: AddElement(ridable, ride_component): riding the ED-209 (datums/components/riding, section 109)	src/Core/Tg/modules/mob/living/basic/bots/ed209/ed209.cs:32	LO17
 Dm.Deferred	477	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:74	A	riding is live: the MULE's rider	bot leftovers	Initialize: AddElement(ridable, riding/creature/mulebot): the rider's offset on the platform (datums/components/riding, section 109)	src/Core/Tg/modules/mob/living/basic/bots/mulebot/mulebot.cs:79	LO17
-Dm.Deferred	478	code/modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:25	D	stale: the vibebot plays its song since leftovers LO15 (vibebot_ai.cs play_music, VibebotGameplayTests)	bot leftovers	play_music: the song on the piano (/datum/song and the instruments are not ported, section 109)	src/Core/Tg/modules/mob/living/basic/bots/vibebot/vibebot_ai.cs:31	LO17
-Dm.Deferred	479	code/modules/mob/living/carbon/human/species_types/monkeys.dm:46	A	genetics is live: the monkey mutation	species leftovers	on_species_gain: dna.add_mutation(/datum/mutation/race, MUTATION_SOURCE_ACTIVATED): the monkey mutation (genetics, P3)	src/Core/Tg/modules/mob/living/carbon/human/species_types/monkeys.cs:23	LO16
-Dm.Deferred	480	code/modules/mob/living/carbon/human/species_types/monkeys.dm:50	A	genetics is live: the monkey mutation	species leftovers	on_species_loss: dna.remove_mutation(/datum/mutation/race, MUTATION_SOURCE_ACTIVATED): the monkey mutation (genetics, P3)	src/Core/Tg/modules/mob/living/carbon/human/species_types/monkeys.cs:30	LO16
 Dm.Deferred	481	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:190	B	2: interface: achievements (SSachievements and its window; allowed by D359)		examine: the cleanboss achievement (awards)	src/Core/Tg/modules/mob/living/basic/bots/cleanbot/cleanbot.cs:182	
 Dm.Deferred	482	code/modules/mob/living/basic/bots/medbot/medbot.dm:478	B	4: antag: nuclear operatives' minimap		Initialize: the nuclear operatives' tactical map action and the minimap blip (nuke ops)	src/Core/Tg/modules/mob/living/basic/bots/medbot/medbot.cs:515	
 Dm.Deferred	483	code/modules/mob/living/basic/space_fauna/carp/carp.dm:232	B	2: minimap (tacmap implant; owner question vs D315); the bomb operator component is live since leftovers LO15		Initialize: Cayenne's tacmap implant (the nuclear operatives' minimap)	src/Core/Tg/modules/mob/living/basic/space_fauna/carp/carp.cs:214	
@@ -410,10 +403,6 @@ Dm.Deferred	603	code/controllers/subsystem/dynamic/dynamic_admin.dm:137	B	2: adm
 Dm.Deferred	604	code/controllers/subsystem/processing/station.dm:29	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Initialize: SSparallax.post_station_setup, the parallax layer's global effects (no parallax in the 3D view)	src/Core/Tg/controllers/subsystem/processing/station.cs:48	
 Dm.Deferred	605	code/datums/cogbar.dm:24	C	DV13: the client draws the busy cog		New: the busy cog is drawn by the 3D client from replicated state (DV13)	src/Core/Tg/datums/cogbar.cs:56	
 Dm.Deferred	606	code/datums/instability_meltdown.dm:27	A	the wheelchair: the paraplegic meltdown	wheelchair	paraplegic meltdown: the wheelchair (the ridden vehicles)	src/Core/Tg/datums/instability_meltdown.cs:53	LO18
-Dm.Deferred	607	code/datums/instability_meltdown.dm:34	A	the transformation procs (corgize)	transformations	corgi meltdown: corgize (the transformation procs)	src/Core/Tg/datums/instability_meltdown.cs:67	LO16
-Dm.Deferred	608	code/datums/instability_meltdown.dm:55	A	slime people are live (D349): the slime meltdown	transformations	slime meltdown: the advanced mutation toxin (the slime people)	src/Core/Tg/datums/instability_meltdown.cs:107	LO16
-Dm.Deferred	609	code/datums/instability_meltdown.dm:87	A	animate_atom_living is live: the organ vomit meltdown	transformations	organ_vomit meltdown: animate_atom_living (the staff of animation's mimics)	src/Core/Tg/datums/instability_meltdown.cs:157	LO16
-Dm.Deferred	610	code/datums/instability_meltdown.dm:101	A	the transformation procs (crabize)	transformations	crab meltdown: crabize (the transformation procs)	src/Core/Tg/datums/instability_meltdown.cs:184	LO16
 Dm.Deferred	611	code/controllers/subsystem/movement/movement.dm:22	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/movement/movement.cs:39	
 Dm.Deferred	612	code/datums/minigames_menu.dm:52	B	2: minigames: CTF		ctf: the capture the flag panel (CTF, not ported)	src/Core/Tg/datums/minigames_menu.cs:94	
 Dm.Deferred	613	code/datums/minigames_menu.dm:58	B	2: minigames: basketball		basketball: the basketball minigame's panel (basketball, not ported)	src/Core/Tg/datums/minigames_menu.cs:101	
@@ -421,7 +410,6 @@ Dm.Deferred	614	code/datums/minigames_menu.dm:64	B	2: minigames: deathmatch		dea
 Dm.Deferred	615	code/controllers/subsystem/movement/newtonian_movement.dm:11	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/movement/newtonian_movement.cs:40	
 Dm.Deferred	617	code/datums/chatmessage.dm:177	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		generate_image: the language's icon over the speaker's head (the chat spritesheet, section 76)	src/Core/Tg/datums/chatmessage.cs:135	
 Dm.Deferred	618	code/datums/martial/_martial.dm:46	B	2: admin: datum serialization		serialize_list: the datum serialization (datum.cs) (M10+)	src/Core/Tg/datums/martial/_martial.cs:24	
-Dm.Deferred	619	code/datums/martial/plasma_fist.dm:109	A	the plasmaman species is live: plasma fist's apotheosis	species leftovers	Apotheosis: set_species(/datum/species/plasmaman), the plasmaman body before the blast (the plasmaman species is not ported)	src/Core/Tg/datums/martial/plasma_fist.cs:147	LO16
 Dm.Deferred	620	code/datums/martial/cqc.dm:43	A	touch spells are live: CQC's hand hit	martial leftovers	on_attackby: the touch spell's do_hand_hit on its caster (the touch spells are not ported)	src/Core/Tg/datums/martial/cqc.cs:56	LO19
 Dm.Deferred	621	code/datums/materials/basemats.dm:541	A	the fantasy component and affixes (mythril)	fantasy affixes	on_applied: AddComponent(/datum/component/fantasy) and TRAIT_INNATELY_FANTASTICAL_ITEM (the fantasy affixes)	src/Core/Tg/datums/materials/basemats.cs:347	LO25
 Dm.Deferred	622	code/datums/materials/basemats.dm:547	A	the fantasy component and affixes (mythril)	fantasy affixes	on_removed: REMOVE_TRAIT(TRAIT_INNATELY_FANTASTICAL_ITEM) and the fantasy component (the fantasy affixes)	src/Core/Tg/datums/materials/basemats.cs:355	LO25
@@ -436,8 +424,6 @@ Dm.Deferred	630	code/datums/mutations/farsight.dm:50	A	the view size datum: fars
 Dm.Deferred	631	code/datums/storage/subtypes/others/bag_of_holding.dm:48	B	2: interface: achievements (SSachievements and its window; allowed by D359)		create_rift: user.client?.give_award(/datum/award/achievement/jobs/bag_of_holding, user): the achievements (D332)	src/Core/Tg/datums/storage/subtypes/others/bag_of_holding.cs:76	
 Dm.Deferred	632	code/datums/screentips/screentips.dm:8	C	presentation: the 3D client draws the screentip and its mouse-button chips itself (DV28, the hints: KeyChips); a 2D maptext leaf		prepare_screentip_context_icons: the cursor hint images of " + HINT_ICON_FILE + " (icon_states reads the .dmi; presentation: the 3D client draws the mouse buttons, DV28)	src/Core/Tg/datums/screentips/screentips.cs:27	
 Dm.Deferred	633	code/datums/screentips/screentips.dm:30	C	presentation: the 3D client draws the screentip and its mouse-button chips itself (DV28, the hints: KeyChips); a 2D maptext leaf		build_context: the \\icon of the mouse button's cursor hint (GLOB.screentip_context_icons is not declared; presentation: the 3D client draws the buttons, DV28)	src/Core/Tg/datums/screentips/screentips.cs:52	
-Dm.Deferred	634	code/datums/components/butchering.dm:128	A	butchering a person's limb	butchering	butcher_limb: cutting the meat off a person's limb	src/Core/Tg/datums/components/butchering.cs:119	LO16
-Dm.Deferred	635	code/datums/components/butchering.dm:305	A	the neck_slice status effect	butchering	start_neck_slice: slitting a pinned victim's throat (the neck_slice status effect stays inert)	src/Core/Tg/datums/components/butchering.cs:171	LO16
 Dm.Deferred	636	code/datums/components/pellet_cloud.dm:407	B	2: interface: achievements (SSachievements and its window; allowed by D359)		finalize: client.give_award(/datum/award/achievement/misc/lookoutsir), the grenade martyr's achievement (achievements, M10+)	src/Core/Tg/datums/components/pellet_cloud.cs:290	
 Dm.Deferred	637	code/datums/components/leash.dm:182	C	logs, statistics and profiling (rules 13)		force_teleport_back: the blackbox tally (statistics)	src/Core/Tg/datums/components/leash.cs:226	
 Dm.Deferred	638	code/datums/components/overlay_lighting.dm:224	A	overlay_lighting is live: the holder's light signals	light leftovers	show_to_holder: COMSIG_ATOM_OVERLAY_LIGHT_APPLIED and COMSIG_ATOM_HOLDER_OVERLAY_LIGHT_APPLIED with the mask and cone copies (their listeners, the light middleman and the	src/Core/Tg/datums/components/overlay_lighting.cs:241	LO20
@@ -485,7 +471,6 @@ live-partial	8	/obj/machinery/door/window narsie_act	B	4: antag: cult		antagonis
 live-partial	9	/obj/machinery/door/window rust_heretic_act	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	10	/obj/machinery/door/window ninjadrain_act	B	4: antag: ninja		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	11	/obj/machinery/door/poddoor get_save_vars	B	2: admin: map export		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
-live-partial	14	/turf/closed/wall attack_tk	A	telekinesis is live: a wall hit by TK	telekinesis	antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	15	/turf/closed/wall blob_act	B	4: antag: blob		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	16	/turf/closed/wall narsie_act	B	4: antag: cult		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 live-partial	17	/turf/closed/wall rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
@@ -542,7 +527,6 @@ live-partial	93	/obj/machinery/computer imprint_gps	A	gps is live: the circuit b
 live-partial	94	/obj/item/restraints/handcuffs apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy component (admin tooling)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	95	/obj/item/restraints/handcuffs remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy component (admin tooling)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	96	/obj/item/restraints/handcuffs/cable vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
-live-partial	97	/obj/item/gun animate_atom_living	A	the mimic's animation of a gun (animate_atom_living is live)	transformations	the mimic that animates a gun (the mimics, M10+)	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	98	/obj/item/gun/energy ninjadrain_act	B	4: antag: ninja		the ninja's power drain (antagonists, M10+)	src/Core/Tg/Generated/LivePartial	
 live-partial	99	/obj/item/gun/energy vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	100	/obj/item/clothing/suit/armor apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy component (admin tooling)	src/Core/Tg/Generated/LivePartial	LO25
@@ -625,8 +609,6 @@ live-partial	215	/mob/living/basic/bot ninjadrain_act	B	4: antag: ninja		the nin
 live-partial	216	/mob/living/basic/bot/medbot ninjadrain_act	B	4: antag: ninja		the ninja's draining gloves (antagonists)	src/Core/Tg/Generated/LivePartial	
 live-partial	217	/obj/item/mop apply_fantasy_bonuses	A	the fantasy component	fantasy affixes	the enchanting's fantasy component (not ported)	src/Core/Tg/Generated/LivePartial	LO25
 live-partial	218	/obj/item/mop remove_fantasy_bonuses	A	the fantasy component	fantasy affixes	the enchanting's fantasy component (not ported)	src/Core/Tg/Generated/LivePartial	LO25
-live-partial	219	/obj/item/knife/bloodletter afterattack	A	the saw_bleed status effect: the bloodletter	butchering	the bloodletter's saw_bleed stacks (the status effect stays inert)	src/Core/Tg/Generated/LivePartial	LO16
-live-partial	221	/datum/component/butchering create_replacement_limb	A	butchering a person's limb	butchering	butchering a person's limb (butcher_limb's replacement)	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	222	/datum/component/mob_harvest vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	223	/mob/living/basic/sheep vv_edit_var	B	2: admin: view variables		admin variable editing	src/Core/Tg/Generated/LivePartial	
 live-partial	227	/obj/effect/decal/cleanable/ants vv_edit_var	B	2: admin: view variables		admin variable editing and map saving	src/Core/Tg/Generated/LivePartial	
@@ -651,10 +633,6 @@ live-partial	255	/datum/controller/subsystem/tts establish_connection_to_tts	C	D
 live-partial	256	/datum/controller/subsystem/tts Shutdown	C	DV262		the HTTP requests in flight: none (DV262)	src/Core/Tg/Generated/LivePartial	
 live-partial	257	/datum/controller/subsystem/tts fire	C	DV262		polls the HTTP requests and plays the audio: none (DV262), the subsystem has SS_NO_FIRE; its radio half is play_queued_radio	src/Core/Tg/Generated/LivePartial	
 live-partial	271	/obj/item/label vv_edit_var	B	2: admin: view variables		admin variable editing (view variables, admin tooling)	src/Core/Tg/Generated/LivePartial	
-live-partial	272	/obj/structure/filingcabinet attack_tk	A	telekinesis is live: the filing cabinets	telekinesis	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)	src/Core/Tg/Generated/LivePartial	LO16
-live-partial	273	/obj/structure/filingcabinet attack_self_tk	A	telekinesis is live	telekinesis	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)	src/Core/Tg/Generated/LivePartial	LO16
-live-partial	274	/obj/structure/filingcabinet/security attack_tk	A	telekinesis is live	telekinesis	a telekinetic pulling a rapsheet out of a cabinet (telekinesis, M10+)	src/Core/Tg/Generated/LivePartial	LO16
-live-partial	275	/obj/structure/filingcabinet/medical attack_tk	A	telekinesis is live	telekinesis	a telekinetic pulling a medical record out of a cabinet (telekinesis, M10+)	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	276	/obj/structure/noticeboard on_object_saved	B	2: admin: map export		the admin map export (the pinned papers written as map text)	src/Core/Tg/Generated/LivePartial	
 live-partial	277	/obj/machinery/photocopier get_save_vars	B	2: admin: map export		the admin map export (the paper stack saved with the map)	src/Core/Tg/Generated/LivePartial	
 live-partial	280	/obj/item/grenade/hypnotic apply_grenade_fantasy_bonuses	A	the fantasy component	fantasy affixes	the fantasy affixes of an item (admin and event items, M10+)	src/Core/Tg/Generated/LivePartial	LO25
@@ -712,8 +690,6 @@ live-partial	386	/datum/fish_source/aquarium generate_wiki_contents	C	the wiki g
 live-partial	387	/datum/fish_source/vending generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	388	/datum/fish_source/surgery generate_wiki_contents	C	the wiki generator (tooling, rules 13)		the fish sources' autowiki tables (tg's wiki generator, datum/autowiki, is not ported)	src/Core/Tg/Generated/LivePartial	
 live-partial	392	/obj/item/clothing/under/plasmaman/clown/magic Initialize	B	4: antag: wizard		the wizard's enchanted clown suit adds the clown pockets spell (a wizard item, antagonist code not ported)	src/Core/Tg/Generated/LivePartial	
-live-partial	393	/datum/golem_food_buff/gibtonite apply_effects	A	the golem's gibtonite hand item (golems are live)	species leftovers	the gibtonite_hand launcher item is not translated (mining items); a golem still eats gibtonite for its nutrition	src/Core/Tg/Generated/LivePartial	LO16
-live-partial	394	/datum/golem_food_buff/bluespace apply_effects	A	the golem's bluespace finger item	species leftovers	the bluespace_finger teleport item is not translated (mining items); a golem still eats bluespace crystals for its nutrition	src/Core/Tg/Generated/LivePartial	LO16
 live-partial	399	/turf/closed/wall/concrete/reinforced rust_turf	B	4: antag: heretic		antagonist, engine, mech and other parity-tier interactions	src/Core/Tg/Generated/LivePartial	
 not-translated s1	line 27	code/controllers/subsystem/blackbox.dm:231	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 28	code/controllers/master.dm:251	SITE	the register row of a current Dm.Deferred site				
@@ -975,7 +951,6 @@ not-translated s46		`code/game/objects/items/handcuffs.dm:227`	SITE	handcuffs.dm
 not-translated s46		`code/game/objects/items/handcuffs.dm`	A	handcuffs' fantasy bonuses still stubs; /datum/component/fantasy inert (leftover, D356); vv_edit_var waits for 2: admin 	fantasy affixes		handcuffs.dm:68; Generated/LivePartial (game/objects/items/handcuffs.cs)	LO25
 not-translated s46		`code/game/objects/items/weaponry/melee/baton.dm`	B	4: antag: traitor stealing objectives (baton fantasy bonuses translated)				
 not-translated s46		`code/datums/components/transforming.dm:169`	SITE	transforming.dm:169 site (detective scanner)				
-not-translated s47		`code/modules/projectiles/gun.dm:659`	B	4: antag: wizard animation (gun animate_atom_living stub, the mimic)				
 not-translated s47		`code/modules/projectiles/guns/magic/staff.dm:171`	B	4: antag: wizard staves (staff of healing inert)				
 not-translated s47		`code/modules/projectiles/gun.dm:525`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			gun.dm:525; modules/projectiles/gun.cs	
 not-translated s47		`code/modules/projectiles/ammunition/_firing.dm:99`	A	spread still NotTranslated; gaussian() is translated now	shot spread		ammunition/_firing.dm:99; modules/projectiles/ammunition/_firing.cs	LO19
@@ -1033,9 +1008,7 @@ not-translated s70		`code/datums/elements/muffles_speech.dm:52`	A	muffled spell 
 not-translated s70		`code/datums/status_effects/debuffs/speech_debuffs.dm:113`	B	3: quirks (social anxiety inert)				
 not-translated s70		`code/modules/client/verbs/ooc.dm:77-93`, `modules/client/preferences.dm:477` (D	B	2: interface: the chat window's leftovers (was LO21; D359)			ooc.dm:77-93, preferences.dm:477; modules/client/preferences.cs	
 not-translated s70		`code/modules/tgui_input/say_modal/modal.dm:44-47`, `:57-61`, `:72-78`	C	rules 13: BYOND skin of the say modal; client's own window (D250)				
-not-translated s71		`code/modules/mob/living/carbon/human/emote.dm:207`, `:284`, `:300`, `:317`	A	wing emote still inert (moth live); glow live	wing emote		human/emote.dm:207; modules/mob/living/carbon/human/emote.cs	LO16
 not-translated s71		`code/_globalvars/lists/keybindings.dm:24`	B	2: hotkeys/keybinding preferences (init_emote_keybinds not declared)				
-not-translated s71		the emotes of the silicons, the slimes, the brain and the animals (the imaginary	A	the brain's emotes came with LO8 and the silicons' and slimes' were live: check the animals' emotes and close the row	brain emotes		modules/mob/living/brain/emote.dm; Generated/Types	LO16
 not-translated s71		`code/modules/mob/living/emote.dm:756-763`, `:773-801`	B	2: admin mutes and bans; chat word filter config				
 not-translated s72		`tgui-panel/chat/ChatPageSettings.tsx`, `use-chat-pages.ts` (add, remove, rename	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel ChatPageSettings.tsx; godot/scripts/Shared/Play/ChatLog.cs	
 not-translated s72		`tgui-panel/settings` (font, font size, line height, light theme, highlights and	B	2: interface: the chat window's leftovers (was LO21; D359)			tgui-panel settings, renderer.tsx; godot/scripts/Hud/ChatWindow.cs	
@@ -1054,7 +1027,6 @@ not-translated s74		`modules/emoji/emoji_parse.dm:7`, `:39`	B	2: interface: chat
 not-translated s75		`carbon/human/human.dm:871-891`, `datums/components/riding/riding_mob.dm`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
 not-translated s75		`hand_items.dm:582`	SITE	hand_items.dm:582 site (parriable projectile)				
 not-translated s75		`hand_items.dm:94`, `alert.dm:556`	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
-not-translated s75		`living/emote.dm:296`	A	ink spit cooldown still NotTranslated; ink_spit action and mutations live	ink spit cooldown		living/emote.dm:296; modules/mob/living/emote.cs	LO16
 not-translated s76		`atom_examine.dm:202`, `cards_ids.dm:269`, `:273`, `_machinery.dm:1235` (the res	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s76		`negative_quirks/prosopagnosia.dm:1-20`	B	3: quirks (prosopagnosia)				
 not-translated s77		legacy `not in M2 (...)` tags naming M9 among other milestones (scars, heights, 	A	mixed bag of legacy "not in M2" skeleton stubs (85); needs a per-site sweep	legacy M2 stubs		living.cs, human_helpers.cs, living_defense.cs, carbon.cs	LO24
@@ -1117,7 +1089,6 @@ not-translated s96		`code/modules/plumbing/plumbers/pumps.dm`, `code/game/object
 not-translated s96		`code/modules/asset_cache/assets/chemmaster.dm`, `plumbing.dm`	C	DV44: chemmaster and plumbing sprite sheets (no assets sent)				
 not-translated s97		`code/game/objects/items/cards_ids.dm:271`, `:274`	SITE	cards_ids.dm:271, :274 sites (icon2html)				
 not-translated s98		`code/modules/lootpanel/search_object.dm:72`	SITE	search_object.dm:72 site (costly_icon2html)				
-not-translated s98		`code/modules/lootpanel/_lootpanel.dm:85`	A	lootpanel telekinesis branch still a GAP (_lootpanel.cs:115); mutations live	lootpanel telekinesis		lootpanel/_lootpanel.dm:85; modules/lootpanel/_lootpanel.cs	LO16
 not-translated s98		`code/modules/lootpanel/misc.dm:9`	C	BYOND client version notice: the 3D client is no BYOND client				
 not-translated s98		`code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:182`	B	4: antag: revenant (loot panel on its alt click)				
 not-translated s98		`code/modules/mob/dead/observer/observer.dm:926`	C	tg's own gap (observer ClickOn sends alt-click to base_click_alt)				
@@ -1143,7 +1114,6 @@ not-translated s104		`code/datums/ai/bt_viewer.dm`, `basic_mobs/admin_ai_templat
 not-translated s104		`code/datums/ai/` (every `EVLOG_*`), `_ai_controller.dm:1037-1098`	B	2: admin AI event logger (EVLOG lines, controller snapshot)				
 not-translated s104		`code/controllers/subsystem/ai_controllers.dm:66`, `:85-146`	SITE	ai_controllers.dm:66 site (MC panel, rules 13)				
 not-translated s104		`code/__HELPERS/paths/sssp.dm`, `path.dm:50`, `:63`	B	2: admin path debugger (get_swarm_path_to, get_sssp not declared)				
-not-translated s104		`code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:52-256`, `:372-436`	B	3: offstation: ruin defenders (gun mimics inert)				
 not-translated s104		`code/modules/mob/living/basic/cult/constructs/_construct.dm:66`, `:67`, `:87`	SITE	_construct.dm:66, :67 sites (construct abilities)				
 not-translated s104		`code/datums/ai/telegraph_effects.dm:13`	C	DV12: telegraph emissive overlay				
 not-translated s104		`code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71`	C	tg's own code disabled at the snapshot (TEMP DISABLED proximity field)				
@@ -1161,7 +1131,6 @@ not-translated s107		live-partial rows of section "Gaps J3"	B	2: verbs (photo Re
 not-translated s108		`code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult	B	4: antag: cult (pet_cult element, cult pets)				
 not-translated s108		`dog_subtypes.dm:102`	SITE	dog_subtypes.dm:102 site (bread dog)				
 not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
-not-translated s109		`modules/mob/living/basic/bots/_bots.dm:698`, `:738`, `:764`; `mulebot_control.d	D	stale: the bots' pAI slot is live since leftovers LO15; its section 109 row is closed				
 not-translated s109		`datums/components/riding/riding.dm`, `riding_mob.dm`, `datums/elements/ridable.	A	riding component live; mulebot and ED-209 riding components still inert	bot riding		riding/riding_mob.dm (mulebot, ed_bot); mulebot/mulebot.cs, ed209/ed209.cs	LO18
 not-translated s109		`modules/mob/living/basic/bots/medbot/medbot.dm:478`	SITE	medbot.dm:478 site (nukie tactical map)				
 not-translated s109		`modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:25`	SITE	vibebot_ai.dm:25 site (song; instruments live now)				
@@ -1173,7 +1142,7 @@ not-translated s109		live-partial rows of section "Gaps C3"	B	2: admin VV; 4: an
 not-translated s110		`space_fauna/` `morph.dm`, `revenant/`, `space_dragon/`, `demon/`, `spider/` but	B	4: antag/events: morph, revenant, space dragon, demons, meteor heart (Araneus live)				
 not-translated s110		`modules/mob/living/basic/slime/`	B	2: other mobs' HUDs (player slime HUD and power display)				
 not-translated s110		`controllers/subsystem/minor_mapping.dm:63`, `:108`	SITE	minor_mapping.dm:63, :108 sites				
-not-translated s110		`datums/components/butchering.dm:128`, `:280`, `:305`, `:312`, recycler, mecha, 	SITE	butchering.dm:128, :305 sites				
+not-translated s110		`datums/components/butchering.dm` recycler, mecha, wearable (a person's limb and the neck slice came with LO16)	SITE	butchering.dm recycler, mecha and wearable variants				
 not-translated s110		`code/game/objects/items/tools/spess_knife.dm:32`	A	partly stale (LO0): of the butchering hosts only the spess knife stays inert (types-index); the cutlass is live (LO10), the highlander is section 206's row, the cult's weapons the cult's	spess knife		spess_knife.dm:32; Generated/Types (inert)	LO19
 not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glu	A	human, mulebot, ED-209, leaper riding components inert (human ones are D263); vatbeast live	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	LO18
 not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `gol	A	duplicate of the row above (mulebot, ED-209, leaper riding inert; human carry D263)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	LO18
@@ -1310,7 +1279,6 @@ not-translated s141		status_display.dm send_status_display_alert, post_status so
 not-translated s142		datums/votes/map_vote.dm, controllers/subsystem/map_vote.dm	B	3: round: map rotation and map vote (loadmaplist)				
 not-translated s143		code/datums/elements/turf_transparency.dm:201, :228	SITE					
 not-translated s143		code/datums/elements/turf_transparency.dm:1-174	C	presentation: z pillars (3D client draws every level)				
-not-translated s143		code/modules/surgery/organs/external/wings/moth_wings.dm:34	A	/datum/species/moth is live (SP2) and falls are ported (D325): burnt moth wings soften no fall	moth wings		moth_wings.dm:34; modules/surgery/organs/external/wings/wings.cs	LO16
 not-translated s144		code/game/objects/structures/stairs.dm:126-164, ladders.dm:200	B	2: minimap (blips)				
 not-translated s145		code/modules/transport/transport_module.dm:731	B	2: admin ghost AI (isAdminGhostAI)				
 not-translated s145		code/modules/mod/modules/modules_ninja.dm:623	B	4: antag: ninja				
@@ -1326,7 +1294,6 @@ not-translated s137		his_grace.dm:316	SITE
 not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)				
 not-translated s137		portable_turret.dm:532	B	4: antag: blob				
 not-translated s137		portable_turret.dm:788, :789, :791	B	2: minimap (blip); the nav icon is done (portable_turret.cs:940 adds nav_computer_icon)				
-not-translated s137		live-partial rows of section "Syndicate G4d"	A	turret cover hulk punch stub; genetics (hulk) ported	hulk punch		portable_turret cover; Generated/LivePartial	LO16
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
 not-translated s134		54 emag_act procs of inert types (sleepers, pAIs, the tram, research consoles, .	A	emag ported (G1); 54 emag_act of inert types come with their machines; many machines ported since: recount	emag acts		various emag_act; Generated	LO23
 not-translated s134		generic_chameleon_clothing.dm:159-170, :250-264, chameleon_drone.dm	A	drones ported (SI7); camogear hat and mask (chameleon/drone inert)	drone chameleon		generic_chameleon_clothing.dm:159-170, :250-264, chameleon_drone.dm; generic_chameleon_clothing.cs	LO23
@@ -1516,7 +1483,6 @@ not-translated s209		neck/collar_bomb.dm	A	traitors and wires ported; collar bom
 not-translated s209		clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm)	B	2: admin tools (admin and VV outfits); 3: offstation: CentCom ERT				
 not-translated s209		shoes/wheelys.dm	A	riding ported; wheelys/rollerskates skateboard inert	vehicle riding		shoes/wheelys.dm; (none yet)	LO18
 not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass				
-not-translated s209		mob/living/carbon/human/human_defense.dm:79	A	/mob/living/carbon/human check_block not declared; the balloon vest, durability suits hit_reaction wait for it	human check_block		human_defense.dm:79; modules/mob/living/carbon/human/human_defense.cs	LO16
 not-translated s210		guillotine.dm:249-252	C	models: required-models.md (guillotine)				
 not-translated s212		items/frog_statue.dm	B	4: antag: wizard				
 not-translated s212		toys.dm:1759-1762	SITE					
@@ -1525,9 +1491,8 @@ not-translated s213		signboards/_signboard.dm:173-200 (MouseEntered, MouseExited
 not-translated s213		traps.dm:99-181	B	4: antag: fugitives				
 not-translated s213		antagonists/fugitive/hunters/hunter_gear.dm (all but the bouncy castle); antagon	B	4: antags: fugitive hunters, cult				
 not-translated s213		billboard.dm:16, containers.dm:17	SITE					
-not-translated s213		items.dm:1904, bodypart/*.dm animate_atom_living; staff.dm, wand.dm, wand_animat	B	4: antag: wizard (animate)				
+not-translated s213		staff.dm, wand.dm, wand_animate.dm, wand_rebel.dm (the item's, gun's and bodypart's animate_atom_living came with LO16)	B	4: antag: wizard (animate)				
 not-translated s213		structures/cannons/ (cannon.dm, cannonballs.dm, mounted_guns/mounted_gun.dm), sp	B	4: antags: pirates (cannons), cult (gateway); 3: offstation: Ice Box mounted guns				
-not-translated s214		stacks/golem_food/ (golem_food_buff.dm, golem_hand_actions.dm, golem_status_effe	A	golem species live; golem food mostly full: gibtonite hand, bluespace finger, two buffs left; stack.cs Deferred	golem food		golem_food_buff.dm:103,:122, golem_hand_actions.dm; stacks/stack.cs	LO16
 not-translated s214		stacks/sheets/runed_metal.dm	B	4: antag: cult (runed metal)				
 not-translated s214		tiles/tile_types.dm:497, :507, :1335, :1339	C	DV12: emissives				
 not-translated s215		modules/projectiles/guns/magic/ (staff.dm, wand.dm, wands/*.dm, arcane_barrage.d	B	4: antag: wizard				
@@ -1609,7 +1574,7 @@ not-translated s228		wands/wand_plague.dm	B	4: antag: wizard
 not-translated s228		items/dice.dm:384	B	4: antag: wizard (Die of Fate)				
 not-translated s228		modules/antagonists/disease	C	not in the snapshot (sentient disease)				
 not-translated s229		lost_crew/character/flavor.dm:11	B	3: quirks (add_quirk)				
-not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	A	species live now (cerulean, mushpeople...); recount the species' organs; antagonists' organs are 4, Lavaland's 3	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
+not-translated s229		brain_item.dm:528, :581, species_types/ (cerulean, dullahan, mushpeople, vampire	B	4: antagonists (D333): the species' organs and the Lavaland cores are all live (recount); the only inert organs left are the antagonists' 24 (the slaughter demon's heart, 16 abductor glands, 7 heretic corrupted organs)	species organs		brain_item.dm:528, :581, species_types/; (generated)	LO16
 not-translated s229		implants/implant_abductor.dm, implant_tacmap.dm, implant_battle_royale.dm	B	4: antag: abductors; 2: minimap; 2: admin battle royale				
 not-translated s229		surgery/organs/internal/eyes/_eyes.dm:130, :146	SITE					
 not-translated s230		objects/disks.dm:93-113	B	4: antag: wizard (spells)				
@@ -1654,7 +1619,6 @@ not-translated s236		clever_girl.dm:17	SITE
 not-translated s236		raptor_dex.dm:32, :43-47, raptordex.dm:23, :34-38	C	DV619: the client draws the pictures from icon states				
 not-translated s236		the mobs' 3D models	C	models: required-models.md (Lavaland and ice moon mobs)				
 not-translated s237		_megafauna.dm:69, boss.dm:44	C	seethrough_mob: a 2D large-sprite trick (DV499)				
-not-translated s237		simple_animal/hostile/ooze.dm	A	cytology ported (XB1); the gelatinous and grape oozes inert	oozes		simple_animal/hostile/ooze.dm; (inert)	LO16
 not-translated s237		_maps/map_files/IceBoxStation, the ice moon's ruins	B	3: offstation: ice moon (not loaded)				
 not-translated s237		_onclick/hud/soulscythe.dm	B	2: interface: other mobs' HUDs (the soulscythe spirit)			_onclick/hud/soulscythe.dm; (inert)	
 not-translated s237		megafauna/legion.dm:114	SITE					
@@ -1663,7 +1627,6 @@ not-translated s237		mining_loot/megafauna/the_thing.dm:129, :165	C	DV624: delib
 not-translated s237		the megafauna's 3D models	C	models: required-models.md (megafauna)				
 not-translated s242		minebots/minebot_upgrades.dm:40	B	LV1-5 (D353): the minebot (/mob/living/basic/mining_drone) and its upgrades are still inert; the AI upgrade's after_success comes with them	minebot sentience		minebots/minebot_upgrades.dm:40; (generated)	
 not-translated s242		cell_lines/common.dm blob spore, blobbernaut	B	4: antag: blob				
-not-translated s242		cell_lines/common.dm gelatinous and grape oozes	A	cytology ported; the oozes inert	oozes		simple_animal/hostile/ooze.dm; (generated)	LO16
 not-translated s242		cell_lines/common.dm the tree, the mega arachnid	B	3: creatures: jungle mobs (tree, mega arachnid)				
 not-translated s242		cell_lines/organs.dm the corrupt heart	B	4: antag: heretic				
 not-translated s242		slime_extracts.dm:140 (slimemobspawn/spider)	B	4: antag: spiders				
@@ -1679,7 +1642,6 @@ not-translated s238		tendril.dm:120	SITE
 not-translated s238		elites/elite.dm:34	C	seethrough_mob: a 2D large-sprite trick (DV499)				
 not-translated s238		structures/spawner.dm:253-297	B	4: antag: cult (eldritch gateway)				
 not-translated s238		the tendrils', elites' and loot's 3D models	C	models: required-models.md (tendrils, elites, loot)				
-not-translated s243		charged.dm:271	A	golems live (SP3); the golem servant ghost role spawner inert	golem shell		charged.dm:271, ghost_role/human/golem; (generated)	LO16
 not-translated s243		stabilized.dm:130	B	3: creatures (inert gold_core_spawnable mobs)				
 not-translated s243		heretic/magic/ascended_shapeshift.dm, flesh_ascension.dm	B	4: antag: heretic				
 not-translated s243		shapeshift/shapechange.dm	B	4: antags: cult (juggernaut), spiders				
@@ -1697,7 +1659,6 @@ not-translated s240		wizard/equipment/artefact.dm:29, guns/magic/staff.dm, items
 not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item	A	arcade, syndicate slot machine and dodgeball live now; left: the hoverboard (inert) and CAS (C, D343)	hoverboard		items/skateboards.dm:17; (inert)	LO18
 not-translated s240		game/machinery/sleepers.dm	A	the sleeper (allowed by D359, revising D216)	sleeper			LO27
 not-translated s240		spawners/message_in_a_bottle.dm	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
-not-translated s240		ghost_roles/golem_roles.dm, species_types/golems.dm, podpeople.dm	A	golem and pod species live (SP3); the free golems' shells and the lifebringer's spawners	golem shell		ghost_roles/golem_roles.dm, podpeople.dm; (inert)	LO16
 not-translated s240		cursed_slot_machine.dm:55, surface.dm:20	C	DV12 and DV499				
 not-translated s240		step_triggers.dm:47-190, :238-	B	3: offstation: ruins' maps (step triggers)				
 not-translated s240		mission_code/Cabin.dm:89-140, shuttle/misc/special.dm but :175-211	B	3: offstation: away missions (cabin), special shuttles (gaps SH1, D359)				

@@ -14,15 +14,6 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/turfs/closed/walls.dm:2
 public partial class turf_closed_wall
 {
-    // tg: code/game/turfs/closed/walls.dm:95
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> attack_tk(mob user = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/walls.dm:95", "attack_tk: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/game/turfs/closed/walls.dm:146
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
     [DmGeneratedStub]

@@ -2095,9 +2095,9 @@ public partial class datum_emote_living_carbon_human_wag
     }
 }
 
-// tg: code/modules/mob/living/carbon/human/emote.dm:208
-[DmPath("/datum/emote/living/carbon/human/wing"), DmGeneratedOnly, DmInert]
-public partial class datum_emote_living_carbon_human_wing : datum_emote_living_carbon_human
+// tg: code/modules/mob/living/carbon/human/emote.dm:208 (the var block of a hand-written class)
+[DmPath("/datum/emote/living/carbon/human/wing")]
+public partial class datum_emote_living_carbon_human_wing
 {
     // tg: code/modules/mob/living/carbon/human/emote.dm:208
     public datum_emote_living_carbon_human_wing()

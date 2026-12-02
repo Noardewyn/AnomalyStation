@@ -10,7 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (gaps package C5): monkeyize and humanize; silicons SI2 (D326): Robotize, replace_banned_cyborg and transform_into_mob.
-// Silicons SI4: AIize (the mob's and the carbon's). Gaps P3: gorillize. The alien, slime and other transformations are rows.
+// Silicons SI4: AIize (the mob's and the carbon's). Gaps P3: gorillize. The corgi and crab transformations
+// of the instability meltdowns. The alien, slime, blob and admin animal transformations are not translated yet.
 
 // tg: code/modules/mob/transform_procs.dm:7
 public partial class mob_living_carbon : mob_living
@@ -160,6 +161,29 @@ public partial class mob : atom_movable
         if (Dm.truthy(new_borg.ckey) && Dm.truthy(is_banned_from(new_borg.ckey, JOB_CYBORG)))
             Waiting.Detach(new_borg.replace_banned_cyborg()); // INVOKE_ASYNC
         return new_borg;
+    }
+
+    // tg: code/modules/mob/transform_procs.dm:193
+    public virtual async DmTask<object> corgize()
+    {
+        mob_living_basic_pet_dog_corgi new_corgi = await transform_into_mob(typeof(mob_living_basic_pet_dog_corgi)) as mob_living_basic_pet_dog_corgi;
+        if (new_corgi == null)
+            return null;
+        new_corgi.set_combat_mode(TRUE);
+        to_chat(new_corgi, span_boldnotice(I18n.T("You are now a Corgi. Yap Yap!")));
+        return null;
+    }
+
+    /// Turns the source atom into a crab crab, the peak of evolutionary design.
+    // tg: code/modules/mob/transform_procs.dm:203
+    public virtual async DmTask<object> crabize()
+    {
+        mob_living_basic_crab new_crab = await transform_into_mob(typeof(mob_living_basic_crab)) as mob_living_basic_crab;
+        if (new_crab == null)
+            return null;
+        to_chat(new_crab, span_boldnotice(I18n.T("You have evolved into a crab!")));
+        new_crab.set_combat_mode(TRUE);
+        return null;
     }
 
     // tg: code/modules/mob/transform_procs.dm:210  (gaps P3: genetic damage turns a monkey into a gorilla)

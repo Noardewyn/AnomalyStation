@@ -930,6 +930,13 @@ public partial class obj_item_gun : obj_item
         return null;
     }
 
+    // tg: code/modules/projectiles/gun.dm:659
+    public override async DmTask<object> animate_atom_living(mob_living owner = null)
+    {
+        await DmTask.CompletedTask;
+        return Dm.@new<mob_living_basic_mimic_copy_ranged>(drop_location(), this, owner);
+    }
+
     // tg: code/modules/projectiles/gun.dm:662
     // Package T, slice T4a: translated (a click aimed at the mouth by look reaches it, DV30).
     public virtual async DmTask<object> handle_suicide(mob_living_carbon_human user = null, mob_living_carbon_human target = null, object @params = null, object bypass_timer = null)

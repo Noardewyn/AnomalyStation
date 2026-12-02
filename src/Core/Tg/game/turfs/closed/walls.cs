@@ -100,6 +100,14 @@ public partial class turf_closed_wall : turf_closed
         return span_notice(I18n.T("The outer plating is <b>welded</b> firmly in place."));
     }
 
+    // A telekinetic click on a wall does nothing: no unarmed attack at range.
+    // tg: code/game/turfs/closed/walls.dm:95
+    public override async DmTask<object> attack_tk(mob user = null)
+    {
+        await DmTask.CompletedTask;
+        return null;
+    }
+
     // tg: code/game/turfs/closed/walls.dm:77
     public override async DmTask atom_destruction(object damage_flag = null)
     {

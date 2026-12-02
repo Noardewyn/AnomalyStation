@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 57 | 226 | 190 | 0 | 0 | 5 | 478 |
-| `live-partial.txt` rows | 60 | 155 | 29 | 0 | 0 | 0 | 244 |
-| `not-translated.md` rows | 110 | 376 | 178 | 0 | 371 | 0 | 1035 |
+| `Dm.Deferred` sites | 38 | 226 | 190 | 0 | 0 | 5 | 459 |
+| `live-partial.txt` rows | 46 | 155 | 29 | 0 | 0 | 0 | 230 |
+| `not-translated.md` rows | 85 | 376 | 178 | 0 | 370 | 0 | 1009 |
 | inert types of PORT-CHECKLIST rows, D356's items | 4 | 7 | 1 | 0 | 0 | 0 | 12 |
-| All | 231 | 764 | 398 | 0 | 371 | 5 | 1769 |
+| All | 173 | 764 | 398 | 0 | 370 | 5 | 1710 |
 
-Counted after LO1 to LO14 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO16 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO15 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO17 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -74,7 +74,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO13 | Service: the holodeck, the holidays, crayons, toys, botany, the custom vendor, the tattoo kit (**done**, section 8) | 19 | 4 h | yes |
 | LO14 | Station life and cargo: station traits, SSwardrobe, the flatpacker and mail sorter, the cargo packs (**done**, section 8) | 20 | 4 h | yes |
 | LO15 | The creatures and their AI (**done**, section 8) | 21 | 4 h | yes |
-| LO16 | Bodies and species: transformations, telekinesis, butchering, emotes | 34 | 4 h | yes |
+| LO16 | Bodies and species: transformations, telekinesis, butchering, emotes (**done**, section 8) | 34 | 4 h | yes |
 | LO17 | Exosuits, bots and the AI | 20 | 4 h | yes |
 | LO18 | Vehicles and riding: wheelchairs, skateboards, bicycles, the golf cart, the bots' riding | 15 | 4 h | yes |
 | LO19 | Combat and items: projectiles, parries, rigs, assemblies, storages | 23 | 4 h | yes |
@@ -1014,3 +1014,29 @@ crafting rows; the inventory lost 20 LO15 items and reclassified six. No convert
 and `PlayerCreatureTests` (the pAI in a bot, the lightgeist's ghost, the three crafted mobs, the rat's poster, the spider's pull, a
 player trooper's full auto, a sweep); server `VibebotGameplayTests` (a joined player hears the vibebot play) and
 `MonkeyPawGameplayTests` (a player monkey opens an airlock with its paw).
+
+**LO16, bodies and species (2026-12-02).** The instability meltdowns' transformations are live: corgize and crabize
+(`transform_procs.dm`), the slime meltdown (its toxin in the blood does nothing, as in tg) and the organ vomit that animates the
+organs it throws (`animate_atom_living` of an item, a gun, a head, an arm, a leg; the gun mimic came with it); the plasma fist's
+apotheosis makes a plasmaman, the replica pod grows a pod person with the donor's look and a random chemical blood type, monkeys
+carry the monkey gene and radiation's random mutation lands. Telekinesis reaches filing cabinets (a random paper at range; the
+security and medical cabinets file the crew's records first) and walls (a no-op, as in tg); the loot panel, tgui's distance check
+and `can_interact_with` ask the real telekinesis gene. A cut-open limb is butchered into meat with a skeleton limb left in its
+place, a pinned victim's throat can be slit (the neck slice status effect), the bloodletter stacks its bleeding, and the human's
+`check_block` runs every worn and held item's `hit_reaction` (held shields and swords block, the balloon vest pops, the durability
+suits wear). The wing emote opens and closes wings that have an open sprite, an ink kiss puts the ink spit on its cooldown, the
+golem's gibtonite fist launches the primed ore and its bluespace knot teleports it near where it points; the golem shell is
+finished with ten sheets of a golem's mineral into a shell a ghost takes (a free golem gets that mineral's buff and the hazard
+area that keeps it home off the station, the adamantine one the radio cords, a servant golem serves its creator; the charged
+adamantine extract makes a servant shell); the gelatinous cube devours what it pulls and speeds up, the Sholean grapes fire
+mending globules and wrap a pulled person in a healing gel cocoon, both with their nutrition HUD. Stale: the hulk's punch on the
+turret cover (done before), a moth's burnt wings softening no fall (`moth_wings.cs` already), the animals' emotes (all live, pure
+vars). Reclassified B: the organs still inert are only the antagonists' 24 (16 abductor glands, 7 heretic corrupted organs, the
+slaughter demon's heart; D333), the species' own are all live. Deviations DV858 (the random chemical blood type keyed by its own
+id) and DV859 (the organ vomit removes the organ from the victim; tg passes the meltdown datum). Kept from tg: `butcher_limb`
+checks the limb's own consciousness (always the slow case), `dismember` puts the wound type in the silent slot, the neck slice's
+`do_after` precedence, the gelatinous cube's consume action registering its death signal on a null owner (a dying cube does not
+drop its meal), the gel cocoon's message naming the ooze twice, and the adamantine extract handing the species in the creator slot
+(its servant shell has no owner). No converter change. Tests: core `BodyTransformationTests`, `TelekinesisButcheringBlockTests`,
+`EmotesGolemsOozesTests` (each with a sweep over the types made live); server `TransformationGameplayTests` (a joined player's
+corgize meltdown: the client follows the corgi) and `TelekinesisGameplayTests` (a paper pulled from a cabinet at range).

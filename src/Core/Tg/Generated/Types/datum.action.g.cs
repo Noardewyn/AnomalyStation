@@ -1346,9 +1346,9 @@ public partial class datum_action_select_guardian_battlecry
     }
 }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:200
-[DmPath("/datum/action/consume"), DmGeneratedOnly, DmInert]
-public partial class datum_action_consume : datum_action
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:200 (the var block of a hand-written class)
+[DmPath("/datum/action/consume")]
+public partial class datum_action_consume
 {
     public string devour_verb = "devour"; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:208
     public float devour_time = 15; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:210
@@ -1368,7 +1368,7 @@ public partial class datum_action_consume : datum_action
 }
 
 // tg: code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:68
-[DmPath("/datum/action/consume/fleshblob"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/consume/fleshblob"), DmGeneratedOnly]
 public partial class datum_action_consume_fleshblob : datum_action_consume
 {
     // tg: code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:68

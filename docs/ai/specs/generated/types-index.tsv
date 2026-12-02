@@ -7503,22 +7503,22 @@ type	/datum/action/cooldown/bot_announcement_shortcut	/datum/action/cooldown	cod
 proc	/datum/action/cooldown/bot_announcement_shortcut	Destroy	code/modules/mob/living/simple_animal/bot/bot_announcement.dm:193		yes	full	proc
 proc	/datum/action/cooldown/bot_announcement_shortcut	apply_button_overlay	code/modules/mob/living/simple_animal/bot/bot_announcement.dm:197	current_button,force	yes	full	proc
 proc	/datum/action/cooldown/bot_announcement_shortcut	Activate	code/modules/mob/living/simple_animal/bot/bot_announcement.dm:210	target	yes	full	proc
-type	/datum/action/cooldown/metabolicboost	/datum/action/cooldown	code/modules/mob/living/simple_animal/hostile/ooze.dm:144	inert	datum_action_cooldown_metabolicboost	0	0
-proc	/datum/action/cooldown/metabolicboost	IsAvailable	code/modules/mob/living/simple_animal/hostile/ooze.dm:157	feedback	no	-	proc
-proc	/datum/action/cooldown/metabolicboost	Activate	code/modules/mob/living/simple_animal/hostile/ooze.dm:165	target	no	-	proc
-proc	/datum/action/cooldown/metabolicboost	trigger_boost	code/modules/mob/living/simple_animal/hostile/ooze.dm:174		no	-	proc root
-proc	/datum/action/cooldown/metabolicboost	HeatUp	code/modules/mob/living/simple_animal/hostile/ooze.dm:184		no	-	proc root
-proc	/datum/action/cooldown/metabolicboost	FinishSpeedup	code/modules/mob/living/simple_animal/hostile/ooze.dm:189	timerid	no	-	proc root
-type	/datum/action/cooldown/globules	/datum/action/cooldown	code/modules/mob/living/simple_animal/hostile/ooze.dm:324	inert	datum_action_cooldown_globules	0	0
-proc	/datum/action/cooldown/globules	set_click_ability	code/modules/mob/living/simple_animal/hostile/ooze.dm:334	on_who	no	-	proc
-proc	/datum/action/cooldown/globules	unset_click_ability	code/modules/mob/living/simple_animal/hostile/ooze.dm:347	on_who,refund_cooldown	no	-	proc
-proc	/datum/action/cooldown/globules	InterceptClickOn	code/modules/mob/living/simple_animal/hostile/ooze.dm:357	clicker,params,target	no	-	proc
-proc	/datum/action/cooldown/globules	Activate	code/modules/mob/living/simple_animal/hostile/ooze.dm:386	target	no	-	proc
-type	/datum/action/cooldown/gel_cocoon	/datum/action/cooldown	code/modules/mob/living/simple_animal/hostile/ooze.dm:423	inert	datum_action_cooldown_gel_cocoon	0	0
-proc	/datum/action/cooldown/gel_cocoon	Activate	code/modules/mob/living/simple_animal/hostile/ooze.dm:432	target	no	-	proc
-proc	/datum/action/cooldown/gel_cocoon	gel_cocoon	code/modules/mob/living/simple_animal/hostile/ooze.dm:438		no	-	proc root
-proc	/datum/action/cooldown/gel_cocoon	IsAvailable	code/modules/mob/living/simple_animal/hostile/ooze.dm:451	feedback	no	-	proc
-proc	/datum/action/cooldown/gel_cocoon	put_in_cocoon	code/modules/mob/living/simple_animal/hostile/ooze.dm:459	target	no	-	proc root
+type	/datum/action/cooldown/metabolicboost	/datum/action/cooldown	code/modules/mob/living/simple_animal/hostile/ooze.dm:144	live	datum_action_cooldown_metabolicboost	1	0
+proc	/datum/action/cooldown/metabolicboost	IsAvailable	code/modules/mob/living/simple_animal/hostile/ooze.dm:157	feedback	yes	full	proc
+proc	/datum/action/cooldown/metabolicboost	Activate	code/modules/mob/living/simple_animal/hostile/ooze.dm:165	target	yes	full	proc
+proc	/datum/action/cooldown/metabolicboost	trigger_boost	code/modules/mob/living/simple_animal/hostile/ooze.dm:174		yes	full	proc root
+proc	/datum/action/cooldown/metabolicboost	HeatUp	code/modules/mob/living/simple_animal/hostile/ooze.dm:184		yes	full	proc root
+proc	/datum/action/cooldown/metabolicboost	FinishSpeedup	code/modules/mob/living/simple_animal/hostile/ooze.dm:189	timerid	yes	full	proc root
+type	/datum/action/cooldown/globules	/datum/action/cooldown	code/modules/mob/living/simple_animal/hostile/ooze.dm:324	live	datum_action_cooldown_globules	1	0
+proc	/datum/action/cooldown/globules	set_click_ability	code/modules/mob/living/simple_animal/hostile/ooze.dm:334	on_who	yes	full	proc
+proc	/datum/action/cooldown/globules	unset_click_ability	code/modules/mob/living/simple_animal/hostile/ooze.dm:347	on_who,refund_cooldown	yes	full	proc
+proc	/datum/action/cooldown/globules	InterceptClickOn	code/modules/mob/living/simple_animal/hostile/ooze.dm:357	clicker,params,target	yes	full	proc
+proc	/datum/action/cooldown/globules	Activate	code/modules/mob/living/simple_animal/hostile/ooze.dm:386	target	yes	full	proc
+type	/datum/action/cooldown/gel_cocoon	/datum/action/cooldown	code/modules/mob/living/simple_animal/hostile/ooze.dm:423	live	datum_action_cooldown_gel_cocoon	1	0
+proc	/datum/action/cooldown/gel_cocoon	Activate	code/modules/mob/living/simple_animal/hostile/ooze.dm:432	target	yes	full	proc
+proc	/datum/action/cooldown/gel_cocoon	gel_cocoon	code/modules/mob/living/simple_animal/hostile/ooze.dm:438		yes	full	proc root
+proc	/datum/action/cooldown/gel_cocoon	IsAvailable	code/modules/mob/living/simple_animal/hostile/ooze.dm:451	feedback	yes	full	proc
+proc	/datum/action/cooldown/gel_cocoon	put_in_cocoon	code/modules/mob/living/simple_animal/hostile/ooze.dm:459	target	yes	full	proc root
 type	/datum/action/cooldown/internal_smelting	/datum/action/cooldown	code/modules/surgery/organs/internal/appendix/appendix_golem.dm:39	live	datum_action_cooldown_internal_smelting	1	0
 proc	/datum/action/cooldown/internal_smelting	IsAvailable	code/modules/surgery/organs/internal/appendix/appendix_golem.dm:51	feedback	yes	full	proc
 proc	/datum/action/cooldown/internal_smelting	Activate	code/modules/surgery/organs/internal/appendix/appendix_golem.dm:61	target	yes	full	proc
@@ -8109,16 +8109,16 @@ proc	/datum/action/repairbot_resources	ui_act	code/modules/mob/living/basic/bots
 type	/datum/action/select_guardian_battlecry	/datum/action	code/modules/mob/living/basic/guardian/guardian_types/standard.dm:43	live	datum_action_select_guardian_battlecry	1	0
 proc	/datum/action/select_guardian_battlecry	IsAvailable	code/modules/mob/living/basic/guardian/guardian_types/standard.dm:52	feedback	yes	full	proc
 proc	/datum/action/select_guardian_battlecry	Trigger	code/modules/mob/living/basic/guardian/guardian_types/standard.dm:57	clicker,trigger_flags	yes	full	proc
-type	/datum/action/consume	/datum/action	code/modules/mob/living/simple_animal/hostile/ooze.dm:200	inert	datum_action_consume	0	0
-proc	/datum/action/consume	New	code/modules/mob/living/simple_animal/hostile/ooze.dm:215	Target	no	-	proc
-proc	/datum/action/consume	Trigger	code/modules/mob/living/simple_animal/hostile/ooze.dm:220	clicker,trigger_flags	no	-	proc
-proc	/datum/action/consume	start_consuming	code/modules/mob/living/simple_animal/hostile/ooze.dm:242	target	no	-	proc root
-proc	/datum/action/consume	stop_consuming	code/modules/mob/living/simple_animal/hostile/ooze.dm:252		no	-	proc root
-proc	/datum/action/consume	process	code/modules/mob/living/simple_animal/hostile/ooze.dm:265		no	-	proc
-proc	/datum/action/consume	Remove	code/modules/mob/living/simple_animal/hostile/ooze.dm:276	remove_from	no	-	proc
-proc	/datum/action/consume	update_button_name	code/modules/mob/living/simple_animal/hostile/ooze.dm:280	button,force	no	-	proc
-proc	/datum/action/consume	apply_button_icon	code/modules/mob/living/simple_animal/hostile/ooze.dm:289	current_button,force	no	-	proc
-type	/datum/action/consume/fleshblob	/datum/action/consume	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:68	inert	datum_action_consume_fleshblob	0	0
+type	/datum/action/consume	/datum/action	code/modules/mob/living/simple_animal/hostile/ooze.dm:200	live	datum_action_consume	1	0
+proc	/datum/action/consume	New	code/modules/mob/living/simple_animal/hostile/ooze.dm:215	Target	yes	full	proc
+proc	/datum/action/consume	Trigger	code/modules/mob/living/simple_animal/hostile/ooze.dm:220	clicker,trigger_flags	yes	full	proc
+proc	/datum/action/consume	start_consuming	code/modules/mob/living/simple_animal/hostile/ooze.dm:242	target	yes	full	proc root
+proc	/datum/action/consume	stop_consuming	code/modules/mob/living/simple_animal/hostile/ooze.dm:252		yes	full	proc root
+proc	/datum/action/consume	process	code/modules/mob/living/simple_animal/hostile/ooze.dm:265		yes	full	proc
+proc	/datum/action/consume	Remove	code/modules/mob/living/simple_animal/hostile/ooze.dm:276	remove_from	yes	full	proc
+proc	/datum/action/consume	update_button_name	code/modules/mob/living/simple_animal/hostile/ooze.dm:280	button,force	yes	full	proc
+proc	/datum/action/consume	apply_button_icon	code/modules/mob/living/simple_animal/hostile/ooze.dm:289	current_button,force	yes	full	proc
+type	/datum/action/consume/fleshblob	/datum/action/consume	code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:68	live	datum_action_consume_fleshblob	0	0
 type	/datum/action/mirror_talk	/datum/action	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:24	inert	datum_action_mirror_talk	0	0
 proc	/datum/action/mirror_talk	IsAvailable	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:31	feedback	no	-	proc
 proc	/datum/action/mirror_talk	Trigger	code/modules/mob/living/basic/space_fauna/revenant/revenant_abilities.dm:35	clicker,trigger_flags	no	-	proc
@@ -8647,8 +8647,8 @@ proc	/datum/hud/human	initialize_screen_objects	code/_onclick/hud/human.dm:4		ye
 proc	/datum/hud/human	update_locked_slots	code/_onclick/hud/human.dm:37		yes	full	proc
 type	/datum/hud/living	/datum/hud	code/_onclick/hud/living.dm:1	base	datum_hud_living	1	0
 proc	/datum/hud/living	initialize_screen_objects	code/_onclick/hud/living.dm:1		yes	full	proc
-type	/datum/hud/living/ooze	/datum/hud/living	code/_onclick/hud/ooze.dm:2	inert	datum_hud_living_ooze	0	0
-proc	/datum/hud/living/ooze	initialize_screen_objects	code/_onclick/hud/ooze.dm:2		no	-	proc
+type	/datum/hud/living/ooze	/datum/hud/living	code/_onclick/hud/ooze.dm:2	live	datum_hud_living_ooze	1	0
+proc	/datum/hud/living/ooze	initialize_screen_objects	code/_onclick/hud/ooze.dm:2		yes	full	proc
 type	/datum/hud/living/slime	/datum/hud/living	code/_onclick/hud/slime.dm:2	inert	datum_hud_living_slime	0	0
 proc	/datum/hud/living/slime	initialize_screen_objects	code/_onclick/hud/slime.dm:4		no	-	proc
 type	/datum/hud/living/mulebot	/datum/hud/living	code/modules/mob/living/basic/bots/mulebot/mulebot_hud.dm:72	live	datum_hud_living_mulebot	1	0
@@ -10120,8 +10120,8 @@ proc	/datum/embedding/chrystarfish	jostle_effects	code/modules/fishing/fish/type
 type	/datum/embedding/hatchet	/datum/embedding	code/modules/hydroponics/hydroponics_items.dm:142	live	datum_embedding_hatchet	0	0
 type	/datum/embedding/sticky_plant	/datum/embedding	code/modules/hydroponics/plant_genes.dm:936	live	datum_embedding_sticky_plant	0	0
 type	/datum/embedding/spiky_plant	/datum/embedding	code/modules/hydroponics/plant_genes.dm:941	live	datum_embedding_spiky_plant	0	0
-type	/datum/embedding/mending_globule	/datum/embedding	code/modules/mob/living/simple_animal/hostile/ooze.dm:406	inert	datum_embedding_mending_globule	0	0
-proc	/datum/embedding/mending_globule	process	code/modules/mob/living/simple_animal/hostile/ooze.dm:413	seconds_per_tick	no	-	proc
+type	/datum/embedding/mending_globule	/datum/embedding	code/modules/mob/living/simple_animal/hostile/ooze.dm:406	live	datum_embedding_mending_globule	1	0
+proc	/datum/embedding/mending_globule	process	code/modules/mob/living/simple_animal/hostile/ooze.dm:413	seconds_per_tick	yes	full	proc
 type	/datum/embedding/tether_projectile	/datum/embedding	code/modules/mod/modules/modules_engineering.dm:363	live	datum_embedding_tether_projectile	0	0
 type	/datum/embedding/pen	/datum/embedding	code/modules/paperwork/pen.dm:41	live	datum_embedding_pen	0	0
 type	/datum/embedding/pen/captain	/datum/embedding/pen	code/modules/paperwork/pen.dm:239	live	datum_embedding_pen_captain	0	0
@@ -10234,7 +10234,7 @@ type	/datum/emote/living/grin	/datum/emote/living	code/modules/mob/living/emote.
 type	/datum/emote/living/groan	/datum/emote/living	code/modules/mob/living/emote.dm:255	live	datum_emote_living_groan	0	0
 type	/datum/emote/living/grimace	/datum/emote/living	code/modules/mob/living/emote.dm:262	live	datum_emote_living_grimace	0	0
 type	/datum/emote/living/kiss	/datum/emote/living	code/modules/mob/living/emote.dm:267	live	datum_emote_living_kiss	1	0
-proc	/datum/emote/living/kiss	run_emote	code/modules/mob/living/emote.dm:271	user,params,type_override,intentional	yes	partial	proc
+proc	/datum/emote/living/kiss	run_emote	code/modules/mob/living/emote.dm:271	user,params,type_override,intentional	yes	full	proc
 type	/datum/emote/living/laugh	/datum/emote/living	code/modules/mob/living/emote.dm:303	live	datum_emote_living_laugh	1	0
 proc	/datum/emote/living/laugh	can_run_emote	code/modules/mob/living/emote.dm:320	user,status_check,intentional,params	yes	full	proc
 type	/datum/emote/living/look	/datum/emote/living	code/modules/mob/living/emote.dm:324	live	datum_emote_living_look	0	0
@@ -10369,10 +10369,10 @@ type	/datum/emote/living/carbon/human/wag	/datum/emote/living/carbon/human	code/
 proc	/datum/emote/living/carbon/human/wag	run_emote	code/modules/mob/living/carbon/human/emote.dm:184	user,params,type_override,intentional	yes	full	proc
 proc	/datum/emote/living/carbon/human/wag	select_message_type	code/modules/mob/living/carbon/human/emote.dm:194	user,intentional	yes	full	proc
 proc	/datum/emote/living/carbon/human/wag	can_run_emote	code/modules/mob/living/carbon/human/emote.dm:201	user,status_check,intentional,params	yes	full	proc
-type	/datum/emote/living/carbon/human/wing	/datum/emote/living/carbon/human	code/modules/mob/living/carbon/human/emote.dm:208	inert	datum_emote_living_carbon_human_wing	0	0
-proc	/datum/emote/living/carbon/human/wing	run_emote	code/modules/mob/living/carbon/human/emote.dm:212	user,params,type_override,intentional	no	-	proc
-proc	/datum/emote/living/carbon/human/wing	select_message_type	code/modules/mob/living/carbon/human/emote.dm:222	user,intentional	no	-	proc
-proc	/datum/emote/living/carbon/human/wing	can_run_emote	code/modules/mob/living/carbon/human/emote.dm:227	user,status_check,intentional,params	no	-	proc
+type	/datum/emote/living/carbon/human/wing	/datum/emote/living/carbon/human	code/modules/mob/living/carbon/human/emote.dm:208	live	datum_emote_living_carbon_human_wing	1	0
+proc	/datum/emote/living/carbon/human/wing	run_emote	code/modules/mob/living/carbon/human/emote.dm:212	user,params,type_override,intentional	yes	full	proc
+proc	/datum/emote/living/carbon/human/wing	select_message_type	code/modules/mob/living/carbon/human/emote.dm:222	user,intentional	yes	full	proc
+proc	/datum/emote/living/carbon/human/wing	can_run_emote	code/modules/mob/living/carbon/human/emote.dm:227	user,status_check,intentional,params	yes	full	proc
 type	/datum/emote/living/carbon/human/clear_throat	/datum/emote/living/carbon/human	code/modules/mob/living/carbon/human/emote.dm:234	live	datum_emote_living_carbon_human_clear_throat	0	0
 type	/datum/emote/living/carbon/human/blink	/datum/emote/living/carbon/human	code/modules/mob/living/carbon/human/emote.dm:239	live	datum_emote_living_carbon_human_blink	1	0
 proc	/datum/emote/living/carbon/human/blink	can_run_emote	code/modules/mob/living/carbon/human/emote.dm:243	user,status_check,intentional,params	yes	full	proc
@@ -10667,7 +10667,7 @@ proc	/datum/instability_meltdown/monkey	meltdown	code/datums/instability_meltdow
 type	/datum/instability_meltdown/paraplegic	/datum/instability_meltdown	code/datums/instability_meltdown.dm:25	live	datum_instability_meltdown_paraplegic	1	0
 proc	/datum/instability_meltdown/paraplegic	meltdown	code/datums/instability_meltdown.dm:25	victim	yes	full	proc
 type	/datum/instability_meltdown/corgi	/datum/instability_meltdown	code/datums/instability_meltdown.dm:33	live	datum_instability_meltdown_corgi	1	0
-proc	/datum/instability_meltdown/corgi	meltdown	code/datums/instability_meltdown.dm:33	victim	yes	deferred	proc
+proc	/datum/instability_meltdown/corgi	meltdown	code/datums/instability_meltdown.dm:33	victim	yes	full	proc
 type	/datum/instability_meltdown/alright	/datum/instability_meltdown	code/datums/instability_meltdown.dm:39	live	datum_instability_meltdown_alright	1	0
 proc	/datum/instability_meltdown/alright	meltdown	code/datums/instability_meltdown.dm:39	victim	yes	full	proc
 type	/datum/instability_meltdown/not_alright	/datum/instability_meltdown	code/datums/instability_meltdown.dm:45	live	datum_instability_meltdown_not_alright	1	0
@@ -12560,11 +12560,11 @@ type	/datum/status_effect/tired_post_charge	/datum/status_effect	code/datums/act
 proc	/datum/status_effect/tired_post_charge	on_apply	code/datums/actions/mobs/charge.dm:237		yes	full	proc
 proc	/datum/status_effect/tired_post_charge	on_remove	code/datums/actions/mobs/charge.dm:241		yes	full	proc
 type	/datum/status_effect/tired_post_charge/lesser	/datum/status_effect/tired_post_charge	code/datums/actions/mobs/charge.dm:246	live	datum_status_effect_tired_post_charge_lesser	0	0
-type	/datum/status_effect/hazard_area	/datum/status_effect	code/datums/components/hazard_area.dm:149	inert	datum_status_effect_hazard_area	0	0
-proc	/datum/status_effect/hazard_area	nextmove_modifier	code/datums/components/hazard_area.dm:153		no	-	proc
-proc	/datum/status_effect/hazard_area	on_apply	code/datums/components/hazard_area.dm:156		no	-	proc
-proc	/datum/status_effect/hazard_area	on_remove	code/datums/components/hazard_area.dm:161		no	-	proc
-proc	/datum/status_effect/hazard_area	get_examine_text	code/datums/components/hazard_area.dm:166	examiner	no	-	proc
+type	/datum/status_effect/hazard_area	/datum/status_effect	code/datums/components/hazard_area.dm:149	live	datum_status_effect_hazard_area	1	0
+proc	/datum/status_effect/hazard_area	nextmove_modifier	code/datums/components/hazard_area.dm:153		yes	full	proc
+proc	/datum/status_effect/hazard_area	on_apply	code/datums/components/hazard_area.dm:156		yes	full	proc
+proc	/datum/status_effect/hazard_area	on_remove	code/datums/components/hazard_area.dm:161		yes	full	proc
+proc	/datum/status_effect/hazard_area	get_examine_text	code/datums/components/hazard_area.dm:166	examiner	yes	full	proc
 type	/datum/status_effect/bugkiller_death	/datum/status_effect	code/datums/elements/bugkiller_reagent.dm:49	live	datum_status_effect_bugkiller_death	1	0
 proc	/datum/status_effect/bugkiller_death	on_creation	code/datums/elements/bugkiller_reagent.dm:54	new_other,duration	yes	full	proc
 proc	/datum/status_effect/bugkiller_death	on_apply	code/datums/elements/bugkiller_reagent.dm:59		yes	full	proc
@@ -13318,10 +13318,10 @@ proc	/datum/status_effect/crusher_mark	on_apply	code/datums/status_effects/debuf
 proc	/datum/status_effect/crusher_mark	scale_back	code/datums/status_effects/debuffs/debuffs.dm:469		yes	full	proc root
 proc	/datum/status_effect/crusher_mark	Destroy	code/datums/status_effects/debuffs/debuffs.dm:472		yes	full	proc
 proc	/datum/status_effect/crusher_mark	detonate	code/datums/status_effects/debuffs/debuffs.dm:479	used_crusher,user,melee_hit	yes	full	proc root
-type	/datum/status_effect/neck_slice	/datum/status_effect	code/datums/status_effects/debuffs/debuffs.dm:548	inert	datum_status_effect_neck_slice	0	0
-proc	/datum/status_effect/neck_slice	on_apply	code/datums/status_effects/debuffs/debuffs.dm:553		no	-	proc
-proc	/datum/status_effect/neck_slice	tick	code/datums/status_effects/debuffs/debuffs.dm:560	seconds_between_ticks	no	-	proc
-proc	/datum/status_effect/neck_slice	get_examine_text	code/datums/status_effects/debuffs/debuffs.dm:580	examiner	no	-	proc
+type	/datum/status_effect/neck_slice	/datum/status_effect	code/datums/status_effects/debuffs/debuffs.dm:548	live	datum_status_effect_neck_slice	1	0
+proc	/datum/status_effect/neck_slice	on_apply	code/datums/status_effects/debuffs/debuffs.dm:553		yes	full	proc
+proc	/datum/status_effect/neck_slice	tick	code/datums/status_effects/debuffs/debuffs.dm:560	seconds_between_ticks	yes	full	proc
+proc	/datum/status_effect/neck_slice	get_examine_text	code/datums/status_effects/debuffs/debuffs.dm:580	examiner	yes	full	proc
 type	/datum/status_effect/necropolis_curse	/datum/status_effect	code/datums/status_effects/debuffs/debuffs.dm:597	live	datum_status_effect_necropolis_curse	1	0
 proc	/datum/status_effect/necropolis_curse	on_creation	code/datums/status_effects/debuffs/debuffs.dm:610	new_owner,set_curse	yes	full	proc
 proc	/datum/status_effect/necropolis_curse	Destroy	code/datums/status_effects/debuffs/debuffs.dm:615		yes	full	proc
@@ -17990,11 +17990,11 @@ proc	/datum/component/butchering	UnregisterFromParent	code/datums/components/but
 proc	/datum/component/butchering	on_item_attack	code/datums/components/butchering.dm:51	source,victim,user,modifiers	yes	full	proc root
 proc	/datum/component/butchering	on_item_interaction	code/datums/components/butchering.dm:86	source,user,target	yes	full	proc root
 proc	/datum/component/butchering	add_item_context	code/datums/components/butchering.dm:99	source,context,target,user	yes	full	proc root
-proc	/datum/component/butchering	butcher_limb	code/datums/components/butchering.dm:126	source,target,user	yes	deferred	proc root
-proc	/datum/component/butchering	create_replacement_limb	code/datums/components/butchering.dm:312	target,drop_loc	stub	deferred	proc root
+proc	/datum/component/butchering	butcher_limb	code/datums/components/butchering.dm:126	source,target,user	yes	full	proc root
+proc	/datum/component/butchering	create_replacement_limb	code/datums/components/butchering.dm:312	target,drop_loc	yes	full	proc root
 proc	/datum/component/butchering	start_butcher	code/datums/components/butchering.dm:327	source,target,user	yes	full	proc root
 proc	/datum/component/butchering	butcher_human	code/datums/components/butchering.dm:333	source,victim,user	yes	full	proc root
-proc	/datum/component/butchering	start_neck_slice	code/datums/components/butchering.dm:362	source,victim,user	yes	deferred	proc root
+proc	/datum/component/butchering	start_neck_slice	code/datums/components/butchering.dm:362	source,victim,user	yes	full	proc root
 proc	/datum/component/butchering	on_butchering	code/datums/components/butchering.dm:398	butcher,target	yes	full	proc root
 type	/datum/component/butchering/recycler	/datum/component/butchering	code/datums/components/butchering.dm:493	live	datum_component_butchering_recycler	1	0
 proc	/datum/component/butchering/recycler	Initialize	code/datums/components/butchering.dm:493	speed,effectiveness,bonus_modifier,butcher_sound,disabled,can_be_blunt,butcher_callback	yes	full	proc
@@ -18812,17 +18812,17 @@ proc	/datum/component/hat_stabilizer	on_secondary_attack_hand	code/datums/compon
 proc	/datum/component/hat_stabilizer	on_retraction	code/datums/components/hat_stabilizer.dm:211		yes	full	proc root
 proc	/datum/component/hat_stabilizer	remove_hat	code/datums/components/hat_stabilizer.dm:213	user	yes	full	proc root
 proc	/datum/component/hat_stabilizer	on_requesting_context_from_item	code/datums/components/hat_stabilizer.dm:248	source,context,held_item,user	yes	full	proc root
-type	/datum/component/hazard_area	/datum/component	code/datums/components/hazard_area.dm:9	inert	datum_component_hazard_area	0	0
-proc	/datum/component/hazard_area	Initialize	code/datums/components/hazard_area.dm:17	area_blacklist,area_whitelist	no	-	proc
-proc	/datum/component/hazard_area	RegisterWithParent	code/datums/components/hazard_area.dm:28		no	-	proc
-proc	/datum/component/hazard_area	UnregisterFromParent	code/datums/components/hazard_area.dm:36		no	-	proc
-proc	/datum/component/hazard_area	Destroy	code/datums/components/hazard_area.dm:42	force	no	-	proc
-proc	/datum/component/hazard_area	reject_ladder_movement	code/datums/components/hazard_area.dm:49	source,entrance_ladder,exit_ladder,going_up	no	-	proc root
-proc	/datum/component/hazard_area	reject_vehicle	code/datums/components/hazard_area.dm:59	source,vehicle	no	-	proc root
-proc	/datum/component/hazard_area	check_area_hazardous	code/datums/components/hazard_area.dm:77	checking	no	-	proc root
-proc	/datum/component/hazard_area	on_area_creation	code/datums/components/hazard_area.dm:93	source,created,overwritten,creator	no	-	proc root
-proc	/datum/component/hazard_area	update_parent_status_effect	code/datums/components/hazard_area.dm:117		no	-	proc root
-proc	/datum/component/hazard_area	handle_parent_area_change	code/datums/components/hazard_area.dm:138	source,new_area	no	-	proc root
+type	/datum/component/hazard_area	/datum/component	code/datums/components/hazard_area.dm:9	live	datum_component_hazard_area	1	0
+proc	/datum/component/hazard_area	Initialize	code/datums/components/hazard_area.dm:17	area_blacklist,area_whitelist	yes	full	proc
+proc	/datum/component/hazard_area	RegisterWithParent	code/datums/components/hazard_area.dm:28		yes	full	proc
+proc	/datum/component/hazard_area	UnregisterFromParent	code/datums/components/hazard_area.dm:36		yes	full	proc
+proc	/datum/component/hazard_area	Destroy	code/datums/components/hazard_area.dm:42	force	yes	full	proc
+proc	/datum/component/hazard_area	reject_ladder_movement	code/datums/components/hazard_area.dm:49	source,entrance_ladder,exit_ladder,going_up	yes	full	proc root
+proc	/datum/component/hazard_area	reject_vehicle	code/datums/components/hazard_area.dm:59	source,vehicle	yes	full	proc root
+proc	/datum/component/hazard_area	check_area_hazardous	code/datums/components/hazard_area.dm:77	checking	yes	full	proc root
+proc	/datum/component/hazard_area	on_area_creation	code/datums/components/hazard_area.dm:93	source,created,overwritten,creator	yes	full	proc root
+proc	/datum/component/hazard_area	update_parent_status_effect	code/datums/components/hazard_area.dm:117		yes	full	proc root
+proc	/datum/component/hazard_area	handle_parent_area_change	code/datums/components/hazard_area.dm:138	source,new_area	yes	full	proc root
 type	/datum/component/healing_touch	/datum/component	code/datums/components/healing_touch.dm:11	live	datum_component_healing_touch	1	0
 proc	/datum/component/healing_touch	Initialize	code/datums/components/healing_touch.dm:51	heal_brute,heal_burn,heal_tox,heal_oxy,heal_stamina,heal_time,interaction_key,extra_checks,valid_targets_typecache,valid_biotypes,required_bodytype,self_targeting,action_text,complete_text,show_health,heal_color,required_modifier,after_healed,healing_multiplier	yes	full	proc
 proc	/datum/component/healing_touch	InheritComponent	code/datums/components/healing_touch.dm:101	new_component,i_am_original,heal_color	yes	full	proc
@@ -32758,10 +32758,10 @@ type	/datum/golem_food_buff/diamond	/datum/golem_food_buff	code/game/objects/ite
 type	/datum/golem_food_buff/titanium	/datum/golem_food_buff	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:82	live	datum_golem_food_buff_titanium	0	0
 type	/datum/golem_food_buff/bananium	/datum/golem_food_buff	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:87	live	datum_golem_food_buff_bananium	0	0
 type	/datum/golem_food_buff/lightbulb	/datum/golem_food_buff	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:92	live	datum_golem_food_buff_lightbulb	0	0
-type	/datum/golem_food_buff/gibtonite	/datum/golem_food_buff	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99	live	datum_golem_food_buff_gibtonite	0	0
-proc	/datum/golem_food_buff/gibtonite	apply_effects	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:103	consumer,consumed,multiplier	stub	not_translated	proc
-type	/datum/golem_food_buff/bluespace	/datum/golem_food_buff	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:118	live	datum_golem_food_buff_bluespace	0	0
-proc	/datum/golem_food_buff/bluespace	apply_effects	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:122	consumer,consumed,multiplier	stub	not_translated	proc
+type	/datum/golem_food_buff/gibtonite	/datum/golem_food_buff	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99	live	datum_golem_food_buff_gibtonite	1	0
+proc	/datum/golem_food_buff/gibtonite	apply_effects	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:103	consumer,consumed,multiplier	yes	full	proc
+type	/datum/golem_food_buff/bluespace	/datum/golem_food_buff	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:118	live	datum_golem_food_buff_bluespace	1	0
+proc	/datum/golem_food_buff/bluespace	apply_effects	code/game/objects/items/stacks/golem_food/golem_food_buff.dm:122	consumer,consumed,multiplier	yes	full	proc
 type	/datum/card	/datum	code/game/objects/items/tcg/tcg.dm:475	live	datum_card	1	0
 proc	/datum/card	New	code/game/objects/items/tcg/tcg.dm:504	data,templates	yes	full	proc
 proc	/datum/card	apply	code/game/objects/items/tcg/tcg.dm:510	data	yes	full	proc root
@@ -45808,9 +45808,9 @@ type	/datum/blood_type/water	/datum/blood_type	code/modules/mob/living/blood_typ
 proc	/datum/blood_type/water	get_damage_color	code/modules/mob/living/blood_types.dm:386	victim	yes	full	proc
 type	/datum/blood_type/snail	/datum/blood_type	code/modules/mob/living/blood_types.dm:391	live	datum_blood_type_snail	1	0
 proc	/datum/blood_type/snail	set_up_blood	code/modules/mob/living/blood_types.dm:396	blood,new_splat	yes	full	proc
-type	/datum/blood_type/random_chemical	/datum/blood_type	code/modules/mob/living/blood_types.dm:406	inert	datum_blood_type_random_chemical	0	0
-proc	/datum/blood_type/random_chemical	New	code/modules/mob/living/blood_types.dm:408	reagent	no	-	proc
-proc	/datum/blood_type/random_chemical	type_key	code/modules/mob/living/blood_types.dm:417		no	-	proc
+type	/datum/blood_type/random_chemical	/datum/blood_type	code/modules/mob/living/blood_types.dm:406	live	datum_blood_type_random_chemical	1	0
+proc	/datum/blood_type/random_chemical	New	code/modules/mob/living/blood_types.dm:408	reagent	yes	full	proc
+proc	/datum/blood_type/random_chemical	type_key	code/modules/mob/living/blood_types.dm:417		yes	full	proc
 type	/datum/guardian_fluff	/datum	code/modules/mob/living/basic/guardian/guardian_fluff.dm:7	live	datum_guardian_fluff	1	0
 proc	/datum/guardian_fluff	apply	code/modules/mob/living/basic/guardian/guardian_fluff.dm:44	guardian	yes	full	proc root
 proc	/datum/guardian_fluff	get_fluff_string	code/modules/mob/living/basic/guardian/guardian_fluff.dm:60	guardian_type	yes	full	proc root
@@ -51451,8 +51451,8 @@ proc	/mob	Robotize	code/modules/mob/transform_procs.dm:135	delete_items	yes	full
 proc	/mob	become_overmind	code/modules/mob/transform_procs.dm:165	starting_points	no	-	proc root
 proc	/mob	Alienize	code/modules/mob/transform_procs.dm:172		no	-	proc root
 proc	/mob	slimeize	code/modules/mob/transform_procs.dm:179	reproduce	no	-	proc root
-proc	/mob	corgize	code/modules/mob/transform_procs.dm:193		no	-	proc root
-proc	/mob	crabize	code/modules/mob/transform_procs.dm:203		no	-	proc root
+proc	/mob	corgize	code/modules/mob/transform_procs.dm:193		yes	full	proc root
+proc	/mob	crabize	code/modules/mob/transform_procs.dm:203		yes	full	proc root
 proc	/mob	gorillize	code/modules/mob/transform_procs.dm:210	genetics_gorilla	yes	full	proc root
 proc	/mob	Animalize	code/modules/mob/transform_procs.dm:219		no	-	proc root
 proc	/mob	transform_into_mob	code/modules/mob/transform_procs.dm:232	mob_path,delete_items	yes	full	proc root
@@ -52574,7 +52574,7 @@ proc	/mob/living/carbon/human	try_inject	code/modules/mob/living/carbon/human/hu
 proc	/mob/living/carbon/human	get_butt_sprite	code/modules/mob/living/carbon/human/human.dm:400		yes	full	proc
 proc	/mob/living/carbon/human	get_footprint_sprite	code/modules/mob/living/carbon/human/human.dm:404		no	-	proc
 proc	/mob/living/carbon/human	assess_threat	code/modules/mob/living/carbon/human/human.dm:410	judgement_criteria,lasercolor,weaponcheck	no	-	proc
-proc	/mob/living/carbon/human	set_cloned_appearance	code/modules/mob/living/carbon/human/human.dm:483		yes	skeleton	proc root
+proc	/mob/living/carbon/human	set_cloned_appearance	code/modules/mob/living/carbon/human/human.dm:483		yes	full	proc root
 proc	/mob/living/carbon/human	singularity_pull	code/modules/mob/living/carbon/human/human.dm:492	singularity,current_size	yes	full	proc
 proc	/mob/living/carbon/human	do_cpr	code/modules/mob/living/carbon/human/human.dm:503	target	yes	full	proc root
 proc	/mob/living/carbon/human	get_all_attached_restraints	code/modules/mob/living/carbon/human/human.dm:574		no	-	proc
@@ -52619,7 +52619,7 @@ proc	/mob/living/carbon/human	get_clothing_on_part	code/modules/mob/living/carbo
 proc	/mob/living/carbon/human	projectile_hit	code/modules/mob/living/carbon/human/human_defense.dm:39	hitting_projectile,def_zone,piercing_hit,blocked	yes	full	proc
 proc	/mob/living/carbon/human	bullet_act	code/modules/mob/living/carbon/human/human_defense.dm:61	bullet,def_zone,piercing_hit,blocked	yes	full	proc
 proc	/mob/living/carbon/human	check_reflect	code/modules/mob/living/carbon/human/human_defense.dm:67	def_zone	yes	full	proc root
-proc	/mob/living/carbon/human	check_block	code/modules/mob/living/carbon/human/human_defense.dm:79	hit_by,damage,attack_text,attack_type,armour_penetration,damage_type	no	-	proc
+proc	/mob/living/carbon/human	check_block	code/modules/mob/living/carbon/human/human_defense.dm:79	hit_by,damage,attack_text,attack_type,armour_penetration,damage_type	yes	full	proc
 proc	/mob/living/carbon/human	grippedby	code/modules/mob/living/carbon/human/human_defense.dm:100	user,instant	yes	full	proc
 proc	/mob/living/carbon/human	attack_hulk	code/modules/mob/living/carbon/human/human_defense.dm:105	user	yes	full	proc
 proc	/mob/living/carbon/human	attack_hand	code/modules/mob/living/carbon/human/human_defense.dm:119	user,modifiers	yes	full	proc
@@ -55330,15 +55330,15 @@ proc	/mob/living/basic/mimic/copy	check_object	code/modules/mob/living/basic/rui
 proc	/mob/living/basic/mimic/copy	CopyObject	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:332	original,user,destroy_original	yes	full	proc root
 proc	/mob/living/basic/mimic/copy	CopyObjectVisuals	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:360	original	yes	full	proc root
 type	/mob/living/basic/mimic/copy/machine	/mob/living/basic/mimic/copy	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:369	live	mob_living_basic_mimic_copy_machine	0	0
-type	/mob/living/basic/mimic/copy/ranged	/mob/living/basic/mimic/copy	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:373	inert	mob_living_basic_mimic_copy_ranged	0	0
-proc	/mob/living/basic/mimic/copy/ranged	Destroy	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:377		no	-	proc
-proc	/mob/living/basic/mimic/copy/ranged	RangedAttack	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:381	atom_target,modifiers	no	-	proc
-proc	/mob/living/basic/mimic/copy/ranged	fire_gun	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:384	target,modifiers	no	-	proc root
-proc	/mob/living/basic/mimic/copy/ranged	magazine_useless	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:402	ballistic	no	-	proc root
-proc	/mob/living/basic/mimic/copy/ranged	CopyObject	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:413	original,creator,destroy_original	no	-	proc
-proc	/mob/living/basic/mimic/copy/ranged	CopyObjectVisuals	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:422	original	no	-	proc
-proc	/mob/living/basic/mimic/copy/ranged	can_use_guns	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:427	gun	no	-	proc
-proc	/mob/living/basic/mimic/copy/ranged	on_regained_charge	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:431		no	-	proc root
+type	/mob/living/basic/mimic/copy/ranged	/mob/living/basic/mimic/copy	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:373	live	mob_living_basic_mimic_copy_ranged	1	0
+proc	/mob/living/basic/mimic/copy/ranged	Destroy	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:377		yes	full	proc
+proc	/mob/living/basic/mimic/copy/ranged	RangedAttack	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:381	atom_target,modifiers	yes	full	proc
+proc	/mob/living/basic/mimic/copy/ranged	fire_gun	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:384	target,modifiers	yes	full	proc root
+proc	/mob/living/basic/mimic/copy/ranged	magazine_useless	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:402	ballistic	yes	full	proc root
+proc	/mob/living/basic/mimic/copy/ranged	CopyObject	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:413	original,creator,destroy_original	yes	full	proc
+proc	/mob/living/basic/mimic/copy/ranged	CopyObjectVisuals	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:422	original	yes	full	proc
+proc	/mob/living/basic/mimic/copy/ranged	can_use_guns	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:427	gun	yes	full	proc
+proc	/mob/living/basic/mimic/copy/ranged	on_regained_charge	code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:431		yes	full	proc root
 type	/mob/living/basic/snail	/mob/living/basic	code/modules/mob/living/basic/snails/snail.dm:2	live	mob_living_basic_snail	1	0
 proc	/mob/living/basic/snail	Initialize	code/modules/mob/living/basic/snails/snail.dm:33	mapload	yes	full	proc
 proc	/mob/living/basic/snail	on_entered	code/modules/mob/living/basic/snails/snail.dm:60	source,potential_salt	yes	full	proc root
@@ -56141,22 +56141,22 @@ proc	/mob/living/simple_animal/hostile/megafauna/wendigo	death	code/modules/mob/
 proc	/mob/living/simple_animal/hostile/megafauna/wendigo	create_portal	code/modules/mob/living/simple_animal/hostile/megafauna/wendigo.dm:193		yes	full	proc root
 type	/mob/living/simple_animal/hostile/megafauna/wendigo/noportal	/mob/living/simple_animal/hostile/megafauna/wendigo	code/modules/mob/living/simple_animal/hostile/megafauna/wendigo.dm:225	live	mob_living_simple_animal_hostile_megafauna_wendigo_noportal	1	0
 proc	/mob/living/simple_animal/hostile/megafauna/wendigo/noportal	create_portal	code/modules/mob/living/simple_animal/hostile/megafauna/wendigo.dm:225		yes	full	proc
-type	/mob/living/simple_animal/hostile/ooze	/mob/living/simple_animal/hostile	code/modules/mob/living/simple_animal/hostile/ooze.dm:3	inert	mob_living_simple_animal_hostile_ooze	0	0
-proc	/mob/living/simple_animal/hostile/ooze	Initialize	code/modules/mob/living/simple_animal/hostile/ooze.dm:37	mapload	no	-	proc
-proc	/mob/living/simple_animal/hostile/ooze	item_interaction	code/modules/mob/living/simple_animal/hostile/ooze.dm:46	user,tool,modifiers	no	-	proc
-proc	/mob/living/simple_animal/hostile/ooze	resolve_unarmed_attack	code/modules/mob/living/simple_animal/hostile/ooze.dm:51	attack_target,modifiers	no	-	proc
-proc	/mob/living/simple_animal/hostile/ooze	Life	code/modules/mob/living/simple_animal/hostile/ooze.dm:57	seconds_per_tick	no	-	proc
-proc	/mob/living/simple_animal/hostile/ooze	get_innate_actions	code/modules/mob/living/simple_animal/hostile/ooze.dm:82		no	-	proc root
-proc	/mob/living/simple_animal/hostile/ooze	adjust_ooze_nutrition	code/modules/mob/living/simple_animal/hostile/ooze.dm:86	amount	no	-	proc root
-proc	/mob/living/simple_animal/hostile/ooze	eat_atom	code/modules/mob/living/simple_animal/hostile/ooze.dm:93	eat_target,silent	no	-	proc root
-type	/mob/living/simple_animal/hostile/ooze/gelatinous	/mob/living/simple_animal/hostile/ooze	code/modules/mob/living/simple_animal/hostile/ooze.dm:108	inert	mob_living_simple_animal_hostile_ooze_gelatinous	0	0
-proc	/mob/living/simple_animal/hostile/ooze/gelatinous	Initialize	code/modules/mob/living/simple_animal/hostile/ooze.dm:121	mapload	no	-	proc
-proc	/mob/living/simple_animal/hostile/ooze/gelatinous	get_innate_actions	code/modules/mob/living/simple_animal/hostile/ooze.dm:126		no	-	proc
-proc	/mob/living/simple_animal/hostile/ooze/gelatinous	container_resist_act	code/modules/mob/living/simple_animal/hostile/ooze.dm:133	user	no	-	proc
-proc	/mob/living/simple_animal/hostile/ooze/gelatinous	add_cell_sample	code/modules/mob/living/simple_animal/hostile/ooze.dm:139		no	-	proc
-type	/mob/living/simple_animal/hostile/ooze/grapes	/mob/living/simple_animal/hostile/ooze	code/modules/mob/living/simple_animal/hostile/ooze.dm:297	inert	mob_living_simple_animal_hostile_ooze_grapes	0	0
-proc	/mob/living/simple_animal/hostile/ooze/grapes	get_innate_actions	code/modules/mob/living/simple_animal/hostile/ooze.dm:312		no	-	proc
-proc	/mob/living/simple_animal/hostile/ooze/grapes	add_cell_sample	code/modules/mob/living/simple_animal/hostile/ooze.dm:319		no	-	proc
+type	/mob/living/simple_animal/hostile/ooze	/mob/living/simple_animal/hostile	code/modules/mob/living/simple_animal/hostile/ooze.dm:3	live	mob_living_simple_animal_hostile_ooze	1	0
+proc	/mob/living/simple_animal/hostile/ooze	Initialize	code/modules/mob/living/simple_animal/hostile/ooze.dm:37	mapload	yes	full	proc
+proc	/mob/living/simple_animal/hostile/ooze	item_interaction	code/modules/mob/living/simple_animal/hostile/ooze.dm:46	user,tool,modifiers	yes	full	proc
+proc	/mob/living/simple_animal/hostile/ooze	resolve_unarmed_attack	code/modules/mob/living/simple_animal/hostile/ooze.dm:51	attack_target,modifiers	yes	full	proc
+proc	/mob/living/simple_animal/hostile/ooze	Life	code/modules/mob/living/simple_animal/hostile/ooze.dm:57	seconds_per_tick	yes	full	proc
+proc	/mob/living/simple_animal/hostile/ooze	get_innate_actions	code/modules/mob/living/simple_animal/hostile/ooze.dm:82		yes	full	proc root
+proc	/mob/living/simple_animal/hostile/ooze	adjust_ooze_nutrition	code/modules/mob/living/simple_animal/hostile/ooze.dm:86	amount	yes	full	proc root
+proc	/mob/living/simple_animal/hostile/ooze	eat_atom	code/modules/mob/living/simple_animal/hostile/ooze.dm:93	eat_target,silent	yes	full	proc root
+type	/mob/living/simple_animal/hostile/ooze/gelatinous	/mob/living/simple_animal/hostile/ooze	code/modules/mob/living/simple_animal/hostile/ooze.dm:108	live	mob_living_simple_animal_hostile_ooze_gelatinous	1	0
+proc	/mob/living/simple_animal/hostile/ooze/gelatinous	Initialize	code/modules/mob/living/simple_animal/hostile/ooze.dm:121	mapload	yes	full	proc
+proc	/mob/living/simple_animal/hostile/ooze/gelatinous	get_innate_actions	code/modules/mob/living/simple_animal/hostile/ooze.dm:126		yes	full	proc
+proc	/mob/living/simple_animal/hostile/ooze/gelatinous	container_resist_act	code/modules/mob/living/simple_animal/hostile/ooze.dm:133	user	yes	full	proc
+proc	/mob/living/simple_animal/hostile/ooze/gelatinous	add_cell_sample	code/modules/mob/living/simple_animal/hostile/ooze.dm:139		yes	full	proc
+type	/mob/living/simple_animal/hostile/ooze/grapes	/mob/living/simple_animal/hostile/ooze	code/modules/mob/living/simple_animal/hostile/ooze.dm:297	live	mob_living_simple_animal_hostile_ooze_grapes	1	0
+proc	/mob/living/simple_animal/hostile/ooze/grapes	get_innate_actions	code/modules/mob/living/simple_animal/hostile/ooze.dm:312		yes	full	proc
+proc	/mob/living/simple_animal/hostile/ooze/grapes	add_cell_sample	code/modules/mob/living/simple_animal/hostile/ooze.dm:319		yes	full	proc
 type	/mob/living/simple_animal/hostile/asteroid	/mob/living/simple_animal/hostile	code/modules/mob/living/simple_animal/hostile/mining_mobs/mining_mobs.dm:3	live	mob_living_simple_animal_hostile_asteroid	1	0
 proc	/mob/living/simple_animal/hostile/asteroid	Initialize	code/modules/mob/living/simple_animal/hostile/mining_mobs/mining_mobs.dm:32	mapload	yes	full	proc
 proc	/mob/living/simple_animal/hostile/asteroid	Aggro	code/modules/mob/living/simple_animal/hostile/mining_mobs/mining_mobs.dm:51		yes	full	proc
@@ -56795,7 +56795,7 @@ proc	/obj/item	reset_fantasy_variable	code/game/objects/items.dm:1868	variable_k
 proc	/obj/item	apply_fantasy_bonuses	code/game/objects/items.dm:1880	bonus	yes	skeleton	proc root
 proc	/obj/item	remove_fantasy_bonuses	code/game/objects/items.dm:1889	bonus	yes	skeleton	proc root
 proc	/obj/item	get_all_tool_behaviours	code/game/objects/items.dm:1899		yes	full	proc root
-proc	/obj/item	animate_atom_living	code/game/objects/items.dm:1904	owner	no	-	proc
+proc	/obj/item	animate_atom_living	code/game/objects/items.dm:1904	owner	yes	full	proc
 proc	/obj/item	update_weight_class	code/game/objects/items.dm:1917	new_w_class	yes	full	proc root
 proc	/obj/item	is_contraband	code/game/objects/items.dm:1932		yes	full	proc root
 proc	/obj/item	apply_main_material_effects	code/game/objects/items.dm:1942	main_material,amount,multiplier	yes	full	proc
@@ -61040,7 +61040,7 @@ proc	/obj/item/gun	reset_fire_cd	code/modules/projectiles/gun.dm:605		yes	full	p
 proc	/obj/item/gun	screwdriver_act	code/modules/projectiles/gun.dm:608	user,I	yes	full	proc
 proc	/obj/item/gun	welder_act	code/modules/projectiles/gun.dm:625	user,I	yes	full	proc
 proc	/obj/item/gun	wirecutter_act	code/modules/projectiles/gun.dm:642	user,I	yes	full	proc
-proc	/obj/item/gun	animate_atom_living	code/modules/projectiles/gun.dm:659	owner	stub	deferred	proc
+proc	/obj/item/gun	animate_atom_living	code/modules/projectiles/gun.dm:659	owner	yes	full	proc
 proc	/obj/item/gun	handle_suicide	code/modules/projectiles/gun.dm:662	user,target,params,bypass_timer	yes	full	proc root
 proc	/obj/item/gun	unlock	code/modules/projectiles/gun.dm:707		yes	full	proc root
 proc	/obj/item/gun	before_firing	code/modules/projectiles/gun.dm:714	target,user	yes	full	proc root
@@ -66938,7 +66938,7 @@ proc	/obj/item/bodypart/head	try_attach_limb	code/modules/surgery/bodyparts/dism
 proc	/obj/item/bodypart/head	Initialize	code/modules/surgery/bodyparts/head.dm:89	mapload	yes	full	proc
 proc	/obj/item/bodypart/head	Destroy	code/modules/surgery/bodyparts/head.dm:94		yes	full	proc
 proc	/obj/item/bodypart/head	get_butcher_drops	code/modules/surgery/bodyparts/head.dm:102		no	-	proc
-proc	/obj/item/bodypart/head	animate_atom_living	code/modules/surgery/bodyparts/head.dm:109	owner	no	-	proc
+proc	/obj/item/bodypart/head	animate_atom_living	code/modules/surgery/bodyparts/head.dm:109	owner	yes	full	proc
 proc	/obj/item/bodypart/head	grind_results	code/modules/surgery/bodyparts/head.dm:116		no	-	proc
 proc	/obj/item/bodypart/head	examine	code/modules/surgery/bodyparts/head.dm:119	user	yes	full	proc
 proc	/obj/item/bodypart/head	get_face_name	code/modules/surgery/bodyparts/head.dm:150		yes	full	proc root
@@ -67007,7 +67007,7 @@ proc	/obj/item/bodypart/leg	handle_masking	code/modules/mob/living/carbon/carbon
 proc	/obj/item/bodypart/leg	Initialize	code/modules/surgery/bodyparts/default_parts.dm:399	mapload	yes	full	proc
 proc	/obj/item/bodypart/leg	Destroy	code/modules/surgery/bodyparts/default_parts.dm:415		yes	full	proc
 proc	/obj/item/bodypart/leg	set_disabled	code/modules/surgery/bodyparts/default_parts.dm:419	new_disabled,update_limbs	yes	full	proc
-proc	/obj/item/bodypart/leg	animate_atom_living	code/modules/surgery/bodyparts/default_parts.dm:432	owner	no	-	proc
+proc	/obj/item/bodypart/leg	animate_atom_living	code/modules/surgery/bodyparts/default_parts.dm:432	owner	yes	full	proc
 proc	/obj/item/bodypart/leg	apply_ownership	code/modules/surgery/bodyparts/default_parts.dm:439	new_owner	yes	full	proc
 proc	/obj/item/bodypart/leg	clear_ownership	code/modules/surgery/bodyparts/default_parts.dm:444	old_owner	yes	full	proc
 proc	/obj/item/bodypart/leg	set_speed_modifier	code/modules/surgery/bodyparts/default_parts.dm:449	new_modifier	yes	full	proc root
@@ -67158,7 +67158,7 @@ proc	/obj/item/bodypart/arm	set_speed_modifiers	code/modules/surgery/bodyparts/d
 proc	/obj/item/bodypart/arm	clear_ownership	code/modules/surgery/bodyparts/default_parts.dm:166	old_owner	yes	full	proc
 proc	/obj/item/bodypart/arm	apply_ownership	code/modules/surgery/bodyparts/default_parts.dm:178	new_owner	yes	full	proc
 proc	/obj/item/bodypart/arm	set_disabled	code/modules/surgery/bodyparts/default_parts.dm:191	new_disabled	yes	full	proc
-proc	/obj/item/bodypart/arm	animate_atom_living	code/modules/surgery/bodyparts/default_parts.dm:207	owner	no	-	proc
+proc	/obj/item/bodypart/arm	animate_atom_living	code/modules/surgery/bodyparts/default_parts.dm:207	owner	yes	full	proc
 proc	/obj/item/bodypart/arm	drop_limb	code/modules/surgery/bodyparts/dismemberment.dm:171	special,dismembered,move_to_floor	yes	full	proc
 proc	/obj/item/bodypart/arm	try_attach_limb	code/modules/surgery/bodyparts/dismemberment.dm:354	new_arm_owner,special,lazy	yes	full	proc
 type	/obj/item/bodypart/arm/left	/obj/item/bodypart/arm	code/modules/surgery/bodyparts/default_parts.dm:272	base	obj_item_bodypart_arm_left	1	1
@@ -74667,8 +74667,8 @@ proc	/obj/item/knife	make_stabby	code/game/objects/items/weaponry/melee/knives.d
 proc	/obj/item/knife	suicide_act	code/game/objects/items/weaponry/melee/knives.dm:66	user	yes	full	proc
 type	/obj/item/knife/carp	/obj/item/knife	code/game/machinery/dna_infuser/organ_sets/carp_organs.dm:103	live	obj_item_knife_carp	0	0
 type	/obj/item/knife/ritual	/obj/item/knife	code/game/objects/items/weaponry/melee/knives.dm:73	live	obj_item_knife_ritual	0	0
-type	/obj/item/knife/bloodletter	/obj/item/knife	code/game/objects/items/weaponry/melee/knives.dm:91	live	obj_item_knife_bloodletter	0	0
-proc	/obj/item/knife/bloodletter	afterattack	code/game/objects/items/weaponry/melee/knives.dm:101	target,user,modifiers,attack_modifiers	stub	deferred	proc
+type	/obj/item/knife/bloodletter	/obj/item/knife	code/game/objects/items/weaponry/melee/knives.dm:91	live	obj_item_knife_bloodletter	1	0
+proc	/obj/item/knife/bloodletter	afterattack	code/game/objects/items/weaponry/melee/knives.dm:101	target,user,modifiers,attack_modifiers	yes	full	proc
 type	/obj/item/knife/butcher	/obj/item/knife	code/game/objects/items/weaponry/melee/knives.dm:114	live	obj_item_knife_butcher	1	0
 proc	/obj/item/knife/butcher	make_stabby	code/game/objects/items/weaponry/melee/knives.dm:129		yes	full	proc
 type	/obj/item/knife/butcher/heretic	/obj/item/knife/butcher	code/modules/antagonists/heretic/items/crimson_cleaver.dm:2	inert	obj_item_knife_butcher_heretic	0	0
@@ -78777,15 +78777,15 @@ type	/obj/item/cautery/cruel/augment	/obj/item/cautery/cruel	code/modules/surger
 type	/obj/item/c_tube	/obj/item	code/game/objects/items/stacks/wrap.dm:227	live	obj_item_c_tube	1	0
 proc	/obj/item/c_tube	Initialize	code/game/objects/items/stacks/wrap.dm:238	mapload	yes	full	proc
 proc	/obj/item/c_tube	attack	code/game/objects/items/stacks/wrap.dm:242	target_mob,user,modifiers,attack_modifiers	yes	full	proc
-type	/obj/item/gibtonite_hand	/obj/item	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:8	inert	obj_item_gibtonite_hand	0	0
-proc	/obj/item/gibtonite_hand	Initialize	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:20	mapload,held_gibtonite	no	-	proc
-proc	/obj/item/gibtonite_hand	interact_with_atom	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:29	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/gibtonite_hand	ranged_interact_with_atom	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:32	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/gibtonite_hand	release_gibtonite	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:48		no	-	proc root
-proc	/obj/item/gibtonite_hand	Destroy	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:54		no	-	proc
-type	/obj/item/bluespace_finger	/obj/item	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:60	inert	obj_item_bluespace_finger	0	0
-proc	/obj/item/bluespace_finger	interact_with_atom	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:75	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/bluespace_finger	ranged_interact_with_atom	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:78	interacting_with,user,modifiers	no	-	proc
+type	/obj/item/gibtonite_hand	/obj/item	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:8	live	obj_item_gibtonite_hand	1	0
+proc	/obj/item/gibtonite_hand	Initialize	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:20	mapload,held_gibtonite	yes	full	proc
+proc	/obj/item/gibtonite_hand	interact_with_atom	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:29	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/gibtonite_hand	ranged_interact_with_atom	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:32	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/gibtonite_hand	release_gibtonite	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:48		yes	full	proc root
+proc	/obj/item/gibtonite_hand	Destroy	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:54		yes	full	proc
+type	/obj/item/bluespace_finger	/obj/item	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:60	live	obj_item_bluespace_finger	1	0
+proc	/obj/item/bluespace_finger	interact_with_atom	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:75	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/bluespace_finger	ranged_interact_with_atom	code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:78	interacting_with,user,modifiers	yes	full	proc
 type	/obj/item/shard	/obj/item	code/game/objects/items/stacks/sheets/glass.dm:307	live	obj_item_shard	1	1
 proc	/obj/item/shard	suicide_act	code/game/objects/items/stacks/sheets/glass.dm:342	user	yes	full	proc
 proc	/obj/item/shard	Initialize	code/game/objects/items/stacks/sheets/glass.dm:346	mapload	yes	full	proc
@@ -81836,10 +81836,10 @@ type	/obj/item/skillchip/job/psychology	/obj/item/skillchip/job	code/modules/lib
 type	/obj/item/skillchip/job/roboticist	/obj/item/skillchip/job	code/modules/library/skill_learning/job_skillchips/roboticist.dm:2	live	obj_item_skillchip_job_roboticist	0	0
 type	/obj/item/skillchip/job/engineer	/obj/item/skillchip/job	code/modules/library/skill_learning/job_skillchips/station_engineer.dm:2	live	obj_item_skillchip_job_engineer	0	0
 type	/obj/item/skillchip/research_director	/obj/item/skillchip	code/modules/library/skill_learning/job_skillchips/research_director.dm:2	live	obj_item_skillchip_research_director	0	0
-type	/obj/item/golem_shell	/obj/item	code/modules/mapfluff/ruins/lavaland_ruin_code.dm:25	inert	obj_item_golem_shell	0	0
-proc	/obj/item/golem_shell	item_interaction	code/modules/mapfluff/ruins/lavaland_ruin_code.dm:36	user,tool,modifiers	no	-	proc
-proc	/obj/item/golem_shell	crowbar_act	code/modules/mapfluff/ruins/lavaland_ruin_code.dm:61	user,tool	no	-	proc
-type	/obj/item/golem_shell/servant	/obj/item/golem_shell	code/modules/mapfluff/ruins/lavaland_ruin_code.dm:78	inert	obj_item_golem_shell_servant	0	0
+type	/obj/item/golem_shell	/obj/item	code/modules/mapfluff/ruins/lavaland_ruin_code.dm:25	live	obj_item_golem_shell	1	0
+proc	/obj/item/golem_shell	item_interaction	code/modules/mapfluff/ruins/lavaland_ruin_code.dm:36	user,tool,modifiers	yes	full	proc
+proc	/obj/item/golem_shell	crowbar_act	code/modules/mapfluff/ruins/lavaland_ruin_code.dm:61	user,tool	yes	full	proc
+type	/obj/item/golem_shell/servant	/obj/item/golem_shell	code/modules/mapfluff/ruins/lavaland_ruin_code.dm:78	live	obj_item_golem_shell_servant	0	0
 type	/obj/item/feather	/obj/item	code/modules/mapfluff/ruins/icemoonruin_code/library.dm:39	live	obj_item_feather	0	0
 type	/obj/item/freeze_cube	/obj/item	code/modules/mapfluff/ruins/lavalandruin_code/biodome_winter.dm:6	live	obj_item_freeze_cube	1	0
 proc	/obj/item/freeze_cube	examine	code/modules/mapfluff/ruins/lavalandruin_code/biodome_winter.dm:17	user	yes	full	proc
@@ -97726,18 +97726,18 @@ type	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/captain	/obj/effect/
 type	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker/seer	/obj/effect/mob_spawn/ghost_role/human/fugitive/psyker	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:90	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_psyker_seer	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13	/obj/effect/mob_spawn/ghost_role/human/fugitive	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:102	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_mi13	0	0
 type	/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13/chef	/obj/effect/mob_spawn/ghost_role/human/fugitive/mi13	code/modules/mob_spawn/ghost_roles/fugitive_hunter_roles.dm:114	inert	obj_effect_mob_spawn_ghost_role_human_fugitive_mi13_chef	0	0
-type	/obj/effect/mob_spawn/ghost_role/human/golem	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/golem_roles.dm:6	inert	obj_effect_mob_spawn_ghost_role_human_golem	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/golem	Initialize	code/modules/mob_spawn/ghost_roles/golem_roles.dm:27	mapload,creator,made_of	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/golem	special	code/modules/mob_spawn/ghost_roles/golem_roles.dm:41	new_spawn,mob_possessor,apply_prefs	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/golem	give_directive	code/modules/mob_spawn/ghost_roles/golem_roles.dm:52	new_spawn	no	-	proc root
-proc	/obj/effect/mob_spawn/ghost_role/human/golem	try_keep_home	code/modules/mob_spawn/ghost_roles/golem_roles.dm:63	new_spawn	no	-	proc root
-proc	/obj/effect/mob_spawn/ghost_role/human/golem	crowbar_act	code/modules/mob_spawn/ghost_roles/golem_roles.dm:117	user,tool	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/golem/adamantine	/obj/effect/mob_spawn/ghost_role/human/golem	code/modules/mob_spawn/ghost_roles/golem_roles.dm:71	inert	obj_effect_mob_spawn_ghost_role_human_golem_adamantine	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/golem/adamantine	special	code/modules/mob_spawn/ghost_roles/golem_roles.dm:75	new_spawn,mob_possessor,apply_prefs	no	-	proc
-type	/obj/effect/mob_spawn/ghost_role/human/golem/servant	/obj/effect/mob_spawn/ghost_role/human/golem	code/modules/mob_spawn/ghost_roles/golem_roles.dm:85	inert	obj_effect_mob_spawn_ghost_role_human_golem_servant	0	0
-proc	/obj/effect/mob_spawn/ghost_role/human/golem/servant	Initialize	code/modules/mob_spawn/ghost_roles/golem_roles.dm:93	mapload,creator,made_of	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/golem/servant	give_directive	code/modules/mob_spawn/ghost_roles/golem_roles.dm:99	new_spawn	no	-	proc
-proc	/obj/effect/mob_spawn/ghost_role/human/golem/servant	name_mob	code/modules/mob_spawn/ghost_roles/golem_roles.dm:111	spawned_mob,forced_name	no	-	proc
+type	/obj/effect/mob_spawn/ghost_role/human/golem	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/golem_roles.dm:6	live	obj_effect_mob_spawn_ghost_role_human_golem	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/golem	Initialize	code/modules/mob_spawn/ghost_roles/golem_roles.dm:27	mapload,creator,made_of	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/golem	special	code/modules/mob_spawn/ghost_roles/golem_roles.dm:41	new_spawn,mob_possessor,apply_prefs	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/golem	give_directive	code/modules/mob_spawn/ghost_roles/golem_roles.dm:52	new_spawn	yes	full	proc root
+proc	/obj/effect/mob_spawn/ghost_role/human/golem	try_keep_home	code/modules/mob_spawn/ghost_roles/golem_roles.dm:63	new_spawn	yes	full	proc root
+proc	/obj/effect/mob_spawn/ghost_role/human/golem	crowbar_act	code/modules/mob_spawn/ghost_roles/golem_roles.dm:117	user,tool	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/golem/adamantine	/obj/effect/mob_spawn/ghost_role/human/golem	code/modules/mob_spawn/ghost_roles/golem_roles.dm:71	live	obj_effect_mob_spawn_ghost_role_human_golem_adamantine	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/golem/adamantine	special	code/modules/mob_spawn/ghost_roles/golem_roles.dm:75	new_spawn,mob_possessor,apply_prefs	yes	full	proc
+type	/obj/effect/mob_spawn/ghost_role/human/golem/servant	/obj/effect/mob_spawn/ghost_role/human/golem	code/modules/mob_spawn/ghost_roles/golem_roles.dm:85	live	obj_effect_mob_spawn_ghost_role_human_golem_servant	1	0
+proc	/obj/effect/mob_spawn/ghost_role/human/golem/servant	Initialize	code/modules/mob_spawn/ghost_roles/golem_roles.dm:93	mapload,creator,made_of	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/golem/servant	give_directive	code/modules/mob_spawn/ghost_roles/golem_roles.dm:99	new_spawn	yes	full	proc
+proc	/obj/effect/mob_spawn/ghost_role/human/golem/servant	name_mob	code/modules/mob_spawn/ghost_roles/golem_roles.dm:111	spawned_mob,forced_name	yes	full	proc
 type	/obj/effect/mob_spawn/ghost_role/human/hermit	/obj/effect/mob_spawn/ghost_role/human	code/modules/mob_spawn/ghost_roles/mining_roles.dm:6	live	obj_effect_mob_spawn_ghost_role_human_hermit	1	0
 proc	/obj/effect/mob_spawn/ghost_role/human/hermit	Initialize	code/modules/mob_spawn/ghost_roles/mining_roles.dm:19	mapload	yes	full	proc
 proc	/obj/effect/mob_spawn/ghost_role/human/hermit	Destroy	code/modules/mob_spawn/ghost_roles/mining_roles.dm:46		yes	full	proc
@@ -105790,12 +105790,12 @@ proc	/obj/structure/leaper_bubble	on_entered	code/modules/mob/living/basic/jungl
 type	/obj/structure/trader_sign	/obj/structure	code/modules/mob/living/basic/trader/trader_items.dm:3	inert	obj_structure_trader_sign	0	0
 proc	/obj/structure/trader_sign	Initialize	code/modules/mob/living/basic/trader/trader_items.dm:19	mapload	no	-	proc
 type	/obj/structure/trader_sign/mrbones	/obj/structure/trader_sign	code/modules/mob/living/basic/trader/trader_items.dm:26	inert	obj_structure_trader_sign_mrbones	0	0
-type	/obj/structure/gel_cocoon	/obj/structure	code/modules/mob/living/simple_animal/hostile/ooze.dm:465	inert	obj_structure_gel_cocoon	0	0
-proc	/obj/structure/gel_cocoon	Destroy	code/modules/mob/living/simple_animal/hostile/ooze.dm:472		no	-	proc
-proc	/obj/structure/gel_cocoon	container_resist_act	code/modules/mob/living/simple_animal/hostile/ooze.dm:477	user	no	-	proc
-proc	/obj/structure/gel_cocoon	insert_target	code/modules/mob/living/simple_animal/hostile/ooze.dm:486	target	no	-	proc root
-proc	/obj/structure/gel_cocoon	dump_inhabitant	code/modules/mob/living/simple_animal/hostile/ooze.dm:492	destroy_after	no	-	proc root
-proc	/obj/structure/gel_cocoon	process	code/modules/mob/living/simple_animal/hostile/ooze.dm:501		no	-	proc
+type	/obj/structure/gel_cocoon	/obj/structure	code/modules/mob/living/simple_animal/hostile/ooze.dm:465	live	obj_structure_gel_cocoon	1	0
+proc	/obj/structure/gel_cocoon	Destroy	code/modules/mob/living/simple_animal/hostile/ooze.dm:472		yes	full	proc
+proc	/obj/structure/gel_cocoon	container_resist_act	code/modules/mob/living/simple_animal/hostile/ooze.dm:477	user	yes	full	proc
+proc	/obj/structure/gel_cocoon	insert_target	code/modules/mob/living/simple_animal/hostile/ooze.dm:486	target	yes	full	proc root
+proc	/obj/structure/gel_cocoon	dump_inhabitant	code/modules/mob/living/simple_animal/hostile/ooze.dm:492	destroy_after	yes	full	proc root
+proc	/obj/structure/gel_cocoon	process	code/modules/mob/living/simple_animal/hostile/ooze.dm:501		yes	full	proc
 type	/obj/structure/frost_miner_prism	/obj/structure	code/modules/mob/living/simple_animal/hostile/megafauna/demonic_frost_miner.dm:280	live	obj_structure_frost_miner_prism	1	0
 proc	/obj/structure/frost_miner_prism	Initialize	code/modules/mob/living/simple_animal/hostile/megafauna/demonic_frost_miner.dm:288	mapload	yes	full	proc
 proc	/obj/structure/frost_miner_prism	Destroy	code/modules/mob/living/simple_animal/hostile/megafauna/demonic_frost_miner.dm:293		yes	full	proc
@@ -105922,19 +105922,19 @@ proc	/obj/structure/filingcabinet	attack_hand	code/modules/paperwork/filingcabin
 proc	/obj/structure/filingcabinet	ui_interact	code/modules/paperwork/filingcabinet.dm:72	user,ui	yes	full	proc
 proc	/obj/structure/filingcabinet	ui_data	code/modules/paperwork/filingcabinet.dm:78	user	yes	full	proc
 proc	/obj/structure/filingcabinet	ui_act	code/modules/paperwork/filingcabinet.dm:90	action,params,ui,state	yes	full	proc
-proc	/obj/structure/filingcabinet	attack_tk	code/modules/paperwork/filingcabinet.dm:105	user	stub	deferred	proc
-proc	/obj/structure/filingcabinet	attack_self_tk	code/modules/paperwork/filingcabinet.dm:110	user	stub	deferred	proc
+proc	/obj/structure/filingcabinet	attack_tk	code/modules/paperwork/filingcabinet.dm:105	user	yes	full	proc
+proc	/obj/structure/filingcabinet	attack_self_tk	code/modules/paperwork/filingcabinet.dm:110	user	yes	full	proc
 type	/obj/structure/filingcabinet/chestdrawer	/obj/structure/filingcabinet	code/modules/paperwork/filingcabinet.dm:23	live	obj_structure_filingcabinet_chestdrawer	0	1
 type	/obj/structure/filingcabinet/chestdrawer/wheeled	/obj/structure/filingcabinet/chestdrawer	code/modules/paperwork/filingcabinet.dm:27	live	obj_structure_filingcabinet_chestdrawer_wheeled	0	0
 type	/obj/structure/filingcabinet/white	/obj/structure/filingcabinet	code/modules/paperwork/filingcabinet.dm:32	live	obj_structure_filingcabinet_white	0	1
 type	/obj/structure/filingcabinet/security	/obj/structure/filingcabinet	code/modules/paperwork/filingcabinet.dm:126	live	obj_structure_filingcabinet_security	1	1
 proc	/obj/structure/filingcabinet/security	populate	code/modules/paperwork/filingcabinet.dm:128		yes	full	proc root
 proc	/obj/structure/filingcabinet/security	attack_hand	code/modules/paperwork/filingcabinet.dm:137	user,modifiers	yes	full	proc
-proc	/obj/structure/filingcabinet/security	attack_tk	code/modules/paperwork/filingcabinet.dm:141		stub	deferred	proc
+proc	/obj/structure/filingcabinet/security	attack_tk	code/modules/paperwork/filingcabinet.dm:141		yes	full	proc
 type	/obj/structure/filingcabinet/medical	/obj/structure/filingcabinet	code/modules/paperwork/filingcabinet.dm:150	live	obj_structure_filingcabinet_medical	1	0
 proc	/obj/structure/filingcabinet/medical	populate	code/modules/paperwork/filingcabinet.dm:152		yes	full	proc root
 proc	/obj/structure/filingcabinet/medical	attack_hand	code/modules/paperwork/filingcabinet.dm:171	user,modifiers	yes	full	proc
-proc	/obj/structure/filingcabinet/medical	attack_tk	code/modules/paperwork/filingcabinet.dm:175		stub	deferred	proc
+proc	/obj/structure/filingcabinet/medical	attack_tk	code/modules/paperwork/filingcabinet.dm:175		yes	full	proc
 type	/obj/structure/filingcabinet/employment	/obj/structure/filingcabinet	code/modules/paperwork/filingcabinet.dm:186	live	obj_structure_filingcabinet_employment	1	1
 proc	/obj/structure/filingcabinet/employment	Initialize	code/modules/paperwork/filingcabinet.dm:190	mapload	yes	full	proc
 proc	/obj/structure/filingcabinet/employment	Destroy	code/modules/paperwork/filingcabinet.dm:194		yes	full	proc
@@ -108233,7 +108233,7 @@ proc	/turf/closed/wall	atom_destruction	code/game/turfs/closed/walls.dm:77	damag
 proc	/turf/closed/wall	Destroy	code/game/turfs/closed/walls.dm:81		yes	full	proc
 proc	/turf/closed/wall	examine	code/game/turfs/closed/walls.dm:86	user	yes	full	proc
 proc	/turf/closed/wall	deconstruction_hints	code/game/turfs/closed/walls.dm:92	user	yes	full	proc root
-proc	/turf/closed/wall	attack_tk	code/game/turfs/closed/walls.dm:95		stub	deferred	proc
+proc	/turf/closed/wall	attack_tk	code/game/turfs/closed/walls.dm:95		yes	full	proc
 proc	/turf/closed/wall	dismantle_wall	code/game/turfs/closed/walls.dm:98	devastated,explode	yes	full	proc root
 proc	/turf/closed/wall	break_wall	code/game/turfs/closed/walls.dm:113		yes	full	proc root
 proc	/turf/closed/wall	devastate_wall	code/game/turfs/closed/walls.dm:118		yes	full	proc root

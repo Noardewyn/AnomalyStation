@@ -2584,9 +2584,9 @@ public partial class datum_hud_ghost
 [DmPath("/datum/hud/guardian")]
 public partial class datum_hud_guardian { }
 
-// tg: code/_onclick/hud/ooze.dm:2
-[DmPath("/datum/hud/living/ooze"), DmGeneratedOnly, DmInert]
-public partial class datum_hud_living_ooze : datum_hud_living { }
+// tg: code/_onclick/hud/ooze.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/hud/living/ooze")]
+public partial class datum_hud_living_ooze { }
 
 // tg: code/_onclick/hud/slime.dm:2
 [DmPath("/datum/hud/living/slime"), DmGeneratedOnly, DmInert]
@@ -27724,9 +27724,9 @@ public partial class datum_golem_food_buff_lightbulb : datum_golem_food_buff
     }
 }
 
-// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99
-[DmPath("/datum/golem_food_buff/gibtonite"), DmGeneratedOnly]
-public partial class datum_golem_food_buff_gibtonite : datum_golem_food_buff
+// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99 (the var block of a hand-written class)
+[DmPath("/datum/golem_food_buff/gibtonite")]
+public partial class datum_golem_food_buff_gibtonite
 {
     // tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99
     public datum_golem_food_buff_gibtonite()
@@ -27737,9 +27737,9 @@ public partial class datum_golem_food_buff_gibtonite : datum_golem_food_buff
     }
 }
 
-// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:118
-[DmPath("/datum/golem_food_buff/bluespace"), DmGeneratedOnly]
-public partial class datum_golem_food_buff_bluespace : datum_golem_food_buff
+// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:118 (the var block of a hand-written class)
+[DmPath("/datum/golem_food_buff/bluespace")]
+public partial class datum_golem_food_buff_bluespace
 {
     // tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:118
     public datum_golem_food_buff_bluespace()
@@ -49129,9 +49129,9 @@ public partial class datum_blood_type_snail
     }
 }
 
-// tg: code/modules/mob/living/blood_types.dm:406
-[DmPath("/datum/blood_type/random_chemical"), DmGeneratedOnly, DmInert]
-public partial class datum_blood_type_random_chemical : datum_blood_type
+// tg: code/modules/mob/living/blood_types.dm:406 (the var block of a hand-written class)
+[DmPath("/datum/blood_type/random_chemical")]
+public partial class datum_blood_type_random_chemical
 {
     // tg: code/modules/mob/living/blood_types.dm:406
     public datum_blood_type_random_chemical()

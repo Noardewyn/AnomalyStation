@@ -36,7 +36,6 @@
 ## P4 (M3): turfs, structures, smoothing, spawners, decals, undertile
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
-/turf/closed/wall	attack_tk	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/closed/wall	blob_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/closed/wall	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/closed/wall	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
@@ -215,7 +214,6 @@
 /obj/item/restraints/handcuffs	remove_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
 /obj/item/restraints/handcuffs/cable	vv_edit_var	M10+	deferred	admin variable editing
 ## M7x slice B (gun core, energy guns, pins, recharger)
-/obj/item/gun	animate_atom_living	M10+	deferred	the mimic that animates a gun (the mimics, M10+)
 /obj/item/gun/energy	ninjadrain_act	M10+	deferred	the ninja's power drain (antagonists, M10+)
 /obj/item/gun/energy	vv_edit_var	M10+	deferred	admin variable editing
 /obj/item/clothing/suit/armor	apply_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
@@ -370,8 +368,6 @@
 /obj/item/mop	remove_fantasy_bonuses	M10+	deferred	the enchanting's fantasy component (not ported)
 
 ## Gaps C4 (D298): vermin, space fauna and farm animals
-/obj/item/knife/bloodletter	afterattack	the cult	deferred	the bloodletter's saw_bleed stacks (the status effect stays inert)
-/datum/component/butchering	create_replacement_limb	M10+	deferred	butchering a person's limb (butcher_limb's replacement)
 /datum/component/mob_harvest	vv_edit_var	M10+	deferred	admin variable editing
 /mob/living/basic/sheep	vv_edit_var	M10+	deferred	admin variable editing
 
@@ -422,10 +418,6 @@
 # Paper with writing and stamping, pens, bins, folders, clipboards, the labeler, the cutter, planes, carbon paper, filing cabinets,
 # notice boards, the ticket machine, the photocopier and the faxes are live; the procs they leave out:
 /obj/item/label	vv_edit_var	M10+	deferred	admin variable editing (view variables, admin tooling)
-/obj/structure/filingcabinet	attack_tk	M10+	deferred	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)
-/obj/structure/filingcabinet	attack_self_tk	M10+	deferred	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)
-/obj/structure/filingcabinet/security	attack_tk	M10+	deferred	a telekinetic pulling a rapsheet out of a cabinet (telekinesis, M10+)
-/obj/structure/filingcabinet/medical	attack_tk	M10+	deferred	a telekinetic pulling a medical record out of a cabinet (telekinesis, M10+)
 /obj/structure/noticeboard	on_object_saved	M10+	deferred	the admin map export (the pinned papers written as map text)
 /obj/machinery/photocopier	get_save_vars	M10+	deferred	the admin map export (the paper stack saved with the map)
 
@@ -567,8 +559,6 @@
 ## Species SP2a (D349): the moth and the plasmaman
 /obj/item/clothing/under/plasmaman/clown/magic	Initialize	D349	deferred	the wizard's enchanted clown suit adds the clown pockets spell (a wizard item, antagonist code not ported)
 ## Species SP3a (D349)
-/datum/golem_food_buff/gibtonite	apply_effects	D349	not_translated	the gibtonite_hand launcher item is not translated (mining items); a golem still eats gibtonite for its nutrition
-/datum/golem_food_buff/bluespace	apply_effects	D349	not_translated	the bluespace_finger teleport item is not translated (mining items); a golem still eats bluespace crystals for its nutrition
 ## Species SP3b (D349)
 # No rows: every proc of the abductor, dullahan, vampire, spirit/ghost and nightmare species is translated. Left out whole (their types stay inert): the abductor baton recall (summonitem/abductor, abductor gear), the nightmare antagonist's terrorize spell and the shadow cloak (heretic).
 

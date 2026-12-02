@@ -528,7 +528,6 @@ tritium and antinoblium chances, the species' antinoblium and the gas reactions'
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/datums/components/irradiated.dm:184`; `code/game/objects/items/devices/geiger_counter.dm:111` | the geiger counter's scan messages: `icon2html(geiger_counter, user)`, the counter's icon in the chat line (the text is sent) | a scan | M9 (chat icons) | `datums/components/irradiated.cs`, `game/objects/items/devices/geiger_counter.cs` |
-| `code/modules/mob/living/carbon/human/_species.dm:718` | `handle_radiation`: the random negative mutation ("You mutate!", `easy_random_mutate`, the gasp emote, `domutcheck`) | irradiated for over 2 minutes (0.5 % a second) | M8 (genetics; the emote M9) | `modules/mob/living/carbon/human/_species.cs` |
 
 ## 30. The cooling loop left for later (M7 slice 4, D163)
 
@@ -814,7 +813,6 @@ types tool's `ObjectHoldingVars` (the pin holds its typepath until Initialize, t
 
 | tg | what | when it is reached | milestone | C# |
 |---|---|---|---|---|
-| `code/modules/projectiles/gun.dm:659` | `animate_atom_living` (the mimic) (a live-partial stub; the fantasy bonuses came with gaps GU1, section 215) | a mimic | M10+ | (generated stubs) |
 | `code/modules/projectiles/guns/magic/staff.dm:171` | `/obj/item/gun/magic/staff/healing/handle_suicide` (a bare `return`: no gun in the mouth with the staff of healing), not declared: the staff is an inert generated type (D112) and a hand-written member needs the types tool rerun (`docs/ai/specs/types-converter.md` 6, `InertMarkTests`), which needs the OpenDream clone. Unreachable meanwhile: put_in_hands refuses the staff (DV27, its own `pickup` and `dropped`), so a player only sees it on the floor ("not ported yet" when clicked), and an inert gun's `can_trigger_gun` refuses before `fire_gun`'s `handle_suicide` branch (package T slice T4a, 2026-11-24; `Integration/GunInMouthGameplayTests`) | a staff of healing (the wands mystery box, a dev give) | with the magic staves | (none: generated part only) |
 | `code/modules/projectiles/gun.dm:525` | `calculate_recoil`: the player's `min_recoil_multiplier` preference reads its default, 100 (the preferences are not translated before M9; the DV41 pattern) | a client firing a gun | M9 (preferences) | `modules/projectiles/gun.cs` |
 | `code/modules/projectiles/ammunition/_firing.dm:99` | `spread` (`Dm.NotTranslated`): `gaussian()` keeps a second sample as per-world state; no station gun calls it | nothing in the station set | when the pellet cloud needs it | `modules/projectiles/ammunition/_firing.cs` |
@@ -1110,8 +1108,6 @@ overlays), `init_emote_list`, the emote keybinding (`datums/keybinding/emote.dm`
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/mob/living/carbon/human/emote.dm:207`, `:284`, `:300`, `:317` | wing, glow, flare and flicker: they need a moth's wings or an ethereal's glow (wag came with the lizard and the felinid, gaps SP1); their types stay inert | another species | gaps SP2 | `modules/mob/living/carbon/human/emote.cs` |
-| the emotes of the silicons, the slimes, the brain and the animals (the imaginary friend's came with gaps B1, the aliens' gnarl and roar are live with the xenomorphs, gaps X5) | inert with their mobs: the emote list leaves their keys out | those mobs | with their mobs | `_globalvars/lists/mobs.cs` |
 | `code/_globalvars/lists/keybindings.dm:24` | `init_emote_keybinds`: the port makes an emote's keybinding when the wheel first sends it (ClientSeam) | the wheel | with the keybinding preferences (section 1) | `Infrastructure/ClientSeam.Actions.cs` |
 | `code/modules/mob/living/emote.dm:756-763`, `:773-801` | the custom emote's ban, mute and word filters (no ban database, admin mutes or word filter config, as `mob_say.cs`) | a custom emote | M10 (admin tools) | `modules/mob/living/emote.cs` |
 
@@ -1182,7 +1178,6 @@ circle game, the noogie, the slapper, the hand, the stealer, the kissers and the
 | `carbon/human/human.dm:871-891`, `datums/components/riding/riding_mob.dm` | the fireman carry and the piggyback (`mouse_buckle_handling`, `fireman_carry`, `piggyback`, the riding component): not now, by the owner (D263) | dragging an aggressively grabbed mob onto oneself | later (the owner) | `modules/mob/living/carbon/human/human.cs` |
 | `hand_items.dm:582` | the blown kiss's `parriable_projectile` component (`Dm.Deferred`) | a parry | M10+ (parrying) | `game/objects/items/hand_items.cs` |
 | `hand_items.dm:94`, `alert.dm:556` | the circle game's and the too-slow high-five's achievements (comments) | those pranks | M10 (the achievements) | `game/objects/items/hand_items.cs`, `alert.cs` |
-| `living/emote.dm:296` | the ink spit's cooldown after an ink kiss (the cooldown actions) | a kiss with the ink spit action | with the mutations | `modules/mob/living/emote.cs` |
 
 ## 76. Examine and identity (M9 slice G, D264)
 
@@ -1559,7 +1554,6 @@ at M8 slice C; it needed only its window. The safe's and loot panel's examines a
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/lootpanel/search_object.dm:72` | `generate_icon`: `costly_icon2html(item, owner, sourceonly = TRUE)`, the whole appearance of a mob or of a thing with more than two overlays as an inline picture (`Dm.Deferred`): the port has no `icon2html` (the chat icons, row in section 76), so SSlooting gives such an entry its base icon file and state (the same pair the cheap path sends), or "n/a" (tgui's dumpster fire) when it has no icon file; a mob in the list shows the base picture of its icon file | a mob or a many-overlay thing on a looted tile | the chat icons (later, by the owner) | `modules/lootpanel/search_object.cs` |
-| `code/modules/lootpanel/_lootpanel.dm:85` | `ui_status`: the telekinesis branch (`dna.check_mutation(/datum/mutation/telekinesis)`) is left out as in `modules/tgui/states.cs` (`check_mutation` is a skeleton that reports on every call; no mob has a mutation before M8) | a living human with the telekinesis mutation | M8 (genetics) | `modules/lootpanel/_lootpanel.cs` |
 | `code/modules/lootpanel/misc.dm:9` | the notice to a BYOND client older than 515.1635 (`byond_build`) is not translated: the 3D client is no BYOND client and always draws the icons itself | none | none | `modules/lootpanel/misc.cs` |
 | `code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:182` | the revenant's `client.loot_panel.open(...)` stays with its host (the revenant is not ported; the AI's came with silicons SI4) | a revenant's alt click | the revenant | (not ported) |
 | `code/modules/mob/dead/observer/observer.dm:926` | the ghost's `AltClickOn` opens the panel and is translated, but tg's own observer `ClickOn` (`_onclick/observer.dm:37`) sends an alt-click to `base_click_alt`, which a ghost does not override, so nothing in tg's click code reaches it: a ghost's alt-click does not open the panel, as in tg | a ghost's alt-click | none (tg's own gap) | `modules/mob/dead/observer/observer.cs` |
@@ -1683,7 +1677,9 @@ The live-partial rows are in `live-partial.txt`'s C1 section.
 | `code/datums/ai/` (every `EVLOG_*`), `_ai_controller.dm:1037-1098` | the admin event logger's lines and the controller's snapshot for it | admin tooling | M10+ | the AI files |
 | `code/controllers/subsystem/ai_controllers.dm:66`, `:85-146` | the MC panel line and the pass statistics that feed it (rules 13) | the MC panel | none | `controllers/subsystem/ai_controllers.cs` |
 | `code/__HELPERS/paths/sssp.dm`, `path.dm:50`, `:63` | the path maps and `get_swarm_path_to`, `get_sssp` (only tg's admin path debugger calls them at the snapshot) | none | M10+ | none |
-| `code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:52-256`, `:372-436` | the gun mimics stay inert (the crate mimic with its storage and lock action: gaps BR2) | none on Meta | M10+ | none |
+| `code/datums/ai/generic_behaviors/hunt_target.dm:76`, `pet_commands/pet_use_targeted_ability.dm` | the leaves that fire `/datum/action/cooldown` abilities at a target (`InterceptClickOn`; the shapeshift variant of `use_mob_ability` is live since gaps XB2): `/datum/action/cooldown` is live since C2, each ability's own procs stay inert with its spell | a creature with an ability (the leaves `targeted_mob_ability`, `use_mob_ability` themselves are translated and fall back on `/datum/action`) | C3-C5, spells | none |
+| `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_instrument.dm`, `heal_eye_damage.dm`, `basic_ai_behaviors/ventcrawling.dm`, `write_on_paper.dm` | inert leaves whose hosts are not live (instruments, the eyeball, `/datum/pet_command`, ventcrawling, paper); a tree that uses one blocks there (no `perform`, RUNNING) | none yet | C4 (ventcrawling), S3 (paper); `stuff_in_disposal.dm` done with the disposal system (D325); `issue_pet_command.dm` done by C2 | none |
+| `basic_mobs/targeting_strategies/` `beamable_hydro`, `befriendable_cultist`, `empty_paper`, `finished_stove`, `playable_synthesizer`, `slime_food`, `sniffable_hydro`, `treatable_hydro` (the raptors' and the mooks' four are live since gaps LV3) | strategies reading hosts not live: inert, so they only check the distance (the base's `is_valid_target`). The package of the mob that uses one translates it | none yet | C3-C5 | none |
 | `code/modules/mob/living/basic/cult/constructs/_construct.dm:66`, `:67`, `:87` | a construct's `wall_tearer`, `healing_touch`, `structure_repair` and spells (`Dm.Deferred`): the proteon has none; the wraith, juggernaut, artificer and harvester stay inert with the cult | a player proteon (`smashes_walls`) | the cult | `modules/mob/living/basic/cult/constructs/_construct.cs` |
 | `code/datums/ai/telegraph_effects.dm:13` | the telegraph's emissive overlay (DV12) | a telegraph | none | the mirror files |
 | `code/datums/ai/basic_mobs/basic_ai_behaviors/targeting.dm:49-71` | tg's own proximity field for idle searches is commented out at the snapshot ("TEMP DISABLED"); not translated, `update_combat_targets`' other procs are | tg neither | none | `datums/ai/basic_mobs/basic_ai_behaviors/targeting.cs` |
@@ -1738,7 +1734,8 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | `space_fauna/` `morph.dm`, `revenant/`, `space_dragon/`, `demon/`, `spider/` but Araneus, `meteor_heart/`, `supermatter_spider.dm` | tied to an antagonist or event not ported (morph, revenant, dragon, demons, the spider nest, the meteor heart; the changeling's headslug came with gaps K1, the restaurant's robot customers with gaps KT1) or to the cascade | their antagonist or event | with them | none |
 | `modules/mob/living/basic/slime/` | `_onclick/hud/slime.dm` and `screen_objects.dm:1359`: a player slime's HUD and power display | a player slime | P-science | `slime/slime.cs`, `slime/life.cs` |
 | `controllers/subsystem/minor_mapping.dm:108` | the hull weakpoints (the type is inert); the migration and the flat satchels under the floor run (LO14) | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
-| `datums/components/butchering.dm:128`, `:280`, `:305`, `:312`, recycler, mecha, wearable | a person's limb cut for meat, the replacement limb, slitting a throat (`neck_slice` inert), the recycler's, the mech drill's and the wearable's variants | a person on a table, a recycler, a mech | surgery, M10+ | `datums/components/butchering.cs` |
+| `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
+| `datums/components/butchering.dm` recycler, mecha, wearable | the recycler's, the mech drill's and the wearable's variants (a person's limb, the replacement limb and the neck slice are translated) | a recycler, a mech | M10+ | `datums/components/butchering.cs` |
 | `code/game/objects/items/tools/spess_knife.dm:32` | the spess knife's butchering (`/obj/item/spess_knife` is inert, with its tool switching); the other weapons' butchering is live, the cutlass's is live and the highlander claymore is section 206's row and the cult's weapons wait for the cult | the spess knife | with its package | none |
 | `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glutton`, `guardian`, `leaper`, `riding_vehicle.dm` | riding people, robots and the leaper, vehicles (the goldgrub's, the raptors' and their minigame are live since gaps LV3, section 236): each with its host (mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
 | `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `goldgrub`, `leaper`, `raptor`, `riding_minigame.dm`, `riding_vehicle.dm` | riding people, robots and lavaland mounts, the raptors' minigame, vehicles: each with its host (mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
@@ -1752,7 +1749,7 @@ Beyond the list, what a monkey's body needed: `/obj/item/organ/tail` and the tai
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/mob/living/carbon/human/species_types/monkeys.dm:46`, `:50` | `dna.add_mutation` and `remove_mutation` of `/datum/mutation/race` (a monkey's DNA console entry and the hook that makes it human when the mutation goes) | any monkey species gain or loss | P3 | `species_types/monkeys.cs` |
+| `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_instrument.dm` | the instruments are inert; `generic_play_instrument` only runs for a tamed monkey holding one, and then it blocks at the inert leaf | a player handing Pun Pun an instrument | music | none |
 | `modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `storage/toolboxes/weapons.dm:255` `monkeycase`, `shotgun.dm:421` | the syndicate monkey agent with its uplink, the monkey gun case (its monkeylock pin came with gaps GU1): antagonists and uplinks, none on Meta, each pulls in a host that is not live | an uplink, a science crate | antagonists | (inert) |
 | `code/modules/mob/living/carbon/human/monkey.dm:92` | the legacy `Punpun.sav` converter (tg's old format, no such file exists here) | none | never | `carbon/human/monkey.cs` |
 | `code/modules/paperwork/desk_bell.dm:196` | attaching a bell to a wheelchair (the wheelchair is inert) | a held bell on a wheelchair | vehicles | `paperwork/desk_bell.cs` |
@@ -1851,7 +1848,6 @@ honeycomb raid and nutriment's grown tastes. The deferred leaves and what stays 
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `grown/replicapod.dm:179` | the pod person (`Dm.Deferred`): `/datum/species/pod` and the random chemical blood type are inert; the harvest makes the seeds only | a replica pod with a blood sample and a mind | the pod species | `modules/hydroponics/grown/replicapod.cs` |
 | `_bee.dm:67` | the bee's clickbox (`Dm.Deferred`): a bigger 2D click target | always | never as such (3D clicks) | `modules/mob/living/basic/farm_animals/bee/_bee.cs` |
 | `hydroponics.dm:494-513`, `biogenerator.dm:184-191` | the emissive twins of the tray's status lights and auto-grow overlay and of the biogenerator's screen (DV12) | always | DV12 | `hydroponics.cs`, `biogenerator.cs` |
 | `grown/replicapod.dm:224` | the investigate log of a podman cloned from a pod (the pod person is not made, `Dm.Deferred`) | a pod grown with a cloned mind | M10+ (admin logs) | `modules/hydroponics/grown/replicapod.cs` |
@@ -2218,7 +2214,6 @@ ceilings (D295) leave out every turf with a level above it.
 |---|---|---|---|---|
 | `code/datums/elements/turf_transparency.dm:201`, `:228` | `update_multi_z`, `clear_multiz`: the z pillars' `vis_contents` and the underlays that draw the level below a transparent turf (presentation, rules 13: the 3D client draws every level of a stack at its height) | a transparent turf made or changed after the map load, a turf above or below it changing | never (presentation) | `datums/elements/turf_transparency.cs` |
 | `code/datums/elements/turf_transparency.dm:1-174` | the z pillars (`request_z_pillar`, `/datum/z_pillar`, `/obj/effect/abstract/z_holder`) | (nothing: the element's update is the seam above) | never (presentation) | `datums/elements/turf_transparency.cs` |
-| `code/modules/surgery/organs/external/wings/moth_wings.dm:34` | a moth's burnt wings soften no fall | (no moths in the port) | the species (later) | `modules/surgery/organs/external/wings/wings.cs` |
 
 ## 144. Multi-z: stairs and ladders (the owner, 2026-11-09, D325)
 
@@ -2324,7 +2319,6 @@ criminal check counts a missing record as wanted), and the mode button of the ma
 | `supplypod.dm:385` | the gondola style's pod mob (`/mob/living/basic/pet/gondola/gondolapod` is inert; only the admins' pod launcher picks the style; `Dm.NotTranslated`) | an admin's gondola pod | the admin pod launcher (M10+) | `supplypod.cs` |
 | `portable_turret.dm:532` | the blob branch of a turret's targeting (`GLOB.blobs`, `overmind.dm:2`, is not declared: the blob antagonist is not ported, no blob exists) | a lethal turret that looks for anomalies | the blob antagonist | `portable_turret.cs` |
 | `portable_turret.dm:788`, `:789`, `:791` | the syndicate turret's shuttle navigation icon (`nav_computer_icon`; `Dm.Deferred`, as the airlock's) and its station map blip (`add_minimap_blip`, `get_minimap_blip`: the minimap is not ported; comments) | a syndicate turret's creation and shots | M10 (shuttles); the minimap | `portable_turret.cs` |
-| live-partial rows of section "Syndicate G4d" | the turret cover's hulk punch (the AI's and cyborgs' clicks came with silicons SI2) | a hulk's click | M10+ | the generated stubs |
 
 ## 134. The stealth gear and the emag (syndicate G1, D316)
 
@@ -2418,8 +2412,8 @@ Psychotic Brawling with the violent psychosis (`special.dm:244-267`) and the mar
 |---|---|---|---|---|
 | `datums/martial/wrestling.dm` (the Wrestling and its champion belt) | not carried over: the file is Goon-derived (its header), and D80 keeps such files out of the port | an admin's spawn; the deathmatch | never (D80) | (generated, inert) |
 | `cqc.dm:43` | a touch spell sent back at its caster (`do_hand_hit`; the touch spells are not ported) | a wizard's touch spell on a CQC user | the touch spells | `cqc.cs` |
-| `plasma_fist.dm:109`, `:129` | the Apotheosis' plasmaman body (the species is not ported), the explosion's cause (the port's `explosion()` takes an atom, the art is a datum: the log names no cause) | the Apotheosis | the plasmaman | `plasma_fist.cs` |
-| `plasma_fist.dm:100`, `:109`, `:129` | the attacker's purple screen flash (`flash_color`, the client colours), the Apotheosis' plasmaman body (the species is not ported), the explosion's cause (the port's `explosion()` takes an atom, the art is a datum: the log names no cause) | the Plasma Fist; the Apotheosis | the client colours; the plasmaman | `plasma_fist.cs` |
+| `plasma_fist.dm:129` | the explosion's cause (the port's `explosion()` takes an atom, the art is a datum: the log names no cause) | the Apotheosis | the explosion's log | `plasma_fist.cs` |
+| `plasma_fist.dm:100`, `:129` | the attacker's purple screen flash (`flash_color`, the client colours), the explosion's cause (the port's `explosion()` takes an atom, the art is a datum: the log names no cause) (the Apotheosis' plasmaman body came with leftovers LO16) | the Plasma Fist; the Apotheosis | the client colours | `plasma_fist.cs` |
 | `datums/martial/_martial.dm:308-311` | the table smash: translated, but nothing sends `COMSIG_LIVING_TABLE_SLAMMING` or `COMSIG_LIVING_TABLE_LIMB_SLAMMING` yet (the table slams) | a martial artist's table slam | the table slams | `_martial.cs` |
 | `datums/martial/_martial.dm:46-53` | `serialize_list` (the datum serialization, `datum.cs`) | the admin tools | M10+ | `_martial.cs` |
 
@@ -2777,7 +2771,7 @@ every mutation type (DV25 left it). The DNA infuser and its organ sets are their
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `instability_meltdown.dm:27`, `:34`, `:55`, `:68`, `:87`, `:94`, `:101`, `:149` | the meltdowns that need other systems: the paraplegic's wheelchair (its trauma came with gaps B1), corgize and crabize, the advanced mutation toxin, `animate_atom_living` (an organ's: `items.dm:1904`; the root came with gaps ST5) (the petrified statue of `:129` came with gaps ST5, `slow_psykerize` with gaps CH1, the skeleton species of `:149` with gaps EX1) (`Dm.Deferred` leaves: the meltdown picks them and does nothing) | a DNA meltdown at full instability | the ridden vehicles, transformations, slime people and magic | `datums/instability_meltdown.cs` |
+| `instability_meltdown.dm:27` | the paraplegic meltdown's wheelchair (its trauma came with gaps B1; the corgi, crab, slime and organ meltdowns came with leftovers LO16, the petrified statue of `:129` with gaps ST5, `slow_psykerize` with gaps CH1, the skeleton species of `:149` with gaps EX1) (a `Dm.Deferred` leaf) | a DNA meltdown at full instability | the ridden vehicles (leftovers LO18) | `datums/instability_meltdown.cs` |
 | `farsight.dm:45`, `:50` | the farsight's wider view (`client.view_size`, `Dm.Deferred` leaves) | casting farsight | the client's view size | `datums/mutations/farsight.cs` |
 | `hulk.dm:97-251` | the hulk's tail swing (`check_swing`, `setup_swing`, `swing_loop`, `finish_swing`): based on Goonstation's wrestling swing, not taken (D80); declared with not-translated bodies and never registered | — | — (D80) | `datums/mutations/hulk.cs` |
 | `touch/_touch.dm:311` | the spicy handshake achievement (`Dm.Deferred` leaf) | a shock touch on a handshake | the achievements (M10) | `modules/spells/spell_types/touch/_touch.cs` |
@@ -3540,7 +3534,6 @@ pins, the salesman's glasses) are live since gaps MS1 (section 227).
 | `clothing/outfits/` (`standard.dm`, `ert.dm`, `vv_outfit.dm`, `vr.dm`) | the admin outfits, the ERT outfits, the outfit made from a mob's variables and the virtual reality outfits: no live job needs one | an admin's select-equipment, the ERT | with the admin tools and the ERT | (none yet) |
 | `shoes/wheelys.dm` | the wheelys and the rollerskates: their skateboard vehicle (`/obj/vehicle/ridden/scooter/skateboard/wheelys`) and the riding component are inert | the wheelys' item action | with the vehicles and riding | (none yet) |
 | `clothing.dm:545` | `generate_female_clothing` (`GLOB.female_clothing_icons`, the female cut of a jumpsuit, `wear_female_version` deferred, DV-F1a) | a woman's jumpsuit drawn | the 3D pass of the bodies (C2) | `modules/clothing/clothing.cs` |
-| `mob/living/carbon/human/human_defense.dm:79` | the human's `check_block` (not translated): the `hit_reaction` of the balloon vest (its pop on a sharp hit or a bullet), the durability suits and helmets (their wear) and the emergency suit (its tear) are translated but no attack calls them yet | a worn suit hit | with the blocks (the human's `check_block`) | `modules/clothing/suits/armor.cs`, `head/helmet.cs`, `spacesuits/softsuit.cs` |
 
 ## 210. Buildable structures and the gym (gaps ST4, D333)
 
@@ -3607,7 +3600,7 @@ bedsheets and their bin, the syndicate crate's key and the tram plate stay live-
 | `traps.dm:99-181` | the bounty trap (`/obj/structure/trap/stun/hunter`, `/obj/item/bountytrap`, its radio mistyped as a type by the converter): a fugitive hunter's tool that only fugitives set off | the fugitive hunters' gear | the antagonists (D333), with the fugitive hunters | `game/objects/structures/traps.cs` |
 | `antagonists/fugitive/hunters/hunter_gear.dm` (all but the bouncy castle); `antagonists/cult/cult_structures.dm:91-` | the fugitive hunters' gear (the bounty locator, the psychic's and the bounty hunters' items); the cult's structures (the altar, forge, archives, pylon and their item dispensers) | the fugitive hunters, the cult | the antagonists (D333) | `modules/antagonists/fugitive/hunters/hunter_gear.cs`, `modules/antagonists/cult/cult_structures.cs` |
 | `billboard.dm:16`, `containers.dm:17` | the see-through fade of the billboards and the shipping containers for a top-down viewer behind them (DV499, `Dm.Deferred`) | a player behind a billboard or a container | never (the first-person view, DV499) | `game/objects/structures/billboard.cs`, `containers.cs` |
-| `items.dm:1904`, `bodypart/*.dm` `animate_atom_living`; `staff.dm`, `wand.dm`, `wand_animate.dm`, `wand_rebel.dm` | an item's, a gun's and a bodypart's own `animate_atom_living` (a mimic of the item, the wands' and staffs' animation); a structure and a petrified statue come alive (`structures.dm:71`, `petrified_statue.dm:92`) | the staff of animation, the wands, a DNA meltdown's vomited organ | the wizard (antagonists) and the magic projectiles | (generated stubs, `datums/instability_meltdown.cs`) |
+| `staff.dm`, `wand.dm`, `wand_animate.dm`, `wand_rebel.dm` | the wands' and staffs' animation (an item's, a gun's and a bodypart's own `animate_atom_living` came with leftovers LO16; a structure and a petrified statue come alive, `structures.dm:71`, `petrified_statue.dm:92`) | the staff of animation, the wands | the wizard (antagonists) and the magic projectiles | (generated stubs) |
 | `structures/cannons/` (`cannon.dm`, `cannonballs.dm`, `mounted_guns/mounted_gun.dm`), `spawner.dm:253-297` (the cult's eldritch gateway), `lavaland/geyser.dm` (but its plunger, live), `divine.dm`, `hivebot.dm` | the off-station structures: the pirates' cannons and their balls, the mounted guns (the pirates' and the Ice Box's) (the deployable turrets came with gaps JB1), the cult's proteon gateway (the other mob spawners and Ice Box's cave entrances are live since gaps LV5), Lavaland's geysers (the plumbing pump's sources), the religion's sacrificial altar and sect structures, the hivebot beacon | the pirates, the ruins, Lavaland and Ice Box, the chaplain's sects | the antagonists, the ruins, Lavaland, the religions | (inert) |
 
 ## 214. The stacks' leftovers (gaps SK1, D333)
@@ -3630,7 +3623,6 @@ affixes, the mythril coin's row (`basemats.dm:541`). Leaves:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `stacks/golem_food/` (`golem_food_buff.dm`, `golem_hand_actions.dm`, `golem_status_effects.dm`); `stack.dm:101` | the golem food: a golem eats a sheet, a gem or a light bulb for its buff (iron, glass, uranium, silver, plasma, plasteel, gold, diamond, titanium, bananium, light bulb, gibtonite and bluespace), the buffs' status effects and alerts, the golem arm overlays, the gibtonite hand and the bluespace finger | a golem eating a stack | the species (PORT-CHECKLIST 4), with the golems | `game/objects/items/stacks/stack.cs` (`Dm.Deferred`); the rest inert |
 | `stacks/sheets/runed_metal.dm` | the cult's runed metal: its recipes (the runed door and girder, the pylon, the forge, the archives, the altar), its grinding into iron and blood, only a cultist works it and only where the veil is weak | a cultist with runed metal | the antagonists (D333), with the cult | (inert) |
 | `tiles/tile_types.dm:497`, `:507`, `:1335`, `:1339` | the neon carpet tiles' and the emissive test tile's glow in the dark (`emissive_appearance`; the neon overlay itself is drawn) | a neon carpet tile in the dark | never (client lighting, DV12) | `game/objects/items/stacks/tiles/tile_types.cs` |
 
@@ -4044,7 +4036,7 @@ the binary's), the ethereal heart's examine with no line between 300 and 600 sec
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `lost_crew/character/flavor.dm:11` | `add_quirk` (`Dm.NotTranslated` in `status_procs.cs`): the quirk flavour is never rolled while its quirk is inert (DV561) | a lost crew body | the quirks (D333) | `lost_crew/character/flavor.cs` |
-| `brain_item.dm:528`, `:581`, `species_types/` (cerulean, dullahan, mushpeople, vampire), `demon_items.dm:3`, the abductor glands, `heretic/items/corrupted_organs.dm`, `nightmare_organs.dm`, the Lavaland organs | the species', antagonists' and Lavaland's organs (the babbelfish's ears are live since gaps FI1) | their owners | the species (D338), the antagonists (D333), Lavaland (D342) | (generated) |
+| `demon_items.dm:3`, the abductor glands (`abductor/equipment/glands/`), `heretic/items/corrupted_organs.dm` | the antagonists' organs, the only organs still inert (24: the slaughter demon's heart, 16 abductor glands, 7 heretic corrupted organs); the species' organs (`brain_item.dm:528`, `:581`, cerulean, dullahan, mushpeople, vampire, the nightmare's) and the Lavaland monster cores are all live | their antagonists | the antagonists (D333) | (generated) |
 | `implants/implant_abductor.dm`, `implant_tacmap.dm`, `implant_battle_royale.dm` | the abductors' recall implant, the tactical map implants (no minimap), the battle royale's | the abductors, the nuclear operatives' map, an admin event | section 216's rows | (generated) |
 | `surgery/organs/internal/eyes/_eyes.dm:130`, `:146` | the native field of view (`add_fov_trait`, `Dm.Deferred` when the config's `native_fov` is on) | eyes with a native FOV | the 2D field of view (not in first person) | `eyes/_eyes.cs` |
 ## 230. Bitrunning (gaps BR1-2, D333, D339, D341)
@@ -4332,7 +4324,6 @@ turf references the drake's meteors and lava, the lava staff and the ice trail b
 turf lists (two colossus bolts on one wall in a tick); a hotspot made on a wall (a meteor's) no longer throws. Left:
 | `kill_achievement.dm`, `_megafauna.dm:79-87`, `bubblegum.dm:158`, `boss.dm:118` | the achievements, the score and the medals of a megafauna or a boss kill (and Bubblegum's frenching): the element is live and gives nothing | a megafauna's death | the achievements (D332, owner-deferred) | `datums/elements/kill_achievement.cs` |
 | `_megafauna.dm:69`, `boss.dm:44` | the see-through of a big mob (`seethrough_mob`: a client image trick for large sprites) stays inert | always | M10+ (the client) | (inert) |
-| `simple_animal/hostile/ooze.dm` | the gelatinous and grape oozes (the only other legacy hostile mobs) stay inert | a vat growing | the cytology (vat growing) | (inert) |
 | `_maps/map_files/IceBoxStation`, the ice moon's ruins | the wendigo's, the frost miner's, the clockwork defender's and the Thing's arenas: the ice moon is not loaded, so they live only where something spawns them | the ice moon | the ice moon (not loaded) | (not loaded) |
 | `_onclick/hud/soulscythe.dm` | the soulscythe spirit's HUD (its blood level) | a possessed soulscythe | the HUD screens | (inert) |
 | `megafauna/legion.dm:114` | the small legion's eyes glowing (`emissive_appearance`) | always | DV12 | `megafauna/legion.cs` |
@@ -4360,7 +4351,6 @@ spells "violently !". Left:
 |---|---|---|---|---|
 | `minebots/minebot_upgrades.dm:40` | the minebot's sentience potion (its `after_success`: the AI upgrade's health, damage and gun cooldown); the minebot itself (`/mob/living/basic/mining_drone`) and its upgrades are still inert | a mining sentience potion on a minebot | the minebots (Lavaland's gear, LV1-5, D353) | (generated) |
 | `cell_lines/common.dm` blob spore, blobbernaut | the independent blob spore and blobbernaut a cell line grows are inert | a grown blob cell line | the blob (antagonists, D333) | (generated) |
-| `cell_lines/common.dm` gelatinous and grape oozes | the oozes (`simple_animal/hostile/ooze.dm`) are inert | a grown ooze cell line | the simple animals | (generated) |
 | `cell_lines/common.dm` the tree, the mega arachnid | `basic/tree.dm` and `basic/jungle/mega_arachnid/` are inert | a grown tree or arachnid cell line | the jungle and the tree mobs (M10+) | (generated) |
 | `cell_lines/organs.dm` the corrupt heart | the heretic's corrupted heart is inert | a grown corrupt heart cell line | the heretic (antagonists, D333) | (generated) |
 | `slime_extracts.dm:140` (`slimemobspawn/spider`) | the gold extract's spider reaction summons the midwife giant spider, inert | a gold extract with spider extract | the spiders (antagonists, D333) | (generated) |
@@ -4448,7 +4438,6 @@ unless it drains someone, `_status_effects.dm:981`). DV647 (a friendless slime u
 glasses' lens action). Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `charged.dm:271` | the charged adamantine extract's golem shell (`ghost_role/human/golem/servant`) is inert: it stands and gives no ghost a golem body | a charged adamantine extract | the golems (gaps SP3) | (generated) |
 | `stabilized.dm:130` | the stabilized gold extract's familiar picks among every friendly `gold_core_spawnable` creature, the inert ones included: an inert one appears and stands | a stabilized gold extract | the creatures' packages | `crossbreeding/stabilized.cs` |
 | `heretic/magic/ascended_shapeshift.dm`, `flesh_ascension.dm` | the shapeshift subtypes with procs of their own (the heretics' ascended and flesh forms) stay inert with their owners (the polymorph belt's came with gaps OR2) | their spells | the heretic (antagonists, D333) | (generated) |
 | `shapeshift/shapechange.dm` | two of the wizard's Wild Shapeshift forms, the mystic juggernaut and the wizard viper spider, are inert: shifted into one, the caster is an inert mob | the wizard's spell | the constructs, the spiders (antagonists, D333) | (generated) |
@@ -4508,7 +4497,6 @@ draw as an argument `update_use_power` ignores, the firepit's `Initialize` toggl
 | `computer/arcade/battle.dm`, `orion.dm`, `slotmachine.dm:736`, `cards/deck/cas.dm`, `items/skateboards.dm:17`, `holodeck/items.dm:61` | the arcade cabinets, the syndicate slot machine, the Cards Against Spess decks, the hoverboard and the dodgeball are inert | the syndicate base, the golem ship, the beach biodome | recreation (gaps RC1), the holodeck | (inert) |
 | `game/machinery/sleepers.dm` | the syndicate base's and the survival pod ruin's sleepers are inert (D216: the sleeper is not ported, as MetaStation maps none; the ruins do) | the syndicate base, the survival pod ruin | an owner question (D216) | (inert) |
 | `spawners/message_in_a_bottle.dm` | the beach's message in a bottle reads the persistent messages | the beach biodome | persistence (D332, owner-deferred) | (inert) |
-| `ghost_roles/golem_roles.dm`, `species_types/golems.dm`, `podpeople.dm` | the free golems' ship spawns inert golem shells, and the seed vault's lifebringer hatches as a pod person whose species is inert | the golem ship, the seed vault | the other species (PORT-CHECKLIST 4) | (inert) |
 | `cursed_slot_machine.dm:55`, `surface.dm:20` | the slot machine's screen glow (DV12) and the dead god's see-through (DV499) | always | DV12, DV499 | `cursed_slot_machine.cs`, `surface.cs` |
 | `step_triggers.dm:47-190`, `:238-` | the thrower, the stopper and the teleporting step triggers (no Lavaland ruin places them) | away missions, the shuttles | with their maps | `game/objects/effects/step_triggers.cs` |
 | `mission_code/Cabin.dm:89-140`, `shuttle/misc/special.dm` but `:175-211` | the cabin's lumbermill, rune ladder and snowy map generator; the special shuttles' machines and the luxury shuttle's blockers | the away mission, the special shuttles | the away missions, gaps SH1 | `mission_code/Cabin.cs`, `shuttle/misc/special.cs` |

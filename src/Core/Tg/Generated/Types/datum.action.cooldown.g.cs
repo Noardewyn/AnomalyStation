@@ -9014,9 +9014,9 @@ public partial class datum_action_cooldown_bot_announcement_shortcut
     }
 }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:144
-[DmPath("/datum/action/cooldown/metabolicboost"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_metabolicboost : datum_action_cooldown
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:144 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/metabolicboost")]
+public partial class datum_action_cooldown_metabolicboost
 {
     public float nutrition_cost = 10; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:152
     public float? active = 0; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:153
@@ -9035,9 +9035,9 @@ public partial class datum_action_cooldown_metabolicboost : datum_action_cooldow
     }
 }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:324
-[DmPath("/datum/action/cooldown/globules"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_globules : datum_action_cooldown
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:324 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/globules")]
+public partial class datum_action_cooldown_globules
 {
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:324
     public datum_action_cooldown_globules()
@@ -9054,9 +9054,9 @@ public partial class datum_action_cooldown_globules : datum_action_cooldown
     }
 }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:423
-[DmPath("/datum/action/cooldown/gel_cocoon"), DmGeneratedOnly, DmInert]
-public partial class datum_action_cooldown_gel_cocoon : datum_action_cooldown
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:423 (the var block of a hand-written class)
+[DmPath("/datum/action/cooldown/gel_cocoon")]
+public partial class datum_action_cooldown_gel_cocoon
 {
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:423
     public datum_action_cooldown_gel_cocoon()

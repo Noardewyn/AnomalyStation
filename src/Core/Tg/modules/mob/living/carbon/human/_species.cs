@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Written by the M2 contracts step (docs/ai/specs/m2-ownership.md) and completed by M2's P2 (carbon, human, body, breath) and the later
 // packages; gaps SP1 (D338) translated the rest for the roundstart species (the appearance's randomizers, the preview's and the
-// species page's procs, the perks, the body markings). Not translated: dump_harddel_info (SSgarbage's hard deletes, DV7) and the
-// random negative mutation of handle_radiation (genetics).
+// species page's procs, the perks, the body markings). Not translated: dump_harddel_info (SSgarbage's hard deletes, DV7).
 
 /**
  * # species datum
@@ -965,9 +964,10 @@ public partial class datum_species : datum
 
         if (time > RAD_MOB_MUTATE && SPT_PROB(RAD_MOB_MUTATE_PROB, seconds_per_tick))
         {
-            // to_chat(source, span_danger("You mutate!")); source.easy_random_mutate(NEGATIVE + MINOR_NEGATIVE); source.emote("gasp");
-            // source.domutcheck(): a random negative mutation (dna.dm's mutations are Dm.NotTranslated)
-            Dm.Deferred("code/modules/mob/living/carbon/human/_species.dm:718", "handle_radiation: the random negative mutation (easy_random_mutate, domutcheck: genetics, M8; the gasp emote, M10+)");
+            to_chat(source, span_danger(I18n.T("You mutate!")));
+            await source.easy_random_mutate(NEGATIVE + MINOR_NEGATIVE);
+            await source.emote("gasp");
+            await source.domutcheck();
         }
 
         if (time > RAD_MOB_HAIRLOSS && SPT_PROB(RAD_MOB_HAIRLOSS_PROB, seconds_per_tick))

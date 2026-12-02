@@ -10,9 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file: the charged extracts, filled with 10u of plasma and squeezed in hand for a stronger form of their colour's
-// reaction. The jellypeople and the golems are not ported (not-translated.md section 243): the green extract offers the slime
-// subspecies and the black one rolls among the species a slime extract may give, but a species not ported yet leaves the body as it
-// is, and the adamantine extract's golem shell stands inert. The var blocks are generated (D111).
+// reaction. The green extract offers the slime subspecies and the black one rolls among the species a slime extract may give, and
+// the adamantine extract makes a servant golem shell a ghost can take (golem_roles.cs). The var blocks are generated (D111).
 
 /*
 Charged extracts:
@@ -396,7 +395,7 @@ public partial class obj_item_slimecross_charged_adamantine : obj_item_slimecros
     public override async DmTask do_effect(mob user = null)
     {
         user.visible_message(span_notice(I18n.T("[] produces a fully formed golem shell!", this)));
-        // the golem shell and the golem species are inert until the golems are ported (not-translated.md section 243)
+        // tg hands the species in the creator slot and the user in made_of, so the shell has no owner and its golem is free
         Dm.@new<obj_effect_mob_spawn_ghost_role_human_golem_servant>(get_turf(this), typeof(datum_species_golem), user);
         await base.do_effect(user);
     }

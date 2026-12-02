@@ -551,10 +551,17 @@ public partial class mob_living_carbon_human : mob_living_carbon
         return dot;
     }
 
+    //Used for new human mobs created by cloning/goleming/podding
     // tg: code/modules/mob/living/carbon/human/human.dm:483
     public virtual async DmTask set_cloned_appearance()
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:483", "set_cloned_appearance: not in M2 (M4a/M8/M10+ rest)");
+        if (Dm.eq(gender, MALE))
+            set_facial_hairstyle("Full Beard", update: FALSE);
+        else
+            set_facial_hairstyle("Shaved", update: FALSE);
+        set_hairstyle(pick("Bedhead", "Bedhead 2", "Bedhead 3"), update: FALSE);
+        underwear = "Nude";
+        await update_body(TRUE); // update_body(is_creating = TRUE)
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:500  #define CPR_PANIC_SPEED (0.8 SECONDS) (file-local, #undef at :572)

@@ -159,26 +159,9 @@ public partial class mob_living_carbon_human
     {
         viewcheck ??= TRUE;
         allow_tk ??= TRUE;
-        // if(allow_tk && dna.check_mutation(/datum/mutation/telekinesis) && tkMaxRangeCheck(src, src_object)) return UI_INTERACTIVE
-        // GAP(lead): check_mutation is not translated (genetics, M8; dna.cs) and no mob has a mutation, so the telekinesis
-        // branch is never taken; it is not called here because its NotTranslated stub would report on every window update.
-        bool telekinesis__gap = false;
-        if (Dm.truthy(allow_tk) && telekinesis__gap && tkMaxRangeCheck__local(this, src_object))
+        if (Dm.truthy(allow_tk) && Dm.truthy(dna?.check_mutation(typeof(datum_mutation_telekinesis))) && Dm.truthy(tkMaxRangeCheck(this, src_object)))
             return UI_INTERACTIVE;
         return base.shared_living_ui_distance(src_object, viewcheck, allow_tk);
-    }
-
-    // tg: code/_onclick/telekinesis.dm:214 /proc/tkMaxRangeCheck (TK_MAXRANGE, telekinesis.dm:7, is 15). GAP(lead): not
-    // declared (telekinesis is M8): a local copy, as mob.cs's.
-    private static bool tkMaxRangeCheck__local(mob user, atom target)
-    {
-        float d = get_dist(user, target);
-        if (d > 15)
-        {
-            user.balloon_alert(user, I18n.T("can't TK, too far!"));
-            return false;
-        }
-        return true;
     }
 }
 

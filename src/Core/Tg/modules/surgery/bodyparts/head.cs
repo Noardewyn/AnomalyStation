@@ -199,6 +199,16 @@ public partial class obj_item_bodypart_head : obj_item_bodypart
 // tg: code/modules/surgery/bodyparts/head.dm:119
 public partial class obj_item_bodypart_head : obj_item_bodypart
 {
+    // tg: code/modules/surgery/bodyparts/head.dm:109
+    public override async DmTask<object> animate_atom_living(mob_living owner = null)
+    {
+        mob_living_basic animated = await base.animate_atom_living(owner) as mob_living_basic;
+        animated.attack_vis_effect = ATTACK_EFFECT_BITE;
+        animated.attack_verb_continuous = "bites";
+        animated.attack_verb_simple = "bite";
+        return animated;
+    }
+
     // tg: code/modules/surgery/bodyparts/head.dm:119
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {

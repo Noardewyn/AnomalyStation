@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M9 slice B, docs/ai/specs/social.md): the procs of the human's emotes; the vars are generated. Gaps SP1 (D338): wag, the
-// lizard's and the felinid's tail. Not translated: the emotes of the other species' parts (wing needs a moth's wings, glow, flare and
-// flicker an ethereal's glow; gaps SP2): their types stay inert, so the emote list leaves their keys out (not-translated.md section 71).
+// lizard's and the felinid's tail. The wing emote opens and closes wings that have an open sprite (the functional wings; a moth's
+// wings have none, so a moth flaps instead), and glow, flare and flicker run on an ethereal's glow.
 
 // tg: code/modules/mob/living/carbon/human/emote.dm:15
 public partial class datum_emote_living_carbon_human_glasses : datum_emote_living_carbon_human
@@ -131,6 +131,42 @@ public partial class datum_emote_living_carbon_human_wag : datum_emote_living_ca
         if (Dm.truthy(Dm.bitand(tail?.wag_flags, WAG_ABLE)))
             return await base.can_run_emote(user, status_check, intentional, @params);
         return FALSE;
+    }
+}
+
+// tg: code/modules/mob/living/carbon/human/emote.dm:207
+public partial class datum_emote_living_carbon_human_wing : datum_emote_living_carbon_human
+{
+    // tg: code/modules/mob/living/carbon/human/emote.dm:212
+    public override async DmTask<object> run_emote(mob user = null, object @params = null, object type_override = null, float? intentional = null)
+    {
+        object dot = await base.run_emote(user, @params, type_override, intentional);
+        var wings = user.get_organ_slot(ORGAN_SLOT_EXTERNAL_WINGS) as obj_item_organ_wings;
+        if (wings == null)
+            throw Dm.CRASH($"{type} ran on a mob that has no wings!", "code/modules/mob/living/carbon/human/emote.dm", 216);
+        if (Dm.truthy(wings.wings_open))
+            await wings.close_wings();
+        else
+            await wings.open_wings();
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/carbon/human/emote.dm:222
+    public override object select_message_type(mob user = null, object msg = null, object intentional = null)
+    {
+        var wings = user.get_organ_slot(ORGAN_SLOT_EXTERNAL_WINGS) as obj_item_organ_wings;
+        string emote_verb = Dm.truthy(wings.wings_open) ? I18n.T("closes") : I18n.T("opens");
+        return $"{emote_verb} {message}";
+    }
+
+    // tg: code/modules/mob/living/carbon/human/emote.dm:227
+    public override async DmTask<object> can_run_emote(mob user = null, float? status_check = null, float? intentional = null, object @params = null)
+    {
+        status_check ??= TRUE;
+        var wings = user.get_organ_slot(ORGAN_SLOT_EXTERNAL_WINGS) as obj_item_organ_wings;
+        if (wings == null || !Dm.truthy(wings.has_open_sprite))
+            return FALSE;
+        return await base.can_run_emote(user, status_check, intentional, @params);
     }
 }
 

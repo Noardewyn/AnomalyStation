@@ -609,3 +609,27 @@ public partial class datum_blood_type_snail : datum_blood_type
 public partial class datum_blood_type_meat : datum_blood_type
 {
 }
+
+/// An abstract-ish blood type used particularly for species with blood set to random reagents, such as podpeople
+// tg: code/modules/mob/living/blood_types.dm:405
+public partial class datum_blood_type_random_chemical : datum_blood_type
+{
+    // tg: code/modules/mob/living/blood_types.dm:408
+    public override async DmTask New(params object[] __extra)
+    {
+        Type reagent = __extra.Length > 0 ? __extra[0] as Type : null;
+        abstract_type = null;
+        id = reagent;
+        name = Dm.initial(reagent, (datum_reagent p) => p.name);
+        desc = Dm.initial(reagent, (datum_reagent p) => p.description);
+        color = Dm.initial(reagent, (datum_reagent p) => p.color);
+        reagent_type = reagent;
+        await base.New(__extra);
+    }
+
+    // tg: code/modules/mob/living/blood_types.dm:417
+    public override object type_key()
+    {
+        return reagent_type;
+    }
+}

@@ -16645,9 +16645,9 @@ public partial class obj_structure_trader_sign_mrbones : obj_structure_trader_si
     }
 }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:465
-[DmPath("/obj/structure/gel_cocoon"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_gel_cocoon : obj_structure
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:465 (the var block of a hand-written class)
+[DmPath("/obj/structure/gel_cocoon")]
+public partial class obj_structure_gel_cocoon
 {
     public mob_living_carbon inhabitant; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:470
 

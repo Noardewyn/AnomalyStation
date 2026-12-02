@@ -2007,9 +2007,9 @@ public partial class mob_living_simple_animal_hostile_megafauna_wendigo
 [DmPath("/mob/living/simple_animal/hostile/megafauna/wendigo/noportal")]
 public partial class mob_living_simple_animal_hostile_megafauna_wendigo_noportal { }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:3
-[DmPath("/mob/living/simple_animal/hostile/ooze"), DmGeneratedOnly, DmInert]
-public partial class mob_living_simple_animal_hostile_ooze : mob_living_simple_animal_hostile
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:3 (the var block of a hand-written class)
+[DmPath("/mob/living/simple_animal/hostile/ooze")]
+public partial class mob_living_simple_animal_hostile_ooze
 {
     public float ooze_nutrition = 50; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:31
     public float ooze_nutrition_loss = -0.15f; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:32
@@ -2055,9 +2055,9 @@ public partial class mob_living_simple_animal_hostile_ooze : mob_living_simple_a
     }
 }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:108
-[DmPath("/mob/living/simple_animal/hostile/ooze/gelatinous"), DmGeneratedOnly, DmInert]
-public partial class mob_living_simple_animal_hostile_ooze_gelatinous : mob_living_simple_animal_hostile_ooze
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:108 (the var block of a hand-written class)
+[DmPath("/mob/living/simple_animal/hostile/ooze/gelatinous")]
+public partial class mob_living_simple_animal_hostile_ooze_gelatinous
 {
     public datum_action_consume consume; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:118
 
@@ -2082,9 +2082,9 @@ public partial class mob_living_simple_animal_hostile_ooze_gelatinous : mob_livi
     }
 }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:297
-[DmPath("/mob/living/simple_animal/hostile/ooze/grapes"), DmGeneratedOnly, DmInert]
-public partial class mob_living_simple_animal_hostile_ooze_grapes : mob_living_simple_animal_hostile_ooze
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:297 (the var block of a hand-written class)
+[DmPath("/mob/living/simple_animal/hostile/ooze/grapes")]
+public partial class mob_living_simple_animal_hostile_ooze_grapes
 {
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:297
     public mob_living_simple_animal_hostile_ooze_grapes()

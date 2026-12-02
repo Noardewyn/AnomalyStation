@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the telekinetic pulls (attack_tk, attack_self_tk: live-partial rows, telekinesis is M10+), gaps S3 (D298). The var
-// blocks are generated.
+// The whole file, gaps S3 (D298); the telekinetic pulls (attack_tk, attack_self_tk) came with the bodies and species leftovers.
+// The var blocks are generated.
 
 /* Filing cabinets!
  * Contains:
@@ -145,6 +145,34 @@ public partial class obj_structure_filingcabinet : obj_structure
         return dot;
     }
 
+    // tg: code/modules/paperwork/filingcabinet.dm:105
+    public override async DmTask<object> attack_tk(mob user = null)
+    {
+        if (Dm.truthy(anchored))
+            return await attack_self_tk(user);
+        return await base.attack_tk(user);
+    }
+
+    // tg: code/modules/paperwork/filingcabinet.dm:110
+    public override async DmTask<object> attack_self_tk(mob user = null)
+    {
+        object dot = ITEM_INTERACT_BLOCKING;
+        if (Dm.truthy(contents.len))
+        {
+            if (prob(40 + contents.len * 5))
+            {
+                obj_item I = pick(contents) as obj_item;
+                await I.forceMove(loc);
+                if (prob(25))
+                    await step_rand(I);
+                to_chat(user, span_notice(I18n.T("You pull \\a [] out of [] at random.", I, this)));
+                return dot;
+            }
+        }
+        to_chat(user, span_notice(I18n.T("You find nothing in [].", this)));
+        return dot;
+    }
+
     /// VARSET_CALLBACK(src, icon_state, value)'s target: ___callbackvarset's datum branch (varset_callback.dm:8-23) for this var.
     public virtual void icon_state__varset(object var_value = null)
     {
@@ -177,6 +205,13 @@ public partial class obj_structure_filingcabinet_security : obj_structure_filing
     {
         await populate();
         return await base.attack_hand(user, modifiers, __extra);
+    }
+
+    // tg: code/modules/paperwork/filingcabinet.dm:141
+    public override async DmTask<object> attack_tk(mob user = null)
+    {
+        await populate();
+        return await base.attack_tk(user);
     }
 }
 
@@ -216,6 +251,13 @@ public partial class obj_structure_filingcabinet_medical : obj_structure_filingc
     {
         populate();
         return await base.attack_hand(user, modifiers, __extra);
+    }
+
+    // tg: code/modules/paperwork/filingcabinet.dm:175
+    public override async DmTask<object> attack_tk(mob user = null)
+    {
+        populate();
+        return await base.attack_tk(user);
     }
 }
 

@@ -350,6 +350,16 @@ public partial class obj_item_bodypart_arm : obj_item_bodypart
         owner.hud_used?.update_inventory_slot(ITEM_SLOT_HANDS, held_index);
         return dot;
     }
+
+    // tg: code/modules/surgery/bodyparts/default_parts.dm:207
+    public override async DmTask<object> animate_atom_living(mob_living owner = null)
+    {
+        mob_living_basic slapper = await base.animate_atom_living(owner) as mob_living_basic;
+        slapper.attack_vis_effect = ATTACK_EFFECT_PUNCH;
+        slapper.attack_verb_continuous = "punches";
+        slapper.attack_verb_simple = "punch";
+        return slapper;
+    }
 }
 
 // tg: code/modules/surgery/bodyparts/default_parts.dm:271
@@ -654,6 +664,16 @@ public partial class obj_item_bodypart_leg : obj_item_bodypart
         else if (!Dm.truthy(bodypart_disabled))
             await owner.set_usable_legs(owner.usable_legs + 1);
         return dot;
+    }
+
+    // tg: code/modules/surgery/bodyparts/default_parts.dm:432
+    public override async DmTask<object> animate_atom_living(mob_living owner = null)
+    {
+        mob_living_basic kicker = await base.animate_atom_living(owner) as mob_living_basic;
+        kicker.attack_vis_effect = ATTACK_EFFECT_KICK;
+        kicker.attack_verb_continuous = "kicks";
+        kicker.attack_verb_simple = "kick";
+        return kicker;
     }
 
     // tg: code/modules/surgery/bodyparts/default_parts.dm:439

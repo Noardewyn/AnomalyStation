@@ -2036,6 +2036,13 @@ public partial class obj_item : obj
         return null;
     }
 
+    // tg: code/game/objects/items.dm:1904
+    public override async DmTask<object> animate_atom_living(mob_living owner = null)
+    {
+        await DmTask.CompletedTask;
+        return Dm.@new<mob_living_basic_mimic_copy>(drop_location(), this, owner);
+    }
+
     // tg: code/game/objects/items.dm:1917
     public virtual object update_weight_class(object new_w_class = null)
     {

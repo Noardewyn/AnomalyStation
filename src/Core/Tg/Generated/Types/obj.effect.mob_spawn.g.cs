@@ -797,9 +797,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_fugitive_mi13_chef : 
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:6
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/golem"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_golem : obj_effect_mob_spawn_ghost_role_human
+// tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:6 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/golem")]
+public partial class obj_effect_mob_spawn_ghost_role_human_golem
 {
     public object initial_type; // tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:19
     public DmList drop_on_deconstruct; // tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:22
@@ -823,9 +823,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem : obj_effect_mo
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:71
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/golem/adamantine"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_golem_adamantine : obj_effect_mob_spawn_ghost_role_human_golem
+// tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:71 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/golem/adamantine")]
+public partial class obj_effect_mob_spawn_ghost_role_human_golem_adamantine
 {
     // tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:71
     public obj_effect_mob_spawn_ghost_role_human_golem_adamantine()
@@ -836,9 +836,9 @@ public partial class obj_effect_mob_spawn_ghost_role_human_golem_adamantine : ob
     }
 }
 
-// tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:85
-[DmPath("/obj/effect/mob_spawn/ghost_role/human/golem/servant"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_ghost_role_human_golem_servant : obj_effect_mob_spawn_ghost_role_human_golem
+// tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:85 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/ghost_role/human/golem/servant")]
+public partial class obj_effect_mob_spawn_ghost_role_human_golem_servant
 {
     public datum_weakref owner_ref; // tg: code/modules/mob_spawn/ghost_roles/golem_roles.dm:91
 

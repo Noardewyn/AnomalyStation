@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The knives (gaps package C4): the box cutter (J6) and the switchblade (syndicate G4c: the monkey gun case's) came later; the knife's and the carrot
-// shiv's suicides (gaps WP1); the bloodletter's stacks are a row.
+// shiv's suicides (gaps WP1); the bloodletter's bleeding stacks.
 
 // tg: code/game/objects/items/weaponry/melee/knives.dm:7
 public partial class obj_item_knife : obj_item
@@ -50,6 +50,24 @@ public partial class obj_item_knife : obj_item
     public virtual void make_stabby()
     {
         Waiting.NoSleep(AddComponent(typeof(datum_component_alternative_sharpness), SHARP_POINTY, alt_continuous, alt_simple));
+    }
+}
+
+// tg: code/game/objects/items/weaponry/melee/knives.dm:90
+public partial class obj_item_knife_bloodletter : obj_item_knife
+{
+    // tg: code/game/objects/items/weaponry/melee/knives.dm:101
+    public override async DmTask afterattack(atom target = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
+    {
+        if (target is not mob_living M)
+            return;
+        if (!Dm.truthy(Dm.bitand(M.mob_biotypes, MOB_ORGANIC)))
+            return;
+        datum_status_effect_stacking_saw_bleed_bloodletting B = M.has_status_effect(typeof(datum_status_effect_stacking_saw_bleed_bloodletting)) as datum_status_effect_stacking_saw_bleed_bloodletting;
+        if (B == null)
+            await M.apply_status_effect(typeof(datum_status_effect_stacking_saw_bleed_bloodletting), bleed_stacks_per_hit);
+        else
+            B.add_stacks(bleed_stacks_per_hit);
     }
 }
 

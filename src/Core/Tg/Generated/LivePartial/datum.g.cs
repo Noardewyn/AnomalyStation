@@ -359,19 +359,6 @@ public partial class datum_ai_controller
     }
 }
 
-// tg: code/datums/components/butchering.dm:3
-public partial class datum_component_butchering
-{
-    // tg: code/datums/components/butchering.dm:312
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask<object> create_replacement_limb(obj_item_bodypart target = null, object drop_loc = null)
-    {
-        Dm.Deferred("code/datums/components/butchering.dm:312", "create_replacement_limb: butchering a person's limb (butcher_limb's replacement) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/datums/components/deadchat_control.dm:8
 public partial class datum_component_deadchat_control
 {
@@ -443,30 +430,6 @@ public partial class datum_memory
     {
         Dm.Deferred("code/datums/memory/_memory.dm:78", "serialize_list: the datum serialization (the persistence of engravings and the logs; /datum/serialize_list is not translated, datum.cs) (M10+)");
         return default;
-    }
-}
-
-// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99
-public partial class datum_golem_food_buff_gibtonite
-{
-    // tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:103
-    // STUB(D349): docs/ai/specs/live-partial.txt, section Species
-    [DmGeneratedStub]
-    public override void apply_effects(mob_living_carbon consumer = null, atom_movable consumed = null, object multiplier = null)
-    {
-        Dm.NotTranslated("code/game/objects/items/stacks/golem_food/golem_food_buff.dm:103", "apply_effects: the gibtonite_hand launcher item is not translated (mining items); a golem still eats gibtonite for its nutrition (D349)");
-    }
-}
-
-// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:118
-public partial class datum_golem_food_buff_bluespace
-{
-    // tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:122
-    // STUB(D349): docs/ai/specs/live-partial.txt, section Species
-    [DmGeneratedStub]
-    public override void apply_effects(mob_living_carbon consumer = null, atom_movable consumed = null, object multiplier = null)
-    {
-        Dm.NotTranslated("code/game/objects/items/stacks/golem_food/golem_food_buff.dm:122", "apply_effects: the bluespace_finger teleport item is not translated (mining items); a golem still eats bluespace crystals for its nutrition (D349)");
     }
 }
 

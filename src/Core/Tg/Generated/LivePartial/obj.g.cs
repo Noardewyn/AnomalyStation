@@ -150,19 +150,6 @@ public partial class obj_item_clothing_under_plasmaman_clown_magic
     }
 }
 
-// tg: code/modules/projectiles/gun.dm:6
-public partial class obj_item_gun
-{
-    // tg: code/modules/projectiles/gun.dm:659
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7x
-    [DmGeneratedStub]
-    public override DmTask<object> animate_atom_living(mob_living owner = null)
-    {
-        Dm.Deferred("code/modules/projectiles/gun.dm:659", "animate_atom_living: the mimic that animates a gun (the mimics, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/projectiles/guns/ballistic.dm:4
 public partial class obj_item_gun_ballistic
 {
@@ -443,19 +430,6 @@ public partial class obj_item_grenade_c4
     public override void remove_grenade_fantasy_bonuses(object quality = null)
     {
         Dm.Deferred("code/game/objects/items/grenades/plastic.dm:42", "remove_grenade_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
-    }
-}
-
-// tg: code/game/objects/items/weaponry/melee/knives.dm:91
-public partial class obj_item_knife_bloodletter
-{
-    // tg: code/game/objects/items/weaponry/melee/knives.dm:101
-    // STUB(the cult): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask afterattack(atom target = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
-    {
-        Dm.Deferred("code/game/objects/items/weaponry/melee/knives.dm:101", "afterattack: the bloodletter's saw_bleed stacks (the status effect stays inert) (the cult)");
-        return DmTask.CompletedTask;
     }
 }
 
@@ -1309,54 +1283,6 @@ public partial class obj_structure_cable
     {
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:435", "ninjadrain_charge: antagonist, engine, mech and other parity-tier interactions (M10+)");
         return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/modules/paperwork/filingcabinet.dm:14
-public partial class obj_structure_filingcabinet
-{
-    // tg: code/modules/paperwork/filingcabinet.dm:105
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> attack_tk(mob user = null)
-    {
-        Dm.Deferred("code/modules/paperwork/filingcabinet.dm:105", "attack_tk: a telekinetic pulling a paper out of a cabinet (telekinesis, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/modules/paperwork/filingcabinet.dm:110
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> attack_self_tk(mob user = null)
-    {
-        Dm.Deferred("code/modules/paperwork/filingcabinet.dm:110", "attack_self_tk: a telekinetic pulling a paper out of a cabinet (telekinesis, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/paperwork/filingcabinet.dm:126
-public partial class obj_structure_filingcabinet_security
-{
-    // tg: code/modules/paperwork/filingcabinet.dm:141
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> attack_tk(mob user = null)
-    {
-        Dm.Deferred("code/modules/paperwork/filingcabinet.dm:141", "attack_tk: a telekinetic pulling a rapsheet out of a cabinet (telekinesis, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/paperwork/filingcabinet.dm:150
-public partial class obj_structure_filingcabinet_medical
-{
-    // tg: code/modules/paperwork/filingcabinet.dm:175
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> attack_tk(mob user = null)
-    {
-        Dm.Deferred("code/modules/paperwork/filingcabinet.dm:175", "attack_tk: a telekinetic pulling a medical record out of a cabinet (telekinesis, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 

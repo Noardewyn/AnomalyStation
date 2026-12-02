@@ -10210,9 +10210,9 @@ public partial class mob_living_basic_mimic_copy_machine : mob_living_basic_mimi
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:373
-[DmPath("/mob/living/basic/mimic/copy/ranged"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_mimic_copy_ranged : mob_living_basic_mimic_copy
+// tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:373 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/mimic/copy/ranged")]
+public partial class mob_living_basic_mimic_copy_ranged
 {
     // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:373
     public mob_living_basic_mimic_copy_ranged()

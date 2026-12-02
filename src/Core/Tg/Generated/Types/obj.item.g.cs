@@ -6512,9 +6512,9 @@ public partial class obj_item_knife_ritual : obj_item_knife
     }
 }
 
-// tg: code/game/objects/items/weaponry/melee/knives.dm:91
-[DmPath("/obj/item/knife/bloodletter"), DmGeneratedOnly]
-public partial class obj_item_knife_bloodletter : obj_item_knife
+// tg: code/game/objects/items/weaponry/melee/knives.dm:91 (the var block of a hand-written class)
+[DmPath("/obj/item/knife/bloodletter")]
+public partial class obj_item_knife_bloodletter
 {
     public float bleed_stacks_per_hit = 3; // tg: code/game/objects/items/weaponry/melee/knives.dm:99
 
@@ -24661,9 +24661,9 @@ public partial class obj_item_c_tube
     }
 }
 
-// tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:8
-[DmPath("/obj/item/gibtonite_hand"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gibtonite_hand : obj_item
+// tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:8 (the var block of a hand-written class)
+[DmPath("/obj/item/gibtonite_hand")]
+public partial class obj_item_gibtonite_hand
 {
     public obj_item_gibtonite held_gibtonite; // tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:18
 
@@ -24682,9 +24682,9 @@ public partial class obj_item_gibtonite_hand : obj_item
     }
 }
 
-// tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:60
-[DmPath("/obj/item/bluespace_finger"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bluespace_finger : obj_item
+// tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:60 (the var block of a hand-written class)
+[DmPath("/obj/item/bluespace_finger")]
+public partial class obj_item_bluespace_finger
 {
     public float teleport_range = 7; // tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:69
     public float teleport_time = 20; // tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:71
@@ -38476,9 +38476,9 @@ public partial class obj_item_skillchip_research_director : obj_item_skillchip
     }
 }
 
-// tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:25
-[DmPath("/obj/item/golem_shell"), DmGeneratedOnly, DmInert]
-public partial class obj_item_golem_shell : obj_item
+// tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:25 (the var block of a hand-written class)
+[DmPath("/obj/item/golem_shell")]
+public partial class obj_item_golem_shell
 {
     public float required_stacks = 10; // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:32
     public Type shell_type = typeof(obj_effect_mob_spawn_ghost_role_human_golem); // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:34
@@ -38502,7 +38502,7 @@ public partial class obj_item_golem_shell : obj_item
 }
 
 // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:78
-[DmPath("/obj/item/golem_shell/servant"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/golem_shell/servant"), DmGeneratedOnly]
 public partial class obj_item_golem_shell_servant : obj_item_golem_shell
 {
     // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:78

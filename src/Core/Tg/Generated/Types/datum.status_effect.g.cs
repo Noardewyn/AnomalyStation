@@ -36,9 +36,9 @@ public partial class datum_status_effect_tired_post_charge_lesser : datum_status
     }
 }
 
-// tg: code/datums/components/hazard_area.dm:149
-[DmPath("/datum/status_effect/hazard_area"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_hazard_area : datum_status_effect
+// tg: code/datums/components/hazard_area.dm:149 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/hazard_area")]
+public partial class datum_status_effect_hazard_area
 {
     // tg: code/datums/components/hazard_area.dm:149
     public datum_status_effect_hazard_area()
@@ -2467,9 +2467,9 @@ public partial class datum_status_effect_crusher_mark
     }
 }
 
-// tg: code/datums/status_effects/debuffs/debuffs.dm:548
-[DmPath("/datum/status_effect/neck_slice"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_neck_slice : datum_status_effect
+// tg: code/datums/status_effects/debuffs/debuffs.dm:548 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/neck_slice")]
+public partial class datum_status_effect_neck_slice
 {
     // tg: code/datums/status_effects/debuffs/debuffs.dm:548
     public datum_status_effect_neck_slice()

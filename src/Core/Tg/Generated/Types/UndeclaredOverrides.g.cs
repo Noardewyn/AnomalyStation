@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 354 rows over 209 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 346 rows over 203 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -48,7 +48,6 @@ internal static partial class UndeclaredOverrides
         (typeof(mob_living_basic_revenant), "singularity_act"), // /mob/living/basic/revenant (tg: code/modules/mob/living/basic/space_fauna/revenant/_revenant.dm:339)
         (typeof(mob_living_basic_space_dragon), "pre_attack"), // /mob/living/basic/space_dragon (tg: code/modules/mob/living/basic/space_fauna/space_dragon/space_dragon.dm:188)
         (typeof(mob_living_basic_turtle), "item_interaction"), // /mob/living/basic/turtle (tg: code/modules/mob/living/basic/turtle/turtle.dm:205)
-        (typeof(mob_living_simple_animal_hostile_ooze), "item_interaction"), // /mob/living/simple_animal/hostile/ooze (tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:46)
         (typeof(obj_item_clothing_head_helmet_abductor), "dropped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:641)
         (typeof(obj_item_clothing_head_helmet_abductor), "equipped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634)
         (typeof(obj_item_clothing_head_helmet_skull_cosmic), "attack_self"), // /obj/item/clothing/head/helmet/skull/cosmic (tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:16)
@@ -175,10 +174,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_radio_headset_psyker), "dropped"), // /obj/item/radio/headset/psyker (tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:231)
         (typeof(obj_item_radio_headset_psyker), "equipped"), // /obj/item/radio/headset/psyker (tg: code/modules/antagonists/fugitive/hunters/hunter_gear.dm:224)
         (typeof(obj_item_analyzer_hilbertsanalyzer), "interact_with_atom"), // /obj/item/analyzer/hilbertsanalyzer (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:579)
-        (typeof(obj_item_gibtonite_hand), "interact_with_atom"), // /obj/item/gibtonite_hand (tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:29)
-        (typeof(obj_item_gibtonite_hand), "ranged_interact_with_atom"), // /obj/item/gibtonite_hand (tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:32)
-        (typeof(obj_item_bluespace_finger), "interact_with_atom"), // /obj/item/bluespace_finger (tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:75)
-        (typeof(obj_item_bluespace_finger), "ranged_interact_with_atom"), // /obj/item/bluespace_finger (tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:78)
         (typeof(obj_item_spess_knife), "attack_self"), // /obj/item/spess_knife (tg: code/game/objects/items/tools/spess_knife.dm:44)
         (typeof(obj_item_hemostat_supermatter), "interact_with_atom"), // /obj/item/hemostat/supermatter (tg: code/game/objects/items/tools/theft_tools.dm:307)
         (typeof(obj_item_hemostat_supermatter), "throw_impact"), // /obj/item/hemostat/supermatter (tg: code/game/objects/items/tools/theft_tools.dm:319)
@@ -242,7 +237,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_greentext), "dropped"), // /obj/item/greentext (tg: code/modules/events/wizard/greentext.dm:61)
         (typeof(obj_item_greentext), "equipped"), // /obj/item/greentext (tg: code/modules/events/wizard/greentext.dm:50)
         (typeof(obj_item_upgradescroll), "pre_attack"), // /obj/item/upgradescroll (tg: code/modules/events/wizard/rpgloot.dm:37)
-        (typeof(obj_item_golem_shell), "item_interaction"), // /obj/item/golem_shell (tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:36)
         (typeof(obj_item_eyesnatcher), "attack"), // /obj/item/eyesnatcher (tg: code/modules/mapfluff/ruins/spaceruin_code/garbagetruck.dm:21)
         (typeof(obj_item_hilbertshotel), "attack"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:37)
         (typeof(obj_item_hilbertshotel), "attack_self"), // /obj/item/hilbertshotel (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:44)

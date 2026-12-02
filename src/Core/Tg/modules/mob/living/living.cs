@@ -3393,7 +3393,7 @@ public partial class mob_living : mob
                 }
 
                 datum_dna mob_DNA = has_dna() as datum_dna;
-                if (mob_DNA == null || !Dm.truthy(mob_DNA.check_mutation(typeof(datum_mutation_telekinesis))) || !tkMaxRangeCheck__local(this, target))
+                if (mob_DNA == null || !Dm.truthy(mob_DNA.check_mutation(typeof(datum_mutation_telekinesis))) || !Dm.truthy(tkMaxRangeCheck(this, target)))
                 {
                     if (!Dm.truthy(Dm.bitand(action_bitflags, SILENT_ADJACENCY)))
                         to_chat(this, span_warning(I18n.T("You are too far away!")));
@@ -3456,19 +3456,6 @@ public partial class mob_living : mob
     public override object can_hold_items(obj_item I = null)
     {
         return (Dm.truthy(base.can_hold_items(I)) && HAS_TRAIT(this, TRAIT_CAN_HOLD_ITEMS) && Dm.truthy(usable_hands)) ? TRUE : FALSE;
-    }
-
-    // tg: code/_onclick/telekinesis.dm:214 /proc/tkMaxRangeCheck (TK_MAXRANGE, telekinesis.dm:7, is 15). GAP(lead): not
-    // declared (telekinesis is M8): a local copy (I1 cleanup).
-    private static bool tkMaxRangeCheck__local(mob user, atom target)
-    {
-        float d = get_dist(user, target);
-        if (d > 15)
-        {
-            user.balloon_alert(user, I18n.T("can't TK, too far!"));
-            return false;
-        }
-        return true;
     }
 }
 

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The base mimic and the copy mimic with the machine (gaps package C1), and the crate mimic with its storage (the bitrunning psyker
-// shuffle's crates). Left inert: the gun mimic (the guns' firing through a mob), xenobio: rows in the report; animatable_blacklist
+// shuffle's crates), and the gun mimic that fires its gun through itself. Left: xenobio, rows in the report; animatable_blacklist
 // is the staff of animation's list.
 
 public partial class datum_controller_global_vars : datum_controller
@@ -448,6 +448,109 @@ public partial class mob_living_basic_mimic_copy : mob_living_basic_mimic
         icon_state = original.icon_state;
         icon_living = icon_state;
         copy_overlays(original, cut_old: TRUE);
+    }
+}
+
+// tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:372
+public partial class mob_living_basic_mimic_copy_ranged : mob_living_basic_mimic_copy
+{
+    // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:377
+    public override object Destroy(float? force = null)
+    {
+        vis_contents.Cut();
+        return base.Destroy(force);
+    }
+
+    // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:381
+    public override async DmTask<object> RangedAttack(atom atom_target = null, object modifiers = null)
+    {
+        await DmTask.CompletedTask;
+        Waiting.Detach(fire_gun(atom_target, modifiers)); // INVOKE_ASYNC
+        return null;
+    }
+
+    // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:384
+    public virtual async DmTask fire_gun(atom target = null, object modifiers = null) // i cant find any better way to do this
+    {
+        obj_item_gun gun = Dm.locate<obj_item_gun>(contents);
+        datum_ai_controller controller = ai_controller as datum_ai_controller;
+        if (!Dm.truthy(gun.can_shoot()))
+        {
+            if (gun is obj_item_gun_ballistic ballistic)
+            {
+                if (ballistic.chambered == null || Dm.truthy(ballistic.bolt_locked))
+                    await ballistic.rack(); //we racked so both checked variables should be something else now
+                // do we have nothing chambered/chambered is spent AND we have no mag or our mag is empty
+                if (ballistic.chambered?.loaded_projectile == null && Dm.truthy(magazine_useless(gun as obj_item_gun_ballistic))) // ran out of ammo
+                {
+                    controller?.set_blackboard_key(BB_GUNMIMIC_GUN_EMPTY, TRUE); //BANZAIIIIIIII
+                    if (controller != null)
+                        await controller.cancel_current_plan();
+                }
+            }
+            else //if we cant fire we probably like ran out of energy or magic charges or whatever the hell idk
+            {
+                controller?.set_blackboard_key(BB_GUNMIMIC_GUN_EMPTY, TRUE);
+                if (controller != null)
+                    await controller.cancel_current_plan(); // Stop our firing behavior so we can plan melee
+            }
+        }
+        else
+            controller?.set_blackboard_key(BB_GUNMIMIC_GUN_EMPTY, FALSE);
+        await gun.fire_gun(target, user: this, flag: FALSE, @params: modifiers); //still make like a cool click click sound if trying to fire empty
+    }
+
+    // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:402
+    public virtual object magazine_useless(obj_item_gun_ballistic ballistic = null)
+    {
+        if (ballistic.magazine == null || !Dm.truthy(length(ballistic.magazine.stored_ammo)))
+            return TRUE;
+        // is there ATLEAST one unspent round (for the sake of revolvers or a magazine somehow having spent rounds in it)
+        foreach (object thing in Dm.each(ballistic.magazine.stored_ammo))
+        {
+            if (ispath(thing))
+                return FALSE; // unspent
+            if ((thing as obj_item_ammo_casing)?.loaded_projectile != null)
+                return FALSE; //unspent
+        }
+        return TRUE;
+    }
+
+    // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:413
+    public override async DmTask<object> CopyObject(obj original = null, mob_living user = null, object destroy_original = null)
+    {
+        destroy_original ??= 0;
+        object dot = await base.CopyObject(original, user, destroy_original);
+        if (!Dm.truthy(dot))
+            return dot;
+        obj_item_gun gun = original as obj_item_gun;
+        obj_damage = 0;
+        melee_damage_upper = gun.force;
+        melee_damage_lower = Dm.num(gun.force) - Math.Max(0, Dm.num(gun.force) / 2);
+        RegisterSignal(original, COMSIG_GUN_REPLENISHED_CHARGE, nameof(on_regained_charge));
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:422
+    public override void CopyObjectVisuals(obj original = null)
+    {
+        name = original.name;
+        desc = original.desc;
+        Dm.append(vis_contents, original);
+    }
+
+    // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:427
+    public override object can_use_guns(obj_item G = null)
+    {
+        return TRUE;
+    }
+
+    /// If our gun ran out of ammo but then regenerated it then we should go back to shooting
+    // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:431
+    [SignalHandler]
+    public virtual void on_regained_charge()
+    {
+        (ai_controller as datum_ai_controller)?.set_blackboard_key(BB_GUNMIMIC_GUN_EMPTY, FALSE);
     }
 }
 

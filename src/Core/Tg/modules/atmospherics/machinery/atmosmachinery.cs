@@ -884,3 +884,14 @@ public partial class obj_machinery_atmospherics : obj_machinery
         return await base.singularity_pull(singularity, current_size);
     }
 }
+
+public partial class obj_machinery_atmospherics
+{
+    // tg: code/modules/atmospherics/machinery/atmosmachinery.dm:561
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "name"))
+            override_naming = TRUE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

@@ -338,3 +338,12 @@ public static partial class GlobalProcs
         throw Dm.CRASH(Dm.text("Unknown armor type '[]'", armor_type), "code/datums/armor/_armor.dm", 234);
     }
 }
+
+public partial class datum_armor
+{
+    // tg: code/datums/armor/_armor.dm:58
+    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        return DmTask<object>.FromResult(FALSE);
+    }
+}

@@ -1971,3 +1971,18 @@ public partial class obj_item_bodypart : obj_item
         return base.ex_act(severity, target, __extra);
     }
 }
+
+public partial class obj_item_bodypart
+{
+    // tg: code/modules/surgery/bodyparts/_bodyparts.dm:1996
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (!Dm.eq(var_name, "surgery_state"))
+            return await base.vv_edit_var(var_name, var_value);
+
+        float old_state = surgery_state;
+        object dot = await base.vv_edit_var(var_name, var_value);
+        await update_surgical_state(old_state, Dm.bitxor(surgery_state, old_state));
+        return dot;
+    }
+}

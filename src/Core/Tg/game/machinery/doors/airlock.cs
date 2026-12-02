@@ -2897,3 +2897,22 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         return null;
     }
 }
+
+public partial class obj_machinery_door_airlock
+{
+    // tg: code/game/machinery/doors/airlock.dm:246
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        switch (var_name as string)
+        {
+            case "cyclelinkeddir":
+                cyclelinkairlock();
+                break;
+            case "secondsElectrified":
+                await set_electrified(Dm.num(var_value) < MACHINE_NOT_ELECTRIFIED ? MACHINE_ELECTRIFIED_PERMANENT : var_value); //negative values are bad mkay (unless they're the intended negative value!)
+                break;
+        }
+        return dot;
+    }
+}

@@ -458,3 +458,65 @@ public partial class datum_config_entry_keyed_list : datum_config_entry
         return null;
     }
 }
+
+public partial class datum_config_entry
+{
+
+    // tg: code/controllers/configuration/config_entry.dm:57
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "config_entry_value"))
+        {
+            if (Dm.truthy(Dm.bitand(protection, CONFIG_ENTRY_LOCKED)))
+                return FALSE;
+            if (Dm.truthy(vv_VAS))
+            {
+                object dot = await ValidateAndSet(Dm.text("[]", var_value));
+                if (Dm.truthy(dot))
+                    datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+                return dot;
+            }
+            else
+            {
+                return await base.vv_edit_var(var_name, var_value);
+            }
+        }
+        if (var_name is "name" or "vv_VAS" or "default" or "resident_file" or "protection" or "abstract_type" or "modified" or "dupes_allowed")
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}
+
+public partial class datum_config_entry_string
+{
+    // tg: code/controllers/configuration/config_entry.dm:95
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "auto_trim"))
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}
+
+public partial class datum_config_entry_number
+{
+
+    // tg: code/controllers/configuration/config_entry.dm:124
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (var_name is "max_val" or "min_val" or "integer")
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}
+
+public partial class datum_config_entry_keyed_list
+{
+    // tg: code/controllers/configuration/config_entry.dm:297
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "splitter"))
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

@@ -1748,3 +1748,17 @@ public partial class atom : datum
         return bullet;
     }
 }
+
+public partial class obj_projectile
+{
+    // tg: code/modules/projectiles/projectile.dm:862
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "angle"))
+        {
+            set_angle(var_value);
+            return TRUE;
+        }
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

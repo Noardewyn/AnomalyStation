@@ -1292,3 +1292,30 @@ public sealed partial class TgState
     // tg: code/game/machinery/ai_core/law.dm:1031
     internal DmList obj_machinery_ai_law_rack_base_core__core_designations;
 }
+
+public partial class obj_machinery_ai_law_rack
+{
+    // tg: code/game/machinery/ai_core/law.dm:198
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "law_slots"))
+        {
+            for (float i = Dm.num(var_value) + 1, i__end = Dm.length(ai_modules); i <= i__end; i++)
+            {
+                obj_item_ai_module installed = ai_modules[i] as obj_item_ai_module;
+                if (installed != null)
+                    await installed.forceMove(get_turf(this));
+            }
+
+            ai_modules.len = Dm.num(var_value);
+        }
+
+        if (Dm.eq(var_name, "has_core_slot") && !Dm.truthy(var_value))
+        {
+            foreach (obj_item_ai_module_law_core core in Dm.each<obj_item_ai_module_law_core>(ai_modules))
+                await core.forceMove(get_turf(this));
+        }
+        return dot;
+    }
+}

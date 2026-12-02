@@ -392,3 +392,21 @@ public sealed partial class TgState
     // tg: code/modules/vending/vendor/_vending.dm:221  var/static/list/vendor_voice_by_type
     internal DmList obj_machinery_vending__vendor_voice_by_type;
 }
+
+public partial class obj_machinery_vending
+{
+    // tg: code/modules/vending/vendor/_vending.dm:403
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "all_products_free"))
+        {
+            if (Dm.truthy(all_products_free))
+                qdel(GetComponent(typeof(datum_component_payment)));
+            else
+                await AddComponent(typeof(datum_component_payment), 0, SSeconomy.get_dep_account(payment_department), PAYMENT_VENDING);
+            await update_static_data_for_all_viewers();
+        }
+        return dot;
+    }
+}

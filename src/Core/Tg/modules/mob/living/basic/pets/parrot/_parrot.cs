@@ -576,3 +576,22 @@ public partial class mob_living_basic_parrot_headsetted : mob_living_basic_parro
         ears = Dm.@new((Type)headset, this) as obj_item_radio_headset;
     }
 }
+
+public partial class mob_living_basic_parrot
+{
+    // tg: code/modules/mob/living/basic/pets/parrot/_parrot.dm:382
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value); // give admins an easier time when it comes to fucking with poly
+        switch (var_name as string)
+        {
+            case "speech_probability_rate":
+                update_speech_blackboards();
+                break;
+            case "speech_shuffle_rate":
+                update_speech_blackboards();
+                break;
+        }
+        return dot;
+    }
+}

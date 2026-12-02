@@ -96,7 +96,6 @@ public class MobSeamTests
         room.In(() =>
         {
             var o = NewAt<obj>();
-            const string objsdm = "code/game/objects/objs.dm";
             // handle_internal_lifeform is translated (M5 slice 1): ObjBreathingTests.
             // freeze is translated (gaps SR1: the organ box freezes what it holds, objs.dm:265): StorageSR1Tests.
             // can_be_unfasten_wrench and default_unfasten_wrench are translated (M5 slice 7: the machine frame's wrench).

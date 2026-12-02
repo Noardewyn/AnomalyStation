@@ -47,3 +47,24 @@ public partial class datum_action_item_action : datum_action
         return TRUE;
     }
 }
+
+public partial class datum_action_item_action
+{
+    // tg: code/datums/actions/item_action.dm:14
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (!Dm.truthy(dot) || !Dm.truthy(target))
+            return dot;
+
+        if (Dm.eq(var_name, "button_icon_state"))
+        {
+            // If someone vv's our icon either add or remove the component
+            if (var_name == null)
+                await AddComponent(typeof(datum_component_action_item_overlay), target);
+            else
+                qdel(GetComponent(typeof(datum_component_action_item_overlay)));
+        }
+        return dot;
+    }
+}

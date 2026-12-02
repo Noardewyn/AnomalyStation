@@ -191,3 +191,20 @@ public partial class obj_effect_anomaly : obj_effect
             move_chance = 0;
     }
 }
+
+public partial class obj_effect_anomaly
+{
+    // tg: code/game/objects/effects/anomalies/_anomalies.dm:59
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "immortal"))
+        {
+            if (Dm.truthy(var_value))
+                countdown.stop();
+            else
+                countdown.start();
+        }
+        return dot;
+    }
+}

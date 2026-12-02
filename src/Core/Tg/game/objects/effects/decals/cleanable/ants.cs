@@ -110,3 +110,15 @@ public partial class obj_effect_decal_cleanable_ants_fire : obj_effect_decal_cle
         return null;
     }
 }
+
+public partial class obj_effect_decal_cleanable_ants
+{
+    // tg: code/game/objects/effects/decals/cleanable/ants.dm:20
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "bite_sound"))
+            await update_ant_damage();
+        return dot;
+    }
+}

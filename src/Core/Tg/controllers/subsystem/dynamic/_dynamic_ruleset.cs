@@ -417,3 +417,14 @@ public partial class datum_dynamic_ruleset : datum
         return null;
     }
 }
+
+public partial class datum_dynamic_ruleset
+{
+    // tg: code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:120
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "config_tag"))
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

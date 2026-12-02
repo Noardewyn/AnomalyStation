@@ -586,3 +586,15 @@ public sealed partial class TgState
     internal DmList datum_controller_configuration__soft_shared_filter_reasons;
     internal DmList datum_controller_configuration__configuration_errors;
 }
+
+public partial class datum_controller_configuration
+{
+    // tg: code/controllers/configuration/configuration.dm:293
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        string[] banned_edits = { "entries_by_type", "entries", "directory" };
+        if (System.Array.IndexOf(banned_edits, var_name as string) >= 0)
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

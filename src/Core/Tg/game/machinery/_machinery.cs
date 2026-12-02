@@ -1520,3 +1520,38 @@ public partial class obj_machinery : obj
         Dm.NotTranslated("code/game/machinery/_machinery.dm:1337", "add_as_sabotage_target: antagonist objectives (M10+)");
     }
 }
+
+public partial class obj_machinery : obj
+{
+    // tg: code/game/machinery/_machinery.dm:1298
+    public override async DmTask<object> vv_edit_var(object vname = null, object vval = null)
+    {
+        if (Dm.eq(vname, "occupant"))
+        {
+            set_occupant(vval as atom_movable);
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return TRUE;
+        }
+        if (Dm.eq(vname, "machine_stat"))
+        {
+            await set_machine_stat(vval);
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return TRUE;
+        }
+        if (Dm.eq(vname, "critical_machine"))
+        {
+            float as_bool = Dm.truthy(vval) ? TRUE : FALSE; // boolean cast in case a badmin tries to set it to 2 for some reason
+            if (critical_machine == as_bool)
+                return FALSE;
+            critical_machine = as_bool;
+            if (Dm.truthy(critical_machine))
+                await AddElement(typeof(datum_element_block_area_power_fail));
+            else
+                RemoveElement(typeof(datum_element_block_area_power_fail));
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return TRUE;
+        }
+
+        return await base.vv_edit_var(vname, vval);
+    }
+}

@@ -328,3 +328,48 @@ public partial class mob_living_basic : mob_living
             return FALSE;
     }
 }
+
+public partial class mob_living_basic
+{
+    // tg: code/modules/mob/living/basic/basic.dm:250
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = null;
+        switch (var_name as string)
+        {
+            case "habitable_atmos":
+            case "unsuitable_atmos_damage":
+                RemoveElement(typeof(datum_element_atmos_requirements), habitable_atmos, unsuitable_atmos_damage);
+                dot = TRUE;
+                break;
+            case "minimum_survivable_temperature":
+            case "maximum_survivable_temperature":
+            case "unsuitable_cold_damage":
+            case "unsuitable_heat_damage":
+                RemoveElement(typeof(datum_element_body_temp_sensitive), minimum_survivable_temperature, maximum_survivable_temperature, unsuitable_cold_damage, unsuitable_heat_damage);
+                dot = TRUE;
+                break;
+        }
+
+        dot = await base.vv_edit_var(var_name, var_value);
+
+        switch (var_name as string)
+        {
+            case "habitable_atmos":
+            case "unsuitable_atmos_damage":
+                apply_atmos_requirements();
+                break;
+            case "minimum_survivable_temperature":
+            case "maximum_survivable_temperature":
+            case "unsuitable_cold_damage":
+            case "unsuitable_heat_damage":
+                apply_temperature_requirements();
+                break;
+            case "speed":
+                datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+                await set_varspeed(var_value);
+                break;
+        }
+        return dot;
+    }
+}

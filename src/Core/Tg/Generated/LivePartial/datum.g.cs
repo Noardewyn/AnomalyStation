@@ -175,31 +175,9 @@ public partial class datum_controller_subsystem_shuttle
     }
 }
 
-// tg: code/controllers/subsystem/sun.dm:2
-public partial class datum_controller_subsystem_sun
-{
-    // tg: code/controllers/subsystem/sun.dm:28
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/sun.dm:28", "vv_edit_var: admin variable editing and map saving (the sun's azimuth edited in view variables moves it) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/controllers/subsystem/tts.dm:5
 public partial class datum_controller_subsystem_tts
 {
-    // tg: code/controllers/subsystem/tts.dm:57
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Speech
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/tts.dm:57", "vv_edit_var: admin variable editing (tg keeps tts_enabled from being edited) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/controllers/subsystem/tts.dm:63
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Speech
     [DmGeneratedStub]
@@ -250,19 +228,6 @@ public partial class datum_controller_subsystem_verbs
     }
 }
 
-// tg: code/datums/actions/item_action.dm:3
-public partial class datum_action_item_action
-{
-    // tg: code/datums/actions/item_action.dm:14
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M4c
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/datums/actions/item_action.dm:14", "vv_edit_var: admin variable editing (the button icon component follows a VV edit) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/__HELPERS/paths/path.dm:273
 public partial class datum_can_pass_info
 {
@@ -273,45 +238,6 @@ public partial class datum_can_pass_info
     {
         Dm.Deferred("code/__HELPERS/paths/path.dm:371", "compare_against: only the path maps read it (sssp.dm, tg's admin path debugger at this snapshot) (M10+)");
         return default;
-    }
-}
-
-// tg: code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:8
-public partial class datum_dynamic_ruleset
-{
-    // tg: code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:120
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:120", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:2
-public partial class datum_dynamic_ruleset_latejoin
-{
-    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:11
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:11", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/controllers/subsystem/dynamic/_dynamic_tier.dm:11
-public partial class datum_dynamic_tier
-{
-    // tg: code/controllers/subsystem/dynamic/_dynamic_tier.dm:106
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/dynamic/_dynamic_tier.dm:106", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -416,19 +342,6 @@ public partial class datum_component_effect_remover
     }
 }
 
-// tg: code/datums/components/mob_harvest.dm:8
-public partial class datum_component_mob_harvest
-{
-    // tg: code/datums/components/mob_harvest.dm:49
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/datums/components/mob_harvest.dm:49", "vv_edit_var: admin variable editing (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/datums/components/scope.dm:7
 public partial class datum_component_scope
 {
@@ -465,19 +378,6 @@ public partial class datum_element_disarm_attack
     {
         Dm.Deferred("code/datums/elements/disarm_attack.dm:19", "add_item_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
         return default;
-    }
-}
-
-// tg: code/datums/materials/material_container/material_container.dm:17
-public partial class datum_material_container
-{
-    // tg: code/datums/materials/material_container/material_container.dm:108
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Lavaland
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/datums/materials/material_container/material_container.dm:108", "vv_edit_var: admin variable editing and map saving (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -725,19 +625,6 @@ public partial class datum_fish_source_surgery
     }
 }
 
-// tg: code/modules/instruments/songs/_song.dm:9
-public partial class datum_song
-{
-    // tg: code/modules/instruments/songs/_song.dm:403
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Silicons
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/instruments/songs/_song.dm:403", "vv_edit_var: admin variable editing (the volume and sustain setters on a VV edit, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/mapping/reader.dm:73
 public partial class datum_parsed_map
 {
@@ -794,19 +681,6 @@ public partial class datum_picture
     }
 }
 
-// tg: code/modules/religion/religion_sects.dm:536
-public partial class datum_religion_sect_dreams
-{
-    // tg: code/modules/religion/religion_sects.dm:660
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/religion/religion_sects.dm:660", "vv_edit_var: the admin's variable editor (admin tooling) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/sprite_editing/workspace.dm:2
 public partial class datum_sprite_editor_workspace
 {
@@ -817,31 +691,5 @@ public partial class datum_sprite_editor_workspace
     {
         Dm.Deferred("code/modules/sprite_editing/workspace.dm:271", "to_icon: the NanoPaint program's image files (a workspace as an icon: the modular computers' image data is not ported) (M10+)");
         return default;
-    }
-}
-
-// tg: code/modules/tgui/states/admin.dm:17
-public partial class datum_ui_state_admin_state
-{
-    // tg: code/modules/tgui/states/admin.dm:28
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/tgui/states/admin.dm:28", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/transport/tram/tram_controller.dm:10
-public partial class datum_transport_controller_linear_tram
-{
-    // tg: code/modules/transport/tram/tram_controller.dm:144
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Trams
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/transport/tram/tram_controller.dm:144", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }

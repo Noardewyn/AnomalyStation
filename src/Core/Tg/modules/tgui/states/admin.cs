@@ -56,3 +56,14 @@ public partial class datum_ui_state_admin_state : datum_ui_state
         return UI_CLOSE;
     }
 }
+
+public partial class datum_ui_state_admin_state
+{
+    // tg: code/modules/tgui/states/admin.dm:28
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "required_perms"))
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

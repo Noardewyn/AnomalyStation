@@ -824,3 +824,13 @@ public partial class datum_controller_subsystem_ticker : datum_controller_subsys
         return TRUE;
     }
 }
+public partial class datum_controller_subsystem_ticker
+{
+    // tg: code/controllers/subsystem/ticker.dm:189
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "login_music"))
+            set_lobby_music(var_value, TRUE);
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

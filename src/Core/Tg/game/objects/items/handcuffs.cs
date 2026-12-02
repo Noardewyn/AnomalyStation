@@ -571,3 +571,18 @@ public sealed partial class TgState
     internal DmList obj_item_restraints_legcuffs_beartrap__Initialize__loc_connections = Dm.list(
         Dm.kv(COMSIG_ATOM_ENTERED, nameof(obj_item_restraints_legcuffs_beartrap.trap_stepped_on)));
 }
+
+public partial class obj_item_restraints_handcuffs_cable
+{
+    // tg: code/game/objects/items/handcuffs.dm:245
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "cable_color"))
+        {
+            set_cable_color(var_value);
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return TRUE;
+        }
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

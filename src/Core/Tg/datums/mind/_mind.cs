@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: only what a player's mind and its ghost need (the ghosts, 2026-10-16, D151): New, Destroy, set_current,
 // clear_current, set_original_character, set_death_time, get_ghost, grab_ghost, set_assigned_role and sync_mind (with its
-// new player and observer overrides); M6 slice 5 (a gibbed player's brain): transfer_to. The rest of the file (serialize_list, vv_edit_var,
+// new player and observer overrides); M6 slice 5 (a gibbed player's brain): transfer_to. The rest of the file (serialize_list,
 // set_holy_role, the greeting, get_work_areas) waits for minds' later users (docs/ai/specs/not-translated.md section 16); gaps RG2
 // (D339): the addiction points (add_addiction_points, remove_addiction_points). Gaps package G4: witnessed_death and experienced_death. Syndicate A1 (D316): the traitor panel's Topic and the antagonist
 // HUD and body transfer of transfer_to. Syndicate A2: the traitor panel's uplink and telecrystal links.
@@ -680,5 +680,31 @@ public partial class datum_mind : datum
         if (Dm.num(new_amount) <= 0)
             LAZYREMOVE(ref addiction_points, type);
         return ((datum_addiction)GLOB.addictions[type]).on_lose_addiction_points(this, Dm.num_or_null(new_amount), Dm.num_or_null(last_amount));
+    }
+}
+
+public partial class datum_mind : datum
+{
+    // tg: code/datums/mind/_mind.dm:146
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = null;
+        switch (var_name)
+        {
+            case "assigned_role":
+                set_assigned_role(var_value as datum_job);
+                dot = TRUE;
+                break;
+            case "holy_role":
+                set_holy_role(Dm.num(var_value));
+                dot = TRUE;
+                break;
+        }
+        if (dot != null)
+        {
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return dot;
+        }
+        return await base.vv_edit_var(var_name, var_value);
     }
 }

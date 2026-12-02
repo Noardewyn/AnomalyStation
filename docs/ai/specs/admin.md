@@ -59,4 +59,4 @@ against tg, a CHANGELOG line and a commit.
 
 ## 4. Progress
 
-The work log has each slice's handoff. Done: AD1 (the registry and panel; ASay, DSay and the other small verbs of its row are still open), AD2a (View Variables: the window, edit, mark, tag, delete, the dropdowns). AD2b is next.
+The work log has each slice's handoff. Done: AD1 (the registry and panel; ASay, DSay and the other small verbs of its row are still open), AD2a (View Variables: the window, edit, mark, tag, delete, the dropdowns). AD2b (every ported type's vv_edit_var, Mass Edit). AD2c (View Tags, the header links) is next.

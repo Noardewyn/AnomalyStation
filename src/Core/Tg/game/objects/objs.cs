@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // get_dumping_location, check_on_table and the small defaults are translated; SScameras and SStgui calls are deferred
 // leaves (security cameras, M9; tgui, rules 13). M5 slice 1: handle_internal_lifeform (a mob breathing in a locker). Procs of later milestones are Dm.NotTranslated with the milestone named:
 // freezing (M10+, the frozen element), wrenching (M5), ricochets (M6), reagents (M8), VV (rules 13); shock is the M7 shocks slice's. Overrides
-// whose roots are not declared in the port yet (vv_edit_var, singularity_pull,
+// whose roots are not declared in the port yet (singularity_pull,
 // apply_single_mat_effect, remove_single_mat_effect) and the procs whose parameter types
 // are not ported (plunger_act, change_material_strength) are not declared; each has a comment at its place. The
 // [DmPath] of a BYOND builtin type is on its engine part in src/Core/Tg/Builtin/. attack_ghost came with the ghost's click (E2, D287).
@@ -94,8 +94,16 @@ public partial class obj : atom_movable
     // tg: code/game/objects/objs.dm:49
     public float generate_map_preview = FALSE;
 
-    // tg: code/game/objects/objs.dm:53  /obj/vv_edit_var(vname, vval): not declared, its root /datum/proc/vv_edit_var
-    // (datums/datumvars.dm, VV) is not translated (rules 13).
+    // tg: code/game/objects/objs.dm:53
+    public override async DmTask<object> vv_edit_var(object vname = null, object vval = null)
+    {
+        if (Dm.eq(vname, "obj_flags"))
+        {
+            if (Dm.truthy(Dm.bitand(obj_flags, DANGEROUS_POSSESSION)) && !Dm.truthy(Dm.bitand(vval, DANGEROUS_POSSESSION)))
+                return FALSE;
+        }
+        return await base.vv_edit_var(vname, vval);
+    }
 }
 
 public partial class datum_controller_global_vars

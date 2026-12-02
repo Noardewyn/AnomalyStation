@@ -64,3 +64,24 @@ public static partial class GlobalProcs
 {
     public static ref datum_controller_subsystem_blackbox SSblackbox => ref TgState.Current.SSblackbox;
 }
+
+public partial class datum_controller_subsystem_blackbox
+{
+    // tg: code/controllers/subsystem/blackbox.dm:70
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        switch (var_name as string)
+        {
+            case "feedback_list":
+                return FALSE;
+            case "sealed":
+                if (Dm.truthy(var_value))
+                {
+                    Dm.Deferred("code/controllers/subsystem/blackbox.dm:119", "Seal: sealing the blackbox and saving its feedback (the blackbox's round statistics are not ported)");
+                    return FALSE;
+                }
+                return FALSE;
+        }
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

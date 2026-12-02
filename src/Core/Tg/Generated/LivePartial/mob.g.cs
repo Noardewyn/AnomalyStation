@@ -45,15 +45,6 @@ public partial class mob_living_silicon_robot
 // tg: code/modules/mob/living/basic/basic.dm:3
 public partial class mob_living_basic
 {
-    // tg: code/modules/mob/living/basic/basic.dm:250
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/mob/living/basic/basic.dm:250", "vv_edit_var: admin variable editing (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/modules/mob/living/basic/basic_defense.dm:140
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
     [DmGeneratedStub]
@@ -77,19 +68,6 @@ public partial class mob_living_basic_bot
     }
 }
 
-// tg: code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:4
-public partial class mob_living_basic_bot_cleanbot
-{
-    // tg: code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:199
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:199", "vv_edit_var: admin variable editing (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/mob/living/basic/bots/medbot/medbot.dm:4
 public partial class mob_living_basic_bot_medbot
 {
@@ -99,19 +77,6 @@ public partial class mob_living_basic_bot_medbot
     public override DmTask<object> ninjadrain_act(mob_living_carbon_human ninja = null, obj_item_mod_module_hacker hacking_module = null)
     {
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:565", "ninjadrain_act: the ninja's draining gloves (antagonists) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/mob/living/basic/farm_animals/sheep.dm:2
-public partial class mob_living_basic_sheep
-{
-    // tg: code/modules/mob/living/basic/farm_animals/sheep.dm:73
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/mob/living/basic/farm_animals/sheep.dm:73", "vv_edit_var: admin variable editing (M10+)");
         return DmTask<object>.FromResult(default);
     }
 }
@@ -126,19 +91,6 @@ public partial class mob_living_basic_guardian
     {
         Dm.Deferred("code/modules/mob/living/basic/guardian/guardian.dm:377", "can_suicide: the suicide verbs' check (the suicide verbs are M10+: /mob/living/can_suicide is not translated) (M10+)");
         return default;
-    }
-}
-
-// tg: code/modules/mob/living/basic/pets/parrot/_parrot.dm:11
-public partial class mob_living_basic_parrot
-{
-    // tg: code/modules/mob/living/basic/pets/parrot/_parrot.dm:382
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/mob/living/basic/pets/parrot/_parrot.dm:382", "vv_edit_var: admin variable editing (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 

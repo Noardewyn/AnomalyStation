@@ -139,3 +139,22 @@ public static partial class GlobalProcs
 {
     public static ref datum_controller_subsystem_dbcore SSdbcore => ref TgState.Current.SSdbcore;
 }
+
+public partial class datum_controller_subsystem_dbcore
+{
+    // tg: code/controllers/subsystem/dbcore.dm:237
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "connection"))
+            return FALSE;
+        if (Dm.eq(var_name, "all_queries"))
+            return FALSE;
+        if (Dm.eq(var_name, "queries_active"))
+            return FALSE;
+        if (Dm.eq(var_name, "queries_standby"))
+            return FALSE;
+        if (Dm.eq(var_name, "processing_queries"))
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

@@ -2947,7 +2947,7 @@ proc	/datum/controller/subsystem	state_letter	code/controllers/subsystem.dm:299	
 proc	/datum/controller/subsystem	postpone	code/controllers/subsystem.dm:313	cycles	yes	full	proc root
 proc	/datum/controller/subsystem	prune_rolling_usage	code/controllers/subsystem.dm:318		yes	full	proc root
 proc	/datum/controller/subsystem	Recover	code/controllers/subsystem.dm:328		yes	full	proc
-proc	/datum/controller/subsystem	vv_edit_var	code/controllers/subsystem.dm:330	var_name,var_value	no	-	proc
+proc	/datum/controller/subsystem	vv_edit_var	code/controllers/subsystem.dm:330	var_name,var_value	yes	full	proc
 type	/datum/controller/subsystem/ticker	/datum/controller/subsystem	code/controllers/subsystem/ticker.dm:5	base	datum_controller_subsystem_ticker	1	0
 proc	/datum/controller/subsystem/ticker	poll_hearts	code/__HELPERS/hearted.dm:2		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	handle_hearts	code/__HELPERS/hearted.dm:26		yes	full	proc root
@@ -2977,7 +2977,7 @@ proc	/datum/controller/subsystem/ticker	cheevo_report	code/__HELPERS/roundend.dm
 proc	/datum/controller/subsystem/ticker	New	code/controllers/subsystem/ticker.dm:4		yes	full	proc
 proc	/datum/controller/subsystem/ticker	Initialize	code/controllers/subsystem/ticker.dm:79		yes	full	proc
 proc	/datum/controller/subsystem/ticker	fire	code/controllers/subsystem/ticker.dm:122		yes	full	proc
-proc	/datum/controller/subsystem/ticker	vv_edit_var	code/controllers/subsystem/ticker.dm:189	var_name,var_value	no	-	proc
+proc	/datum/controller/subsystem/ticker	vv_edit_var	code/controllers/subsystem/ticker.dm:189	var_name,var_value	yes	full	proc
 proc	/datum/controller/subsystem/ticker	check_finished	code/controllers/subsystem/ticker.dm:195		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	get_player_ready_states	code/controllers/subsystem/ticker.dm:207		yes	full	proc root
 proc	/datum/controller/subsystem/ticker	setup	code/controllers/subsystem/ticker.dm:213		yes	full	proc root
@@ -3188,7 +3188,7 @@ proc	/datum/controller/subsystem/blackbox	fire	code/controllers/subsystem/blackb
 proc	/datum/controller/subsystem/blackbox	CheckPlayerCount	code/controllers/subsystem/blackbox.dm:40		no	-	proc root
 proc	/datum/controller/subsystem/blackbox	Recover	code/controllers/subsystem/blackbox.dm:60		no	-	proc
 proc	/datum/controller/subsystem/blackbox	vv_get_var	code/controllers/subsystem/blackbox.dm:65	var_name	no	-	proc
-proc	/datum/controller/subsystem/blackbox	vv_edit_var	code/controllers/subsystem/blackbox.dm:70	var_name,var_value	no	-	proc
+proc	/datum/controller/subsystem/blackbox	vv_edit_var	code/controllers/subsystem/blackbox.dm:70	var_name,var_value	yes	full	proc
 proc	/datum/controller/subsystem/blackbox	FinalFeedback	code/controllers/subsystem/blackbox.dm:81		no	-	proc root
 proc	/datum/controller/subsystem/blackbox	Shutdown	code/controllers/subsystem/blackbox.dm:92		no	-	proc
 proc	/datum/controller/subsystem/blackbox	Seal	code/controllers/subsystem/blackbox.dm:119		no	-	proc root
@@ -3395,7 +3395,7 @@ proc	/datum/controller/subsystem/dbcore	queue_query	code/controllers/subsystem/d
 proc	/datum/controller/subsystem/dbcore	Recover	code/controllers/subsystem/dbcore.dm:180		no	-	proc
 proc	/datum/controller/subsystem/dbcore	Shutdown	code/controllers/subsystem/dbcore.dm:183		no	-	proc
 proc	/datum/controller/subsystem/dbcore	can_vv_get	code/controllers/subsystem/dbcore.dm:223	var_name	no	-	proc
-proc	/datum/controller/subsystem/dbcore	vv_edit_var	code/controllers/subsystem/dbcore.dm:237	var_name,var_value	no	-	proc
+proc	/datum/controller/subsystem/dbcore	vv_edit_var	code/controllers/subsystem/dbcore.dm:237	var_name,var_value	yes	full	proc
 proc	/datum/controller/subsystem/dbcore	Connect	code/controllers/subsystem/dbcore.dm:250		yes	partial	proc root
 proc	/datum/controller/subsystem/dbcore	CheckSchemaVersion	code/controllers/subsystem/dbcore.dm:304		no	-	proc root
 proc	/datum/controller/subsystem/dbcore	InitializeRound	code/controllers/subsystem/dbcore.dm:325		yes	full	proc root
@@ -3987,7 +3987,7 @@ proc	/datum/controller/subsystem/sun	New	code/controllers/subsystem/sun.dm:1		ye
 proc	/datum/controller/subsystem/sun	Initialize	code/controllers/subsystem/sun.dm:9		yes	full	proc
 proc	/datum/controller/subsystem/sun	fire	code/controllers/subsystem/sun.dm:16	resumed	yes	full	proc
 proc	/datum/controller/subsystem/sun	complete_movement	code/controllers/subsystem/sun.dm:25		yes	full	proc root
-proc	/datum/controller/subsystem/sun	vv_edit_var	code/controllers/subsystem/sun.dm:28	var_name,var_value	stub	deferred	proc
+proc	/datum/controller/subsystem/sun	vv_edit_var	code/controllers/subsystem/sun.dm:28	var_name,var_value	yes	full	proc
 type	/datum/controller/subsystem/trading_card_game	/datum/controller/subsystem	code/controllers/subsystem/tcgsetup.dm:2	live	datum_controller_subsystem_trading_card_game	1	0
 proc	/datum/controller/subsystem/trading_card_game	New	code/controllers/subsystem/tcgsetup.dm:1		yes	full	proc
 proc	/datum/controller/subsystem/trading_card_game	Initialize	code/controllers/subsystem/tcgsetup.dm:22		yes	full	proc
@@ -4045,7 +4045,7 @@ proc	/datum/controller/subsystem/traitor	New	code/controllers/subsystem/traitor.
 proc	/datum/controller/subsystem/traitor	Initialize	code/controllers/subsystem/traitor.dm:23		yes	full	proc
 type	/datum/controller/subsystem/tts	/datum/controller/subsystem	code/controllers/subsystem/tts.dm:5	live	datum_controller_subsystem_tts	1	0
 proc	/datum/controller/subsystem/tts	New	code/controllers/subsystem/tts.dm:4		yes	full	proc
-proc	/datum/controller/subsystem/tts	vv_edit_var	code/controllers/subsystem/tts.dm:57	var_name,var_value	stub	deferred	proc
+proc	/datum/controller/subsystem/tts	vv_edit_var	code/controllers/subsystem/tts.dm:57	var_name,var_value	yes	full	proc
 proc	/datum/controller/subsystem/tts	stat_entry	code/controllers/subsystem/tts.dm:63	msg	stub	deferred	proc
 proc	/datum/controller/subsystem/tts	establish_connection_to_tts	code/controllers/subsystem/tts.dm:72		stub	deferred	proc root
 proc	/datum/controller/subsystem/tts	Initialize	code/controllers/subsystem/tts.dm:116		yes	full	proc
@@ -4352,7 +4352,7 @@ proc	/datum/controller/configuration	InitEntries	code/controllers/configuration/
 proc	/datum/controller/configuration	RemoveEntry	code/controllers/configuration/configuration.dm:172	CE	yes	full	proc root
 proc	/datum/controller/configuration	LoadEntries	code/controllers/configuration/configuration.dm:176	filename,stack	yes	full	proc root
 proc	/datum/controller/configuration	can_vv_get	code/controllers/configuration/configuration.dm:290	var_name	no	-	proc
-proc	/datum/controller/configuration	vv_edit_var	code/controllers/configuration/configuration.dm:293	var_name,var_value	no	-	proc
+proc	/datum/controller/configuration	vv_edit_var	code/controllers/configuration/configuration.dm:293	var_name,var_value	yes	full	proc
 proc	/datum/controller/configuration	stat_entry	code/controllers/configuration/configuration.dm:297	msg	yes	skeleton	proc
 proc	/datum/controller/configuration	Get	code/controllers/configuration/configuration.dm:301	entry_type	yes	partial	proc root
 proc	/datum/controller/configuration	Set	code/controllers/configuration/configuration.dm:314	entry_type,new_val	yes	partial	proc root
@@ -5173,7 +5173,7 @@ proc	/datum/mind	has_crafting_recipe	code/datums/components/crafting/_crafting.d
 proc	/datum/mind	New	code/datums/mind/_mind.dm:113	_key	yes	full	proc
 proc	/datum/mind	Destroy	code/datums/mind/_mind.dm:118		yes	full	proc
 proc	/datum/mind	serialize_list	code/datums/mind/_mind.dm:127	options,semvers	no	-	proc
-proc	/datum/mind	vv_edit_var	code/datums/mind/_mind.dm:146	var_name,var_value	no	-	proc
+proc	/datum/mind	vv_edit_var	code/datums/mind/_mind.dm:146	var_name,var_value	yes	full	proc
 proc	/datum/mind	set_current	code/datums/mind/_mind.dm:160	new_current	yes	full	proc root
 proc	/datum/mind	clear_current	code/datums/mind/_mind.dm:169	source	yes	full	proc root
 proc	/datum/mind	transfer_to	code/datums/mind/_mind.dm:173	new_character,force_key_move	yes	full	proc root
@@ -7537,7 +7537,7 @@ proc	/datum/action/cooldown/turn_to_statue	init_statue	code/modules/surgery/orga
 proc	/datum/action/cooldown/turn_to_statue	clean_up_statue	code/modules/surgery/organs/internal/tongue/_tongue.dm:356		yes	full	proc root
 type	/datum/action/item_action	/datum/action	code/datums/actions/item_action.dm:3	live	datum_action_item_action	1	0
 proc	/datum/action/item_action	New	code/datums/actions/item_action.dm:7	Target	yes	full	proc
-proc	/datum/action/item_action	vv_edit_var	code/datums/actions/item_action.dm:14	var_name,var_value	stub	deferred	proc
+proc	/datum/action/item_action	vv_edit_var	code/datums/actions/item_action.dm:14	var_name,var_value	yes	full	proc
 proc	/datum/action/item_action	Trigger	code/datums/actions/item_action.dm:26	clicker,trigger_flags	yes	full	proc
 proc	/datum/action/item_action	do_effect	code/datums/actions/item_action.dm:32	trigger_flags	yes	full	proc root
 type	/datum/action/item_action/adjust	/datum/action/item_action	code/datums/actions/items/adjust.dm:2	live	datum_action_item_action_adjust	1	0
@@ -8969,13 +8969,13 @@ proc	/datum/config_entry	New	code/controllers/configuration/config_entry.dm:25		
 proc	/datum/config_entry	Destroy	code/controllers/configuration/config_entry.dm:32		yes	full	proc
 proc	/datum/config_entry	set_default	code/controllers/configuration/config_entry.dm:39		yes	partial	proc root
 proc	/datum/config_entry	can_vv_get	code/controllers/configuration/config_entry.dm:52	var_name	no	-	proc
-proc	/datum/config_entry	vv_edit_var	code/controllers/configuration/config_entry.dm:57	var_name,var_value	no	-	proc
+proc	/datum/config_entry	vv_edit_var	code/controllers/configuration/config_entry.dm:57	var_name,var_value	yes	full	proc
 proc	/datum/config_entry	VASProcCallGuard	code/controllers/configuration/config_entry.dm:73	str_val	yes	partial	proc root
 proc	/datum/config_entry	ValidateAndSet	code/controllers/configuration/config_entry.dm:78	str_val	yes	full	proc root
 proc	/datum/config_entry	ValidateListEntry	code/controllers/configuration/config_entry.dm:82	key_name,key_value	yes	full	proc root
 proc	/datum/config_entry	DeprecationUpdate	code/controllers/configuration/config_entry.dm:85	value	yes	full	proc root
 type	/datum/config_entry/string	/datum/config_entry	code/controllers/configuration/config_entry.dm:89	base	datum_config_entry_string	1	0
-proc	/datum/config_entry/string	vv_edit_var	code/controllers/configuration/config_entry.dm:95	var_name,var_value	no	-	proc
+proc	/datum/config_entry/string	vv_edit_var	code/controllers/configuration/config_entry.dm:95	var_name,var_value	yes	full	proc
 proc	/datum/config_entry/string	ValidateAndSet	code/controllers/configuration/config_entry.dm:98	str_val	yes	full	proc
 type	/datum/config_entry/string/comms_key	/datum/config_entry/string	code/controllers/configuration/entries/comms.dm:2	inert	datum_config_entry_string_comms_key	0	0
 proc	/datum/config_entry/string/comms_key	ValidateAndSet	code/controllers/configuration/entries/comms.dm:4	str_val	no	-	proc
@@ -9058,7 +9058,7 @@ proc	/datum/config_entry/string/asset_cdn_url	ValidateAndSet	code/controllers/co
 type	/datum/config_entry/string/storage_cdn_iframe	/datum/config_entry/string	code/controllers/configuration/entries/resources.dm:33	live	datum_config_entry_string_storage_cdn_iframe	0	0
 type	/datum/config_entry/number	/datum/config_entry	code/controllers/configuration/config_entry.dm:107	base	datum_config_entry_number	1	0
 proc	/datum/config_entry/number	ValidateAndSet	code/controllers/configuration/config_entry.dm:113	str_val	yes	full	proc
-proc	/datum/config_entry/number	vv_edit_var	code/controllers/configuration/config_entry.dm:124	var_name,var_value	no	-	proc
+proc	/datum/config_entry/number	vv_edit_var	code/controllers/configuration/config_entry.dm:124	var_name,var_value	yes	full	proc
 type	/datum/config_entry/number/port	/datum/config_entry/number	code/controllers/configuration/entries/dbconfig.dm:9	live	datum_config_entry_number_port	0	0
 type	/datum/config_entry/number/query_debug_log_timeout	/datum/config_entry/number	code/controllers/configuration/entries/dbconfig.dm:29	inert	datum_config_entry_number_query_debug_log_timeout	0	0
 proc	/datum/config_entry/number/query_debug_log_timeout	DeprecationUpdate	code/controllers/configuration/entries/dbconfig.dm:34	value	no	-	proc
@@ -9087,7 +9087,7 @@ type	/datum/config_entry/number/commendations	/datum/config_entry/number	code/co
 type	/datum/config_entry/number/commendation_percent_poll	/datum/config_entry/number	code/controllers/configuration/entries/game_options.dm:197	live	datum_config_entry_number_commendation_percent_poll	0	0
 type	/datum/config_entry/number/movedelay	/datum/config_entry/number	code/controllers/configuration/entries/game_options.dm:220	base	datum_config_entry_number_movedelay	1	0
 proc	/datum/config_entry/number/movedelay	ValidateAndSet	code/controllers/configuration/entries/game_options.dm:222		yes	full	proc
-proc	/datum/config_entry/number/movedelay	vv_edit_var	code/controllers/configuration/entries/game_options.dm:227	var_name,var_value	no	-	proc
+proc	/datum/config_entry/number/movedelay	vv_edit_var	code/controllers/configuration/entries/game_options.dm:227	var_name,var_value	yes	full	proc
 type	/datum/config_entry/number/movedelay/run_delay	/datum/config_entry/number/movedelay	code/controllers/configuration/entries/game_options.dm:233	base	datum_config_entry_number_movedelay_run_delay	1	0
 proc	/datum/config_entry/number/movedelay/run_delay	ValidateAndSet	code/controllers/configuration/entries/game_options.dm:235		yes	full	proc
 type	/datum/config_entry/number/movedelay/walk_delay	/datum/config_entry/number/movedelay	code/controllers/configuration/entries/game_options.dm:241	base	datum_config_entry_number_movedelay_walk_delay	1	0
@@ -9411,7 +9411,7 @@ proc	/datum/config_entry/keyed_list	ValidateAndSet	code/controllers/configuratio
 proc	/datum/config_entry/keyed_list	parse_key_and_value	code/controllers/configuration/config_entry.dm:206	option_string	yes	full	proc root
 proc	/datum/config_entry/keyed_list	validate_config_key	code/controllers/configuration/config_entry.dm:263	key	yes	full	proc root
 proc	/datum/config_entry/keyed_list	validate_config_value	code/controllers/configuration/config_entry.dm:280	value	yes	full	proc root
-proc	/datum/config_entry/keyed_list	vv_edit_var	code/controllers/configuration/config_entry.dm:297	var_name,var_value	no	-	proc
+proc	/datum/config_entry/keyed_list	vv_edit_var	code/controllers/configuration/config_entry.dm:297	var_name,var_value	yes	full	proc
 type	/datum/config_entry/keyed_list/cross_server	/datum/config_entry/keyed_list	code/controllers/configuration/entries/comms.dm:8	inert	datum_config_entry_keyed_list_cross_server	0	0
 proc	/datum/config_entry/keyed_list/cross_server	ValidateAndSet	code/controllers/configuration/entries/comms.dm:13	str_val	no	-	proc
 proc	/datum/config_entry/keyed_list/cross_server	ValidateListEntry	code/controllers/configuration/entries/comms.dm:21	key_name,key_value	no	-	proc
@@ -9510,7 +9510,7 @@ type	/datum/dynamic_ruleset	/datum	code/controllers/subsystem/dynamic/_dynamic_r
 proc	/datum/dynamic_ruleset	New	code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:86	dynamic_config	yes	full	proc
 proc	/datum/dynamic_ruleset	Destroy	code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:90		yes	full	proc
 proc	/datum/dynamic_ruleset	set_config_value	code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:95	new_var,new_val	yes	full	proc root
-proc	/datum/dynamic_ruleset	vv_edit_var	code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:120	var_name,var_value	stub	deferred	proc
+proc	/datum/dynamic_ruleset	vv_edit_var	code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:120	var_name,var_value	yes	full	proc
 proc	/datum/dynamic_ruleset	load_tier_list	code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:126	incoming_list	yes	full	proc root
 proc	/datum/dynamic_ruleset	can_be_selected	code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:148		yes	full	proc root
 proc	/datum/dynamic_ruleset	get_tier_specific_value	code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:153	values,tier	yes	full	proc root
@@ -9533,7 +9533,7 @@ proc	/datum/dynamic_ruleset	round_result	code/controllers/subsystem/dynamic/_dyn
 proc	/datum/dynamic_ruleset	configure_ruleset	code/controllers/subsystem/dynamic/_dynamic_ruleset.dm:375	admin	yes	full	proc root
 type	/datum/dynamic_ruleset/latejoin	/datum/dynamic_ruleset	code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:2	live	datum_dynamic_ruleset_latejoin	1	0
 proc	/datum/dynamic_ruleset/latejoin	set_config_value	code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:6	nvar,nval	yes	full	proc
-proc	/datum/dynamic_ruleset/latejoin	vv_edit_var	code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:11	var_name,var_value	stub	deferred	proc
+proc	/datum/dynamic_ruleset/latejoin	vv_edit_var	code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:11	var_name,var_value	yes	full	proc
 proc	/datum/dynamic_ruleset/latejoin	is_valid_candidate	code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:16	candidate,candidate_client	yes	full	proc
 type	/datum/dynamic_ruleset/latejoin/traitor	/datum/dynamic_ruleset/latejoin	code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:24	live	datum_dynamic_ruleset_latejoin_traitor	1	0
 proc	/datum/dynamic_ruleset/latejoin/traitor	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:35	candidate	yes	full	proc
@@ -9741,7 +9741,7 @@ proc	/datum/dynamic_ruleset/roundstart/nations	execute	code/controllers/subsyste
 type	/datum/dynamic_tier	/datum	code/controllers/subsystem/dynamic/_dynamic_tier.dm:11	live	datum_dynamic_tier	1	0
 proc	/datum/dynamic_tier	New	code/controllers/subsystem/dynamic/_dynamic_tier.dm:81	dynamic_config	yes	full	proc
 proc	/datum/dynamic_tier	set_config_value	code/controllers/subsystem/dynamic/_dynamic_tier.dm:88	new_var,new_val	yes	full	proc root
-proc	/datum/dynamic_tier	vv_edit_var	code/controllers/subsystem/dynamic/_dynamic_tier.dm:106	var_name,var_value	stub	deferred	proc
+proc	/datum/dynamic_tier	vv_edit_var	code/controllers/subsystem/dynamic/_dynamic_tier.dm:106	var_name,var_value	yes	full	proc
 type	/datum/dynamic_tier/greenshift	/datum/dynamic_tier	code/controllers/subsystem/dynamic/_dynamic_tier.dm:114	live	datum_dynamic_tier_greenshift	0	0
 type	/datum/dynamic_tier/low	/datum/dynamic_tier	code/controllers/subsystem/dynamic/_dynamic_tier.dm:125	live	datum_dynamic_tier_low	0	0
 type	/datum/dynamic_tier/lowmedium	/datum/dynamic_tier	code/controllers/subsystem/dynamic/_dynamic_tier.dm:172	live	datum_dynamic_tier_lowmedium	0	0
@@ -12551,7 +12551,7 @@ proc	/datum/status_effect	nextmove_adjust	code/datums/status_effects/_status_eff
 proc	/datum/status_effect	remove_effect_on_heal	code/datums/status_effects/_status_effect.dm:187	source,heal_flags	yes	full	proc root
 proc	/datum/status_effect	remove_duration	code/datums/status_effects/_status_effect.dm:198	seconds	yes	full	proc root
 proc	/datum/status_effect	update_particles	code/datums/status_effects/_status_effect.dm:214		yes	full	proc root
-proc	/datum/status_effect	vv_edit_var	code/datums/status_effects/_status_effect.dm:218	var_name,var_value	no	-	proc
+proc	/datum/status_effect	vv_edit_var	code/datums/status_effects/_status_effect.dm:218	var_name,var_value	yes	full	proc
 proc	/datum/status_effect	stop_ticking	code/datums/status_effects/_status_effect.dm:231		yes	full	proc root
 proc	/datum/status_effect	stop_processing	code/datums/status_effects/_status_effect.dm:241		yes	full	proc root
 proc	/datum/status_effect	start_ticking	code/datums/status_effects/_status_effect.dm:251		yes	full	proc root
@@ -14410,7 +14410,7 @@ proc	/datum/status_effect/golem_statued	on_remove	code/modules/surgery/organs/in
 type	/datum/armor	/datum	code/datums/armor/_armor.dm:28	base	datum_armor	1	0
 proc	/datum/armor	Destroy	code/datums/armor/_armor.dm:45	force	yes	full	proc
 proc	/datum/armor	GenerateTag	code/datums/armor/_armor.dm:54		yes	full	proc
-proc	/datum/armor	vv_edit_var	code/datums/armor/_armor.dm:58	var_name,var_value	no	-	proc
+proc	/datum/armor	vv_edit_var	code/datums/armor/_armor.dm:58	var_name,var_value	yes	full	proc
 proc	/datum/armor	can_vv_mark	code/datums/armor/_armor.dm:61		no	-	proc
 proc	/datum/armor	vv_get_dropdown	code/datums/armor/_armor.dm:64		no	-	proc
 proc	/datum/armor	CanProcCall	code/datums/armor/_armor.dm:68	procname	no	-	proc
@@ -19280,7 +19280,7 @@ proc	/datum/component/mob_chain	on_limb_damage	code/datums/components/mob_chain.
 type	/datum/component/mob_harvest	/datum/component	code/datums/components/mob_harvest.dm:8	live	datum_component_mob_harvest	1	0
 proc	/datum/component/mob_harvest	Initialize	code/datums/components/mob_harvest.dm:31	harvest_tool,fed_item,produced_item_typepath,produced_item_desc,max_ready,item_generation_wait,item_reduction_time,item_harvest_time,item_harvest_sound	yes	full	proc
 proc	/datum/component/mob_harvest	Destroy	code/datums/components/mob_harvest.dm:45	force	yes	full	proc
-proc	/datum/component/mob_harvest	vv_edit_var	code/datums/components/mob_harvest.dm:49	var_name,var_value	stub	deferred	proc
+proc	/datum/component/mob_harvest	vv_edit_var	code/datums/components/mob_harvest.dm:49	var_name,var_value	yes	full	proc
 proc	/datum/component/mob_harvest	process	code/datums/components/mob_harvest.dm:63	seconds_per_tick	yes	full	proc
 proc	/datum/component/mob_harvest	RegisterWithParent	code/datums/components/mob_harvest.dm:81		yes	full	proc
 proc	/datum/component/mob_harvest	UnregisterFromParent	code/datums/components/mob_harvest.dm:92		yes	full	proc
@@ -24979,7 +24979,7 @@ proc	/datum/element/contextual_screentip_tools	Detach	code/datums/elements/scree
 proc	/datum/element/contextual_screentip_tools	on_requesting_context_from_item	code/datums/elements/screentips/contextual_screentip_tools.dm:32	source,context,held_item	yes	full	proc root
 type	/datum/movespeed_modifier	/datum	code/modules/movespeed/_movespeed_modifier.dm:30	base	datum_movespeed_modifier	1	0
 proc	/datum/movespeed_modifier	New	code/modules/movespeed/_movespeed_modifier.dm:51		yes	full	proc
-proc	/datum/movespeed_modifier	vv_edit_var	code/modules/movespeed/_movespeed_modifier.dm:56	var_name,var_value	no	-	proc
+proc	/datum/movespeed_modifier	vv_edit_var	code/modules/movespeed/_movespeed_modifier.dm:56	var_name,var_value	yes	full	proc
 type	/datum/movespeed_modifier/nerfed_pull	/datum/movespeed_modifier	code/datums/elements/nerfed_pulling.dm:50	live	datum_movespeed_modifier_nerfed_pull	0	0
 type	/datum/movespeed_modifier/nerfed_bump	/datum/movespeed_modifier	code/datums/elements/nerfed_pulling.dm:53	live	datum_movespeed_modifier_nerfed_bump	0	0
 type	/datum/movespeed_modifier/status_speed_boost	/datum/movespeed_modifier	code/datums/status_effects/buffs.dm:497	live	datum_movespeed_modifier_status_speed_boost	0	0
@@ -26432,7 +26432,7 @@ proc	/datum/material_container	New	code/datums/materials/material_container/mate
 proc	/datum/material_container	Destroy	code/datums/materials/material_container/material_container.dm:89	force	yes	full	proc
 proc	/datum/material_container	drop_sheets	code/datums/materials/material_container/material_container.dm:94		yes	full	proc root
 proc	/datum/material_container	on_examine	code/datums/materials/material_container/material_container.dm:99	source,user,examine_texts	yes	full	proc root
-proc	/datum/material_container	vv_edit_var	code/datums/materials/material_container/material_container.dm:108	var_name,var_value	stub	deferred	proc
+proc	/datum/material_container	vv_edit_var	code/datums/materials/material_container/material_container.dm:108	var_name,var_value	yes	full	proc
 proc	/datum/material_container	insert_item_materials	code/datums/materials/material_container/material_container.dm:149	source,multiplier,context,user_data	yes	full	proc root
 proc	/datum/material_container	insert_amount_mat	code/datums/materials/material_container/material_container.dm:181	amt,mat	yes	full	proc root
 proc	/datum/material_container	insert_item	code/datums/materials/material_container/material_container.dm:215	weapon,multiplier,context,delete_item,user_data	yes	full	proc root
@@ -43517,7 +43517,7 @@ proc	/datum/song	set_volume	code/modules/instruments/songs/_song.dm:378	volume	y
 proc	/datum/song	set_dropoff_volume	code/modules/instruments/songs/_song.dm:385	volume	yes	full	proc root
 proc	/datum/song	set_exponential_drop_rate	code/modules/instruments/songs/_song.dm:392	drop	yes	full	proc root
 proc	/datum/song	set_linear_falloff_duration	code/modules/instruments/songs/_song.dm:399	duration	yes	full	proc root
-proc	/datum/song	vv_edit_var	code/modules/instruments/songs/_song.dm:403	var_name,var_value	stub	deferred	proc
+proc	/datum/song	vv_edit_var	code/modules/instruments/songs/_song.dm:403	var_name,var_value	yes	full	proc
 proc	/datum/song	ui_interact	code/modules/instruments/songs/editor.dm:1	user,ui	yes	full	proc
 proc	/datum/song	ui_host	code/modules/instruments/songs/editor.dm:7	user	yes	full	proc
 proc	/datum/song	ui_state	code/modules/instruments/songs/editor.dm:10	user	yes	full	proc
@@ -43604,7 +43604,7 @@ type	/datum/colored_assistant/cold	/datum/colored_assistant	code/modules/jobs/jo
 type	/datum/colored_assistant/solid	/datum/colored_assistant	code/modules/jobs/job_types/assistant/colorful_assistants.dm:110	base	datum_colored_assistant_solid	1	0
 proc	/datum/colored_assistant/solid	New	code/modules/jobs/job_types/assistant/colorful_assistants.dm:110		yes	full	proc
 type	/datum/language	/datum	code/modules/language/_language.dm:8	base	datum_language	1	0
-proc	/datum/language	vv_edit_var	code/modules/language/_language.dm:97	var_name,var_value	no	-	proc
+proc	/datum/language	vv_edit_var	code/modules/language/_language.dm:97	var_name,var_value	yes	full	proc
 proc	/datum/language	display_icon_type	code/modules/language/_language.dm:115	hearer,message_mods	yes	full	proc root
 proc	/datum/language	default_name	code/modules/language/_language.dm:129	gender	yes	full	proc root
 proc	/datum/language	get_random_name	code/modules/language/_language.dm:147	gender,name_count,syllable_min,syllable_max,force_use_syllables	yes	full	proc root
@@ -46901,7 +46901,7 @@ proc	/datum/religion_sect/dreams	on_dream	code/modules/religion/religion_sects.d
 proc	/datum/religion_sect/dreams	sect_bless	code/modules/religion/religion_sects.dm:613	target,chap	yes	full	proc
 proc	/datum/religion_sect/dreams	sect_dead_bless	code/modules/religion/religion_sects.dm:644	target,chap	yes	full	proc
 proc	/datum/religion_sect/dreams	clear_bless_ref	code/modules/religion/religion_sects.dm:657	tarref	yes	full	proc root
-proc	/datum/religion_sect/dreams	vv_edit_var	code/modules/religion/religion_sects.dm:660	var_name,var_value	stub	deferred	proc
+proc	/datum/religion_sect/dreams	vv_edit_var	code/modules/religion/religion_sects.dm:660	var_name,var_value	yes	full	proc
 type	/datum/sparring_match	/datum	code/modules/religion/sparring/sparring_datum.dm:3	live	datum_sparring_match	1	0
 proc	/datum/sparring_match	New	code/modules/religion/sparring/sparring_datum.dm:19	weapons_condition,arena_condition,stakes_condition,chaplain,opponent	yes	full	proc
 proc	/datum/sparring_match	hook_signals	code/modules/religion/sparring/sparring_datum.dm:33	sparring	yes	full	proc root
@@ -48317,7 +48317,7 @@ proc	/datum/ui_state	can_use_topic	code/modules/tgui/states.dm:51	src_object,use
 type	/datum/ui_state/admin_state	/datum/ui_state	code/modules/tgui/states/admin.dm:17	live	datum_ui_state_admin_state	1	0
 proc	/datum/ui_state/admin_state	New	code/modules/tgui/states/admin.dm:19	required_perms	yes	full	proc
 proc	/datum/ui_state/admin_state	can_use_topic	code/modules/tgui/states/admin.dm:23	src_object,user	yes	full	proc
-proc	/datum/ui_state/admin_state	vv_edit_var	code/modules/tgui/states/admin.dm:28	var_name,var_value	stub	deferred	proc
+proc	/datum/ui_state/admin_state	vv_edit_var	code/modules/tgui/states/admin.dm:28	var_name,var_value	yes	full	proc
 type	/datum/ui_state/always_state	/datum/ui_state	code/modules/tgui/states/always.dm:14	live	datum_ui_state_always_state	1	0
 proc	/datum/ui_state/always_state	can_use_topic	code/modules/tgui/states/always.dm:14	src_object,user	yes	full	proc
 type	/datum/ui_state/book	/datum/ui_state	code/modules/tgui/states/book_state.dm:9	live	datum_ui_state_book	1	0
@@ -48398,7 +48398,7 @@ proc	/datum/tgui_window	send_asset	code/modules/tgui/tgui_window.dm:289	asset	ye
 proc	/datum/tgui_window	flush_message_queue	code/modules/tgui/tgui_window.dm:307		yes	full	proc root
 proc	/datum/tgui_window	replace_html	code/modules/tgui/tgui_window.dm:323	inline_html	yes	full	proc root
 proc	/datum/tgui_window	on_message	code/modules/tgui/tgui_window.dm:333	type,payload,href_list	yes	full	proc root
-proc	/datum/tgui_window	vv_edit_var	code/modules/tgui/tgui_window.dm:390	var_name,var_value	no	-	proc
+proc	/datum/tgui_window	vv_edit_var	code/modules/tgui/tgui_window.dm:390	var_name,var_value	yes	full	proc
 proc	/datum/tgui_window	create_oversized_payload	code/modules/tgui/tgui_window.dm:393	payload_id,message_type,chunk_count	no	-	proc root
 proc	/datum/tgui_window	append_payload_chunk	code/modules/tgui/tgui_window.dm:404	payload_id,chunk	no	-	proc root
 proc	/datum/tgui_window	remove_oversized_payload	code/modules/tgui/tgui_window.dm:419	payload_id	no	-	proc root
@@ -48547,7 +48547,7 @@ proc	/datum/transport_controller/linear	controls_lock	code/modules/transport/lin
 proc	/datum/transport_controller/linear	reset_lift_contents	code/modules/transport/linear_controller.dm:634	consider_anything_past,foreign_objects,foreign_non_player_mobs,consider_player_mobs	yes	full	proc root
 type	/datum/transport_controller/linear/tram	/datum/transport_controller/linear	code/modules/transport/tram/tram_controller.dm:10	live	datum_transport_controller_linear_tram	1	0
 proc	/datum/transport_controller/linear/tram	New	code/modules/transport/tram/tram_controller.dm:125	transport_module	yes	full	proc
-proc	/datum/transport_controller/linear/tram	vv_edit_var	code/modules/transport/tram/tram_controller.dm:144	var_name,var_value	stub	deferred	proc
+proc	/datum/transport_controller/linear/tram	vv_edit_var	code/modules/transport/tram/tram_controller.dm:144	var_name,var_value	yes	full	proc
 proc	/datum/transport_controller/linear/tram	Destroy	code/modules/transport/tram/tram_controller.dm:156		yes	full	proc
 proc	/datum/transport_controller/linear/tram	add_transport_modules	code/modules/transport/tram/tram_controller.dm:170	new_transport_module	yes	full	proc
 proc	/datum/transport_controller/linear/tram	check_for_landmarks	code/modules/transport/tram/tram_controller.dm:178	new_transport_module	yes	full	proc
@@ -49508,7 +49508,7 @@ proc	/atom	analyzer_act_secondary	code/game/atom/atom_tool_acts.dm:324	user,tool
 proc	/atom	vv_get_dropdown	code/game/atom/atom_vv.dm:6		yes	full	proc
 proc	/atom	vv_do_topic	code/game/atom/atom_vv.dm:30	href_list	yes	partial	proc
 proc	/atom	vv_get_header	code/game/atom/atom_vv.dm:197		yes	full	proc
-proc	/atom	vv_edit_var	code/game/atom/atom_vv.dm:214	var_name,var_value	no	-	proc
+proc	/atom	vv_edit_var	code/game/atom/atom_vv.dm:214	var_name,var_value	yes	full	proc
 proc	/atom	vv_auto_rename	code/game/atom/atom_vv.dm:315	newname	no	-	proc root
 proc	/atom	New	code/game/atom/atoms_initializing_EXPENSIVE.dm:65	loc	yes	full	proc
 proc	/atom	Initialize	code/game/atom/atoms_initializing_EXPENSIVE.dm:115	mapload	yes	full	proc root
@@ -49607,7 +49607,7 @@ proc	/atom/movable	try_step_multiz	code/game/atoms_movable.dm:373	direction,z_mo
 proc	/atom/movable	zMove	code/game/atoms_movable.dm:392	dir,target,z_move_flags	yes	full	proc root
 proc	/atom/movable	get_z_move_affected	code/game/atoms_movable.dm:415	z_move_flags,returning_list	yes	full	proc root
 proc	/atom/movable	can_z_move	code/game/atoms_movable.dm:439	direction,start,destination,z_move_flags,rider	yes	partial	proc root
-proc	/atom/movable	vv_edit_var	code/game/atoms_movable.dm:473	var_name,var_value	no	-	proc
+proc	/atom/movable	vv_edit_var	code/game/atoms_movable.dm:473	var_name,var_value	yes	full	proc
 proc	/atom/movable	start_pulling	code/game/atoms_movable.dm:525	pulled_atom,state,force,supress_message	yes	full	proc root
 proc	/atom/movable	stop_pulling	code/game/atoms_movable.dm:563		yes	full	proc root
 proc	/atom/movable	pulled_mob_stat_change	code/game/atoms_movable.dm:572	pulled_mob,new_stat	yes	full	proc root
@@ -49747,7 +49747,7 @@ proc	/atom/movable	translate_language	code/game/say.dm:312	speaker,language,raw_
 proc	/atom/movable	GetJob	code/game/say.dm:397		yes	full	proc root
 proc	/atom/movable	GetSource	code/game/say.dm:399		yes	full	proc root
 proc	/atom/movable	GetRadio	code/game/say.dm:401		yes	full	proc root
-proc	/atom/movable	admin_teleport	code/modules/admin/verbs/adminjump.dm:87	new_location	no	-	proc root
+proc	/atom/movable	admin_teleport	code/modules/admin/verbs/adminjump.dm:87	new_location	yes	full	proc root
 proc	/atom/movable	get_save_vars	code/modules/admin/verbs/map_export.dm:101		no	-	proc
 proc	/atom/movable	block_superconductivity	code/modules/atmospherics/environmental/LINDA_system.dm:53		yes	full	proc root
 proc	/atom/movable	move_update_air	code/modules/atmospherics/environmental/LINDA_system.dm:201	target_turf	yes	full	proc root
@@ -51193,7 +51193,7 @@ proc	/mob	has_actionspeed_modifier	code/modules/actionspeed/_actionspeed_modifie
 proc	/mob	update_actionspeed	code/modules/actionspeed/_actionspeed_modifier.dm:150		yes	full	proc root
 proc	/mob	initialize_actionspeed	code/modules/actionspeed/_actionspeed_modifier.dm:168		yes	full	proc root
 proc	/mob	get_actionspeed_modifiers	code/modules/actionspeed/_actionspeed_modifier.dm:172		yes	full	proc root
-proc	/mob	admin_teleport	code/modules/admin/verbs/adminjump.dm:96	new_location	no	-	proc
+proc	/mob	admin_teleport	code/modules/admin/verbs/adminjump.dm:96	new_location	yes	full	proc
 proc	/mob	__gvb_pray	code/modules/admin/verbs/pray.dm:1	structured_args	yes	full	proc root
 proc	/mob	pray	code/modules/admin/verbs/pray.dm:1		yes	full	verb root
 proc	/mob	__gvb_request_internet_sound	code/modules/admin/verbs/request_internet_sound.dm:1	structured_args	no	-	proc root
@@ -51352,7 +51352,7 @@ proc	/mob	adjust_nutrition	code/modules/mob/mob.dm:1447	change,forced	yes	full	p
 proc	/mob	set_nutrition	code/modules/mob/mob.dm:1462	set_to,forced	yes	full	proc root
 proc	/mob	update_equipment_speed_mods	code/modules/mob/mob.dm:1486		yes	full	proc root
 proc	/mob	set_stat	code/modules/mob/mob.dm:1515	new_stat	yes	full	proc root
-proc	/mob	vv_edit_var	code/modules/mob/mob.dm:1522	var_name,var_value	no	-	proc
+proc	/mob	vv_edit_var	code/modules/mob/mob.dm:1522	var_name,var_value	yes	full	proc
 proc	/mob	become_uncliented	code/modules/mob/mob.dm:1551		yes	full	proc root
 proc	/mob	open_memory_panel	code/modules/mob/mob.dm:1562		yes	full	proc root
 proc	/mob	key_down	code/modules/mob/mob.dm:1613	key,client,full_key	yes	full	proc
@@ -51833,7 +51833,7 @@ proc	/mob/living	mob_try_pickup	code/modules/mob/living/living.dm:2111	user,inst
 proc	/mob/living	get_static_viruses	code/modules/mob/living/living.dm:2133		yes	full	proc root
 proc	/mob/living	reset_perspective	code/modules/mob/living/living.dm:2142	A	yes	full	proc
 proc	/mob/living	update_fullscreen	code/modules/mob/living/living.dm:2150		yes	full	proc root
-proc	/mob/living	vv_edit_var	code/modules/mob/living/living.dm:2157	var_name,var_value	no	-	proc
+proc	/mob/living	vv_edit_var	code/modules/mob/living/living.dm:2157	var_name,var_value	yes	full	proc
 proc	/mob/living	vv_get_header	code/modules/mob/living/living.dm:2211		yes	full	proc
 proc	/mob/living	vv_get_dropdown	code/modules/mob/living/living.dm:2226		yes	full	proc
 proc	/mob/living	vv_do_topic	code/modules/mob/living/living.dm:2238	href_list	yes	full	proc
@@ -52248,7 +52248,7 @@ proc	/mob/living/carbon	adjust_skillchip_complexity_modifier	code/modules/mob/li
 proc	/mob/living/carbon	set_handcuffed	code/modules/mob/living/carbon/carbon.dm:1119	new_value	yes	full	proc root
 proc	/mob/living/carbon	on_lying_down	code/modules/mob/living/carbon/carbon.dm:1131	new_lying_angle	yes	full	proc
 proc	/mob/living/carbon	lying_angle_on_lying_down	code/modules/mob/living/carbon/carbon.dm:1138	new_lying_angle	yes	full	proc root
-proc	/mob/living/carbon	vv_edit_var	code/modules/mob/living/carbon/carbon.dm:1146	var_name,var_value	no	-	proc
+proc	/mob/living/carbon	vv_edit_var	code/modules/mob/living/carbon/carbon.dm:1146	var_name,var_value	yes	full	proc
 proc	/mob/living/carbon	get_attack_type	code/modules/mob/living/carbon/carbon.dm:1161		no	-	proc
 proc	/mob/living/carbon	attach_rot	code/modules/mob/living/carbon/carbon.dm:1167		yes	full	proc root
 proc	/mob/living/carbon	get_photo_description	code/modules/mob/living/carbon/carbon.dm:1174	camera	no	-	proc
@@ -52589,7 +52589,7 @@ proc	/mob/living/carbon/human	replace_records_name	code/modules/mob/living/carbo
 proc	/mob/living/carbon/human	update_health_hud	code/modules/mob/living/carbon/human/human.dm:679	healthpercent	yes	full	proc
 proc	/mob/living/carbon/human	fully_heal	code/modules/mob/living/carbon/human/human.dm:688	heal_flags	yes	full	proc
 proc	/mob/living/carbon/human	vomit	code/modules/mob/living/carbon/human/human.dm:701	vomit_flags,vomit_type,lost_nutrition,distance,purge_ratio	no	-	proc
-proc	/mob/living/carbon/human	vv_edit_var	code/modules/mob/living/carbon/human/human.dm:717	var_name,var_value	no	-	proc
+proc	/mob/living/carbon/human	vv_edit_var	code/modules/mob/living/carbon/human/human.dm:717	var_name,var_value	yes	full	proc
 proc	/mob/living/carbon/human	vv_get_dropdown	code/modules/mob/living/carbon/human/human.dm:727		yes	full	proc
 proc	/mob/living/carbon/human	vv_do_topic	code/modules/mob/living/carbon/human/human.dm:738	href_list	yes	full	proc
 proc	/mob/living/carbon/human	limb_attack_self	code/modules/mob/living/carbon/human/human.dm:864		yes	full	proc
@@ -53535,7 +53535,7 @@ proc	/mob/living/basic	examine	code/modules/mob/living/basic/basic.dm:223	user	y
 proc	/mob/living/basic	melee_attack	code/modules/mob/living/basic/basic.dm:229	target,modifiers,ignore_cooldown	yes	full	proc root
 proc	/mob/living/basic	early_melee_attack	code/modules/mob/living/basic/basic.dm:241	target,modifiers,ignore_cooldown	yes	full	proc root
 proc	/mob/living/basic	resolve_unarmed_attack	code/modules/mob/living/basic/basic.dm:247	attack_target,modifiers	yes	full	proc
-proc	/mob/living/basic	vv_edit_var	code/modules/mob/living/basic/basic.dm:250	vname,vval	stub	deferred	proc
+proc	/mob/living/basic	vv_edit_var	code/modules/mob/living/basic/basic.dm:250	vname,vval	yes	full	proc
 proc	/mob/living/basic	set_varspeed	code/modules/mob/living/basic/basic.dm:270	var_value	yes	full	proc root
 proc	/mob/living/basic	update_basic_mob_varspeed	code/modules/mob/living/basic/basic.dm:274		yes	full	proc root
 proc	/mob/living/basic	update_movespeed	code/modules/mob/living/basic/basic.dm:280		yes	full	proc
@@ -53721,7 +53721,7 @@ proc	/mob/living/basic/bot/cleanbot	Entered	code/modules/mob/living/basic/bots/c
 proc	/mob/living/basic/bot/cleanbot	Exited	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:177	gone,direction	yes	full	proc
 proc	/mob/living/basic/bot/cleanbot	examine	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:187	user	yes	full	proc
 proc	/mob/living/basic/bot/cleanbot	update_icon_state	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:195		yes	full	proc
-proc	/mob/living/basic/bot/cleanbot	vv_edit_var	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:199	var_name,var_value	stub	deferred	proc
+proc	/mob/living/basic/bot/cleanbot	vv_edit_var	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:199	var_name,var_value	yes	full	proc
 proc	/mob/living/basic/bot/cleanbot	emag_effects	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:204	user	yes	full	proc
 proc	/mob/living/basic/bot/cleanbot	explode	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:210		yes	full	proc
 proc	/mob/living/basic/bot/cleanbot	update_overlays	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:219		yes	full	proc
@@ -54778,7 +54778,7 @@ type	/mob/living/basic/sheep	/mob/living/basic	code/modules/mob/living/basic/far
 proc	/mob/living/basic/sheep	Initialize	code/modules/mob/living/basic/farm_animals/sheep.dm:32	mapload	yes	full	proc
 proc	/mob/living/basic/sheep	update_overlays	code/modules/mob/living/basic/farm_animals/sheep.dm:49		yes	full	proc
 proc	/mob/living/basic/sheep	on_sacrificed	code/modules/mob/living/basic/farm_animals/sheep.dm:57	source,invokers	yes	full	proc root
-proc	/mob/living/basic/sheep	vv_edit_var	code/modules/mob/living/basic/farm_animals/sheep.dm:73	vname,vval	stub	deferred	proc
+proc	/mob/living/basic/sheep	vv_edit_var	code/modules/mob/living/basic/farm_animals/sheep.dm:73	vname,vval	yes	full	proc
 type	/mob/living/basic/bee	/mob/living/basic	code/modules/mob/living/basic/farm_animals/bee/_bee.dm:9	live	mob_living_basic_bee	1	0
 proc	/mob/living/basic/bee	Initialize	code/modules/mob/living/basic/farm_animals/bee/_bee.dm:63	mapload	yes	full	proc
 proc	/mob/living/basic/bee	mob_pickup	code/modules/mob/living/basic/farm_animals/bee/_bee.dm:75	picker	yes	full	proc
@@ -55210,7 +55210,7 @@ proc	/mob/living/basic/parrot	on_attacked	code/modules/mob/living/basic/pets/par
 proc	/mob/living/basic/parrot	consume_cracker	code/modules/mob/living/basic/pets/parrot/_parrot.dm:337	thing	yes	full	proc root
 proc	/mob/living/basic/parrot	on_injured	code/modules/mob/living/basic/pets/parrot/_parrot.dm:350	source,attacker,attack_flags	yes	full	proc root
 proc	/mob/living/basic/parrot	drop_held_item	code/modules/mob/living/basic/pets/parrot/_parrot.dm:364	gently	yes	full	proc root
-proc	/mob/living/basic/parrot	vv_edit_var	code/modules/mob/living/basic/pets/parrot/_parrot.dm:382	var_name,vval	stub	deferred	proc
+proc	/mob/living/basic/parrot	vv_edit_var	code/modules/mob/living/basic/pets/parrot/_parrot.dm:382	var_name,vval	yes	full	proc
 proc	/mob/living/basic/parrot	update_speech_blackboards	code/modules/mob/living/basic/pets/parrot/_parrot.dm:391		yes	full	proc root
 proc	/mob/living/basic/parrot	setup_headset	code/modules/mob/living/basic/pets/parrot/_parrot.dm:396		yes	full	proc root
 proc	/mob/living/basic/parrot	get_static_list_of_phrases	code/modules/mob/living/basic/pets/parrot/_parrot.dm:400		yes	full	proc root
@@ -56330,7 +56330,7 @@ proc	/mob/dead/observer	set_ghost_appearance	code/modules/mob/dead/observer/obse
 proc	/mob/dead/observer	can_perform_action	code/modules/mob/dead/observer/observer.dm:847	target,action_bitflags	yes	partial	proc
 proc	/mob/dead/observer	is_literate	code/modules/mob/dead/observer/observer.dm:850		yes	full	proc
 proc	/mob/dead/observer	can_read	code/modules/mob/dead/observer/observer.dm:853	viewed_atom,reading_check_flags,silent	yes	full	proc
-proc	/mob/dead/observer	vv_edit_var	code/modules/mob/dead/observer/observer.dm:856	var_name,var_value	no	-	proc
+proc	/mob/dead/observer	vv_edit_var	code/modules/mob/dead/observer/observer.dm:856	var_name,var_value	yes	full	proc
 proc	/mob/dead/observer	reset_perspective	code/modules/mob/dead/observer/observer.dm:868	A	yes	full	proc
 proc	/mob/dead/observer	cleanup_observe	code/modules/mob/dead/observer/observer.dm:878		yes	full	proc root
 proc	/mob/dead/observer	do_observe	code/modules/mob/dead/observer/observer.dm:890	mob_eye	yes	full	proc root
@@ -56560,7 +56560,7 @@ type	/mob/proccall_handler	/mob	code/modules/admin/callproc/callproc.dm:9	base	m
 proc	/mob/proccall_handler	add_caller	code/modules/admin/callproc/callproc.dm:18	caller_name	no	-	proc root
 proc	/mob/proccall_handler	remove_caller	code/modules/admin/callproc/callproc.dm:23	caller_name	no	-	proc root
 proc	/mob/proccall_handler	Initialize	code/modules/admin/callproc/callproc.dm:27	mapload	no	-	proc
-proc	/mob/proccall_handler	vv_edit_var	code/modules/admin/callproc/callproc.dm:33	var_name,var_value	no	-	proc
+proc	/mob/proccall_handler	vv_edit_var	code/modules/admin/callproc/callproc.dm:33	var_name,var_value	yes	full	proc
 proc	/mob/proccall_handler	vv_do_topic	code/modules/admin/callproc/callproc.dm:38	href_list	no	-	proc
 proc	/mob/proccall_handler	CanProcCall	code/modules/admin/callproc/callproc.dm:43	procname	no	-	proc
 proc	/mob/proccall_handler	Destroy	code/modules/admin/callproc/callproc.dm:49	force	no	-	proc
@@ -56600,7 +56600,7 @@ proc	/obj	handle_deconstruct	code/game/objects/obj_defense.dm:183	disassembled	y
 proc	/obj	deconstruct	code/game/objects/obj_defense.dm:195	disassembled	yes	full	proc root
 proc	/obj	atom_destruction	code/game/objects/obj_defense.dm:208	damage_flag	yes	full	proc
 proc	/obj	GetExplosionBlock	code/game/objects/obj_defense.dm:218		yes	full	proc root
-proc	/obj	vv_edit_var	code/game/objects/objs.dm:53	vname,vval	no	-	proc
+proc	/obj	vv_edit_var	code/game/objects/objs.dm:53	vname,vval	yes	full	proc
 proc	/obj	Initialize	code/game/objects/objs.dm:62	mapload	yes	full	proc
 proc	/obj	Destroy	code/game/objects/objs.dm:72	force	yes	full	proc
 proc	/obj	attacked_by	code/game/objects/objs.dm:81	attacking_item,user,modifiers,attack_modifiers	yes	full	proc
@@ -61054,7 +61054,7 @@ proc	/obj/item/gun/ballistic	Exited	code/modules/projectiles/guns/ballistic.dm:2
 proc	/obj/item/gun/ballistic	add_weapon_description	code/modules/projectiles/guns/ballistic.dm:223		yes	full	proc
 proc	/obj/item/gun/ballistic	fire_sounds	code/modules/projectiles/guns/ballistic.dm:226		yes	full	proc
 proc	/obj/item/gun/ballistic	add_notes_ballistic	code/modules/projectiles/guns/ballistic.dm:248		yes	full	proc root
-proc	/obj/item/gun/ballistic	vv_edit_var	code/modules/projectiles/guns/ballistic.dm:256	vname,vval	stub	deferred	proc
+proc	/obj/item/gun/ballistic	vv_edit_var	code/modules/projectiles/guns/ballistic.dm:256	vname,vval	yes	full	proc
 proc	/obj/item/gun/ballistic	update_icon_state	code/modules/projectiles/guns/ballistic.dm:261		yes	full	proc
 proc	/obj/item/gun/ballistic	update_overlays	code/modules/projectiles/guns/ballistic.dm:265		yes	full	proc
 proc	/obj/item/gun/ballistic	ui_action_click	code/modules/projectiles/guns/ballistic.dm:323	user,actiontype	yes	full	proc
@@ -61457,7 +61457,7 @@ proc	/obj/item/gun/energy	update_icon_state	code/modules/projectiles/guns/energy
 proc	/obj/item/gun/energy	update_overlays	code/modules/projectiles/guns/energy.dm:276		yes	full	proc
 proc	/obj/item/gun/energy	get_charge_ratio	code/modules/projectiles/guns/energy.dm:308		yes	full	proc root
 proc	/obj/item/gun/energy	suicide_act	code/modules/projectiles/guns/energy.dm:312	user	yes	full	proc
-proc	/obj/item/gun/energy	vv_edit_var	code/modules/projectiles/guns/energy.dm:331	var_name,var_value	stub	deferred	proc
+proc	/obj/item/gun/energy	vv_edit_var	code/modules/projectiles/guns/energy.dm:331	var_name,var_value	yes	full	proc
 proc	/obj/item/gun/energy	ignition_effect	code/modules/projectiles/guns/energy.dm:341	A,user	yes	full	proc
 proc	/obj/item/gun/energy	instant_recharge	code/modules/projectiles/guns/energy.dm:369		yes	full	proc root
 type	/obj/item/gun/energy/recharge	/obj/item/gun/energy	code/modules/projectiles/guns/energy/recharge.dm:3	live	obj_item_gun_energy_recharge	1	0
@@ -61758,7 +61758,7 @@ proc	/obj/item/gun/magic	shoot_with_empty_chamber	code/modules/projectiles/guns/
 proc	/obj/item/gun/magic	suicide_act	code/modules/projectiles/guns/magic.dm:150	user	yes	full	proc
 proc	/obj/item/gun/magic	do_suicide	code/modules/projectiles/guns/magic.dm:159	user	yes	full	proc root
 proc	/obj/item/gun/magic	can_user_shoot	code/modules/projectiles/guns/magic.dm:164	user	yes	full	proc root
-proc	/obj/item/gun/magic	vv_edit_var	code/modules/projectiles/guns/magic.dm:167	var_name,var_value	stub	deferred	proc
+proc	/obj/item/gun/magic	vv_edit_var	code/modules/projectiles/guns/magic.dm:167	var_name,var_value	yes	full	proc
 proc	/obj/item/gun/magic	instant_recharge	code/modules/projectiles/guns/magic.dm:173		yes	full	proc root
 type	/obj/item/gun/magic/tentacle	/obj/item/gun/magic	code/modules/antagonists/changeling/powers/mutations.dm:286	live	obj_item_gun_magic_tentacle	1	0
 proc	/obj/item/gun/magic/tentacle	Initialize	code/modules/antagonists/changeling/powers/mutations.dm:310	mapload,silent	yes	full	proc
@@ -66905,7 +66905,7 @@ proc	/obj/item/bodypart	remove_bodyshape	code/modules/surgery/bodyparts/_bodypar
 proc	/obj/item/bodypart	add_surgical_state	code/modules/surgery/bodyparts/_bodyparts.dm:1950	new_states	yes	full	proc root
 proc	/obj/item/bodypart	remove_surgical_state	code/modules/surgery/bodyparts/_bodyparts.dm:1958	removing_states	yes	full	proc root
 proc	/obj/item/bodypart	update_surgical_state	code/modules/surgery/bodyparts/_bodyparts.dm:1979	old_state,changed_states	yes	full	proc root
-proc	/obj/item/bodypart	vv_edit_var	code/modules/surgery/bodyparts/_bodyparts.dm:1996	vname,vval	no	-	proc
+proc	/obj/item/bodypart	vv_edit_var	code/modules/surgery/bodyparts/_bodyparts.dm:1996	vname,vval	yes	full	proc
 proc	/obj/item/bodypart	add_biostate	code/modules/surgery/bodyparts/_bodyparts.dm:2005	new_biostate	yes	full	proc root
 proc	/obj/item/bodypart	remove_biostate	code/modules/surgery/bodyparts/_bodyparts.dm:2023	old_biostate	yes	full	proc root
 proc	/obj/item/bodypart	can_dismember	code/modules/surgery/bodyparts/dismemberment.dm:2	item	yes	full	proc root
@@ -73646,7 +73646,7 @@ proc	/obj/item/organ/brain	has_trauma_type	code/modules/mob/living/brain/brain_i
 proc	/obj/item/organ/brain	get_traumas_type	code/modules/mob/living/brain/brain_item.dm:612	brain_trauma_type,resilience	yes	full	proc root
 proc	/obj/item/organ/brain	can_gain_trauma	code/modules/mob/living/brain/brain_item.dm:619	trauma,resilience,natural_gain	yes	full	proc root
 proc	/obj/item/organ/brain	gain_trauma	code/modules/mob/living/brain/brain_item.dm:658	trauma,resilience	yes	full	proc root
-proc	/obj/item/organ/brain	vv_edit_var	code/modules/mob/living/brain/brain_item.dm:664	var_name,var_value	no	-	proc
+proc	/obj/item/organ/brain	vv_edit_var	code/modules/mob/living/brain/brain_item.dm:664	var_name,var_value	yes	full	proc
 proc	/obj/item/organ/brain	brain_gain_trauma	code/modules/mob/living/brain/brain_item.dm:670	trauma,resilience,arguments	yes	full	proc root
 proc	/obj/item/organ/brain	add_trauma_to_traumas	code/modules/mob/living/brain/brain_item.dm:704	trauma	yes	full	proc root
 proc	/obj/item/organ/brain	remove_trauma_from_traumas	code/modules/mob/living/brain/brain_item.dm:710	trauma	yes	full	proc root
@@ -75090,7 +75090,7 @@ proc	/obj/item/balloon_mallet	examine	code/game/objects/items/clown_items.dm:326
 proc	/obj/item/balloon_mallet	attack	code/game/objects/items/clown_items.dm:331	target,user	yes	full	proc
 type	/obj/item/lipstick	/obj/item	code/game/objects/items/cosmetics.dm:2	live	obj_item_lipstick	1	1
 proc	/obj/item/lipstick	Initialize	code/game/objects/items/cosmetics.dm:21	mapload	yes	full	proc
-proc	/obj/item/lipstick	vv_edit_var	code/game/objects/items/cosmetics.dm:26	vname,vval	stub	deferred	proc
+proc	/obj/item/lipstick	vv_edit_var	code/game/objects/items/cosmetics.dm:26	vname,vval	yes	full	proc
 proc	/obj/item/lipstick	examine	code/game/objects/items/cosmetics.dm:31	user	yes	full	proc
 proc	/obj/item/lipstick	update_icon_state	code/game/objects/items/cosmetics.dm:35		yes	full	proc
 proc	/obj/item/lipstick	update_overlays	code/game/objects/items/cosmetics.dm:40		yes	full	proc
@@ -75191,7 +75191,7 @@ proc	/obj/item/dice/fourdd6	Initialize	code/game/objects/items/dice.dm:262	maplo
 type	/obj/item/dnainjector	/obj/item	code/game/objects/items/dna_injector.dm:2	live	obj_item_dnainjector	1	0
 proc	/obj/item/dnainjector	Initialize	code/game/objects/items/dna_injector.dm:27	mapload,stored_dna,damage_coeff	yes	full	proc
 proc	/obj/item/dnainjector	Destroy	code/game/objects/items/dna_injector.dm:35		yes	full	proc
-proc	/obj/item/dnainjector	vv_edit_var	code/game/objects/items/dna_injector.dm:43	vname,vval	stub	deferred	proc
+proc	/obj/item/dnainjector	vv_edit_var	code/game/objects/items/dna_injector.dm:43	vname,vval	yes	full	proc
 proc	/obj/item/dnainjector	update_icon_state	code/game/objects/items/dna_injector.dm:48		yes	full	proc
 proc	/obj/item/dnainjector	update_desc	code/game/objects/items/dna_injector.dm:52	updates	yes	full	proc
 proc	/obj/item/dnainjector	attack_paw	code/game/objects/items/dna_injector.dm:56	user,modifiers	yes	full	proc
@@ -75463,7 +75463,7 @@ type	/obj/item/restraints/handcuffs/fake	/obj/item/restraints/handcuffs	code/gam
 type	/obj/item/restraints/handcuffs/cable	/obj/item/restraints/handcuffs	code/game/objects/items/handcuffs.dm:202	live	obj_item_restraints_handcuffs_cable	1	1
 proc	/obj/item/restraints/handcuffs/cable	Initialize	code/game/objects/items/handcuffs.dm:218	mapload,new_color	yes	full	proc
 proc	/obj/item/restraints/handcuffs/cable	set_cable_color	code/game/objects/items/handcuffs.dm:240	new_color	yes	full	proc root
-proc	/obj/item/restraints/handcuffs/cable	vv_edit_var	code/game/objects/items/handcuffs.dm:245	vname,vval	stub	deferred	proc
+proc	/obj/item/restraints/handcuffs/cable	vv_edit_var	code/game/objects/items/handcuffs.dm:245	vname,vval	yes	full	proc
 proc	/obj/item/restraints/handcuffs/cable	update_icon_state	code/game/objects/items/handcuffs.dm:252		yes	full	proc
 type	/obj/item/restraints/handcuffs/cable/sinew	/obj/item/restraints/handcuffs/cable	code/game/objects/items/handcuffs.dm:267	live	obj_item_restraints_handcuffs_cable_sinew	0	0
 type	/obj/item/restraints/handcuffs/cable/red	/obj/item/restraints/handcuffs/cable	code/game/objects/items/handcuffs.dm:280	live	obj_item_restraints_handcuffs_cable_red	0	0
@@ -76922,7 +76922,7 @@ proc	/obj/item/lightreplacer	attempt_insert_shard	code/game/objects/items/device
 proc	/obj/item/lightreplacer	emag_act	code/game/objects/items/devices/lightreplacer.dm:171	user,emag_card	yes	full	proc
 proc	/obj/item/lightreplacer	update_name	code/game/objects/items/devices/lightreplacer.dm:180	updates	yes	full	proc
 proc	/obj/item/lightreplacer	update_icon_state	code/game/objects/items/devices/lightreplacer.dm:184		yes	full	proc
-proc	/obj/item/lightreplacer	vv_edit_var	code/game/objects/items/devices/lightreplacer.dm:188	vname,vval	stub	deferred	proc
+proc	/obj/item/lightreplacer	vv_edit_var	code/game/objects/items/devices/lightreplacer.dm:188	vname,vval	yes	full	proc
 proc	/obj/item/lightreplacer	attack_self	code/game/objects/items/devices/lightreplacer.dm:208	user	yes	full	proc
 proc	/obj/item/lightreplacer	do_action	code/game/objects/items/devices/lightreplacer.dm:223	target,user	yes	full	proc root
 proc	/obj/item/lightreplacer	status_string	code/game/objects/items/devices/lightreplacer.dm:256		yes	full	proc root
@@ -82546,7 +82546,7 @@ proc	/obj/item/pai_card	on_pai_del	code/modules/pai/card.dm:69	source	yes	full	p
 proc	/obj/item/pai_card	on_saboteur	code/modules/pai/card.dm:77	source,disrupt_duration	yes	full	proc
 proc	/obj/item/pai_card	suicide_act	code/modules/pai/card.dm:82	user	yes	full	proc
 proc	/obj/item/pai_card	update_overlays	code/modules/pai/card.dm:86		yes	full	proc
-proc	/obj/item/pai_card	vv_edit_var	code/modules/pai/card.dm:92	vname,vval	stub	deferred	proc
+proc	/obj/item/pai_card	vv_edit_var	code/modules/pai/card.dm:92	vname,vval	yes	full	proc
 proc	/obj/item/pai_card	ui_interact	code/modules/pai/card.dm:97	user,ui	yes	full	proc
 proc	/obj/item/pai_card	ui_status	code/modules/pai/card.dm:104	user,state	yes	full	proc
 proc	/obj/item/pai_card	ui_static_data	code/modules/pai/card.dm:109	user	yes	full	proc
@@ -82661,7 +82661,7 @@ proc	/obj/item/label	Initialize	code/modules/paperwork/handlabeler.dm:188	maploa
 proc	/obj/item/label	Destroy	code/modules/paperwork/handlabeler.dm:193		yes	full	proc
 proc	/obj/item/label	update_name	code/modules/paperwork/handlabeler.dm:197	updates	yes	full	proc
 proc	/obj/item/label	update_label_name	code/modules/paperwork/handlabeler.dm:203	new_label_name	yes	full	proc root
-proc	/obj/item/label	vv_edit_var	code/modules/paperwork/handlabeler.dm:214	var_name,var_value	stub	deferred	proc
+proc	/obj/item/label	vv_edit_var	code/modules/paperwork/handlabeler.dm:214	var_name,var_value	yes	full	proc
 proc	/obj/item/label	stick_to_atom	code/modules/paperwork/handlabeler.dm:222	applying_to,stick_px,stick_py	yes	full	proc root
 proc	/obj/item/label	on_stick	code/modules/paperwork/handlabeler.dm:234	applying_to	yes	full	proc root
 proc	/obj/item/label	on_peel	code/modules/paperwork/handlabeler.dm:243	peeled_from	yes	full	proc root
@@ -83820,7 +83820,7 @@ proc	/obj/machinery	on_deconstruction	code/game/machinery/_machinery.dm:1271	dis
 proc	/obj/machinery	zap_act	code/game/machinery/_machinery.dm:1275	power,zap_flags	yes	full	proc
 proc	/obj/machinery	adjust_item_drop_location	code/game/machinery/_machinery.dm:1285	dropped_atom	yes	full	proc root
 proc	/obj/machinery	rust_heretic_act	code/game/machinery/_machinery.dm:1293	rust_strength	no	-	proc
-proc	/obj/machinery	vv_edit_var	code/game/machinery/_machinery.dm:1298	vname,vval	no	-	proc
+proc	/obj/machinery	vv_edit_var	code/game/machinery/_machinery.dm:1298	vname,vval	yes	full	proc
 proc	/obj/machinery	AI_notify_hack	code/game/machinery/_machinery.dm:1326		yes	full	proc root
 proc	/obj/machinery	update_last_used	code/game/machinery/_machinery.dm:1331	user	yes	full	proc root
 proc	/obj/machinery	add_as_sabotage_target	code/game/machinery/_machinery.dm:1337		yes	skeleton	proc root
@@ -83930,7 +83930,7 @@ proc	/obj/machinery/door/airlock	grey_tide	code/game/machinery/doors/airlock.dm:
 proc	/obj/machinery/door/airlock	connect_to_shuttle	code/game/machinery/doors/airlock.dm:212	mapload,port,dock	yes	full	proc
 proc	/obj/machinery/door/airlock	update_other_id	code/game/machinery/doors/airlock.dm:216		yes	full	proc root
 proc	/obj/machinery/door/airlock	cyclelinkairlock	code/game/machinery/doors/airlock.dm:224		yes	full	proc root
-proc	/obj/machinery/door/airlock	vv_edit_var	code/game/machinery/doors/airlock.dm:246	var_name,vval	stub	deferred	proc
+proc	/obj/machinery/door/airlock	vv_edit_var	code/game/machinery/doors/airlock.dm:246	var_name,vval	yes	full	proc
 proc	/obj/machinery/door/airlock	lock	code/game/machinery/doors/airlock.dm:254		yes	full	proc
 proc	/obj/machinery/door/airlock	bolt	code/game/machinery/doors/airlock.dm:257		yes	full	proc root
 proc	/obj/machinery/door/airlock	set_bolt	code/game/machinery/doors/airlock.dm:265	should_bolt	yes	full	proc root
@@ -85355,7 +85355,7 @@ proc	/obj/machinery/vending	examine	code/modules/vending/vendor/_vending.dm:362	
 proc	/obj/machinery/vending	update_appearance	code/modules/vending/vendor/_vending.dm:382	updates	yes	full	proc
 proc	/obj/machinery/vending	update_icon_state	code/modules/vending/vendor/_vending.dm:389		yes	full	proc
 proc	/obj/machinery/vending	update_overlays	code/modules/vending/vendor/_vending.dm:396		yes	full	proc
-proc	/obj/machinery/vending	vv_edit_var	code/modules/vending/vendor/_vending.dm:403	vname,vval	stub	deferred	proc
+proc	/obj/machinery/vending	vv_edit_var	code/modules/vending/vendor/_vending.dm:403	vname,vval	yes	full	proc
 proc	/obj/machinery/vending	emp_act	code/modules/vending/vendor/_vending.dm:412	severity	yes	full	proc
 proc	/obj/machinery/vending	unbuckle_mob	code/modules/vending/vendor/_vending.dm:419	buckled_mob,force,can_fall	yes	full	proc
 proc	/obj/machinery/vending	emag_act	code/modules/vending/vendor/_vending.dm:424	user,emag_card	yes	full	proc
@@ -88410,7 +88410,7 @@ proc	/obj/machinery/ai_law_rack	wirecutter_act_secondary	code/game/machinery/ai_
 proc	/obj/machinery/ai_law_rack	welder_act	code/game/machinery/ai_core/law.dm:179	user,tool	yes	full	proc
 proc	/obj/machinery/ai_law_rack	screwdriver_act	code/game/machinery/ai_core/law.dm:183	user,tool	yes	full	proc
 proc	/obj/machinery/ai_law_rack	multitool_act	code/game/machinery/ai_core/law.dm:187	user,tool	yes	full	proc
-proc	/obj/machinery/ai_law_rack	vv_edit_var	code/game/machinery/ai_core/law.dm:198	var_name,var_value	stub	deferred	proc
+proc	/obj/machinery/ai_law_rack	vv_edit_var	code/game/machinery/ai_core/law.dm:198	var_name,var_value	yes	full	proc
 proc	/obj/machinery/ai_law_rack	examine	code/game/machinery/ai_core/law.dm:214	user	yes	full	proc
 proc	/obj/machinery/ai_law_rack	examine_more	code/game/machinery/ai_core/law.dm:232	user	yes	full	proc
 proc	/obj/machinery/ai_law_rack	get_slot_examine	code/game/machinery/ai_core/law.dm:242	slot	yes	full	proc root
@@ -88744,7 +88744,7 @@ proc	/obj/machinery/atmospherics	on_deconstruction	code/modules/atmospherics/mac
 proc	/obj/machinery/atmospherics	get_pipe_image	code/modules/atmospherics/machinery/atmosmachinery.dm:536	iconfile,iconstate,direction,color,piping_layer,trinary	yes	full	proc root
 proc	/obj/machinery/atmospherics	on_construction	code/modules/atmospherics/machinery/atmosmachinery.dm:544	user,obj_color,set_layer	yes	full	proc
 proc	/obj/machinery/atmospherics	update_name	code/modules/atmospherics/machinery/atmosmachinery.dm:556		yes	full	proc
-proc	/obj/machinery/atmospherics	vv_edit_var	code/modules/atmospherics/machinery/atmosmachinery.dm:561	vname,vval	stub	deferred	proc
+proc	/obj/machinery/atmospherics	vv_edit_var	code/modules/atmospherics/machinery/atmosmachinery.dm:561	vname,vval	yes	full	proc
 proc	/obj/machinery/atmospherics	Entered	code/modules/atmospherics/machinery/atmosmachinery.dm:566	arrived,old_loc,old_locs	yes	full	proc
 proc	/obj/machinery/atmospherics	singularity_pull	code/modules/atmospherics/machinery/atmosmachinery.dm:572	singularity,current_size	yes	full	proc
 proc	/obj/machinery/atmospherics	relaymove	code/modules/atmospherics/machinery/atmosmachinery.dm:580	user,direction	yes	full	proc
@@ -92624,7 +92624,7 @@ proc	/obj/machinery/conveyor	examine	code/modules/recycling/conveyor.dm:73	user	
 proc	/obj/machinery/conveyor	add_context	code/modules/recycling/conveyor.dm:84	source,context,held_item,user	stub	deferred	proc
 proc	/obj/machinery/conveyor	post_machine_initialize	code/modules/recycling/conveyor.dm:132		yes	full	proc
 proc	/obj/machinery/conveyor	Destroy	code/modules/recycling/conveyor.dm:136		yes	full	proc
-proc	/obj/machinery/conveyor	vv_edit_var	code/modules/recycling/conveyor.dm:143	var_name,var_value	stub	deferred	proc
+proc	/obj/machinery/conveyor	vv_edit_var	code/modules/recycling/conveyor.dm:143	var_name,var_value	yes	full	proc
 proc	/obj/machinery/conveyor	setDir	code/modules/recycling/conveyor.dm:152	newdir	yes	full	proc
 proc	/obj/machinery/conveyor	Moved	code/modules/recycling/conveyor.dm:156	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
 proc	/obj/machinery/conveyor	build_neighbors	code/modules/recycling/conveyor.dm:164		yes	full	proc root
@@ -93866,7 +93866,7 @@ proc	/obj/machinery/smoke_machine	ui_act	code/modules/reagents/chemistry/machine
 type	/obj/machinery/conveyor_switch	/obj/machinery	code/modules/recycling/conveyor.dm:427	live	obj_machinery_conveyor_switch	1	1
 proc	/obj/machinery/conveyor_switch	Initialize	code/modules/recycling/conveyor.dm:445	mapload,newid	yes	full	proc
 proc	/obj/machinery/conveyor_switch	Destroy	code/modules/recycling/conveyor.dm:456		yes	full	proc
-proc	/obj/machinery/conveyor_switch	vv_edit_var	code/modules/recycling/conveyor.dm:460	var_name,var_value	stub	deferred	proc
+proc	/obj/machinery/conveyor_switch	vv_edit_var	code/modules/recycling/conveyor.dm:460	var_name,var_value	yes	full	proc
 proc	/obj/machinery/conveyor_switch	update_icon_state	code/modules/recycling/conveyor.dm:471		yes	full	proc
 proc	/obj/machinery/conveyor_switch	add_context	code/modules/recycling/conveyor.dm:479	source,context,held_item,user	stub	deferred	proc
 proc	/obj/machinery/conveyor_switch	update_linked_conveyors	code/modules/recycling/conveyor.dm:501		yes	full	proc root
@@ -96235,7 +96235,7 @@ type	/obj/effect/step_trigger/outfitter	/obj/effect/step_trigger	code/game/objec
 proc	/obj/effect/step_trigger/outfitter	Trigger	code/game/objects/effects/step_triggers.dm:231	A	yes	full	proc
 type	/obj/effect/anomaly	/obj/effect	code/game/objects/effects/anomalies/_anomalies.dm:3	live	obj_effect_anomaly	1	0
 proc	/obj/effect/anomaly	Initialize	code/game/objects/effects/anomalies/_anomalies.dm:27	mapload,new_lifespan,drops_core	yes	full	proc
-proc	/obj/effect/anomaly	vv_edit_var	code/game/objects/effects/anomalies/_anomalies.dm:59	vname,vval	stub	deferred	proc
+proc	/obj/effect/anomaly	vv_edit_var	code/game/objects/effects/anomalies/_anomalies.dm:59	vname,vval	yes	full	proc
 proc	/obj/effect/anomaly	process	code/game/objects/effects/anomalies/_anomalies.dm:67	seconds_per_tick	yes	full	proc
 proc	/obj/effect/anomaly	Destroy	code/game/objects/effects/anomalies/_anomalies.dm:74		yes	full	proc
 proc	/obj/effect/anomaly	anomalyEffect	code/game/objects/effects/anomalies/_anomalies.dm:80	seconds_per_tick	yes	full	proc root
@@ -96504,7 +96504,7 @@ type	/obj/effect/decal/cleanable/blood/bubblegum	/obj/effect/decal/cleanable/blo
 proc	/obj/effect/decal/cleanable/blood/bubblegum	can_bloodcrawl_in	code/modules/mob/living/simple_animal/hostile/megafauna/bubblegum.dm:372		yes	full	proc
 type	/obj/effect/decal/cleanable/ants	/obj/effect/decal/cleanable	code/game/objects/effects/decals/cleanable/ants.dm:2	live	obj_effect_decal_cleanable_ants	1	0
 proc	/obj/effect/decal/cleanable/ants	Initialize	code/game/objects/effects/decals/cleanable/ants.dm:14	mapload	yes	full	proc
-proc	/obj/effect/decal/cleanable/ants	vv_edit_var	code/game/objects/effects/decals/cleanable/ants.dm:20	vname,vval	stub	deferred	proc
+proc	/obj/effect/decal/cleanable/ants	vv_edit_var	code/game/objects/effects/decals/cleanable/ants.dm:20	vname,vval	yes	full	proc
 proc	/obj/effect/decal/cleanable/ants	handle_merge_decal	code/game/objects/effects/decals/cleanable/ants.dm:25	merger	yes	full	proc
 proc	/obj/effect/decal/cleanable/ants	update_ant_damage	code/game/objects/effects/decals/cleanable/ants.dm:30	ant_min_damage,ant_max_damage	yes	full	proc root
 proc	/obj/effect/decal/cleanable/ants	update_icon_state	code/game/objects/effects/decals/cleanable/ants.dm:50		yes	full	proc
@@ -106428,7 +106428,7 @@ proc	/obj/projectile	fire	code/modules/projectiles/projectile.dm:770	fire_angle,
 proc	/obj/projectile	set_homing_target	code/modules/projectiles/projectile.dm:823	target	yes	full	proc root
 proc	/obj/projectile	set_angle	code/modules/projectiles/projectile.dm:835	new_angle	yes	full	proc root
 proc	/obj/projectile	set_angle_centered	code/modules/projectiles/projectile.dm:847	center_turf,new_angle	yes	full	proc root
-proc	/obj/projectile	vv_edit_var	code/modules/projectiles/projectile.dm:862	var_name,var_value	stub	deferred	proc
+proc	/obj/projectile	vv_edit_var	code/modules/projectiles/projectile.dm:862	var_name,var_value	yes	full	proc
 proc	/obj/projectile	process	code/modules/projectiles/projectile.dm:874		yes	full	proc
 proc	/obj/projectile	process_movement	code/modules/projectiles/projectile.dm:934	pixels_to_move,hitscan,tile_limit	yes	full	proc root
 proc	/obj/projectile	move_animate	code/modules/projectiles/projectile.dm:1084	animate_x,animate_y,animate_time,deleting	yes	full	proc root
@@ -107832,7 +107832,7 @@ proc	/obj/docking_port/mobile/arrivals	canDock	code/modules/shuttle/mobile_port/
 proc	/obj/docking_port/mobile/arrivals	Launch	code/modules/shuttle/mobile_port/variants/arrivals.dm:188	pickingup	yes	full	proc root
 proc	/obj/docking_port/mobile/arrivals	RequireUndocked	code/modules/shuttle/mobile_port/variants/arrivals.dm:199	user	yes	full	proc root
 proc	/obj/docking_port/mobile/arrivals	QueueAnnounce	code/modules/shuttle/mobile_port/variants/arrivals.dm:216	mob,rank	yes	full	proc root
-proc	/obj/docking_port/mobile/arrivals	vv_edit_var	code/modules/shuttle/mobile_port/variants/arrivals.dm:222	var_name,var_value	stub	deferred	proc
+proc	/obj/docking_port/mobile/arrivals	vv_edit_var	code/modules/shuttle/mobile_port/variants/arrivals.dm:222	var_name,var_value	yes	full	proc
 type	/obj/docking_port/mobile/pirate	/obj/docking_port/mobile	code/modules/antagonists/pirate/pirate_shuttle_equipment.dm:113	live	obj_docking_port_mobile_pirate	0	0
 type	/obj/docking_port/mobile/cyborg_mothership	/obj/docking_port/mobile	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:11	live	obj_docking_port_mobile_cyborg_mothership	0	0
 type	/obj/docking_port/mobile/auxiliary_base	/obj/docking_port/mobile	code/modules/mining/aux_base.dm:313	live	obj_docking_port_mobile_auxiliary_base	1	0
@@ -108102,7 +108102,7 @@ proc	/turf	AfterChange	code/game/turfs/change_turf.dm:239	flags,oldType	yes	full
 proc	/turf	attempt_lattice_replacement	code/game/turfs/change_turf.dm:290	amount	yes	full	proc root
 proc	/turf	Spread	code/game/turfs/open/river.dm:80	probability,prob_loss,whitelisted_area	yes	full	proc root
 proc	/turf	New	code/game/turfs/turf.dm:119	loc,inherited_listen_lookup,inherited_signal_procs	yes	full	proc
-proc	/turf	vv_edit_var	code/game/turfs/turf.dm:124	var_name,new_value	no	-	proc
+proc	/turf	vv_edit_var	code/game/turfs/turf.dm:124	var_name,new_value	yes	full	proc
 proc	/turf	Initialize	code/game/turfs/turf.dm:139	mapload	yes	full	proc
 proc	/turf	initialize_occupant	code/game/turfs/turf.dm:198	occupant	yes	full	proc root
 proc	/turf	Initalize_Atmos	code/game/turfs/turf.dm:203	time	yes	full	proc root
@@ -111355,8 +111355,8 @@ proc	/client	vv_get_class	code/modules/admin/view_variables/get_variables.dm:1	v
 proc	/client	vv_get_value	code/modules/admin/view_variables/get_variables.dm:56	class,default_class,current_value,restricted_classes,extra_classes,classes,var_name	yes	partial	proc root
 proc	/client	mark_datum	code/modules/admin/view_variables/mark_datum.dm:1	D	yes	full	proc root
 proc	/client	__avd_mark_datum	code/modules/admin/view_variables/mark_datum.dm:13	__context_target	no	-	proc root
-proc	/client	cmd_mass_modify_object_variables	code/modules/admin/view_variables/mass_edit_variables.dm:1	target,var_name	no	-	proc root
-proc	/client	massmodify_variables	code/modules/admin/view_variables/mass_edit_variables.dm:16	target,var_name,strict_type	no	-	proc root
+proc	/client	cmd_mass_modify_object_variables	code/modules/admin/view_variables/mass_edit_variables.dm:1	target,var_name	yes	full	proc root
+proc	/client	massmodify_variables	code/modules/admin/view_variables/mass_edit_variables.dm:16	target,var_name,strict_type	yes	full	proc root
 proc	/client	vv_parse_text	code/modules/admin/view_variables/modify_variables.dm:10	O,new_var	yes	full	proc root
 proc	/client	vv_subtype_prompt	code/modules/admin/view_variables/modify_variables.dm:20	type	yes	full	proc root
 proc	/client	vv_reference_list	code/modules/admin/view_variables/modify_variables.dm:35	type,subtypes	yes	full	proc root

@@ -3628,3 +3628,82 @@ public partial class mob_living_carbon_alien : mob_living_carbon
         return;
     }
 }
+
+public partial class mob_living : mob
+{
+    // tg: code/modules/mob/living/living.dm:2157
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = null;
+        switch (var_name)
+        {
+            case "maxHealth":
+                if (!Dm.isnum(var_value) || Dm.num(var_value) <= 0)
+                    return FALSE;
+                break;
+            case "health": //this doesn't work. gotta use procs instead.
+                return FALSE;
+            case "resting":
+                await set_resting(var_value);
+                dot = TRUE;
+                break;
+            case "lying_angle":
+                await set_lying_angle(var_value);
+                dot = TRUE;
+                break;
+            case "buckled":
+                await set_buckled(var_value);
+                dot = TRUE;
+                break;
+            case "num_legs":
+                set_num_legs(var_value);
+                dot = TRUE;
+                break;
+            case "usable_legs":
+                await set_usable_legs(var_value);
+                dot = TRUE;
+                break;
+            case "num_hands":
+                set_num_hands(var_value);
+                dot = TRUE;
+                break;
+            case "usable_hands":
+                set_usable_hands(var_value);
+                dot = TRUE;
+                break;
+            case "body_position":
+                await set_body_position(var_value);
+                dot = TRUE;
+                break;
+            case "current_size":
+                if (Dm.eq(var_value, 0)) //prevents divisions of and by zero.
+                    return FALSE;
+                await update_transform(Dm.num(var_value) / current_size);
+                dot = TRUE;
+                break;
+            case "pull_force":
+                set_pull_force(var_value);
+                dot = TRUE;
+                break;
+        }
+
+        if (dot != null)
+        {
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return dot;
+        }
+
+        dot = await base.vv_edit_var(var_name, var_value);
+
+        switch (var_name)
+        {
+            case "maxHealth":
+                await updatehealth();
+                break;
+            case "lighting_cutoff":
+                sync_lighting_plane_cutoff();
+                break;
+        }
+        return dot;
+    }
+}

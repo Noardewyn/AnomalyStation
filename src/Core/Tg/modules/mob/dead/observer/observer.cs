@@ -1086,3 +1086,27 @@ public static partial class GlobalProcs
             O.updateghostimages();
     }
 }
+
+public partial class mob_dead_observer : mob_dead
+{
+    // tg: code/modules/mob/dead/observer/observer.dm:856
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        switch (var_name)
+        {
+            case "icon":
+                ghostimage_default.icon = icon;
+                ghostimage_simple.icon = icon;
+                break;
+            case "icon_state":
+                ghostimage_default.icon_state = icon_state;
+                ghostimage_simple.icon_state = icon_state;
+                break;
+            case "invisibility":
+                set_invisibility(invisibility); // updates light
+                break;
+        }
+        return dot;
+    }
+}

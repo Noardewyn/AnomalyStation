@@ -736,3 +736,26 @@ public partial class datum_religion_sect_dreams : datum_religion_sect
         LAZYREMOVE(ref recent_bless_refs, tarref);
     }
 }
+
+public partial class datum_religion_sect_dreams
+{
+    // tg: code/modules/religion/religion_sects.dm:660
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "dream_protection"))
+        {
+            foreach (mob_living chap in Dm.each<mob_living>(GLOB.mob_living_list))
+            {
+                if (Dm.truthy(chap.mind?.holy_role))
+                {
+                    if (Dm.truthy(var_value))
+                        await chap.apply_status_effect(typeof(datum_status_effect_dream_protection));
+                    else
+                        chap.remove_status_effect(typeof(datum_status_effect_dream_protection));
+                }
+            }
+        }
+        return dot;
+    }
+}

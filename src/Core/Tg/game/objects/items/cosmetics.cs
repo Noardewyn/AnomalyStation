@@ -444,3 +444,15 @@ public partial class obj_item_razor_surgery : obj_item_razor
         return "razor";
     }
 }
+
+public partial class obj_item_lipstick
+{
+    // tg: code/game/objects/items/cosmetics.dm:26
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "open"))
+            update_appearance(UPDATE_ICON);
+        return dot;
+    }
+}

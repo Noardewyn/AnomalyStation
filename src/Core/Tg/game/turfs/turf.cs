@@ -221,8 +221,13 @@ public partial class turf : atom
         await base.New(loc);
     }
 
-    // tg: code/game/turfs/turf.dm:124  vv_edit_var(var_name, new_value): not declared, its root /datum/proc/vv_edit_var
-    // (datums/datumvars.dm, VV) is not translated (rules 13).
+    // tg: code/game/turfs/turf.dm:124
+    public override async DmTask<object> vv_edit_var(object var_name = null, object new_value = null)
+    {
+        if (var_name is "x" or "y" or "z")
+            return FALSE;
+        return await base.vv_edit_var(var_name, new_value);
+    }
 
     /**
      * Turf Initialize

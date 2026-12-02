@@ -1509,3 +1509,29 @@ public partial class mob_living_carbon : mob_living
         return await base.itch(target_part, damage, can_scratch, silent);
     }
 }
+
+public partial class mob_living_carbon : mob_living
+{
+    // tg: code/modules/mob/living/carbon/carbon.dm:1146
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = null;
+        switch (var_name)
+        {
+            case "disgust":
+                set_disgust(var_value);
+                dot = TRUE;
+                break;
+            case "handcuffed":
+                await set_handcuffed(var_value);
+                dot = TRUE;
+                break;
+        }
+        if (dot != null)
+        {
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return dot;
+        }
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

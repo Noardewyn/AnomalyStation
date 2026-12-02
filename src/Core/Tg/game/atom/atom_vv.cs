@@ -1,4 +1,4 @@
-// Translated from tgstation (snapshot 1d99bd7f): code/game/atom/atom_vv.dm (vv_edit_var :214 is not translated here)
+// Translated from tgstation (snapshot 1d99bd7f): code/game/atom/atom_vv.dm
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -121,18 +121,63 @@ public partial class atom
         }
 
         if (Dm.truthy(href_list[VV_HK_MODIFY_TRANSFORM]))
-            Dm.Deferred("code/game/atom/atom_vv.dm:128", "VV_HK_MODIFY_TRANSFORM: matrix.Shear is not ported");
+        {
+            object result = await tgui_input_list(usr, "Choose the transformation to apply", "Transform Mod", Dm.list("Scale", "Translate", "Rotate", "Shear"));
+            matrix M = matrix(transform); // DM's transform read is a copy
+            if (!Dm.truthy(result))
+                return dot;
+            switch (result)
+            {
+                case "Scale":
+                {
+                    object x = await tgui_input_number(usr, "Choose x mod", "Transform Mod", null, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE);
+                    object y = await tgui_input_number(usr, "Choose y mod", "Transform Mod", null, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE);
+                    if (x == null || y == null)
+                        return dot;
+                    transform = M.Scale(Dm.num(x), Dm.num(y));
+                    break;
+                }
+                case "Translate":
+                {
+                    object x = await tgui_input_number(usr, "Choose x mod (negative = left, positive = right)", "Transform Mod", null, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE);
+                    object y = await tgui_input_number(usr, "Choose y mod (negative = down, positive = up)", "Transform Mod", null, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE);
+                    if (x == null || y == null)
+                        return dot;
+                    transform = M.Translate(Dm.num(x), Dm.num(y));
+                    break;
+                }
+                case "Shear":
+                {
+                    object x = await tgui_input_number(usr, "Choose x mod", "Transform Mod", null, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE);
+                    object y = await tgui_input_number(usr, "Choose y mod", "Transform Mod", null, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE);
+                    if (x == null || y == null)
+                        return dot;
+                    transform = M.Shear(x, y);
+                    break;
+                }
+                case "Rotate":
+                {
+                    object angle = await tgui_input_number(usr, "Choose angle to rotate", "Transform Mod", null, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE);
+                    if (angle == null)
+                        return dot;
+                    transform = M.Turn(Dm.num(angle));
+                    break;
+                }
+            }
+            if (Dm.truthy(this._listen_lookup?[COMSIG_ATOM_VV_MODIFY_TRANSFORM])) // SEND_SIGNAL(src, COMSIG_ATOM_VV_MODIFY_TRANSFORM)
+                this._SendSignal(COMSIG_ATOM_VV_MODIFY_TRANSFORM, Dm.list(this));
+        }
 
         if (Dm.truthy(href_list[VV_HK_SPIN_ANIMATION]))
         {
             object num_spins = await tgui_alert(usr, "Do you want infinite spins?", "Spin Animation", Dm.list("Yes", "No"));
             if (Dm.eq(num_spins, "No"))
-                num_spins = await tgui_input_number(usr, "How many spins?", "Spin Animation");
+                num_spins = await tgui_input_number(usr, "How many spins?", "Spin Animation", null, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE); // BYOND input() as num: any number
             else
                 num_spins = -1;
             if (!Dm.truthy(num_spins))
                 return dot;
-            object spins_per_sec = await tgui_input_number(usr, "How many spins per second?", "Spin Animation");
+            object spins_per_sec = await tgui_input_number(usr, "How many spins per second?", "Spin Animation", null, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE);
             if (!Dm.truthy(spins_per_sec))
                 return dot;
             object direction = await tgui_alert(usr, "Which direction?", "Spin Animation", Dm.list("Clockwise", "Counter-clockwise"));
@@ -181,6 +226,127 @@ public partial class atom
         // The rename link and the rotate links are dropped with the header's HTML; the text is the name and the direction.
         dotList.Add(Dm.text("[]", this));
         dotList.Add(Dm.text("[]", Dm.truthy(dir2text(dir)) ? dir2text(dir) : dir));
+        return dot;
+    }
+}
+
+public partial class atom
+{
+    // tg: code/game/atom/atom_vv.dm:214
+    // tg's switch lists light_angle and light_dir twice; DM takes the first match, so the second pair (:263, :269) never runs.
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = null;
+        float old_light_flags = light_flags;
+        // Disable frozen lights for now, so we can actually modify it
+        light_flags = Dm.bitand(light_flags, ~LIGHT_FROZEN);
+        bool complex = Dm.eq(light_system, COMPLEX_LIGHT);
+        switch (var_name)
+        {
+            case "light_range":
+                if (complex)
+                    await set_light(l_range: var_value);
+                else
+                    set_light_range(var_value);
+                dot = TRUE;
+                break;
+            case "light_power":
+                if (complex)
+                    await set_light(l_power: var_value);
+                else
+                    set_light_power(var_value);
+                dot = TRUE;
+                break;
+            case "light_color":
+                if (complex)
+                    await set_light(l_color: var_value);
+                else
+                    set_light_color(var_value);
+                dot = TRUE;
+                break;
+            case "light_angle":
+                if (complex)
+                {
+                    await set_light(l_angle: var_value);
+                    dot = TRUE;
+                }
+                break;
+            case "light_dir":
+                if (complex)
+                {
+                    await set_light(l_dir: var_value);
+                    dot = TRUE;
+                }
+                break;
+            case "light_height":
+                if (complex)
+                {
+                    await set_light(l_height: var_value);
+                    dot = TRUE;
+                }
+                break;
+            case "light_on":
+                if (complex)
+                    await set_light(l_on: var_value);
+                else
+                    await set_light_on(var_value);
+                dot = TRUE;
+                break;
+            case "light_flags":
+                set_light_flags(var_value);
+                // I'm sorry
+                old_light_flags = Dm.num(var_value);
+                dot = TRUE;
+                break;
+            case "light_render_source":
+                set_light_render_source(var_value as atom);
+                dot = TRUE;
+                break;
+            case "smoothing_junction":
+                set_smoothed_icon_state(var_value);
+                dot = TRUE;
+                break;
+            case "opacity":
+                await set_opacity(var_value);
+                dot = TRUE;
+                break;
+            case "base_pixel_x":
+                set_base_pixel_x(var_value);
+                dot = TRUE;
+                break;
+            case "base_pixel_y":
+                set_base_pixel_y(var_value);
+                dot = TRUE;
+                break;
+            case "material_flags":
+                await toggle_material_flags(var_value);
+                dot = TRUE;
+                break;
+            case "material_modifier":
+                await change_material_modifier(var_value);
+                dot = TRUE;
+                break;
+        }
+
+        light_flags = old_light_flags;
+        if (dot != null)
+        {
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return dot;
+        }
+
+        if (!Dm.truthy(GLOB.debugging_enabled))
+            flags_1 = Dm.num(Dm.bitor(flags_1, ADMIN_SPAWNED_1));
+
+        dot = await base.vv_edit_var(var_name, var_value);
+
+        switch (var_name)
+        {
+            case "color":
+                await add_atom_colour(color, ADMIN_COLOUR_PRIORITY);
+                update_appearance();
+                break;
+        }
         return dot;
     }
 }

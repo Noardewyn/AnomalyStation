@@ -447,3 +447,20 @@ public partial class datum_language : datum
         return Dm.truthy(is_uppercase(input)) && Dm.num(length_char(input as string)) >= 2 ? uppertext(word as string) : word;
     }
 }
+
+public partial class datum_language
+{
+
+    // tg: code/modules/language/_language.dm:97
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (var_name is "additional_syllable_high" or "additional_syllable_low" or "between_word_sentence_chance" or "between_word_space_chance" or "sentence_chance" or "space_chance" or "special_characters" or "syllables")
+        {
+            scramble_cache.Cut();
+            most_common_cache.Cut();
+            last_sentence_cache.Cut();
+        }
+        return dot;
+    }
+}

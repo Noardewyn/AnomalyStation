@@ -122,3 +122,14 @@ public static partial class GlobalProcs
         return Dm.num((Dm.truthy(GLOB.AdminProcCaller) && Dm.eq(GLOB.AdminProcCaller, usr?.client?.ckey)) || (Dm.truthy(GLOB.AdminProcCallHandler) && usr == GLOB.AdminProcCallHandler));
     }
 }
+
+public partial class mob_proccall_handler
+{
+    // tg: code/modules/admin/callproc/callproc.dm:33
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (GLOB.AdminProcCallHandler != this)
+            return await base.vv_edit_var(var_name, var_value);
+        return FALSE;
+    }
+}

@@ -469,3 +469,31 @@ public sealed partial class TgState
     internal DmList datum_song__note_offset_lookup;
     internal DmList datum_song__accent_lookup;
 }
+
+public partial class datum_song
+{
+    // tg: code/modules/instruments/songs/_song.dm:403
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.truthy(dot))
+        {
+            switch (var_name as string)
+            {
+                case "volume":
+                    set_volume(var_value);
+                    break;
+                case "sustain_dropoff_volume":
+                    set_dropoff_volume(var_value);
+                    break;
+                case "sustain_exponential_dropoff":
+                    set_exponential_drop_rate(var_value);
+                    break;
+                case "sustain_linear_duration":
+                    set_linear_falloff_duration(var_value);
+                    break;
+            }
+        }
+        return dot;
+    }
+}

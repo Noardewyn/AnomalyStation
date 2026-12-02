@@ -57,3 +57,20 @@ public partial class mob_living_basic_sheep : mob_living_basic
         return STOP_SACRIFICE;
     }
 }
+
+public partial class mob_living_basic_sheep
+{
+    // tg: code/modules/mob/living/basic/farm_animals/sheep.dm:73
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (!Dm.eq(var_name, "cult_converted"))
+            return await base.vv_edit_var(var_name, var_value);
+
+        if (Dm.eq(var_value, cult_converted))
+            return FALSE;
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.truthy(dot))
+            update_appearance(UPDATE_ICON);
+        return dot;
+    }
+}

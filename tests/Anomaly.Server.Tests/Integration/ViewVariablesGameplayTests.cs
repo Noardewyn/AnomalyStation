@@ -177,4 +177,50 @@ public sealed class ViewVariablesGameplayTests : IDisposable
             Assert.NotNull(GlobalProcs.GLOB.VVlocked);
         }
     }
+
+    [Fact]
+    public void An_admin_moves_a_mob_by_its_x_and_mass_edits_every_crowbar()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        w.Join("Mod");
+        w.Run(Second);
+
+        mob modMob = In(w, () => ((client)GlobalProcs.GLOB.directory["mod"]).mob);
+        string modRef = In(w, () => Dm.@ref(modMob));
+        float startX = In(w, () => modMob.x);
+
+        // E on x: the number prompt, then tg's /atom/movable/vv_edit_var teleports the mob instead of writing the raw field
+        boss.Session.DevCommand("admin-verb debug_variables Mod");
+        w.Run(Second / 2);
+        UiWindowState vv = Vv(boss, modRef);
+        Assert.True(boss.Session.UiAct(vv.Window, "datumedit", UiValue.ObjectOf(("var", UiValue.Of("x")))));
+        w.Run(Second / 2);
+        UiWindowState number = Window(boss, "NumberInputModal");
+        Assert.NotNull(number);
+        Assert.True(boss.Session.UiAct(number.Window, "submit", UiValue.ObjectOf(("entry", UiValue.Of(startX + 1)))));
+        w.Run(Second / 2);
+        Assert.Equal(startX + 1, In(w, () => modMob.x));
+        Assert.Same(In(w, () => GlobalProcs.get_turf(modMob)), In(w, () => modMob.loc));
+
+        // Mass Edit of a crowbar's name: tg's confirmation, the strict type, the class, the text; both crowbars change
+        obj_item first = In(w, () => Dm.@new<obj_item_crowbar>(modMob.loc));
+        obj_item second = In(w, () => Dm.@new<obj_item_crowbar>(modMob.loc));
+        string firstRef = In(w, () => Dm.@ref(first));
+        boss.Session.DevCommand("admin-verb debug_variables #" + In(w, () => first.dm_id));
+        w.Run(Second / 2);
+        UiWindowState crowbarVv = Vv(boss, firstRef);
+        Assert.True(boss.Session.UiAct(crowbarVv.Window, "massedit", UiValue.ObjectOf(("var", UiValue.Of("name")))));
+        w.Run(Second / 2);
+        Assert.True(boss.Session.UiAct(Window(boss, "AlertModal").Window, "choose", UiValue.ObjectOf(("choice", UiValue.Of("Yes")))));
+        w.Run(Second / 2);
+        Assert.True(boss.Session.UiAct(Window(boss, "AlertModal").Window, "choose", UiValue.ObjectOf(("choice", UiValue.Of("Strictly this type")))));
+        w.Run(Second / 2);
+        Assert.True(boss.Session.UiAct(Window(boss, "ListInputWindow").Window, "submit", UiValue.ObjectOf(("entry", UiValue.Of("Text")))));
+        w.Run(Second / 2);
+        Assert.True(boss.Session.UiAct(Window(boss, "TextInputModal").Window, "submit", UiValue.ObjectOf(("entry", UiValue.Of("Mass Crowbar")))));
+        w.Run(Second / 2);
+        Assert.Equal("Mass Crowbar", In(w, () => first.name));
+        Assert.Equal("Mass Crowbar", In(w, () => second.name));
+    }
 }

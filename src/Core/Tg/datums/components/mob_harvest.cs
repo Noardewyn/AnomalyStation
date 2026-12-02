@@ -175,3 +175,30 @@ public partial class datum_component_mob_harvest : datum_component
         }
     }
 }
+
+public partial class datum_component_mob_harvest
+{
+    // tg: code/datums/components/mob_harvest.dm:49
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object amount_changed = null;
+        if (Dm.eq(var_name, "max_ready"))
+        {
+            var_value = max(0, Dm.num(var_value)); //no negatives allowed
+            if (!Dm.eq(amount_ready, min(amount_ready, Dm.num(var_value)))) //check to max sure max_ready isn't lower than the amount ready.
+            {
+                amount_ready = Dm.num(var_value);
+                amount_changed = TRUE;
+            }
+        }
+        if (Dm.eq(var_name, "amount_ready") && !Dm.eq(var_value, amount_ready))
+            amount_changed = TRUE;
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.truthy(amount_changed) && !iscarbon(parent))
+        {
+            mob_living living_parent = parent as mob_living;
+            living_parent.update_appearance(UPDATE_ICON_STATE);
+        }
+        return dot;
+    }
+}

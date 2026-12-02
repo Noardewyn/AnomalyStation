@@ -473,3 +473,14 @@ public partial class datum_tgui_window : datum
         client.dm_tgui_write(new TguiOutput(Dm.str(id), TguiOutputKind.Message, message));
     }
 }
+
+public partial class datum_tgui_window
+{
+    // tg: code/modules/tgui/tgui_window.dm:390
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "id"))
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

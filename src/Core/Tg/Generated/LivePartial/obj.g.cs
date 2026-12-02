@@ -241,19 +241,6 @@ public partial class obj_item_gun
     }
 }
 
-// tg: code/modules/projectiles/guns/ballistic.dm:4
-public partial class obj_item_gun_ballistic
-{
-    // tg: code/modules/projectiles/guns/ballistic.dm:256
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7x
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/projectiles/guns/ballistic.dm:256", "vv_edit_var: admin variable editing (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/projectiles/guns/energy.dm:2
 public partial class obj_item_gun_energy
 {
@@ -263,15 +250,6 @@ public partial class obj_item_gun_energy
     public virtual DmTask<object> ninjadrain_act(mob_living_carbon_human ninja = null, obj_item_mod_module_hacker hacking_module = null)
     {
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:574", "ninjadrain_act: the ninja's power drain (antagonists, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/modules/projectiles/guns/energy.dm:331
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7x
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/projectiles/guns/energy.dm:331", "vv_edit_var: admin variable editing (M10+)");
         return DmTask<object>.FromResult(default);
     }
 }
@@ -295,15 +273,6 @@ public partial class obj_item_gun_magic
     {
         Dm.Deferred("code/modules/projectiles/guns/magic.dm:48", "remove_fantasy_bonuses: the fantasy affixes of an item (admin and event items, M10+) (M10+)");
         return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/projectiles/guns/magic.dm:167
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/projectiles/guns/magic.dm:167", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -1195,32 +1164,6 @@ public partial class obj_item_pipe
     }
 }
 
-// tg: code/game/objects/items/cosmetics.dm:2
-public partial class obj_item_lipstick
-{
-    // tg: code/game/objects/items/cosmetics.dm:26
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/game/objects/items/cosmetics.dm:26", "vv_edit_var: admin variable editing and map saving (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/items/dna_injector.dm:2
-public partial class obj_item_dnainjector
-{
-    // tg: code/game/objects/items/dna_injector.dm:43
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/game/objects/items/dna_injector.dm:43", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/game/objects/items/handcuffs.dm:34
 public partial class obj_item_restraints_handcuffs
 {
@@ -1240,19 +1183,6 @@ public partial class obj_item_restraints_handcuffs
     {
         Dm.Deferred("code/game/objects/items/handcuffs.dm:72", "remove_fantasy_bonuses: the fantasy component (admin tooling) (M10+)");
         return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/game/objects/items/handcuffs.dm:202
-public partial class obj_item_restraints_handcuffs_cable
-{
-    // tg: code/game/objects/items/handcuffs.dm:245
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7x
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/game/objects/items/handcuffs.dm:245", "vv_edit_var: admin variable editing (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -1336,19 +1266,6 @@ public partial class obj_item_earthcracker
     {
         Dm.Deferred("code/game/objects/items/devices/earthcracker.dm:85", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
         return default;
-    }
-}
-
-// tg: code/game/objects/items/devices/lightreplacer.dm:35
-public partial class obj_item_lightreplacer
-{
-    // tg: code/game/objects/items/devices/lightreplacer.dm:188
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/game/objects/items/devices/lightreplacer.dm:188", "vv_edit_var: admin variable editing and map saving (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -1709,19 +1626,6 @@ public partial class obj_item_slimepotion_sentience
     }
 }
 
-// tg: code/modules/pai/card.dm:2
-public partial class obj_item_pai_card
-{
-    // tg: code/modules/pai/card.dm:92
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Silicons
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/pai/card.dm:92", "vv_edit_var: admin variable editing (a screen image set by VV redraws the card, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/paperwork/desk_bell.dm:131
 public partial class obj_item_inhand_desk_bell
 {
@@ -1780,19 +1684,6 @@ public partial class obj_item_folder_biscuit_unsealed
     {
         Dm.Deferred("code/modules/paperwork/paper_biscuit.dm:136", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
         return default;
-    }
-}
-
-// tg: code/modules/paperwork/handlabeler.dm:169
-public partial class obj_item_label
-{
-    // tg: code/modules/paperwork/handlabeler.dm:214
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/paperwork/handlabeler.dm:214", "vv_edit_var: admin variable editing (view variables, admin tooling) (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -1870,15 +1761,6 @@ public partial class obj_machinery_door_airlock
     {
         Dm.Deferred("code/game/machinery/doors/airlock.dm:160", "get_save_vars: admin variable editing and map saving (M10+)");
         return default;
-    }
-
-    // tg: code/game/machinery/doors/airlock.dm:246
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P3
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/game/machinery/doors/airlock.dm:246", "vv_edit_var: admin variable editing and map saving (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 
     // tg: code/game/machinery/doors/airlock.dm:283
@@ -2038,15 +1920,6 @@ public partial class obj_machinery_vending
     {
         Dm.Deferred("code/modules/vending/vendor/_vending.dm:315", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
         return default;
-    }
-
-    // tg: code/modules/vending/vendor/_vending.dm:403
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/vending/vendor/_vending.dm:403", "vv_edit_var: admin variable editing and map saving (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -2280,15 +2153,6 @@ public partial class obj_machinery_ai_law_rack
         Dm.Deferred("code/game/machinery/ai_core/law.dm:66", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
         return default;
     }
-
-    // tg: code/game/machinery/ai_core/law.dm:198
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Silicons
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/game/machinery/ai_core/law.dm:198", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
 }
 
 // tg: code/game/machinery/big_manipulator/big_manipulator.dm:2
@@ -2314,15 +2178,6 @@ public partial class obj_machinery_atmospherics
     {
         Dm.Deferred("code/modules/admin/verbs/map_export.dm:133", "get_save_vars: admin variable editing and map saving (M10+)");
         return default;
-    }
-
-    // tg: code/modules/atmospherics/machinery/atmosmachinery.dm:561
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/atmospherics/machinery/atmosmachinery.dm:561", "vv_edit_var: admin variable editing and map saving (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -2581,15 +2436,6 @@ public partial class obj_machinery_conveyor
         Dm.Deferred("code/modules/recycling/conveyor.dm:84", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
         return default;
     }
-
-    // tg: code/modules/recycling/conveyor.dm:143
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Conveyors
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/recycling/conveyor.dm:143", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
 }
 
 // tg: code/modules/hydroponics/hydroponics.dm:2
@@ -2829,15 +2675,6 @@ public partial class obj_machinery_conveyor_switch
         Dm.Deferred("code/modules/recycling/conveyor.dm:479", "add_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
         return default;
     }
-
-    // tg: code/modules/recycling/conveyor.dm:460
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Conveyors
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/recycling/conveyor.dm:460", "vv_edit_var: admin variable editing (the variable editor is not ported, D275) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
 }
 
 // tg: code/game/objects/effects/phased_mob.dm:2
@@ -2850,19 +2687,6 @@ public partial class obj_effect_dummy_phased_mob
     {
         Dm.Deferred("code/modules/antagonists/blob/blob_antag.dm:185", "can_blob_attack: the blob (not ported) (M10+)");
         return default;
-    }
-}
-
-// tg: code/game/objects/effects/anomalies/_anomalies.dm:3
-public partial class obj_effect_anomaly
-{
-    // tg: code/game/objects/effects/anomalies/_anomalies.dm:59
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/game/objects/effects/anomalies/_anomalies.dm:59", "vv_edit_var: the admins' variable editor making an anomaly immortal stops its countdown (admin tooling, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 
@@ -2901,19 +2725,6 @@ public partial class obj_effect_decal_cleanable
     public override DmTask<object> attackby(obj_item attacking_item = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
     {
         Dm.Deferred("code/game/objects/effects/decals/cleanable.dm:126", "attackby: a hit with an item on a mess (cleaning, with the chemistry of mops and sprays) (M8)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/effects/decals/cleanable/ants.dm:2
-public partial class obj_effect_decal_cleanable_ants
-{
-    // tg: code/game/objects/effects/decals/cleanable/ants.dm:20
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/game/objects/effects/decals/cleanable/ants.dm:20", "vv_edit_var: admin variable editing and map saving (M10+)");
         return DmTask<object>.FromResult(default);
     }
 }
@@ -3196,19 +3007,6 @@ public partial class obj_structure_mecha_wreckage
     }
 }
 
-// tg: code/modules/projectiles/projectile.dm:8
-public partial class obj_projectile
-{
-    // tg: code/modules/projectiles/projectile.dm:862
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M7
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/projectiles/projectile.dm:862", "vv_edit_var: the admins' variable editor turning a projectile (admin tooling, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/modules/vehicles/mecha/_mecha.dm:22
 public partial class obj_vehicle_sealed_mecha
 {
@@ -3320,14 +3118,5 @@ public partial class obj_docking_port_mobile_arrivals
     {
         Dm.Deferred("code/modules/admin/verbs/adminshuttle.dm:177", "admin_fly_shuttle: the admins' fly-shuttle verb (admin tools, after M10) (M10+)");
         return DmTask.CompletedTask;
-    }
-
-    // tg: code/modules/shuttle/mobile_port/variants/arrivals.dm:222
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public override DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
-    {
-        Dm.Deferred("code/modules/shuttle/mobile_port/variants/arrivals.dm:222", "vv_edit_var: the admins' var editing of the arrivals shuttle (admin tools, after M10) (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }

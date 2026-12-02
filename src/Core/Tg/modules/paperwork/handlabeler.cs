@@ -378,3 +378,19 @@ public partial class obj_item_label : obj_item
         apply_label();
     }
 }
+
+public partial class obj_item_label
+{
+    // tg: code/modules/paperwork/handlabeler.dm:214
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "label_name"))
+        {
+            update_label_name(var_value);
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return TRUE;
+        }
+
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

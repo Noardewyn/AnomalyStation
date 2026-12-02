@@ -867,3 +867,33 @@ public partial class datum_material_container : datum
         return CONTEXTUAL_SCREENTIP_SET;
     }
 }
+
+public partial class datum_material_container
+{
+    // tg: code/datums/materials/material_container/material_container.dm:108
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object old_flags = mat_container_flags;
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "mat_container_flags") && parent != null)
+        {
+            bool had_examine = Dm.truthy(Dm.bitand(old_flags, MATCONTAINER_EXAMINE));
+            bool has_examine = Dm.truthy(Dm.bitand(mat_container_flags, MATCONTAINER_EXAMINE));
+            if (!had_examine && has_examine)
+                RegisterSignal(parent, COMSIG_ATOM_EXAMINE, nameof(on_examine));
+            else if (had_examine && !has_examine)
+                UnregisterSignal(parent, COMSIG_ATOM_EXAMINE);
+
+            bool had_no_insert = Dm.truthy(Dm.bitand(old_flags, MATCONTAINER_NO_INSERT));
+            bool has_no_insert = Dm.truthy(Dm.bitand(mat_container_flags, MATCONTAINER_NO_INSERT));
+            if (had_no_insert && !has_no_insert)
+            {
+                RegisterSignal(parent, COMSIG_ATOM_ITEM_INTERACTION, nameof(on_item_insert));
+                RegisterSignal(parent, COMSIG_ATOM_ITEM_INTERACTION_SECONDARY, nameof(on_secondary_insert));
+            }
+            else if (!had_no_insert && has_no_insert)
+                UnregisterSignal(parent, Dm.list(COMSIG_ATOM_ITEM_INTERACTION, COMSIG_ATOM_ITEM_INTERACTION_SECONDARY));
+        }
+        return dot;
+    }
+}

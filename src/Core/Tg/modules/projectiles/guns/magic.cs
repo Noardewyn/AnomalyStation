@@ -203,3 +203,19 @@ public partial class obj_item_gun_magic : obj_item_gun
         update_appearance();
     }
 }
+
+public partial class obj_item_gun_magic
+{
+    // tg: code/modules/projectiles/guns/magic.dm:167
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        switch (var_name as string)
+        {
+            case "charges":
+                await recharge_newshot();
+                break;
+        }
+        return dot;
+    }
+}

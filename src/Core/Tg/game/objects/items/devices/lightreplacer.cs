@@ -487,3 +487,37 @@ public partial class obj_effect_temp_visual_blue_firefly : obj_effect_temp_visua
         return dot;
     }
 }
+
+public partial class obj_item_lightreplacer
+{
+    // tg: code/game/objects/items/devices/lightreplacer.dm:188
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "obj_flags"))
+        {
+            update_appearance();
+        }
+        else if (Dm.eq(var_name, "uses"))
+        {
+            uses = clamp(Dm.num(var_value), 0, max_uses);
+            return TRUE;
+        }
+        else if (Dm.eq(var_name, "max_uses"))
+        {
+            if (Dm.num(var_value) <= 0)
+                return FALSE;
+            max_uses = Dm.num(var_value);
+            uses = clamp(uses, 0, max_uses);
+            return TRUE;
+        }
+        else if (Dm.eq(var_name, "bulb_shards"))
+        {
+            if (Dm.num(var_value) <= 0)
+                return FALSE;
+            add_uses(round(Dm.num(var_value) / BULB_SHARDS_REQUIRED));
+            bulb_shards = Dm.mod(var_value, BULB_SHARDS_REQUIRED);
+            return TRUE;
+        }
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

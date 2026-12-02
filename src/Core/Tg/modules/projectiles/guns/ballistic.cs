@@ -1079,3 +1079,15 @@ public partial class datum_controller_global_vars
         Dm.append(ref gvars_datum_init_order, "gun_saw_types");
     }
 }
+
+public partial class obj_item_gun_ballistic
+{
+    // tg: code/modules/projectiles/guns/ballistic.dm:256
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (System.Array.IndexOf(new[] { "suppressor_x_offset", "suppressor_y_offset", "internal_magazine", "magazine", "chambered", "empty_indicator", "sawn_off", "bolt_locked", "bolt_type" }, var_name as string) >= 0)
+            update_appearance();
+        return dot;
+    }
+}

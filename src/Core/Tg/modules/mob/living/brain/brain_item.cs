@@ -890,3 +890,15 @@ public partial class obj_item_organ_brain_abductor : obj_item_organ_brain
         Waiting.NoSleep(organ_owner.set_drugginess_if_lower(15 * SECONDS * Dm.num(metabolization_ratio) * Dm.num(seconds_per_tick)));
     }
 }
+
+public partial class obj_item_organ_brain
+{
+    // tg: code/modules/mob/living/brain/brain_item.dm:664
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "smooth_brain"))
+            update_appearance();
+        return dot;
+    }
+}

@@ -371,3 +371,15 @@ public partial class obj_item_pai_card : obj_item
         return TRUE;
     }
 }
+
+public partial class obj_item_pai_card
+{
+    // tg: code/modules/pai/card.dm:92
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "screen_image"))
+            update_appearance();
+        return dot;
+    }
+}

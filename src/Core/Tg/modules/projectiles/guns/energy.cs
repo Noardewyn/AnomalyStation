@@ -480,3 +480,21 @@ public partial class obj_item_gun_energy : obj_item_gun
         update_appearance();
     }
 }
+
+public partial class obj_item_gun_energy
+{
+    // tg: code/modules/projectiles/guns/energy.dm:331
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        switch (var_name as string)
+        {
+            case "selfcharge":
+                if (Dm.truthy(var_value))
+                    START_PROCESSING(SSobj, this);
+                else
+                    STOP_PROCESSING(SSobj, this);
+                break;
+        }
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

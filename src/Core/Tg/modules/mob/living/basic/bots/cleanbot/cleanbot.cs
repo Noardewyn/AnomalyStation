@@ -408,3 +408,15 @@ public sealed partial class TgState
     internal DmList mob_living_basic_bot_cleanbot__emagged_phrases;
     internal DmList mob_living_basic_bot_cleanbot__loc_connections;
 }
+
+public partial class mob_living_basic_bot_cleanbot
+{
+    // tg: code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:199
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "base_icon"))
+            update_appearance(UPDATE_ICON);
+        return dot;
+    }
+}

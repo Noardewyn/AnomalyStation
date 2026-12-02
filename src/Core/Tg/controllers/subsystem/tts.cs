@@ -317,3 +317,15 @@ public sealed partial class TgState
     // tg: code/controllers/subsystem/tts.dm:4  SUBSYSTEM_DEF(tts): GLOBAL_REAL(SStts, /datum/controller/subsystem/tts)
     internal datum_controller_subsystem_tts SStts;
 }
+
+public partial class datum_controller_subsystem_tts
+{
+    // tg: code/controllers/subsystem/tts.dm:57
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        // tts being enabled depends on whether it actually exists
+        if (Dm.eq("tts_enabled", var_name))
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

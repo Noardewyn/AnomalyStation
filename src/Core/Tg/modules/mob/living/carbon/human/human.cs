@@ -1185,3 +1185,20 @@ public partial class mob_living_carbon_human : mob_living_carbon
         return chest?.get_butt_sprite();
     }
 }
+
+public partial class mob_living_carbon_human : mob_living_carbon
+{
+    // tg: code/modules/mob/living/carbon/human/human.dm:717
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "mob_height"))
+            // you wanna edit this one not that one
+            var_name = "base_mob_height";
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (!Dm.truthy(dot))
+            return dot;
+        if (Dm.eq(var_name, "base_mob_height"))
+            await update_mob_height();
+        return dot;
+    }
+}

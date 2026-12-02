@@ -329,3 +329,18 @@ public partial class obj_docking_port_mobile_arrivals : obj_docking_port_mobile
         }
     }
 }
+
+public partial class obj_docking_port_mobile_arrivals
+{
+    // tg: code/modules/shuttle/mobile_port/variants/arrivals.dm:222
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        switch (var_name as string)
+        {
+            case "perma_docked":
+                SSblackbox.record_feedback("nested tally", "admin_secrets_fun_used", 1, Dm.list("arrivals shuttle", Dm.text("[]", Dm.truthy(var_value) ? "stopped" : "started")));
+                break;
+        }
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

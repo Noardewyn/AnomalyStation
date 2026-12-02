@@ -25,8 +25,6 @@
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
 /obj/machinery/door/airlock	on_magic_unlock	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/airlock	get_save_vars	M10+	deferred	admin variable editing and map saving
-/obj/machinery/door/airlock	vv_edit_var	M10+	deferred	admin variable editing and map saving
-/obj/item/lipstick	vv_edit_var	M10+	deferred	admin variable editing and map saving
 /obj/machinery/door/airlock	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/airlock	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/door/window	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
@@ -51,7 +49,6 @@
 /obj/structure/table/reinforced	add_context	M10+	deferred	examine and the context tips (not now, by the owner: D264)
 # M3 P4: the hidden infrastructure (pipes, cables, disposal pipes) is live for its undertile lines; the rest of their procs:
 /obj/machinery/atmospherics	get_save_vars	M10+	deferred	admin variable editing and map saving
-/obj/machinery/atmospherics	vv_edit_var	M10+	deferred	admin variable editing and map saving
 /obj/structure/cable	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/structure/cable	ninjadrain_charge	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
@@ -138,7 +135,6 @@
 ## M4c slice 3: item action buttons
 # The item action and the action datums the M4c items use (set_internals, toggle, toggle_spacesuit, adjust, adjust_visor,
 # adjust_style, jetpack_stabilization) and their var-only siblings are live; the procs they leave out:
-/datum/action/item_action	vv_edit_var	M10+	deferred	admin variable editing (the button icon component follows a VV edit)
 
 ## M4b: the fire extinguisher, its cabinet, the water tank, water and foam
 # The extinguisher (and its var-only subtypes), the crafted cooling spray, the water particles, the steam, the extinguisher
@@ -219,7 +215,6 @@
 /obj/machinery/power/apc	ninjadrain_charge	M10+	deferred	the space ninja's drain (antagonist gear, the parity tier after M10)
 
 ## M7 slice G1 (Meta's solars)
-/datum/controller/subsystem/sun	vv_edit_var	M10+	deferred	admin variable editing and map saving (the sun's azimuth edited in view variables moves it)
 ## M7 shocks slice (2026-10-20): the gloves turn live with the insulated ones (electrocute_mob reads their siemens_coefficient)
 /obj/item/clothing/gloves	apply_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
 /obj/item/clothing/gloves	remove_fantasy_bonuses	M10+	deferred	fantasy affixes (M10+)
@@ -230,28 +225,22 @@
 /obj/item/storage/belt	suicide_act	M10+	deferred	the suicide verb (M10+)
 
 ## M7 projectiles slice (2026-10-20, D165): the projectile base, the emitter beam and the tracer, muzzle and impact effects turn live
-/obj/projectile	vv_edit_var	M10+	deferred	the admins' variable editor turning a projectile (admin tooling, M10+)
 ## M7 power helpers (D164: the inducer, the light replacer, the rapid pipe cleaner layer)
-/obj/item/lightreplacer	vv_edit_var	M10+	deferred	admin variable editing and map saving
 
 ## M7 supermatter slice (2026-10-20, D163): the crystal, its component, the strategies, the countdown and the warp effect turn live
-/obj/effect/anomaly	vv_edit_var	M10+	deferred	the admins' variable editor making an anomaly immortal stops its countdown (admin tooling, M10+)
 ## M7 slice D172 (the pipes the rapid pipe dispenser dispenses: the pressure gate, the temperature gate, the temperature pump)
 ## M7 power monitor slice (S6, D162)
 /obj/machinery/computer	imprint_gps	M10+	deferred	the GPS tag of the circuit board (the GPS component, M10+; only the upload computers and the communications console call it)
 ## M7x slice E (batons, flashes, restraints)
 /obj/item/restraints/handcuffs	apply_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
 /obj/item/restraints/handcuffs	remove_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
-/obj/item/restraints/handcuffs/cable	vv_edit_var	M10+	deferred	admin variable editing
 ## M7x slice B (gun core, energy guns, pins, recharger)
 /obj/item/gun	animate_atom_living	M10+	deferred	the mimic that animates a gun (the mimics, M10+)
 /obj/item/gun/energy	ninjadrain_act	M10+	deferred	the ninja's power drain (antagonists, M10+)
-/obj/item/gun/energy	vv_edit_var	M10+	deferred	admin variable editing
 /obj/item/clothing/suit/armor	apply_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
 /obj/item/clothing/suit/armor	remove_fantasy_bonuses	M10+	deferred	the fantasy component (admin tooling)
 
 ## M7x slice C (ballistics: the base, revolvers, pistols, magazines)
-/obj/item/gun/ballistic	vv_edit_var	M10+	deferred	admin variable editing
 
 ## M7x slice D (shotguns, full auto, the battle rifle)
 /datum/component/scope	process	M10+	deferred	the 2D view's panning to the cursor (DV98: the first-person camera zooms by the field of view instead)
@@ -309,7 +298,6 @@
 /obj/docking_port/mobile/emergency	admin_fly_shuttle	M10+	deferred	the admins' fly-shuttle verb (admin tools, after M10)
 /obj/docking_port/mobile/emergency	ShuttleDBStuff	M10+	deferred	the round's shuttle name in the database (the statistics, M10+)
 /obj/docking_port/mobile/arrivals	admin_fly_shuttle	M10+	deferred	the admins' fly-shuttle verb (admin tools, after M10)
-/obj/docking_port/mobile/arrivals	vv_edit_var	M10+	deferred	the admins' var editing of the arrivals shuttle (admin tools, after M10)
 /turf/closed/wall/mineral/titanium	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/computer/communications	send_cross_comms_message	M10+	deferred	the cross-server messages (no other server is configured)
 /obj/machinery/computer/communications	Topic	M10+	deferred	the admins' cross-server message links (admin tools, M10+)
@@ -376,7 +364,6 @@
 ## Gaps S2 (D291): the vending machines
 /obj/machinery/vending	ninjadrain_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /obj/machinery/vending	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/vending	vv_edit_var	M10+	deferred	admin variable editing and map saving
 
 ## Gaps J1 (D298): the clothing every job starts in
 /datum/component/toggle_icon	on_adding_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
@@ -403,7 +390,6 @@
 /datum/controller/subsystem/pathfinder	render_path_arrow	M10+	deferred	the path debugger's arrows (admin tooling)
 /datum/controller/subsystem/pathfinder	render_path_images	M10+	deferred	the path debugger's arrows (admin tooling)
 /datum/controller/subsystem/pathfinder	render_path_images_full	M10+	deferred	the path debugger's arrows (admin tooling)
-/mob/living/basic	vv_edit_var	M10+	deferred	admin variable editing
 /mob/living/basic	blob_act	M10+	deferred	the blob antagonist
 /mob/living/basic/mimic/copy	animate_atom_living	M10+	deferred	the staff of animation (magic projectiles)
 
@@ -425,10 +411,8 @@
 /obj/item/plant_analyzer	add_item_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 
 ## Gaps C2 (D298): Meta's pets
-/mob/living/basic/parrot	vv_edit_var	M10+	deferred	admin variable editing
 
 ## Gaps C3 (the bots, D298)
-/mob/living/basic/bot/cleanbot	vv_edit_var	M10+	deferred	admin variable editing
 /mob/living/basic/bot	ninjadrain_act	M10+	deferred	the ninja's draining gloves (antagonists)
 /mob/living/basic/bot/medbot	ninjadrain_act	M10+	deferred	the ninja's draining gloves (antagonists)
 /obj/item/mop	apply_fantasy_bonuses	M10+	deferred	the enchanting's fantasy component (not ported)
@@ -438,14 +422,11 @@
 /obj/item/knife/bloodletter	afterattack	the cult	deferred	the bloodletter's saw_bleed stacks (the status effect stays inert)
 /datum/component/butchering	add_item_context	M10+	deferred	the screentip of a butchering tool
 /datum/component/butchering	create_replacement_limb	M10+	deferred	butchering a person's limb (butcher_limb's replacement)
-/datum/component/mob_harvest	vv_edit_var	M10+	deferred	admin variable editing
-/mob/living/basic/sheep	vv_edit_var	M10+	deferred	admin variable editing
 /mob/living/basic/bear/butter	on_craft_completion	M10+	deferred	the crafted butter bear's brain and player
 
 ## Gaps C5 (the monkeys and Pun Pun, D298)
 /obj/structure/desk_bell	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/inhand_desk_bell	add_item_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/effect/decal/cleanable/ants	vv_edit_var	M10+	deferred	admin variable editing and map saving
 /obj/effect/dummy/phased_mob	can_blob_attack	M10+	deferred	the blob (not ported)
 
 ## Gaps J2 (D298): the jobs that could not be taken, their gear, the mime's spells, the bible and null rod, the seed's stats
@@ -484,11 +465,9 @@
 /obj/item/grenade/clusterbuster	remove_grenade_fantasy_bonuses	M10+	deferred	the fantasy affix's grenade bonus (fantasy affixes are not ported)
 
 ## Lavaland L1 (D304): the level, lava and chasms
-/datum/material_container	vv_edit_var	M10+	deferred	admin variable editing and map saving
 /obj/machinery/ore_silo	on_object_saved	M10+	deferred	the admin map export (the silo's stored sheets written as map text)
 
 ## Speech D307: text to speech on the clients (DV262)
-/datum/controller/subsystem/tts	vv_edit_var	M10+	deferred	admin variable editing (tg keeps tts_enabled from being edited)
 /datum/controller/subsystem/tts	stat_entry	M10+	deferred	the MC tab's line (the admin tools)
 /datum/controller/subsystem/tts	establish_connection_to_tts	M10+	deferred	the TTS server's voices: the clients synthesize (DV262), Initialize sets the port's voices
 /datum/controller/subsystem/tts	Shutdown	M10+	deferred	the HTTP requests in flight: none (DV262)
@@ -513,7 +492,6 @@
 /obj/item/folder/biscuit/unsealed	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/item/papercutter	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/machinery/fax	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/item/label	vv_edit_var	M10+	deferred	admin variable editing (view variables, admin tooling)
 /obj/structure/filingcabinet	attack_tk	M10+	deferred	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)
 /obj/structure/filingcabinet	attack_self_tk	M10+	deferred	a telekinetic pulling a paper out of a cabinet (telekinesis, M10+)
 /obj/structure/filingcabinet/security	attack_tk	M10+	deferred	a telekinetic pulling a rapsheet out of a cabinet (telekinesis, M10+)
@@ -535,10 +513,6 @@
 
 
 ## Syndicate A3 (D316): Dynamic, the round's mode
-/datum/dynamic_ruleset	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
-/datum/dynamic_ruleset/latejoin	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
-/datum/dynamic_tier	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
-/datum/ui_state/admin_state	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 
 ## Syndicate X2 (D316): the holoparasites and the ghosts' polls; not-translated.md section 139.
 /atom/movable/screen/alert/poll_alert	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
@@ -565,13 +539,11 @@
 ## Syndicate G4b (D316): the guns; not-translated.md section 137.
 /obj/item/gun/magic	apply_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
 /obj/item/gun/magic	remove_fantasy_bonuses	M10+	deferred	the fantasy affixes of an item (admin and event items, M10+)
-/obj/item/gun/magic	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 /obj/item/transfer_valve	add_context	M10+	deferred	the context tips (not now, by the owner: D264)
 /obj/item/transfer_valve	add_item_context	M10+	deferred	the context tips (not now, by the owner: D264)
 
 ## Syndicate G4a (D316): the small job items; not-translated.md section 137.
 /obj/item/food/baguette	add_context	M10+	deferred	the context tips (not now, by the owner: D264)
-/obj/item/dnainjector	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 
 ## Syndicate G3d (D316): the cards and the PDA disks; not-translated.md section 136.
 /obj/item/toy/singlecard	add_context	M10+	deferred	the context tips (not now, by the owner: D264)
@@ -580,9 +552,7 @@
 
 ## Conveyors (the owner, 2026-11-04)
 /obj/machinery/conveyor	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/conveyor	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 /obj/machinery/conveyor_switch	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/conveyor_switch	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 
 ## The rest of modules/power (2026-11-05): what it calls of systems not ported yet
 /datum/team/cult	set_blood_target	M10+	deferred	the blood cult's target (the cult, not ported)
@@ -613,7 +583,6 @@
 
 ## Silicons SI1 (D326): the silicon base, laws, the law rack and the law modules.
 /obj/machinery/ai_law_rack	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
-/obj/machinery/ai_law_rack	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 
 ## Silicons SI2 (D326): cyborgs.
 /mob/living/silicon/robot	ninjadrain_act	M10+	deferred	the space ninja's drain (antagonists, after the core version)
@@ -629,13 +598,10 @@
 /datum/sprite_editor_workspace	to_icon	M10+	deferred	the NanoPaint program's image files (a workspace as an icon: the modular computers' image data is not ported)
 
 ## Silicons SI6 (D326): the pAI, its card and the ghost menu.
-/obj/item/pai_card	vv_edit_var	M10+	deferred	admin variable editing (a screen image set by VV redraws the card, M10+)
 
 ## Silicons SI6c (D326): the instruments.
-/datum/song	vv_edit_var	M10+	deferred	admin variable editing (the volume and sustain setters on a VV edit, M10+)
 
 ## Trams (the tram port, 2026-11-12): not-translated.md section 163
-/datum/transport_controller/linear/tram	vv_edit_var	M10+	deferred	admin variable editing (the variable editor is not ported, D275)
 /obj/machinery/transport	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/machinery/transport/tram_controller	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
 /obj/machinery/transport/destination_sign/indicator	add_context	M10+	deferred	the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred)
@@ -699,7 +665,6 @@
 /obj/item/soulstone	corrupt	M10+	not_translated	the cult's corruption of a soulstone and its shade (the cult, D333)
 /obj/item/soulstone	transfer_to_construct	M10+	not_translated	a shade put into a construct shell becomes a construct (the cult's and the wizard's constructs, D333)
 /obj/item/soulstone	check_menu	M10+	not_translated	the construct shell's radial menu check (the cult's and the wizard's constructs, D333)
-/datum/religion_sect/dreams	vv_edit_var	M10+	deferred	the admin's variable editor (admin tooling)
 
 ## Gaps KT1 (D339): the restaurant and the food left, not-translated.md section 246
 /obj/machinery/restaurant_portal	add_context	M10+	deferred	the context tips (screentips, not now: D291 keeps them deferred)

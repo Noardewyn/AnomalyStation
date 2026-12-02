@@ -62,3 +62,14 @@ public partial class datum_dynamic_tier : datum
         return TRUE;
     }
 }
+
+public partial class datum_dynamic_tier
+{
+    // tg: code/controllers/subsystem/dynamic/_dynamic_tier.dm:106
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "tier"))
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

@@ -119,3 +119,15 @@ public partial class datum_config_entry_number_bombcap : datum_config_entry_numb
         return dot;
     }
 }
+
+public partial class datum_config_entry_number_movedelay
+{
+    // tg: code/controllers/configuration/entries/game_options.dm:227
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.truthy(dot) && Dm.eq(var_name, "config_entry_value"))
+            await update_mob_config_movespeeds();
+        return dot;
+    }
+}

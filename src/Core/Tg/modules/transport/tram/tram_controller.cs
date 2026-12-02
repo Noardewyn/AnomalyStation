@@ -1436,3 +1436,26 @@ public partial class obj_item_wallframe_tram : obj_item_wallframe
         return await base.try_build(on_tram, user);
     }
 }
+
+public partial class datum_transport_controller_linear_tram
+{
+    // tg: code/modules/transport/tram/tram_controller.dm:144
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "tram_max_speed"))
+            set_tram_speed(tram_max_speed);
+        if (Dm.eq(var_name, "internal_movement_delay"))
+        {
+            internal_movement_delay = round(max(Dm.num(internal_movement_delay), 0.5f), 0.1f);
+            tram_max_speed = round(50 / Dm.num(internal_movement_delay), 1);
+        }
+        if (Dm.eq(var_name, "base_internal_movement_delay"))
+        {
+            base_internal_movement_delay = round(max(Dm.num(base_internal_movement_delay), 0.5f), 0.1f);
+            internal_movement_delay = max(Dm.num(internal_movement_delay), Dm.num(base_internal_movement_delay));
+            tram_max_speed = round(50 / Dm.num(internal_movement_delay), 1);
+        }
+        return dot;
+    }
+}

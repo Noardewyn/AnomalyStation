@@ -85,7 +85,7 @@ public partial class client
                 if (Dm.truthy(href_list[VV_HK_BASIC_CHANGE]))
                     await modify_variables(target as datum, target_var, 0);
                 if (Dm.truthy(href_list[VV_HK_BASIC_MASSEDIT]))
-                    Dm.Deferred("code/modules/admin/view_variables/topic_basic.dm:28", "Mass Edit (cmd_mass_modify_object_variables) comes with the next View Variables slice");
+                    await cmd_mass_modify_object_variables(target as datum, target_var);
             }
         }
         if (Dm.truthy(check_rights(R_ADMIN, FALSE)))

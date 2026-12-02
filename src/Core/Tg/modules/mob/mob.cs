@@ -2015,8 +2015,46 @@ public partial class mob : atom_movable
         return dot;
     }
 
-    // tg: code/modules/mob/mob.dm:1522  /mob/vv_edit_var(var_name, var_value): not declared, its root /datum/proc/vv_edit_var
-    // (datums/datumvars.dm, VV) is not translated (rules 13).
+    // tg: code/modules/mob/mob.dm:1522
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = null;
+        switch (var_name)
+        {
+            case "focus":
+                await set_focus(var_value as datum);
+                dot = TRUE;
+                break;
+            case "nutrition":
+                await set_nutrition(var_value);
+                dot = TRUE;
+                break;
+            case "stat":
+                await set_stat(var_value);
+                dot = TRUE;
+                break;
+        }
+
+        if (dot != null)
+        {
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return dot;
+        }
+
+        bool slowdown_edit = Dm.eq(var_name, "cached_multiplicative_slowdown");
+        object diff = null;
+        if (slowdown_edit && Dm.isnum(cached_multiplicative_slowdown) && Dm.isnum(var_value))
+        {
+            remove_movespeed_modifier(typeof(datum_movespeed_modifier_admin_varedit));
+            diff = Dm.num(var_value) - Dm.num(cached_multiplicative_slowdown);
+        }
+
+        dot = await base.vv_edit_var(var_name, var_value);
+
+        if (Dm.truthy(dot) && slowdown_edit && Dm.isnum(diff))
+            await add_or_update_variable_movespeed_modifier(typeof(datum_movespeed_modifier_admin_varedit), multiplicative_slowdown: diff);
+        return dot;
+    }
 
     /// Cleanup proc that's called when a mob loses a client, either through client destroy or logout
     /// Logout happens post client del, so we can't just copypaste this there. This keeps things clean and consistent

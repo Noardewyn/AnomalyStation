@@ -463,8 +463,21 @@ public partial class datum_controller_subsystem : datum_controller
     {
     }
 
-    // tg: code/controllers/subsystem.dm:330  vv_edit_var(var_name, var_value): not declared, its root /datum/proc/vv_edit_var
-    // (datums/datumvars.dm, VV) is not translated yet (rules 13).
+    // tg: code/controllers/subsystem.dm:330
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        switch (var_name)
+        {
+            case "can_fire":
+                //this is so the subsystem doesn't rapid fire to make up missed ticks causing more lag
+                if (Dm.truthy(var_value))
+                    update_nextfire(reset_time: TRUE);
+                break;
+            case "queued_priority": //editing this breaks things.
+                return FALSE;
+        }
+        return await base.vv_edit_var(var_name, var_value);
+    }
 }
 
 public sealed partial class TgState

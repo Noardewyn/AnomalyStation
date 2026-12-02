@@ -1005,3 +1005,43 @@ public partial class obj_item_circuit_component_conveyor_switch : obj_item_circu
         Waiting.Detach(on_switch_changed());
     }
 }
+
+public partial class obj_machinery_conveyor
+{
+    // tg: code/modules/recycling/conveyor.dm:143
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "id"))
+        {
+            // if "id" is varedited, update our list membership
+            conveyors_by_id_remove(id, this);
+            object dot = await base.vv_edit_var(var_name, var_value);
+            conveyors_by_id_add(id, this);
+            return dot;
+        }
+        else
+        {
+            return await base.vv_edit_var(var_name, var_value);
+        }
+    }
+}
+
+public partial class obj_machinery_conveyor_switch
+{
+    // tg: code/modules/recycling/conveyor.dm:460
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "id"))
+        {
+            // if "id" is varedited, update our list membership
+            obj_machinery_conveyor.conveyors_by_id_remove(id, this);
+            object dot = await base.vv_edit_var(var_name, var_value);
+            obj_machinery_conveyor.conveyors_by_id_add(id, this);
+            return dot;
+        }
+        else
+        {
+            return await base.vv_edit_var(var_name, var_value);
+        }
+    }
+}

@@ -187,3 +187,15 @@ public partial class obj_item_dnainjector_activator : obj_item_dnainjector
         return TRUE;
     }
 }
+
+public partial class obj_item_dnainjector
+{
+    // tg: code/game/objects/items/dna_injector.dm:43
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "used"))
+            update_appearance();
+        return dot;
+    }
+}

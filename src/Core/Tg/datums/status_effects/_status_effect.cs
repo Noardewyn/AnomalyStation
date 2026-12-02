@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M2 P1 (the living core): the whole file is translated except vv_edit_var (:218, View Variables, rules 13).
+// M2 P1 (the living core): the whole file is translated.
 
 /// Status effects are used to apply temporary or permanent effects to mobs.
 /// This file contains their code, plus code for applying and removing them.
@@ -336,7 +336,23 @@ public partial class datum_status_effect : datum
         return;
     }
 
-    // tg: code/datums/status_effects/_status_effect.dm:218  /datum/status_effect/vv_edit_var: View Variables, not translated (rules 13).
+    // tg: code/datums/status_effects/_status_effect.dm:218
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (!Dm.truthy(dot))
+            return dot;
+        if (Dm.eq(var_name, "duration"))
+        {
+            if (Dm.eq(var_value, INFINITY))
+                duration = STATUS_EFFECT_PERMANENT;
+            update_shown_duration();
+        }
+
+        if (Dm.eq(var_name, "show_duration"))
+            update_shown_duration();
+        return dot;
+    }
 
     /// Stops ticking. Entirely stops processing if the effect is permanent.
     // tg: code/datums/status_effects/_status_effect.dm:231

@@ -76,3 +76,15 @@ public static partial class GlobalProcs
 {
     public static ref datum_controller_subsystem_sun SSsun => ref TgState.Current.SSsun;
 }
+
+public partial class datum_controller_subsystem_sun
+{
+    // tg: code/controllers/subsystem/sun.dm:28
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = await base.vv_edit_var(var_name, var_value);
+        if (Dm.eq(var_name, "azimuth"))
+            complete_movement();
+        return dot;
+    }
+}

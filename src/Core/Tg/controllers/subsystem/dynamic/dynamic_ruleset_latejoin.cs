@@ -129,3 +129,14 @@ public partial class datum_dynamic_ruleset_latejoin_changeling : datum_dynamic_r
         await candidate.add_antag_datum(typeof(datum_antagonist_changeling));
     }
 }
+
+public partial class datum_dynamic_ruleset_latejoin
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_latejoin.dm:11
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (Dm.eq(var_name, "min_antag_cap") || Dm.eq(var_name, "max_antag_cap"))
+            return FALSE;
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

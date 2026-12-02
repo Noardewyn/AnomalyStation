@@ -591,8 +591,81 @@ public partial class atom_movable : atom
         return destination; //used by some child types checks and zMove()
     }
 
-    // tg: code/game/atoms_movable.dm:473  /atom/movable/vv_edit_var: not declared. View variables are admin tooling
-    // (M10, rules 13), and the root /datum/proc/vv_edit_var (datums/datumvars.dm:16) is not declared yet.
+    // tg: code/game/atoms_movable.dm:473
+    // step_x, step_y, step_size, bounds and the bound_* vars are BYOND's pixel movement, which the port does not have; their
+    // checks stay so an edit of those names is refused as in tg.
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        object dot = null;
+        string name = var_name as string;
+        if (name is "step_x" or "step_y" or "step_size" or "bounds")
+            return FALSE; //PLEASE no.
+        if (name is "bound_x" or "bound_y" or "bound_width" or "bound_height" && Dm.mod(var_value, ICON_SIZE_ALL) != 0)
+            return FALSE;
+        if (name is "bound_width" or "bound_height" && !Dm.truthy(var_value))
+            return FALSE;
+
+        switch (name)
+        {
+            case "x":
+            {
+                turf current_turf = locate(Dm.num(var_value), y, z);
+                if (current_turf != null)
+                {
+                    await admin_teleport(current_turf);
+                    return TRUE;
+                }
+                return FALSE;
+            }
+            case "y":
+            {
+                turf T = locate(x, Dm.num(var_value), z);
+                if (T != null)
+                {
+                    await admin_teleport(T);
+                    return TRUE;
+                }
+                return FALSE;
+            }
+            case "z":
+            {
+                turf T = locate(x, y, Dm.num(var_value));
+                if (T != null)
+                {
+                    await admin_teleport(T);
+                    return TRUE;
+                }
+                return FALSE;
+            }
+            case "loc":
+                if (isatom(var_value) || var_value == null)
+                {
+                    await admin_teleport(var_value as atom);
+                    return TRUE;
+                }
+                return FALSE;
+            case "anchored":
+                await set_anchored(var_value);
+                dot = TRUE;
+                break;
+            case "pulledby":
+                set_pulledby(var_value);
+                dot = TRUE;
+                break;
+            case "glide_size":
+                set_glide_size(Dm.num(var_value));
+                dot = TRUE;
+                break;
+        }
+
+        if (dot != null)
+        {
+            datum_flags = Dm.bitor(datum_flags, DF_VAR_EDITED);
+            return dot;
+        }
+
+        return await base.vv_edit_var(var_name, var_value);
+    }
 
     // tg: code/game/atoms_movable.dm:525
     public virtual async DmTask<object> start_pulling(atom_movable pulled_atom = null, object state = null, object force = null, float? supress_message = null)

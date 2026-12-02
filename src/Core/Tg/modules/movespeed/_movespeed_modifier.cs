@@ -342,3 +342,15 @@ public static partial class GlobalProcs
         return dot;
     }
 }
+
+public partial class datum_movespeed_modifier
+{
+    // tg: code/modules/movespeed/_movespeed_modifier.dm:56
+    public override async DmTask<object> vv_edit_var(object var_name = null, object var_value = null)
+    {
+        if (GLOB.movespeed_modification_cache[type] == this)
+            return FALSE;
+
+        return await base.vv_edit_var(var_name, var_value);
+    }
+}

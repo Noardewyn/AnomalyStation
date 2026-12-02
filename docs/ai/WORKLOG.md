@@ -12,6 +12,23 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-02 — D358: the admin tools campaign, slice AD2b (View Variables edits and Mass Edit)
+
+- **Done:** every tg `vv_edit_var` override whose type is ported: the core ones (atom with its light setters, movable with
+  `admin_teleport` for x/y/z/loc, obj, turf, machinery, mind, subsystem, mob, living, carbon, human, observer, status_effect),
+  the 35 generated LivePartial stubs that dropped the edit, and 16 hand-written types that had none (configuration, blackbox,
+  dbcore, ticker, armor, callproc, language, brain, movespeed_modifier, bodyparts, tgui_window...). `admin_teleport`
+  (`modules/admin/verbs/adminjump.cs`). Mass Edit (`mass_edit_variables.dm` whole; tg's `!new_value == null` is always
+  false, kept as `!class`). The spin prompts no longer round.
+- **Not ported:** `/area` (its base lighting is not ported); overrides of types that exist only as generated skeletons (title,
+  awards, SDQL, lua, revenant, voidwalker, mod core...); blackbox `Seal()` (Deferred).
+- **Delegated:** the stubs and the long tail (general-purpose, sonnet): checked by the build, the regen and contract tests and a
+  spot-check against tg. Review (opus): fixed the item action's return value and ported the Transform Mod action (matrix
+  ops are ported); /area is listed in not-translated.md. Also: the client export build missed `using System.Linq` (AD1).
+- **Tests:** `ViewVariablesGameplayTests` gains an x edit that teleports the mob and a Mass Edit of two crowbars' names.
+- **Next, AD2c:** View Tags (tg's `tag.dm` HTML panel becomes a client window, as DV799), the header links of topic.dm
+  (rename, rotate, adjust damage, item tweaks). Then the AD1 leftovers and AD3. Not checked: the windows in the real Godot client.
+
 ## 2026-12-02 — D358: the admin tools campaign, slice AD2a (View Variables)
 
 - **Done:** tg's View Variables in `modules/admin/view_variables/` (view_variables, debug_variables, topic, topic_basic,
@@ -28,13 +45,14 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   replacing turf.
 - **Tests:** `Integration/ViewVariablesGameplayTests` (open, sorted rows, edit through tg's text prompt, mark, tag, links, a
   moderator without +VAREDIT, list nulls/dupes, delete with confirmation, the guards), `Client/Tgui/ViewVariablesTests`.
-- **Next, AD2b (the review's open findings):** about 37 generated `vv_edit_var` stubs in `Generated/LivePartial/*.g.cs`
+- **Then AD2b (the review's open findings, done):** about 37 generated `vv_edit_var` stubs in `Generated/LivePartial/*.g.cs`
   (basic mobs, atmos machinery, vending, guns, SSsun, SStts...) return null without calling `..()`: an edit there fails but
   is logged as done; translate them (most are `. = ..()` plus a setter). The core `vv_edit_var` overrides are missing
   (`/atom` atom_vv.dm:214, `/atom/movable`, `/obj`, `/turf` with its x/y/z guard, `/obj/machinery`, `/datum/mind`,
   `/datum/controller/subsystem`): edits of opacity, lights, colour and positions write the raw field. atom_vv.cs's spin
   prompts round (use the unrounded number prompt). Then Mass Edit (`mass_edit_variables.dm`), View Tags, the header links of
   topic.dm (rename, rotate, adjust damage, item tweaks). Not checked: the window in the real Godot client.
+
 
 ## 2026-12-02 — D358: the admin tools campaign, slice AD1 (the verb registry)
 

@@ -1004,7 +1004,6 @@ table's rest in `tables_racks.dm`), the `soft_landing` element and `get_icon_dim
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/game/objects/structures/beds_chairs/bed.dm:208`, `:211`, `tables_racks.dm:1325` | the medical bed's brakes and the linked operating table's emissive appearances (DV12) | a braked medical bed, a linked table with a patient | with DV12 | `bed.cs`, `tables_racks.cs` |
-| `code/modules/vehicles/wheelchair.dm`, `code/datums/components/riding/` | the wheelchair and the riding component (`COMSIG_MOVABLE_PREBUCKLE` has no listener): Meta maps no wheelchair; its janicart and secway are ridden vehicles, inert | none on Meta | M9 (riding) | (none) |
 | `code/game/objects/structures/beds_chairs/chair.dm:335`, `:374` | the stools' sitter offsets (`add_offsets` z 4, the bar stool's 7) reach the client as the mob's `pixel_z`, which the client draws only while an `animate` chain plays (a mob's resting `pixel_z` is not drawn, as the elevation's); a lying body on a bed or table is drawn on its top instead (DV127) | a mob sitting on a stool | with the client's resting offsets | `godot/scripts/EntityLayer.cs` |
 | `code/modules/mob/living/carbon/human/human.dm:874` | the human's `mouse_buckle_handling` (piggyback, fireman carry) stays section 6's row | a grabbed mob dragged onto a human | M9 (grabs, riding) | `modules/mob/living/carbon/human/human.cs` |
 
@@ -1715,7 +1714,6 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `datums/components/riding/riding.dm`, `riding_mob.dm`, `datums/elements/ridable.dm` | riding (the owner: not now, D263): a mob loaded on a MULE is buckled to it without the rider's offset; the ED-209 cannot be ridden | a mob dropped on a MULE, a click on an ED-209 | M10+ | `mulebot/mulebot.cs`, `ed209/ed209.cs` |
 | `modules/mob/living/basic/bots/medbot/medbot.dm:478` | the nukie medbot's tactical map (the research upgrades since silicons SI3) | nuke ops | the nuke ops | `medbot/medbot.cs` |
 | `game/objects/items/mop.dm:30` | the mop's fantasy bonuses (the cleaning skill's speed and experience came with gaps SL1, section 221) | a fantasy-affixed mop | with the fantasy affixes | `game/objects/items/mop.cs` |
 | `modules/mob/living/simple_animal/bot/bot_announcement.dm:197`, `datums/actions/cooldown_action.dm:80` | the action button's maptext (a shortcut's prefix, the seconds left): the client's bar draws no maptext | a player bot's bar | M10+ | `bot_announcement.cs` |
@@ -1735,8 +1733,8 @@ Package C3 makes every bot of tg live with its controller, tree, leaves and stra
 | `controllers/subsystem/minor_mapping.dm:63`, `:108` | the flat satchels under the floor and the hull weakpoints (both types inert); the migration itself runs | round start | M10+ | `controllers/subsystem/minor_mapping.cs` |
 | `datums/components/butchering.dm` recycler, mecha, wearable | the recycler's, the mech drill's and the wearable's variants (a person's limb, the replacement limb and the neck slice are translated) | a recycler, a mech | M10+ | `datums/components/butchering.cs` |
 | `code/game/objects/items/tools/spess_knife.dm:32` | the spess knife's butchering (`/obj/item/spess_knife` is inert, with its tool switching); the other weapons' butchering is live, the cutlass's is live and the highlander claymore is section 206's row and the cult's weapons wait for the cult | the spess knife | with its package | none |
-| `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glutton`, `guardian`, `leaper`, `riding_vehicle.dm` | riding people, robots and the leaper, vehicles (the goldgrub's, the raptors' and their minigame are live since gaps LV3, section 236): each with its host (mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
-| `components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `goldgrub`, `leaper`, `raptor`, `riding_minigame.dm`, `riding_vehicle.dm` | riding people, robots and lavaland mounts, the raptors' minigame, vehicles: each with its host (mulebot's with C3; the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | C3, M10+ | `components/riding/riding_mob.cs` |
+| `components/riding/riding_mob.dm` `human`, `vatbeast`, `glutton`, `guardian`, `leaper` | riding people and the leaper (the goldgrub's, the raptors' and their minigame are live since gaps LV3, section 236; the bots' and the vehicles' since leftovers LO18, section 276): each with its host (the cyborg's came with silicons SI2); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | M10+ | `components/riding/riding_mob.cs` |
+| `components/riding/riding_mob.dm` `human`, `guardian`, `goldgrub`, `leaper`, `raptor`, `riding_minigame.dm` | riding people and lavaland mounts, the raptors' minigame: each with its host (the cyborg's came with silicons SI2; the bots' with leftovers LO18); a roughrider's sanity multiplier (no moods) is the neutral 0.9 | their hosts | M10+ | `components/riding/riding_mob.cs` |
 | `space_fauna/carp/carp.dm:232`, `:244`, `magicarp.dm`, `projectiles/projectile/magic*` | Cayenne's tacmap implant and her disk achievement (she carries the disk since leftovers LO15); the magic bolts are inert objects (a magicarp fires them, they only fly and hit) | the nuke team, a wizard | those antagonists | `space_fauna/carp/carp.cs` |
 | `modules/events/wizard/petsplosion.dm`, `magicarp.dm` | the wizard's events that bring the animals (the carp migration and the wisdom cow came with gaps E4, the vent clogs with E1a, the scrubber overflows with syndicate N1c) | the wizard's events | the wizard | none |
 
@@ -1750,7 +1748,6 @@ Beyond the list, what a monkey's body needed: `/obj/item/organ/tail` and the tai
 | `generic_behaviors/keep_playing_instrument.dm`, `play_instrument.dm`, `setup_instrument.dm` | the instruments are inert; `generic_play_instrument` only runs for a tamed monkey holding one, and then it blocks at the inert leaf | a player handing Pun Pun an instrument | music | none |
 | `modules/antagonists/syndicate_monkey/`, `_common/antag_spawner.dm:414-452`, `storage/toolboxes/weapons.dm:255` `monkeycase`, `shotgun.dm:421` | the syndicate monkey agent with its uplink, the monkey gun case (its monkeylock pin came with gaps GU1): antagonists and uplinks, none on Meta, each pulls in a host that is not live | an uplink, a science crate | antagonists | (inert) |
 | `code/modules/mob/living/carbon/human/monkey.dm:92` | the legacy `Punpun.sav` converter (tg's old format, no such file exists here) | none | never | `carbon/human/monkey.cs` |
-| `code/modules/paperwork/desk_bell.dm:196` | attaching a bell to a wheelchair (the wheelchair is inert) | a held bell on a wheelchair | vehicles | `paperwork/desk_bell.cs` |
 
 ## 112. Security and detective gear (J4, D298)
 
@@ -1784,7 +1781,7 @@ Package J2 translates the job datums and outfits that were inert (security offic
 | `code/modules/library/bibles.dm:325` | exorcising a bound haunted blade (the cult) | a bible on a haunted blade | cult | `modules/library/bibles.cs` |
 | `code/datums/elements/nullrod_core.dm:14`, `:32` | the effect_remover (runes), cult_kill_tracker and bane (spirits) components (`Dm.Deferred`; the cult and the spirits are not ported) | every null rod at init | cult | `datums/elements/nullrod_core.cs` |
 | `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm` | the variants' alternative_sharpness (the right-click's pointy attack), butchering, walking_aid, spirit_holding, kneejerk, prosthetic_icon and `make_item_prosthetic`, chemical_transfer | the variant's init | their own components | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
-| `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5` | the menu's non-rod variants stay inert items: the carp-sie plush, the divine bow, the vorpal scythe's shard, the holy skateboard, the hanzo katana, the energy sword rods | picking one from the menu | plushes, bows, cyberimps, skateboards, belts, energy weapons | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
+| `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5` | the menu's non-rod variants stay inert items: the carp-sie plush, the divine bow, the vorpal scythe's shard, the hanzo katana, the energy sword rods | picking one from the menu | plushes, bows, cyberimps, belts, energy weapons | `modules/jobs/job_types/chaplain/chaplain_nullrod.cs` |
 | `code/modules/jobs/job_types/prisoner.dm:77` | the prison tattoos (`Dm.Deferred`; the tattoo kit and SSpersistence's art; the record's mugshot came with gaps SC2) | a prisoner joining | art | `modules/jobs/job_types/prisoner.cs` |
 | `code/modules/paperwork/stamps.dm:22` | `get_writing_implement_details`: the stamp's sheet class is the icon state; the PaperSheet window draws it from bureaucracy.dmi's `paper_<state>` impression, not tg's large stamp PNGs (DV44, DV300 proposed) | stamping a paper | DV300 | `modules/paperwork/stamps.cs` |
 | `tgui/.../MarkdownViewer.tsx` | the book's window draws its markdown as source text (the kit has no html node) | reading a book | the kit | `godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs` |
@@ -2310,7 +2307,6 @@ criminal check counts a missing record as wanted), and the mode button of the ma
 | live-partial rows of section "Syndicate G4a" | the DNA injector's `vv_edit_var` (the variable editor, D275; the baguette's screentips are translated, leftovers LO3) | an admin's var edit | M10+ | the generated stubs |
 | live-partial rows of section "Syndicate G4b" | the fantasy affixes of the magic guns (the reagent gun's came with gaps GU1), the magic gun's `vv_edit_var` (the variable editor, D275); the transfer valve's screentips are translated (leftovers LO3) | an admin's var edit or event item | M10+ | the generated stubs |
 | `pneumatic_cannon.dm:86` | the pie cannon's hold-to-fire (`CanItemAutoclick` is translated, but the host sends no mouse down, so tg's autoclick never starts): it fires one pie per click | holding the trigger | the autoclick (full-auto weapons) | `pneumatic_cannon.cs` |
-| `transfer_valve.dm:96` | the wheelchair bomb (the valve attached to a wheelchair; wheelchairs are vehicles; `Dm.Deferred`) | the valve used on a wheelchair | the vehicles | `transfer_valve.cs` |
 | `transfer_valve.dm:276` | a heretic's cosmic field that keeps the valve shut (`GLOB.active_cosmic_fields` not declared; `Dm.Deferred`, as the grenade's) | opening the valve near one | the heretics (antagonists) | `transfer_valve.cs` |
 | `his_grace.dm:316` | the ascension achievement (`give_award`, the achievements) (`Dm.Deferred`; the ghosts' alert of an awakened His Grace since gaps E1a) | His 25th soul | the achievements | `his_grace.cs` |
 | `supplypod.dm:385` | the gondola style's pod mob (`/mob/living/basic/pet/gondola/gondolapod` is inert; only the admins' pod launcher picks the style; `Dm.NotTranslated`) | an admin's gondola pod | the admin pod launcher (M10+) | `supplypod.cs` |
@@ -2767,7 +2763,6 @@ every mutation type (DV25 left it). The DNA infuser and its organ sets are their
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `instability_meltdown.dm:27` | the paraplegic meltdown's wheelchair (its trauma came with gaps B1; the corgi, crab, slime and organ meltdowns came with leftovers LO16, the petrified statue of `:129` with gaps ST5, `slow_psykerize` with gaps CH1, the skeleton species of `:149` with gaps EX1) (a `Dm.Deferred` leaf) | a DNA meltdown at full instability | the ridden vehicles (leftovers LO18) | `datums/instability_meltdown.cs` |
 | `farsight.dm:45`, `:50` | the farsight's wider view (`client.view_size`, `Dm.Deferred` leaves) | casting farsight | the client's view size | `datums/mutations/farsight.cs` |
 | `hulk.dm:97-251` | the hulk's tail swing (`check_swing`, `setup_swing`, `swing_loop`, `finish_swing`): based on Goonstation's wrestling swing, not taken (D80); declared with not-translated bodies and never registered | — | — (D80) | `datums/mutations/hulk.cs` |
 | `touch/_touch.dm:311` | the spicy handshake achievement (`Dm.Deferred` leaf) | a shock touch on a handshake | the achievements (M10) | `modules/spells/spell_types/touch/_touch.cs` |
@@ -3128,7 +3123,7 @@ reboot.
 | `job_traits.dm:180` | `GLOB.triple_ai_controller`: the AI triumvirate's admin verb (`admin/verbs/ai_triumvirate.dm`) is not ported, so the human AI keeps one position | the human AI trait | the admin tools | `job_traits.cs` |
 | `__DEFINES/mood.dm:109` (`landmarks.dm:577`, `:584`) | the teetotal and bibulous personalities at a hangover spawn (not ported: nobody has one); the hangover's drunkenness and drugginess are tg's since gaps RG1 | a join at a hangover spawn | the personalities (owner-deferred) | `landmarks.cs` |
 | `wallets.dm:79`, `:83` | the wallet's flattened picture in the examine line (`getFlatIcon`, `icon2html`: the chat icons, as the ID card's) | examining a wallet | the chat icons | `wallets.cs` |
-| (the traits' gear) | the gimmick assistants' skater's skateboard and rollerskater's wheelys (the scooters and skateboards, LO18) and the magician's wand of nothing (the wands, 4: wizard) are inert and arrive as props; the rest of the traits' gear is live (LO14 recount) | the traits | each item's mechanic | (generated, inert) |
+| (the traits' gear) | the magician's wand of nothing (the wands, 4: wizard) is inert and arrives as a prop; the rest of the traits' gear is live (LO14 recount; the skater's skateboard and the rollerskater's roller skates since leftovers LO18) | the traits | each item's mechanic | (generated, inert) |
 ## 186. The round end's commendations and credits (gaps R5, D327)
 
 Translated whole: `__HELPERS/hearted.dm` (`poll_hearts`, `handle_hearts`, `query_heart`, `receive_heart`), `client/adjust_heart`
@@ -3303,7 +3298,7 @@ Translated whole: `structures/janitor.dm`, `suits/wetfloor.dm`, `vehicles/ridden
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `riding/riding_vehicle.dm:110-541` (but `:355-377`, the secway's, gaps SE1, and `:143-171`, the lava and dragon boats', gaps LV5) | the other vehicles' riding (the ATV, scooters, skateboards and hoverboards, wheelchairs, the speedbike, the bone bike, the lasso's goliath, the stake...) | riding those vehicles | with the vehicles (`modules/vehicles`) | `datums/components/riding/riding_vehicle.cs` |
+| `riding/riding_vehicle.dm:400-442` | the speedwagon's riding (the rest of the file is live: the secway's with gaps SE1, the lava and dragon boats' with gaps LV5, the others with leftovers LO18) | riding the admin speedwagon | with the cars (the clown car) | `datums/components/riding/riding_vehicle.cs` |
 | `janitor.dm:121`, `:125`, `:127` | the cart's examine lines' chat icons (`icon2html`): the 3D client's chat is text | examining a loaded cart | the chat icons | `game/objects/structures/janitor.cs` |
 
 
@@ -3527,7 +3522,6 @@ pins, the salesman's glasses) are live since gaps MS1 (section 227).
 | `clothing/chameleon/` (`chameleon.dm`, `chameleon_drone.dm`, `generic_chameleon_clothing.dm`) and every `*/chameleon` subtype | the chameleon kit: the disguise action that copies a chosen item's look, the EMP's random look, the drone's chameleon projector; traitor gear | the syndicate uplink's chameleon kit | with the traitors (D333: the antagonists are the xenomorphs alone) | (none yet) |
 | `neck/collar_bomb.dm` | the collar bomb and its button: its wires (`/datum/wires/collar_bomb`) are inert, and so the type with its cuffable item element (the element is live) | the uplink's collar bomb kit | with the traitors (D333) and the wire hacking | (none yet) |
 | `clothing/outfits/` (`standard.dm`, `ert.dm`, `vv_outfit.dm`, `vr.dm`) | the admin outfits, the ERT outfits, the outfit made from a mob's variables and the virtual reality outfits: no live job needs one | an admin's select-equipment, the ERT | with the admin tools and the ERT | (none yet) |
-| `shoes/wheelys.dm` | the wheelys and the rollerskates: their skateboard vehicle (`/obj/vehicle/ridden/scooter/skateboard/wheelys`) and the riding component are inert | the wheelys' item action | with the vehicles and riding | (none yet) |
 | `clothing.dm:545` | `generate_female_clothing` (`GLOB.female_clothing_icons`, the female cut of a jumpsuit, `wear_female_version` deferred, DV-F1a) | a woman's jumpsuit drawn | the 3D pass of the bodies (C2) | `modules/clothing/clothing.cs` |
 
 ## 210. Buildable structures and the gym (gaps ST4, D333)
@@ -3733,7 +3727,6 @@ ring of `effects/temporary_visuals/miscellaneous.dm` and `_globalvars/lists/engi
 `tool_to_image`). Section 182's carp sampler row and section 216's debug items row are this section's now. The flaming slash's text
 explosion cause made `explosion`'s, `explode`'s and `propagate_blastwave`'s `explosion_cause` an `object` (translation-rules Appendix
 A). MetaStation's two flatpacked flatpackers, its lead-acid battery, its vault piggy bank and its bust are live. Leaves:
-| `skateboards.dm:17` | the skateboard's `attack_self`: the board put on its wheels as an `/obj/vehicle/ridden/scooter/skateboard` (improvised, pro, hoverboard, admin and holy kinds) with its user buckled on it; so the six boards stay inert, and the holy skateboard's translated `Initialize` (its null rod core) waits for them too | a skateboard used in hand; the chaplain's holy skateboard | the vehicles (`modules/vehicles/scooter.dm`, with their riding, section 4201's row) | `game/objects/items/skateboards.cs` (PARTIAL) |
 | `piggy_bank.dm:47`, `:64`, `:98` | `SSpersistence.load_piggy_bank`, `save_piggy_bank` (from the round-end callback) and `queued_broken_piggy_ids` (`Dm.Deferred`): the museum's and the vault's money kept between rounds, a broken one starting empty; each round they start with their initial money | the museum and vault piggy banks | persistence (owner-deferred, D333) | `game/objects/items/piggy_bank.cs` |
 | `dna_probe.dm:189-193` | the carp DNA sampler's self-mutation (`Dm.NotTranslated` after its fifteen seconds): its user turned into a raging space dragon (`change_mob_type`, the anger glow, `dragon_rage`, the Lifesign Alert), the sampler deleted | an admin-made carp sampler used in hand with carp DNA | the antagonists (D333), with the space dragon | `game/objects/items/dna_probe.cs` |
 
@@ -4489,7 +4482,7 @@ draw as an argument `update_use_power` ignores, the firepit's `Initialize` toggl
 | `cult/runes.dm`, `cult/cult_items.dm`, `cult/cult_structure_pylon.dm` | the cult altar ruin's Nar'Sie rune, cult blade and dagger, veil shifter and pylon are inert | the cult altar ruin | the cult (antagonist-only, D333) | (inert) |
 | `abductor/machinery/`, `abductor/abductor_structures.dm`, `abductor/equipment/gear/abductor_items.dm:284` | the crashed UFO's experiment machine, gland dispenser, pad, operating table and guide are inert | the UFO crash ruin | the abductors (antagonist-only, D333) | (inert) |
 | `wizard/equipment/artefact.dm:29`, `guns/magic/staff.dm`, `items/dice.dm:279`, `machinery/wishgranter.dm` | the veal render, the staff of the honk, the one-use die of fate (greed's bag of money gives one) and the wish granter (its wish makes an antagonist) are inert | the clown biodome, greed's slot machine, the cube ruin | the wizard and the wish granter's antagonist (D333) | (inert) |
-| `computer/arcade/battle.dm`, `orion.dm`, `slotmachine.dm:736`, `cards/deck/cas.dm`, `items/skateboards.dm:17`, `holodeck/items.dm:61` | the arcade cabinets, the syndicate slot machine, the Cards Against Spess decks, the hoverboard and the dodgeball are inert | the syndicate base, the golem ship, the beach biodome | recreation (gaps RC1), the holodeck | (inert) |
+| `computer/arcade/battle.dm`, `orion.dm`, `slotmachine.dm:736`, `cards/deck/cas.dm`, `holodeck/items.dm:61` | the arcade cabinets, the syndicate slot machine, the Cards Against Spess decks and the dodgeball are inert | the syndicate base, the golem ship, the beach biodome | recreation (gaps RC1), the holodeck | (inert) |
 | `game/machinery/sleepers.dm` | the syndicate base's and the survival pod ruin's sleepers are inert (D216: the sleeper is not ported, as MetaStation maps none; the ruins do) | the syndicate base, the survival pod ruin | an owner question (D216) | (inert) |
 | `spawners/message_in_a_bottle.dm` | the beach's message in a bottle reads the persistent messages | the beach biodome | persistence (D332, owner-deferred) | (inert) |
 | `cursed_slot_machine.dm:55`, `surface.dm:20` | the slot machine's screen glow (DV12) and the dead god's see-through (DV499) | always | DV12, DV499 | `cursed_slot_machine.cs`, `surface.cs` |
@@ -4518,7 +4511,7 @@ parent twice; the ice cream order's flavour list grows with every order; the cra
 | `job_types/cook.dm:56`, `bartender.dm:38` | the cook's and bartender's tourist scores from their venue's income (`award_service`, live-partial rows of gaps J2) | the round end | the achievements (D332) | (live-partial) |
 | the restaurant's 3D models | the portal, the robot customers, the seat holosign and the thought bubble keep tg's sprites until their models (required-models.md) | always | the models | `godot/assets/models/models.json` |
 ## 247. Recreation: the holodeck, the arcade, the slots, the roulette and the cards (gaps RC1, D339)
-Live: `modules/holodeck/` whole but the holographic skateboard (the computer with its program list, its loading of tg's 29 converted
+Live: `modules/holodeck/` whole (the holographic skateboard since leftovers LO18; the computer with its program list, its loading of tg's 29 converted
 programs from `maps/templates/` with the cooldown, the derezzing of what leaves the holodeck, the safeties' stamina damage, the emag's
 dangerous programs, the floor check and its overload, the emergency shutdown, the EMP and the explosions, and the Holodeck window; the
 holodeck area's power procs; the effects' deck, sparks, random book and the animal spawners with their holographic nature; the
@@ -4542,7 +4535,6 @@ game-over screen; its `remove_crewmember` removes from the settlers list it iter
 second argument to `give_payout`, which takes one; `datum_card`'s numbers are text in set one and numbers in set two. Left:
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `holodeck/items.dm:167-173` | the holographic skateboard's `pick_up_board` (the skateboards of `scooter.dm` are not translated): the skate park's board is inert | the skate park program | the scooters and skateboards (vehicles) | (generated) |
 | `arcade/_arcade.dm:90`, `orion.dm:132` | the pulse rifle prize's and the Orion Trail gamer's achievements (`give_award`, `Dm.Deferred`) | a prize; reporting a killer | the achievements (D332) | `arcade/_arcade.cs`, `arcade/orion.cs` |
 | `tcg.dm:65`, `:69`, `tcg_machines.dm:189` | the card's picture in its examine line (`icon2html` of `getFlatIcon`, `Dm.Deferred`) | examining a card or summon | the chat icons (M10+) | `tcg/tcg.cs`, `tcg/tcg_machines.cs` |
 | `tcgsetup.dm:154-185` | `check_card_datums`, the admins' check of every card's vars against their defaults (`vars`, rules 10.7; `Dm.NotTranslated`) | an admin's card check | never (rules 10.7) | `controllers/subsystem/tcgsetup.cs` |
@@ -4616,7 +4608,7 @@ admin spawns them, and the marine engineer's ERT outfit (inert, with the ERT) ca
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `veteran_advisor.dm:57`, `negative_quirks/paraplegic.dm`, `quirks/_quirk.dm`, `mob/living/status_procs.dm:458`, `vehicles/wheelchair.dm` | the veteran's paraplegic quirk (`Dm.Deferred`): the quirk datum's procs, `add_quirk`, the paraplegic quirk with its trauma and `put_in_wheelchair`, and the wheelchair (the vehicle, its folded item and its riding are inert), so the veteran walks | the veteran's spawn | the quirks (owner-deferred, D333, D339) | `modules/jobs/job_types/station_trait/veteran_advisor.cs` |
+| `veteran_advisor.dm:57`, `negative_quirks/paraplegic.dm`, `quirks/_quirk.dm`, `mob/living/status_procs.dm:458`, `vehicles/wheelchair.dm` | the veteran's paraplegic quirk (`Dm.Deferred`): the quirk datum's procs, `add_quirk`, the paraplegic quirk with its trauma (`put_in_wheelchair` and the wheelchairs are live since leftovers LO18), so the veteran walks | the veteran's spawn | the quirks (owner-deferred, D333, D339) | `modules/jobs/job_types/station_trait/veteran_advisor.cs` |
 | `awaymissions/mission_code/heretic/naval_cannon.dm:33` | the heretic away mission's naval cannon is live (a var-only deployable turret); its 40 mm shell's `on_hit` explosion (`/obj/projectile/bullet/mm40`, inert) waits with the mission | the away mission's cannon | the away missions | (generated) |
 ## 250. The fish (gaps FI1, D339)
 Live: `fishing/fish/` whole (`_fish.dm`: the fish item with its size and weight and their force, health, hunger, feeding and
@@ -4825,7 +4817,6 @@ knell (`chaplain_vorpal_scythe.dm`). The psyker's psychic wall was live already 
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5`, `game/objects/items/skateboards.dm:50` | the holy skateboard form stays inert: it is a skateboard (`/obj/item/melee/skateboard`'s `attack_self` puts it on its wheels as the hoverboard `holyboarded`, ridden with flight and anti-magic), and the skateboards and their riding are inert | picking it from the menu | the skateboards (leftovers LO18) | `game/objects/items/skateboards.cs` |
 ## 272. Station life and cargo left (leftovers LO14, D358)
 LO14 translated the radioactive nebula's system (`SSradioactive_nebula`, `radioactive_exposure`, the spawn immunity, the nebula
 shielders and the care package's emergency shielder), Ian's extra lives (`multiple_lives`), the cybernetic revolution's organs,
@@ -4836,3 +4827,16 @@ with the cargo shuttle's flaps landmarks, the RCD's ore silo link, the flat satc
 consistent human's name. DEVIATION(DV850): a world without a station map does not stock the wardrobe. DEVIATION(DV851): the
 Flatpacker window draws the board's machine from its icon and state.
 | `controllers/subsystem/wardrobe.dm:327`, `:392` | `speed_test` and `cmp_wardrobe_performance`: an admin's measure of the wardrobe's costs in a `browse()` window | an admin's debug call | 2: admin: debugging tools | `controllers/subsystem/wardrobe.cs` |
+
+## 276. Vehicles and riding left (leftovers LO18, D358)
+LO18 translated the wheelchairs (`wheelchair.dm`, `motorized_wheelchair.dm`, their riding components in `riding_vehicle.dm` and the
+bell's action), the bell and the TTV attached to one, the paraplegic meltdown's chair and `put_in_wheelchair` (the cerulean's job
+outfit); then the scooter and the skateboards (`scooter.dm`, `skateboards.dm`, `shoes/wheelys.dm`, their riding components, the
+ollie and the kickflip of `vehicle_actions.dm`, the holodeck's skate park board), which makes the holy skateboard, the station
+traits' skater gear and the hoverboard live; then the bicycle (`bicycle.dm`, which the tesla's and the supermatter's zaps fry), the
+speedbike (`speedbike.dm`), the golf cart with its bed, kit and key (`cars/golfcart/`), their riding components, and the MULE's and
+the ED-209's riding components (`riding_mob.dm` `mulebot`, `ed_bot`, `ed_bot/nukie`), which close the two bots' deferred sites.
+| tg site | What is left | Reached by | Milestone | Mirror file |
+|---|---|---|---|---|
+| `negative_quirks/paraplegic.dm:50` | `put_in_wheelchair`'s gold chair for a client with 5,000 hardcore random points (`get_award_status`): the achievements are not ported, so the chair is always the plain one | a high-score player put in a wheelchair | the achievements (D332) | `datums/quirks/negative_quirks/paraplegic.cs` |
+| `vehicles/vehicle_actions.dm:377` | the ollie's tram surfer achievement (`give_award`) for a grind that starts on a tram rail: the achievements are not ported, so the grind goes on without it | an ollie from a tram rail onto a table or rail | the achievements (D332) | `modules/vehicles/vehicle_actions.cs` |

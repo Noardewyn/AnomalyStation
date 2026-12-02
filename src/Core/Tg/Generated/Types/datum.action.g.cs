@@ -1914,9 +1914,9 @@ public partial class datum_action_vehicle_ridden : datum_action_vehicle
 [DmPath("/datum/action/vehicle/ridden/wheelchair"), DmGeneratedOnly]
 public partial class datum_action_vehicle_ridden_wheelchair : datum_action_vehicle_ridden { }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:334
-[DmPath("/datum/action/vehicle/ridden/wheelchair/bell"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_ridden_wheelchair_bell : datum_action_vehicle_ridden_wheelchair
+// tg: code/modules/vehicles/vehicle_actions.dm:334 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/ridden/wheelchair/bell")]
+public partial class datum_action_vehicle_ridden_wheelchair_bell
 {
     public object bell_cooldown; // tg: code/modules/vehicles/vehicle_actions.dm:339
 
@@ -1939,9 +1939,9 @@ public partial class datum_action_vehicle_ridden_scooter : datum_action_vehicle_
 [DmPath("/datum/action/vehicle/ridden/scooter/skateboard"), DmGeneratedOnly]
 public partial class datum_action_vehicle_ridden_scooter_skateboard : datum_action_vehicle_ridden_scooter { }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:352
-[DmPath("/datum/action/vehicle/ridden/scooter/skateboard/ollie"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_ridden_scooter_skateboard_ollie : datum_action_vehicle_ridden_scooter_skateboard
+// tg: code/modules/vehicles/vehicle_actions.dm:352 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/ridden/scooter/skateboard/ollie")]
+public partial class datum_action_vehicle_ridden_scooter_skateboard_ollie
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:352
     public datum_action_vehicle_ridden_scooter_skateboard_ollie()
@@ -1953,9 +1953,9 @@ public partial class datum_action_vehicle_ridden_scooter_skateboard_ollie : datu
     }
 }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:397
-[DmPath("/datum/action/vehicle/ridden/scooter/skateboard/kickflip"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_ridden_scooter_skateboard_kickflip : datum_action_vehicle_ridden_scooter_skateboard
+// tg: code/modules/vehicles/vehicle_actions.dm:397 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/ridden/scooter/skateboard/kickflip")]
+public partial class datum_action_vehicle_ridden_scooter_skateboard_kickflip
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:397
     public datum_action_vehicle_ridden_scooter_skateboard_kickflip()

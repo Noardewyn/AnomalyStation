@@ -8236,14 +8236,14 @@ type	/datum/action/vehicle/sealed/mecha/mech_search_ruins	/datum/action/vehicle/
 proc	/datum/action/vehicle/sealed/mecha/mech_search_ruins	Trigger	code/modules/vehicles/mecha/working/clarke.dm:137	clicker,trigger_flags	yes	full	proc
 type	/datum/action/vehicle/ridden	/datum/action/vehicle	code/modules/vehicles/vehicle_actions.dm:217	live	datum_action_vehicle_ridden	0	0
 type	/datum/action/vehicle/ridden/wheelchair	/datum/action/vehicle/ridden	(implied by a subtype's path)	live	datum_action_vehicle_ridden_wheelchair	0	0
-type	/datum/action/vehicle/ridden/wheelchair/bell	/datum/action/vehicle/ridden/wheelchair	code/modules/vehicles/vehicle_actions.dm:334	inert	datum_action_vehicle_ridden_wheelchair_bell	0	0
-proc	/datum/action/vehicle/ridden/wheelchair/bell	Trigger	code/modules/vehicles/vehicle_actions.dm:341	clicker,trigger_flags	no	-	proc
+type	/datum/action/vehicle/ridden/wheelchair/bell	/datum/action/vehicle/ridden/wheelchair	code/modules/vehicles/vehicle_actions.dm:334	live	datum_action_vehicle_ridden_wheelchair_bell	1	0
+proc	/datum/action/vehicle/ridden/wheelchair/bell	Trigger	code/modules/vehicles/vehicle_actions.dm:341	clicker,trigger_flags	yes	full	proc
 type	/datum/action/vehicle/ridden/scooter	/datum/action/vehicle/ridden	(implied by a subtype's path)	live	datum_action_vehicle_ridden_scooter	0	0
 type	/datum/action/vehicle/ridden/scooter/skateboard	/datum/action/vehicle/ridden/scooter	(implied by a subtype's path)	live	datum_action_vehicle_ridden_scooter_skateboard	0	0
-type	/datum/action/vehicle/ridden/scooter/skateboard/ollie	/datum/action/vehicle/ridden/scooter/skateboard	code/modules/vehicles/vehicle_actions.dm:352	inert	datum_action_vehicle_ridden_scooter_skateboard_ollie	0	0
-proc	/datum/action/vehicle/ridden/scooter/skateboard/ollie	Trigger	code/modules/vehicles/vehicle_actions.dm:357	clicker,trigger_flags	no	-	proc
-type	/datum/action/vehicle/ridden/scooter/skateboard/kickflip	/datum/action/vehicle/ridden/scooter/skateboard	code/modules/vehicles/vehicle_actions.dm:397	inert	datum_action_vehicle_ridden_scooter_skateboard_kickflip	0	0
-proc	/datum/action/vehicle/ridden/scooter/skateboard/kickflip	Trigger	code/modules/vehicles/vehicle_actions.dm:402	clicker,trigger_flags	no	-	proc
+type	/datum/action/vehicle/ridden/scooter/skateboard/ollie	/datum/action/vehicle/ridden/scooter/skateboard	code/modules/vehicles/vehicle_actions.dm:352	live	datum_action_vehicle_ridden_scooter_skateboard_ollie	1	0
+proc	/datum/action/vehicle/ridden/scooter/skateboard/ollie	Trigger	code/modules/vehicles/vehicle_actions.dm:357	clicker,trigger_flags	yes	full	proc
+type	/datum/action/vehicle/ridden/scooter/skateboard/kickflip	/datum/action/vehicle/ridden/scooter/skateboard	code/modules/vehicles/vehicle_actions.dm:397	live	datum_action_vehicle_ridden_scooter_skateboard_kickflip	1	0
+proc	/datum/action/vehicle/ridden/scooter/skateboard/kickflip	Trigger	code/modules/vehicles/vehicle_actions.dm:402	clicker,trigger_flags	yes	full	proc
 type	/datum/achievement_report	/datum	code/__HELPERS/roundend.dm:756	live	datum_achievement_report	0	0
 type	/datum/shuttle_frame	/datum	code/__HELPERS/shuttle.dm:5	inert	datum_shuttle_frame	0	0
 proc	/datum/shuttle_frame	New	code/__HELPERS/shuttle.dm:22	initial_turfs	no	-	proc
@@ -20966,9 +20966,9 @@ type	/datum/component/riding/creature/cyborg	/datum/component/riding/creature	co
 proc	/datum/component/riding/creature/cyborg	ride_check	code/datums/components/riding/riding_mob.dm:334	user,consequences	yes	full	proc
 proc	/datum/component/riding/creature/cyborg	get_rider_offsets_and_layers	code/datums/components/riding/riding_mob.dm:343	pass_index,offsetter	yes	full	proc
 proc	/datum/component/riding/creature/cyborg	get_parent_offsets_and_layers	code/datums/components/riding/riding_mob.dm:347		yes	full	proc
-type	/datum/component/riding/creature/mulebot	/datum/component/riding/creature	code/datums/components/riding/riding_mob.dm:358	inert	datum_component_riding_creature_mulebot	0	0
-proc	/datum/component/riding/creature/mulebot	get_rider_offsets_and_layers	code/datums/components/riding/riding_mob.dm:358	pass_index,offsetter	no	-	proc
-proc	/datum/component/riding/creature/mulebot	get_parent_offsets_and_layers	code/datums/components/riding/riding_mob.dm:366		no	-	proc
+type	/datum/component/riding/creature/mulebot	/datum/component/riding/creature	code/datums/components/riding/riding_mob.dm:358	live	datum_component_riding_creature_mulebot	1	0
+proc	/datum/component/riding/creature/mulebot	get_rider_offsets_and_layers	code/datums/components/riding/riding_mob.dm:358	pass_index,offsetter	yes	full	proc
+proc	/datum/component/riding/creature/mulebot	get_parent_offsets_and_layers	code/datums/components/riding/riding_mob.dm:366		yes	full	proc
 type	/datum/component/riding/creature/cow	/datum/component/riding/creature	code/datums/components/riding/riding_mob.dm:371	live	datum_component_riding_creature_cow	1	0
 proc	/datum/component/riding/creature/cow	get_rider_offsets_and_layers	code/datums/components/riding/riding_mob.dm:371	pass_index,offsetter	yes	full	proc
 proc	/datum/component/riding/creature/cow	get_parent_offsets_and_layers	code/datums/components/riding/riding_mob.dm:379		yes	full	proc
@@ -21032,12 +21032,12 @@ proc	/datum/component/riding/creature/raptor/small	get_rider_offsets_and_layers	
 type	/datum/component/riding/creature/spider	/datum/component/riding/creature	code/datums/components/riding/riding_mob.dm:790	live	datum_component_riding_creature_spider	1	0
 proc	/datum/component/riding/creature/spider	get_rider_offsets_and_layers	code/datums/components/riding/riding_mob.dm:793	pass_index,offsetter	yes	full	proc
 proc	/datum/component/riding/creature/spider	get_parent_offsets_and_layers	code/datums/components/riding/riding_mob.dm:801		yes	full	proc
-type	/datum/component/riding/creature/ed_bot	/datum/component/riding/creature	code/datums/components/riding/riding_mob.dm:811	inert	datum_component_riding_creature_ed_bot	0	0
-proc	/datum/component/riding/creature/ed_bot	get_rider_offsets_and_layers	code/datums/components/riding/riding_mob.dm:815	pass_index,offsetter	no	-	proc
-proc	/datum/component/riding/creature/ed_bot	get_parent_offsets_and_layers	code/datums/components/riding/riding_mob.dm:823		no	-	proc
-proc	/datum/component/riding/creature/ed_bot	ride_check	code/datums/components/riding/riding_mob.dm:831	rider,consequences	no	-	proc
-type	/datum/component/riding/creature/ed_bot/nukie	/datum/component/riding/creature/ed_bot	code/datums/components/riding/riding_mob.dm:842	inert	datum_component_riding_creature_ed_bot_nukie	0	0
-proc	/datum/component/riding/creature/ed_bot/nukie	ride_check	code/datums/components/riding/riding_mob.dm:842	rider,consequences	no	-	proc
+type	/datum/component/riding/creature/ed_bot	/datum/component/riding/creature	code/datums/components/riding/riding_mob.dm:811	live	datum_component_riding_creature_ed_bot	1	0
+proc	/datum/component/riding/creature/ed_bot	get_rider_offsets_and_layers	code/datums/components/riding/riding_mob.dm:815	pass_index,offsetter	yes	full	proc
+proc	/datum/component/riding/creature/ed_bot	get_parent_offsets_and_layers	code/datums/components/riding/riding_mob.dm:823		yes	full	proc
+proc	/datum/component/riding/creature/ed_bot	ride_check	code/datums/components/riding/riding_mob.dm:831	rider,consequences	yes	full	proc
+type	/datum/component/riding/creature/ed_bot/nukie	/datum/component/riding/creature/ed_bot	code/datums/components/riding/riding_mob.dm:842	live	datum_component_riding_creature_ed_bot_nukie	1	0
+proc	/datum/component/riding/creature/ed_bot/nukie	ride_check	code/datums/components/riding/riding_mob.dm:842	rider,consequences	yes	full	proc
 type	/datum/component/riding/creature/wolf	/datum/component/riding/creature	code/modules/mob/living/basic/icemoon/wolf/wolf_extras.dm:12	live	datum_component_riding_creature_wolf	1	0
 proc	/datum/component/riding/creature/wolf	get_rider_offsets_and_layers	code/modules/mob/living/basic/icemoon/wolf/wolf_extras.dm:12	pass_index,offsetter	yes	full	proc
 type	/datum/component/riding/leaper	/datum/component/riding	code/datums/components/riding/riding_mob.dm:695	inert	datum_component_riding_leaper	0	0
@@ -21051,8 +21051,8 @@ proc	/datum/component/riding/vehicle	handle_ride	code/datums/components/riding/r
 type	/datum/component/riding/vehicle/atv	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:111	live	datum_component_riding_vehicle_atv	1	0
 proc	/datum/component/riding/vehicle/atv	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:115	pass_index,offsetter	yes	full	proc
 proc	/datum/component/riding/vehicle/atv	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:123		yes	full	proc
-type	/datum/component/riding/vehicle/bicycle	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:132	inert	datum_component_riding_vehicle_bicycle	0	0
-proc	/datum/component/riding/vehicle/bicycle	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:135	pass_index,offsetter	no	-	proc
+type	/datum/component/riding/vehicle/bicycle	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:132	live	datum_component_riding_vehicle_bicycle	1	0
+proc	/datum/component/riding/vehicle/bicycle	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:135	pass_index,offsetter	yes	full	proc
 type	/datum/component/riding/vehicle/lavaboat	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:144	live	datum_component_riding_vehicle_lavaboat	1	0
 proc	/datum/component/riding/vehicle/lavaboat	Initialize	code/datums/components/riding/riding_vehicle.dm:149	riding_mob,force,ride_check_flags,potion_boost	yes	full	proc
 proc	/datum/component/riding/vehicle/lavaboat	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:153		yes	full	proc
@@ -21060,57 +21060,57 @@ type	/datum/component/riding/vehicle/lavaboat/dragonboat	/datum/component/riding
 proc	/datum/component/riding/vehicle/lavaboat/dragonboat	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:165	pass_index,offsetter	yes	full	proc
 type	/datum/component/riding/vehicle/janicart	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:174	live	datum_component_riding_vehicle_janicart	1	0
 proc	/datum/component/riding/vehicle/janicart	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:176	pass_index,offsetter	yes	full	proc
-type	/datum/component/riding/vehicle/scooter	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:185	inert	datum_component_riding_vehicle_scooter	0	0
-proc	/datum/component/riding/vehicle/scooter	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:187	pass_index,offsetter	no	-	proc
-type	/datum/component/riding/vehicle/scooter/skateboard	/datum/component/riding/vehicle/scooter	code/datums/components/riding/riding_vehicle.dm:203	inert	datum_component_riding_vehicle_scooter_skateboard	0	0
-proc	/datum/component/riding/vehicle/scooter/skateboard	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:208	pass_index,offsetter	no	-	proc
-proc	/datum/component/riding/vehicle/scooter/skateboard	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:216		no	-	proc
-proc	/datum/component/riding/vehicle/scooter/skateboard	RegisterWithParent	code/datums/components/riding/riding_vehicle.dm:224		no	-	proc
-proc	/datum/component/riding/vehicle/scooter/skateboard	on_examine	code/datums/components/riding/riding_vehicle.dm:232	source,user,examine_list	no	-	proc root
-proc	/datum/component/riding/vehicle/scooter/skateboard	vehicle_mob_buckle	code/datums/components/riding/riding_vehicle.dm:236	source,rider,force	no	-	proc
-proc	/datum/component/riding/vehicle/scooter/skateboard	handle_unbuckle	code/datums/components/riding/riding_vehicle.dm:244	rider	no	-	proc
-proc	/datum/component/riding/vehicle/scooter/skateboard	toggle_move_delay	code/datums/components/riding/riding_vehicle.dm:252	rider	no	-	proc root
-type	/datum/component/riding/vehicle/scooter/skateboard/pro	/datum/component/riding/vehicle/scooter/skateboard	code/datums/components/riding/riding_vehicle.dm:260	inert	datum_component_riding_vehicle_scooter_skateboard_pro	0	0
-type	/datum/component/riding/vehicle/scooter/skateboard/hover	/datum/component/riding/vehicle/scooter/skateboard	code/datums/components/riding/riding_vehicle.dm:264	inert	datum_component_riding_vehicle_scooter_skateboard_hover	0	0
-proc	/datum/component/riding/vehicle/scooter/skateboard/hover	RegisterWithParent	code/datums/components/riding/riding_vehicle.dm:267		no	-	proc
-proc	/datum/component/riding/vehicle/scooter/skateboard/hover	check_grav	code/datums/components/riding/riding_vehicle.dm:274	source,gravity_turf,gravs	no	-	proc root
-proc	/datum/component/riding/vehicle/scooter/skateboard/hover	check_drifting	code/datums/components/riding/riding_vehicle.dm:280	source,movement_dir,continuous_move	no	-	proc root
-proc	/datum/component/riding/vehicle/scooter/skateboard/hover	vehicle_moved	code/datums/components/riding/riding_vehicle.dm:285	source,oldloc,dir,forced	no	-	proc
-proc	/datum/component/riding/vehicle/scooter/skateboard/hover	hover_check	code/datums/components/riding/riding_vehicle.dm:290	is_moving	no	-	proc root
-proc	/datum/component/riding/vehicle/scooter/skateboard/hover	check_space_turf	code/datums/components/riding/riding_vehicle.dm:308	turf	no	-	proc root
-proc	/datum/component/riding/vehicle/scooter/skateboard/hover	on_hover_enabled	code/datums/components/riding/riding_vehicle.dm:317		no	-	proc root
-proc	/datum/component/riding/vehicle/scooter/skateboard/hover	on_hover_fail	code/datums/components/riding/riding_vehicle.dm:321	our_turf,turf_below,is_moving	no	-	proc root
-type	/datum/component/riding/vehicle/scooter/skateboard/hover/holy	/datum/component/riding/vehicle/scooter/skateboard/hover	code/datums/components/riding/riding_vehicle.dm:327	inert	datum_component_riding_vehicle_scooter_skateboard_hover_holy	0	0
-proc	/datum/component/riding/vehicle/scooter/skateboard/hover/holy	on_hover_enabled	code/datums/components/riding/riding_vehicle.dm:329		no	-	proc
-proc	/datum/component/riding/vehicle/scooter/skateboard/hover/holy	on_hover_fail	code/datums/components/riding/riding_vehicle.dm:335	our_turf,turf_below,is_moving	no	-	proc
-type	/datum/component/riding/vehicle/scooter/skateboard/wheelys	/datum/component/riding/vehicle/scooter/skateboard	code/datums/components/riding/riding_vehicle.dm:342	inert	datum_component_riding_vehicle_scooter_skateboard_wheelys	0	0
-type	/datum/component/riding/vehicle/scooter/skateboard/wheelys/rollerskates	/datum/component/riding/vehicle/scooter/skateboard/wheelys	code/datums/components/riding/riding_vehicle.dm:346	inert	datum_component_riding_vehicle_scooter_skateboard_wheelys_rollerskates	0	0
-type	/datum/component/riding/vehicle/scooter/skateboard/wheelys/skishoes	/datum/component/riding/vehicle/scooter/skateboard/wheelys	code/datums/components/riding/riding_vehicle.dm:349	inert	datum_component_riding_vehicle_scooter_skateboard_wheelys_skishoes	0	0
-proc	/datum/component/riding/vehicle/scooter/skateboard/wheelys/skishoes	Initialize	code/datums/components/riding/riding_vehicle.dm:351	riding_mob,force,ride_check_flags,potion_boost	no	-	proc
+type	/datum/component/riding/vehicle/scooter	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:185	live	datum_component_riding_vehicle_scooter	1	0
+proc	/datum/component/riding/vehicle/scooter	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:187	pass_index,offsetter	yes	full	proc
+type	/datum/component/riding/vehicle/scooter/skateboard	/datum/component/riding/vehicle/scooter	code/datums/components/riding/riding_vehicle.dm:203	live	datum_component_riding_vehicle_scooter_skateboard	1	0
+proc	/datum/component/riding/vehicle/scooter/skateboard	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:208	pass_index,offsetter	yes	full	proc
+proc	/datum/component/riding/vehicle/scooter/skateboard	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:216		yes	full	proc
+proc	/datum/component/riding/vehicle/scooter/skateboard	RegisterWithParent	code/datums/components/riding/riding_vehicle.dm:224		yes	full	proc
+proc	/datum/component/riding/vehicle/scooter/skateboard	on_examine	code/datums/components/riding/riding_vehicle.dm:232	source,user,examine_list	yes	full	proc root
+proc	/datum/component/riding/vehicle/scooter/skateboard	vehicle_mob_buckle	code/datums/components/riding/riding_vehicle.dm:236	source,rider,force	yes	full	proc
+proc	/datum/component/riding/vehicle/scooter/skateboard	handle_unbuckle	code/datums/components/riding/riding_vehicle.dm:244	rider	yes	full	proc
+proc	/datum/component/riding/vehicle/scooter/skateboard	toggle_move_delay	code/datums/components/riding/riding_vehicle.dm:252	rider	yes	full	proc root
+type	/datum/component/riding/vehicle/scooter/skateboard/pro	/datum/component/riding/vehicle/scooter/skateboard	code/datums/components/riding/riding_vehicle.dm:260	live	datum_component_riding_vehicle_scooter_skateboard_pro	0	0
+type	/datum/component/riding/vehicle/scooter/skateboard/hover	/datum/component/riding/vehicle/scooter/skateboard	code/datums/components/riding/riding_vehicle.dm:264	live	datum_component_riding_vehicle_scooter_skateboard_hover	1	0
+proc	/datum/component/riding/vehicle/scooter/skateboard/hover	RegisterWithParent	code/datums/components/riding/riding_vehicle.dm:267		yes	full	proc
+proc	/datum/component/riding/vehicle/scooter/skateboard/hover	check_grav	code/datums/components/riding/riding_vehicle.dm:274	source,gravity_turf,gravs	yes	full	proc root
+proc	/datum/component/riding/vehicle/scooter/skateboard/hover	check_drifting	code/datums/components/riding/riding_vehicle.dm:280	source,movement_dir,continuous_move	yes	full	proc root
+proc	/datum/component/riding/vehicle/scooter/skateboard/hover	vehicle_moved	code/datums/components/riding/riding_vehicle.dm:285	source,oldloc,dir,forced	yes	full	proc
+proc	/datum/component/riding/vehicle/scooter/skateboard/hover	hover_check	code/datums/components/riding/riding_vehicle.dm:290	is_moving	yes	full	proc root
+proc	/datum/component/riding/vehicle/scooter/skateboard/hover	check_space_turf	code/datums/components/riding/riding_vehicle.dm:308	turf	yes	full	proc root
+proc	/datum/component/riding/vehicle/scooter/skateboard/hover	on_hover_enabled	code/datums/components/riding/riding_vehicle.dm:317		yes	full	proc root
+proc	/datum/component/riding/vehicle/scooter/skateboard/hover	on_hover_fail	code/datums/components/riding/riding_vehicle.dm:321	our_turf,turf_below,is_moving	yes	full	proc root
+type	/datum/component/riding/vehicle/scooter/skateboard/hover/holy	/datum/component/riding/vehicle/scooter/skateboard/hover	code/datums/components/riding/riding_vehicle.dm:327	live	datum_component_riding_vehicle_scooter_skateboard_hover_holy	1	0
+proc	/datum/component/riding/vehicle/scooter/skateboard/hover/holy	on_hover_enabled	code/datums/components/riding/riding_vehicle.dm:329		yes	full	proc
+proc	/datum/component/riding/vehicle/scooter/skateboard/hover/holy	on_hover_fail	code/datums/components/riding/riding_vehicle.dm:335	our_turf,turf_below,is_moving	yes	full	proc
+type	/datum/component/riding/vehicle/scooter/skateboard/wheelys	/datum/component/riding/vehicle/scooter/skateboard	code/datums/components/riding/riding_vehicle.dm:342	live	datum_component_riding_vehicle_scooter_skateboard_wheelys	0	0
+type	/datum/component/riding/vehicle/scooter/skateboard/wheelys/rollerskates	/datum/component/riding/vehicle/scooter/skateboard/wheelys	code/datums/components/riding/riding_vehicle.dm:346	live	datum_component_riding_vehicle_scooter_skateboard_wheelys_rollerskates	0	0
+type	/datum/component/riding/vehicle/scooter/skateboard/wheelys/skishoes	/datum/component/riding/vehicle/scooter/skateboard/wheelys	code/datums/components/riding/riding_vehicle.dm:349	live	datum_component_riding_vehicle_scooter_skateboard_wheelys_skishoes	1	0
+proc	/datum/component/riding/vehicle/scooter/skateboard/wheelys/skishoes	Initialize	code/datums/components/riding/riding_vehicle.dm:351	riding_mob,force,ride_check_flags,potion_boost	yes	full	proc
 type	/datum/component/riding/vehicle/secway	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:356	live	datum_component_riding_vehicle_secway	1	0
 proc	/datum/component/riding/vehicle/secway	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:360	pass_index,offsetter	yes	full	proc
 proc	/datum/component/riding/vehicle/secway	driver_move	code/datums/components/riding/riding_vehicle.dm:368	user,direction	yes	full	proc
-type	/datum/component/riding/vehicle/speedbike	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:380	inert	datum_component_riding_vehicle_speedbike	0	0
-proc	/datum/component/riding/vehicle/speedbike	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:384	pass_index,offsetter	no	-	proc
-proc	/datum/component/riding/vehicle/speedbike	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:392		no	-	proc
+type	/datum/component/riding/vehicle/speedbike	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:380	live	datum_component_riding_vehicle_speedbike	1	0
+proc	/datum/component/riding/vehicle/speedbike	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:384	pass_index,offsetter	yes	full	proc
+proc	/datum/component/riding/vehicle/speedbike	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:392		yes	full	proc
 type	/datum/component/riding/vehicle/speedwagon	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:401	inert	datum_component_riding_vehicle_speedwagon	0	0
 proc	/datum/component/riding/vehicle/speedwagon	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:403	pass_index,offsetter	no	-	proc
 proc	/datum/component/riding/vehicle/speedwagon	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:434		no	-	proc
-type	/datum/component/riding/vehicle/wheelchair	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:444	inert	datum_component_riding_vehicle_wheelchair	0	0
-proc	/datum/component/riding/vehicle/wheelchair	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:447	pass_index,offsetter	no	-	proc
-proc	/datum/component/riding/vehicle/wheelchair	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:455		no	-	proc
-type	/datum/component/riding/vehicle/wheelchair/hand	/datum/component/riding/vehicle/wheelchair	code/datums/components/riding/riding_vehicle.dm:465	inert	datum_component_riding_vehicle_wheelchair_hand	0	0
-proc	/datum/component/riding/vehicle/wheelchair/hand	driver_move	code/datums/components/riding/riding_vehicle.dm:467	vehicle_parent,user,direction	no	-	proc
-type	/datum/component/riding/vehicle/wheelchair/motorized	/datum/component/riding/vehicle/wheelchair	code/datums/components/riding/riding_vehicle.dm:473	inert	datum_component_riding_vehicle_wheelchair_motorized	0	0
-proc	/datum/component/riding/vehicle/wheelchair/motorized	driver_move	code/datums/components/riding/riding_vehicle.dm:473	vehicle_parent,user,direction	no	-	proc
-proc	/datum/component/riding/vehicle/wheelchair/motorized	handle_ride	code/datums/components/riding/riding_vehicle.dm:480	user,direction	no	-	proc
-type	/datum/component/riding/vehicle/golfcart	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:487	inert	datum_component_riding_vehicle_golfcart	0	0
-proc	/datum/component/riding/vehicle/golfcart	restore_parent_layer_and_offsets	code/datums/components/riding/riding_vehicle.dm:491		no	-	proc
-proc	/datum/component/riding/vehicle/golfcart	driver_move	code/datums/components/riding/riding_vehicle.dm:496	movable_parent,user,direction	no	-	proc
-proc	/datum/component/riding/vehicle/golfcart	handle_ride	code/datums/components/riding/riding_vehicle.dm:512	user,direction	no	-	proc
-proc	/datum/component/riding/vehicle/golfcart	update_parent_layer_and_offsets	code/datums/components/riding/riding_vehicle.dm:521	dir,animate	no	-	proc
-proc	/datum/component/riding/vehicle/golfcart	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:527	pass_index,offsetter	no	-	proc
-proc	/datum/component/riding/vehicle/golfcart	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:535		no	-	proc
+type	/datum/component/riding/vehicle/wheelchair	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:444	live	datum_component_riding_vehicle_wheelchair	1	0
+proc	/datum/component/riding/vehicle/wheelchair	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:447	pass_index,offsetter	yes	full	proc
+proc	/datum/component/riding/vehicle/wheelchair	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:455		yes	full	proc
+type	/datum/component/riding/vehicle/wheelchair/hand	/datum/component/riding/vehicle/wheelchair	code/datums/components/riding/riding_vehicle.dm:465	live	datum_component_riding_vehicle_wheelchair_hand	1	0
+proc	/datum/component/riding/vehicle/wheelchair/hand	driver_move	code/datums/components/riding/riding_vehicle.dm:467	vehicle_parent,user,direction	yes	full	proc
+type	/datum/component/riding/vehicle/wheelchair/motorized	/datum/component/riding/vehicle/wheelchair	code/datums/components/riding/riding_vehicle.dm:473	live	datum_component_riding_vehicle_wheelchair_motorized	1	0
+proc	/datum/component/riding/vehicle/wheelchair/motorized	driver_move	code/datums/components/riding/riding_vehicle.dm:473	vehicle_parent,user,direction	yes	full	proc
+proc	/datum/component/riding/vehicle/wheelchair/motorized	handle_ride	code/datums/components/riding/riding_vehicle.dm:480	user,direction	yes	full	proc
+type	/datum/component/riding/vehicle/golfcart	/datum/component/riding/vehicle	code/datums/components/riding/riding_vehicle.dm:487	live	datum_component_riding_vehicle_golfcart	1	0
+proc	/datum/component/riding/vehicle/golfcart	restore_parent_layer_and_offsets	code/datums/components/riding/riding_vehicle.dm:491		yes	full	proc
+proc	/datum/component/riding/vehicle/golfcart	driver_move	code/datums/components/riding/riding_vehicle.dm:496	movable_parent,user,direction	yes	full	proc
+proc	/datum/component/riding/vehicle/golfcart	handle_ride	code/datums/components/riding/riding_vehicle.dm:512	user,direction	yes	full	proc
+proc	/datum/component/riding/vehicle/golfcart	update_parent_layer_and_offsets	code/datums/components/riding/riding_vehicle.dm:521	dir,animate	yes	full	proc
+proc	/datum/component/riding/vehicle/golfcart	get_rider_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:527	pass_index,offsetter	yes	full	proc
+proc	/datum/component/riding/vehicle/golfcart	get_parent_offsets_and_layers	code/datums/components/riding/riding_vehicle.dm:535		yes	full	proc
 type	/datum/component/style	/datum/component	code/datums/components/style/style.dm:25	inert	datum_component_style	0	0
 proc	/datum/component/style	Initialize	code/datums/components/style/style.dm:75	multitooled,stored_permanent_multiplier	no	-	proc
 proc	/datum/component/style	RegisterWithParent	code/datums/components/style/style.dm:85		no	-	proc
@@ -51530,7 +51530,7 @@ proc	/mob/living	can_spread_airborne_diseases	code/datums/diseases/_MobProcs.dm:
 proc	/mob/living	can_be_spread_airborne_disease	code/datums/diseases/_MobProcs.dm:163		yes	full	proc root
 proc	/mob/living	cycle_style	code/datums/martial/_martial.dm:426		yes	full	proc root
 proc	/mob/living	switch_style	code/datums/martial/_martial.dm:438	current_martial,next_martial	yes	full	proc root
-proc	/mob/living	put_in_wheelchair	code/datums/quirks/negative_quirks/paraplegic.dm:48		no	-	proc root
+proc	/mob/living	put_in_wheelchair	code/datums/quirks/negative_quirks/paraplegic.dm:48		yes	full	proc root
 proc	/mob/living	apply_status_effect	code/datums/status_effects/_status_effect_helpers.dm:13	new_effect	yes	full	proc root
 proc	/mob/living	remove_status_effect	code/datums/status_effects/_status_effect_helpers.dm:55	removed_effect	yes	full	proc root
 proc	/mob/living	has_status_effect	code/datums/status_effects/_status_effect_helpers.dm:79	checked_effect	yes	full	proc
@@ -58004,14 +58004,14 @@ type	/obj/item/clothing/shoes/sandal/alt/velcro	/obj/item/clothing/shoes/sandal/
 type	/obj/item/clothing/shoes/sandal/magic	/obj/item/clothing/shoes/sandal	code/modules/clothing/shoes/sandals.dm:26	live	obj_item_clothing_shoes_sandal_magic	0	0
 type	/obj/item/clothing/shoes/sandal/beach	/obj/item/clothing/shoes/sandal	code/modules/clothing/shoes/sandals.dm:31	live	obj_item_clothing_shoes_sandal_beach	0	0
 type	/obj/item/clothing/shoes/sandal/velcro	/obj/item/clothing/shoes/sandal	code/modules/clothing/shoes/sandals.dm:35	live	obj_item_clothing_shoes_sandal_velcro	0	0
-type	/obj/item/clothing/shoes/wheelys	/obj/item/clothing/shoes	code/modules/clothing/shoes/wheelys.dm:2	inert	obj_item_clothing_shoes_wheelys	0	0
-proc	/obj/item/clothing/shoes/wheelys	Initialize	code/modules/clothing/shoes/wheelys.dm:23	mapload	no	-	proc
-proc	/obj/item/clothing/shoes/wheelys	ui_action_click	code/modules/clothing/shoes/wheelys.dm:29	user,action	no	-	proc
-proc	/obj/item/clothing/shoes/wheelys	dropped	code/modules/clothing/shoes/wheelys.dm:46	user	no	-	proc
-proc	/obj/item/clothing/shoes/wheelys	toggle_wheels	code/modules/clothing/shoes/wheelys.dm:52	status	no	-	proc root
-proc	/obj/item/clothing/shoes/wheelys	Destroy	code/modules/clothing/shoes/wheelys.dm:60		no	-	proc
-type	/obj/item/clothing/shoes/wheelys/rollerskates	/obj/item/clothing/shoes/wheelys	code/modules/clothing/shoes/wheelys.dm:65	inert	obj_item_clothing_shoes_wheelys_rollerskates	0	0
-type	/obj/item/clothing/shoes/wheelys/skishoes	/obj/item/clothing/shoes/wheelys	code/modules/clothing/shoes/wheelys.dm:80	inert	obj_item_clothing_shoes_wheelys_skishoes	0	0
+type	/obj/item/clothing/shoes/wheelys	/obj/item/clothing/shoes	code/modules/clothing/shoes/wheelys.dm:2	live	obj_item_clothing_shoes_wheelys	1	0
+proc	/obj/item/clothing/shoes/wheelys	Initialize	code/modules/clothing/shoes/wheelys.dm:23	mapload	yes	full	proc
+proc	/obj/item/clothing/shoes/wheelys	ui_action_click	code/modules/clothing/shoes/wheelys.dm:29	user,action	yes	full	proc
+proc	/obj/item/clothing/shoes/wheelys	dropped	code/modules/clothing/shoes/wheelys.dm:46	user	yes	full	proc
+proc	/obj/item/clothing/shoes/wheelys	toggle_wheels	code/modules/clothing/shoes/wheelys.dm:52	status	yes	full	proc root
+proc	/obj/item/clothing/shoes/wheelys	Destroy	code/modules/clothing/shoes/wheelys.dm:60		yes	full	proc
+type	/obj/item/clothing/shoes/wheelys/rollerskates	/obj/item/clothing/shoes/wheelys	code/modules/clothing/shoes/wheelys.dm:65	live	obj_item_clothing_shoes_wheelys_rollerskates	0	0
+type	/obj/item/clothing/shoes/wheelys/skishoes	/obj/item/clothing/shoes/wheelys	code/modules/clothing/shoes/wheelys.dm:80	live	obj_item_clothing_shoes_wheelys_skishoes	0	0
 type	/obj/item/clothing/shoes/divine_archer	/obj/item/clothing/shoes	code/modules/jobs/job_types/chaplain/chaplain_divine_archer.dm:58	live	obj_item_clothing_shoes_divine_archer	0	0
 type	/obj/item/clothing/shoes/mod	/obj/item/clothing/shoes	code/modules/mod/mod_clothes.dm:124	live	obj_item_clothing_shoes_mod	1	0
 proc	/obj/item/clothing/shoes/mod	Initialize	code/modules/mod/mod_clothes.dm:138	mapload	yes	full	proc
@@ -66217,13 +66217,13 @@ proc	/obj/item/melee/baton/abductor	SleepAttack	code/modules/antagonists/abducto
 proc	/obj/item/melee/baton/abductor	CuffAttack	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:448	victim,user	no	-	proc root
 proc	/obj/item/melee/baton/abductor	ProbeAttack	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:467	victim,user	no	-	proc root
 proc	/obj/item/melee/baton/abductor	examine	code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:504	user	no	-	proc
-type	/obj/item/melee/skateboard	/obj/item/melee	code/game/objects/items/skateboards.dm:3	inert	obj_item_melee_skateboard	0	0
-proc	/obj/item/melee/skateboard	attack_self	code/game/objects/items/skateboards.dm:17	user	no	-	proc
-type	/obj/item/melee/skateboard/improvised	/obj/item/melee/skateboard	code/game/objects/items/skateboards.dm:23	inert	obj_item_melee_skateboard_improvised	0	0
-type	/obj/item/melee/skateboard/pro	/obj/item/melee/skateboard	code/game/objects/items/skateboards.dm:28	inert	obj_item_melee_skateboard_pro	0	0
-type	/obj/item/melee/skateboard/hoverboard	/obj/item/melee/skateboard	code/game/objects/items/skateboards.dm:36	inert	obj_item_melee_skateboard_hoverboard	0	0
-type	/obj/item/melee/skateboard/hoverboard/admin	/obj/item/melee/skateboard/hoverboard	code/game/objects/items/skateboards.dm:44	inert	obj_item_melee_skateboard_hoverboard_admin	0	0
-type	/obj/item/melee/skateboard/holyboard	/obj/item/melee/skateboard	code/game/objects/items/skateboards.dm:51	inert	obj_item_melee_skateboard_holyboard	1	0
+type	/obj/item/melee/skateboard	/obj/item/melee	code/game/objects/items/skateboards.dm:3	live	obj_item_melee_skateboard	1	0
+proc	/obj/item/melee/skateboard	attack_self	code/game/objects/items/skateboards.dm:17	user	yes	full	proc
+type	/obj/item/melee/skateboard/improvised	/obj/item/melee/skateboard	code/game/objects/items/skateboards.dm:23	live	obj_item_melee_skateboard_improvised	0	0
+type	/obj/item/melee/skateboard/pro	/obj/item/melee/skateboard	code/game/objects/items/skateboards.dm:28	live	obj_item_melee_skateboard_pro	0	0
+type	/obj/item/melee/skateboard/hoverboard	/obj/item/melee/skateboard	code/game/objects/items/skateboards.dm:36	live	obj_item_melee_skateboard_hoverboard	0	0
+type	/obj/item/melee/skateboard/hoverboard/admin	/obj/item/melee/skateboard/hoverboard	code/game/objects/items/skateboards.dm:44	live	obj_item_melee_skateboard_hoverboard_admin	0	0
+type	/obj/item/melee/skateboard/holyboard	/obj/item/melee/skateboard	code/game/objects/items/skateboards.dm:51	live	obj_item_melee_skateboard_holyboard	1	0
 proc	/obj/item/melee/skateboard/holyboard	Initialize	code/game/objects/items/skateboards.dm:63	mapload	yes	full	proc
 type	/obj/item/melee/baseball_bat	/obj/item/melee	code/game/objects/items/weaponry/melee/baseball_bat.dm:2	live	obj_item_melee_baseball_bat	1	0
 proc	/obj/item/melee/baseball_bat	Initialize	code/game/objects/items/weaponry/melee/baseball_bat.dm:30	mapload	yes	full	proc
@@ -83631,18 +83631,18 @@ proc	/obj/item/janicart_upgrade/buffer	uninstall	code/modules/vehicles/pimpin_ri
 type	/obj/item/janicart_upgrade/vacuum	/obj/item/janicart_upgrade	code/modules/vehicles/pimpin_ride.dm:221	live	obj_item_janicart_upgrade_vacuum	1	0
 proc	/obj/item/janicart_upgrade/vacuum	install	code/modules/vehicles/pimpin_ride.dm:228	installee	yes	full	proc
 proc	/obj/item/janicart_upgrade/vacuum	uninstall	code/modules/vehicles/pimpin_ride.dm:231	installee	yes	full	proc
-type	/obj/item/scooter_frame	/obj/item	code/modules/vehicles/scooter.dm:244	inert	obj_item_scooter_frame	0	0
-proc	/obj/item/scooter_frame	item_interaction	code/modules/vehicles/scooter.dm:251	user,tool,modifiers	no	-	proc
-proc	/obj/item/scooter_frame	wrench_act	code/modules/vehicles/scooter.dm:264	user,tool	no	-	proc
-type	/obj/item/wheelchair	/obj/item	code/modules/vehicles/wheelchair.dm:163	inert	obj_item_wheelchair	0	0
-proc	/obj/item/wheelchair	attack_self	code/modules/vehicles/wheelchair.dm:177	user	no	-	proc
-proc	/obj/item/wheelchair	interact_with_atom	code/modules/vehicles/wheelchair.dm:180	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/wheelchair	deploy_wheelchair	code/modules/vehicles/wheelchair.dm:186	user,location	no	-	proc root
-type	/obj/item/wheelchair/gold	/obj/item/wheelchair	code/modules/vehicles/wheelchair.dm:193	inert	obj_item_wheelchair_gold	0	0
-type	/obj/item/golfcart_kit	/obj/item	code/modules/vehicles/cars/golfcart/golfcart.dm:65	inert	obj_item_golfcart_kit	0	0
-proc	/obj/item/golfcart_kit	examine	code/modules/vehicles/cars/golfcart/golfcart.dm:75	user	no	-	proc
-proc	/obj/item/golfcart_kit	play_building_noises	code/modules/vehicles/cars/golfcart/golfcart.dm:79	user,duration	no	-	proc root
-proc	/obj/item/golfcart_kit	screwdriver_act	code/modules/vehicles/cars/golfcart/golfcart.dm:95	user,tool	no	-	proc
+type	/obj/item/scooter_frame	/obj/item	code/modules/vehicles/scooter.dm:244	live	obj_item_scooter_frame	1	0
+proc	/obj/item/scooter_frame	item_interaction	code/modules/vehicles/scooter.dm:251	user,tool,modifiers	yes	full	proc
+proc	/obj/item/scooter_frame	wrench_act	code/modules/vehicles/scooter.dm:264	user,tool	yes	full	proc
+type	/obj/item/wheelchair	/obj/item	code/modules/vehicles/wheelchair.dm:163	live	obj_item_wheelchair	1	0
+proc	/obj/item/wheelchair	attack_self	code/modules/vehicles/wheelchair.dm:177	user	yes	full	proc
+proc	/obj/item/wheelchair	interact_with_atom	code/modules/vehicles/wheelchair.dm:180	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/wheelchair	deploy_wheelchair	code/modules/vehicles/wheelchair.dm:186	user,location	yes	full	proc root
+type	/obj/item/wheelchair/gold	/obj/item/wheelchair	code/modules/vehicles/wheelchair.dm:193	live	obj_item_wheelchair_gold	0	0
+type	/obj/item/golfcart_kit	/obj/item	code/modules/vehicles/cars/golfcart/golfcart.dm:65	live	obj_item_golfcart_kit	1	0
+proc	/obj/item/golfcart_kit	examine	code/modules/vehicles/cars/golfcart/golfcart.dm:75	user	yes	full	proc
+proc	/obj/item/golfcart_kit	play_building_noises	code/modules/vehicles/cars/golfcart/golfcart.dm:79	user,duration	yes	full	proc root
+proc	/obj/item/golfcart_kit	screwdriver_act	code/modules/vehicles/cars/golfcart/golfcart.dm:95	user,tool	yes	full	proc
 type	/obj/item/mecha_diagnostic	/obj/item	code/modules/vehicles/mecha/mecha_diagnostic.dm:2	live	obj_item_mecha_diagnostic	1	0
 proc	/obj/item/mecha_diagnostic	Initialize	code/modules/vehicles/mecha/mecha_diagnostic.dm:15	mapload	yes	full	proc
 proc	/obj/item/mecha_diagnostic	Destroy	code/modules/vehicles/mecha/mecha_diagnostic.dm:19	force	yes	full	proc
@@ -107542,46 +107542,46 @@ proc	/obj/vehicle/ridden	click_alt	code/modules/vehicles/ridden.dm:50	user	yes	f
 proc	/obj/vehicle/ridden	user_buckle_mob	code/modules/vehicles/ridden.dm:61	M,user,check_loc	yes	full	proc
 proc	/obj/vehicle/ridden	buckle_mob	code/modules/vehicles/ridden.dm:66	M,force,check_loc	yes	full	proc
 proc	/obj/vehicle/ridden	zap_act	code/modules/vehicles/ridden.dm:76	power,zap_flags	yes	full	proc
-type	/obj/vehicle/ridden/scooter	/obj/vehicle/ridden	code/modules/vehicles/scooter.dm:2	inert	obj_vehicle_ridden_scooter	0	0
-proc	/obj/vehicle/ridden/scooter	Initialize	code/modules/vehicles/scooter.dm:8	mapload	no	-	proc
-proc	/obj/vehicle/ridden/scooter	make_ridable	code/modules/vehicles/scooter.dm:12		no	-	proc root
-proc	/obj/vehicle/ridden/scooter	wrench_act	code/modules/vehicles/scooter.dm:15	user,tool	no	-	proc
-proc	/obj/vehicle/ridden/scooter	Moved	code/modules/vehicles/scooter.dm:30	old_loc,movement_dir,forced,old_locs,momentum_change	no	-	proc
-type	/obj/vehicle/ridden/scooter/skateboard	/obj/vehicle/ridden/scooter	code/modules/vehicles/scooter.dm:39	inert	obj_vehicle_ridden_scooter_skateboard	0	0
-proc	/obj/vehicle/ridden/scooter/skateboard	Initialize	code/modules/vehicles/scooter.dm:59	mapload,board_item	no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard	make_ridable	code/modules/vehicles/scooter.dm:68		no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard	Destroy	code/modules/vehicles/scooter.dm:71		no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard	relaymove	code/modules/vehicles/scooter.dm:75	user,direction	no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard	generate_actions	code/modules/vehicles/scooter.dm:80		no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard	post_buckle_mob	code/modules/vehicles/scooter.dm:85	M	no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard	post_unbuckle_mob	code/modules/vehicles/scooter.dm:89	M	no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard	Bump	code/modules/vehicles/scooter.dm:94	bumped_thing	no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard	grind	code/modules/vehicles/scooter.dm:133		no	-	proc root
-proc	/obj/vehicle/ridden/scooter/skateboard	mouse_drop_dragged	code/modules/vehicles/scooter.dm:170	over_object,user	no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard	pick_up_board	code/modules/vehicles/scooter.dm:177	skater,forced	no	-	proc root
-proc	/obj/vehicle/ridden/scooter/skateboard	wrench_act	code/modules/vehicles/scooter.dm:271	user,tool	no	-	proc
-type	/obj/vehicle/ridden/scooter/skateboard/pro	/obj/vehicle/ridden/scooter/skateboard	code/modules/vehicles/scooter.dm:187	inert	obj_vehicle_ridden_scooter_skateboard_pro	0	0
-proc	/obj/vehicle/ridden/scooter/skateboard/pro	make_ridable	code/modules/vehicles/scooter.dm:193		no	-	proc
-type	/obj/vehicle/ridden/scooter/skateboard/pro/holodeck	/obj/vehicle/ridden/scooter/skateboard/pro	code/modules/holodeck/items.dm:169	inert	obj_vehicle_ridden_scooter_skateboard_pro_holodeck	0	0
-proc	/obj/vehicle/ridden/scooter/skateboard/pro/holodeck	pick_up_board	code/modules/holodeck/items.dm:173		no	-	proc
-type	/obj/vehicle/ridden/scooter/skateboard/hoverboard	/obj/vehicle/ridden/scooter/skateboard	code/modules/vehicles/scooter.dm:197	inert	obj_vehicle_ridden_scooter_skateboard_hoverboard	0	0
-proc	/obj/vehicle/ridden/scooter/skateboard/hoverboard	make_ridable	code/modules/vehicles/scooter.dm:203		no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard/hoverboard	can_z_move	code/modules/vehicles/scooter.dm:206	direction,start,destination,z_move_flags,rider	no	-	proc
-type	/obj/vehicle/ridden/scooter/skateboard/hoverboard/holyboarded	/obj/vehicle/ridden/scooter/skateboard/hoverboard	code/modules/vehicles/scooter.dm:216	inert	obj_vehicle_ridden_scooter_skateboard_hoverboard_holyboarded	0	0
-proc	/obj/vehicle/ridden/scooter/skateboard/hoverboard/holyboarded	make_ridable	code/modules/vehicles/scooter.dm:222		no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard/hoverboard/holyboarded	Initialize	code/modules/vehicles/scooter.dm:225	mapload	no	-	proc
-type	/obj/vehicle/ridden/scooter/skateboard/hoverboard/admin	/obj/vehicle/ridden/scooter/skateboard/hoverboard	code/modules/vehicles/scooter.dm:230	inert	obj_vehicle_ridden_scooter_skateboard_hoverboard_admin	0	0
-type	/obj/vehicle/ridden/scooter/skateboard/improvised	/obj/vehicle/ridden/scooter/skateboard	code/modules/vehicles/scooter.dm:237	inert	obj_vehicle_ridden_scooter_skateboard_improvised	0	0
-proc	/obj/vehicle/ridden/scooter/skateboard/improvised	item_interaction	code/modules/vehicles/scooter.dm:274	user,tool,modifiers	no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard/improvised	screwdriver_act	code/modules/vehicles/scooter.dm:294	user,tool	no	-	proc
-type	/obj/vehicle/ridden/scooter/skateboard/wheelys	/obj/vehicle/ridden/scooter/skateboard	code/modules/vehicles/scooter.dm:312	inert	obj_vehicle_ridden_scooter_skateboard_wheelys	0	0
-proc	/obj/vehicle/ridden/scooter/skateboard/wheelys	make_ridable	code/modules/vehicles/scooter.dm:324		no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard/wheelys	post_unbuckle_mob	code/modules/vehicles/scooter.dm:327	M	no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard/wheelys	pick_up_board	code/modules/vehicles/scooter.dm:334	Skater	no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard/wheelys	post_buckle_mob	code/modules/vehicles/scooter.dm:337	M	no	-	proc
-proc	/obj/vehicle/ridden/scooter/skateboard/wheelys	link_shoes	code/modules/vehicles/scooter.dm:343	newshoes	no	-	proc root
-type	/obj/vehicle/ridden/scooter/skateboard/wheelys/rollerskates	/obj/vehicle/ridden/scooter/skateboard/wheelys	code/modules/vehicles/scooter.dm:347	inert	obj_vehicle_ridden_scooter_skateboard_wheelys_rollerskates	0	0
-type	/obj/vehicle/ridden/scooter/skateboard/wheelys/skishoes	/obj/vehicle/ridden/scooter/skateboard/wheelys	code/modules/vehicles/scooter.dm:353	inert	obj_vehicle_ridden_scooter_skateboard_wheelys_skishoes	0	0
+type	/obj/vehicle/ridden/scooter	/obj/vehicle/ridden	code/modules/vehicles/scooter.dm:2	live	obj_vehicle_ridden_scooter	1	0
+proc	/obj/vehicle/ridden/scooter	Initialize	code/modules/vehicles/scooter.dm:8	mapload	yes	full	proc
+proc	/obj/vehicle/ridden/scooter	make_ridable	code/modules/vehicles/scooter.dm:12		yes	full	proc root
+proc	/obj/vehicle/ridden/scooter	wrench_act	code/modules/vehicles/scooter.dm:15	user,tool	yes	full	proc
+proc	/obj/vehicle/ridden/scooter	Moved	code/modules/vehicles/scooter.dm:30	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
+type	/obj/vehicle/ridden/scooter/skateboard	/obj/vehicle/ridden/scooter	code/modules/vehicles/scooter.dm:39	live	obj_vehicle_ridden_scooter_skateboard	1	0
+proc	/obj/vehicle/ridden/scooter/skateboard	Initialize	code/modules/vehicles/scooter.dm:59	mapload,board_item	yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard	make_ridable	code/modules/vehicles/scooter.dm:68		yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard	Destroy	code/modules/vehicles/scooter.dm:71		yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard	relaymove	code/modules/vehicles/scooter.dm:75	user,direction	yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard	generate_actions	code/modules/vehicles/scooter.dm:80		yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard	post_buckle_mob	code/modules/vehicles/scooter.dm:85	M	yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard	post_unbuckle_mob	code/modules/vehicles/scooter.dm:89	M	yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard	Bump	code/modules/vehicles/scooter.dm:94	bumped_thing	yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard	grind	code/modules/vehicles/scooter.dm:133		yes	full	proc root
+proc	/obj/vehicle/ridden/scooter/skateboard	mouse_drop_dragged	code/modules/vehicles/scooter.dm:170	over_object,user	yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard	pick_up_board	code/modules/vehicles/scooter.dm:177	skater,forced	yes	full	proc root
+proc	/obj/vehicle/ridden/scooter/skateboard	wrench_act	code/modules/vehicles/scooter.dm:271	user,tool	yes	full	proc
+type	/obj/vehicle/ridden/scooter/skateboard/pro	/obj/vehicle/ridden/scooter/skateboard	code/modules/vehicles/scooter.dm:187	live	obj_vehicle_ridden_scooter_skateboard_pro	1	0
+proc	/obj/vehicle/ridden/scooter/skateboard/pro	make_ridable	code/modules/vehicles/scooter.dm:193		yes	full	proc
+type	/obj/vehicle/ridden/scooter/skateboard/pro/holodeck	/obj/vehicle/ridden/scooter/skateboard/pro	code/modules/holodeck/items.dm:169	live	obj_vehicle_ridden_scooter_skateboard_pro_holodeck	1	0
+proc	/obj/vehicle/ridden/scooter/skateboard/pro/holodeck	pick_up_board	code/modules/holodeck/items.dm:173		yes	full	proc
+type	/obj/vehicle/ridden/scooter/skateboard/hoverboard	/obj/vehicle/ridden/scooter/skateboard	code/modules/vehicles/scooter.dm:197	live	obj_vehicle_ridden_scooter_skateboard_hoverboard	1	0
+proc	/obj/vehicle/ridden/scooter/skateboard/hoverboard	make_ridable	code/modules/vehicles/scooter.dm:203		yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard/hoverboard	can_z_move	code/modules/vehicles/scooter.dm:206	direction,start,destination,z_move_flags,rider	yes	full	proc
+type	/obj/vehicle/ridden/scooter/skateboard/hoverboard/holyboarded	/obj/vehicle/ridden/scooter/skateboard/hoverboard	code/modules/vehicles/scooter.dm:216	live	obj_vehicle_ridden_scooter_skateboard_hoverboard_holyboarded	1	0
+proc	/obj/vehicle/ridden/scooter/skateboard/hoverboard/holyboarded	make_ridable	code/modules/vehicles/scooter.dm:222		yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard/hoverboard/holyboarded	Initialize	code/modules/vehicles/scooter.dm:225	mapload	yes	full	proc
+type	/obj/vehicle/ridden/scooter/skateboard/hoverboard/admin	/obj/vehicle/ridden/scooter/skateboard/hoverboard	code/modules/vehicles/scooter.dm:230	live	obj_vehicle_ridden_scooter_skateboard_hoverboard_admin	0	0
+type	/obj/vehicle/ridden/scooter/skateboard/improvised	/obj/vehicle/ridden/scooter/skateboard	code/modules/vehicles/scooter.dm:237	live	obj_vehicle_ridden_scooter_skateboard_improvised	1	0
+proc	/obj/vehicle/ridden/scooter/skateboard/improvised	item_interaction	code/modules/vehicles/scooter.dm:274	user,tool,modifiers	yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard/improvised	screwdriver_act	code/modules/vehicles/scooter.dm:294	user,tool	yes	full	proc
+type	/obj/vehicle/ridden/scooter/skateboard/wheelys	/obj/vehicle/ridden/scooter/skateboard	code/modules/vehicles/scooter.dm:312	live	obj_vehicle_ridden_scooter_skateboard_wheelys	1	0
+proc	/obj/vehicle/ridden/scooter/skateboard/wheelys	make_ridable	code/modules/vehicles/scooter.dm:324		yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard/wheelys	post_unbuckle_mob	code/modules/vehicles/scooter.dm:327	M	yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard/wheelys	pick_up_board	code/modules/vehicles/scooter.dm:334	Skater	yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard/wheelys	post_buckle_mob	code/modules/vehicles/scooter.dm:337	M	yes	full	proc
+proc	/obj/vehicle/ridden/scooter/skateboard/wheelys	link_shoes	code/modules/vehicles/scooter.dm:343	newshoes	yes	full	proc root
+type	/obj/vehicle/ridden/scooter/skateboard/wheelys/rollerskates	/obj/vehicle/ridden/scooter/skateboard/wheelys	code/modules/vehicles/scooter.dm:347	live	obj_vehicle_ridden_scooter_skateboard_wheelys_rollerskates	0	0
+type	/obj/vehicle/ridden/scooter/skateboard/wheelys/skishoes	/obj/vehicle/ridden/scooter/skateboard/wheelys	code/modules/vehicles/scooter.dm:353	live	obj_vehicle_ridden_scooter_skateboard_wheelys_skishoes	0	0
 type	/obj/vehicle/ridden/atv	/obj/vehicle/ridden	code/modules/vehicles/atv.dm:3	live	obj_vehicle_ridden_atv	1	0
 proc	/obj/vehicle/ridden/atv	Initialize	code/modules/vehicles/atv.dm:20	mapload	yes	full	proc
 proc	/obj/vehicle/ridden/atv	post_buckle_mob	code/modules/vehicles/atv.dm:26	M	yes	full	proc
@@ -107595,11 +107595,11 @@ proc	/obj/vehicle/ridden/atv	Destroy	code/modules/vehicles/atv.dm:124		yes	full	
 type	/obj/vehicle/ridden/atv/turret	/obj/vehicle/ridden/atv	code/modules/vehicles/atv.dm:37	live	obj_vehicle_ridden_atv_turret	1	0
 proc	/obj/vehicle/ridden/atv/turret	Initialize	code/modules/vehicles/atv.dm:44	mapload	yes	full	proc
 proc	/obj/vehicle/ridden/atv/turret	Moved	code/modules/vehicles/atv.dm:49	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
-type	/obj/vehicle/ridden/bicycle	/obj/vehicle/ridden	code/modules/vehicles/bicycle.dm:2	inert	obj_vehicle_ridden_bicycle	0	0
-proc	/obj/vehicle/ridden/bicycle	Initialize	code/modules/vehicles/bicycle.dm:9	mapload	no	-	proc
-proc	/obj/vehicle/ridden/bicycle	zap_act	code/modules/vehicles/bicycle.dm:13	power,zap_flags	no	-	proc
-proc	/obj/vehicle/ridden/bicycle	welder_act	code/modules/vehicles/bicycle.dm:24	user,W	no	-	proc
-proc	/obj/vehicle/ridden/bicycle	can_still_fix	code/modules/vehicles/bicycle.dm:54		no	-	proc root
+type	/obj/vehicle/ridden/bicycle	/obj/vehicle/ridden	code/modules/vehicles/bicycle.dm:2	live	obj_vehicle_ridden_bicycle	1	0
+proc	/obj/vehicle/ridden/bicycle	Initialize	code/modules/vehicles/bicycle.dm:9	mapload	yes	full	proc
+proc	/obj/vehicle/ridden/bicycle	zap_act	code/modules/vehicles/bicycle.dm:13	power,zap_flags	yes	full	proc
+proc	/obj/vehicle/ridden/bicycle	welder_act	code/modules/vehicles/bicycle.dm:24	user,W	yes	full	proc
+proc	/obj/vehicle/ridden/bicycle	can_still_fix	code/modules/vehicles/bicycle.dm:54		yes	full	proc root
 type	/obj/vehicle/ridden/lavaboat	/obj/vehicle/ridden	code/modules/vehicles/lavaboat.dm:3	live	obj_vehicle_ridden_lavaboat	1	0
 proc	/obj/vehicle/ridden/lavaboat	Initialize	code/modules/vehicles/lavaboat.dm:13	mapload	yes	full	proc
 proc	/obj/vehicle/ridden/lavaboat	item_interaction	code/modules/vehicles/lavaboat.dm:17	user,tool,modifiers	yes	full	proc
@@ -107609,43 +107609,43 @@ type	/obj/vehicle/ridden/lavaboat/dragon	/obj/vehicle/ridden/lavaboat	code/modul
 proc	/obj/vehicle/ridden/lavaboat/dragon	Initialize	code/modules/vehicles/lavaboat.dm:107	mapload	yes	full	proc
 proc	/obj/vehicle/ridden/lavaboat/dragon	examine	code/modules/vehicles/lavaboat.dm:111	user	yes	full	proc
 proc	/obj/vehicle/ridden/lavaboat/dragon	click_alt	code/modules/vehicles/lavaboat.dm:115	user	yes	full	proc
-type	/obj/vehicle/ridden/wheelchair	/obj/vehicle/ridden	code/modules/vehicles/wheelchair.dm:2	inert	obj_vehicle_ridden_wheelchair	0	0
-proc	/obj/vehicle/ridden/wheelchair	generate_actions	code/modules/vehicles/wheelchair.dm:34		no	-	proc
-proc	/obj/vehicle/ridden/wheelchair	Initialize	code/modules/vehicles/wheelchair.dm:40	mapload	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair	handle_deconstruct	code/modules/vehicles/wheelchair.dm:47	disassembled	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair	post_buckle_mob	code/modules/vehicles/wheelchair.dm:54	user	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair	post_unbuckle_mob	code/modules/vehicles/wheelchair.dm:58		no	-	proc
-proc	/obj/vehicle/ridden/wheelchair	on_bell_rang	code/modules/vehicles/wheelchair.dm:63	source,user	no	-	proc root
-proc	/obj/vehicle/ridden/wheelchair	wrench_act	code/modules/vehicles/wheelchair.dm:71	user,tool	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair	update_overlays	code/modules/vehicles/wheelchair.dm:81		no	-	proc
-proc	/obj/vehicle/ridden/wheelchair	detonate_bomb	code/modules/vehicles/wheelchair.dm:93		no	-	proc root
-proc	/obj/vehicle/ridden/wheelchair	make_ridable	code/modules/vehicles/wheelchair.dm:97		no	-	proc root
-proc	/obj/vehicle/ridden/wheelchair	mouse_drop_dragged	code/modules/vehicles/wheelchair.dm:100	over_object,user	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair	attach_bell	code/modules/vehicles/wheelchair.dm:113	bell	no	-	proc root
-proc	/obj/vehicle/ridden/wheelchair	attach_bomb	code/modules/vehicles/wheelchair.dm:120	bomb	no	-	proc root
-proc	/obj/vehicle/ridden/wheelchair	examine	code/modules/vehicles/wheelchair.dm:127	user	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair	remove_bell	code/modules/vehicles/wheelchair.dm:134		no	-	proc root
-proc	/obj/vehicle/ridden/wheelchair	remove_bomb	code/modules/vehicles/wheelchair.dm:142		no	-	proc root
-type	/obj/vehicle/ridden/wheelchair/motorized	/obj/vehicle/ridden/wheelchair	code/modules/vehicles/motorized_wheelchair.dm:2	inert	obj_vehicle_ridden_wheelchair_motorized	0	0
-proc	/obj/vehicle/ridden/wheelchair/motorized	Initialize	code/modules/vehicles/motorized_wheelchair.dm:29	mapload	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	add_component_parts	code/modules/vehicles/motorized_wheelchair.dm:34		no	-	proc root
-proc	/obj/vehicle/ridden/wheelchair/motorized	make_ridable	code/modules/vehicles/motorized_wheelchair.dm:41		no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	on_craft_completion	code/modules/vehicles/motorized_wheelchair.dm:44	components,current_recipe,crafter	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	refresh_parts	code/modules/vehicles/motorized_wheelchair.dm:65		no	-	proc root
-proc	/obj/vehicle/ridden/wheelchair/motorized	get_cell	code/modules/vehicles/motorized_wheelchair.dm:78		no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	relaymove	code/modules/vehicles/motorized_wheelchair.dm:81	user,direction	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	attack_hand	code/modules/vehicles/motorized_wheelchair.dm:94	user,modifiers	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	item_interaction	code/modules/vehicles/motorized_wheelchair.dm:101	user,tool,modifiers	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	handle_deconstruct	code/modules/vehicles/motorized_wheelchair.dm:153	disassembled	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	screwdriver_act	code/modules/vehicles/motorized_wheelchair.dm:167	user,tool	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	examine	code/modules/vehicles/motorized_wheelchair.dm:173	user	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	Move	code/modules/vehicles/motorized_wheelchair.dm:184	newloc,direct	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	detonate_bomb	code/modules/vehicles/motorized_wheelchair.dm:195		no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	Bump	code/modules/vehicles/motorized_wheelchair.dm:201	bumped_atom	no	-	proc
-proc	/obj/vehicle/ridden/wheelchair/motorized	emag_act	code/modules/vehicles/motorized_wheelchair.dm:226	user,emag_card	no	-	proc
-type	/obj/vehicle/ridden/wheelchair/motorized/improved	/obj/vehicle/ridden/wheelchair/motorized	code/modules/vehicles/motorized_wheelchair.dm:244	inert	obj_vehicle_ridden_wheelchair_motorized_improved	0	0
-proc	/obj/vehicle/ridden/wheelchair/motorized/improved	add_component_parts	code/modules/vehicles/motorized_wheelchair.dm:244		no	-	proc
-type	/obj/vehicle/ridden/wheelchair/gold	/obj/vehicle/ridden/wheelchair	code/modules/vehicles/wheelchair.dm:152	inert	obj_vehicle_ridden_wheelchair_gold	0	0
+type	/obj/vehicle/ridden/wheelchair	/obj/vehicle/ridden	code/modules/vehicles/wheelchair.dm:2	live	obj_vehicle_ridden_wheelchair	1	0
+proc	/obj/vehicle/ridden/wheelchair	generate_actions	code/modules/vehicles/wheelchair.dm:34		yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair	Initialize	code/modules/vehicles/wheelchair.dm:40	mapload	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair	handle_deconstruct	code/modules/vehicles/wheelchair.dm:47	disassembled	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair	post_buckle_mob	code/modules/vehicles/wheelchair.dm:54	user	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair	post_unbuckle_mob	code/modules/vehicles/wheelchair.dm:58		yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair	on_bell_rang	code/modules/vehicles/wheelchair.dm:63	source,user	yes	full	proc root
+proc	/obj/vehicle/ridden/wheelchair	wrench_act	code/modules/vehicles/wheelchair.dm:71	user,tool	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair	update_overlays	code/modules/vehicles/wheelchair.dm:81		yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair	detonate_bomb	code/modules/vehicles/wheelchair.dm:93		yes	full	proc root
+proc	/obj/vehicle/ridden/wheelchair	make_ridable	code/modules/vehicles/wheelchair.dm:97		yes	full	proc root
+proc	/obj/vehicle/ridden/wheelchair	mouse_drop_dragged	code/modules/vehicles/wheelchair.dm:100	over_object,user	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair	attach_bell	code/modules/vehicles/wheelchair.dm:113	bell	yes	full	proc root
+proc	/obj/vehicle/ridden/wheelchair	attach_bomb	code/modules/vehicles/wheelchair.dm:120	bomb	yes	full	proc root
+proc	/obj/vehicle/ridden/wheelchair	examine	code/modules/vehicles/wheelchair.dm:127	user	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair	remove_bell	code/modules/vehicles/wheelchair.dm:134		yes	full	proc root
+proc	/obj/vehicle/ridden/wheelchair	remove_bomb	code/modules/vehicles/wheelchair.dm:142		yes	full	proc root
+type	/obj/vehicle/ridden/wheelchair/motorized	/obj/vehicle/ridden/wheelchair	code/modules/vehicles/motorized_wheelchair.dm:2	live	obj_vehicle_ridden_wheelchair_motorized	1	0
+proc	/obj/vehicle/ridden/wheelchair/motorized	Initialize	code/modules/vehicles/motorized_wheelchair.dm:29	mapload	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	add_component_parts	code/modules/vehicles/motorized_wheelchair.dm:34		yes	full	proc root
+proc	/obj/vehicle/ridden/wheelchair/motorized	make_ridable	code/modules/vehicles/motorized_wheelchair.dm:41		yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	on_craft_completion	code/modules/vehicles/motorized_wheelchair.dm:44	components,current_recipe,crafter	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	refresh_parts	code/modules/vehicles/motorized_wheelchair.dm:65		yes	full	proc root
+proc	/obj/vehicle/ridden/wheelchair/motorized	get_cell	code/modules/vehicles/motorized_wheelchair.dm:78		yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	relaymove	code/modules/vehicles/motorized_wheelchair.dm:81	user,direction	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	attack_hand	code/modules/vehicles/motorized_wheelchair.dm:94	user,modifiers	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	item_interaction	code/modules/vehicles/motorized_wheelchair.dm:101	user,tool,modifiers	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	handle_deconstruct	code/modules/vehicles/motorized_wheelchair.dm:153	disassembled	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	screwdriver_act	code/modules/vehicles/motorized_wheelchair.dm:167	user,tool	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	examine	code/modules/vehicles/motorized_wheelchair.dm:173	user	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	Move	code/modules/vehicles/motorized_wheelchair.dm:184	newloc,direct	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	detonate_bomb	code/modules/vehicles/motorized_wheelchair.dm:195		yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	Bump	code/modules/vehicles/motorized_wheelchair.dm:201	bumped_atom	yes	full	proc
+proc	/obj/vehicle/ridden/wheelchair/motorized	emag_act	code/modules/vehicles/motorized_wheelchair.dm:226	user,emag_card	yes	full	proc
+type	/obj/vehicle/ridden/wheelchair/motorized/improved	/obj/vehicle/ridden/wheelchair/motorized	code/modules/vehicles/motorized_wheelchair.dm:244	live	obj_vehicle_ridden_wheelchair_motorized_improved	1	0
+proc	/obj/vehicle/ridden/wheelchair/motorized/improved	add_component_parts	code/modules/vehicles/motorized_wheelchair.dm:244		yes	full	proc
+type	/obj/vehicle/ridden/wheelchair/gold	/obj/vehicle/ridden/wheelchair	code/modules/vehicles/wheelchair.dm:152	live	obj_vehicle_ridden_wheelchair_gold	0	0
 type	/obj/vehicle/ridden/janicart	/obj/vehicle/ridden	code/modules/vehicles/pimpin_ride.dm:5	live	obj_vehicle_ridden_janicart	1	1
 proc	/obj/vehicle/ridden/janicart	Initialize	code/modules/vehicles/pimpin_ride.dm:15	mapload	yes	full	proc
 proc	/obj/vehicle/ridden/janicart	Destroy	code/modules/vehicles/pimpin_ride.dm:24		yes	full	proc
@@ -107670,57 +107670,57 @@ proc	/obj/vehicle/ridden/secway	examine	code/modules/vehicles/secway.dm:94	user	
 proc	/obj/vehicle/ridden/secway	atom_destruction	code/modules/vehicles/secway.dm:99		yes	full	proc
 proc	/obj/vehicle/ridden/secway	Destroy	code/modules/vehicles/secway.dm:103		yes	full	proc
 proc	/obj/vehicle/ridden/secway	projectile_hit	code/modules/vehicles/secway.dm:108	hitting_projectile,def_zone,piercing_hit,blocked	yes	full	proc
-type	/obj/vehicle/ridden/speedbike	/obj/vehicle/ridden	code/modules/vehicles/speedbike.dm:2	inert	obj_vehicle_ridden_speedbike	0	0
-proc	/obj/vehicle/ridden/speedbike	Initialize	code/modules/vehicles/speedbike.dm:8	mapload	no	-	proc
-proc	/obj/vehicle/ridden/speedbike	post_buckle_mob	code/modules/vehicles/speedbike.dm:12	user	no	-	proc
-proc	/obj/vehicle/ridden/speedbike	post_unbuckle_mob	code/modules/vehicles/speedbike.dm:16		no	-	proc
-proc	/obj/vehicle/ridden/speedbike	Move	code/modules/vehicles/speedbike.dm:20	newloc,move_dir	no	-	proc
-proc	/obj/vehicle/ridden/speedbike	update_overlays	code/modules/vehicles/speedbike.dm:25		no	-	proc
-type	/obj/vehicle/ridden/speedbike/red	/obj/vehicle/ridden/speedbike	code/modules/vehicles/speedbike.dm:33	inert	obj_vehicle_ridden_speedbike_red	0	0
-type	/obj/vehicle/ridden/golfcart	/obj/vehicle/ridden	code/modules/vehicles/cars/golfcart/golfcart.dm:11	inert	obj_vehicle_ridden_golfcart	0	0
-proc	/obj/vehicle/ridden/golfcart	atom_break	code/modules/vehicles/cars/golfcart/golfcart.dm:110		no	-	proc
-proc	/obj/vehicle/ridden/golfcart	atom_fix	code/modules/vehicles/cars/golfcart/golfcart.dm:116		no	-	proc
-proc	/obj/vehicle/ridden/golfcart	atom_destruction	code/modules/vehicles/cars/golfcart/golfcart.dm:121		no	-	proc
-proc	/obj/vehicle/ridden/golfcart	shake_cargo	code/modules/vehicles/cars/golfcart/golfcart.dm:126	pixelshiftx,pixelshifty,duration	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	is_hotrod	code/modules/vehicles/cars/golfcart/golfcart.dm:134		no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	thrown_mob_landed	code/modules/vehicles/cars/golfcart/golfcart.dm:138	thrown_atom	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	Bump	code/modules/vehicles/cars/golfcart/golfcart.dm:146	bumped_atom	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	run_over	code/modules/vehicles/cars/golfcart/golfcart.dm:164	victim	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	Moved	code/modules/vehicles/cars/golfcart/golfcart.dm:199	old_loc,movement_dir,forced,old_locs,momentum_change	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	mouse_drop_receive	code/modules/vehicles/cars/golfcart/golfcart.dm:207	dropped,user,params	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	item_interaction	code/modules/vehicles/cars/golfcart/golfcart.dm:212	user,attacking_item,modifiers	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	attack_hand	code/modules/vehicles/cars/golfcart/golfcart.dm:234	user,modifiers	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	can_wrench_engine	code/modules/vehicles/cars/golfcart/golfcart.dm:255		no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	can_weld_engine	code/modules/vehicles/cars/golfcart/golfcart.dm:258		no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	set_engine_state	code/modules/vehicles/cars/golfcart/golfcart.dm:261	state	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	wrench_act	code/modules/vehicles/cars/golfcart/golfcart.dm:269	user,tool	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	welder_act	code/modules/vehicles/cars/golfcart/golfcart.dm:282	user,tool	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	toggle_hood	code/modules/vehicles/cars/golfcart/golfcart.dm:311		no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	click_alt	code/modules/vehicles/cars/golfcart/golfcart.dm:315	user	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	examine_more	code/modules/vehicles/cars/golfcart/golfcart.dm:327	user	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	examine	code/modules/vehicles/cars/golfcart/golfcart.dm:334	user	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	allow_crawler_through	code/modules/vehicles/cars/golfcart/golfcart.dm:363	crawler	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	CanAllowThrough	code/modules/vehicles/cars/golfcart/golfcart.dm:369	mover,border_dir	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	pre_move	code/modules/vehicles/cars/golfcart/golfcart.dm:379	source,new_loc	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	set_movedelay_effect	code/modules/vehicles/cars/golfcart/golfcart.dm:390	modification	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	zMove	code/modules/vehicles/cars/golfcart/golfcart.dm:398	dir,target,z_move_flags	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	fake_glide	code/modules/vehicles/cars/golfcart/golfcart.dm:408	direct	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	Move	code/modules/vehicles/cars/golfcart/golfcart.dm:439	newloc,direct,glide_size_override,update_dir	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	allow_movement_between_passengers	code/modules/vehicles/cars/golfcart/golfcart.dm:464	source,mover	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	Initialize	code/modules/vehicles/cars/golfcart/golfcart.dm:470	mapload,direction	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	update_appearance	code/modules/vehicles/cars/golfcart/golfcart.dm:500	updates	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	get_cargo_offsets	code/modules/vehicles/cars/golfcart/golfcart.dm:505		no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	generate_cargo_overlay	code/modules/vehicles/cars/golfcart/golfcart.dm:519	crate_x_offset,crate_y_offset,layer,max_layer,shift_all	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	get_rear_offset	code/modules/vehicles/cars/golfcart/golfcart.dm:560		no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	update_overlays	code/modules/vehicles/cars/golfcart/golfcart.dm:573		no	-	proc
-proc	/obj/vehicle/ridden/golfcart	dodge_friendly_fire	code/modules/vehicles/cars/golfcart/golfcart.dm:638	source,projectile	no	-	proc root
-proc	/obj/vehicle/ridden/golfcart	post_buckle_mob	code/modules/vehicles/cars/golfcart/golfcart.dm:649	M	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	post_unbuckle_mob	code/modules/vehicles/cars/golfcart/golfcart.dm:656	M	no	-	proc
-proc	/obj/vehicle/ridden/golfcart	Destroy	code/modules/vehicles/cars/golfcart/golfcart.dm:662		no	-	proc
-type	/obj/vehicle/ridden/golfcart/loaded	/obj/vehicle/ridden/golfcart	code/modules/vehicles/cars/golfcart/golfcart.dm:491	inert	obj_vehicle_ridden_golfcart_loaded	0	0
-proc	/obj/vehicle/ridden/golfcart/loaded	Initialize	code/modules/vehicles/cars/golfcart/golfcart.dm:491	mapload	no	-	proc
-type	/obj/vehicle/ridden/golfcart/hotrod	/obj/vehicle/ridden/golfcart	code/modules/vehicles/cars/golfcart/golfcart.dm:495	inert	obj_vehicle_ridden_golfcart_hotrod	0	0
-proc	/obj/vehicle/ridden/golfcart/hotrod	Initialize	code/modules/vehicles/cars/golfcart/golfcart.dm:495	mapload	no	-	proc
+type	/obj/vehicle/ridden/speedbike	/obj/vehicle/ridden	code/modules/vehicles/speedbike.dm:2	live	obj_vehicle_ridden_speedbike	1	0
+proc	/obj/vehicle/ridden/speedbike	Initialize	code/modules/vehicles/speedbike.dm:8	mapload	yes	full	proc
+proc	/obj/vehicle/ridden/speedbike	post_buckle_mob	code/modules/vehicles/speedbike.dm:12	user	yes	full	proc
+proc	/obj/vehicle/ridden/speedbike	post_unbuckle_mob	code/modules/vehicles/speedbike.dm:16		yes	full	proc
+proc	/obj/vehicle/ridden/speedbike	Move	code/modules/vehicles/speedbike.dm:20	newloc,move_dir	yes	full	proc
+proc	/obj/vehicle/ridden/speedbike	update_overlays	code/modules/vehicles/speedbike.dm:25		yes	full	proc
+type	/obj/vehicle/ridden/speedbike/red	/obj/vehicle/ridden/speedbike	code/modules/vehicles/speedbike.dm:33	live	obj_vehicle_ridden_speedbike_red	0	0
+type	/obj/vehicle/ridden/golfcart	/obj/vehicle/ridden	code/modules/vehicles/cars/golfcart/golfcart.dm:11	live	obj_vehicle_ridden_golfcart	1	0
+proc	/obj/vehicle/ridden/golfcart	atom_break	code/modules/vehicles/cars/golfcart/golfcart.dm:110		yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	atom_fix	code/modules/vehicles/cars/golfcart/golfcart.dm:116		yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	atom_destruction	code/modules/vehicles/cars/golfcart/golfcart.dm:121		yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	shake_cargo	code/modules/vehicles/cars/golfcart/golfcart.dm:126	pixelshiftx,pixelshifty,duration	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	is_hotrod	code/modules/vehicles/cars/golfcart/golfcart.dm:134		yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	thrown_mob_landed	code/modules/vehicles/cars/golfcart/golfcart.dm:138	thrown_atom	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	Bump	code/modules/vehicles/cars/golfcart/golfcart.dm:146	bumped_atom	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	run_over	code/modules/vehicles/cars/golfcart/golfcart.dm:164	victim	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	Moved	code/modules/vehicles/cars/golfcart/golfcart.dm:199	old_loc,movement_dir,forced,old_locs,momentum_change	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	mouse_drop_receive	code/modules/vehicles/cars/golfcart/golfcart.dm:207	dropped,user,params	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	item_interaction	code/modules/vehicles/cars/golfcart/golfcart.dm:212	user,attacking_item,modifiers	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	attack_hand	code/modules/vehicles/cars/golfcart/golfcart.dm:234	user,modifiers	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	can_wrench_engine	code/modules/vehicles/cars/golfcart/golfcart.dm:255		yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	can_weld_engine	code/modules/vehicles/cars/golfcart/golfcart.dm:258		yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	set_engine_state	code/modules/vehicles/cars/golfcart/golfcart.dm:261	state	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	wrench_act	code/modules/vehicles/cars/golfcart/golfcart.dm:269	user,tool	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	welder_act	code/modules/vehicles/cars/golfcart/golfcart.dm:282	user,tool	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	toggle_hood	code/modules/vehicles/cars/golfcart/golfcart.dm:311		yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	click_alt	code/modules/vehicles/cars/golfcart/golfcart.dm:315	user	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	examine_more	code/modules/vehicles/cars/golfcart/golfcart.dm:327	user	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	examine	code/modules/vehicles/cars/golfcart/golfcart.dm:334	user	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	allow_crawler_through	code/modules/vehicles/cars/golfcart/golfcart.dm:363	crawler	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	CanAllowThrough	code/modules/vehicles/cars/golfcart/golfcart.dm:369	mover,border_dir	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	pre_move	code/modules/vehicles/cars/golfcart/golfcart.dm:379	source,new_loc	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	set_movedelay_effect	code/modules/vehicles/cars/golfcart/golfcart.dm:390	modification	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	zMove	code/modules/vehicles/cars/golfcart/golfcart.dm:398	dir,target,z_move_flags	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	fake_glide	code/modules/vehicles/cars/golfcart/golfcart.dm:408	direct	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	Move	code/modules/vehicles/cars/golfcart/golfcart.dm:439	newloc,direct,glide_size_override,update_dir	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	allow_movement_between_passengers	code/modules/vehicles/cars/golfcart/golfcart.dm:464	source,mover	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	Initialize	code/modules/vehicles/cars/golfcart/golfcart.dm:470	mapload,direction	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	update_appearance	code/modules/vehicles/cars/golfcart/golfcart.dm:500	updates	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	get_cargo_offsets	code/modules/vehicles/cars/golfcart/golfcart.dm:505		yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	generate_cargo_overlay	code/modules/vehicles/cars/golfcart/golfcart.dm:519	crate_x_offset,crate_y_offset,layer,max_layer,shift_all	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	get_rear_offset	code/modules/vehicles/cars/golfcart/golfcart.dm:560		yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	update_overlays	code/modules/vehicles/cars/golfcart/golfcart.dm:573		yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	dodge_friendly_fire	code/modules/vehicles/cars/golfcart/golfcart.dm:638	source,projectile	yes	full	proc root
+proc	/obj/vehicle/ridden/golfcart	post_buckle_mob	code/modules/vehicles/cars/golfcart/golfcart.dm:649	M	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	post_unbuckle_mob	code/modules/vehicles/cars/golfcart/golfcart.dm:656	M	yes	full	proc
+proc	/obj/vehicle/ridden/golfcart	Destroy	code/modules/vehicles/cars/golfcart/golfcart.dm:662		yes	full	proc
+type	/obj/vehicle/ridden/golfcart/loaded	/obj/vehicle/ridden/golfcart	code/modules/vehicles/cars/golfcart/golfcart.dm:491	live	obj_vehicle_ridden_golfcart_loaded	1	0
+proc	/obj/vehicle/ridden/golfcart/loaded	Initialize	code/modules/vehicles/cars/golfcart/golfcart.dm:491	mapload	yes	full	proc
+type	/obj/vehicle/ridden/golfcart/hotrod	/obj/vehicle/ridden/golfcart	code/modules/vehicles/cars/golfcart/golfcart.dm:495	live	obj_vehicle_ridden_golfcart_hotrod	1	0
+proc	/obj/vehicle/ridden/golfcart/hotrod	Initialize	code/modules/vehicles/cars/golfcart/golfcart.dm:495	mapload	yes	full	proc
 type	/obj/docking_port	/obj	code/modules/shuttle/shuttle.dm:3	base	obj_docking_port	1	1
 proc	/obj/docking_port	get_save_vars	code/modules/admin/verbs/map_export.dm:124		no	-	proc
 proc	/obj/docking_port	register	code/modules/shuttle/shuttle.dm:38		yes	full	proc root
@@ -108029,36 +108029,36 @@ proc	/obj/energy_ball	attack_tk	code/modules/power/tesla/energy_ball.dm:161	user
 proc	/obj/energy_ball	orbit	code/modules/power/tesla/energy_ball.dm:174	target	yes	full	proc
 proc	/obj/energy_ball	stop_orbit	code/modules/power/tesla/energy_ball.dm:179	orbiters,refreshing	yes	full	proc
 proc	/obj/energy_ball	dust_mobs	code/modules/power/tesla/energy_ball.dm:190	A	yes	full	proc root
-type	/obj/golfcart_rear	/obj	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:8	inert	obj_golfcart_rear	0	0
-proc	/obj/golfcart_rear	load	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:48	to_load	no	-	proc root
-proc	/obj/golfcart_rear	unload	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:66		no	-	proc root
-proc	/obj/golfcart_rear	check_if_shake	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:85		no	-	proc root
-proc	/obj/golfcart_rear	after_escape	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:105	container,user	no	-	proc root
-proc	/obj/golfcart_rear	easy_escape	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:117	user,container	no	-	proc root
-proc	/obj/golfcart_rear	hard_escape	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:124	user,container	no	-	proc root
-proc	/obj/golfcart_rear	relay_container_resist_act	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:133	user,container	no	-	proc
-proc	/obj/golfcart_rear	take_damage	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:150	damage_amount,damage_type,damage_flag,sound_effect,attack_dir,armour_penetration	no	-	proc
-proc	/obj/golfcart_rear	attack_hand	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:155	user,modifiers	no	-	proc
-proc	/obj/golfcart_rear	crowbar_act	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:161	user,tool	no	-	proc
-proc	/obj/golfcart_rear	can_load	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:169	thing	no	-	proc root
-proc	/obj/golfcart_rear	mouse_drop_receive	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:172	dropped,user,params	no	-	proc
-proc	/obj/golfcart_rear	examine	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:198	user	no	-	proc
-proc	/obj/golfcart_rear	examine_more	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:205	user	no	-	proc
-proc	/obj/golfcart_rear	move_from_parent	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:211	destination	no	-	proc root
-proc	/obj/golfcart_rear	doMove	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:217	destination	no	-	proc
-proc	/obj/golfcart_rear	CanAllowThrough	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:236	mover,border_dir	no	-	proc
-proc	/obj/golfcart_rear	Move	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:247	newloc,direct,glide_size_override,update_dir	no	-	proc
-proc	/obj/golfcart_rear	allow_movement_between_bed_passengers	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:278	source,mover	no	-	proc root
-proc	/obj/golfcart_rear	update_passenger_layers	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:289	new_dir	no	-	proc root
-proc	/obj/golfcart_rear	on_dir_changed	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:312	source,old_dir,new_dir	no	-	proc root
-proc	/obj/golfcart_rear	Initialize	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:319	mapload,progenitor	no	-	proc
-proc	/obj/golfcart_rear	update_overlays	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:325		no	-	proc
-proc	/obj/golfcart_rear	passenger_falling_down	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:339	source,new_bodypos	no	-	proc root
-proc	/obj/golfcart_rear	is_buckle_possible	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:353	target,force,check_loc	no	-	proc
-proc	/obj/golfcart_rear	on_attempted_bucklestack	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:374		no	-	proc root
-proc	/obj/golfcart_rear	post_buckle_mob	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:379	buckled_mob	no	-	proc
-proc	/obj/golfcart_rear	post_unbuckle_mob	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:387	buckled_mob	no	-	proc
-proc	/obj/golfcart_rear	Destroy	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:398		no	-	proc
+type	/obj/golfcart_rear	/obj	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:8	live	obj_golfcart_rear	1	0
+proc	/obj/golfcart_rear	load	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:48	to_load	yes	full	proc root
+proc	/obj/golfcart_rear	unload	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:66		yes	full	proc root
+proc	/obj/golfcart_rear	check_if_shake	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:85		yes	full	proc root
+proc	/obj/golfcart_rear	after_escape	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:105	container,user	yes	full	proc root
+proc	/obj/golfcart_rear	easy_escape	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:117	user,container	yes	full	proc root
+proc	/obj/golfcart_rear	hard_escape	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:124	user,container	yes	full	proc root
+proc	/obj/golfcart_rear	relay_container_resist_act	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:133	user,container	yes	full	proc
+proc	/obj/golfcart_rear	take_damage	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:150	damage_amount,damage_type,damage_flag,sound_effect,attack_dir,armour_penetration	yes	full	proc
+proc	/obj/golfcart_rear	attack_hand	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:155	user,modifiers	yes	full	proc
+proc	/obj/golfcart_rear	crowbar_act	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:161	user,tool	yes	full	proc
+proc	/obj/golfcart_rear	can_load	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:169	thing	yes	full	proc root
+proc	/obj/golfcart_rear	mouse_drop_receive	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:172	dropped,user,params	yes	full	proc
+proc	/obj/golfcart_rear	examine	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:198	user	yes	full	proc
+proc	/obj/golfcart_rear	examine_more	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:205	user	yes	full	proc
+proc	/obj/golfcart_rear	move_from_parent	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:211	destination	yes	full	proc root
+proc	/obj/golfcart_rear	doMove	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:217	destination	yes	full	proc
+proc	/obj/golfcart_rear	CanAllowThrough	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:236	mover,border_dir	yes	full	proc
+proc	/obj/golfcart_rear	Move	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:247	newloc,direct,glide_size_override,update_dir	yes	full	proc
+proc	/obj/golfcart_rear	allow_movement_between_bed_passengers	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:278	source,mover	yes	full	proc root
+proc	/obj/golfcart_rear	update_passenger_layers	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:289	new_dir	yes	full	proc root
+proc	/obj/golfcart_rear	on_dir_changed	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:312	source,old_dir,new_dir	yes	full	proc root
+proc	/obj/golfcart_rear	Initialize	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:319	mapload,progenitor	yes	full	proc
+proc	/obj/golfcart_rear	update_overlays	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:325		yes	full	proc
+proc	/obj/golfcart_rear	passenger_falling_down	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:339	source,new_bodypos	yes	full	proc root
+proc	/obj/golfcart_rear	is_buckle_possible	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:353	target,force,check_loc	yes	full	proc
+proc	/obj/golfcart_rear	on_attempted_bucklestack	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:374		yes	full	proc root
+proc	/obj/golfcart_rear	post_buckle_mob	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:379	buckled_mob	yes	full	proc
+proc	/obj/golfcart_rear	post_unbuckle_mob	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:387	buckled_mob	yes	full	proc
+proc	/obj/golfcart_rear	Destroy	code/modules/vehicles/cars/golfcart/golfcart_rear.dm:398		yes	full	proc
 type	/obj/durand_shield	/obj	code/modules/vehicles/mecha/combat/durand.dm:177	live	obj_durand_shield	1	0
 proc	/obj/durand_shield	Initialize	code/modules/vehicles/mecha/combat/durand.dm:194	mapload,chassis	yes	full	proc
 proc	/obj/durand_shield	Destroy	code/modules/vehicles/mecha/combat/durand.dm:198		yes	full	proc

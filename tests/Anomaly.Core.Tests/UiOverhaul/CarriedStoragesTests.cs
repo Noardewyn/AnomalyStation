@@ -753,14 +753,14 @@ public class CarriedStoragesTests
     [Fact]
     public void AnItemWhoseTgCodeIsNotPortedIsRefusedBeforeItLeavesItsPlace()
     {
-        // wheelys' dropped is not translated (DV27): tg's equip_to_slot would refuse them only after they left the bag
+        // the madness mask's dropped is not translated (DV27): tg's equip_to_slot would refuse it only after it left the bag
         var g = Build(9734);
-        obj_item wheelys = Make<obj_item_clothing_shoes_wheelys>(g);
-        g.R.In(() => Waiting.NoSleep(wheelys.forceMove(g.Backpack.atom_storage.real_location)));
-        Move(g, wheelys, MoveTarget.Slot, index: ITEM_SLOT_FEET);
-        Assert.Equal(In(g.Backpack), Place(g, wheelys));
-        Move(g, wheelys, MoveTarget.Hand, index: Active(g.Alice));
-        Assert.Equal(In(g.Backpack), Place(g, wheelys));
+        obj_item mask = Make<obj_item_clothing_mask_madness_mask>(g);
+        g.R.In(() => Waiting.NoSleep(mask.forceMove(g.Backpack.atom_storage.real_location)));
+        Move(g, mask, MoveTarget.Slot, index: ITEM_SLOT_MASK);
+        Assert.Equal(In(g.Backpack), Place(g, mask));
+        Move(g, mask, MoveTarget.Hand, index: Active(g.Alice));
+        Assert.Equal(In(g.Backpack), Place(g, mask));
         Assert.Equal(2, Refusals(g));
     }
 

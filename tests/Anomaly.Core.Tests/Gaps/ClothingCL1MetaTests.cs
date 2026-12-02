@@ -38,8 +38,8 @@ public class ClothingCL1MetaTests : IClassFixture<MetaWorldFixture>
     private static readonly string[] LeftInert =
     {
         "plasmaman", "chameleon", "collar_bomb",
-        "gloves_fishing", "wheelys", "wizrobe_paper", // the skill capes came with gaps SL1; the ethereal clothes, the horrific
-        // necktie, the monkey mind helmet, the pearl necklace and the chaplain's robes are live
+        "gloves_fishing", "wizrobe_paper", // the skill capes came with gaps SL1; the ethereal clothes, the horrific necktie, the
+        // monkey mind helmet, the pearl necklace, the chaplain's robes and the wheelys are live
     };
 
     private static IEnumerable<atom> Walk(IEnumerable<atom> things)

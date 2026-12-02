@@ -29,7 +29,7 @@ public partial class mob_living_basic_bot_secbot_ed209 : mob_living_basic_bot_se
         Waiting.NoSleep(AddComponent(typeof(datum_component_defaceable), Dm.resource("icons/mob/silicon/aibot_faces.dmi"), Dm.list(Dm.kv("ed209", FALSE), Dm.kv("ed209_highlight", TRUE)), "a face"));
         Waiting.NoSleep(AddComponent(typeof(datum_component_stun_n_cuff),
             Dm.named("stun_sound", Dm.resource("sound/items/weapons/egloves.ogg")), Dm.named("handcuff_type", typeof(obj_item_restraints_handcuffs_cable_zipties))));
-        Dm.Deferred("code/modules/mob/living/basic/bots/ed209/ed209.dm:58", "Initialize: AddElement(ridable, ride_component): riding the ED-209 (datums/components/riding, section 109)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_ridable), ride_component));
         RegisterSignal(this, COMSIG_BASICMOB_POST_ATTACK_RANGED, nameof(post_ranged_attack));
         return dot;
     }

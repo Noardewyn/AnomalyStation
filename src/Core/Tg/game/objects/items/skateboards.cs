@@ -9,10 +9,21 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the holy skateboard's Initialize translated (gaps OD2, D333): it needs nothing of the vehicles. The skateboard's
-// attack_self (:17), which puts the board on its wheels as a ridden /obj/vehicle/ridden/scooter/skateboard and buckles its user on
-// it, waits for the scooters (a later area; not-translated.md 218), so the boards stay inert until then. The var blocks are
-// generated (D111).
+// The whole file: the skateboard items (the plain, improvised, pro, hover, admin and holy boards), which are put on their wheels
+// as the ridden boards of scooter.cs. The var blocks are generated (D111).
+
+// tg: code/game/objects/items/skateboards.dm:2
+public partial class obj_item_melee_skateboard : obj_item_melee
+{
+    // tg: code/game/objects/items/skateboards.dm:17
+    public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
+    {
+        var board = Dm.@new(board_item_type, get_turf(user), this) as obj_vehicle_ridden_scooter_skateboard; //this probably has fucky interactions with telekinesis but for the record it wasn't my fault
+        await board.buckle_mob(user as mob_living);
+        await forceMove(board);
+        return null;
+    }
+}
 
 // tg: code/game/objects/items/skateboards.dm:50
 public partial class obj_item_melee_skateboard_holyboard : obj_item_melee_skateboard

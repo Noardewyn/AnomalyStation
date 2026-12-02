@@ -2859,6 +2859,24 @@
 /obj/item/clothing	resistance_flags	override	code/modules/clothing/clothing.dm:4	{"K":"num","N":4}
 /obj/item/clothing	max_integrity	override	code/modules/clothing/clothing.dm:5	{"K":"num","N":200}
 /obj/item/clothing	integrity_failure	override	code/modules/clothing/clothing.dm:6	{"K":"num","N":0.4}
+/obj/item/clothing/shoes/wheelys	wheelToggle	decl	code/modules/clothing/shoes/wheelys.dm:19	{"K":"num","N":0}
+/obj/item/clothing/shoes/wheelys	wheels	decl	code/modules/clothing/shoes/wheelys.dm:21	{"K":"type","N":0,"S":"/obj/vehicle/ridden/scooter/skateboard/wheelys"}
+/obj/item/clothing/shoes/wheelys	name	override	code/modules/clothing/shoes/wheelys.dm:2	{"K":"str","N":0,"S":"Wheely-Heels"}
+/obj/item/clothing/shoes/wheelys	desc	override	code/modules/clothing/shoes/wheelys.dm:3	{"K":"str","N":0,"S":"Uses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either."}
+/obj/item/clothing/shoes/wheelys	icon	override	code/modules/clothing/shoes/wheelys.dm:4	{"K":"res","N":0,"S":"icons/map_icons/clothing/shoes.dmi"}
+/obj/item/clothing/shoes/wheelys	worn_icon	override	code/modules/clothing/shoes/wheelys.dm:5	{"K":"res","N":0,"S":"icons/mob/large-worn-icons/64x64/feet.dmi"}
+/obj/item/clothing/shoes/wheelys	icon_state	override	code/modules/clothing/shoes/wheelys.dm:6	{"K":"str","N":0,"S":"/obj/item/clothing/shoes/wheelys"}
+/obj/item/clothing/shoes/wheelys	post_init_icon_state	override	code/modules/clothing/shoes/wheelys.dm:7	{"K":"str","N":0,"S":"sneakers"}
+/obj/item/clothing/shoes/wheelys	worn_icon_state	override	code/modules/clothing/shoes/wheelys.dm:8	{"K":"str","N":0,"S":"wheelys"}
+/obj/item/clothing/shoes/wheelys	inhand_icon_state	override	code/modules/clothing/shoes/wheelys.dm:9	{"K":"str","N":0,"S":"sneakers_back"}
+/obj/item/clothing/shoes/wheelys	greyscale_config	override	code/modules/clothing/shoes/wheelys.dm:10	{"K":"type","N":0,"S":"/datum/greyscale_config/sneakers_wheelys"}
+/obj/item/clothing/shoes/wheelys	greyscale_config_inhand_left	override	code/modules/clothing/shoes/wheelys.dm:11	{"K":"type","N":0,"S":"/datum/greyscale_config/sneakers/inhand_left"}
+/obj/item/clothing/shoes/wheelys	greyscale_config_inhand_right	override	code/modules/clothing/shoes/wheelys.dm:12	{"K":"type","N":0,"S":"/datum/greyscale_config/sneakers/inhand_right"}
+/obj/item/clothing/shoes/wheelys	greyscale_colors	override	code/modules/clothing/shoes/wheelys.dm:13	{"K":"str","N":0,"S":"#545454#ffffff"}
+/obj/item/clothing/shoes/wheelys	worn_x_dimension	override	code/modules/clothing/shoes/wheelys.dm:14	{"K":"num","N":64}
+/obj/item/clothing/shoes/wheelys	worn_y_dimension	override	code/modules/clothing/shoes/wheelys.dm:15	{"K":"num","N":64}
+/obj/item/clothing/shoes/wheelys	clothing_flags	override	code/modules/clothing/shoes/wheelys.dm:16	{"K":"num","N":256}
+/obj/item/clothing/shoes/wheelys	actions_types	init	code/modules/clothing/shoes/wheelys.dm:17	{"K":"list","N":0,"L":[{"Value":{"K":"type","N":0,"S":"/datum/action/item_action/wheelys"}}]}
 /obj/item/clothing/under	freshly_laundered	decl	code/modules/clothing/under/_under.dm:20	{"K":"num","N":0}
 /obj/item/clothing/under	can_adjust	decl	code/modules/clothing/under/_under.dm:24	{"K":"num","N":1}
 /obj/item/clothing/under	adjusted	decl	code/modules/clothing/under/_under.dm:26	{"K":"num","N":0}
@@ -4669,6 +4687,27 @@
 /obj/vehicle/sealed/mecha	hud_possible	init	code/modules/vehicles/mecha/_mecha.dm:36	{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"8"}},{"Value":{"K":"str","N":0,"S":"10"}},{"Value":{"K":"str","N":0,"S":"11"}},{"Value":{"K":"str","N":0,"S":"13"}},{"Value":{"K":"str","N":0,"S":"21"}}]}
 /obj/vehicle/sealed/mecha	mouse_pointer	override	code/modules/vehicles/mecha/_mecha.dm:37	{"K":"res","N":0,"S":"icons/effects/mouse_pointers/mecha_mouse.dmi"}
 /obj/vehicle/sealed/mecha	inertia_force_weight	override	code/modules/vehicles/mecha/_mecha.dm:39	{"K":"num","N":5}
+/obj/vehicle/ridden/scooter/skateboard/wheelys	shoes	decl	code/modules/vehicles/scooter.dm:318	{"K":"null","N":0}
+/obj/vehicle/ridden/scooter/skateboard/wheelys	wheel_name	decl	code/modules/vehicles/scooter.dm:320	{"K":"str","N":0,"S":"wheels"}
+/obj/vehicle/ridden/scooter/skateboard/wheelys	component_type	decl	code/modules/vehicles/scooter.dm:322	{"K":"type","N":0,"S":"/datum/component/riding/vehicle/scooter/skateboard/wheelys"}
+/obj/vehicle/ridden/scooter/skateboard/wheelys	name	override	code/modules/vehicles/scooter.dm:312	{"K":"str","N":0,"S":"Wheely-Heels"}
+/obj/vehicle/ridden/scooter/skateboard/wheelys	desc	override	code/modules/vehicles/scooter.dm:313	{"K":"str","N":0,"S":"Uses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either."}
+/obj/vehicle/ridden/scooter/skateboard/wheelys	icon_state	override	code/modules/vehicles/scooter.dm:314	{"K":"null","N":0}
+/obj/vehicle/ridden/scooter/skateboard/wheelys	density	override	code/modules/vehicles/scooter.dm:315	{"K":"num","N":0}
+/obj/vehicle/ridden/scooter/skateboard/wheelys	instability	override	code/modules/vehicles/scooter.dm:316	{"K":"num","N":12}
+/obj/vehicle/ridden/golfcart	cargo_image	decl	code/modules/vehicles/cars/golfcart/golfcart.dm:31	{"K":"null","N":0}
+/obj/vehicle/ridden/golfcart	cell	decl	code/modules/vehicles/cars/golfcart/golfcart.dm:33	{"K":"null","N":0}
+/obj/vehicle/ridden/golfcart	name	override	code/modules/vehicles/cars/golfcart/golfcart.dm:11	{"K":"str","N":0,"S":"golf cart"}
+/obj/vehicle/ridden/golfcart	desc	override	code/modules/vehicles/cars/golfcart/golfcart.dm:12	{"K":"str","N":0,"S":"An all-purpose cargo hauling vehicle."}
+/obj/vehicle/ridden/golfcart	icon	override	code/modules/vehicles/cars/golfcart/golfcart.dm:13	{"K":"res","N":0,"S":"icons/obj/toys/golfcart_split.dmi"}
+/obj/vehicle/ridden/golfcart	icon_state	override	code/modules/vehicles/cars/golfcart/golfcart.dm:14	{"K":"str","N":0,"S":"front"}
+/obj/vehicle/ridden/golfcart	max_integrity	override	code/modules/vehicles/cars/golfcart/golfcart.dm:15	{"K":"num","N":100}
+/obj/vehicle/ridden/golfcart	armor_type	override	code/modules/vehicles/cars/golfcart/golfcart.dm:16	{"K":"type","N":0,"S":"/datum/armor/none"}
+/obj/vehicle/ridden/golfcart	pass_flags_self	override	code/modules/vehicles/cars/golfcart/golfcart.dm:17	{"K":"num","N":8193}
+/obj/vehicle/ridden/golfcart	integrity_failure	override	code/modules/vehicles/cars/golfcart/golfcart.dm:18	{"K":"num","N":0.5}
+/obj/vehicle/ridden/golfcart	layer	override	code/modules/vehicles/cars/golfcart/golfcart.dm:19	{"K":"num","N":4.1}
+/obj/vehicle/ridden/golfcart	max_occupants	override	code/modules/vehicles/cars/golfcart/golfcart.dm:20	{"K":"num","N":1}
+/obj/vehicle/ridden/golfcart	key_type	override	code/modules/vehicles/cars/golfcart/golfcart.dm:21	{"K":"type","N":0,"S":"/obj/item/key/golfcart"}
 /turf	assigned_oranges_ear	decl	code/game/turfs/turf.dm:14	{"K":"null","N":0}
 /turf	turf_flags	decl	code/game/turfs/turf.dm:17	{"K":"num","N":0}
 /turf	overfloor_placed	decl	code/game/turfs/turf.dm:20	{"K":"num","N":0}

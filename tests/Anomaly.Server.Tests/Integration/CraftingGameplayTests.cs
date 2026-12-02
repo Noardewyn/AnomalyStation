@@ -14,7 +14,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// M5 slice 8 through the real server on MetaStation: tg's crafting menu and slapcrafting. In the Auxiliary Base Construction room
 /// (plan section 4) the player holds an iron stack and a rods stack from the room's table; a click on the HUD's craft button (tg's
 /// /atom/movable/screen/craft at ui_human_crafting) opens tg's "PersonalCrafting" window (protocol 16) with tg's recipes, the
-/// skateboard among the craftable ones; the window's Make button runs tg's construct_item: a 6 s do_after, then an (inert, D132)
+/// skateboard among the craftable ones; the window's Make button runs tg's construct_item: a 6 s do_after, then an
 /// improvised skateboard on the player's tile, 5 iron and 10 rods used up. Then a slapcraft: the rods on the table hit with a glass
 /// shard, cable restraints on the floor, make tg's spear (an inert result) and use up the shard, the restraints and a rod.
 /// </summary>

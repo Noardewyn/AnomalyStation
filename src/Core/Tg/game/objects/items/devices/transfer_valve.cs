@@ -136,9 +136,20 @@ public partial class obj_item_transfer_valve : obj_item
         object dot = await base.interact_with_atom(interacting_with, user, modifiers);
         if (istype(interacting_with, typeof(obj_vehicle_ridden_wheelchair)))
         {
-            // tg: :96-107  the wheelchair bomb (chair.attach_bomb(src) after a half-second do_after); wheelchairs are vehicles.
-            Dm.Deferred("code/game/objects/items/devices/transfer_valve.dm:96", "interact_with_atom: attaching the TTV to a wheelchair (wheelchairs are vehicles, M10+)");
-            return NONE;
+            var chair = (obj_vehicle_ridden_wheelchair)interacting_with;
+
+            if (chair.bomb_attached != null)
+            {
+                user.balloon_alert(user, I18n.T("already has a TTV!"));
+                return ITEM_INTERACT_FAILURE;
+            }
+            user.balloon_alert(user, I18n.T("attaching TTV..."));
+            if (!Dm.truthy(await do_after(user, 0.5f * SECONDS, target: chair)))
+                return ITEM_INTERACT_FAILURE;
+
+            chair.attach_bomb(this);
+            user.log_message(Dm.text("attached [] to []", this, chair), LOG_GAME);
+            return ITEM_INTERACT_SUCCESS;
         }
         else if (interacting_with is obj_item_tank new_tank)
         {

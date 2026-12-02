@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The null rod, the holy weapon menu and the variants' procs, with the components and elements the forms carry (the right click's
 // pointy attack, butchering, the walking aid, the spirit holding, the knee tap, the chainsaw hand's prosthetic arm, the pride hammer's
-// chemical transfer). The carp-sie plushie's Initialize is at the end of the file; the menu's holy skateboard waits for the
-// skateboards (not-translated.md 269).
+// chemical transfer). The carp-sie plushie's Initialize is at the end of the file; the menu's holy skateboard is in skateboards.cs.
 
 // tg: code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:3
 public partial class datum_controller_global_vars : datum_controller

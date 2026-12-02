@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 346 rows over 203 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 321 rows over 192 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -52,8 +52,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_clothing_head_helmet_abductor), "equipped"), // /obj/item/clothing/head/helmet/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:634)
         (typeof(obj_item_clothing_head_helmet_skull_cosmic), "attack_self"), // /obj/item/clothing/head/helmet/skull/cosmic (tg: code/modules/antagonists/voidwalker/voidwalker_loot.dm:16)
         (typeof(obj_item_clothing_head_hooded_cult_hoodie_eldritch_rust), "equipped"), // /obj/item/clothing/head/hooded/cult_hoodie/eldritch/rust (tg: code/modules/antagonists/heretic/items/heretic_armor.dm:1020)
-        (typeof(obj_item_clothing_shoes_wheelys), "dropped"), // /obj/item/clothing/shoes/wheelys (tg: code/modules/clothing/shoes/wheelys.dm:46)
-        (typeof(obj_item_clothing_shoes_wheelys), "ui_action_click"), // /obj/item/clothing/shoes/wheelys (tg: code/modules/clothing/shoes/wheelys.dm:29)
         (typeof(obj_item_clothing_mask_madness_mask), "dropped"), // /obj/item/clothing/mask/madness_mask (tg: code/modules/antagonists/heretic/items/madness_mask.dm:43)
         (typeof(obj_item_clothing_mask_madness_mask), "equipped"), // /obj/item/clothing/mask/madness_mask (tg: code/modules/antagonists/heretic/items/madness_mask.dm:27)
         (typeof(obj_item_clothing_mask_chameleon_drone), "attack_self"), // /obj/item/clothing/mask/chameleon/drone (tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:263)
@@ -111,7 +109,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_melee_touch_attack_star_touch), "attack_self"), // /obj/item/melee/touch_attack/star_touch (tg: code/modules/antagonists/heretic/magic/star_touch.dm:116)
         (typeof(obj_item_melee_touch_attack_star_touch), "ranged_interact_with_atom"), // /obj/item/melee/touch_attack/star_touch (tg: code/modules/antagonists/heretic/magic/star_touch.dm:84)
         (typeof(obj_item_melee_baton_abductor), "attack_self"), // /obj/item/melee/baton/abductor (tg: code/modules/antagonists/abductor/equipment/gear/abductor_items.dm:420)
-        (typeof(obj_item_melee_skateboard), "attack_self"), // /obj/item/melee/skateboard (tg: code/game/objects/items/skateboards.dm:17)
         (typeof(obj_item_melee_blood_magic), "attack"), // /obj/item/melee/blood_magic (tg: code/modules/antagonists/cult/blood_magic.dm:388)
         (typeof(obj_item_melee_blood_magic), "attack_self"), // /obj/item/melee/blood_magic (tg: code/modules/antagonists/cult/blood_magic.dm:385)
         (typeof(obj_item_melee_blood_magic), "interact_with_atom"), // /obj/item/melee/blood_magic (tg: code/modules/antagonists/cult/blood_magic.dm:397)
@@ -251,9 +248,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_item_shuttle_blueprints), "equipped"), // /obj/item/shuttle_blueprints (tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:157)
         (typeof(obj_item_shuttle_blueprints), "interact_with_atom"), // /obj/item/shuttle_blueprints (tg: code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:446)
         (typeof(obj_item_spellpacket_lightningbolt), "throw_impact"), // /obj/item/spellpacket/lightningbolt (tg: code/modules/spells/spell_types/conjure_item/lighting_packet.dm:25)
-        (typeof(obj_item_scooter_frame), "item_interaction"), // /obj/item/scooter_frame (tg: code/modules/vehicles/scooter.dm:251)
-        (typeof(obj_item_wheelchair), "attack_self"), // /obj/item/wheelchair (tg: code/modules/vehicles/wheelchair.dm:177)
-        (typeof(obj_item_wheelchair), "interact_with_atom"), // /obj/item/wheelchair (tg: code/modules/vehicles/wheelchair.dm:180)
         (typeof(obj_machinery), "on_craft_completion"), // /obj/machinery (tg: code/game/machinery/_machinery.dm:825)
         (typeof(obj_machinery_power_emitter_energycannon_magical), "ex_act"), // /obj/machinery/power/emitter/energycannon/magical (tg: code/modules/shuttle/misc/special.dm:66)
         (typeof(obj_machinery_power_emitter_energycannon_magical), "item_interaction"), // /obj/machinery/power/emitter/energycannon/magical (tg: code/modules/shuttle/misc/special.dm:63)
@@ -352,25 +346,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_vehicle_sealed_car_clowncar), "atom_destruction"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:191)
         (typeof(obj_vehicle_sealed_car_clowncar), "item_interaction"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:102)
         (typeof(obj_vehicle_sealed_car_clowncar), "take_damage"), // /obj/vehicle/sealed/car/clowncar (tg: code/modules/vehicles/cars/clowncar.dm:96)
-        (typeof(obj_vehicle_ridden_scooter_skateboard), "mouse_drop_dragged"), // /obj/vehicle/ridden/scooter/skateboard (tg: code/modules/vehicles/scooter.dm:170)
-        (typeof(obj_vehicle_ridden_scooter_skateboard_improvised), "item_interaction"), // /obj/vehicle/ridden/scooter/skateboard/improvised (tg: code/modules/vehicles/scooter.dm:274)
-        (typeof(obj_vehicle_ridden_bicycle), "zap_act"), // /obj/vehicle/ridden/bicycle (tg: code/modules/vehicles/bicycle.dm:13)
-        (typeof(obj_vehicle_ridden_wheelchair), "handle_deconstruct"), // /obj/vehicle/ridden/wheelchair (tg: code/modules/vehicles/wheelchair.dm:47)
-        (typeof(obj_vehicle_ridden_wheelchair), "mouse_drop_dragged"), // /obj/vehicle/ridden/wheelchair (tg: code/modules/vehicles/wheelchair.dm:100)
-        (typeof(obj_vehicle_ridden_wheelchair_motorized), "attack_hand"), // /obj/vehicle/ridden/wheelchair/motorized (tg: code/modules/vehicles/motorized_wheelchair.dm:94)
-        (typeof(obj_vehicle_ridden_wheelchair_motorized), "handle_deconstruct"), // /obj/vehicle/ridden/wheelchair/motorized (tg: code/modules/vehicles/motorized_wheelchair.dm:153)
-        (typeof(obj_vehicle_ridden_wheelchair_motorized), "item_interaction"), // /obj/vehicle/ridden/wheelchair/motorized (tg: code/modules/vehicles/motorized_wheelchair.dm:101)
-        (typeof(obj_vehicle_ridden_wheelchair_motorized), "on_craft_completion"), // /obj/vehicle/ridden/wheelchair/motorized (tg: code/modules/vehicles/motorized_wheelchair.dm:44)
-        (typeof(obj_vehicle_ridden_golfcart), "atom_break"), // /obj/vehicle/ridden/golfcart (tg: code/modules/vehicles/cars/golfcart/golfcart.dm:110)
-        (typeof(obj_vehicle_ridden_golfcart), "atom_destruction"), // /obj/vehicle/ridden/golfcart (tg: code/modules/vehicles/cars/golfcart/golfcart.dm:121)
-        (typeof(obj_vehicle_ridden_golfcart), "atom_fix"), // /obj/vehicle/ridden/golfcart (tg: code/modules/vehicles/cars/golfcart/golfcart.dm:116)
-        (typeof(obj_vehicle_ridden_golfcart), "attack_hand"), // /obj/vehicle/ridden/golfcart (tg: code/modules/vehicles/cars/golfcart/golfcart.dm:234)
-        (typeof(obj_vehicle_ridden_golfcart), "click_alt"), // /obj/vehicle/ridden/golfcart (tg: code/modules/vehicles/cars/golfcart/golfcart.dm:315)
-        (typeof(obj_vehicle_ridden_golfcart), "item_interaction"), // /obj/vehicle/ridden/golfcart (tg: code/modules/vehicles/cars/golfcart/golfcart.dm:212)
-        (typeof(obj_vehicle_ridden_golfcart), "mouse_drop_receive"), // /obj/vehicle/ridden/golfcart (tg: code/modules/vehicles/cars/golfcart/golfcart.dm:207)
-        (typeof(obj_golfcart_rear), "attack_hand"), // /obj/golfcart_rear (tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:155)
-        (typeof(obj_golfcart_rear), "mouse_drop_receive"), // /obj/golfcart_rear (tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:172)
-        (typeof(obj_golfcart_rear), "take_damage"), // /obj/golfcart_rear (tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:150)
         (typeof(turf_closed_indestructible_hoteldoor), "attack_hand"), // /turf/closed/indestructible/hoteldoor (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:366)
         (typeof(turf_closed_indestructible_hoteldoor), "click_alt"), // /turf/closed/indestructible/hoteldoor (tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:385)
     };

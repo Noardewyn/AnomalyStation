@@ -71,7 +71,6 @@ Dm.Deferred	118	code/game/objects/items/weaponry/melee/his_grace.dm:316	B	2: int
 Dm.Deferred	124	code/game/objects/items/storage/wallets.dm:79	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_cached_flat_icon: getFlatIcon, the wallet's picture in chat (the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:117	
 Dm.Deferred	125	code/game/objects/items/storage/wallets.dm:83	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		get_examine_icon: icon2html of the wallet's flat icon (the 3D client's chat is text: the chat icons)	src/Core/Tg/game/objects/items/storage/wallets.cs:125	
 Dm.Deferred	129	code/game/objects/items/grenades/_grenade.dm:183	B	4: antag: heretic (cosmic field)		detonate: a heretic's cosmic field near the grenade makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/grenades/_grenade.cs:168	
-Dm.Deferred	131	code/game/objects/items/devices/transfer_valve.dm:96	A	the wheelchair (vehicles are live): the TTV on a wheelchair	wheelchair	interact_with_atom: attaching the TTV to a wheelchair (wheelchairs are vehicles, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:107	LO18
 Dm.Deferred	132	code/game/objects/items/devices/transfer_valve.dm:276	B	4: antag: heretic (cosmic field)		merge_gases: a heretic's cosmic field near the valve makes it a dud (antagonists, M10+)	src/Core/Tg/game/objects/items/devices/transfer_valve.cs:355	
 Dm.Deferred	133	code/game/objects/items/devices/geiger_counter.dm:111	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		scan: icon2html(src, user), the counter's icon in the chat line (chat icons, M10+)	src/Core/Tg/game/objects/items/devices/geiger_counter.cs:154	
 Dm.Deferred	135	code/game/objects/items/devices/lightreplacer.dm:384	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the bluespace firefly (DEVIATION DV12)	src/Core/Tg/game/objects/items/devices/lightreplacer.cs:486	
@@ -292,9 +291,6 @@ Dm.Deferred	465	code/modules/mob/living/carbon/human/human_update_icons.dm:980	C
 Dm.Deferred	466	code/modules/mob/living/carbon/human/human_update_icons.dm:441	C	DV-F1a: the client composes the female cut		wear_female_version: the female cut of a uniform (a server-side icon Blend; DV-F1a, the client composes icons)	src/Core/Tg/modules/mob/living/carbon/human/human_update_icons.cs:858	
 Dm.Deferred	467	code/modules/mob/living/carbon/human/death.dm:33	C	logs, statistics and profiling (rules 13)		death: the blackbox entry and the death logs (admins, M10+)	src/Core/Tg/modules/mob/living/carbon/human/death.cs:78	
 Dm.Deferred	468	code/modules/mob/living/carbon/human/death.dm:44	B	2: admin: SSlag_switch		death: the lag switch notice about ghost movement (ghosts, M10+)	src/Core/Tg/modules/mob/living/carbon/human/death.cs:82	
-Dm.Deferred	471	code/modules/mob/living/carbon/human/species_types/cerulean.dm:131	A	the wheelchair: the cerulean's	wheelchair	pre_equip_species_outfit: put_in_wheelchair, the wheelchair is not translated	src/Core/Tg/modules/mob/living/carbon/human/species_types/cerulean.cs:130	LO18
-Dm.Deferred	476	code/modules/mob/living/basic/bots/ed209/ed209.dm:58	A	waits for the ED-209's riding component (riding/creature/ed_bot, inert; moved from LO17): riding the ED-209	bot leftovers	Initialize: AddElement(ridable, ride_component): riding the ED-209 (datums/components/riding, section 109)	src/Core/Tg/modules/mob/living/basic/bots/ed209/ed209.cs:32	LO18
-Dm.Deferred	477	code/modules/mob/living/basic/bots/mulebot/mulebot.dm:74	A	waits for the MULE's riding component (riding/creature/mulebot, inert; moved from LO17): the MULE's rider	bot leftovers	Initialize: AddElement(ridable, riding/creature/mulebot): the rider's offset on the platform (datums/components/riding, section 109)	src/Core/Tg/modules/mob/living/basic/bots/mulebot/mulebot.cs:79	LO18
 Dm.Deferred	481	code/modules/mob/living/basic/bots/cleanbot/cleanbot.dm:190	B	2: interface: achievements (SSachievements and its window; allowed by D359)		examine: the cleanboss achievement (awards)	src/Core/Tg/modules/mob/living/basic/bots/cleanbot/cleanbot.cs:182	
 Dm.Deferred	482	code/modules/mob/living/basic/bots/medbot/medbot.dm:478	B	4: antag: nuclear operatives' minimap		Initialize: the nuclear operatives' tactical map action and the minimap blip (nuke ops)	src/Core/Tg/modules/mob/living/basic/bots/medbot/medbot.cs:515	
 Dm.Deferred	483	code/modules/mob/living/basic/space_fauna/carp/carp.dm:232	B	2: minimap (tacmap implant; owner question vs D315); the bomb operator component is live since leftovers LO15		Initialize: Cayenne's tacmap implant (the nuclear operatives' minimap)	src/Core/Tg/modules/mob/living/basic/space_fauna/carp/carp.cs:214	
@@ -368,7 +364,6 @@ Dm.Deferred	569	code/modules/paperwork/paper.dm:83	B	3: round: persistence betwe
 Dm.Deferred	570	code/modules/mod/modules/modules_maint.dm:89	B	2: interface: achievements (SSachievements and its window; allowed by D359)		snap_shut: client.give_award(/datum/award/achievement/misc/springlock) (the achievements, D332)	src/Core/Tg/modules/mod/modules/modules_maint.cs:128	
 Dm.Deferred	571	code/modules/paperwork/paperwork.dm:65	B	4: antag: chameleon kit		item_interaction: the chameleon stamp's update_look (the chameleon actions are inert, antagonists)	src/Core/Tg/modules/paperwork/paperwork.cs:63	
 Dm.Deferred	572	code/modules/paperwork/fax.dm:366	B	2: admin: the fax request manager		ui_act: send_special's request manager entry and the admins' fax request message (admin tooling)	src/Core/Tg/modules/paperwork/fax.cs:396	
-Dm.Deferred	573	code/modules/paperwork/desk_bell.dm:196	A	the wheelchair: the desk bell	wheelchair	interact_with_atom: attaching the bell to a wheelchair (the wheelchair is inert)	src/Core/Tg/modules/paperwork/desk_bell.cs:222	LO18
 Dm.Deferred	574	code/modules/uplink/uplink_purchase_log.dm:88	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)		set_item: icon2base64html, the purchase's picture in the round-end report (the chat icons)	src/Core/Tg/modules/uplink/uplink_purchase_log.cs:153	
 Dm.Deferred	575	code/controllers/master.dm:251	B	2: admin: the MC overview window		SStgui.update_uis(src): the MC overview UI (tgui, M10+); nothing in M0 sets overview_fast_update	src/Core/Tg/controllers/master.cs:242	
 Dm.Deferred	576	code/controllers/configuration/configuration.dm:327	B	2: interface: the MOTD		LoadMOTD: the message of the day (client login, M10+)	src/Core/Tg/controllers/configuration/configuration.cs:470	
@@ -400,7 +395,6 @@ Dm.Deferred	602	code/controllers/subsystem/overlays.dm:86	C	logs, statistics and
 Dm.Deferred	603	code/controllers/subsystem/dynamic/dynamic_admin.dm:137	B	2: admin: view variables		ui_act dynamic_vv: the variable editor (debug_variables, D275)	src/Core/Tg/controllers/subsystem/dynamic/dynamic_admin.cs:193	
 Dm.Deferred	604	code/controllers/subsystem/processing/station.dm:29	C	2D render planes, parallax and starlight: the 3D client draws them (D24, rules 13)		Initialize: SSparallax.post_station_setup, the parallax layer's global effects (no parallax in the 3D view)	src/Core/Tg/controllers/subsystem/processing/station.cs:48	
 Dm.Deferred	605	code/datums/cogbar.dm:24	C	DV13: the client draws the busy cog		New: the busy cog is drawn by the 3D client from replicated state (DV13)	src/Core/Tg/datums/cogbar.cs:56	
-Dm.Deferred	606	code/datums/instability_meltdown.dm:27	A	the wheelchair: the paraplegic meltdown	wheelchair	paraplegic meltdown: the wheelchair (the ridden vehicles)	src/Core/Tg/datums/instability_meltdown.cs:53	LO18
 Dm.Deferred	611	code/controllers/subsystem/movement/movement.dm:22	B	2: tg's stat panel (the MC lines)		stat_entry: the MC stat panel line (stat panels, translation-rules.md 13)	src/Core/Tg/controllers/subsystem/movement/movement.cs:39	
 Dm.Deferred	612	code/datums/minigames_menu.dm:52	B	2: minigames: CTF		ctf: the capture the flag panel (CTF, not ported)	src/Core/Tg/datums/minigames_menu.cs:94	
 Dm.Deferred	613	code/datums/minigames_menu.dm:58	B	2: minigames: basketball		basketball: the basketball minigame's panel (basketball, not ported)	src/Core/Tg/datums/minigames_menu.cs:101	
@@ -979,7 +973,6 @@ not-translated s57		`modules/atmospherics/machinery/components/unary_devices/cry
 not-translated s57		`code/game/machinery/sleepers.dm`	A	the sleeper (allowed by D359, revising D216)	sleeper			LO27
 not-translated s59		`code/modules/mob/living/ventcrawling.dm:139-171`	SITE	ventcrawling.dm:139 site (pipe vision)				
 not-translated s61		`code/game/objects/structures/beds_chairs/bed.dm:208`, `:211`, `tables_racks.dm:	C	DV12: medical bed brakes and operating table emissives				
-not-translated s61		`code/modules/vehicles/wheelchair.dm`, `code/datums/components/riding/`	A	wheelchair still inert; riding component and the ridden vehicles live	wheelchair		modules/vehicles/wheelchair.dm; Generated/Types	LO18
 not-translated s61		`code/game/objects/structures/beds_chairs/chair.dm:335`, `:374`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			beds_chairs/chair.dm:335,:374; godot/scripts/EntityLayer.cs	
 not-translated s61		`code/modules/mob/living/carbon/human/human.dm:874`	A	the fireman carry and the piggyback (allowed by D359; riding and grabs are live)	fireman carry			LO26
 not-translated s62		`modules/mining/equipment/survival_pod.dm:203`	B	3: offstation: Lavaland (survival pod stasis unit, no map places it)				
@@ -1121,7 +1114,6 @@ not-translated s107		live-partial rows of section "Gaps J3"	B	2: verbs (photo Re
 not-translated s108		`code/datums/elements/pet_cult.dm`, `code/modules/mob/living/basic/pets/pet_cult	B	4: antag: cult (pet_cult element, cult pets)				
 not-translated s108		`dog_subtypes.dm:102`	SITE	dog_subtypes.dm:102 site (bread dog)				
 not-translated s108		`corgi.dm`, `poly.dm`, `runtime.dm`	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
-not-translated s109		`datums/components/riding/riding.dm`, `riding_mob.dm`, `datums/elements/ridable.	A	riding component live; mulebot and ED-209 riding components still inert	bot riding		riding/riding_mob.dm (mulebot, ed_bot); mulebot/mulebot.cs, ed209/ed209.cs	LO18
 not-translated s109		`modules/mob/living/basic/bots/medbot/medbot.dm:478`	SITE	medbot.dm:478 site (nukie tactical map)				
 not-translated s109		`modules/mob/living/basic/bots/vibebot/vibebot_ai.dm:25`	SITE	vibebot_ai.dm:25 site (song; instruments live now)				
 not-translated s109		`game/objects/items/mop.dm:30`	A	mop fantasy bonuses (fantasy component inert)	fantasy affixes		mop.dm:30; game/objects/items/mop.cs	LO25
@@ -1134,8 +1126,8 @@ not-translated s110		`modules/mob/living/basic/slime/`	B	2: other mobs' HUDs (pl
 not-translated s110		`controllers/subsystem/minor_mapping.dm:63`, `:108`	SITE	minor_mapping.dm:63, :108 sites				
 not-translated s110		`datums/components/butchering.dm` recycler, mecha, wearable (a person's limb and the neck slice came with LO16)	SITE	butchering.dm recycler, mecha and wearable variants				
 not-translated s110		`code/game/objects/items/tools/spess_knife.dm:32`	A	partly stale (LO0): of the butchering hosts only the spess knife stays inert (types-index); the cutlass is live (LO10), the highlander is section 206's row, the cult's weapons the cult's	spess knife		spess_knife.dm:32; Generated/Types (inert)	LO19
-not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glu	A	human, mulebot, ED-209, leaper riding components inert (human ones are D263); vatbeast live	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	LO18
-not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `gol	A	duplicate of the row above (mulebot, ED-209, leaper riding inert; human carry D263)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	LO18
+not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `vatbeast`, `glu	B	3: creatures (the jungle leaper's riding comes with the leaper); the human riding is the fireman carry's (LO26); the bots' riding is live (LO18: riding_mob.cs mulebot, ed_bot)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	
+not-translated s110		`components/riding/riding_mob.dm` `human`, `mulebot`, `ed_bot`, `guardian`, `gol	B	3: creatures (the jungle leaper's riding comes with the leaper); the human riding is the fireman carry's (LO26); the bots' riding is live (LO18: riding_mob.cs mulebot, ed_bot)	bot riding		riding/riding_mob.dm; components/riding/riding_mob.cs	
 not-translated s110		`space_fauna/carp/carp.dm:232`, `:244`, `:250`, `magicarp.dm`, `projectiles/proj	SITE	carp.dm:232, :244, :250 sites (Cayenne)				
 not-translated s110		`modules/events/wizard/petsplosion.dm`, `magicarp.dm`	B	4: antag: wizard events (petsplosion inert)				
 not-translated s111		`code/modules/mob/living/carbon/human/species_types/monkeys.dm:46`, `:50`	SITE	monkeys.dm:46, :50 sites (race mutation)				
@@ -1155,7 +1147,6 @@ not-translated s113		`lightgeist.dm:69`	SITE	lightgeist.dm:69 site
 not-translated s106		`code/modules/library/bibles.dm:325`	SITE	bibles.dm:325 site (haunted blade)				
 not-translated s106		`code/datums/elements/nullrod_core.dm:14`, `:32`	SITE	nullrod_core.dm:14, :32 sites				
 not-translated s106		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm`	SITE	chaplain_nullrod.dm:106-429 sites (variant components)				
-not-translated s269		`code/modules/jobs/job_types/chaplain/chaplain_nullrod.dm:5`, `game/objects/items/skateboards.dm:50`	A	the null rods are live (LO11); the holy skateboard form is a skateboard: it waits for the skateboards and their riding	holy skateboard		chaplain_nullrod.dm:5; game/objects/items/skateboards.cs	LO18
 not-translated s106		`code/modules/jobs/job_types/prisoner.dm:77`	SITE	prisoner.dm:77 site (prison tattoos)				
 not-translated s106		`code/modules/paperwork/stamps.dm:22`	C	DV44, DV300: stamp impressions drawn from bureaucracy.dmi				
 not-translated s106		`tgui/.../MarkdownViewer.tsx`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			tgui MarkdownViewer.tsx; godot/scripts/Shared/Tgui/Interfaces/MarkdownViewer.cs	
@@ -1402,7 +1393,7 @@ not-translated s184		job_traits.dm:180	B	2: admin verbs (AI triumvirate)
 not-translated s184		positive_traits.dm:316	SITE					
 not-translated s184		__DEFINES/mood.dm:109 (landmarks.dm:577, :584)	B	3: personalities				
 not-translated s184		wallets.dm:79, :83	SITE					
-not-translated s184		(the traits' gear)	A	LO14 recount: the rest of the traits' gear is live; left the skater's skateboard and the rollerskater's wheelys (vehicles) and the magician's wand of nothing (4: wizard)	station trait gear		station traits' gear; (generated, inert)	LO18
+not-translated s184		(the traits' gear)	B	4: wizard: the magician's wand of nothing (the wands); the skater's skateboard and the rollerskater's roller skates live since LO18	station trait gear		station traits' gear; (generated, inert)	
 not-translated s186		screen_objects/credits.dm:11-22	SITE					
 not-translated s186		verbs/ooc.dm:84	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s186		emergency.dm:245	B	3: round: map rotation and map vote				
@@ -1428,7 +1419,7 @@ not-translated s190		structures/toiletbong.dm, museum.dm:174, Cabin.dm:97	B	3: o
 not-translated s191		components/ingredients_holder.dm:143	SITE					
 not-translated s192		barsigns.dm:220	C	statistics: SSblackbox				
 not-translated s192		admin/verbs/jukebox_moderation.dm	B	2: admin verbs (jukebox moderation)				
-not-translated s193		riding/riding_vehicle.dm:110-541 (but :355-377, the secway's, gaps SE1, and :143	A	riding ported; vehicles partly live (ATV live; skateboards, wheelchairs inert): the other vehicles' riding	vehicle riding		riding_vehicle.dm:110-541; datums/components/riding/riding_vehicle.cs	LO18
+not-translated s193		riding/riding_vehicle.dm:110-541 (but :355-377, the secway's, gaps SE1, and :143	B	4: the speedwagon's riding (riding_vehicle.dm:400-442) comes with the cars (the clown car, admin speedwagon); the rest of the file is live (LO18)	vehicle riding		riding_vehicle.dm:110-541; datums/components/riding/riding_vehicle.cs	
 not-translated s193		janitor.dm:121, :125, :127	B	2: interface: chat icons (icon2html in the chat window; allowed by D359)				
 not-translated s194		autolathe.dm:349-353	SITE					
 not-translated s194		_production.dm:458, autolathe.dm:448	B	2: admin ghost AI (isAdminGhostAI)				
@@ -1466,7 +1457,6 @@ not-translated s208		datums/storage/subtypes/others/ (carpskin_bag.dm, fish_case
 not-translated s208		species_types/snail.dm, events/holiday/easter.dm, heretic/items/unfathomable_cur	A	storage types outside items/storage (snail shell, Easter basket, tape box...); the heretic curio and hunters' gear are 4	storage kinds		snail.dm, easter.dm, ...; (generated)	LO19
 not-translated s209		neck/collar_bomb.dm	A	traitors and wires ported; collar bomb and its wires inert	collar bomb		neck/collar_bomb.dm, wires/collar_bomb.dm; (none yet)	LO23
 not-translated s209		clothing/outfits/ (standard.dm, ert.dm, vv_outfit.dm, vr.dm)	B	2: admin tools (admin and VV outfits); 3: offstation: CentCom ERT				
-not-translated s209		shoes/wheelys.dm	A	riding ported; wheelys/rollerskates skateboard inert	vehicle riding		shoes/wheelys.dm; (none yet)	LO18
 not-translated s209		clothing.dm:545	C	DV-F1a: 2D female cut; the 3D body pass				
 not-translated s210		guillotine.dm:249-252	C	models: required-models.md (guillotine)				
 not-translated s212		items/frog_statue.dm	B	4: antag: wizard				
@@ -1641,7 +1631,7 @@ not-translated s245		the 3D models	C	models: required-models.md (library scanner
 not-translated s240		cult/runes.dm, cult/cult_items.dm, cult/cult_structure_pylon.dm	B	4: antag: cult				
 not-translated s240		abductor/machinery/, abductor/abductor_structures.dm, abductor/equipment/gear/ab	B	4: antag: abductors				
 not-translated s240		wizard/equipment/artefact.dm:29, guns/magic/staff.dm, items/dice.dm:279, machine	B	4: antag: wizard (artefacts, staff of honk, die of fate, wish granter)				
-not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item	A	arcade, syndicate slot machine and dodgeball live now; left: the hoverboard (inert) and CAS (C, D343)	hoverboard		items/skateboards.dm:17; (inert)	LO18
+not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, cards/deck/cas.dm, item	C	CAS decks (C, D343); the arcade, slots and dodgeball live, the hoverboard live since LO18	hoverboard		items/skateboards.dm:17; (inert)	
 not-translated s240		game/machinery/sleepers.dm	A	the sleeper (allowed by D359, revising D216)	sleeper			LO27
 not-translated s240		spawners/message_in_a_bottle.dm	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s240		cursed_slot_machine.dm:55, surface.dm:20	C	DV12 and DV499				
@@ -1650,7 +1640,6 @@ not-translated s240		mission_code/Cabin.dm:89-140, shuttle/misc/special.dm but :
 not-translated s240		the ruins' 3D models	C	models: required-models.md (ruins)				
 not-translated s246		job_types/cook.dm:56, bartender.dm:38	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s246		the restaurant's 3D models	C	models: required-models.md (restaurant)				
-not-translated s247		holodeck/items.dm:167-173	A	riding ported; the holographic skateboard (scooters and skateboards inert)	vehicle riding		holodeck/items.dm:167-173; (generated)	LO18
 not-translated s247		arcade/_arcade.dm:90, orion.dm:132	SITE					
 not-translated s247		tcg.dm:65, :69, tcg_machines.dm:189	SITE					
 not-translated s247		tcgsetup.dm:154-185	C	rules 10.7: no vars list				
@@ -1686,9 +1675,6 @@ not-translated s258		greyscale_modify_menu.dm:299-316	C	D104, DV686
 not-translated s258		(client)	C	DV687: deliberate subset of BYOND particles				
 not-translated s258		concrete_walls.dm:118	B	4: antag: heretic (rust_turf stubs)				
 PORT-CHECKLIST/types		/obj/item/toy/cards/deck/cas, /black (Cards Against Spess)	C	D343: Cards Against Spess taken out (licence)				
-PORT-CHECKLIST/types		/obj/vehicle/ridden/wheelchair (+ motorized, improved, gold)	A	inert; ridden vehicles are live (H4, SE1)	wheelchair		modules/vehicles/wheelchair.cs	LO18
-PORT-CHECKLIST/types		/obj/vehicle/ridden/scooter and the skateboards (10 types; the holodeck's skate park)	A	inert; ridden vehicles are live	vehicles		modules/vehicles/scooter.cs	LO18
-PORT-CHECKLIST/types		/obj/vehicle/ridden/bicycle, speedbike (2), golfcart (3)	A	inert; ridden vehicles are live	vehicles		modules/vehicles/	LO18
 PORT-CHECKLIST/types		/obj/vehicle/sealed/car/clowncar	B	4: antag: the clown car (traitor clown)				
 PORT-CHECKLIST/types		/obj/vehicle/sealed/car (base, speedwagon)	B	4: the cars come with the clown car (admin speedwagon)				
 PORT-CHECKLIST/types		/obj/item/dice/d20/fate (8 types)	B	4: antag: wizard (the Die of Fate)				

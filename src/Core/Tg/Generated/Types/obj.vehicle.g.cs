@@ -979,9 +979,9 @@ public partial class obj_vehicle_ridden
     }
 }
 
-// tg: code/modules/vehicles/scooter.dm:2
-[DmPath("/obj/vehicle/ridden/scooter"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_scooter : obj_vehicle_ridden
+// tg: code/modules/vehicles/scooter.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/scooter")]
+public partial class obj_vehicle_ridden_scooter
 {
     // tg: code/modules/vehicles/scooter.dm:2
     public obj_vehicle_ridden_scooter()
@@ -1000,9 +1000,9 @@ public partial class obj_vehicle_ridden_scooter : obj_vehicle_ridden
     }
 }
 
-// tg: code/modules/vehicles/scooter.dm:39
-[DmPath("/obj/vehicle/ridden/scooter/skateboard"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_scooter_skateboard : obj_vehicle_ridden_scooter
+// tg: code/modules/vehicles/scooter.dm:39 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/scooter/skateboard")]
+public partial class obj_vehicle_ridden_scooter_skateboard
 {
     public datum_effect_system_basic_spark_spread sparks; // tg: code/modules/vehicles/scooter.dm:45
     public float grinding = 0; // tg: code/modules/vehicles/scooter.dm:47
@@ -1029,9 +1029,9 @@ public partial class obj_vehicle_ridden_scooter_skateboard : obj_vehicle_ridden_
     }
 }
 
-// tg: code/modules/vehicles/scooter.dm:187
-[DmPath("/obj/vehicle/ridden/scooter/skateboard/pro"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_scooter_skateboard_pro : obj_vehicle_ridden_scooter_skateboard
+// tg: code/modules/vehicles/scooter.dm:187 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/scooter/skateboard/pro")]
+public partial class obj_vehicle_ridden_scooter_skateboard_pro
 {
     // tg: code/modules/vehicles/scooter.dm:187
     public obj_vehicle_ridden_scooter_skateboard_pro()
@@ -1044,9 +1044,9 @@ public partial class obj_vehicle_ridden_scooter_skateboard_pro : obj_vehicle_rid
     }
 }
 
-// tg: code/modules/holodeck/items.dm:169
-[DmPath("/obj/vehicle/ridden/scooter/skateboard/pro/holodeck"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_scooter_skateboard_pro_holodeck : obj_vehicle_ridden_scooter_skateboard_pro
+// tg: code/modules/holodeck/items.dm:169 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/scooter/skateboard/pro/holodeck")]
+public partial class obj_vehicle_ridden_scooter_skateboard_pro_holodeck
 {
     // tg: code/modules/holodeck/items.dm:169
     public obj_vehicle_ridden_scooter_skateboard_pro_holodeck()
@@ -1057,9 +1057,9 @@ public partial class obj_vehicle_ridden_scooter_skateboard_pro_holodeck : obj_ve
     }
 }
 
-// tg: code/modules/vehicles/scooter.dm:197
-[DmPath("/obj/vehicle/ridden/scooter/skateboard/hoverboard"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard : obj_vehicle_ridden_scooter_skateboard
+// tg: code/modules/vehicles/scooter.dm:197 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/scooter/skateboard/hoverboard")]
+public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard
 {
     // tg: code/modules/vehicles/scooter.dm:197
     public obj_vehicle_ridden_scooter_skateboard_hoverboard()
@@ -1072,9 +1072,9 @@ public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard : obj_vehi
     }
 }
 
-// tg: code/modules/vehicles/scooter.dm:216
-[DmPath("/obj/vehicle/ridden/scooter/skateboard/hoverboard/holyboarded"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard_holyboarded : obj_vehicle_ridden_scooter_skateboard_hoverboard
+// tg: code/modules/vehicles/scooter.dm:216 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/scooter/skateboard/hoverboard/holyboarded")]
+public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard_holyboarded
 {
     // tg: code/modules/vehicles/scooter.dm:216
     public obj_vehicle_ridden_scooter_skateboard_hoverboard_holyboarded()
@@ -1088,7 +1088,7 @@ public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard_holyboarde
 }
 
 // tg: code/modules/vehicles/scooter.dm:230
-[DmPath("/obj/vehicle/ridden/scooter/skateboard/hoverboard/admin"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/vehicle/ridden/scooter/skateboard/hoverboard/admin"), DmGeneratedOnly]
 public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard_admin : obj_vehicle_ridden_scooter_skateboard_hoverboard
 {
     // tg: code/modules/vehicles/scooter.dm:230
@@ -1102,9 +1102,9 @@ public partial class obj_vehicle_ridden_scooter_skateboard_hoverboard_admin : ob
     }
 }
 
-// tg: code/modules/vehicles/scooter.dm:237
-[DmPath("/obj/vehicle/ridden/scooter/skateboard/improvised"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_scooter_skateboard_improvised : obj_vehicle_ridden_scooter_skateboard
+// tg: code/modules/vehicles/scooter.dm:237 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/scooter/skateboard/improvised")]
+public partial class obj_vehicle_ridden_scooter_skateboard_improvised
 {
     // tg: code/modules/vehicles/scooter.dm:237
     public obj_vehicle_ridden_scooter_skateboard_improvised()
@@ -1116,27 +1116,12 @@ public partial class obj_vehicle_ridden_scooter_skateboard_improvised : obj_vehi
     }
 }
 
-// tg: code/modules/vehicles/scooter.dm:312
-[DmPath("/obj/vehicle/ridden/scooter/skateboard/wheelys"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_scooter_skateboard_wheelys : obj_vehicle_ridden_scooter_skateboard
-{
-    public Type shoes; // tg: code/modules/vehicles/scooter.dm:318
-    public string wheel_name = "wheels"; // tg: code/modules/vehicles/scooter.dm:320
-    public Type component_type = typeof(datum_component_riding_vehicle_scooter_skateboard_wheelys); // tg: code/modules/vehicles/scooter.dm:322
-
-    // tg: code/modules/vehicles/scooter.dm:312
-    public obj_vehicle_ridden_scooter_skateboard_wheelys()
-    {
-        name = "Wheely-Heels";
-        desc = "Uses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either.";
-        icon_state = null;
-        density = 0;
-        instability = 12;
-    }
-}
+// tg: code/modules/vehicles/scooter.dm:312 (the vars the hand-written class does not declare)
+[DmPath("/obj/vehicle/ridden/scooter/skateboard/wheelys")]
+public partial class obj_vehicle_ridden_scooter_skateboard_wheelys { }
 
 // tg: code/modules/vehicles/scooter.dm:347
-[DmPath("/obj/vehicle/ridden/scooter/skateboard/wheelys/rollerskates"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/vehicle/ridden/scooter/skateboard/wheelys/rollerskates"), DmGeneratedOnly]
 public partial class obj_vehicle_ridden_scooter_skateboard_wheelys_rollerskates : obj_vehicle_ridden_scooter_skateboard_wheelys
 {
     // tg: code/modules/vehicles/scooter.dm:347
@@ -1150,7 +1135,7 @@ public partial class obj_vehicle_ridden_scooter_skateboard_wheelys_rollerskates 
 }
 
 // tg: code/modules/vehicles/scooter.dm:353
-[DmPath("/obj/vehicle/ridden/scooter/skateboard/wheelys/skishoes"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/vehicle/ridden/scooter/skateboard/wheelys/skishoes"), DmGeneratedOnly]
 public partial class obj_vehicle_ridden_scooter_skateboard_wheelys_skishoes : obj_vehicle_ridden_scooter_skateboard_wheelys
 {
     // tg: code/modules/vehicles/scooter.dm:353
@@ -1188,9 +1173,9 @@ public partial class obj_vehicle_ridden_atv_turret
     public obj_machinery_porta_turret_syndicate_vehicle_turret turret; // tg: code/modules/vehicles/atv.dm:37
 }
 
-// tg: code/modules/vehicles/bicycle.dm:2
-[DmPath("/obj/vehicle/ridden/bicycle"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_bicycle : obj_vehicle_ridden
+// tg: code/modules/vehicles/bicycle.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/bicycle")]
+public partial class obj_vehicle_ridden_bicycle
 {
     public float fried = 0; // tg: code/modules/vehicles/bicycle.dm:7
 
@@ -1255,9 +1240,9 @@ public partial class obj_vehicle_ridden_lavaboat_dragon
     }
 }
 
-// tg: code/modules/vehicles/wheelchair.dm:2
-[DmPath("/obj/vehicle/ridden/wheelchair"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_wheelchair : obj_vehicle_ridden
+// tg: code/modules/vehicles/wheelchair.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/wheelchair")]
+public partial class obj_vehicle_ridden_wheelchair
 {
     public float delay_multiplier = 6.7f; // tg: code/modules/vehicles/wheelchair.dm:14
     public string overlay_icon = "wheelchair_overlay"; // tg: code/modules/vehicles/wheelchair.dm:16
@@ -1288,9 +1273,9 @@ public partial class obj_vehicle_ridden_wheelchair : obj_vehicle_ridden
     }
 }
 
-// tg: code/modules/vehicles/motorized_wheelchair.dm:2
-[DmPath("/obj/vehicle/ridden/wheelchair/motorized"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridden_wheelchair
+// tg: code/modules/vehicles/motorized_wheelchair.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/wheelchair/motorized")]
+public partial class obj_vehicle_ridden_wheelchair_motorized
 {
     public float speed = 2; // tg: code/modules/vehicles/motorized_wheelchair.dm:11
     public float power_efficiency = 1; // tg: code/modules/vehicles/motorized_wheelchair.dm:13
@@ -1322,12 +1307,12 @@ public partial class obj_vehicle_ridden_wheelchair_motorized : obj_vehicle_ridde
     }
 }
 
-// tg: code/modules/vehicles/motorized_wheelchair.dm:244
-[DmPath("/obj/vehicle/ridden/wheelchair/motorized/improved"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_wheelchair_motorized_improved : obj_vehicle_ridden_wheelchair_motorized { }
+// tg: code/modules/vehicles/motorized_wheelchair.dm:244 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/wheelchair/motorized/improved")]
+public partial class obj_vehicle_ridden_wheelchair_motorized_improved { }
 
 // tg: code/modules/vehicles/wheelchair.dm:152
-[DmPath("/obj/vehicle/ridden/wheelchair/gold"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/vehicle/ridden/wheelchair/gold"), DmGeneratedOnly]
 public partial class obj_vehicle_ridden_wheelchair_gold : obj_vehicle_ridden_wheelchair
 {
     // tg: code/modules/vehicles/wheelchair.dm:152
@@ -1411,9 +1396,9 @@ public partial class obj_vehicle_ridden_secway
     }
 }
 
-// tg: code/modules/vehicles/speedbike.dm:2
-[DmPath("/obj/vehicle/ridden/speedbike"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_speedbike : obj_vehicle_ridden
+// tg: code/modules/vehicles/speedbike.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/speedbike")]
+public partial class obj_vehicle_ridden_speedbike
 {
     public string cover_iconstate = "cover_blue"; // tg: code/modules/vehicles/speedbike.dm:6
 
@@ -1428,7 +1413,7 @@ public partial class obj_vehicle_ridden_speedbike : obj_vehicle_ridden
 }
 
 // tg: code/modules/vehicles/speedbike.dm:33
-[DmPath("/obj/vehicle/ridden/speedbike/red"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/vehicle/ridden/speedbike/red"), DmGeneratedOnly]
 public partial class obj_vehicle_ridden_speedbike_red : obj_vehicle_ridden_speedbike
 {
     // tg: code/modules/vehicles/speedbike.dm:33
@@ -1439,41 +1424,23 @@ public partial class obj_vehicle_ridden_speedbike_red : obj_vehicle_ridden_speed
     }
 }
 
-// tg: code/modules/vehicles/cars/golfcart/golfcart.dm:11
-[DmPath("/obj/vehicle/ridden/golfcart"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_golfcart : obj_vehicle_ridden
+// tg: code/modules/vehicles/cars/golfcart/golfcart.dm:11 (the vars the hand-written class does not declare)
+[DmPath("/obj/vehicle/ridden/golfcart")]
+public partial class obj_vehicle_ridden_golfcart
 {
     public float perform_extra_step = 0; // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:23
     public obj_effect_abstract_particle_holder smoke; // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:29
-    public image cargo_image; // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:31
-    public Type cell; // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:33
     public obj_item_v8_engine engine; // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:35
     public object engine_state; // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:37
     public obj_golfcart_rear child; // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:39
     public float charge_per_move = 33.333332f; // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:49
     public float hood_open = 0; // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:57
-
-    // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:11
-    public obj_vehicle_ridden_golfcart()
-    {
-        name = "golf cart";
-        desc = "An all-purpose cargo hauling vehicle.";
-        icon = Dm.resource("icons/obj/toys/golfcart_split.dmi");
-        icon_state = "front";
-        max_integrity = 100;
-        armor_type = typeof(datum_armor_none);
-        pass_flags_self = 8193;
-        integrity_failure = 0.5f;
-        layer = 4.1f;
-        max_occupants = 1;
-        key_type = typeof(obj_item_key_golfcart);
-    }
 }
 
-// tg: code/modules/vehicles/cars/golfcart/golfcart.dm:491
-[DmPath("/obj/vehicle/ridden/golfcart/loaded"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_golfcart_loaded : obj_vehicle_ridden_golfcart { }
+// tg: code/modules/vehicles/cars/golfcart/golfcart.dm:491 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/golfcart/loaded")]
+public partial class obj_vehicle_ridden_golfcart_loaded { }
 
-// tg: code/modules/vehicles/cars/golfcart/golfcart.dm:495
-[DmPath("/obj/vehicle/ridden/golfcart/hotrod"), DmGeneratedOnly, DmInert]
-public partial class obj_vehicle_ridden_golfcart_hotrod : obj_vehicle_ridden_golfcart { }
+// tg: code/modules/vehicles/cars/golfcart/golfcart.dm:495 (the var block of a hand-written class)
+[DmPath("/obj/vehicle/ridden/golfcart/hotrod")]
+public partial class obj_vehicle_ridden_golfcart_hotrod { }

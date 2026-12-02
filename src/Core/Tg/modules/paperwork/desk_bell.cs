@@ -259,7 +259,18 @@ public partial class obj_item_inhand_desk_bell : obj_item
         await base.interact_with_atom(interacting_with, user, modifiers);
         if (interacting_with is not obj_vehicle_ridden_wheelchair)
             return NONE;
-        Dm.Deferred("code/modules/paperwork/desk_bell.dm:196", "interact_with_atom: attaching the bell to a wheelchair (the wheelchair is inert)");
-        return ITEM_INTERACT_FAILURE;
+        var chair = (obj_vehicle_ridden_wheelchair)interacting_with;
+
+        if (chair.bell_attached != null)
+        {
+            user.balloon_alert(user, I18n.T("already has a bell!"));
+            return ITEM_INTERACT_FAILURE;
+        }
+        user.balloon_alert(user, I18n.T("attaching bell..."));
+        if (!Dm.truthy(await do_after(user, 0.5f * SECONDS, target: chair)))
+            return ITEM_INTERACT_FAILURE;
+
+        chair.attach_bell(bell);
+        return ITEM_INTERACT_SUCCESS;
     }
 }

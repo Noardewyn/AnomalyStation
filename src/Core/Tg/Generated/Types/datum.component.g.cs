@@ -5132,9 +5132,9 @@ public partial class datum_component_riding_creature_cyborg
     }
 }
 
-// tg: code/datums/components/riding/riding_mob.dm:358
-[DmPath("/datum/component/riding/creature/mulebot"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_creature_mulebot : datum_component_riding_creature { }
+// tg: code/datums/components/riding/riding_mob.dm:358 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/creature/mulebot")]
+public partial class datum_component_riding_creature_mulebot { }
 
 // tg: code/datums/components/riding/riding_mob.dm:371 (the var block of a hand-written class)
 [DmPath("/datum/component/riding/creature/cow")]
@@ -5329,9 +5329,9 @@ public partial class datum_component_riding_creature_spider
     }
 }
 
-// tg: code/datums/components/riding/riding_mob.dm:811
-[DmPath("/datum/component/riding/creature/ed_bot"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_creature_ed_bot : datum_component_riding_creature
+// tg: code/datums/components/riding/riding_mob.dm:811 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/creature/ed_bot")]
+public partial class datum_component_riding_creature_ed_bot
 {
     // tg: code/datums/components/riding/riding_mob.dm:811
     public datum_component_riding_creature_ed_bot()
@@ -5342,9 +5342,9 @@ public partial class datum_component_riding_creature_ed_bot : datum_component_ri
     }
 }
 
-// tg: code/datums/components/riding/riding_mob.dm:842
-[DmPath("/datum/component/riding/creature/ed_bot/nukie"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_creature_ed_bot_nukie : datum_component_riding_creature_ed_bot { }
+// tg: code/datums/components/riding/riding_mob.dm:842 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/creature/ed_bot/nukie")]
+public partial class datum_component_riding_creature_ed_bot_nukie { }
 
 // tg: code/modules/mob/living/basic/icemoon/wolf/wolf_extras.dm:12 (the var block of a hand-written class)
 [DmPath("/datum/component/riding/creature/wolf")]
@@ -5371,9 +5371,9 @@ public partial class datum_component_riding_vehicle_atv
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:132
-[DmPath("/datum/component/riding/vehicle/bicycle"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_bicycle : datum_component_riding_vehicle
+// tg: code/datums/components/riding/riding_vehicle.dm:132 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/bicycle")]
+public partial class datum_component_riding_vehicle_bicycle
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:132
     public datum_component_riding_vehicle_bicycle()
@@ -5427,9 +5427,9 @@ public partial class datum_component_riding_vehicle_janicart
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:185
-[DmPath("/datum/component/riding/vehicle/scooter"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_scooter : datum_component_riding_vehicle
+// tg: code/datums/components/riding/riding_vehicle.dm:185 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/scooter")]
+public partial class datum_component_riding_vehicle_scooter
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:185
     public datum_component_riding_vehicle_scooter()
@@ -5438,9 +5438,9 @@ public partial class datum_component_riding_vehicle_scooter : datum_component_ri
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:203
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_scooter_skateboard : datum_component_riding_vehicle_scooter
+// tg: code/datums/components/riding/riding_vehicle.dm:203 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard")]
+public partial class datum_component_riding_vehicle_scooter_skateboard
 {
     public float can_slow_down = 1; // tg: code/datums/components/riding/riding_vehicle.dm:206
 
@@ -5453,7 +5453,7 @@ public partial class datum_component_riding_vehicle_scooter_skateboard : datum_c
 }
 
 // tg: code/datums/components/riding/riding_vehicle.dm:260
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/pro"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/pro"), DmGeneratedOnly]
 public partial class datum_component_riding_vehicle_scooter_skateboard_pro : datum_component_riding_vehicle_scooter_skateboard
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:260
@@ -5463,9 +5463,9 @@ public partial class datum_component_riding_vehicle_scooter_skateboard_pro : dat
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:264
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/hover"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_scooter_skateboard_hover : datum_component_riding_vehicle_scooter_skateboard
+// tg: code/datums/components/riding/riding_vehicle.dm:264 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/hover")]
+public partial class datum_component_riding_vehicle_scooter_skateboard_hover
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:264
     public datum_component_riding_vehicle_scooter_skateboard_hover()
@@ -5475,15 +5475,15 @@ public partial class datum_component_riding_vehicle_scooter_skateboard_hover : d
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:327
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/hover/holy"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_scooter_skateboard_hover_holy : datum_component_riding_vehicle_scooter_skateboard_hover
+// tg: code/datums/components/riding/riding_vehicle.dm:327 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/hover/holy")]
+public partial class datum_component_riding_vehicle_scooter_skateboard_hover_holy
 {
     public float is_slown_down = 0; // tg: code/datums/components/riding/riding_vehicle.dm:327
 }
 
 // tg: code/datums/components/riding/riding_vehicle.dm:342
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys"), DmGeneratedOnly]
 public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys : datum_component_riding_vehicle_scooter_skateboard
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:342
@@ -5495,7 +5495,7 @@ public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys :
 }
 
 // tg: code/datums/components/riding/riding_vehicle.dm:346
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys/rollerskates"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys/rollerskates"), DmGeneratedOnly]
 public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys_rollerskates : datum_component_riding_vehicle_scooter_skateboard_wheelys
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:346
@@ -5505,9 +5505,9 @@ public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys_r
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:349
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys/skishoes"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys_skishoes : datum_component_riding_vehicle_scooter_skateboard_wheelys
+// tg: code/datums/components/riding/riding_vehicle.dm:349 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys/skishoes")]
+public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys_skishoes
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:349
     public datum_component_riding_vehicle_scooter_skateboard_wheelys_skishoes()
@@ -5529,9 +5529,9 @@ public partial class datum_component_riding_vehicle_secway
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:380
-[DmPath("/datum/component/riding/vehicle/speedbike"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_speedbike : datum_component_riding_vehicle
+// tg: code/datums/components/riding/riding_vehicle.dm:380 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/speedbike")]
+public partial class datum_component_riding_vehicle_speedbike
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:380
     public datum_component_riding_vehicle_speedbike()
@@ -5553,9 +5553,9 @@ public partial class datum_component_riding_vehicle_speedwagon : datum_component
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:444
-[DmPath("/datum/component/riding/vehicle/wheelchair"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_wheelchair : datum_component_riding_vehicle
+// tg: code/datums/components/riding/riding_vehicle.dm:444 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/wheelchair")]
+public partial class datum_component_riding_vehicle_wheelchair
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:444
     public datum_component_riding_vehicle_wheelchair()
@@ -5565,20 +5565,20 @@ public partial class datum_component_riding_vehicle_wheelchair : datum_component
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:465
-[DmPath("/datum/component/riding/vehicle/wheelchair/hand"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_wheelchair_hand : datum_component_riding_vehicle_wheelchair
+// tg: code/datums/components/riding/riding_vehicle.dm:465 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/wheelchair/hand")]
+public partial class datum_component_riding_vehicle_wheelchair_hand
 {
     public float delay_multiplier = 6.2f; // tg: code/datums/components/riding/riding_vehicle.dm:465
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:473
-[DmPath("/datum/component/riding/vehicle/wheelchair/motorized"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_wheelchair_motorized : datum_component_riding_vehicle_wheelchair { }
+// tg: code/datums/components/riding/riding_vehicle.dm:473 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/wheelchair/motorized")]
+public partial class datum_component_riding_vehicle_wheelchair_motorized { }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:487
-[DmPath("/datum/component/riding/vehicle/golfcart"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_golfcart : datum_component_riding_vehicle
+// tg: code/datums/components/riding/riding_vehicle.dm:487 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/golfcart")]
+public partial class datum_component_riding_vehicle_golfcart
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:487
     public datum_component_riding_vehicle_golfcart()

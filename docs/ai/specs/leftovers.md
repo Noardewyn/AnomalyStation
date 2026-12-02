@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 36 | 226 | 190 | 0 | 0 | 5 | 457 |
+| `Dm.Deferred` sites | 30 | 226 | 190 | 0 | 0 | 5 | 451 |
 | `live-partial.txt` rows | 39 | 155 | 29 | 0 | 0 | 0 | 223 |
-| `not-translated.md` rows | 79 | 376 | 178 | 0 | 370 | 0 | 1003 |
-| inert types of PORT-CHECKLIST rows, D356's items | 4 | 7 | 1 | 0 | 0 | 0 | 12 |
-| All | 158 | 764 | 398 | 0 | 370 | 5 | 1695 |
+| `not-translated.md` rows | 69 | 380 | 179 | 0 | 370 | 0 | 998 |
+| inert types of PORT-CHECKLIST rows, D356's items | 1 | 7 | 1 | 0 | 0 | 0 | 9 |
+| All | 139 | 768 | 399 | 0 | 370 | 5 | 1681 |
 
-Counted after LO1 to LO17 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO18 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO18 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO19 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -76,7 +76,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO15 | The creatures and their AI (**done**, section 8) | 21 | 4 h | yes |
 | LO16 | Bodies and species: transformations, telekinesis, butchering, emotes (**done**, section 8) | 34 | 4 h | yes |
 | LO17 | Exosuits, bots and the AI (**done**, section 8) | 20 | 4 h | yes |
-| LO18 | Vehicles and riding: wheelchairs, skateboards, bicycles, the golf cart, the bots' riding | 15 | 4 h | yes |
+| LO18 | Vehicles and riding: wheelchairs, skateboards, bicycles, the golf cart, the bots' riding (**done**, branch `lo18`: 0b69c9ae, 774ded9d and the vehicles commit) | 15 | 4 h | yes |
 | LO19 | Combat and items: projectiles, parries, rigs, assemblies, storages | 23 | 4 h | yes |
 | LO20 | The world and effects: anomalies, hallucinations, lights, shuttles, cryo, bitrunning's domains | 35 | 4 h | yes |
 | LO23 | The leftovers of the ported antagonists' systems (traitor, nukies, malf AI) | 21 | 4 h | yes |
@@ -1057,3 +1057,31 @@ ejects or its equipment is disabled (`stun.dm:155`). Riding the ED-209 and the M
 they wait for the `ed_bot` and `mulebot` riding components. The bots' pAI slot and the vibebot's song came with LO15. The dev
 `pilot` command uploads an AI into the mech beside it. Tests: core `MechPilotTests` (5), `MechConstructionTests` (11), `MechWeaponsTests`
 (2); server `AiMechGameplayTests`, `MechConstructionGameplayTests`.
+
+**LO18, vehicles and riding (2026-12-02).** Every ridden vehicle of tg but the admin speedwagon is live, in three parts. The
+wheelchairs (`wheelchair.dm`, `motorized_wheelchair.dm`): the hand-pushed chair rolls at its rider's hands' pace (one hand at half
+speed), draws its armrests over him and folds into an item; the gold one; the motorized one drives on its cell at its servos'
+speed, opens its panel to a screwdriver, takes the emag's bomb (set off when it hits a wall or someone) and throws its rider off
+when it hits something too fast; a desk bell rings on one (the
+bell's action) and a TTV rides one; the paraplegic meltdown leaves a chair and `put_in_wheelchair` sits the cerulean in one. The
+scooter, the skateboards, the hoverboards and the wheelys (`scooter.dm`, `skateboards.dm`, `shoes/wheelys.dm`): the ollie hops
+onto a table or rail to grind it with sparks and the kickflip flips the board into the hand, both with their stamina costs and their
+crashes; the hoverboards fly over solid ground (the holy board as the null rod's form), the wheelys, roller skates and ski shoes pop
+out as a vehicle under their wearer, the holodeck's skate park board lives in its program; the station traits' skater gear and the
+arcade's hoverboard prize came with them. The bicycle (`bicycle.dm`), fried for good by the tesla's or the supermatter's zap and
+welded back while it is not; the speedbike (`speedbike.dm`), flying through space with its cover over the rider and its trail;
+the golf cart (`cars/golfcart/`), a two-tile vehicle whose bed follows it and backs up at half speed, runs on a lead cell or, with
+a V8 engine wrenched and welded under its hood, as a hotrod that flings who it hits and runs over who lies in its way (with its
+blood trail), carries a crate or two passengers on its bed (kicking out of a crate drops it), and comes as a parts kit screwed
+together in seven seconds. The bots' riding components (`riding_mob.dm` `mulebot`, `ed_bot`, `ed_bot/nukie`) close the MULE's and
+the ED-209's deferred sites: a mob loaded on a MULE rides 12 px up on its platform, an ED-209 lets a rider on only while it is on
+and emagged (the operatives' one, its own faction). Kept from tg: the ollie's and failed kickflip's bang played at the action
+datum (no turf: silent), the scooter's own pixel offsets overwritten at once by its riding component's, the wheelchair bell's
+cooldown keyed by its var's name, the golf cart's alt-click telling a non-rider to sit down for the key before popping the hood.
+The generator types the golf cart's cell as a path, so the cart is in hand mode (its constructor kept in `golfcart.cs`); tg's
+`vector()` offsets are tuples and number lists. No deviation, no converter change. Left (`not-translated.md` section 276): the
+gold chair of `put_in_wheelchair` and the tram surfer award (the achievements, D332); the speedwagon's riding waits with the cars
+(B); the human riding is the fireman carry's (LO26) and the leaper's waits for the jungle mob (B). Tests: core `WheelchairTests`
+(5), `SkateboardTests` (7), `GolfCartAndBikesTests` (8), each with a sweep over the types made live; server
+`WheelchairGameplayTests` (a joined player drags himself onto a chair and drives it with his keys) and `SkateboardGameplayTests`
+(a kickflip through the HUD button; the holodeck skate park's board).

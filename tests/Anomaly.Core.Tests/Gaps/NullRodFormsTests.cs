@@ -74,12 +74,6 @@ public class NullRodFormsTests
         var failures = new List<string>();
         foreach (Type form in forms)
         {
-            // the holy skateboard waits for the skateboards it rolls out as (not-translated.md 269)
-            if (form == typeof(obj_item_melee_skateboard_holyboard))
-            {
-                Assert.True(InertSeam.IsInertType(form));
-                continue;
-            }
             if (InertSeam.IsInertType(form))
                 failures.Add(form.Name + " is inert");
             mob_living_carbon_human user = Dummy(r, 4, 6);

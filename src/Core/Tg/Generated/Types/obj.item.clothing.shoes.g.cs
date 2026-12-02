@@ -1732,43 +1732,12 @@ public partial class obj_item_clothing_shoes_sandal_velcro : obj_item_clothing_s
     }
 }
 
-// tg: code/modules/clothing/shoes/wheelys.dm:2
-[DmPath("/obj/item/clothing/shoes/wheelys"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_shoes_wheelys : obj_item_clothing_shoes
-{
-    public float wheelToggle = 0; // tg: code/modules/clothing/shoes/wheelys.dm:19
-    public Type wheels = typeof(obj_vehicle_ridden_scooter_skateboard_wheelys); // tg: code/modules/clothing/shoes/wheelys.dm:21
-
-    // tg: code/modules/clothing/shoes/wheelys.dm:2
-    public obj_item_clothing_shoes_wheelys()
-    {
-        name = "Wheely-Heels";
-        desc = "Uses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either.";
-        icon = Dm.resource("icons/map_icons/clothing/shoes.dmi");
-        worn_icon = Dm.resource("icons/mob/large-worn-icons/64x64/feet.dmi");
-        icon_state = "/obj/item/clothing/shoes/wheelys";
-        post_init_icon_state = "sneakers";
-        worn_icon_state = "wheelys";
-        inhand_icon_state = "sneakers_back";
-        greyscale_config = typeof(datum_greyscale_config_sneakers_wheelys);
-        greyscale_config_inhand_left = typeof(datum_greyscale_config_sneakers_inhand_left);
-        greyscale_config_inhand_right = typeof(datum_greyscale_config_sneakers_inhand_right);
-        greyscale_colors = "#545454#ffffff";
-        worn_x_dimension = 64;
-        worn_y_dimension = 64;
-        clothing_flags = 256;
-    }
-
-    // tg: code/modules/clothing/shoes/wheelys.dm:17
-    protected internal override void dm_init_vars()
-    {
-        base.dm_init_vars();
-        actions_types = Dm.list(typeof(datum_action_item_action_wheelys)); // tg: code/modules/clothing/shoes/wheelys.dm:17
-    }
-}
+// tg: code/modules/clothing/shoes/wheelys.dm:2 (the vars the hand-written class does not declare)
+[DmPath("/obj/item/clothing/shoes/wheelys")]
+public partial class obj_item_clothing_shoes_wheelys { }
 
 // tg: code/modules/clothing/shoes/wheelys.dm:65
-[DmPath("/obj/item/clothing/shoes/wheelys/rollerskates"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/shoes/wheelys/rollerskates"), DmGeneratedOnly]
 public partial class obj_item_clothing_shoes_wheelys_rollerskates : obj_item_clothing_shoes_wheelys
 {
     // tg: code/modules/clothing/shoes/wheelys.dm:65
@@ -1791,7 +1760,7 @@ public partial class obj_item_clothing_shoes_wheelys_rollerskates : obj_item_clo
 }
 
 // tg: code/modules/clothing/shoes/wheelys.dm:80
-[DmPath("/obj/item/clothing/shoes/wheelys/skishoes"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/shoes/wheelys/skishoes"), DmGeneratedOnly]
 public partial class obj_item_clothing_shoes_wheelys_skishoes : obj_item_clothing_shoes_wheelys
 {
     // tg: code/modules/clothing/shoes/wheelys.dm:80

@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the vehicles' default handling and the action datums the exosuits use translated; the clown car's, the bicycle's and the
-// wheelchair's come with those vehicles.
+// PARTIAL: only the vehicles' default handling, the action datums the exosuits use, the wheelchair's bell and the skateboard's ollie
+// and kickflip translated; the clown car's come with it.
 
 //VEHICLE DEFAULT HANDLING
 
@@ -295,5 +295,127 @@ public partial class datum_action_vehicle_sealed_climb_out : datum_action_vehicl
         if (Dm.truthy(await base.Trigger(clicker, trigger_flags, __extra)) && vehicle_entered_target != null)
             await vehicle_entered_target.mob_try_exit(owner, owner);
         return null;
+    }
+}
+
+// tg: code/modules/vehicles/vehicle_actions.dm:333
+public partial class datum_action_vehicle_ridden_wheelchair_bell : datum_action_vehicle_ridden_wheelchair
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:341
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        // tg keys the timer cooldown on bell_cooldown, a var it never sets (a null index); the port keys it on the var's name, the
+        // same half-second cooldown for this action.
+        if (Dm.truthy(TIMER_COOLDOWN_RUNNING(this, nameof(bell_cooldown))))
+            return dot;
+        // TIMER_COOLDOWN_START(src, bell_cooldown, 0.5 SECONDS) (it expands addtimer: inline, rules 11.1 (f))
+        LAZYSET(ref cooldowns, nameof(bell_cooldown), _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.end_cooldown), this, nameof(bell_cooldown)), 0.5f * SECONDS, file: "code/modules/vehicles/vehicle_actions.dm", line: 347));
+        playsound(vehicle_ridden_target, Dm.resource("sound/machines/microwave/microwave-end.ogg"), 70);
+        vehicle_ridden_target.SEND_SIGNAL(COMSIG_WHEELCHAIR_BELL_RANG, Dm.list(vehicle_ridden_target, owner));
+        return dot;
+    }
+}
+
+// tg: code/modules/vehicles/vehicle_actions.dm:351
+public partial class datum_action_vehicle_ridden_scooter_skateboard_ollie : datum_action_vehicle_ridden_scooter_skateboard
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:357
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        var vehicle = vehicle_target as obj_vehicle_ridden_scooter_skateboard;
+        vehicle.obj_flags = Dm.bitor(vehicle.obj_flags, BLOCK_Z_OUT_DOWN);
+        if (Dm.truthy(vehicle.grinding))
+            return dot;
+        var rider = owner as mob_living;
+        var landing_turf = get_step(vehicle.loc, vehicle.dir) as turf;
+        await rider.adjust_stamina_loss(vehicle.instability * 0.75f);
+        if (Dm.num(rider.get_stamina_loss()) >= 100)
+        {
+            vehicle.obj_flags = Dm.bitand(vehicle.obj_flags, ~CAN_BE_HIT);
+            // playsound(src, 'sound/effects/bang.ogg', 20, TRUE): tg plays it at the action datum, which has no turf, so no bang is heard
+            await vehicle.unbuckle_mob(rider);
+            await rider.throw_at(landing_turf, 2, 2);
+            await rider.Paralyze(40);
+            vehicle.visible_message(span_danger(I18n.T("[] misses the landing and falls on [] face!", rider, rider.p_their())));
+            return dot;
+        }
+        if (Dm.locate<obj_structure_table>(landing_turf) != null || Dm.locate<obj_structure_fluff_tram_rail>(landing_turf) != null)
+        {
+            if (Dm.locate<obj_structure_fluff_tram_rail>(vehicle.loc) != null)
+                // rider.client.give_award(/datum/award/achievement/misc/tram_surfer, rider): the achievements are not ported (D332)
+                Dm.Deferred("code/modules/vehicles/vehicle_actions.dm:377", "Trigger: rider.client.give_award(/datum/award/achievement/misc/tram_surfer, rider) (the achievements)");
+            vehicle.grinding = TRUE;
+            vehicle.icon_state = Dm.text($"{initial(vehicle, "icon_state")}-grind");
+            _addtimer(Dm.@new<datum_callback>(vehicle, nameof(obj_vehicle_ridden_scooter_skateboard.grind)), 0.2f * SECONDS, file: "code/modules/vehicles/vehicle_actions.dm", line: 381);
+        }
+        else
+            vehicle.obj_flags = Dm.bitand(vehicle.obj_flags, ~BLOCK_Z_OUT_DOWN);
+        rider.spin(spintime: 4, speed: 1);
+        animate(rider, Dm.named("pixel_z", 6), Dm.named("time", 0.4f * SECONDS), Dm.named("flags", Dm.bitor(ANIMATION_RELATIVE, ANIMATION_PARALLEL)));
+        animate(Dm.named("pixel_z", -6), Dm.named("time", 0.1f * SECONDS), Dm.named("flags", ANIMATION_RELATIVE));
+        animate(vehicle, Dm.named("pixel_z", 6), Dm.named("time", 0.3f * SECONDS), Dm.named("flags", Dm.bitor(ANIMATION_RELATIVE, ANIMATION_PARALLEL)));
+        animate(Dm.named("pixel_z", -6), Dm.named("time", 0.1f * SECONDS), Dm.named("flags", ANIMATION_RELATIVE));
+        playsound(vehicle, Dm.resource("sound/vehicles/skateboard_ollie.ogg"), 50, TRUE);
+        ADD_TRAIT(rider, TRAIT_PASSTABLE, VEHICLE_TRAIT);
+        vehicle.pass_flags = Dm.bitor(vehicle.pass_flags, PASSTABLE);
+        await rider.Move(landing_turf, vehicle_target.dir);
+        REMOVE_TRAIT(rider, TRAIT_PASSTABLE, VEHICLE_TRAIT);
+        vehicle.pass_flags = Dm.bitand(vehicle.pass_flags, ~PASSTABLE);
+        return dot;
+    }
+}
+
+// tg: code/modules/vehicles/vehicle_actions.dm:396
+public partial class datum_action_vehicle_ridden_scooter_skateboard_kickflip : datum_action_vehicle_ridden_scooter_skateboard
+{
+    // tg: code/modules/vehicles/vehicle_actions.dm:402
+    public override async DmTask<object> Trigger(mob clicker = null, object trigger_flags = null, params object[] __extra)
+    {
+        object dot = await base.Trigger(clicker, trigger_flags, __extra);
+        if (!Dm.truthy(dot))
+            return dot;
+        var board = vehicle_target as obj_vehicle_ridden_scooter_skateboard;
+        var rider = owner as mob_living;
+
+        await rider.adjust_stamina_loss(board.instability);
+        if (Dm.num(rider.get_stamina_loss()) >= 100)
+        {
+            // playsound(src, 'sound/effects/bang.ogg', 20, vary = TRUE): tg plays it at the action datum, which has no turf, so no bang is heard
+            await board.unbuckle_mob(rider);
+            await rider.Paralyze(50);
+            if (prob(15))
+            {
+                rider.visible_message(
+                    span_danger(I18n.T("[] misses the landing and falls on [] face!)", rider, rider.p_their())),
+                    span_userdanger(I18n.T("You smack against the board, hard.")));
+                await rider.emote("scream");
+                await rider.adjust_brute_loss(10); // thats gonna leave a mark
+                return dot;
+            }
+            rider.visible_message(
+                span_danger(I18n.T("[] misses the landing and falls on [] face!", rider, rider.p_their())),
+                span_userdanger(I18n.T("You fall flat onto the board!")));
+            return dot;
+        }
+
+        rider.visible_message(
+            span_notice(I18n.T("[] does a sick kickflip and catches [] board in midair.", rider, rider.p_their())),
+            span_notice(I18n.T("You do a sick kickflip, catching the board in midair! Stylish.")));
+        playsound(board, Dm.resource("sound/vehicles/skateboard_ollie.ogg"), 50, vary: TRUE);
+        rider.spin(spintime: 4, speed: 1);
+        animate(rider, Dm.named("pixel_z", 6), Dm.named("time", 0.4f * SECONDS), Dm.named("flags", Dm.bitor(ANIMATION_RELATIVE, ANIMATION_PARALLEL)));
+        animate(Dm.named("pixel_z", -6), Dm.named("time", 0.1f * SECONDS), Dm.named("flags", ANIMATION_RELATIVE));
+        animate(board, Dm.named("pixel_z", 6), Dm.named("time", 0.3f * SECONDS), Dm.named("flags", Dm.bitor(ANIMATION_RELATIVE, ANIMATION_PARALLEL)));
+        animate(Dm.named("pixel_z", -6), Dm.named("time", 0.1f * SECONDS), Dm.named("flags", ANIMATION_RELATIVE));
+        await board.unbuckle_mob(rider);
+        await rider.Immobilize(0.5f * SECONDS);
+        _addtimer(Dm.@new<datum_callback>(board, nameof(obj_vehicle_ridden_scooter_skateboard.pick_up_board), rider, TRUE), 0.5f * SECONDS, file: "code/modules/vehicles/vehicle_actions.dm", line: 440); // so the board can still handle "picking it up"
+        return dot;
     }
 }

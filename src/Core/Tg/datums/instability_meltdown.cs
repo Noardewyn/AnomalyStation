@@ -46,8 +46,7 @@ public partial class datum_instability_meltdown_paraplegic : datum_instability_m
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
         await victim.gain_trauma(typeof(datum_brain_trauma_severe_paralysis_paraplegic));
-        // new /obj/vehicle/ridden/wheelchair(get_turf(victim)): the wheelchair waits for the ridden vehicles (vehicles; inert)
-        Dm.Deferred("code/datums/instability_meltdown.dm:27", "paraplegic meltdown: the wheelchair (the ridden vehicles)");
+        Dm.@new<obj_vehicle_ridden_wheelchair>(get_turf(victim));
         to_chat(victim, span_warning(I18n.T("My flesh turned into a wheelchair and I can't feel my legs.")));
     }
 }

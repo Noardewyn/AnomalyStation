@@ -45940,9 +45940,9 @@ public partial class obj_item_janicart_upgrade_vacuum
     }
 }
 
-// tg: code/modules/vehicles/scooter.dm:244
-[DmPath("/obj/item/scooter_frame"), DmGeneratedOnly, DmInert]
-public partial class obj_item_scooter_frame : obj_item
+// tg: code/modules/vehicles/scooter.dm:244 (the var block of a hand-written class)
+[DmPath("/obj/item/scooter_frame")]
+public partial class obj_item_scooter_frame
 {
     // tg: code/modules/vehicles/scooter.dm:244
     public obj_item_scooter_frame()
@@ -45962,9 +45962,9 @@ public partial class obj_item_scooter_frame : obj_item
     }
 }
 
-// tg: code/modules/vehicles/wheelchair.dm:163
-[DmPath("/obj/item/wheelchair"), DmGeneratedOnly, DmInert]
-public partial class obj_item_wheelchair : obj_item
+// tg: code/modules/vehicles/wheelchair.dm:163 (the var block of a hand-written class)
+[DmPath("/obj/item/wheelchair")]
+public partial class obj_item_wheelchair
 {
     public Type unfolded_type = typeof(obj_vehicle_ridden_wheelchair); // tg: code/modules/vehicles/wheelchair.dm:174
 
@@ -45991,7 +45991,7 @@ public partial class obj_item_wheelchair : obj_item
 }
 
 // tg: code/modules/vehicles/wheelchair.dm:193
-[DmPath("/obj/item/wheelchair/gold"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/wheelchair/gold"), DmGeneratedOnly]
 public partial class obj_item_wheelchair_gold : obj_item_wheelchair
 {
     // tg: code/modules/vehicles/wheelchair.dm:193
@@ -46016,9 +46016,9 @@ public partial class obj_item_wheelchair_gold : obj_item_wheelchair
     }
 }
 
-// tg: code/modules/vehicles/cars/golfcart/golfcart.dm:65
-[DmPath("/obj/item/golfcart_kit"), DmGeneratedOnly, DmInert]
-public partial class obj_item_golfcart_kit : obj_item
+// tg: code/modules/vehicles/cars/golfcart/golfcart.dm:65 (the var block of a hand-written class)
+[DmPath("/obj/item/golfcart_kit")]
+public partial class obj_item_golfcart_kit
 {
     // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:65
     public obj_item_golfcart_kit()

@@ -83,7 +83,7 @@ public class ItemScreentipsTests
                     silent.Add(type.Name);
                 qdel(thing);
             }
-            // the bell picked up from a desk registers its item context for a wheelchair, which is not ported (desk_bell.dm:145)
+            // the bell picked up from a desk registers its item context for a wheelchair (desk_bell.dm:145)
             var bell = Dm.@new<obj_item_inhand_desk_bell>(locate(2, 2, 1), Dm.@new<obj_structure_desk_bell>(locate(2, 2, 1)));
             Assert.True(Dm.truthy(Dm.bitand(bell.item_flags, ITEM_HAS_CONTEXTUAL_SCREENTIPS)));
         });

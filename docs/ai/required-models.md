@@ -89,6 +89,30 @@ the client draws meanwhile.
   destination sign and platform indicator, the local and central controllers, the power rectifier and the crossing signal. Done
   (`machines/required_models/tram_*`): each shows tg's state or overlays (screens, status lights, signal aspects). The call button's cover and
   the local controller's door swing open on their hinges while tg shows them open.
+- **Wheelchairs** (`vehicles/wheelchair.dm`, `motorized_wheelchair.dm`, `icons/mob/rideables/vehicles.dmi` states `wheelchair`,
+  `gold_wheelchair`, `motorized_wheelchair`, `motorized_wheelchair_fast`, their `_overlay` armrests, `wheelchair_folded`,
+  `wheelchair_folded_gold`, `wheelchair_bell`, `chair_ttv*`, `motor_chair_ttv*`): the hand-pushed chair with its big wheels, the gold one,
+  the motorized one with its motor block and the faster look of better servos; the rider sits in it (tg's rider offset 2 px up), the
+  armrests over his legs; a desk bell on the handle and a TTV's two tanks on the frame when attached; the folded chair as a carried
+  item. Meanwhile the client draws tg's sprites with their overlays.
+- **Scooter and skateboards** (`vehicles/scooter.dm`, `items/skateboards.dm`, `icons/mob/rideables/vehicles.dmi` states `scooter`,
+  `scooter_frame`, `skateboard`, `skateboard2`, `hoverboard_red`, `hoverboard_nt`, `hoverboard_holy`, their `-grind` states and the
+  `_held` items): the kick scooter with its handlebar column, the battered board, the EightO pro board, the retro hoverboard (red, the
+  NanoTrasen Board of Directors, the holy one with its "J.C." underside), each as a board lying on the floor and the same board held
+  in hand; the grind state slides the board along a table's edge with sparks. The rider stands on the deck (tg's offset 5 px up; 2 px
+  on the scooter) and jumps a short hop with it on an ollie or kickflip (tg's 6 px `pixel_z` animation). Meanwhile the client draws
+  tg's sprites.
+- **Wheelys, roller skates and ski shoes** (`shoes/wheelys.dm`, `large-worn-icons/64x64/feet.dmi` states `wheelys`, `wheelys-on`,
+  `rollerskates`, `rollerskates-on`, `skishoes`, `skishoes-on`): the worn shoes with their wheels, skates or skis popped out while
+  their wearer rolls on them (the vehicle itself is invisible, tg's `icon_state = null`). Meanwhile the client draws tg's worn sprites.
+- **Bicycle, speedbike and golf cart** (`vehicles/bicycle.dm`, `speedbike.dm`, `cars/golfcart/`; `icons/mob/rideables/vehicles.dmi`
+  `bicycle`, `icons/obj/toys/bike.dmi` `speedbike_blue`, `speedbike_red`, `cover_blue`, `cover_red`,
+  `icons/obj/toys/golfcart_split.dmi` and `golfcart_hotrod_split.dmi` `front`, `rear`, `lower`, `floor`, `roof`, `hood`,
+  `rear_hitbox_*`, `parts_kit`, the key): the bicycle (browned when a zap fries it), the rider pedalling 4 px up; the low hover
+  speedbike, two tiles long, its canopy closing over the rider and a trail left behind; the golf cart, a two-tile cart with a
+  roofed front seat and an open cargo bed behind it (one crate, dispenser, flatpack cart, machine or potted plant on it, or two
+  standing passengers, one lying), its hood that opens on the battery or the V8, and the hotrod variant with the engine showing; the
+  flat-packed parts kit. Meanwhile the client draws tg's split sprites, each part at its tg pixel offset.
 
 ## Cargo
 

@@ -9,7 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The riding creature base and the animals' variants (gaps package C4), the charger holoparasite's (syndicate X2), the cyborg's (silicons SI2): the human, mulebot and ruin creatures' variants wait with their hosts (a row).
+// The riding creature base and the animals' variants (gaps package C4), the charger holoparasite's (syndicate X2), the cyborg's (silicons SI2),
+// the bots' (the MULE's platform and the ED-209's saddle): the human's and the jungle leaper's variants wait with their hosts (a row).
 // The goliath's, goldgrub's, raptors' and wolf's variants come with the Lavaland and ice moon fauna; the vatbeast's and the
 // banana glutton's with cytology.
 
@@ -324,6 +325,26 @@ public partial class datum_component_riding_creature_cyborg : datum_component_ri
             Dm.kv(TEXT_SOUTH, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)),
             Dm.kv(TEXT_EAST, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)),
             Dm.kv(TEXT_WEST, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)));
+    }
+}
+
+// tg: code/datums/components/riding/riding_mob.dm:356
+public partial class datum_component_riding_creature_mulebot : datum_component_riding_creature
+{
+    // tg: code/datums/components/riding/riding_mob.dm:358
+    public override DmList get_rider_offsets_and_layers(object pass_index = null, mob offsetter = null)
+    {
+        return Dm.list(
+            Dm.kv(TEXT_NORTH, Dm.list(0f, 12f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_SOUTH, Dm.list(0f, 12f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_EAST, Dm.list(0f, 12f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_WEST, Dm.list(0f, 12f, MOB_BELOW_PIGGYBACK_LAYER)));
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:366
+    public override DmList get_parent_offsets_and_layers()
+    {
+        return null;
     }
 }
 
@@ -797,5 +818,55 @@ public partial class datum_component_riding_creature_raptor_small : datum_compon
             Dm.kv(TEXT_SOUTH, Dm.list(2f, 8f)),
             Dm.kv(TEXT_EAST, Dm.list(0f, 5f)),
             Dm.kv(TEXT_WEST, Dm.list(0f, 5f)));
+    }
+}
+
+// tg: code/datums/components/riding/riding_mob.dm:810
+public partial class datum_component_riding_creature_ed_bot : datum_component_riding_creature
+{
+    // tg: code/datums/components/riding/riding_mob.dm:815
+    public override DmList get_rider_offsets_and_layers(object pass_index = null, mob offsetter = null)
+    {
+        return Dm.list(
+            Dm.kv(TEXT_NORTH, Dm.list(0f, 7f)),
+            Dm.kv(TEXT_SOUTH, Dm.list(0f, 7f)),
+            Dm.kv(TEXT_EAST, Dm.list(-10f, 7f)),
+            Dm.kv(TEXT_WEST, Dm.list(10f, 7f)));
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:823
+    public override DmList get_parent_offsets_and_layers()
+    {
+        return Dm.list(
+            Dm.kv(TEXT_NORTH, Dm.list(0f, 0f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_SOUTH, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_EAST, Dm.list(0f, 0f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_WEST, Dm.list(0f, 0f, MOB_BELOW_PIGGYBACK_LAYER)));
+    }
+
+    // Only a switched-on, emagged ED-209 lets anyone climb on.
+    // tg: code/datums/components/riding/riding_mob.dm:831
+    public override object ride_check(mob_living rider = null, object consequences = null)
+    {
+        consequences ??= TRUE;
+        object dot = base.ride_check(rider, consequences);
+        if (!Dm.truthy(dot))
+            return dot;
+        mob_living_basic_bot_secbot my_bot = (mob_living_basic_bot_secbot)parent;
+        if (!Dm.truthy(Dm.bitand(my_bot.bot_mode_flags, BOT_MODE_ON)))
+            return FALSE;
+        return Dm.bitand(my_bot.bot_access_flags, BOT_COVER_EMAGGED);
+    }
+}
+
+// tg: code/datums/components/riding/riding_mob.dm:840
+public partial class datum_component_riding_creature_ed_bot_nukie : datum_component_riding_creature_ed_bot
+{
+    // The nuclear operatives' ED-209 carries its own faction, whatever its cover.
+    // tg: code/datums/components/riding/riding_mob.dm:842
+    public override object ride_check(mob_living rider = null, object consequences = null)
+    {
+        mob_living_basic_bot_secbot my_bot = (mob_living_basic_bot_secbot)parent;
+        return my_bot.faction_check_atom(rider);
     }
 }

@@ -98,6 +98,8 @@ public static class TgStrings
         "strings/numbers_as_words.txt", "strings/phonetic_alphabet.txt", "strings/names/verbs.txt", "strings/wisdoms.txt",
         // the photocopier's paper forms (GLOB.paper_blanks, modules/paperwork/photocopier.dm:43; gaps S3)
         "config/blanks.json", "config/silicon_laws.txt",
+        // DSay of a stealthed admin (modules/admin/verbs/deadsay.dm:19)
+        "config/admin_nicknames.json",
         // syndicate A2: the traitors' code words (generate_code_phrase, __HELPERS/names.dm: ION_FILE) and their employers' flavor
         // (TRAITOR_FLAVOR_FILE, datum_traitor.dm's pick_employer)
         "strings/ion_laws.json", "strings/antagonist_flavor/traitor_flavor.json",

@@ -223,4 +223,95 @@ public sealed class ViewVariablesGameplayTests : IDisposable
         Assert.Equal("Mass Crowbar", In(w, () => first.name));
         Assert.Equal("Mass Crowbar", In(w, () => second.name));
     }
+
+    [Fact]
+    public void An_admin_uses_the_header_links_to_rotate_rename_hurt_and_tweak()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        w.Join("Mod");
+        w.Run(Second);
+
+        mob_living modMob = In(w, () => (mob_living)((client)GlobalProcs.GLOB.directory["mod"]).mob);
+        string modRef = In(w, () => Dm.@ref(modMob));
+        obj_item crowbar = In(w, () => Dm.@new<obj_item_crowbar>(modMob.loc));
+        string crowbarRef = In(w, () => Dm.@ref(crowbar));
+        boss.Session.DevCommand("admin-verb debug_variables #" + In(w, () => crowbar.dm_id));
+        w.Run(Second / 2);
+        UiWindowState vv = Vv(boss, crowbarRef);
+
+        // the header's lines carry links: the name, the << dir >> line, the item's DAMTYPE / FORCE line
+        UiValue header = vv.Merged.Get("header");
+        Assert.Contains(header.Items, line => line.Kind == UiValueKind.Array && line.Items.Any(p => p.Kind == UiValueKind.Array && p.Items[1].Text == "rotate"));
+        Assert.Contains(header.Items, line => line.Kind == UiValueKind.Array && line.Items.Any(p => p.Kind == UiValueKind.Array && p.Items[1].Text == "tweak"));
+
+        // >> turns the atom 45 degrees clockwise
+        float startDir = In(w, () => crowbar.dir);
+        Assert.True(boss.Session.UiAct(vv.Window, "rotate", UiValue.ObjectOf(("dir", UiValue.Of("right")))));
+        w.Run(Second / 2);
+        Assert.Equal(Dm.turn(startDir, -45), In(w, () => crowbar.dir));
+
+        // the name link is tg's automatic rename
+        Assert.True(boss.Session.UiAct(Vv(boss, crowbarRef).Window, "option", UiValue.ObjectOf(("key", UiValue.Of(Defines.VV_HK_AUTO_RENAME)))));
+        w.Run(Second / 2);
+        Assert.True(boss.Session.UiAct(Window(boss, "TextInputModal").Window, "submit", UiValue.ObjectOf(("entry", UiValue.Of("Bent Bar")))));
+        w.Run(Second / 2);
+        Assert.Equal("Bent Bar", In(w, () => crowbar.name));
+
+        // FORCE: the number prompt sets the item's force
+        Assert.True(boss.Session.UiAct(Vv(boss, crowbarRef).Window, "tweak", UiValue.ObjectOf(("var", UiValue.Of("force")))));
+        w.Run(Second / 2);
+        Assert.True(boss.Session.UiAct(Window(boss, "NumberInputModal").Window, "submit", UiValue.ObjectOf(("entry", UiValue.Of(33)))));
+        w.Run(Second / 2);
+        Assert.Equal(33f, In(w, () => crowbar.force));
+
+        // BRUTE on a mob's header deals that much brute damage
+        boss.Session.DevCommand("admin-verb debug_variables Mod");
+        w.Run(Second / 2);
+        float bruteBefore = In(w, () => Dm.num(modMob.get_brute_loss()));
+        Assert.True(boss.Session.UiAct(Vv(boss, modRef).Window, "damage", UiValue.ObjectOf(("type", UiValue.Of("brute")))));
+        w.Run(Second / 2);
+        Assert.True(boss.Session.UiAct(Window(boss, "NumberInputModal").Window, "submit", UiValue.ObjectOf(("entry", UiValue.Of(10)))));
+        w.Run(Second / 2);
+        Assert.Equal(bruteBefore + 10, In(w, () => Dm.num(modMob.get_brute_loss())));
+    }
+
+    [Fact]
+    public void An_admin_lists_tagged_datums_marks_one_and_untags_it()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        w.Join("Mod");
+        w.Run(Second);
+
+        mob modMob = In(w, () => ((client)GlobalProcs.GLOB.directory["mod"]).mob);
+        obj_item crowbar = In(w, () => Dm.@new<obj_item_crowbar>(modMob.loc));
+        string crowbarRef = In(w, () => Dm.@ref(crowbar));
+        boss.Session.DevCommand("admin-verb debug_variables #" + In(w, () => crowbar.dm_id));
+        w.Run(Second / 2);
+        Assert.True(boss.Session.UiAct(Vv(boss, crowbarRef).Window, "option", UiValue.ObjectOf(("key", UiValue.Of(Defines.VV_HK_TAG)))));
+        w.Run(Second / 2);
+
+        // View Tags: one row, the crowbar, with its coordinates; not marked
+        boss.Session.DevCommand("admin-verb display_tags");
+        w.Run(Second / 2);
+        UiWindowState tags = Window(boss, "ViewTags");
+        Assert.NotNull(tags);
+        UiValue row = Assert.Single(tags.Merged.Get("tags").Items);
+        Assert.Equal(crowbarRef, row.Get("ref").Text);
+        Assert.False(row.Get("marked").Truthy);
+        Assert.False(string.IsNullOrEmpty(row.Get("coords").Text));
+
+        // MARK makes it the marked datum and the row says so
+        Assert.True(boss.Session.UiAct(tags.Window, "mark", UiValue.ObjectOf(("ref", UiValue.Of(crowbarRef)))));
+        w.Run(Second / 2);
+        Assert.Same(crowbar, In(w, () => ((client)GlobalProcs.GLOB.directory["boss"]).holder.marked_datum));
+        Assert.True(Assert.Single(Window(boss, "ViewTags").Merged.Get("tags").Items).Get("marked").Truthy);
+
+        // UNTAG removes it; the list is empty
+        Assert.True(boss.Session.UiAct(Window(boss, "ViewTags").Window, "untag", UiValue.ObjectOf(("ref", UiValue.Of(crowbarRef)))));
+        w.Run(Second / 2);
+        Assert.Empty(Window(boss, "ViewTags").Merged.Get("tags").Items);
+        Assert.Equal(0, In(w, () => Dm.length(((client)GlobalProcs.GLOB.directory["boss"]).holder.tagged_datums)));
+    }
 }

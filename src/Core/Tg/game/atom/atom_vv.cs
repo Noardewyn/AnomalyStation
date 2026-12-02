@@ -201,7 +201,13 @@ public partial class atom
         }
 
         if (Dm.truthy(href_list[VV_HK_AUTO_RENAME]))
-            Dm.Deferred("code/game/atom/atom_vv.dm:179", "VV_HK_AUTO_RENAME: vv_auto_rename (the datum-level rename hook) is not ported");
+        {
+            // DEVIATION(DV340): input(...) as null|text is tgui's text prompt
+            object newname = await tgui_input_text(usr, "What do you want to rename this to?", "Automatic Rename", encode: FALSE);
+            // Check the new name against the chat filter. If it triggers the IC chat filter, give an option to confirm.
+            if (Dm.truthy(newname) && !(Dm.truthy(is_ic_filtered(newname)) || Dm.truthy(is_soft_ic_filtered(newname)) && !Dm.eq(await tgui_alert(usr, "Your selected name contains words restricted by IC chat filters. Confirm this new name?", "IC Chat Filter Conflict", Dm.list("Confirm", "Cancel")), "Confirm")))
+                await vv_auto_rename(newname);
+        }
 
         if (Dm.truthy(href_list[VV_HK_EDIT_FILTERS]))
             Dm.Deferred("code/game/atom/atom_vv.dm:186", "VV_HK_EDIT_FILTERS: the filter editor window comes with the admin tools' later slices");
@@ -223,9 +229,12 @@ public partial class atom
     {
         object dot = base.vv_get_header();
         var dotList = (DmList)dot;
-        // The rename link and the rotate links are dropped with the header's HTML; the text is the name and the direction.
-        dotList.Add(Dm.text("[]", this));
-        dotList.Add(Dm.text("[]", Dm.truthy(dir2text(dir)) ? dir2text(dir) : dir));
+        // DEVIATION(DV799): the header's links are datum_vv_panel.header_link parts (the client window's buttons)
+        dotList.Add(datum_vv_panel.header_line(datum_vv_panel.header_link(this, "option", "key", VV_HK_AUTO_RENAME)));
+        dotList.Add(datum_vv_panel.header_line(
+            datum_vv_panel.header_link("<<", "rotate", "dir", "left"), " ",
+            datum_vv_panel.header_link(Dm.truthy(dir2text(dir)) ? dir2text(dir) : dir, VV_HK_BASIC_EDIT, "var", "dir"), " ",
+            datum_vv_panel.header_link(">>", "rotate", "dir", "right")));
         return dot;
     }
 }
@@ -348,5 +357,12 @@ public partial class atom
                 break;
         }
         return dot;
+    }
+
+    // tg: code/game/atom/atom_vv.dm:315
+    public virtual async DmTask vv_auto_rename(object newname)
+    {
+        name = Dm.str(newname);
+        await DmTask.CompletedTask;
     }
 }

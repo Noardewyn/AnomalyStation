@@ -324,6 +324,7 @@ public static class TguiInterfaces
         ["Secrets"] = Secrets.Render, // the station's power and lights (DV351)
         ["AdminVerbPanel"] = AdminVerbPanel.Render, // the admin verb panel
         ["ViewVariables"] = ViewVariables.Render, // the admin's View Variables window
+        ["ViewTags"] = ViewTags.Render, // the admin's View Tags window
         ["StationTraitsPanel"] = StationTraitsPanel.Render, // gaps R2: the admins' Modify Station Traits
         ["PortableTurret"] = PortableTurret.Render, // syndicate package G4d
         ["TurretControl"] = TurretControl.Render, // syndicate package G4d

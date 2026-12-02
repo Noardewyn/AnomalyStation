@@ -30,6 +30,14 @@ public partial class datum_vv_panel : datum
     /// <summary>The thing's REF() when the window opened: the window's name and the target of its links.</summary>
     public string refid;
 
+    /// <summary>One link of a vv_get_header line (tg's <a href> in the header HTML): its text, the window action it sends and that
+    /// action's one parameter. A header line is a string, or a list of strings and links.</summary>
+    public static DmList header_link(object text, string action, string param, object value) => Dm.list(Dm.text("[]", text), action, param, value);
+
+    /// <summary>One header line of text parts and links, wrapped once so `. += header_line(...)` adds it as one entry (a list
+    /// added to a list is spread into it).</summary>
+    public static DmList header_line(params object[] parts) => Dm.list(Dm.list(parts));
+
     [DmParams("owner", "thing")]
     public override async DmTask New(params object[] __extra)
     {
@@ -199,6 +207,19 @@ public partial class datum_vv_panel : datum
                 href_list[(string)action] = TRUE;
                 href_list[VV_HK_TARGET] = refid;
                 href_list[VV_HK_VARNAME] = Dm.text("[]", @params?["var"]);
+                break;
+            // the header links (topic.dm:44-147): rotatedatum=REF;rotatedir=, mobToDamage=REF;adjustDamage=, item_to_tweak=REF;var_tweak=
+            case "rotate":
+                href_list["rotatedatum"] = refid;
+                href_list["rotatedir"] = @params?["dir"] as string;
+                break;
+            case "damage":
+                href_list["mobToDamage"] = refid;
+                href_list["adjustDamage"] = @params?["type"] as string;
+                break;
+            case "tweak":
+                href_list["item_to_tweak"] = refid;
+                href_list["var_tweak"] = @params?["var"] as string;
                 break;
             default:
                 return null;

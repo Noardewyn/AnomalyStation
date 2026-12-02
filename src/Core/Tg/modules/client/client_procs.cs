@@ -236,9 +236,8 @@ public partial class client : datum
         }
         else if (Dm.truthy(GLOB.deadmins[ckey]))
         {
-            // tg: :377  ASSIGN_GAME_VERB(src, /client, readmin): the admin verbs (not ported; the port's admin commands are the
-            // server's console, D275)
-            Dm.Deferred("code/modules/client/client_procs.dm:377", "client/New: the readmin verb of a deadmined admin (admin verbs, not ported)");
+            // tg: :377  ASSIGN_GAME_VERB(src, /client, readmin): the console's readmin command, open to every player (client.readmin
+            // checks GLOB.deadmins)
             connecting_admin = TRUE;
         }
         if (Dm.truthy(config.Get(typeof(datum_config_entry_flag_autoadmin))))

@@ -29,6 +29,20 @@ public partial class client
     }
 }
 
+// tg: code/modules/admin/admin_verbs.dm:540  ADMIN_VERB(deadmin, R_NONE, "DeAdmin", "Shed your admin powers.", ADMIN_CATEGORY_MAIN)
+public partial class datum_admin_verb_deadmin : datum_admin_verb
+{
+    public override async DmTask __avd_do_verb(client user, DmList structured_args)
+    {
+        user.holder.deactivate();
+        to_chat(user, span_interface("You are now a normal player."));
+        log_admin(Dm.text("[] deadminned themselves.", key_name(user)));
+        message_admins(Dm.text("[] deadminned themselves.", key_name_admin(user)));
+        // BLACKBOX_LOG_ADMIN_VERB("Deadmin"): the blackbox (not translated)
+        await DmTask.CompletedTask;
+    }
+}
+
 // tg: code/modules/admin/admin_verbs.dm:121  ADMIN_VERB(check_antagonists, R_ADMIN, "Check Antagonists", ...)
 public partial class datum_admin_verb_check_antagonists : datum_admin_verb
 {

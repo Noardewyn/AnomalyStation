@@ -11,6 +11,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Admins: View Variables shows any object's variables in its own window and edits, marks, tags and deletes it, as in tg.
 - Admins: View Variables edits update the object as in tg (lights, position, health limits), and Mass Edit changes every object of a type.
+- Admins: View Variables' header links rename, rotate, hurt and tweak; View Tags lists tagged objects in its own window.
+- Admins: ASay, DSay, DeAdmin and `readmin`, Set Admin Notice, Stop All Playing Sounds and Reload Admins, as in tg.
 - Admins: tg's Admin Verb Panel lists the ported admin verbs by category and runs them; `admin-verb` runs any of them from the console.
 - Settings > Interface: themes recolour the HUD, windows and chat, and draw /tg/ sprites across 9 HUD styles, unchanged. Classic is as before.
 - HUD options: show backpack, belt, suit storage and worn slots without opening the inventory, a hands together/apart toggle, and nine action slots.

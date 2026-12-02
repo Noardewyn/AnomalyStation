@@ -2346,7 +2346,11 @@ public partial class obj_item : obj
     {
         object dot = base.vv_get_header();
         var dotList = (DmList)dot;
-        dotList.Add(Dm.text("DAMTYPE: [] FORCE: [] WOUND: [] BARE WOUND: []", uppertext(damtype), force, wound_bonus, exposed_wound_bonus));
+        dotList.Add(datum_vv_panel.header_line(
+            "DAMTYPE: ", datum_vv_panel.header_link(uppertext(damtype), "tweak", "var", "damtype"),
+            " FORCE: ", datum_vv_panel.header_link(force, "tweak", "var", "force"),
+            " WOUND: ", datum_vv_panel.header_link(wound_bonus, "tweak", "var", "wound"),
+            " BARE WOUND: ", datum_vv_panel.header_link(exposed_wound_bonus, "tweak", "var", "bare wound")));
         return dot;
     }
 

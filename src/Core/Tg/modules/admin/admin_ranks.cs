@@ -265,9 +265,8 @@ public static partial class GlobalProcs
         initial ??= FALSE;
         if (!Dm.truthy(initial))
         {
-            // tg: :249-250  if(!global.config.PreConfigReload()) return: the config reload of the Reload Admins verb (admin verbs, not ported)
-            Dm.NotTranslated("code/modules/admin/admin_ranks.dm:249", "load_admins: the configuration's PreConfigReload (the Reload Admins verb, not ported)");
-            return null;
+            if (!Dm.truthy(Waiting.NoSleep(config.PreConfigReload()))) // no sleep: its only wait is tgstation-server's event (not ported)
+                return null;
         }
 
         object dbfail = null;

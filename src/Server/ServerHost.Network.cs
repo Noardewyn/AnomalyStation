@@ -331,7 +331,9 @@ public sealed partial class ServerHost
             // for a server with dev commands on).
             // M10 slice I (D275): an admin (tg's client.holder) types them too, with the rights of tg's matching verbs
             bool admin = IsAdmin(s);
-            if (!_config.DevCommandsEnabled && !_config.ClientConsole && !admin) { ReplyTo(s, "Dev commands are off on this server."); return; }
+            // tg's Readmin verb belongs to a deadminned admin, who is no admin now; ApplyReadmin answers only such a player
+            bool readmin = string.Equals(action.Text?.Trim(), "readmin", StringComparison.OrdinalIgnoreCase);
+            if (!_config.DevCommandsEnabled && !_config.ClientConsole && !admin && !readmin) { ReplyTo(s, "Dev commands are off on this server."); return; }
             // "help" (or "?") from a player's console: the dev commands' syntax, as the server's own console prints it (and
             // the console's own commands when CLIENT_CONSOLE is on, or for an admin)
             string trimmed = action.Text?.Trim();

@@ -1,5 +1,5 @@
-// Translated from tgstation (snapshot 1d99bd7f): code/modules/admin/view_variables/view_variables.dm, and GLOB.vv_special_lists
-// (code/_globalvars/admin.dm:17-31)
+// Translated from tgstation (snapshot 1d99bd7f): code/modules/admin/view_variables/view_variables.dm, and GLOB.admin_notice and
+// GLOB.vv_special_lists (code/_globalvars/admin.dm:14-31)
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -17,6 +17,16 @@ namespace Anomaly.Core.Tg;
 
 public partial class datum_controller_global_vars
 {
+    // tg: code/_globalvars/admin.dm:14  GLOBAL_VAR_INIT(admin_notice, "") // Admin notice that all clients see when joining the server
+    public object admin_notice;
+
+    // tg: code/_globalvars/admin.dm:14
+    public virtual void InitGlobaladmin_notice()
+    {
+        admin_notice = "";
+        Dm.append(ref gvars_datum_init_order, "admin_notice");
+    }
+
     // A list of all the special byond lists that need to be handled different by vv
     // tg: code/_globalvars/admin.dm:17  GLOBAL_LIST_INIT(vv_special_lists, init_special_list_names())
     public DmList vv_special_lists;

@@ -297,6 +297,9 @@ public enum ConsoleVerb : byte
     /// (<c>check_antagonists</c>); its arguments in order, the missing ones asked for in windows; with no verb, the Admin Verb Panel.
     /// </summary>
     AdminVerb,
+
+    /// <summary>D358: <c>readmin</c>, tg's Readmin verb of a deadminned admin (<c>client.readmin</c>, special_verbs.dm:13).</summary>
+    Readmin,
 }
 
 /// <summary>A parsed console line.</summary>
@@ -343,6 +346,7 @@ public readonly record struct ConsoleCommand(ConsoleVerb Verb, IReadOnlyList<str
         + "  adventures                  the exploration drones' adventures, each playable as a test (a window)\n"
         + "  fishing-calculator          a fishing spot's catches for a rod, hook, line and bait (a window)\n"
         + "  admin-verb [VERB [ARG...]]  one of tg's admin verbs by its id (check_antagonists); none: the Admin Verb Panel\n"
+        + "  readmin                     regain the admin powers you shed with admin-verb deadmin\n"
         + "  dev-help                    the dev commands' syntax\n"
         + "  help                        this text";
 
@@ -352,7 +356,8 @@ public readonly record struct ConsoleCommand(ConsoleVerb Verb, IReadOnlyList<str
         or ConsoleVerb.Tickets or ConsoleVerb.Pm
         or ConsoleVerb.CheckAntagonists or ConsoleVerb.TraitorPanel or ConsoleVerb.CheckTeams or ConsoleVerb.ComboHud
         or ConsoleVerb.DynamicPanel or ConsoleVerb.DynamicTester or ConsoleVerb.Secrets or ConsoleVerb.StationTraits or ConsoleVerb.SkillPanel
-        or ConsoleVerb.Circuits or ConsoleVerb.LoadCircuit or ConsoleVerb.Adventures or ConsoleVerb.FishingCalculator or ConsoleVerb.AdminVerb;
+        or ConsoleVerb.Circuits or ConsoleVerb.LoadCircuit or ConsoleVerb.Adventures or ConsoleVerb.FishingCalculator or ConsoleVerb.AdminVerb
+        or ConsoleVerb.Readmin;
 
     /// <summary>
     /// M10 slice I: a ban's DURATION, <c>perm</c> (null) or minutes (<c>30</c>, <c>30m</c>, <c>2h</c>, <c>7d</c>, <c>1w</c>); false for anything else.
@@ -429,6 +434,7 @@ public readonly record struct ConsoleCommand(ConsoleVerb Verb, IReadOnlyList<str
             "adventures" => ConsoleVerb.Adventures,
             "fishing-calculator" => ConsoleVerb.FishingCalculator,
             "admin-verb" or "admin-verbs" => ConsoleVerb.AdminVerb,
+            "readmin" => ConsoleVerb.Readmin,
             _ when DevCommandLine.IsDevVerb(words[0]) => ConsoleVerb.Dev,
             _ => ConsoleVerb.Unknown,
         };

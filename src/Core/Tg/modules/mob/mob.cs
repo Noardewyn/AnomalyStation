@@ -1882,8 +1882,26 @@ public partial class mob : atom_movable
         return dot;
     }
 
-    // tg: code/modules/mob/mob.dm:1436  /mob/vv_get_var(var_name) and :1442 /mob/vv_auto_rename(new_name): not declared,
-    // their /datum roots (datums/datumvars.dm, VV) are not translated (rules 13).
+    /**
+     * extra var handling for the logging var
+     */
+    // tg: code/modules/mob/mob.dm:1436
+    public override object vv_get_var(object var_name = null)
+    {
+        switch (var_name)
+        {
+            case "logging":
+                return debug_variable(var_name, logging, 0, this, FALSE);
+        }
+        return base.vv_get_var(var_name);
+    }
+
+    // tg: code/modules/mob/mob.dm:1442
+    public override async DmTask vv_auto_rename(object new_name)
+    {
+        //Do not do parent's actions, as we *usually* do this differently.
+        await fully_replace_character_name(real_name, new_name);
+    }
 
     ///Adjust the nutrition of a mob
     // tg: code/modules/mob/mob.dm:1447

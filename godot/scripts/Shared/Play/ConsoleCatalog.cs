@@ -164,6 +164,7 @@ public static class ConsoleCatalog
         new("adventures", ConsoleRoute.Server, "adventures", "the exploration drones' adventures, each playable as a test (a window)"),
         new("fishing-calculator", ConsoleRoute.Server, "fishing-calculator", "a fishing spot's catches for a rod, hook, line and bait (a window)"),
         new("admin-verb", ConsoleRoute.Server, "admin-verb [VERB [ARG...]]", "one of tg's admin verbs by its id; none: the Admin Verb Panel (a window)"),
+        new("readmin", ConsoleRoute.Server, "readmin", "regain the admin powers you shed with admin-verb deadmin"),
     };
 
     /// <summary>The values a placeholder can take, the first ones the likeliest (<c>me</c> for WHO); what Tab completes.</summary>

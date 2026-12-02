@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10x slice G6: the admin help's links): CheckAdminHref and the holder's Topic as far as its first keys, the tickets' (ahelp,
 // ahelp_tickets); syndicate A1 (D316): the antagonist tools' keys (traitor, check_teams, team_command); syndicate A3: gamemode_panel;
-// syndicate N1c: force_war, give_reinforcement. Not translated: every other key
+// syndicate N1c: force_war, give_reinforcement; the admin tools campaign (D358): del_tag, show_tags, mark_datum. Not translated: every other key
 // (the admin panels' links: the port's admin tools are the console's commands, D275).
 
 // tg: code/modules/admin/holder2.dm:12
@@ -189,6 +189,33 @@ public partial class datum_admins : datum
             object found = Dm.locate_ref(href_list["give_reinforcement"]);
             var nuketeam = Dm.@in(found, GLOB.antagonist_teams) ? found as datum_team_nuclear : null;
             await nuketeam.admin_spawn_reinforcement(usr);
+        }
+        // tg: code/modules/admin/topic.dm:1376
+        else if (Dm.truthy(href_list["del_tag"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            var datum_to_remove = Dm.locate_ref(href_list["del_tag"]) as datum;
+            if (datum_to_remove == null)
+                return null;
+            remove_tagged_datum(datum_to_remove);
+            return null;
+        }
+        else if (Dm.truthy(href_list["show_tags"]))
+        {
+            await SSadmin_verbs.dynamic_invoke_verb(usr, typeof(datum_admin_verb_display_tags));
+            return null;
+        }
+        else if (Dm.truthy(href_list["mark_datum"]))
+        {
+            if (!Dm.truthy(check_rights(R_ADMIN)))
+                return null;
+            var datum_to_mark = Dm.locate_ref(href_list["mark_datum"]) as datum;
+            if (datum_to_mark == null)
+                return null;
+            if (usr.client != null)
+                await usr.client.mark_datum(datum_to_mark);
+            return null;
         }
         // the rest of the keys: the admin panels (not translated)
         return null;

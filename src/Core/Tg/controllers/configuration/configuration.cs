@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // Translated: the vars, Load (over the host file seam, DmWorldState.Files), full_wipe, Destroy, the error procs, InitEntries,
 // RemoveEntry, LoadEntries, Get, Set and DelayedMessageAdmins. Deferred leaves (rules 1.4; nothing in M0 reads what they
 // set): loadmaplist (M3, map rotation), LoadMOTD, LoadPolicy, LoadChatFilter (M9, client login and chat) and
-// validate_job_config (M10, jobs). Not translated: the admin reload (admin_reload, PreConfigReload: admin tooling, M10), the
+// validate_job_config (M10, jobs). Not translated: the admin reload (admin_reload: admin tooling, M10), the
 // chat filter internals (they compile /regex, which the shim does not have yet, M9), stat_entry (stat panels, rules 13) and the
 // VV procs can_vv_get and vv_edit_var (VV, rules 13; their /datum roots do not exist in the port).
 
@@ -136,8 +136,17 @@ public partial class datum_controller_configuration : datum_controller
     // tg: code/controllers/configuration/configuration.dm:78
     public virtual async DmTask<object> PreConfigReload()
     {
-        Dm.NotTranslated("code/controllers/configuration/configuration.dm:78", "PreConfigReload: the admin config reload and its TGS event (admin tooling, M10+)");
-        return null;
+        if (Dm.truthy(reload_in_progress))
+        {
+            to_chat(usr, span_warning("Another user is already reloading the config!"));
+            return FALSE;
+        }
+
+        reload_in_progress = TRUE;
+        // world.TgsTriggerEvent("tg-PreConfigReload", wait_for_completion = TRUE): tgstation-server's events (not ported)
+        reload_in_progress = FALSE;
+        await DmTask.CompletedTask;
+        return TRUE;
     }
 
     // tg: code/controllers/configuration/configuration.dm:88

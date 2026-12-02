@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The href_list comes from the client's View Variables window (datum_vv_panel.ui_act, DV799). Deferred: the header links of
-// topic.dm (rename, rotatedatum, adjustDamage, var_tweak: the atom, mob and item headers' links) come with those headers; the
-// component and element links and Call Proc need the proc call's argument prompt (callproc, AD13).
+// The href_list comes from the client's View Variables window (datum_vv_panel.ui_act, DV799). Deferred: the component and
+// element links and Call Proc need the proc call's argument prompt (callproc, AD13).
 
 public partial class client
 {
@@ -36,9 +35,143 @@ public partial class client
             await debug_variables(vars_target);
         }
 
-        //~CARN: for renaming mobs (updates their name, real_name, mind.name, their ID/PDA and datacore records).
-        if (Dm.truthy(href_list["rename"]) || Dm.truthy(href_list["rotatedatum"]) || Dm.truthy(href_list["adjustDamage"]) || Dm.truthy(href_list["item_to_tweak"]))
-            Dm.Deferred("code/modules/admin/view_variables/topic.dm:20", "the header links (rename, rotate, adjust damage, item tweaks) come with the atom, mob and item VV headers");
+        // topic.dm:20 (href_list["rename"]) is not translated: no page in tg sends it any more (the atom header's name link is
+        // VV_HK_AUTO_RENAME, atom_vv.dm:178).
+        if (Dm.truthy(href_list["rotatedatum"]))
+        {
+            var A = Dm.locate_ref(href_list["rotatedatum"]) as atom;
+            if (A == null)
+            {
+                to_chat(usr, "This can only be done to instances of type /atom", confidential: TRUE);
+                return;
+            }
+            switch (href_list["rotatedir"])
+            {
+                case "right":
+                    await A.setDir(Dm.turn(A.dir, -45));
+                    break;
+                case "left":
+                    await A.setDir(Dm.turn(A.dir, 45));
+                    break;
+            }
+            await vv_update_display(A, "dir", dir2text(A.dir));
+        }
+        else if (Dm.truthy(href_list["adjustDamage"]) && Dm.truthy(href_list["mobToDamage"]))
+        {
+            var L = Dm.locate_ref(href_list["mobToDamage"]) as mob_living;
+            if (L == null || !Dm.@in(L, GLOB.mob_list))
+                return;
+
+            object Text = href_list["adjustDamage"];
+
+            // DEVIATION(DV340): input(...) as num|null is tgui's number prompt, any number as BYOND's
+            object amount = await tgui_input_number(usr, "Deal how much damage to mob? (Negative values here heal)", Dm.text("Adjust []loss", Text), 0, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE);
+
+            if (amount == null)
+                return;
+
+            if (!Dm.truthy(L))
+            {
+                to_chat(usr, "Mob doesn't exist anymore", confidential: TRUE);
+                return;
+            }
+
+            object newamt;
+            switch (Text)
+            {
+                case "brute":
+                    await L.adjust_brute_loss(amount, forced: TRUE);
+                    newamt = L.get_brute_loss();
+                    break;
+                case "fire":
+                    await L.adjust_fire_loss(amount, forced: TRUE);
+                    newamt = L.get_fire_loss();
+                    break;
+                case "toxin":
+                    await L.adjust_tox_loss(amount, forced: TRUE);
+                    newamt = L.get_tox_loss();
+                    break;
+                case "oxygen":
+                    await L.adjust_oxy_loss(amount, forced: TRUE);
+                    newamt = L.get_oxy_loss();
+                    break;
+                case "brain":
+                    await L.adjust_organ_loss(ORGAN_SLOT_BRAIN, amount);
+                    newamt = L.get_organ_loss(ORGAN_SLOT_BRAIN);
+                    break;
+                case "stamina":
+                    await L.adjust_stamina_loss(amount, forced: TRUE);
+                    newamt = L.get_stamina_loss();
+                    break;
+                default:
+                    to_chat(usr, Dm.text("You caused an error. DEBUG: Text:[] Mob:[]", Text, L), confidential: TRUE);
+                    return;
+            }
+
+            if (!Dm.eq(amount, 0))
+            {
+                string log_msg = Dm.text("[] dealt [] amount of [] damage to []", key_name(usr), amount, Text, key_name(L));
+                message_admins(Dm.text("[] dealt [] amount of [] damage to []", key_name(usr), amount, Text, ADMIN_LOOKUPFLW(L)));
+                log_admin(log_msg);
+                admin_ticket_log(L, Dm.text("<font color='blue'>[]</font>", log_msg));
+                await vv_update_display(L, Text, Dm.text("[]", newamt));
+            }
+        }
+        else if (Dm.truthy(href_list["item_to_tweak"]) && Dm.truthy(href_list["var_tweak"]))
+        {
+            var editing = Dm.locate_ref(href_list["item_to_tweak"]) as obj_item;
+            if (editing == null || QDELING(editing))
+                return;
+
+            object existing_val = -1;
+            switch (href_list["var_tweak"])
+            {
+                case "damtype":
+                    existing_val = editing.damtype;
+                    break;
+                case "force":
+                    existing_val = editing.force;
+                    break;
+                case "wound":
+                    existing_val = editing.wound_bonus;
+                    break;
+                case "bare wound":
+                    existing_val = editing.exposed_wound_bonus;
+                    break;
+                default:
+                    CRASH(Dm.text("Invalid var_tweak passed to item vv set var: []", href_list["var_tweak"]));
+                    return;
+            }
+
+            object new_val;
+            // DEVIATION(DV340): BYOND's input() prompts are tgui's list and number prompts
+            if (Dm.eq(href_list["var_tweak"], "damtype"))
+                new_val = await tgui_input_list(usr, Dm.text("Enter the new damage type for []", editing), "Set Damtype", Dm.list(BRUTE, BURN, TOX, OXY, STAMINA, BRAIN), existing_val);
+            else
+                new_val = await tgui_input_number(usr, Dm.text("Enter the new value for []'s []", editing, href_list["var_tweak"]), Dm.text("Set []", href_list["var_tweak"]), existing_val, SHORT_REAL_LIMIT, -SHORT_REAL_LIMIT, round_value: FALSE);
+            if (new_val == null || Dm.eq(new_val, existing_val) || QDELETED(editing) || !Dm.truthy(check_rights(R_VAREDIT)))
+                return;
+
+            switch (href_list["var_tweak"])
+            {
+                case "damtype":
+                    editing.damtype = Dm.str(new_val);
+                    break;
+                case "force":
+                    editing.force = Dm.num(new_val);
+                    break;
+                case "wound":
+                    editing.wound_bonus = Dm.num(new_val);
+                    break;
+                case "bare wound":
+                    editing.exposed_wound_bonus = Dm.num(new_val);
+                    break;
+            }
+
+            message_admins(Dm.text("[] set []'s [] to [] (was [])", key_name(usr), editing, href_list["var_tweak"], new_val, existing_val));
+            log_admin(Dm.text("[] set []'s [] to [] (was [])", key_name(usr), editing, href_list["var_tweak"], new_val, existing_val));
+            await vv_update_display(editing, href_list["var_tweak"], Dm.istext(new_val) ? Dm.uppertext(new_val) : new_val);
+        }
 
         //Finally, refresh if something modified the list.
         if (Dm.truthy(href_list["datumrefresh"]))

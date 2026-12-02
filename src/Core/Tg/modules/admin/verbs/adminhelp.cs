@@ -1255,3 +1255,97 @@ public static partial class GlobalProcs
         return potential_hits;
     }
 }
+
+public static partial class GlobalProcs
+{
+    /**
+     * Checks a given message to see if any of the words are something we want to treat specially, as detailed below.
+     *
+     * There are 3 cases where a word is something we want to act on
+     * 1. Admin pings, like @adminckey. Pings the admin in question, text is not clickable
+     * 2. Datum refs, like @0x2001169 or @mob_23. Clicking on the link opens up the VV for that datum
+     * 3. Ticket refs, like #3. Displays the status and ahelper in the link, clicking on it brings up the ticket panel for it.
+     * Returns a list being used as a tuple. Index ASAY_LINK_NEW_MESSAGE_INDEX contains the new message text (with clickable links and such)
+     * while index ASAY_LINK_PINGED_ADMINS_INDEX contains a list of pinged admin clients, if there are any.
+     */
+    // tg: code/modules/admin/verbs/adminhelp.dm:1074
+    public static DmList check_asay_links(object msg)
+    {
+        DmList msglist = splittext(msg, " ") as DmList; //explode the input msg into a list
+        DmList pinged_admins = Dm.list(); // if we ping any admins, store them here so we can ping them after
+        bool modified = false; // did we find anything?
+
+        int i = 0;
+        foreach (object word in Dm.each(msglist.Copy()))
+        {
+            i++;
+            if (!Dm.truthy(Dm.length(word)))
+                continue;
+
+            switch (Dm.copytext(word, 1, 2)) // word[1]
+            {
+                case "@":
+                {
+                    object stripped_word = ckey(Dm.copytext(word, 2));
+
+                    // first we check if it's a ckey of an admin
+                    var client_check = GLOB.directory[stripped_word] as client;
+                    if (client_check?.holder != null)
+                    {
+                        msglist[i] = Dm.text("<u>[]</u>", word);
+                        pinged_admins[stripped_word] = client_check;
+                        modified = true;
+                        continue;
+                    }
+
+                    // then if not, we check if it's a datum ref
+
+                    string word_with_brackets = Dm.text("\\[[]\\]", stripped_word); // the actual memory address lookups need the bracket wraps
+                    if (Dm.locate_ref(word_with_brackets) is not datum)
+                        continue;
+                    msglist[i] = Dm.text("<u><a href='byond://?_src_=vars;[];Vars=[]'>[]</A></u>", HrefToken(forceGlobal: TRUE), word_with_brackets, word);
+                    modified = true;
+                    break;
+                }
+
+                case "#": // check if we're linking a ticket
+                {
+                    object possible_ticket_id = Dm.text2num(Dm.copytext(word, 2));
+                    if (!Dm.truthy(possible_ticket_id))
+                        continue;
+
+                    datum_admin_help ahelp_check = GLOB.ahelp_tickets?.TicketByID(possible_ticket_id) as datum_admin_help;
+                    if (ahelp_check == null)
+                        continue;
+
+                    string state_word = null;
+                    switch (ahelp_check.state)
+                    {
+                        case AHELP_ACTIVE:
+                            state_word = "Active";
+                            break;
+                        case AHELP_CLOSED:
+                            state_word = "Closed";
+                            break;
+                        case AHELP_RESOLVED:
+                            state_word = "Resolved";
+                            break;
+                    }
+
+                    msglist[i] = Dm.text("<u><A href='byond://?_src_=holder;[];ahelp=[];ahelp_action=ticket'>[] ([] | [])</A></u>", HrefToken(forceGlobal: TRUE), REF(ahelp_check), word, state_word, ahelp_check.initiator_key_name);
+                    modified = true;
+                    break;
+                }
+            }
+        }
+
+        if (modified)
+        {
+            DmList return_list = Dm.list();
+            return_list[ASAY_LINK_NEW_MESSAGE_INDEX] = jointext(msglist, " "); // without tuples, we must make do!
+            return_list[ASAY_LINK_PINGED_ADMINS_INDEX] = pinged_admins;
+            return return_list;
+        }
+        return null;
+    }
+}

@@ -100,7 +100,9 @@ public sealed partial class ServerHost
         // the owner (2026-10-26): on a server with the dev commands on, a player may teleport (no more than noclip gives)
         bool devTeleport = _config.DevCommandsEnabled && words.Length > 0 && words[0].ToLowerInvariant() is "teleport" or "tp";
         bool admin = !_config.ClientConsole && !devTeleport && IsAdmin(s);
-        if (!_config.ClientConsole && !admin && !devTeleport) return false;
+        // tg gives a deadminned admin the Readmin verb; anyone may type it, and ApplyReadmin answers only a deadminned admin
+        bool readmin = words.Length > 0 && words[0].Equals("readmin", StringComparison.OrdinalIgnoreCase);
+        if (!_config.ClientConsole && !admin && !devTeleport && !readmin) return false;
         if (!ConsoleCommand.TryParse(text, out ConsoleCommand command, out string error))
         {
             if (words.Length == 0 || !IsConsoleOnlyVerb(words[0])) return false;
@@ -237,6 +239,7 @@ public sealed partial class ServerHost
                 or ConsoleVerb.SkillPanel or ConsoleVerb.Circuits or ConsoleVerb.LoadCircuit or ConsoleVerb.Adventures
                 or ConsoleVerb.FishingCalculator: ApplyAntagonistConsole(command); break;
             case ConsoleVerb.AdminVerb: ApplyAdminVerb(command); break;
+            case ConsoleVerb.Readmin: ApplyReadmin(); break;
         }
     }
 
@@ -622,6 +625,34 @@ public sealed partial class ServerHost
         {
             world.usr = admin.mob;
             Waiting.Detach(registry.dynamic_invoke_verb(admin, verbType, positional));
+        }
+        finally
+        {
+            world.usr = callerUsr;
+        }
+    }
+
+    // tg's Readmin verb, as the player who typed it
+    private void ApplyReadmin()
+    {
+        client player = _consoleRequester?.Client;
+        if (player == null)
+        {
+            Say("readmin: a player's command in the game");
+            return;
+        }
+        // tg gives the verb only to a deadminned admin (holder2.dm:122, client_procs.dm:377); anyone else has no such command
+        if (GLOB.deadmins[player.ckey] == null && (GLOB.admin_datums[player.ckey] == null || player.holder != null))
+        {
+            Say("unknown command 'readmin' (help lists the commands)");
+            return;
+        }
+        World world = World;
+        object callerUsr = world.usr;
+        try
+        {
+            world.usr = player.mob;
+            player.readmin();
         }
         finally
         {

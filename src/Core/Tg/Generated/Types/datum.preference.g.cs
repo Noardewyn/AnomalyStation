@@ -330,9 +330,9 @@ public partial class datum_preference_choiced_alcoholic : datum_preference_choic
     }
 }
 
-// tg: code/modules/client/preferences/admin.dm:17
-[DmPath("/datum/preference/choiced/brief_outfit"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_choiced_brief_outfit : datum_preference_choiced
+// tg: code/modules/client/preferences/admin.dm:17 (the var block of a hand-written class)
+[DmPath("/datum/preference/choiced/brief_outfit")]
+public partial class datum_preference_choiced_brief_outfit
 {
     // tg: code/modules/client/preferences/admin.dm:17
     public datum_preference_choiced_brief_outfit()
@@ -1204,9 +1204,9 @@ public partial class datum_preference_color
     }
 }
 
-// tg: code/modules/client/preferences/admin.dm:2
-[DmPath("/datum/preference/color/asay_color"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_color_asay_color : datum_preference_color
+// tg: code/modules/client/preferences/admin.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/preference/color/asay_color")]
+public partial class datum_preference_color_asay_color
 {
     // tg: code/modules/client/preferences/admin.dm:2
     public datum_preference_color_asay_color()
@@ -1774,9 +1774,9 @@ public partial class datum_preference_toggle_stair_indicator
     }
 }
 
-// tg: code/modules/client/preferences/admin.dm:44
-[DmPath("/datum/preference/toggle/bypass_deadmin_in_centcom"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_toggle_bypass_deadmin_in_centcom : datum_preference_toggle
+// tg: code/modules/client/preferences/admin.dm:44 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/bypass_deadmin_in_centcom")]
+public partial class datum_preference_toggle_bypass_deadmin_in_centcom
 {
     // tg: code/modules/client/preferences/admin.dm:44
     public datum_preference_toggle_bypass_deadmin_in_centcom()
@@ -1800,9 +1800,9 @@ public partial class datum_preference_toggle_ghost_roles_as_admin
     }
 }
 
-// tg: code/modules/client/preferences/admin.dm:67
-[DmPath("/datum/preference/toggle/comms_notification"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_toggle_comms_notification : datum_preference_toggle
+// tg: code/modules/client/preferences/admin.dm:67 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/comms_notification")]
+public partial class datum_preference_toggle_comms_notification
 {
     // tg: code/modules/client/preferences/admin.dm:67
     public datum_preference_toggle_comms_notification()
@@ -1813,9 +1813,9 @@ public partial class datum_preference_toggle_comms_notification : datum_preferen
     }
 }
 
-// tg: code/modules/client/preferences/admin.dm:78
-[DmPath("/datum/preference/toggle/auto_deadmin_on_ready_or_latejoin"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_toggle_auto_deadmin_on_ready_or_latejoin : datum_preference_toggle
+// tg: code/modules/client/preferences/admin.dm:78 (the var block of a hand-written class)
+[DmPath("/datum/preference/toggle/auto_deadmin_on_ready_or_latejoin")]
+public partial class datum_preference_toggle_auto_deadmin_on_ready_or_latejoin
 {
     // tg: code/modules/client/preferences/admin.dm:78
     public datum_preference_toggle_auto_deadmin_on_ready_or_latejoin()

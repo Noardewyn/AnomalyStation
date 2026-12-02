@@ -20,7 +20,7 @@ public static class ViewVariables
 
         var top = new List<UiNode>();
         foreach (UiValue line in d.Arr("header"))
-            top.Add(new UiNode(UiKind.Box) { Key = "header:" + top.Count, Text = line.AsStr() });
+            top.Add(HeaderLine(c, line, "header:" + top.Count));
         top.Add(new UiNode(UiKind.Box) { Key = "type", Bold = true, Text = d.Str("type") });
         top.Add(new UiNode(UiKind.Box) { Key = "ref_line", Color = "label", Text = d.Str("ref_line") });
         if (d.Str("icon").Length > 0)
@@ -75,6 +75,31 @@ public static class ViewVariables
                     }))),
                 new UiNode(UiKind.StackItem) { Key = "legend" }.With(new UiNode(UiKind.Box) { Color = "label", Wrap = true, Text = Legend }),
                 new UiNode(UiKind.StackItem) { Key = "item-rows", Grow = 1 }.With(new UiNode(UiKind.Section) { Key = "rows", Fill = true, Scrollable = true }.With(rows))));
+    }
+
+    // A header line is text, or a list of text parts and links [text, action, param, value] (the header HTML's <a href> links).
+    private static UiNode HeaderLine(TguiContext c, UiValue line, string key)
+    {
+        if (line.Kind != UiValueKind.Array)
+            return new UiNode(UiKind.Box) { Key = key, Text = line.AsStr() };
+        var parts = new List<UiNode>();
+        foreach (UiValue part in line.Items)
+        {
+            string partKey = key + ":" + parts.Count;
+            if (part.Kind != UiValueKind.Array || part.Items.Count < 4)
+            {
+                parts.Add(new UiNode(UiKind.StackItem) { Key = "item-" + partKey }.With(new UiNode(UiKind.Box) { Text = part.AsStr() }));
+                continue;
+            }
+            string action = part.Items[1].AsStr();
+            string param = part.Items[2].AsStr();
+            string value = part.Items[3].AsStr();
+            parts.Add(new UiNode(UiKind.StackItem) { Key = "item-" + partKey }.With(new UiNode(UiKind.Button)
+            {
+                Key = partKey, Text = part.Items[0].AsStr(), Color = "transparent", OnClick = () => c.Act(action, (param, value)),
+            }));
+        }
+        return new UiNode(UiKind.Stack) { Key = key, Align = "center" }.With(parts);
     }
 
     private static UiNode Flag(string key, string text) => new UiNode(UiKind.Box) { Key = "flag:" + key, Color = "bad", Text = text };

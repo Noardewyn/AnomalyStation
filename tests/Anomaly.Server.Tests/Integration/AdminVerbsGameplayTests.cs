@@ -126,4 +126,63 @@ public sealed class AdminVerbsGameplayTests : IDisposable
         w.Run(Second / 2);
         Assert.Null(Window(boss, "AdminVerbPanel"));
     }
+
+    [Fact]
+    public void Admins_talk_in_asay_set_a_notice_deadmin_readmin_and_reload()
+    {
+        using var w = new RealHeadlessWorld(config: Config());
+        RealHeadlessWorld.Player boss = w.Join("Boss");
+        RealHeadlessWorld.Player mod = w.Join("Mod");
+        RealHeadlessWorld.Player pleb = w.Join("Pleb");
+        var modChat = new List<ServerText>();
+        mod.Client.ServerTextReceived += modChat.Add;
+        var plebChat = new List<ServerText>();
+        pleb.Client.ServerTextReceived += plebChat.Add;
+        w.Run(4 * Second);
+
+        // ASay: every admin hears it, a pinged admin's name is underlined; a player hears nothing
+        boss.Session.DevCommand("admin-verb cmd_admin_say hello @mod");
+        w.Run(Second / 2);
+        Assert.Contains(modChat, t => t.Html != null && t.Html.Contains("hello <u>@mod</u>", StringComparison.Ordinal) && t.Html.Contains("ADMIN:", StringComparison.Ordinal));
+        Assert.DoesNotContain(plebChat, t => t.Html != null && t.Html.Contains("hello", StringComparison.Ordinal));
+
+        // DSay: the dead hear it under the admin's rank; admins with dead chat on hear it too
+        boss.Session.DevCommand("admin-verb dsay boo");
+        w.Run(Second / 2);
+        Assert.Contains(modChat, t => t.Html != null && t.Html.Contains("DEAD:", StringComparison.Ordinal) && t.Html.Contains("boo", StringComparison.Ordinal));
+
+        // Set Admin Notice: the text prompt, then everyone reads it and it is kept for new players
+        boss.Session.DevCommand("admin-verb set_admin_notice");
+        w.Run(Second / 2);
+        Assert.True(boss.Session.UiAct(Window(boss, "TextInputModal").Window, "submit", UiValue.ObjectOf(("entry", UiValue.Of("Be nice")))));
+        w.Run(Second / 2);
+        Assert.Contains(plebChat, t => t.Html != null && t.Html.Contains("Admin Notice:", StringComparison.Ordinal) && t.Html.Contains("Be nice", StringComparison.Ordinal));
+        using (w.World.Enter())
+            Assert.Equal("Be nice", GlobalProcs.GLOB.admin_notice);
+
+        // Stop All Playing Sounds and Reload Admins run (the reload asks first); the admins stay admins
+        boss.Session.DevCommand("admin-verb stop_sounds");
+        boss.Session.DevCommand("admin-verb reload_admins");
+        w.Run(Second / 2);
+        Assert.True(boss.Session.UiAct(Window(boss, "AlertModal").Window, "choose", UiValue.ObjectOf(("choice", UiValue.Of("Yes")))));
+        w.Run(Second / 2);
+        Assert.Contains(modChat, t => t.Html != null && t.Html.Contains("manually reloaded admins", StringComparison.Ordinal));
+        using (w.World.Enter())
+            Assert.NotNull(((client)GlobalProcs.GLOB.directory["mod"]).holder);
+
+        // DeAdmin sheds the powers; readmin brings them back; a player's readmin does nothing
+        mod.Session.DevCommand("admin-verb deadmin");
+        w.Run(Second / 2);
+        using (w.World.Enter())
+            Assert.Null(((client)GlobalProcs.GLOB.directory["mod"]).holder);
+        mod.Session.DevCommand("readmin");
+        pleb.Session.DevCommand("readmin");
+        w.Run(Second / 2);
+        using (w.World.Enter())
+        {
+            Assert.NotNull(((client)GlobalProcs.GLOB.directory["mod"]).holder);
+            Assert.Null(((client)GlobalProcs.GLOB.directory["pleb"]).holder);
+        }
+        Assert.Contains(modChat, t => t.Html != null && t.Html.Contains("You are now an admin.", StringComparison.Ordinal));
+    }
 }

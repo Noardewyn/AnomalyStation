@@ -12,6 +12,26 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-02 — D358: the admin tools campaign, slice AD2c (View Tags, the header links) and AD1's small verbs
+
+- **Done:** the View Variables header links (topic.dm:44-147: rotate, adjust damage, item tweaks; the atom's name link is
+  tg's VV_HK_AUTO_RENAME with `vv_auto_rename`, the mob's too; `mob.vv_get_var` for `logging`). The headers' links are
+  `datum_vv_panel.header_link` parts the window draws as buttons (DV799). View Tags (`tag.dm`) is the client's ViewTags
+  window (`tag_menu.cs`) through tg's holder Topic keys `del_tag`, `show_tags`, `mark_datum`. AD1's verbs: ASay (with
+  `check_asay_links`), DSay, DeAdmin, Readmin (the console's `readmin`, answered only for a deadminned admin), Set Admin
+  Notice (`GLOB.admin_notice`, shown at the lobby login), Stop All Playing Sounds, Reload Admins (`PreConfigReload`).
+  `client/preferences/admin.dm` whole (asay_color; the generator wants the whole file). `config/admin_nicknames.json`
+  ships with the server and the client export.
+- **Not ported:** tg's `rename=` handler (no page sends it); View Tags' PP, FLW and JMP links (AD3); Stop Sounds' web music
+  stop and the internet sound cooldown (AD13).
+- **Review (opus):** fixed: the auto-rename and admin notice prompts encoded HTML (tg's `input` is raw), a player's
+  `readmin` pinged every admin (now only a deadminned admin has the command), a stray `len = 2` in check_asay_links, the
+  View Tags window kept a reconnected admin's old client. The dir link working is noted under DV799.
+- **Tests:** ViewVariablesGameplayTests (header links; View Tags mark and untag), AdminVerbsGameplayTests (ASay ping, DSay,
+  notice, stop sounds, reload, deadmin and readmin). Quick run: its only failures (the client's verb list, the shipped
+  config file, the types regen) are fixed and rerun green. Not checked: the real Godot client.
+- **Next:** AD3 waits for the owner's go-ahead.
+
 ## 2026-12-02 — D358: the admin tools campaign, slice AD2b (View Variables edits and Mass Edit)
 
 - **Done:** every tg `vv_edit_var` override whose type is ported: the core ones (atom with its light setters, movable with

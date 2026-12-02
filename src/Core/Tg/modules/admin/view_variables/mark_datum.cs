@@ -1,5 +1,5 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/admin/view_variables/mark_datum.dm, tag_datum.dm, admin_delete.dm and
-// code/modules/admin/tag.dm (but the View Tags verb, an HTML panel, which comes with the later admin slices)
+// code/modules/admin/tag.dm (but the View Tags verb, in tag_menu.cs)
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;

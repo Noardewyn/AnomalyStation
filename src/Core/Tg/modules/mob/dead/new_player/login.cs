@@ -39,7 +39,8 @@ public partial class mob_dead_new_player : mob_dead
         if (Dm.truthy(motd))
             to_chat(this, Dm.text("<div class=\"motd\">[]</div>", motd), handle_whitespace: FALSE);
 
-        // if(GLOB.admin_notice) to_chat(...): GAP(lead), the admin notice (an admin verb's, M10+) is not declared
+        if (Dm.truthy(GLOB.admin_notice))
+            to_chat(this, span_notice(Dm.text("<b>Admin Notice:</b>\n \t []", GLOB.admin_notice)));
 
         object spc = config.Get(typeof(datum_config_entry_number_soft_popcap));
         if (Dm.truthy(spc) && Dm.ge(living_player_count(), spc))

@@ -2454,8 +2454,16 @@ public partial class mob_living : mob
     {
         object dot = base.vv_get_header();
         var dotList = (DmList)dot;
-        dotList.Add(Dm.text("[] / []", Dm.truthy(ckey) ? ckey : "no ckey", Dm.truthy(real_name) ? real_name : "no real name"));
-        dotList.Add(Dm.text("BRUTE: [] FIRE: [] TOXIN: [] OXY: [] BRAIN: [] STAMINA: []", get_brute_loss(), get_fire_loss(), get_tox_loss(), get_oxy_loss(), get_organ_loss(ORGAN_SLOT_BRAIN), get_stamina_loss()));
+        dotList.Add(datum_vv_panel.header_line(
+            datum_vv_panel.header_link(Dm.truthy(ckey) ? ckey : "no ckey", "option", "key", VV_HK_GIVE_DIRECT_CONTROL), " / ",
+            datum_vv_panel.header_link(Dm.truthy(real_name) ? real_name : "no real name", VV_HK_BASIC_EDIT, "var", "real_name")));
+        dotList.Add(datum_vv_panel.header_line(
+            "BRUTE: ", datum_vv_panel.header_link(get_brute_loss(), "damage", "type", "brute"),
+            " FIRE: ", datum_vv_panel.header_link(get_fire_loss(), "damage", "type", "fire"),
+            " TOXIN: ", datum_vv_panel.header_link(get_tox_loss(), "damage", "type", "toxin"),
+            " OXY: ", datum_vv_panel.header_link(get_oxy_loss(), "damage", "type", "oxygen"),
+            " BRAIN: ", datum_vv_panel.header_link(get_organ_loss(ORGAN_SLOT_BRAIN), "damage", "type", "brain"),
+            " STAMINA: ", datum_vv_panel.header_link(get_stamina_loss(), "damage", "type", "stamina")));
         return dot;
     }
 

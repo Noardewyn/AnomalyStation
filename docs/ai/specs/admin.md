@@ -30,10 +30,11 @@ the fishing calculator and the Secrets panel's translated buttons (DV351).
 - **BYOND-only verbs are not translated** (translation-rules 13; listed in not-translated.md): Tracy
   and line profiling, the CDN and asset caches, browser inspect, the hub and guests toggles, the
   SendMaps profile, the TTS reconnect, Run Empty Query, Reestablish DB Connection.
-- **Waiting for the owner** (asked 2026-12-02, unanswered): the scripting consoles (SDQL2, the Lua
-  editor, Advanced ProcCall), the panels backed by tg's SQL schema (polls, known alts, sticky bans,
-  the VPN whitelist, the player ticket history, playtime, the achievements panel), and Play Internet
-  Sound with the jukebox upload. They are the last slice and start only on the owner's answer.
+- **Also ported (the owner, 2026-12-02):** the scripting consoles (SDQL2, the Lua editor, Advanced
+  ProcCall), the panels backed by tg's SQL schema (polls, known alts, sticky bans, the VPN whitelist,
+  the player ticket history, playtime, the achievements panel) on the server's SQLite database (D76),
+  and Play Internet Sound with the jukebox upload. They are the last slice, AD13; each is a security
+  surface (arbitrary code, outside downloads), so each keeps tg's rights and gets its own review.
 
 ## 3. Slices
 
@@ -54,7 +55,7 @@ against tg, a CHANGELOG line and a commit.
 | AD10 | Build mode (`modules/buildmode`, 102 procs) | `modules/buildmode/*` |
 | AD11 | Debug: Air Status, Debug Air Status, Check Plumbing and Power, the powernets, counts and Del-All, View Runtimes, the MC Controller Overview and Debug/Restart Controller, the Atmos Control Panel, the Behavior Tree Viewer, Test Areas, the camera and intercom range displays, the light debug, Tweak Component Ratings, Grant Full Access, the map templates and ruins, Load Away Mission, Modify Goals, Fix Air, Set Server FPS, Reload Configuration and the rest of `debug.dm` and `mapping.dm` | `debug.dm`, `diagnostics.dm`, `atmosdebug.dm`, `mapping.dm`, `controllers/*` |
 | AD12 | The debug tgui windows that fit a 3D client: the light controller, the colour-blind tester, the event logger, the timer view (each judged when reached: plane, filter and appearance debuggers are BYOND's renderer and have no meaning in Godot) | section 13 "Admin and debug" |
-| AD13 | Waits for the owner (section 2) | |
+| AD13 | The scripting consoles (SDQL2, the Lua editor, Advanced ProcCall), the SQL-backed panels on SQLite (polls, known alts, sticky bans, the VPN whitelist, the player ticket history, playtime, the achievements panel), Play Internet Sound and the jukebox upload | `SDQL2/*`, `lua/*`, `callproc/*`, `poll_management.dm`, `known_alts.dm`, `stickyban.dm`, `ipintel.dm`, `player_ticket_history.dm`, `playsound.dm`, `jukebox_moderation.dm` |
 
 ## 4. Progress
 

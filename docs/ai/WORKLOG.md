@@ -34,8 +34,8 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   form), `Client/Tgui/AdminVerbPanelTests`.
 - **Left out of the window:** favourites and custom categories (tg keeps them in browser storage), the sound argument (a stub
   in tg too), typepath autocompletion.
-- **Open question for the owner** (asked 2026-12-02, unanswered): leave out the scripting consoles (SDQL2, Lua, Advanced
-  ProcCall), the panels on tg's SQL schema, Play Internet Sound? They are slice AD13 and wait.
+- **The owner's answer (2026-12-02):** the scripting consoles (SDQL2, Lua, Advanced ProcCall), the panels on tg's SQL schema
+  and Play Internet Sound are ported too, as slice AD13.
 - **Next:** AD2, View Variables (the client's own window, tg's `view_variables/*`).
 
 ## 2026-11-25 — D349: every species, Character Setup's species page

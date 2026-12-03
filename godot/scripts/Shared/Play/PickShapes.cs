@@ -256,6 +256,9 @@ public sealed class PickShape
             // nearest opaque pixel of the row within OwnBodyReach takes the look (the left one first when both are as near)
             for (int step = 1; found < 0 && FacesBack && step <= OwnBodyReach; step++)
                 found = Opaque(test, row, col - step) ? col - step : Opaque(test, row, col + step) ? col + step : -1;
+            // DEVIATION(DV910): a body's narrow gap (between the legs, between an arm and the chest) is part of the body for the crosshair
+            if (found < 0 && !FacesBack && HitMask != null)
+                found = InGap(test, row, col);
             if (found < 0)
                 return false;
             u += (found - col) * pixel;
@@ -269,6 +272,30 @@ public sealed class PickShape
 
     /// <summary>T5b: how many picture pixels to either side a look at the own body (<see cref="FacesBack"/>) on a clear pixel reaches for its nearest opaque one.</summary>
     public const int OwnBodyReach = 2;
+
+    /// <summary>
+    /// DV910: how many pixels to either side a crosshair on a clear pixel of a body (<see cref="HitMask"/>) looks for body pixels on both sides of it
+    /// in its row: a gap up to twice this less one wide is met on its nearer side.
+    /// </summary>
+    public const int BodyGapReach = 2;
+
+    // DV910: a clear pixel of the row with body pixels on both sides within BodyGapReach: the nearer one (the left one when both are as near), else -1.
+    // First person aims with the screen's middle, which on a mob seen from its front or back is its picture's middle line: tg's human
+    // leaves the column left of it clear between the legs, so a crosshair on someone's legs passed between them to the floor behind.
+    private static int InGap(Raster test, int row, int col)
+    {
+        int left = -1, right = -1;
+        for (int step = 1; step <= BodyGapReach; step++)
+        {
+            if (left < 0 && Opaque(test, row, col - step))
+                left = col - step;
+            if (right < 0 && Opaque(test, row, col + step))
+                right = col + step;
+        }
+        if (left < 0 || right < 0)
+            return -1;
+        return col - left <= right - col ? left : right;
+    }
 
     private static bool Opaque(Raster test, int row, int col)
         => col >= 0 && col < test.Width && test.Pixels[(row * test.Width + col) * 4 + 3] >= BillboardMath.PickAlpha;

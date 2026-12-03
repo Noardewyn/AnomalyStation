@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// DEVIATION(DV799): tg builds an HTML page and browses it to the window "variables[REF]"; here debug_variables opens (or refreshes)
+// DEVIATION(DV912): tg builds an HTML page and browses it to the window "variables[REF]"; here debug_variables opens (or refreshes)
 // the client's View Variables window for the thing, datum_vv_panel (vv_panel.cs), which gathers the same header, flags, dropdown and
 // var rows. Left out: the vv asset and the cookie offset (the page's styles and search box), the sprite (getFlatIcon: the window
 // names the icon and icon_state instead), the 1 tick sleep before the page is built (it only spread the HTML's cost).
@@ -98,7 +98,7 @@ public partial class client
     }
 
     // tg: code/modules/admin/view_variables/view_variables.dm:352  pushes content into a span of the thing's open window; the
-    // window recomputes its flags and rows from the thing instead, so this refreshes it (DV799)
+    // window recomputes its flags and rows from the thing instead, so this refreshes it (DV912)
     public virtual async DmTask vv_update_display(object thing, object span, object content)
     {
         if (thing == null || vv_panels?[Dm.@ref(thing)] is not datum_vv_panel panel)

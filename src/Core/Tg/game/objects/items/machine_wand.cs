@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps DV2 (D333): the file whole but its screentips (add_context: a live-partial row, D291). The machine wand: a machine or a bot
+// Gaps DV2 (D333): the file whole. The machine wand: a machine or a bot
 // clicked (from afar too) sends a bug flying to it (tg's "fly", homing in), which takes control of it (the "fly-surrounding" overlay
 // on the machine) unless its AI wire is cut; used in hand the wand opens the controlled machine's own window (or interacts with it),
 // held in the active hand it gives the AI's and the silicons' access; Alt-click lets go; an EMP on the machine or the bug disables
@@ -72,6 +72,18 @@ public partial class obj_item_machine_remote : obj_item
         if (Dm.truthy(controlling_machine_or_bot))
             Dm.append(ref dot, span_notice(I18n.T("It is currently controlling []. Use in-hand to interact with it.", controlling_machine_or_bot)));
         return dot;
+    }
+
+    // tg: code/game/objects/items/machine_wand.dm:51
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (Dm.truthy(controlling_machine_or_bot))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Use []", controlling_machine_or_bot);
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Flush Control");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
     }
 
     // tg: code/game/objects/items/machine_wand.dm:58

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file: the slime management console with its camera eye (seen from and moved like the other camera consoles' eyes), its action
-// buttons, its click shortcuts and the suction tube's visuals. The context tips are deferred (D264: live-partial stubs). The var
+// buttons, its click shortcuts, the suction tube's visuals and its context tips. The var
 // blocks are generated (D111).
 
 //Xenobio control console
@@ -83,7 +83,7 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
         Dm.append(ref actions, Dm.@new<datum_action_innate_hotkey_help>(this));
 
         stored_slimes = Dm.list();
-        // register_context(): the context tips (D264)
+        register_context();
         return dot;
     }
 
@@ -114,7 +114,33 @@ public partial class obj_machinery_computer_camera_advanced_xenobio : obj_machin
         return base.Destroy(force);
     }
 
-    // tg: code/modules/research/xenobiology/xenobio_camera.dm:79  add_context: the context tips (D264, a live-partial stub)
+    // tg: code/modules/research/xenobiology/xenobio_camera.dm:79
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (istype(held_item, typeof(obj_item_slimepotion_slime)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] potion", current_potion != null ? "Swap" : "Insert");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (istype(held_item, typeof(obj_item_food_monkeycube)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Insert monkey cubes";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (istype(held_item, typeof(obj_item_storage_bag)) || istype(held_item, typeof(obj_item_storage_box_monkeycubes)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Load monkey cubes";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (istype(held_item, typeof(obj_item_multitool)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Link monkey recycler";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
 
     // tg: code/modules/research/xenobiology/xenobio_camera.dm:95
     public override async DmTask<object> Exited(atom_movable gone = null, object direction = null)

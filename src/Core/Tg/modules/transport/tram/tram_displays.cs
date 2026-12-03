@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The tram port (2026-11-12): the whole file but add_context (the screentips stay deferred, live-partial.txt). The sign face's
+// The tram port (2026-11-12): the whole file. The sign face's
 // emissive overlay is lighting (DEVIATION DV12); the sign's own light (set_light) is tg's.
 
 // tg: code/modules/transport/tram/tram_displays.dm:1
@@ -135,6 +135,18 @@ public partial class obj_machinery_transport_destination_sign : obj_machinery_tr
 // tg: code/modules/transport/tram/tram_displays.dm:27
 public partial class obj_machinery_transport_destination_sign_indicator : obj_machinery_transport_destination_sign
 {
+    // tg: code/modules/transport/tram/tram_displays.dm:67
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
+            context[SCREENTIP_CONTEXT_RMB] = "unanchor";
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
+            context[SCREENTIP_CONTEXT_LMB] = "repair";
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/transport/tram/tram_displays.dm:60
     public override async DmTask setDir(object newdir = null)
     {

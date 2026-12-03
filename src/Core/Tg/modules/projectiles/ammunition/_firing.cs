@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M7x slice B: the casing's firing chain (fire_casing -> ready_proj -> throw_proj -> the projectile's aim_projectile and fire), whole but
-// for `spread` (docs/ai/specs/not-translated.md section 47); M7x slice D: the pellet cloud of a casing with pellets > 1.
+// for `spread`, which nothing in tg calls (the guns' spread is ShotGeometry.Scatter); M7x slice D: the pellet cloud of a casing with pellets > 1.
 
 // tg: code/modules/projectiles/ammunition/_firing.dm:1 (interleaved with _ammunition.dm, rules 1.9)
 public partial class obj_item_ammo_casing : obj_item
@@ -150,7 +150,7 @@ public partial class obj_item_ammo_casing : obj_item
     // tg: code/modules/projectiles/ammunition/_firing.dm:99
     public virtual object spread(turf target = null, turf current = null, object distro = null)
     {
-        Dm.NotTranslated("code/modules/projectiles/ammunition/_firing.dm:99", "spread: gaussian() (code/__DEFINES/maths.dm:170: its static second sample is per-world state); no station gun calls it");
+        Dm.NotTranslated("code/modules/projectiles/ammunition/_firing.dm:99", "spread: a 2D turf scatter nothing in tg calls; the guns' spread is our own 3D cone (ShotGeometry.Scatter), kept as it is");
         return default;
     }
 }

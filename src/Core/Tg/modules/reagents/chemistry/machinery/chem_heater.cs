@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps P5): the reaction chamber with its acid and base buffers and the ChemHeater window, the debug chamber and
-// the mapped one with buffers. Its screentips (add_context) are a live-partial row (D264). The var block is generated.
+// the mapped one with buffers, and its screentips. The var block is generated.
 
 // tg: code/modules/reagents/chemistry/machinery/chem_heater.dm:1
 public partial class obj_machinery_chem_heater : obj_machinery
@@ -46,6 +46,45 @@ public partial class obj_machinery_chem_heater : obj_machinery
             update_appearance();
         }
         return dot;
+    }
+
+    // tg: code/modules/reagents/chemistry/machinery/chem_heater.dm:41
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null || Dm.truthy(Dm.bitand(held_item.item_flags, ABSTRACT)) || Dm.truthy(Dm.bitand(held_item.flags_1, HOLOGRAM_1)))
+            return NONE;
+
+        if (!QDELETED(beaker))
+        {
+            if (istype(held_item, typeof(obj_item_reagent_containers_dropper)) || istype(held_item, typeof(obj_item_reagent_containers_syringe)))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Inject";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            if (Dm.truthy(held_item.is_chem_container()))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Replace beaker";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+        else if (Dm.truthy(held_item.is_chem_container()))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Insert beaker";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Open panel";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.truthy(panel_open) && Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
     }
 
     // tg: code/modules/reagents/chemistry/machinery/chem_heater.dm:65

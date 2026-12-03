@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps package P1 (D298): the whole file. The var blocks are generated. The new traumas it may give go through the brain's
-// gain_trauma_type, a deferred leaf until the brain traumas; the brainwashed antagonist's removal waits for the antagonists.
+// gain_trauma_type; it clears a brainwashing (the brainwashed antagonist datum).
 
 // tg: code/modules/surgery/operations/operation_lobotomy.dm:1
 public partial class datum_surgery_operation_organ_lobotomy : datum_surgery_operation_organ
@@ -54,8 +54,13 @@ public partial class datum_surgery_operation_organ_lobotomy : datum_surgery_oper
         await display_pain(organ.owner, I18n.T("Your head goes totally numb for a moment, the pain is overwhelming!"));
 
         organ.cure_all_traumas(TRAUMA_RESILIENCE_LOBOTOMY);
-        if (organ.owner != null || organ.brainmob != null)
-            Dm.Deferred("code/modules/surgery/operations/operation_lobotomy.dm:52", "on_success: mind?.remove_antag_datum(/datum/antagonist/brainwashed), the lobotomy clearing a brainwashing (the antagonists)");
+        if (organ.owner != null)
+        {
+            if (organ.owner.mind != null)
+                await organ.owner.mind.remove_antag_datum(typeof(datum_antagonist_brainwashed));
+        }
+        else if (organ.brainmob != null && organ.brainmob.mind != null)
+            await organ.brainmob.mind.remove_antag_datum(typeof(datum_antagonist_brainwashed));
 
         if (!prob(75))
             return null;

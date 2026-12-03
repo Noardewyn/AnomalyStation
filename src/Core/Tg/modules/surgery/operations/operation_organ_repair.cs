@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps package P1 (D298): the whole file. The var blocks are generated. Leaves (not-translated.md section 118): the brainwashed
-// antagonist's removal (the antagonists) and the brain's trauma rolls (gain_trauma_type, the brain traumas).
+// Gaps package P1 (D298): the whole file. The var blocks are generated. The brain surgery clears a brainwashing (the
+// brainwashed antagonist datum).
 
 /// Repairing specific organs
 // tg: code/modules/surgery/operations/operation_organ_repair.dm:2
@@ -466,8 +466,13 @@ public partial class datum_surgery_operation_organ_repair_brain : datum_surgery_
             span_notice(I18n.T("[] successfully fixes []'s brain!", surgeon, FORMAT_ORGAN_OWNER(organ))),
             span_notice(I18n.T("[] completes the surgery on []'s brain.", surgeon, FORMAT_ORGAN_OWNER(organ))));
         await display_pain(organ.owner, I18n.T("The pain in your head receeds, thinking becomes a bit easier!"));
-        if (organ.owner != null || organ.brainmob != null)
-            Dm.Deferred("code/modules/surgery/operations/operation_organ_repair.dm:489", "on_success: mind?.remove_antag_datum(/datum/antagonist/brainwashed), the brain surgery clearing a brainwashing (the antagonists)");
+        if (organ.owner != null)
+        {
+            if (organ.owner.mind != null)
+                await organ.owner.mind.remove_antag_datum(typeof(datum_antagonist_brainwashed));
+        }
+        else if (organ.brainmob != null && organ.brainmob.mind != null)
+            await organ.brainmob.mind.remove_antag_datum(typeof(datum_antagonist_brainwashed));
         organ.cure_all_traumas(TRAUMA_RESILIENCE_SURGERY);
         if (Dm.num(organ.damage) > organ.maxHealth * 0.1f)
             to_chat(surgeon, I18n.T("[]'s brain looks like it could be fixed further.", FORMAT_ORGAN_OWNER(organ)));

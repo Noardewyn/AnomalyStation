@@ -81,8 +81,7 @@ public partial class obj_machinery_airalarm : obj_machinery
         Dm.append(ref GLOB.air_alarms, this);
         if (Dm.truthy(mapload))
             Waiting.NoSleep(find_and_mount_on_atom());
-        // register_context() (datums/screentips/atom_context.dm:5): the screentip context of the held tool
-        Dm.Deferred("code/modules/atmospherics/machinery/air_alarm/_air_alarm.dm:135", "Initialize: register_context(): screentip contexts (M10+)");
+        register_context();
         check_enviroment();
         return dot;
     }

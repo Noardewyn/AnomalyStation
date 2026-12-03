@@ -122,9 +122,9 @@ public partial class datum_element_art
 [DmPath("/datum/element/art/rev")]
 public partial class datum_element_art_rev { }
 
-// tg: code/datums/elements/art.dm:70
-[DmPath("/datum/element/art/commoner"), DmGeneratedOnly, DmInert]
-public partial class datum_element_art_commoner : datum_element_art { }
+// tg: code/datums/elements/art.dm:70 (the var block of a hand-written class)
+[DmPath("/datum/element/art/commoner")]
+public partial class datum_element_art_commoner { }
 
 // tg: code/datums/elements/atmos_requirements.dm:7 (the var block of a hand-written class)
 [DmPath("/datum/element/atmos_requirements")]
@@ -153,9 +153,9 @@ public partial class datum_element_atmos_sensitive
     }
 }
 
-// tg: code/datums/elements/attack_equip.dm:8
-[DmPath("/datum/element/attack_equip"), DmGeneratedOnly, DmInert]
-public partial class datum_element_attack_equip : datum_element { }
+// tg: code/datums/elements/attack_equip.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/element/attack_equip")]
+public partial class datum_element_attack_equip { }
 
 // tg: code/datums/elements/attack_zone_randomiser.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/attack_zone_randomiser")]
@@ -383,9 +383,9 @@ public partial class datum_element_bonus_damage : datum_element
 [DmPath("/datum/element/bsa_blocker")]
 public partial class datum_element_bsa_blocker { }
 
-// tg: code/datums/elements/bugkiller_reagent.dm:6
-[DmPath("/datum/element/bugkiller_reagent"), DmGeneratedOnly, DmInert]
-public partial class datum_element_bugkiller_reagent : datum_element { }
+// tg: code/datums/elements/bugkiller_reagent.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/element/bugkiller_reagent")]
+public partial class datum_element_bugkiller_reagent { }
 
 // tg: code/datums/elements/bump_click.dm:7
 [DmPath("/datum/element/bump_click"), DmGeneratedOnly, DmInert]
@@ -473,9 +473,9 @@ public partial class datum_element_caseless
     }
 }
 
-// tg: code/datums/elements/chain_lightning_attack.dm:3
-[DmPath("/datum/element/chain_lightning_attack"), DmGeneratedOnly, DmInert]
-public partial class datum_element_chain_lightning_attack : datum_element
+// tg: code/datums/elements/chain_lightning_attack.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/chain_lightning_attack")]
+public partial class datum_element_chain_lightning_attack
 {
     public object shock_damage; // tg: code/datums/elements/chain_lightning_attack.dm:6
     public object shock_range; // tg: code/datums/elements/chain_lightning_attack.dm:8
@@ -489,9 +489,9 @@ public partial class datum_element_chain_lightning_attack : datum_element
     }
 }
 
-// tg: code/datums/elements/chemical_transfer.dm:15
-[DmPath("/datum/element/chemical_transfer"), DmGeneratedOnly, DmInert]
-public partial class datum_element_chemical_transfer : datum_element
+// tg: code/datums/elements/chemical_transfer.dm:15 (the var block of a hand-written class)
+[DmPath("/datum/element/chemical_transfer")]
+public partial class datum_element_chemical_transfer
 {
     public object transfer_prob; // tg: code/datums/elements/chemical_transfer.dm:18
     public object attacker_message; // tg: code/datums/elements/chemical_transfer.dm:20
@@ -560,9 +560,9 @@ public partial class datum_element_climbable
     }
 }
 
-// tg: code/datums/elements/consumable_mob.dm:5
-[DmPath("/datum/element/consumable_mob"), DmGeneratedOnly, DmInert]
-public partial class datum_element_consumable_mob : datum_element
+// tg: code/datums/elements/consumable_mob.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/element/consumable_mob")]
+public partial class datum_element_consumable_mob
 {
     public DmList reagents_list; // tg: code/datums/elements/consumable_mob.dm:8
 
@@ -615,9 +615,9 @@ public partial class datum_element_crusher_loot
     }
 }
 
-// tg: code/datums/elements/cuffable_item.dm:4
-[DmPath("/datum/element/cuffable_item"), DmGeneratedOnly, DmInert]
-public partial class datum_element_cuffable_item : datum_element { }
+// tg: code/datums/elements/cuffable_item.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/element/cuffable_item")]
+public partial class datum_element_cuffable_item { }
 
 // tg: code/datums/elements/cuffsnapping.dm:26 (the var block of a hand-written class)
 [DmPath("/datum/element/cuffsnapping")]
@@ -638,9 +638,9 @@ public partial class datum_element_cuffsnapping
 [DmPath("/datum/element/cult_eyes"), DmGeneratedOnly, DmInert]
 public partial class datum_element_cult_eyes : datum_element { }
 
-// tg: code/datums/elements/curse_announcement.dm:9
-[DmPath("/datum/element/curse_announcement"), DmGeneratedOnly, DmInert]
-public partial class datum_element_curse_announcement : datum_element
+// tg: code/datums/elements/curse_announcement.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/element/curse_announcement")]
+public partial class datum_element_curse_announcement
 {
     public object announcement_message; // tg: code/datums/elements/curse_announcement.dm:12
     public object filter_color; // tg: code/datums/elements/curse_announcement.dm:14
@@ -655,9 +655,9 @@ public partial class datum_element_curse_announcement : datum_element
     }
 }
 
-// tg: code/datums/elements/cursed.dm:8
-[DmPath("/datum/element/cursed"), DmGeneratedOnly, DmInert]
-public partial class datum_element_cursed : datum_element { }
+// tg: code/datums/elements/cursed.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/element/cursed")]
+public partial class datum_element_cursed { }
 
 // tg: code/datums/elements/damage_threshold.dm:5 (the var block of a hand-written class)
 [DmPath("/datum/element/damage_threshold")]
@@ -880,9 +880,9 @@ public partial class datum_element_easily_fragmented : datum_element
     }
 }
 
-// tg: code/datums/elements/easy_ignite.dm:3
-[DmPath("/datum/element/easy_ignite"), DmGeneratedOnly, DmInert]
-public partial class datum_element_easy_ignite : datum_element
+// tg: code/datums/elements/easy_ignite.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/easy_ignite")]
+public partial class datum_element_easy_ignite
 {
     public float required_temp = 480; // tg: code/datums/elements/easy_ignite.dm:6
 
@@ -995,9 +995,9 @@ public partial class datum_element_envenomable_casing
     }
 }
 
-// tg: code/datums/elements/equipment_bodypart_texture.dm:3
-[DmPath("/datum/element/equipment_bodypart_texture"), DmGeneratedOnly, DmInert]
-public partial class datum_element_equipment_bodypart_texture : datum_element
+// tg: code/datums/elements/equipment_bodypart_texture.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/equipment_bodypart_texture")]
+public partial class datum_element_equipment_bodypart_texture
 {
     public object body_zone; // tg: code/datums/elements/equipment_bodypart_texture.dm:7
     public object bodypart_overlay_type; // tg: code/datums/elements/equipment_bodypart_texture.dm:9
@@ -1174,9 +1174,9 @@ public partial class datum_element_forced_gravity
 [DmPath("/datum/element/frozen")]
 public partial class datum_element_frozen { }
 
-// tg: code/datums/elements/gags_recolorable.dm:4
-[DmPath("/datum/element/gags_recolorable"), DmGeneratedOnly, DmInert]
-public partial class datum_element_gags_recolorable : datum_element { }
+// tg: code/datums/elements/gags_recolorable.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/element/gags_recolorable")]
+public partial class datum_element_gags_recolorable { }
 
 // tg: code/datums/elements/give_turf_traits.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/give_turf_traits")]
@@ -1277,9 +1277,9 @@ public partial class datum_element_human_biter { }
 [DmPath("/datum/element/ignites_matches")]
 public partial class datum_element_ignites_matches { }
 
-// tg: code/datums/elements/immerse.dm:12
-[DmPath("/datum/element/immerse"), DmGeneratedOnly, DmInert]
-public partial class datum_element_immerse : datum_element
+// tg: code/datums/elements/immerse.dm:12 (the var block of a hand-written class)
+[DmPath("/datum/element/immerse")]
+public partial class datum_element_immerse
 {
     public DmList attached_turf_contents; // tg: code/datums/elements/immerse.dm:16
     public DmList immersion_masks; // tg: code/datums/elements/immerse.dm:19
@@ -1536,7 +1536,7 @@ public partial class datum_element_moving_randomly
 }
 
 // tg: code/datums/elements/muffles_speech.dm:3 (the var block of a hand-written class)
-[DmPath("/datum/element/muffles_speech"), DmInert]
+[DmPath("/datum/element/muffles_speech")]
 public partial class datum_element_muffles_speech { }
 
 // tg: code/datums/elements/nav_computer_icon.dm:5 (the var block of a hand-written class)
@@ -1555,9 +1555,9 @@ public partial class datum_element_nav_computer_icon
     }
 }
 
-// tg: code/datums/elements/nerfed_pulling.dm:3
-[DmPath("/datum/element/nerfed_pulling"), DmGeneratedOnly, DmInert]
-public partial class datum_element_nerfed_pulling : datum_element
+// tg: code/datums/elements/nerfed_pulling.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/nerfed_pulling")]
+public partial class datum_element_nerfed_pulling
 {
     public DmList typecache; // tg: code/datums/elements/nerfed_pulling.dm:7
 
@@ -1764,9 +1764,9 @@ public partial class datum_element_point_of_interest
     }
 }
 
-// tg: code/datums/elements/poster_tearer.dm:3
-[DmPath("/datum/element/poster_tearer"), DmGeneratedOnly, DmInert]
-public partial class datum_element_poster_tearer : datum_element
+// tg: code/datums/elements/poster_tearer.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/poster_tearer")]
+public partial class datum_element_poster_tearer
 {
     public object tear_time; // tg: code/datums/elements/poster_tearer.dm:6
     public object interaction_key; // tg: code/datums/elements/poster_tearer.dm:8
@@ -1928,9 +1928,9 @@ public partial class datum_element_raptor_food
     }
 }
 
-// tg: code/datums/elements/reagent_scoopable_atom.dm:2
-[DmPath("/datum/element/reagent_scoopable_atom"), DmGeneratedOnly, DmInert]
-public partial class datum_element_reagent_scoopable_atom : datum_element
+// tg: code/datums/elements/reagent_scoopable_atom.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/element/reagent_scoopable_atom")]
+public partial class datum_element_reagent_scoopable_atom
 {
     public Type reagent_to_extract; // tg: code/datums/elements/reagent_scoopable_atom.dm:4
 
@@ -2130,9 +2130,9 @@ public partial class datum_element_skill_reward_veteran
     }
 }
 
-// tg: code/datums/elements/skittish.dm:7
-[DmPath("/datum/element/skittish"), DmGeneratedOnly, DmInert]
-public partial class datum_element_skittish : datum_element { }
+// tg: code/datums/elements/skittish.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/element/skittish")]
+public partial class datum_element_skittish { }
 
 // tg: code/datums/elements/slapcrafting.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/slapcrafting")]
@@ -2155,9 +2155,9 @@ public partial class datum_element_slapcrafting
     }
 }
 
-// tg: code/datums/elements/slow_target_click_cd_attack.dm:3
-[DmPath("/datum/element/slow_target_click_cd_attack"), DmGeneratedOnly, DmInert]
-public partial class datum_element_slow_target_click_cd_attack : datum_element
+// tg: code/datums/elements/slow_target_click_cd_attack.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/slow_target_click_cd_attack")]
+public partial class datum_element_slow_target_click_cd_attack
 {
     public object reduction; // tg: code/datums/elements/slow_target_click_cd_attack.dm:6
 
@@ -2221,9 +2221,9 @@ public partial class datum_element_squish_sound
     }
 }
 
-// tg: code/datums/elements/strip_accessible_storage.dm:4
-[DmPath("/datum/element/strip_accessible_storage"), DmGeneratedOnly, DmInert]
-public partial class datum_element_strip_accessible_storage : datum_element { }
+// tg: code/datums/elements/strip_accessible_storage.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/element/strip_accessible_storage")]
+public partial class datum_element_strip_accessible_storage { }
 
 // tg: code/datums/elements/strippable.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/element/strippable")]
@@ -2287,9 +2287,9 @@ public partial class datum_element_swabable
     }
 }
 
-// tg: code/datums/elements/swimming_tile.dm:3
-[DmPath("/datum/element/swimming_tile"), DmGeneratedOnly, DmInert]
-public partial class datum_element_swimming_tile : datum_element
+// tg: code/datums/elements/swimming_tile.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/element/swimming_tile")]
+public partial class datum_element_swimming_tile
 {
     public object stamina_entry_cost; // tg: code/datums/elements/swimming_tile.dm:7
     public object ticking_stamina_cost; // tg: code/datums/elements/swimming_tile.dm:9
@@ -2552,9 +2552,9 @@ public partial class datum_element_wall_walker : datum_element
     }
 }
 
-// tg: code/datums/elements/watery_tile.dm:2
-[DmPath("/datum/element/watery_tile"), DmGeneratedOnly, DmInert]
-public partial class datum_element_watery_tile : datum_element
+// tg: code/datums/elements/watery_tile.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/element/watery_tile")]
+public partial class datum_element_watery_tile
 {
     public DmList wet_dogs; // tg: code/datums/elements/watery_tile.dm:4
 

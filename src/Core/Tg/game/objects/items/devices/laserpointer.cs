@@ -99,8 +99,7 @@ public partial class obj_item_laser_pointer : obj_item
                     await tool.forceMove(drop_location() as atom);
                     to_chat(user, span_warning(I18n.T("You jam \\the [] in too hard and break \\the [] inside, teleporting \\the [] away!", tool.name, crystal_lens.name, tool.name)));
                 }
-                // do_teleport(atom_to_teleport, get_turf(src), crystal_lens.blink_range, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
-                Dm.Deferred("code/game/objects/items/devices/laserpointer.dm:112", "item_interaction: do_teleport, the jammed lens's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)");
+                await do_teleport(atom_to_teleport as atom_movable, get_turf(this), crystal_lens.blink_range, asoundin: Dm.resource("sound/effects/phasein.ogg"), channel: TELEPORT_CHANNEL_BLUESPACE);
                 qdel(crystal_lens);
                 return ITEM_INTERACT_SUCCESS;
             }
@@ -141,8 +140,7 @@ public partial class obj_item_laser_pointer : obj_item
                     await forceMove(drop_location() as atom);
                     to_chat(user, span_warning(I18n.T("You press on \\the [] too hard and \\the [] is teleported away!", crystal_stack.name, this)));
                 }
-                // do_teleport(atom_to_teleport, get_turf(src), crystal_stack.blink_range, asoundin = 'sound/effects/phasein.ogg', channel = TELEPORT_CHANNEL_BLUESPACE)
-                Dm.Deferred("code/game/objects/items/devices/laserpointer.dm:143", "item_interaction: do_teleport, the jammed crystal's blink (the teleport procs, datums/helper_datums/teleport.dm, not ported)");
+                await do_teleport(atom_to_teleport as atom_movable, get_turf(this), crystal_stack.blink_range, asoundin: Dm.resource("sound/effects/phasein.ogg"), channel: TELEPORT_CHANNEL_BLUESPACE);
                 await crystal_stack.use_tool(this, user, amount: 1); //use only one if we were installing from a stack of crystals
                 return ITEM_INTERACT_SUCCESS;
             }

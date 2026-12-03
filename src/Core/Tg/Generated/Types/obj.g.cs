@@ -1291,9 +1291,9 @@ public partial class obj_energy_ball
     }
 }
 
-// tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:8
-[DmPath("/obj/golfcart_rear"), DmGeneratedOnly, DmInert]
-public partial class obj_golfcart_rear : obj
+// tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:8 (the var block of a hand-written class)
+[DmPath("/obj/golfcart_rear")]
+public partial class obj_golfcart_rear
 {
     public obj cargo; // tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:18
     public float moving_from_parent = 0; // tg: code/modules/vehicles/cars/golfcart/golfcart_rear.dm:20

@@ -14,7 +14,8 @@ namespace Anomaly.Core.Tg;
 // client's copy of its JSON), and the preview is the GAGS icon's name (gags:<type>|<colours>, DV19) with its icon state, which the
 // window draws, in place of tg's server-built icon sent by icon2html; the full preview's steps (GenerateDebug) are not made. The
 // unlocked menu's file actions (refresh_file, save_dmi, toggle_mass_refresh: an admin's view-variables menu, owner-deferred) keep tg's
-// guards and are deferred leaves; the spray can's subtype waits with the GAGS recolouring component.
+// guards and are deferred leaves. The spray can's subtype (gags_recolorable) is translated; as in tg its New passes every argument on,
+// so the spray can lands in the base's `unlocked` and the menu opens unlocked (any configuration, colours with alpha).
 
 /// The controller for the ui in charge of all runtime greyscale configuration/debug.
 /// If `Unlock()` is not called the menu is safe for players to use.
@@ -411,5 +412,30 @@ public partial class datum_greyscale_modify_menu : datum
             parent = Dm.parent_type(current);
         }
         config_owner_type = current;
+    }
+}
+
+/// Used for spray painting items in the gags_recolorable component
+// tg: code/modules/admin/greyscale_modify_menu.dm:353
+public partial class datum_greyscale_modify_menu_spray_paint : datum_greyscale_modify_menu
+{
+    // tg: code/modules/admin/greyscale_modify_menu.dm:356
+    [DmParams("target", "user", "allowed_configs", "apply_callback", "starting_icon_state", "starting_config", "starting_colors", "used_spraycan")]
+    public override async DmTask New(params object[] __extra)
+    {
+        // ..() with no arguments passes them all on, used_spraycan landing in the base's `unlocked` (as in tg)
+        await base.New(__extra);
+        spraycan = Dm.arg(__extra, 7) as obj_item_toy_crayon_spraycan;
+    }
+
+    // tg: code/modules/admin/greyscale_modify_menu.dm:360
+    public override async DmTask<object> ui_status(mob user = null, datum_ui_state state = null)
+    {
+        await DmTask.CompletedTask;
+        return Dm.min(
+            ui_status_only_living(user, target),
+            ui_status_user_is_abled(user, target as atom),
+            ui_status_user_strictly_adjacent(user, target as atom),
+            Dm.truthy(user.is_holding(spraycan)) ? UI_INTERACTIVE : UI_CLOSE);
     }
 }

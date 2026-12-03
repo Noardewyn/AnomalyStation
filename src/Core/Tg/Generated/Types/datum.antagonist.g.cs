@@ -327,9 +327,9 @@ public partial class datum_antagonist_blood_worm_infestation : datum_antagonist_
     }
 }
 
-// tg: code/modules/antagonists/brainwashing/brainwashing.dm:31
-[DmPath("/datum/antagonist/brainwashed"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_brainwashed : datum_antagonist
+// tg: code/modules/antagonists/brainwashing/brainwashing.dm:31 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/brainwashed")]
+public partial class datum_antagonist_brainwashed
 {
     // tg: code/modules/antagonists/brainwashing/brainwashing.dm:31
     public datum_antagonist_brainwashed()
@@ -1639,9 +1639,9 @@ public partial class datum_antagonist_pirate : datum_antagonist
     }
 }
 
-// tg: code/modules/antagonists/pyro_slime/pyro_slime.dm:2
-[DmPath("/datum/antagonist/pyro_slime"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_pyro_slime : datum_antagonist
+// tg: code/modules/antagonists/pyro_slime/pyro_slime.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/pyro_slime")]
+public partial class datum_antagonist_pyro_slime
 {
     // tg: code/modules/antagonists/pyro_slime/pyro_slime.dm:2
     public datum_antagonist_pyro_slime()

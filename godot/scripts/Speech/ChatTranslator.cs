@@ -11,7 +11,7 @@ using Anomaly.Client.Shared.Speech;
 namespace Anomaly.Client.Speech;
 
 /// <summary>
-/// D319, D359: the chat translator, Hy-MT3 (<see cref="ChatTranslation.Model"/>) through llama.cpp (LLamaSharp) on the CPU, loaded on first
+/// D319, D363: the chat translator, Hy-MT3 (<see cref="ChatTranslation.Model"/>) through llama.cpp (LLamaSharp) on the CPU, loaded on first
 /// use; lines are translated one at a time off the main thread, each straight into the target language.
 /// </summary>
 public sealed class ChatTranslator : IDisposable

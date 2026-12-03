@@ -531,7 +531,7 @@ public sealed partial class ServerHost
         Say($"kicked {who}");
     }
 
-    // D358: one of tg's admin verbs, through SSadmin_verbs.dynamic_invoke_verb as the admin who typed it (its rights are checked there).
+    // D362: one of tg's admin verbs, through SSadmin_verbs.dynamic_invoke_verb as the admin who typed it (its rights are checked there).
     // The typed words are its positional arguments: an entity argument (a mob, an object, a turf) is looked up as FindMovable's NAME|ID
     // (a turf: the found thing's turf), a number argument as a number, the rest as text; the missing ones are asked for in windows.
     private void ApplyAdminVerb(in ConsoleCommand command)

@@ -212,11 +212,13 @@ public class BallisticGameplayTests(ITestOutputHelper output)
         }
         output.WriteLine($"{shots} shots: the arm has {Brute(w, bobMob, armZone)} brute and {In(w, () => Dm.each<datum_wound>(arm.wounds).Count())} wound(s)");
         Assert.True(shots > 0);
+        // a limb takes no more than its max_damage (bodyparts' receive_damage, can_inflict), so shots past it add nothing
+        float lead = Math.Min(25f * shots, In(w, () => Dm.num(arm.max_damage)));
         // a bullet that embeds (tg's random embed) adds its impact damage on top of the lead's 25
         if (In(w, () => Dm.num(Dm.length(arm.embedded_objects))) > 0)
-            Assert.True(Brute(w, bobMob, armZone) > 25f * shots);
+            Assert.True(Brute(w, bobMob, armZone) > lead || lead == In(w, () => Dm.num(arm.max_damage)));
         else
-            Assert.InRange(Brute(w, bobMob, armZone), 25f * shots - 1f, 25f * shots + 0.01f); // the second wind above may have healed a little since the wound opened
+            Assert.InRange(Brute(w, bobMob, armZone), lead - 1f, lead + 0.01f); // the second wind above may have healed a little since the wound opened
         foreach (string zone in new[] { BODY_ZONE_HEAD, BODY_ZONE_CHEST, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG, armZone == BODY_ZONE_L_ARM ? BODY_ZONE_R_ARM : BODY_ZONE_L_ARM })
             Assert.Equal(0f, Brute(w, bobMob, zone));
         Assert.NotEmpty(In(w, () => Dm.each<datum_wound>(arm.wounds).ToList()));

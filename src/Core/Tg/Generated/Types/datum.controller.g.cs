@@ -1853,9 +1853,9 @@ public partial class datum_controller_subsystem_radiation
     }
 }
 
-// tg: code/controllers/subsystem/radioactive_nebula.dm:6
-[DmPath("/datum/controller/subsystem/radioactive_nebula"), DmGeneratedOnly, DmInert]
-public partial class datum_controller_subsystem_radioactive_nebula : datum_controller_subsystem
+// tg: code/controllers/subsystem/radioactive_nebula.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/controller/subsystem/radioactive_nebula")]
+public partial class datum_controller_subsystem_radioactive_nebula
 {
     public datum_station_trait_nebula_hostile_radiation radioactive_nebula; // tg: code/controllers/subsystem/radioactive_nebula.dm:14
 

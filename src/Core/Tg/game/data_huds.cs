@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // wanted status, the fan and blood HUDs, and the image helpers. Not translated, with their rows (not-translated.md section 55): the
 // malfunctioning AI's hacked-APC HUD (a live-partial row, with the malfunction, silicons SI8); silicons SI1, SI2 and SI4 (D326) added the
 // silicons', the cyborgs', the AI's and the airlocks' diagnostic HUD (the mechs' came with the mechs),
-// and get_cached_width and get_cached_height of an image. The megafauna added get_visual_width and get_visual_height (the cleaving saw's
+// and get_cached_width and get_cached_height of an image (no caller but a human's wide sprites, human_update_icons.dm:980). The megafauna added get_visual_width and get_visual_height (the cleaving saw's
 // bleed scales to its target).
 
 /* DATA HUD DATUMS */
@@ -145,21 +145,22 @@ public partial class atom : datum
             (hud_type as datum_atom_hud_data)?.remove_atom_from_hud(this);
     }
 
-    // tg: code/game/data_huds.dm:490
-    // DEVIATION(DV108): the core knows no .dmi metadata (D104), so an icon's size is 32 by 32 here: get_icon_dimensions is not translated.
+    // tg: code/game/data_huds.dm:490  (get_icon_dimensions reads the icon file's size from the table of the files' DMI headers, IconSizes)
     public virtual object get_cached_width()
     {
         if (icon == null)
             return 0;
-        return ICON_SIZE_X;
+        DmList dimensions = get_icon_dimensions(icon);
+        return dimensions["width"]; // CACHED_WIDTH_INDEX
     }
 
-    // tg: code/game/data_huds.dm:496  (see get_cached_width, DV108)
+    // tg: code/game/data_huds.dm:496
     public virtual object get_cached_height()
     {
         if (icon == null)
             return 0;
-        return ICON_SIZE_Y;
+        DmList dimensions = get_icon_dimensions(icon);
+        return dimensions["height"]; // CACHED_HEIGHT_INDEX
     }
 
     // tg: code/game/data_huds.dm:517

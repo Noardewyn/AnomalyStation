@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M7x slice E (restraints): the generic restraints, handcuffs, the cable restraints with their colours, the zipties, the shadow
 // shackles, the leg cuffs, the bear trap, the energy snare and the bolas, whole. Left: the fantasy bonuses (the fantasy
-// component is admin tooling), vv_edit_var of the cable colour (admin tooling), the cable restraints' screentips (M9); docs/ai/specs/not-translated.md
+// component is admin tooling), vv_edit_var of the cable colour (admin tooling); docs/ai/specs/not-translated.md
 // section 46. The gonbola's pacify effect since gaps MS1. The var blocks are
 // generated (D111).
 
@@ -29,6 +29,21 @@ public partial class obj_item_restraints : obj_item
 // tg: code/game/objects/items/handcuffs.dm:33
 public partial class obj_item_restraints_handcuffs : obj_item_restraints
 {
+
+    // tg: code/game/objects/items/handcuffs.dm:68
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        handcuff_time = Dm.num(modify_fantasy_variable("handcuff_time", handcuff_time, -Dm.num(bonus) * 2, minimum: 0.3f * SECONDS));
+    }
+
+    // tg: code/game/objects/items/handcuffs.dm:72
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        handcuff_time = Dm.num(reset_fantasy_variable("handcuff_time", handcuff_time));
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
     // tg: code/game/objects/items/handcuffs.dm:80
     [DmParams("target_mob", "user")]
     public override async DmTask<object> attack__proc(mob_living target_mob = null, mob_living user = null, DmList modifiers = null, object attack_modifiers = null, params object[] __extra)
@@ -173,8 +188,8 @@ public partial class obj_item_restraints_handcuffs_cable : obj_item_restraints_h
         object new_color = Dm.arg(__extra, 0);
         object dot = base.Initialize(mapload, Dm.forward(__extra, new_color));
 
-        // var/static/list/hovering_item_typechecks and AddElement(/datum/element/contextual_screentip_item_typechecks, ...) (:226-232)
-        Dm.Deferred("code/game/objects/items/handcuffs.dm:227", "Initialize: AddElement(/datum/element/contextual_screentip_item_typechecks, hovering_item_typechecks) of the cable restraints: screentips (M10+)");
+        // tg: code/game/objects/items/handcuffs.dm:221  var/static/list/hovering_item_typechecks (a proc-level static, rules 10.6)
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_item_typechecks), TgState.Current.obj_item_restraints_handcuffs_cable__Initialize__hovering_item_typechecks));
         Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_updates_onmob), ITEM_SLOT_HANDCUFFED));
 
         if (Dm.truthy(new_color))
@@ -564,6 +579,11 @@ public partial class obj_item_restraints_legcuffs_bola_gonbola : obj_item_restra
 // The static lists of the restraints (rules 10.6: type-level statics live in TgState).
 public sealed partial class TgState
 {
+    // tg: code/game/objects/items/handcuffs.dm:221  var/static/list/hovering_item_typechecks = list(/obj/item/stack/sheet/iron = list(LMB = "Craft bola"))
+    internal DmList obj_item_restraints_handcuffs_cable__Initialize__hovering_item_typechecks = Dm.list(
+        Dm.kv(typeof(obj_item_stack_sheet_iron), Dm.list(
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Craft bola")))));
+
     // tg: code/game/objects/items/handcuffs.dm:233  var/static/list/slapcraft_recipe_list = list(/datum/crafting_recipe/bola, /datum/crafting_recipe/gonbola)
     internal DmList obj_item_restraints_handcuffs_cable__Initialize__slapcraft_recipe_list = Dm.list(typeof(datum_crafting_recipe_bola), typeof(datum_crafting_recipe_gonbola));
 

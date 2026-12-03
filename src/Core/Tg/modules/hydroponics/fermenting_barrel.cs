@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps P2 (D298): the whole file (fermenting fruit into wine in the wooden barrel). add_context is a live-partial row (D264).
+// Gaps P2 (D298): the whole file (fermenting fruit into wine in the wooden barrel, and its screentips).
 
 // tg: code/modules/hydroponics/fermenting_barrel.dm:1
 public partial class obj_structure_fermenting_barrel : obj_structure
@@ -167,6 +167,28 @@ public partial class obj_structure_fermenting_barrel : obj_structure
         if (HAS_TRAIT(this, TRAIT_WAS_RENAMED) || HAS_TRAIT(this, TRAIT_HAS_LABEL))
             Dm.append(ref dot, mutable_appearance(icon, Dm.text("[]_overlay_label", base_icon_state)));
         return dot;
+    }
+
+    // tg: code/modules/hydroponics/fermenting_barrel.dm:131
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(open) ? "Close" : "Open";
+
+            if (Dm.truthy(open) && Dm.truthy(length(contents)))
+                context[SCREENTIP_CONTEXT_RMB] = "Empty";
+
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unanchor" : "Anchor";
+
+        else if (Dm.truthy(open) && (istype(held_item, typeof(obj_item_food_grown)) || istype(held_item, typeof(obj_item_storage_bag_plants))))
+            context[SCREENTIP_CONTEXT_LMB] = "Add to barrel";
+
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/hydroponics/fermenting_barrel.dm:148

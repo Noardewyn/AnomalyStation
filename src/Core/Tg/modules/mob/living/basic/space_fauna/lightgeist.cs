@@ -39,12 +39,23 @@ public partial class mob_living_basic_lightgeist : mob_living_basic
         return dot;
     }
 
-    // tg: code/modules/mob/living/basic/space_fauna/lightgeist.dm:69
-    public virtual async DmTask<object> ghost()
+    // tg: code/modules/mob/living/basic/space_fauna/lightgeist.dm:68
+    // A lightgeist whose player ghosts out of it dies. DEVIATION(DV854): tg's override reads the Ghost verb's return value, which
+    // is always null since the verb hands its body to SSverbs (__DEFINES/verb.dm:29), so tg's lightgeist never dies; here the
+    // verb's body is awaited, and the lightgeist dies once its player has left it.
+    public override void ghost(params object[] __extra)
     {
-        // shortcut: /mob/living/ghost (verb) is not on the base here: the player lightgeist's "die on ghosting" waits for ghost roles
-        Dm.Deferred("code/modules/mob/living/basic/space_fauna/lightgeist.dm:69", "ghost: a player lightgeist dies when it ghosts (ghost roles)");
-        return null;
+        mob resolved_caller = usr ?? this;
+        if (resolved_caller.client == null)
+            return;
+        Waiting.Detach(ghost_and_die());
+    }
+
+    private async DmTask ghost_and_die()
+    {
+        await __gvb_ghost(Dm.list());
+        if (key == null)
+            await death();
     }
 }
 

@@ -225,9 +225,8 @@ public partial class datum_supply_pack_custom_minerals : datum_supply_pack_custo
     }
 }
 
-// The packs' fills. tg's other overrides wait for what they spawn: the gift crate (costumes_toys.dm:294), the pizza box's anomalies
-// (organic.dm:209), the livestock's extra mobs and stasis (livestock.dm): shortcut: those packs ship their plain contents, translate them with
-// their contents. The uplink's surplus (general.dm:224) came with the stray syndicate cargo pod (gaps E3, D327).
+// The packs' fills. The livestock, imports, toy, pizza and raw anomaly packs' own procs are in the files named after theirs; the
+// uplink's surplus (general.dm:224) came with the stray syndicate cargo pod.
 
 // tg: code/modules/cargo/packs/costumes_toys.dm:36
 public partial class datum_supply_pack_costumes_toys_randomised : datum_supply_pack_costumes_toys

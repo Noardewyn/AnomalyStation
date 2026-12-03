@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (E15 added the duct's connection to a plumbing machine and the duct stack) but the duct stack's add_context
-// and add_item_context (live-partial, screentips).
+// The whole file (E15 added the duct's connection to a plumbing machine and the duct stack, with its screentips).
 
 // tg: code/modules/plumbing/ducts.dm:1
 public partial class obj_machinery_duct : obj_machinery
@@ -365,9 +364,27 @@ public partial class obj_item_stack_ducts : obj_item_stack
         return dot;
     }
 
-    // tg: code/modules/plumbing/ducts.dm:287  add_context: live-partial (screentips).
+    // tg: code/modules/plumbing/ducts.dm:287
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH) && isopenturf(loc))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Wrench duct");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
+    }
 
-    // tg: code/modules/plumbing/ducts.dm:293  add_item_context: live-partial (screentips).
+    // tg: code/modules/plumbing/ducts.dm:293
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (target is obj_machinery_duct)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Pick duct");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
+    }
 
     // tg: code/modules/plumbing/ducts.dm:299
     public override async DmTask<object> examine(mob user = null, params object[] __extra)

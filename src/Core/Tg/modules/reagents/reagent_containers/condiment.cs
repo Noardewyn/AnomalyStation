@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps P5 (the CondiMaster's prints): the condiment bottles, the salt shaker and the condiment packs. The suicide acts are
-// live-partial rows (the suicide verb, M10+). Gaps H2 (D333): the enzyme's, sugar's, milk's and flour's examines, which read the food
+// Gaps P5 (the CondiMaster's prints): the condiment bottles, the salt shaker and the condiment packs. Their suicide
+// acts. Gaps H2 (D333): the enzyme's, sugar's, milk's and flour's examines, which read the food
 // reactions' numbers. The var blocks are generated.
 
 ///////////////////////////////////////////////Condiments
@@ -22,6 +22,13 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/reagents/reagent_containers/condiment.dm:8
 public partial class obj_item_reagent_containers_condiment : obj_item_reagent_containers
 {
+    // tg: code/modules/reagents/reagent_containers/condiment.dm:39
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] is trying to eat the entire []! It looks like [] forgot how food works!", user, this, user.p_they())));
+        return OXYLOSS;
+    }
+
     // tg: code/modules/reagents/reagent_containers/condiment.dm:26
     public override async DmTask<object> update_icon_state(params object[] __extra)
     {
@@ -116,6 +123,18 @@ public partial class obj_item_reagent_containers_condiment : obj_item_reagent_co
 // tg: code/modules/reagents/reagent_containers/condiment.dm:136
 public partial class obj_item_reagent_containers_condiment_saltshaker : obj_item_reagent_containers_condiment
 {
+    // tg: code/modules/reagents/reagent_containers/condiment.dm:148
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] begins to swap forms with the salt shaker! It looks like [] trying to commit suicide!", user, user.p_theyre())));
+        string newname = Dm.text("[]", name);
+        name = Dm.text("[]", user.name);
+        user.name = newname;
+        user.real_name = newname;
+        desc = I18n.T("Salt. From dead crew, presumably.");
+        return TOXLOSS;
+    }
+
     // tg: code/modules/reagents/reagent_containers/condiment.dm:157
     public override async DmTask<object> interact_with_atom(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
     {

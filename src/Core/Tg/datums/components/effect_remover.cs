@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate G3b: the syndicate tome clears runes with it) but the screentip, add_item_context, a live-partial row (the
-// owner's rule of 2026-10-29). The cult, heretic and cosmic runes it clears are not ported yet. The var block is generated (D111).
+// The whole file (syndicate G3b: the syndicate tome clears runes with it). The cult, heretic and cosmic runes it clears are not
+// ported yet. The var block is generated (D111).
 
 /*
  * Simple component for something that is able to destroy
@@ -122,5 +122,23 @@ public partial class datum_component_effect_remover : datum_component
 
         if (!QDELETED(target))
             qdel(target);
+    }
+
+    /*
+     * Signal proc for [COMSIG_ITEM_REQUESTING_CONTEXT_FOR_TARGET].
+     *
+     * Adds some context for the target, if we have one set and it's a valid target.
+     */
+    // tg: code/datums/components/effect_remover.dm:101
+    [SignalHandler]
+    public virtual object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (Dm.truthy(effects_we_clear[target.type]))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = tip_text;
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
     }
 }

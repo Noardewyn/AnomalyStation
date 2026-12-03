@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (the engineering package E2, D287): the delamination and tram incident displays, their digits, trend arrows,
 // shame screen, SAFETY MOTH advert, light, repair, multitool mode switch and EMP scramble. Left out with a comment or a marked leaf:
-// the emissive overlays (DEVIATION DV12: the emissive plane is not ported); SStransport's tram collisions (the trams are not ported; no MetaStation
-// tram). The var block is generated (D111).
+// the emissive overlays (DEVIATION DV12: the emissive plane is not ported). SStransport's tram collisions update the tram display. The var block is generated (D111).
 
 /**
  * List of incident displays on the map
@@ -76,7 +75,8 @@ public partial class obj_machinery_incident_display : obj_machinery
         await base.post_machine_initialize();
         Dm.append(ref GLOB.map_incident_displays, this);
         update_delam_count(SSpersistence.rounds_since_engine_exploded, SSpersistence.delam_highscore);
-        // RegisterSignal(SStransport, COMSIG_TRAM_COLLISION, PROC_REF(update_tram_count)): SStransport and the trams are not ported
+        if (SStransport != null) // (a harness world without the subsystem)
+            RegisterSignal(SStransport, COMSIG_TRAM_COLLISION, nameof(update_tram_count));
 
         update_appearance();
     }

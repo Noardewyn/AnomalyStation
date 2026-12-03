@@ -5,7 +5,7 @@ using Anomaly.Client.Shared.Tgui;
 
 namespace Anomaly.Client.Hud.Tgui;
 
-// Gaps S3 (D298): PaperSheet's page (UiKind.PaperPage): the paper's HTML as the chat draws it, as tall as its text, on the paper's colour,
+// Gaps S3 (D298): PaperSheet's page (UiKind.PaperPage): the paper's HTML as the chat draws it (with its pictures, TguiRender.AppendHtml), as tall as its text, on the paper's colour,
 // tg's stamps over it at their places and turns, and tg's PaperSheetStamper: the held stamp follows the mouse half-transparent (Shift
 // turns it toward the mouse, Stamper.tsx findStampPosition) and a left click stamps there.
 
@@ -33,10 +33,7 @@ public partial class TguiPaperPage : Control
         };
         ChatText.Style(page._text, 13);
         page._text.AddThemeColorOverride("default_color", Colors.Black);
-        var links = new List<ChatLink>();
-        var spans = new List<ChatSpan>();
-        string plain = HtmlText.ToPlain(node.TextValue ?? "", links, spans);
-        ChatText.Append(page._text, plain, spans, links, 13);
+        TguiRender.AppendHtml(page._text, node.TextValue, env); // the text and its pictures (the command report's logo)
         page.AddChild(page._text);
         page._text.MinimumSizeChanged += page.UpdateMinimumSize;
         foreach (UiNode child in node.Children)

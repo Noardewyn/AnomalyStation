@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (M9 slice D: the radio): the wall intercoms, their area power, their locks, their mounting and detaching, and
-// their departmental and special variants. emag_act came with the emag (G1a, D316). Telekinesis's attack_tk_grab came with gaps DV2. Left out with a comment:
-// attack_ai and attack_robot (the silicons' clicks, a later milestone). The MAPPING_DIRECTIONAL_HELPERS subtypes are var blocks. The var blocks are generated (D111).
+// their departmental and special variants. emag_act came with the emag (G1a, D316). Telekinesis's attack_tk_grab came with gaps DV2, attack_ai
+// and attack_robot with the silicons (SI2). The MAPPING_DIRECTIONAL_HELPERS subtypes are var blocks. The var blocks are generated (D111).
 
 // tg: code/game/objects/items/devices/radio/intercom.dm:1
 public partial class obj_item_radio_intercom : obj_item_radio
@@ -158,8 +158,6 @@ public partial class obj_item_radio_intercom : obj_item_radio
         await interact(user);
         return COMPONENT_CANCEL_ATTACK_CHAIN;
     }
-
-    // tg: code/game/objects/items/devices/radio/intercom.dm:130  attack_ai, :133 attack_robot: the silicons' clicks (a later milestone)
 
     // tg: code/game/objects/items/devices/radio/intercom.dm:136
     public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)

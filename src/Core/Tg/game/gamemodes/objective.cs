@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (syndicate package A1, D316): the objective base, considered_escaped and every objective whose pieces exist (assassinate,
 // mutiny, maroon, debrain, protect, jailbreak and detain, hijack, elimination and highlander, block, purge, escape and escape with
 // identity, survive, exile, martyr, nuclear, steal, capture, protect object, the changelings' absorb objectives, steal n of type with
-// the guns and organs, custom, contract), generate_admin_objective_list. Inert with rows (not-translated.md section 130): the AI's
-// objectives (robot army, survive as a malfunctioning AI, destroy the AI: the silicons), summon magic's (the wizard). Syndicate G4c: the
+// the guns and organs, custom, contract, the AI's robot army, survive as a malfunctioning AI and destroy the AI),
+// generate_admin_objective_list. Inert with a row (not-translated.md section 130): summon magic's (the wizard). Syndicate G4c: the
 // special equipment's supply pod (special_equipment_fallback). BYOND's input() prompts of the admin tools are tgui's prompts
 // (DV340). The var blocks are generated but steal_target (a typepath: hand-declared here) and team.
 
@@ -1180,6 +1180,55 @@ public partial class datum_objective_absorb_changeling : datum_objective
 }
 
 //End Changeling Objectives
+
+// tg: code/game/gamemodes/objective.dm:865
+public partial class datum_objective_destroy : datum_objective
+{
+    // tg: code/game/gamemodes/objective.dm:869
+    public override async DmTask<object> find_target(object dupe_search_range = null, DmList blacklist = null)
+    {
+        DmList possible_targets = active_ais(TRUE) as DmList;
+        Dm.remove(possible_targets, blacklist);
+        // tg runtimes on target_ai.mind when there is no AI; every caller checks for an active AI first
+        mob_living_silicon_ai target_ai = pick(possible_targets) as mob_living_silicon_ai;
+        target = target_ai?.mind;
+        update_explanation_text();
+        return target;
+    }
+
+    // tg: code/game/gamemodes/objective.dm:877
+    public override object check_completion()
+    {
+        if (target?.current != null)
+            return Dm.num(target.current.stat == DEAD || target.current.z > 6 || !Dm.truthy(target.current.ckey)); //Borgs/brains/AIs count as dead for traitor objectives.
+        return TRUE;
+    }
+
+    // tg: code/game/gamemodes/objective.dm:882
+    public override void update_explanation_text()
+    {
+        base.update_explanation_text();
+        if (target?.current != null)
+            explanation_text = Dm.text("Destroy [], the experimental AI.", target.name);
+        else
+            explanation_text = "Free objective.";
+    }
+
+    // tg: code/game/gamemodes/objective.dm:889
+    public override async DmTask admin_edit(mob admin = null)
+    {
+        DmList possible_targets = active_ais(1) as DmList;
+        if (Dm.truthy(length(possible_targets)))
+        {
+            // DEVIATION(DV340): BYOND's input() as null|anything in sort_names(possible_targets) is tgui's list prompt
+            mob new_target = await tgui_input_list(admin, "Select target:", "Objective target", sort_names(possible_targets) as DmList) as mob;
+            target = new_target?.mind;
+        }
+        else
+            to_chat(admin, span_boldwarning(I18n.T("No active AIs with minds.")));
+        update_explanation_text();
+    }
+}
 
 // tg: code/game/gamemodes/objective.dm:899
 public partial class datum_objective_steal_n_of_type : datum_objective

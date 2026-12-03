@@ -9,16 +9,31 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the suicide (gaps AS1, D333): the timer assembly counting down on SSobj, its pulse with the triple beep at
+// The whole file (gaps AS1, D333): the timer assembly counting down on SSobj, its pulse with the triple beep at
 // its end, the repeat, its lights (one to three by the time left) and its holder overlay, its window ("Timer"). The suicide
-// (suicide_act, manual_suicide) is a pair of docs/ai/specs/live-partial.txt rows (the suicide verb, as the signaler's). The beep
+// (suicide_act starts the timer, manual_suicide kills when it runs out). The beep
 // line's chat icon (icon2html) is left out, as at the other icon2html sites (the chat icons, not-translated.md section 76).
 // The var block is generated (D111).
 
 // tg: code/modules/assembly/timer.dm:1
 public partial class obj_item_assembly_timer : obj_item_assembly
 {
-    // tg: code/modules/assembly/timer.dm:16  suicide_act and :22 manual_suicide: live-partial rows (the suicide verb)
+    // tg: code/modules/assembly/timer.dm:16
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] looks at the timer and decides [] fate! It looks like [] going to commit suicide!", user, user.p_their(), user.p_theyre())));
+        await activate(); //doesnt rely on timer_end to prevent weird metas where one person can control the timer and therefore someone's life. (maybe that should be how it works...)
+        _addtimer(Dm.@new<datum_callback>(this, nameof(manual_suicide), user), Dm.num(time) * SECONDS, file: "code/modules/assembly/timer.dm", line: 19); //kill yourself once the time runs out
+        return MANUAL_SUICIDE;
+    }
+
+    // tg: code/modules/assembly/timer.dm:22
+    public virtual async DmTask manual_suicide(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[]'s time is up!", user)));
+        await user.adjust_oxy_loss(200);
+        await user.death(FALSE);
+    }
 
     // tg: code/modules/assembly/timer.dm:27
     [DmParams("mapload")]

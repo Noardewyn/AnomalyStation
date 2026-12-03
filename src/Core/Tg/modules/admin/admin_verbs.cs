@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (D358, the admin tools campaign): add_admin_verbs and remove_admin_verbs. The file's ADMIN_VERBs come in the campaign's
+// PARTIAL (D362, the admin tools campaign): add_admin_verbs and remove_admin_verbs. The file's ADMIN_VERBs come in the campaign's
 // slices (docs/ai/specs/admin.md). control_freak is BYOND's skin and macro lock (rules 13).
 
 public partial class client

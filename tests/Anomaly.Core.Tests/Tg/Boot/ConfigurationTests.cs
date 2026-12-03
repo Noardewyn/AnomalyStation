@@ -301,8 +301,31 @@ public class ConfigurationTests
         IReadOnlyList<string> sites = DmWorldState.Of(w.World).DeferredSites;
         Assert.Contains("code/controllers/configuration/configuration.dm:378", sites); // loadmaplist (M3)
         Assert.Contains("code/controllers/configuration/configuration.dm:327", sites); // LoadMOTD (M9)
-        Assert.Contains("code/controllers/configuration/configuration.dm:366", sites); // LoadPolicy (M9)
+        Assert.DoesNotContain("code/controllers/configuration/configuration.dm:366", sites); // LoadPolicy is translated
         Assert.Contains("code/controllers/configuration/configuration.dm:443", sites); // LoadChatFilter (M9)
         Assert.DoesNotContain("code/controllers/configuration/configuration.dm:539", sites); // validate_job_config: load_jobs_from_txt is off
+    }
+
+    [Fact]
+    public void LoadPolicyReadsThePolicyTextsOfTheConfigFolder()
+    {
+        using var w = new BootPieces(notTranslatedThrows: false);
+        w.Files.WriteText("config/policy.json", "{\"Ash Walker\": \"Kill all spacemans\"}");
+        w.LoadConfig();
+
+        Assert.Equal("Kill all spacemans", get_policy("Ash Walker"));
+        Assert.Null(get_policy("Don't kill everyone"));
+    }
+
+    [Fact]
+    public void LoadPolicyKeepsAnEmptyPolicyWhenTheJsonIsBroken()
+    {
+        using var w = new BootPieces(notTranslatedThrows: false);
+        w.Files.WriteText("config/policy.json", "{ not json");
+        w.LoadConfig();
+
+        Assert.IsType<DmList>(config.policy);
+        Assert.Equal(0, Dm.length(config.policy));
+        Assert.Null(safe_json_decode("{ not json"));
     }
 }

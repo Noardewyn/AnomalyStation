@@ -24,6 +24,8 @@
     <ProjectReference Include="..\..\src\Protocol\Anomaly.Protocol.csproj" />
     <ProjectReference Include="..\..\src\Net\Anomaly.Net.csproj" />
     <ProjectReference Include="..\..\tools\Anomaly.Tools.Bots\Anomaly.Tools.Bots.csproj" />
+    <!-- the sound tool's copy indexes the MIDI notes' renders (MidiInstrumentGameplayTests) -->
+    <ProjectReference Include="..\..\tools\Anomaly.Tools.Sounds\Anomaly.Tools.Sounds.csproj" />
     <ProjectReference Include="..\..\src\Core\Tg\Anomaly.Core.Tg.csproj" />
     <ProjectReference Include="..\..\src\Core\Motion\Anomaly.Core.Motion.csproj" />
   </ItemGroup>

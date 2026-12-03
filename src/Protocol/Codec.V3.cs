@@ -17,13 +17,14 @@ namespace Anomaly.Protocol;
 //     turf type chg:  [count] { [cell] [varuint type index] }*
 //     starlight:      [light]
 //   Entity spawn record: flag bit 2 = a light follows. Change mask: Light is wire bit 11, its value follows GlideSize's.
-//   [light] = [f32 range] and, when the range is not 0: [f32 power] [u32 rgba] [u8 flags: bit 0 on] [f32 angle] [u8 dir]
-//             [f32 height] [f32 offset x] [f32 offset y] [u8 system]
+//   [light] = [f32 range] and, when the range is not 0: [f32 power] [u32 rgba] [u8 flags: bit 0 on, bit 1 flicker (version 99),
+//             bit 2 fade (version 102)] [u8 fade deciseconds, with bit 2] [f32 angle] [u8 dir] [f32 height] [f32 offset x]
+//             [f32 offset y] [u8 system]
 
 public static partial class Codec
 {
     /// <summary>The most bytes one encoded <see cref="LightState"/> takes.</summary>
-    internal const int MaxLightBytes = 4 + 4 + 4 + 1 + 4 + 1 + 4 + 4 + 4 + 1;
+    internal const int MaxLightBytes = 4 + 4 + 4 + 1 + 1 + 4 + 1 + 4 + 4 + 4 + 1;
 
     private const int PartV3 = 32;
     private const int V3Flags = 1, V3NewBaseLights = 2, V3BaseLightChanges = 4, V3NewTurfTypes = 8, V3TurfTypeChanges = 16, V3Starlight = 32;
@@ -41,7 +42,9 @@ public static partial class Codec
         w.WriteSingle(light.Range);
         w.WriteSingle(light.Power);
         w.WriteUInt32(light.Rgba);
-        w.WriteByte((byte)((light.On ? 1 : 0) | (light.Flicker ? 2 : 0))); // version 99: bit 1, the flicker
+        w.WriteByte((byte)((light.On ? 1 : 0) | (light.Flicker ? 2 : 0) | (light.Fade != 0 ? 4 : 0))); // version 99: bit 1, the flicker; 102: bit 2, the fade
+        if (light.Fade != 0)
+            w.WriteByte(light.Fade);
         w.WriteSingle(light.Angle);
         w.WriteByte(light.Dir);
         w.WriteSingle(light.Height);
@@ -80,15 +83,18 @@ public static partial class Codec
         float power = r.ReadSingle();
         uint rgba = r.ReadUInt32();
         byte flags = r.ReadByte();
-        if ((flags & ~3) != 0)
+        if ((flags & ~7) != 0)
             throw Bad("a light flags byte sets bits that are not defined");
+        byte fade = 0;
+        if ((flags & 4) != 0 && (fade = r.ReadByte()) == 0)
+            throw Bad("a light's fade is present and lasts no time");
         float angle = r.ReadSingle();
         byte dir = r.ReadByte();
         float height = r.ReadSingle();
         float ox = r.ReadSingle();
         float oy = r.ReadSingle();
         byte system = r.ReadByte();
-        var light = new LightState(range, power, rgba, (flags & 1) != 0, angle, dir, height, ox, oy, system, (flags & 2) != 0);
+        var light = new LightState(range, power, rgba, (flags & 1) != 0, angle, dir, height, ox, oy, system, (flags & 2) != 0, fade);
         CheckLight(light);
         return light;
     }

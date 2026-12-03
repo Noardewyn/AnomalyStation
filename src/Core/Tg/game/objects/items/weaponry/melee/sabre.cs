@@ -12,9 +12,8 @@ namespace Anomaly.Core.Tg;
 // Gaps WP1 (D333): the file whole. The captain's sabre: a jousting charge, a quick butcher, blocks half the time (not shots,
 // leaps or overwhelming blows), drawn and put away with tg's sheath sounds, and the weight of authority: a third more damage on a
 // body whose liver has the maintenance metabolism (an assistant's), which screams; its suicide cuts off each limb in turn and dies
-// when the last one falls. The parsnip sabre jousts and blocks the same way. The cuffable-item element (binding it to a wrist with
-// handcuffs) waits with its status effect (not-translated.md section 46): Dm.Deferred here as in the other cuffable items. The
-// var blocks are generated (D111).
+// when the last one falls. The parsnip sabre jousts and blocks the same way. Both can be bound to a wrist with
+// handcuffs (the cuffable item element). The var blocks are generated (D111).
 
 // tg: code/game/objects/items/weaponry/melee/sabre.dm:1
 public partial class obj_item_melee_sabre : obj_item_melee
@@ -23,7 +22,7 @@ public partial class obj_item_melee_sabre : obj_item_melee
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/weaponry/melee/sabre.dm:28", "Initialize: AddElement(/datum/element/cuffable_item): cuffing the sabre to the wrist (the element and its status effect, not-translated.md section 46)"); //closed sword guard
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         Waiting.NoSleep(AddComponent(typeof(datum_component_jousting)));
         //fast and effective, but as a sword, it might damage the results.
         Waiting.NoSleep(AddComponent(typeof(datum_component_butchering),
@@ -146,7 +145,7 @@ public partial class obj_item_melee_parsnip_sabre : obj_item_melee
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/weaponry/melee/sabre.dm:136", "Initialize: AddElement(/datum/element/cuffable_item): cuffing the parsnip sabre to the wrist (the element and its status effect, not-translated.md section 46)"); //closed sword guard
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         Waiting.NoSleep(AddComponent(typeof(datum_component_jousting)));
         return dot;
     }

@@ -1963,9 +1963,9 @@ public partial class mob_living_basic_pet_cat_feral : mob_living_basic_pet_cat
     }
 }
 
-// tg: code/modules/mob/living/basic/pets/cat/keeki.dm:2
-[DmPath("/mob/living/basic/pet/cat/cak"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_pet_cat_cak : mob_living_basic_pet_cat
+// tg: code/modules/mob/living/basic/pets/cat/keeki.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/pet/cat/cak")]
+public partial class mob_living_basic_pet_cat_cak
 {
     // tg: code/modules/mob/living/basic/pets/cat/keeki.dm:2
     public mob_living_basic_pet_cat_cak()
@@ -3984,9 +3984,9 @@ public partial class mob_living_basic_fake_crewman_boss_hos
     }
 }
 
-// tg: code/modules/clothing/neck/horrific_necktie.dm:117
-[DmPath("/mob/living/basic/tie"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_tie : mob_living_basic
+// tg: code/modules/clothing/neck/horrific_necktie.dm:117 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/tie")]
+public partial class mob_living_basic_tie
 {
     // tg: code/modules/clothing/neck/horrific_necktie.dm:117
     public mob_living_basic_tie()
@@ -5533,9 +5533,9 @@ public partial class mob_living_basic_slime_hilbert { }
 [DmPath("/mob/living/basic/slime/transformed_slime")]
 public partial class mob_living_basic_slime_transformed_slime { }
 
-// tg: code/modules/mob/living/basic/festivus_pole.dm:5
-[DmPath("/mob/living/basic/festivus"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_festivus : mob_living_basic
+// tg: code/modules/mob/living/basic/festivus_pole.dm:5 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/festivus")]
+public partial class mob_living_basic_festivus
 {
     // tg: code/modules/mob/living/basic/festivus_pole.dm:5
     public mob_living_basic_festivus()
@@ -5615,9 +5615,9 @@ public partial class mob_living_basic_revolutionary
     }
 }
 
-// tg: code/modules/mob/living/basic/tree.dm:2
-[DmPath("/mob/living/basic/tree"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_tree : mob_living_basic
+// tg: code/modules/mob/living/basic/tree.dm:2 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/tree")]
+public partial class mob_living_basic_tree
 {
     public DmList infuriating_objects; // tg: code/modules/mob/living/basic/tree.dm:47
     public float paralyze_prob = 15; // tg: code/modules/mob/living/basic/tree.dm:49
@@ -5770,9 +5770,9 @@ public partial class mob_living_basic_alien_maid
     }
 }
 
-// tg: code/modules/mob/living/basic/alien/maid.dm:37
-[DmPath("/mob/living/basic/alien/maid/barmaid"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_alien_maid_barmaid : mob_living_basic_alien_maid
+// tg: code/modules/mob/living/basic/alien/maid.dm:37 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/alien/maid/barmaid")]
+public partial class mob_living_basic_alien_maid_barmaid
 {
     public obj_item_card_id access_card; // tg: code/modules/mob/living/basic/alien/maid.dm:47
 
@@ -10210,9 +10210,9 @@ public partial class mob_living_basic_mimic_copy_machine : mob_living_basic_mimi
     }
 }
 
-// tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:373
-[DmPath("/mob/living/basic/mimic/copy/ranged"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_mimic_copy_ranged : mob_living_basic_mimic_copy
+// tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:373 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/mimic/copy/ranged")]
+public partial class mob_living_basic_mimic_copy_ranged
 {
     // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:373
     public mob_living_basic_mimic_copy_ranged()

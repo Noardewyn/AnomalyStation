@@ -12,13 +12,32 @@ namespace Anomaly.Core.Tg;
 // M7x slice B: /obj/item/clothing/suit/armor takes the security vest's allowed list, so a disabler hangs on the officer's vest. Gaps
 // CL1 (D333): the rest of the file (the cuirass' and the SWAT suit's rustle, the formal coats' toggled icon, the balloon vest that
 // pops, the reflective vest, the durathread and elder atmosian allowed lists, the durability suits and the holymelon's
-// anti-magic). The heavy suit's mesh texture waits for the bodypart textures, the
+// anti-magic). The riot and heavy suits put their mesh texture on the wearer's limbs, the
 // press vest's and the security jacket's emissive overlays are DV12 (not-translated.md 209). The fantasy bonuses are live-partial
 // stubs. The var blocks are generated (D111).
 
 // tg: code/modules/clothing/suits/armor.dm:1
 public partial class obj_item_clothing_suit_armor : obj_item_clothing_suit
 {
+
+    // tg: code/modules/clothing/suits/armor.dm:33
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        slowdown = Dm.num(modify_fantasy_variable("slowdown", slowdown, -Dm.num(bonus) * 0.1f, 0));
+        if (loc is mob wearer)
+            await wearer.update_equipment_speed_mods();
+    }
+
+    // tg: code/modules/clothing/suits/armor.dm:40
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        slowdown = Dm.num(reset_fantasy_variable("slowdown", slowdown));
+        if (loc is mob wearer)
+            await wearer.update_equipment_speed_mods();
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
     // tg: code/modules/clothing/suits/armor.dm:29
     public override object Initialize(object mapload = null, params object[] __extra)
     {
@@ -89,6 +108,7 @@ public partial class obj_item_clothing_suit_armor_riot : obj_item_clothing_suit_
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), 5));
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, texture_type));
         init_rustle_component();
         return dot;
     }
@@ -172,7 +192,7 @@ public partial class obj_item_clothing_suit_armor_heavy : obj_item_clothing_suit
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/clothing/suits/armor.dm:481", "Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, texture_type): the mesh texture on the chest (bodypart textures, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, texture_type));
         return dot;
     }
 }

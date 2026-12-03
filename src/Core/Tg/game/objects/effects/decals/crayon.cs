@@ -102,7 +102,7 @@ public partial class obj_effect_decal_cleanable_crayon : obj_effect_decal_cleana
         {
             icon = outlined_atom.icon;
             icon_state = outlined_atom.icon_state;
-            Dm.Deferred("code/game/objects/effects/decals/crayon.dm:60", "create_outline: copy_overlays of an outlined non-human: only humans get an outline here (interact_with_atom)");
+            copy_overlays(outlined_atom);
         }
         transform = outlined_atom.transform;
         dir = outlined_atom.dir;

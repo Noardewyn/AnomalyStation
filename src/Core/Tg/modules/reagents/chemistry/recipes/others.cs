@@ -13,8 +13,7 @@ namespace Anomaly.Core.Tg;
 // (gaps P5: the solidifications, soaps, candles and meat, nitrous oxide, the virus mixes, the life and mob spawns, the fish, the
 // monkeys, the screams, plastic, slime extracts, metalgen, bone gel, eigenstasium, the ants, hauntium, glitter, the carnivorous
 // blood). The var-only reactions are live under a live parent; their vars are generated. The virus mixes' Evolve, Devolve and
-// Neuter came with the diseases (gaps VI1). Left (Dm.Deferred): the carnivorous blood's feed_dna_list (an inert toxin); the
-// admin messages and game logs are comments (logs, M10+).
+// Neuter came with the diseases (gaps VI1). The admin messages and game logs are comments (logs, M10+).
 
 // tg: code/modules/reagents/chemistry/recipes/others.dm:358
 public partial class datum_chemical_reaction_foam : datum_chemical_reaction
@@ -693,13 +692,11 @@ public partial class datum_chemical_reaction_pair_carnivorous_blood : datum_chem
     // tg: code/modules/reagents/chemistry/recipes/others.dm:1153
     public override async DmTask<object> on_reaction(datum_reagents holder = null, datum_equilibrium reaction = null, object created_volume = null, params object[] __extra)
     {
-        object hungryblood = holder.has_reagent(typeof(datum_reagent_toxin_carnivorousblood));
+        datum_reagent_toxin_carnivorousblood hungryblood = holder.has_reagent(typeof(datum_reagent_toxin_carnivorousblood)) as datum_reagent_toxin_carnivorousblood;
         DmList new_blood_dna = Dm.list();
         foreach (datum_reagent_blood bloodinstance in Dm.each<datum_reagent_blood>(holder.reagent_list))
-            Dm.append(new_blood_dna, (bloodinstance.data as DmList)?[BLOOD_DATA_DNA]);
-        // hungryblood.feed_dna_list(new_blood_dna): the carnivorous blood is an inert toxin (its own procs come with the toxins)
-        Dm.Deferred("code/modules/reagents/chemistry/recipes/others.dm:1158", "pair_carnivorous_blood on_reaction: the carnivorous blood's feed_dna_list (an inert toxin reagent)");
-        _ = hungryblood;
+            new_blood_dna.Add((bloodinstance.data as DmList)?[BLOOD_DATA_DNA]);
+        hungryblood.feed_dna_list(new_blood_dna);
         await DmTask.CompletedTask;
         return null;
     }

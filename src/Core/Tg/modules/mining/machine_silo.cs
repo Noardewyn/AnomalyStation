@@ -187,7 +187,7 @@ public partial class obj_machinery_ore_silo : obj_machinery
     public virtual void on_item_consumed(datum_material_container container = null, obj_item item_inserted = null, object last_inserted_id = null, object mats_consumed = null, object amount_inserted = null, atom context = null, DmList user_data = null)
     {
         // SIGNAL_HANDLER
-        silo_log(context as obj_machinery, "DEPOSITED", Dm.num(amount_inserted), item_inserted.name, mats_consumed as DmList, user_data);
+        silo_log(context as atom, "DEPOSITED", Dm.num(amount_inserted), item_inserted.name, mats_consumed as DmList, user_data);
 
         if (Dm.truthy(context._listen_lookup?[COMSIG_SILO_ITEM_CONSUMED]))
             context._SendSignal(COMSIG_SILO_ITEM_CONSUMED, Dm.list(context, container, item_inserted, last_inserted_id, mats_consumed, amount_inserted));
@@ -197,7 +197,7 @@ public partial class obj_machinery_ore_silo : obj_machinery
     public virtual void log_sheets_ejected(datum_material_container container = null, obj_item_stack_sheet sheets = null, atom context = null, DmList user_data = null)
     {
         // SIGNAL_HANDLER
-        silo_log(context as obj_machinery, "WITHDRAWN", -Dm.num(sheets.amount) * SHEET_MATERIAL_AMOUNT, Dm.text("[]", sheets.name), sheets.custom_materials, user_data);
+        silo_log(context as atom, "WITHDRAWN", -Dm.num(sheets.amount) * SHEET_MATERIAL_AMOUNT, Dm.text("[]", sheets.name), sheets.custom_materials, user_data);
     }
 
     // tg: code/modules/mining/machine_silo.dm:161
@@ -597,7 +597,8 @@ public partial class obj_machinery_ore_silo : obj_machinery
      * - user_data - ID_DATA(user), includes details (not currently) rendered to the player, such as bank account #, see the proc on SSid_access
      */
     // tg: code/modules/mining/machine_silo.dm:534
-    public virtual void silo_log(obj_machinery M = null, object action = null, float amount = 0, object noun = null, DmList mats = null, DmList user_data = null)
+    // M is typed /obj/machinery in tg, but remote_materials passes its parent, which may be a held item (an RCD with the silo link).
+    public virtual void silo_log(atom M = null, object action = null, float amount = 0, object noun = null, DmList mats = null, DmList user_data = null)
     {
         if (!Dm.truthy(length(mats)))
             return;
@@ -625,7 +626,7 @@ public partial class datum_ore_silo_log : datum
     [DmParams("M", "_action", "_amount", "_noun", "mats", "user_data")]
     public override async DmTask New(params object[] __extra)
     {
-        obj_machinery M = Dm.arg(__extra, 0) as obj_machinery;
+        atom M = Dm.arg(__extra, 0) as atom;
         object _action = Dm.arg(__extra, 1);
         object _amount = Dm.arg(__extra, 2);
         object _noun = Dm.arg(__extra, 3);
@@ -689,11 +690,13 @@ public partial class datum_ore_silo_log : datum
         DmList msg = Dm.list();
         foreach (object key in Dm.each<object>(materials))
         {
-            datum_material M = (datum_material)key;
+            // An RCD's silo link spends list(/datum/material/iron = ...) and logs those typepath keys; tg's M.name runtimes on a
+            // typepath (after the iron is spent, so the RCD's use aborts); here the name comes from the type: DEVIATION(DV852).
+            string mat_name = key is Type mat_type ? Dm.initial(mat_type, (datum_material m) => m.name) as string : ((datum_material)key).name;
             float val = round(Dm.num(materials[key])) / SHEET_MATERIAL_AMOUNT;
             msg.Add(separator);
             separator = ", ";
-            msg.Add(Dm.text("[][] []", Dm.num(amount) < 0 ? "-" : "+", val, M.name));
+            msg.Add(Dm.text("[][] []", Dm.num(amount) < 0 ? "-" : "+", val, mat_name));
         }
         return msg.Join("") as string;
     }

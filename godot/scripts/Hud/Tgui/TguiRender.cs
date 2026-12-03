@@ -1272,8 +1272,18 @@ public static class TguiRender
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
         };
         ChatText.Style(text, 13);
-        // DV685: a browse() page's pictures (tg's photo window) between its text pieces, each piece drawn as tg's chat lines
-        foreach (HtmlPiece piece in HtmlImages.Split(node.TextValue ?? ""))
+        AppendHtml(text, node.TextValue, env);
+        text.MetaClicked += meta => node.OnInput?.Invoke(meta.AsString());
+        return text;
+    }
+
+    /// <summary>
+    /// DV685: a page's HTML with its pictures (tg's photo window, the command report's logo on a paper) between its text pieces, each text
+    /// piece drawn as tg's chat lines and each picture centred at its size (in pixels, or in percent of the page's width).
+    /// </summary>
+    public static void AppendHtml(RichTextLabel text, string html, TguiRenderEnv env)
+    {
+        foreach (HtmlPiece piece in HtmlImages.Split(html ?? ""))
         {
             if (piece.Source == null)
             {
@@ -1285,12 +1295,13 @@ public static class TguiRender
             else if (env.Icon?.Invoke(piece.Source, "") is Texture2D picture)
             {
                 text.PushParagraph(HorizontalAlignment.Center);
-                text.AddImage(picture, piece.Width, piece.Height);
+                if (piece.WidthPercent > 0)
+                    text.AddImage(picture, piece.WidthPercent, 0, widthUnit: RichTextLabel.ImageUnit.Percent);
+                else
+                    text.AddImage(picture, piece.Width, piece.Height);
                 text.Pop();
             }
         }
-        text.MetaClicked += meta => node.OnInput?.Invoke(meta.AsString());
-        return text;
     }
 
     private static Control TextArea(UiNode node, TguiRenderEnv env)

@@ -749,6 +749,8 @@ public sealed partial class ReplicaEntity
             Ride = (mask & NetField.Ride) != 0 ? change.Ride : _state.Ride,
             Tram = (mask & NetField.Tram) != 0 ? change.Tram : _state.Tram,
             Flight = (mask & NetField.Flight) != 0 ? change.Flight : _state.Flight,
+            GasColour = (mask & NetField.GasColour) != 0 ? change.GasColour : _state.GasColour,
+            Mount = (mask & NetField.Mount) != 0 ? change.Mount : _state.Mount,
         };
         if ((mask & NetField.Pos) != 0)
             next = next with { HasPos = true, PosX = change.PosX, PosY = change.PosY };
@@ -757,7 +759,7 @@ public sealed partial class ReplicaEntity
         if (next.Flight != _state.Flight)
             KeepFlight(_state.Flight); // version 81: the segment it replaces is drawn until the new one starts
         _state = next;
-        if ((mask & ~(NetField.Name | NetField.Light | NetField.Flags | NetField.Flick | NetField.Animation | NetField.VisHost | NetField.Shot | NetField.Door | NetField.Ride | NetField.Tram | NetField.Flight)) != 0)
+        if ((mask & ~(NetField.Name | NetField.Light | NetField.Flags | NetField.Flick | NetField.Animation | NetField.VisHost | NetField.Shot | NetField.Door | NetField.Ride | NetField.Tram | NetField.Flight | NetField.GasColour | NetField.Mount)) != 0)
             Push(tick);
     }
 

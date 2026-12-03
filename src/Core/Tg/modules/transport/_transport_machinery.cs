@@ -9,11 +9,31 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The tram port (2026-11-12): the whole file but add_context (the screentips stay deferred, live-partial.txt).
+// The tram port (2026-11-12): the whole file.
 
 // tg: code/modules/transport/_transport_machinery.dm:1
 public partial class obj_machinery_transport : obj_machinery
 {
+    // tg: code/modules/transport/_transport_machinery.dm:36
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
+            context[SCREENTIP_CONTEXT_RMB] = Dm.truthy(panel_open) ? "close panel" : "open panel";
+
+        if (Dm.truthy(panel_open))
+        {
+            if (Dm.truthy(malfunctioning) || Dm.truthy(Dm.length(methods_to_fix)))
+                context[SCREENTIP_CONTEXT_LMB] = "repair electronics";
+            if (Dm.eq(held_item?.tool_behaviour, TOOL_CROWBAR))
+                context[SCREENTIP_CONTEXT_RMB] = "deconstruct";
+        }
+
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
+            context[SCREENTIP_CONTEXT_LMB] = "repair frame";
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/transport/_transport_machinery.dm:11  var/static/list/how_do_we_fix_it (rules 10.6)
     public static ref DmList how_do_we_fix_it => ref TgState.Current.obj_machinery_transport__how_do_we_fix_it;
 

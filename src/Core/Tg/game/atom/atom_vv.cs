@@ -229,7 +229,7 @@ public partial class atom
     {
         object dot = base.vv_get_header();
         var dotList = (DmList)dot;
-        // DEVIATION(DV799): the header's links are datum_vv_panel.header_link parts (the client window's buttons)
+        // DEVIATION(DV912): the header's links are datum_vv_panel.header_link parts (the client window's buttons)
         dotList.Add(datum_vv_panel.header_line(datum_vv_panel.header_link(this, "option", "key", VV_HK_AUTO_RENAME)));
         dotList.Add(datum_vv_panel.header_line(
             datum_vv_panel.header_link("<<", "rotate", "dir", "left"), " ",

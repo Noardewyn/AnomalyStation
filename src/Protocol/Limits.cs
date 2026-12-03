@@ -152,8 +152,11 @@ public static class Limits
     /// <summary>The most entries of a public resource table or of one session's private resource table.</summary>
     public const int MaxResourceTableEntries = 65536;
 
-    /// <summary>The byte cap of a resource (an icon path or a GAGS reference).</summary>
-    public const int MaxResourceBytes = 512;
+    /// <summary>
+    /// The byte cap of a resource (an icon path, a GAGS reference or an icon's recipe). Version 104: 8192 (512 before), for the longest
+    /// recipes: a hung wanted poster blends a dressed human's flat picture and seven letters into its paper (wanted_poster.dm:71).
+    /// </summary>
+    public const int MaxResourceBytes = 8192;
 
     /// <summary>The most entries of a public string table or of one session's private string table.</summary>
     public const int MaxStringTableEntries = 1 << 20;

@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // M4b slice 3 (fire): the whole file. The var blocks of /datum/status_effect/fire_handler and its fire_stacks subtype are the
 // hand-written ones of the M2 contracts (rules 10.2: kept); the others are generated. Deferred leaves (the burning memory
 // since gaps package G4): the fire's emissive overlay (emissive_appearance, the emissive plane, which the client's
-// light does not use: D24) and the wet stacks' droplet particles (particles, a client visual).
+// light does not use: D24). The wet stacks' droplets are particles the client draws (DV687).
 
 // tg: code/datums/status_effects/debuffs/fire_stacks.dm:1
 [DmPath("/datum/status_effect/fire_handler")]
@@ -531,9 +531,10 @@ public partial class datum_status_effect_fire_handler_wet_stacks : datum_status_
     public override void cache_stacks()
     {
         base.cache_stacks();
-        // if(stacks > WET_STACKS_MINIMUM_VFX) owner.add_shared_particles(/particles/droplets); if(stacks <= WET_STACKS_MINIMUM_VFX)
-        // owner.remove_shared_particles(/particles/droplets): the droplet particles (particles, a client visual)
-        Dm.Deferred("code/datums/status_effects/debuffs/fire_stacks.dm:355", "cache_stacks: the wet stacks' droplet particles (particles, a client visual)");
+        if (Dm.num(stacks) > WET_STACKS_MINIMUM_VFX)
+            owner.add_shared_particles(typeof(particles_droplets));
+        if (Dm.num(stacks) <= WET_STACKS_MINIMUM_VFX)
+            owner.remove_shared_particles(typeof(particles_droplets));
     }
 
     // tg: code/datums/status_effects/debuffs/fire_stacks.dm:359

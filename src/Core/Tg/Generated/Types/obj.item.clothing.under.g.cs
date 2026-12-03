@@ -4519,9 +4519,9 @@ public partial class obj_item_clothing_under_costume_head_of_personnel_skirt : o
     }
 }
 
-// tg: code/modules/clothing/under/ethereal.dm:2
-[DmPath("/obj/item/clothing/under/ethereal_tunic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_under_ethereal_tunic : obj_item_clothing_under
+// tg: code/modules/clothing/under/ethereal.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/under/ethereal_tunic")]
+public partial class obj_item_clothing_under_ethereal_tunic
 {
     // tg: code/modules/clothing/under/ethereal.dm:2
     public obj_item_clothing_under_ethereal_tunic()
@@ -4540,9 +4540,9 @@ public partial class obj_item_clothing_under_ethereal_tunic : obj_item_clothing_
     }
 }
 
-// tg: code/modules/clothing/under/ethereal.dm:28
-[DmPath("/obj/item/clothing/under/ethereal_tunic/trailwarden"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_under_ethereal_tunic_trailwarden : obj_item_clothing_under_ethereal_tunic
+// tg: code/modules/clothing/under/ethereal.dm:28 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/under/ethereal_tunic/trailwarden")]
+public partial class obj_item_clothing_under_ethereal_tunic_trailwarden
 {
     // tg: code/modules/clothing/under/ethereal.dm:28
     public obj_item_clothing_under_ethereal_tunic_trailwarden()

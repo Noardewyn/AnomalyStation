@@ -224,6 +224,9 @@ internal sealed partial class Generator
         "/obj/machinery/atmospherics/components/binary/tank_compressor:inserted_disk",
         "/obj/machinery/doppler_array:inserted_disk",
         "/obj/machinery/computer/pod:connected",
+        // The canister's internal cell is the cell its Initialize makes or a hand puts in (canister.dm:63, :432); the name is a
+        // typepath elsewhere in tg.
+        "/obj/machinery/portable_atmospherics/canister:internal_cell",
     };
 
     /// <summary>Typed vars that hold typepaths read from a list (rules 3.2, "typepaths read from a list": <c>Type</c>), which the V3

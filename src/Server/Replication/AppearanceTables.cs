@@ -123,7 +123,7 @@ internal sealed class AppearanceTables
     public uint InternVisChild(Anomaly.Core.Tg.atom child) => child == null ? 0 : InternItem(child, 1, visChild: true);
 
     // The overlay or underlay item as an id, 0 when the item shows nothing and is skipped.
-    private uint InternItem(object item, int depth, object inheritedIcon = null, bool visChild = false)
+    private uint InternItem(object item, int depth, object inheritedIcon = null, bool visChild = false, string inheritedState = null, bool plainColour = false)
     {
         AppearanceEntry e = _scratch[depth];
         Reset(e);
@@ -135,6 +135,15 @@ internal sealed class AppearanceTables
                 // glass is its overlay object with only an icon state, solar.dm:64)
                 if (inheritedIcon != null)
                     e.Icon = IconRef(inheritedIcon);
+                // VIS_INHERIT_ICON_STATE: it draws the holder's icon state (tg's gas visual: the pipe's shape in the gas overlays' file)
+                if (inheritedState != null)
+                    e.IconState = inheritedState.Length > 0 ? StringRef(inheritedState) : TableRef.None;
+                // version 102 (DEVIATION DV822): a gas visual's colour is the pipe's GasColour field, which the client puts on this white overlay
+                if (plainColour)
+                {
+                    e.Rgba = 0xFFFFFFFF;
+                    e.ColorMatrix = null;
+                }
                 // VIS_INHERIT_LAYER and VIS_INHERIT_PLANE: it is drawn on the holder's layer and plane, as an overlay of FLOAT_LAYER and FLOAT_PLANE
                 // is, over the holder; on its own layer it went under a holder whose layer is higher (tg's greenscreen feed, layer 3, under the
                 // status display's screen, 3.3, status_display.dm:945)
@@ -270,7 +279,9 @@ internal sealed class AppearanceTables
             if (child is Anomaly.Core.Tg.obj_effect_overlay_gas && holder is Anomaly.Core.Tg.turf) continue;
             List<TableRef> into = ((int)child.vis_flags & (int)Dm.VIS_UNDERLAY) != 0 ? e.Underlays : e.Overlays;
             if (into.Count >= Limits.MaxAppearanceOverlays) continue;
-            uint id = InternItem(child, depth, ((int)child.vis_flags & (int)Dm.VIS_INHERIT_ICON) != 0 ? holderIcon : null, visChild: true);
+            string inheritedState = ((int)child.vis_flags & (int)Dm.VIS_INHERIT_ICON_STATE) != 0 ? (holder as Anomaly.Core.Tg.atom)?.icon_state as string ?? string.Empty : null;
+            uint id = InternItem(child, depth, ((int)child.vis_flags & (int)Dm.VIS_INHERIT_ICON) != 0 ? holderIcon : null, visChild: true,
+                inheritedState, plainColour: child is Anomaly.Core.Tg.obj_effect_abstract_gas_visual);
             if (id != 0) into.Add(new TableRef(id, _private));
         }
     }

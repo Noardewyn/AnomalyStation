@@ -284,7 +284,6 @@ public class MetaChecksTests : IClassFixture<MetaWorldFixture>
     /// </summary>
     private static readonly (string Site, int Max, string Item)[] KnownRuntimes =
     {
-        ("areas.cs LateInitialize monitored_area", 10, "cameras: AddComponent(/datum/component/monitored_area), areas.dm:228 (NotTranslated, no not-translated.md row)"),
         ("atom_materials.cs set_custom_materials", 5, "M4a: materials (atom_materials.dm:13)"),
         ("items.cs add_item_action", 2, "M2 P2 skeleton: obj/item add_item_action (items.dm:316)"),
         ("_organ.cs Initialize setup_bodypart_overlay", 2, "M9: visual organs, an organ with a bodypart overlay (setup_bodypart_overlay, _organ.dm:102); a random pick of Meta's spawners since M4b slice 2 moved the RNG stream (the firelocks' and devices' id tags)"),
@@ -294,7 +293,6 @@ public class MetaChecksTests : IClassFixture<MetaWorldFixture>
     internal static string SiteOf(Exception e)
     {
         string text = e.Message ?? "";
-        if (text.Contains("monitored_area", StringComparison.Ordinal)) return "areas.cs LateInitialize monitored_area";
         if (text.Contains("set_custom_materials", StringComparison.Ordinal)) return "atom_materials.cs set_custom_materials";
         if (text.Contains("add_item_action", StringComparison.Ordinal)) return "items.cs add_item_action";
         if (text.Contains("setup_bodypart_overlay", StringComparison.Ordinal)) return "_organ.cs Initialize setup_bodypart_overlay";

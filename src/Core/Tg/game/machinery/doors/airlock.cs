@@ -172,7 +172,7 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
         diag_hud_set_electrified();
 
         // Click on the floor to close airlocks
-        Dm.Deferred("code/game/machinery/doors/airlock.dm:187", "Initialize: AddComponent(/datum/component/redirect_attack_hand_from_turf, interact_check = CALLBACK(src, PROC_REF(drag_check))): clicking the floor below (clicks, M4a)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_redirect_attack_hand_from_turf), Dm.named("interact_check", Dm.@new<datum_callback>(this, nameof(drag_check)))));
 
         Waiting.NoSleep(AddElement(typeof(datum_element_nav_computer_icon), Dm.resource("icons/effects/nav_computer_indicators.dmi"), "airlock", TRUE));
 
@@ -1151,6 +1151,20 @@ public partial class obj_machinery_door_airlock : obj_machinery_door
             if (user != null)
                 await attack_ai(user); //bring up airlock dialog
         }
+    }
+
+    // tg: code/game/machinery/doors/airlock.dm:878  (an animal clicking an electrified airlock takes the shock first)
+    public override async DmTask<object> attack_animal(mob user = null, DmList modifiers = null)
+    {
+        if (Dm.truthy(isElectrified()) && Dm.truthy(await shock__proc(user as mob_living, 100)))
+            return null;
+        return await base.attack_animal(user, modifiers);
+    }
+
+    // tg: code/game/machinery/doors/airlock.dm:883  (a monkey's paw opens or bangs an airlock as a hand does)
+    public override async DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
+    {
+        return await attack_hand(user, modifiers);
     }
 
     // tg: code/game/machinery/doors/airlock.dm:886

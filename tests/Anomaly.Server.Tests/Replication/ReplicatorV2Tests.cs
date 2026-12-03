@@ -410,12 +410,16 @@ public class ReplicatorV2Tests
         run.Step();
         Assert.Equal(0, c.State.Posture);
 
-        // DV573: buckled to an object (here a bed's place: any obj) is a bit of its own; buckled to a mob is not
+        // DV573: buckled to an object (here a bed's place: any obj) is a bit of its own; DV890: so is buckled to a mob (a carried body), and
+        // the bit goes with the buckle
         var bed = run.In(() => Dm.@new<obj_structure_bed>(run.Turf(5, 5)));
         run.In(() => capsule.buckled = bed);
         run.Step();
         Assert.True(PostureBits.IsBuckled(c.State.Posture));
         run.In(() => capsule.buckled = idle);
+        run.Step();
+        Assert.True(PostureBits.IsBuckled(c.State.Posture));
+        run.In(() => capsule.buckled = null);
         run.Step();
         Assert.False(PostureBits.IsBuckled(c.State.Posture));
     }

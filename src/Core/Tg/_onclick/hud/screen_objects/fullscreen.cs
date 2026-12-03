@@ -34,7 +34,7 @@ public partial class mob : atom_movable
         }
 
         screen.icon_state = Dm.text("[][]", Dm.initial(screen, (atom p) => p.icon_state), severity);
-        screen.severity = Dm.num(severity);
+        screen.severity = Dm.isnum(severity) ? Dm.num(severity) : severity; // a number stays a DM number (float), text stays text
         if (Dm.truthy(client) && Dm.truthy(screen.should_show_to(this)))
         {
             screen.update_for_view(client.view);
@@ -155,8 +155,9 @@ public partial class atom_movable_screen_fullscreen : atom_movable_screen
     // tg: code/_onclick/hud/screen_objects/fullscreen.dm:82 (object, not V4's float?: update_for_view stores the client's
     // view in it, :90, which is text such as "15x15" as often as a number; rules 3.5, a "-" cell, M2 P3)
     public object view = 7;
-    // tg: code/_onclick/hud/screen_objects/fullscreen.dm:83
-    public float severity = 0;
+    // tg: code/_onclick/hud/screen_objects/fullscreen.dm:83 (object: a number for most fullscreens, text for the echolocation's,
+    // whose severity is the echo icon's suffix, "psyker" (echolocation.dm:88); rules 3.5)
+    public object severity = 0;
     // tg: code/_onclick/hud/screen_objects/fullscreen.dm:84
     public float show_when_dead = FALSE;
     // tg: code/_onclick/hud/screen_objects/fullscreen.dm:85

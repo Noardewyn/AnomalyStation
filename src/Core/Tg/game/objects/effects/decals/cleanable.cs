@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL (M3 I1a): the cleanable decal's life cycle (Initialize with the random icon state and the merge of a second decal
 // of its type, Destroy, washing, the reagent holder's lazy creation), so that the mapped dirt, cobwebs and other messes are
 // live; the beauty element since gaps MS1; the merge of two decals' reagents; scooping a decal's reagents into a cup. Not here:
-// the reagents a decal carries into its holder (reagents, M8), diseases (M8); the combat-mode attack is a generated live-partial stub (docs/ai/specs/live-partial.txt, ## I1);
+// the reagents a decal carries into its holder (reagents, M8), diseases (M8); attackby (an item swung at a mess in combat mode stops there);
 // the bloodcrawl check came with Bubblegum, who warps through blood. spawn_unique_cleanable (M4b: welding fuel from the fire
 // extender makes a fuel pool); spawn_glitter (a /turf proc of this file; gaps ST3, the glittery crates). The var block is generated (D111).
 
@@ -196,6 +196,23 @@ public partial class turf : atom
     {
         obj_effect_decal_cleanable_glitter new_glitter = spawn_unique_cleanable(typeof(obj_effect_decal_cleanable_glitter)) as obj_effect_decal_cleanable_glitter;
         new_glitter.color = pick_weight(glitter_colors);
+    }
+}
+
+// tg: code/game/objects/effects/decals/cleanable.dm:126
+public partial class obj_effect_decal_cleanable : obj_effect_decal
+{
+    // An item swung at a mess in combat mode ends the attack chain here: nobody beats a puddle (no hit, no message). Out of
+    // combat mode the hit goes on as on any object.
+    // tg: code/game/objects/effects/decals/cleanable.dm:126
+    public override async DmTask<object> attackby(obj_item attacking_item = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
+    {
+        if (!isliving(user))
+            return await base.attackby(attacking_item, user, modifiers, attack_modifiers);
+        mob_living as_living = (mob_living)user;
+        if (Dm.truthy(as_living.combat_mode))
+            return TRUE;
+        return await base.attackby(attacking_item, user, modifiers, attack_modifiers);
     }
 }
 

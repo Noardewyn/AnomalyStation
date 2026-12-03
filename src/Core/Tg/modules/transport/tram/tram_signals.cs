@@ -9,13 +9,32 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The tram port (2026-11-12): the whole file but add_context (the screentips stay deferred, live-partial.txt). The lights' emissive
+// The tram port (2026-11-12): the whole file. The lights' emissive
 // overlays are lighting (DEVIATION DV12); the signals' own lights (set_light) are tg's.
 
 /// Pedestrian crossing signal for tram
 // tg: code/modules/transport/tram/tram_signals.dm:2
 public partial class obj_machinery_transport_crossing_signal : obj_machinery_transport
 {
+    // tg: code/modules/transport/tram/tram_signals.dm:126
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.truthy(panel_open))
+        {
+            if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
+            {
+                context[SCREENTIP_CONTEXT_ALT_LMB] = "rotate signal";
+                context[SCREENTIP_CONTEXT_RMB] = "flip signal";
+            }
+        }
+
+        if (istype(held_item, typeof(obj_item_card_emag)) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
+            context[SCREENTIP_CONTEXT_LMB] = "disable sensors";
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/transport/tram/tram_signals.dm:104
     public override object Initialize(object mapload = null, params object[] __extra)
     {
@@ -581,6 +600,22 @@ public partial class obj_machinery_static_signal : obj_machinery
 // tg: code/modules/transport/tram/tram_signals.dm:464
 public partial class obj_machinery_transport_guideway_sensor : obj_machinery_transport
 {
+    // tg: code/modules/transport/tram/tram_signals.dm:487
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.truthy(panel_open))
+        {
+            if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
+                context[SCREENTIP_CONTEXT_RMB] = "rotate sensor";
+        }
+
+        if (istype(held_item, typeof(obj_item_card_emag)) && !Dm.truthy(Dm.bitand(obj_flags, EMAGGED)))
+            context[SCREENTIP_CONTEXT_LMB] = "disable sensor";
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/transport/tram/tram_signals.dm:478
     public override object Initialize(object mapload = null, params object[] __extra)
     {

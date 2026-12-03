@@ -706,9 +706,9 @@ public partial class obj_item_melee_baton_abductor : obj_item_melee_baton
     }
 }
 
-// tg: code/game/objects/items/skateboards.dm:3
-[DmPath("/obj/item/melee/skateboard"), DmGeneratedOnly, DmInert]
-public partial class obj_item_melee_skateboard : obj_item_melee
+// tg: code/game/objects/items/skateboards.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/melee/skateboard")]
+public partial class obj_item_melee_skateboard
 {
     public Type board_item_type = typeof(obj_vehicle_ridden_scooter_skateboard); // tg: code/game/objects/items/skateboards.dm:15
 
@@ -736,7 +736,7 @@ public partial class obj_item_melee_skateboard : obj_item_melee
 }
 
 // tg: code/game/objects/items/skateboards.dm:23
-[DmPath("/obj/item/melee/skateboard/improvised"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/melee/skateboard/improvised"), DmGeneratedOnly]
 public partial class obj_item_melee_skateboard_improvised : obj_item_melee_skateboard
 {
     // tg: code/game/objects/items/skateboards.dm:23
@@ -749,7 +749,7 @@ public partial class obj_item_melee_skateboard_improvised : obj_item_melee_skate
 }
 
 // tg: code/game/objects/items/skateboards.dm:28
-[DmPath("/obj/item/melee/skateboard/pro"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/melee/skateboard/pro"), DmGeneratedOnly]
 public partial class obj_item_melee_skateboard_pro : obj_item_melee_skateboard
 {
     // tg: code/game/objects/items/skateboards.dm:28
@@ -765,7 +765,7 @@ public partial class obj_item_melee_skateboard_pro : obj_item_melee_skateboard
 }
 
 // tg: code/game/objects/items/skateboards.dm:36
-[DmPath("/obj/item/melee/skateboard/hoverboard"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/melee/skateboard/hoverboard"), DmGeneratedOnly]
 public partial class obj_item_melee_skateboard_hoverboard : obj_item_melee_skateboard
 {
     // tg: code/game/objects/items/skateboards.dm:36
@@ -781,7 +781,7 @@ public partial class obj_item_melee_skateboard_hoverboard : obj_item_melee_skate
 }
 
 // tg: code/game/objects/items/skateboards.dm:44
-[DmPath("/obj/item/melee/skateboard/hoverboard/admin"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/melee/skateboard/hoverboard/admin"), DmGeneratedOnly]
 public partial class obj_item_melee_skateboard_hoverboard_admin : obj_item_melee_skateboard_hoverboard
 {
     // tg: code/game/objects/items/skateboards.dm:44
@@ -796,7 +796,7 @@ public partial class obj_item_melee_skateboard_hoverboard_admin : obj_item_melee
 }
 
 // tg: code/game/objects/items/skateboards.dm:51 (the var block of a hand-written class)
-[DmPath("/obj/item/melee/skateboard/holyboard"), DmInert]
+[DmPath("/obj/item/melee/skateboard/holyboard")]
 public partial class obj_item_melee_skateboard_holyboard
 {
     // tg: code/game/objects/items/skateboards.dm:51

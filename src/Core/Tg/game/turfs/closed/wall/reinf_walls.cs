@@ -12,8 +12,8 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: /turf/closed/wall/r_wall's update_icon and update_icon_state (M3 P4: the reinforced wall's picture follows its
 // smoothing) and its deconstruction (M5 slice 4: try_decon's seven stages and their reversals, devastate_wall); the hulk's
 // recoil (the MetaStation leftovers); rust (M10+) is a generated
-// live-partial stub (docs/ai/specs/live-partial.txt's P4 section); E13: rcd_vals and rcd_act (the RCD). The plastitanium subtypes
-// wait for their own procs.
+// live-partial stub (docs/ai/specs/live-partial.txt's P4 section); E13: rcd_vals and rcd_act (the RCD). The Syndicate hull refuses
+// the RCD.
 
 // tg: code/game/turfs/closed/wall/reinf_walls.dm:1
 public partial class turf_closed_wall_r_wall : turf_closed_wall
@@ -330,5 +330,16 @@ public partial class turf_closed_wall_r_wall : turf_closed_wall
         if (Dm.truthy(the_rcd.canRturf) || Dm.eq(rcd_data[RCD_DESIGN_MODE], RCD_WALLFRAME))
             return await base.rcd_act(user, the_rcd, rcd_data, __extra);
         return null;
+    }
+}
+
+// The armoured hull of the Syndicate ships (the syndicate assault domain)
+// tg: code/game/turfs/closed/wall/reinf_walls.dm:262
+public partial class turf_closed_wall_r_wall_plastitanium_syndicate : turf_closed_wall_r_wall_plastitanium
+{
+    // tg: code/game/turfs/closed/wall/reinf_walls.dm:267
+    public override object rcd_vals(mob user = null, obj_item_construction_rcd the_rcd = null, params object[] __extra)
+    {
+        return FALSE;
     }
 }

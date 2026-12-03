@@ -1,5 +1,5 @@
 // Translated from tgstation (snapshot 1d99bd7f): code/modules/admin/tag.dm:57 (ADMIN_VERB display_tags); the window's datum is the
-// port's own (DV799): it stands for the verb's HTML page.
+// port's own (DV912): it stands for the verb's HTML page.
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
@@ -17,7 +17,7 @@ public partial class datum_admin_verb_display_tags : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
     {
-        // DEVIATION(DV799): the page (browser "tag", "Tag Menu", 800x480) is the client's ViewTags window; opening it again refreshes it
+        // DEVIATION(DV912): the page (browser "tag", "Tag Menu", 800x480) is the client's ViewTags window; opening it again refreshes it
         user.holder.tag_menu ??= Dm.@new<datum_tag_menu>(user);
         user.holder.tag_menu.owner = user; // the holder outlives a reconnect; the window belongs to the client that opened it
         await user.holder.tag_menu.ui_interact(user.mob);
@@ -26,12 +26,12 @@ public partial class datum_admin_verb_display_tags : datum_admin_verb
 
 public partial class datum_admins
 {
-    /// <summary>The admin's View Tags window (DV799), kept so the verb and its Refresh link update one window as tg's browser id does.</summary>
+    /// <summary>The admin's View Tags window (DV912), kept so the verb and its Refresh link update one window as tg's browser id does.</summary>
     public datum_tag_menu tag_menu;
 }
 
 /// <summary>
-/// DEVIATION(DV799): one admin's View Tags window (tgui interface "ViewTags"): tg's rows of the tagged datums as data, and the page's
+/// DEVIATION(DV912): one admin's View Tags window (tgui interface "ViewTags"): tg's rows of the tagged datums as data, and the page's
 /// links (Refresh, VV, UNTAG, MARK) as the href_list of tg's Topic procs. The PP, FLW and JMP links come with the player panel and
 /// the jumps (AD3).
 /// </summary>

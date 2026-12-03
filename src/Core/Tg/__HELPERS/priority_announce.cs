@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (M9 slice D: the announcements): the priority, minor and security level announcements and their dispatch, and the
-// newscaster articles an announcement files (silicons SI6b). Left out with a comment: the command report's printout at the
-// communications consoles (the communications console, M10). DEVIATION(DV47): the announcement sound preference is read as
+// newscaster articles an announcement files (silicons SI6b), and the command report printed at the communications consoles
+// (print_command_report). DEVIATION(DV47): the announcement sound preference is read as
 // its default, on (the preferences are not translated).
 
 public static partial class GlobalProcs

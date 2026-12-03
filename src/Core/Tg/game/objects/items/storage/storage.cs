@@ -16,6 +16,42 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/objects/items/storage/storage.dm:1
 public partial class obj_item_storage : obj_item
 {
+
+    // tg: code/game/objects/items/storage/storage.dm:65
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        if (atom_storage == null) // some abstract types of storage don't get a datum
+            return;
+
+        atom_storage.max_slots = Dm.num(modify_fantasy_variable("max_slots", atom_storage.max_slots, Dm.round(Dm.num(bonus) / 2)));
+        atom_storage.max_total_storage = Dm.num(modify_fantasy_variable("max_total_storage", atom_storage.max_total_storage, Dm.round(Dm.num(bonus) / 2)));
+        LAZYSET(ref fantasy_modifications, "max_specific_storage", atom_storage.max_specific_storage);
+        if (Dm.num(bonus) >= 15)
+            atom_storage.max_specific_storage = Dm.max(WEIGHT_CLASS_HUGE, atom_storage.max_specific_storage);
+        else if (Dm.num(bonus) >= 10)
+            atom_storage.max_specific_storage = Dm.max(WEIGHT_CLASS_BULKY, atom_storage.max_specific_storage);
+        else if (Dm.num(bonus) <= -10)
+            atom_storage.max_specific_storage = WEIGHT_CLASS_SMALL;
+        else if (Dm.num(bonus) <= -15) // tg's order: never reached, -15 is caught by -10 above
+            atom_storage.max_specific_storage = WEIGHT_CLASS_TINY;
+    }
+
+    // tg: code/game/objects/items/storage/storage.dm:82
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        await base.remove_fantasy_bonuses(bonus);
+        if (atom_storage == null)
+            return;
+
+        atom_storage.max_slots = Dm.num(reset_fantasy_variable("max_slots", atom_storage.max_slots));
+        atom_storage.max_total_storage = Dm.num(reset_fantasy_variable("max_total_storage", atom_storage.max_total_storage));
+        object previous_max_storage = LAZYACCESS(fantasy_modifications, "max_specific_storage");
+        LAZYREMOVE(ref fantasy_modifications, "max_specific_storage");
+        if (Dm.truthy(previous_max_storage))
+            atom_storage.max_specific_storage = Dm.num(previous_max_storage);
+    }
+
     // tg: code/game/objects/items/storage/storage.dm:38  (M5x slice 1: explosions)
     public override async DmTask contents_explosion(object severity = null, object target = null)
     {

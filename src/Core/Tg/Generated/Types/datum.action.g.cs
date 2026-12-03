@@ -121,9 +121,9 @@ public partial class datum_action_personality_commune
     }
 }
 
-// tg: code/datums/components/echolocation.dm:286
-[DmPath("/datum/action/echolocation_focus"), DmGeneratedOnly, DmInert]
-public partial class datum_action_echolocation_focus : datum_action
+// tg: code/datums/components/echolocation.dm:286 (the var block of a hand-written class)
+[DmPath("/datum/action/echolocation_focus")]
+public partial class datum_action_echolocation_focus
 {
     public DmList selected_options; // tg: code/datums/components/echolocation.dm:292
 
@@ -1346,9 +1346,9 @@ public partial class datum_action_select_guardian_battlecry
     }
 }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:200
-[DmPath("/datum/action/consume"), DmGeneratedOnly, DmInert]
-public partial class datum_action_consume : datum_action
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:200 (the var block of a hand-written class)
+[DmPath("/datum/action/consume")]
+public partial class datum_action_consume
 {
     public string devour_verb = "devour"; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:208
     public float devour_time = 15; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:210
@@ -1368,7 +1368,7 @@ public partial class datum_action_consume : datum_action
 }
 
 // tg: code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:68
-[DmPath("/datum/action/consume/fleshblob"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/action/consume/fleshblob"), DmGeneratedOnly]
 public partial class datum_action_consume_fleshblob : datum_action_consume
 {
     // tg: code/modules/mob/living/basic/ruin_defender/blob_of_flesh.dm:68
@@ -1914,9 +1914,9 @@ public partial class datum_action_vehicle_ridden : datum_action_vehicle
 [DmPath("/datum/action/vehicle/ridden/wheelchair"), DmGeneratedOnly]
 public partial class datum_action_vehicle_ridden_wheelchair : datum_action_vehicle_ridden { }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:334
-[DmPath("/datum/action/vehicle/ridden/wheelchair/bell"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_ridden_wheelchair_bell : datum_action_vehicle_ridden_wheelchair
+// tg: code/modules/vehicles/vehicle_actions.dm:334 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/ridden/wheelchair/bell")]
+public partial class datum_action_vehicle_ridden_wheelchair_bell
 {
     public object bell_cooldown; // tg: code/modules/vehicles/vehicle_actions.dm:339
 
@@ -1939,9 +1939,9 @@ public partial class datum_action_vehicle_ridden_scooter : datum_action_vehicle_
 [DmPath("/datum/action/vehicle/ridden/scooter/skateboard"), DmGeneratedOnly]
 public partial class datum_action_vehicle_ridden_scooter_skateboard : datum_action_vehicle_ridden_scooter { }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:352
-[DmPath("/datum/action/vehicle/ridden/scooter/skateboard/ollie"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_ridden_scooter_skateboard_ollie : datum_action_vehicle_ridden_scooter_skateboard
+// tg: code/modules/vehicles/vehicle_actions.dm:352 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/ridden/scooter/skateboard/ollie")]
+public partial class datum_action_vehicle_ridden_scooter_skateboard_ollie
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:352
     public datum_action_vehicle_ridden_scooter_skateboard_ollie()
@@ -1953,9 +1953,9 @@ public partial class datum_action_vehicle_ridden_scooter_skateboard_ollie : datu
     }
 }
 
-// tg: code/modules/vehicles/vehicle_actions.dm:397
-[DmPath("/datum/action/vehicle/ridden/scooter/skateboard/kickflip"), DmGeneratedOnly, DmInert]
-public partial class datum_action_vehicle_ridden_scooter_skateboard_kickflip : datum_action_vehicle_ridden_scooter_skateboard
+// tg: code/modules/vehicles/vehicle_actions.dm:397 (the var block of a hand-written class)
+[DmPath("/datum/action/vehicle/ridden/scooter/skateboard/kickflip")]
+public partial class datum_action_vehicle_ridden_scooter_skateboard_kickflip
 {
     // tg: code/modules/vehicles/vehicle_actions.dm:397
     public datum_action_vehicle_ridden_scooter_skateboard_kickflip()

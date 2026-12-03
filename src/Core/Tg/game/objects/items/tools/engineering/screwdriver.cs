@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the base screwdriver's Initialize (M4a P4a); suicide_act is a live-partial stub (M10); the abductor screwdriver comes after
+// PARTIAL: the base screwdriver's Initialize (M4a P4a) and suicide_act; the abductor screwdriver comes after
 // the core version; the hand drill is gaps J5's.
 
 // tg: code/game/objects/items/tools/engineering/screwdriver.dm:1
@@ -18,7 +18,12 @@ public partial class obj_item_screwdriver : obj_item
     // tg: code/game/objects/items/tools/engineering/screwdriver.dm:41
     internal static ref DmList screwdriver_colors => ref TgState.Current.obj_item_screwdriver__screwdriver_colors;
 
-    // tg: code/game/objects/items/tools/engineering/screwdriver.dm:55  suicide_act: live-partial (M10).
+    // tg: code/game/objects/items/tools/engineering/screwdriver.dm:55
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] is stabbing [] into [] []! It looks like [] trying to commit suicide!", user, this, user.p_their(), pick("temple", "heart"), user.p_theyre())));
+        return BRUTELOSS;
+    }
 
     // tg: code/game/objects/items/tools/engineering/screwdriver.dm:59
     public override object Initialize(object mapload = null, params object[] __extra)
@@ -36,7 +41,7 @@ public partial class obj_item_screwdriver : obj_item
         }
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddElement(typeof(datum_element_eyestab)));
-        Dm.Deferred("code/game/objects/items/tools/engineering/screwdriver.dm:64", "Initialize: AddElement(/datum/element/falling_hazard, ...), the screwdriver falling on a head (falls, M5)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_falling_hazard), Dm.named("damage", force), Dm.named("wound_bonus", wound_bonus), Dm.named("hardhat_safety", TRUE), Dm.named("crushes", FALSE), Dm.named("impact_sound", hitsound)));
         return dot;
     }
 }

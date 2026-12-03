@@ -1098,9 +1098,9 @@ public partial class obj_item_clothing_mask_chameleon
 [DmPath("/obj/item/clothing/mask/chameleon/broken")]
 public partial class obj_item_clothing_mask_chameleon_broken { }
 
-// tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:251
-[DmPath("/obj/item/clothing/mask/chameleon/drone"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_mask_chameleon_drone : obj_item_clothing_mask_chameleon
+// tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:251 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/mask/chameleon/drone")]
+public partial class obj_item_clothing_mask_chameleon_drone
 {
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:252
     public obj_item_clothing_mask_chameleon_drone()

@@ -142,9 +142,9 @@ public partial class turf_closed_wall_concrete_reinforced
     }
 }
 
-// tg: code/game/turfs/closed/wall/material_walls.dm:2
-[DmPath("/turf/closed/wall/material"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_material : turf_closed_wall
+// tg: code/game/turfs/closed/wall/material_walls.dm:2 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/material")]
+public partial class turf_closed_wall_material
 {
     // tg: code/game/turfs/closed/wall/material_walls.dm:2
     public turf_closed_wall_material()
@@ -163,9 +163,9 @@ public partial class turf_closed_wall_material : turf_closed_wall
     }
 }
 
-// tg: code/game/turfs/closed/wall/misc_walls.dm:116
-[DmPath("/turf/closed/wall/material/meat"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_material_meat : turf_closed_wall_material
+// tg: code/game/turfs/closed/wall/misc_walls.dm:116 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/material/meat")]
+public partial class turf_closed_wall_material_meat
 {
     // tg: code/game/turfs/closed/wall/misc_walls.dm:116
     public turf_closed_wall_material_meat()
@@ -178,7 +178,7 @@ public partial class turf_closed_wall_material_meat : turf_closed_wall_material
 }
 
 // tg: code/game/turfs/closed/wall/misc_walls.dm:126
-[DmPath("/turf/closed/wall/material/meat/airless"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/closed/wall/material/meat/airless"), DmGeneratedOnly]
 public partial class turf_closed_wall_material_meat_airless : turf_closed_wall_material_meat
 {
     // tg: code/game/turfs/closed/wall/misc_walls.dm:126
@@ -262,9 +262,9 @@ public partial class turf_closed_wall_mineral_silver : turf_closed_wall_mineral
     }
 }
 
-// tg: code/game/turfs/closed/wall/mineral_walls.dm:40
-[DmPath("/turf/closed/wall/mineral/diamond"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_mineral_diamond : turf_closed_wall_mineral
+// tg: code/game/turfs/closed/wall/mineral_walls.dm:40 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/mineral/diamond")]
+public partial class turf_closed_wall_mineral_diamond
 {
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:40
     public turf_closed_wall_mineral_diamond()
@@ -349,9 +349,9 @@ public partial class turf_closed_wall_mineral_sandstone : turf_closed_wall_miner
     }
 }
 
-// tg: code/game/turfs/closed/wall/mineral_walls.dm:88
-[DmPath("/turf/closed/wall/mineral/uranium"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_mineral_uranium : turf_closed_wall_mineral
+// tg: code/game/turfs/closed/wall/mineral_walls.dm:88 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/mineral/uranium")]
+public partial class turf_closed_wall_mineral_uranium
 {
     public object active; // tg: code/game/turfs/closed/wall/mineral_walls.dm:103
     public float last_event = 0; // tg: code/game/turfs/closed/wall/mineral_walls.dm:106
@@ -505,9 +505,9 @@ public partial class turf_closed_wall_mineral_iron : turf_closed_wall_mineral
     }
 }
 
-// tg: code/game/turfs/closed/wall/mineral_walls.dm:228
-[DmPath("/turf/closed/wall/mineral/snow"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_mineral_snow : turf_closed_wall_mineral
+// tg: code/game/turfs/closed/wall/mineral_walls.dm:228 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/mineral/snow")]
+public partial class turf_closed_wall_mineral_snow
 {
     // tg: code/game/turfs/closed/wall/mineral_walls.dm:228
     public turf_closed_wall_mineral_snow()
@@ -983,9 +983,9 @@ public partial class turf_closed_wall_r_wall_plastitanium_overspace : turf_close
     }
 }
 
-// tg: code/game/turfs/closed/wall/reinf_walls.dm:263
-[DmPath("/turf/closed/wall/r_wall/plastitanium/syndicate"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_wall_r_wall_plastitanium_syndicate : turf_closed_wall_r_wall_plastitanium
+// tg: code/game/turfs/closed/wall/reinf_walls.dm:263 (the var block of a hand-written class)
+[DmPath("/turf/closed/wall/r_wall/plastitanium/syndicate")]
+public partial class turf_closed_wall_r_wall_plastitanium_syndicate
 {
     // tg: code/game/turfs/closed/wall/reinf_walls.dm:263
     public turf_closed_wall_r_wall_plastitanium_syndicate()
@@ -997,7 +997,7 @@ public partial class turf_closed_wall_r_wall_plastitanium_syndicate : turf_close
 }
 
 // tg: code/game/turfs/closed/wall/reinf_walls.dm:271
-[DmPath("/turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/closed/wall/r_wall/plastitanium/syndicate/nodiagonal"), DmGeneratedOnly]
 public partial class turf_closed_wall_r_wall_plastitanium_syndicate_nodiagonal : turf_closed_wall_r_wall_plastitanium_syndicate
 {
     // tg: code/game/turfs/closed/wall/reinf_walls.dm:271
@@ -1010,7 +1010,7 @@ public partial class turf_closed_wall_r_wall_plastitanium_syndicate_nodiagonal :
 }
 
 // tg: code/game/turfs/closed/wall/reinf_walls.dm:276
-[DmPath("/turf/closed/wall/r_wall/plastitanium/syndicate/overspace"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/closed/wall/r_wall/plastitanium/syndicate/overspace"), DmGeneratedOnly]
 public partial class turf_closed_wall_r_wall_plastitanium_syndicate_overspace : turf_closed_wall_r_wall_plastitanium_syndicate
 {
     // tg: code/game/turfs/closed/wall/reinf_walls.dm:276
@@ -1479,9 +1479,9 @@ public partial class turf_closed_indestructible_fakeglass : turf_closed_indestru
     }
 }
 
-// tg: code/game/turfs/closed/indestructible.dm:215
-[DmPath("/turf/closed/indestructible/opsglass"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_indestructible_opsglass : turf_closed_indestructible
+// tg: code/game/turfs/closed/indestructible.dm:215 (the var block of a hand-written class)
+[DmPath("/turf/closed/indestructible/opsglass")]
+public partial class turf_closed_indestructible_opsglass
 {
     // tg: code/game/turfs/closed/indestructible.dm:215
     public turf_closed_indestructible_opsglass()
@@ -2091,9 +2091,9 @@ public partial class turf_closed_mineral_random_labormineral_ice
     }
 }
 
-// tg: code/game/turfs/open/planet.dm:85
-[DmPath("/turf/closed/mineral/random/jungle"), DmGeneratedOnly, DmInert]
-public partial class turf_closed_mineral_random_jungle : turf_closed_mineral_random
+// tg: code/game/turfs/open/planet.dm:85 (the var block of a hand-written class)
+[DmPath("/turf/closed/mineral/random/jungle")]
+public partial class turf_closed_mineral_random_jungle
 {
     // tg: code/game/turfs/open/planet.dm:85
     public turf_closed_mineral_random_jungle()
@@ -2103,7 +2103,7 @@ public partial class turf_closed_mineral_random_jungle : turf_closed_mineral_ran
 }
 
 // tg: code/game/turfs/open/planet.dm:100
-[DmPath("/turf/closed/mineral/random/jungle/space_safe"), DmGeneratedOnly, DmInert]
+[DmPath("/turf/closed/mineral/random/jungle/space_safe"), DmGeneratedOnly]
 public partial class turf_closed_mineral_random_jungle_space_safe : turf_closed_mineral_random_jungle
 {
     // tg: code/game/turfs/open/planet.dm:100

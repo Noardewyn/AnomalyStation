@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps P2 (D298): the hydroponics tray whole: water, nutrients, toxicity, pests, weeds, health, age and the growth stages,
-// harvesting, the auto-grow, mutations, the pollination, the snail, the tray's lights and plant picture. Left out: the screentip
-// element and add_context (D264, live-partial rows), the investigate and admin logs (comments, M10+), the emissive overlays
+// harvesting, the auto-grow, mutations, the pollination, the snail, the tray's lights and plant picture, and its screentips. Left
+// out: the investigate and admin logs (comments, M10+), the emissive overlays
 // (DV12). The tray's USB port takes its circuit component. `myseed` is hand-declared (rule V3 types it Type).
 
 // tg: code/modules/hydroponics/hydroponics.dm:2
@@ -50,9 +50,104 @@ public partial class obj_machinery_hydroponics : obj_machinery
         }
         object dot = base.Initialize(mapload, __extra);
 
-        // var/static/list/hovering_item_typechecks ...; AddElement(/datum/element/contextual_screentip_item_typechecks, ...): the context tips (D264)
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_item_typechecks), hovering_item_typechecks));
         register_context();
         return dot;
+    }
+
+    // tg: code/modules/hydroponics/hydroponics.dm:78 (Initialize's var/static/list/hovering_item_typechecks)
+    private static DmList hovering_item_typechecks => TgState.Current.obj_machinery_hydroponics__hovering_item_typechecks ??= Dm.list(
+        Dm.kv(typeof(obj_item_plant_analyzer), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Scan tray stats"))),
+        Dm.kv(typeof(obj_item_cultivator), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Remove weeds"))),
+        Dm.kv(typeof(obj_item_shovel), Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Clear tray"))));
+
+    // tg: code/modules/hydroponics/hydroponics.dm:94
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        // If we don't have a seed, we can't do much.
+
+        // The only option is to plant a new seed.
+        if (myseed == null)
+        {
+            if (istype(held_item, typeof(obj_item_seeds)))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Plant seed";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            return NONE;
+        }
+
+        // If we DO have a seed, we can do a few things!
+
+        // With a hand we can harvest or remove dead plants
+        // If the plant's not in either state, we can't do much else, so early return.
+        if (held_item == null)
+        {
+            // Silicons can't interact with trays :frown:
+            if (HAS_SILICON_ACCESS(user))
+                return NONE;
+
+            context[SCREENTIP_CONTEXT_RMB] = "Empty nutrients";
+
+            object sw = plant_status;
+            if (Dm.eq(sw, HYDROTRAY_PLANT_DEAD))
+                context[SCREENTIP_CONTEXT_LMB] = "Remove dead plant";
+            else if (Dm.eq(sw, HYDROTRAY_PLANT_HARVESTABLE))
+                context[SCREENTIP_CONTEXT_LMB] = "Harvest plant";
+
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        // If the plant is harvestable, we can graft it with secateurs or harvest it with a plant bag.
+        if (Dm.eq(plant_status, HYDROTRAY_PLANT_HARVESTABLE))
+        {
+            if (istype(held_item, typeof(obj_item_secateurs)))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Graft plant";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+
+            if (istype(held_item, typeof(obj_item_storage_bag_plants)))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Harvest plant";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+
+        // If the plant's in good health, we can shear it.
+        if (istype(held_item, typeof(obj_item_geneshears)) && Dm.num(plant_health) > GENE_SHEAR_MIN_HEALTH)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Remove plant gene";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        // If we've got a charged somatoray, we can mutation lock it.
+        if (istype(held_item, typeof(obj_item_gun_energy_floragun)) && myseed.endurance > FLORA_GUN_MIN_ENDURANCE && Dm.truthy(LAZYLEN(myseed.mutatelist)))
+        {
+            obj_item_gun_energy_floragun flower_gun = (obj_item_gun_energy_floragun)held_item;
+            if (flower_gun.cell.charge >= flower_gun.cell.maxcharge)
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Lock mutation";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+
+        // Edibles can be composted (most of the times).
+        if (IS_EDIBLE(held_item) && HAS_TRAIT(held_item, TRAIT_UNCOMPOSTABLE))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Compost";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        // And if a reagent container has water or plant fertilizer in it, we can use it on the plant.
+        if (is_reagent_container(held_item) && Dm.truthy(Dm.length(((datum_reagents)held_item.reagents).reagent_list)))
+        {
+            object most_common_reagent = ((datum_reagents)held_item.reagents).get_master_reagent();
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] plant", istype(most_common_reagent, typeof(datum_reagent_water)) ? "Water" : "Feed");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
     }
 
     // tg: code/modules/hydroponics/hydroponics.dm:235
@@ -63,7 +158,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             qdel(myseed);
             myseed = null;
         }
-        // remove_shared_particles(/particles/pollen): particles are not ported
+        remove_shared_particles(typeof(particles_pollen));
         qdel(current_soil);
         current_soil = null;
         return base.Destroy(force);
@@ -471,7 +566,8 @@ public partial class obj_machinery_hydroponics : obj_machinery
             gene.on_plant_in_tray(this, myseed);
         age = 0;
         update_appearance();
-        // if(isnull(myseed)) remove_shared_particles(/particles/pollen): particles are not ported
+        if (myseed == null)
+            remove_shared_particles(typeof(particles_pollen));
     }
 
     /*
@@ -859,7 +955,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         lastproduce = 0;
         if (Dm.truthy(_listen_lookup?[COMSIG_HYDROTRAY_PLANT_DEATH]))
             _SendSignal(COMSIG_HYDROTRAY_PLANT_DEATH, Dm.list(this));
-        // remove_shared_particles(/particles/pollen): particles are not ported. We shouldn't look like we're pollenating if we're dead.
+        remove_shared_particles(typeof(particles_pollen)); // We shouldn't look like we're pollenating if we're dead.
         if (Dm.truthy(update_icon))
             update_appearance();
     }
@@ -887,12 +983,13 @@ public partial class obj_machinery_hydroponics : obj_machinery
                     T.myseed.set_instability(Dm.round(T.myseed.instability + (1f / 10) * (myseed.instability - T.myseed.instability)));
                 T.myseed.set_yield(Dm.round(T.myseed.yield + (1f / 2) * (myseed.yield - T.myseed.yield)));
                 being_pollinated = TRUE;
-                // add_shared_particles(/particles/pollen): particles are not ported
+                add_shared_particles(typeof(particles_pollen));
                 if (myseed.instability >= 20 && prob(70) && Dm.truthy(length(T.myseed.reagents_add)))
                     myseed.perform_reagent_pollination(T.myseed);
             }
         }
-        // if(!being_pollinated) remove_shared_particles(/particles/pollen): particles are not ported
+        if (!Dm.truthy(being_pollinated))
+            remove_shared_particles(typeof(particles_pollen));
     }
 
     /**
@@ -1494,6 +1591,15 @@ public partial class obj_machinery_hydroponics : obj_machinery
 // tg: code/modules/hydroponics/hydroponics.dm:166
 public partial class obj_machinery_hydroponics_constructable : obj_machinery_hydroponics
 {
+    // tg: code/modules/hydroponics/hydroponics.dm:223
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        // Constructible trays will always show that you can activate auto-grow with ctrl+click
+        object dot = base.add_context(source, context, held_item, user);
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = "Activate auto-grow";
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/hydroponics/hydroponics.dm:179
     public override object Initialize(object mapload = null, params object[] __extra)
     {
@@ -1718,4 +1824,9 @@ public partial class obj_item_circuit_component_hydroponics : obj_item_circuit_c
             attached_tray.set_self_sustaining(Dm.not(Dm.not(selfsustaining_setting.value)));
         return null;
     }
+}
+
+public sealed partial class TgState
+{
+    internal DmList obj_machinery_hydroponics__hovering_item_typechecks;
 }

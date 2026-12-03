@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the screentips (add_context: live-partial rows, D264), gaps S3 (D298). The var blocks are generated.
+// The whole file, gaps S3 (D298), with the screentips. The var blocks are generated.
 
 // tg: code/modules/paperwork/paper_biscuit.dm:1
 public partial class obj_item_folder_biscuit : obj_item_folder
@@ -95,6 +95,18 @@ public partial class obj_item_folder_biscuit : obj_item_folder
     }
 
     //The next few checks are done to prevent you from reaching the contents or putting anything inside when it's not cracked open
+    // tg: code/modules/paperwork/paper_biscuit.dm:65
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if ((held_item == this) && !Dm.truthy(cracked))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Crack open");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
+
     // tg: code/modules/paperwork/paper_biscuit.dm:72
     public override async DmTask remove_item(obj_item Item = null, mob user = null)
     {
@@ -154,6 +166,18 @@ public partial class obj_item_folder_biscuit_unsealed : obj_item_folder_biscuit
     }
 
     //Asks if you want to seal the biscuit, after you do that it behaves like a normal paper biscuit.
+    // tg: code/modules/paperwork/paper_biscuit.dm:136
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if ((held_item == this) && !Dm.truthy(has_been_sealed))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Seal");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
+
     // tg: code/modules/paperwork/paper_biscuit.dm:143
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {

@@ -9,8 +9,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The screentip context (add_context) is a live-partial stub, as every machine's (D264).
-
 /**
  * Photobooth
  * A machine used to change occupant's security record photos, working similarly to a
@@ -24,7 +22,7 @@ public partial class obj_machinery_photobooth : obj_machinery
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/machinery/photobooth.dm:45", "Initialize: register_context(): screentip contexts (M10+)");
+        register_context();
         return dot;
     }
 
@@ -63,7 +61,18 @@ public partial class obj_machinery_photobooth : obj_machinery
         return await base.attack_hand_secondary(user, modifiers);
     }
 
-    // tg: code/game/machinery/photobooth.dm:68  add_context: live-partial (the screentips, D264).
+    // tg: code/game/machinery/photobooth.dm:69
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (Dm.truthy(Dm.bitand(machine_stat, Dm.bitor(BROKEN, NOPOWER))) || held_item != null)
+            return NONE;
+
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] Machine", Dm.truthy(state_open) ? "Close" : "Open");
+        if (occupant != null)
+            context[SCREENTIP_CONTEXT_RMB] = "Take Pictures";
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
 
     // tg: code/game/machinery/photobooth.dm:78
     public override async DmTask<object> close_machine(atom_movable target = null, float? density_to_set = null)

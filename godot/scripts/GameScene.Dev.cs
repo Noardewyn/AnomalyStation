@@ -587,7 +587,7 @@ public partial class GameScene
     private void DrawCommandsTab()
     {
         ImGui.TextDisabled("Sent as from the console (`); the switches of any player are in the Player tab");
-        // D358: tg's own list of the admin verbs the admin's rights allow (a window)
+        // D362: tg's own list of the admin verbs the admin's rights allow (a window)
         if (ImGui.Button("Admin Verb Panel")) OnConsoleSubmitted("admin-verb");
         ImGui.SeparatorText("You");
         if (ImGui.Button("Heal me")) OnConsoleSubmitted("heal me");

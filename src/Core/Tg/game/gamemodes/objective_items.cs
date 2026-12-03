@@ -9,12 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (syndicate package A1, D316): GLOB.steal_item_handler and its handler, /datum/objective_item and its steal targets, and the
-// add_stealing_item_objective of every live target item (the advanced magboots' is in clothing/job_gear_j5.cs). Inert with rows
-// (not-translated.md section 130): the targets whose own procs wait for their items or systems (the nuclear disk: N1; the plutonium
-// core and the supermatter sliver with their syndicate kits: N1, G3; a functional AI: the silicons; the research server's hard drive
-// came with gaps RD2), and the add_stealing_item_objective of the inert target items (they never initialize, so their targets are never on the
-// map and drop out at New, as in tg with the item missing). The var blocks are generated.
+// The whole file: GLOB.steal_item_handler and its handler, /datum/objective_item and its steal targets, and the
+// add_stealing_item_objective of every target item (the advanced magboots' is in clothing/job_gear_j5.cs). The var blocks are
+// generated.
 
 public partial class datum_controller_global_vars
 {
@@ -448,6 +445,16 @@ public partial class obj_item_clothing_accessory_medal_gold_captain : obj_item_c
     }
 }
 
+// tg: code/game/gamemodes/objective_items.dm:450
+public partial class obj_item_reagent_containers_hypospray_cmo : obj_item_reagent_containers_hypospray
+{
+    // tg: code/game/gamemodes/objective_items.dm:450
+    public override object add_stealing_item_objective()
+    {
+        return add_item_to_steal(this, typeof(obj_item_reagent_containers_hypospray_cmo));
+    }
+}
+
 // tg: code/game/gamemodes/objective_items.dm:476
 public partial class obj_item_clothing_suit_hooded_ablative : obj_item_clothing_suit_hooded
 {
@@ -776,5 +783,68 @@ public partial class obj_item_clothing_suit_armor_reactive_teleport : obj_item_c
     public override object add_stealing_item_objective()
     {
         return add_item_to_steal(this, typeof(obj_item_clothing_suit_armor_reactive_teleport));
+    }
+}
+
+// tg: code/game/gamemodes/objective_items.dm:538
+public partial class datum_objective_item_steal_supermatter : datum_objective_item_steal
+{
+    // tg: code/game/gamemodes/objective_items.dm:545
+    public override async DmTask New(params object[] __extra)
+    {
+        Dm.append(ref special_equipment, typeof(obj_item_storage_box_syndie_kit_supermatter));
+        await base.New(__extra);
+    }
+
+    // tg: code/game/gamemodes/objective_items.dm:549
+    public override object target_exists()
+    {
+        return Dm.num(GLOB.main_supermatter_engine != null);
+    }
+}
+
+// Doesn't need item_owner = (JOB_AI) because this handily functions as a murder objective if there isn't one
+// tg: code/game/gamemodes/objective_items.dm:553
+public partial class datum_objective_item_steal_functionalai : datum_objective_item_steal
+{
+    // tg: code/game/gamemodes/objective_items.dm:559
+    public override async DmTask New(params object[] __extra)
+    {
+        await base.New(__extra);
+        Dm.append(ref altitems, Dm.typesof(typeof(obj_item_mod_control))); // only here so we can account for AIs tucked away in a MODsuit.
+    }
+
+    // tg: code/game/gamemodes/objective_items.dm:563
+    public override object check_special_completion(obj_item potential_storage = null)
+    {
+        mob_living_silicon_ai being = null;
+
+        if (potential_storage is obj_item_aicard card)
+            being = card.AI; // why is this one capitalized and the other one not? i wish i knew.
+        else if (potential_storage is obj_item_mod_control suit)
+        {
+            if (isAI(suit.ai_assistant))
+                being = (mob_living_silicon_ai)suit.ai_assistant;
+        }
+        else
+        {
+            stack_trace(Dm.text("check_special_completion() called on [] with [] ([])! That's not supposed to happen!", this, potential_storage, potential_storage?.type), "code/game/gamemodes/objective_items.dm", 574);
+            return FALSE;
+        }
+
+        if (isAI(being) && being.stat != DEAD)
+            return TRUE;
+
+        return FALSE;
+    }
+}
+
+// tg: code/game/machinery/telecomms/machines/message_server.dm:64
+public partial class obj_item_blackbox : obj_item
+{
+    // tg: code/game/gamemodes/objective_items.dm:613
+    public override object add_stealing_item_objective()
+    {
+        return add_item_to_steal(this, typeof(obj_item_blackbox));
     }
 }

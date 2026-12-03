@@ -2383,9 +2383,9 @@ public partial class atom_movable_screen_alert_status_effect_shadow_regeneration
     }
 }
 
-// tg: code/datums/status_effects/cuffed_item.dm:328
-[DmPath("/atom/movable/screen/alert/status_effect/cuffed_item"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_status_effect_cuffed_item : atom_movable_screen_alert_status_effect
+// tg: code/datums/status_effects/cuffed_item.dm:328 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/status_effect/cuffed_item")]
+public partial class atom_movable_screen_alert_status_effect_cuffed_item
 {
     // tg: code/datums/status_effects/cuffed_item.dm:328
     public atom_movable_screen_alert_status_effect_cuffed_item()
@@ -3953,9 +3953,9 @@ public partial class atom_movable_screen_alert_low_mech_integrity : atom_movable
     }
 }
 
-// tg: code/_onclick/hud/screen_objects/alert.dm:911
-[DmPath("/atom/movable/screen/alert/revival"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_alert_revival : atom_movable_screen_alert
+// tg: code/_onclick/hud/screen_objects/alert.dm:911 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/alert/revival")]
+public partial class atom_movable_screen_alert_revival
 {
     // tg: code/_onclick/hud/screen_objects/alert.dm:911
     public atom_movable_screen_alert_revival()
@@ -4786,9 +4786,9 @@ public partial class atom_movable_screen_fullscreen_static_vision_cyborg : atom_
     }
 }
 
-// tg: code/datums/components/echolocation.dm:271
-[DmPath("/atom/movable/screen/fullscreen/echo"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_fullscreen_echo : atom_movable_screen_fullscreen
+// tg: code/datums/components/echolocation.dm:271 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/fullscreen/echo")]
+public partial class atom_movable_screen_fullscreen_echo
 {
     // tg: code/datums/components/echolocation.dm:271
     public atom_movable_screen_fullscreen_echo()

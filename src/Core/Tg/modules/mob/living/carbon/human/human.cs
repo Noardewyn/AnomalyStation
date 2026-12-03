@@ -14,8 +14,8 @@ namespace Anomaly.Core.Tg;
 // update_health_hud (:679) is M2 P3's partial; do_cpr (:503) is the M2 integration's (a help click on a lying human in
 // crit reaches it); M6 slice 3b: can_inject, try_inject and Topic (D154) but its examine links (M9); the M7 shocks slice:
 // electrocution_animation and end_electrocution_animation; syndicate G4c: crewlike_monkify (the monkey agent); gaps H1: wash_hands and
-// clean_face (the sinks); gaps SC2: the HUDs' record photo links and investigate logs; the rest of the file
-// (inventory, piggyback, eye colours) comes with M4a, M8 and M9 (its roots below stay Dm.NotTranslated).
+// clean_face (the sinks); gaps SC2: the HUDs' record photo links and investigate logs; the piggyback and the fireman carry
+// (:870-958); the rest of the file (inventory, eye colours) comes with M4a, M8 and M9 (its roots below stay Dm.NotTranslated).
 
 // tg: code/modules/mob/living/carbon/human/human.dm:1
 public partial class mob_living_carbon_human : mob_living_carbon
@@ -49,15 +49,16 @@ public partial class mob_living_carbon_human : mob_living_carbon
 
         dot = base.Initialize(mapload, Dm.forward(__extra, species));
 
-        // The components and elements of human.dm:24-28: riding (M9) stays deferred; the stripping is M8z's; the
-        // footsteps are translated (M4b audio, slice 4), the crafting menu in M5 slice 8, the bloody soles in M6 slice 1.
+        // The components and elements of human.dm:24-28: the crafting menu, the footsteps, the bloody soles, the riding (the
+        // piggyback and the fireman carry) and the stripping.
         // tg: code/modules/mob/living/carbon/human/human.dm:24
         Waiting.NoSleep(AddComponent(typeof(datum_component_personal_crafting), ui_human_crafting));
         // tg: code/modules/mob/living/carbon/human/human.dm:25
         Waiting.NoSleep(AddElement(typeof(datum_element_footstep), FOOTSTEP_MOB_HUMAN, 1, -6));
         // tg: code/modules/mob/living/carbon/human/human.dm:26
         Waiting.NoSleep(AddComponent(typeof(datum_component_bloodysoles_feet)));
-        Dm.Deferred("code/modules/mob/living/carbon/human/human.dm:27", "Initialize: AddElement(/datum/element/ridable, /datum/component/riding/creature/human): riding (M10+)");
+        // tg: code/modules/mob/living/carbon/human/human.dm:27
+        Waiting.NoSleep(AddElement(typeof(datum_element_ridable), typeof(datum_component_riding_creature_human)));
         // tg: code/modules/mob/living/carbon/human/human.dm:28
         Waiting.NoSleep(AddElement(typeof(datum_element_strippable), GLOB.strippable_human_items, nameof(should_strip)));
         Waiting.NoSleep(AddElement(typeof(datum_element_connect_loc), Initialize__loc_connections));
@@ -551,10 +552,17 @@ public partial class mob_living_carbon_human : mob_living_carbon
         return dot;
     }
 
+    //Used for new human mobs created by cloning/goleming/podding
     // tg: code/modules/mob/living/carbon/human/human.dm:483
     public virtual async DmTask set_cloned_appearance()
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:483", "set_cloned_appearance: not in M2 (M4a/M8/M10+ rest)");
+        if (Dm.eq(gender, MALE))
+            set_facial_hairstyle("Full Beard", update: FALSE);
+        else
+            set_facial_hairstyle("Shaved", update: FALSE);
+        set_hairstyle(pick("Bedhead", "Bedhead 2", "Bedhead 3"), update: FALSE);
+        underwear = "Nude";
+        await update_body(TRUE); // update_body(is_creating = TRUE)
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:500  #define CPR_PANIC_SPEED (0.8 SECONDS) (file-local, #undef at :572)
@@ -922,32 +930,114 @@ public partial class mob_living_carbon_human : mob_living_carbon
         await base.limb_attack_self();
     }
 
+    //src is the user that will be carrying, target is the mob to be carried
     // tg: code/modules/mob/living/carbon/human/human.dm:885
     public virtual object can_piggyback(mob_living_carbon target = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:885", "can_piggyback: not in M2 (M4a/M8/M10+ rest)");
-        return default;
+        return target is mob_living_carbon && !IS_UNCONSCIOUS_OR_CRIT(target) ? TRUE : FALSE;
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:888
     public virtual object can_be_firemanned(mob_living_carbon target = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:888", "can_be_firemanned: not in M2 (M4a/M8/M10+ rest)");
-        return default;
+        return ishuman(target) && Dm.eq(target.body_position, LYING_DOWN) ? TRUE : FALSE;
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:891
     public virtual async DmTask<object> fireman_carry(mob_living_carbon target = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:891", "fireman_carry: not in M2 (M4a/M8/M10+ rest)");
-        return default;
+        if (!Dm.truthy(can_be_firemanned(target)) || Dm.truthy(INCAPACITATED_IGNORING(this, INCAPABLE_GRAB)))
+        {
+            to_chat(this, span_warning(I18n.T("You can't fireman carry [] while [] [] standing!", target, target.p_they(), target.p_are())));
+            return null;
+        }
+
+        float carrydelay = 5 * SECONDS; //if you have latex you are faster at grabbing
+        string skills_space = null;
+        float fitness_level = Dm.num(Dm.sub(mind?.get_skill_level(typeof(datum_skill_athletics)), 1)); // null - 1 is -1 without a mind
+        float experience_reward = ATHLETICS_SKILL_MISC_EXP;
+        if (HAS_TRAIT(this, TRAIT_QUICKER_CARRY))
+        {
+            carrydelay -= 2 * SECONDS;
+            experience_reward *= 3;
+        }
+        else if (HAS_TRAIT(this, TRAIT_QUICK_CARRY))
+        {
+            carrydelay -= 1 * SECONDS;
+            experience_reward *= 2;
+        }
+
+        // can remove up to 2 seconds at legendary
+        carrydelay -= fitness_level * (1f / 3f) * SECONDS;
+
+        if (get_organ_slot(ORGAN_SLOT_SPINE) is obj_item_organ_cyberimp_chest_spine potential_spine)
+        {
+            carrydelay *= potential_spine.athletics_boost_multiplier;
+            experience_reward += experience_reward * potential_spine.athletics_boost_multiplier;
+        }
+
+        if (carrydelay <= 3 * SECONDS)
+            skills_space = " very quickly";
+        else if (carrydelay <= 4 * SECONDS)
+            skills_space = " quickly";
+
+        visible_message(span_notice(I18n.T("[] starts[] lifting [] onto [] back...", this, skills_space, target, p_their())),
+            span_notice(I18n.T("You[] start to lift [] onto your back...", skills_space, target)));
+        if (!Dm.truthy(await do_after(this, carrydelay, target)))
+        {
+            visible_message(span_warning(I18n.T("[] fails to fireman carry []!", this, target)));
+            return null;
+        }
+
+        //Second check to make sure they're still valid to be carried
+        if (!Dm.truthy(can_be_firemanned(target)) || Dm.truthy(INCAPACITATED_IGNORING(this, INCAPABLE_GRAB)) || target.buckled != null)
+        {
+            visible_message(span_warning(I18n.T("[] fails to fireman carry []!", this, target)));
+            return null;
+        }
+
+        mind?.adjust_experience(typeof(datum_skill_athletics), round(experience_reward / (fitness_level != 0 ? fitness_level : 1), 1)); //Get a bit fitter every time we fireman carry successfully. Deadlift your friends for gains!
+
+        return await buckle_mob(target, TRUE, TRUE, CARRIER_NEEDS_ARM);
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:935
     public virtual async DmTask<object> piggyback(mob_living_carbon target = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:935", "piggyback: not in M2 (M4a/M8/M10+ rest)");
-        return default;
+        if (!Dm.truthy(can_piggyback(target)))
+        {
+            to_chat(target, span_warning(I18n.T("You can't piggyback ride [] right now!", this)));
+            return null;
+        }
+
+        visible_message(span_notice(I18n.T("[] starts to climb onto []...", target, this)));
+        if (!Dm.truthy(await do_after(target, 1.5f * SECONDS, target: this)) || !Dm.truthy(can_piggyback(target)))
+        {
+            visible_message(span_warning(I18n.T("[] fails to climb onto []!", target, this)));
+            return null;
+        }
+
+        if (Dm.truthy(INCAPACITATED_IGNORING(target, INCAPABLE_GRAB)) || Dm.truthy(INCAPACITATED_IGNORING(this, INCAPABLE_GRAB)))
+        {
+            target.visible_message(span_warning(I18n.T("[] can't hang onto []!", target, this)));
+            return null;
+        }
+
+        return await buckle_mob(target, TRUE, TRUE, RIDER_NEEDS_ARMS);
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:951
+    public override async DmTask<object> is_buckle_possible(mob_living target = null, float? force = null, float? check_loc = null)
+    {
+        if (!HAS_TRAIT(target, TRAIT_CAN_MOUNT_HUMANS))
+        {
+            target.visible_message(span_warning(I18n.T("[] really can't seem to mount []...", target, this)));
+            return FALSE;
+        }
+        // if you don't invoke it with forced, IE via piggyback / fireman, always fail
+        if (!Dm.truthy(force))
+            return FALSE;
+        return await base.is_buckle_possible(target, force, check_loc);
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:960
@@ -959,6 +1049,22 @@ public partial class mob_living_carbon_human : mob_living_carbon
             await add_or_update_variable_movespeed_modifier(typeof(datum_movespeed_modifier_damage_slowdown), TRUE, multiplicative_slowdown: health_deficiency / 75);
         else
             remove_movespeed_modifier(typeof(datum_movespeed_modifier_damage_slowdown));
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:968
+    public override object get_exp_list(object minutes = null)
+    {
+        DmList dot = base.get_exp_list(minutes) as DmList;
+        if (Dm.@in(mind.assigned_role.title, SSjob?.name_occupations))
+            dot[mind.assigned_role.title] = minutes;
+        return dot;
+    }
+
+    //Used specifically for the clown box suicide act
+    // tg: code/modules/mob/living/living.dm:2710
+    public override object will_escape_storage()
+    {
+        return TRUE;
     }
 
     // tg: code/modules/mob/living/carbon/human/human.dm:973
@@ -1127,9 +1233,19 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (pulling != M || grab_state != GRAB_AGGRESSIVE || IS_UNCONSCIOUS_OR_CRIT(this))
             return FALSE;
 
-        // :874-882: the piggyback (user == M && can_piggyback(M): piggyback(M)) and the fireman carry (can_be_firemanned(M):
-        // fireman_carry(M)) of a mob this human holds in an aggressive grab; grabbing and pulling are M9, so no mob is pulled here yet
-        Dm.NotTranslated("code/modules/mob/living/carbon/human/human.dm:874", "mouse_buckle_handling: piggyback and fireman_carry of an aggressively grabbed mob (grabbing, pulling and riding, M10+)");
+        //If they dragged themselves to you and you're currently aggressively grabbing them try to piggyback
+        if (user == M && Dm.truthy(can_piggyback(M as mob_living_carbon)))
+        {
+            await piggyback(M as mob_living_carbon);
+            return TRUE;
+        }
+
+        //If you dragged them to you and you're aggressively grabbing try to fireman carry them
+        if (Dm.truthy(can_be_firemanned(M as mob_living_carbon)))
+        {
+            await fireman_carry(M as mob_living_carbon);
+            return TRUE;
+        }
         return null;
     }
 }
@@ -1175,7 +1291,7 @@ public partial class mob_living_carbon_human_species : mob_living_carbon_human
     }
 }
 
-// tg: code/modules/mob/living/carbon/human/human.dm:400 (gaps S3: the photocopier's copy of a butt)
+// tg: code/modules/mob/living/carbon/human/human.dm:400 (gaps S3: the photocopier's copy of a butt; the footprint sprite)
 public partial class mob_living_carbon_human : mob_living_carbon
 {
     // tg: code/modules/mob/living/carbon/human/human.dm:400
@@ -1183,6 +1299,13 @@ public partial class mob_living_carbon_human : mob_living_carbon
     {
         obj_item_bodypart_chest chest = get_bodypart(BODY_ZONE_CHEST) as obj_item_bodypart_chest;
         return chest?.get_butt_sprite();
+    }
+
+    // tg: code/modules/mob/living/carbon/human/human.dm:404
+    public override object get_footprint_sprite()
+    {
+        obj_item_bodypart_leg leg = (get_bodypart(BODY_ZONE_R_LEG) is var or__1 && Dm.truthy(or__1) ? or__1 : get_bodypart(BODY_ZONE_L_LEG)) as obj_item_bodypart_leg;
+        return (get_item_by_slot(ITEM_SLOT_FEET) as obj_item_clothing_shoes)?.footprint_sprite is var or__2 && Dm.truthy(or__2) ? or__2 : leg?.footprint_sprite;
     }
 }
 

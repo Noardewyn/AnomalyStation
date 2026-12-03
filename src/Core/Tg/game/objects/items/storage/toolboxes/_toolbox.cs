@@ -10,10 +10,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M4a P3: the toolbox base (docs/ai/specs/m4a-ownership.md, P3's list): Initialize, the latches' overlay, the toolbox's own
-// chain overrides (interact_with_atom's quick tool use and use_tool_on) and tool_act. Later: suicide_act (M10, a
-// live-partial row). The quick tool use shows tg's radial of the toolbox's tools (show_radial_menu, M4c slice 4: drawn by the
-// client, DV40); the falling-hazard and cuffable elements are
-// deferred leaves (falls M5, restraints M9); the repairbot assembly is the bots' (after the core version).
+// chain overrides (interact_with_atom's quick tool use and use_tool_on), tool_act and suicide_act. The quick tool use shows tg's radial of the toolbox's tools (show_radial_menu, M4c slice 4: drawn by the
+// client, DV40), and the falling-hazard element (a toolbox dropped down an open space hits a head); the cuffable item element binds it
+// to a wrist; the repairbot assembly is the bots' (after the core version).
 
 // tg: code/game/objects/items/storage/toolboxes/_toolbox.dm:1
 public partial class obj_item_storage_toolbox : obj_item_storage
@@ -42,8 +41,8 @@ public partial class obj_item_storage_toolbox : obj_item_storage
             }
         }
         update_appearance();
-        Dm.Deferred("code/game/objects/items/storage/toolboxes/_toolbox.dm:48", "Initialize: AddElement(/datum/element/falling_hazard, ...) (a toolbox falling on a head: falls, M5)");
-        Dm.Deferred("code/game/objects/items/storage/toolboxes/_toolbox.dm:49", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_falling_hazard), Dm.named("damage", force), Dm.named("wound_bonus", wound_bonus), Dm.named("hardhat_safety", TRUE), Dm.named("crushes", FALSE), Dm.named("impact_sound", hitsound)));
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 
@@ -76,7 +75,7 @@ public partial class obj_item_storage_toolbox : obj_item_storage
         DmList item_radial = Dm.list();
         foreach (obj_item tool in Dm.each<obj_item>(atom_storage.real_location))
         {
-            if (Dm.truthy(is_type_in_list(tool, tool_items__gap())))
+            if (Dm.truthy(is_type_in_list(tool, GLOB.tool_items)))
                 item_radial[tool] = tool; // SHIM-GAP(lead): BYOND's read-only appearance var is not in the atom engine part; the
                                           // radial's extract_image copies the tool's appearance (new /mutable_appearance(tool)), the same picture.
         }
@@ -134,6 +133,13 @@ public partial class obj_item_storage_toolbox : obj_item_storage
         return dot;
     }
 
+    // tg: code/game/objects/items/storage/toolboxes/_toolbox.dm:122
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] robusts []self with []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        return BRUTELOSS;
+    }
+
     //repairbot assembly
     // tg: code/game/objects/items/storage/toolboxes/_toolbox.dm:124
     public override async DmTask<object> tool_act(mob_living user = null, obj_item tool = null, DmList modifiers = null)
@@ -175,39 +181,6 @@ public partial class obj_item_storage_toolbox : obj_item_storage
             await user.put_in_hand(repair, held_index);
         return ITEM_INTERACT_SUCCESS;
     }
-
-    // GAP(lead): GLOB.tool_items (__DEFINES/inventory.dm:350, GLOBAL_LIST_INIT) is not declared in the GLOB container (the
-    // lead's __DEFINES mirrors); a local copy of its list until the lead adds it.
-    // tg: code/__DEFINES/inventory.dm:350
-    internal static DmList tool_items__gap() => Dm.list(
-        typeof(obj_item_airlock_painter),
-        typeof(obj_item_analyzer),
-        typeof(obj_item_assembly_signaler),
-        typeof(obj_item_construction_rcd),
-        typeof(obj_item_construction_rld),
-        typeof(obj_item_construction_rtd),
-        typeof(obj_item_crowbar),
-        typeof(obj_item_extinguisher_mini),
-        typeof(obj_item_flashlight),
-        typeof(obj_item_forcefield_projector),
-        typeof(obj_item_geiger_counter),
-        typeof(obj_item_holosign_creator_atmos),
-        typeof(obj_item_holosign_creator_engineering),
-        typeof(obj_item_inducer),
-        typeof(obj_item_lightreplacer),
-        typeof(obj_item_multitool),
-        typeof(obj_item_pipe_dispenser),
-        typeof(obj_item_pipe_painter),
-        typeof(obj_item_plunger),
-        typeof(obj_item_radio),
-        typeof(obj_item_screwdriver),
-        typeof(obj_item_stack_cable_coil),
-        typeof(obj_item_t_scanner),
-        typeof(obj_item_weldingtool),
-        typeof(obj_item_wirecutters),
-        typeof(obj_item_wrench),
-        typeof(obj_item_spess_knife)
-    );
 }
 
 public sealed partial class TgState

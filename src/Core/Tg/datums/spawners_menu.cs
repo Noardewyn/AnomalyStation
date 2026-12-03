@@ -91,13 +91,14 @@ public partial class datum_spawners_menu : datum
             DmList @this = Dm.list();
             @this["name"] = mob_type;
             @this["amount_left"] = 0;
-            foreach (mob joinable_mob in Dm.each_cast<mob>(GLOB.joinable_mobs[mob_type]))
+            // var/mob/joinable_mob as anything: an entry need not be a mob (the horrific necktie offers itself)
+            foreach (atom joinable_mob in Dm.each_cast<atom>(GLOB.joinable_mobs[mob_type]))
             {
                 if (Dm.truthy(joinable_mob._listen_lookup?[COMSIG_LIVING_GHOSTROLE_INFO]))
                     joinable_mob._SendSignal(COMSIG_LIVING_GHOSTROLE_INFO, Dm.list(joinable_mob, @this));
                 @this["amount_left"] = Dm.num(@this["amount_left"]) + 1;
                 if (!Dm.truthy(@this["desc"]))
-                    @this["desc"] = Dm.initial(joinable_mob.GetType(), (mob m) => m.desc);
+                    @this["desc"] = Dm.initial(joinable_mob.GetType(), (atom m) => m.desc);
             }
 
             if (Dm.num(@this["amount_left"]) > 0)

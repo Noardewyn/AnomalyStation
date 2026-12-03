@@ -35,6 +35,7 @@ public partial class EntityLayer : Node3D
     };
 
     private readonly Dictionary<long, Entry> _entries = new();
+    private readonly ParticleSources _particleSources = new(); // DV687: the particle sets of each picture, found once
     private readonly List<Entry> _list = new();
     private readonly HashSet<long> _seenOthers = new();
     private readonly HashSet<long> _movedOthers = new();
@@ -140,6 +141,9 @@ public partial class EntityLayer : Node3D
     public delegate bool RampResolver(float x, float y, int z, out float height);
     public RampResolver RampOn { get; set; }
     public Func<bool> OwnCanStandOn { get; set; }
+
+    /// <summary>DV900: true while the echolocation's view is on: the private images (the replica's visuals numbered below zero) are not drawn.</summary>
+    public bool HideImages { get; set; }
 
     /// <summary>The pose source (M2 P8's <see cref="IPoseSource"/>); null: the layer reads the replica's samples itself.</summary>
     public IPoseSource Poses { get; set; }
@@ -270,6 +274,19 @@ public partial class EntityLayer : Node3D
         _selfPublished = true;
     }
 
+    /// <summary>
+    /// DV890: how far the picture of the entity <paramref name="id"/> is raised on the mob it rides (metres, as last drawn), so the own eye rises
+    /// with a carried body; false when it rides none.
+    /// </summary>
+    public bool TryRiderLift(long id, out float metres)
+    {
+        metres = 0f;
+        if (!_entries.TryGetValue(id, out Entry e) || e.Mount == null)
+            return false;
+        metres = e.RiderLift;
+        return true;
+    }
+
     /// <summary>Places every entity at <paramref name="renderTick"/>.</summary>
     public void Update(double renderTick, double nowSeconds, long ownId, bool hideOwn, bool showNames)
     {
@@ -336,8 +353,11 @@ public partial class EntityLayer : Node3D
                 }
                 pointedAt = PointedEntry(e, pointX, pointY, pose.Z);
             }
+            // DV890: a mob riding a mob (version 103's mount) is drawn on it (RiderPose); its picture does not step
+            long mountId = e.Entity.IsMob() ? RiderPose.MountId(e.Entity.State) : 0;
+            e.Mount = mountId != 0 && _entries.TryGetValue(mountId, out Entry mountEntry) && mountEntry.Entity.IsMob() ? mountEntry : null;
             // DV434: a standing mob's picture steps as it moves over the ground
-            bool steps = e.Entity.IsMob() && !PostureBits.IsLying(pose.Posture) && !PostureBits.IsIncorporeal(pose.Posture);
+            bool steps = e.Entity.IsMob() && e.Mount == null && !PostureBits.IsLying(pose.Posture) && !PostureBits.IsIncorporeal(pose.Posture);
             if (steps && e.HasPose && deltaSeconds > 0)
                 (e.Walk ??= new WalkSway()).Step(Math.Sqrt((pose.X - e.Pose.X) * (pose.X - e.Pose.X) + (pose.Y - e.Pose.Y) * (pose.Y - e.Pose.Y)) * TileSpace.TileSize, deltaSeconds,
                     e.Entity.IsExosuit() ? WalkSway.ExosuitStepMetres : e.Entity.HasPos ? WalkSway.CapsuleStepMetres : WalkSway.TileStepMetres);
@@ -368,7 +388,7 @@ public partial class EntityLayer : Node3D
             }
             // DEVIATION(DV127): a body lying on a bed, a stretcher or a table lies on its top (by the tile it is drawn over, so a patient wheeled on a stretcher stays on it)
             // (a buckled one by its server tile, its bed's: drawn with the bed mid-step, the tile it is drawn over may not be the bed's yet)
-            else if (LieOn != null && e.Entity.IsMob() && PostureBits.IsLying(pose.Posture)
+            else if (LieOn != null && e.Entity.IsMob() && e.Mount == null && PostureBits.IsLying(pose.Posture)
                 && (PostureBits.IsBuckled(e.Entity.State.Posture)
                     ? LieOn(e.Entity.State.X, e.Entity.State.Y, e.Entity.State.Z, out float lieHeight)
                     : LieOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out lieHeight)))
@@ -376,8 +396,9 @@ public partial class EntityLayer : Node3D
                 position += new Vector3(0f, lieHeight, 0f);
                 e.LiesOnTop = true;
             }
-            // DEVIATION(DV154): a standing mob on a table, a crate or another structure he climbed stands on its top (tg's elevation)
-            else if (StandOn != null && e.Entity.IsMob() && !PostureBits.IsLying(pose.Posture) && !PostureBits.IsIncorporeal(pose.Posture)
+            // DEVIATION(DV154): a standing mob on a table, a crate or another structure he climbed stands on its top (tg's elevation); a rider
+            // (DV890), lying or not, is raised with his carrier's tile
+            else if (StandOn != null && e.Entity.IsMob() && (e.Mount != null || !PostureBits.IsLying(pose.Posture)) && !PostureBits.IsIncorporeal(pose.Posture)
                 && (e.Entity.Id != ownId || OwnCanStandOn?.Invoke() != false)
                 && StandOn((int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), out float standHeight))
                 position += new Vector3(0f, standHeight, 0f);
@@ -786,7 +807,7 @@ public partial class EntityLayer : Node3D
         byte yaw = e.Entity.IsMob() ? e.Facing.Update(lying, pose.Yaw, held: (pose.Posture & (PostureBits.Limp | PostureBits.Buckled)) != 0) : pose.Yaw;
         if (liesFlat || (!e.Entity.HasPos && !e.Entity.IsMob()) || !hasViewer) // a mob with an AI has no capsule, only its dir, and is seen from each side too (its yaw is the dir's)
             dir = pose.Dir == 0 ? ByondDir.South : pose.Dir;
-        else if (lying)
+        else if (lying && e.Mount == null) // DV890: a body carried over the shoulders shows the side its carrier shows (tg turns it to his dir)
             dir = BillboardMath.ChooseLyingDir(yaw, pose.X, pose.Y, viewerX, viewerY, Textures.Directions(tables, appearance), PostureBits.IsLimp(pose.Posture), lyingBuckled, turnedFaceUp);
         else if (PropKinds.IsItem(e.Entity.TypePath))
             dir = BillboardMath.ChooseSideDir(yaw, pose.X, pose.Y, viewerX, viewerY, Textures.Directions(tables, appearance));
@@ -866,7 +887,7 @@ public partial class EntityLayer : Node3D
         bool looseItem = !e.IsVisual && !e.Entity.IsMob() && PropKinds.IsItem(e.Entity.TypePath);
         e.Billboard.SetDepthRank(e.IsVisual ? DepthRank.Of(float.PositiveInfinity, e.Entity.Id) : DepthRank.Of(_tables.TryGetAppearance(own, out AppearanceEntry layered) ? layered.Layer : 0f, e.Entity.Id), !onMob && !looseItem);
         // the owner (2026-11-20): a lying body faces the eye as an item does, tilted back about its lowest pixels; a standing one turns about the vertical
-        e.Billboard.FacesEye = looseItem || lying && e.Entity.IsMob() && !e.IsVisual;
+        e.Billboard.FacesEye = looseItem || lying && e.Entity.IsMob() && !e.IsVisual && e.Mount == null; // DV890: a carried body stands in its carrier's plane
         e.DrawnDir = dir;
         e.Billboard.Visible = true;
         // The root appearance's own pixel_x and pixel_y are not in the picture (M3 R2): they are the ground offset of the node's picture, east = +x,
@@ -906,6 +927,17 @@ public partial class EntityLayer : Node3D
             // across the view, at its drawn scale; its pixel_y stays a ground offset
             ground.X = 0f;
             across = root.PixelX * (TileSpace.TileSize / 32f) * scale;
+        }
+        e.RiderLift = 0f;
+        if (e.Mount != null && hasRoot && !e.IsVisual)
+        {
+            // DEVIATION(DV890): a rider on a mob: its frame raised as tg raises it over the carrier's, on a human behind him (RiderPose)
+            float m = TileSpace.TileSize / 32f * scale;
+            (float east, float north) = RiderPose.OnBack(e.Mount.Entity.TypePath) ? RiderPose.Back(pose.Dir, lying) : (root.PixelX, 0f);
+            int lift = RiderPose.LiftPixels(e.Billboard.BottomTrim, e.Mount.Billboard?.BottomTrim ?? 0, root.PixelY, root.PixelZ);
+            e.RiderLift = lift * m;
+            ground = new Vector3(east * m, e.RiderLift, -north * m);
+            across = 0f;
         }
         e.Billboard.ShiftAcross(across);
         if (liesFlat)
@@ -951,43 +983,14 @@ public partial class EntityLayer : Node3D
         return true;
     }
 
-    // DV687 (protocol version 99): the BYOND particles of the picture (its own, or a particle holder's among its overlays: a cigarette's
-    // smoke on the smoker) as an emitter at the picture's middle, remade when the set changes.
+    // DV687 (protocol versions 99 and 102): the BYOND particles of the picture (its own, or those of the particle holders among its overlays:
+    // a cigarette's smoke on the smoker, the burning smoke of a badly burnt body), an emitter each at the picture's middle.
     private void UpdateParticles(Entry e, IAppearanceSource tables, TableRef appearance, Vector3 middle)
     {
-        string source = FindParticles(tables, appearance, 0);
-        if (source == e.Particles?.Source)
-        {
-            if (e.Particles != null)
-                e.Particles.Position = middle + e.ParticlesOffset;
+        IReadOnlyList<ParticleSource> sources = _particleSources.Find(tables, appearance);
+        if (sources.Count == 0 && e.Particles == null)
             return;
-        }
-        e.Particles?.QueueFree();
-        e.Particles = null;
-        ParticleSet set = ParticleSet.Parse(source);
-        if (set == null)
-            return;
-        Texture2D picture = null;
-        if (!string.IsNullOrEmpty(set.Icon) && Textures.Library.TryGetIcon(set.Icon, out IIcon icon) && icon.TryGetState(set.State, out IIconState state))
-            picture = ImageTexture.CreateFromImage(AppearanceTextures.ToImage(state.Get(0, 0)));
-        e.Particles = ParticleEmitter.Create(e.Node, source, set, picture);
-        e.ParticlesOffset = e.Particles.Position;
-        e.Particles.Position = middle + e.ParticlesOffset;
-    }
-
-    private static string FindParticles(IAppearanceSource tables, TableRef reference, int depth)
-    {
-        if (depth > 4 || !tables.TryGetAppearance(reference, out AppearanceEntry entry))
-            return null;
-        if (!entry.Particles.IsNone)
-            return tables.ResolveString(entry.Particles);
-        for (int i = 0; i < entry.OverlayCount; i++)
-            if (FindParticles(tables, entry.Overlays[i], depth + 1) is string inOverlay)
-                return inOverlay;
-        for (int i = 0; i < entry.UnderlayCount; i++)
-            if (FindParticles(tables, entry.Underlays[i], depth + 1) is string inUnderlay)
-                return inUnderlay;
-        return null;
+        (e.Particles ??= new ParticleGroup()).Sync(e.Node, sources, middle, Textures, e.Entity.Id);
     }
 
     // DV122: a standing picture taller than the walls (tg's 32 x 64 cryo cell) is drawn at the scale that ends its drawn pixels under the ceiling;
@@ -1221,6 +1224,13 @@ public partial class EntityLayer : Node3D
                 e.Node.Visible = false; // drawn into its host's picture (FindInsets)
                 continue;
             }
+            // DV900: in the echolocation's view tg's colour matrix turns every private image on the game planes black (the view draws
+            // the echoes of their tiles instead: Render/EcholocationPass.cs)
+            if (v.Id < 0 && HideImages)
+            {
+                e.Node.Visible = false;
+                continue;
+            }
             // Version 30 (DV75): a T-ray image (the replica numbers it below zero) of something that lies on the floor lies on its tile.
             if (v.Id < 0 && host == 0 && UpdateFlatImage(e, now))
                 continue;
@@ -1325,7 +1335,7 @@ public partial class EntityLayer : Node3D
     private bool UpdateFlatImage(Entry e, double now)
     {
         EntityState s = e.Entity.State;
-        if (Textures == null || s.Appearance.IsNone || !_tables.TryGetAppearance(s.Appearance, out AppearanceEntry root) || !FloorLayers.TryLift(root.Plane, root.Layer, null, out float lift))
+        if (Textures == null || s.Appearance.IsNone || !_tables.TryGetAppearance(s.Appearance, out AppearanceEntry root) || !FloorLayers.TryImageLift(root.Plane, root.Layer, out float lift))
             return false;
         byte dir = s.Dir == 0 ? ByondDir.South : s.Dir;
         if (!Textures.TryGet(_tables, s.Appearance, dir, now, out ComposedRaster raster, out GodotPicture picture, rootOpaque: true))
@@ -2510,13 +2520,14 @@ public partial class EntityLayer : Node3D
         /// <summary>Drawn on a resting slot (a closet's shelf): its own pixel offset is not used.</summary>
         public bool OnSlot;
         public bool LiesOnTop; // lying on a bed's or a table's top (DV127): tg's lying pixel_y is not its ground offset
+        public Entry Mount; // DV890: the mob it rides this frame (version 103), null for none
+        public float RiderLift; // DV890: how far its picture is raised on its mount (metres), 0 for none
 
         public ReplicaEntity Entity;
         public Node3D Node;
         public Node3D Placeholder;
         public Billboard Billboard;
-        public ParticleEmitter Particles; // DV687: the picture's BYOND particles
-        public Vector3 ParticlesOffset;
+        public ParticleGroup Particles; // DV687: the picture's BYOND particles
         public Label3D Label;
         public Label3D NameTag;
         public ComposedRaster NameRaster;

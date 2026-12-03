@@ -9,10 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps package P1 (D298): the whole file. The var blocks are generated. The brainwashing itself (brainwash(), the brainwashed
-// antagonist datum and its objective), the admin message and logs, and the sleeper agent's conspiracies phobia stay deferred
-// leaves (not-translated.md section 118: the antagonists, the brain traumas, admin tooling). The operation, its objective prompt,
-// messages and brain damage run.
+// Gaps package P1 (D298): the whole file. The var blocks are generated. The operation, its objective prompt, messages and brain
+// damage run; the brainwashing itself is brainwash() (antagonists/brainwashing/brainwashing.cs): the brainwashed antagonist
+// datum with the directive as its objective.
 
 // tg: code/modules/surgery/operations/operation_brainwash.dm:3
 public partial class datum_surgery_operation_organ_brainwash : datum_surgery_operation_organ
@@ -76,7 +75,7 @@ public partial class datum_surgery_operation_organ_brainwash : datum_surgery_ope
     {
         object objective = operation_args[OPERATION_OBJECTIVE] is var or__1 && Dm.truthy(or__1) ? or__1 : "Oooo no objective set somehow report this to an admin";
         to_chat(brainwashed, span_notice(I18n.T("A new thought forms in your mind: '[]'", objective)));
-        Dm.Deferred("code/modules/surgery/operations/operation_brainwash.dm:61", "on_brainwash: brainwash(brainwashed, objective), the brainwashed antagonist datum and its objective (the antagonists)");
+        await brainwash(brainwashed, objective);
         message_admins(Dm.text("[] surgically brainwashed [] with the objective '[]'.", ADMIN_LOOKUPFLW(surgeon), ADMIN_LOOKUPFLW(brainwashed), objective));
         surgeon.log_message(Dm.text("has brainwashed [] with the objective '[]' using brainwashing surgery.", key_name(brainwashed), objective), LOG_ATTACK);
         brainwashed.log_message(Dm.text("has been brainwashed with the objective '[]' by [] using brainwashing surgery.", objective, key_name(surgeon)), LOG_VICTIM, log_globally: FALSE);

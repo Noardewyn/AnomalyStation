@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The syndicate campaign X2 (D316): the whole file but the gas cloud's particles (the particle holder is a skeleton and the client draws
-// no particles, as the cigarettes' smoke) and the atmos investigate log. The var blocks are generated.
+// The syndicate campaign X2 (D316): the whole file but the atmos investigate log; the gas cloud's particles are drawn by the client
+// (DV687). The var blocks are generated.
 
 /// Not particularly resistant, but versatile due to the selection of gases it can generate.
 // tg: code/modules/mob/living/basic/guardian/guardian_types/gaseous.dm:2
@@ -173,11 +173,9 @@ public partial class datum_action_cooldown_mob_cooldown_expel_gas : datum_action
         bool had_gas = active_gas != null;
         active_gas = gas_type;
         if (mob_smoke == null)
-        {
-            // mob_smoke = new(owner, /particles/smoke/steam/guardian); mob_smoke.color = initial(chosen_gas.primary_color) (:133-135): the
-            // gas cloud's particles; the particle holder is a skeleton and the client draws no particles (as the cigarettes' smoke)
-            Dm.Deferred("code/modules/mob/living/basic/guardian/guardian_types/gaseous.dm:133", "expel_gas Activate: the gas cloud's particle holder (particles, M10+)");
-        }
+            mob_smoke = Dm.@new<obj_effect_abstract_particle_holder>(owner, typeof(particles_smoke_steam_guardian));
+        Type chosen_gas = active_gas as Type; // Casting it so that we can access gas vars in initial, it's still a typepath
+        mob_smoke.color = Dm.initial(chosen_gas, (datum_gas g) => g.primary_color);
         if (!had_gas)
             RegisterSignal(owner, COMSIG_LIVING_LIFE, nameof(on_life));
         return null;

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Engineering E15 (plumbing): the whole file but add_context (live-partial, screentips). The var block is generated (D111).
+// Engineering E15 (plumbing): the whole file. The var block is generated (D111).
 // The plunger (/obj/item/plunger) is not ported yet, so plunger_act is reached by no player.
 
 /**Basic plumbing object.
@@ -43,7 +43,30 @@ public partial class obj_machinery_plumbing : obj_machinery
         ((datum_reagents)reagents).my_atom = this;
     }
 
-    // tg: code/modules/plumbing/plumbers/_plumb_machinery.dm:37  add_context: live-partial (screentips).
+    // tg: code/modules/plumbing/plumbers/_plumb_machinery.dm:37
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = NONE;
+        if (held_item == null)
+            return dot;
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]chor", Dm.truthy(anchored) ? "Unan" : "An");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_WELDER) && !Dm.truthy(anchored))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (istype(held_item, typeof(obj_item_plunger)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Flush";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
 
     // tg: code/modules/plumbing/plumbers/_plumb_machinery.dm:52
     public override async DmTask<object> examine(mob user = null, params object[] __extra)

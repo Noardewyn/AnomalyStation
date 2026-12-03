@@ -134,6 +134,7 @@ public static class PhotoSeam
         picture.picture_image = Dm.icon(Dm.resource(path));
         picture.picture_icon = null;
         picture.regenerate_small_icon();
+        datum_computer_file_image.dm_picture_developed(picture); // the NtOS image files made from it before it came (DV843)
         foreach (obj_item_photo photo in Dm.each<obj_item_photo>())
         {
             if (photo.picture != picture)

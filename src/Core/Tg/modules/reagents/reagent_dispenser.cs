@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // filled at Initialize, examine, the tap opened with a wrench and its leak, the hand and item paths. M5 slice 7: take_damage and atom_deconstruct
 // (both reach boom). Gaps F1: knock_down and boom's chem_splash. Gaps AS1: the rigged assembly (IsSpecialAssembly, rig_boom, the
 // assembly holder with an igniter attached in item_interaction and taken off in attack_hand); the elevation
-// element is a deferred leaf (the client's structure top, D239). The wall dispensers (the pepper spray refiller, the virus food dispenser) came with gaps SE1; the water cooler, the irish keg, the
+// element (the client stands a climber on the tank's top, DV154, DV818). The wall dispensers (the pepper spray refiller, the virus food dispenser) came with gaps SE1; the water cooler, the irish keg, the
 // serving dish and the misspelt keg type came with gaps ST3. E15: the plumbing tank conversion and the plumbed tanks (:694-737). The var blocks are generated
 // (D111).
 
@@ -66,7 +66,7 @@ public partial class obj_structure_reagent_dispensers : obj_structure
         if (Dm.truthy(climbable))
         {
             Waiting.NoSleep(AddElement(typeof(datum_element_climbable), Dm.named("climb_time", 4 * SECONDS), Dm.named("climb_stun", 4 * SECONDS)));
-            Dm.Deferred("code/modules/reagents/reagent_dispenser.dm:63", "Initialize: AddElement(/datum/element/elevation, pixel_shift = 14): the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154)");
+            Waiting.NoSleep(AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 14)));
         }
         return dot;
     }

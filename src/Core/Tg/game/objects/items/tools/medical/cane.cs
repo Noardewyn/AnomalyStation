@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // Gaps WP1 (D333): the file whole. The cane, the medical and wooden crutches (a waddle, more support) and the white cane, all
 // walking aids that take part of a missing leg's slowdown away; the white cane folds out (7 force, tg's baton click, a balloon) and
-// supports and guides the blind only while extended. The crutch's and the white cane's cuffable-item element waits with its status
-// effect (not-translated.md section 46): Dm.Deferred as in the other cuffable items. The var blocks are generated (D111).
+// supports and guides the blind only while extended. The crutch and the white cane can be cuffed
+// to a wrist (the cuffable item element). The var blocks are generated (D111).
 
 // tg: code/game/objects/items/tools/medical/cane.dm:1
 public partial class obj_item_cane : obj_item
@@ -40,7 +40,7 @@ public partial class obj_item_cane_crutch : obj_item_cane
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/tools/medical/cane.dm:49", "Initialize: AddElement(/datum/element/cuffable_item): cuffing the crutch to the wrist (the element and its status effect, not-translated.md section 46)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 }
@@ -52,7 +52,7 @@ public partial class obj_item_cane_white : obj_item_cane
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/tools/medical/cane.dm:72", "Initialize: AddElement(/datum/element/cuffable_item): cuffing the white cane to the wrist (the element and its status effect, not-translated.md section 46)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         Waiting.NoSleep(AddComponent(typeof(datum_component_transforming),
             Dm.named("force_on", 7),
             Dm.named("hitsound_on", hitsound),

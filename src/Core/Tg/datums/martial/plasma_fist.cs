@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The syndicate campaign X3b (D316): the Plasma Fist (the Tornado Sweep, the Throwback, the Plasma Fist's gib and its plasma soul, the
-// Apotheosis), whole but the Apotheosis' plasmaman (the species is not ported; the screen's purple flash since gaps MO2 translated
-// flash_color); not-translated.md section 147. The var blocks are generated (D111).
+// Apotheosis with its plasmaman body), whole (the screen's purple flash since gaps MO2 translated flash_color); not-translated.md
+// section 147. The var blocks are generated (D111).
 
 // tg: code/datums/martial/plasma_fist.dm:5
 public partial class datum_martial_art_plasma_fist : datum_martial_art
@@ -143,8 +143,7 @@ public partial class datum_martial_art_plasma_fist : datum_martial_art
         await user.say("APOTHEOSIS!!", forced: "plasma fist");
         if (user is mob_living_carbon_human human_attacker)
         {
-            // human_attacker.set_species(/datum/species/plasmaman)
-            Dm.Deferred("code/datums/martial/plasma_fist.dm:109", "Apotheosis: set_species(/datum/species/plasmaman), the plasmaman body before the blast (the plasmaman species is not ported)");
+            human_attacker.set_species(typeof(datum_species_plasmaman));
             human_attacker.add_traits(Dm.list(TRAIT_FORCED_STANDING, TRAIT_BOMBIMMUNE), GetType());
             await human_attacker.unequip_everything();
             human_attacker.underwear = "Nude";

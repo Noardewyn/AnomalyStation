@@ -249,6 +249,7 @@ public static partial class Dm
                 made.pixel_z = other.pixel_z;
                 made.transform = ((IDmAppearance)other).transform;
                 made.blend_mode = other.blend_mode; // M7 husks: a masked leg's husk blood stays inset (carbon_update_icons.dm:538)
+                made.mouse_opacity = other.mouse_opacity; // the appearance's mouse_opacity too (an echo image made from a saved one stays unclickable, echolocation.dm:200)
                 made.overlays = other.overlays?.Copy() ?? new DmList(); // M8 slice G: the copy keeps the overlays and underlays (BYOND copies the appearance)
                 made.underlays = other.underlays?.Copy() ?? new DmList();
                 break;

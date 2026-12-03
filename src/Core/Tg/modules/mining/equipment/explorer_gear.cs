@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps J6 (D298): the explorer's gas mask, folded in the miner's survival box. The explorer suit and hood with their armour
-// plating (goliath plates), the goliath cloak, the bone armour and the skull helmet.
+// plating (goliath plates), the goliath cloak, the bone armour (its drake mesh on the wearer's limbs) and the skull helmet.
 
 // tg: code/modules/mining/equipment/explorer_gear.dm:60
 public partial class obj_item_clothing_mask_gas_explorer : obj_item_clothing_mask_gas
@@ -163,7 +163,7 @@ public partial class obj_item_clothing_suit_armor_bone : obj_item_clothing_suit_
     {
         object dot = base.Initialize(mapload, __extra);
         Waiting.NoSleep(AddComponent(typeof(datum_component_armor_plate), Dm.named("upgrade_item", typeof(obj_item_clothing_accessory_talisman))));
-        Dm.Deferred("code/modules/mining/equipment/explorer_gear.dm:203", "Initialize: AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/drake), the drake mesh texture on the chest (bodypart textures, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, typeof(datum_bodypart_texture_mesh_drake)));
         allowed = GLOB.mining_suit_allowed;
         return dot;
     }

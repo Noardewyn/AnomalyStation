@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M5x slice 4 (D149: C4, the one explosive of M5x, is a grenade): the grenade base. Left in docs/ai/specs/live-partial.txt: the
-// suicide (M10), the fantasy bonuses (M10) and the projectile that sets off a held grenade (hit_reaction: projectiles, M6). The
+// M5x slice 4 (D149: C4, the one explosive of M5x, is a grenade): the grenade base. The suicide is translated; left in docs/ai/specs/live-partial.txt: the
+// fantasy bonuses (M10). The
 // grenade subtypes (flashbangs, chem and frag grenades, ...) stay inert with their own procs. The var block is generated.
 
 /**
@@ -20,6 +20,43 @@ namespace Anomaly.Core.Tg;
 [DmPath("/obj/item/grenade")]
 public partial class obj_item_grenade : obj_item
 {
+
+    // tg: code/game/objects/items/grenades/_grenade.dm:79
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        apply_grenade_fantasy_bonuses(bonus);
+    }
+
+    // tg: code/game/objects/items/grenades/_grenade.dm:83
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        remove_grenade_fantasy_bonuses(bonus);
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
+    /// Scales the explosion of a grenade that has one with the affix quality.
+    // tg: code/game/objects/items/grenades/_grenade.dm:87
+    public virtual void apply_grenade_fantasy_bonuses(object quality = null)
+    {
+        if (ex_dev == 0 && ex_heavy == 0 && ex_light == 0 && ex_flame == 0)
+            return;
+        float devIncrease = Dm.round(Dm.num(quality) / 10);
+        float heavyIncrease = Dm.round(Dm.num(quality) / 5);
+        float lightIncrease = Dm.round(Dm.num(quality) / 2);
+        ex_dev = Dm.num(modify_fantasy_variable("ex_dev", ex_dev, devIncrease, 0));
+        ex_heavy = Dm.num(modify_fantasy_variable("ex_heavy", ex_heavy, heavyIncrease, 0));
+        ex_light = Dm.num(modify_fantasy_variable("ex_light", ex_light, lightIncrease, 0));
+    }
+
+    // tg: code/game/objects/items/grenades/_grenade.dm:97
+    public virtual void remove_grenade_fantasy_bonuses(object quality = null)
+    {
+        ex_dev = Dm.num(reset_fantasy_variable("ex_dev", ex_dev));
+        ex_heavy = Dm.num(reset_fantasy_variable("ex_heavy", ex_heavy));
+        ex_light = Dm.num(reset_fantasy_variable("ex_light", ex_light));
+    }
+
     // tg: code/game/objects/items/grenades/_grenade.dm:62
     public override object Initialize(object mapload = null, params object[] __extra)
     {
@@ -27,6 +64,17 @@ public partial class obj_item_grenade : obj_item
         ADD_TRAIT(this, TRAIT_ODD_CUSTOMIZABLE_FOOD_INGREDIENT, type);
         RegisterSignal(this, COMSIG_ITEM_USED_AS_INGREDIENT, nameof(on_used_as_ingredient));
         return dot;
+    }
+
+    // tg: code/game/objects/items/grenades/_grenade.dm:67
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] primes [], then eats it! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        playsound(this, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE);
+        await arm_grenade(user, det_time);
+        await user.transferItemToLoc(this, user, TRUE); //>eat a grenade set to 5 seconds >rush captain
+        await sleep(det_time); //so you don't die instantly
+        return Dm.truthy(dud_flags) ? SHAME : BRUTELOSS;
     }
 
     // tg: code/game/objects/items/grenades/_grenade.dm:75
@@ -300,6 +348,32 @@ public partial class obj_item_grenade : obj_item
     public override async DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
     {
         return await attack_hand(user, modifiers);
+    }
+
+    /// A shot that hits a man holding a grenade may set it off in his hand: the grenade takes the hit and goes off.
+    // tg: code/game/objects/items/grenades/_grenade.dm:286
+    public override async DmTask<object> hit_reaction(mob_living_carbon_human owner = null, atom_movable hitby = null, string attack_text = null, float? final_block_chance = null, float? damage = null, float? attack_type = null, string damage_type = null)
+    {
+        attack_text ??= "the attack";
+        final_block_chance ??= 0;
+        damage ??= 0;
+        attack_type ??= MELEE_ATTACK;
+        damage_type ??= BRUTE;
+        if (Dm.truthy(damage) && Dm.eq(attack_type, PROJECTILE_ATTACK) && damage_type != STAMINA && prob(15))
+        {
+            owner.visible_message(span_danger(I18n.T("[] hits []'s [], setting it off! What a shot!", attack_text, owner, this)));
+            turf source_turf = get_turf(this);
+            string logmsg = Dm.text("held a grenade detonated by a projectile ([]) at []", hitby, COORD(source_turf));
+            owner.log_message(logmsg, LOG_GAME);
+            owner.log_message(logmsg, LOG_VICTIM, log_globally: FALSE);
+            message_admins(Dm.text("A projectile ([]) detonated a grenade held by [] at []", hitby, key_name_admin(owner), ADMIN_COORDJMP(source_turf)));
+            await detonate();
+
+            if (!QDELETED(this)) // some grenades don't detonate but we want them destroyed
+                qdel(this);
+            return TRUE; //It hit the grenade, not them
+        }
+        return null;
     }
 
     // tg: code/game/objects/items/grenades/_grenade.dm:300

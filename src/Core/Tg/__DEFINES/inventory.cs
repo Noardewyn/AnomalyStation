@@ -227,4 +227,43 @@ public partial class datum_controller_global_vars
             );
         Dm.append(ref gvars_datum_init_order, "improvised_firearm_allowed");
     }
+
+    /// List of all "tools" that can fit into belts or work from toolboxes
+    // tg: code/__DEFINES/inventory.dm:350  GLOBAL_LIST_INIT(tool_items, list(...))
+    public DmList tool_items;
+
+    // tg: code/__DEFINES/inventory.dm:350  (GLOBAL_MANAGED(tool_items, list(...)), __DEFINES/__globals.dm:5)
+    public virtual void InitGlobaltool_items()
+    {
+        tool_items = Dm.list(
+            typeof(obj_item_airlock_painter),
+            typeof(obj_item_analyzer),
+            typeof(obj_item_assembly_signaler),
+            typeof(obj_item_construction_rcd),
+            typeof(obj_item_construction_rld),
+            typeof(obj_item_construction_rtd),
+            typeof(obj_item_crowbar),
+            typeof(obj_item_extinguisher_mini),
+            typeof(obj_item_flashlight),
+            typeof(obj_item_forcefield_projector),
+            typeof(obj_item_geiger_counter),
+            typeof(obj_item_holosign_creator_atmos),
+            typeof(obj_item_holosign_creator_engineering),
+            typeof(obj_item_inducer),
+            typeof(obj_item_lightreplacer),
+            typeof(obj_item_multitool),
+            typeof(obj_item_pipe_dispenser),
+            typeof(obj_item_pipe_painter),
+            typeof(obj_item_plunger),
+            typeof(obj_item_radio),
+            typeof(obj_item_screwdriver),
+            typeof(obj_item_stack_cable_coil),
+            typeof(obj_item_t_scanner),
+            typeof(obj_item_weldingtool),
+            typeof(obj_item_wirecutters),
+            typeof(obj_item_wrench),
+            typeof(obj_item_spess_knife)
+            );
+        Dm.append(ref gvars_datum_init_order, "tool_items");
+    }
 }

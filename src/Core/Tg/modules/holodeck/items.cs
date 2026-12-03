@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the holographic skateboard (its pick_up_board overrides the skateboards' own, which are not translated): the
-// holographic energy swords, the holographic deck of cards (syndicate G3d, D316), the dodgeball, the ready declaration device, the
-// holodeck's conveyor and the papers. The var blocks are generated (D111).
+// The whole file: the holographic skateboard, the holographic energy swords, the holographic deck of cards (syndicate G3d, D316),
+// the dodgeball, the ready declaration device, the holodeck's conveyor and the papers. The var blocks are generated (D111).
 
 // tg: code/modules/holodeck/items.dm:10
 public partial class obj_item_melee_energy_sword_holographic : obj_item_melee_energy_sword
@@ -195,5 +194,15 @@ public partial class obj_machinery_conveyor_holodeck : obj_machinery_conveyor
             return await base.item_interaction(user, tool, modifiers, __extra);
 
         return ITEM_INTERACT_SUCCESS;
+    }
+}
+
+// tg: code/modules/holodeck/items.dm:168
+public partial class obj_vehicle_ridden_scooter_skateboard_pro_holodeck : obj_vehicle_ridden_scooter_skateboard_pro
+{
+    //picking up normal skateboards spawned in the holodeck gets rid of the holo flag, now you cant pick them up.
+    // tg: code/modules/holodeck/items.dm:173
+    public override async DmTask pick_up_board(mob_living_carbon skater = null, float? forced = null)
+    {
     }
 }

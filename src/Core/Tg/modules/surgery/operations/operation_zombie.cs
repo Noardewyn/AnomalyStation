@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps package P1 (D298): the whole file. The var blocks are generated. The Romerol tumor it grows
-// (/obj/item/organ/zombie_infection) stays a deferred leaf until the zombies (not-translated.md section 118); the operation, its
-// reagent checks, messages and the reagents it uses up run.
+// Gaps package P1 (D298): the whole file. The var blocks are generated. The operation grows the Romerol tumor
+// (/obj/item/organ/zombie_infection), checks and uses up its reagents.
 
 // tg: code/modules/surgery/operations/operation_zombie.dm:1
 public partial class datum_surgery_operation_limb_bionecrosis : datum_surgery_operation_limb
@@ -97,7 +96,8 @@ public partial class datum_surgery_operation_limb_bionecrosis : datum_surgery_op
         await display_pain(limb.owner, I18n.T("Your head goes totally numb for a moment, the pain is overwhelming!"));
         if (Dm.truthy(Dm.locate<obj_item_organ_zombie_infection>(limb))) // they got another one mid surgery? whatever
             return null;
-        Dm.Deferred("code/modules/surgery/operations/operation_zombie.dm:71", "on_success: new /obj/item/organ/zombie_infection().Insert(limb.owner), the Romerol tumor (the zombies)");
+        var z_infection = Dm.@new<obj_item_organ_zombie_infection>();
+        await z_infection.Insert(limb.owner);
         foreach (object chem in Dm.each(zombie_chems))
         {
             if ((tool as atom)?.reagents is datum_reagents tool_reagents)

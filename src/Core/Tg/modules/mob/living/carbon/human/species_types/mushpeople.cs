@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // Species package SP2b (D349): the whole file, the mushroomperson, its cap organ and the cap's bodypart overlay. The mushpunch martial art
 // (datums/martial/mushpunch.cs) is taught on species gain. The var blocks are generated (D111). A dead mushroomperson's falling spores
-// (the pollen particles around the corpse, a client visual) are left as a deferred leaf; the brown mushrooms that sprout are made.
+// (the pollen particles around the corpse, which the client draws, DV687) and the brown mushrooms that sprout are made.
 
 // tg: code/modules/mob/living/carbon/human/species_types/mushpeople.dm:4
 public partial class datum_species_mush : datum_species
@@ -69,8 +69,8 @@ public partial class obj_item_organ_mushroom_cap : obj_item_organ
             return; //can't leave spores if there's no shroom to spore
 
         victim.visible_message(span_notice(I18n.T("Spores start growing around [].", victim)), ignored_mobs: Dm.list(victim));
-        // var/atom/particle_holder = victim.add_shared_particles(/particles/pollen/mushroom): the pollen particles are a client visual
-        Dm.Deferred("code/modules/mob/living/carbon/human/species_types/mushpeople.dm:84", "on_stat_change: the pollen particles around the corpse (add_shared_particles, a client visual)");
+        atom particle_holder = victim.add_shared_particles(typeof(particles_pollen_mushroom)) as atom;
+        particle_holder.appearance_flags = Dm.bitor(particle_holder.appearance_flags, RESET_TRANSFORM);
         _addtimer(Dm.@new<datum_callback>(this, nameof(create_spores), victim), MUSHROOM_SPORE_COOLDOWN, file: "code/modules/mob/living/carbon/human/species_types/mushpeople.dm", line: 86);
     }
 
@@ -83,6 +83,7 @@ public partial class obj_item_organ_mushroom_cap : obj_item_organ
         if (QDELETED(victim))
             return; //can't leave more spores if there's no spores to spore
 
+        victim.remove_shared_particles(typeof(particles_pollen_mushroom));
         victim.visible_message(span_notice(I18n.T("Mushrooms sprout up around [].", victim)), ignored_mobs: Dm.list(victim));
         Dm.@new<obj_structure_glowshroom_brownshroom>(get_turf(victim));
     }

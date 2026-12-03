@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Engineering E15 (plumbing): the whole file but add_context (live-partial, screentips). The var block is generated (D111).
+// Engineering E15 (plumbing): the whole file. The var block is generated (D111).
 
 ///modified IV that can be anchored and takes plumbing in- and output
 // tg: code/modules/plumbing/plumbers/iv_drip.dm:2
@@ -40,7 +40,15 @@ public partial class obj_machinery_iv_drip_plumbing : obj_machinery_iv_drip
         return NONE;
     }
 
-    // tg: code/modules/plumbing/plumbers/iv_drip.dm:25  add_context: live-partial (screentips).
+    // tg: code/modules/plumbing/plumbers/iv_drip.dm:25
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (held_item == null || !Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+            return dot;
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
 
     // tg: code/modules/plumbing/plumbers/iv_drip.dm:32
     public override async DmTask<object> plunger_act(obj_item_plunger attacking_plunger = null, mob_living user = null, object reinforced = null)

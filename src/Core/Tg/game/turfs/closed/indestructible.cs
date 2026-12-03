@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL: only the base type /turf/closed/indestructible (the toy wall) translated: its var overrides (W4.0 contracts,
 // rules 10.2) and its procs (:11-23, package B, wave 4); the subtypes of indestructible.dm (:25-409) come with the map
-// (M3). Gaps BR1 (D339): the dense rock's Initialize (:268).
+// (M3). Gaps BR1 (D339): the dense rock's Initialize (:268); the domains' plastitanium windows (:225).
 
 // tg: code/game/turfs/closed/indestructible.dm:1
 [DmPath("/turf/closed/indestructible")]
@@ -68,6 +68,20 @@ public partial class turf_closed_indestructible_rock : turf_closed_indestructibl
     {
         object dot = base.Initialize(mapload, __extra);
         add_large_wall_overlay(Dm.resource("icons/turf/mining.dmi"), wall_icon_state);
+        return dot;
+    }
+}
+
+// The plastitanium windows of the virtual domains (the abductor ship): a grille and plating drawn under the glass
+// tg: code/game/turfs/closed/indestructible.dm:215
+public partial class turf_closed_indestructible_opsglass : turf_closed_indestructible
+{
+    // tg: code/game/turfs/closed/indestructible.dm:225
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Dm.append(underlays, mutable_appearance(Dm.resource("icons/obj/structures.dmi"), "grille", layer - 0.01f, this));
+        Dm.append(underlays, mutable_appearance(Dm.resource("icons/turf/floors.dmi"), "plating", layer - 0.02f, this));
         return dot;
     }
 }

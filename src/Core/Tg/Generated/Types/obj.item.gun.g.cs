@@ -1107,9 +1107,9 @@ public partial class obj_item_gun_ballistic_rifle_boltaction_presawn : obj_item_
     }
 }
 
-// tg: code/modules/projectiles/guns/ballistic/rifle.dm:135
-[DmPath("/obj/item/gun/ballistic/rifle/boltaction/harpoon"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_rifle_boltaction_harpoon : obj_item_gun_ballistic_rifle_boltaction
+// tg: code/modules/projectiles/guns/ballistic/rifle.dm:135 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/rifle/boltaction/harpoon")]
+public partial class obj_item_gun_ballistic_rifle_boltaction_harpoon
 {
     // tg: code/modules/projectiles/guns/ballistic/rifle.dm:135
     public obj_item_gun_ballistic_rifle_boltaction_harpoon()
@@ -2050,9 +2050,9 @@ public partial class obj_item_gun_ballistic_automatic_pistol_clandestine
     }
 }
 
-// tg: code/modules/projectiles/guns/ballistic/pistol.dm:75
-[DmPath("/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gun_ballistic_automatic_pistol_clandestine_fisher : obj_item_gun_ballistic_automatic_pistol_clandestine
+// tg: code/modules/projectiles/guns/ballistic/pistol.dm:75 (the var block of a hand-written class)
+[DmPath("/obj/item/gun/ballistic/automatic/pistol/clandestine/fisher")]
+public partial class obj_item_gun_ballistic_automatic_pistol_clandestine_fisher
 {
     public obj_item_gun_energy_recharge_fisher underbarrel; // tg: code/modules/projectiles/guns/ballistic/pistol.dm:83
 

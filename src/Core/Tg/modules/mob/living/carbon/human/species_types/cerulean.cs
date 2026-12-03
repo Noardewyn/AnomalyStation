@@ -126,8 +126,7 @@ public partial class datum_species_human_cerulean : datum_species_human
             return;
         if (!istype(job, typeof(datum_job)))
             return;
-        // cerulean.put_in_wheelchair(): the wheelchair waits on the rideable vehicles (live-partial.txt, D349)
-        Dm.Deferred("code/modules/mob/living/carbon/human/species_types/cerulean.dm:131", "pre_equip_species_outfit: put_in_wheelchair, the wheelchair is not translated");
+        await cerulean.put_in_wheelchair();
     }
 
     /// gives a 'necessary for life' device to Ceruleans with gills

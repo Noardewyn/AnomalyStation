@@ -174,11 +174,10 @@ public class PortedTgTests
     }
 
     [Fact]
-    public void DoorClickFirstHalf()
+    public void DoorClick()
     {
-        // tg: code/modules/unit_tests/interaction_door.dm door_click, up to the click: `door.open()` ("this sleeps we just have to
-        // cope"), then not operating and not dense. CUT: click_wrapper(tider, get_turf(door)) and the check that the airlock is
-        // closing (datum/component/redirect_attack_hand_from_turf, clicks: M4a; the component is a deferred leaf in door Initialize).
+        // tg: code/modules/unit_tests/interaction_door.dm door_click: `door.open()` ("this sleeps we just have to cope"), then not
+        // operating and not dense; a click on the turf under the open airlock closes it (redirect_attack_hand_from_turf).
         var room = T1.Room();
         var door = T1.At<obj_machinery_door_airlock_public_glass>(room, 4, 4);
         var tider = T1.Human(room, 5, 4);
@@ -189,6 +188,8 @@ public class PortedTgTests
             Assert.False(Dm.truthy(door.operating), "Airlock was operating after being opened.");
             Assert.False(Dm.truthy(door.density), "Airlock was not open after being opened.");
         });
+        room.In(() => Waiting.Detach(Anomaly.Core.Tests.Tg.UnitTests.TgClicks.click_wrapper(tider, get_turf(door))));
+        room.In(() => Assert.True(Dm.truthy(door.operating), "Airlock was not closing after clicking the turf below, as per /datum/component/redirect_attack_hand_from_turf."));
         T1.NoRuntimes(room);
     }
 

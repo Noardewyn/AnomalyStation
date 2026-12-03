@@ -358,11 +358,16 @@ public partial class obj_item_slimepotion_sentience : obj_item_slimepotion
     // tg: code/modules/research/xenobiology/xenobiology.dm:750
     public override object Initialize(object mapload = null, params object[] __extra)
     {
-        // register_context(): the context tips (D264)
+        register_context();
         return base.Initialize(mapload, __extra);
     }
 
-    // tg: code/modules/research/xenobiology/xenobiology.dm:754  add_context: the context tips (D264)
+    // tg: code/modules/research/xenobiology/xenobiology.dm:753
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Set potion offer reason");
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
 
     // tg: code/modules/research/xenobiology/xenobiology.dm:758
     public override async DmTask<object> click_alt(mob user = null, params object[] __extra)

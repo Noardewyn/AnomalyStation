@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (D358, the admin tools campaign): Reload Admins. The file's other verbs come in the campaign's slices.
+// PARTIAL (D362, the admin tools campaign): Reload Admins. The file's other verbs come in the campaign's slices.
 
 // tg: code/modules/admin/verbs/diagnostics.dm:66  ADMIN_VERB(reload_admins, R_NONE, "Reload Admins", "Reloads all admins from the database.", ADMIN_CATEGORY_MAIN)
 public partial class datum_admin_verb_reload_admins : datum_admin_verb

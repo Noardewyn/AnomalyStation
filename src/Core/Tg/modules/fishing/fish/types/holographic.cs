@@ -26,9 +26,8 @@ public partial class obj_item_fish_holo : obj_item_fish
             _addtimer(Dm.@new<datum_callback>(this, nameof(set_status), FISH_DEAD), 1 * MINUTES, file: "code/modules/fishing/fish/types/holographic.dm", line: 26);
             return dot;
         }
-        // holo_area.linked.add_to_spawned(src): the holodeck computer's spawned list, which derezzes the fish with the program,
-        // comes with the holodeck
-        Dm.Deferred("code/modules/fishing/fish/types/holographic.dm:28", "Initialize: the holodeck computer's add_to_spawned (the holodeck)");
+        // the holodeck computer's spawned list derezzes the fish with the program (tg runtimes on a holodeck area with no computer)
+        holo_area.linked?.add_to_spawned(this);
         return dot;
     }
 
@@ -61,8 +60,7 @@ public partial class obj_item_fish_holo : obj_item_fish
             await user.dust(just_ash: TRUE, drop_items: TRUE);
             return MANUAL_SUICIDE;
         }
-        // holo_area.linked.add_to_spawned(user) // oh no: the holodeck computer's spawned list comes with the holodeck
-        Dm.Deferred("code/modules/fishing/fish/types/holographic.dm:45", "suicide_act: the holodeck computer's add_to_spawned of the user (the holodeck)");
+        holo_area.linked?.add_to_spawned(user); // oh no
         return MANUAL_SUICIDE_NONLETHAL;
     }
 }

@@ -14,7 +14,7 @@ namespace Anomaly.Server.Tests.Integration;
 /// entries and the port's extras it lists every click the thing's class handles (HintExtras.Clicks) by the click's name, as entries that are no
 /// click (the crosshair's prompt keeps listing only tg's lines), and a pick (a ContextPick of the label, as the scene sends an Extra) is tg's
 /// click on the thing; the thing's tg verbs come the same way (a pick is tg's verb call). The reagent grinder: its left click is tg's radial
-/// (ui_interact), its right click takes the beaker out. A closet: tg's own lines keep their labels (no plain twin), beside the wheel's Pull and no
+/// (ui_interact), its right click, named by tg's context "Remove beaker", takes the beaker out. A closet: tg's own lines keep their labels (no plain twin), beside the wheel's Pull and no
 /// Ctrl-click; its verb Toggle Open, a stub here, is not offered; one entry per action.
 /// </summary>
 public class WorldWheelRadialGameplayTests
@@ -77,10 +77,12 @@ public class WorldWheelRadialGameplayTests
         int runtimes = w.World.RuntimeErrorCount;
 
         (ContextHintsMessage hints, List<RadialEntry> wheel) = Wheel(w, alice, grinder);
+        // tg's context (reagentgrinder.dm:50) names the empty hand's right click "Remove beaker" and leaves its left click unnamed
         RadialEntry left = Assert.Single(wheel, e => e.Label == "Left click");
-        RadialEntry right = Assert.Single(wheel, e => e.Label == "Right click");
+        RadialEntry right = Assert.Single(wheel, e => e.Kind == RadialKind.Hint && e.Button == ClickButton.Right && e.Modifiers == ClickModifiers.None);
         Assert.Equal(RadialKind.Extra, left.Kind);
-        Assert.Equal(RadialKind.Extra, right.Kind);
+        Assert.Equal("Remove beaker", right.Label);
+        Assert.DoesNotContain(wheel, e => e.Label == "Right click"); // tg's line, no plain twin
         AssertOneEntryEach(wheel);
         // the crosshair's prompt lists only tg's own lines, not the wheel's clicks
         Assert.DoesNotContain(KeyChips.Prompts(hints, KeyBindings.Defaults()), l => l.Text is "Left click" or "Right click");
@@ -94,9 +96,9 @@ public class WorldWheelRadialGameplayTests
         Assert.Contains("eject", menu.Elements.Select(e => e.Name));
         Assert.NotNull(In(w, () => grinder.beaker));
 
-        // Right click: tg's right click takes the beaker out
+        // Right click: tg's right click takes the beaker out, as the scene sends a click entry
         obj_item beaker = In(w, () => (obj_item)grinder.beaker);
-        Assert.True(alice.Session.ContextPick(On(grinder), right.Label));
+        Assert.True(alice.Session.Click(On(grinder), right.Button, right.Modifiers));
         w.Run(Second);
         Assert.Null(In(w, () => grinder.beaker));
         Assert.NotSame(grinder, In(w, () => beaker.loc));

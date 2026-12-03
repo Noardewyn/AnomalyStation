@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Silicons SI4d (D326): the whole file but the download (an image file, /datum/computer_file/image: the NanoPaint program's image files
-// are not ported). The window's pictures are the paintings' PNGs as runtime resources (protocol 79). The var block is generated.
+// Silicons SI4d (D326): the whole file, the download of a painting as an image file among it. The window's pictures are the paintings' PNGs as runtime resources (protocol 79). The var block is generated.
 
 /**
  * ## the art gallery viewer/printer!
@@ -116,7 +115,16 @@ public partial class datum_computer_file_program_portrait_printer : datum_comput
     // tg: code/modules/modular_computers/file_system/programs/portrait_printer.dm:83
     public virtual void download_painting(object selected_painting = null)
     {
-        // the painting as an image file (/datum/computer_file/image, store_file): the NanoPaint program's image files are not ported
-        Dm.Deferred("code/modules/modular_computers/file_system/programs/portrait_printer.dm:83", "download_painting: a painting as an image file (the NanoPaint image files, not ported)");
+        var chosen_portrait = Dm.locate_ref(selected_painting) as datum_painting; // locate(selected_painting) in SSpersistent_paintings.paintings
+        if (chosen_portrait == null || !Dm.@in(chosen_portrait, SSpersistent_paintings.paintings))
+            return;
+        icon portrait_icon = chosen_portrait.get_icon();
+        var image_file = Dm.@new<datum_computer_file_image>(portrait_icon, Dm.named("display_name", chosen_portrait.title), Dm.named("source_photo_or_painting", chosen_portrait));
+        if (!Dm.truthy(computer.store_file(image_file, usr)))
+        {
+            to_chat(usr, span_notice(I18n.T("Unable to download [].[].", chosen_portrait.title, image_file.filetype)));
+            return;
+        }
+        to_chat(usr, span_notice(I18n.T("Downloaded [].[].", chosen_portrait.title, image_file.filetype)));
     }
 }

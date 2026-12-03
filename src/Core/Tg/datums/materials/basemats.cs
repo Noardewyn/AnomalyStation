@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M5 slice 2 (materials and stacks): the whole file. The var blocks are generated (D111). The fishing rods' rewards are
-// translated. The combustible flooder of plasma and hot ice and mythril's fantasy component are not translated here: their
-// calls stay Dm.NotTranslated with the reason. Bananium's squeak and slip are (M10 slice F: datums/components/squeak.cs).
+// translated, and so are mythril's fantasy affixes (datums/components/fantasy/). Bananium's squeak and slip are (M10 slice F:
+// datums/components/squeak.cs).
 
 // tg: code/datums/materials/basemats.dm:2
 public partial class datum_material_iron : datum_material
@@ -342,9 +342,10 @@ public partial class datum_material_mythril : datum_material
     {
         await base.on_applied(source, mat_amount, multiplier, from_slot);
         if (isitem(source))
-            // a deferred leaf (not-translated.md section 1): nothing reads a fantasy affix, and every world that has a slot machine makes a
-            // mythril coin (slotmachine.dm:99-102)
-            Dm.Deferred("code/datums/materials/basemats.dm:541", "on_applied: AddComponent(/datum/component/fantasy) and TRAIT_INNATELY_FANTASTICAL_ITEM (the fantasy affixes)");
+        {
+            await source.AddComponent(typeof(datum_component_fantasy));
+            ADD_TRAIT(source, TRAIT_INNATELY_FANTASTICAL_ITEM, REF(this)); // DO THIS LAST OR WE WILL NEVER GET OUR BONUSES!!!
+        }
     }
 
     // tg: code/datums/materials/basemats.dm:545
@@ -352,7 +353,10 @@ public partial class datum_material_mythril : datum_material
     {
         base.on_removed(source, mat_amount, material_flags, from_slot);
         if (isitem(source))
-            Dm.Deferred("code/datums/materials/basemats.dm:547", "on_removed: REMOVE_TRAIT(TRAIT_INNATELY_FANTASTICAL_ITEM) and the fantasy component (the fantasy affixes)");
+        {
+            REMOVE_TRAIT(source, TRAIT_INNATELY_FANTASTICAL_ITEM, REF(this)); // DO THIS FIRST OR WE WILL NEVER GET OUR BONUSES DELETED!!!
+            qdel(source.GetComponent(typeof(datum_component_fantasy)));
+        }
     }
     // tg: code/datums/materials/basemats.dm:551
     public override async DmTask<object> on_accidental_mat_consumption(mob_living_carbon victim = null, obj_item source_item = null)

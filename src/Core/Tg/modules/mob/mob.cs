@@ -1409,11 +1409,7 @@ public partial class mob : atom_movable
         if (Dm.truthy(await Adjacent(A)))
             return TRUE;
         datum_dna mob_dna = has_dna() as datum_dna;
-        // mob_dna?.check_mutation(/datum/mutation/telekinesis): GAP(lead), check_mutation is not translated (genetics, M8;
-        // dna.cs) and no mob has a mutation; not called, because tgui's ui_status reaches this for every open window at a
-        // distance (M5 slice 3) and the NotTranslated stub would report there.
-        bool telekinesis__gap = false;
-        if (mob_dna != null && telekinesis__gap && tkMaxRangeCheck__local(this, A))
+        if (Dm.truthy(mob_dna?.check_mutation(typeof(datum_mutation_telekinesis))) && Dm.truthy(tkMaxRangeCheck(this, A)))
             return TRUE;
         object item_in_hand = get_active_held_item();
         if (item_in_hand is obj_item_machine_remote)
@@ -1429,19 +1425,6 @@ public partial class mob : atom_movable
         // ISINRANGE(val, min, max) (__DEFINES/maths.dm): min <= val && val <= max
         float tx = Dm.num(their_turf.x), ty = Dm.num(their_turf.y), ox = Dm.num(our_turf.x), oy = Dm.num(our_turf.y);
         return (ox - interaction_range <= tx && tx <= ox + interaction_range && oy - interaction_range <= ty && ty <= oy + interaction_range) ? TRUE : FALSE;
-    }
-
-    // tg: code/_onclick/telekinesis.dm:214 /proc/tkMaxRangeCheck (TK_MAXRANGE, telekinesis.dm:7, is 15). GAP(lead): not
-    // declared (telekinesis is M8): a local copy, as living.cs's.
-    private static bool tkMaxRangeCheck__local(mob user, atom target)
-    {
-        float d = get_dist(user, target);
-        if (d > 15)
-        {
-            user.balloon_alert(user, I18n.T("can't TK, too far!"));
-            return false;
-        }
-        return true;
     }
 
     /**

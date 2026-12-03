@@ -150,7 +150,7 @@ public partial class atom_movable : atom
         else
             RemoveElement(typeof(datum_element_light_blocking));
         // Change in opacity could change camera visibility
-        Dm.Deferred("code/modules/lighting/lighting_atom.dm:88", "set_opacity: SScameras.update_visibility(src) (security cameras and their visibility are translated in M10+)");
+        SScameras?.update_visibility(this);
         return dot;
     }
 }

@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (gaps J3, D298): the crayons, their box and the spray cans, with the Crayon window. Left: the suicide's atom colour keeps tg's filter,
 // the cyborg's spray can (no cyborgs; the palette, the spray can's colour wheel, came with silicons SI4d),
-// the coolant slapcraft, the face decal of a sprayed face. The var blocks are generated.
+// the coolant slapcraft. The var blocks are generated.
 
 /*
  * Crayons
@@ -687,14 +687,51 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddElement(/datum/element/slapcrafting, slapcraft_recipes = list(/datum/crafting_recipe/improvised_coolant)): the improvised coolant
-        Dm.Deferred("code/game/objects/items/crayons.dm:811", "Initialize: AddElement(/datum/element/slapcrafting, improvised_coolant): the slapcrafting of the improvised coolant");
-        // register_context(), register_item_context(): the context tips (screentips, not now)
+        // tg: code/game/objects/items/crayons.dm:809  var/static/list/slapcraft_recipe_list
+        DmList slapcraft_recipe_list = TgState.Current.obj_item_toy_crayon_spraycan__Initialize__slapcraft_recipe_list ??= Dm.list(typeof(datum_crafting_recipe_improvised_coolant));
+        Waiting.NoSleep(AddElement(typeof(datum_element_slapcrafting), Dm.named("slapcraft_recipes", slapcraft_recipe_list)));
+        register_context();
+        register_item_context();
         // If default crayon red colour, pick a more fun spraycan colour
         if (!Dm.truthy(paint_color))
             set_painting_tool_color(pick(Dm.list(COLOR_CRAYON_RED, COLOR_CRAYON_ORANGE, COLOR_CRAYON_YELLOW, COLOR_CRAYON_GREEN, COLOR_CRAYON_BLUE, COLOR_CRAYON_PURPLE)));
         Waiting.NoSleep(refill());
         return dot;
+    }
+
+    // tg: code/game/objects/items/crayons.dm:822
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (!Dm.truthy(Waiting.NoSleep(user.can_perform_action(this, NEED_DEXTERITY | NEED_HANDS | SILENT_ADJACENCY))))
+            return dot;
+
+        if (Dm.truthy(has_cap))
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Toggle cap");
+
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
+    // tg: code/game/objects/items/crayons.dm:833
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        object dot = base.add_item_context(source, context, target, user);
+
+        if (!Dm.truthy(Waiting.NoSleep(user.can_perform_action(this, NEED_DEXTERITY | NEED_HANDS | SILENT_ADJACENCY))))
+            return dot;
+
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Paint");
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Coat with paint");
+
+        if (isbodypart(target))
+        {
+            obj_item_bodypart limb = (obj_item_bodypart)target;
+            if (Dm.truthy(IS_ROBOTIC_LIMB(limb)))
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Restyle robotic limb");
+        }
+
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/objects/items/crayons.dm:849
@@ -722,7 +759,7 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
             set_painting_tool_color(COLOR_SILVER);
         update_appearance();
         if (Dm.truthy(actually_paints))
-            Dm.Deferred("code/game/objects/items/crayons.dm:867", "suicide_act: AddComponent(/datum/component/face_decal, ...): the sprayed face's overlay (the face decal component)");
+            await user.AddComponent(typeof(datum_component_face_decal), "spray", Dm.list(Dm.kv(EXTERNAL_ADJACENT, BODY_ADJ_LAYER)), paint_color);
         await ((datum_reagents)reagents).trans_to(user, used, volume_multiplier, transferred_by: user, methods: VAPOR);
         return OXYLOSS;
     }
@@ -800,7 +837,10 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
                 flash_color(carbon_target, flash_color: paint_color, flash_time: 40);
             }
             if (ishuman(carbon_target) && Dm.truthy(actually_paints))
-                Dm.Deferred("code/game/objects/items/crayons.dm:925", "use_on: AddComponent(/datum/component/face_decal, ...): the sprayed face's overlay (the face decal component)");
+            {
+                mob_living_carbon_human human_target = (mob_living_carbon_human)carbon_target;
+                await human_target.AddComponent(typeof(datum_component_face_decal), "spray", Dm.list(Dm.kv(EXTERNAL_ADJACENT, BODY_ADJ_LAYER)), paint_color);
+            }
             await use_charges(user, 10, FALSE);
             // var/fraction = min(1, . / reagents.maximum_volume): tg's . is null here, so the fraction is 0 (a runtime-free tg quirk, kept)
             await holder.expose(carbon_target, VAPOR, 0 * volume_multiplier);
@@ -909,7 +949,29 @@ public partial class obj_item_toy_crayon_spraycan : obj_item_toy_crayon
     {
         if (!Dm.truthy(IS_ROBOTIC_LIMB(limb)))
             return FALSE;
-        Dm.Deferred("code/game/objects/items/crayons.dm:1022", "color_limb: restyling a robotic limb by a radial menu (with the robotic limbs, J5 and P1)");
+
+        DmList skins = Dm.list();
+        // tg: var/static/list/style_list_icons
+        DmList style_list_icons = TgState.Current.obj_item_toy_crayon_spraycan__style_list_icons ??= Dm.list(
+            Dm.kv("standard", Dm.resource("icons/mob/augmentation/augments.dmi")),
+            Dm.kv("engineer", Dm.resource("icons/mob/augmentation/augments_engineer.dmi")),
+            Dm.kv("security", Dm.resource("icons/mob/augmentation/augments_security.dmi")),
+            Dm.kv("mining", Dm.resource("icons/mob/augmentation/augments_mining.dmi"))
+        );
+
+        foreach (object skin_option in Dm.each(style_list_icons))
+        {
+            image part_image = image(icon: style_list_icons[skin_option], icon_state: Dm.text("[]_[]", limb.limb_id, limb.body_zone));
+            if (Dm.truthy(limb.aux_zone)) //Hands
+                Dm.append(ref part_image.overlays, image(icon: style_list_icons[skin_option], icon_state: Dm.text("[]_[]", limb.limb_id, limb.aux_zone)));
+            Dm.append(ref skins, Dm.list(Dm.kv(Dm.text("[]", skin_option), part_image)));
+        }
+        object choice = await show_radial_menu(user, this, skins, require_near: TRUE);
+        if (Dm.truthy(choice) && Dm.truthy(await use_charges(user, 5, requires_full: FALSE)))
+        {
+            playsound(user.loc, Dm.resource("sound/effects/spray.ogg"), 5, TRUE, 5);
+            await limb.change_appearance(style_list_icons[choice], greyscale: FALSE);
+        }
         return TRUE;
     }
 
@@ -980,6 +1042,10 @@ public sealed partial class TgState
     internal regex obj_item_toy_crayon__crayon_regex;
     // tg: code/game/objects/items/crayons.dm:801
     internal DmList obj_item_toy_crayon_spraycan__direct_color_types;
+    // tg: code/game/objects/items/crayons.dm:1010  color_limb's var/static/list/style_list_icons
+    internal DmList obj_item_toy_crayon_spraycan__style_list_icons;
+    // tg: code/game/objects/items/crayons.dm:809  /obj/item/toy/crayon/spraycan/Initialize's var/static/list/slapcraft_recipe_list
+    internal DmList obj_item_toy_crayon_spraycan__Initialize__slapcraft_recipe_list;
 }
 
 // Silicons SI2 (D326): the cyborg's spraycan, which paints with its cell's charge.

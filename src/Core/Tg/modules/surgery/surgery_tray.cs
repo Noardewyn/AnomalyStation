@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps G3 (D291) had the spawner; gaps P1 (D298): the whole file. The tray and its cart: drawing a random tool by hand, the
-// tools drawn on it (the best of each kind), folding it into a tray and deploying it as a cart, taking it apart. The screentip
-// (add_context, register_context) stays a live-partial row (D264). The var blocks are generated.
+// tools drawn on it (the best of each kind), folding it into a tray and deploying it as a cart, taking it apart, and its
+// screentip. The var blocks are generated.
 
 /**
  * Surgery Trays
@@ -40,9 +40,18 @@ public partial class obj_item_surgery_tray : obj_item
         Waiting.NoSleep(AddElement(typeof(datum_element_drag_pickup)));
         Waiting.NoSleep(create_storage(storage_type: typeof(datum_storage_surgery_tray)));
         Waiting.NoSleep(populate_contents());
-        Dm.Deferred("code/modules/surgery/surgery_tray.dm:36", "Initialize: register_context(): screentip contexts (M10+)");
+        register_context();
         Waiting.NoSleep(set_tray_mode(is_portable));
         return dot;
+    }
+
+    // tg: code/modules/surgery/surgery_tray.dm:39
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        context[SCREENTIP_CONTEXT_LMB] = "Take a random tool";
+        context[SCREENTIP_CONTEXT_RMB] = "Take a specific tool";
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/surgery/surgery_tray.dm:45

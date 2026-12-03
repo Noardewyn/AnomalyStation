@@ -41,7 +41,7 @@ public partial class datum_computer_file_program_status : datum_computer_file_pr
             status_signal.data["picture_state"] = data1;
         }
 
-        frequency.post_signal(computer, status_signal); // tg passes the program (src); the port's signal source is an obj, its computer
+        frequency.post_signal(this, status_signal);
     }
 
     /**

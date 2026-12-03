@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // The whole file (M9 slice E: the PDA's modular computer): the computer item, its ID slots, its programs' start and shutdown, its
 // NTNet signal, its flashlight, its ring and alerts, its tools, its examine and screentips, its overlays and the items it takes.
 // Left out with a comment or a marked leaf: the TTS voice
-// (LateInitialize, after the core version), the photos (save_photo, photo_act: the camera), the pAI card's messenger ability (pAIs),
+// (LateInitialize, after the core version), the pAI card's messenger ability (pAIs),
 // (the printer's paper came with the paperwork, gaps S3), the computer disks (computer_disk_act and the disk eject: the
 // disks), attack_ghost's admin override (admin rights, M10), the saboteur's
 // disruption (on_saboteur: the saboteur handgun) (the security level's relevancy since gaps R4).
@@ -1146,12 +1146,8 @@ public partial class obj_item_modular_computer : obj_item
         if (tool is obj_item_stock_parts_power_store_cell new_cell)
             return await cell_act(user, new_cell);
 
-        if (tool is obj_item_photo)
-        {
-            // photo_act: scanning a photo into an image file (the camera and its photos are not ported)
-            Dm.NotTranslated("code/modules/modular_computers/computers/item/computer.dm:935", "item_interaction: photo_act, a photo scanned into an image file (the camera, after the core version)");
-            return ITEM_INTERACT_BLOCKING;
-        }
+        if (tool is obj_item_photo scanned_photo)
+            return photo_act(user, scanned_photo);
 
         // Check if any Applications need our item
         foreach (datum_computer_file item_holding_app in Dm.each<datum_computer_file>(stored_files))
@@ -1216,8 +1212,21 @@ public partial class obj_item_modular_computer : obj_item
         return ITEM_INTERACT_SUCCESS;
     }
 
-    // tg: code/modules/modular_computers/computers/item/computer.dm:985  photo_act: the camera's photos are not ported (item_interaction
-    // marks them)
+    // tg: code/modules/modular_computers/computers/item/computer.dm:985
+    public virtual object photo_act(mob user = null, obj_item_photo scanned_photo = null)
+    {
+        datum_picture source_picture = scanned_photo.picture;
+        // new /datum/computer_file/image(source_picture.picture_image, display_name = source_picture.picture_name, source_photo_or_painting =
+        // source_picture): the file waits for an image still being rendered (DV843)
+        datum_computer_file_image image_file = datum_computer_file_image.dm_of_picture(source_picture, source_picture);
+        if (!Dm.truthy(store_file(image_file, user)))
+        {
+            balloon_alert(user, I18n.T("no space!"));
+            return ITEM_INTERACT_BLOCKING;
+        }
+        balloon_alert(user, I18n.T("photo scanned"));
+        return ITEM_INTERACT_SUCCESS;
+    }
 
     // tg: code/modules/modular_computers/computers/item/computer.dm:1023  (syndicate G3d, D316: the PDA disks)
     public virtual async DmTask<object> computer_disk_act(mob user = null, obj_item_disk_computer disk = null)

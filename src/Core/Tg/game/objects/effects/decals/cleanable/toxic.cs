@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI1c, D326: industrial waste's sludge). Its particles are deferred leaves (a client visual not drawn
-// yet). The var block is generated (D111).
+// The whole file (silicons SI1c, D326: industrial waste's sludge), with its bubbling particles (the client draws them, DV687). The var
+// block is generated (D111).
 
 // tg: code/game/objects/effects/decals/cleanable/toxic.dm:3
 public partial class obj_effect_decal_cleanable_greenglow_waste : obj_effect_decal_cleanable_greenglow
@@ -35,7 +35,7 @@ public partial class obj_effect_decal_cleanable_greenglow_waste : obj_effect_dec
     public override object Destroy(float? force = null)
     {
         QDEL_NULL(ref bubbling_audio);
-        // remove_shared_particles(/particles/acid/toxic): particles (a client visual) are not drawn yet
+        remove_shared_particles(typeof(particles_acid_toxic));
         return base.Destroy(force);
     }
 
@@ -58,8 +58,7 @@ public partial class obj_effect_decal_cleanable_greenglow_waste : obj_effect_dec
         dissolve_timer = _addtimer(Dm.@new<datum_callback>(this, nameof(dissolve_floor)), dissolve_clock.Value, Dm.bitor(TIMER_STOPPABLE, TIMER_DELETE_ME), file: "code/game/objects/effects/decals/cleanable/toxic.dm", line: 48);
         active = TRUE;
         update_appearance();
-        // add_shared_particles(/particles/acid/toxic): particles (a client visual) are not drawn yet
-        Dm.Deferred("code/game/objects/effects/decals/cleanable/toxic.dm:50", "pre_dissolve: the toxic acid particles (add_shared_particles, a client visual) (M10+)");
+        add_shared_particles(typeof(particles_acid_toxic));
     }
 
     // tg: code/game/objects/effects/decals/cleanable/toxic.dm:52
@@ -77,7 +76,7 @@ public partial class obj_effect_decal_cleanable_greenglow_waste : obj_effect_dec
         bubbling_audio?.stop();
         active = TRUE;
         update_appearance();
-        // remove_shared_particles(/particles/acid/toxic): particles (a client visual) are not drawn yet
+        remove_shared_particles(typeof(particles_acid_toxic));
     }
 
     // tg: code/game/objects/effects/decals/cleanable/toxic.dm:67

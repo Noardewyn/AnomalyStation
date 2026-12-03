@@ -89,6 +89,30 @@ the client draws meanwhile.
   destination sign and platform indicator, the local and central controllers, the power rectifier and the crossing signal. Done
   (`machines/required_models/tram_*`): each shows tg's state or overlays (screens, status lights, signal aspects). The call button's cover and
   the local controller's door swing open on their hinges while tg shows them open.
+- **Wheelchairs** (`vehicles/wheelchair.dm`, `motorized_wheelchair.dm`, `icons/mob/rideables/vehicles.dmi` states `wheelchair`,
+  `gold_wheelchair`, `motorized_wheelchair`, `motorized_wheelchair_fast`, their `_overlay` armrests, `wheelchair_folded`,
+  `wheelchair_folded_gold`, `wheelchair_bell`, `chair_ttv*`, `motor_chair_ttv*`): the hand-pushed chair with its big wheels, the gold one,
+  the motorized one with its motor block and the faster look of better servos; the rider sits in it (tg's rider offset 2 px up), the
+  armrests over his legs; a desk bell on the handle and a TTV's two tanks on the frame when attached; the folded chair as a carried
+  item. Meanwhile the client draws tg's sprites with their overlays.
+- **Scooter and skateboards** (`vehicles/scooter.dm`, `items/skateboards.dm`, `icons/mob/rideables/vehicles.dmi` states `scooter`,
+  `scooter_frame`, `skateboard`, `skateboard2`, `hoverboard_red`, `hoverboard_nt`, `hoverboard_holy`, their `-grind` states and the
+  `_held` items): the kick scooter with its handlebar column, the battered board, the EightO pro board, the retro hoverboard (red, the
+  NanoTrasen Board of Directors, the holy one with its "J.C." underside), each as a board lying on the floor and the same board held
+  in hand; the grind state slides the board along a table's edge with sparks. The rider stands on the deck (tg's offset 5 px up; 2 px
+  on the scooter) and jumps a short hop with it on an ollie or kickflip (tg's 6 px `pixel_z` animation). Meanwhile the client draws
+  tg's sprites.
+- **Wheelys, roller skates and ski shoes** (`shoes/wheelys.dm`, `large-worn-icons/64x64/feet.dmi` states `wheelys`, `wheelys-on`,
+  `rollerskates`, `rollerskates-on`, `skishoes`, `skishoes-on`): the worn shoes with their wheels, skates or skis popped out while
+  their wearer rolls on them (the vehicle itself is invisible, tg's `icon_state = null`). Meanwhile the client draws tg's worn sprites.
+- **Bicycle, speedbike and golf cart** (`vehicles/bicycle.dm`, `speedbike.dm`, `cars/golfcart/`; `icons/mob/rideables/vehicles.dmi`
+  `bicycle`, `icons/obj/toys/bike.dmi` `speedbike_blue`, `speedbike_red`, `cover_blue`, `cover_red`,
+  `icons/obj/toys/golfcart_split.dmi` and `golfcart_hotrod_split.dmi` `front`, `rear`, `lower`, `floor`, `roof`, `hood`,
+  `rear_hitbox_*`, `parts_kit`, the key): the bicycle (browned when a zap fries it), the rider pedalling 4 px up; the low hover
+  speedbike, two tiles long, its canopy closing over the rider and a trail left behind; the golf cart, a two-tile cart with a
+  roofed front seat and an open cargo bed behind it (one crate, dispenser, flatpack cart, machine or potted plant on it, or two
+  standing passengers, one lying), its hood that opens on the battery or the V8, and the hotrod variant with the engine showing; the
+  flat-packed parts kit. Meanwhile the client draws tg's split sprites, each part at its tg pixel offset.
 
 ## Cargo
 
@@ -111,6 +135,9 @@ the client draws meanwhile.
   Meanwhile the client draws tg's sprite upright and the vines as beams.
 - **Venus human trap** (`/mob/living/basic/venus_human_trap`, state `venus_human_trap`): the man-eating plant the bud bears, a mob.
   Meanwhile the client draws tg's sprite as a standing picture.
+- **Walking pine tree** (leftovers LO13, `basic/tree.dm` `/mob/living/basic/tree`, `icons/obj/fluff/flora/pinetrees.dmi` state `pine_1`):
+  a hydroponics tray's mutation and a gold slime's hostile spawn, the pine tree's model as a mob that walks and bites (its trunk as
+  legs, its crown leaning in to bite). Meanwhile the client draws tg's sprite as a standing picture.
 - **Trees** (gaps ST1, `structures/flora.dm` `/obj/structure/flora/tree`): dense trees a player walks around and chops down, one model
   per look: the pine trees (`icons/obj/fluff/flora/pinetrees.dmi` `pine_1`-`pine_3`, 64x96), the decorated Christmas tree (`pine_c`) and
   the one with presents under it (`pinepresents`), the dead trees (`deadtrees.dmi` `tree_1`-`tree_6`, 64x64), the jungle trees
@@ -190,10 +217,14 @@ the client draws meanwhile.
   catalog has no part for them. Meanwhile the client draws tg's flicks as pictures on the machine. (The printing states `protolathe_n`,
   `autolathe_n` and `circuit_imprinter_ani` play on the models' live bodies.)
 
-- **Nebula shielders** (gaps R2, waiting with the Radioactive Nebula station trait, `game/machinery/nebula_shielding.dm`): the
+- **Nebula shielders** (gaps R2; live since LO14 with the Radioactive Nebula station trait, `game/machinery/nebula_shielding.dm`): the
   radioactive nebula shielder (`icons/obj/machines/nebula_shielding.dmi` states `radioactive_shielding`, `_on`, `_open`, `_broken`; a
   64 px wide machine, `pixel_x -16`) and the emergency shielder of the care package (`icons/obj/machines/engine/other.dmi` state
-  `portgen1_1`). Not needed until the nebula's system is ported (not-translated.md section 184).
+  `portgen1_1`). Needed now: an admin can force the trait, and it rolls at random when weighted. Until then the client draws tg's sprites.
+- **Mail sorter** (LO14, `modules/vending/mail.dm`, `icons/obj/machines/mailsorter.dmi` states `mailsorter`, `-off`, `-broken`, the
+  status lights `idle`, `sorting`, `yes`, `no` and `panel` as overlays, the output arrow from the airlock overlays): a large mail
+  sorting cabinet with an intake slot and a front light panel; Meta does not map it, it is built from its board. Until then the client
+  draws tg's sprites.
 - **Digital clock** (gaps DC1, `machinery/digital_clock.dm`, `icons/obj/digital_clock.dmi` state `digital_clock_base` with the digit
   overlays `+0` to `+9` and `+separator` at tg's offsets): a slim wall-mounted display with four blue seven-segment digits and a
   colon, lit blue, dark when broken or unpowered. Meanwhile the client draws tg's sprite and digits on the wall.
@@ -215,6 +246,14 @@ the client draws meanwhile.
 - **Library consoles** (gaps LB1, `library/lib_machines.dm`, `icons/obj/machines/computer.dmi` state `oldcomp` with the `library`
   screen): the visitor console and the book management console. Meanwhile both are drawn by the old library computer's model
   (`station_props/station_equipment/library_console.glb`), as the admins' console is.
+
+- **Sleeper** (LO27, `game/machinery/sleepers.dm`, `icons/obj/machines/sleeper.dmi` states `sleeper`, `sleeper-open`, `sleeper-o` and
+  the `sleeper-anim` flick; the old pod's `oldpod`, `oldpod-open`, `oldpod-o`, `oldpod-anim` and the party pod's `partypod`,
+  `partypod-open`, `partypod-o`, `partypod-anim`): a body-length medical pod whose glass canopy shuts over the patient lying inside and
+  lifts to let him out, its maintenance panel open on `-o`; the old pod is a worn, rusty one and the party pod a gaudy one. Meanwhile
+  the closed pods and both variants are tg's sprites standing on the tile, and the open sleeper (`sleeper-open`) is drawn by the damaged
+  cryo exhibit model of the showcase (the catalog's `old_sleeper_exhibit`), so the base sleeper changes from a sprite to a model as its
+  door opens. The syndicate sleeper (`sleeper_s*`) has its model.
 
 ## Security
 
@@ -292,6 +331,26 @@ These are images only the patient sees (tg's client images, `override` on an inv
   Meanwhile the client draws tg's sprite in 2D.
 - **Changeling egg** (gaps K1, `antagonists/changeling/headslug_eggs.dm`, the organ's `innards` sprite): the twitching egg a headslug
   plants in a corpse, an organ seen when it is taken out. Meanwhile the client draws tg's sprite in 2D.
+
+- **Supermatter theft tools** (the traitors' steal targets, `tools/theft_tools.dm`, `icons/obj/antags/syndicate_tools.dmi`): the
+  glowing supermatter sliver (`supermatter_sliver`, its pulse `supermatter_sliver_pulse`), the supermatter bin (`core_container_empty`,
+  `_loaded`, `_sealed`), the supermatter scalpel (`supermatter_scalpel`) and the extraction tongs, empty and holding the sliver
+  (`supermatter_tongs`, `_loaded`, with their inhands). Meanwhile the client draws tg's sprites in 2D.
+- **SyndiCard** (`devices/aicard_evil.dm`, `icons/obj/aicards.dmi`): the operatives' red intelliCard (`syndicard`) with its face
+  (`syndicard-full`, `-404`) and indicator (`-on`, `-off`) screens, and the AI upgrade data chip. Meanwhile the client draws tg's
+  sprites in 2D.
+- **CRAB-17** (`items/crab17.dm`, `icons/obj/machines/money_machine.dmi`, `money_machine_64.dmi`): the space-coin market machine
+  (`bogdanoff`) with its parts that open and unfold as it lands (`flaps`, `hatch`, `legs_retracted`, `legs_extending`,
+  `legs_extended`, `legs`), its screen (`screen`, `screen_lines`, `text`) and the hologram and holosign floating above it; the falling
+  pod (`missile_blur`); the suspicious phone (`icons/obj/antags/syndicate_tools.dmi`, `suspiciousphone`). The landing zone's target
+  circle stays a decal. Meanwhile the client draws tg's sprites in 2D.
+- **Collar bomb** (`neck/collar_bomb.dm`): the collar, held and worn on the neck (`icons/obj/clothing/neck.dmi` and
+  `icons/mob/clothing/neck.dmi`, `collar_bomb`), and its big yellow button (`icons/obj/devices/assemblies.dmi`, `bigyellow`).
+  Meanwhile the client draws tg's sprites in 2D.
+- **Infected AI module** (`AI_modules/hacked.dm:27`, `icons/obj/devices/circuitry_n_data.dmi` `std_mod` with its `damaged` overlay
+  once used): the virus board a traitor plugs into an AI core. Meanwhile the client draws tg's sprite in 2D.
+- **Drone camogear** (`chameleon/generic_chameleon_clothing.dm:159`, `:250`): the snowflake drone's holographic hat and mask; each
+  takes the look of a chosen hat or mask, so it needs those models with a hologram shader on the drone's head. Meanwhile tg's sprites.
 
 ## Xenomorphs
 
@@ -479,6 +538,12 @@ sprite, a standing picture turned by its `dir`, until its model exists.
 - **Fishing toolbox and ammo boxes** (gaps SR1, `toolboxes/fishing.dm`, `toolboxes/weapons.dm`, `icons/obj/storage/toolbox.dmi` states
   `teal`, `ammobox`): the teal fishing tackle box and the military ammo can. Meanwhile the client draws tg's sprites (the other
   toolboxes' models are not made yet either).
+- **The living duffel bag** (leftovers LO19, `storage/dufflebags.dm:110`, `icons/obj/storage/backpack.dmi` and the worn
+  `icons/mob/clothing/back/backpack.dmi` state `duffel-curse`): the clown's cursed duffel bag with its teeth, on the floor and on a back.
+  Meanwhile the client draws tg's sprites.
+- **The Easter basket's eggs** (leftovers LO19, `storage/subtypes/others/misc.dm:121`, `icons/obj/storage/basket.dmi` overlays
+  `basket-grass` and `basket-egg0` to `basket-egg5`): the grass and up to five eggs in the wicker basket. Meanwhile the client draws
+  tg's overlays on the basket's sprite.
 
 ## Clothing leftovers
 
@@ -514,6 +579,9 @@ sprite, a standing picture turned by its `dir`, until its model exists.
 - **Melee weapons** (gaps WP1: `chainsaw.dm` `chainsaw` on and off, `chainsawdual`, the doomslayer's; `sabre.dm` `sabre`, the parsnip sabre; `katana.dm`; `chainofcommand.dm`; `baseball_bat.dm` `baseball_bat`, `baseball_bat_metal`, `baseball_bat_home`, `baseball_bat_brit`; `high_frequency_blade.dm`; `supermatter_sword.dm`; the stunsword, teleprods and nunchaku of `baton.dm`): Meanwhile tg's held sprites in 2D.
 - **Shields** (gaps WP1, `shields.dm`: the strobe shield `flashshield`, in hand `flashshield_flash` when it flashes, the ballistic shield `ballistic`): Meanwhile tg's sprites in 2D.
 - **Canes** (gaps WP1, `items/tools/medical/cane.dm`: `cane`, `stick`, the crutches `crutch_med` and `crutch_wood`, the white cane `cane_white` folded and extended): Meanwhile tg's sprites in 2D.
+- **The spess knife** (leftovers LO19, `tools/spess_knife.dm`, `icons/obj/tools.dmi` states `spess_knife`, `spess_knife_knife`,
+  `spess_knife_screwdriver`, `spess_knife_cutters` and the slips' `_wrench`, `_shovel`, `_saw`, `_rollingpin`; inhands `spess_knife`
+  and `spess_knife_unfolded`): a folding multi-tool, folded and with each tool out. Meanwhile the client draws tg's sprites.
 
 ## Toys
 
@@ -540,6 +608,15 @@ sprite, a standing picture turned by its `dir`, until its model exists.
 
 ## Structures' leftovers and the mines
 
+- **The meateor's fluff** (LO20, `spaceruin_code/meateor.dm`, `meteor_heart/meteor_eyeball.dm`, `icons/mob/simple/meteor_heart.dmi`
+  states `eyeball` with its `eyeball_blink` flick, `eggs`, `flesh_pod`, `flesh_pod_open`): a beady eyeball growing from a fleshy floor
+  (it lights the tiles round it soft yellow and blinks every 10 to 30 seconds), a clutch of meaty egg-shaped nodes and a quivering
+  flesh pod, whole or hollowed out. Meanwhile the client draws tg's sprites.
+- **The signpost** (LO20, `awaymissions/signpost.dm`, `icons/obj/fluff/general.dmi` `signpost`): a wooden post with arrow boards, lit
+  softly round its tile (the void's has no collision). Meanwhile tg's sprite.
+- **The claw hammer** (LO20, `tools/engineering/crowbar.dm:74`, `icons/obj/weapons/hammer.dmi` `clawhammer`, in-hands in
+  `hammers_lefthand.dmi`/`hammers_righthand.dmi`): a wooden-handled hammer with a pry claw at the back of its head. Meanwhile tg's
+  sprites (the crowbar's held model may serve).
 - **Landmines** (gaps ST5, `effects/mines.dm`, `icons/obj/weapons/grenade.dmi` states `landmine` and `landmine-inactive`, and the mine
   spawner `landmine_spawner`): a flat pressure-plate mine lying on the floor, its light off while it arms (the capspawn mine glows red
   once armed). Meanwhile the client draws tg's sprites flat on the floor.
@@ -623,6 +700,9 @@ sprite, a standing picture turned by its `dir`, until its model exists.
   `foamcrossbow` and the toy shotgun; the magazines' `smg9mm-full`, `smg9mm-empty`, `c20r45-toy` and `c20r45-riot-base` with their
   `c20r45-foam-<colour>-<n>` darts, `a7mm-<n>`): bright plastic foam guns, the darts shown in the magazine. Meanwhile tg's sprites.
 - **Rounds** (gaps GU1, the harpoon, the healium rod `rod_healium`, the .310 casing): Meanwhile tg's sprites.
+- **The syndicate's last guns** (LO23, `guns/ballistic/rifle.dm:134`, `pistol.dm:74`, `icons/obj/weapons/guns/ballistic.dmi` states
+  `speargun` (the ballistic harpoon gun, with its inhands and back sprite) and `pistol_evil_fisher` (the Ansem/SC with its integral
+  suppressor and the underbarrel disruptor)), the bioterror shotgun dart and the ball of ants (`trashball`). Meanwhile tg's sprites.
 - **Firing pins** (gaps GU1, `pins.dm`, `icons/obj/devices/gunmod.dmi` `firing_pin_dna`, `firing_pin_explorer`, the gold-tinted paywall
   pin): small parts in the hand. Meanwhile tg's sprites.
 - **Energy projectiles** (gaps GU1, `icons/obj/weapons/guns/projectiles.dmi` `scatterlaser` (scaled as it flies), `flare`, `u_laser`,
@@ -819,6 +899,16 @@ dye: a greyscale model tinted at run time).
 - **Cerulean body and tail** (gaps SP2c, `icons/mob/human/species/cerulean/cerulean_tails.dmi`: `default`, `skeleton`, `abyss_*`): the
   oversized fish tail that replaces the legs (a wide, tall, two-layer model behind and beside the torso, in the fish tail colour), the
   aquatic frills, and the abyss variant's translucent skeleton with its glow. Meanwhile tg's sprites.
+
+- **Golem shells** (LO16, `icons/mob/shells.dmi` `shell_unfinished`, `shell_complete`): the incomplete golem body an
+  autolathe prints (a bulky, rough stone torso and limbs) and the finished, lifeless shell a ghost takes (a whole standing
+  golem figure). Meanwhile tg's sprites.
+- **Golem hand items** (LO16, `icons/mob/inhands/golem_*hand.dmi` `gibtonite_hand`, `bluespace_hand`): the stone fist
+  closed around a glowing gibtonite ore, and the hand held up with a bluespace knot of light. Meanwhile tg's sprites.
+- **Oozes** (LO16, `icons/mob/vatgrowing.dmi` `gelatinous`, `grapes` and their `_dead` states): the gelatinous cube (a
+  wobbling translucent green cube that shows what it swallowed) and the Sholean grapes (a cluster of purple gel spheres),
+  with their collapsed corpses; the gel cocoon (`icons/obj/science/vatgrowing.dmi` `gel_cocoon`, a person-sized gel pod) and
+  the mending globule (`globule`, a small green gel drop). Meanwhile tg's sprites.
 
 ## Medicines and toxins
 - **Ice block** (gaps RG2, `xenobiology/crossbreeding/_misc.dm:127`, `icons/obj/science/slimecrossing.dmi` state `frozen`): a man-high
@@ -1278,3 +1368,13 @@ the kits' in `supplies.dmi`). Meanwhile tg's sprites, with the fish drawn into t
   `frame-monkey`, `frame-fruit`, `frame-rat`, `frame-ratvar`): a flat wall frame that shows the framed photo's picture (its small icon)
   or a portrait; MetaStation has five. Meanwhile the client draws tg's sprite in 2D on the wall.
 
+
+## The chaplain's null rod forms
+The null rod's forms (leftovers LO11, `jobs/job_types/chaplain/chaplain_nullrod.dm`), drawn as tg's 2D sprites until their models exist:
+- **The forms** (`icons/obj/weapons/sword.dmi`, `hammer.dmi`, `staff.dmi`, `chainsaw.dmi`, `khopesh.dmi`, `whip.dmi`, `spear.dmi` and the
+  rest; 33 forms): claymores and blades, war hammers, staves and canes, the chainsaw hand (mounted on the arm, `mounted_` in-hand
+  states), the armblade and tentacle, the whip, the fedora, the pitchfork and spear; a generic weapon model of each kind serves.
+- **The vorpal scythe** (`chaplain_vorpal_scythe.dm`, `icons/obj/weapons/staff.dmi` `vorpalscythe`, 64x64 in-hands): a long black
+  scythe with a pale green edge, conjured from the arm.
+- **The psychic forcefield** (`effects/forcefields.dm:90`, `icons/effects/effects.dmi` `psychic`): a translucent violet wall of
+  psychic energy, one tile wide, that fades in ten seconds.

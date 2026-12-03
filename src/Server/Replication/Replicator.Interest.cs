@@ -253,6 +253,7 @@ public sealed partial class Replicator
         private int _eyeChunk = int.MinValue, _eyeArea = int.MinValue;
         private int _eyeX, _eyeY, _eyeZ;
         private long _roomsSeen = -1;
+        private int _farTiles = -1; // the far radius the sets were last made with (it grows while the view is zoomed, D361)
         private float _seeWas = float.NaN, _see;
         private long _own;
         private long _eyeMob, _eyeMobWas; // DV382: the session's client.eye when it is a mob other than its own (a camera eye)
@@ -303,7 +304,9 @@ public sealed partial class Replicator
             bool hasEye = at != null && owner._spaceBuilt && owner.InMap((int)at.x, (int)at.y, (int)at.z);
             int chunk = hasEye ? owner.ChunkOf((int)at.x, (int)at.y, (int)at.z) : int.MinValue;
             int areaNow = hasEye ? owner._tileArea[owner.CellIndex((int)at.x, (int)at.y, (int)at.z)] : int.MinValue;
-            if (full || hasEye != _hasEye || chunk != _eyeChunk || areaNow != _eyeArea || owner._roomsVersion != _roomsSeen)
+            // D361: a zoomed first-person view (a scope, binoculars, farsight) draws its fog back by the zoom: the far radius grows by as much
+            int farTiles = FarTilesFor(options.FarTiles, viewer);
+            if (full || hasEye != _hasEye || chunk != _eyeChunk || areaNow != _eyeArea || owner._roomsVersion != _roomsSeen || farTiles != _farTiles)
             {
                 (_nearWas, _near) = (_near, _nearWas);
                 (_farWas, _far) = (_far, _farWas);
@@ -314,7 +317,7 @@ public sealed partial class Replicator
                 if (hasEye)
                 {
                     int eyeZ = (int)at.z, cx = ((int)at.x - 1) / ChunkTiles, cy = ((int)at.y - 1) / ChunkTiles;
-                    int farChunks = (options.FarTiles + ChunkTiles - 1) / ChunkTiles;
+                    int farChunks = (farTiles + ChunkTiles - 1) / ChunkTiles;
                     // D325: every level of the eye's multi-z stack, seen through open space
                     for (int z = owner.StackLow(eyeZ); z <= owner.StackHigh(eyeZ); z++)
                     {
@@ -329,7 +332,7 @@ public sealed partial class Replicator
                             }
                         // P3.8: a chunk is left only past a margin, so walking to and fro over a chunk's border does not send its column again
                         Keep(owner, _near, _nearWas, z, cx, cy, options.NearChunks + options.NearLeaveChunks);
-                        Keep(owner, _far, _farWas, z, cx, cy, (options.FarTiles + options.FarLeaveTiles + ChunkTiles - 1) / ChunkTiles);
+                        Keep(owner, _far, _farWas, z, cx, cy, (farTiles + options.FarLeaveTiles + ChunkTiles - 1) / ChunkTiles);
                     }
                     Rooms(owner, areaNow, options.RoomDepth);
                     // P3.8: a room no longer seen (its door shut) is kept for RoomHoldTicks, so the door's next opening does not send it again
@@ -353,6 +356,7 @@ public sealed partial class Replicator
                 _eyeChunk = chunk;
                 _eyeArea = areaNow;
                 _roomsSeen = owner._roomsVersion;
+                _farTiles = farTiles;
             }
             if (hasEye) (_eyeX, _eyeY, _eyeZ) = ((int)at.x, (int)at.y, (int)at.z);
             if (_roomLeft.Count > 0)
@@ -551,6 +555,13 @@ public sealed partial class Replicator
                 foreach (int next in owner._portals[area].Keys)
                     if (_rooms.Add(next)) _bfs.Enqueue((next, d + 1));
             }
+        }
+
+        /// <summary>The far radius in tiles for the viewer: <paramref name="farTiles"/> times the reach of its view's zoom (ViewZoom).</summary>
+        internal static int FarTilesFor(int farTiles, mob viewer)
+        {
+            float zoom = viewer == null || viewer.gc_destroyed != null ? 1f : ViewZoom.Of(viewer);
+            return zoom <= 1f ? farTiles : (int)Math.Ceiling(farTiles * ViewZoom.Reach(zoom));
         }
 
         private bool Wanted(Replicator owner, ref Shadow s)

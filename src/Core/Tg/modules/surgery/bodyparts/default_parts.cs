@@ -342,17 +342,23 @@ public partial class obj_item_bodypart_arm : obj_item_bodypart
                 if (!IS_UNCONSCIOUS(owner))
                     to_chat(owner, span_userdanger(I18n.T("You lose control of your []!", plaintext_zone)));
                 if (Dm.truthy(held_index))
-                {
-                    // owner.dropItemToGround(owner.get_item_for_held_index(held_index)): GAP(P1): the inventory roots
-                    // (inventory.dm) are not declared; items in hands are M4a and an M2 hand holds nothing.
-                    Dm.Deferred("code/modules/surgery/bodyparts/default_parts.dm:202", "set_disabled: owner.dropItemToGround(owner.get_item_for_held_index(held_index)): dropping what the disabled hand holds (items in hands, M4a)");
-                }
+                    await owner.dropItemToGround(owner.get_item_for_held_index(held_index) as obj_item);
             }
         }
         else if (!Dm.truthy(bodypart_disabled))
             owner.set_usable_hands(owner.usable_hands + 1);
         owner.hud_used?.update_inventory_slot(ITEM_SLOT_HANDS, held_index);
         return dot;
+    }
+
+    // tg: code/modules/surgery/bodyparts/default_parts.dm:207
+    public override async DmTask<object> animate_atom_living(mob_living owner = null)
+    {
+        mob_living_basic slapper = await base.animate_atom_living(owner) as mob_living_basic;
+        slapper.attack_vis_effect = ATTACK_EFFECT_PUNCH;
+        slapper.attack_verb_continuous = "punches";
+        slapper.attack_verb_simple = "punch";
+        return slapper;
     }
 }
 
@@ -658,6 +664,16 @@ public partial class obj_item_bodypart_leg : obj_item_bodypart
         else if (!Dm.truthy(bodypart_disabled))
             await owner.set_usable_legs(owner.usable_legs + 1);
         return dot;
+    }
+
+    // tg: code/modules/surgery/bodyparts/default_parts.dm:432
+    public override async DmTask<object> animate_atom_living(mob_living owner = null)
+    {
+        mob_living_basic kicker = await base.animate_atom_living(owner) as mob_living_basic;
+        kicker.attack_vis_effect = ATTACK_EFFECT_KICK;
+        kicker.attack_verb_continuous = "kicks";
+        kicker.attack_verb_simple = "kick";
+        return kicker;
     }
 
     // tg: code/modules/surgery/bodyparts/default_parts.dm:439

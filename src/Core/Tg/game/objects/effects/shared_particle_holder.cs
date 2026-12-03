@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI2, D326: a damaged cyborg's smoke and sparks). The holders sit in vis_contents as in tg; the client
-// does not draw BYOND particles yet, so they carry no visible image.
+// The whole file (silicons SI2, D326: a damaged cyborg's smoke and sparks). The holders sit in vis_contents as in tg, so their particle
+// sets travel with the pictures of the atoms that use them and the client draws them there (DV687).
 
 // tg: code/game/objects/effects/shared_particle_holder.dm:4
 public partial class datum_controller_global_vars

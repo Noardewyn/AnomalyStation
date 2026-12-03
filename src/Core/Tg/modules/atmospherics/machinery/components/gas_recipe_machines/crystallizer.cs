@@ -43,6 +43,21 @@ public partial class obj_machinery_atmospherics_components_binary_crystallizer :
         return await base.on_deconstruction(disassembled);
     }
 
+    // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:49
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Turn []", Dm.truthy(on) ? "off" : "on");
+        if (held_item == null)
+            return CONTEXTUAL_SCREENTIP_SET;
+        object sw = held_item.tool_behaviour;
+        if (Dm.eq(sw, TOOL_SCREWDRIVER))
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+        else if (Dm.eq(sw, TOOL_WRENCH))
+            context[SCREENTIP_CONTEXT_LMB] = "Rotate";
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/atmospherics/machinery/components/gas_recipe_machines/crystallizer.dm:61
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {

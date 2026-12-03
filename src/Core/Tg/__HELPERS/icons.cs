@@ -9,13 +9,33 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only center_image (M7x slice D: the shotguns' 64x64 inhands), GrayScale and ColorTone (M7 husks: the husk's limbs, _bodyparts.dm:1488), icon_exists and BlendRGB (M5 slice 2: the materials' colours; its rgb_gradient is not in the shim) and get_icon_dimensions (M8y slice A: the buckled alert's icon), generate_icon_alpha_mask and copy_appearance_filter_overlays (syndicate campaign D316: the greenscreen display) and get_small_overlay (silicons SI2) and get_flat_human_icon (gaps B1: the imaginary friend's picture, DV440) and GetColors (gaps H2: the custom food's filling colour) translated (M2 F1: update_worn_undersuit asks whether a species' uniform file has the
+// PARTIAL: only center_image (M7x slice D: the shotguns' 64x64 inhands), GrayScale and ColorTone (M7 husks: the husk's limbs, _bodyparts.dm:1488), icon_exists and BlendRGB (M5 slice 2: the materials' colours; its rgb_gradient is not in the shim) and get_icon_dimensions (M8y slice A: the buckled alert's icon), generate_icon_alpha_mask and copy_appearance_filter_overlays (syndicate campaign D316: the greenscreen display) and get_small_overlay (silicons SI2) and get_flat_human_icon (gaps B1: the imaginary friend's picture, DV440) and GetColors (gaps H2: the custom food's filling colour) and fill_grid_from_icon (NanoPaint's PNG files, of the world's own PNGs) translated (M2 F1: update_worn_undersuit asks whether a species' uniform file has the
 // jumpsuit's state). The icon procs of the file (blending, colouring, flattening, the icon state caches,
 // the dimension lookups) render icons on the server, which the port leaves to the client (D104): they come with the
 // presentation work that needs them, or not at all.
 
 public static partial class GlobalProcs
 {
+    /**
+     * Copies the pixel colors from the passed in icon `I` to the 2d list `grid`
+     */
+    // tg: code/__HELPERS/icons.dm:1421
+    public static void fill_grid_from_icon(DmList grid, icon I)
+    {
+        float width = I.Width();
+        float height = I.Height();
+        for (int x = 1; x <= width; x++)
+        {
+            for (int y = 1; y <= height; y++)
+            {
+                object pixel = I.GetPixel(x, height + 1 - y);
+                if (Dm.length(pixel) == 7)
+                    pixel = Dm.str(pixel) + "ff";
+                ((DmList)grid[y])[x] = pixel;
+            }
+        }
+    }
+
     /**
      * Centers a (usually larger) image around the middle of the tile: offsets it so that its bottom left corner is shifted by half of the
      * size it has over a tile, so an inhand sprite of 64x64 or 96x96 stands on the holder's middle.
@@ -149,6 +169,42 @@ public static partial class GlobalProcs
 
         amount<0 or amount>1 are allowed
      */
+    /*
+        Smooth blend between RGB colors interpreted as HSV
+
+        amount=0 is the first color
+        amount=1 is the second color
+        amount=0.5 is directly between the two colors
+
+        amount<0 or amount>1 are allowed
+     */
+    // tg: code/__HELPERS/icons.dm:299
+    public static object BlendHSV(object hsv1 = null, object hsv2 = null, object amount = null)
+    {
+        // return hsv_gradient(amount, 0, hsv1, 1, hsv2, "loop"): BYOND's gradient(list(0, hsv1, 1, hsv2, "loop", space =
+        // COLORSPACE_HSV), amount) (__DEFINES/gradient.dm:4), written inline as BlendRGB does: in "loop" mode the index wraps
+        // into [0, 1), saturation, value and alpha go linearly, and the hue goes the short way round the wheel (BYOND ref
+        // /proc/gradient; flagged for the BYOND oracle like BlendRGB's wrap).
+        DmList first = Dm.rgb2num(hsv1 as string, COLORSPACE_HSV);
+        DmList second = Dm.rgb2num(hsv2 as string, COLORSPACE_HSV);
+        if (first == null || second == null)
+            return null;
+        float index = Dm.num(amount);
+        index -= MathF.Floor(index);
+        float hue1 = Dm.num(first[1]), hue2 = Dm.num(second[1]);
+        float turn = hue2 - hue1;
+        if (turn > 180) turn -= 360;
+        else if (turn < -180) turn += 360;
+        float hue = hue1 + turn * index;
+        hue -= MathF.Floor(hue / 360) * 360;
+        float Channel(int i) => Dm.num(first[i]) + (Dm.num(second[i]) - Dm.num(first[i])) * index;
+        if (Dm.length(first) < 4 && Dm.length(second) < 4)
+            return Dm.rgb(hue, Channel(2), Channel(3), space: COLORSPACE_HSV);
+        float alpha1 = Dm.length(first) >= 4 ? Dm.num(first[4]) : 255;
+        float alpha2 = Dm.length(second) >= 4 ? Dm.num(second[4]) : 255;
+        return Dm.rgb(hue, Channel(2), Channel(3), alpha1 + (alpha2 - alpha1) * index, COLORSPACE_HSV);
+    }
+
     // tg: code/__HELPERS/icons.dm:311
     public static object BlendRGB(object rgb1 = null, object rgb2 = null, object amount = null)
     {

@@ -106,30 +106,6 @@ public partial class datum_controller_subsystem_pathfinder
 // tg: code/controllers/subsystem/shuttle.dm:13
 public partial class datum_controller_subsystem_shuttle
 {
-    // tg: code/controllers/subsystem/shuttle.dm:568
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual void registerTradeBlockade(datum bad = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/shuttle.dm:568", "registerTradeBlockade: the cargo shuttle's trade blockades (the cargo console, after M10) (M10+)");
-    }
-
-    // tg: code/controllers/subsystem/shuttle.dm:572
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual void clearTradeBlockade(datum bad = null)
-    {
-        Dm.Deferred("code/controllers/subsystem/shuttle.dm:572", "clearTradeBlockade: the cargo shuttle's trade blockades (the cargo console, after M10) (M10+)");
-    }
-
-    // tg: code/controllers/subsystem/shuttle.dm:577
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
-    [DmGeneratedStub]
-    public virtual void checkTradeBlockade()
-    {
-        Dm.Deferred("code/controllers/subsystem/shuttle.dm:577", "checkTradeBlockade: the cargo shuttle's trade blockades (the cargo console, after M10) (M10+)");
-    }
-
     // tg: code/controllers/subsystem/shuttle.dm:776
     // STUB(M10+): docs/ai/specs/live-partial.txt, section M10
     [DmGeneratedStub]
@@ -285,28 +261,6 @@ public partial class datum_ai_controller
     }
 }
 
-// tg: code/datums/components/butchering.dm:3
-public partial class datum_component_butchering
-{
-    // tg: code/datums/components/butchering.dm:99
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
-    {
-        Dm.Deferred("code/datums/components/butchering.dm:99", "add_item_context: the screentip of a butchering tool (M10+)");
-        return default;
-    }
-
-    // tg: code/datums/components/butchering.dm:312
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual DmTask<object> create_replacement_limb(obj_item_bodypart target = null, object drop_loc = null)
-    {
-        Dm.Deferred("code/datums/components/butchering.dm:312", "create_replacement_limb: butchering a person's limb (butcher_limb's replacement) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/datums/components/deadchat_control.dm:8
 public partial class datum_component_deadchat_control
 {
@@ -329,19 +283,6 @@ public partial class datum_component_deadchat_control
     }
 }
 
-// tg: code/datums/components/effect_remover.dm:6
-public partial class datum_component_effect_remover
-{
-    // tg: code/datums/components/effect_remover.dm:101
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
-    {
-        Dm.Deferred("code/datums/components/effect_remover.dm:101", "add_item_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/datums/components/scope.dm:7
 public partial class datum_component_scope
 {
@@ -351,32 +292,6 @@ public partial class datum_component_scope
     public override object process(object seconds_per_tick = null, params object[] __extra)
     {
         Dm.Deferred("code/datums/components/scope.dm:59", "process: the 2D view's panning to the cursor (DV98: the first-person camera zooms by the field of view instead) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/datums/components/toggle_suit.dm:7
-public partial class datum_component_toggle_icon
-{
-    // tg: code/datums/components/toggle_suit.dm:74
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object on_adding_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/datums/components/toggle_suit.dm:74", "on_adding_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/datums/elements/disarm_attack.dm:4
-public partial class datum_element_disarm_attack
-{
-    // tg: code/datums/elements/disarm_attack.dm:19
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
-    {
-        Dm.Deferred("code/datums/elements/disarm_attack.dm:19", "add_item_context: the context tips (screentips, not now: the owner's rule of 2026-10-29 keeps them deferred) (M10+)");
         return default;
     }
 }
@@ -391,43 +306,6 @@ public partial class datum_memory
     {
         Dm.Deferred("code/datums/memory/_memory.dm:78", "serialize_list: the datum serialization (the persistence of engravings and the logs; /datum/serialize_list is not translated, datum.cs) (M10+)");
         return default;
-    }
-}
-
-// tg: code/datums/wires/radio.dm:2
-public partial class datum_wires_radio
-{
-    // tg: code/datums/wires/radio.dm:12
-    // STUB(M7): docs/ai/specs/live-partial.txt, section M9
-    [DmGeneratedStub]
-    public override bool interactable(mob user = null)
-    {
-        Dm.Deferred("code/datums/wires/radio.dm:12", "interactable: wires, hacking and electrification (M7; M4a for the hacking interface) (M7)");
-        return default;
-    }
-}
-
-// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99
-public partial class datum_golem_food_buff_gibtonite
-{
-    // tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:103
-    // STUB(D349): docs/ai/specs/live-partial.txt, section Species
-    [DmGeneratedStub]
-    public override void apply_effects(mob_living_carbon consumer = null, atom_movable consumed = null, object multiplier = null)
-    {
-        Dm.NotTranslated("code/game/objects/items/stacks/golem_food/golem_food_buff.dm:103", "apply_effects: the gibtonite_hand launcher item is not translated (mining items); a golem still eats gibtonite for its nutrition (D349)");
-    }
-}
-
-// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:118
-public partial class datum_golem_food_buff_bluespace
-{
-    // tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:122
-    // STUB(D349): docs/ai/specs/live-partial.txt, section Species
-    [DmGeneratedStub]
-    public override void apply_effects(mob_living_carbon consumer = null, atom_movable consumed = null, object multiplier = null)
-    {
-        Dm.NotTranslated("code/game/objects/items/stacks/golem_food/golem_food_buff.dm:122", "apply_effects: the bluespace_finger teleport item is not translated (mining items); a golem still eats bluespace crystals for its nutrition (D349)");
     }
 }
 
@@ -638,19 +516,6 @@ public partial class datum_parsed_map
     }
 }
 
-// tg: code/modules/modular_computers/file_system/programs/file_browser.dm:88
-public partial class datum_computer_file_program_filemanager
-{
-    // tg: code/modules/modular_computers/file_system/programs/file_browser.dm:180
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M9
-    [DmGeneratedStub]
-    public virtual DmTask try_print(datum_computer_file_image picture = null, object width = null, object height = null, object offset_x = null, object offset_y = null, object typepath = null, mob user = null)
-    {
-        Dm.Deferred("code/modules/modular_computers/file_system/programs/file_browser.dm:180", "try_print: printing from NtOS (the parity tier after M10) (M10+)");
-        return DmTask.CompletedTask;
-    }
-}
-
 // tg: code/modules/photography/_pictures.dm:2
 public partial class datum_picture
 {
@@ -677,19 +542,6 @@ public partial class datum_picture
     public override object deserialize_list(object json = null, DmList options = null)
     {
         Dm.Deferred("code/modules/photography/_pictures.dm:85", "deserialize_list: the pictures kept between rounds (persistence, M10+) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/modules/sprite_editing/workspace.dm:2
-public partial class datum_sprite_editor_workspace
-{
-    // tg: code/modules/sprite_editing/workspace.dm:271
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Silicons
-    [DmGeneratedStub]
-    public virtual object to_icon()
-    {
-        Dm.Deferred("code/modules/sprite_editing/workspace.dm:271", "to_icon: the NanoPaint program's image files (a workspace as an icon: the modular computers' image data is not ported) (M10+)");
         return default;
     }
 }

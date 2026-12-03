@@ -2545,9 +2545,9 @@ public partial class obj_item_clothing_head_helmet_dragoon : obj_item_clothing_h
     }
 }
 
-// tg: code/modules/clothing/head/mind_monkey_helmet.dm:5
-[DmPath("/obj/item/clothing/head/helmet/monkey_sentience"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_helmet_monkey_sentience : obj_item_clothing_head_helmet
+// tg: code/modules/clothing/head/mind_monkey_helmet.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/helmet/monkey_sentience")]
+public partial class obj_item_clothing_head_helmet_monkey_sentience
 {
     public mob_living_carbon_human magnification; // tg: code/modules/clothing/head/mind_monkey_helmet.dm:10
     public float polling = 0; // tg: code/modules/clothing/head/mind_monkey_helmet.dm:11
@@ -3655,9 +3655,9 @@ public partial class obj_item_clothing_head_helmet_chaplain_cage : obj_item_clot
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:188
-[DmPath("/obj/item/clothing/head/helmet/chaplain/ancient"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_helmet_chaplain_ancient : obj_item_clothing_head_helmet_chaplain
+// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:188 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/helmet/chaplain/ancient")]
+public partial class obj_item_clothing_head_helmet_chaplain_ancient
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:188
     public obj_item_clothing_head_helmet_chaplain_ancient()
@@ -3701,9 +3701,9 @@ public partial class obj_item_clothing_head_helmet_chaplain_adept : obj_item_clo
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:262
-[DmPath("/obj/item/clothing/head/helmet/chaplain/heretic"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_helmet_chaplain_heretic : obj_item_clothing_head_helmet_chaplain
+// tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:262 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/helmet/chaplain/heretic")]
+public partial class obj_item_clothing_head_helmet_chaplain_heretic
 {
     // tg: code/modules/jobs/job_types/chaplain/chaplain_costumes.dm:262
     public obj_item_clothing_head_helmet_chaplain_heretic()
@@ -4202,9 +4202,9 @@ public partial class obj_item_clothing_head_hooded_ethereal_rainhood : obj_item_
     }
 }
 
-// tg: code/modules/clothing/suits/ethereal.dm:60
-[DmPath("/obj/item/clothing/head/hooded/ethereal_rainhood/trailwarden"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_hooded_ethereal_rainhood_trailwarden : obj_item_clothing_head_hooded_ethereal_rainhood { }
+// tg: code/modules/clothing/suits/ethereal.dm:60 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/hooded/ethereal_rainhood/trailwarden")]
+public partial class obj_item_clothing_head_hooded_ethereal_rainhood_trailwarden { }
 
 // tg: code/modules/clothing/suits/jobs.dm:420
 [DmPath("/obj/item/clothing/head/hooded/techpriest"), DmGeneratedOnly]
@@ -5783,9 +5783,9 @@ public partial class obj_item_clothing_head_chameleon : obj_item_clothing_head
 [DmPath("/obj/item/clothing/head/chameleon/broken")]
 public partial class obj_item_clothing_head_chameleon_broken { }
 
-// tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:160
-[DmPath("/obj/item/clothing/head/chameleon/drone"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_head_chameleon_drone : obj_item_clothing_head_chameleon
+// tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:160 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/head/chameleon/drone")]
+public partial class obj_item_clothing_head_chameleon_drone
 {
     // tg: code/modules/clothing/chameleon/generic_chameleon_clothing.dm:161
     public obj_item_clothing_head_chameleon_drone()

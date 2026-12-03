@@ -460,7 +460,7 @@ public partial class obj_item_chair : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/structures/beds_chairs/chair.dm:419", "Initialize: AddElement(/datum/element/cuffable_item): cuffing a mob to the chair (restraints, M6)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 

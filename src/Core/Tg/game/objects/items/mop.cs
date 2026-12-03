@@ -15,6 +15,21 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/objects/items/mop.dm:1
 public partial class obj_item_mop : obj_item
 {
+
+    // tg: code/game/objects/items/mop.dm:30
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        mopspeed = Dm.num(modify_fantasy_variable("mopspeed", mopspeed, -Dm.num(bonus)));
+    }
+
+    // tg: code/game/objects/items/mop.dm:34
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        mopspeed = Dm.num(reset_fantasy_variable("mopspeed", mopspeed));
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
     // tg: code/game/objects/items/mop.dm:24
     private static DmList clean_blacklist => TgState.Current.obj_item_mop__clean_blacklist ??= typecacheof(Dm.list(typeof(obj_item_reagent_containers_cup_bucket), typeof(obj_structure_mop_bucket), typeof(obj_structure_sink))) as DmList;
 

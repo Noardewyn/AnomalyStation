@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI1, D326) but add_context (the screentips, D264) and vv_edit_var (the admin variable editor), which
-// are live-partial rows.
+// The whole file (silicons SI1, D326) but vv_edit_var (the admin variable editor), a live-partial row.
 
 // tg: code/game/machinery/ai_core/law.dm:1-6  the file-local #defines (#undef at :1068-1073)
 // tg: code/game/machinery/ai_core/law.dm:21
@@ -47,6 +46,60 @@ public partial class obj_machinery_ai_law_rack : obj_machinery
     }
 
     /// To be used in logging to specify the status of the law rack
+    // tg: code/game/machinery/ai_core/law.dm:66
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH) && !Dm.truthy(secured))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(anchored) ? "Unfasten" : "Fasten";
+            context[SCREENTIP_CONTEXT_RMB] = context[SCREENTIP_CONTEXT_LMB];
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WIRECUTTER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(secured) ? "Unsecure" : "Secure";
+            context[SCREENTIP_CONTEXT_RMB] = context[SCREENTIP_CONTEXT_LMB];
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Weld modules (in UI)";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Screw modules (in UI)";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_MULTITOOL))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Repair modules (in UI)";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (istype(held_item, typeof(obj_item_multitool)))
+        {
+            obj_item_multitool tool = (obj_item_multitool)held_item;
+            if (istype(tool.buffer, typeof(obj_structure_ai_core)))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Link core to rack"; // overrides above message
+                dot = CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+
+        if (istype(held_item, typeof(obj_item_ai_module)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Insert module";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
+
     // tg: code/game/machinery/ai_core/law.dm:105
     public virtual object log_status()
     {

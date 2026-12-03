@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// J1 (D298): the whole file but the screentip context (on_adding_context is a live-partial row, the owner's rule of
-// 2026-10-29), which RegisterWithParent leaves unregistered. The var block is generated.
+// J1 (D298): the whole file. The var block is generated.
 
 /*
  * Simple component for allowing a user to change an atom's appearance on alt-click.
@@ -41,7 +40,7 @@ public partial class datum_component_toggle_icon : datum_component
     {
         RegisterSignal(parent, COMSIG_CLICK_ALT, nameof(on_click_alt));
         RegisterSignal(parent, COMSIG_ATOM_EXAMINE, nameof(on_examine));
-        // COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM -> on_adding_context: screentips (the owner's rule of 2026-10-29)
+        RegisterSignal(parent, COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM, nameof(on_adding_context));
     }
 
     // tg: code/datums/components/toggle_suit.dm:36
@@ -94,7 +93,13 @@ public partial class datum_component_toggle_icon : datum_component
      * Signal proc for COMSIG_ATOM_REQUESTING_CONTEXT_FROM_ITEM.
      * Adds usage context for toggling the parent open or closed.
      */
-    // tg: code/datums/components/toggle_suit.dm:82  (a live-partial stub: screentips)
+    // tg: code/datums/components/toggle_suit.dm:74
+    [SignalHandler]
+    public virtual object on_adding_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Toggle []", toggle_noun);
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
 
     /*
      * Actually do the toggle of the icon.

@@ -376,9 +376,9 @@ public partial class obj_item_clothing_neck_tie_detective : obj_item_clothing_ne
     }
 }
 
-// tg: code/modules/clothing/neck/horrific_necktie.dm:2
-[DmPath("/obj/item/clothing/neck/tie/disco"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_neck_tie_disco : obj_item_clothing_neck_tie
+// tg: code/modules/clothing/neck/horrific_necktie.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/neck/tie/disco")]
+public partial class obj_item_clothing_neck_tie_disco
 {
     public float @using = 0; // tg: code/modules/clothing/neck/horrific_necktie.dm:13
     public datum_mind hears_us; // tg: code/modules/clothing/neck/horrific_necktie.dm:15
@@ -777,9 +777,9 @@ public partial class obj_item_clothing_neck_necklace_dope_merchant
     }
 }
 
-// tg: code/modules/clothing/neck/pearl.dm:6
-[DmPath("/obj/item/clothing/neck/necklace/pearl"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_neck_necklace_pearl : obj_item_clothing_neck_necklace
+// tg: code/modules/clothing/neck/pearl.dm:6 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/neck/necklace/pearl")]
+public partial class obj_item_clothing_neck_necklace_pearl
 {
     public Type tail_type = typeof(obj_item_organ_tail_fish_cerulean); // tg: code/modules/clothing/neck/pearl.dm:16
     public obj_item_organ real_tail; // tg: code/modules/clothing/neck/pearl.dm:18
@@ -808,7 +808,7 @@ public partial class obj_item_clothing_neck_necklace_pearl : obj_item_clothing_n
 }
 
 // tg: code/modules/clothing/neck/pearl.dm:200
-[DmPath("/obj/item/clothing/neck/necklace/pearl/abyss"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/neck/necklace/pearl/abyss"), DmGeneratedOnly]
 public partial class obj_item_clothing_neck_necklace_pearl_abyss : obj_item_clothing_neck_necklace_pearl
 {
     // tg: code/modules/clothing/neck/pearl.dm:200
@@ -819,7 +819,7 @@ public partial class obj_item_clothing_neck_necklace_pearl_abyss : obj_item_clot
 }
 
 // tg: code/modules/clothing/neck/pearl.dm:203
-[DmPath("/obj/item/clothing/neck/necklace/pearl/skeleton"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/clothing/neck/necklace/pearl/skeleton"), DmGeneratedOnly]
 public partial class obj_item_clothing_neck_necklace_pearl_skeleton : obj_item_clothing_neck_necklace_pearl
 {
     // tg: code/modules/clothing/neck/pearl.dm:203
@@ -940,9 +940,9 @@ public partial class obj_item_clothing_neck_wreath_magmawing : obj_item_clothing
     }
 }
 
-// tg: code/modules/clothing/neck/collar_bomb.dm:3
-[DmPath("/obj/item/clothing/neck/collar_bomb"), DmGeneratedOnly, DmInert]
-public partial class obj_item_clothing_neck_collar_bomb : obj_item_clothing_neck
+// tg: code/modules/clothing/neck/collar_bomb.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/clothing/neck/collar_bomb")]
+public partial class obj_item_clothing_neck_collar_bomb
 {
     public obj_item_collar_bomb_button button; // tg: code/modules/clothing/neck/collar_bomb.dm:14
     public float? active = 0; // tg: code/modules/clothing/neck/collar_bomb.dm:16

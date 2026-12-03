@@ -86,13 +86,16 @@ public partial class obj_structure_barricade : obj_structure
 // tg: code/game/machinery/deployable.dm:66
 public partial class obj_structure_barricade_wooden : obj_structure_barricade
 {
+    // tg: code/game/machinery/deployable.dm:80 (Initialize's var/static/list/tool_behaviors)
+    private static DmList tool_behaviors => TgState.Current.obj_structure_barricade_wooden__tool_behaviors ??= Dm.list(
+        Dm.kv(TOOL_CROWBAR, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Deconstruct"))));
+
     // tg: code/game/machinery/deployable.dm:77
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
 
-        // var/static/list/tool_behaviors = list(TOOL_CROWBAR = list(SCREENTIP_CONTEXT_LMB = "Deconstruct"))
-        Dm.Deferred("code/game/machinery/deployable.dm:81", "Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), tool_behaviors));
         register_context();
 
         Waiting.NoSleep(AddElement(typeof(datum_element_uses_girder_wall_recipes)));
@@ -229,4 +232,9 @@ public partial class obj_item_deployable_turret_folded : obj_item
         Waiting.NoSleep(AddComponent(typeof(datum_component_deployable), 5 * SECONDS, typeof(obj_machinery_deployable_turret_hmg)));
         return dot;
     }
+}
+
+public sealed partial class TgState
+{
+    internal DmList obj_structure_barricade_wooden__tool_behaviors;
 }

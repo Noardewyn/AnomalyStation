@@ -293,12 +293,12 @@ public enum ConsoleVerb : byte
     FishingCalculator,
 
     /// <summary>
-    /// D358: <c>admin-verb [VERB [ARG...]]</c>, any of tg's admin verbs that is ported, by the name of its <c>/datum/admin_verb</c> type
+    /// D362: <c>admin-verb [VERB [ARG...]]</c>, any of tg's admin verbs that is ported, by the name of its <c>/datum/admin_verb</c> type
     /// (<c>check_antagonists</c>); its arguments in order, the missing ones asked for in windows; with no verb, the Admin Verb Panel.
     /// </summary>
     AdminVerb,
 
-    /// <summary>D358: <c>readmin</c>, tg's Readmin verb of a deadminned admin (<c>client.readmin</c>, special_verbs.dm:13).</summary>
+    /// <summary>D362: <c>readmin</c>, tg's Readmin verb of a deadminned admin (<c>client.readmin</c>, special_verbs.dm:13).</summary>
     Readmin,
 }
 

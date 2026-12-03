@@ -32,7 +32,19 @@ public partial class mob_living_basic_pet_dog_breaddog : mob_living_basic_pet_do
     public override async DmTask on_craft_completion(DmList components = null, datum_crafting_recipe current_recipe = null, atom crafter = null)
     {
         await base.on_craft_completion(components, current_recipe, crafter);
-        Dm.Deferred("code/modules/mob/living/basic/pets/dog/dog_subtypes.dm:102", "on_craft_completion: the crafted bread dog's brain and its player (no recipe makes it; brainmobs into a basic mob, sentience)");
+        obj_item_organ_brain candidate = Dm.locate<obj_item_organ_brain>(contents);
+        if (candidate == null || candidate.brainmob == null || candidate.brainmob.mind == null)
+            return;
+        await candidate.brainmob.mind.transfer_to(this);
+        to_chat(this, I18n.T("[]<b> You're a harmless dog/bread hybrid that everyone loves. People can take bites out of you if they're hungry, but you regenerate health so quickly that it generally doesn't matter. You're remarkably resilient to any damage besides this and it's hard for you to really die at all. You should go around and bring happiness and free bread to the station!\t'I’m not alone, and you aren’t either'</b>", span_boldbig(I18n.T("You are a bread dog!"))));
+        object default_name = "Kobun";
+        object new_name = await sanitize_name(reject_bad_text(await tgui_input_text(this, I18n.T("You are \\the []. Would you like to change your name to something else?", this), "Name change", default_name, MAX_NAME_LEN)), cap_after_symbols: FALSE);
+        if (Dm.truthy(new_name))
+        {
+            to_chat(this, span_notice(I18n.T("Your name is now <b>[]</b>!", new_name)));
+            name = Dm.str(new_name);
+            real_name = Dm.str(new_name);
+        }
     }
 
     // tg: code/modules/mob/living/basic/pets/dog/dog_subtypes.dm:115

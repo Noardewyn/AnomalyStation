@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the screentips (add_context: not now, by the owner, D264) (syndicate G3d, D316). The var block is generated (D111).
+// The whole file (syndicate G3d, D316), with the screentips. The var block is generated (D111).
 
 // tg: code/modules/cards/singlecard.dm:1
 public partial class obj_item_toy_singlecard : obj_item_toy
@@ -73,7 +73,49 @@ public partial class obj_item_toy_singlecard : obj_item_toy
         return dot;
     }
 
-    // add_context (:74): the screentips (not now, by the owner, D264)
+    // tg: code/modules/cards/singlecard.dm:74
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null || this == held_item)
+        {
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Rotate counter-clockwise"); // add a ALT_RMB screentip to rotate clockwise
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Flip card");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_toy_cards_deck dealer_deck)
+        {
+            if (HAS_TRAIT(dealer_deck, TRAIT_WIELDED))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Deal card");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Deal card faceup");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Recycle card");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_toy_singlecard)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Combine cards");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Combine cards faceup");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_toy_cards_cardhand)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Combine cards");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (IS_WRITING_UTENSIL(held_item))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(blank) ? I18n.T("Write on card") : I18n.T("Mark card");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
+    }
 
     // tg: code/modules/cards/singlecard.dm:104
     public override async DmTask<object> suicide_act(mob_living user = null)

@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: only /obj/item/clothing/neck's worn_overlays and separate_worn_overlays, /obj/item/clothing/neck/tie's
 // worn_overlays and /obj/item/clothing/neck/petcollar's mob_can_equip translated (M4a clothing: neckwear is put on, taken
 // off and drawn on the wearer). M8 slice D: the stethoscope's listening. J1 (D298): the ties whole (tying and untying, wearing above or
-// below the suit; the screentip is a live-partial row). P1 (D298): the robe cape's surgery aid. The scarves, the collars' names, the necklaces and the other subtypes of this
+// below the suit, the screentip). P1 (D298): the robe cape's surgery aid. The scarves, the collars' names, the necklaces and the other subtypes of this
 // file are translated with their mechanics (M8 medicine, M9). Gaps CL1 (D333): the merchant's necklace (the export price of what it
 // touches, or its sale for a holochip), the beads' random colour and the wreath (its glow is DV12).
 
@@ -143,6 +143,20 @@ public partial class obj_item_clothing_neck_tie : obj_item_clothing_neck
             equip_delay_self = 0 * SECONDS;
         }
         return dot;
+    }
+
+    // tg: code/modules/clothing/neck/_neck.dm:137
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T("Wear [] suit", Dm.eq(alternate_worn_layer, Dm.initial(this, (obj_item p) => p.alternate_worn_layer)) ? I18n.T("above") : I18n.T("below"));
+        if (Dm.truthy(clip_on))
+            return CONTEXTUAL_SCREENTIP_SET;
+        if (Dm.truthy(is_tied))
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Untie");
+        else
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Tie");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/clothing/neck/_neck.dm:148

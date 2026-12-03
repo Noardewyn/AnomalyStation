@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // random station area, cleaned, levelled up by walking and playing (lights at level 2, a camera at 3), dressed in a hologram hat and a
 // colour, taught a trick sequence, and its milestones on the shared feed of every pet. tg's pictures (the profile, the state icons, the
 // feed's) are icon2base64 of a flattened icon; the server reads no .dmi (D104), so a picture is sent as its parts (icon, state, colour,
-// hat) and the client draws them (DV405). A photo the pet takes waits for NtOS's image files (not-translated section 164). The var
+// hat) and the client draws them (DV405). A photo the pet takes is kept as an image file. The var
 // block is generated (D111).
 
 public partial class datum_controller_global_vars : datum_controller
@@ -210,9 +210,8 @@ public partial class datum_computer_file_program_virtual_pet : datum_computer_fi
     {
         if (photo == null)
             return;
-        // computer.store_file(new /datum/computer_file/image(photo.picture_image, display_name = photo.picture_name)): NtOS's image files
-        // (not-translated section 164)
-        Dm.Deferred("code/modules/modular_computers/file_system/programs/virtual_pet.dm:197", "on_photo_captured: the photo as an image file (NtOS's image files)");
+        // new /datum/computer_file/image(photo.picture_image, display_name = photo.picture_name): the file waits for the image (DV843)
+        computer.store_file(datum_computer_file_image.dm_of_picture(photo));
     }
 
     // tg: code/modules/modular_computers/file_system/programs/virtual_pet.dm:199

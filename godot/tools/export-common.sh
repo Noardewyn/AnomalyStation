@@ -71,7 +71,8 @@ ensure_tg_data() {
         echo "== convert tg's icons and copy its map fonts from $tg"
         dotnet run --project "$repo/tools/Anomaly.Tools.Icons" -c Release -- --tg "$tg" --out "$repo/godot/assets/tg"
     fi
-    if [ ! -f "$repo/godot/assets/tg/sound/index.json" ]; then
+    # also for an index from before the MIDI notes' renders (tools/Anomaly.Tools.Sounds/rendered), which has no "render"
+    if [ ! -f "$repo/godot/assets/tg/sound/index.json" ] || ! grep -q '"render":' "$repo/godot/assets/tg/sound/index.json"; then
         echo "== copy tg's sounds from $tg"
         dotnet run --project "$repo/tools/Anomaly.Tools.Sounds" -c Release -- --tg "$tg" --out "$repo/godot/assets/tg"
     fi

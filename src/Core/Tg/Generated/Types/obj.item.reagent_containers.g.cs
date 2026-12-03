@@ -90,9 +90,9 @@ public partial class obj_item_reagent_containers_hypospray
     }
 }
 
-// tg: code/modules/reagents/reagent_containers/hypospray.dm:94
-[DmPath("/obj/item/reagent_containers/hypospray/cmo"), DmGeneratedOnly, DmInert]
-public partial class obj_item_reagent_containers_hypospray_cmo : obj_item_reagent_containers_hypospray
+// tg: code/modules/reagents/reagent_containers/hypospray.dm:94 (the var block of a hand-written class)
+[DmPath("/obj/item/reagent_containers/hypospray/cmo")]
+public partial class obj_item_reagent_containers_hypospray_cmo
 {
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:94
     public obj_item_reagent_containers_hypospray_cmo()
@@ -7609,9 +7609,9 @@ public partial class obj_item_reagent_containers_spray_cyborg_lube : obj_item_re
     }
 }
 
-// tg: code/modules/reagents/reagent_containers/spray.dm:185
-[DmPath("/obj/item/reagent_containers/spray/cleaner"), DmGeneratedOnly]
-public partial class obj_item_reagent_containers_spray_cleaner : obj_item_reagent_containers_spray
+// tg: code/modules/reagents/reagent_containers/spray.dm:185 (the var block of a hand-written class)
+[DmPath("/obj/item/reagent_containers/spray/cleaner")]
+public partial class obj_item_reagent_containers_spray_cleaner
 {
     // tg: code/modules/reagents/reagent_containers/spray.dm:185
     public obj_item_reagent_containers_spray_cleaner()
@@ -7652,9 +7652,9 @@ public partial class obj_item_reagent_containers_spray_spraytan : obj_item_reage
     }
 }
 
-// tg: code/modules/reagents/reagent_containers/spray.dm:217
-[DmPath("/obj/item/reagent_containers/spray/pepper"), DmGeneratedOnly]
-public partial class obj_item_reagent_containers_spray_pepper : obj_item_reagent_containers_spray
+// tg: code/modules/reagents/reagent_containers/spray.dm:217 (the var block of a hand-written class)
+[DmPath("/obj/item/reagent_containers/spray/pepper")]
+public partial class obj_item_reagent_containers_spray_pepper
 {
     // tg: code/modules/reagents/reagent_containers/spray.dm:217
     public obj_item_reagent_containers_spray_pepper()
@@ -7888,9 +7888,9 @@ public partial class obj_item_reagent_containers_spray_hercuri : obj_item_reagen
     }
 }
 
-// tg: code/game/objects/items/tanks/watertank.dm:372
-[DmPath("/obj/item/reagent_containers/chemtank"), DmGeneratedOnly, DmInert]
-public partial class obj_item_reagent_containers_chemtank : obj_item_reagent_containers
+// tg: code/game/objects/items/tanks/watertank.dm:372 (the var block of a hand-written class)
+[DmPath("/obj/item/reagent_containers/chemtank")]
+public partial class obj_item_reagent_containers_chemtank
 {
     public float on = 0; // tg: code/game/objects/items/tanks/watertank.dm:384
     public float usage_ratio = 5; // tg: code/game/objects/items/tanks/watertank.dm:386

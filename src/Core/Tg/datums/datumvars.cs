@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but CanProcCall (the proc call verbs, AD13). VV's HTML is data for the client's View Variables window (DV799):
+// The whole file but CanProcCall (the proc call verbs, AD13). VV's HTML is data for the client's View Variables window (DV912):
 // vv_get_var returns a row, VV_DROPDOWN_OPTION adds a (href key, name) pair.
 
 public partial class datum_controller_global_vars
@@ -100,7 +100,7 @@ public partial class datum
         if (Dm.truthy(Dm.bitand(signal_result, COMPONENT_VV_HANDLED)))
             return FALSE;
         if (Dm.truthy(href_list[VV_HK_MODIFY_TRAITS]))
-            Dm.Deferred("code/datums/datumvars.dm:62", "Modify Traits: the trait editor window (datum/admins/modify_traits) comes with the admin tools' later slices (D358)");
+            Dm.Deferred("code/datums/datumvars.dm:62", "Modify Traits: the trait editor window (datum/admins/modify_traits) comes with the admin tools' later slices (D362)");
         if (Dm.truthy(href_list[VV_HK_DEBUG_APPEARANCE])) // On base datum as it is shared by atoms and mutable_appearance/image VVs
             Dm.NotTranslated("code/datums/datumvars.dm:64", "the appearance debugger: BYOND's appearances and planes (rules 13)");
         await DmTask.CompletedTask;

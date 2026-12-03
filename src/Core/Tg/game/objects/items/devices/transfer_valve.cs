@@ -10,9 +10,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (syndicate G4b, D316: the tank transfer valve, the blast cannon's bomb; the ordnance lab's bombs come with it).
-// Leaves (not-translated.md section 137): the cuffable_item element (cuffing an item to a wrist), the wheelchair bomb (wheelchairs
-// are vehicles), a heretic's cosmic field that makes the valve a dud (antagonists) and the admin messages. The screentips
-// (add_context, add_item_context) are live-partial rows (D264). The var block is generated (D111).
+// The valve can be cuffed to a wrist (the cuffable item element). Leaves (not-translated.md section 137): the wheelchair bomb (wheelchairs
+// are vehicles), a heretic's cosmic field that makes the valve a dud (antagonists) and the admin messages. The var block is
+// generated (D111).
 
 // tg: code/game/objects/items/devices/transfer_valve.dm:1
 public partial class obj_item_transfer_valve : obj_item
@@ -21,7 +21,7 @@ public partial class obj_item_transfer_valve : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/devices/transfer_valve.dm:27", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         RegisterSignal(this, COMSIG_ITEM_FRIED, nameof(on_fried));
         register_context();
         register_item_context();
@@ -53,6 +53,39 @@ public partial class obj_item_transfer_valve : obj_item
             Dm.append(ref dot, span_notice(I18n.T("You could cut off the straps with [].", EXAMINE_HINT(TOOL_WIRECUTTER))));
         }
         return dot;
+    }
+
+    // tg: code/game/objects/items/devices/transfer_valve.dm:50
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (tank_one != null || tank_two != null)
+        {
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Remove []", (object)tank_one ?? tank_two);
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (held_item != null && Dm.truthy(is_type_in_list(held_item, Dm.list(typeof(obj_item_tank), typeof(obj_item_assembly)))))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach []", held_item);
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return Dm.truthy(dot) ? dot : NONE;
+    }
+
+    // tg: code/game/objects/items/devices/transfer_valve.dm:62
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (target is obj_vehicle_ridden_wheelchair chair)
+        {
+            if (chair.bell_attached == null)
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach TTV to wheelchair.");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+        return NONE;
     }
 
     // tg: code/game/objects/items/devices/transfer_valve.dm:70
@@ -103,9 +136,20 @@ public partial class obj_item_transfer_valve : obj_item
         object dot = await base.interact_with_atom(interacting_with, user, modifiers);
         if (istype(interacting_with, typeof(obj_vehicle_ridden_wheelchair)))
         {
-            // tg: :96-107  the wheelchair bomb (chair.attach_bomb(src) after a half-second do_after); wheelchairs are vehicles.
-            Dm.Deferred("code/game/objects/items/devices/transfer_valve.dm:96", "interact_with_atom: attaching the TTV to a wheelchair (wheelchairs are vehicles, M10+)");
-            return NONE;
+            var chair = (obj_vehicle_ridden_wheelchair)interacting_with;
+
+            if (chair.bomb_attached != null)
+            {
+                user.balloon_alert(user, I18n.T("already has a TTV!"));
+                return ITEM_INTERACT_FAILURE;
+            }
+            user.balloon_alert(user, I18n.T("attaching TTV..."));
+            if (!Dm.truthy(await do_after(user, 0.5f * SECONDS, target: chair)))
+                return ITEM_INTERACT_FAILURE;
+
+            chair.attach_bomb(this);
+            user.log_message(Dm.text("attached [] to []", this, chair), LOG_GAME);
+            return ITEM_INTERACT_SUCCESS;
         }
         else if (interacting_with is obj_item_tank new_tank)
         {

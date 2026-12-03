@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps F1): the smoke machine and its SmokeMachine window. Its screentips (add_context) are a live-partial row
-// (D264); the admin and combat logs of turning it on are leaves (logs, M10+).
+// The whole file (gaps F1): the smoke machine, its SmokeMachine window and its screentips; the admin and combat logs of turning it on are leaves (logs, M10+).
 
 // tg: code/modules/reagents/chemistry/machinery/smoke_machine.dm:4
 public partial class obj_machinery_smoke_machine : obj_machinery
@@ -39,6 +38,37 @@ public partial class obj_machinery_smoke_machine : obj_machinery
         await (reagents as datum_reagents).expose(loc, TOUCH);
         await (reagents as datum_reagents).clear_reagents();
         return null;
+    }
+
+    // tg: code/modules/reagents/chemistry/machinery/smoke_machine.dm:47
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = NONE;
+        if (held_item == null)
+            return dot;
+
+        if (is_reagent_container(held_item) && Dm.truthy(held_item.is_open_container()))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Inject reagents";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] panel", Dm.truthy(panel_open) ? "Close" : "Open");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR) && Dm.truthy(panel_open))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
     }
 
     // tg: code/modules/reagents/chemistry/machinery/smoke_machine.dm:66

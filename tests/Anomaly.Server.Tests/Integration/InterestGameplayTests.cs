@@ -198,8 +198,11 @@ public class InterestGameplayTests(ITestOutputHelper output)
 
         // P3.8: closed for longer than the entities' hold but within the room's, the room's things stay (Bob, a mob, leaves after his hold, as
         // before: D40); opened again, nothing of the room is sent again.
+        // What the client held before the cycle: a thing the world sweep reaches only now (a room seen through a window) comes for the first
+        // time, and is not sent again.
+        var heldBefore = new HashSet<long>(sees.Entities.Select(e => e.Id));
         var spawned = new List<ReplicaEntity>();
-        sees.Spawned += e => spawned.Add(e);
+        sees.Spawned += e => { if (heldBefore.Contains(e.Id)) spawned.Add(e); };
         Do(w, () => Waiting.Detach(airlock.close(Defines.BYPASS_DOOR_CHECKS)));
         w.Run(3 * Second);
         Assert.True(In(w, () => Dm.truthy(airlock.opacity)), "the airlock closed");
@@ -207,7 +210,7 @@ public class InterestGameplayTests(ITestOutputHelper output)
         Assert.Equal(beyond, Beyond());
         Do(w, () => Waiting.Detach(airlock.open(Defines.BYPASS_DOOR_CHECKS)));
         w.Run(Second);
-        output.WriteLine($"the door's cycle spawned {spawned.Count} entities: " + string.Join(", ", spawned.Select(e => e.TypePath)));
+        output.WriteLine($"the door's cycle sent {spawned.Count} entities again: " + string.Join(", ", spawned.Select(e => e.TypePath)));
         Assert.True(spawned.Count(e => !e.IsMob() && !e.TypePath.StartsWith("/obj/effect/particle_effect", StringComparison.Ordinal)) < 5, $"the door's cycle sent {spawned.Count} entities again"); // sparks made meanwhile are new, not sent again
 
         // Closed for good: Bob leaves after the entities' hold (40 ticks), the room's things after the room's (100) and theirs.

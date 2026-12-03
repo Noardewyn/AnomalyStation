@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps P2 (D298): the whole file (acid_act came with the acid, silicons SI1c): a
-// planted glowshroom glows with its seed's glow gene, spreads over the floor and walls around it and decays. The screentip element is
-// the context tips' (D264, a comment). `myseed` is hand-declared (rule V3 types it Type: the subtypes start it as a seed's path).
+// planted glowshroom glows with its seed's glow gene, spreads over the floor and walls around it and decays. Its screentip is the plant
+// analyzer's. `myseed` is hand-declared (rule V3 types it Type: the subtypes start it as a seed's path).
 
 public partial class datum_controller_global_vars
 {
@@ -126,8 +126,8 @@ public partial class obj_structure_glowshroom : obj_structure
 
         START_PROCESSING(SSobj, this);
 
-        // var/static/list/hovering_item_typechecks (the plant analyzer's "Scan shroom stats" and "Scan shroom chemicals");
-        // AddElement(/datum/element/contextual_screentip_item_typechecks, hovering_item_typechecks): the context tips (D264)
+        // tg: code/game/objects/effects/glowshroom.dm:120  var/static/list/hovering_item_typechecks (a proc-level static, rules 10.6)
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_item_typechecks), TgState.Current.obj_structure_glowshroom__Initialize__hovering_item_typechecks));
         return dot;
     }
 
@@ -383,4 +383,10 @@ public sealed partial class TgState
     internal DmList obj_structure_glowshroom__blacklisted_glowshroom_turfs = typecacheof(Dm.list(
         typeof(turf_open_lava),
         typeof(turf_open_water))) as DmList;
+
+    // tg: code/game/objects/effects/glowshroom.dm:120  Initialize's var/static/list/hovering_item_typechecks
+    internal DmList obj_structure_glowshroom__Initialize__hovering_item_typechecks = Dm.list(
+        Dm.kv(typeof(obj_item_plant_analyzer), Dm.list(
+            Dm.kv(SCREENTIP_CONTEXT_LMB, I18n.T("Scan shroom stats")),
+            Dm.kv(SCREENTIP_CONTEXT_RMB, I18n.T("Scan shroom chemicals")))));
 }

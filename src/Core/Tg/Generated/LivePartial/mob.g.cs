@@ -81,19 +81,6 @@ public partial class mob_living_basic_bot_medbot
     }
 }
 
-// tg: code/modules/mob/living/basic/guardian/guardian.dm:6
-public partial class mob_living_basic_guardian
-{
-    // tg: code/modules/mob/living/basic/guardian/guardian.dm:377
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Syndicate
-    [DmGeneratedStub]
-    public override object can_suicide()
-    {
-        Dm.Deferred("code/modules/mob/living/basic/guardian/guardian.dm:377", "can_suicide: the suicide verbs' check (the suicide verbs are M10+: /mob/living/can_suicide is not translated) (M10+)");
-        return default;
-    }
-}
-
 // tg: code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:259
 public partial class mob_living_basic_mimic_copy
 {
@@ -104,19 +91,6 @@ public partial class mob_living_basic_mimic_copy
     {
         Dm.Deferred("code/modules/mob/living/basic/ruin_defender/mimic/mimic.dm:304", "animate_atom_living: the staff of animation (magic projectiles) (M10+)");
         return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:121
-public partial class mob_living_basic_bear_butter
-{
-    // tg: code/modules/mob/living/basic/space_fauna/bear/_bear.dm:165
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask on_craft_completion(DmList components = null, datum_crafting_recipe current_recipe = null, atom crafter = null)
-    {
-        Dm.Deferred("code/modules/mob/living/basic/space_fauna/bear/_bear.dm:165", "on_craft_completion: the crafted butter bear's brain and player (M10+)");
-        return DmTask.CompletedTask;
     }
 }
 

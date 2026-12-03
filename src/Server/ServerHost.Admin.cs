@@ -49,6 +49,47 @@ public sealed partial class ServerHost
         if (_adminRanksText != null)
             state.Files.WriteText("config/admin_ranks.txt", _adminRanksText);
         RoundDatabaseSeam.Install(world, new RoundRows(this));
+        LibraryArchiveSeam.Install(world, new LibraryRows(this));
+    }
+
+    private int _archiveReplayed; // the next recorded archive answer a replay gives
+
+    // The library's archive (D76): the database's library tables. Its answers are world input (the random shelves, the consoles'
+    // pages, a printed book), so each one goes into the replay log, and a replay, which has no database, gives the recorded ones
+    // back in order; a replay's writes change nothing and answer as recorded.
+    private sealed class LibraryRows(ServerHost host) : ILibraryArchive
+    {
+        private T Answer<T>(Func<ServerDatabase, T> query)
+        {
+            if (host._db == null)
+            {
+                IReadOnlyList<string> recorded = host._replayLog?.ArchiveAnswers;
+                if (recorded == null || host._archiveReplayed >= recorded.Count)
+                    return default;
+                return System.Text.Json.JsonSerializer.Deserialize<T>(recorded[host._archiveReplayed++]);
+            }
+            T answer = query(host._db);
+            host.Log.AddArchiveAnswer(System.Text.Json.JsonSerializer.Serialize(answer));
+            return answer;
+        }
+
+        public List<LibraryBookRow> RandomBooks(string category, int limit) => Answer(db => db.RandomBooks(category, limit));
+
+        public long? Count(LibrarySearch search) => Answer(db => db.Count(search));
+
+        public List<LibraryBookRow> Search(LibrarySearch search, int skip, int take) => Answer(db => db.Search(search, skip, take));
+
+        public bool Upload(string author, string title, string content, string category, string ckey, string roundId)
+            => Answer(db => db.Upload(author, title, content, category, ckey, roundId));
+
+        public List<LibraryBookRow> Find(string id, bool withDeleted) => Answer(db => db.Find(id, withDeleted));
+
+        public List<LibraryActionRow> History(string id) => Answer(db => db.History(id));
+
+        public bool SetDeleted(string id, bool deleted) => Answer(db => db.SetDeleted(id, deleted));
+
+        public bool LogAction(string book, string reason, string ckey, string action, string ipAddress)
+            => Answer(db => db.LogAction(book, reason, ckey, action, ipAddress));
     }
 
     // The round rows of the database; a replay's round id is the recorded run's first (CommandLog.RoundId).

@@ -10,7 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (M3 I1d, the map-preview spawners): only the procs that kept Meta's spawners inert, so they spawn their loot and
-// delete themselves as tg's do (tg: "If you see this while in a shift, please create a bug report"). The var blocks are generated.
+// delete themselves as tg's do (tg: "If you see this while in a shift, please create a bug report"); the loot crate's spawner
+// fills its crate with maintenance loot at the crate's first open. The var blocks are generated.
 
 // tg: code/game/objects/effects/spawners/random/structure.dm:99
 public partial class obj_effect_spawner_random_structure_closet_empty : obj_effect_spawner_random_structure
@@ -33,7 +34,8 @@ public partial class obj_effect_spawner_random_structure_closet_empty_crate_with
     public override async DmTask<object> make_item(object spawn_loc = null, object type_path_to_make = null)
     {
         object closet_to_fill = await base.make_item(spawn_loc, type_path_to_make);
-        Dm.Deferred("code/game/objects/effects/spawners/random/structure.dm:138", "crate with_loot make_item: RegisterSignal(COMSIG_CLOSET_CONTENTS_INITIALIZED, populate_with_random_maint_loot), the crate's maintenance loot (closet contents, M4a)");
+        var closet = (obj_structure_closet)closet_to_fill;
+        closet.RegisterSignal(closet, COMSIG_CLOSET_CONTENTS_INITIALIZED, nameof(obj_structure_closet.populate_with_random_maint_loot));
 
         return closet_to_fill;
     }

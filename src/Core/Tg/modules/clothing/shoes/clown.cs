@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps J2 (D298): the clown shoes: the squeak, the waddle, the mood, the pockets and the fishing difficulty element.
+// Gaps J2 (D298): the clown shoes: the squeak, the waddle, the mood, the pockets, the fishing difficulty element and the matches.
 // Syndicate N3 (D316): the combat clown shoes and the mk-honk combat shoes of the clown operatives.
 
 // tg: code/modules/clothing/shoes/clown.dm:1
@@ -24,7 +24,7 @@ public partial class obj_item_clothing_shoes_clown_shoes : obj_item_clothing_sho
         Waiting.NoSleep(LoadComponent(typeof(datum_component_squeak), squeak_sound, 50, Dm.named("falloff_exponent", 20))); //die off quick please
         Waiting.NoSleep(AddElement(typeof(datum_element_swabable), CELL_LINE_TABLE_CLOWN, CELL_VIRUS_TABLE_GENERIC, rand(2, 3), 0));
         Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), 3)); //Goofy
-        Dm.Deferred("code/modules/clothing/shoes/clown.dm:17", "Initialize: AddElement(/datum/element/ignites_matches): the matches (J3, smoking)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_ignites_matches)));
         return dot;
     }
 

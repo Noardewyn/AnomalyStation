@@ -183,18 +183,18 @@ public class InventoryWheelGameplayTests
         // the worn jumpsuit, her hands empty: each click once, as the scene sends it
         List<RadialEntry> worn = Wheel(w, alice, suit, activeHand: false);
         RadialEntry right = Assert.Single(worn, e => e.Kind == RadialKind.Hint && e.Button == ClickButton.Right && e.Modifiers == ClickModifiers.None);
-        Assert.Equal("Right click", right.Label);
+        Assert.Equal("Toggle suit sensors", right.Label); // tg's add_context names the jumpsuit's clicks
         RadialEntry ctrl = Assert.Single(worn, e => e.Kind == RadialKind.Hint && e.Button == ClickButton.Left && e.Modifiers == ClickModifiers.Ctrl);
-        Assert.Equal("Ctrl-click", ctrl.Label);
+        Assert.Equal("Set suit sensors to tracking", ctrl.Label);
         RadialEntry alt = Assert.Single(worn, e => e.Kind == RadialKind.Hint && e.Button == ClickButton.Left && e.Modifiers == ClickModifiers.Alt);
-        Assert.Equal("Alt-click", alt.Label);
+        Assert.Equal("Wear casually", alt.Label);
         // and tg's two verbs of a jumpsuit (set src in usr: it is in her contents), as entries the server runs
         RadialEntry sensorsVerb = Assert.Single(worn, e => e.Kind == RadialKind.Extra && e.Label == "Adjust Suit Sensors");
         RadialEntry styleVerb = Assert.Single(worn, e => e.Kind == RadialKind.Extra && e.Label == "Adjust Jumpsuit Style");
         Assert.Equal(worn.Count, worn.Select(e => e.Label).Distinct().Count()); // one entry each
         Assert.Equal(RadialKind.Examine, worn[^1].Kind);
 
-        // picking Right click: tg's right click on the jumpsuit opens its sensor modes (tgui_input_list); the mode picked is set, the suit stays worn
+        // picking Toggle suit sensors: tg's right click on the jumpsuit opens its sensor modes (tgui_input_list); the mode picked is set, the suit stays worn
         Assert.True(alice.Session.Click(InventoryRules.MenuTarget(suit.dm_id), right.Button, right.Modifiers));
         w.Run(Second);
         UiWindowState list = Assert.Single(alice.Session.Replica.UiWindows.Values, v => v.Interface == "ListInputWindow");
@@ -203,12 +203,12 @@ public class InventoryWheelGameplayTests
         Assert.Equal((float)SENSOR_VITALS, In(w, () => suit.sensor_mode));
         Assert.Same(suit, In(w, () => her.w_uniform));
 
-        // picking Ctrl-click: tg's ctrl-click sets it to tracking
+        // picking Set suit sensors to tracking: tg's ctrl-click sets it to tracking
         Assert.True(alice.Session.Click(InventoryRules.MenuTarget(suit.dm_id), ctrl.Button, ctrl.Modifiers));
         w.Run(Second);
         Assert.Equal((float)SENSOR_COORDS, In(w, () => suit.sensor_mode));
 
-        // picking Alt-click: tg's alt-click rolls it down; the verb Adjust Jumpsuit Style rolls it back up
+        // picking Wear casually: tg's alt-click rolls it down; the verb Adjust Jumpsuit Style rolls it back up
         Assert.Equal((float)NORMAL_STYLE, In(w, () => suit.adjusted));
         Assert.True(alice.Session.Click(InventoryRules.MenuTarget(suit.dm_id), alt.Button, alt.Modifiers));
         w.Run(Second);
@@ -228,12 +228,12 @@ public class InventoryWheelGameplayTests
         // the wrench in her pocket: its class handles none of those clicks and has no verb, so the wheel offers none of them
         Assert.DoesNotContain(Wheel(w, alice, wrench, activeHand: false), e => e.Kind is RadialKind.Hint or RadialKind.Extra);
 
-        // the wrench in her active hand: tg's right click on the worn jumpsuit is the wrench's attack now, so no Right click; the ctrl-click stays
+        // the wrench in her active hand: tg's right click on the worn jumpsuit is the wrench's attack now, so no Toggle suit sensors; the ctrl-click stays, unnamed
         Assert.True(In(w, () => Dm.truthy(Waiting.NoSleep(her.put_in_hand(Dm.@new<obj_item_wrench>(get_turf(her)), her.active_hand_index)))));
         w.Run(Second);
         List<RadialEntry> holding = Wheel(w, alice, suit, activeHand: false);
-        Assert.DoesNotContain(holding, e => e.Label == "Right click");
-        Assert.Contains(holding, e => e.Label == "Ctrl-click");
+        Assert.DoesNotContain(holding, e => e.Label == "Toggle suit sensors");
+        Assert.Contains(holding, e => e.Label == "Ctrl-click"); // tg's context names the clicks only for an empty hand
         Assert.Equal(runtimes, w.World.RuntimeErrorCount);
     }
 

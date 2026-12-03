@@ -8,7 +8,7 @@ using Anomaly.Protocol;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// D358 AD2: tg's View Variables through the real server, in the client's ViewVariables window (DV799). An admin of the Host rank opens a
+/// D362 AD2: tg's View Variables through the real server, in the client's ViewVariables window (DV912). An admin of the Host rank opens a
 /// mob's variables from the console, edits its name through tg's prompts, marks and tags it, follows a var's link to another window,
 /// edits a list and deletes an object; a moderator (no +VAREDIT) sees the window but cannot edit; a player gets no window.
 /// </summary>

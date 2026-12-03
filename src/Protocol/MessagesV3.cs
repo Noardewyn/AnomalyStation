@@ -68,7 +68,9 @@ public readonly record struct BaseLight(uint Rgba);
 /// <param name="OffsetY">The same, y.</param>
 /// <param name="System">tg's <c>light_system</c>: <c>COMPLEX_LIGHT</c> 1 (the corner light), <c>OVERLAY_LIGHT</c> 2, <c>OVERLAY_LIGHT_DIRECTIONAL</c> 3, <c>OVERLAY_LIGHT_BEAM</c> 4.</param>
 /// <param name="Flicker">Version 99 (DV688): the light flickers as a flame (tg's <c>fire_flicker_middleman</c>: a lighter's, a welder's, a flare's).</param>
-public readonly record struct LightState(float Range, float Power, uint Rgba, bool On, float Angle, byte Dir, float Height, float OffsetX, float OffsetY, byte System, bool Flicker = false)
+/// <param name="Fade">Version 102 (DV688): the light fades out over this many deciseconds from when it is first seen with it (tg's spark, whose
+/// light's alpha its middleman animates to 220 over 0.4 s and then to 0 over the rest); 0 for a light that does not fade.</param>
+public readonly record struct LightState(float Range, float Power, uint Rgba, bool On, float Angle, byte Dir, float Height, float OffsetX, float OffsetY, byte System, bool Flicker = false, byte Fade = 0)
 {
     /// <summary>No light.</summary>
     public static LightState None => default;

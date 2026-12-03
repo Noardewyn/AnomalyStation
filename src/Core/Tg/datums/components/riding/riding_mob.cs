@@ -9,7 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The riding creature base and the animals' variants (gaps package C4), the charger holoparasite's (syndicate X2), the cyborg's (silicons SI2): the human, mulebot and ruin creatures' variants wait with their hosts (a row).
+// The riding creature base and the animals' variants (gaps package C4), the charger holoparasite's (syndicate X2), the cyborg's (silicons SI2),
+// the bots' (the MULE's platform and the ED-209's saddle), the human's (the piggyback and the fireman carry): the jungle leaper's
+// variant waits with its host (a row).
 // The goliath's, goldgrub's, raptors' and wolf's variants come with the Lavaland and ice moon fauna; the vatbeast's and the
 // banana glutton's with cytology.
 
@@ -285,6 +287,144 @@ public partial class datum_component_riding_creature : datum_component_riding
     }
 }
 
+// The human's riding: the piggyback (the rider holds on with both arms) and the fireman carry (the carrier holds the
+// rider lying across his shoulders with one arm).
+// tg: code/datums/components/riding/riding_mob.dm:217
+public partial class datum_component_riding_creature_human : datum_component_riding_creature
+{
+    // tg: code/datums/components/riding/riding_mob.dm:220
+    [DmParams("riding_mob", "force", "ride_check_flags")]
+    public override async DmTask<object> Initialize(params object[] __extra)
+    {
+        mob_living riding_mob = Dm.arg(__extra, 0) as mob_living;
+        object dot = await base.Initialize(__extra);
+        mob_living_carbon_human human_parent = parent as mob_living_carbon_human;
+        await human_parent.add_movespeed_modifier(typeof(datum_movespeed_modifier_human_carry));
+
+        if (Dm.truthy(Dm.bitand(ride_check_flags, RIDER_NEEDS_ARMS))) // piggyback
+        {
+            human_parent.buckle_lying = 0;
+            // the riding mob is made nondense so they don't bump into any dense atoms the carrier is pulling,
+            // since pulled movables are moved before buckled movables
+            ADD_TRAIT(riding_mob, TRAIT_UNDENSE, VEHICLE_TRAIT);
+        }
+        else if (Dm.truthy(Dm.bitand(ride_check_flags, CARRIER_NEEDS_ARM))) // fireman
+            human_parent.buckle_lying = 90;
+        return dot;
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:243
+    public override async DmTask RegisterWithParent()
+    {
+        await base.RegisterWithParent();
+        RegisterSignal(parent, COMSIG_LIVING_UNARMED_ATTACK, nameof(on_host_unarmed_melee));
+        RegisterSignal(parent, COMSIG_LIVING_SET_BODY_POSITION, nameof(check_carrier_fall_over));
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:248
+    public override void log_riding(mob_living living_parent = null, mob_living rider = null)
+    {
+        if (living_parent is null || rider is null)
+            return;
+
+        if (Dm.truthy(Dm.bitand(ride_check_flags, RIDER_NEEDS_ARMS))) // piggyback
+        {
+            living_parent.log_message(Dm.text("started giving [] a piggyback ride.", rider), LOG_GAME, color: "pink");
+            rider.log_message(Dm.text("started piggyback riding [].", living_parent), LOG_GAME, color: "pink");
+        }
+        else if (Dm.truthy(Dm.bitand(ride_check_flags, CARRIER_NEEDS_ARM))) // fireman
+        {
+            living_parent.log_message(Dm.text("started fireman carrying [].", rider), LOG_GAME, color: "pink");
+            rider.log_message(Dm.text("was fireman carried by [].", living_parent), LOG_GAME, color: "pink");
+        }
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:259
+    public override void vehicle_mob_unbuckle(datum source = null, mob_living former_rider = null, object force = null)
+    {
+        unequip_buckle_inhands(parent as atom_movable);
+        mob_living_carbon_human H = parent as mob_living_carbon_human;
+        H.remove_movespeed_modifier(typeof(datum_movespeed_modifier_human_carry));
+        REMOVE_TRAIT(former_rider, TRAIT_UNDENSE, VEHICLE_TRAIT);
+        base.vehicle_mob_unbuckle(source, former_rider, force);
+    }
+
+    /// If the carrier shoves the person they're carrying, force the carried mob off
+    // tg: code/datums/components/riding/riding_mob.dm:267
+    [SignalHandler]
+    public virtual object on_host_unarmed_melee(mob_living source = null, atom target = null, object proximity = null, object modifiers = null)
+    {
+        if (Dm.truthy(LAZYACCESS(modifiers as DmList, RIGHT_CLICK)) && Dm.@in(target, source.buckled_mobs))
+        {
+            force_dismount(target as mob_living);
+            return COMPONENT_CANCEL_ATTACK_CHAIN;
+        }
+        return NONE;
+    }
+
+    /// If the carrier gets knocked over, force the rider(s) off and see if someone got hurt
+    // tg: code/datums/components/riding/riding_mob.dm:276
+    [SignalHandler]
+    public virtual void check_carrier_fall_over(mob_living_carbon_human human_parent = null, params object[] __extra)
+    {
+        foreach (mob_living rider in Dm.each<mob_living>(human_parent.buckled_mobs))
+        {
+            Waiting.NoSleep(human_parent.unbuckle_mob(rider));
+            Waiting.NoSleep(rider.Paralyze(1 * SECONDS));
+            Waiting.NoSleep(rider.Knockdown(4 * SECONDS));
+            human_parent.visible_message(
+                span_danger(I18n.T("[] topples off of [] as they both fall to the ground!", rider, human_parent)),
+                span_warning(I18n.T("You fall to the ground, bringing [] with you!", rider)),
+                span_hear("You hear two consecutive thuds."),
+                COMBAT_MESSAGE_RANGE,
+                ignored_mobs: rider,
+                visible_message_flags: ALWAYS_SHOW_SELF_MESSAGE);
+            to_chat(rider, span_danger(I18n.T("[] falls to the ground, bringing you with []!", human_parent, human_parent.p_them())));
+        }
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:293
+    public override DmList get_rider_offsets_and_layers(object pass_index = null, mob offsetter = null)
+    {
+        mob_living_carbon_human seat = parent as mob_living_carbon_human;
+        // fireman carry
+        if (Dm.truthy(seat.buckle_lying))
+            return Dm.list(
+                Dm.kv(TEXT_NORTH, Dm.list(0f, 6f, MOB_ABOVE_PIGGYBACK_LAYER)),
+                Dm.kv(TEXT_SOUTH, Dm.list(0f, 6f, MOB_BELOW_PIGGYBACK_LAYER)),
+                Dm.kv(TEXT_EAST, Dm.list(0f, 6f, MOB_BELOW_PIGGYBACK_LAYER)),
+                Dm.kv(TEXT_WEST, Dm.list(0f, 6f, MOB_BELOW_PIGGYBACK_LAYER)));
+        // piggyback
+        return Dm.list(
+            Dm.kv(TEXT_NORTH, Dm.list(0f, 8f, MOB_ABOVE_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_SOUTH, Dm.list(0f, 8f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_EAST, Dm.list(-6f, 8f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_WEST, Dm.list(6f, 8f, MOB_BELOW_PIGGYBACK_LAYER)));
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:311
+    public override DmList get_parent_offsets_and_layers()
+    {
+        return Dm.list(
+            Dm.kv(TEXT_NORTH, Dm.list(0f, 0f)),
+            Dm.kv(TEXT_SOUTH, Dm.list(0f, 0f)),
+            Dm.kv(TEXT_EAST, Dm.list(0f, 0f)),
+            Dm.kv(TEXT_WEST, Dm.list(0f, 0f)));
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:319
+    public override void force_dismount(mob_living rider = null, object throw_range = null, object throw_speed = null, object gentle = null)
+    {
+        atom_movable seat = parent as atom_movable;
+        Waiting.NoSleep(seat.unbuckle_mob(rider));
+        Waiting.NoSleep(rider.Paralyze(1 * SECONDS));
+        Waiting.NoSleep(rider.Knockdown(4 * SECONDS));
+        rider.visible_message(
+            span_warning(I18n.T("[] pushes [] off of []!", seat, rider, seat.p_them())),
+            span_warning(I18n.T("[] pushes you off of []!", seat, seat.p_them())));
+    }
+}
+
 //Now onto cyborg riding//
 // tg: code/datums/components/riding/riding_mob.dm:332
 public partial class datum_component_riding_creature_cyborg : datum_component_riding_creature
@@ -324,6 +464,26 @@ public partial class datum_component_riding_creature_cyborg : datum_component_ri
             Dm.kv(TEXT_SOUTH, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)),
             Dm.kv(TEXT_EAST, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)),
             Dm.kv(TEXT_WEST, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)));
+    }
+}
+
+// tg: code/datums/components/riding/riding_mob.dm:356
+public partial class datum_component_riding_creature_mulebot : datum_component_riding_creature
+{
+    // tg: code/datums/components/riding/riding_mob.dm:358
+    public override DmList get_rider_offsets_and_layers(object pass_index = null, mob offsetter = null)
+    {
+        return Dm.list(
+            Dm.kv(TEXT_NORTH, Dm.list(0f, 12f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_SOUTH, Dm.list(0f, 12f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_EAST, Dm.list(0f, 12f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_WEST, Dm.list(0f, 12f, MOB_BELOW_PIGGYBACK_LAYER)));
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:366
+    public override DmList get_parent_offsets_and_layers()
+    {
+        return null;
     }
 }
 
@@ -797,5 +957,55 @@ public partial class datum_component_riding_creature_raptor_small : datum_compon
             Dm.kv(TEXT_SOUTH, Dm.list(2f, 8f)),
             Dm.kv(TEXT_EAST, Dm.list(0f, 5f)),
             Dm.kv(TEXT_WEST, Dm.list(0f, 5f)));
+    }
+}
+
+// tg: code/datums/components/riding/riding_mob.dm:810
+public partial class datum_component_riding_creature_ed_bot : datum_component_riding_creature
+{
+    // tg: code/datums/components/riding/riding_mob.dm:815
+    public override DmList get_rider_offsets_and_layers(object pass_index = null, mob offsetter = null)
+    {
+        return Dm.list(
+            Dm.kv(TEXT_NORTH, Dm.list(0f, 7f)),
+            Dm.kv(TEXT_SOUTH, Dm.list(0f, 7f)),
+            Dm.kv(TEXT_EAST, Dm.list(-10f, 7f)),
+            Dm.kv(TEXT_WEST, Dm.list(10f, 7f)));
+    }
+
+    // tg: code/datums/components/riding/riding_mob.dm:823
+    public override DmList get_parent_offsets_and_layers()
+    {
+        return Dm.list(
+            Dm.kv(TEXT_NORTH, Dm.list(0f, 0f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_SOUTH, Dm.list(0f, 0f, MOB_ABOVE_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_EAST, Dm.list(0f, 0f, MOB_BELOW_PIGGYBACK_LAYER)),
+            Dm.kv(TEXT_WEST, Dm.list(0f, 0f, MOB_BELOW_PIGGYBACK_LAYER)));
+    }
+
+    // Only a switched-on, emagged ED-209 lets anyone climb on.
+    // tg: code/datums/components/riding/riding_mob.dm:831
+    public override object ride_check(mob_living rider = null, object consequences = null)
+    {
+        consequences ??= TRUE;
+        object dot = base.ride_check(rider, consequences);
+        if (!Dm.truthy(dot))
+            return dot;
+        mob_living_basic_bot_secbot my_bot = (mob_living_basic_bot_secbot)parent;
+        if (!Dm.truthy(Dm.bitand(my_bot.bot_mode_flags, BOT_MODE_ON)))
+            return FALSE;
+        return Dm.bitand(my_bot.bot_access_flags, BOT_COVER_EMAGGED);
+    }
+}
+
+// tg: code/datums/components/riding/riding_mob.dm:840
+public partial class datum_component_riding_creature_ed_bot_nukie : datum_component_riding_creature_ed_bot
+{
+    // The nuclear operatives' ED-209 carries its own faction, whatever its cover.
+    // tg: code/datums/components/riding/riding_mob.dm:842
+    public override object ride_check(mob_living rider = null, object consequences = null)
+    {
+        mob_living_basic_bot_secbot my_bot = (mob_living_basic_bot_secbot)parent;
+        return my_bot.faction_check_atom(rider);
     }
 }

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps J4, D298). Photos have no picture yet (section 107, the camera's image), so an evidence photo has no photo_url; a paper evidence is read in a browse() page (gaps S3).
+// The whole file (gaps J4, D298). An evidence photo's photo_url is its image resource (DV843); a paper evidence is read in a browse() page (gaps S3).
 
 // tg: code/game/objects/structures/detectiveboard.dm:10
 public partial class obj_structure_detectiveboard : obj_structure
@@ -140,9 +140,13 @@ public partial class obj_structure_detectiveboard : obj_structure
                 switch (evidence.evidence_type)
                 {
                     case EVIDENCE_TYPE_PHOTO:
-                        // user << browse_rsc(photo.picture.picture_image, tmp_picture_name): photos have no picture yet (section 107, the camera's image)
-                        Dm.Deferred("code/game/objects/structures/detectiveboard.dm:107", "ui_data: the evidence photo's picture (the camera's picture has no image, section 107)");
+                    {
+                        obj_item_photo photo = evidence.item_value as obj_item_photo;
+                        // user << browse_rsc(photo.picture.picture_image, "evidence_photo[REF(photo)].png") and the name as photo_url: a window's
+                        // picture is the image's resource, which the client draws (DV843; a photo's image comes from its photographer's client, DV685)
+                        data_evidence["photo_url"] = photo?.picture?.picture_image?.dm_resource();
                         break;
+                    }
                     case EVIDENCE_TYPE_PAPER:
                     {
                         obj_item_paper paper = evidence.item_value as obj_item_paper;

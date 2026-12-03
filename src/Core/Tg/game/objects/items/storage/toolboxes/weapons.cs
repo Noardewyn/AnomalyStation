@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: only the gun cases translated (the syndicate campaign G2, D316) and the syndicate toolbox (G3b): the base case and the traitor's Makarov and
-// Donksoft cases with their evidence disposal bomb; G4c: the monkey gun case; G4d: the turret toolbox (the sentry gun). The case's screentip
-// is a live-partial row; N2a: the nuclear operatives' cases with their own contents; gaps SR1 (D333): the ammunition canisters.
+// Donksoft cases with their evidence disposal bomb; G4c: the monkey gun case; G4d: the turret toolbox (the sentry gun), the case's screentip;
+// N2a: the nuclear operatives' cases with their own contents; gaps SR1 (D333): the ammunition canisters.
 
 // tg: code/game/objects/items/storage/toolboxes/weapons.dm:55
 public partial class obj_item_storage_toolbox_guncase : obj_item_storage_toolbox
@@ -46,6 +46,15 @@ public partial class obj_item_storage_toolbox_guncase_traitor : obj_item_storage
         DmList dot = await base.examine(user, __extra) as DmList;
         dot.Add(span_notice(I18n.T("Activate the Evidence Disposal Explosive using Alt-Right-Click.")));
         return dot;
+    }
+
+    // tg: code/game/objects/items/storage/toolboxes/weapons.dm:98
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        context[SCREENTIP_CONTEXT_ALT_RMB] = I18n.T("Activate Evidence Disposal Explosive");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/objects/items/storage/toolboxes/weapons.dm:104

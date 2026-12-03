@@ -260,6 +260,11 @@ public partial class datum_component_orbiter : datum_component
     [SignalHandler]
     public virtual void orbiter_move_react(atom_movable orbiter = null, atom oldloc = null, object direction = null)
     {
+        // DEVIATION(DV799): TakeComponent's PostTransfer moves the orbiters to the new parent (move_react) while the component has no
+        // parent; tg reads the null parent's turf as a move away and its end_orbit runtimes on the null parent's signals, leaving the ghost
+        // half-orbiting. A move made during the transfer is the transfer's own: the orbit goes on around the new parent.
+        if (parent == null)
+            return;
         if (orbiter.loc == get_turf(parent))
             return;
         Waiting.NoSleep(end_orbit(orbiter));

@@ -581,10 +581,7 @@ public partial class datum_blood_type_oil : datum_blood_type
 
         // Oily guts are not converted to robotic ones, so you can still have your biomechanical abominations >X)
         if (!(blood is obj_effect_decal_cleanable_blood_gibs))
-        {
-            // blood.AddElement(/datum/element/easy_ignite): the easy ignite element comes with its other users (fire, a later milestone)
-            Dm.Deferred("code/modules/mob/living/blood_types.dm:311", "set_up_blood: AddElement(/datum/element/easy_ignite), the oil that a flame lights (the easy ignite element)");
-        }
+            await blood.AddElement(typeof(datum_element_easy_ignite));
 
         // Replace only the default description
         if (Dm.eq(blood.desc, Dm.initial(typeof(obj_effect_decal_cleanable_blood), (obj_effect_decal_cleanable_blood p) => p.desc)))
@@ -611,4 +608,28 @@ public partial class datum_blood_type_snail : datum_blood_type
 // tg: code/modules/mob/living/blood_types.dm:317  (a written class so GLOB.blood_types holds it: the default blood of a blood walk, gaps package C3)
 public partial class datum_blood_type_meat : datum_blood_type
 {
+}
+
+/// An abstract-ish blood type used particularly for species with blood set to random reagents, such as podpeople
+// tg: code/modules/mob/living/blood_types.dm:405
+public partial class datum_blood_type_random_chemical : datum_blood_type
+{
+    // tg: code/modules/mob/living/blood_types.dm:408
+    public override async DmTask New(params object[] __extra)
+    {
+        Type reagent = __extra.Length > 0 ? __extra[0] as Type : null;
+        abstract_type = null;
+        id = reagent;
+        name = Dm.initial(reagent, (datum_reagent p) => p.name);
+        desc = Dm.initial(reagent, (datum_reagent p) => p.description);
+        color = Dm.initial(reagent, (datum_reagent p) => p.color);
+        reagent_type = reagent;
+        await base.New(__extra);
+    }
+
+    // tg: code/modules/mob/living/blood_types.dm:417
+    public override object type_key()
+    {
+        return reagent_type;
+    }
 }

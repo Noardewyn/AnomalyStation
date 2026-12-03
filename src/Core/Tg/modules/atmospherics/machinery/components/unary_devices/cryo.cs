@@ -12,9 +12,7 @@ namespace Anomaly.Core.Tg;
 // M8x slice A (D205): the occupant visual and the cryo cell: its pipe connection (machine_connector.dm), the patient's temperature
 // shared with the cell's gas, the beaker's vapour, the eject on death, full health or too little gas, the tools, the construction
 // from the board, the picture and the sound loop, the Cryo window's data, and (M9 slice D) the medical radio announcements through
-// the announcement system (aas_config_announce, D209). The game logs are deferred leaves; the z-level plane change
-// (on_changed_z_level, one z) and the beaker's share of an explosion (contents_explosion) are not translated (section 57). The var
-// blocks are generated.
+// the announcement system (aas_config_announce, D209). The game logs are deferred leaves. The var blocks are generated.
 
 // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:1  the file-local defines (#undef at :686-690)
 public partial class obj_machinery_cryo_cell
@@ -148,6 +146,28 @@ public partial class obj_machinery_cryo_cell : obj_machinery
         if (beaker != null)
             await beaker.forceMove(drop_location() as atom);
         return null;
+    }
+
+    /// The beaker inside takes its share of an explosion, like the occupant does.
+    // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:148
+    public override async DmTask contents_explosion(object severity = null, object target = null)
+    {
+        await base.contents_explosion(severity, target);
+        if (beaker == null)
+            return;
+
+        switch (Dm.num(severity))
+        {
+            case EXPLODE_DEVASTATE:
+                Dm.append(ref SSexplosions.high_mov_atom, beaker);
+                break;
+            case EXPLODE_HEAVY:
+                Dm.append(ref SSexplosions.med_mov_atom, beaker);
+                break;
+            case EXPLODE_LIGHT:
+                Dm.append(ref SSexplosions.low_mov_atom, beaker);
+                break;
+        }
     }
 
     // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:161
@@ -369,6 +389,16 @@ public partial class obj_machinery_cryo_cell : obj_machinery
             return ITEM_INTERACT_SUCCESS;
         }
         return ITEM_INTERACT_BLOCKING;
+    }
+
+    /// The occupant visual keeps its plane's meaning when the cell moves to a level of another z layer.
+    // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:320
+    public override async DmTask on_changed_z_level(turf old_turf = null, turf new_turf = null, object same_z_layer = null, float? notify_contents = null)
+    {
+        await base.on_changed_z_level(old_turf, new_turf, same_z_layer, notify_contents);
+        if (Dm.truthy(same_z_layer))
+            return;
+        SET_PLANE(occupant_vis, Dm.num(PLANE_TO_TRUE(occupant_vis.plane)), new_turf);
     }
 
     // tg: code/modules/atmospherics/machinery/components/unary_devices/cryo.dm:326

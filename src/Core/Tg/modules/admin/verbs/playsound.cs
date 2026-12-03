@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (D358, the admin tools campaign): Stop All Playing Sounds. The sound verbs (Play Global, Local, Direct, Internet Sound)
+// PARTIAL (D362, the admin tools campaign): Stop All Playing Sounds. The sound verbs (Play Global, Local, Direct, Internet Sound)
 // come in the campaign's slices.
 
 // tg: code/modules/admin/verbs/playsound.dm:219  ADMIN_VERB(stop_sounds, R_NONE, "Stop All Playing Sounds", "Stops all playing sounds for EVERYONE.", ADMIN_CATEGORY_DEBUG)

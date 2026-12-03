@@ -345,14 +345,14 @@ public partial class area : atom
     /**
      * Sets machine power levels in the area
      */
-    // tg: code/game/area/areas.dm:224  (set waitfor = FALSE, inherited from /atom/LateInitialize: with AddComponent not
-    // translated this body cannot sleep, so it needs no wrapper, waiting-model.md 5.4)
+    // tg: code/game/area/areas.dm:224  (set waitfor = FALSE, inherited from /atom/LateInitialize: the monitored area's
+    // component does not sleep as it is added, so this body cannot sleep and needs no wrapper, waiting-model.md 5.4)
     public override void LateInitialize(params object[] __extra)
     {
         power_change(); // all machines set to current power level, also updates icon
         update_beauty();
         if (Dm.truthy(motion_monitored))
-            Dm.Deferred("code/game/area/areas.dm:228", "LateInitialize: AddComponent(/datum/component/monitored_area): the motion-monitored areas' camera alarms come with the cameras' motion detection (Lavaland's labour camp has one, D304)");
+            Waiting.NoSleep(AddComponent(typeof(datum_component_monitored_area)));
     }
 
     /// Generate turfs, including cool cave wall gen

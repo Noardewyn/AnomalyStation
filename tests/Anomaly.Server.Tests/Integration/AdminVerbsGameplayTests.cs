@@ -7,7 +7,7 @@ using Anomaly.Protocol;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// D358: tg's admin verb registry (SSadmin_verbs) and the Admin Verb Panel through the real server. An admin of the Host rank opens the
+/// D362: tg's admin verb registry (SSadmin_verbs) and the Admin Verb Panel through the real server. An admin of the Host rank opens the
 /// panel from the console (admin-verb) and sees the ported verbs, R_DEBUG ones too; a moderator's panel has no R_DEBUG verb; a verb
 /// invoked from the panel and one typed with its mob argument open their windows; a player who is no admin gets nothing.
 /// </summary>

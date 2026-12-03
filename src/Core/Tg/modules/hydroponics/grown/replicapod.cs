@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps P2 (D298): the replica pod's procs (the blood sample, the analyzer line, harvesting its seeds). The pod person itself waits for
-// the pod species (/datum/species/pod is inert: a Dm.Deferred leaf, not-translated.md section 119). `blood_type` is hand-declared
+// Gaps P2 (D298): the replica pod's procs (the blood sample, the analyzer line, harvesting its seeds and the pod person grown from
+// a sample, with a blood type made from the seed's most plentiful reagent). `blood_type` is hand-declared
 // (rule V3 types it Type; tg stores the sample's blood type datum in it).
 
 ///The actual replica pods themselves!
@@ -210,9 +210,56 @@ public partial class obj_item_seeds_replicapod : obj_item_seeds
         }
 
         // Congratulations! %Do you want to build a pod man?%
-        // new /mob/living/carbon/human(parent.loc), mind.transfer_to, hardset_dna(... new /datum/species/pod ...), the new blood type:
-        // the pod person waits for the pod species (inert)
-        Dm.Deferred("code/modules/hydroponics/grown/replicapod.dm:179", "harvest: the pod person (/datum/species/pod and the random chemical blood type are inert)");
+        mob_living_carbon_human podman = Dm.@new<mob_living_carbon_human>(parent.loc);
+
+        if (Dm.truthy(realName))
+            podman.real_name = Dm.str(realName);
+        else
+            podman.real_name = Dm.text("Pod Person ([])", rand(1, 999));
+
+        await mind.transfer_to(podman);
+        if (Dm.truthy(ckey))
+            podman.PossessByPlayer(ckey);
+        else
+            podman.PossessByPlayer(ckey_holder);
+
+        podman.gender = Dm.str(blood_gender);
+        podman.add_faction(factions);
+        if (!Dm.truthy(features[FEATURE_MUTANT_COLOR]))
+            features[FEATURE_MUTANT_COLOR] = "#59CE00";
+        if (!Dm.truthy(features[FEATURE_POD_HAIR]))
+            features[FEATURE_POD_HAIR] = pick(SSaccessories.feature_list[FEATURE_POD_HAIR]);
+
+        foreach (object V in Dm.each(quirks))
+            Dm.@new((Type)V, podman);
+        await podman.hardset_dna(null, null, null, podman.real_name, blood_type, Dm.@new<datum_species_pod>(), features); // Discard SE's and UI's, podman cloning is inaccurate, and always make them a podman
+        await podman.set_cloned_appearance();
+
+        //Get the most plentiful reagent, if there's none: get water
+        DmList most_plentiful_reagent = Dm.list(Dm.kv(typeof(datum_reagent_water), 0));
+        foreach (object reagent in Dm.each(reagents_add))
+        {
+            if (Dm.num(reagents_add[reagent]) > Dm.num(most_plentiful_reagent[most_plentiful_reagent[1]]))
+            {
+                most_plentiful_reagent.Cut();
+                most_plentiful_reagent[reagent] = reagents_add[reagent];
+            }
+        }
+
+        Type new_blood_reagent = most_plentiful_reagent[1] as Type;
+        // Try to find a corresponding blood type for this reagent
+        datum_blood_type new_blood_type = get_blood_type(new_blood_reagent) as datum_blood_type;
+        if (new_blood_type == null) // this blood type doesn't exist yet in the global list, so make a new one
+        {
+            new_blood_type = Dm.@new<datum_blood_type_random_chemical>(new_blood_reagent);
+            // DEVIATION(DV858): tg keys it by new_blood_type::id, the declared type's initial id (null); the new datum's own id
+            // (the reagent) is the key get_blood_type looks up, so the next pod person grown from the same reagent finds it.
+            GLOB.blood_types[new_blood_type.id] = new_blood_type;
+        }
+        podman.set_blood_type(new_blood_type);
+
+        investigate_log(Dm.text("[] cloned as a podman via [] in []", key_name(mind), this, parent), INVESTIGATE_BOTANY);
+        await parent.update_tray(user, 1);
         return result;
     }
 }

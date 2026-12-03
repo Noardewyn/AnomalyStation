@@ -14,8 +14,8 @@ namespace Anomaly.Core.Tg;
 // alpha between 235 and 255 to flicker a flame (a lighter, a welder, a flare, the life candle). The client draws its own lights (D24)
 // and has no light masks, so the middleman keeps tg's life (made, overriding, stopped, deleted) and its update signal, which is raised
 // when it starts overriding (tg raises it each time an overlay light is applied, which here the client's light always is), and the
-// flicker marks the parent's light (dm_light_flicker), which the light state carries to the client (protocol version 99). The
-// intercept objects, their render targets and vis_contents are not made.
+// flicker marks the parent's light (dm_light_flicker), which the light state carries to the client (protocol version 99), as does the
+// spark's fade of its light (dm_light_fade, protocol version 102). The intercept objects, their render targets and vis_contents are not made.
 
 public partial class atom : datum
 {
@@ -24,6 +24,12 @@ public partial class atom : datum
     /// overriding it. Sent with the light (protocol version 99).
     /// </summary>
     public bool dm_light_flicker;
+
+    /// <summary>
+    /// DV688: the atom's light fades out over this many deciseconds (1 to 255), as tg's spark animates its middleman's light (alpha 220 over
+    /// 0.4 s, then 0 over the rest, effects_sparks.dm:58); 0 for none. Sent with the light (protocol version 102).
+    /// </summary>
+    public byte dm_light_fade;
 }
 
 // tg: code/modules/lighting/light_middleman.dm:4
@@ -71,7 +77,10 @@ public partial class datum_light_middleman : datum
             return;
         overriding = FALSE;
         if (parent != null)
+        {
             parent.dm_light_flicker = false; // the light is its own again (parent.set_light_render_source(""))
+            parent.dm_light_fade = 0;
+        }
     }
 }
 

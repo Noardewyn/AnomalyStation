@@ -344,7 +344,7 @@ public partial class datum_dynamic_panel : datum
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_admin.dm:1  ADMIN_VERB(dynamic_panel, R_ADMIN, "Dynamic Panel", ...) (D358: the verb datum of the body above)
+// tg: code/controllers/subsystem/dynamic/dynamic_admin.dm:1  ADMIN_VERB(dynamic_panel, R_ADMIN, "Dynamic Panel", ...) (D362: the verb datum of the body above)
 public partial class datum_admin_verb_dynamic_panel : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)

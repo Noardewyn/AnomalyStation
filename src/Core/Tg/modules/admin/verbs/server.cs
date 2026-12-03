@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (D358, the admin tools campaign): Set Admin Notice. The file's other verbs come in the campaign's slices.
+// PARTIAL (D362, the admin tools campaign): Set Admin Notice. The file's other verbs come in the campaign's slices.
 
 // tg: code/modules/admin/verbs/server.dm:230  ADMIN_VERB(set_admin_notice, R_SERVER, "Set Admin Notice", "Set an announcement that appears to everyone who joins the server. Only lasts this round.", ADMIN_CATEGORY_SERVER)
 public partial class datum_admin_verb_set_admin_notice : datum_admin_verb

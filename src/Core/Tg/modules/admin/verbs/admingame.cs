@@ -88,7 +88,7 @@ public partial class client : datum
     }
 }
 
-// tg: code/modules/admin/verbs/admingame.dm:404  ADMIN_VERB(combo_hud, R_ADMIN, "Toggle Combo HUD", ...) (D358: the verb datum of the body above)
+// tg: code/modules/admin/verbs/admingame.dm:404  ADMIN_VERB(combo_hud, R_ADMIN, "Toggle Combo HUD", ...) (D362: the verb datum of the body above)
 public partial class datum_admin_verb_combo_hud : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)
@@ -98,7 +98,7 @@ public partial class datum_admin_verb_combo_hud : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/admingame.dm:450  ADMIN_VERB(show_traitor_panel, R_ADMIN, "Show Traitor Panel", ...) (D358: the verb datum of the body above)
+// tg: code/modules/admin/verbs/admingame.dm:450  ADMIN_VERB(show_traitor_panel, R_ADMIN, "Show Traitor Panel", ...) (D362: the verb datum of the body above)
 public partial class datum_admin_verb_show_traitor_panel : datum_admin_verb
 {
     public override void __avd_register_args()
@@ -121,7 +121,7 @@ public partial class datum_admin_verb_show_traitor_panel : datum_admin_verb
     }
 }
 
-// tg: code/modules/admin/verbs/admingame.dm:462  ADMIN_VERB(show_skill_panel, R_ADMIN, "Show Skill Panel", ...) (D358: the verb datum of the body above)
+// tg: code/modules/admin/verbs/admingame.dm:462  ADMIN_VERB(show_skill_panel, R_ADMIN, "Show Skill Panel", ...) (D362: the verb datum of the body above)
 public partial class datum_admin_verb_show_skill_panel : datum_admin_verb
 {
     public override void __avd_register_args()

@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The syndicate campaign X2 (D316): the whole file but the suicide check (can_suicide waits for the suicide verbs, M10). The var block
+// The syndicate campaign X2 (D316): the whole file. The var block
 // is hand-written: the generator types `overlay` and `theme` by their names as types; here they hold the overlay and the theme datum.
 // The time stop's signals are registered as tg's (the time stop spell is the wizard's, not ported).
 
@@ -511,6 +511,12 @@ public partial class mob_living_basic_guardian : mob_living_basic
         visible_message(span_warning(Dm.text("[] resists the polymorph!", this))); // Ha, no
         await DmTask.CompletedTask;
         return null;
+    }
+
+    // tg: code/modules/mob/living/basic/guardian/guardian.dm:377
+    public override object can_suicide()
+    {
+        return FALSE; // You gotta persuade your boss to end it instead, sorry
     }
 
     /// Returns true if you are out and about

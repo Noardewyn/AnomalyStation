@@ -18,6 +18,26 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/clothing/gloves/insulated.dm:7
 public partial class obj_item_clothing_gloves_color_yellow : obj_item_clothing_gloves_color
 {
+
+    // tg: code/modules/clothing/gloves/insulated.dm:23
+    public override async DmTask apply_fantasy_bonuses(object bonus = null)
+    {
+        await base.apply_fantasy_bonuses(bonus);
+        if (Dm.num(bonus) >= 10)
+            RemoveElement(typeof(datum_element_adjust_fishing_difficulty));
+    }
+
+    // tg: code/modules/clothing/gloves/insulated.dm:28
+    public override async DmTask remove_fantasy_bonuses(object bonus = null)
+    {
+        if (Dm.num(bonus) >= 10)
+        {
+            RemoveElement(typeof(datum_element_adjust_fishing_difficulty));
+            Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), 10));
+        }
+        await base.remove_fantasy_bonuses(bonus);
+    }
+
     // tg: code/modules/clothing/gloves/insulated.dm:19
     public override object Initialize(object mapload = null, params object[] __extra)
     {

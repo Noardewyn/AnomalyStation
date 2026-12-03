@@ -88,7 +88,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
             if (!Dm.truthy(visible))
             {
                 ADD_TRAIT(owner, TRAIT_DISEASELIKE_SEVERITY_HIGH, type);
-                Dm.Deferred("code/datums/status_effects/debuffs/heart_attack.dm:61", "tick: owner.med_hud_set_status(), the medical HUD's status image (data HUDs, M8 slice F)");
+                owner.med_hud_set_status();
                 visible = TRUE; //We do not reset this status until it's fully cured. Once it's been made apparent, there's no reason to hide it again until it is resolved. It will only confuse players.
             }
             if (SPT_PROB(15, seconds_between_ticks))
@@ -192,7 +192,7 @@ public partial class datum_status_effect_heart_attack : datum_status_effect
     public override async DmTask<object> on_remove()
     {
         REMOVE_TRAIT(owner, TRAIT_DISEASELIKE_SEVERITY_HIGH, type);
-        Dm.Deferred("code/datums/status_effects/debuffs/heart_attack.dm:133", "on_remove: owner.med_hud_set_status(), the medical HUD's status image (data HUDs, M8 slice F)");
+        owner.med_hud_set_status();
         return on_remove__d0();
     }
 

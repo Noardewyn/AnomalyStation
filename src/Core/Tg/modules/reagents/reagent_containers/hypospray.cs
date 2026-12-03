@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M8 slice C: the whole file but the medipen's suicide (a live-partial row, M10): the hypospray's injection with its
+// M8 slice C: the whole file: the medipen's suicide, the hypospray's injection with its
 // sound, drawing into it, the medipens (used up when empty, their label, self-injection in hand), the survival pens'
 // pressure gauge. The var blocks are generated.
 
@@ -126,6 +126,13 @@ public partial class obj_item_reagent_containers_hypospray_combat_nanites : obj_
 // tg: code/modules/reagents/reagent_containers/hypospray.dm:140
 public partial class obj_item_reagent_containers_hypospray_medipen : obj_item_reagent_containers_hypospray
 {
+    // tg: code/modules/reagents/reagent_containers/hypospray.dm:161
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] begins to choke on \\the []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+        return OXYLOSS; //ironic. he could save others from oxyloss, but not himself.
+    }
+
     // tg: code/modules/reagents/reagent_containers/hypospray.dm:166
     public override async DmTask<object> inject(mob_living affected_mob = null, mob user = null)
     {

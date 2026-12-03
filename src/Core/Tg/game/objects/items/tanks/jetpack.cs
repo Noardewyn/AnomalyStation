@@ -214,7 +214,16 @@ public partial class obj_item_tank_jetpack : obj_item_tank
         return TRUE;
     }
 
-    // tg: code/game/objects/items/tanks/jetpack.dm:151  suicide_act: live-partial (the suicide verb, M10).
+    // tg: code/game/objects/items/tanks/jetpack.dm:151
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        if (!ishuman(user))
+            return null;
+        mob_living_carbon_human suffocater = (mob_living_carbon_human)user;
+        await suffocater.say(I18n.T("WHAT THE FUCK IS CARBON DIOXIDE?"));
+        suffocater.visible_message(span_suicide(I18n.T("[] is suffocating []self with []! It looks like [] didn't read what that jetpack says!", user, user.p_them(), this, user.p_they())));
+        return OXYLOSS;
+    }
 
     // tg: code/game/objects/items/tanks/jetpack.dm:159
     public override async DmTask<object> emp_act(object severity = null, params object[] __extra)

@@ -960,9 +960,9 @@ public partial class obj_item_circuit_component_mod_program_messenger
     }
 }
 
-// tg: code/modules/wiremod/components/action/camera.dm:62
-[DmPath("/obj/item/circuit_component/mod_program/camera"), DmGeneratedOnly, DmInert]
-public partial class obj_item_circuit_component_mod_program_camera : obj_item_circuit_component_mod_program
+// tg: code/modules/wiremod/components/action/camera.dm:62 (the var block of a hand-written class)
+[DmPath("/obj/item/circuit_component/mod_program/camera")]
+public partial class obj_item_circuit_component_mod_program_camera
 {
     public datum_port_input picture_target; // tg: code/modules/wiremod/components/action/camera.dm:66
     public datum_port_input picture_size; // tg: code/modules/wiremod/components/action/camera.dm:68

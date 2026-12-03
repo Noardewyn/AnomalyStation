@@ -36,9 +36,9 @@ public partial class datum_status_effect_tired_post_charge_lesser : datum_status
     }
 }
 
-// tg: code/datums/components/hazard_area.dm:149
-[DmPath("/datum/status_effect/hazard_area"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_hazard_area : datum_status_effect
+// tg: code/datums/components/hazard_area.dm:149 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/hazard_area")]
+public partial class datum_status_effect_hazard_area
 {
     // tg: code/datums/components/hazard_area.dm:149
     public datum_status_effect_hazard_area()
@@ -49,9 +49,9 @@ public partial class datum_status_effect_hazard_area : datum_status_effect
     }
 }
 
-// tg: code/datums/elements/bugkiller_reagent.dm:49
-[DmPath("/datum/status_effect/bugkiller_death"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_bugkiller_death : datum_status_effect
+// tg: code/datums/elements/bugkiller_reagent.dm:49 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/bugkiller_death")]
+public partial class datum_status_effect_bugkiller_death
 {
     public float spasm_loops = 0; // tg: code/datums/elements/bugkiller_reagent.dm:52
 
@@ -286,9 +286,9 @@ public partial class datum_status_effect_organ_set_bonus_strongarm
     }
 }
 
-// tg: code/datums/elements/slow_target_click_cd_attack.dm:30
-[DmPath("/datum/status_effect/cd_slow"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_cd_slow : datum_status_effect
+// tg: code/datums/elements/slow_target_click_cd_attack.dm:30 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/cd_slow")]
+public partial class datum_status_effect_cd_slow
 {
     public object reduction; // tg: code/datums/elements/slow_target_click_cd_attack.dm:36
     public Type source; // tg: code/datums/elements/slow_target_click_cd_attack.dm:38
@@ -323,9 +323,9 @@ public partial class datum_status_effect_surgery_prepped
     }
 }
 
-// tg: code/datums/elements/swimming_tile.dm:114
-[DmPath("/datum/status_effect/swimming"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_swimming : datum_status_effect
+// tg: code/datums/elements/swimming_tile.dm:114 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/swimming")]
+public partial class datum_status_effect_swimming
 {
     public object stamina_per_interval; // tg: code/datums/elements/swimming_tile.dm:120
     public object oxygen_per_interval; // tg: code/datums/elements/swimming_tile.dm:122
@@ -342,9 +342,9 @@ public partial class datum_status_effect_swimming : datum_status_effect
     }
 }
 
-// tg: code/datums/elements/watery_tile.dm:72
-[DmPath("/datum/status_effect/watery_tile_wetness"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_watery_tile_wetness : datum_status_effect
+// tg: code/datums/elements/watery_tile.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/watery_tile_wetness")]
+public partial class datum_status_effect_watery_tile_wetness
 {
     // tg: code/datums/elements/watery_tile.dm:72
     public datum_status_effect_watery_tile_wetness()
@@ -997,9 +997,9 @@ public partial class datum_status_effect_jump_jet
     }
 }
 
-// tg: code/datums/status_effects/buffs.dm:611
-[DmPath("/datum/status_effect/radiation_immunity"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_radiation_immunity : datum_status_effect
+// tg: code/datums/status_effects/buffs.dm:611 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/radiation_immunity")]
+public partial class datum_status_effect_radiation_immunity
 {
     // tg: code/datums/status_effects/buffs.dm:611
     public datum_status_effect_radiation_immunity()
@@ -1012,7 +1012,7 @@ public partial class datum_status_effect_radiation_immunity : datum_status_effec
 }
 
 // tg: code/datums/status_effects/buffs.dm:624
-[DmPath("/datum/status_effect/radiation_immunity/radnebula"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/status_effect/radiation_immunity/radnebula"), DmGeneratedOnly]
 public partial class datum_status_effect_radiation_immunity_radnebula : datum_status_effect_radiation_immunity
 {
     // tg: code/datums/status_effects/buffs.dm:624
@@ -1104,9 +1104,9 @@ public partial class datum_status_effect_synthpax_immunity
     }
 }
 
-// tg: code/datums/status_effects/cuffed_item.dm:10
-[DmPath("/datum/status_effect/cuffed_item"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_cuffed_item : datum_status_effect
+// tg: code/datums/status_effects/cuffed_item.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/cuffed_item")]
+public partial class datum_status_effect_cuffed_item
 {
     public obj_item cuffed; // tg: code/datums/status_effects/cuffed_item.dm:14
     public obj_item_restraints_handcuffs cuffs; // tg: code/datums/status_effects/cuffed_item.dm:16
@@ -2311,9 +2311,9 @@ public partial class datum_status_effect_food_speech_french
     }
 }
 
-// tg: code/datums/status_effects/debuffs/choke.dm:3
-[DmPath("/datum/status_effect/choke"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_choke : datum_status_effect
+// tg: code/datums/status_effects/debuffs/choke.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/choke")]
+public partial class datum_status_effect_choke
 {
     public datum_weakref choking_on_ref; // tg: code/datums/status_effects/debuffs/choke.dm:8
     public object flaming; // tg: code/datums/status_effects/debuffs/choke.dm:10
@@ -2467,9 +2467,9 @@ public partial class datum_status_effect_crusher_mark
     }
 }
 
-// tg: code/datums/status_effects/debuffs/debuffs.dm:548
-[DmPath("/datum/status_effect/neck_slice"), DmGeneratedOnly, DmInert]
-public partial class datum_status_effect_neck_slice : datum_status_effect
+// tg: code/datums/status_effects/debuffs/debuffs.dm:548 (the var block of a hand-written class)
+[DmPath("/datum/status_effect/neck_slice")]
+public partial class datum_status_effect_neck_slice
 {
     // tg: code/datums/status_effects/debuffs/debuffs.dm:548
     public datum_status_effect_neck_slice()

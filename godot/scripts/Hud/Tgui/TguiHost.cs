@@ -476,9 +476,10 @@ public partial class TguiHost : Control
                 }
             }
         }
-        else if (icon.EndsWith(".png", StringComparison.Ordinal) && state == null)
+        else if (icon.EndsWith(".png", StringComparison.Ordinal) && (state == null || (state.Length == 0 && HtmlImages.PlainPicture(icon))))
         {
-            // M8z slice B (D236): a plain PNG of the converted tree (the strip menu's slot pictures), copied by tools/Anomaly.Tools.Icons
+            // M8z slice B (D236): a plain PNG of the converted tree (the strip menu's slot pictures, a page's <img> of one such as the
+            // command report's logo), copied by tools/Anomaly.Tools.Icons
             if (AssetPreload.IconFiles(IconPaths.Root).TryRead(icon, out byte[] bytes))
             {
                 var picture = new Image();

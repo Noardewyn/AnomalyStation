@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The function-like defines VV reads; the constants are generated. The href builders (VV_HREF_TARGET*, VV_TOPIC_LINK) are not
-// translated: the client's View Variables window sends typed actions that the server turns into the same href_list (DV799).
+// translated: the client's View Variables window sends typed actions that the server turns into the same href_list (DV912).
 
 public static partial class GlobalProcs
 {

@@ -482,7 +482,7 @@ public sealed partial class Replicator : IReplicator
         {
             _animationScratch.Clear();
             foreach (long animatedId in _animations.Changed)
-                if (!_index.ContainsKey(animatedId) && !IsLiveScreenObject(animatedId)) _animationScratch.Add(animatedId);
+                if (!_index.ContainsKey(animatedId) && !IsLiveScreenObject(animatedId) && !IsHudImageChild(animatedId)) _animationScratch.Add(animatedId);
             foreach (long gone in _animationScratch)
             {
                 KeepTextChain(gone, tick);
@@ -874,6 +874,13 @@ public sealed partial class Replicator : IReplicator
                 s.Posture = posture;
                 mask |= NetField.Posture;
             }
+            // version 103 (DV890): the mob it is buckled to, polled with the posture that says it is buckled
+            long mount = ReplicatedFields.WireMount(living);
+            if (mount != s.Mount)
+            {
+                s.Mount = mount;
+                mask |= NetField.Mount;
+            }
         }
 
         // A capsule mob's continuous position and yaw. Once an entity has been a capsule it keeps sending Pos (the tile centre
@@ -998,6 +1005,14 @@ public sealed partial class Replicator : IReplicator
         if (!flight.IsMoving)
             _flights?.Forget(id);
 
+        // A pipe's gas colour (version 102, DV822): its pipenet's gas visual, re-read when the visual's colour changes (the vis_contents index).
+        uint gasColour = ReplicatedFields.WireGasColour(movable);
+        if (gasColour != s.GasColour)
+        {
+            s.GasColour = gasColour;
+            mask |= NetField.GasColour;
+        }
+
         // The running animate() chains (version 9): when a step was recorded since the last read, or the one sent has ended.
         // Version 74: with the maptext chains of its vis_contents children (tg's status display text), whenever it is read.
         if (_animations.TryTake(id, tick, s.OwnAnimation, out EntityAnimation animation))
@@ -1056,6 +1071,8 @@ public sealed partial class Replicator : IReplicator
             Ride = s.Ride,
             Tram = s.Tram,
             Flight = s.Flight,
+            GasColour = s.GasColour,
+            Mount = s.Mount,
         };
         if (s.Layer == 0 && _interest == null)
             _delta.Changed.Add(record);
@@ -1198,7 +1215,11 @@ public sealed partial class Replicator : IReplicator
         };
         s.PosX = s.X * MotionMath.SubunitsPerTile;
         s.PosY = s.Y * MotionMath.SubunitsPerTile;
-        if (movable is mob_living living) s.Posture = ReplicatedFields.WirePosture(living);
+        if (movable is mob_living living)
+        {
+            s.Posture = ReplicatedFields.WirePosture(living);
+            s.Mount = ReplicatedFields.WireMount(living); // version 103 (DV890)
+        }
         if (s.IsMob)
         {
             if (_locomotion.TryGetCapsule(_world, id, out MotionState state))
@@ -1320,6 +1341,8 @@ public sealed partial class Replicator : IReplicator
         Ride = s.Ride,
         Tram = s.Tram,
         Flight = s.Flight,
+        GasColour = s.GasColour,
+        Mount = s.Mount,
     };
 
     private int SweepPerTick() => Math.Max(_minSweep, (_slotCount + _sweepDivisor - 1) / _sweepDivisor);
@@ -1660,10 +1683,10 @@ public sealed partial class Replicator : IReplicator
     {
         NetField.X, NetField.Y, NetField.Z, NetField.Dir, NetField.Name, NetField.GlideSize, NetField.LastMoveTick,
         NetField.Pos, NetField.Yaw, NetField.Posture, NetField.Appearance, NetField.Light, NetField.Flags, NetField.Flick, NetField.Animation,
-        NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight,
+        NetField.VisHost, NetField.Shot, NetField.Door, NetField.Ride, NetField.Tram, NetField.Flight, NetField.GasColour, NetField.Mount,
     };
 
-    private const int StampCount = 21;
+    private const int StampCount = 23;
 
     private static int StampIndex(NetField field)
     {
@@ -1706,6 +1729,8 @@ public sealed partial class Replicator : IReplicator
         public RideState Ride; // the announced level ride as last sent (version 77, DV371)
         public TramRide Tram; // a tram platform's announced trip as last sent (version 80, DV403)
         public FlightArc Flight; // the free motion as last sent (version 81, DV416)
+        public uint GasColour; // a pipe's gas colour as last sent, 0x01RRGGBB or 0 (version 102, DV822)
+        public long Mount; // the mob it is buckled to as last sent, 0 for none (version 103, DV890)
         public int MobListIndex; // position in the polled list, -1 for a non-mob
         public byte Layer; // version 22: 0 the shared body, 1 the observer layer (Replicator.Layer.cs)
         public int Area; // M10 slice C: the interest's index of the entity's area, -1 for none (Replicator.Interest.cs)
@@ -2023,6 +2048,8 @@ public sealed partial class Replicator : IReplicator
             // The screen objects now: the client's screen list, the atoms with an id, in increasing id order.
             _current.Clear();
             _groupOf.Clear();
+            _hudImageLocs.Clear();
+            _hudImages.Clear();
             client player = null;
             if (inputs.ClientId != 0 && owner._registry.TryGet(inputs.ClientId, out object c) && c is client found)
             {
@@ -2033,6 +2060,7 @@ public sealed partial class Replicator : IReplicator
                 float seeInvisible = player.mob?.see_invisible ?? Defines.SEE_INVISIBLE_LIVING;
                 for (int i = 1; i <= screen.Count; i++)
                     if (screen[(float)i] is atom_movable m && m.dm_id != 0 && m.invisibility <= seeInvisible) _current.Add(m);
+                CollectHudImages(player, seeInvisible); // DV899: the children of the own HUD-plane images (the riding minigame's)
                 _current.Sort(static (a, b) => a.dm_id.CompareTo(b.dm_id));
                 FillGroups(player);
             }
@@ -2052,7 +2080,7 @@ public sealed partial class Replicator : IReplicator
                 if (id == previous) continue; // the same screen object listed twice
                 previous = id;
                 if (++count > Limits.MaxScreenEntries) break;
-                string loc = m.screen_loc;
+                string loc = _hudImageLocs.TryGetValue(id, out string fromImage) ? fromImage : m.screen_loc;
                 byte group = _groupOf.TryGetValue(id, out byte g) ? g : HudGroup.None;
                 bool known = _shadow.TryGetValue(id, out ScreenShadow shadow);
                 // Version 11: the screen object's flick (tg's resist button) and animate() chains (an alert sliding in, a fullscreen
@@ -2190,6 +2218,7 @@ public sealed partial class Replicator : IReplicator
                 {
                     if (images[(float)i] is not image img) continue;
                     if (_staticImages.Contains(img)) continue; // version 78 (DV386): a camera chunk's static travels as its chunk's mask
+                    if (_hudImages.Contains(img)) continue; // DV899: its children are screen entries (CollectHudImages)
                     if (!_imageIds.TryGetValue(img, out ImageId box))
                     {
                         box = new ImageId { Value = _nextImageId++ };

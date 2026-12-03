@@ -1390,9 +1390,9 @@ public partial class obj_effect_abstract_local_food_rain : obj_effect_abstract
     public float? range = 3; // tg: code/modules/antagonists/wizard/grand_ritual/grand_side_effect.dm:302
 }
 
-// tg: code/modules/atmospherics/machinery/datum_pipeline.dm:354
-[DmPath("/obj/effect/abstract/gas_visual"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_abstract_gas_visual : obj_effect_abstract
+// tg: code/modules/atmospherics/machinery/datum_pipeline.dm:354 (the var block of a hand-written class)
+[DmPath("/obj/effect/abstract/gas_visual")]
+public partial class obj_effect_abstract_gas_visual
 {
     // tg: code/modules/atmospherics/machinery/datum_pipeline.dm:354
     public obj_effect_abstract_gas_visual()
@@ -4206,9 +4206,9 @@ public partial class obj_effect_dumpeet_fall : obj_effect
     }
 }
 
-// tg: code/game/objects/items/crab17.dm:284
-[DmPath("/obj/effect/dumpeet_target"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_dumpeet_target : obj_effect
+// tg: code/game/objects/items/crab17.dm:284 (the var block of a hand-written class)
+[DmPath("/obj/effect/dumpeet_target")]
+public partial class obj_effect_dumpeet_target
 {
     public obj_effect_dumpeet_fall DF; // tg: code/game/objects/items/crab17.dm:290
     public obj_structure_checkoutmachine dump; // tg: code/game/objects/items/crab17.dm:291

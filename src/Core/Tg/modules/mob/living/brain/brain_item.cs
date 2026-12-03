@@ -16,7 +16,8 @@ namespace Anomaly.Core.Tg;
 // The trauma procs that gaining a given trauma runs (can_gain_trauma, gain_trauma, brain_gain_trauma, the traumas list and
 // the traumas' application on insert and removal) are translated for the blunt head trauma's concussion (item_attack.dm:442).
 // Skillchips, repairs and examine come with M8 and M10 (their roots stay Dm.NotTranslated); the random trauma roll's
-// gain_trauma_type came with the brain traumas (gaps B1).
+// gain_trauma_type came with the brain traumas (gaps B1). Hitting a brain, feeling for its damage and putting it into an empty
+// head run.
 
 // tg: code/modules/mob/living/brain/brain_item.dm:1
 [DmPath("/obj/item/organ/brain")]
@@ -271,6 +272,27 @@ public partial class obj_item_organ_brain : obj_item_organ
         }
     }
 
+    // tg: code/modules/mob/living/brain/brain_item.dm:203
+    [DmParams("item", "user", "modifiers", "attack_modifiers")]
+    public override async DmTask<object> attackby(obj_item attacking_item = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
+    {
+        obj_item item = attacking_item;
+        user.changeNext_move(CLICK_CD_MELEE);
+
+        if (brainmob != null) //if we aren't trying to heal the brain, pass the attack onto the brainmob.
+            await item.attack__proc(brainmob, user as mob_living); //Oh noooeeeee
+
+        if (Dm.num(item.force) != 0 && !Dm.truthy(Dm.bitand(item.item_flags, NOBLUDGEON)))
+        {
+            await user.do_attack_animation(this);
+            playsound(loc, Dm.resource("sound/effects/meatslap.ogg"), 50);
+            await set_organ_damage(maxHealth); //fails the brain as the brain was attacked, they're pretty fragile.
+            visible_message(span_danger(I18n.T("[] hits [] with []!", user, this, item)));
+            to_chat(user, span_danger(I18n.T("You hit [] with []!", this, item)));
+        }
+        return null;
+    }
+
     // tg: code/modules/mob/living/brain/brain_item.dm:217
     public virtual async DmTask<object> check_for_repair(obj_item item = null, mob user = null)
     {
@@ -420,6 +442,68 @@ public partial class obj_item_organ_brain : obj_item_organ
         }
         else
             return span_info(I18n.T("This one is completely devoid of life."));
+    }
+
+    // tg: code/modules/mob/living/brain/brain_item.dm:284
+    public override object feel_for_damage(object self_aware = null)
+    {
+        if (Dm.num(damage) < low_threshold)
+            return "";
+        if (Dm.truthy(self_aware))
+        {
+            if (Dm.num(damage) < high_threshold)
+                return span_warning(I18n.T("Your brain hurts a bit."));
+            return span_warning(I18n.T("Your brain hurts a lot."));
+        }
+        if (Dm.num(damage) < high_threshold)
+            return span_warning(I18n.T("It feels a bit fuzzy."));
+        return span_warning(I18n.T("It aches incessantly."));
+    }
+
+    // tg: code/modules/mob/living/brain/brain_item.dm:295
+    public override async DmTask<object> attack__proc(mob_living target_mob = null, mob_living user = null, DmList modifiers = null, object attack_modifiers = null, params object[] __extra)
+    {
+        if (target_mob is not mob_living_carbon C)
+            return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
+
+        add_fingerprint(user);
+
+        if (!Dm.eq(user.zone_selected, BODY_ZONE_HEAD))
+            return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
+
+        object target_has_brain = C.get_organ_by_type(typeof(obj_item_organ_brain));
+
+        if (!Dm.truthy(target_has_brain) && Dm.truthy(C.is_eyes_covered()))
+        {
+            to_chat(user, span_warning(I18n.T("You're going to need to remove [] head cover first!", C.p_their())));
+            return null;
+        }
+
+        //since these people will be dead M != usr
+
+        if (!Dm.truthy(target_has_brain))
+        {
+            if (!Dm.truthy(C.get_bodypart(BODY_ZONE_HEAD)) || !Dm.truthy(await user.temporarilyRemoveItemFromInventory(this)))
+                return null;
+            string msg = I18n.T("[] has [] inserted into [] head by [].", C, this, C.p_their(), user);
+            if (C == user)
+                msg = I18n.T("[] inserts [] into [] head!", user, this, user.p_their());
+
+            C.visible_message(span_danger(msg), span_userdanger(msg));
+
+            if (C != user)
+            {
+                to_chat(C, span_notice(I18n.T("[] inserts [] into your head.", user, this)));
+                to_chat(user, span_notice(I18n.T("You insert [] into []'s head.", this, C)));
+            }
+            else
+                to_chat(user, span_notice(I18n.T("You insert [] into your head.", this)));
+
+            await Insert(C);
+        }
+        else
+            return await base.attack__proc(target_mob, user, modifiers, attack_modifiers, __extra);
+        return null;
     }
 
     // tg: code/modules/mob/living/brain/brain_item.dm:375

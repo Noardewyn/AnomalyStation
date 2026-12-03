@@ -1603,3 +1603,56 @@ public partial class datum_status_effect_stacking_saw_bleed : datum_status_effec
     }
 }
 
+// tg: code/datums/status_effects/debuffs/debuffs.dm:548
+public partial class datum_status_effect_neck_slice : datum_status_effect
+{
+    // tg: code/datums/status_effects/debuffs/debuffs.dm:554
+    public override async DmTask<object> on_apply(params object[] __extra)
+    {
+        await DmTask.CompletedTask;
+        if (!ishuman(owner))
+            return FALSE;
+        if (!Dm.truthy(owner.get_bodypart(BODY_ZONE_HEAD)))
+            return FALSE;
+        return TRUE;
+    }
+
+    // tg: code/datums/status_effects/debuffs/debuffs.dm:561
+    public override async DmTask<object> tick(object seconds_between_ticks = null)
+    {
+        obj_item_bodypart throat = owner.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart;
+        if (owner.stat == DEAD || throat == null) // they can lose their head while it's going.
+        {
+            qdel(this);
+            return null;
+        }
+
+        bool still_bleeding = false;
+        foreach (datum_wound bleeding_thing in Dm.each_cast<datum_wound>(throat.wounds))
+        {
+            datum_wound_pregen_data pregen_data = GLOB.all_wound_pregen_data[bleeding_thing.GetType()] as datum_wound_pregen_data;
+
+            if (Dm.truthy(pregen_data.wounding_types_valid(WOUND_SLASH)) && bleeding_thing.severity > WOUND_SEVERITY_MODERATE && Dm.num(bleeding_thing.blood_flow) > 0)
+            {
+                still_bleeding = true;
+                break;
+            }
+        }
+        if (!still_bleeding)
+        {
+            qdel(this);
+            return null;
+        }
+
+        if (prob(10))
+            await owner.emote(pick("gasp", "gag", "choke"));
+        return null;
+    }
+
+    // tg: code/datums/status_effects/debuffs/debuffs.dm:579
+    public override object get_examine_text(mob examiner = null)
+    {
+        return span_warning(I18n.T("[] neck is cut and is bleeding profusely!", owner.p_Their()));
+    }
+}
+

@@ -45,6 +45,7 @@ public static class TguiInterfaces
         ["ReligiousTool"] = ReligiousTool.Render,
         ["SparringContract"] = SparringContract.Render,
         ["AntagInfoShade"] = AntagInfoShade.Render,
+        ["AntagInfoBrainwashed"] = AntagInfoBrainwashed.Render,
         ["Wires"] = Wires.Render,
         ["PersonalCrafting"] = PersonalCrafting.Render,
         ["AirAlarm"] = AirAlarm.Render,
@@ -70,6 +71,7 @@ public static class TguiInterfaces
         ["ImplantPad"] = ImplantPad.Render, // gaps DV2
         ["HighLuminosityEyesMenu"] = HighLuminosityEyesMenu.Render, // gaps OG1
         ["TacVisorEyesMenu"] = TacVisorEyesMenu.Render, // gaps OG1
+        ["EcholocationFocus"] = EcholocationFocus.Render,
         ["ImplantChair"] = ImplantChair.Render, // gaps DV2
         ["MODsuit"] = MODsuit.Render, // gaps MO1
         ["MODpaint"] = MODpaint.Render, // gaps MO1
@@ -117,6 +119,7 @@ public static class TguiInterfaces
         ["ChemSynthesizer"] = ChemSynthesizer.Render, // engineering package E15
         ["PowerMonitor"] = PowerMonitor.Render,
         ["Cryo"] = Cryo.Render,
+        ["Sleeper"] = Sleeper.Render,
         ["CommunicationsConsole"] = CommunicationsConsole.Render,
         ["LockedSafe"] = LockedSafe.Render,
         ["BrigTimer"] = BrigTimer.Render, // syndicate brig timers (D316)
@@ -189,6 +192,10 @@ public static class TguiInterfaces
         ["NtosRadar"] = NtosRadar.Render, // syndicate N1b
         ["NtosRadarSyndicate"] = NtosRadar.RenderSyndicate, // syndicate N1b: the Fission360
         ["NtosFileManager"] = NtosFileManager.Render, // M9 slice E
+        ["NtosCamera"] = NtosCamera.Render,
+        ["NtosNanopaint"] = NtosNanopaint.Render,
+        ["NtosRestock"] = NtosRestock.Render,
+        ["NtosSpaceBetting"] = NtosSpaceBetting.Render,
         ["NtosNetDownloader"] = NtosNetDownloader.Render, // M9 slice E
         ["NtosThemeConfigure"] = NtosThemeConfigure.Render, // M9 slice E
         ["CrewManifest"] = CrewManifest.Render, // M9 slice E
@@ -301,6 +308,7 @@ public static class TguiInterfaces
         ["FishAnalyzer"] = FishAnalyzer.Render,
         ["ExosuitFabricator"] = ExosuitFabricator.Render, // silicons SI3
         ["Fabricator"] = Fabricator.Render, // gaps RD1
+        ["Flatpacker"] = Flatpacker.Render,
         ["Autolathe"] = Autolathe.Render, // gaps RD1
         ["ServerControl"] = ServerControl.Render, // gaps RD2
         ["Techweb"] = Techweb.Render, // gaps RD2

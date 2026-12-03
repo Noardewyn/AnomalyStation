@@ -33,7 +33,16 @@ public partial class obj_structure_mecha_wreckage : obj_structure
             }
             parts = null;
         }
-        // an AI pilot's recovery beacon comes with the AI's mech control (mecha_ai_interaction.dm): the AI_pilot argument is always null until then
+        mob_living_silicon_ai AI_pilot = __extra.Length > 0 ? __extra[0] as mob_living_silicon_ai : null;
+        if (AI_pilot == null) //Type-checking for this is already done in mecha/Destroy()
+            return dot;
+        ai_pilot = AI_pilot;
+        Waiting.NoSleep(ai_pilot.apply_damage(150, BURN)); //Give the AI a bit of damage from the "shock" of being suddenly shut down
+        Waiting.Detach(ai_pilot.death()); //The damage is not enough to kill the AI, but to be 'corrupted files' in need of repair.
+        Waiting.NoSleep(ai_pilot.forceMove(this)); //Put the dead AI inside the wreckage for recovery
+        add_overlay(mutable_appearance(Dm.resource("icons/obj/weapons/guns/projectiles.dmi"), "green_laser")); //Overlay for the recovery beacon
+        ai_pilot.controlled_equipment = null;
+        ai_pilot.remote_control = null;
         return dot;
     }
 
@@ -115,5 +124,31 @@ public partial class obj_structure_mecha_wreckage : obj_structure
         }
         to_chat(user, span_notice(I18n.T("You don't see anything that can be pried with []!", I)));
         return TRUE;
+    }
+
+    // tg: code/modules/vehicles/mecha/mecha_wreckage.dm:103
+    public override async DmTask<object> transfer_ai(object interaction = null, mob user = null, mob_living_silicon_ai AI = null, obj_item_aicard card = null)
+    {
+        if (!Dm.truthy(await base.transfer_ai(interaction, user, AI, card)))
+            return null;
+
+        //Proc called on the wreck by the AI card.
+        if (!Dm.eq(interaction, AI_TRANS_TO_CARD)) //AIs can only be transferred in one direction, from the wreck to the card.
+            return null;
+        if (ai_pilot == null) //No AI in the wreck
+        {
+            to_chat(user, span_warning(I18n.T("No AI backups found.")));
+            return null;
+        }
+        cut_overlays(); //Remove the recovery beacon overlay
+        await ai_pilot.forceMove(card); //Move the dead AI to the card.
+        card.AI = ai_pilot;
+        if (ai_pilot.client != null) //AI player is still in the dead AI and is connected
+            to_chat(ai_pilot, span_notice(I18n.T("The remains of your file system have been recovered on a mobile storage device.")));
+        else //Give the AI a heads-up that it is probably going to get fixed.
+            ai_pilot.notify_revival(I18n.T("You have been recovered from the wreckage!"), source: card);
+        to_chat(user, Dm.text("[]: [] ([].exe) salvaged from [] and stored within local memory.", span_boldnotice(I18n.T("Backup files recovered")), ai_pilot.name, rand(1000, 9999), name));
+        ai_pilot = null;
+        return null;
     }
 }

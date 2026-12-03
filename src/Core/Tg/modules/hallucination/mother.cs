@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M8 slice G (D187): the whole file but for the leash that makes mother follow the hallucinator (the leash component paths with the pathfinding
-// AI, M10: a marked leaf, so she stays where she appears); her lines' language and runechat from M9 slice A. The var block is generated (D111).
+// M8 slice G (D187): the whole file, with the leash that makes mother follow the hallucinator; her lines' language and runechat from M9
+// slice A. The var block is generated (D111).
 
 /// Your mother appears to scold you.
 // tg: code/modules/hallucination/mother.dm:2
@@ -34,7 +34,7 @@ public partial class datum_hallucination_your_mother : datum_hallucination
             return FALSE;
         turf spawn_loc = pick(spawn_locs) as turf;
         mother = Dm.@new<obj_effect_client_image_holder_hallucination_your_mother>(spawn_loc, hallucinator, this);
-        Dm.Deferred("code/modules/hallucination/mother.dm:22", "start: mother.AddComponent(/datum/component/leash, owner = hallucinator, distance = get_dist(hallucinator, mother)) (the leash component and its pathfinding, M10+)");
+        await mother.AddComponent(typeof(datum_component_leash), Dm.named("owner", hallucinator), Dm.named("distance", get_dist(hallucinator, mother))); //basically makes mother follow them
         point_at(hallucinator);
         await talk(Dm.text("[]!!!!", capitalize(hallucinator.real_name))); // Your mother won't be fooled by paltry disguises
         DmList scold_lines = Dm.list(

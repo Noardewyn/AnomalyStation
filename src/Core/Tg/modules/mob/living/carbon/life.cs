@@ -218,14 +218,14 @@ public partial class mob_living_carbon : mob_living
     // tg: code/modules/mob/living/carbon/life.dm:145
     public virtual async DmTask<object> check_breath(datum_gas_mixture breath = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/life.dm:145", "check_breath: not in M2 (M4b body temp; carbon check_breath (non-human) later; M8 liver/reagents)");
+        Dm.NotTranslated("code/modules/mob/living/carbon/life.dm:145", "check_breath: dead code in tg (every carbon is a human or an alien, and both override it)");
         return default;
     }
 
     // tg: code/modules/mob/living/carbon/life.dm:401
     public virtual async DmTask<object> handle_suffocation(float? breath_pp = null, float? safe_breath_min = null, float? true_pp = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/carbon/life.dm:401", "handle_suffocation: not in M2 (M4b body temp; carbon check_breath (non-human) later; M8 liver/reagents)");
+        Dm.NotTranslated("code/modules/mob/living/carbon/life.dm:401", "handle_suffocation: dead code in tg (only the carbon check_breath calls it, and every carbon overrides that)");
         return default;
     }
 

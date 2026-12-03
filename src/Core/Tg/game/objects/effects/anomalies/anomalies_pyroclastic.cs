@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The M7 supermatter slice, part 2 (D167): the whole file, the pyroclastic anomaly (and the big one). Its slime (a pyroclastic
-// slime: the basic slime mob, made by makepyroslime) and the ghost poll that picks its player are deferred (the slimes and the
-// ghosts' polls, M10). The var blocks are generated (D111).
+// The M7 supermatter slice, part 2 (D167): the whole file, the pyroclastic anomaly (and the big one), with the ghosts' poll for its
+// slime's player and the enraged adult red or orange slime it leaves when it detonates. The var blocks are generated (D111).
 
 // tg: code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:2
 public partial class obj_effect_anomaly_pyro : obj_effect_anomaly
@@ -60,9 +59,8 @@ public partial class obj_effect_anomaly_pyro : obj_effect_anomaly
     public virtual async DmTask start_poll()
     {
         already_polling = TRUE;
-        // chosen_one = SSpolling.poll_ghosts_for_target(check_jobban = ROLE_SENTIENCE, poll_time = poll_time, checked_target = src,
-        //     ignore_category = POLL_IGNORE_PYROSLIME, alert_pic = src, role_name_text = "pyroclastic anomaly slime")
-        Dm.Deferred("code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:43", "start_poll: the ghosts' poll for the pyroclastic slime's player (the ghosts' polls, M10+)");
+        chosen_one = await SSpolling.poll_ghosts_for_target(check_jobban: ROLE_SENTIENCE, poll_time: poll_time, checked_target: this,
+            ignore_category: POLL_IGNORE_PYROSLIME, alert_pic: this, role_name_text: "pyroclastic anomaly slime") as mob;
     }
 
     // tg: code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:45
@@ -72,10 +70,15 @@ public partial class obj_effect_anomaly_pyro : obj_effect_anomaly
         if (tile is turf_open)
             tile.atmos_spawn_air(Dm.text("[]=500;[]=500;[]", GAS_O2, GAS_PLASMA, TURF_TEMPERATURE(1000))); //Make it hot and burny for the new slime
 
-        // var/new_colour = pick(/datum/slime_type/red, /datum/slime_type/orange)
-        // var/mob/living/basic/slime/pyro = new(tile, new_colour, SLIME_LIFE_STAGE_ADULT); pyro.set_enraged_behaviour()
-        // if(chosen_one) PossessByPlayer, the pyro_slime antag datum and the game log
-        Dm.Deferred("code/game/objects/effects/anomalies/anomalies_pyroclastic.dm:50", "makepyroslime: the enraged adult pyroclastic slime and its player (the slimes and the ghosts' polls, M10+)");
+        object new_colour = pick(typeof(datum_slime_type_red), typeof(datum_slime_type_orange));
+        mob_living_basic_slime pyro = Dm.@new<mob_living_basic_slime>(tile, new_colour, SLIME_LIFE_STAGE_ADULT);
+        pyro.set_enraged_behaviour();
+        // Failed to find a player, or somehow detonated prematurely
+        if (chosen_one == null)
+            return;
+        pyro.PossessByPlayer(chosen_one.key);
+        await pyro.mind.add_antag_datum(typeof(datum_antagonist_pyro_slime));
+        pyro.log_message("was made into a slime by pyroclastic anomaly", LOG_GAME);
         chosen_one = null;
     }
 }

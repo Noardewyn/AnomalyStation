@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (D358, the admin tools campaign): Readmin, the console's readmin command. show_verbs (Adminverbs - Show) is BYOND's verb
+// PARTIAL (D362, the admin tools campaign): Readmin, the console's readmin command. show_verbs (Adminverbs - Show) is BYOND's verb
 // panel (rules 13); admin_2fa_verify is tg's database 2FA (not ported).
 
 public partial class client

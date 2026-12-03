@@ -14,6 +14,42 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins: View Variables' header links rename, rotate, hurt and tweak; View Tags lists tagged objects in its own window.
 - Admins: ASay, DSay, DeAdmin and `readmin`, Set Admin Notice, Stop All Playing Sounds and Reload Admins, as in tg.
 - Admins: tg's Admin Verb Panel lists the ported admin verbs by category and runs them; `admin-verb` runs any of them from the console.
+
+### Changed
+
+- Speech to text uses NVIDIA Parakeet for 24 languages: far more accurate and faster; Whisper stays for the other seven.
+- The chat translator uses Tencent's Hy-MT3, made for translation: lines go straight between 31 languages and SS13 slang is understood.
+
+## [1.20.0-pre-alpha] - 2026-12-03
+
+### Protocol
+
+- Network protocol 104: clients and servers older than 1.20.0-pre-alpha cannot connect to this version.
+
+### Added
+
+- Library uploads last across rounds, wanted posters show the person's photo, and the violin, sax and other MIDI instruments are heard.
+- Drags onto yourself in the radial (open a bag, fold a wheelchair), raptor taming's arrows and hearts on the HUD, and the psyker's echo sight.
+- Carry a grabbed, lying crewmate over your shoulders or ride piggyback on your grabber (Carry and Piggyback on the radial); the view rides along.
+- Sleepers: shut a patient inside and inject chems from its window; the syndicate, old and party pods come too, and an emag scrambles the buttons.
+- Trash bags scoop up a whole pile, blocked shots flash, the tram's slam breaks floors, slips drop held items, sheets or cable mend robotic limbs.
+- Fantasy affixes: mythril items roll a +N or -N quality and magic words in their name; cursed items show a coloured outline, great ones a glow.
+- Traitor gear: CRAB-17 crashes the market, the collar bomb, brainwashing, the syndiCard, supermatter sliver theft, the harpoon gun and the Ansem/SC.
+- Zoomed views (binoculars, scopes, farsight) see further; trade blockades strand the cargo shuttle; disco anomalies; domains' props and barmaid work.
+- Shots set off held grenades, rifles take bayonets, trapdoors drop people a level, and the living duffel bag and the spess knife arrive.
+- Ride wheelchairs, skateboards (ollie, kickflip, grind), the scooter, wheelys, the bicycle, the speedbike and the golf cart, or an emagged ED-209.
+- Exosuits are built from their chassis step by step; carded AIs and MMIs pilot them, malf AIs seize them; their syringe guns and tasers work.
+- Bodies and species: meltdowns make corgis and crabs, pods grow people, telekinetics search cabinets, held shields block, golem shells wake, oozes grow.
+- Creatures: the vibebot plays songs, monkeys open airlocks, Cayenne carries the disk, a pAI drives a bot, a crafted butter bear wakes with a brain's mind.
+- The flatpacker packs machine boards into flatpacks; the mail sorter sorts mail; the radioactive nebula glows and irradiates; RCDs use the ore silo.
+- Custom vendors sell your priced items to others; tattoo kits engrave a memory; spray cans paint faces and robotic limbs; syringes ride in foam darts.
+- PDA photos: the camera app, scanning and printing photos, NanoPaint, photo attachments in messages; the restock tracker and space betting apps.
+- Null rod forms work whole: right-click stabs, butchering, walking staves, the chainsaw hand, the possessed blade's ghost, the vorpal scythe.
+- Handcuffs bind a briefcase, toolbox, medkit, cane, sword or drink to your wrist: a dropped one stays chained to you; the alert takes the cuffs off.
+- Suicide from the escape menu: a held wrench, welder, signaler, timer, medkit, tank or other tool has its own suicide message, sound and effect.
+- Pipes show the colour of the gas in them; canisters take a shielding cell; suit storage units, radios and C4 have wires windows; bowman headsets block bangs.
+- Romerol raises the dead as zombies; cigarettes can choke you; the analyzer shows time of death; pest killer kills bugs; the chemical backpack injects.
+- Water wets you, deep water makes you swim, tire and drown; hot springs; tools fall on heads; a click on its wall works a light switch.
 - Settings > Interface: themes recolour the HUD, windows and chat, and draw /tg/ sprites across 9 HUD styles, unchanged. Classic is as before.
 - HUD options: show backpack, belt, suit storage and worn slots without opening the inventory, a hands together/apart toggle, and nine action slots.
 - Settings > Developer: the Port status window names the icon and state of what you aim at, in release builds too.
@@ -27,15 +63,20 @@ client's top-right corner, in its window title and in the first line of the serv
 - Hints: a case-by-case list names clicks tg left unnamed ("Spin chamber", "Eject magazine", "Browse"), with no new network messages.
 - Hints: more written names, for parts held to a gun ("Attach suppressor", "Load magazine", "Load bullets").
 - Screentips: doors, fire and blast doors, atmos pumps, valves, filters and mixers, and tracking beacons name their actions. /tg/ faithful.
+- Medical HUDs follow health at once; cameras lose sight behind closed doors; ghosts see data HUDs and bot paths; launch pads show their target.
+- Screentips: walls, tables, grilles, conveyors, chemistry and botany machines, vendors, plumbing, the tram and other machines name tg's actions.
+- Particles: steam over coffee makers and pots, burnt bodies and burning things smoking, acid bubbles, stink lines, pollen, wet drips; sparks fade.
+- Particles: steam over coffee makers and pots, cold breath, burnt bodies smoking, acid bubbles, stink lines, pollen, wet drips; sparks fade.
+- Screentips: items name tg's actions too: jumpsuits, ties, cards, folders, books, pizza boxes, the transfer valve, iron stacks and more.
+- Clothing: pepper dirties visors, spray cans recolour clothes, dress others by clicking them, open worn bags from the strip menu.
 
 ### Changed
 
-- Speech to text uses NVIDIA Parakeet for 24 languages: far more accurate and faster; Whisper stays for the other seven.
-- The chat translator uses Tencent's Hy-MT3, made for translation: lines go straight between 31 languages and SS13 slang is understood.
 - Settings: rows are grouped for easier navigation and a less overwhelming first look; the window remembers which groups were open.
 
 ### Fixed
 
+- The crosshair on someone's legs no longer slips between them to the floor: a grabbed player can aim at his grabber's feet and ride piggyback.
 - Esc now closes the Settings window first if it is open, then the Esc menu behind it.
 - The client log keeps long chat lines whole instead of cutting them at 120 characters; messages themselves stay capped at 1,024.
 - Wall-tearing mobs such as mooks now stop once a rock wall is torn down, instead of tearing at it again with a server error. /tg/ faithful.

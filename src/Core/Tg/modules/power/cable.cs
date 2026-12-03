@@ -1032,9 +1032,8 @@ public partial class obj_item_stack_cable_coil : obj_item_stack
         repeating ??= FALSE;
         mob_living_carbon_human attacked_humanoid = interacting_with as mob_living_carbon_human;
 
-        // if(astype(attacked_humanoid.w_uniform, /obj/item/clothing/under)?.repair_sensors(user)) return ITEM_INTERACT_SUCCESS (:654-655):
-        // the suit sensors' repair is not translated (suit sensors, M9), so it repairs nothing and the robotic limb check runs.
-        Dm.Deferred("code/modules/power/cable.dm:654", "try_heal_loop: repairing a jumpsuit's broken suit sensors (suit sensors, M10+)");
+        if (Dm.truthy((attacked_humanoid.w_uniform as obj_item_clothing_under)?.repair_sensors(user)))
+            return ITEM_INTERACT_SUCCESS;
 
         obj_item_bodypart affecting = attacked_humanoid.get_bodypart((string)check_zone(user.zone_selected)) as obj_item_bodypart;
         if (affecting == null || !Dm.truthy(IS_ROBOTIC_LIMB(affecting)))

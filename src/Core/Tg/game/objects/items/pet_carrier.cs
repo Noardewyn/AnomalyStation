@@ -20,7 +20,8 @@ public partial class obj_item_pet_carrier : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_context(): the context tips (screentips, not now); AddElement(/datum/element/cuffable_item): not-translated.md 114
+        register_context();
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 
@@ -223,6 +224,24 @@ public partial class obj_item_pet_carrier : obj_item
                 await remove_occupant(V as mob_living, over_atom as turf);
         }
         return null;
+    }
+
+    // tg: code/game/objects/items/pet_carrier.dm:185
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (!Dm.truthy(locked))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = Dm.truthy(open) ? I18n.T("Close door") : I18n.T("Open door");
+            return TRUE;
+        }
+        if (Dm.truthy(allows_locking))
+        {
+            context[SCREENTIP_CONTEXT_ALT_LMB] = Dm.truthy(locked) ? I18n.T("Unlock door") : I18n.T("Lock door");
+            return TRUE;
+        }
+        return dot;
     }
 
     // tg: code/game/objects/items/pet_carrier.dm:193

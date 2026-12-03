@@ -11,10 +11,9 @@ namespace Anomaly.Core.Tg;
 
 // E13 (the RCD family): the whole file, the base of the rapid construction, lighting, tiling and decoration devices: their
 // matter, loading it from compressed matter cartridges and from sheets, the upgrade disks, the build delay that a changed
-// blueprint cancels, the ammo bar overlays and the shared window data. The ore silo link (/datum/remote_materials, the silo
-// itself is mining's and cargo's, not ported) is a deferred leaf: no device gets a remote connection, so the silo branches are
-// never reached (docs/ai/specs/not-translated.md section 91). E15 translated the examine (the owner's rule of 2026-10-29: examines
-// are translated), for the plumbing constructor that reads it.
+// blueprint cancels, the ammo bar overlays and the shared window data, and the ore silo link (/datum/remote_materials): a device
+// with the silo upgrade spends the silo's iron while its link is on. The examine is translated too, for the plumbing constructor
+// that reads it.
 
 //RAPID HANDHELD DEVICE. the base for all rapid devices
 
@@ -34,7 +33,7 @@ public partial class obj_item_construction : obj_item
         spark_system = Dm.@new<datum_effect_system_basic_spark_spread>(5, FALSE, TRUE);
         spark_system.attach(this);
         if (Dm.truthy(Dm.bitand(construction_upgrades, RCD_UPGRADE_SILO_LINK)))
-            Dm.Deferred("code/game/objects/items/rcd/RHD.dm:55", "Initialize: silo_mats = new /datum/remote_materials(src, mapload, FALSE), the ore silo link (the silo is not ported)");
+            silo_mats = Dm.@new<datum_remote_materials>(this, mapload, FALSE);
         update_appearance();
         return dot;
     }
@@ -69,11 +68,8 @@ public partial class obj_item_construction : obj_item
     // tg: code/game/objects/items/rcd/RHD.dm:78
     public virtual async DmTask<object> get_silo_iron()
     {
-        if (Dm.truthy(silo_link) && Dm.truthy(silo_mats))
-        {
-            // silo_mats.mat_container && !silo_mats.on_hold(): get_material_amount(/datum/material/iron) / SILO_USE_AMOUNT
-            Dm.NotTranslated("code/game/objects/items/rcd/RHD.dm:79", "get_silo_iron: the ore silo's iron (the silo is not ported)");
-        }
+        if (Dm.truthy(silo_link) && silo_mats.mat_container != null && !silo_mats.on_hold())
+            return await silo_mats.mat_container.get_material_amount(typeof(datum_material_iron)) / SILO_USE_AMOUNT;
         return 0;
     }
 
@@ -91,8 +87,7 @@ public partial class obj_item_construction : obj_item
         Dm.append(ref dot, I18n.T("It currently holds []/[] matter-units.", get_matter(user), max_matter));
         if (Dm.truthy(Dm.bitand(construction_upgrades, RCD_UPGRADE_SILO_LINK)))
         {
-            // "[silo_mats.on_hold() ? "ON HOLD" : "ON"]": silo_mats is never made (the ore silo is not ported), so silo_link stays FALSE
-            Dm.append(ref dot, I18n.T("Remote storage link state: [].", Dm.truthy(silo_link) ? "ON" : "OFF"));
+            Dm.append(ref dot, I18n.T("Remote storage link state: [].", Dm.truthy(silo_link) ? (silo_mats.on_hold() ? "ON HOLD" : "ON") : "OFF"));
             object iron = await get_silo_iron();
             if (Dm.truthy(iron))
                 Dm.append(ref dot, I18n.T("Remote connection has iron in equivalent to [] RCD unit\\s.", iron)); //1 matter for 1 floor tile, as 4 tiles are produced from 1 iron
@@ -142,7 +137,7 @@ public partial class obj_item_construction : obj_item
         }
         construction_upgrades = Dm.bitor(construction_upgrades, Dm.num(design_disk.upgrade));
         if (Dm.truthy(Dm.bitand(Dm.num(design_disk.upgrade), RCD_UPGRADE_SILO_LINK)) && !Dm.truthy(silo_mats))
-            Dm.Deferred("code/game/objects/items/rcd/RHD.dm:126", "install_upgrade: silo_mats = new /datum/remote_materials(src, FALSE, FALSE), the ore silo link (the silo is not ported)");
+            silo_mats = await Dm.new_async<datum_remote_materials>(this, FALSE, FALSE);
         playsound(loc as atom, Dm.resource("sound/machines/click.ogg"), 50, TRUE);
         qdel(design_disk);
         await update_static_data_for_all_viewers();
@@ -254,8 +249,23 @@ public partial class obj_item_construction : obj_item
         }
         else
         {
-            // silo_mats.can_use_resource(ID_DATA(user)), has_enough_of_material(iron, amount * SILO_USE_AMOUNT), use_materials(...)
-            Dm.NotTranslated("code/game/objects/items/rcd/RHD.dm:203", "useResource: the ore silo's iron (the silo is not ported)");
+            if (!silo_mats.can_use_resource(user_data: ID_DATA(user)))
+            {
+                if (Dm.truthy(user))
+                    balloon_alert(user, I18n.T("permission denied!"));
+                return FALSE;
+            }
+            if (!await silo_mats.mat_container.has_enough_of_material(typeof(datum_material_iron), Dm.num(amount) * SILO_USE_AMOUNT))
+            {
+                if (Dm.truthy(user))
+                    balloon_alert(user, I18n.T("not enough silo material!"));
+                return FALSE;
+            }
+            if (!Dm.truthy(dry_run))
+            {
+                amount = await silo_mats.use_materials(Dm.list(Dm.kv(typeof(datum_material_iron), SILO_USE_AMOUNT)), multiplier: Dm.num(amount), action: "RESTOCKED", name: "x restocked an RCD", user_data: ID_DATA(user));
+                playsound(loc as atom, Dm.resource("sound/items/deconstruct.ogg"), 50, TRUE);
+            }
         }
         return Dm.truthy(dry_run) ? TRUE : amount;
     }
@@ -295,8 +305,14 @@ public partial class obj_item_construction : obj_item
             return FALSE;
         }
 
-        // if(!silo_mats.mat_container && !silo_link): no silo detected; silo_link = !silo_link (silo_mats is never made)
-        Dm.NotTranslated("code/game/objects/items/rcd/RHD.dm:240", "toggle_silo: the ore silo link (the silo is not ported)");
+        if (silo_mats.mat_container == null && !Dm.truthy(silo_link)) // Allow them to turn off an invalid link.
+        {
+            to_chat(user, span_warning(I18n.T("no silo link detected.")));
+            return FALSE;
+        }
+
+        silo_link = Dm.truthy(silo_link) ? FALSE : TRUE;
+        to_chat(user, span_notice(I18n.T("silo link state: []", Dm.truthy(silo_link) ? "on" : "off")));
         return TRUE;
     }
 

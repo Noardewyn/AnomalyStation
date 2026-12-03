@@ -338,8 +338,6 @@ public partial class datum_component_stove : datum_component
         if (particle_type == null)
             return;
         obj_effect_abstract_shared_particle_holder soup_smoke = obj_parent.add_shared_particles(particle_type, Dm.text("[]_stove_[]", particle_type, container_x)) as obj_effect_abstract_shared_particle_holder;
-        // soup_smoke.particles.position = list(container_x, round(ICON_SIZE_Y * 0.66), 0): BYOND's /particles vars are not declared
-        // (particles.builtin.cs) and particles are not drawn
-        Dm.Deferred("code/modules/food_and_drinks/machinery/stove_component.dm:269", "update_smoke: the steam particles' position over the pot (BYOND's /particles vars are not declared; particles are not drawn)");
+        ((particles)soup_smoke.particles).position = Dm.list(container_x, round(ICON_SIZE_Y * 0.66f), 0);
     }
 }

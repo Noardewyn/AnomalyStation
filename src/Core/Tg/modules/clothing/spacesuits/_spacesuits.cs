@@ -11,9 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // M4c slice 2: the space helmet and the space suit (pressure and cold protection by their flags, the suit's thermal
 // regulator on a cell, its cell cover, the spacesuit HUD display, the helmet's visor). Left to their milestones in
-// docs/ai/specs/live-partial.txt: the helmet's suicide_act (suicides, M10); emp_act is translated (M7 EMP), emag_act (G1a, D316). The visor dirt (clothing_dirt: pepper spray, chemistry M8), the hat stabilizer (a hat worn on the helmet,
-// M9) and the mesh texture on the wearer's limbs (equipment_bodypart_texture:
-// bodypart textures are layering filters, species features under suits, M9) are deferred leaves. The item action buttons
+// docs/ai/specs/live-partial.txt: none; the helmet's suicide_act is translated; emp_act is translated (M7 EMP), emag_act (G1a, D316). The visor dirt (clothing_dirt: pepper spray and spray paint tint it), the hat
+// stabilizer (a hat worn on the helmet) and the mesh texture on the wearer's limbs (equipment_bodypart_texture) are live. The item action buttons
 // (toggle_spacesuit, adjust_visor) came with M4c slice 3 (add_item_action). The var blocks are generated.
 //
 // GAP(types): tg's `cell` (_spacesuits.dm:114, var/obj/item/stock_parts/power_store/cell = /obj/item/stock_parts/power_store/cell/high)
@@ -32,17 +31,14 @@ public partial class obj_item_clothing_head_helmet_space : obj_item_clothing_hea
         dot = base.Initialize(mapload, __extra);
         if (Dm.truthy(visor_dirt))
         {
-            // AddComponent(/datum/component/clothing_dirt, visor_dirt): pepper spray dirtying the visor (chemistry, M8)
-            Dm.Deferred("code/modules/clothing/spacesuits/_spacesuits.dm:50", "Initialize: AddComponent(/datum/component/clothing_dirt), the visor dirtied by pepper spray (chemistry, M8)");
+            Waiting.NoSleep(AddComponent(typeof(datum_component_clothing_dirt), visor_dirt));
         }
         if (Dm.truthy(fishing_modifier))
         {
             Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), fishing_modifier));
         }
         Waiting.NoSleep(add_stabilizer());
-        // AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_HEAD, /datum/bodypart_texture/mesh/space): the mesh
-        // texture filter on the wearer's limbs (bodypart textures, M9)
-        Dm.Deferred("code/modules/clothing/spacesuits/_spacesuits.dm:54", "Initialize: AddElement(/datum/element/equipment_bodypart_texture), the mesh texture on the wearer's head (bodypart textures, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_HEAD, typeof(datum_bodypart_texture_mesh_space)));
         return dot;
     }
 
@@ -81,6 +77,27 @@ public partial class obj_item_clothing_head_helmet_space : obj_item_clothing_hea
         icon_state = Dm.text("[][]", Dm.initial(this, (obj_item_clothing_head_helmet_space p) => p.icon_state), Dm.truthy(up) ? "-novisor" : "");
         return dot;
     }
+
+    // tg: code/modules/clothing/spacesuits/_spacesuits.dm:380
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        datum_gas_mixture environment = await user.loc.return_air() as datum_gas_mixture;
+        if (HAS_TRAIT(user, TRAIT_RESISTCOLD) || environment == null || Dm.num(environment.return_temperature()) >= Dm.num(user.get_body_temp_cold_damage_limit()))
+        {
+            user.visible_message(span_suicide(I18n.T("[] is beating []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+            return BRUTELOSS;
+        }
+        await user.say(I18n.T("You want proof? I'll give you proof! Here's proof of what'll happen to you if you stay here with your stuff!"), forced: "space helmet suicide");
+        user.visible_message(span_suicide(I18n.T("[] is removing [] helmet to make a point! Yo, holy shit, [] dead!", user, user.p_their(), user.p_they()))); //the use of p_they() instead of p_their() here is intentional
+        user.adjust_bodytemperature(-300);
+        await user.apply_status_effect(typeof(datum_status_effect_freon));
+        if (!ishuman(user))
+            return FIRELOSS;
+        mob_living_carbon_human humanafterall = (mob_living_carbon_human)user;
+        datum_disease_advance_cold pun = Dm.@new<datum_disease_advance_cold>(); //in the show, arnold survives his stunt, but catches a cold because of it
+        await humanafterall.ForceContractDisease(pun, FALSE, TRUE); //this'll show up on health analyzers and the like
+        return FIRELOSS;
+    }
 }
 
 // tg: code/modules/clothing/spacesuits/_spacesuits.dm:81
@@ -108,9 +125,7 @@ public partial class obj_item_clothing_suit_space : obj_item_clothing_suit
         {
             Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), fishing_modifier));
         }
-        // AddElement(/datum/element/equipment_bodypart_texture, BODY_ZONE_CHEST, /datum/bodypart_texture/mesh/space): the mesh
-        // texture filter on the wearer's limbs (bodypart textures, M9)
-        Dm.Deferred("code/modules/clothing/spacesuits/_spacesuits.dm:136", "Initialize: AddElement(/datum/element/equipment_bodypart_texture), the mesh texture on the wearer's chest (bodypart textures, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, typeof(datum_bodypart_texture_mesh_space)));
         return dot;
     }
 

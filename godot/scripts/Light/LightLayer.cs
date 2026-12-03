@@ -108,6 +108,8 @@ public partial class LightLayer : Node3D
         public float Fade, Target, Shadow, ShadowTarget, Energy;
         public bool Carried; // held by a mob: placed at its drawn pose every frame
         public FlameFlicker Flicker; // DV688: a flame's light (tg's fire_flicker_middleman), its energy flickering
+        public byte FadeTicks;       // DV688: a spark's light fading out over these deciseconds (0: none), since FadeStart
+        public double FadeStart;
         public bool Small;   // range below SmallRange: drawn only within SmallLightTiles
     }
 
@@ -1230,13 +1232,17 @@ public partial class LightLayer : Node3D
             lamp.Light.LightCullMask = cull;
     }
 
-    // DV688: a flame's lamp flickers (tg's fire_flicker_middleman): its energy times the flicker's brightness now.
+    // DV688: a flame's lamp flickers (tg's fire_flicker_middleman): its energy times the flicker's brightness now; a spark's fades out.
     private void FlickerLamps()
     {
         double now = Time.GetTicksMsec() / 1000.0;
         foreach (Lamp lamp in _lamps.Values)
-            if (lamp.Flicker != null)
-                lamp.Light.LightEnergy = lamp.Fade * lamp.Energy * (float)lamp.Flicker.At(now);
+        {
+            if (lamp.Flicker == null && lamp.FadeTicks == 0)
+                continue;
+            double brightness = (lamp.Flicker?.At(now) ?? 1) * (lamp.FadeTicks != 0 ? LightFade.At(now - lamp.FadeStart, lamp.FadeTicks / 10.0) : 1);
+            lamp.Light.LightEnergy = lamp.Fade * lamp.Energy * (float)brightness;
+        }
     }
 
     // Fades the lamps toward their targets (in and out over FadeSeconds, their shadows too) and frees the ones faded out.
@@ -1325,6 +1331,13 @@ public partial class LightLayer : Node3D
             lamp.Light.OmniRange = range; // a flicker changes the power only: the shadow stays
         lamp.Light.LightEnergy = lamp.Fade * lamp.Energy;
         lamp.Flicker = l.Flicker ? lamp.Flicker ?? new FlameFlicker(unchecked((int)id ^ (int)(id >> 32))) : null;
+        if (l.Fade != lamp.FadeTicks)
+        {
+            lamp.FadeTicks = l.Fade; // DV688: the fade starts when the light is first seen with it
+            lamp.FadeStart = Time.GetTicksMsec() / 1000.0;
+        }
+        if (lamp.FadeTicks != 0)
+            lamp.Light.LightEnergy = lamp.Fade * lamp.Energy * (float)LightFade.At(Time.GetTicksMsec() / 1000.0 - lamp.FadeStart, lamp.FadeTicks / 10.0);
         lamp.Small = l.Range < SmallRange;
         ApplyLampPreset(lamp);
         ReplicaEntity e = null;

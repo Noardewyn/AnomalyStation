@@ -109,11 +109,12 @@ internal sealed class CSharpValues
         why = null;
         string name = v.S?.TrimEnd('(', ')');
         // The builtins that BYOND evaluates at compile time for an initial value (OpenDream's IsValidRightHandSide):
-        // matrix() and file() have shim forms; generator(), icon(), sound(), filter() and nameof() are not generated.
+        // matrix(), file() and generator() have shim forms; icon(), sound(), filter() and nameof() are not generated.
         string shim = name switch
         {
             "matrix" => "Dm.matrix",
             "file" => "Dm.file",
+            "generator" => "Dm.generator",
             _ => null,
         };
         if (shim == null) { why = $"{name}(): not generated"; return null; }

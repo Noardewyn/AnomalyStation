@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M8 slice G (D187): the whole file; the fake announcements came with M9 slice D (priority_announce) and the biohazard alert, which names
-// the station, with slice D2 (station_name), but those that name the shuttle (SSshuttle) or need the heretics' text (M10), which stay marked leaves, so the hallucination still starts and
-// ends as in tg. The var blocks are generated (D111).
+// the station, with slice D2 (station_name), and the shuttle's arrival; the fake ascension needs the heretics' text (M10) and stays a
+// marked leaf, so that hallucination still starts and ends as in tg. The var blocks are generated (D111).
 
 // tg: code/modules/hallucination/station_message.dm:1  #define CANCEL_FAKE_ALERT -1 (file-local)
 // tg: code/modules/hallucination/station_message.dm:3
@@ -56,8 +56,14 @@ public partial class datum_hallucination_station_message_shuttle_dock : datum_ha
     // tg: code/modules/hallucination/station_message.dm:31
     public override async DmTask<object> do_fake_alert()
     {
-        // priority_announce(text = "[SSshuttle.emergency] has docked with the station. ...", ...): the emergency shuttle (SSshuttle, M10)
-        Dm.Deferred("code/modules/hallucination/station_message.dm:32", "do_fake_alert: priority_announce(the emergency shuttle has docked, players = list(hallucinator)), which names the shuttle and its dock time (SSshuttle, M10+)");
+        // Word for word the emergency shuttle's real arrival announcement (emergency.dm), so the hallucinator cannot tell them apart.
+        priority_announce(
+            text: Dm.text("[] has docked with the station. You have [] to board the emergency shuttle.", SSshuttle.emergency, DisplayTimeText(SSshuttle.emergency_dock_time)),
+            title: "Emergency Shuttle Arrival",
+            sound: ANNOUNCER_SHUTTLEDOCK,
+            sender_override: "Emergency Shuttle Uplink Alert",
+            players: Dm.list(hallucinator),
+            color_override: "orange");
         return null;
     }
 }

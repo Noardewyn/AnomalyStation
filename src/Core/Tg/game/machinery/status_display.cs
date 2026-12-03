@@ -432,9 +432,8 @@ public static partial class GlobalProcs
             alert_signal.data["picture_state"] = alert_type;
             alert_signal.data["emergency_override"] = TRUE;
             alert_signal.data["emergency_type"] = alert_type; // Track specific emergency type
-            // GAP(types): tg posts from a new /atom/movable/virtualspeaker (var/atom/movable/virtualspeaker/virtual_speaker = new(null)); the port's
-            // post_signal takes an obj source, so the signal has none (the displays never read it).
-            frequency.post_signal(null, alert_signal);
+            atom_movable_virtualspeaker virtual_speaker = Dm.@new<atom_movable_virtualspeaker>(null);
+            frequency.post_signal(virtual_speaker, alert_signal);
         }
     }
 
@@ -452,8 +451,8 @@ public static partial class GlobalProcs
             clear_signal.data["emergency_override"] = FALSE;
             if (Dm.truthy(emergency_type))
                 clear_signal.data["emergency_type"] = emergency_type;
-            // GAP(types): as send_status_display_alert, the signal has no source (tg's virtualspeaker)
-            frequency.post_signal(null, clear_signal);
+            atom_movable_virtualspeaker virtual_speaker = Dm.@new<atom_movable_virtualspeaker>(null);
+            frequency.post_signal(virtual_speaker, clear_signal);
         }
     }
 

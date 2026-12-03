@@ -12,11 +12,11 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
-## 2026-12-02 — D358: the admin tools campaign, slice AD2c (View Tags, the header links) and AD1's small verbs
+## 2026-12-02 — D362: the admin tools campaign, slice AD2c (View Tags, the header links) and AD1's small verbs
 
 - **Done:** the View Variables header links (topic.dm:44-147: rotate, adjust damage, item tweaks; the atom's name link is
   tg's VV_HK_AUTO_RENAME with `vv_auto_rename`, the mob's too; `mob.vv_get_var` for `logging`). The headers' links are
-  `datum_vv_panel.header_link` parts the window draws as buttons (DV799). View Tags (`tag.dm`) is the client's ViewTags
+  `datum_vv_panel.header_link` parts the window draws as buttons (DV912). View Tags (`tag.dm`) is the client's ViewTags
   window (`tag_menu.cs`) through tg's holder Topic keys `del_tag`, `show_tags`, `mark_datum`. AD1's verbs: ASay (with
   `check_asay_links`), DSay, DeAdmin, Readmin (the console's `readmin`, answered only for a deadminned admin), Set Admin
   Notice (`GLOB.admin_notice`, shown at the lobby login), Stop All Playing Sounds, Reload Admins (`PreConfigReload`).
@@ -26,13 +26,13 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   stop and the internet sound cooldown (AD13).
 - **Review (opus):** fixed: the auto-rename and admin notice prompts encoded HTML (tg's `input` is raw), a player's
   `readmin` pinged every admin (now only a deadminned admin has the command), a stray `len = 2` in check_asay_links, the
-  View Tags window kept a reconnected admin's old client. The dir link working is noted under DV799.
+  View Tags window kept a reconnected admin's old client. The dir link working is noted under DV912.
 - **Tests:** ViewVariablesGameplayTests (header links; View Tags mark and untag), AdminVerbsGameplayTests (ASay ping, DSay,
   notice, stop sounds, reload, deadmin and readmin). Quick run: its only failures (the client's verb list, the shipped
   config file, the types regen) are fixed and rerun green. Not checked: the real Godot client.
 - **Next:** AD3 waits for the owner's go-ahead.
 
-## 2026-12-02 — D358: the admin tools campaign, slice AD2b (View Variables edits and Mass Edit)
+## 2026-12-02 — D362: the admin tools campaign, slice AD2b (View Variables edits and Mass Edit)
 
 - **Done:** every tg `vv_edit_var` override whose type is ported: the core ones (atom with its light setters, movable with
   `admin_teleport` for x/y/z/loc, obj, turf, machinery, mind, subsystem, mob, living, carbon, human, observer, status_effect),
@@ -46,16 +46,16 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   spot-check against tg. Review (opus): fixed the item action's return value and ported the Transform Mod action (matrix
   ops are ported); /area is listed in not-translated.md. Also: the client export build missed `using System.Linq` (AD1).
 - **Tests:** `ViewVariablesGameplayTests` gains an x edit that teleports the mob and a Mass Edit of two crowbars' names.
-- **Next, AD2c:** View Tags (tg's `tag.dm` HTML panel becomes a client window, as DV799), the header links of topic.dm
+- **Next, AD2c:** View Tags (tg's `tag.dm` HTML panel becomes a client window, as DV912), the header links of topic.dm
   (rename, rotate, adjust damage, item tweaks; topic.dm:18-95, the headers in atom_vv.cs, items.cs, living.cs are plain
   text and need link data in the ViewVariables window), then the AD1 leftovers (ASay, DSay, Admin notice, Stop All Sounds,
   DeAdmin/ReAdmin, Reload Admins). Then stop: AD3 waits for the owner's go-ahead. Not checked: the real Godot client.
 
-## 2026-12-02 — D358: the admin tools campaign, slice AD2a (View Variables)
+## 2026-12-02 — D362: the admin tools campaign, slice AD2a (View Variables)
 
 - **Done:** tg's View Variables in `modules/admin/view_variables/` (view_variables, debug_variables, topic, topic_basic,
   topic_list, get_variables, modify_variables, mark_datum, tag_datum, admin_delete, `admin/tag.dm`'s procs) and `datumvars.dm`
-  whole; the verbs View Variables, Mark Object and Tag Datum (`admin-verb debug_variables <who|#id>`). DV799: the HTML page is
+  whole; the verbs View Variables, Mark Object and Tag Datum (`admin-verb debug_variables <who|#id>`). DV912: the HTML page is
   the client's ViewVariables tgui window (`vv_panel.cs`, port-own `/datum/vv_panel`; client `Tgui/Interfaces/ViewVariables.cs`);
   `debug_variable` returns a row. DmShim: `Dm.var_names` (rules 10.7 updated). Helpers: `type_processing.dm`, `pick_closest_path`,
   `bitfields.dm`, `string2listofvars`, `get_all_of_type`, `GLOB.color_vars`. The dropdown, header and topic overrides of atom,
@@ -76,7 +76,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   topic.dm (rename, rotate, adjust damage, item tweaks). Not checked: the window in the real Godot client.
 
 
-## 2026-12-02 — D358: the admin tools campaign, slice AD1 (the verb registry)
+## 2026-12-02 — D362: the admin tools campaign, slice AD1 (the verb registry)
 
 - **The campaign** (`docs/ai/specs/admin.md`): the owner asked to port the rest of tg's admin and debug functionality; tg has 298
   `ADMIN_VERB`s, about 40 were ported. The owner chose the client's own in-game windows for tg's HTML panels (View Variables, the
@@ -87,7 +87,7 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   `Tgui/Interfaces/AdminVerbPanel.cs`); the console's `admin-verb [VERB [ARG...]]` (`ServerHost.Console.cs` `ApplyAdminVerb`) and a
   dev menu button. The verbs already ported got their verb datums (`__avd_do_verb` partials beside their bodies): secrets, check
   antagonists, traitor and skill panels, combo HUD, dynamic panel and tester, station traits, circuits, adventures, fishing
-  calculator. DV798: only the verbs with a translated body exist. Types regenerated.
+  calculator. DV911: only the verbs with a translated body exist. Types regenerated.
 - **How a new verb is added from now on:** a `datum_admin_verb_<id>` partial beside the translated body with `__avd_do_verb`
   (and `__avd_register_args` for its VERB_ARG lines), then a types regen; the panel and `admin-verb <id>` pick it up with its
   rights. The old per-verb console commands (`secrets`, `skill-panel`, ...) still work.

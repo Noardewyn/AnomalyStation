@@ -9,10 +9,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The water's own procs with its lazy fishing spot and the Lavaland water's smoothing (Lavaland L1, D304). The
-// watery tile's wetting, the scooping and the deep water's swimming are elements that wait for the water package (Dm.Deferred,
-// not-translated.md section 251); the immersion mask is BYOND presentation the 3D client draws its own way (DV12, as lava's).
-// The hot spring's procs stay inert. The var blocks are generated.
+// The whole file: the water with its lazy fishing spot, its wetting (watery_tile), its scooping (reagent_scoopable_atom), the
+// immersion of what enters it (the immerse element) and the deep water's swimming and drowning (swimming_tile); the Lavaland
+// water's smoothing (Lavaland L1, D304); the hot spring's steam, waves and warm bath with its moods (the water hater's dislike).
+// The var blocks are generated.
 
 // tg: code/game/turfs/open/water.dm:1
 [DmPath("/turf/open/water")]
@@ -23,12 +23,12 @@ public partial class turf_open_water : turf_open
     {
         object dot = base.Initialize(mapload, __extra);
         RegisterSignal(this, COMSIG_ATOM_AFTER_SUCCESSFUL_INITIALIZED_ON, nameof(on_atom_inited));
-        Dm.Deferred("code/game/turfs/open/water.dm:48", "Initialize: AddElement(/datum/element/watery_tile), the water's wetting (the water package)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_watery_tile)));
         if (fishing_datum != null)
             add_lazy_fishing(fishing_datum);
         ADD_TRAIT(this, TRAIT_CATCH_AND_RELEASE, INNATE_TRAIT);
         if (reagent_to_extract != null)
-            Dm.Deferred("code/game/turfs/open/water.dm:53", "Initialize: AddElement(/datum/element/reagent_scoopable_atom, reagent_to_extract), scooping the water (the water package)");
+            Waiting.NoSleep(AddElement(typeof(datum_element_reagent_scoopable_atom), reagent_to_extract));
         return dot;
     }
 
@@ -60,13 +60,12 @@ public partial class turf_open_water : turf_open
     // tg: code/game/turfs/open/water.dm:70
     public virtual object make_immersed(atom_movable triggering_atom = null)
     {
-        if (Dm.truthy(immerse_added))
+        if (Dm.truthy(immerse_added) || Dm.truthy(is_type_in_typecache(triggering_atom, GLOB.immerse_ignored_movable)))
             return FALSE;
-        // DEVIATION(DV12): is_type_in_typecache(triggering_atom, GLOB.immerse_ignored_movable) and
-        // AddElement(/datum/element/immerse, immerse_overlay, immerse_overlay_alpha), the vis_contents sinking mask
+        Waiting.NoSleep(AddElement(typeof(datum_element_immerse), immerse_overlay, immerse_overlay_alpha));
         immerse_added = TRUE;
         if (Dm.truthy(is_swimming_tile))
-            Dm.Deferred("code/game/turfs/open/water.dm:76", "make_immersed: AddElement(/datum/element/swimming_tile, ...), the deep water's swimming and drowning (the water package)");
+            Waiting.NoSleep(AddElement(typeof(datum_element_swimming_tile), stamina_entry_cost, ticking_stamina_cost, ticking_oxy_damage, exhaust_swimmer_prob));
         return TRUE;
     }
 
@@ -170,5 +169,145 @@ public partial class turf_open_water_beach : turf_open_water
         object dot = base.Initialize(mapload, __extra);
         ADD_TRAIT(this, TRAIT_MESSAGE_IN_A_BOTTLE_LOCATION, INNATE_TRAIT);
         return dot;
+    }
+}
+
+/**
+ * A special subtype of water with steam particles and a status effect similar to showers, that's however only applied if
+ * the living mob inside the turf is actually immersed in it (eg. not flying, not floating).
+ */
+// tg: code/game/turfs/open/water.dm:213
+public partial class turf_open_water_hot_spring : turf_open_water
+{
+    // tg: code/game/turfs/open/water.dm:225
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        // We need to add the immerse element now because the icon_states are randomized and
+        // we don't want to end up with 4 different immerse elements, which would cause
+        // the immerse trait to be repeatedly removed and readded as someone moves within the pool,
+        // replacing the status effect over and over, which can be seen through the status effect alert icon.
+        if (!Dm.truthy(immerse_added))
+        {
+            Waiting.NoSleep(AddElement(typeof(datum_element_immerse), immerse_overlay, immerse_overlay_alpha));
+            immerse_added = TRUE;
+        }
+        icon_state = Dm.text("pool_[]", rand(1, 4));
+        var holder = add_shared_particles(typeof(particles_hotspring_steam), Dm.text("hot_springs_[]", GET_TURF_PLANE_OFFSET(this)), pool_size: 4) as obj_effect_abstract_shared_particle_holder;
+        // Render the steam over mobs and objects on the game plane
+        holder.vis_flags = Dm.bitand(holder.vis_flags, Dm.bitnot(VIS_INHERIT_PLANE));
+        // And be unaffected by ambient occlusions, which would render the steam grey
+        holder.plane = MUTATE_PLANE(MASSIVE_OBJ_PLANE, this);
+        add_filter("hot_spring_waves", 1, wave_filter(y: 1, size: 1, offset: 0, flags: WAVE_BOUNDED) as DmList);
+        object filter = get_filter("hot_spring_waves");
+        Dm.animate(filter, Dm.named("offset", 1), Dm.named("time", 3 * SECONDS), Dm.named("loop", -1), Dm.named("easing", QUAD_EASING));
+        Dm.animate(Dm.named("offset", 0), Dm.named("time", 3 * SECONDS), Dm.named("easing", QUAD_EASING));
+        return dot;
+    }
+
+    // tg: code/game/turfs/open/water.dm:245
+    public override object Destroy(float? force = null)
+    {
+        remove_shared_particles(Dm.text("hot_springs_[]", GET_TURF_PLANE_OFFSET(this)));
+        remove_filter("hot_spring_waves");
+        foreach (atom_movable movable in Dm.each<atom_movable>(contents))
+            exit_hot_spring(movable);
+        return base.Destroy(force);
+    }
+
+    // tg: code/game/turfs/open/water.dm:252
+    public override async DmTask<object> Entered(atom_movable arrived = null, atom old_loc = null, DmList old_locs = null)
+    {
+        object dot = await base.Entered(arrived, old_loc, old_locs);
+        if (!Dm.truthy(Dm.bitand(flags_1, INITIALIZED_1)))
+            return dot;
+        if (!Dm.truthy(Dm.bitand(arrived.flags_1, INITIALIZED_1))) // If arrived hasn't finished its own Initialize() yet (e.g. during its own creation during mapload), on_atom_inited() will already call enter_hot_spring() for it once
+            return dot;
+        enter_hot_spring(arrived);
+        return dot;
+    }
+
+    // tg: code/game/turfs/open/water.dm:260
+    public override async DmTask initialize_occupant(atom_movable occupant = null)
+    {
+        await base.initialize_occupant(occupant);
+        // Uninitialized occupants use on_atom_inited() once their own initialization finishes.
+        if (!Dm.truthy(Dm.bitand(occupant.flags_1, INITIALIZED_1)))
+            return;
+        enter_hot_spring(occupant);
+    }
+
+    // tg: code/game/turfs/open/water.dm:267
+    [SignalHandler]
+    public override void on_atom_inited(datum source = null, atom_movable movable = null)
+    {
+        enter_hot_spring(movable);
+    }
+
+    ///Registers the signals from the immerse element and calls dip_in if the movable has the required trait.
+    // tg: code/game/turfs/open/water.dm:271
+    public virtual object enter_hot_spring(atom_movable movable = null)
+    {
+        if (Dm.truthy(is_type_in_typecache(movable, GLOB.immerse_ignored_movable))) // So we don't immerse weird things like turf decals/effects, projectiles, etc
+            return FALSE;
+        RegisterSignal(movable, SIGNAL_ADDTRAIT(TRAIT_IMMERSED), nameof(dip_in));
+        if (isliving(movable)) //so far, exiting a hot spring only has effects on living mobs.
+            RegisterSignal(movable, SIGNAL_REMOVETRAIT(TRAIT_IMMERSED), nameof(dip_out));
+
+        if (HAS_TRAIT(movable, TRAIT_IMMERSED))
+            dip_in(movable);
+        return null;
+    }
+
+    ///Handles washing the movable and adding a status effect plus mood event to living mobs.
+    // tg: code/game/turfs/open/water.dm:282
+    [SignalHandler]
+    public virtual void dip_in(atom_movable movable = null, params object[] __extra)
+    {
+        Waiting.NoSleep(movable.wash(Dm.bitor(CLEAN_RAD, CLEAN_WASH)));
+        if (!isliving(movable))
+            return;
+
+        mob_living living = (mob_living)movable;
+        if (Dm.truthy(living.has_status_effect(typeof(datum_status_effect_washing_regen_hot_spring))))
+            return;
+        Waiting.NoSleep(living.apply_status_effect(typeof(datum_status_effect_washing_regen_hot_spring)));
+        if (!HAS_TRAIT(living, TRAIT_WATER_HATER) || HAS_TRAIT(living, TRAIT_WATER_ADAPTATION))
+            Waiting.NoSleep(living.add_mood_event("hot_spring", typeof(datum_mood_event_hot_spring)));
+        else
+            Waiting.NoSleep(living.add_mood_event("hot_spring", typeof(datum_mood_event_hot_spring_hater)));
+    }
+
+    // tg: code/game/turfs/open/water.dm:297
+    public override async DmTask<object> Exited(atom_movable gone = null, object direction = null)
+    {
+        object dot = await base.Exited(gone, direction);
+        exit_hot_spring(gone);
+        return dot;
+    }
+
+    //Unregister the signals and remove the status effect from mobs unless they're moving to another hot spring turf.
+    // tg: code/game/turfs/open/water.dm:302
+    public virtual void exit_hot_spring(atom_movable movable = null)
+    {
+        UnregisterSignal(movable, Dm.list(SIGNAL_ADDTRAIT(TRAIT_IMMERSED), SIGNAL_REMOVETRAIT(TRAIT_IMMERSED)));
+        if (!isliving(movable))
+            return;
+        mob_living living = (mob_living)movable;
+        if (!Dm.truthy(living.has_status_effect(typeof(datum_status_effect_washing_regen_hot_spring))) || living.loc is turf_open_water_hot_spring)
+            return;
+        dip_out(living);
+    }
+
+    ///Handles removing the status effect from mobs.
+    // tg: code/game/turfs/open/water.dm:312
+    [SignalHandler]
+    public virtual void dip_out(mob_living living = null, params object[] __extra)
+    {
+        living.remove_status_effect(typeof(datum_status_effect_washing_regen_hot_spring));
+        if (!HAS_TRAIT(living, TRAIT_WATER_HATER) || HAS_TRAIT(living, TRAIT_WATER_ADAPTATION))
+            Waiting.NoSleep(living.add_mood_event("hot_spring", typeof(datum_mood_event_hot_spring_left)));
+        else
+            Waiting.NoSleep(living.add_mood_event("hot_spring", typeof(datum_mood_event_hot_spring_hater_left)));
     }
 }

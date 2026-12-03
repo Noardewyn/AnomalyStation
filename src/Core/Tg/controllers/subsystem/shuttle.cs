@@ -424,7 +424,7 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
         call_evac_shuttle(call_reason, signal_origin);
 
         log_shuttle(Dm.text("[] has called the emergency shuttle.", key_name(user)));
-        // tg: deadchat_broadcast(" has called the shuttle at [signal_origin.name].", ...): the dead chat (beyond D151's ghosts)
+        deadchat_broadcast(I18n.T(" has called the shuttle at [].", span_name(Dm.text("[]", signal_origin?.name))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
         if (Dm.truthy(call_reason))
         {
             SSblackbox.record_feedback("text", "shuttle_reason", 1, Dm.text("[]", call_reason));
@@ -459,7 +459,7 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
         {
             // Start processing shuttle-mode displays to display the timer
             var status_signal = Dm.@new<datum_signal>(Dm.list(Dm.kv("command", "update")));
-            frequency.post_signal(null, status_signal); // tg's source is SSshuttle, a datum the signal's obj source cannot hold; the displays read the data only
+            frequency.post_signal(this, status_signal);
         }
     }
 
@@ -506,7 +506,7 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
         log_shuttle(Dm.text("[] has recalled the shuttle.", key_name(user)));
         message_admins(Dm.text("[] has recalled the shuttle.", key_name_admin(user)));
         if (!Dm.truthy(hide_origin))
-            Dm.Deferred("code/controllers/subsystem/shuttle.dm:467", "cancel_evac: deadchat_broadcast, the dead chat (beyond D151's ghosts)");
+            deadchat_broadcast(I18n.T(" has recalled the shuttle from [].", span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
         return TRUE;
     }
 
@@ -644,6 +644,44 @@ public partial class datum_controller_subsystem_shuttle : datum_controller_subsy
     {
         Dm.remove(ref hostile_environments, bad);
         checkHostileEnvironment();
+    }
+
+    // tg: code/controllers/subsystem/shuttle.dm:568
+    public virtual void registerTradeBlockade(datum bad = null)
+    {
+        trade_blockade[bad] = TRUE;
+        checkTradeBlockade();
+    }
+
+    // tg: code/controllers/subsystem/shuttle.dm:572
+    public virtual void clearTradeBlockade(datum bad = null)
+    {
+        Dm.remove(ref trade_blockade, bad);
+        checkTradeBlockade();
+    }
+
+    /// A blockade strands a cargo shuttle that is about to leave; lifting the last one lets it dock again.
+    // tg: code/controllers/subsystem/shuttle.dm:577
+    public virtual void checkTradeBlockade()
+    {
+        foreach (datum d in Dm.each<datum>(trade_blockade.Copy()))
+        {
+            if (QDELETED(d))
+                Dm.remove(ref trade_blockade, d);
+        }
+        supply_blocked = trade_blockade.len;
+
+        if (Dm.truthy(supply_blocked) && Dm.eq(supply.mode, SHUTTLE_IGNITING))
+        {
+            supply.mode = SHUTTLE_STRANDED;
+            supply.timer = null;
+            //Make all cargo consoles speak up
+        }
+        if (!Dm.truthy(supply_blocked) && Dm.eq(supply.mode, SHUTTLE_STRANDED))
+        {
+            supply.mode = SHUTTLE_DOCKED;
+            //Make all cargo consoles speak up
+        }
     }
 
     // tg: code/controllers/subsystem/shuttle.dm:591

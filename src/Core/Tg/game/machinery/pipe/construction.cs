@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // unwrenched atmospherics device (make_from_existing) or by the iron stack's "pipe" recipe (the crafted pipe), turned in hand
 // and flipped, set to a piping layer with a right click, wrenched down into the device it stands for (the conflict check and
 // the smart pipes' reconfiguration, build_pipe, on_construction joining the pipenet), welded in two. The RPD (M7 slice D172,
-// game/objects/items/rcd/RPD.cs) dispenses these fittings; the pipe dispenser machine (pipe_dispenser.dm) is left out. M7 slice 4: the meter fitting (/obj/item/pipe_meter, with the meter machine). Generated live-partial stubs: the Invert Pipe verb (verbs, M9), suicide_act (M10), get_save_vars
+// game/objects/items/rcd/RPD.cs) dispenses these fittings; the pipe dispenser machine (pipe_dispenser.dm) is left out. M7 slice 4: the meter fitting (/obj/item/pipe_meter, with the meter machine). Generated live-partial stubs: the Invert Pipe verb (verbs, M9), get_save_vars
 // (M10). The examines are translated (X1). The var blocks are generated.
 
 /*CONTENTS
@@ -401,6 +401,25 @@ public partial class obj_item_pipe : obj_item
             // but they shouldn't turn on automatically when wrenched.
             A.on = FALSE;
         }
+    }
+
+    // tg: code/game/machinery/pipe/construction.dm:421
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] shoves [] in [] mouth and turns it on! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        if (iscarbon(user))
+        {
+            mob_living_carbon C = (mob_living_carbon)user;
+            for (int i = 1; i <= 20; i++)
+            {
+                await C.vomit(vomit_flags: MOB_VOMIT_BLOOD | MOB_VOMIT_HARM, lost_nutrition: 0, distance: 4);
+                if (prob(20))
+                    await C.spew_organ();
+                await sleep(0.5f * SECONDS);
+            }
+            C.set_blood_volume(0);
+        }
+        return Dm.bitor(OXYLOSS, BRUTELOSS);
     }
 
     // tg: code/game/machinery/pipe/construction.dm:433

@@ -9,11 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps P3, D327): the meltdowns of a body whose DNA lost all stability. The effects that need a mechanic the port has
-// not got yet are recorded leaves (not-translated section 165): the corgi and crab transformations, the paraplegic's
-// wheelchair (its trauma came with gaps B1; the decloning and gastrolosis diseases came with gaps VI1), the slime mutation toxin and the
-// staff of animation's mimic (the skeleton species came with the exploration drones) (the petrified statue came with gaps ST5). The var blocks are
-// generated (D111).
+// The whole file (gaps P3, D327): the meltdowns of a body whose DNA lost all stability. The one recorded leaf left is the
+// paraplegic's wheelchair (the wheelchair is not live yet). The var blocks are generated (D111).
 
 /// A possible genetic meltdown that occurs when someone exceeds 100 genetic instability
 // tg: code/datums/instability_meltdown.dm:2
@@ -49,8 +46,7 @@ public partial class datum_instability_meltdown_paraplegic : datum_instability_m
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
         await victim.gain_trauma(typeof(datum_brain_trauma_severe_paralysis_paraplegic));
-        // new /obj/vehicle/ridden/wheelchair(get_turf(victim)): the wheelchair waits for the ridden vehicles (vehicles; inert)
-        Dm.Deferred("code/datums/instability_meltdown.dm:27", "paraplegic meltdown: the wheelchair (the ridden vehicles)");
+        Dm.@new<obj_vehicle_ridden_wheelchair>(get_turf(victim));
         to_chat(victim, span_warning(I18n.T("My flesh turned into a wheelchair and I can't feel my legs.")));
     }
 }
@@ -62,9 +58,7 @@ public partial class datum_instability_meltdown_corgi : datum_instability_meltdo
     // tg: code/datums/instability_meltdown.dm:33
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
-        await DmTask.CompletedTask;
-        // victim.corgize()
-        Dm.Deferred("code/datums/instability_meltdown.dm:34", "corgi meltdown: corgize (the transformation procs)");
+        await victim.corgize();
     }
 }
 
@@ -101,10 +95,10 @@ public partial class datum_instability_meltdown_slime : datum_instability_meltdo
     // tg: code/datums/instability_meltdown.dm:53
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
-        await DmTask.CompletedTask;
         to_chat(victim, span_notice(I18n.T("Oh, I actually feel quite alright!")));
-        // victim.reagents.add_reagent(/datum/reagent/aslimetoxin, 10)
-        Dm.Deferred("code/datums/instability_meltdown.dm:55", "slime meltdown: the advanced mutation toxin (the slime people)");
+        // tg adds the toxin straight into the blood: the toxin acts only through expose_mob, so the meltdown changes nothing
+        // (kept as in tg).
+        await ((datum_reagents)victim.reagents).add_reagent(typeof(datum_reagent_aslimetoxin), 10);
     }
 }
 
@@ -148,14 +142,13 @@ public partial class datum_instability_meltdown_organ_vomit : datum_instability_
         if (!Dm.truthy(length(elligible_organs)))
             return;
         obj_item_organ picked_organ = pick(elligible_organs) as obj_item_organ;
-        await picked_organ.Remove(null); // tg passes the meltdown datum as the organ's owner (src), not a carbon: the removal from victim's organs does not happen
+        // DEVIATION(DV859): tg passes the meltdown datum (src) as the organ's owner, which runtimes in mob_remove and ends the
+        // meltdown after the vomit; the victim is the owner the meltdown means.
+        await picked_organ.Remove(victim);
         victim.visible_message(span_danger(I18n.T("[] vomits up [] []!", victim, p_their(), picked_organ.name)), span_danger(I18n.T("You vomit up your []", picked_organ.name))); //no "vomit up your heart"
         await picked_organ.forceMove(victim.drop_location() as atom);
         if (prob(20))
-        {
-            // picked_organ.animate_atom_living(): the staff of animation's mimic (magic.dm:187, not ported)
-            Dm.Deferred("code/datums/instability_meltdown.dm:87", "organ_vomit meltdown: animate_atom_living (the staff of animation's mimics)");
-        }
+            await picked_organ.animate_atom_living();
     }
 }
 
@@ -178,10 +171,8 @@ public partial class datum_instability_meltdown_crab : datum_instability_meltdow
     // tg: code/datums/instability_meltdown.dm:99
     public override async DmTask meltdown(mob_living_carbon_human victim = null)
     {
-        await DmTask.CompletedTask;
         to_chat(victim, span_notice(I18n.T("Your DNA mutates into the ultimate biological form!")));
-        // victim.crabize()
-        Dm.Deferred("code/datums/instability_meltdown.dm:101", "crab meltdown: crabize (the transformation procs)");
+        await victim.crabize();
     }
 }
 

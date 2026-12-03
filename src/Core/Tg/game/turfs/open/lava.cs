@@ -10,9 +10,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (D304) but the plasma lava (:448-532, Icemoon's and the station's, which Lavaland does not have). Lava is a lazy fishing spot. The
-// immerse element (datums/elements/immerse.dm: a vis_contents mask that sinks a standing atom into the liquid) is BYOND
-// presentation the 3D client draws its own way (DV12, as the emissive and lighting-plane overlays below).
+// The whole file (D304) but the plasma lava (:448-532, Icemoon's and the station's, which Lavaland does not have). Lava is a lazy fishing spot,
+// and what stands in it is immersed (the immerse element, added on the first arrival). The emissive and lighting-plane overlays
+// below are BYOND presentation the 3D client draws its own way (DV12).
 
 // tg: code/game/turfs/open/lava.dm:7
 public partial class turf_open_lava : turf_open
@@ -60,9 +60,9 @@ public partial class turf_open_lava : turf_open
     {
         if (burn_stuff(movable))
             START_PROCESSING(SSobj, this);
-        if (Dm.truthy(immerse_added))
+        if (Dm.truthy(immerse_added) || Dm.truthy(is_type_in_typecache(movable, GLOB.immerse_ignored_movable)))
             return;
-        // DEVIATION(DV12): is_type_in_typecache(movable, GLOB.immerse_ignored_movable) and AddElement(/datum/element/immerse, "immerse", 215), the vis_contents sinking mask
+        Waiting.NoSleep(AddElement(typeof(datum_element_immerse), "immerse", 215));
         immerse_added = TRUE;
     }
 
@@ -85,9 +85,11 @@ public partial class turf_open_lava : turf_open
     // tg: code/game/turfs/open/lava.dm:89
     public virtual void apply_lava_effects(atom_movable occupant = null)
     {
-        // DEVIATION(DV12): is_type_in_typecache(occupant, GLOB.immerse_ignored_movable) and AddElement(/datum/element/immerse, "immerse", 215), the vis_contents sinking mask
-        if (!Dm.truthy(immerse_added))
+        if (!Dm.truthy(immerse_added) && !Dm.truthy(is_type_in_typecache(occupant, GLOB.immerse_ignored_movable)))
+        {
+            Waiting.NoSleep(AddElement(typeof(datum_element_immerse), "immerse", 215));
             immerse_added = TRUE;
+        }
         if (burn_stuff(occupant))
             START_PROCESSING(SSobj, this);
     }

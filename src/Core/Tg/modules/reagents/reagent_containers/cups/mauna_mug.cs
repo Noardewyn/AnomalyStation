@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps H3 (D333, the bar): the whole file: the mauna mug that heats its drink from its power cell, with its battery case and its glow.
-// The cuffable element waits (restraints). The var block is generated (D111; its cell holds the cell object, Generator.Members.cs).
+// It can be cuffed to a wrist (the cuffable item element). The var block is generated (D111; its cell holds the cell object, Generator.Members.cs).
 
 // tg: code/modules/reagents/reagent_containers/cups/mauna_mug.dm:1
 public partial class obj_item_reagent_containers_cup_maunamug : obj_item_reagent_containers_cup
@@ -20,7 +20,7 @@ public partial class obj_item_reagent_containers_cup_maunamug : obj_item_reagent
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/reagents/reagent_containers/cups/mauna_mug.dm:17", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: restraints, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         cell = Dm.@new<obj_item_stock_parts_power_store_cell>(this);
         return dot;
     }

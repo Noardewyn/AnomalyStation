@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The martial gi (syndicate X3b, D316: the sleeping carp kit's uniform, a carp style factor), but its spray can recolouring (the
-// gags_recolorable element is not ported). Gaps CL1 (D333): the highlander's kilt that cannot be taken off and the mech suit (with
+// The martial gi (syndicate X3b, D316: the sleeping carp kit's uniform, a carp style factor, recoloured with a spray can:
+// gags_recolorable). Gaps CL1 (D333): the highlander's kilt that cannot be taken off and the mech suit (with
 // its reskin menu). The var blocks are generated (D111).
 
 // tg: code/modules/clothing/under/costume.dm:94
@@ -42,7 +42,7 @@ public partial class obj_item_clothing_under_costume_gi : obj_item_clothing_unde
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/clothing/under/costume.dm:509", "Initialize: AddElement(/datum/element/gags_recolorable), the spray can recolouring (the element is not ported)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_gags_recolorable)));
         Waiting.NoSleep(update_icon(UPDATE_OVERLAYS));
         return dot;
     }

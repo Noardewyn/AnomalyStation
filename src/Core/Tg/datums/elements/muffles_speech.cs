@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M9 slice A: the whole file but for the spells (not in the core version, not-translated.md section 70): a muzzle's wearer is
-// muffled ("mmmf") and makes only a noise for an audible emote. Nothing casts a spell, so try_spellcast is never called.
+// M9 slice A: the whole file: a muzzle's wearer is muffled ("mmmf") and makes only a noise for an audible emote; a spoken or whispered
+// spell fails, garbled, and goes on a two-second cooldown.
 
 // tg: code/datums/elements/muffles_speech.dm:1
 public partial class datum_element_muffles_speech : datum_element
@@ -97,7 +97,21 @@ public partial class datum_element_muffles_speech : datum_element
     [SignalHandler]
     public virtual object try_spellcast(mob_living source = null, datum spell = null, params object[] __extra)
     {
-        Dm.NotTranslated("code/datums/elements/muffles_speech.dm:52", "try_spellcast: a muffled spell's invocation (spells, not in the core version)");
-        return NONE;
+        datum_action_cooldown_spell cast_spell = spell as datum_action_cooldown_spell;
+        if (cast_spell.invocation_type != INVOCATION_WHISPER && cast_spell.invocation_type != INVOCATION_SHOUT)
+            return NONE;
+
+        Waiting.Detach(fail_spellcast(source, cast_spell)); // INVOKE_ASYNC(src, PROC_REF(fail_spellcast), source, spell)
+        return SPELL_CANCEL_CAST;
+    }
+
+    // tg: code/datums/elements/muffles_speech.dm:61
+    public virtual async DmTask fail_spellcast(mob_living source = null, datum_action_cooldown_spell spell = null)
+    {
+        await spell.invocation__proc(source);
+        to_chat(source, span_warning(I18n.T("Your mouth covering is making it difficult to say the correct words to cast []...", spell)));
+        if (source.click_intercept == spell)
+            await spell.unset_click_ability(source, refund_cooldown: TRUE);
+        spell.StartCooldown(2 * SECONDS);
     }
 }

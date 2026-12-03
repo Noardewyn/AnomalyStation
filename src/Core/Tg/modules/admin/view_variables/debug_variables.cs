@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the matrix's table and the icon's inline image (VARSICON is not defined in tg's build). DEVIATION(DV799): a
+// The whole file but the matrix's table and the icon's inline image (VARSICON is not defined in tg's build). DEVIATION(DV912): a
 // variable's line is a row the client's View Variables window draws, not an <li>: "name", "value" (the text tg prints), "ref" (the
 // Vars= link: what clicking the value opens), "name_ref" (a datum or list key's link), "items" (an expanded list's rows), "resolve"
 // (a weakref's Resolve link) and "edit": "datum" (the E, C and M links, "name" the var), "list" (E, C and -, "index" the

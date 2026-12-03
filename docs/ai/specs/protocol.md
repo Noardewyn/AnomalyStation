@@ -491,8 +491,8 @@ default value. An entry with nothing set is the single byte `00`.
 
 ### 5.6 Tables
 
-Three tables per run (public) and per session (private): **resources** (at most 65536 entries, 512 bytes each: file paths and GAGS
-references), **strings** (at most 2^20, 1024 bytes since version 18: icon states, maptext) and **appearances** (at most 2^22). Index 0 is "none" and index 1 the
+Three tables per run (public) and per session (private): **resources** (at most 65536 entries, 8192 bytes each since version 104: file paths, GAGS references and
+icon recipes), **strings** (at most 2^20, 1024 bytes since version 18: icon states, maptext) and **appearances** (at most 2^22). Index 0 is "none" and index 1 the
 first entry. An entry never changes and is never removed. The Snapshot carries the public tables whole and the private tables
 whole (inside the private block); a Delta carries the rows its tick added (4.1, 4.3), so a table grows on the client exactly as on the
 server and a late joiner holds the same table as an early one.
@@ -658,7 +658,7 @@ deterministic, independent of the wall clock and replays exactly from `LoopbackO
 | `ScreenEntry.Group` | 0 to 6 (`HudGroup`) | codec, replica |
 | input seq lead | 1200 frames past the last applied | the host (a forged seq is a strike) |
 | jitter buffer | 4 frames per session (`Limits.MaxJitterBufferFrames`; 3 until the M2 integration) | the host |
-| resource table (public, or one session's private) | 65536 entries, 512 bytes each | codec, replicator |
+| resource table (public, or one session's private) | 65536 entries, 8192 bytes each (512 before version 104) | codec, replicator |
 | string table | 2^20 entries, 1024 bytes each (256 before version 18) | codec, replicator |
 | appearance table | 262144 entries (the Snapshot carries a table whole) | codec, replicator |
 | table entries added in one message | 2^20 (resources, strings and appearances together) | codec |
@@ -3280,7 +3280,7 @@ An appearance entry (section 3) gains the presence bit 18, `particles`: a table 
 the JSON of the atom's BYOND particle set (`Anomaly.Server.Replication.ParticleSets`): `icon` (the file), `states` (each icon state and
 its weight), `color` (`#rrggbbaa`), the numbers `width`, `height`, `count`, `spawning`, `lifespan`, `fade`, `fadein`, `friction`,
 `rotation`, `spin`, and the vectors `position`, `velocity`, `gravity`, `drift`, `scale`, `grow` (an array of up to three numbers, or
-one number for all axes). A var that is unset or a generator is left out; a set whose JSON passes 1024 bytes is not sent. tg keeps a
+one number for all axes). A var that is unset is left out (a generator too, until version 102: section 105); a set whose JSON passes 1024 bytes is not sent. tg keeps a
 particle set on a particle holder in its parent's vis_contents, so it arrives as an overlay entry of the parent's picture. The client
 (`ParticleSet`, `Render/ParticleEmitter.cs`) draws it at the picture's middle, BYOND's ticks read as deciseconds and its pixels as tg
 pixels of a 2 m tile.
@@ -3582,3 +3582,77 @@ view does. A standing body no player steers is turned by the server itself. Turn
 the radial's Turn over (section 98).
 
 Tests: `Protocol/ProtocolV101TurnTests`, `Protocol/CodecV2Tests`, `Integration/TurnAroundGameplayTests` (server).
+
+## 105. Version 102 (DV687, DV688, DV810: the particles' generators, a spark's light fade)
+
+A particle set's JSON (section 95) may hold a generator wherever BYOND allows one (`position`, `velocity`, `scale`, `grow`, `rotation`,
+`spin`, `lifespan`, `fade`, `fadein`, `friction`, `color`, and the `drift` drawn every tick): an object `{"gen": type, "a": extreme,
+"b": extreme, "rand": distribution}`, the type one of BYOND's `num`, `vector`, `box`, `color`, `circle`, `sphere`, `square`, `cube`, an
+extreme a number or an array of up to three numbers (a `color` generator's extremes are its colour texts), the distribution 0 to 3
+(`UNIFORM_RAND`, `NORMAL_RAND`, `LINEAR_RAND`, `SQUARE_RAND`). The set also carries `bound1` and `bound2`. The client draws each
+particle's values from the generators (`Anomaly.Core.DmShim.GeneratorSpec`, the server's own sums), picks each particle's icon state from
+the weighted `states`, adds the drift every tick and ends a particle past the bounds (`ParticleSet`, `ParticleSim`,
+`Render/ParticleEmitter.cs`). The things the map renderer draws and the turfs draw their sets too (`MapRenderer.Particles.cs`), as the
+entity layer's do; a picture draws up to four sets, and a set that leaves the picture lets its particles end their lives.
+
+A light state's flags byte (section 13) gains bit 2, the fade, followed by `[u8 deciseconds]` after the flags byte: the light fades out over
+that time from when the client first sees it with it (tg's spark, whose middleman's light falls to 220 over 0.4 s and then to 0 with a
+circular ease in; under 0.7 s straight to 0; `LightFade`). A fade of 0 with the bit, or a flags byte with a bit past 2, is refused.
+
+Tests: `Protocol/ProtocolV102ParticleGeneratorTests`, `Integration/ParticleGameplayTests` (server); `Particles/ParticleGeneratorTests`,
+`Particles/ParticleHolderTests` (core).
+
+## 106. Version 102, also (DV822: a pipe's gas colour)
+
+tg colours a pipe by the gas in its pipenet (`datum_pipeline.dm:298-361`): each pipenet has one gas visual (`/obj/effect/abstract/gas_visual`,
+the pipe's shape in `!pipe_gas_overlays.dmi`, `VIS_INHERIT_ICON_STATE`, `RESET_COLOR`) that every member pipe holds in its `vis_contents`
+(`pipes.dm:110`), coloured by the weighted HSV blend of the pipenet's gases (`CalculateGasmixColor`) and faded to each new colour over 0.5 s
+(`ChangeColor`). Flattened into each pipe's appearance in its colour, every new colour would be a new appearance for every pipe of the
+pipenet (the tables never shrink) and a new picture on the client. So the overlay stays in the pipe's appearance white (the holder's icon
+state, as `VIS_INHERIT_ICON_STATE` says), and its colour is a new entity field:
+
+```
+NetField.GasColour (bit 24): 0 for none, otherwise 0x01RRGGBB (bit 24 marks it, so black, an empty pipenet, is not none)
+entity record: the extension byte's bit 32, then [varuint colour] (never 0)
+change record: [varuint colour] (the change mask's last bit, after Flight)
+```
+
+A colour with other high bits is refused. The replicator reads it from the gas visual in a pipe's `vis_contents` (`ReplicatedFields.WireGasColour`);
+the visual's colour change re-reads its holders (the `vis_contents` index of section 19.2), so a pipenet's new colour is one small change per
+pipe in view and no new appearance. The client leaves the white overlay out of the pipe's picture and lays it over the pipe as its own quad
+(half a floor rank higher) in the entity's colour, fading to a new one over tg's 0.5 s (`MapRenderer.GasVisuals.cs`).
+
+Tests: `Integration/PipeGasAndWiresGameplayTests` (server); `Gaps/EngineeringMachineLeftoverTests` (core).
+
+## 107. Version 103 (DV890: the mob a mob rides)
+
+tg's riding draws a rider on the mob it is buckled to by pixel offsets (`riding.dm:177`, the rider's `pixel_z`): a body carried over the
+shoulders (`fireman_carry`, 12 pixels up with the lying offset undone), a piggyback rider (8 up, 6 behind an east or west facing carrier), a
+rider on a borg or a ridable creature. The posture byte's buckled bit (section 90 of version 90, DV573) is now set for a mob buckled to a mob
+too, but the client found a buckled mob's host by its tile, the newest object there; a carrier walks over tables, beds and machines, and
+another mob may stand on his tile, so the tile cannot name him. The mob ridden is a new entity field:
+
+```
+NetField.Mount (bit 25): the world id of the mob this mob is buckled to, 0 for none
+entity record: the extension byte's bit 64, then [varuint id] (never 0, never the entity itself)
+change record: [varuint id] (the change mask's last bit, after GasColour), 0 when it rides none now
+```
+
+The replicator reads it from `buckled` (`ReplicatedFields.WireMount`), polled with the posture. The client draws a mob with a mount at the
+mount's drawn spot (`PoseSource`), its picture raised by its `pixel_y` and `pixel_z` over the mount's and, on a human, moved back from the
+carrier's facing (`RiderPose`, `EntityLayer`); the own mob with a mount has its eye there too, so a carried player's view rides with his carrier
+instead of stepping from tile to tile with his snapped capsule (DV187). An object host stays the tile's (DV573).
+
+Tests: `Protocol/ProtocolV103MountTests`, `Replication/ReplicatorV2Tests` (server); `Client/Play/RiderPoseTests` (client).
+## 108. Version 104 (DV498 retired: a hung wanted poster's picture)
+
+tg's hung wanted and missing poster (`effects/wanted_poster.dm:51-80`) is one icon: its paper (`poster_wanted.dmi`, the background
+state) with the crew record's front photo shifted and cropped and the header's letters (`Font_Minimal.dmi`, recoloured) blended over
+it. The port sends a blended `/icon` as its recipe (section 34.3), and this one, a dressed human's flat picture and seven letters,
+is a few kilobytes: over the old resource cap of 512 bytes, so the poster drew its paper and header as overlays without the photo
+(DV498). Version 104 raises the cap of a resource to 8192 bytes (`Limits.MaxResourceBytes`) in every table that carries one (the
+Snapshot's public table, a Delta's new resources, the own block's new private resources); nothing else on the wire changes, and the
+poster blends as tg does. A table's decoder still reads a string at a time against the message's bytes, so the larger cap does not
+let a message make a client allocate more than its own length.
+
+Tests: `Protocol/ProtocolV104ResourceTests`, `Integration/WantedPosterGameplayTests` (server); `Gaps/RecordsSC2Tests` (core).

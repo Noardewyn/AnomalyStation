@@ -6,7 +6,7 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
 // Translated from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/DetectiveBoard/ (index.tsx, BoardTabs.tsx, Evidence.tsx, Pin.tsx; gaps J4, D298).
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
-// DEVIATION(DV254): a rope is two clicks on the pins, not a drag from pin to pin: the kit's controls have no mouse-up on another control during a drag. Photos have no picture yet (not-translated section 107).
+// DEVIATION(DV254): a rope is two clicks on the pins, not a drag from pin to pin: the kit's controls have no mouse-up on another control during a drag. A photo's picture is its image resource (photo_url), drawn under its button.
 
 public static class DetectiveBoard
 {
@@ -123,6 +123,15 @@ public static class DetectiveBoard
                 Text = evidence.Str("type") == "photo" ? "Photo" : evidence.Str("text"),
                 Fluid = true,
                 OnClick = () => c.Act("look_evidence", ("case_ref", case_ref), ("evidence_ref", evidence_ref)),
+            }),
+            // tg: Evidence.tsx:171  the photo's picture (Evidence__Icon: the card's width)
+            string.IsNullOrEmpty(evidence.Str("photo_url")) ? null : new UiNode(UiKind.StackItem) { Key = "photo-" + evidence_ref, Align = "center" }.With(new UiNode(UiKind.Box)
+            {
+                Key = "photo",
+                DmIcon = evidence.Str("photo_url"),
+                DmIconState = "",
+                Width = "160px",
+                Height = "160px",
             }),
             new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Text = evidence.Str("description") }));
     }

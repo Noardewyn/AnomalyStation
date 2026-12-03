@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M7 slice T3 (D164): the whole file but the screentips' contexts of the holofan projector (register_context, M9; add_context is
-// translated). The var block is generated. The cyborg's projector and its emagged overload since silicons SI2.
+// M7 slice T3 (D164): the whole file, with the holofan projector's screentips. The var block is generated. The cyborg's projector and its emagged overload since silicons SI2.
 
 // tg: code/game/objects/items/holosign_creator.dm:1
 public partial class obj_item_holosign_creator : obj_item
@@ -158,8 +157,7 @@ public partial class obj_item_holosign_creator_atmos : obj_item_holosign_creator
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_context() (datums/screentips/atom_context.dm:5): the screentip context of the held projector, M9
-        Dm.Deferred("code/game/objects/items/holosign_creator.dm:161", "Initialize: register_context(): screentip contexts (M10+)");
+        register_context();
         return dot;
     }
 

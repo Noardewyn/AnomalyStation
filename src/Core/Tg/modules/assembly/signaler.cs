@@ -12,14 +12,38 @@ namespace Anomaly.Core.Tg;
 // The whole file (M9 slice D: SSradio's device signals): the remote signaling device, its window ("Signaler"), its frequency and
 // code, its sync with another signaler and its cyborg, internal and low-range variants. Left out with a comment: the
 // beep line's chat icon (icon2html: the chat icons, as at the other icon2html sites) and the traitor mail's unwrap press (the
-// traitor mail, an antagonist's item: its signal never comes); the suicide (suicide_act, manual_suicide) is a pair of
-// docs/ai/specs/live-partial.txt rows (the suicide verb, M10). The var blocks are generated (D111).
+// traitor mail, an antagonist's item: its signal never comes); the suicide (suicide_act, eating it, and
+// manual_suicide, the signal that kills the eater). The var blocks are generated (D111).
 
 // tg: code/modules/assembly/signaler.dm:1
 public partial class obj_item_assembly_signaler : obj_item_assembly
 {
-    // tg: code/modules/assembly/signaler.dm:32  suicide_act and :40 manual_suicide: live-partial rows (the suicide verb, M10); suicider
-    // stays null until then
+    // tg: code/modules/assembly/signaler.dm:32
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] eats \\the []! If it is signaled, [] will die!", user, this, user.p_they())));
+        playsound(this, Dm.resource("sound/items/eatfood.ogg"), 50, TRUE);
+        await moveToNullspace();
+        suicider = user.mind;
+        suicide_mob = REF(user);
+        return MANUAL_SUICIDE_NONLETHAL;
+    }
+
+    // tg: code/modules/assembly/signaler.dm:40
+    public virtual async DmTask manual_suicide(params object[] __extra)
+    {
+        mob_living user = suicider.current as mob_living;
+        if (user == null) // istype(user): the var's own type
+            return;
+        if (!Dm.eq(suicide_mob, REF(user)))
+            return;
+        user.visible_message(span_suicide(I18n.T("[]'s [] receives a signal, killing [] instantly!", user, this, user.p_them())));
+        user.set_suicide(TRUE);
+        await user.adjust_oxy_loss(200); //it sends an electrical pulse to their heart, killing them. or something.
+        await user.death(FALSE);
+        playsound(user, Dm.resource("sound/machines/beep/triple_beep.ogg"), ASSEMBLY_BEEP_VOLUME, TRUE);
+        qdel(this);
+    }
 
     // tg: code/modules/assembly/signaler.dm:53
     public override object Initialize(object mapload = null, params object[] __extra)

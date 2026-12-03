@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M10x slice G4 (D282): the whole file but the suicide icon (tg's suicide is not ported, so the page has no Suicide button and no
-// icon for it), the hidden verb reset_held_keys_verb (the port's client has no stuck keys to reset: its keys are the client's own) and
+// M10x slice G4 (D282): the whole file but the suicide icon (the clown head drawn over tg's Suicide button: the port's client
+// draws its Suicide button as a plain menu button), the hidden verb reset_held_keys_verb (the port's client has no stuck keys to reset: its keys are the client's own) and
 // the time dilation (SStime_track is not translated, DV205).
 // DEVIATION(DV44): tg's page is the tgui-escape-menu bundle in a BYOND browser control; the port's client draws the menu natively from
 // the same messages ("init", "state") and sends the same "action" messages.
@@ -35,7 +35,7 @@ public partial class client : datum
     {
         // set waitfor = FALSE: the caller detaches it
         await sleep(3 * SECONDS);
-        // generate_escape_menu_suicide_icon(): the suicide icon (not ported, above)
+        // generate_escape_menu_suicide_icon(): the Suicide button's icon (not ported, above)
         escape_menu = Dm.@new<datum_escape_menu>(this);
     }
 }
@@ -266,7 +266,10 @@ public partial class datum_escape_menu : datum
             living_user?.ghost();
         }
         else if (Dm.eq(action, "suicide"))
-            return TRUE; // human_user?.suicide(): tg's suicide is not ported (the page has no Suicide button)
+        {
+            mob_living_carbon_human human_user = client?.mob as mob_living_carbon_human;
+            human_user?.suicide();
+        }
         else if (Dm.eq(action, "quit"))
         {
             // winset(usr, null, list("command"=".quit")): DEVIATION(DV44), the client quits itself

@@ -161,7 +161,9 @@ public partial class datum_radio_frequency : datum
     //If range > 0, only post to devices on the same z_level and within range
     //Use range = -1, to restrain to the same z_level without limiting range
     // tg: code/game/communications.dm:148
-    public virtual void post_signal(obj source = null, datum_signal signal = null, object filter = null, object range = null)
+    // tg types the source obj but posts from anything (a virtual speaker, a program, a subsystem); DM does not check it, so the
+    // port takes a datum
+    public virtual void post_signal(datum source = null, datum_signal signal = null, object filter = null, object range = null)
     {
         // Ensure the signal's data is fully filled
         signal.source = source;
@@ -255,8 +257,8 @@ public partial class datum_radio_frequency : datum
 public partial class datum_signal : datum
 {
     /// The source of this signal.
-    // tg: code/game/communications.dm:220
-    public obj source;
+    // tg: code/game/communications.dm:220 (typed obj; tg's senders include virtual speakers, programs and subsystems)
+    public datum source;
 
     // tg: code/game/communications.dm:233
     [DmParams("data", "transmission_method", "logging_data")]

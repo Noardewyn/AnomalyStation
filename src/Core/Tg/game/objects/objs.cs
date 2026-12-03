@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // The whole file, per the per-proc plan of package C (wave 4): the var block and tg's overrides of BYOND's /obj defaults
 // (dm_tg_vars, rules 10.2 "Builtin types", written by the W4.0 contracts), Initialize, Destroy, the air passthroughs,
-// get_dumping_location, check_on_table and the small defaults are translated; SScameras and SStgui calls are deferred
-// leaves (security cameras, M9; tgui, rules 13). M5 slice 1: handle_internal_lifeform (a mob breathing in a locker). Procs of later milestones are Dm.NotTranslated with the milestone named:
+// get_dumping_location, check_on_table and the small defaults are translated, with the camera visibility an opaque object
+// changes as it is made and deleted. M5 slice 1: handle_internal_lifeform (a mob breathing in a locker). Procs of later milestones are Dm.NotTranslated with the milestone named:
 // freezing (M10+, the frozen element), wrenching (M5), ricochets (M6), reagents (M8), VV (rules 13); shock is the M7 shocks slice's. Overrides
 // whose roots are not declared in the port yet (singularity_pull,
 // apply_single_mat_effect, remove_single_mat_effect) and the procs whose parameter types
@@ -134,7 +134,7 @@ public partial class obj : atom_movable
         if (Dm.truthy(id_tag))
             GLOB.objects_by_id_tag[id_tag] = this;
         if (Dm.truthy(opacity))
-            Dm.Deferred("code/game/objects/objs.dm:70", "Initialize: SScameras.update_visibility(src) (security cameras and their visibility are translated in M10+)");
+            SScameras?.update_visibility(this); // a harness world may have no SScameras (rules 10.6)
         return dot;
     }
 
@@ -145,7 +145,7 @@ public partial class obj : atom_movable
         if (!ismachinery(this))
             STOP_PROCESSING(SSobj, this); // TODO: Have a processing bitflag to reduce on unnecessary loops through the processing lists
         if (Dm.truthy(opacity))
-            Dm.Deferred("code/game/objects/objs.dm:76", "Destroy: SScameras.update_visibility(src) (security cameras and their visibility are translated in M10+)");
+            SScameras?.update_visibility(this);
         SStgui?.close_uis(this); // M5 slice 7 (tgui is translated since M5 slice 3; rules 10.6: a test harness world may lack SStgui)
         Dm.remove(ref GLOB.objects_by_id_tag, id_tag);
         dot = base.Destroy(force);

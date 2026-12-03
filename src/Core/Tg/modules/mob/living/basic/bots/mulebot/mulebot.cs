@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the ridable element (riding, section 109: a mob on the platform is buckled without the rider's offset) (gaps package C3).
+// The whole file (gaps package C3); a mob loaded on the platform rides it through the MULE's riding component (riding_mob.cs).
 
 // tg: code/modules/mob/living/basic/bots/mulebot/mulebot.dm:1
 public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
@@ -76,7 +76,7 @@ public partial class mob_living_basic_bot_mulebot : mob_living_basic_bot
         assign_cell(new_cell);
         datum_ai_controller controller = (datum_ai_controller)ai_controller;
         controller.set_blackboard_key(BB_MULEBOT_HOME_BEACON, "");
-        Dm.Deferred("code/modules/mob/living/basic/bots/mulebot/mulebot.dm:74", "Initialize: AddElement(ridable, riding/creature/mulebot): the rider's offset on the platform (datums/components/riding, section 109)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_ridable), typeof(datum_component_riding_creature_mulebot)));
         ADD_TRAIT(this, TRAIT_NOMOBSWAP, INNATE_TRAIT);
         add_traits(Dm.list(TRAIT_NOMOBSWAP, TRAIT_COMBAT_MODE_LOCK), INNATE_TRAIT);
         RegisterSignal(this, COMSIG_MOVABLE_PRE_MOVE, nameof(on_pre_move));

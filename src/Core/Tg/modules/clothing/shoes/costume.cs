@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps CL1 (D333): the whole file (the griffin boots' and the ducky shoes' pockets, the bronze boots' clockwork steps, the jester's
-// jingle and the ducky shoes' quack and waddle). The glow shoes' colour picker (gags_recolorable) waits for the GAGS recolouring
-// (not-translated.md 209) and their glow is DV12; the fishing difficulty elements are live. The var blocks are generated (D111).
+// jingle and the ducky shoes' quack and waddle). The glow shoes take the spray can's recolouring (gags_recolorable); their glow
+// is DV12; the fishing difficulty elements are live. The var blocks are generated (D111).
 
 // tg: code/modules/clothing/shoes/costume.dm:12
 public partial class obj_item_clothing_shoes_griffin : obj_item_clothing_shoes
@@ -46,7 +46,7 @@ public partial class obj_item_clothing_shoes_glow : obj_item_clothing_shoes
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/clothing/shoes/costume.dm:93", "Initialize: AddElement(/datum/element/gags_recolorable): the spray can's GAGS recolouring (M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_gags_recolorable)));
         Waiting.NoSleep(update_icon(UPDATE_OVERLAYS));
         return dot;
     }

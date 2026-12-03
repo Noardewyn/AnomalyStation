@@ -13,8 +13,8 @@ namespace Anomaly.Core.Tg;
 // rupture, examine and the hand paths. M5 slice 7: atom_deconstruct (the air released), atom_break (the leak) and
 // atom_destruction (the rupture; its dyn_explosion since M5x slice 3); package E3 (docs/ai/specs/engineering.md): the tgui window (ui_state,
 // ui_interact, ui_static_data, ui_data, ui_act); gaps AS1 (D333): the tank bomb (IsSpecialAssembly, receive_signal, bomb_assemble
-// and ignite: an assembly holder with an igniter attached, the signalled beep and the welded tank's blast by its mix). Left for its
-// milestone: suicide_act (live-partial, M10). The var block is generated (D111). [DmPath] is here: the earliest .dme
+// and ignite: an assembly holder with an igniter attached, the signalled beep and the welded tank's blast by its mix); suicide_act.
+// The var block is generated (D111). [DmPath] is here: the earliest .dme
 // file that declares the type (rules 2.3).
 
 // tg: code/game/objects/items/tanks/tanks.dm:14
@@ -198,7 +198,24 @@ public partial class obj_item_tank : obj_item
         await base.atom_deconstruct(disassembled);
     }
 
-    // tg: code/game/objects/items/tanks/tanks.dm:189  suicide_act: live-partial (suicides, M10).
+    // tg: code/game/objects/items/tanks/tanks.dm:189
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        // tg's typed var holds any mob; the cast keeps a non-human off the human-only procs below (it gets the SHAME).
+        mob_living_carbon_human human_user = user as mob_living_carbon_human;
+        user.visible_message(span_suicide(I18n.T("[] is putting []'s valve to [] lips! It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        playsound(loc, Dm.resource("sound/effects/spray.ogg"), 10, TRUE, -3);
+        if (!QDELETED(human_user) && air_contents != null && Dm.num(air_contents.return_pressure()) >= 1000)
+        {
+            obj_item_bodypart head = human_user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart;
+            if (head != null)
+                ADD_TRAIT(head, TRAIT_DISFIGURED, TRAIT_GENERIC);
+            human_user.inflate_gib();
+            return MANUAL_SUICIDE;
+        }
+        to_chat(user, span_warning(I18n.T("There isn't enough pressure in [] to commit suicide with...", this)));
+        return SHAME;
+    }
 
     // tg: code/game/objects/items/tanks/tanks.dm:202
     public override async DmTask<object> item_interaction(mob_living user = null, obj_item tool = null, DmList modifiers = null, params object[] __extra)

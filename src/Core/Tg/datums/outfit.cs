@@ -486,8 +486,50 @@ public partial class datum_outfit : datum
     // tg: code/datums/outfit.dm:365
     public virtual object get_types_to_preload()
     {
-        Dm.NotTranslated("code/datums/outfit.dm:365", "get_types_to_preload: M4a P5 (skeleton)");
-        return default;
+        DmList preload = Dm.list();
+        Dm.append(ref preload, id);
+        Dm.append(ref preload, uniform);
+        Dm.append(ref preload, suit);
+        Dm.append(ref preload, suit_store);
+        Dm.append(ref preload, back);
+        //Load in backpack gear and shit
+        foreach (object type_to_load in Dm.each(backpack_contents))
+        {
+            object num_to_load = backpack_contents[type_to_load];
+            if (!isnum(num_to_load))
+                num_to_load = 1;
+            for (int i = 1; i <= Dm.num(num_to_load); i++)
+                Dm.append(ref preload, type_to_load);
+        }
+        //Load in belt gear and shit
+        foreach (object type_to_load in Dm.each(belt_contents))
+        {
+            object num_to_load = belt_contents[type_to_load];
+            if (!isnum(num_to_load))
+                num_to_load = 1;
+            for (int i = 1; i <= Dm.num(num_to_load); i++)
+                Dm.append(ref preload, type_to_load);
+        }
+        Dm.append(ref preload, belt);
+        Dm.append(ref preload, ears);
+        Dm.append(ref preload, glasses);
+        Dm.append(ref preload, gloves);
+        Dm.append(ref preload, head);
+        Dm.append(ref preload, mask);
+        Dm.append(ref preload, neck);
+        Dm.append(ref preload, shoes);
+        Dm.append(ref preload, l_pocket);
+        Dm.append(ref preload, r_pocket);
+        Dm.append(ref preload, l_hand);
+        Dm.append(ref preload, r_hand);
+        Dm.append(ref preload, accessory);
+        Dm.append(ref preload, box);
+        foreach (object implant_type in Dm.each(implants))
+            Dm.append(ref preload, implant_type);
+        foreach (object skillpath in Dm.each(skillchips))
+            Dm.append(ref preload, skillpath);
+
+        return preload;
     }
 
     // tg: code/datums/outfit.dm:408

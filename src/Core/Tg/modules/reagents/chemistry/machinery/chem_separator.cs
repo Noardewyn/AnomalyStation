@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps P5): the distillation apparatus with its burner, condenser, boiling sound and the ChemSeparator window. Its
-// screentips (add_context) are a live-partial row (D264); the burner's glow is DV12's (emissive_appearance). The boiling points
+// The whole file (gaps P5): the distillation apparatus with its burner, condenser, boiling sound and the ChemSeparator window and its
+// screentips; the burner's glow is DV12's (emissive_appearance). The boiling points
 // read the reagents' masses from GLOB.chemical_reagents_list, built at its first read (DV309).
 
 // tg: code/modules/reagents/chemistry/machinery/chem_separator.dm:4
@@ -74,6 +74,58 @@ public partial class obj_structure_chem_separator : obj_structure
             await toggle_burner(FALSE);
             fuel_container = null;
             update_appearance(UPDATE_OVERLAYS);
+        }
+        return dot;
+    }
+
+    // tg: code/modules/reagents/chemistry/machinery/chem_separator.dm:71
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = NONE;
+        if (held_item == null)
+        {
+            if (!QDELETED(distilled_container))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Remove beaker";
+                dot = CONTEXTUAL_SCREENTIP_SET;
+            }
+            if (!QDELETED(fuel_container))
+            {
+                context[SCREENTIP_CONTEXT_RMB] = "Remove fuel";
+                dot = CONTEXTUAL_SCREENTIP_SET;
+            }
+            if (Dm.truthy(burner_on))
+            {
+                context[SCREENTIP_CONTEXT_ALT_LMB] = "Off burner";
+                dot = CONTEXTUAL_SCREENTIP_SET;
+            }
+            return dot;
+        }
+
+        if (!Dm.truthy(condenser_installed) && istype(held_item, typeof(obj_item_assembly_igniter_condenser)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Installer cooler";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (is_reagent_container(held_item) && Dm.truthy(held_item.is_open_container()))
+        {
+            if (QDELETED(distilled_container))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] beaker", QDELETED(distilled_container) ? "Insert" : "Replace");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            if (QDELETED(fuel_container))
+            {
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T("[] fuel", QDELETED(fuel_container) ? "Insert" : "Replace");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_CROWBAR))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Deconstruct";
+            return CONTEXTUAL_SCREENTIP_SET;
         }
         return dot;
     }

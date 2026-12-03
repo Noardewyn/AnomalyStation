@@ -234,13 +234,6 @@ public partial class datum_station_trait_cybernetic_revolution : datum_station_t
             }
             return;
         }
-        // the organs not ported yet (inert: the coroner's bone tongue, the prisoner's shielded eyes, the cargo technician's tier 2 and
-        // the quartermaster's tier 3 stomach, the research director's BCI, the shaft miner's rush gland) wait for their mechanics
-        if (InertSeam.IsInertType(cybernetic_type))
-        {
-            Dm.Deferred("code/datums/station_traits/positive_traits.dm:316", "cybernetic_revolution on_job_after_spawn: an organ not ported yet (inert)");
-            return;
-        }
         var cybernetic = Dm.@new(cybernetic_type) as obj_item_organ;
         Waiting.NoSleep(cybernetic.Insert(spawned as mob_living_carbon, special: TRUE, movement_flags: DELETE_IF_REPLACED));
     }

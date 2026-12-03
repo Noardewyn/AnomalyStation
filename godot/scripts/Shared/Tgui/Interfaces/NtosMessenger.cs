@@ -6,8 +6,9 @@ namespace Anomaly.Client.Shared.Tgui.Interfaces;
 // Translated from tgstation (snapshot 1d99bd7f): tgui/packages/tgui/interfaces/NtosMessenger/index.tsx and ChatScreen.tsx (M9 slice E: the
 // PDA messenger). Engine-free (compiled into the tests too). The chat's bubbles are boxes on the message's side (tg's
 // NtosChatMessage styles); the unread messages are marked read when the chat is shown (tg after a second's timer); a chat's draft
-// is saved when it is left by its Back button (tg when the screen unmounts). The photos are not ported (the camera): no photo
-// button picks one. The Input's placeholder is its tooltip (as in AtmosHandbook).
+// is saved when it is left by its Back button (tg when the screen unmounts). A photo is an NtOS picture's image resource (tg's asset
+// url), drawn at a fixed size: the picker's thumbnails 120 px tall (tg's maxHeight 10), the attachment and a message's photo 160 px,
+// the preview 320 px. The Input's placeholder is its tooltip (as in AtmosHandbook).
 // Original copyright and license: tgstation, AGPL-3.0 (code). See ../tgstation/LICENSE.
 
 public static class NtosMessenger
@@ -192,6 +193,9 @@ public static class NtosMessenger
         bool sendingVirus = c.Data.Truthy("sending_virus");
         string messageKey = "message:" + (chatRef ?? recipient.Str("ref"));
         string message = c.UseState(messageKey, chat?.Str("message_draft") ?? "");
+        string selectedPhoto = c.Data.Str("selected_photo_path", null);
+        bool selectingPhoto = c.UseState("selectingPhoto", false);
+        string previewingImage = c.UseState<string>("previewingImage", null);
 
         // tg's componentDidMount timer (READ_UNREADS_TIME_MS): the chat's unreads are read once it is shown
         string readKey = "read:" + chatRef + ":" + messages.Count;
@@ -228,6 +232,10 @@ public static class NtosMessenger
             };
             if (entry.Truthy("everyone"))
                 bubble.Add(new UiNode(UiKind.Box) { Key = "everyone", Opacity = 0.5, Text = "Sent to everyone" });
+            string photoPath = entry.Str("photo_path", null);
+            if (!string.IsNullOrEmpty(photoPath)) // tg: ChatScreen.tsx:422, the photo opens its preview
+                bubble.Add(new UiNode(UiKind.Button) { Key = "image", Tooltip = "View image", Color = "transparent", OnClick = () => c.SetState("previewingImage", photoPath) }
+                    .With(Picture("image", photoPath, 160)));
             log.Add(new UiNode(UiKind.StackItem) { Key = "msg:" + index }.With(new UiNode(UiKind.Stack) { Justify = outgoing ? "flex-end" : "flex-start" }.With(
                 new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Box) { Key = outgoing ? "outgoing" : "incoming", Background = outgoing ? "#2c5591" : "#3a3a3a" }.With(bubble)))));
         }
@@ -235,12 +243,54 @@ public static class NtosMessenger
         UiNode sendingBar;
         if (!canReply)
             sendingBar = new UiNode(UiKind.Section) { Fill = true }.With(new UiNode(UiKind.Box) { Key = "noreply", Color = "gray", Text = "You cannot reply to this user." });
+        else if (selectingPhoto)
+        {
+            // tg: ChatScreen.tsx:219, the stored photos to attach
+            var photos = new List<UiNode>();
+            foreach (UiValue photo in c.Data.Arr("stored_photos"))
+            {
+                string uid = TguiFormat.JsNumber(photo.Num("uid"));
+                string path = photo.Str("path", null);
+                photos.Add(new UiNode(UiKind.StackItem) { Key = "photo:" + uid }.With(new UiNode(UiKind.Button)
+                {
+                    Key = "pick",
+                    Selected = path != null && selectedPhoto == path,
+                    OnClick = () =>
+                    {
+                        c.Act("PDA_selectPhoto", ("uid", uid));
+                        c.SetState("selectingPhoto", false);
+                    },
+                }.With(Picture("thumb", path, 120))));
+            }
+            sendingBar = new UiNode(UiKind.Section) { Fill = true }.With(
+                new UiNode(UiKind.Button) { Key = "photosback", Icon = "arrow-left", Text = "Back", OnClick = () => c.SetState("selectingPhoto", false) },
+                photos.Count > 0
+                    ? new UiNode(UiKind.Section) { Key = "photos", Scrollable = true }.With(new UiNode(UiKind.Stack) { Fill = true }.With(photos))
+                    : new UiNode(UiKind.Box) { Key = "nophotos", Text = "No photos found" });
+        }
         else
         {
             UiNode attachment = sendingVirus
                 ? new UiNode(UiKind.Button) { Key = "virusattached", Tooltip = "ERROR: File signature is unverified. Please contact an NT support intern.", Icon = "triangle-exclamation", Color = "red" }
-                : new UiNode(UiKind.Button) { Key = "attach", Tooltip = "Add attachment", Icon = "image", Disabled = true }; // the photos (the camera)
-            sendingBar = new UiNode(UiKind.Section) { Fill = true }.With(new UiNode(UiKind.Stack) { Fill = true, Align = "center" }.With(
+                : new UiNode(UiKind.Button)
+                {
+                    Key = "attach",
+                    Tooltip = "Add attachment",
+                    Icon = "image",
+                    // tg: handleSelectPicture, a silicon picks its camera's picture on the server
+                    OnClick = () =>
+                    {
+                        if (c.Data.Truthy("is_silicon"))
+                            c.Act("PDA_siliconSelectPhoto");
+                        else
+                            c.SetState("selectingPhoto", true);
+                    },
+                };
+            UiNode selected = !string.IsNullOrEmpty(selectedPhoto) // tg: ChatScreen.tsx:287, the attached photo, a click removes it
+                ? new UiNode(UiKind.StackItem) { Key = "selectedphoto" }.With(new UiNode(UiKind.Button) { Key = "clearphoto", Tooltip = "Remove attachment", OnClick = () => c.Act("PDA_clearPhoto") }
+                    .With(Picture("selected", selectedPhoto, 160)))
+                : null;
+            sendingBar = new UiNode(UiKind.Section) { Fill = true }.With(new UiNode(UiKind.Stack) { Vertical = true }.With(selected, new UiNode(UiKind.StackItem) { Key = "bar" }.With(new UiNode(UiKind.Stack) { Fill = true, Align = "center" }.With(
                 new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Input)
                 {
                     Key = "chatInput",
@@ -253,7 +303,7 @@ public static class NtosMessenger
                     OnEnter = SendMessage,
                 }),
                 new UiNode(UiKind.StackItem).With(attachment),
-                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "send", Tooltip = "Send", Icon = "arrow-right", OnClick = SendMessage })));
+                new UiNode(UiKind.StackItem).With(new UiNode(UiKind.Button) { Key = "send", Tooltip = "Send", Icon = "arrow-right", OnClick = SendMessage })))));
         }
 
         var top = new List<UiNode>
@@ -277,10 +327,24 @@ public static class NtosMessenger
             top.Add(c.ButtonConfirm("deletechat", new UiNode(UiKind.Button) { Icon = "trash-can", Text = "Delete chat", OnClick = () => c.Act("PDA_clearMessages", ("ref", chatRef)) }));
         }
 
+        // tg: ChatScreen.tsx:368, a message's photo previewed over the chat
+        UiNode preview = !string.IsNullOrEmpty(previewingImage)
+            ? new UiNode(UiKind.Modal) { Key = "imagepreview" }.With(new UiNode(UiKind.Section)
+            {
+                Title = "Photo Preview",
+                Buttons = new UiNode(UiKind.Button) { Key = "previewback", Icon = "arrow-left", Text = "Back", OnClick = () => c.SetState<string>("previewingImage", null) },
+            }.With(Picture("preview", previewingImage, 320)))
+            : null;
+
         return new UiNode(UiKind.Stack) { Vertical = true, Fill = true }.With(
             new UiNode(UiKind.Section).With(top),
             new UiNode(UiKind.StackItem) { Grow = 1 }.With(new UiNode(UiKind.Section) { Scrollable = true, Fill = true, Title = Name(recipient) }.With(
                 new UiNode(UiKind.Stack) { Vertical = true }.With(log))),
-            new UiNode(UiKind.StackItem).With(sendingBar));
+            new UiNode(UiKind.StackItem).With(sendingBar),
+            preview);
     }
+
+    // tgui's Image of a photo: the picture's image resource at a fixed size
+    private static UiNode Picture(string key, string path, int size)
+        => new UiNode(UiKind.Box) { Key = key, DmIcon = path, DmIconState = "", Width = size + "px", Height = size + "px" };
 }

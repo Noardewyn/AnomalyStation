@@ -356,8 +356,14 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
     {
         if (istype(tool, typeof(obj_item_brain_processor)))
         {
-            Dm.NotTranslated("code/modules/vehicles/mecha/mecha_defense.dm:242", "item_interaction: an MMI pilot (mmi_move_inside; the brain processors)");
-            return ITEM_INTERACT_BLOCKING;
+            if (!Dm.truthy(await mmi_move_inside(tool as obj_item_brain_processor, user)))
+            {
+                balloon_alert(user, I18n.T("initialization of MMI failed!"));
+                return ITEM_INTERACT_BLOCKING;
+            }
+
+            balloon_alert(user, I18n.T("initialized MMI"));
+            return ITEM_INTERACT_SUCCESS;
         }
 
         if (istype(tool, typeof(obj_item_mecha_ammo)))
@@ -801,7 +807,16 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
                 continue;
             }
 
-            Dm.NotTranslated("code/modules/vehicles/mecha/mecha_defense.dm:583", "atom_destruction: an AI pilot (mecha_ai_interaction.dm)");
+            mob_living_silicon_ai ai = occupant as mob_living_silicon_ai;
+            if (ai.linked_core != null || Dm.truthy(ai.can_shunt)) // we probably shouldnt gib AIs with a core or shunting abilities
+            {
+                await mob_exit(ai, silent: TRUE, forced: TRUE); // so we dont ghost the AI
+                continue;
+            }
+
+            unlucky_ai = ai;
+            ai.investigate_log(I18n.T("has been gibbed by having their mech destroyed."), INVESTIGATE_DEATHS);
+            await ai.gib(DROP_ALL_REMAINS); //No wreck, no AI to recover
         }
 
         if (ore_box != null)
@@ -809,6 +824,10 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
 
         if (wreckage != null)
         {
+            // DEVIATION(DV863): tg hands the wreck the AI it just gibbed (gib qdels it), so the wreck damages, kills and holds a
+            // deleted mob behind an active recovery beacon; a deleted AI is not handed over, the wreck has no beacon
+            if (QDELETED(unlucky_ai))
+                unlucky_ai = null;
             obj_structure_mecha_wreckage wreck = Dm.@new(wreckage, loc, unlucky_ai) as obj_structure_mecha_wreckage;
             foreach (obj_item_mecha_parts_mecha_equipment equipment in Dm.each<obj_item_mecha_parts_mecha_equipment>(flat_equipment?.Copy()))
             {

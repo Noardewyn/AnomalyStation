@@ -374,9 +374,9 @@ public partial class obj_item_assembly
     public float use_base_icon_for_holder = 0; // tg: code/modules/assembly/assembly.dm:32
 }
 
-// tg: code/datums/components/trapdoor.dm:331
-[DmPath("/obj/item/assembly/trapdoor"), DmGeneratedOnly, DmInert]
-public partial class obj_item_assembly_trapdoor : obj_item_assembly
+// tg: code/datums/components/trapdoor.dm:331 (the var block of a hand-written class)
+[DmPath("/obj/item/assembly/trapdoor")]
+public partial class obj_item_assembly_trapdoor
 {
     public float search_cooldown = 0; // tg: code/datums/components/trapdoor.dm:336
     public float search_cooldown_time = 100; // tg: code/datums/components/trapdoor.dm:338
@@ -538,9 +538,9 @@ public partial class obj_item_assembly_control_igniter
     }
 }
 
-// tg: code/modules/assembly/doorcontrol.dm:231
-[DmPath("/obj/item/assembly/control/flasher"), DmGeneratedOnly]
-public partial class obj_item_assembly_control_flasher : obj_item_assembly_control
+// tg: code/modules/assembly/doorcontrol.dm:231 (the var block of a hand-written class)
+[DmPath("/obj/item/assembly/control/flasher")]
+public partial class obj_item_assembly_control_flasher
 {
     // tg: code/modules/assembly/doorcontrol.dm:231
     public obj_item_assembly_control_flasher()
@@ -1321,9 +1321,9 @@ public partial class obj_item_assembly_wiremod
     }
 }
 
-// tg: code/datums/components/trapdoor.dm:376
-[DmPath("/obj/item/trapdoor_remote"), DmGeneratedOnly, DmInert]
-public partial class obj_item_trapdoor_remote : obj_item
+// tg: code/datums/components/trapdoor.dm:376 (the var block of a hand-written class)
+[DmPath("/obj/item/trapdoor_remote")]
+public partial class obj_item_trapdoor_remote
 {
     public float trapdoor_cooldown = 0; // tg: code/datums/components/trapdoor.dm:380
     public float trapdoor_cooldown_time = 20; // tg: code/datums/components/trapdoor.dm:382
@@ -1346,9 +1346,9 @@ public partial class obj_item_trapdoor_remote : obj_item
     }
 }
 
-// tg: code/datums/components/trapdoor.dm:468
-[DmPath("/obj/item/trapdoor_remote/preloaded"), DmGeneratedOnly, DmInert]
-public partial class obj_item_trapdoor_remote_preloaded : obj_item_trapdoor_remote
+// tg: code/datums/components/trapdoor.dm:468 (the var block of a hand-written class)
+[DmPath("/obj/item/trapdoor_remote/preloaded")]
+public partial class obj_item_trapdoor_remote_preloaded
 {
     // tg: code/datums/components/trapdoor.dm:468
     protected internal override void dm_init_vars()
@@ -1358,9 +1358,9 @@ public partial class obj_item_trapdoor_remote_preloaded : obj_item_trapdoor_remo
     }
 }
 
-// tg: code/datums/components/trapdoor.dm:476
-[DmPath("/obj/item/trapdoor_kit"), DmGeneratedOnly, DmInert]
-public partial class obj_item_trapdoor_kit : obj_item
+// tg: code/datums/components/trapdoor.dm:476 (the var block of a hand-written class)
+[DmPath("/obj/item/trapdoor_kit")]
+public partial class obj_item_trapdoor_kit
 {
     public float in_use = 0; // tg: code/datums/components/trapdoor.dm:481
 
@@ -1873,9 +1873,9 @@ public partial class obj_item_staff_stick : obj_item_staff
     }
 }
 
-// tg: code/datums/memory/tattoo_kit.dm:3
-[DmPath("/obj/item/tattoo_kit"), DmGeneratedOnly, DmInert]
-public partial class obj_item_tattoo_kit : obj_item
+// tg: code/datums/memory/tattoo_kit.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/tattoo_kit")]
+public partial class obj_item_tattoo_kit
 {
     public float uses = 1; // tg: code/datums/memory/tattoo_kit.dm:8
     public float max_uses = 5; // tg: code/datums/memory/tattoo_kit.dm:10
@@ -3270,9 +3270,9 @@ public partial class obj_item_crowbar_large_old
     }
 }
 
-// tg: code/game/objects/items/tools/engineering/crowbar.dm:75
-[DmPath("/obj/item/crowbar/hammer"), DmGeneratedOnly, DmInert]
-public partial class obj_item_crowbar_hammer : obj_item_crowbar
+// tg: code/game/objects/items/tools/engineering/crowbar.dm:75 (the var block of a hand-written class)
+[DmPath("/obj/item/crowbar/hammer")]
+public partial class obj_item_crowbar_hammer
 {
     // tg: code/game/objects/items/tools/engineering/crowbar.dm:75
     public obj_item_crowbar_hammer()
@@ -5026,9 +5026,9 @@ public partial class obj_item_nuke_core
     }
 }
 
-// tg: code/game/objects/items/tools/theft_tools.dm:157
-[DmPath("/obj/item/nuke_core/supermatter_sliver"), DmGeneratedOnly, DmInert]
-public partial class obj_item_nuke_core_supermatter_sliver : obj_item_nuke_core
+// tg: code/game/objects/items/tools/theft_tools.dm:157 (the var block of a hand-written class)
+[DmPath("/obj/item/nuke_core/supermatter_sliver")]
+public partial class obj_item_nuke_core_supermatter_sliver
 {
     // tg: code/game/objects/items/tools/theft_tools.dm:157
     public obj_item_nuke_core_supermatter_sliver()
@@ -5117,9 +5117,9 @@ public partial class obj_item_blueprints_slime
     }
 }
 
-// tg: code/game/machinery/telecomms/machines/message_server.dm:64
-[DmPath("/obj/item/blackbox"), DmGeneratedOnly, DmInert]
-public partial class obj_item_blackbox : obj_item
+// tg: code/game/machinery/telecomms/machines/message_server.dm:64 (the var block of a hand-written class)
+[DmPath("/obj/item/blackbox")]
+public partial class obj_item_blackbox
 {
     // tg: code/game/machinery/telecomms/machines/message_server.dm:64
     public obj_item_blackbox()
@@ -6512,9 +6512,9 @@ public partial class obj_item_knife_ritual : obj_item_knife
     }
 }
 
-// tg: code/game/objects/items/weaponry/melee/knives.dm:91
-[DmPath("/obj/item/knife/bloodletter"), DmGeneratedOnly]
-public partial class obj_item_knife_bloodletter : obj_item_knife
+// tg: code/game/objects/items/weaponry/melee/knives.dm:91 (the var block of a hand-written class)
+[DmPath("/obj/item/knife/bloodletter")]
+public partial class obj_item_knife_bloodletter
 {
     public float bleed_stacks_per_hit = 3; // tg: code/game/objects/items/weaponry/melee/knives.dm:99
 
@@ -9935,9 +9935,9 @@ public partial class obj_item_gavelblock
     }
 }
 
-// tg: code/game/objects/items/crab17.dm:2
-[DmPath("/obj/item/suspiciousphone"), DmGeneratedOnly, DmInert]
-public partial class obj_item_suspiciousphone : obj_item
+// tg: code/game/objects/items/crab17.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/suspiciousphone")]
+public partial class obj_item_suspiciousphone
 {
     public float dumped = 0; // tg: code/game/objects/items/crab17.dm:10
 
@@ -14697,9 +14697,9 @@ public partial class obj_item_claymore_weak_ceremonial
     }
 }
 
-// tg: code/game/objects/items/weaponry/melee/claymore.dm:56
-[DmPath("/obj/item/claymore/cutlass"), DmGeneratedOnly, DmInert]
-public partial class obj_item_claymore_cutlass : obj_item_claymore
+// tg: code/game/objects/items/weaponry/melee/claymore.dm:56 (the var block of a hand-written class)
+[DmPath("/obj/item/claymore/cutlass")]
+public partial class obj_item_claymore_cutlass
 {
     // tg: code/game/objects/items/weaponry/melee/claymore.dm:56
     public obj_item_claymore_cutlass()
@@ -14719,7 +14719,7 @@ public partial class obj_item_claymore_cutlass : obj_item_claymore
 }
 
 // tg: code/game/objects/items/weaponry/melee/claymore.dm:73
-[DmPath("/obj/item/claymore/cutlass/old"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/claymore/cutlass/old"), DmGeneratedOnly]
 public partial class obj_item_claymore_cutlass_old : obj_item_claymore_cutlass
 {
     // tg: code/game/objects/items/weaponry/melee/claymore.dm:73
@@ -16917,9 +16917,9 @@ public partial class obj_item_vending_refill_cola_shamblers : obj_item_vending_r
     }
 }
 
-// tg: code/modules/vending/custom.dm:317
-[DmPath("/obj/item/vending_refill/custom"), DmGeneratedOnly, DmInert]
-public partial class obj_item_vending_refill_custom : obj_item_vending_refill
+// tg: code/modules/vending/custom.dm:317 (the var block of a hand-written class)
+[DmPath("/obj/item/vending_refill/custom")]
+public partial class obj_item_vending_refill_custom
 {
     // tg: code/modules/vending/custom.dm:317
     public obj_item_vending_refill_custom()
@@ -18206,9 +18206,9 @@ public partial class obj_item_ai_module_combat
     }
 }
 
-// tg: code/game/objects/items/AI_modules/hacked.dm:27
-[DmPath("/obj/item/malf_board"), DmGeneratedOnly, DmInert]
-public partial class obj_item_malf_board : obj_item
+// tg: code/game/objects/items/AI_modules/hacked.dm:27 (the var block of a hand-written class)
+[DmPath("/obj/item/malf_board")]
+public partial class obj_item_malf_board
 {
     public float functional = 1; // tg: code/game/objects/items/AI_modules/hacked.dm:45
 
@@ -18315,9 +18315,9 @@ public partial class obj_item_aicard_aispook
     }
 }
 
-// tg: code/game/objects/items/devices/aicard_evil.dm:3
-[DmPath("/obj/item/aicard/syndie"), DmGeneratedOnly, DmInert]
-public partial class obj_item_aicard_syndie : obj_item_aicard
+// tg: code/game/objects/items/devices/aicard_evil.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/item/aicard/syndie")]
+public partial class obj_item_aicard_syndie
 {
     // tg: code/game/objects/items/devices/aicard_evil.dm:3
     public obj_item_aicard_syndie()
@@ -18332,9 +18332,9 @@ public partial class obj_item_aicard_syndie : obj_item_aicard
     }
 }
 
-// tg: code/game/objects/items/devices/aicard_evil.dm:33
-[DmPath("/obj/item/aicard/syndie/loaded"), DmGeneratedOnly, DmInert]
-public partial class obj_item_aicard_syndie_loaded : obj_item_aicard_syndie
+// tg: code/game/objects/items/devices/aicard_evil.dm:33 (the var block of a hand-written class)
+[DmPath("/obj/item/aicard/syndie/loaded")]
+public partial class obj_item_aicard_syndie_loaded
 {
     public float finding_candidate = 0; // tg: code/game/objects/items/devices/aicard_evil.dm:33
 }
@@ -24661,9 +24661,9 @@ public partial class obj_item_c_tube
     }
 }
 
-// tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:8
-[DmPath("/obj/item/gibtonite_hand"), DmGeneratedOnly, DmInert]
-public partial class obj_item_gibtonite_hand : obj_item
+// tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:8 (the var block of a hand-written class)
+[DmPath("/obj/item/gibtonite_hand")]
+public partial class obj_item_gibtonite_hand
 {
     public obj_item_gibtonite held_gibtonite; // tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:18
 
@@ -24682,9 +24682,9 @@ public partial class obj_item_gibtonite_hand : obj_item
     }
 }
 
-// tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:60
-[DmPath("/obj/item/bluespace_finger"), DmGeneratedOnly, DmInert]
-public partial class obj_item_bluespace_finger : obj_item
+// tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:60 (the var block of a hand-written class)
+[DmPath("/obj/item/bluespace_finger")]
+public partial class obj_item_bluespace_finger
 {
     public float teleport_range = 7; // tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:69
     public float teleport_time = 20; // tg: code/game/objects/items/stacks/golem_food/golem_hand_actions.dm:71
@@ -26097,9 +26097,9 @@ public partial class obj_item_inducer_cyborg
     }
 }
 
-// tg: code/game/objects/items/tools/spess_knife.dm:4
-[DmPath("/obj/item/spess_knife"), DmGeneratedOnly, DmInert]
-public partial class obj_item_spess_knife : obj_item
+// tg: code/game/objects/items/tools/spess_knife.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/item/spess_knife")]
+public partial class obj_item_spess_knife
 {
     public DmList options; // tg: code/game/objects/items/tools/spess_knife.dm:23
     public float wrong_tool_prob = 10; // tg: code/game/objects/items/tools/spess_knife.dm:25
@@ -26154,9 +26154,9 @@ public partial class obj_item_nuke_core_container
     }
 }
 
-// tg: code/game/objects/items/tools/theft_tools.dm:240
-[DmPath("/obj/item/nuke_core_container/supermatter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_nuke_core_container_supermatter : obj_item_nuke_core_container
+// tg: code/game/objects/items/tools/theft_tools.dm:240 (the var block of a hand-written class)
+[DmPath("/obj/item/nuke_core_container/supermatter")]
+public partial class obj_item_nuke_core_container_supermatter
 {
     public obj_item_nuke_core_supermatter_sliver sliver; // tg: code/game/objects/items/tools/theft_tools.dm:242
 
@@ -26442,9 +26442,9 @@ public partial class obj_item_scalpel
     }
 }
 
-// tg: code/game/objects/items/tools/theft_tools.dm:269
-[DmPath("/obj/item/scalpel/supermatter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_scalpel_supermatter : obj_item_scalpel
+// tg: code/game/objects/items/tools/theft_tools.dm:269 (the var block of a hand-written class)
+[DmPath("/obj/item/scalpel/supermatter")]
+public partial class obj_item_scalpel_supermatter
 {
     public object usesLeft; // tg: code/game/objects/items/tools/theft_tools.dm:276
 
@@ -26605,9 +26605,9 @@ public partial class obj_item_hemostat
     }
 }
 
-// tg: code/game/objects/items/tools/theft_tools.dm:283
-[DmPath("/obj/item/hemostat/supermatter"), DmGeneratedOnly, DmInert]
-public partial class obj_item_hemostat_supermatter : obj_item_hemostat
+// tg: code/game/objects/items/tools/theft_tools.dm:283 (the var block of a hand-written class)
+[DmPath("/obj/item/hemostat/supermatter")]
+public partial class obj_item_hemostat_supermatter
 {
     public obj_item_nuke_core_supermatter_sliver sliver; // tg: code/game/objects/items/tools/theft_tools.dm:292
 
@@ -34283,9 +34283,9 @@ public partial class obj_item_gas_filter_plasmaman : obj_item_gas_filter
     }
 }
 
-// tg: code/modules/clothing/neck/collar_bomb.dm:90
-[DmPath("/obj/item/collar_bomb_button"), DmGeneratedOnly, DmInert]
-public partial class obj_item_collar_bomb_button : obj_item
+// tg: code/modules/clothing/neck/collar_bomb.dm:90 (the var block of a hand-written class)
+[DmPath("/obj/item/collar_bomb_button")]
+public partial class obj_item_collar_bomb_button
 {
     public obj_item_clothing_neck_collar_bomb collar; // tg: code/modules/clothing/neck/collar_bomb.dm:99
 
@@ -37516,9 +37516,9 @@ public partial class obj_item_brass_spear : obj_item
     }
 }
 
-// tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:32
-[DmPath("/obj/item/vorpalscythe"), DmGeneratedOnly, DmInert]
-public partial class obj_item_vorpalscythe : obj_item
+// tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:32 (the var block of a hand-written class)
+[DmPath("/obj/item/vorpalscythe")]
+public partial class obj_item_vorpalscythe
 {
     public float empowerment = 0; // tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:61
     public float bonus_force_multiplier = 2; // tg: code/modules/jobs/job_types/chaplain/chaplain_vorpal_scythe.dm:63
@@ -38476,9 +38476,9 @@ public partial class obj_item_skillchip_research_director : obj_item_skillchip
     }
 }
 
-// tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:25
-[DmPath("/obj/item/golem_shell"), DmGeneratedOnly, DmInert]
-public partial class obj_item_golem_shell : obj_item
+// tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:25 (the var block of a hand-written class)
+[DmPath("/obj/item/golem_shell")]
+public partial class obj_item_golem_shell
 {
     public float required_stacks = 10; // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:32
     public Type shell_type = typeof(obj_effect_mob_spawn_ghost_role_human_golem); // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:34
@@ -38502,7 +38502,7 @@ public partial class obj_item_golem_shell : obj_item
 }
 
 // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:78
-[DmPath("/obj/item/golem_shell/servant"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/golem_shell/servant"), DmGeneratedOnly]
 public partial class obj_item_golem_shell_servant : obj_item_golem_shell
 {
     // tg: code/modules/mapfluff/ruins/lavaland_ruin_code.dm:78
@@ -45940,9 +45940,9 @@ public partial class obj_item_janicart_upgrade_vacuum
     }
 }
 
-// tg: code/modules/vehicles/scooter.dm:244
-[DmPath("/obj/item/scooter_frame"), DmGeneratedOnly, DmInert]
-public partial class obj_item_scooter_frame : obj_item
+// tg: code/modules/vehicles/scooter.dm:244 (the var block of a hand-written class)
+[DmPath("/obj/item/scooter_frame")]
+public partial class obj_item_scooter_frame
 {
     // tg: code/modules/vehicles/scooter.dm:244
     public obj_item_scooter_frame()
@@ -45962,9 +45962,9 @@ public partial class obj_item_scooter_frame : obj_item
     }
 }
 
-// tg: code/modules/vehicles/wheelchair.dm:163
-[DmPath("/obj/item/wheelchair"), DmGeneratedOnly, DmInert]
-public partial class obj_item_wheelchair : obj_item
+// tg: code/modules/vehicles/wheelchair.dm:163 (the var block of a hand-written class)
+[DmPath("/obj/item/wheelchair")]
+public partial class obj_item_wheelchair
 {
     public Type unfolded_type = typeof(obj_vehicle_ridden_wheelchair); // tg: code/modules/vehicles/wheelchair.dm:174
 
@@ -45991,7 +45991,7 @@ public partial class obj_item_wheelchair : obj_item
 }
 
 // tg: code/modules/vehicles/wheelchair.dm:193
-[DmPath("/obj/item/wheelchair/gold"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/item/wheelchair/gold"), DmGeneratedOnly]
 public partial class obj_item_wheelchair_gold : obj_item_wheelchair
 {
     // tg: code/modules/vehicles/wheelchair.dm:193
@@ -46016,9 +46016,9 @@ public partial class obj_item_wheelchair_gold : obj_item_wheelchair
     }
 }
 
-// tg: code/modules/vehicles/cars/golfcart/golfcart.dm:65
-[DmPath("/obj/item/golfcart_kit"), DmGeneratedOnly, DmInert]
-public partial class obj_item_golfcart_kit : obj_item
+// tg: code/modules/vehicles/cars/golfcart/golfcart.dm:65 (the var block of a hand-written class)
+[DmPath("/obj/item/golfcart_kit")]
+public partial class obj_item_golfcart_kit
 {
     // tg: code/modules/vehicles/cars/golfcart/golfcart.dm:65
     public obj_item_golfcart_kit()

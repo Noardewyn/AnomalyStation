@@ -2628,6 +2628,29 @@ public static partial class TypeOrder
 34280	sA bitrunner has ordered equipment which will arrive on the cargo shuttle! Please make sure it gets to them as soon as possible!
 #announcement_lines_map
 6678	n
+#anomaly_type
+24377	y/obj/effect/anomaly
+24378	y/obj/effect/anomaly/pyro
+24379	y/obj/effect/anomaly/grav
+24380	y/obj/effect/anomaly/flux
+24381	y/obj/effect/anomaly/bluespace
+24382	y/obj/effect/anomaly/bhole
+24383	y/obj/effect/anomaly/bioscrambler
+24384	y/obj/effect/anomaly/hallucination
+24385	y/obj/effect/anomaly/dimensional
+24386	y/obj/effect/anomaly/ectoplasm
+24387	y/obj/effect/anomaly/weather
+33092	n
+33093	y/obj/item/assembly/signaler/anomaly/bluespace
+33094	y/obj/item/assembly/signaler/anomaly/vortex
+33095	y/obj/item/assembly/signaler/anomaly/grav
+33096	y/obj/item/assembly/signaler/anomaly/pyro
+33097	y/obj/item/assembly/signaler/anomaly/flux
+33098	y/obj/item/assembly/signaler/anomaly/hallucination
+33099	y/obj/item/assembly/signaler/anomaly/bioscrambler
+33100	y/obj/item/assembly/signaler/anomaly/dimensional
+33101	y/obj/item/assembly/signaler/anomaly/ectoplasm
+33102	y/obj/item/assembly/signaler/anomaly/weather
 #antagpanel_category
 10196	sUncategorized
 10198	sCustom
@@ -3565,7 +3588,6 @@ public static partial class TypeOrder
 43966	y/datum/armor/ridden_wheelchair
 43969	y/datum/armor/wheelchair_gold
 43973	y/datum/armor/ridden_secway
-43976	y/datum/armor/none
 #armour_penetration
 20977	f0
 21064	f10
@@ -4253,7 +4275,6 @@ public static partial class TypeOrder
 12003	s
 12004	s
 15565	n
-17515	n
 17516	n
 19480	n
 34352	s
@@ -10645,7 +10666,6 @@ public static partial class TypeOrder
 17400	sOrgan
 17406	sPiano
 17412	sTones
-17515	n
 17531	n
 17821	n
 19528	sMisc
@@ -11857,7 +11877,6 @@ public static partial class TypeOrder
 22231	f8192
 22257	f8192
 22258	f8192
-22264	f256
 22270	f12
 22271	f8
 22279	f4108
@@ -16572,6 +16591,9 @@ public static partial class TypeOrder
 32991	t\\improper Vim
 42234	n
 42942	n
+#creation_efficiency
+33964	f1.6
+34482	f2
 #creator_desc
 21289	sDoes medium damage and takes full damage, but can enter stealth, causing its next attack to do massive damage and ignore armor. However, it becomes briefly unable to recall after attacking from stealth.
 21290	sMoves very fast, does medium damage on attack, can be ridden and can charge at targets, damaging the first target hit and forcing them to drop any items they are holding.
@@ -18580,7 +18602,6 @@ public static partial class TypeOrder
 43915	f1
 43935	f0
 43950	f0
-43957	f0
 43966	f0
 44029	f1
 44033	f1
@@ -23480,7 +23501,6 @@ public static partial class TypeOrder
 22261	sA pair of sandals imbued with magic.
 22262	sA very fashionable pair of flip-flops.
 22263	sA pair of wooden sandals that have been 'upgraded' with velcro straps in order to comply with corporate uniform policy.
-22264	sUses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either.
 22265	sAn EightO brand pair of roller skates. The wheels are retractable, though're quite bulky to walk in.
 22266	sA pair of shoes equipped with foldable skis! Very handy to move in snowy environments unimpeded.
 22267	sBoots, For steady footing while aiming.
@@ -32512,7 +32532,6 @@ public static partial class TypeOrder
 43954	sA board blessed by the gods with the power to grind for our sins. Has the initials 'J.C.' on the underside.
 43955	sThe engineering complexity of a spaceship concentrated inside of a board. Just as expensive, too.
 43956	sAn unfinished scooter which can only barely be called a skateboard. It's still rideable, but probably unsafe. Looks like you'll need to add a few rods to make handlebars.
-43957	sUses patented retractable wheel technology. Never sacrifice speed for style - not that this provides much of either.
 43958	sAn EightO brand pair of roller skates. Vintage, yet functional!
 43959	sA pair of shoes equipped with foldable skis! Very handy to move in snowy environments unimpeded.
 43960	sAn all-terrain vehicle built for traversing rough terrain with ease. One of the few old-Earth technologies that are still relevant on most planet-bound outposts.
@@ -32525,7 +32544,6 @@ public static partial class TypeOrder
 43969	sDamn, must've been through a lot.
 43970	sA brave janitor cyborg gave its life to produce such an amazing combination of speed and utility.
 43973	sA brave security cyborg gave its life to help you look like a complete tool.
-43976	sAn all-purpose cargo hauling vehicle.
 44029	sThis isn't right.
 44033	sAn overclocked SMES, bursting with power.
 44034	sIf you are seeing this in-game: someone REALLY, REALLY, REALLY fucked up. They physically mapped in a fucking Merge Conflict Marker. What the shit.
@@ -38446,7 +38464,6 @@ public static partial class TypeOrder
 6301	f1
 6302	f4
 6305	f4
-6306	f1
 6315	f0
 6316	f4
 6317	f5
@@ -39108,6 +39125,95 @@ public static partial class TypeOrder
 2430	f100
 2431	f75
 2432	f30
+#embed_type
+15611	y/datum/embedding/global_funny
+15613	y/datum/embedding/global_funny/sticky
+24422	y/datum/embedding/meth
+26508	y/datum/embedding/tongue_spike
+26509	y/datum/embedding/tongue_spike/chem
+26555	y/datum/embedding/esword
+26568	n
+26569	n
+26611	y/datum/embedding/rune_carver
+27639	y/datum/embedding/syringe
+27654	y/datum/embedding/syringe/piercing
+27655	y/datum/embedding/syringe/crude
+27673	y/datum/embedding/med_patch
+27677	y/datum/embedding/med_patch/instant
+29064	y/datum/embedding/rods
+29852	y/datum/embedding/combat_knife
+29853	y/datum/embedding/combat_knife/weak
+29854	y/datum/embedding/combat_knife/weak
+29855	y/datum/embedding/combat_knife/weak
+30378	y/datum/embedding/spear
+30387	n
+30491	n
+30492	y/datum/embedding/shrapnel
+30530	y/datum/embedding/corgi_pin
+30824	y/datum/embedding/pen
+30832	y/datum/embedding/pen/captain
+31525	y/datum/embedding/foam_dart
+31526	y/datum/embedding/foam_dart/riot
+31656	y/datum/embedding/shard
+31810	y/datum/embedding/hfr_blade
+31835	y/datum/embedding/throwing_star
+31836	y/datum/embedding/throwing_star/stamina
+31837	y/datum/embedding/throwing_star/stamina/energy
+31838	y/datum/embedding/throwing_star/toy
+31912	y/datum/embedding/janicart_key
+32624	y/datum/embedding/chrystarfish
+32729	y/datum/embedding/spear
+32731	y/datum/embedding/hatchet
+43590	y/datum/embedding/bullet
+43591	y/datum/embedding/shrapnel
+43596	y/datum/embedding/stingball
+43598	y/datum/embedding/capmine
+43603	n
+43604	n
+43605	y/datum/embedding/bullet/flechette
+43606	y/datum/embedding/bullet/flechette_donk
+43608	n
+43610	n
+43611	y/datum/embedding/lollipop
+43618	y/datum/embedding/bullet/c9mm
+43620	n
+43622	n
+43623	y/datum/embedding/arrow
+43624	y/datum/embedding/arrow/sticky
+43625	y/datum/embedding/arrow
+43628	n
+43632	n
+43644	n
+43650	n
+43653	n
+43658	n
+43659	y/datum/embedding/foam_dart
+43661	n
+43664	y/datum/embedding/bullet/junk
+43666	n
+43668	y/datum/embedding/bullet/junk/ripper
+43683	y/datum/embedding/bullet/c160smart
+43686	y/datum/embedding/bullet/c38
+43688	n
+43689	n
+43690	y/datum/embedding/bullet/c38/dumdum
+43694	n
+43703	y/datum/embedding/harpoon
+43704	y/datum/embedding/rebar
+43705	y/datum/embedding/rebar_syndie
+43706	y/datum/embedding/rebar_zaukerite
+43707	y/datum/embedding/rebar_hydrogen
+43708	y/datum/embedding/rebar_healium
+43709	n
+43710	n
+43715	n
+43717	n
+43726	n
+43735	n
+43739	n
+43740	n
+43848	y/datum/embedding/mending_globule
+43859	y/datum/embedding/tether_projectile
 #emissive_icon_state
 43452	n
 #emotion
@@ -39862,6 +39968,19 @@ public static partial class TypeOrder
 19255	sspectre_meter
 19256	stheme
 19263	snt_messenger
+#filetype
+19192	sXXX
+19193	sPRG
+19197	sMNT
+19250	sMNT
+19264	sDAT
+19265	sTXT
+19266	sLOG
+19267	sORD
+19268	sDOP
+19269	sCOM
+19270	sNPNT
+19271	sPNG
 #fin_mask
 39722	stopfin
 #finish_name
@@ -40849,6 +40968,8 @@ public static partial class TypeOrder
 29716	f-1
 29717	f2
 29722	f-1
+#flatpack_time
+34482	f45
 #flip_type
 43435	n
 43440	y/obj/structure/disposalpipe/junction/flip
@@ -43037,7 +43158,6 @@ public static partial class TypeOrder
 22234	s#00ff00#ff0000
 22243	s#859333
 22244	s#3e76a7
-22264	s#545454#ffffff
 22265	n
 22266	n
 22321	s#eeeeee
@@ -43661,7 +43781,6 @@ public static partial class TypeOrder
 22232	y/datum/greyscale_config/glow_shoes
 22234	y/datum/greyscale_config/jester_shoes
 22243	y/datum/greyscale_config/lizard_shoes
-22264	y/datum/greyscale_config/sneakers_wheelys
 22265	n
 22266	n
 22321	y/datum/greyscale_config/facescarf
@@ -43914,7 +44033,6 @@ public static partial class TypeOrder
 22179	y/datum/greyscale_config/sneakers_orange/inhand_left
 22190	n
 22208	y/datum/greyscale_config/sneakers/inhand_left
-22264	y/datum/greyscale_config/sneakers/inhand_left
 22321	y/datum/greyscale_config/facescarf/inhands_left
 22353	y/datum/greyscale_config/bandana/inhands_left
 22363	y/datum/greyscale_config/bandana/striped/inhands_left
@@ -43946,7 +44064,6 @@ public static partial class TypeOrder
 22179	y/datum/greyscale_config/sneakers_orange/inhand_right
 22190	n
 22208	y/datum/greyscale_config/sneakers/inhand_right
-22264	y/datum/greyscale_config/sneakers/inhand_right
 22321	y/datum/greyscale_config/facescarf/inhands_right
 22353	y/datum/greyscale_config/bandana/inhands_right
 22363	y/datum/greyscale_config/bandana/striped/inhands_right
@@ -46278,7 +46395,6 @@ public static partial class TypeOrder
 22232	ricons/map_icons/clothing/shoes.dmi
 22234	ricons/map_icons/clothing/shoes.dmi
 22243	ricons/map_icons/clothing/shoes.dmi
-22264	ricons/map_icons/clothing/shoes.dmi
 22265	ricons/obj/clothing/shoes.dmi
 22266	ricons/obj/clothing/shoes.dmi
 22268	ricons/obj/clothing/modsuit/mod_clothing.dmi
@@ -49387,7 +49503,6 @@ public static partial class TypeOrder
 43964	ricons/obj/mining_zones/dragonboat.dmi
 43966	ricons/mob/rideables/vehicles.dmi
 43974	ricons/obj/toys/bike.dmi
-43976	ricons/obj/toys/golfcart_split.dmi
 43979	ricons/effects/docking_ports.dmi
 44029	ricons/effects/224x224.dmi
 44030	ricons/effects/alphacolors.dmi
@@ -52482,7 +52597,6 @@ public static partial class TypeOrder
 22257	slaceups
 22258	swizard
 22259	sblacksandals
-22264	s/obj/item/clothing/shoes/wheelys
 22265	srollerskates
 22266	sskishoes
 22267	sarcherboots
@@ -64038,7 +64152,6 @@ public static partial class TypeOrder
 43953	shoverboard_red
 43954	shoverboard_holy
 43955	shoverboard_nt
-43957	n
 43960	satv
 43962	sbicycle
 43963	sgoliath_boat
@@ -64051,7 +64164,6 @@ public static partial class TypeOrder
 43973	ssecway
 43974	sspeedbike_blue
 43975	sspeedbike_red
-43976	sfront
 43979	sstatic
 43980	smobile
 44029	sreality
@@ -66166,8 +66278,6 @@ public static partial class TypeOrder
 17415	ssaw
 17417	s
 17420	n
-17514	n
-17515	n
 19189	s
 19292	n
 19384	n
@@ -66860,7 +66970,6 @@ public static partial class TypeOrder
 22256	n
 22258	swizshoe
 22259	sblacksandals
-22264	ssneakers_back
 22265	n
 22266	n
 22267	sarcherboots
@@ -69176,7 +69285,6 @@ public static partial class TypeOrder
 43954	f3
 43955	f0
 43956	f12
-43957	f12
 43958	f8
 43959	f8
 #integrity_failure
@@ -69245,7 +69353,6 @@ public static partial class TypeOrder
 43960	f0.5
 43962	f0.5
 43973	f0.5
-43976	f0.5
 #interaction_efficiency_penalty
 11437	f1
 11440	f1.3
@@ -71516,7 +71623,6 @@ public static partial class TypeOrder
 43947	f3.8
 43966	f3
 43974	f3.8
-43976	f4.1
 44030	f15
 44045	f1
 44048	f0
@@ -72127,6 +72233,118 @@ public static partial class TypeOrder
 8156	f7
 8157	f6
 19244	f1
+#lifespan
+21268	f500
+21269	f250
+26502	f3000
+32003	f25
+32004	f50
+32008	f60
+32009	f60
+32012	f55
+32019	f20
+32021	f30
+32022	f30
+32023	f50
+32025	f20
+32026	f35
+32037	f35
+32041	f20
+32042	f25
+32045	f55
+32046	f60
+32047	f55
+32048	f55
+32049	f60
+32050	f20
+32052	f30
+32056	f35
+32057	f80
+32060	f75
+32063	f80
+32066	f100
+32073	f20
+32074	f40
+32077	f40
+32078	f10
+32080	f55
+32082	f60
+32083	f50
+32086	f35
+32087	f50
+32088	f50
+32091	f30
+32092	f35
+32093	f40
+32094	f100
+32098	f150
+32099	f20
+32101	f55
+32105	f40
+32106	f55
+32108	f30
+32110	f50
+32112	f25
+32114	f50
+32119	f60
+32120	f60
+32121	f60
+32122	f40
+32124	f60
+32126	f80
+32127	f20
+32129	f30
+32131	f20
+32138	f80
+32140	f20
+32141	f30
+32143	f70
+32145	f70
+32146	f50
+32155	f40
+32157	f30
+32158	f40
+32159	f40
+32160	f60
+38094	f1200
+38095	f2400
+38100	f1220
+38113	f3000
+45981	i7
+45982	i300
+45988	i15
+45989	n
+45990	i7
+45991	i20
+45992	i7
+45993	i30
+45995	i15
+45997	i10
+45998	i6
+46000	i6
+46001	i6
+46002	i7
+46008	i7
+46011	i15
+46013	i15
+46020	i10
+46021	f7.5
+46022	i10
+46023	i10
+46024	i10
+46025	i8
+46026	i4
+46028	i10
+46029	i30
+46030	i10
+46031	i15
+46032	i15
+46033	i30
+46034	i20
+46035	i10
+46036	i5
+46037	i15
+46038	i10
 #lifetime
 16347	f80
 16348	f240
@@ -74464,7 +74682,6 @@ public static partial class TypeOrder
 43967	f150
 43969	f200
 43973	f60
-43976	f100
 44049	f10000
 #max_n_of_items
 36597	f10
@@ -75850,6 +76067,8 @@ public static partial class TypeOrder
 6582	i10
 6583	i20
 6584	i109
+#min_health
+34598	f-25
 #mine_experience
 29007	f5
 29011	f6
@@ -88940,7 +89159,6 @@ public static partial class TypeOrder
 22261	smagical sandals
 22262	sflip-flops
 22263	svelcro sandals
-22264	sWheely-Heels
 22265	sroller skates
 22266	sski shoes
 22267	sdivine archer boots
@@ -101269,7 +101487,6 @@ public static partial class TypeOrder
 43954	sholy skateboard
 43955	t\\improper Board Of Directors
 43956	simprovised skateboard
-43957	sWheely-Heels
 43958	sroller skates
 43959	sski shoes
 43960	sall-terrain vehicle
@@ -101282,7 +101499,6 @@ public static partial class TypeOrder
 43970	sjanicart (pimpin' ride)
 43973	ssecway
 43974	sSpeedbike
-43976	sgolf cart
 43980	sshuttle
 43981	semergency shuttle
 43982	sbackup shuttle
@@ -107179,7 +107395,6 @@ public static partial class TypeOrder
 22232	sglow_shoes
 22234	sjester_map
 22243	slizardboots
-22264	ssneakers
 22265	n
 22266	n
 22321	sfacescarf
@@ -107590,6 +107805,14 @@ public static partial class TypeOrder
 30481	ssharpened
 30482	ssuper-sharpened
 30483	sdarkened
+#preload
+16	n
+25710	f0
+25716	f1
+25718	f0
+25723	f0
+25738	f1
+25739	f1
 #pressure_limit
 36504	f500000
 36533	f1E+14
@@ -118575,6 +118798,63 @@ public static partial class TypeOrder
 43360	f2
 #throwforce_bonus
 6385	f0
+#tier
+2278	f-1
+2279	f0
+2280	f1
+2281	f2
+2282	f3
+2283	f4
+2285	f1
+11971	f-1
+11972	f1
+11973	f1
+11974	f1
+11975	f1
+11976	f1
+11977	f1
+11978	f1
+11979	f1
+11980	f1
+11981	f2
+11982	f0
+11983	f0
+11984	f0
+11985	f0
+11986	f0
+11987	f0
+11988	f0
+19480	n
+19489	n
+19490	i1
+19491	i2
+19492	i3
+19493	i4
+19494	i1
+19495	i2
+19496	i3
+19497	i4
+19498	i1
+19499	i2
+19500	i3
+19501	i4
+19502	i1
+19503	i2
+19504	i3
+19505	i4
+19506	i1
+19507	i2
+19508	i3
+19509	i4
+19510	i1
+19511	i1
+19512	i1
+19513	i1
+19514	i1
+19515	i1
+19516	i1
+19517	i1
+19518	i1
 #time
 6705	f30
 6707	f5
@@ -119389,7 +119669,6 @@ public static partial class TypeOrder
 14646	sSyndicate Drone
 14647	sDerelict Drone
 15565	n
-17515	n
 17516	n
 19480	n
 19910	n
@@ -121716,6 +121995,15 @@ public static partial class TypeOrder
 33966	salimiter=0.9,acompressor=threshold=0.2:ratio=20:attack=10:release=50:makeup=2,highpass=f=1000
 34332	shighpass=f=300,lowpass=f=3500,aecho=0.8:0.9:70|140:0.3|0.15,alimiter=0.9,acompressor=threshold=0.2:ratio=20:attack=10:release=50:makeup=2,highpass=f=1000
 37977	salimiter=0.9,acompressor=threshold=0.2:ratio=20:attack=10:release=50:makeup=2,highpass=f=1000
+#voiceline
+6122	f0
+6512	sSomething has gone wrong!
+6513	sHere!
+6514	sDanger there!
+6515	sHold this position!
+6516	sAttack there!
+6517	sDig here!
+6518	sReposition there!
 #volume
 3858	f50
 5075	f50
@@ -123819,7 +124107,6 @@ public static partial class TypeOrder
 22161	ricons/mob/clothing/head/costume.dmi
 22164	ricons/mob/clothing/modsuit/mod_clothing.dmi
 22165	ricons/mob/clothing/head/costume.dmi
-22264	ricons/mob/large-worn-icons/64x64/feet.dmi
 22268	ricons/mob/clothing/modsuit/mod_clothing.dmi
 22278	ricons/mob/clothing/mask.dmi
 22397	ricons/mob/clothing/accessories.dmi
@@ -123978,7 +124265,6 @@ public static partial class TypeOrder
 22129	scowboy_hat_red
 22130	scowboy_hat_brown
 22161	swig
-22264	swheelys
 22265	srollerskates
 22266	sskishoes
 22278	sgas_centcom
@@ -124778,6 +125064,6 @@ public static partial class TypeOrder
 29842	shead
 #zone_on_open
 34204	n
-!0,1,2,3,4,5,6,7,12,14,17,20,21,23,32,35,39,42,45,47,49,55,56,63,66,68,70,71,80,82,84,101,108,110,125,127,145,146,147,569,570,572,1061,1511,1514,1516,1556,1567,1805,1807,1808,1832,1835,1840,1841,1842,1843,1844,1845,1850,1851,1852,1853,1854,1855,1856,1858,1859,1860,1864,1865,1866,1874,1880,1889,1904,1905,1906,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2016,2066,2067,2068,2069,2070,2071,2072,2076,2079,2083,2095,2098,2110,2119,2120,2121,2122,2123,2124,2148,2149,2150,2152,2157,2159,2161,2162,2171,2172,2173,2174,2177,2179,2180,2181,2182,2187,2188,2196,2198,2199,2216,2222,2226,2286,2305,2316,2317,2318,2322,2840,2842,2843,2845,2929,2981,2982,2983,3375,3377,3379,3792,3796,3802,3844,3859,3995,4015,4027,4098,4139,4169,4170,4171,4172,4175,4177,4178,4179,4180,4181,4214,4215,4243,4244,4245,4253,4257,4373,4416,4953,4963,4986,5030,5219,5220,5221,5222,5223,5225,5233,5234,5237,5240,5248,5254,5259,5260,5261,5266,5414,5906,5907,5908,5941,5944,5946,5971,6074,6097,6108,6133,6174,6215,6295,6300,6421,6585,8158,8192,8223,8243,8325,8341,8395,8406,8418,8424,8428,8429,8436,8517,8518,8519,8520,8521,8522,8523,8524,8525,8526,8528,8529,8530,8531,8532,8535,8536,8537,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8549,8550,8551,8552,8553,8554,8555,8556,8557,8558,8559,8560,8561,8562,8563,8564,8565,8566,8567,8568,8633,8692,8693,8694,8695,8973,9009,9141,9178,9182,9183,9186,9187,9301,9390,9408,9430,9432,9849,10214,10340,10466,10469,10478,11142,11153,11472,11478,11504,12011,12030,12100,12101,12118,12427,12430,12435,12508,12571,13527,13687,13692,13911,14063,14065,14066,14067,14068,14069,14070,14071,14072,14073,14074,14075,14076,14077,14078,14079,14080,14081,14082,14083,14084,14085,14086,14087,14088,14453,15290,15299,15317,15396,15397,15427,15428,15515,15703,15778,17416,17423,17435,17436,17437,17438,17439,17440,17441,17442,17443,17444,17446,17453,17472,17477,17490,17510,17664,17665,17666,17667,17668,17669,17670,17671,17672,17673,17674,17675,17676,17677,17678,17679,17680,17681,17682,17683,17684,17685,17686,17687,17688,17689,17690,17691,17692,17693,17694,17695,17696,17697,17698,17699,17700,17701,17702,17703,17704,17705,17706,17707,17708,17709,17710,17711,17712,17713,17714,17715,17716,17717,17718,17719,17720,17721,17722,17723,17724,17725,17726,17727,17728,17729,17730,17731,17732,17761,17768,17813,19091,19099,19111,19115,19116,19117,19118,19119,19120,19121,19122,19123,19124,19210,19273,19291,19319,19383,19911,19912,19914,19916,19931,20301,20346,20364,20365,20367,20467,20468,20469,20470,20471,20472,20473,20474,20475,20476,20477,20491,20492,20493,20494,20502,20508,20683,20684,20685,20686,20687,20689,20691,20694,20792,20811,20818,20819,20820,20821,20893,20904,20905,20906,20907,20909,20947,20978,20988,20991,21007,21013,21288,21353,21588,21597,21598,21599,22835,22860,23051,23052,23053,23054,23055,23056,23057,23058,23059,23060,23061,23062,23063,23064,23065,23066,23067,23068,23069,23070,23071,23072,23073,23074,23075,23076,23077,23078,23079,23080,23081,23082,23083,23084,23085,23086,23087,23088,23089,23090,23422,23596,23959,24018,24120,24342,24426,25678,26464,26581,26625,26711,26712,26739,26740,26767,26794,26818,26819,26848,27032,27794,28107,28123,28246,28866,29520,29521,29532,29551,29581,29600,29653,29670,29672,29693,29729,29737,30183,30396,30757,30854,30857,30893,31230,31242,31247,31273,32115,32161,32455,32462,32521,32557,32563,32604,32690,32726,32739,32962,33065,33515,33767,33793,33802,33813,33961,33967,34219,34282,34347,34358,34487,34575,34579,34659,34685,34870,36192,36193,36326,36340,36499,36539,36593,36625,36636,36757,36787,36801,36813,38099,38231,38238,38913,38962,38963,39065,39275,39784,40119,41860,42599,42616,42675,43280,43380,43514,43917,44050,44051,44108,44109,44220,44738,44739,44751,44752,44753,44754,44755,44756,44757,44758,44759,44760,44761,44762,44763,44764,44765,44766,44767,44768,44769,44770,44771,44772,44773,44774,44775,44919,44920,45421,45424,45595,45969,45970,45972,45973,45974,45976,45979,46039,46041,46042,46043,46044,46045,46046,46047,46048,46049,46050
+!0,1,2,3,4,5,6,7,12,14,17,20,21,23,32,35,39,42,45,47,49,55,56,63,66,68,70,71,80,82,84,101,108,110,125,127,145,146,147,569,570,572,1061,1511,1514,1516,1556,1567,1805,1807,1808,1832,1835,1840,1841,1842,1843,1844,1845,1850,1851,1852,1853,1854,1855,1856,1858,1859,1860,1864,1865,1866,1874,1880,1889,1904,1905,1906,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1963,1964,1965,1966,1967,1968,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1985,1986,1987,1988,1989,1990,1991,1992,1993,1994,1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2016,2066,2067,2068,2069,2070,2071,2072,2076,2079,2083,2095,2098,2110,2119,2120,2121,2122,2123,2124,2148,2149,2150,2152,2157,2159,2161,2162,2171,2172,2173,2174,2177,2179,2180,2181,2182,2187,2188,2196,2198,2199,2216,2222,2226,2286,2305,2316,2317,2318,2322,2840,2842,2843,2845,2929,2981,2982,2983,3375,3377,3379,3792,3796,3802,3844,3859,3995,4015,4027,4098,4139,4169,4170,4171,4172,4175,4177,4178,4179,4180,4181,4214,4215,4243,4244,4245,4253,4257,4373,4416,4953,4963,4986,5030,5219,5220,5221,5222,5223,5225,5233,5234,5237,5240,5248,5254,5259,5260,5261,5266,5414,5906,5907,5908,5941,5944,5946,5971,6074,6097,6108,6133,6174,6215,6295,6300,6306,6421,6585,8158,8192,8223,8243,8325,8341,8395,8406,8418,8424,8428,8429,8436,8517,8518,8519,8520,8521,8522,8523,8524,8525,8526,8528,8529,8530,8531,8532,8535,8536,8537,8538,8539,8540,8541,8542,8543,8544,8545,8546,8547,8548,8549,8550,8551,8552,8553,8554,8555,8556,8557,8558,8559,8560,8561,8562,8563,8564,8565,8566,8567,8568,8633,8692,8693,8694,8695,8973,9009,9141,9178,9182,9183,9186,9187,9301,9390,9408,9430,9432,9849,10214,10340,10466,10469,10478,11142,11153,11472,11478,11504,12011,12030,12100,12101,12118,12427,12430,12435,12508,12571,13527,13687,13692,13911,14063,14065,14066,14067,14068,14069,14070,14071,14072,14073,14074,14075,14076,14077,14078,14079,14080,14081,14082,14083,14084,14085,14086,14087,14088,14453,15290,15299,15317,15396,15397,15427,15428,15515,15703,15778,17416,17423,17435,17436,17437,17438,17439,17440,17441,17442,17443,17444,17446,17453,17472,17477,17490,17510,17514,17515,17664,17665,17666,17667,17668,17669,17670,17671,17672,17673,17674,17675,17676,17677,17678,17679,17680,17681,17682,17683,17684,17685,17686,17687,17688,17689,17690,17691,17692,17693,17694,17695,17696,17697,17698,17699,17700,17701,17702,17703,17704,17705,17706,17707,17708,17709,17710,17711,17712,17713,17714,17715,17716,17717,17718,17719,17720,17721,17722,17723,17724,17725,17726,17727,17728,17729,17730,17731,17732,17761,17768,17813,19091,19099,19111,19115,19116,19117,19118,19119,19120,19121,19122,19123,19124,19210,19273,19291,19319,19383,19911,19912,19914,19916,19931,20301,20346,20364,20365,20367,20467,20468,20469,20470,20471,20472,20473,20474,20475,20476,20477,20491,20492,20493,20494,20502,20508,20683,20684,20685,20686,20687,20689,20691,20694,20792,20811,20818,20819,20820,20821,20893,20904,20905,20906,20907,20909,20947,20978,20988,20991,21007,21013,21288,21353,21588,21597,21598,21599,22264,22835,22860,23051,23052,23053,23054,23055,23056,23057,23058,23059,23060,23061,23062,23063,23064,23065,23066,23067,23068,23069,23070,23071,23072,23073,23074,23075,23076,23077,23078,23079,23080,23081,23082,23083,23084,23085,23086,23087,23088,23089,23090,23422,23596,23959,24018,24120,24342,24426,25678,26464,26581,26625,26711,26712,26739,26740,26767,26794,26818,26819,26848,27032,27794,28107,28123,28246,28866,29520,29521,29532,29551,29581,29600,29653,29670,29672,29693,29729,29737,30183,30396,30757,30854,30857,30893,31230,31242,31247,31273,32115,32161,32455,32462,32521,32557,32563,32604,32690,32726,32739,32962,33065,33515,33767,33793,33802,33813,33961,33967,34219,34282,34347,34358,34487,34575,34579,34659,34685,34870,36192,36193,36326,36340,36499,36539,36593,36625,36636,36757,36787,36801,36813,38099,38231,38238,38913,38962,38963,39065,39275,39784,40119,41860,42599,42616,42675,43280,43380,43514,43917,43957,43976,44050,44051,44108,44109,44220,44738,44739,44751,44752,44753,44754,44755,44756,44757,44758,44759,44760,44761,44762,44763,44764,44765,44766,44767,44768,44769,44770,44771,44772,44773,44774,44775,44919,44920,45421,45424,45595,45969,45970,45972,45973,45974,45976,45979,46039,46041,46042,46043,46044,46045,46046,46047,46048,46049,46050
 """;
 }

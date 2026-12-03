@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: the base welder (M4a P4a): its fuel, lighting, burning, the tool checks and the appearance, and the
 // subtypes' procs (the experimental and the abductor's welder refuel in process). The procs of a later
 // milestone are stubs: the declared roots below (healing robotic limbs M6) and the rows of
-// docs/ai/specs/live-partial.txt "## P4 (M4a)" for the overrides (suicide_act M10,
+// docs/ai/specs/live-partial.txt "## P4 (M4a)" for the overrides (suicide_act is translated,
 // cyborg_unequip since silicons SI2, interact_with_atom M6, afterattack M4b; ignition_effect is translated, M7 lighting slice L1). The var block is
 // generated (D111). M5 slice 10: the flamethrower assembly (the screwdriver that opens the fuel tank, the rods that start a
 // flamethrower; the industrial and emergency welders refuse the screwdriver).
@@ -30,11 +30,9 @@ public partial class obj_item_weldingtool : obj_item
             RegisterSignal(middleman, COMSIG_LIGHT_MIDDLEMAN_UPDATED, nameof(light_updated));
             middleman.being_overriding_light();
         }
-        // AddElement(/datum/element/update_icon_updates_onmob): redrawing the holder's hand when the icon changes; the
-        // held item's inhand_icon_state replicates with the item (M4a P2's hands), so nothing reads the element.
-        Dm.Deferred("code/game/objects/items/tools/engineering/weldingtool.dm:64", "Initialize: AddElement(/datum/element/update_icon_updates_onmob), the holder's overlays (presentation, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_update_icon_updates_onmob)));
         Waiting.NoSleep(AddElement(typeof(datum_element_tool_flash), light_range));
-        Dm.Deferred("code/game/objects/items/tools/engineering/weldingtool.dm:66", "Initialize: AddElement(/datum/element/falling_hazard, ...), the welder falling on a head (falls, M5)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_falling_hazard), Dm.named("damage", force), Dm.named("wound_bonus", wound_bonus), Dm.named("hardhat_safety", TRUE), Dm.named("crushes", FALSE), Dm.named("impact_sound", hitsound)));
 
         create_reagents(max_fuel);
         if (Dm.truthy(starting_fuel))
@@ -120,7 +118,12 @@ public partial class obj_item_weldingtool : obj_item
         return null;
     }
 
-    // tg: code/game/objects/items/tools/engineering/weldingtool.dm:117  suicide_act: live-partial (M10).
+    // tg: code/game/objects/items/tools/engineering/weldingtool.dm:117
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] welds [] every orifice closed! It looks like [] trying to commit suicide!", user, user.p_their(), user.p_theyre())));
+        return FIRELOSS;
+    }
     // tg: code/game/objects/items/tools/engineering/weldingtool.dm:119
     public override async DmTask<object> screwdriver_act(mob_living user = null, obj_item tool = null)
     {
@@ -216,10 +219,14 @@ public partial class obj_item_weldingtool : obj_item
     // tg: code/game/objects/items/tools/engineering/weldingtool.dm:200
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)
     {
-        // if(reagents.spark_act(0, SPARK_ACT_ENCLOSED, banned_reagents = /datum/reagent/fuel) & SPARK_ACT_DESTRUCTIVE):
-        // a rigged welder (a reagent other than fuel in its tank) blowing up. Only refuelling and the open tank (the
-        // flamethrower screwdriver, M5; transfers, M8) put another reagent in, so spark_act always returns NONE in M4a.
-        Dm.Deferred("code/game/objects/items/tools/engineering/weldingtool.dm:201", "attack_self: reagents.spark_act, the rigged welder (reagent transfers, M8)");
+        // A rigged welder: a reagent other than fuel in its tank (plasma, for one) reacts to the spark of switching it on.
+        if (Dm.truthy(Dm.bitand(await ((datum_reagents)reagents).spark_act(0, SPARK_ACT_ENCLOSED, banned_reagents: typeof(datum_reagent_fuel)), SPARK_ACT_DESTRUCTIVE)))
+        {
+            message_admins(Dm.text("[] activated a rigged welder at [].", ADMIN_LOOKUPFLW(user), AREACOORD(user)));
+            user.log_message("activated a rigged welder", LOG_VICTIM);
+            qdel(this);
+            return null;
+        }
 
         switched_on(user);
         update_appearance();

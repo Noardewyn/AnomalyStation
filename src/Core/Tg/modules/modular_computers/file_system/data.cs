@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M9 slice E (the notepad's files): the data files and the text files (data.dm:1-35); the ordnance data (data.dm:36-87): the doppler
-// array's and the tank compressor's records that the NT Frontier app publishes. The paint projects (the NanoPaint app, the canvases)
-// are their app's (generated-only). The var blocks are generated (D111).
+// array's and the tank compressor's records that the NT Frontier app publishes; the paint projects (NanoPaint's files). The var blocks
+// are generated (D111).
 
 // tg: code/modules/modular_computers/file_system/data.dm:2  #define BLOCK_SIZE 250 (file-local)
 /**
@@ -101,5 +101,41 @@ public partial class datum_computer_file_data_ordnance_gaseous : datum_computer_
         datum_computer_file_data_ordnance_gaseous temp = base.clone(rename) as datum_computer_file_data_ordnance_gaseous;
         temp.gas_record = gas_record;
         return temp;
+    }
+}
+
+// tg: code/modules/modular_computers/file_system/data.dm:88
+public partial class datum_computer_file_data_paint_project : datum_computer_file_data
+{
+    // tg: code/modules/modular_computers/file_system/data.dm:95
+    [DmParams("workspace", "source_photo_or_painting")]
+    public override async DmTask New(params object[] __extra)
+    {
+        await base.New();
+        workspace = Dm.arg(__extra, 0) as datum_sprite_editor_workspace;
+        source_photo_or_painting = Dm.arg(__extra, 1);
+    }
+
+    // tg: code/modules/modular_computers/file_system/data.dm:100
+    public override object Destroy(float? force = null)
+    {
+        source_photo_or_painting = null;
+        return base.Destroy(force);
+    }
+
+    // tg: code/modules/modular_computers/file_system/data.dm:104
+    public override datum_computer_file clone(object rename = null)
+    {
+        datum_computer_file_data_paint_project temp = base.clone(rename) as datum_computer_file_data_paint_project;
+        temp.workspace = workspace?.copy();
+        temp.source_photo_or_painting = source_photo_or_painting;
+        return temp;
+    }
+
+    /// Assign this file's backing datum
+    // tg: code/modules/modular_computers/file_system/data.dm:111
+    public virtual void set_source(object new_source = null)
+    {
+        source_photo_or_painting = new_source;
     }
 }

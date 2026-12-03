@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the screentips (add_context: not now, by the owner, D264) (syndicate G3d, D316: the uplink's suspicious deck of
-// cards). The var blocks are generated (D111).
+// The whole file (syndicate G3d, D316: the uplink's suspicious deck of cards), with the screentips. The var blocks are generated (D111).
 
 // tg: code/modules/cards/deck/deck.dm:4
 public partial class obj_item_toy_cards_deck : obj_item_toy_cards
@@ -76,7 +75,39 @@ public partial class obj_item_toy_cards_deck : obj_item_toy_cards
         return dot;
     }
 
-    // add_context (:76): the screentips (not now, by the owner, D264)
+    // tg: code/modules/cards/deck/deck.dm:76
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (this == held_item)
+        {
+            obj_item_toy_cards_deck dealer_deck = (obj_item_toy_cards_deck)held_item;
+            context[SCREENTIP_CONTEXT_LMB] = HAS_TRAIT(dealer_deck, TRAIT_WIELDED) ? I18n.T("Recycle mode") : I18n.T("Dealer mode");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Shuffle");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item == null)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Draw card");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Draw card faceup");
+            // add drag & drop screentip here in the future
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_toy_singlecard)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Recycle card");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_toy_cards_cardhand)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Recycle cards");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
+    }
 
     /**
      * Shuffles the cards in the deck

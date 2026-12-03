@@ -287,13 +287,13 @@ public partial class datum_targeting_strategy_basic_mushroom
 [DmPath("/datum/targeting_strategy/basic/eyeball")]
 public partial class datum_targeting_strategy_basic_eyeball { }
 
-// tg: code/datums/ai/basic_mobs/targeting_strategies/beamable_hydro.dm:4
-[DmPath("/datum/targeting_strategy/beamable_hydro"), DmGeneratedOnly, DmInert]
-public partial class datum_targeting_strategy_beamable_hydro : datum_targeting_strategy { }
+// tg: code/datums/ai/basic_mobs/targeting_strategies/beamable_hydro.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/targeting_strategy/beamable_hydro")]
+public partial class datum_targeting_strategy_beamable_hydro { }
 
-// tg: code/datums/ai/basic_mobs/targeting_strategies/befriendable_cultist.dm:4
-[DmPath("/datum/targeting_strategy/befriendable_cultist"), DmGeneratedOnly, DmInert]
-public partial class datum_targeting_strategy_befriendable_cultist : datum_targeting_strategy { }
+// tg: code/datums/ai/basic_mobs/targeting_strategies/befriendable_cultist.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/targeting_strategy/befriendable_cultist")]
+public partial class datum_targeting_strategy_befriendable_cultist { }
 
 // tg: code/datums/ai/basic_mobs/targeting_strategies/cat_food.dm:5 (the var block of a hand-written class)
 [DmPath("/datum/targeting_strategy/cat_food")]
@@ -355,9 +355,9 @@ public partial class datum_targeting_strategy_drillable_ice { }
 [DmPath("/datum/targeting_strategy/empty_paper")]
 public partial class datum_targeting_strategy_empty_paper { }
 
-// tg: code/datums/ai/basic_mobs/targeting_strategies/finished_stove.dm:4
-[DmPath("/datum/targeting_strategy/finished_stove"), DmGeneratedOnly, DmInert]
-public partial class datum_targeting_strategy_finished_stove : datum_targeting_strategy { }
+// tg: code/datums/ai/basic_mobs/targeting_strategies/finished_stove.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/targeting_strategy/finished_stove")]
+public partial class datum_targeting_strategy_finished_stove { }
 
 // tg: code/datums/ai/basic_mobs/targeting_strategies/pickup_item.dm:4 (the var block of a hand-written class)
 [DmPath("/datum/targeting_strategy/pickup_item")]
@@ -435,17 +435,17 @@ public partial class datum_targeting_strategy_raptor_trough { }
 [DmPath("/datum/targeting_strategy/slime_food")]
 public partial class datum_targeting_strategy_slime_food { }
 
-// tg: code/datums/ai/basic_mobs/targeting_strategies/sniffable_hydro.dm:4
-[DmPath("/datum/targeting_strategy/sniffable_hydro"), DmGeneratedOnly, DmInert]
-public partial class datum_targeting_strategy_sniffable_hydro : datum_targeting_strategy { }
+// tg: code/datums/ai/basic_mobs/targeting_strategies/sniffable_hydro.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/targeting_strategy/sniffable_hydro")]
+public partial class datum_targeting_strategy_sniffable_hydro { }
 
 // tg: code/datums/ai/basic_mobs/targeting_strategies/stocked_beehive.dm:4 (the var block of a hand-written class)
 [DmPath("/datum/targeting_strategy/stocked_beehive")]
 public partial class datum_targeting_strategy_stocked_beehive { }
 
-// tg: code/datums/ai/basic_mobs/targeting_strategies/treatable_hydro.dm:5
-[DmPath("/datum/targeting_strategy/treatable_hydro"), DmGeneratedOnly, DmInert]
-public partial class datum_targeting_strategy_treatable_hydro : datum_targeting_strategy { }
+// tg: code/datums/ai/basic_mobs/targeting_strategies/treatable_hydro.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/targeting_strategy/treatable_hydro")]
+public partial class datum_targeting_strategy_treatable_hydro { }
 
 // tg: code/datums/ai/basic_mobs/targeting_strategies/trough_with_ore.dm:4 (the var block of a hand-written class)
 [DmPath("/datum/targeting_strategy/trough_with_ore")]

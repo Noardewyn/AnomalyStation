@@ -82,9 +82,8 @@ public partial class obj_machinery_telecomms_allinone_indestructible : obj_machi
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddElement(/datum/element/tool_blocker, TOOL_SCREWDRIVER) and (..., TOOL_CROWBAR): the tool blocker element comes with
-        // its other users (the away sites' indestructible machines)
-        Dm.Deferred("code/game/machinery/telecomms/machines/allinone.dm:70", "Initialize: AddElement(/datum/element/tool_blocker), the indestructible mainframe's blocked screwdriver and crowbar (the away sites)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_tool_blocker), TOOL_SCREWDRIVER));
+        Waiting.NoSleep(AddElement(typeof(datum_element_tool_blocker), TOOL_CROWBAR));
         return dot;
     }
 }

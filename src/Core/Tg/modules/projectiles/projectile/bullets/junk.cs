@@ -12,8 +12,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (gaps GU1, D333): the pipe guns' junk bullets (the extra damage against their biotypes; the shock bundle's electrocution).
-// The phasic, hunter, ripper and reaper bullets, the burning oil and the embedding datums only set vars. Left (docs/ai/specs/not-translated.md
-// section 215): the ball of ants (junk.dm:54, it waits for the ants reagent). The var blocks are generated (D111).
+// The ball of ants carries its damage's worth of ants in its dart. The phasic, hunter, ripper and reaper bullets, the burning oil and the
+// embedding datums only set vars. The var blocks are generated (D111).
 
 // tg: code/modules/projectiles/projectile/bullets/junk.dm:3
 public partial class obj_projectile_bullet_junk : obj_projectile_bullet
@@ -36,6 +36,18 @@ public partial class obj_projectile_bullet_junk : obj_projectile_bullet
             if (Dm.truthy(finalized_damage))
                 await living_target.apply_damage(finalized_damage, damagetype: extra_damage_type, def_zone: BODY_ZONE_CHEST, wound_bonus: wound_bonus);
         }
+        return dot;
+    }
+}
+
+// tg: code/modules/projectiles/projectile/bullets/junk.dm:48
+public partial class obj_projectile_bullet_dart_ants : obj_projectile_bullet_dart
+{
+    // tg: code/modules/projectiles/projectile/bullets/junk.dm:54
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep((reagents as datum_reagents).add_reagent(typeof(datum_reagent_ants), damage)); // Get fucked, asshole. Ants.
         return dot;
     }
 }

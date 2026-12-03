@@ -12,8 +12,9 @@ namespace Anomaly.Core.Tg;
 // M2 P1 (the living core): the M2 subset of living.dm is translated (scope 2e "living": Initialize, Destroy, Bump and
 // MobBump, PushAM, succumb, resting and getting up, lying down and standing up, health, revive, fully_heal, Move and the
 // crawl angle, gravity, z registration, the body position, the floored and handsblocked conditions, set_stat and the
-// limb counts); the procs outside it keep Dm.NotTranslated with their milestones ("not in M2"). Gaps RG2: do_strange_reagent_revival
-// and itch.
+// limb counts), and most of the rest since. Gaps RG2: do_strange_reagent_revival and itch. The procs still left keep
+// Dm.NotTranslated with what they wait for: the wizard's polymorph, the View Variables dropdown's admin tools, and looking up
+// and down (the 3D camera's pitch does it, DEVIATION(DV882)).
 
 // tg: code/modules/mob/living/living.dm:487
 public partial class mob_living : mob
@@ -1164,10 +1165,8 @@ public partial class mob_living : mob
             return;
         set_health(maxHealth - Dm.num(get_oxy_loss()) - Dm.num(get_tox_loss()) - Dm.num(get_fire_loss()) - Dm.num(get_brute_loss()));
         update_stat();
-        // tg: :832-833  med_hud_set_health()  med_hud_set_status()
-        // GAP(lead): /mob/living/proc/med_hud_set_health and med_hud_set_status (game/data_huds.dm:174, :179) are not
-        // declared; the medical data HUD (HUD glasses, M8).
-        Dm.Deferred("code/modules/mob/living/living.dm:832", "updatehealth: med_hud_set_health() and med_hud_set_status(), the medical data HUD (M8)");
+        med_hud_set_health();
+        med_hud_set_status();
         update_health_hud();
         await update_stamina();
         if (Dm.truthy(_listen_lookup?[COMSIG_LIVING_HEALTH_UPDATE]))
@@ -1261,10 +1260,7 @@ public partial class mob_living : mob
         if (stat == DEAD && Dm.truthy(can_be_revived())) //in some cases you can't revive (e.g. no brain)
         {
             REMOVE_TRAIT(this, TRAIT_DISSECTED, AUTOPSY_TRAIT);
-            // tg: :903  set_suicide(FALSE)
-            // GAP(lead): /mob/living/proc/set_suicide (modules/client/verbs/suicide.dm:34) is not declared; suicide is M10
-            // (it only clears TRAIT_SUICIDED from the mob and its brain, which nothing in M2 sets).
-            Dm.Deferred("code/modules/mob/living/living.dm:903", "revive: set_suicide(FALSE), the suicide flag (suicide, M10+)");
+            set_suicide(FALSE);
             await set_stat(HARD_CRIT); //the mob starts unconscious,
             await updatehealth(); //then we check if the mob should wake up.
             if (Dm.truthy(Dm.bitand(full_heal_flags, HEAL_ADMIN)))
@@ -1827,8 +1823,26 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:1333
     public virtual object can_track(mob_living user = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:1333", "can_track: not in M2 (M4a/M5/M10+/M4b by area)");
-        return default;
+        //basic fast checks go first. When overriding this proc, I recommend calling ..() at the end.
+        if (Dm.truthy(_listen_lookup?[COMSIG_LIVING_CAN_TRACK]) && Dm.truthy(Dm.bitand(_SendSignal(COMSIG_LIVING_CAN_TRACK, Dm.list(this, user)), COMPONENT_CANT_TRACK)))
+            return FALSE;
+        if (user != null && this == user)
+            return FALSE;
+        if (Dm.truthy(invisibility) || alpha <= 50) //cloaked
+            return FALSE;
+        //The reason why we don't just use get_turf is because they could be in a closet, disposals, or a vehicle.
+        if (loc is not turf T)
+            return FALSE;
+        if (Dm.truthy(is_centcom_level(T.z))) //dont detect mobs on centcom
+            return FALSE;
+        if (Dm.truthy(is_away_level(T.z)))
+            return FALSE;
+        if (Dm.truthy(onSyndieBase()) && !Dm.@in(ROLE_SYNDICATE, user?.faction))
+            return FALSE;
+        // Now, are they viewable by a camera? (This is last because it's the most intensive check)
+        if (SScameras == null || !SScameras.is_visible_by_cameras(this))
+            return FALSE;
+        return TRUE;
     }
 
     // tg: code/modules/mob/living/living.dm:1355
@@ -1898,14 +1912,14 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:1489
     public virtual async DmTask<object> wabbajack(object what_to_randomize = null, float? change_flags = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:1489", "wabbajack: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:1489", "wabbajack: the polymorph into a random mob, with the wizard's staff of change (D333)");
         return default;
     }
 
     // tg: code/modules/mob/living/living.dm:1757
     public virtual async DmTask on_wabbajacked(mob_living new_mob = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:1757", "on_wabbajacked: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:1757", "on_wabbajacked: the polymorph into a random mob, with the wizard's staff of change (D333)");
     }
 
     //Callback proc to tone down spam from multiple sizzling frying oil dipping.
@@ -2544,7 +2558,20 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:2297
     public virtual async DmTask move_to_error_room()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2297", "move_to_error_room: not in M2 (M4a/M5/M10+/M4b by area)");
+        obj_effect_landmark_error error_landmark = locate<obj_effect_landmark_error>(GLOB.landmarks_list);
+        if (error_landmark != null)
+        {
+            await forceMove(error_landmark.loc);
+        }
+        else
+        {
+            await forceMove(locate(4, 4, 1)); //Even if the landmark is missing, this should put them in the error room.
+            //If you're here from seeing this error, I'm sorry. I'm so very sorry. The error landmark should be a sacred object that nobody has any business messing with, and someone did!
+            //Consider seeing a therapist.
+            string ERROR_ERROR_LANDMARK_ERROR = "ERROR-ERROR: ERROR landmark missing!";
+            log_mapping(ERROR_ERROR_LANDMARK_ERROR);
+            throw Dm.CRASH(ERROR_ERROR_LANDMARK_ERROR, "code/modules/mob/living/living.dm", 2307);
+        }
     }
 
     /**
@@ -2649,17 +2676,20 @@ public partial class mob_living : mob
         return BODYTEMP_COLD_DAMAGE_LIMIT;
     }
 
+    // DEVIATION(DV882): tg's look up and look down (the keys, the verbs, the floor changer's right click) move a 2D view's eye
+    // to the level above or below. The 3D client draws the levels of the eye's stack through open space and glass floors, and
+    // the first-person camera's pitch looks at them, so these procs (:2431-2512, :3044, :3061) are left out.
     // tg: code/modules/mob/living/living.dm:2431
     public virtual object can_look_up()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2431", "can_look_up: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:2431", "can_look_up: looking up and down is the 3D camera's pitch (DV882)");
         return default;
     }
 
     // tg: code/modules/mob/living/living.dm:2438
     public virtual async DmTask end_look()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2438", "end_look: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:2438", "end_look: looking up and down is the 3D camera's pitch (DV882)");
     }
 
     // tg: code/modules/mob/living/living.dm:2446  (syndicate N1c: a camera eye's level change)
@@ -2672,20 +2702,20 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:2455
     public virtual async DmTask look_up()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2455", "look_up: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:2455", "look_up: looking up and down is the 3D camera's pitch (DV882)");
     }
 
     // tg: code/modules/mob/living/living.dm:2472
     public virtual object get_looking_turf(object direction = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2472", "get_looking_turf: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:2472", "get_looking_turf: looking up and down is the 3D camera's pitch (DV882)");
         return default;
     }
 
     // tg: code/modules/mob/living/living.dm:2498
     public virtual async DmTask look_down()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2498", "look_down: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:2498", "look_down: looking up and down is the 3D camera's pitch (DV882)");
     }
 
     // tg: code/modules/mob/living/living.dm:2514
@@ -2961,8 +2991,7 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:2706
     public virtual object will_escape_storage()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2706", "will_escape_storage: not in M2 (M4a/M5/M10+/M4b by area)");
-        return default;
+        return FALSE;
     }
 
     /// Changes the value of the [living/body_position] variable. Call this before set_lying_angle()
@@ -3035,20 +3064,52 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:2765
     public virtual object get_exp_list(object minutes = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2765", "get_exp_list: not in M2 (M4a/M5/M10+/M4b by area)");
-        return default;
+        DmList exp_list = Dm.list();
+
+        if (!Dm.truthy(Dm.bitand(mind.datum_flags, DF_VAR_EDITED)))
+        {
+            foreach (datum_antagonist antag in Dm.each<datum_antagonist>(mind?.antag_datums))
+            {
+                object flag_to_check = Dm.truthy(antag.jobban_flag) ? antag.jobban_flag : antag.pref_flag;
+                if (Dm.truthy(flag_to_check))
+                    exp_list[flag_to_check] = minutes;
+            }
+        }
+
+        if (Dm.@in(mind.assigned_role.title, GLOB.exp_specialmap[EXP_TYPE_SPECIAL]))
+            exp_list[mind.assigned_role.title] = minutes;
+
+        return exp_list;
     }
 
     // tg: code/modules/mob/living/living.dm:2785
     public virtual async DmTask tram_slam_land()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2785", "tram_slam_land: not in M2 (M4a/M5/M10+/M4b by area)");
+        if (!istype(loc, typeof(turf_open_openspace)) && !isplatingturf(loc))
+            return;
+
+        if (isplatingturf(loc))
+        {
+            turf_open_floor smashed_plating = loc as turf_open_floor;
+            visible_message(span_danger(I18n.T("[] is thrown violently into [], smashing through it and punching straight through!", this, smashed_plating)),
+                span_userdanger(I18n.T("You're thrown violently into [], smashing through it and punching straight through!", smashed_plating)));
+            await apply_damage(rand(5, 20), BRUTE, BODY_ZONE_CHEST);
+            await smashed_plating.ScrapeAway(1, CHANGETURF_INHERIT_AIR);
+        }
+
+        foreach (obj_structure_lattice lattice in Dm.each<obj_structure_lattice>(loc))
+        {
+            visible_message(span_danger(I18n.T("[] is thrown violently into [], smashing through it and punching straight through!", this, lattice)),
+                span_userdanger(I18n.T("You're thrown violently into [], smashing through it and punching straight through!", lattice)));
+            await apply_damage(rand(5, 10), BRUTE, BODY_ZONE_CHEST);
+            await lattice.deconstruct(FALSE);
+        }
     }
 
     // tg: code/modules/mob/living/living.dm:2803
     public virtual void ominous_nosebleed()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2803", "ominous_nosebleed: not in M2 (M4a/M5/M10+/M4b by area)");
+        to_chat(this, span_warning(I18n.T("You feel a bit nauseous for just a moment.")));
     }
 
     // tg: code/modules/mob/living/living.dm:2811
@@ -3234,31 +3295,31 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:2972
     public virtual async DmTask admin_give_hallucination(mob admin = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2972", "admin_give_hallucination: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:2972", "admin_give_hallucination: the View Variables dropdown and its tgui picker (the admin tools)");
     }
 
     // tg: code/modules/mob/living/living.dm:2988
     public virtual async DmTask admin_give_delusion(mob admin = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:2988", "admin_give_delusion: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:2988", "admin_give_delusion: the View Variables dropdown and its tgui picker (the admin tools)");
     }
 
     // tg: code/modules/mob/living/living.dm:3002
     public virtual async DmTask admin_give_guardian(mob admin = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:3002", "admin_give_guardian: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:3002", "admin_give_guardian: the View Variables dropdown, its player picker and ghost poll (the admin tools)");
     }
 
     // tg: code/modules/mob/living/living.dm:3044
     public virtual async DmTask lookup()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:3044", "lookup: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:3044", "lookup: looking up and down is the 3D camera's pitch (DV882)");
     }
 
     // tg: code/modules/mob/living/living.dm:3061
     public virtual async DmTask lookdown()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:3061", "lookdown: not in M2 (M4a/M5/M10+/M4b by area)");
+        Dm.NotTranslated("code/modules/mob/living/living.dm:3061", "lookdown: looking up and down is the 3D camera's pitch (DV882)");
     }
 
     // tg: code/modules/mob/living/living.dm:3081
@@ -3331,13 +3392,25 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:3130
     public virtual async DmTask block_projectile_effects()
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:3130", "block_projectile_effects: not in M2 (M4a/M5/M10+/M4b by area)");
+        TgState.Current.mob_living__block_projectile_effects_blocking_overlay ??= Dm.list(
+            mutable_appearance(Dm.resource("icons/mob/effects/blocking.dmi"), "wow"),
+            mutable_appearance(Dm.resource("icons/mob/effects/blocking.dmi"), "nice"),
+            mutable_appearance(Dm.resource("icons/mob/effects/blocking.dmi"), "good"));
+        DmList blocking_overlay = TgState.Current.mob_living__block_projectile_effects_blocking_overlay;
+        ADD_TRAIT(this, TRAIT_BLOCKING_PROJECTILES, BLOCKING_TRAIT);
+        object selected_overlay = pick(blocking_overlay);
+        add_overlay(selected_overlay);
+        playsound(this, Dm.resource("sound/items/weapons/fwoosh.ogg"), 90, FALSE, frequency: 0.7f);
+        await update_transform(1.25f);
+        _addtimer(Dm.@new<datum_callback>(this, nameof(end_block_effects), selected_overlay), 0.6f * SECONDS, file: "code/modules/mob/living/living.dm", line: 3143);
     }
 
     // tg: code/modules/mob/living/living.dm:3146
     public virtual async DmTask end_block_effects(object selected_overlay = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:3146", "end_block_effects: not in M2 (M4a/M5/M10+/M4b by area)");
+        REMOVE_TRAIT(this, TRAIT_BLOCKING_PROJECTILES, BLOCKING_TRAIT);
+        cut_overlay(selected_overlay);
+        await update_transform(0.8f);
     }
 
     /// Returns the string form of the def_zone we have hit.
@@ -3353,7 +3426,9 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living.dm:3156
     public virtual void painful_scream(float? force = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living.dm:3156", "painful_scream: not in M2 (M4a/M5/M10+/M4b by area)");
+        if (HAS_TRAIT(this, TRAIT_ANALGESIA) && !Dm.truthy(force))
+            return;
+        Waiting.Detach(emote("scream")); // INVOKE_ASYNC(src, PROC_REF(emote), "scream")
     }
 
     // tg: code/modules/mob/living/living.dm:3161
@@ -3490,7 +3565,7 @@ public partial class mob_living : mob
                 }
 
                 datum_dna mob_DNA = has_dna() as datum_dna;
-                if (mob_DNA == null || !Dm.truthy(mob_DNA.check_mutation(typeof(datum_mutation_telekinesis))) || !tkMaxRangeCheck__local(this, target))
+                if (mob_DNA == null || !Dm.truthy(mob_DNA.check_mutation(typeof(datum_mutation_telekinesis))) || !Dm.truthy(tkMaxRangeCheck(this, target)))
                 {
                     if (!Dm.truthy(Dm.bitand(action_bitflags, SILENT_ADJACENCY)))
                         to_chat(this, span_warning(I18n.T("You are too far away!")));
@@ -3553,19 +3628,6 @@ public partial class mob_living : mob
     public override object can_hold_items(obj_item I = null)
     {
         return (Dm.truthy(base.can_hold_items(I)) && HAS_TRAIT(this, TRAIT_CAN_HOLD_ITEMS) && Dm.truthy(usable_hands)) ? TRUE : FALSE;
-    }
-
-    // tg: code/_onclick/telekinesis.dm:214 /proc/tkMaxRangeCheck (TK_MAXRANGE, telekinesis.dm:7, is 15). GAP(lead): not
-    // declared (telekinesis is M8): a local copy (I1 cleanup).
-    private static bool tkMaxRangeCheck__local(mob user, atom target)
-    {
-        float d = get_dist(user, target);
-        if (d > 15)
-        {
-            user.balloon_alert(user, I18n.T("can't TK, too far!"));
-            return false;
-        }
-        return true;
     }
 }
 
@@ -3714,4 +3776,10 @@ public partial class mob_living : mob
         }
         return dot;
     }
+}
+
+public sealed partial class TgState
+{
+    // tg: code/modules/mob/living/living.dm:3131  var/static/list/icon/blocking_overlay
+    internal DmList mob_living__block_projectile_effects_blocking_overlay;
 }

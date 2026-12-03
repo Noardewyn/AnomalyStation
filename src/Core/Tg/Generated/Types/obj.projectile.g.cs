@@ -2356,9 +2356,9 @@ public partial class obj_projectile_bullet_dart_piercing : obj_projectile_bullet
     }
 }
 
-// tg: code/modules/projectiles/projectile/bullets/junk.dm:49
-[DmPath("/obj/projectile/bullet/dart/ants"), DmGeneratedOnly, DmInert]
-public partial class obj_projectile_bullet_dart_ants : obj_projectile_bullet_dart
+// tg: code/modules/projectiles/projectile/bullets/junk.dm:49 (the var block of a hand-written class)
+[DmPath("/obj/projectile/bullet/dart/ants")]
+public partial class obj_projectile_bullet_dart_ants
 {
     // tg: code/modules/projectiles/projectile/bullets/junk.dm:49
     public obj_projectile_bullet_dart_ants()

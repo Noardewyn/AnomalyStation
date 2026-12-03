@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M4a P3: the box base (Initialize, the illustration overlay, folding by attack_self). Later: suicide_act (M10, a
-// live-partial row).
+// M4a P3: the box base (Initialize, the suicide act, the illustration overlay, folding by attack_self).
 
 // tg: code/game/objects/items/storage/boxes/_boxes.dm:2
 public partial class obj_item_storage_box : obj_item_storage
@@ -24,6 +23,22 @@ public partial class obj_item_storage_box : obj_item_storage
             Waiting.NoSleep(set_custom_materials(Dm.list(Dm.kv(typeof(datum_material_cardboard), SHEET_MATERIAL_AMOUNT))));
         update_appearance();
         return dot;
+    }
+
+    // tg: code/game/objects/items/storage/boxes/_boxes.dm:26
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        obj_item_bodypart_head myhead = user.get_bodypart(BODY_ZONE_HEAD) as obj_item_bodypart_head;
+        if (Dm.truthy(myhead))
+        {
+            user.visible_message(span_suicide(I18n.T("[] puts [] head into \\the [] and begins closing it! It looks like [] trying to commit suicide!", user, user.p_their(), this, user.p_theyre())));
+            if (Dm.truthy(await myhead.dismember()))
+                await myhead.forceMove(this); //force your enemies to kill themselves with your head collection box!
+            playsound(user, "desecration-01.ogg", 50, TRUE, -1);
+            return BRUTELOSS;
+        }
+        user.visible_message(span_suicide(I18n.T("[] is beating []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        return BRUTELOSS;
     }
 
     // tg: code/game/objects/items/storage/boxes/_boxes.dm:37

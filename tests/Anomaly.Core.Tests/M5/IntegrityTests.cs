@@ -271,11 +271,11 @@ public class IntegrityTests
     public void ATypeWhoseOwnDamageProcsAreNotTranslatedTakesNoDamage()
     {
         var r = new AudioRoom(10, 10, seed: 5108);
-        // the meteor heart ruin's fluff has its own play_attack_sound, not translated: the guard refuses the damage (DV27)
-        // (the locker of M5 slice 1 is translated since M5 slice 7, the cable since M5 slice 10, the disposal pipe since D325,
+        // the ninja's energy net has its own play_attack_sound, not translated: the guard refuses the damage (DV27)
+        // (the meteor heart ruin's fluff is translated since its domain props were, the locker of M5 slice 1 is translated since M5 slice 7, the cable since M5 slice 10, the disposal pipe since D325,
         // the cardboard cutout since syndicate G3c, the secure crate since syndicate G4c, the pinata since syndicate N2b, the
         // projected forcefield since gaps DV2)
-        var closet = Place<obj_structure_meateor_fluff>(r, 5, 5);
+        var closet = Place<obj_structure_energy_net>(r, 5, 5);
         r.Step(Second);
         float start = Integrity(r, closet);
         Assert.Null(Hit(r, closet, 50, BRUTE, ""));

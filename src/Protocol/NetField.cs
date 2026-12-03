@@ -138,8 +138,21 @@ public enum NetField : uint
     /// <summary>Version 81 (DV416): a movable's free motion (<see cref="Anomaly.Core.Motion.FlightArc"/>): a throw's arc, a fall, a slide, a rest point.</summary>
     Flight = 1 << 23,
 
-    /// <summary>The bits a change mask may hold (version 81): every field but <see cref="Id"/>, <see cref="Type"/> and <see cref="OwnMob"/>.</summary>
-    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight,
+    /// <summary>
+    /// Version 102: the colour of the gas in a pipe's pipenet (tg's gas visual, <c>datum_pipeline.dm:353</c>), which the client draws over
+    /// the pipe's gas overlay: 0 for none, otherwise <c>0x01RRGGBB</c> (<see cref="EntityState.GasColour"/>).
+    /// </summary>
+    GasColour = 1 << 24,
+
+    /// <summary>
+    /// Version 103 (DV890): the world id of the mob this mob is buckled to (tg's <c>buckled</c> when it is a mob: a body carried over the
+    /// shoulders, a piggyback rider, a rider on a borg or a creature), 0 for none (<see cref="EntityState.Mount"/>). The client draws the rider
+    /// on that mob, and the rider's own eye rides with it.
+    /// </summary>
+    Mount = 1 << 25,
+
+    /// <summary>The bits a change mask may hold (version 103): every field but <see cref="Id"/>, <see cref="Type"/> and <see cref="OwnMob"/>.</summary>
+    Changeable = X | Y | Z | Dir | Name | GlideSize | LastMoveTick | Pos | Yaw | Posture | Appearance | Light | Flags | Flick | Animation | VisHost | Shot | Door | Ride | Tram | Flight | GasColour | Mount,
 
     /// <summary>Every field (version 34).</summary>
     All = Id | Type | Changeable | OwnMob,

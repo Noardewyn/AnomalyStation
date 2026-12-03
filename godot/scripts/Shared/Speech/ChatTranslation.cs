@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 namespace Anomaly.Client.Shared.Speech;
 
 // D319: the chat translator, opt-in. Another player's words in a chat line (a say or radio line's quote, an OOC line's message) are
-// translated on the client into the language the player picked, by Hy-MT3 (D359) downloaded like the speech models, told how to translate
+// translated on the client into the language the player picked, by Hy-MT3 (D363) downloaded like the speech models, told how to translate
 // the station's jargon. The line shows the translation, the original line under it a little smaller. Engine-free: no Godot API here (it
 // is compiled into tests/Anomaly.Server.Tests too).
 public static class ChatTranslation

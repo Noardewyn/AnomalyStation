@@ -12,8 +12,7 @@ namespace Anomaly.Core.Tg;
 // The syndicate campaign G2 (D316): the traitor devices: the mind batterer, the radioactive microlaser with its window, the
 // stealth belts' action, the radio jammer and its makeshift copy (radios near an active jammer fail, the disruptor wave turns
 // radios off), the penbang, the flash camera and the dagger boots; is_within_radio_jammer_range was M9 slice D's. G4d: the
-// toolbox sentry turret (`/obj/machinery/porta_turret/syndicate/toolbox`). The jammer's screentip is a live-partial row; the
-// bomber logs are rows.
+// toolbox sentry turret (`/obj/machinery/porta_turret/syndicate/toolbox`). The jammer's screentip; the bomber logs are rows.
 
 /*
 
@@ -412,6 +411,14 @@ public partial class obj_item_jammer : obj_item
         object dot = base.Initialize(mapload, __extra);
         register_context();
         return dot;
+    }
+
+    // tg: code/game/objects/items/devices/traitordevices.dm:344
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Release disruptor wave");
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Toggle");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/objects/items/devices/traitordevices.dm:349

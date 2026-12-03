@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// J1 (D298): the detective's fedora (the pockets with the flask in them, the candy corn on alt-click; the screentip is a live-partial row) and the
+// J1 (D298): the detective's fedora (the pockets with the flask in them, the candy corn on alt-click, its screentip) and the
 // surgery caps' Initialize, attack_self and examine (the strings, the fishing difficulty element). The var
 // blocks are generated. Gaps J2: the chef's hat, with the mouse pilot. Gaps CL1 (D333): the head mirror (a closer look at a lit face's mouth,
 // ears and eyes on examining it more) and the highlander's beret.
@@ -37,6 +37,16 @@ public partial class obj_item_clothing_head_fedora_det_hat : obj_item_clothing_h
         object dot = await base.examine(user, __extra);
         Dm.append(ref dot, span_notice(I18n.T("Alt-click to take a candy corn.")));
         return dot;
+    }
+
+    // tg: code/modules/clothing/head/jobs.dm:222
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Candy Time");
+
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     /// Now to solve where all these keep coming from

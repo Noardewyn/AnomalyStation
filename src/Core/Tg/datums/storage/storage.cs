@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // M4a P3: the storage datum (docs/ai/specs/m4a-ownership.md, P3's list for storage.dm). The procs of later milestones stay
-// Dm.NotTranslated roots with their milestone (M5 slice 1 translated on_deconstruct): the bags' collection (handle_mass_pickup,
-// collect_on_turf, collect_on_turf_loop: M9; the gather-mode action's action_trigger, action_deleted and
+// Dm.NotTranslated roots with their milestone (M5 slice 1 translated on_deconstruct; the bags' collection, handle_mass_pickup,
+// collect_on_turf and collect_on_turf_loop, is translated; the gather-mode action's action_trigger, action_deleted and
 // toggle_collection_mode came with the action buttons, M4c slice 3),
 // drag and drop (mousedrop_receive, on_mousedrop_onto, dump_content_at, on_mousedropped_onto) is
 // translated with BYOND's MouseDrop (protocol version 17).
@@ -546,8 +546,34 @@ public partial class datum_storage : datum
     // tg: code/datums/storage/storage.dm:559
     public virtual async DmTask<object> handle_mass_pickup(mob user = null, object pick_up_type = null, atom thing_loc = null, DmList rejections = null, datum_progressbar progress = null, DmList success = null)
     {
-        Dm.NotTranslated("code/datums/storage/storage.dm:559", "handle_mass_pickup: the bags' collection (item actions, M10+)");
-        return default;
+        object dot = FALSE;
+        block_insert_remove_updates = TRUE;
+        foreach (obj_item thing in Dm.each<obj_item>(thing_loc))
+        {
+            if (pick_up_type != null && !Dm.istype(thing, (Type)pick_up_type))
+                continue;
+            if (Dm.@in(thing.GetType(), rejections)) // To limit bag spamming: any given type only complains once
+                continue;
+            if (!Dm.truthy(attempt_insert(thing, user, @override: TRUE, messages: FALSE))) // Note can_be_inserted still makes noise when the answer is no
+            {
+                if (Dm.length(real_location.contents) >= max_slots)
+                    break;
+                Dm.append(rejections, thing.GetType()); // therefore full bags are still a little spammy
+                continue;
+            }
+            success[1] = Dm.num(success[1]) + 1;
+            if (TICK_CHECK())
+            {
+                dot = TRUE;
+                break;
+            }
+        }
+
+        block_insert_remove_updates = FALSE;
+        await refresh_views();
+        parent.update_appearance();
+        progress.update(success[1]);
+        return dot;
     }
 
     /**
@@ -793,13 +819,43 @@ public partial class datum_storage : datum
     // tg: code/datums/storage/storage.dm:770
     public virtual void collect_on_turf(obj_item thing = null, mob user = null)
     {
-        Dm.NotTranslated("code/datums/storage/storage.dm:770", "collect_on_turf: the bags' collection (item actions, M10+)");
+        atom holder = thing.loc;
+        DmList pick_up = holder.contents.Copy();
+
+        if (collection_mode == COLLECT_SAME)
+            pick_up = (DmList)typecache_filter_list(pick_up, (DmList)typecacheof(thing.GetType()));
+
+        float amount = Dm.length(pick_up);
+        if (!Dm.truthy(amount))
+        {
+            parent.balloon_alert(user, I18n.T("nothing to pick up!"));
+            return;
+        }
+
+        datum_progressbar progress = Dm.@new<datum_progressbar>(user, amount, thing.loc);
+        DmList rejections = Dm.list();
+        DmList success = Dm.list(0);
+        Waiting.Detach(collect_on_turf_loop(thing.loc, user, progress, rejections, collection_mode == COLLECT_SAME ? thing.GetType() : null, success));
     }
 
     // tg: code/datums/storage/storage.dm:787
     public virtual async DmTask collect_on_turf_loop(atom holder = null, mob user = null, datum_progressbar progress = null, DmList rejections = null, object pick_up_type = null, DmList success = null)
     {
-        Dm.NotTranslated("code/datums/storage/storage.dm:787", "collect_on_turf_loop: the bags' collection (item actions, M10+)");
+        if (Dm.truthy(await do_after(user, 1 * SECONDS, parent, NONE, FALSE, Dm.@new<datum_callback>(this, nameof(handle_mass_pickup), user, pick_up_type, holder, rejections, progress, success))))
+        {
+            Waiting.Detach(collect_on_turf_loop(holder, user, progress, rejections, pick_up_type, success));
+            return;
+        }
+
+        progress.end_progress();
+        if (Dm.truthy(success[1]))
+        {
+            if (Dm.truthy(animated))
+                animate_parent();
+            if (Dm.truthy(do_rustle) && Dm.truthy(rustle_sound))
+                playsound(parent, rustle_sound, 50, TRUE, -5);
+            parent.balloon_alert(user, I18n.T("picked up"));
+        }
     }
 
     // tg: code/datums/storage/storage.dm:801

@@ -601,8 +601,7 @@ public partial class datum_emote_living_kiss : datum_emote_living
         if (Dm.truthy(await user.put_in_hands(kiss_blower)))
         {
             to_chat(user, span_notice(I18n.T("You ready your kiss-blowing hand.")));
-            if (ink_action != null)
-                Dm.NotTranslated("code/modules/mob/living/emote.dm:296", "run_emote: ink_action.StartCooldown(), the ink spit's cooldown (the cooldown actions, with the mutations)");
+            ink_action?.StartCooldown();
             return dot;
         }
 

@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file: food left on the floor goes stale and, once its time is up, is overtaken by mold (and ants). The stink lines are
-// particles, which the client does not draw yet. The var block is generated.
+// The whole file: food left on the floor goes stale and, once its time is up, is overtaken by mold (and ants); its stink lines are
+// particles the client draws (DV687). The var block is generated.
 
 //"Don't leave food on the floor, that's how we get ants"
 
@@ -62,7 +62,8 @@ public partial class datum_component_decomposition : datum_component
         remove_timer();
         if (stink_particles != null)
         {
-            // movable_parent.remove_shared_particles("[stink_particles]_[isitem(parent)]"): see stink_up's deferred leaf.
+            atom_movable movable_parent = parent as atom_movable;
+            movable_parent?.remove_shared_particles(Dm.text("[]_[]", stink_particles, isitem(parent) ? 1 : 0));
         }
         return base.Destroy(force);
     }
@@ -142,9 +143,8 @@ public partial class datum_component_decomposition : datum_component
         if (stink_particles == null)
             return;
         // we don't want stink lines on mobs (even though it'd be quite funny)
-        // movable_parent.add_shared_particles(stink_particles, "[stink_particles]_[isitem(parent)]", isitem(parent) ? NONE :
-        // PARTICLE_ATTACH_MOB): particles (a client visual) are not drawn yet.
-        Dm.Deferred("code/datums/components/food/decomposition.dm:112", "stink_up: the stink lines (add_shared_particles, a client visual) (M10+)");
+        atom_movable movable_parent = (atom_movable)parent;
+        movable_parent.add_shared_particles(stink_particles, Dm.text("[]_[]", stink_particles, isitem(parent) ? 1 : 0), isitem(parent) ? NONE : PARTICLE_ATTACH_MOB);
     }
 
     // tg: code/datums/components/food/decomposition.dm:114

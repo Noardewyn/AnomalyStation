@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // M7x slice D: the old buckshot's smoke (the black market shell, the "old" box of security_boxes.dm). Gaps GU1 (D333): the scatter laser
 // shell's malfunction under an EMP, the technological shell's slapcrafting into the meteor, pulse, dragon's breath and ion slugs, the
-// shotgun darts' reagents (not collected into a box from the floor). Left (docs/ai/specs/not-translated.md section 215): the bioterror dart
-// (shotgun.dm:232, the nuclear operatives' box, D333). The other shells only set vars (the generated var blocks, D111).
+// shotgun darts' reagents (not collected into a box from the floor), the bioterror dart of the nuclear operatives' box with its five toxins.
+// The other shells only set vars (the generated var blocks, D111).
 
 // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:99
 public partial class obj_item_ammo_casing_shotgun_buckshot_old : obj_item_ammo_casing_shotgun_buckshot
@@ -74,6 +74,22 @@ public partial class obj_item_ammo_casing_shotgun_dart : obj_item_ammo_casing_sh
     public override async DmTask<object> collect_into_box(mob_living user = null, obj_item_ammo_box box = null)
     {
         return FALSE;
+    }
+}
+
+// tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:227
+public partial class obj_item_ammo_casing_shotgun_dart_bioterror : obj_item_ammo_casing_shotgun_dart
+{
+    // tg: code/modules/projectiles/ammunition/ballistic/shotgun.dm:232
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep((reagents as datum_reagents).add_reagent(typeof(datum_reagent_consumable_ethanol_neurotoxin), 6));
+        Waiting.NoSleep((reagents as datum_reagents).add_reagent(typeof(datum_reagent_toxin_spore), 6));
+        Waiting.NoSleep((reagents as datum_reagents).add_reagent(typeof(datum_reagent_toxin_mutetoxin), 6)); //;HELP OPS IN MAINT
+        Waiting.NoSleep((reagents as datum_reagents).add_reagent(typeof(datum_reagent_toxin_coniine), 6));
+        Waiting.NoSleep((reagents as datum_reagents).add_reagent(typeof(datum_reagent_toxin_sodium_thiopental), 6));
+        return dot;
     }
 }
 

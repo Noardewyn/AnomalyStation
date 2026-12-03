@@ -52,8 +52,7 @@ public partial class datum_martial_art_cqc : datum_martial_art
         var touch_spell = touch_weapon.spell_which_made_us?.resolve() as datum_action_cooldown_spell_touch;
         if (touch_spell == null)
             return null;
-        // INVOKE_ASYNC(touch_spell, TYPE_PROC_REF(/datum/action/cooldown/spell/touch, do_hand_hit), touch_weapon, attacker, attacker)
-        Dm.Deferred("code/datums/martial/cqc.dm:43", "on_attackby: the touch spell's do_hand_hit on its caster (the touch spells are not ported)");
+        Waiting.Detach(touch_spell.do_hand_hit(touch_weapon, attacker, attacker as mob_living_carbon)); // INVOKE_ASYNC
         return COMPONENT_NO_AFTERATTACK;
     }
 

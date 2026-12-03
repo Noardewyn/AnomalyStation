@@ -182,6 +182,8 @@ public partial class EscMenu : Control
                 break;
             case "leave_body":
                 _page.AddChild(MenuButton("< Back", () => ShowPage("home")));
+                // tg's leave-body page (tgui-escape-menu/pages/LeaveBodyPage.tsx): Suicide, then Ghost
+                _page.AddChild(MenuButton("Suicide", () => ActAndClose("suicide")));
                 _page.AddChild(MenuButton("Ghost", () => ActAndClose("ghost")));
                 break;
             case "bug_report":

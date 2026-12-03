@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: everything translated (M2 P2; M6 slice 4: the limb replacement procs and newBodyPart; gaps X5: the larva's and the adult
-// alien's overrides) but get_hand_of_item (inventory, M4a), which stays a root with a Dm.NotTranslated body. The embedding procs
+// The whole file (M2 P2; M6 slice 4: the limb replacement procs and newBodyPart; gaps X5: the larva's and the adult
+// alien's overrides; get_hand_of_item last). The embedding procs
 // (remove_embedded_object, remove_all_embedded_objects, has_embedded_objects): M6 slice 3b.
 
 // tg: code/modules/surgery/bodyparts/helpers.dm:11
@@ -292,8 +292,7 @@ public partial class mob_living_carbon : mob_living
     // tg: code/modules/surgery/bodyparts/helpers.dm:157
     public virtual object get_hand_of_item(obj_item I = null)
     {
-        Dm.NotTranslated("code/modules/surgery/bodyparts/helpers.dm:157", "get_hand_of_item: not in M2 (items in hands, M4a)");
-        return default;
+        return get_bodypart(get_hand_zone_of_item(I) as string);
     }
 }
 

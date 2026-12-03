@@ -69,7 +69,7 @@ public class MobSeamTests
             // M2 F1: update_equipment_speed_mods is translated (mob.dm:1486); a mob with nothing equipped has no equipment slowdown
             Waiting.NoSleep(m.update_equipment_speed_mods());
             AssertSeam(mobdm, () => m.serialize_list(null, null));
-            // vv_get_dropdown and vv_do_topic are translated (D358 AD2, View Variables): ViewVariablesGameplayTests.
+            // vv_get_dropdown and vv_do_topic are translated (D362 AD2, View Variables): ViewVariablesGameplayTests.
             // M4a P2: mode (mode__proc) is translated: it queues or calls execute_mode (DEFAULT_QUEUE_OR_CALL_VERB).
         });
     }
@@ -101,7 +101,7 @@ public class MobSeamTests
             // can_be_unfasten_wrench and default_unfasten_wrench are translated (M5 slice 7: the machine frame's wrench).
             // handle_ricochet is translated (M7 projectiles slice: objs.dm:248): ProjectileTests.
             // shock is translated (M7 shocks slice: objs.dm:402): ShockTests.
-            // vv_get_dropdown and vv_do_topic are translated (D358 AD2, View Variables): ViewVariablesGameplayTests.
+            // vv_get_dropdown and vv_do_topic are translated (D362 AD2, View Variables): ViewVariablesGameplayTests.
         });
     }
 

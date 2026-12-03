@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps J5 (D298). equipment_bodypart_texture (body textures) and clothing_dirt are rows (not-translated.md 114; the hat_stabilizer came with gaps MO1);
-// the emissive worn overlays are under DV12.
+// Gaps J5 (D298). The hoods' clothing_dirt (pepper spray and spray paint on the visor), the suits' and hoods' mesh texture on the
+// wearer's limbs (equipment_bodypart_texture) and the hat_stabilizer (gaps MO1) are live; the emissive worn overlays are under DV12.
 
 // tg: code/modules/clothing/ears/_ears.dm:14
 public partial class obj_item_clothing_ears_earmuffs : obj_item_clothing_ears
@@ -146,8 +146,11 @@ public partial class obj_item_clothing_head_bio_hood : obj_item_clothing_head
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // clothing_dirt (:22), fishing (:23) and equipment_bodypart_texture (:25): rows
-        Waiting.NoSleep(AddComponent(typeof(datum_component_hat_stabilizer), Dm.named("loose_hat", TRUE))); // :24, gaps MO1
+        if (Dm.truthy(dirt_state))
+            Waiting.NoSleep(AddComponent(typeof(datum_component_clothing_dirt), dirt_state));
+        Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), 6));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_hat_stabilizer), Dm.named("loose_hat", TRUE)));
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_HEAD, texture_type));
         return dot;
     }
 }
@@ -155,8 +158,14 @@ public partial class obj_item_clothing_head_bio_hood : obj_item_clothing_head
 // tg: code/modules/clothing/suits/bio.dm:33
 public partial class obj_item_clothing_suit_bio_suit : obj_item_clothing_suit
 {
-    // tg: code/modules/clothing/suits/bio.dm:60
-    public override object Initialize(object mapload = null, params object[] __extra) => base.Initialize(mapload, __extra); // equipment_bodypart_texture, fishing: rows
+    // tg: code/modules/clothing/suits/bio.dm:55
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), 6));
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, texture_type));
+        return dot;
+    }
 }
 
 // tg: code/modules/clothing/suits/bio.dm:137
@@ -186,9 +195,15 @@ public partial class obj_item_clothing_suit_jacket_straight_jacket : obj_item_cl
 // tg: code/modules/clothing/suits/utility.dm:18
 public partial class obj_item_clothing_suit_utility_fire : obj_item_clothing_suit_utility
 {
-    // tg: code/modules/clothing/suits/utility.dm:40
-    public override object Initialize(object mapload = null, params object[] __extra) => base.Initialize(mapload, __extra); // equipment_bodypart_texture, fishing: rows
-    // tg: code/modules/clothing/suits/utility.dm:45  worn_overlays: the emissive (DV12), a row
+    // tg: code/modules/clothing/suits/utility.dm:43
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), 7));
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, typeof(datum_bodypart_texture_mesh_firesuit)));
+        return dot;
+    }
+    // tg: code/modules/clothing/suits/utility.dm:58  worn_overlays: the emissive (DV12), a row
 }
 
 // tg: code/modules/clothing/suits/utility.dm:95
@@ -198,8 +213,10 @@ public partial class obj_item_clothing_head_utility_bomb_hood : obj_item_clothin
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // clothing_dirt (:115), fishing (:116) and equipment_bodypart_texture (:118): rows
-        Waiting.NoSleep(AddComponent(typeof(datum_component_hat_stabilizer), Dm.named("loose_hat", TRUE))); // :117, gaps MO1
+        Waiting.NoSleep(AddComponent(typeof(datum_component_clothing_dirt), "bomb_dirt"));
+        Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), 8));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_hat_stabilizer), Dm.named("loose_hat", TRUE)));
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_HEAD, texture_type));
         return dot;
     }
 }
@@ -207,8 +224,14 @@ public partial class obj_item_clothing_head_utility_bomb_hood : obj_item_clothin
 // tg: code/modules/clothing/suits/utility.dm:130
 public partial class obj_item_clothing_suit_utility_bomb_suit : obj_item_clothing_suit_utility
 {
-    // tg: code/modules/clothing/suits/utility.dm:152
-    public override object Initialize(object mapload = null, params object[] __extra) => base.Initialize(mapload, __extra); // equipment_bodypart_texture, fishing: rows
+    // tg: code/modules/clothing/suits/utility.dm:150
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_adjust_fishing_difficulty), 8));
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_CHEST, texture_type));
+        return dot;
+    }
 }
 
 // tg: code/modules/clothing/suits/labcoat.dm:104
@@ -237,9 +260,14 @@ public partial class obj_item_clothing_neck_cloak : obj_item_clothing_neck
 // tg: code/modules/clothing/head/hardhat.dm:207
 public partial class obj_item_clothing_head_utility_hardhat_welding_atmos : obj_item_clothing_head_utility_hardhat_welding
 {
-    // tg: code/modules/clothing/head/hardhat.dm:224
-    public override object Initialize(object mapload = null, params object[] __extra) => base.Initialize(mapload, __extra); // equipment_bodypart_texture: a row
-    // tg: code/modules/clothing/head/hardhat.dm:228  worn_overlays: the emissive (DV12), a row
+    // tg: code/modules/clothing/head/hardhat.dm:226
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_equipment_bodypart_texture), BODY_ZONE_HEAD, typeof(datum_bodypart_texture_mesh_firesuit)));
+        return dot;
+    }
+    // tg: code/modules/clothing/head/hardhat.dm:230  worn_overlays: the emissive (DV12), a row
 }
 
 // tg: code/modules/clothing/head/welding.dm:2

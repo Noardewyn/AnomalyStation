@@ -53,9 +53,8 @@ public partial class datum_station_trait_ian_adventure : datum_station_trait
             // Makes this station trait more interesting. Ian probably won't go anywhere without a little external help.
             // Also gives him a couple extra lives to survive eventual tiders.
             Waiting.NoSleep(dog.deadchat_plays(DEMOCRACY_MODE | MUTE_DEMOCRACY_MESSAGES, 3 * SECONDS));
-            // dog.AddComponent(/datum/component/multiple_lives, 2) and RegisterSignal(dog, COMSIG_ON_MULTIPLE_LIVES_RESPAWN,
-            // PROC_REF(do_corgi_respawn)): the multiple lives component is not ported (inert)
-            Dm.Deferred("code/datums/station_traits/neutral_traits.dm:77", "ian_adventure on_round_start: Ian's two extra lives (the multiple lives component is not ported)");
+            Waiting.NoSleep(dog.AddComponent(typeof(datum_component_multiple_lives), 2));
+            RegisterSignal(dog, COMSIG_ON_MULTIPLE_LIVES_RESPAWN, nameof(do_corgi_respawn));
 
             // The extended safety checks at time of writing are about chasms and lava
             // if there are any chasms and lava on stations in the future, woah

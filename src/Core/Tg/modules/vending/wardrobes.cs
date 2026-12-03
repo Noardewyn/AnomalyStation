@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps package S2: the wardrobes' procs (the mothroaches that may nest in one at round start, the clothes they chew). The var blocks are
-// generated. Deferred leaf: a damaged wardrobe's mothroaches flee through their AI's blackboard (the creatures' AI, C1).
+// generated. A damaged wardrobe's mothroaches flee it through their AI's blackboard.
 
 public partial class datum_controller_global_vars
 {
@@ -69,8 +69,7 @@ public partial class obj_machinery_vending_wardrobe : obj_machinery_vending
         object dot = await base.take_damage(damage_amount, damage_type, damage_flag, sound_effect, attack_dir, armour_penetration);
         foreach (mob_living_basic_mothroach roach in Dm.each<mob_living_basic_mothroach>(contents))
         {
-            // roach.ai_controller.set_blackboard_key(BB_BASIC_MOB_FLEE_TARGET, src) //scatter away!
-            Dm.Deferred("code/modules/vending/wardrobes.dm:37", "take_damage: the mothroach's AI flees the wardrobe (set_blackboard_key, the creatures' AI, C1)");
+            (roach.ai_controller as datum_ai_controller)?.set_blackboard_key(BB_BASIC_MOB_FLEE_TARGET, this); //scatter away!
             await roach.forceMove(drop_location() as atom);
         }
         return dot;

@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // M7 lighting slice L1 (D168): the whole file, with its circuit component on the USB port. The wall light switch flips its
 // area's lightswitch and tells the area's machines through power_change (the fixtures switch on or off); the wall frame it
-// leaves is generated. Deferred leaves: the turf's hand redirect (Initialize), the emissive glow (DEVIATION DV12). The var block is generated: tg's `area` is
+// leaves is generated. A click on the wall it is drawn on flips it too (redirect_attack_hand_from_turf). Deferred leaf: the emissive glow (DEVIATION DV12). The var block is generated: tg's `area` is
 // an object there (the maps write a path or text; Initialize resolves it to the area instance, read through `the_area`).
 
 // tg: code/game/machinery/lightswitch.dm:2
@@ -25,8 +25,7 @@ public partial class obj_machinery_light_switch : obj_machinery
     {
         object dot = base.Initialize(mapload, __extra);
 
-        // AddComponent(/datum/component/redirect_attack_hand_from_turf) (clicking the wall below, clicks)
-        Dm.Deferred("code/game/machinery/lightswitch.dm:28", "Initialize: redirect_attack_hand_from_turf (clicking the wall below, M4a)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_redirect_attack_hand_from_turf)));
 
         Waiting.NoSleep(AddComponent(typeof(datum_component_usb_port), typecacheof(Dm.list(typeof(obj_item_circuit_component_light_switch)), only_root_path: TRUE)));
         if (istext(area))

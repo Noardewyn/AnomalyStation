@@ -14,24 +14,6 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/turfs/closed/walls.dm:2
 public partial class turf_closed_wall
 {
-    // tg: code/game/turfs/closed/walls.dm:63
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/walls.dm:63", "add_context: examine and the context tips (not now, by the owner: D264) (M10+)");
-        return default;
-    }
-
-    // tg: code/game/turfs/closed/walls.dm:95
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> attack_tk(mob user = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/walls.dm:95", "attack_tk: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/game/turfs/closed/walls.dm:146
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
     [DmGeneratedStub]
@@ -134,15 +116,6 @@ public partial class turf_open_floor
     public override DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
     {
         Dm.Deferred("code/game/turfs/open/floor.dm:97", "blob_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
-    // tg: code/game/turfs/open/floor.dm:100
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> attack_paw(mob user = null, DmList modifiers = null)
-    {
-        Dm.Deferred("code/game/turfs/open/floor.dm:100", "attack_paw: attacks by animals, monkeys and aliens (simple and xeno mobs, after the core version) (M10+)");
         return DmTask<object>.FromResult(default);
     }
 

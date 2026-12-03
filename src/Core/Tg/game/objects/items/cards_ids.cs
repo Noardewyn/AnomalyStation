@@ -1571,6 +1571,18 @@ public partial class obj_item_card_id_advanced_debug : obj_item_card_id_advanced
 // tg: code/game/objects/items/cards_ids.dm:1539
 public partial class obj_item_card_id_advanced_prisoner : obj_item_card_id_advanced
 {
+    // tg: code/game/objects/items/cards_ids.dm:1560
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (isidcard(held_item))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Set sentence time");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
+
     // tg: code/game/objects/items/cards_ids.dm:1566
     public override async DmTask<object> item_interaction(mob_living user = null, obj_item tool = null, DmList modifiers = null, params object[] __extra)
     {
@@ -1671,6 +1683,18 @@ public partial class obj_item_card_id_advanced_prisoner : obj_item_card_id_advan
 // tg: code/game/objects/items/cards_ids.dm:1680
 public partial class obj_item_card_id_advanced_plainclothes : obj_item_card_id_advanced
 {
+    // tg: code/game/objects/items/cards_ids.dm:1684
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (held_item == null || (held_item == this))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Show/Flip ID");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
+
     // tg: code/game/objects/items/cards_ids.dm:1690
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {

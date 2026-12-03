@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (M10 slice F: a job's spawn message): get_policy. The config's policy texts are not loaded (LoadPolicy is deferred), so it
-// reads null.
+// PARTIAL (M10 slice F: a job's spawn message): get_policy. It reads the policy texts LoadPolicy loads from the config folder's
+// policy.json.
 
 public static partial class GlobalProcs
 {

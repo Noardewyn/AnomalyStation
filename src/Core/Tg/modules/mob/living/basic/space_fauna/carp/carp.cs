@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but Cayenne's disk (the nuclear operator component, inert with the nuke, a row) (gaps package C4).
+// The whole file but Cayenne's tacmap implant (the nuclear operatives' minimap, a row) and her disk achievement (awards).
 
 /**
  * # Space Carp
@@ -211,7 +211,10 @@ public partial class mob_living_basic_carp_pet_cayenne : mob_living_basic_carp_p
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/modules/mob/living/basic/space_fauna/carp/carp.dm:232", "Initialize: the nuclear bomb operator component and Cayenne's tacmap implant (the nuke and the disk stay inert)");
+        var got_disk = Dm.@new<datum_callback>(this, nameof(this.got_disk));
+        var display_disk = Dm.@new<datum_callback>(this, nameof(this.display_disk));
+        Waiting.NoSleep(AddComponent(typeof(datum_component_nuclear_bomb_operator), got_disk, display_disk));
+        Dm.Deferred("code/modules/mob/living/basic/space_fauna/carp/carp.dm:232", "Initialize: Cayenne's tacmap implant (the nuclear operatives' minimap)");
         return dot;
     }
 
@@ -228,6 +231,8 @@ public partial class mob_living_basic_carp_pet_cayenne : mob_living_basic_carp_p
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp.dm:244
     public virtual void got_disk(obj_item_disk_nuclear disky = null)
     {
+        if (Dm.truthy(disky.fake)) // Never mind she didn't do it
+            return;
         Dm.Deferred("code/modules/mob/living/basic/space_fauna/carp/carp.dm:244", "got_disk: the achievement of the disk (awards)");
     }
 
@@ -235,7 +240,11 @@ public partial class mob_living_basic_carp_pet_cayenne : mob_living_basic_carp_p
     // tg: code/modules/mob/living/basic/space_fauna/carp/carp.dm:250
     public virtual void display_disk(DmList new_overlays = null)
     {
-        Dm.Deferred("code/modules/mob/living/basic/space_fauna/carp/carp.dm:250", "display_disk: the disk overlay (the disk stays inert)");
+        mouth_overlay ??= mutable_appearance(SSgreyscale.GetColoredIconByType(typeof(datum_greyscale_config_carp_disk_mouth), greyscale_colors), "disk_mouth") as mutable_appearance;
+        Dm.append(ref new_overlays, mouth_overlay);
+
+        disk_overlay ??= mutable_appearance(Dm.resource("icons/mob/simple/carp.dmi"), "disk_overlay") as mutable_appearance;
+        Dm.append(ref new_overlays, disk_overlay);
     }
 }
 

@@ -24,13 +24,17 @@ public partial class obj_structure_safe : obj_structure
     /// Explosion number threshold for opening safe
     private const float BROKEN_THRESHOLD = 3; // tg: code/game/objects/structures/safe.dm:10
 
+    // tg: code/game/objects/structures/safe.dm:53 (Initialize's var/static/list/tool_behaviors)
+    private static DmList tool_behaviors => TgState.Current.obj_structure_safe__tool_behaviors ??= Dm.list(
+        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Reset lock"))));
+
     // tg: code/game/objects/structures/safe.dm:50
     [DmParams("mapload")]
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
 
-        Dm.Deferred("code/game/objects/structures/safe.dm:53", "Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), tool_behaviors));
 
         // Combination generation
         for (float iterating = 1; iterating <= number_of_tumblers; iterating++)
@@ -39,7 +43,7 @@ public partial class obj_structure_safe : obj_structure
         if (Dm.truthy(density))
         {
             Waiting.NoSleep(AddElement(typeof(datum_element_climbable)));
-            Dm.Deferred("code/game/objects/structures/safe.dm:65", "Initialize: AddElement(/datum/element/elevation, pixel_shift = 22): the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154)");
+            Waiting.NoSleep(AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 22)));
         }
 
         if (Dm.truthy(open) && !Dm.truthy(locked))
@@ -410,4 +414,9 @@ public partial class obj_structure_safe_vault : obj_structure_safe
         space += piggy.w_class;
         return dot;
     }
+}
+
+public sealed partial class TgState
+{
+    internal DmList obj_structure_safe__tool_behaviors;
 }

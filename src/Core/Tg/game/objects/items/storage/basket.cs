@@ -18,7 +18,7 @@ public partial class obj_item_storage_basket : obj_item_storage
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/storage/basket.dm:12", "Initialize: AddElement(/datum/element/cuffable_item) (cuffing an item to a wrist: the cuffed_item status effect, not-translated.md section 46)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item)));
         return dot;
     }
 }

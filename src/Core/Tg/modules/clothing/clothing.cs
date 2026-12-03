@@ -126,8 +126,7 @@ public partial class obj_item_clothing : obj_item
         Waiting.NoSleep(AddElement(typeof(datum_element_venue_price), FOOD_PRICE_CHEAP));
         if (Dm.truthy(can_be_bloody) && (Dm.truthy(Dm.bitand(body_parts_covered, FEET)) || Dm.truthy(Dm.bitand(flags_inv, HIDESHOES))))
             Waiting.NoSleep(LoadComponent(typeof(datum_component_bloodysoles)));
-        // AddElement(/datum/element/attack_equip): the element is not declared (equipping onto another mob by attacking, M4a)
-        Dm.Deferred("code/modules/clothing/clothing.dm:77", "Initialize: AddElement(/datum/element/attack_equip): equipping clothing on others by attacking (inventory, M4a)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_attack_equip)));
         if (!Dm.truthy(icon_state))
             Dm.combine(ref item_flags, ABSTRACT);
         return dot;

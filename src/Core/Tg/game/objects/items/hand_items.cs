@@ -692,8 +692,7 @@ public partial class obj_projectile_kiss : obj_projectile
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // AddComponent(/datum/component/parriable_projectile): the parry (a projectile hit back by a melee swing), with the parrying weapons (M10+)
-        Dm.Deferred("code/game/objects/items/hand_items.dm:582", "Initialize: AddComponent(/datum/component/parriable_projectile) (parrying, M10+)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_parriable_projectile)));
         return dot;
     }
 

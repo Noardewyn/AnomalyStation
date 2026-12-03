@@ -62,9 +62,21 @@ public partial class LookLayer : CanvasLayer
         environment.FogSunScatter = 0f;
         environment.FogAerialPerspective = 0f;
         environment.FogDepthCurve = 1f;
-        environment.FogDepthBegin = PostLook.FogStart(options.FogTiles) * TileSpace.TileSize;
-        environment.FogDepthEnd = options.FogTiles * TileSpace.TileSize;
+        ApplyFogReach(environment, options, 1f);
         environment.GlowIntensity = BaseGlowIntensity * options.BloomPercent / 100f;
         environment.GlowHdrThreshold = options.BloomThresholdPercent / 100f;
+    }
+
+    /// <summary>
+    /// D361: where the dark distance fog starts and ends under the view's <paramref name="zoom"/> (a zoomed view sees further:
+    /// <see cref="ScopeZoom.FogTiles"/>).
+    /// </summary>
+    public static void ApplyFogReach(Godot.Environment environment, PlayOptions options, float zoom)
+    {
+        if (environment == null)
+            return;
+        (float start, float end) = ScopeZoom.FogTiles(options.FogTiles, zoom);
+        environment.FogDepthBegin = start * TileSpace.TileSize;
+        environment.FogDepthEnd = end * TileSpace.TileSize;
     }
 }

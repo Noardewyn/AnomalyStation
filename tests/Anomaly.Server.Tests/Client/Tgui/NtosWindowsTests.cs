@@ -101,6 +101,88 @@ public class NtosWindowsTests
     }
 
     [Fact]
+    public void AChatAttachesAStoredPhotoAndPreviewsAMessagesPhoto()
+    {
+        const string photo = "rsc/0123456789abcdef0123456789abcdef.png";
+        string chat = "\"saved_chats\":{\"[0x9]\":{\"ref\":\"[0x9]\",\"recipient\":{\"name\":\"Bob Roe\",\"job\":\"Cook\",\"ref\":\"[0x2]\"},\"messages\":["
+            + "{\"message\":\"look\",\"outgoing\":0,\"photo_path\":\"" + photo + "\",\"everyone\":0,\"timestamp\":\"00:11\"}],"
+            + "\"message_draft\":\"\",\"visible\":1,\"can_reply\":1,\"unread_messages\":0}},\"open_chat\":\"[0x9]\","
+            + "\"stored_photos\":[{\"uid\":7,\"path\":\"" + photo + "\"}],\"selected_photo_path\":null";
+        var local = new TguiLocalState();
+        var (c, acts) = Context("NtosMessenger", "{" + Header + "," + Messenger + "," + chat + "}", local);
+        UiNode tree = NtosMessenger.Render(c);
+        Assert.Equal(photo, tree.Walk().Single(n => n.Key == "image" && n.Kind == UiKind.Box).DmIcon); // the message's photo
+
+        // the photo button opens the preview over the chat, Back closes it
+        tree.Walk().Single(n => n.Key == "image" && n.Kind == UiKind.Button).OnClick();
+        tree = NtosMessenger.Render(c);
+        Assert.Equal(photo, tree.Walk().Single(n => n.Key == "preview").DmIcon);
+        tree.Walk().Single(n => n.Key == "previewback").OnClick();
+        Assert.DoesNotContain(NtosMessenger.Render(c).Walk(), n => n.Key == "imagepreview");
+
+        // the attachment button lists the stored photos; a pick selects it on the server and closes the list
+        NtosMessenger.Render(c).Walk().Single(n => n.Key == "attach").OnClick();
+        tree = NtosMessenger.Render(c);
+        Assert.Equal(photo, tree.Walk().Single(n => n.Key == "thumb").DmIcon);
+        tree.Walk().Single(n => n.Key == "pick").OnClick();
+        Assert.Equal(("PDA_selectPhoto", "{\"uid\":\"7\"}"), acts.Last());
+        Assert.DoesNotContain(NtosMessenger.Render(c).Walk(), n => n.Key == "thumb");
+
+        // the selected photo shows over the input; a click removes it
+        var (selected, selectedActs) = Context("NtosMessenger", "{" + Header + "," + Messenger + "," + chat.Replace("\"selected_photo_path\":null", "\"selected_photo_path\":\"" + photo + "\"") + "}");
+        tree = NtosMessenger.Render(selected);
+        Assert.Equal(photo, tree.Walk().Single(n => n.Key == "selected").DmIcon);
+        tree.Walk().Single(n => n.Key == "clearphoto").OnClick();
+        Assert.Equal(("PDA_clearPhoto", (string)null), selectedActs.Last());
+    }
+
+    [Fact]
+    public void NanoPaintDrawsItsLayersPaintsAndSendsItsDialogs()
+    {
+        const string editor = "\"editorData\":{\"serverSelectedColor\":\"#ff0000\",\"serverPalette\":[],\"maxServerColors\":16,\"onSelectServerColor\":\"onSelectColor\","
+            + "\"onAddServerColor\":\"onAddPaletteColor\",\"onRemoveServerColor\":\"onRemovePaletteColor\",\"toolFlags\":15,\"undoStack\":[\"Pencil\"],\"redoStack\":[],"
+            + "\"sprite\":{\"width\":2,\"height\":2,\"layers\":["
+            + "{\"name\":\"Layer 1\",\"visible\":1,\"data\":{\"2\":[[\"#0000ffff\",null],[null,null]]}},"
+            + "{\"name\":\"Layer 2\",\"visible\":1,\"data\":{\"2\":[[\"#00ff00ff\",null],[null,\"#ffffffff\"]]}}]}}";
+        string files = "\"driveFiles\":[{\"name\":\"cat\",\"extension\":\"PNG\",\"uid\":4,\"baseType\":\"/datum/computer_file/image\"}],\"diskFiles\":[],"
+            + "\"saveableTypes\":[{\"displayText\":\"NanoPaint Project (.NPNT)\",\"typepath\":\"/datum/computer_file/data/paint_project\",\"extension\":\"NPNT\"},"
+            + "{\"displayText\":\"PNG Image (.PNG)\",\"typepath\":\"/datum/computer_file/image\",\"extension\":\"PNG\"}],"
+            + "\"templateSizes\":{\"Small\":[24,24]},\"minSize\":1,\"maxSize\":64,\"diskInserted\":0,\"workspaceOpen\":1";
+        var (c, acts) = Context("NtosNanopaint", "{" + Header + "," + editor + "," + files + ",\"dialog\":null}");
+        UiNode tree = NtosNanopaint.Render(c);
+        UiPixels pixels = tree.Walk().Single(n => n.Key == "picture").Pixels;
+        Assert.Equal(0x00ff00ffu, pixels.Rgba[0]); // the second layer over the first
+        Assert.Equal(0xffffffffu, pixels.Rgba[3]);
+        Assert.Equal(0u, pixels.Rgba[1]);
+        tree.Walk().Single(n => n.Key == "picture").OnClickAt(1, 1); // the lower left cell: x 0, y 1 from the top
+        Assert.Equal("spriteEditorCommand", acts.Last().Action);
+        Assert.Contains("\"type\":\"pencil\"", acts.Last().Params);
+        Assert.Contains("\"points\":[[0,1]]", acts.Last().Params);
+        Assert.Contains("\"color\":\"#ff0000ff\"", acts.Last().Params);
+        tree.Walk().Single(n => n.Key == "undo" && n.Kind == UiKind.Button).OnClick();
+        Assert.Equal(("spriteEditorCommand", "{\"command\":\"undo\"}"), acts.Last());
+        tree.Walk().Where(n => n.Key == "eye").Last().OnClick();
+        Assert.Equal(("spriteEditorCommand", "{\"command\":\"toggleVisible\",\"layer\":2}"), acts.Last());
+        tree.Walk().Single(n => n.Key == "new" && n.Kind == UiKind.Button).OnClick();
+        Assert.Equal(("newDialog", (string)null), acts.Last());
+
+        var (newDialog, newActs) = Context("NtosNanopaint", "{" + Header + "," + editor + "," + files + ",\"dialog\":{\"type\":\"new\"}}");
+        NtosNanopaint.Render(newDialog).Walk().Single(n => n.Key == "template:Small").OnClick();
+        NtosNanopaint.Render(newDialog).Walk().Single(n => n.Key == "create").OnClick();
+        Assert.Equal(("new", "{\"width\":24,\"height\":24}"), newActs.Last());
+
+        var (open, openActs) = Context("NtosNanopaint", "{" + Header + "," + editor + "," + files + ",\"dialog\":{\"type\":\"select\",\"title\":\"Open File\",\"confirmText\":\"Open\",\"action\":\"open\"}}");
+        NtosNanopaint.Render(open).Walk().Single(n => n.Key == "file").OnClick();
+        NtosNanopaint.Render(open).Walk().Single(n => n.Key == "confirm" && n.Kind == UiKind.Button).OnClick();
+        Assert.Equal(("open", "{\"name\":\"cat\",\"uid\":4,\"onDisk\":false,\"typepath\":\"/datum/computer_file/image\"}"), openActs.Last());
+
+        var (error, errorActs) = Context("NtosNanopaint", "{" + Header + "," + editor + "," + files + ",\"dialog\":{\"type\":\"error\",\"message\":\"No name specified.\"}}");
+        Assert.Contains(NtosNanopaint.Render(error).Walk(), n => n.Text == "No name specified.");
+        NtosNanopaint.Render(error).Walk().Single(n => n.Key == "ok" && n.Kind == UiKind.Button).OnClick();
+        Assert.Equal(("closeDialog", (string)null), errorActs.Last());
+    }
+
+    [Fact]
     public void TheNotepadSavesItsTextAndOpensItsMenus()
     {
         var local = new TguiLocalState();

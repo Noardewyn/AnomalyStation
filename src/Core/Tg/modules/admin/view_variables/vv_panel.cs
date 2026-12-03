@@ -1,4 +1,4 @@
-// The port's own code (DV799): the server half of the client's View Variables window, which stands for the HTML page tg's
+// The port's own code (DV912): the server half of the client's View Variables window, which stands for the HTML page tg's
 // debug_variables builds (code/modules/admin/view_variables/view_variables.dm:9-349). Not a translation; it gathers what that page
 // shows with tg's procs (vv_get_header, vv_get_dropdown, can_vv_get, vv_get_var, debug_variable) and turns the window's clicks into
 // the href_list view_var_Topic reads (the page's links, __DEFINES/vv.dm:41-56).
@@ -14,7 +14,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 /// <summary>
-/// DEVIATION(DV799): one client's View Variables window of one datum or list (tgui interface "ViewVariables"). The rows are static
+/// DEVIATION(DV912): one client's View Variables window of one datum or list (tgui interface "ViewVariables"). The rows are static
 /// data, sent when the window opens and when something refreshes it (the Refresh button, an edit, vv_update_display); the flags
 /// (marked, tagged, var edited, deleted) are its data. The window closes when its datum is deleted.
 /// </summary>

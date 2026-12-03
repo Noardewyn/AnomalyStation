@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the screentip (gaps J4, D298): shoving with a shield.
+// The whole file (gaps J4, D298): shoving with a shield.
 
 // tg: code/datums/elements/disarm_attack.dm:2
 public partial class datum_element_disarm_attack : datum_element
@@ -25,15 +25,25 @@ public partial class datum_element_disarm_attack : datum_element
         RegisterSignal(item, COMSIG_ITEM_ATTACK_SECONDARY, nameof(secondary_attack));
         RegisterSignal(item, COMSIG_ATOM_EXAMINE, nameof(examine));
         item.item_flags = Dm.num(Dm.bitor(item.item_flags, ITEM_HAS_CONTEXTUAL_SCREENTIPS));
-        // COMSIG_ITEM_REQUESTING_CONTEXT_FOR_TARGET -> add_item_context: the screentip (a row)
+        RegisterSignal(item, COMSIG_ITEM_REQUESTING_CONTEXT_FOR_TARGET, nameof(add_item_context));
         return null;
     }
 
     // tg: code/datums/elements/disarm_attack.dm:15
     public override object Detach(datum target = null, params object[] __extra)
     {
-        UnregisterSignal(target, Dm.list(COMSIG_ATOM_EXAMINE, COMSIG_ITEM_ATTACK_SECONDARY));
+        UnregisterSignal(target, Dm.list(COMSIG_ATOM_EXAMINE, COMSIG_ITEM_ATTACK_SECONDARY, COMSIG_ITEM_REQUESTING_CONTEXT_FOR_TARGET));
         return base.Detach(target, __extra);
+    }
+
+    // tg: code/datums/elements/disarm_attack.dm:19
+    [SignalHandler]
+    public virtual object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (!isliving(target) || !Dm.truthy(can_disarm_attack(source, target as mob_living, user, FALSE)))
+            return NONE;
+        context[SCREENTIP_CONTEXT_RMB] = "Shove";
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/datums/elements/disarm_attack.dm:26

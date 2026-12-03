@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but suicide_act (the suicide verb) and examine (the ink level, D264), both live-partial.txt E14 (engineering E14).
+// The whole file (engineering E14).
 // The paint jobs themselves are the airlock's change_paintjob (airlock.dm:1497) and the closet's (closets.dm:699). The var block is
 // generated.
 
@@ -66,7 +66,61 @@ public partial class obj_item_airlock_painter : obj_item
             return TRUE;
     }
 
-    // tg: code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73  suicide_act: live-partial (the suicide verb).
+    // tg: code/game/objects/items/tools/engineering/painter/airlock_painter.dm:73
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        obj_item_organ_lungs L = user.get_organ_slot(ORGAN_SLOT_LUNGS) as obj_item_organ_lungs;
+
+        if (Dm.truthy(can_use(user)) && L != null)
+        {
+            user.visible_message(span_suicide(I18n.T("[] is inhaling toner from []! It looks like [] trying to commit suicide!", user, this, user.p_theyre())));
+            // tg calls the item's generic use() here, not use_paint(): the toner is not spent; kept as tg has it.
+            await use(user);
+
+            // Once you've inhaled the toner, you throw up your lungs
+            // and then die.
+
+            // Find out if there is an open turf in front of us,
+            // and if not, pick the turf we are standing on.
+            turf T = get_step(get_turf(this), user.dir);
+            if (!isopenturf(T))
+                T = get_turf(this);
+
+            // they managed to lose their lungs between then and
+            // now. Good job.
+            if (!Dm.truthy(L))
+                return OXYLOSS;
+
+            await L.Remove(user as mob_living_carbon);
+
+            // make some colorful reagent, and apply it to the lungs
+            L.create_reagents(10);
+            await ((datum_reagents)L.reagents).add_reagent(typeof(datum_reagent_colorful_reagent), 10);
+            await ((datum_reagents)L.reagents).expose(L, TOUCH, 1);
+
+            // TODO maybe add some colorful vomit?
+
+            user.visible_message(span_suicide(I18n.T("[] vomits out [] []!", user, user.p_their(), L)));
+            playsound(user.loc, Dm.resource("sound/effects/splat.ogg"), 50, TRUE);
+
+            await L.forceMove(T);
+
+            return Dm.bitor(TOXLOSS, OXYLOSS);
+        }
+        else if (Dm.truthy(can_use(user)) && L == null)
+        {
+            user.visible_message(span_suicide(I18n.T("[] is spraying toner on []self from []! It looks like [] trying to commit suicide.", user, user.p_them(), this, user.p_theyre())));
+            await ((datum_reagents)user.reagents).add_reagent(typeof(datum_reagent_colorful_reagent), 1);
+            await ((datum_reagents)user.reagents).expose(user, TOUCH, 1);
+            return TOXLOSS;
+        }
+        else
+        {
+            user.visible_message(span_suicide(I18n.T("[] is trying to inhale toner from []! It might be a suicide attempt if [] had any toner.", user, this, this)));
+            return SHAME;
+        }
+    }
+
     // tg: code/game/objects/items/tools/engineering/painter/airlock_painter.dm:120
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {

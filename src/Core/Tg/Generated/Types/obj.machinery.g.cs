@@ -2222,9 +2222,9 @@ public partial class obj_machinery_flasher_portable
     }
 }
 
-// tg: code/game/machinery/flatpacker.dm:5
-[DmPath("/obj/machinery/flatpacker"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_flatpacker : obj_machinery
+// tg: code/game/machinery/flatpacker.dm:5 (the var block of a hand-written class)
+[DmPath("/obj/machinery/flatpacker")]
+public partial class obj_machinery_flatpacker
 {
     public float? busy = 0; // tg: code/game/machinery/flatpacker.dm:15
     public float creation_efficiency = 2; // tg: code/game/machinery/flatpacker.dm:17
@@ -3491,9 +3491,9 @@ public partial class obj_machinery_navbeacon
     }
 }
 
-// tg: code/game/machinery/nebula_shielding.dm:3
-[DmPath("/obj/machinery/nebula_shielding"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_nebula_shielding : obj_machinery
+// tg: code/game/machinery/nebula_shielding.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/machinery/nebula_shielding")]
+public partial class obj_machinery_nebula_shielding
 {
     public object shielding_strength; // tg: code/game/machinery/nebula_shielding.dm:12
     public Type nebula_type; // tg: code/game/machinery/nebula_shielding.dm:14
@@ -3510,9 +3510,9 @@ public partial class obj_machinery_nebula_shielding : obj_machinery
     }
 }
 
-// tg: code/game/machinery/nebula_shielding.dm:56
-[DmPath("/obj/machinery/nebula_shielding/emergency"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_nebula_shielding_emergency : obj_machinery_nebula_shielding
+// tg: code/game/machinery/nebula_shielding.dm:56 (the var block of a hand-written class)
+[DmPath("/obj/machinery/nebula_shielding/emergency")]
+public partial class obj_machinery_nebula_shielding_emergency
 {
     public float detonate_in = 6000; // tg: code/game/machinery/nebula_shielding.dm:61
 
@@ -3525,9 +3525,9 @@ public partial class obj_machinery_nebula_shielding_emergency : obj_machinery_ne
     }
 }
 
-// tg: code/game/machinery/nebula_shielding.dm:117
-[DmPath("/obj/machinery/nebula_shielding/emergency/radiation"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_nebula_shielding_emergency_radiation : obj_machinery_nebula_shielding_emergency
+// tg: code/game/machinery/nebula_shielding.dm:117 (the var block of a hand-written class)
+[DmPath("/obj/machinery/nebula_shielding/emergency/radiation")]
+public partial class obj_machinery_nebula_shielding_emergency_radiation
 {
     // tg: code/game/machinery/nebula_shielding.dm:117
     public obj_machinery_nebula_shielding_emergency_radiation()
@@ -3541,9 +3541,9 @@ public partial class obj_machinery_nebula_shielding_emergency_radiation : obj_ma
     }
 }
 
-// tg: code/game/machinery/nebula_shielding.dm:86
-[DmPath("/obj/machinery/nebula_shielding/radiation"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_nebula_shielding_radiation : obj_machinery_nebula_shielding
+// tg: code/game/machinery/nebula_shielding.dm:86 (the var block of a hand-written class)
+[DmPath("/obj/machinery/nebula_shielding/radiation")]
+public partial class obj_machinery_nebula_shielding_radiation
 {
     // tg: code/game/machinery/nebula_shielding.dm:86
     public obj_machinery_nebula_shielding_radiation()
@@ -4251,9 +4251,9 @@ public partial class obj_machinery_shieldwall
     }
 }
 
-// tg: code/game/machinery/sleepers.dm:2
-[DmPath("/obj/machinery/sleeper"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_sleeper : obj_machinery
+// tg: code/game/machinery/sleepers.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/machinery/sleeper")]
+public partial class obj_machinery_sleeper
 {
     public float efficiency = 1; // tg: code/game/machinery/sleepers.dm:17
     public float min_health = -25; // tg: code/game/machinery/sleepers.dm:19
@@ -4291,7 +4291,7 @@ public partial class obj_machinery_sleeper : obj_machinery
 }
 
 // tg: code/game/machinery/sleepers.dm:297
-[DmPath("/obj/machinery/sleeper/syndie"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/sleeper/syndie"), DmGeneratedOnly]
 public partial class obj_machinery_sleeper_syndie : obj_machinery_sleeper
 {
     // tg: code/game/machinery/sleepers.dm:297
@@ -4307,7 +4307,7 @@ public partial class obj_machinery_sleeper_syndie : obj_machinery_sleeper
 }
 
 // tg: code/game/machinery/sleepers.dm:306
-[DmPath("/obj/machinery/sleeper/syndie/fullupgrade"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/sleeper/syndie/fullupgrade"), DmGeneratedOnly]
 public partial class obj_machinery_sleeper_syndie_fullupgrade : obj_machinery_sleeper_syndie
 {
     // tg: code/game/machinery/sleepers.dm:306
@@ -4319,7 +4319,7 @@ public partial class obj_machinery_sleeper_syndie_fullupgrade : obj_machinery_sl
 }
 
 // tg: code/game/machinery/sleepers.dm:311
-[DmPath("/obj/machinery/sleeper/syndie/fullupgrade/nt"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/sleeper/syndie/fullupgrade/nt"), DmGeneratedOnly]
 public partial class obj_machinery_sleeper_syndie_fullupgrade_nt : obj_machinery_sleeper_syndie_fullupgrade
 {
     // tg: code/game/machinery/sleepers.dm:311
@@ -4333,7 +4333,7 @@ public partial class obj_machinery_sleeper_syndie_fullupgrade_nt : obj_machinery
 }
 
 // tg: code/game/machinery/sleepers.dm:317
-[DmPath("/obj/machinery/sleeper/self_control"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/sleeper/self_control"), DmGeneratedOnly]
 public partial class obj_machinery_sleeper_self_control : obj_machinery_sleeper
 {
     // tg: code/game/machinery/sleepers.dm:317
@@ -4344,7 +4344,7 @@ public partial class obj_machinery_sleeper_self_control : obj_machinery_sleeper
 }
 
 // tg: code/game/machinery/sleepers.dm:320
-[DmPath("/obj/machinery/sleeper/old"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/sleeper/old"), DmGeneratedOnly]
 public partial class obj_machinery_sleeper_old : obj_machinery_sleeper
 {
     // tg: code/game/machinery/sleepers.dm:320
@@ -4355,9 +4355,9 @@ public partial class obj_machinery_sleeper_old : obj_machinery_sleeper
     }
 }
 
-// tg: code/game/machinery/sleepers.dm:324
-[DmPath("/obj/machinery/sleeper/party"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_sleeper_party : obj_machinery_sleeper
+// tg: code/game/machinery/sleepers.dm:324 (the var block of a hand-written class)
+[DmPath("/obj/machinery/sleeper/party")]
+public partial class obj_machinery_sleeper_party
 {
     public DmList spray_chems; // tg: code/game/machinery/sleepers.dm:353
 
@@ -4384,7 +4384,7 @@ public partial class obj_machinery_sleeper_party : obj_machinery_sleeper
 }
 
 // tg: code/modules/mining/equipment/survival_pod.dm:192 (the var block of a hand-written class)
-[DmPath("/obj/machinery/sleeper/survival_pod"), DmInert]
+[DmPath("/obj/machinery/sleeper/survival_pod")]
 public partial class obj_machinery_sleeper_survival_pod
 {
     // tg: code/modules/mining/equipment/survival_pod.dm:192
@@ -10267,7 +10267,7 @@ public partial class obj_machinery_portable_atmospherics_canister
     public float release_pressure = 101.325f; // tg: code/modules/atmospherics/machinery/portable/canister.dm:34
     public image window; // tg: code/modules/atmospherics/machinery/portable/canister.dm:36
     public float shielding_powered = 0; // tg: code/modules/atmospherics/machinery/portable/canister.dm:38
-    public Type internal_cell; // tg: code/modules/atmospherics/machinery/portable/canister.dm:40
+    public obj_item_stock_parts_power_store internal_cell; // tg: code/modules/atmospherics/machinery/portable/canister.dm:40
     public object current_pressure_state; // tg: code/modules/atmospherics/machinery/portable/canister.dm:42
 
     // tg: code/modules/atmospherics/machinery/portable/canister.dm:7
@@ -16545,9 +16545,9 @@ public partial class obj_machinery_mecha_part_fabricator_maint : obj_machinery_m
     }
 }
 
-// tg: code/modules/vending/mail.dm:8
-[DmPath("/obj/machinery/mailsorter"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_mailsorter : obj_machinery
+// tg: code/modules/vending/mail.dm:8 (the var block of a hand-written class)
+[DmPath("/obj/machinery/mailsorter")]
+public partial class obj_machinery_mailsorter
 {
     public string light_mask = "mailsorter-light-mask"; // tg: code/modules/vending/mail.dm:19
     public string panel_type = "panel"; // tg: code/modules/vending/mail.dm:20

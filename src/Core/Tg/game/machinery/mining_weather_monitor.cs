@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 // its cable's idle power before the machines process and then shows its on or off overlay, keeps the weather anomaly core put into it
 // and, with one, opens tg's AnomalousWeatherTower window: the core's charges, the weather it could summon, the weather on its level to
 // clear (gaps E2a: SSweather summons, lists and winds down the weather, with the summon's ghost notice and logs).
-// Not here: its GPS (the GPS component, mining's row) and the emissive overlays (DEVIATION DV12). The var blocks are generated.
+// Not here: the emissive overlays (DEVIATION DV12). The var blocks are generated.
 
 /// Wall mounted mining weather tracker
 // tg: code/game/machinery/mining_weather_monitor.dm:2
@@ -76,8 +76,7 @@ public partial class obj_machinery_power_weather_tower : obj_machinery_power
         string z_key = Dm.text("[]", z);
         GLOB.weather_towers[z_key] ??= Dm.list(); // LAZYADD(GLOB.weather_towers["[src.z]"], src)
         Dm.append((DmList)GLOB.weather_towers[z_key], this);
-        // AddComponent(/datum/component/gps, "Radar Tower")
-        Dm.Deferred("code/game/machinery/mining_weather_monitor.dm:77", "Initialize: AddComponent(/datum/component/gps, \"Radar Tower\"): the GPS (mining, not ported)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_gps), "Radar Tower"));
         return dot;
     }
 

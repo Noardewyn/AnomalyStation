@@ -1324,9 +1324,9 @@ public partial class obj_structure_alien_weeds_creature : obj_structure_alien_we
     }
 }
 
-// tg: code/game/objects/items/crab17.dm:41
-[DmPath("/obj/structure/checkoutmachine"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_checkoutmachine : obj_structure
+// tg: code/game/objects/items/crab17.dm:41 (the var block of a hand-written class)
+[DmPath("/obj/structure/checkoutmachine")]
+public partial class obj_structure_checkoutmachine
 {
     public DmList accounts_to_rob; // tg: code/game/objects/items/crab17.dm:52
     public datum_weakref bogdanoff; // tg: code/game/objects/items/crab17.dm:54
@@ -9668,9 +9668,9 @@ public partial class obj_structure_showcase_machinery_tv : obj_structure_showcas
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:753
-[DmPath("/obj/structure/showcase/machinery/tv/broken"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_showcase_machinery_tv_broken : obj_structure_showcase_machinery_tv
+// tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:753 (the var block of a hand-written class)
+[DmPath("/obj/structure/showcase/machinery/tv/broken")]
+public partial class obj_structure_showcase_machinery_tv_broken
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/hilbertshotel.dm:753
     public obj_structure_showcase_machinery_tv_broken()
@@ -14830,9 +14830,9 @@ public partial class obj_structure_pitgrate_hidden : obj_structure_pitgrate
     }
 }
 
-// tg: code/modules/awaymissions/signpost.dm:2
-[DmPath("/obj/structure/signpost"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_signpost : obj_structure
+// tg: code/modules/awaymissions/signpost.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/signpost")]
+public partial class obj_structure_signpost
 {
     public float teleports = 0; // tg: code/modules/awaymissions/signpost.dm:10
     public object question; // tg: code/modules/awaymissions/signpost.dm:12
@@ -14851,7 +14851,7 @@ public partial class obj_structure_signpost : obj_structure
 }
 
 // tg: code/modules/awaymissions/signpost.dm:29
-[DmPath("/obj/structure/signpost/salvation"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/signpost/salvation"), DmGeneratedOnly]
 public partial class obj_structure_signpost_salvation : obj_structure_signpost
 {
     // tg: code/modules/awaymissions/signpost.dm:29
@@ -14864,9 +14864,9 @@ public partial class obj_structure_signpost_salvation : obj_structure_signpost
     }
 }
 
-// tg: code/modules/awaymissions/signpost.dm:35
-[DmPath("/obj/structure/signpost/void"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_signpost_void : obj_structure_signpost
+// tg: code/modules/awaymissions/signpost.dm:35 (the var block of a hand-written class)
+[DmPath("/obj/structure/signpost/void")]
+public partial class obj_structure_signpost_void
 {
     public float? range = 2; // tg: code/modules/awaymissions/signpost.dm:39
     public float? power = 0.8f; // tg: code/modules/awaymissions/signpost.dm:41
@@ -16115,9 +16115,9 @@ public partial class obj_structure_stone_tile_burnt : obj_structure_stone_tile
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:43
-[DmPath("/obj/structure/meateor_fluff"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_meateor_fluff : obj_structure
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:43 (the var block of a hand-written class)
+[DmPath("/obj/structure/meateor_fluff")]
+public partial class obj_structure_meateor_fluff
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:43
     public obj_structure_meateor_fluff()
@@ -16144,9 +16144,9 @@ public partial class obj_structure_meateor_fluff_flesh_pod : obj_structure_meate
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:121
-[DmPath("/obj/structure/meateor_fluff/flesh_pod_open"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_meateor_fluff_flesh_pod_open : obj_structure_meateor_fluff
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:121 (the var block of a hand-written class)
+[DmPath("/obj/structure/meateor_fluff/flesh_pod_open")]
+public partial class obj_structure_meateor_fluff_flesh_pod_open
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:121
     public obj_structure_meateor_fluff_flesh_pod_open()
@@ -16158,9 +16158,9 @@ public partial class obj_structure_meateor_fluff_flesh_pod_open : obj_structure_
     }
 }
 
-// tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:132
-[DmPath("/obj/structure/meateor_fluff/abandoned_headcrab_egg"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_meateor_fluff_abandoned_headcrab_egg : obj_structure_meateor_fluff
+// tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:132 (the var block of a hand-written class)
+[DmPath("/obj/structure/meateor_fluff/abandoned_headcrab_egg")]
+public partial class obj_structure_meateor_fluff_abandoned_headcrab_egg
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/meateor.dm:132
     public obj_structure_meateor_fluff_abandoned_headcrab_egg()
@@ -16172,9 +16172,9 @@ public partial class obj_structure_meateor_fluff_abandoned_headcrab_egg : obj_st
     }
 }
 
-// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_eyeball.dm:9
-[DmPath("/obj/structure/meateor_fluff/eyeball"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_meateor_fluff_eyeball : obj_structure_meateor_fluff
+// tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_eyeball.dm:9 (the var block of a hand-written class)
+[DmPath("/obj/structure/meateor_fluff/eyeball")]
+public partial class obj_structure_meateor_fluff_eyeball
 {
     // tg: code/modules/mob/living/basic/space_fauna/meteor_heart/meteor_eyeball.dm:9
     public obj_structure_meateor_fluff_eyeball()
@@ -16645,9 +16645,9 @@ public partial class obj_structure_trader_sign_mrbones : obj_structure_trader_si
     }
 }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:465
-[DmPath("/obj/structure/gel_cocoon"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_gel_cocoon : obj_structure
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:465 (the var block of a hand-written class)
+[DmPath("/obj/structure/gel_cocoon")]
+public partial class obj_structure_gel_cocoon
 {
     public mob_living_carbon inhabitant; // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:470
 

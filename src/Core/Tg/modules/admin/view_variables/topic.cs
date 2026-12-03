@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The href_list comes from the client's View Variables window (datum_vv_panel.ui_act, DV799). Deferred: the component and
+// The href_list comes from the client's View Variables window (datum_vv_panel.ui_act, DV912). Deferred: the component and
 // element links and Call Proc need the proc call's argument prompt (callproc, AD13).
 
 public partial class client

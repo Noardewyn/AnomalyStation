@@ -556,9 +556,8 @@ public partial class mob_living : mob
             await adjust_fire_loss(shock_damage);
             if (Dm.gt(get_fire_loss(), 100))
             {
-                // add_shared_particles(/particles/smoke/burning) and its removal in 10 seconds (shared_particle_holder.dm:47):
-                // particles are a client visual of a later milestone (M10+)
-                Dm.Deferred("code/modules/mob/living/living_defense.dm:631", "electrocute_act: the burning smoke particles of a badly burnt mob (particles, M10+)");
+                add_shared_particles(typeof(particles_smoke_burning));
+                _addtimer(Dm.@new<datum_callback>(this, nameof(remove_shared_particles), typeof(particles_smoke_burning)), 10 * SECONDS, file: "code/modules/mob/living/living_defense.dm", line: 632);
             }
         }
         else
@@ -672,7 +671,16 @@ public partial class mob_living : mob
     // tg: code/modules/mob/living/living_defense.dm:759
     public virtual async DmTask do_slap_animation(atom slapped = null)
     {
-        Dm.NotTranslated("code/modules/mob/living/living_defense.dm:759", "do_slap_animation: not in M2 (M4a attacks, M5 ex_act, M10+ grabs)");
+        await do_attack_animation(slapped, no_effect: TRUE);
+        mutable_appearance glove_appearance = mutable_appearance(Dm.resource("icons/effects/effects.dmi"), "slapglove") as mutable_appearance;
+        glove_appearance.pixel_z = 10; // should line up with head
+        glove_appearance.pixel_w = 10;
+        atom_movable_flick_visual glove = slapped.flick_overlay_view(glove_appearance, 1 * SECONDS) as atom_movable_flick_visual;
+
+        // And animate the attack!
+        animate(glove, Dm.named("alpha", 175), Dm.named("transform", Dm.mul(Dm.matrix(), 0.75f)), Dm.named("pixel_x", 0), Dm.named("pixel_y", 10), Dm.named("pixel_z", 0), Dm.named("time", 3));
+        animate(Dm.named("time", 1));
+        animate(Dm.named("alpha", 0), Dm.named("time", 3), Dm.named("easing", Dm.bitor(CIRCULAR_EASING, EASE_OUT)));
     }
 
     /** Handles exposing a mob to reagents.

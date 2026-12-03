@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (gaps package C4): the instrument itself stays inert (a row).
+// The whole file (gaps package C4).
 
 // tg: code/datums/ai/basic_mobs/targeting_strategies/playable_synthesizer.dm:2
 public partial class datum_targeting_strategy_playable_synthesizer : datum_targeting_strategy
@@ -25,10 +25,6 @@ public partial class datum_targeting_strategy_playable_synthesizer : datum_targe
             return FALSE;
 
         if (!isturf(target.loc))
-            return FALSE;
-
-        // shortcut: instruments and their songs are inert, so the mouse's tree must not walk to one and block on the inert leaves; drop this line when instruments are live.
-        if ((target as obj_item_instrument).song == null)
             return FALSE;
 
         return can_see(living_mob, target, Dm.num(vision_range));

@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // M7x slice D: the WT-550 autorifle (:66-91) and the NT BR-38 battle rifle (:342-470), the two automatic guns of the station set. Syndicate
 // N2a (D316): the operatives' C-20r, smartgun, M-90gl and L6 SAW. The Saber SMG's full auto (the owner, 2026-11-12) is at the end of the file;
 // the others keep generated var blocks (docs/ai/specs/not-translated.md section 49). The var blocks are generated
-// (D111). The seclight and bayonet points are live-partial rows; the lore text is the examine lore element (D291). Syndicate G4c: the
+// (D111). The C-20r and the WT-550 take a bayonet (bayonet_attachable); the lore text is the examine lore element (D291). Syndicate G4c: the
 // Thompson's automatic fire (:210, the monkey gun case's Typewriter).
 
 // tg: code/modules/projectiles/guns/ballistic/automatic.dm:66
@@ -29,7 +29,7 @@ public partial class obj_item_gun_ballistic_automatic_wt550 : obj_item_gun_balli
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:89
     public override async DmTask add_bayonet_point()
     {
-        Dm.Deferred("code/modules/projectiles/guns/ballistic/automatic.dm:90", "add_bayonet_point: AddComponent(/datum/component/bayonet_attachable, ...), the bayonet mount (M10+)");
+        await AddComponent(typeof(datum_component_bayonet_attachable), Dm.named("offset_x", 25), Dm.named("offset_y", 12));
     }
 }
 
@@ -39,7 +39,7 @@ public partial class obj_item_gun_ballistic_automatic_c20r : obj_item_gun_ballis
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:51
     public override async DmTask add_bayonet_point()
     {
-        Dm.Deferred("code/modules/projectiles/guns/ballistic/automatic.dm:52", "add_bayonet_point: AddComponent(/datum/component/bayonet_attachable, ...), the bayonet mount (M10+)");
+        await AddComponent(typeof(datum_component_bayonet_attachable), Dm.named("offset_x", 26), Dm.named("offset_y", 12));
     }
 
     // tg: code/modules/projectiles/guns/ballistic/automatic.dm:54

@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The screentip context (add_context) is a live-partial stub, as every machine's (D264). The departmental variants are data (their
-// var blocks are generated).
+// The departmental variants are data (their var blocks are generated).
 
 /// Basic machine used to paint PDAs and re-trim ID cards.
 // tg: code/game/machinery/PDApainter.dm:2
@@ -45,7 +44,7 @@ public partial class obj_machinery_pdapainter : obj_machinery
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/machinery/PDApainter.dm:40", "Initialize: register_context(): screentip contexts (M10+)");
+        register_context();
 
         if (!Dm.truthy(target_dept))
         {
@@ -143,7 +142,43 @@ public partial class obj_machinery_pdapainter : obj_machinery
         return dot;
     }
 
-    // tg: code/game/machinery/PDApainter.dm:100  add_context: live-partial (the screentips, D264).
+    // tg: code/game/machinery/PDApainter.dm:100
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Open UI";
+            if (stored_pda != null)
+                context[SCREENTIP_CONTEXT_RMB] = "Eject PDA";
+            else if (stored_id_card != null)
+                context[SCREENTIP_CONTEXT_RMB] = "Eject ID";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (istype(held_item, typeof(obj_item_modular_computer_pda)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] PDA", stored_pda != null ? "Swap" : "Insert");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        if (isidcard(held_item))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] ID", stored_id_card != null ? "Swap" : "Insert");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        object sw = held_item.tool_behaviour;
+        if (Dm.eq(sw, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(sw, TOOL_WELDER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Repair";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
+    }
 
     // tg: code/game/machinery/PDApainter.dm:125
     public override async DmTask<object> wrench_act(mob_living user = null, obj_item tool = null)

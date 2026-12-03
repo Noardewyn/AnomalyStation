@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (D358). ADMIN_VERB(x, ...) defines /datum/admin_verb/x (its vars: the generated var blocks) and its body
+// The whole file (D362). ADMIN_VERB(x, ...) defines /datum/admin_verb/x (its vars: the generated var blocks) and its body
 // /datum/admin_verb/x/__avd_do_verb(client/user, list/structured_args); each translated verb overrides __avd_do_verb in a partial
 // beside the translation of its tg file. The /client/proc/__avd_x verb proc that the macro also defines only hands itself to
 // SSadmin_verbs.dynamic_invoke_verb; the port's client invokes the verb datum directly (the Admin Verb Panel, the console's

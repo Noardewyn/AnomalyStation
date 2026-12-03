@@ -115,14 +115,15 @@ public partial class datum_controller_subsystem_mobs : datum_controller_subsyste
     // tg: code/controllers/subsystem/mobs.dm:47
     public virtual void register_relic_mob(mob_living spawned = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/mobs.dm:47", "register_relic_mob: not in M2 (relic mobs, the cargo bounty of mob types, a later milestone)");
+        Dm.combine(ref relicmobs, spawned);
+        RegisterSignal(spawned, COMSIG_QDELETING, nameof(relic_mob_deleted));
     }
 
     // tg: code/controllers/subsystem/mobs.dm:51
     [SignalHandler]
     public virtual void relic_mob_deleted(mob_living source = null)
     {
-        Dm.NotTranslated("code/controllers/subsystem/mobs.dm:51", "relic_mob_deleted: not in M2 (relic mobs)");
+        Dm.remove(ref relicmobs, source);
     }
 }
 

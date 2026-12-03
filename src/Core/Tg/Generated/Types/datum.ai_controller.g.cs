@@ -3875,9 +3875,9 @@ public partial class datum_ai_controller_basic_controller_mothroach : datum_ai_c
     }
 }
 
-// tg: code/datums/ai/cursed/cursed_controller.dm:9
-[DmPath("/datum/ai_controller/cursed"), DmGeneratedOnly, DmInert]
-public partial class datum_ai_controller_cursed : datum_ai_controller
+// tg: code/datums/ai/cursed/cursed_controller.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/ai_controller/cursed")]
+public partial class datum_ai_controller_cursed
 {
     // tg: code/datums/ai/cursed/cursed_controller.dm:9
     public datum_ai_controller_cursed()

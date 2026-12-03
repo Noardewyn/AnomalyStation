@@ -80,7 +80,7 @@ public partial class MapRenderer
         if (HiddenOverlay(record, out TableRef overlay))
             return overlay;
         TableRef appearance = record.Entity.State.Appearance;
-        if (_stripper == null || !_stripper.HasHidden(appearance) || !DrawnIn3D(record))
+        if (_stripper == null || !_stripper.HasHidden(appearance) || !(DrawnIn3D(record) || HasGasOverlay(record)))
             return appearance;
         return _stripper.Strip(appearance);
     }

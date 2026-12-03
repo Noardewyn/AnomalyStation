@@ -9,10 +9,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the claymore itself (:1-52) translated, by gaps DE1 (D333) for religion.dm's weak and ceremonial claymores: its alt
-// sharpness (a stab), its butchering and its block that a projectile, a leap or an overwhelming attack passes; so the carrot, the
-// shortsword and the gladius, which only set vars, are live too. The cutlass and the highlander claymore, which have procs of their
-// own, stay inert and come with the melee leftovers (PORT-CHECKLIST section 8). The var block is generated (D111).
+// PARTIAL: the claymore itself (:1-52), for religion.dm's weak and ceremonial claymores: its alt sharpness (a stab), its butchering
+// and its block that a projectile, a leap or an overwhelming attack passes; so the carrot, the shortsword and the gladius, which only
+// set vars, are live too. The cutlass (:55-79), whose closed guard can be cuffed to a wrist, and its old kind. The highlander
+// claymore, which waits for its admin event, stays inert (not-translated.md section 206). The var block is generated (D111).
 
 // tg: code/game/objects/items/weaponry/melee/claymore.dm:1
 public partial class obj_item_claymore : obj_item
@@ -55,5 +55,18 @@ public partial class obj_item_claymore : obj_item
         if (attack_type == PROJECTILE_ATTACK || attack_type == LEAP_ATTACK || attack_type == OVERWHELMING_ATTACK)
             final_block_chance = 0; //Don't bring a sword to a gunfight, and also you aren't going to really block someone full body tackling you with a sword. Or a road roller, if one happened to hit you.
         return await base.hit_reaction(owner, hitby, attack_text, final_block_chance, damage, attack_type, damage_type);
+    }
+}
+
+//statistically similar to e-cutlasses
+// tg: code/game/objects/items/weaponry/melee/claymore.dm:55
+public partial class obj_item_claymore_cutlass : obj_item_claymore
+{
+    // tg: code/game/objects/items/weaponry/melee/claymore.dm:68
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(AddElement(typeof(datum_element_cuffable_item))); //closed sword guard
+        return dot;
     }
 }

@@ -58,9 +58,7 @@ public static partial class GlobalProcs
         if (Dm.length(buttons) > 3)
         {
             // log_tgui(user, "Error: TGUI Alert initiated with too many buttons. Use a list.", "TguiAlert"): the tgui log (M10)
-            // return tgui_input_list(user, message, title, buttons, timeout=timeout)
-            Dm.Deferred("code/modules/tgui_input/alert.dm:30", "tgui_alert: more than 3 buttons fall back to tgui_input_list (the list input window, not translated yet)");
-            return null;
+            return await tgui_input_list(user, message, title, buttons as DmList, timeout: timeout);
         }
         // Client does NOT have tgui_input on: Returns regular input
         // if(!user.client.prefs.read_preference(/datum/preference/toggle/tgui_input)): GAP(lead), the preference's default (TRUE).

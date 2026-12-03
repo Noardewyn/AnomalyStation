@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M8 slice C: the whole file but the suicides (the cyborgs' self-filling sprays since silicons SI2): the spray
+// M8 slice C: the whole file (the suicides since; the cyborgs' self-filling sprays since silicons SI2): the spray
 // bottle (refilling from a tank, the puff and its stream mode, the range from the reagents' weight, the Empty verb's body),
 // the space cleaner, the pepper spray, the hercuri spray, the water flower, the chem sprayers, the syndicate spray.
 // The medical spray's reskins. Deferred leaf: the sprayer's attack log line (M10). The var blocks are generated.
@@ -237,6 +237,46 @@ public partial class obj_item_reagent_containers_spray : obj_item_reagent_contai
             spray_range = Dm.num(Dm.initial(this, (obj_item_reagent_containers_spray p) => p.spray_range));
         if (stream_mode == 0)
             current_range = spray_range;
+    }
+}
+
+// tg: code/modules/reagents/reagent_containers/spray.dm:184
+public partial class obj_item_reagent_containers_spray_cleaner : obj_item_reagent_containers_spray
+{
+    // tg: code/modules/reagents/reagent_containers/spray.dm:193
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] is putting the nozzle of \\the [] in [] mouth. It looks like [] trying to commit suicide!", user, this, user.p_their(), user.p_theyre())));
+        if (Dm.truthy(await do_after(user, 3 * SECONDS, user)))
+        {
+            if (Dm.num(((datum_reagents)reagents).total_volume) >= Dm.num(amount_per_transfer_from_this)) //if not empty
+            {
+                user.visible_message(span_suicide(I18n.T("[] pulls the trigger!", user)));
+                await spray(user, user);
+                return BRUTELOSS;
+            }
+            else
+            {
+                user.visible_message(span_suicide(I18n.T("[] pulls the trigger...but \\the [] is empty!", user, this)));
+                return SHAME;
+            }
+        }
+        else
+        {
+            user.visible_message(span_suicide(I18n.T("[] decided life was worth living.", user)));
+            return MANUAL_SUICIDE_NONLETHAL;
+        }
+    }
+}
+
+// tg: code/modules/reagents/reagent_containers/spray.dm:216
+public partial class obj_item_reagent_containers_spray_pepper : obj_item_reagent_containers_spray
+{
+    // tg: code/modules/reagents/reagent_containers/spray.dm:235
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] begins huffing \\the []! It looks like [] getting a dirty high!", user, this, user.p_theyre())));
+        return OXYLOSS;
     }
 }
 

@@ -12,9 +12,9 @@ namespace Anomaly.Core.Tg;
 // M7x slice C: the Makarov pistol's contraband (a clown pin in one in ten, unremovable) and suppressed kinds and the contraband Desert
 // Eagle; syndicate G4c: the M1911's lore and the CH1M911; syndicate N1: the Ansem's lore (the operatives' sidearm); gaps GU1 (D333): the
 // Regal Condor's lore, the stickman's flat gun that slips away, the doohickey (the Liberator: its barrel screwed on and off, the double
-// damage up close and at gunpoint, the self-destruction with its shrapnel). Left (docs/ai/specs/not-translated.md section 215): the Ansem/SC
-// with its underbarrel disruptor (pistol.dm:74, a traitor kit, D333). The var blocks are generated (D111); the automatic base
-// (automatic.dm:1) has no procs.
+// damage up close and at gunpoint, the self-destruction with its shrapnel); the Ansem/SC of the traitor kit, whose right click fires its
+// underbarrel SC/FISHER and whose blows and throws disrupt lights as the standalone one's do. The var blocks are generated (D111); the
+// automatic base (automatic.dm:1) has no procs.
 
 // tg: code/modules/projectiles/guns/ballistic/pistol.dm:36
 public partial class obj_item_gun_ballistic_automatic_pistol_contraband : obj_item_gun_ballistic_automatic_pistol
@@ -56,6 +56,65 @@ public partial class obj_item_gun_ballistic_automatic_pistol_clandestine : obj_i
     {
         await AddElement(typeof(datum_element_examine_lore),
             Dm.named("lore", I18n.T("Manufactured by Scarborough Arms, the Ansem is regarded as one of the best sidearms on the market. Minimal recoil combined with high stopping power makes it a favourite amongst soldiers of fortune across known space.<br> <br>The ease of concealment due to the weapon's sleek profile has given it a well-earned reputation as the 'smuggler's gun of course'. While space pirate bands tend to favour the HDS-1 created by Nanotrasen due to their low maintenance cost, the Ansem has seen plenty of use by mercernaries, hitmen and espionage agents. Dozens of seized Ansem pistols line evidence lockups across the Spinward. Many with extremely long and bloodied histories from years of service amongst underground criminal elements.")));
+    }
+}
+
+// tg: code/modules/projectiles/guns/ballistic/pistol.dm:74
+public partial class obj_item_gun_ballistic_automatic_pistol_clandestine_fisher : obj_item_gun_ballistic_automatic_pistol_clandestine
+{
+    // tg: code/modules/projectiles/guns/ballistic/pistol.dm:85
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        underbarrel = Dm.@new<obj_item_gun_energy_recharge_fisher>(this);
+        return dot;
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/pistol.dm:89
+    public override async DmTask add_deep_lore()
+    {
+        await AddElement(typeof(datum_element_examine_lore),
+            Dm.named("lore", I18n.T("The Ansem/SC is a Scarborough Arms overhaul suite for their own Ansem handgun, designed for special operators who operate operationally, especially against people who like using lightbulbs.<br><br>The slide is chopped down, with the front half of the handgun featuring a monolithic integral suppressor built around the barrel, and a compact kinetic light disruptor mounted underneath the barrel assembly. The integral suppressor is engineered to not affect ballistic performance nor affect the concealability of the handgun, leading to a surprisingly robust firearm.<br><br>Scarborough Arms has never actually addressed allegations of their involvement with the modification and/or manufacture of the SC/FISHER or similar disruptor weapons. Prospective operators are reminded that kinetic light disruptors do not actually physically harm targets.<br><br>Caveat emptor.")));
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/pistol.dm:104
+    public override object Destroy(float? force = null)
+    {
+        QDEL_NULL(ref underbarrel);
+        return base.Destroy(force);
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/pistol.dm:108
+    public override async DmTask<object> try_fire_gun(atom target = null, mob_living user = null, object @params = null)
+    {
+        if (Dm.truthy(LAZYACCESS(params2list(@params), RIGHT_CLICK)))
+        {
+            await underbarrel.try_fire_gun(target, user, @params);
+            return null;
+        }
+        return await base.try_fire_gun(target, user, @params);
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/pistol.dm:114
+    public override async DmTask afterattack(atom target = null, mob user = null, DmList modifiers = null, DmList attack_modifiers = null)
+    {
+        if (QDELETED(target))
+            return;
+        obj_projectile_energy_fisher_melee simulated_hit = Dm.@new<obj_projectile_energy_fisher_melee>();
+        simulated_hit.firer = user;
+        await simulated_hit.on_hit(target);
+    }
+
+    // tg: code/modules/projectiles/guns/ballistic/pistol.dm:121
+    public override object throw_impact(atom hit_atom = null, datum_thrownthing throwingdatum = null, params object[] __extra)
+    {
+        object dot = base.throw_impact(hit_atom, throwingdatum, __extra);
+        if (Dm.truthy(dot))
+            return dot;
+        obj_projectile_energy_fisher_melee simulated_hit = Dm.@new<obj_projectile_energy_fisher_melee>();
+        simulated_hit.firer = throwingdatum?.get_thrower() as atom_movable;
+        Waiting.NoSleep(simulated_hit.on_hit(hit_atom));
+        return dot;
     }
 }
 

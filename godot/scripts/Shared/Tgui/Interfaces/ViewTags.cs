@@ -2,7 +2,7 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Client.Shared.Tgui.Interfaces;
 
-// The port's own window (DV799) for tg's View Tags page (code/modules/admin/tag.dm:57): Refresh, then one line per tagged datum:
+// The port's own window (DV912) for tg's View Tags page (code/modules/admin/tag.dm:57): Refresh, then one line per tagged datum:
 // index: name | health (carbon: brute fire toxin oxygen in tg's colours) | area and coordinates | VV | UNTAG | MARK or Marked, and
 // the type. "No datums tagged :(" when there are none.
 

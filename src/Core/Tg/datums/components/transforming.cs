@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M7x slice E (the telescopic baton): the whole file but for the detective scan note (the detective scanner is M10: a deferred
-// leaf). The var block is generated (D111).
+// M7x slice E (the telescopic baton): the whole file, with the detective scanner's note on a transforming item. The var block is
+// generated (D111).
 
 /*
  * Transforming weapon component. For weapons that swap between states.
@@ -178,11 +178,9 @@ public partial class datum_component_transforming : datum_component
 
     // tg: code/datums/components/transforming.dm:166
     [SignalHandler]
-    public virtual void on_scan(datum source = null, mob user = null, object entry = null)
+    public virtual void on_scan(datum source = null, mob user = null, datum_detective_scanner_log entry = null)
     {
-        // entry.add_data_entry(DETSCAN_CATEGORY_NOTES, "Readings suggest some form of state changing."): the detective scanner
-        // (/datum/detective_scanner_log) is not translated
-        Dm.Deferred("code/datums/components/transforming.dm:169", "on_scan: entry.add_data_entry(DETSCAN_CATEGORY_NOTES, ...), the detective scanner's note on a transforming item (the detective scanner, M10+)");
+        entry.add_data_entry(DETSCAN_CATEGORY_NOTES, I18n.T("Readings suggest some form of state changing."));
     }
 
     /*

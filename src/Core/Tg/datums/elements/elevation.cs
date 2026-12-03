@@ -9,9 +9,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M8y slice B (D217): the whole file, for the stasis bed (pixel_shift 6). Tables, racks and the safe still skip their AddElement
-// (their own presentation rows, M4a); the mob's lifted position is the offsets of living_update_icons.cs (add_offsets, z), which
-// the client draws as it draws a lying body's. Buckling (slice A) sends COMSIG_LIVING_SET_BUCKLED. The var blocks are generated.
+// M8y slice B (D217): the whole file. The mob's lifted position is the offsets of living_update_icons.cs (add_offsets, z), which
+// the client draws as it draws a lying body's; on a solid tile (a table, a rack, a closed crate, a canister, a safe) the client
+// stands the mob on the structure's top instead (DV154), so the offset is kept at zero there (DV818). Buckling (slice A) sends
+// COMSIG_LIVING_SET_BUCKLED. The var blocks are generated.
 
 /**
  * Manages the elevation of the turf the source is on
@@ -151,6 +152,12 @@ public partial class datum_element_elevation_core : datum_element
     // tg: code/datums/elements/elevation.dm:84  #define ELEVATION_SOURCE(datum) "elevation_[REF(datum)]"
     private static string ELEVATION_SOURCE(datum d) => Dm.text("elevation_[]", REF(d));
 
+    /// DEVIATION(DV818): the pixel shift drawn for a mob at <paramref name="location"/>: none on a solid tile, where the client stands
+    /// him on the top of the structure's model (DV154); tg's shift elsewhere. The offset keeps its source either way, so tg's
+    /// has_offset check and the removal by source work as in tg.
+    private object drawn_shift(atom location)
+        => location is turf t && LocomotionSeam.IsSolid(World.Current, (int)t.x, (int)t.y, (int)t.z) ? 0 : pixel_shift;
+
     // tg: code/datums/elements/elevation.dm:102
     [DmParams("target", "pixel_shift")]
     public override async DmTask<object> Attach(datum target = null, params object[] __extra)
@@ -283,7 +290,7 @@ public partial class datum_element_elevation_core : datum_element
             }
         }
 
-        target.add_offsets(ELEVATION_SOURCE(this), z_add: pixel_shift, animate: elevate_time > 0 ? TRUE : FALSE);
+        target.add_offsets(ELEVATION_SOURCE(this), z_add: drawn_shift(target.loc), animate: elevate_time > 0 ? TRUE : FALSE);
         ADD_TRAIT(target, TRAIT_MOB_ELEVATED, ELEVATION_SOURCE(this));
     }
 
@@ -323,7 +330,7 @@ public partial class datum_element_elevation_core : datum_element
                 deelevate_mob(source);
             // It was some object, maybe the object itself, elevate us
             else
-                source.add_offsets(ELEVATION_SOURCE(this), z_add: pixel_shift);
+                source.add_offsets(ELEVATION_SOURCE(this), z_add: drawn_shift(source.loc));
         }
         // We are now buckled to something
         if (new_buckled != null)

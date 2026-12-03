@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps J3, D298: the crayon's art): the base element; gaps V1: the revolution's art; the commoner's comes with its job. The var
+// The whole file: the base element (gaps J3, D298: the crayon's art), the revolution's art (gaps V1) and the commoner's art. The var
 // block is generated.
 
 // tg: code/datums/elements/art.dm:2
@@ -99,6 +99,41 @@ public partial class datum_element_art_rev : datum_element_art
         {
             Waiting.NoSleep(user.add_mood_event("artgreat", typeof(datum_mood_event_artgreat)));
             msg = I18n.T("What \\a [] []. So []!", pick(I18n.T("masterpiece"), I18n.T("chef-d'oeuvre")), source.p_theyre(), pick(I18n.T("subversive"), I18n.T("revolutionary"), I18n.T("unitizing"), I18n.T("egalitarian")));
+        }
+        else
+        {
+            Waiting.NoSleep(user.add_mood_event("artbad", typeof(datum_mood_event_artbad)));
+            msg = I18n.T("Wow, [] suck[].", source.p_they(), source.p_s());
+        }
+
+        user.visible_message(span_notice(I18n.T("[] stops to inspect [].", user, source)),
+            span_notice(I18n.T("You appraise [], inspecting the fine craftsmanship of the proletariat... []", source, msg)));
+    }
+}
+
+// tg: code/datums/elements/art.dm:68
+public partial class datum_element_art_commoner : datum_element_art
+{
+    // tg: code/datums/elements/art.dm:70
+    public override void apply_moodlet(atom source = null, mob_living user = null, object impress = null)
+    {
+        object msg;
+        DmList haters = Dm.list();
+        foreach (object hater_department_type in Dm.each(Dm.list(typeof(datum_job_department_security), typeof(datum_job_department_command))))
+        {
+            datum_job_department hater_department = SSjob.get_department_type(hater_department_type) as datum_job_department;
+            if (hater_department == null)
+                continue;
+            foreach (datum_job hater_job in Dm.each<datum_job>(hater_department.department_jobs))
+                haters.Add(hater_job.title);
+        }
+        datum_job_quartermaster fucking_quartermaster = SSjob.get_job_type(typeof(datum_job_quartermaster)) as datum_job_quartermaster;
+        haters.Add(fucking_quartermaster.title);
+
+        if (!Dm.@in(user.mind.assigned_role.title, haters))
+        {
+            Waiting.NoSleep(user.add_mood_event("artgreat", typeof(datum_mood_event_artgreat)));
+            msg = I18n.T("What \\a [] []. So []!", pick(I18n.T("masterpiece"), I18n.T("chef-d'oeuvre")), source.p_theyre(), pick(I18n.T("relatable"), I18n.T("down to earth"), I18n.T("true"), I18n.T("real")));
         }
         else
         {

@@ -350,22 +350,16 @@ public partial class mob_living : mob
         if (!Dm.truthy(Dm.bitand(mob_biotypes, MOB_ORGANIC)))
         {
             if (Dm.truthy(Dm.bitand(mob_biotypes, MOB_ROBOTIC)))
-            {
-                // tg: :516  return get_blood_type(/datum/blood_type/oil)
-                // GAP(lead): /datum/blood_type/oil is not declared (its reagent type is not; synthetic blood, M8).
-                Dm.NotTranslated("code/modules/mob/living/blood.dm:516", "get_bloodtype: the oil blood of robotic mobs (M8)");
-                return null;
-            }
+                return get_blood_type(typeof(datum_blood_type_oil));
             return null;
         }
 
-        if (Dm.truthy(Dm.bitand(mob_biotypes, Dm.bitor(Dm.bitor(MOB_SLIME, MOB_PLANT), MOB_REPTILE))))
-        {
-            // tg: :519-524  slime, water (plants) and lizard blood: get_blood_type(/datum/blood_type/slime | water | lizard)
-            // GAP(lead): those blood types are not declared (their reagent types are not; other species, M8-M9).
-            Dm.NotTranslated("code/modules/mob/living/blood.dm:519", "get_bloodtype: slime, plant and lizard blood (other species, M10+)");
-            return null;
-        }
+        if (Dm.truthy(Dm.bitand(mob_biotypes, MOB_SLIME)))
+            return get_blood_type(typeof(datum_blood_type_slime));
+        if (Dm.truthy(Dm.bitand(mob_biotypes, MOB_PLANT)))
+            return get_blood_type(typeof(datum_blood_type_water));
+        if (Dm.truthy(Dm.bitand(mob_biotypes, MOB_REPTILE)))
+            return get_blood_type(typeof(datum_blood_type_lizard));
         if (Dm.truthy(Dm.bitand(mob_biotypes, MOB_HUMANOID)))
         {
             // O+ as to avoid mobs bleeding all human bloodtypes under the sun, and its statistically the most common one

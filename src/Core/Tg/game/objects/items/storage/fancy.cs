@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL (gaps J3, D298): the fancy base, the cigarette packs, the rolling paper pack and the cigar cases; gaps H2 (D333): the
-// donut box, the nugget box, the pickle jar and the coffee condiments display. Left: the cigarette pack's screentip (a
-// live-partial row). The var blocks are generated.
+// donut box, the nugget box, the pickle jar and the coffee condiments display. The var blocks are generated.
 
 // tg: code/game/objects/items/storage/fancy.dm:17
 public partial class obj_item_storage_fancy : obj_item_storage
@@ -172,7 +171,7 @@ public partial class obj_item_storage_fancy_cigarettes : obj_item_storage_fancy
     {
         object dot = base.Initialize(mapload, __extra);
 
-        // register_context(): the context tips (screentips, not now)
+        register_context();
         if (!Dm.truthy(spawn_count))
             update_appearance();
         return dot;
@@ -205,6 +204,16 @@ public partial class obj_item_storage_fancy_cigarettes : obj_item_storage_fancy
         else
             await quick_remove_item(Dm.locate<obj_item_cigarette>(contents), user);
         return CLICK_ACTION_SUCCESS;
+    }
+
+    // tg: code/game/objects/items/storage/fancy.dm:256
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (Dm.locate<obj_item_lighter>(contents) != null)
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Remove lighter");
+        context[SCREENTIP_CONTEXT_RMB] = I18n.T("Remove []", contents_tag);
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/game/objects/items/storage/fancy.dm:263

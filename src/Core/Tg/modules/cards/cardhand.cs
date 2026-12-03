@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the screentips (add_context: not now, by the owner, D264) (syndicate G3d, D316).
+// The whole file (syndicate G3d, D316), with the screentips.
 
 // tg: code/modules/cards/cardhand.dm:1
 public partial class obj_item_toy_cards_cardhand : obj_item_toy_cards
@@ -61,7 +61,30 @@ public partial class obj_item_toy_cards_cardhand : obj_item_toy_cards
         return dot;
     }
 
-    // add_context (:38): the screentips (not now, by the owner, D264)
+    // tg: code/modules/cards/cardhand.dm:38
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item is obj_item_toy_cards_deck dealer_deck)
+        {
+            if (HAS_TRAIT(dealer_deck, TRAIT_WIELDED))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Deal card");
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Deal card faceup");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Recycle cards");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (held_item is obj_item_toy_singlecard)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Combine cards");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Combine cards faceup");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
+    }
 
     // tg: code/modules/cards/cardhand.dm:55
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra)

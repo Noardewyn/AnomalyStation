@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: the xenomorph maid, who cleans what she walks over and polishes what she attacks. The barmaid (:36-62, the escape
-// shuttle's, with its area-based godmode) waits for that component (not-translated.md). The var blocks are generated.
+// The whole file: the xenomorph maid, who cleans what she walks over and polishes what she attacks, and the escape shuttle's
+// barmaid, with the captain's access and invulnerable while aboard. The var blocks are generated.
 
 // tg: code/modules/mob/living/basic/alien/maid.dm:1
 public partial class mob_living_basic_alien_maid : mob_living_basic_alien
@@ -37,5 +37,37 @@ public partial class mob_living_basic_alien_maid : mob_living_basic_alien
         else
             visible_message(span_notice(I18n.T("[] polishes \\the [].", this, target)));
         return BASIC_MOB_END_ATTACK_CHAIN_COOLDOWN;
+    }
+}
+
+/**
+ * Barmaid special type
+ * Spawns on emergency shuttles, has access to them and godmode while inside of them.
+ */
+// tg: code/modules/mob/living/basic/alien/maid.dm:36
+public partial class mob_living_basic_alien_maid_barmaid : mob_living_basic_alien_maid
+{
+    // tg: code/modules/mob/living/basic/alien/maid.dm:49
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        // Simple bot ID card that can hold all accesses. Someone turn access into a component at some point, please.
+        access_card = Dm.@new<obj_item_card_id_advanced_simple_bot>(this);
+
+        // a room with no SSid_access (a toy room's sweep; in tg it always initializes first) has no trims: the card stays empty
+        datum_id_trim cap_trim = SSid_access?.trim_singletons_by_path?[typeof(datum_id_trim_job_captain)] as datum_id_trim;
+        if (cap_trim != null)
+            access_card.add_access(Dm.add(Dm.add(cap_trim.access, cap_trim.wildcard_access), Dm.list(ACCESS_CENT_BAR)) as DmList);
+
+        ADD_TRAIT(access_card, TRAIT_NODROP, ABSTRACT_ITEM_TRAIT);
+        Waiting.NoSleep(AddComponentFrom(ROUNDSTART_TRAIT, typeof(datum_component_area_based_godmode), Dm.named("area_type", typeof(area_shuttle_escape)), Dm.named("allow_area_subtypes", TRUE)));
+        return dot;
+    }
+
+    // tg: code/modules/mob/living/basic/alien/maid.dm:60
+    public override object Destroy(float? force = null)
+    {
+        QDEL_NULL(ref access_card);
+        return base.Destroy(force);
     }
 }

@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps J6 (D298): the universal scanner as an item: its modes and radial menu, the price tag, paper, barcodes and the profit split; the
-// export reading (export_scan) with gaps P4b. The screentips are a row.
+// export reading (export_scan) with gaps P4b; its screentips.
 
 // tg: code/modules/cargo/universal_scanner.dm:1  #define PAPER_PER_SHEET 10
 
@@ -210,6 +210,28 @@ public partial class obj_item_universal_scanner : obj_item
     /**
      * Scans an object, target, and provides its export value based on selling to the cargo shuttle, to mob/user.
      */
+    // tg: code/modules/cargo/universal_scanner.dm:161
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (Dm.eq(scanning_mode, SCAN_SALES_TAG))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Tag package");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Change price");
+            context[SCREENTIP_CONTEXT_CTRL_LMB] = I18n.T("Clear target account");
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Change payout %"); // tg overwrites its own Alt line (universal_scanner.dm:167)
+        }
+        else if (Dm.eq(scanning_mode, SCAN_PRICE_TAG))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Price item");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Set price");
+        }
+        else if (Dm.eq(scanning_mode, SCAN_EXPORTS))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Scan for export value");
+        }
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/modules/cargo/universal_scanner.dm:177
     public virtual async DmTask export_scan(obj target = null, mob user = null)
     {

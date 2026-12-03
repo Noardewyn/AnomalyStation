@@ -25,6 +25,28 @@ public partial class obj_item_grown_log : obj_item_grown
         return dot;
     }
 
+    // tg: code/modules/hydroponics/grown/towercap.dm:66
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null)
+            return NONE;
+
+        if (Dm.truthy(held_item.get_sharpness()))
+        {
+            // May be a little long, but I think "cut into planks" for steel caps may be confusing.
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Cut into []", plank_name);
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(CheckAccepted(held_item)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Make torch");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
+    }
+
     // tg: code/modules/hydroponics/grown/towercap.dm:87
     public override async DmTask<object> item_interaction(mob_living user = null, obj_item tool = null, DmList modifiers = null, params object[] __extra)
     {

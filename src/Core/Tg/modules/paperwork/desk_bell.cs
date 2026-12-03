@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The file but the screentips (gaps package C5: Pun Pun rings the bar's bell); attaching it to a wheelchair is a row, the
+// The file (gaps package C5: Pun Pun rings the bar's bell), with its screentips; attaching it to a wheelchair is a row, the
 // wheelchair is inert.
 
 // A receptionist's bell
@@ -23,6 +23,32 @@ public partial class obj_structure_desk_bell : obj_structure
         object dot = base.Initialize(mapload, __extra);
         register_context();
         return dot;
+    }
+
+    // tg: code/modules/paperwork/desk_bell.dm:30
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = "Disassemble";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(broken_ringer))
+        {
+            if (Dm.eq(held_item?.tool_behaviour, TOOL_SCREWDRIVER))
+                context[SCREENTIP_CONTEXT_LMB] = "Fix";
+        }
+        else
+        {
+            string click_context = "Ring";
+            if (prob(1))
+                click_context = "Annoy";
+            context[SCREENTIP_CONTEXT_LMB] = click_context;
+        }
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/paperwork/desk_bell.dm:47
@@ -153,7 +179,7 @@ public partial class obj_item_inhand_desk_bell : obj_item
             stack_trace("You shouldn't map in this item, use /obj/structure/desk_bell", "code/modules/paperwork/desk_bell.dm", 142);
         if (bell == null)
             return INITIALIZE_HINT_QDEL;
-        // register_item_context(): the screentips (deferred, D291)
+        register_item_context();
         this.bell = bell;
         Waiting.NoSleep(bell.forceMove(this));
         appearance = bell.appearance;
@@ -168,6 +194,20 @@ public partial class obj_item_inhand_desk_bell : obj_item
         UnregisterSignal(bell, Dm.list(COMSIG_QDELETING, COMSIG_MOVABLE_MOVED));
         bell = null;
         qdel(this);
+    }
+
+    // tg: code/modules/paperwork/desk_bell.dm:159
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (target is obj_vehicle_ridden_wheelchair chair)
+        {
+            if (chair.bell_attached == null)
+            {
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Attach bell to wheelchair.");
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+        }
+        return NONE;
     }
 
     // tg: code/modules/paperwork/desk_bell.dm:167
@@ -219,7 +259,18 @@ public partial class obj_item_inhand_desk_bell : obj_item
         await base.interact_with_atom(interacting_with, user, modifiers);
         if (interacting_with is not obj_vehicle_ridden_wheelchair)
             return NONE;
-        Dm.Deferred("code/modules/paperwork/desk_bell.dm:196", "interact_with_atom: attaching the bell to a wheelchair (the wheelchair is inert)");
-        return ITEM_INTERACT_FAILURE;
+        var chair = (obj_vehicle_ridden_wheelchair)interacting_with;
+
+        if (chair.bell_attached != null)
+        {
+            user.balloon_alert(user, I18n.T("already has a bell!"));
+            return ITEM_INTERACT_FAILURE;
+        }
+        user.balloon_alert(user, I18n.T("attaching bell..."));
+        if (!Dm.truthy(await do_after(user, 0.5f * SECONDS, target: chair)))
+            return ITEM_INTERACT_FAILURE;
+
+        chair.attach_bell(bell);
+        return ITEM_INTERACT_SUCCESS;
     }
 }

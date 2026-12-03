@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Gaps SL1 (D333): the whole file (the Spinesthetics chip's smoking head). The holder sits in its parent's vis_contents as in tg; the
-// client does not draw BYOND particles yet, so it carries no visible image (as the shared particle holders). The var block is
-// generated (D111).
+// Gaps SL1 (D333): the whole file (the Spinesthetics chip's smoking head). The holder sits in its parent's vis_contents as in tg, so
+// its particle set travels with its parent's picture and the client draws it there (DV687). The var block is generated (D111).
 
 ///objects can only have one particle on them at a time, so we use these abstract effects to hold and display the effects. You know, so multiple particle effects can exist at once.
 ///also because some objects do not display particles due to how their visuals are built
@@ -86,8 +85,8 @@ public partial class obj_effect_abstract_particle_holder : obj_effect_abstract
             Dm.remove(particle_mob.vis_contents, this);
         }
 
-        // If we're sitting in a mob, we want to emit from it too, for vibes and shit
-        if (ismob(attached.loc))
+        // If we're sitting in a mob, we want to emit from it too, for vibes and shit (a turf parent, which the cast leaves null, is in an area)
+        if (ismob(attached?.loc))
         {
             mob particle_mob = attached.loc as mob;
             Dm.append(particle_mob.vis_contents, this);

@@ -1932,11 +1932,29 @@ public partial class obj_item : obj
         return null; // gaps S3
     }
 
+    /**
+     * When called on an item, and given a body targeting zone, this will return TRUE if the item slot matches the target zone, and FALSE otherwise.
+     * Currently supports the jumpsuit, outersuit, backpack, belt, gloves, hat, ears, neck, mask, eyes, and feet slots. All other slots will auto return FALSE.
+     */
     // tg: code/game/objects/items.dm:1791
     public virtual object compare_zone_to_item_slot(object zone = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:1791", "compare_zone_to_item_slot: M2 P2 (skeleton)");
-        return default;
+        float flags = Dm.num(slot_flags);
+        if (flags == ITEM_SLOT_ICLOTHING || flags == ITEM_SLOT_OCLOTHING || flags == ITEM_SLOT_BACK)
+            return Dm.eq(zone, BODY_ZONE_CHEST) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_BELT)
+            return Dm.eq(zone, BODY_ZONE_PRECISE_GROIN) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_GLOVES)
+            return Dm.eq(zone, BODY_ZONE_R_ARM) || Dm.eq(zone, BODY_ZONE_L_ARM) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_HEAD || flags == ITEM_SLOT_EARS || flags == ITEM_SLOT_NECK)
+            return Dm.eq(zone, BODY_ZONE_HEAD) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_MASK)
+            return Dm.eq(zone, BODY_ZONE_PRECISE_MOUTH) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_EYES)
+            return Dm.eq(zone, BODY_ZONE_PRECISE_EYES) ? TRUE : FALSE;
+        if (flags == ITEM_SLOT_FEET)
+            return Dm.eq(zone, BODY_ZONE_L_LEG) || Dm.eq(zone, BODY_ZONE_R_LEG) ? TRUE : FALSE;
+        return FALSE;
     }
 
     // tg: code/game/objects/items.dm:1813
@@ -1984,30 +2002,65 @@ public partial class obj_item : obj
         target.log_message(Dm.text("is having [] put on them by []", equipping, key_name(user)), LOG_VICTIM, color: "orange", log_globally: FALSE);
     }
 
+    /// Modifies the fantasy variable
     // tg: code/game/objects/items.dm:1851
     public virtual object modify_fantasy_variable(object variable_key = null, object value = null, object bonus = null, float? minimum = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:1851", "modify_fantasy_variable: M2 P2 (skeleton)");
-        return default;
+        minimum ??= 0;
+        object result = LAZYACCESS(fantasy_modifications, variable_key);
+        if (result != null)
+        {
+            if (HAS_TRAIT(this, TRAIT_INNATELY_FANTASTICAL_ITEM))
+                return result; // we are immune to your foul magicks you inferior wizard, we keep our bonuses
+
+            stack_trace(Dm.text("modify_fantasy_variable was called twice for the same key '[]' on type '[]' before reset_fantasy_variable could be called!", variable_key, type), "code/game/objects/items.dm", 1856);
+        }
+
+        object intended_target = Dm.add(value, bonus);
+        value = Dm.max(minimum, intended_target);
+
+        object difference = Dm.sub(intended_target, value);
+        object modified_amount = Dm.sub(bonus, difference);
+        LAZYSET(ref fantasy_modifications, variable_key, modified_amount);
+        return value;
     }
 
+    /// Returns the original fantasy variable value
     // tg: code/game/objects/items.dm:1868
     public virtual object reset_fantasy_variable(object variable_key = null, object current_value = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:1868", "reset_fantasy_variable: M2 P2 (skeleton)");
-        return default;
+        object modification = LAZYACCESS(fantasy_modifications, variable_key);
+
+        if (Dm.isnum(modification) && HAS_TRAIT(this, TRAIT_INNATELY_FANTASTICAL_ITEM))
+            return modification; // we are immune to your foul magicks you inferior wizard, we keep our bonuses the way they are
+
+        LAZYREMOVE(ref fantasy_modifications, variable_key);
+        if (modification == null)
+            return current_value;
+
+        return Dm.sub(current_value, modification);
     }
 
     // tg: code/game/objects/items.dm:1880
     public virtual async DmTask apply_fantasy_bonuses(object bonus = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:1880", "apply_fantasy_bonuses: M2 P2 (skeleton)");
+        SEND_SIGNAL(COMSIG_ITEM_APPLY_FANTASY_BONUSES, Dm.list(this, bonus));
+        force = Dm.num(modify_fantasy_variable("force", force, bonus));
+        throwforce = Dm.num(modify_fantasy_variable("throwforce", throwforce, bonus));
+        wound_bonus = Dm.num(modify_fantasy_variable("wound_bonus", wound_bonus, bonus));
+        exposed_wound_bonus = Dm.num(modify_fantasy_variable("exposed_wound_bonus", exposed_wound_bonus, bonus));
+        toolspeed = Dm.num(modify_fantasy_variable("toolspeed", toolspeed, Dm.div(Dm.neg(bonus), 10), minimum: 0.1f));
     }
 
     // tg: code/game/objects/items.dm:1889
     public virtual async DmTask remove_fantasy_bonuses(object bonus = null)
     {
-        Dm.NotTranslated("code/game/objects/items.dm:1889", "remove_fantasy_bonuses: M2 P2 (skeleton)");
+        force = Dm.num(reset_fantasy_variable("force", force));
+        throwforce = Dm.num(reset_fantasy_variable("throwforce", throwforce));
+        wound_bonus = Dm.num(reset_fantasy_variable("wound_bonus", wound_bonus));
+        exposed_wound_bonus = Dm.num(reset_fantasy_variable("exposed_wound_bonus", exposed_wound_bonus));
+        toolspeed = Dm.num(reset_fantasy_variable("toolspeed", toolspeed));
+        SEND_SIGNAL(COMSIG_ITEM_REMOVE_FANTASY_BONUSES, Dm.list(this, bonus));
     }
 
     // tg: code/game/objects/items.dm:1899
@@ -2016,6 +2069,13 @@ public partial class obj_item : obj
         if (tool_behaviour != null)
             return Dm.list(tool_behaviour);
         return null;
+    }
+
+    // tg: code/game/objects/items.dm:1904
+    public override async DmTask<object> animate_atom_living(mob_living owner = null)
+    {
+        await DmTask.CompletedTask;
+        return Dm.@new<mob_living_basic_mimic_copy>(drop_location(), this, owner);
     }
 
     // tg: code/game/objects/items.dm:1917

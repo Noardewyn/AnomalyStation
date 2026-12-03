@@ -147,7 +147,18 @@ public sealed class PoseSource : IPoseSource
             track.Pose = Carry(entity, track, track.Pose);
         // DEVIATION(DV573): a mob buckled to an object is drawn where that object is drawn (a dragged bed and its patient glide as one; the
         // mob's own glide and the object's trail behind the puller differ, and a diagonal step snapped the mob)
-        if (track.Has && !entity.IsOwn && PostureBits.IsBuckled(entity.State.Posture) && BuckleHost(entity, track) is ReplicaEntity host
+        // DEVIATION(DV890): a mob riding a mob (version 103's mount: a carried body, a piggyback rider) is drawn where its carrier is drawn, the
+        // own one too, so the carried player's eye rides with the carrier instead of stepping with his snapped capsule (DV187)
+        track.MountId = 0;
+        if (track.Has && PostureBits.IsBuckled(entity.State.Posture) && MountOf(entity) is ReplicaEntity mount)
+        {
+            if (TryGetPose(mount, out RenderPose carrier) && carrier.Z == track.Pose.Z)
+            {
+                track.Pose = track.Pose with { X = carrier.X, Y = carrier.Y };
+                track.MountId = mount.Id;
+            }
+        }
+        else if (track.Has && !entity.IsOwn && PostureBits.IsBuckled(entity.State.Posture) && BuckleHost(entity, track) is ReplicaEntity host
             && TryGetPose(host, out RenderPose carrier) && carrier.Z == track.Pose.Z)
             track.Pose = track.Pose with { X = carrier.X, Y = carrier.Y };
         if (track.Has)
@@ -162,6 +173,21 @@ public sealed class PoseSource : IPoseSource
         }
         pose = track.Pose;
         return track.Has;
+    }
+
+    /// <summary>
+    /// DV890: the mob <paramref name="entity"/> is drawn riding this frame (its mount, version 103, drawn on its level), null when it rides none;
+    /// asked after its pose (<see cref="TryGetPose"/>).
+    /// </summary>
+    public ReplicaEntity DrawnMount(ReplicaEntity entity)
+        => entity != null && _tracks.TryGetValue(entity.Id, out Track track) && track.Frame == _frame && track.MountId != 0
+            && _replica.TryGet(track.MountId, out ReplicaEntity mount) ? mount : null;
+
+    // DV890: the mob a mob is buckled to by the server's word (its mount), when the replica has it and it rides none itself (no loop of two riders)
+    private ReplicaEntity MountOf(ReplicaEntity rider)
+    {
+        long id = rider.State.Mount;
+        return id != 0 && id != rider.Id && _replica.TryGet(id, out ReplicaEntity mount) && !mount.IsVisual && mount.State.Mount == 0 ? mount : null;
     }
 
     // What a buckled mob is buckled to: the object on its server tile (tg moves the two together), not a mob, an item or a visual; of several, the
@@ -453,5 +479,6 @@ public sealed class PoseSource : IPoseSource
         public float PushSpeed; // DV535: its speed along the push, tiles a second
         public long HostId; // DV573: what it is buckled to, 0 for none found
         public long HostSearched = -1; // DV573: the replica tick it was last searched for
+        public long MountId; // DV890: the mob it is drawn riding this frame, 0 for none
     }
 }

@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file: the fishing rods with their line, hook and bait slots and their window, the cast (a hook projectile, or
 // straight onto an adjacent spot), the fishing line's beam, reeling in a hooked thing, and the telescopic, master, tech,
-// bone, rescue and material rods. The context tips are deferred with the other screentips; the slots' pictures in the
+// bone, rescue and material rods, with their screentips; the slots' pictures in the
 // examine line are tg's chat icons (icon2html), which the text chat leaves out. The var blocks are generated (D111).
 //
 // GAP(types): tg's `var/obj/item/bait`, `var/obj/item/fishing_line/line = /obj/item/fishing_line` and
@@ -52,6 +52,34 @@ public partial class obj_item_fishing_rod : obj_item
             Dm.named("on_bane_callback", Dm.@new<datum_callback>(this, nameof(on_bane_fish_infusions))),
             Dm.named("label_text", "fishpeople")));
         return dot;
+    }
+
+    // tg: code/modules/fishing/fishing_rod.dm:101
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (this == held_item)
+        {
+            if (currently_hooked != null)
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Reel in");
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Modify");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
+    }
+
+    // tg: code/modules/fishing/fishing_rod.dm:109
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        object dot = base.add_item_context(source, context, target, user);
+        object gone_fishing = GLOB.fishing_challenges_by_user[user];
+        if (currently_hooked != null || Dm.truthy(gone_fishing))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = (Dm.truthy(gone_fishing) && Dm.truthy(spin_frequency)) ? I18n.T("Spin") : I18n.T("Reel in");
+            if (!Dm.truthy(gone_fishing))
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Unhook");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
     }
 
     // tg: code/modules/fishing/fishing_rod.dm:119

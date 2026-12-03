@@ -12,8 +12,7 @@ namespace Anomaly.Core.Tg;
 // The whole file: the fishing lines (the reinforced and sinew lines that fish in lava, the auto-reel that throws a hooked thing
 // back, the bluespace line), the hooks (the magnetic, shiny, anomalous, weighted, rescue, bone, gyro-stabilized and jawed hooks),
 // the fishing tip and the lures' instructions, the fishing spot capsule, the fishing bags, the fish gene-gun and the fish trait
-// injector, and the hazard signs. The capsule's context tip is deferred with the other screentips. The var blocks are
-// generated (D111).
+// injector, and the hazard signs, with the capsule's screentip. The var blocks are generated (D111).
 
 /// Multipilier to the fishing weights of anything that's not a fish nor a dud for the magnet hook.
 // tg: code/modules/fishing/fishing_equipment.dm:3  #define MAGNET_HOOK_BONUS_MULTIPLIER 5
@@ -634,6 +633,14 @@ public partial class obj_item_survivalcapsule_fishing : obj_item_survivalcapsule
         register_context();
         voice = SStts?.random_tts_voice(); // a toy room has no SStts
         return dot;
+    }
+
+    // tg: code/modules/fishing/fishing_equipment.dm:606
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item == null || held_item == this)
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Change fishing spot");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/fishing/fishing_equipment.dm:613

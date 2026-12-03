@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // DEVIATION(DV217): BYOND's input() and alert() prompts are tgui's (text, multiline text, number, list, color and alert); a text
 // prompt keeps the text as typed (encode FALSE, as BYOND's input), a number prompt takes any value up to SHORT_REAL_LIMIT either
-// way. DEVIATION(DV799): the bitfield editor (input_bitfield, browser.dm: an HTML checkbox page) is the number prompt. Not
+// way. DEVIATION(DV912): the bitfield editor (input_bitfield, browser.dm: an HTML checkbox page) is the number prompt. Not
 // translated: picking a file or an icon (BYOND's upload dialog, rules 13: the class is cancelled). Deferred: a proc call's return
 // value (callproc_blocking, AD13) and the color matrix editor (color_matrix_editor.dm, a tgui window of its own).
 
@@ -186,7 +186,7 @@ public partial class client
                 }
                 break;
 
-            case VV_BITFIELD: // input_bitfield(usr, "Editing bitfield: [var_name]", var_name, current_value) (DV799)
+            case VV_BITFIELD: // input_bitfield(usr, "Editing bitfield: [var_name]", var_name, current_value) (DV912)
                 dot["value"] = await vv_input_number(Dm.text("Editing bitfield: []", var_name), Dm.text("[]", var_name), current_value);
                 if (dot["value"] == null)
                 {

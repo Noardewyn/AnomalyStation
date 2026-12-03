@@ -928,7 +928,7 @@ public partial class obj_machinery_door_morgue : obj_machinery_door
     {
         object dot = null;
         dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/machinery/doors/door.dm:710", "Initialize: AddComponent(/datum/component/redirect_attack_hand_from_turf, interact_check = CALLBACK(src, PROC_REF(drag_check))): clicking the floor below (clicks, M4a)");
+        Waiting.NoSleep(AddComponent(typeof(datum_component_redirect_attack_hand_from_turf), Dm.named("interact_check", Dm.@new<datum_callback>(this, nameof(drag_check)))));
         return dot;
     }
 

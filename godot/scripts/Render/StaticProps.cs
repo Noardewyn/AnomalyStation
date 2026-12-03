@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Anomaly.Client.Shared;
@@ -71,6 +72,11 @@ internal sealed class StaticRecord
     // M4v slice 1 (protocol version 9): the animate() chains last seen on the entity, and the instance they move with its resting transform.
     public EntityAnimation SeenAnimation;
     public PropInstance LookInstance;
+    // Protocol version 102 (DV822): the quads of a pipe's gas overlays, the gas colour last seen and the tint shown, fading from GasFrom since GasFadeStart.
+    public readonly List<PropInstance> GasInstances = new();
+    public uint SeenGasColour;
+    public Godot.Color GasShown, GasFrom;
+    public double GasFadeStart;
     public Transform3D LookRest;
     public int PictureId = -1;
     public int Frames = 1;

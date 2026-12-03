@@ -176,7 +176,7 @@ public partial class datum_reagent_toxin_pestkiller : datum_reagent_toxin
     public override async DmTask on_new(object data = null)
     {
         await base.on_new(data);
-        await AddElement(typeof(datum_element_bugkiller_reagent)); // inert until its package: the reagent's bug-killing exposure
+        await AddElement(typeof(datum_element_bugkiller_reagent));
     }
 
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:562

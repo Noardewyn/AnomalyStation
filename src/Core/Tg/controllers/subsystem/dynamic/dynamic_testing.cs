@@ -158,7 +158,7 @@ public partial class datum_dynamic_tester : datum
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_testing.dm:3  ADMIN_VERB(dynamic_tester, R_DEBUG, "Dynamic Tester", ...) (D358: the verb datum of the body above)
+// tg: code/controllers/subsystem/dynamic/dynamic_testing.dm:3  ADMIN_VERB(dynamic_tester, R_DEBUG, "Dynamic Tester", ...) (D362: the verb datum of the body above)
 public partial class datum_admin_verb_dynamic_tester : datum_admin_verb
 {
     public override async DmTask __avd_do_verb(client user, DmList structured_args)

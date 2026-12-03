@@ -214,9 +214,10 @@ public class ItemsOD2Tests
     {
         var (r, feed, bob) = Room(9305);
         var chunk = Hold<obj_item_food_drug_opium_raw>(r, bob);
-        var other = r.In(() => Dm.@new<obj_item_food_drug_opium_raw>(locate(5, 4, 1), FALSE, 100));
+        // new(loc, potency), as the poppy makes it (unique_plant_genes.dm:730): New's loc becomes Initialize's mapload
+        var other = r.In(() => Dm.@new<obj_item_food_drug_opium_raw>(locate(5, 4, 1), 100));
         r.Step(2);
-        float before = 0, theirs = 0;
+        float before = 0, theirs = 0, theirSugar = 0;
         r.In(() =>
         {
             float rich = Amount(other, typeof(datum_reagent_medicine_morphine));
@@ -225,6 +226,7 @@ public class ItemsOD2Tests
             Assert.InRange(sugar, 0.09f, 0.71f);
             before = Amount(chunk, typeof(datum_reagent_medicine_morphine));
             theirs = rich;
+            theirSugar = sugar;
         });
         Assert.Contains("can be pressed together", Examine(r, chunk, bob));
         r.In(() => Assert.True(Dm.eq(TRUE, Waiting.NoSleep(chunk.interact_with_atom(other, bob)))));
@@ -233,7 +235,10 @@ public class ItemsOD2Tests
             float now = Amount(chunk, typeof(datum_reagent_medicine_morphine));
             Assert.True(now <= 10.01f);
             Assert.True(now > before);
-            Assert.Equal(Math.Min(10f, before + theirs), now, 2);
+            // trans_to moves up to the room left (10 - morphine) of the other chunk's whole volume, sugar included, in proportion
+            float room = 10f - before;
+            float moved = theirs + theirSugar <= room ? theirs : room * theirs / (theirs + theirSugar);
+            Assert.Equal(Math.Min(10f, before + moved), now, 2);
         });
         Assert.True(feed.Any("You press the chunks of opium together"));
         r.AssertNoRuntimes();

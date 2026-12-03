@@ -476,9 +476,9 @@ public partial class datum_embedding_spiky_plant : datum_embedding
     }
 }
 
-// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:406
-[DmPath("/datum/embedding/mending_globule"), DmGeneratedOnly, DmInert]
-public partial class datum_embedding_mending_globule : datum_embedding
+// tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:406 (the var block of a hand-written class)
+[DmPath("/datum/embedding/mending_globule")]
+public partial class datum_embedding_mending_globule
 {
     // tg: code/modules/mob/living/simple_animal/hostile/ooze.dm:406
     public datum_embedding_mending_globule()

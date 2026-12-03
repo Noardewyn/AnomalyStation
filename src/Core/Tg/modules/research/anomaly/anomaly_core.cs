@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the suicide (manual_suicide: a docs/ai/specs/live-partial.txt row, the suicide verb): the anomaly cores, the
+// The whole file: the anomaly cores (eaten in a suicide, a signal gibs the eater), the
 // signalers a neutralized anomaly leaves. A core neutralizes the anomalies on its tile when its own code reaches it, shows its
 // frequency and code to a gas analyzer, and each kind does its own thing when it is signalled (pulsed in an assembly or by the
 // items that hold one): the pyroclastic core lights the tiles around it, the gravitational one pulls what is loose within two
@@ -40,6 +40,16 @@ public partial class obj_item_assembly_signaler_anomaly : obj_item_assembly_sign
             await manual_suicide(suicider);
         foreach (obj_effect_anomaly A in Dm.each<obj_effect_anomaly>(get_turf(this)))
             await A.anomalyNeutralize();
+    }
+
+    // tg: code/modules/research/anomaly/anomaly_core.dm:27
+    public override async DmTask manual_suicide(params object[] __extra)
+    {
+        datum_mind suicidee = __extra.Length > 0 ? __extra[0] as datum_mind : null;
+        mob_living user = suicidee.current as mob_living;
+        user.visible_message(span_suicide(I18n.T("[]'s [] is reacting to the radio signal, warping [] body!", user, name, user.p_their())));
+        user.set_suicide(TRUE);
+        await user.gib(DROP_ALL_REMAINS);
     }
 
     // tg: code/modules/research/anomaly/anomaly_core.dm:33

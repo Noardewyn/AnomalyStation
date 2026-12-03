@@ -1012,6 +1012,31 @@ public partial class atom_movable_screen_alert_poll_alert : atom_movable_screen_
         return base.Destroy(force);
     }
 
+    // tg: code/_onclick/hud/screen_objects/alert.dm:999
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        string left_click_text = null;
+        if (poll != null)
+        {
+            if (Dm.@in(owner, poll.signed_up))
+                left_click_text = "Leave";
+            else
+                left_click_text = "Enter";
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] Poll", left_click_text);
+            if (Dm.truthy(poll.ignoring_category))
+            {
+                bool selected_never = false;
+                if (Dm.@in(owner.ckey, GLOB.poll_ignore[poll.ignoring_category]))
+                    selected_never = true;
+                context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("[]Never For This Round", selected_never ? "Cancel " : "");
+            }
+            if (poll.jump_to_me != null && isobserver(owner))
+                context[SCREENTIP_CONTEXT_CTRL_LMB] = "Jump To";
+        }
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
     // tg: code/_onclick/hud/screen_objects/alert.dm:1017
     public override object process(object seconds_per_tick = null, params object[] __extra)
     {
@@ -1140,6 +1165,23 @@ public partial class atom_movable_screen_alert_poll_alert : atom_movable_screen_
         stacks_overlay.transform = ((matrix)stacks_overlay.transform).Translate(3, 2);
         stacks_overlay.layer = layer;
         // tg never adds the stacks overlay (alert.dm:1098 ends here): kept
+    }
+}
+
+//GHOSTS
+
+// tg: code/_onclick/hud/screen_objects/alert.dm:910
+public partial class atom_movable_screen_alert_revival : atom_movable_screen_alert
+{
+    // tg: code/_onclick/hud/screen_objects/alert.dm:917
+    public override async DmTask<object> Click(object location = null, object control = null, object @params = null)
+    {
+        object dot = await base.Click(location, control, @params);
+        if (!Dm.truthy(dot))
+            return dot;
+        mob_dead_observer dead_owner = owner as mob_dead_observer;
+        dead_owner.reenter_corpse();
+        return dot;
     }
 }
 

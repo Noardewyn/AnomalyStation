@@ -15,7 +15,7 @@ namespace Anomaly.Core.Tg;
 // get_availability and the received pressure procs. M4b slice 3 (fire and plasma): the handlers of the other gases
 // (pluoxium, nitrogen breathers, plasma, bz, freon, halon, healium, helium, hypernoblium, miasma, n2o, nitrium, tritium,
 // zauker, antinoblium). Gaps OG1 (D339, D341): the gases' reagents, the dilation's scanner line, the slime, surplus and ethereal lungs;
-// the miasma's floor disease came with the diseases (gaps VI1). The breath particles are visuals (M10+).
+// the miasma's floor disease came with the diseases (gaps VI1). The cold breath's fog is particles the client draws (DV687).
 
 // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:1
 [DmPath("/obj/item/organ/lungs")]
@@ -1133,6 +1133,8 @@ public partial class obj_item_organ_lungs : obj_item_organ
         float breath_temperature = breath.temperature;
         breath.temperature = breather.bodytemperature; // The air you breathe out should match your body temperature
 
+        // tg's guard: every temperature is above cold_level_1 or below heat_level_1, so it always returns and the cold and hot breath
+        // below (damage, messages, the fog) never run; kept as tg's snapshot has it
         if ((breath_temperature > cold_level_1_threshold) || (breath_temperature < heat_level_1_threshold))
             return; // safe air that isn't too hot or cold
 
@@ -1175,10 +1177,7 @@ public partial class obj_item_organ_lungs : obj_item_organ
                     // Even though breathing via internals TECHNICALLY exhales into the environment, we'll still block it
                     if (Dm.truthy(breather.@internal) || Dm.truthy(breather.external))
                         return;
-                    // emit_breath_particle(breather, /particles/fog/breath): GAP(lead): /particles/fog/breath
-                    // (effects/particles/smoke.dm) is not declared; the breath fog is a visual (emit_breath_particle below
-                    // is a deferred leaf).
-                    Dm.Deferred("code/modules/surgery/organs/internal/lungs/_lungs.dm:830", "handle_breath_temperature: emit_breath_particle(breather, /particles/fog/breath) (visuals, M4b)");
+                    emit_breath_particle(breather as mob_living_carbon_human, typeof(particles_fog_breath));
                 }
             }
         }
@@ -1217,9 +1216,47 @@ public partial class obj_item_organ_lungs : obj_item_organ
         if (!(ispath(particle_type, typeof(particles))))
             throw Dm.CRASH(assertion_message("code/modules/surgery/organs/internal/lungs/_lungs.dm", 848, "ispath(particle_type, /particles)"), "code/modules/surgery/organs/internal/lungs/_lungs.dm", 848);
 
-        // :850-879: a particle holder at the mouth with the breath particles turned by the breather's dir, deleted after the
-        // particles' lifespan. The fog of breath is a visual (particles, presentation); nothing in M2 reads the holder.
-        Dm.Deferred("code/modules/surgery/organs/internal/lungs/_lungs.dm:850", "emit_breath_particle: the breath fog particles (visuals, M4b)");
+        obj_effect_abstract_particle_holder holder = Dm.@new<obj_effect_abstract_particle_holder>(breather, particle_type);
+        particles breath_particle = (particles)holder.particles;
+        float breath_dir = Dm.num(breather.dir);
+
+        DmList particle_grav = Dm.list(0, 0.1f, 0);
+        DmList particle_pos = Dm.list(0, breather.mob_height + 2, 0);
+        if (Dm.truthy(Dm.bitand(breath_dir, NORTH)))
+        {
+            particle_grav[2] = 0.2f;
+            breath_particle.rotation = pick(-45, 45);
+            // Layer it behind the mob since we're facing away from the camera
+            holder.pixel_w -= 4;
+            holder.pixel_y += 4;
+        }
+        if (Dm.truthy(Dm.bitand(breath_dir, WEST)))
+        {
+            particle_grav[1] = -0.2f;
+            particle_pos[1] = -5;
+            breath_particle.rotation = -45;
+        }
+        if (Dm.truthy(Dm.bitand(breath_dir, EAST)))
+        {
+            particle_grav[1] = 0.2f;
+            particle_pos[1] = 5;
+            breath_particle.rotation = 45;
+        }
+        if (Dm.truthy(Dm.bitand(breath_dir, SOUTH)))
+        {
+            particle_grav[2] = 0.2f;
+            breath_particle.rotation = pick(-45, 45);
+            // Shouldn't be necessary but just for parity
+            holder.pixel_w += 4;
+            holder.pixel_y -= 4;
+        }
+
+        breath_particle.gravity = particle_grav;
+        breath_particle.position = particle_pos;
+
+        // QDEL_IN(holder, breath_particle.lifespan) (__DEFINES/qdel.dm:59), expanded inline (rules 11.1 (f))
+        float lifespan = Dm.num(breath_particle.lifespan);
+        _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/" + nameof(GlobalProcs.qdel), lifespan > GC_FILTER_QUEUE ? WEAKREF(holder) : holder), lifespan, file: "code/modules/surgery/organs/internal/lungs/_lungs.dm", line: 880);
     }
 
     // tg: code/modules/surgery/organs/internal/lungs/_lungs.dm:882
@@ -1285,21 +1322,11 @@ public partial class obj_item_organ_lungs : obj_item_organ
         bool constricted = (received_pressure_mult < (initial_value - LUNG_CAPACITY_ALERT_BUFFER));
 
         if (dilated)
-        {
-            // owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchodilated): GAP(P3): the alert type /atom/movable/screen/alert/bronchodilated (_onclick/hud/screen_objects/alert.dm) is not declared in
-            // this branch; the integration restores the call when P3 declares it.
-            Dm.Deferred("code/modules/surgery/organs/internal/lungs/_lungs.dm:1142", "update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchodilated) (screen alerts, M2 P3)");
-        }
+            owner.throw_alert(ALERT_BRONCHODILATION, typeof(atom_movable_screen_alert_bronchodilated));
         else if (constricted)
-        {
-            // owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchoconstricted): GAP(P3): the alert type /atom/movable/screen/alert/bronchoconstricted (_onclick/hud/screen_objects/alert.dm) is not declared in
-            // this branch; the integration restores the call when P3 declares it.
-            Dm.Deferred("code/modules/surgery/organs/internal/lungs/_lungs.dm:1144", "update_bronchodilation_alerts: owner.throw_alert(ALERT_BRONCHODILATION, /atom/movable/screen/alert/bronchoconstricted) (screen alerts, M2 P3)");
-        }
+            owner.throw_alert(ALERT_BRONCHODILATION, typeof(atom_movable_screen_alert_bronchoconstricted));
         else
-        {
             owner.clear_alert(ALERT_BRONCHODILATION);
-        }
     }
 }
 

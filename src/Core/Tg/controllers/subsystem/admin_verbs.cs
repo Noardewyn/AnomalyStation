@@ -87,7 +87,7 @@ public partial class datum_controller_subsystem_admin_verbs : datum_controller_s
         if (Dm.truthy(Dm.length(admin_verbs_by_type)))
             throw Dm.CRASH("Attempting to setup admin verbs twice!", "code/controllers/subsystem/admin_verbs.dm", 38);
         // GAP(M3 P1 -> admin tools): generated-only types skipped until translated (DV25; types-converter.md 8). A verb whose body is not
-        // translated has no __avd_do_verb and does not exist for the admins (D358, as DV351's Secrets buttons).
+        // translated has no __avd_do_verb and does not exist for the admins (D362, as DV351's Secrets buttons).
         foreach (Type verb_type in Dm.each_cast<Type>(subtypesof_written(typeof(datum_admin_verb))))
         {
             var verb_singleton = Dm.@new(verb_type) as datum_admin_verb;

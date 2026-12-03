@@ -10,9 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps R2 (D327): the whole file: the negative station traits (the postal strike opens the shuttle loan's mail strike situation,
-// gaps E3). Deferred leaves (not-translated.md section 183): the nebula's parallax layer (no parallax in the 3D view) and the
-// radioactive nebula's own system (SSradioactive_nebula, the nebula shielders, the radiation immunity of the rulesets' bodies: not
-// ported, so SSstation keeps the trait out of the pool, DV432). The var blocks are generated (D111).
+// gaps E3). A deferred leaf (not-translated.md section 184): the nebula's parallax layer (no parallax in the 3D view). The var
+// blocks are generated (D111).
 
 // tg: code/datums/station_traits/negative_traits.dm:9
 public partial class datum_station_trait_distant_supply_lines : datum_station_trait
@@ -637,18 +636,17 @@ public partial class datum_station_trait_nebula_hostile_radiation : datum_statio
     public virtual void on_entered(area space = null, atom_movable enterer = null, area old_area = null)
     {
         // Old area was radioactive, so what's the point. nothing changes. nothing ever does. also make sure the subsystem is alive before we give it food
-        if (istype(old_area, radioactive_areas))
+        if (istype(old_area, radioactive_areas) || SSradioactive_nebula == null || !Dm.truthy(SSradioactive_nebula.initialized))
             return;
-        // SSradioactive_nebula.initialized and SSradioactive_nebula.fake_irradiate(enterer): the subsystem is not ported
-        Dm.Deferred("code/datums/station_traits/negative_traits.dm:626", "radioactive nebula on_entered: SSradioactive_nebula.fake_irradiate (the subsystem is not ported)");
+
+        SSradioactive_nebula.fake_irradiate(enterer);
     }
 
     ///Called when an atom leaves space, so we can remove the radiation effect
     // tg: code/datums/station_traits/negative_traits.dm:632  SIGNAL_HANDLER
     public virtual void on_exited(area space = null, atom_movable exiter = null, object direction = null)
     {
-        // SSradioactive_nebula.fake_unirradiate(exiter): the subsystem is not ported
-        Dm.Deferred("code/datums/station_traits/negative_traits.dm:635", "radioactive nebula on_exited: SSradioactive_nebula.fake_unirradiate (the subsystem is not ported)");
+        SSradioactive_nebula?.fake_unirradiate(exiter);
 
         // The component handles its own removal
     }
@@ -663,8 +661,8 @@ public partial class datum_station_trait_nebula_hostile_radiation : datum_statio
         if (!isliving(spawned_mob)) // Dynamic shouldn't spawn non-living but uhhhhhhh why not
             return;
 
-        // spawnee.apply_status_effect(/datum/status_effect/radiation_immunity/radnebula): the status effect is not ported
-        Dm.Deferred("code/datums/station_traits/negative_traits.dm:650", "radioactive nebula on_spawned_mob: the radnebula radiation immunity (the status effect is not ported)");
+        var spawnee = spawned_mob as mob_living;
+        Waiting.NoSleep(spawnee.apply_status_effect(typeof(datum_status_effect_radiation_immunity_radnebula)));
     }
 
     // tg: code/datums/station_traits/negative_traits.dm:652
@@ -705,9 +703,7 @@ public partial class datum_station_trait_nebula_hostile_radiation : datum_statio
     // tg: code/datums/station_traits/negative_traits.dm:680
     public virtual void send_care_package()
     {
-        // new /obj/effect/pod_landingzone(get_safe_random_station_turf_equal_weight(), new /obj/structure/closet/supplypod/centcompod(),
-        // new /obj/machinery/nebula_shielding/emergency/radiation()): the emergency shielder is not ported
-        Dm.Deferred("code/datums/station_traits/negative_traits.dm:681", "radioactive nebula send_care_package: the emergency nebula shielder (not ported)");
+        Dm.@new<obj_effect_pod_landingzone>(get_safe_random_station_turf_equal_weight(), Dm.@new<obj_structure_closet_supplypod_centcompod>(), Dm.@new<obj_machinery_nebula_shielding_emergency_radiation>());
     }
 
     // tg: code/datums/station_traits/negative_traits.dm:683
@@ -736,9 +732,8 @@ public partial class datum_station_trait_nebula_hostile_radiation : datum_statio
         signal.data["command"] = "alert";
         signal.data["picture_state"] = "radiation";
 
-        // new /atom/movable/virtualspeaker(null) as the source: a speaker nowhere (the port's post_signal takes an /obj source; the
-        // range is not checked, so no source is the same)
-        frequency.post_signal(null, signal);
+        atom_movable_virtualspeaker virtual_speaker = Dm.@new<atom_movable_virtualspeaker>(null);
+        frequency.post_signal(virtual_speaker, signal);
         await DmTask.CompletedTask;
     }
 

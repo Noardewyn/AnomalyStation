@@ -1573,9 +1573,9 @@ public partial class datum_supply_pack_costumes_toys_randomised
     }
 }
 
-// tg: code/modules/cargo/packs/costumes_toys.dm:177
-[DmPath("/datum/supply_pack/costumes_toys/randomised/toys"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_costumes_toys_randomised_toys : datum_supply_pack_costumes_toys_randomised
+// tg: code/modules/cargo/packs/costumes_toys.dm:177 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/costumes_toys/randomised/toys")]
+public partial class datum_supply_pack_costumes_toys_randomised_toys
 {
     // tg: code/modules/cargo/packs/costumes_toys.dm:177
     public datum_supply_pack_costumes_toys_randomised_toys()
@@ -1596,9 +1596,9 @@ public partial class datum_supply_pack_costumes_toys_randomised_toys : datum_sup
     }
 }
 
-// tg: code/modules/cargo/packs/costumes_toys.dm:233
-[DmPath("/datum/supply_pack/costumes_toys/randomised/tcg"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_costumes_toys_randomised_tcg : datum_supply_pack_costumes_toys_randomised
+// tg: code/modules/cargo/packs/costumes_toys.dm:233 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/costumes_toys/randomised/tcg")]
+public partial class datum_supply_pack_costumes_toys_randomised_tcg
 {
     // tg: code/modules/cargo/packs/costumes_toys.dm:233
     public datum_supply_pack_costumes_toys_randomised_tcg()
@@ -1773,9 +1773,9 @@ public partial class datum_supply_pack_costumes_toys_costume_original : datum_su
     }
 }
 
-// tg: code/modules/cargo/packs/costumes_toys.dm:147
-[DmPath("/datum/supply_pack/costumes_toys/costume"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_costumes_toys_costume : datum_supply_pack_costumes_toys
+// tg: code/modules/cargo/packs/costumes_toys.dm:147 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/costumes_toys/costume")]
+public partial class datum_supply_pack_costumes_toys_costume
 {
     // tg: code/modules/cargo/packs/costumes_toys.dm:147
     public datum_supply_pack_costumes_toys_costume()
@@ -1839,9 +1839,9 @@ public partial class datum_supply_pack_costumes_toys_trekkie : datum_supply_pack
     }
 }
 
-// tg: code/modules/cargo/packs/costumes_toys.dm:247
-[DmPath("/datum/supply_pack/costumes_toys/stickers"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_costumes_toys_stickers : datum_supply_pack_costumes_toys
+// tg: code/modules/cargo/packs/costumes_toys.dm:247 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/costumes_toys/stickers")]
+public partial class datum_supply_pack_costumes_toys_stickers
 {
     // tg: code/modules/cargo/packs/costumes_toys.dm:247
     public datum_supply_pack_costumes_toys_stickers()
@@ -1906,9 +1906,9 @@ public partial class datum_supply_pack_costumes_toys_balloons : datum_supply_pac
     }
 }
 
-// tg: code/modules/cargo/packs/costumes_toys.dm:286
-[DmPath("/datum/supply_pack/costumes_toys/christmas"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_costumes_toys_christmas : datum_supply_pack_costumes_toys
+// tg: code/modules/cargo/packs/costumes_toys.dm:286 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/costumes_toys/christmas")]
+public partial class datum_supply_pack_costumes_toys_christmas
 {
     // tg: code/modules/cargo/packs/costumes_toys.dm:286
     public datum_supply_pack_costumes_toys_christmas()
@@ -3738,9 +3738,9 @@ public partial class datum_supply_pack_imports_bananium : datum_supply_pack_impo
     }
 }
 
-// tg: code/modules/cargo/packs/imports.dm:85
-[DmPath("/datum/supply_pack/imports/dumpstercorpse"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_imports_dumpstercorpse : datum_supply_pack_imports
+// tg: code/modules/cargo/packs/imports.dm:85 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/imports/dumpstercorpse")]
+public partial class datum_supply_pack_imports_dumpstercorpse
 {
     // tg: code/modules/cargo/packs/imports.dm:85
     public datum_supply_pack_imports_dumpstercorpse()
@@ -3828,9 +3828,9 @@ public partial class datum_supply_pack_imports_error : datum_supply_pack_imports
     }
 }
 
-// tg: code/modules/cargo/packs/imports.dm:132
-[DmPath("/datum/supply_pack/imports/mafia"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_imports_mafia : datum_supply_pack_imports
+// tg: code/modules/cargo/packs/imports.dm:132 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/imports/mafia")]
+public partial class datum_supply_pack_imports_mafia
 {
     // tg: code/modules/cargo/packs/imports.dm:132
     public datum_supply_pack_imports_mafia()
@@ -4204,9 +4204,9 @@ public partial class datum_supply_pack_imports_blackmarket_telepad : datum_suppl
     }
 }
 
-// tg: code/modules/cargo/packs/imports.dm:369
-[DmPath("/datum/supply_pack/imports/fan_upgrade"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_imports_fan_upgrade : datum_supply_pack_imports
+// tg: code/modules/cargo/packs/imports.dm:369 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/imports/fan_upgrade")]
+public partial class datum_supply_pack_imports_fan_upgrade
 {
     // tg: code/modules/cargo/packs/imports.dm:369
     public datum_supply_pack_imports_fan_upgrade()
@@ -4308,9 +4308,9 @@ public partial class datum_supply_pack_critter : datum_supply_pack
     }
 }
 
-// tg: code/modules/cargo/packs/livestock.dm:6
-[DmPath("/datum/supply_pack/critter/stasis"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_critter_stasis : datum_supply_pack_critter
+// tg: code/modules/cargo/packs/livestock.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/critter/stasis")]
+public partial class datum_supply_pack_critter_stasis
 {
     // tg: code/modules/cargo/packs/livestock.dm:6
     public datum_supply_pack_critter_stasis()
@@ -4320,7 +4320,7 @@ public partial class datum_supply_pack_critter_stasis : datum_supply_pack_critte
 }
 
 // tg: code/modules/cargo/packs/livestock.dm:272
-[DmPath("/datum/supply_pack/critter/stasis/turtle"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/supply_pack/critter/stasis/turtle"), DmGeneratedOnly]
 public partial class datum_supply_pack_critter_stasis_turtle : datum_supply_pack_critter_stasis
 {
     // tg: code/modules/cargo/packs/livestock.dm:272
@@ -4340,9 +4340,9 @@ public partial class datum_supply_pack_critter_stasis_turtle : datum_supply_pack
     }
 }
 
-// tg: code/modules/cargo/packs/livestock.dm:14
-[DmPath("/datum/supply_pack/critter/parrot"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_critter_parrot : datum_supply_pack_critter
+// tg: code/modules/cargo/packs/livestock.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/critter/parrot")]
+public partial class datum_supply_pack_critter_parrot
 {
     // tg: code/modules/cargo/packs/livestock.dm:14
     public datum_supply_pack_critter_parrot()
@@ -4361,9 +4361,9 @@ public partial class datum_supply_pack_critter_parrot : datum_supply_pack_critte
     }
 }
 
-// tg: code/modules/cargo/packs/livestock.dm:26
-[DmPath("/datum/supply_pack/critter/butterfly"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_critter_butterfly : datum_supply_pack_critter
+// tg: code/modules/cargo/packs/livestock.dm:26 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/critter/butterfly")]
+public partial class datum_supply_pack_critter_butterfly
 {
     // tg: code/modules/cargo/packs/livestock.dm:26
     public datum_supply_pack_critter_butterfly()
@@ -4383,9 +4383,9 @@ public partial class datum_supply_pack_critter_butterfly : datum_supply_pack_cri
     }
 }
 
-// tg: code/modules/cargo/packs/livestock.dm:39
-[DmPath("/datum/supply_pack/critter/cat"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_critter_cat : datum_supply_pack_critter
+// tg: code/modules/cargo/packs/livestock.dm:39 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/critter/cat")]
+public partial class datum_supply_pack_critter_cat
 {
     // tg: code/modules/cargo/packs/livestock.dm:39
     public datum_supply_pack_critter_cat()
@@ -4425,9 +4425,9 @@ public partial class datum_supply_pack_critter_chick : datum_supply_pack_critter
     }
 }
 
-// tg: code/modules/cargo/packs/livestock.dm:67
-[DmPath("/datum/supply_pack/critter/corgi"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_critter_corgi : datum_supply_pack_critter
+// tg: code/modules/cargo/packs/livestock.dm:67 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/critter/corgi")]
+public partial class datum_supply_pack_critter_corgi
 {
     // tg: code/modules/cargo/packs/livestock.dm:67
     public datum_supply_pack_critter_corgi()
@@ -4530,9 +4530,9 @@ public partial class datum_supply_pack_critter_pony : datum_supply_pack_critter
     }
 }
 
-// tg: code/modules/cargo/packs/livestock.dm:113
-[DmPath("/datum/supply_pack/critter/crab"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_critter_crab : datum_supply_pack_critter
+// tg: code/modules/cargo/packs/livestock.dm:113 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/critter/crab")]
+public partial class datum_supply_pack_critter_crab
 {
     // tg: code/modules/cargo/packs/livestock.dm:113
     public datum_supply_pack_critter_crab()
@@ -4788,9 +4788,9 @@ public partial class datum_supply_pack_critter_lizard : datum_supply_pack_critte
     }
 }
 
-// tg: code/modules/cargo/packs/livestock.dm:227
-[DmPath("/datum/supply_pack/critter/garden_gnome"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_critter_garden_gnome : datum_supply_pack_critter
+// tg: code/modules/cargo/packs/livestock.dm:227 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/critter/garden_gnome")]
+public partial class datum_supply_pack_critter_garden_gnome
 {
     // tg: code/modules/cargo/packs/livestock.dm:227
     public datum_supply_pack_critter_garden_gnome()
@@ -5921,9 +5921,9 @@ public partial class datum_supply_pack_organic_cream_piee : datum_supply_pack_or
     }
 }
 
-// tg: code/modules/cargo/packs/organic.dm:175
-[DmPath("/datum/supply_pack/organic/pizza"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_organic_pizza : datum_supply_pack_organic
+// tg: code/modules/cargo/packs/organic.dm:175 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/organic/pizza")]
+public partial class datum_supply_pack_organic_pizza
 {
     public float anomalous_box_provided = 0; // tg: code/modules/cargo/packs/organic.dm:183
     public float infinite_pizza_chance = 1; // tg: code/modules/cargo/packs/organic.dm:185
@@ -6233,9 +6233,9 @@ public partial class datum_supply_pack_science_plasma : datum_supply_pack_scienc
     }
 }
 
-// tg: code/modules/cargo/packs/science.dm:24
-[DmPath("/datum/supply_pack/science/raw_anomaly"), DmGeneratedOnly, DmInert]
-public partial class datum_supply_pack_science_raw_anomaly : datum_supply_pack_science
+// tg: code/modules/cargo/packs/science.dm:24 (the var block of a hand-written class)
+[DmPath("/datum/supply_pack/science/raw_anomaly")]
+public partial class datum_supply_pack_science_raw_anomaly
 {
     // tg: code/modules/cargo/packs/science.dm:24
     public datum_supply_pack_science_raw_anomaly()

@@ -1319,6 +1319,7 @@ public partial class obj_projectile : obj
         // If moving, increment its position a bit to prevent it from looking like its coming from firer's ass
         if (Dm.truthy(offset) && movement_vector != null)
             last_point.increment(Dm.num(movement_vector.pixel_x) * MUZZLE_EFFECT_PIXEL_INCREMENT, Dm.num(movement_vector.pixel_y) * MUZZLE_EFFECT_PIXEL_INCREMENT);
+        ShotGeometry.MarkPoint(this, last_point);
         beam_points[last_point] = null;
     }
 
@@ -1332,6 +1333,7 @@ public partial class obj_projectile : obj
         atom handle_atom = (last_impact_turf is var or__1 && Dm.truthy(or__1) ? (atom)or__1 : this);
         atom used_point = (Dm.truthy(tile_center) ? loc : this);
         datum_point new_point = (Dm.truthy(impact) ? Dm.@new<datum_point>(handle_atom.x, handle_atom.y, handle_atom.z, impact_x, impact_y) : RETURN_PRECISE_POINT(used_point));
+        ShotGeometry.MarkPoint(this, new_point);
         if (!Dm.truthy(broken_segment))
             beam_points[last_point] = new_point;
         beam_points[new_point] = null;
@@ -1417,7 +1419,7 @@ public partial class obj_projectile : obj
         datum_point end_point = beam_points[start_point] as datum_point;
         datum_point midpoint = point_midpoint_points(start_point, end_point) as datum_point;
         obj_effect_projectile_tracer tracer_effect = Dm.@new(tracer_type, midpoint.return_turf()) as obj_effect_projectile_tracer;
-        ShotGeometry.CopyLine(this, tracer_effect); // protocol version 34: drawn at the shot's height
+        ShotGeometry.CopyLine(this, tracer_effect, start_point); // drawn at the shot's height, with the line it had at the segment's start
         tracer_effect.apply_vars(
             angle_override: angle_between_points(start_point, end_point),
             p_x: midpoint.pixel_x,

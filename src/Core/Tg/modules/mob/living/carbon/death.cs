@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // PARTIAL: the carbon's death (M2 P2, scope.md 2e "carbon": a human dies of its damage); M6 slice 5 (gibbing): gib,
-// get_gibs_type, spill_organs and spread_bodyparts (:19-97). The suicide procs (set_suicide, can_suicide) are M10.
+// get_gibs_type, spill_organs and spread_bodyparts (:19-97); the suicide procs (set_suicide, can_suicide).
 
 // tg: code/modules/mob/living/carbon/death.dm:1
 public partial class mob_living_carbon : mob_living
@@ -156,5 +156,26 @@ public partial class mob_living_carbon : mob_living
                     await leftover.bodypart_insert(part);
             }
         }
+    }
+    // tg: code/modules/mob/living/carbon/death.dm:98
+    public override void set_suicide(object suicide_state = null) //you thought that box trick was pretty clever, didn't you? well now hardmode is on, boyo.
+    {
+        base.set_suicide(suicide_state);
+        obj_item_organ_brain userbrain = get_organ_slot(ORGAN_SLOT_BRAIN) as obj_item_organ_brain;
+        if (userbrain != null)
+            userbrain.suicided = Dm.num(suicide_state);
+    }
+
+    // tg: code/modules/mob/living/carbon/death.dm:104
+    public override object can_suicide()
+    {
+        if (!Dm.truthy(base.can_suicide()))
+            return FALSE;
+        if (!Dm.truthy(Dm.bitand(mobility_flags, MOBILITY_USE))) //just while I finish up the new 'fun' suiciding verb. This is to prevent metagaming via suicide
+        {
+            to_chat(this, span_warning(I18n.T("You can't commit suicide whilst immobile! (You can type Ghost instead however).")));
+            return FALSE;
+        }
+        return TRUE;
     }
 }

@@ -225,7 +225,19 @@ public static class ProtocolVersion
     /// Version 101, also (DV703): the own motion parameters' handhold flags byte has bit 8, Turn around's ask to turn the own view
     /// (<c>MotionParams.TurnSeq</c>, <c>TurnYaw</c>), a number and a compass yaw after the pulled world id; the radial's Turn around (a
     /// ContextPick) on a standing body.
-    public const ushort Current = 101;
+    /// Version 102 (DV687, DV688; docs/ai/specs/protocol.md section 105): a particle set's var may be a generator (BYOND's generator(): its type,
+    /// extremes and distribution as a JSON object), from which the client draws each particle's value; a light state's flags byte has bit 2, the
+    /// fade, followed by its length in deciseconds (a spark's light fading out).
+    /// Version 102, also (DV822; Codec.V102.cs, docs/ai/specs/protocol.md section 106): an entity's gas colour (<see cref="NetField.GasColour"/>,
+    /// the extension byte's bit 32 in a record): a pipe's pipenet colour, which the client puts on the pipe's white gas overlay.
+    /// Version 103 (DV890; Codec.V103.cs, docs/ai/specs/protocol.md section 107): an entity's mount (<see cref="NetField.Mount"/>, the extension
+    /// byte's bit 64 in a record), the world id of the mob it is buckled to: the client draws a body carried over the shoulders or a piggyback
+    /// rider on its carrier at tg's riding offsets, and the rider's own eye rides with the carrier. The posture byte's
+    /// <see cref="PostureBits.Buckled"/> is set for a mob buckled to a mob too.
+    /// Version 104 (DV498; docs/ai/specs/protocol.md section 108): a resource holds up to 8192 bytes (<see cref="Limits.MaxResourceBytes"/>,
+    /// 512 before), so an icon recipe as long as a hung wanted poster's (its paper, the record's photo and the header's letters blended
+    /// into one icon, as tg does) travels whole.
+    public const ushort Current = 104;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

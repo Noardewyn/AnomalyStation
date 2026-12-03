@@ -9,20 +9,25 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: M7 slice T1 (D164): the base belt (:2-35, suicide_act is a live-partial stub, M10) and the utility belts
+// PARTIAL: M7 slice T1 (D164): the base belt (:2-35) and the utility belts
 // (:37-190) with their PopulateContents and get_types_to_preload; M8 slice C: the EMT and ERT medical belts (:202-254); gaps SR1
 // (D333): the rest of the file but the healing mining belt (its legion cores wait on mining, not-translated.md section 208): the
 // mining vendor's, soulstone, abductor, assault, janitor and fannypack contents, the champion's belt, the snack rigs, the wand belts
 // and the wand bandolier, the sheaths (the alt-click draw, the -full sprites, the resheath cooldown) and their counterattack action
 // with its gun-powered kind. The belts that are var-only subtypes of the base come live with it and run tg's storage lists
-// (datums/storage/subtypes/belts.dm). The elements of Initialize (attack_equip, strip_accessible_storage) are deferred leaves, as the
-// backpack's (M9). The worn belt of a mob shows no tools in tg (human_update_icons.dm:348 draws the worn icon only): the tools show
+// (datums/storage/subtypes/belts.dm). A belt is put on another by attacking them with it (attack_equip) and opened through the strip
+// menu (strip_accessible_storage), as the backpack. The worn belt of a mob shows no tools in tg (human_update_icons.dm:348 draws the worn icon only): the tools show
 // on the belt object itself (update_overlays).
 
 // tg: code/game/objects/items/storage/belt.dm:2
 public partial class obj_item_storage_belt : obj_item_storage
 {
-    // tg: code/game/objects/items/storage/belt.dm:19  suicide_act: live-partial (M10).
+    // tg: code/game/objects/items/storage/belt.dm:19
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        user.visible_message(span_suicide(I18n.T("[] begins belting []self with \\the []! It looks like [] trying to commit suicide!", user, user.p_them(), this, user.p_theyre())));
+        return BRUTELOSS;
+    }
 
     // tg: code/game/objects/items/storage/belt.dm:23
     public override async DmTask<object> update_overlays(params object[] __extra)
@@ -39,7 +44,8 @@ public partial class obj_item_storage_belt : obj_item_storage
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        Dm.Deferred("code/game/objects/items/storage/belt.dm:32", "Initialize: AddElement(/datum/element/attack_equip) and AddElement(/datum/element/strip_accessible_storage) (equipping by click and the strip menu, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_attack_equip)));
+        Waiting.NoSleep(AddElement(typeof(datum_element_strip_accessible_storage)));
         update_appearance();
         return dot;
     }

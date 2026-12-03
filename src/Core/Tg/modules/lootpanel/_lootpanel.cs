@@ -112,28 +112,12 @@ public partial class datum_lootpanel : datum
         if (!Dm.truthy(Dm.bitand((user as mob_living)?.mobility_flags, Dm.bitor(MOBILITY_USE, MOBILITY_PICKUP))))
             return UI_UPDATE;
 
-        // GAP(lead): check_mutation is not translated (genetics, M8; dna.cs) and no mob has a mutation, so the telekinesis branch is never
-        // taken; it is not called here because its NotTranslated stub would report on every window update (as modules/tgui/states.cs).
-        bool telekinesis__gap = false;
-        if (telekinesis__gap && ishuman(user))
-            return tkMaxRangeCheck__local(user, source_turf) ? UI_INTERACTIVE : UI_UPDATE; // Range check here is just a formality with the viewers check above.
+        if (Dm.truthy((user as mob_living_carbon_human)?.dna?.check_mutation(typeof(datum_mutation_telekinesis))))
+            return Dm.truthy(tkMaxRangeCheck(user, source_turf)) ? UI_INTERACTIVE : UI_UPDATE; // Range check here is just a formality with the viewers check above.
 
         if (!Dm.truthy(await source_turf.IsReachableBy(user, (user.get_active_held_item() as obj_item)?.reach)))
             return (get_dist(user, source_turf) >= 3 && Dm.truthy(user.is_blind())) ? UI_CLOSE : UI_UPDATE;
 
         return UI_INTERACTIVE;
-    }
-
-    // tg: code/_onclick/telekinesis.dm:214 /proc/tkMaxRangeCheck (TK_MAXRANGE, telekinesis.dm:7, is 15). GAP(lead): not declared
-    // (telekinesis is M8): a local copy, as modules/tgui/states.cs's.
-    private static bool tkMaxRangeCheck__local(mob user, atom target)
-    {
-        float d = get_dist(user, target);
-        if (d > 15)
-        {
-            user.balloon_alert(user, I18n.T("can't TK, too far!"));
-            return false;
-        }
-        return true;
     }
 }

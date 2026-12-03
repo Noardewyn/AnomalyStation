@@ -430,8 +430,6 @@ public partial class datum_computer_file_program_budgetorders : datum_computer_f
             return;
 
         var status_signal = Dm.@new<datum_signal>(Dm.list(Dm.kv("command", command)));
-        // tg posts with src, the program; the port's post_signal takes the obj that sends (rules 3.2), the program's computer. The
-        // status displays read only the command.
-        frequency.post_signal(computer, status_signal);
+        frequency.post_signal(this, status_signal);
     }
 }

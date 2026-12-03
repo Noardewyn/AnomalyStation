@@ -205,9 +205,9 @@ public partial class datum_component_arbitrary_item_organ
     public obj_item base_item; // tg: code/datums/components/arbitrary_item_organ.dm:5
 }
 
-// tg: code/datums/components/area_based_godmode.dm:11
-[DmPath("/datum/component/area_based_godmode"), DmGeneratedOnly, DmInert]
-public partial class datum_component_area_based_godmode : datum_component
+// tg: code/datums/components/area_based_godmode.dm:11 (the var block of a hand-written class)
+[DmPath("/datum/component/area_based_godmode")]
+public partial class datum_component_area_based_godmode
 {
     public DmList sources_to_area_type; // tg: code/datums/components/area_based_godmode.dm:14
     public object allow_area_subtypes; // tg: code/datums/components/area_based_godmode.dm:17
@@ -613,9 +613,9 @@ public partial class datum_component_butchering_mecha : datum_component_butcheri
 [DmPath("/datum/component/butchering/wearable")]
 public partial class datum_component_butchering_wearable { }
 
-// tg: code/datums/components/callouts.dm:7
-[DmPath("/datum/component/callouts"), DmGeneratedOnly, DmInert]
-public partial class datum_component_callouts : datum_component
+// tg: code/datums/components/callouts.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/component/callouts")]
+public partial class datum_component_callouts
 {
     public object item_slot; // tg: code/datums/components/callouts.dm:7
     public float? active = 1; // tg: code/datums/components/callouts.dm:9
@@ -734,9 +734,9 @@ public partial class datum_component_clickbox
     }
 }
 
-// tg: code/datums/components/clothing_dirt.dm:5
-[DmPath("/datum/component/clothing_dirt"), DmGeneratedOnly, DmInert]
-public partial class datum_component_clothing_dirt : datum_component
+// tg: code/datums/components/clothing_dirt.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/component/clothing_dirt")]
+public partial class datum_component_clothing_dirt
 {
     public float dirtiness = 0; // tg: code/datums/components/clothing_dirt.dm:5
     public object dirt_state; // tg: code/datums/components/clothing_dirt.dm:7
@@ -914,9 +914,9 @@ public partial class datum_component_connect_range
     }
 }
 
-// tg: code/datums/components/construction.dm:2
-[DmPath("/datum/component/construction"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction : datum_component
+// tg: code/datums/components/construction.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/construction")]
+public partial class datum_component_construction
 {
     public DmList steps; // tg: code/datums/components/construction.dm:2
     public Type result; // tg: code/datums/components/construction.dm:3
@@ -924,16 +924,16 @@ public partial class datum_component_construction : datum_component
     public object desc; // tg: code/datums/components/construction.dm:5
 }
 
-// tg: code/datums/components/construction.dm:139
-[DmPath("/datum/component/construction/unordered"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_unordered : datum_component_construction { }
+// tg: code/datums/components/construction.dm:139 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/unordered")]
+public partial class datum_component_construction_unordered { }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:72
-[DmPath("/datum/component/construction/unordered/mecha_chassis"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_unordered_mecha_chassis : datum_component_construction_unordered { }
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:72 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/unordered/mecha_chassis")]
+public partial class datum_component_construction_unordered_mecha_chassis { }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:358
-[DmPath("/datum/component/construction/unordered/mecha_chassis/ripley"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/ripley"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_ripley : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:358
@@ -951,7 +951,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_ripley
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:401
-[DmPath("/datum/component/construction/unordered/mecha_chassis/gygax"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/gygax"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_gygax : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:401
@@ -969,7 +969,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_gygax 
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:432
-[DmPath("/datum/component/construction/unordered/mecha_chassis/clarke"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/clarke"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_clarke : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:432
@@ -987,7 +987,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_clarke
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:494
-[DmPath("/datum/component/construction/unordered/mecha_chassis/honker"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/honker"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_honker : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:494
@@ -1005,7 +1005,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_honker
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:625
-[DmPath("/datum/component/construction/unordered/mecha_chassis/durand"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/durand"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_durand : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:625
@@ -1023,7 +1023,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_durand
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:651
-[DmPath("/datum/component/construction/unordered/mecha_chassis/phazon"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/phazon"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_phazon : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:651
@@ -1041,7 +1041,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_phazon
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:793
-[DmPath("/datum/component/construction/unordered/mecha_chassis/savannah_ivanov"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/savannah_ivanov"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_savannah_ivanov : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:793
@@ -1059,7 +1059,7 @@ public partial class datum_component_construction_unordered_mecha_chassis_savann
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:819
-[DmPath("/datum/component/construction/unordered/mecha_chassis/odysseus"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/unordered/mecha_chassis/odysseus"), DmGeneratedOnly]
 public partial class datum_component_construction_unordered_mecha_chassis_odysseus : datum_component_construction_unordered_mecha_chassis
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:819
@@ -1076,9 +1076,9 @@ public partial class datum_component_construction_unordered_mecha_chassis_odysse
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:3
-[DmPath("/datum/component/construction/mecha"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha : datum_component_construction
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha")]
+public partial class datum_component_construction_mecha
 {
     public object base_icon; // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:3
     public Type circuit_control; // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:12
@@ -1090,9 +1090,9 @@ public partial class datum_component_construction_mecha : datum_component_constr
     public object outer_plating_amount; // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:23
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:368
-[DmPath("/datum/component/construction/mecha/ripley"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha_ripley : datum_component_construction_mecha
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:368 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha/ripley")]
+public partial class datum_component_construction_mecha_ripley
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:368
     public datum_component_construction_mecha_ripley()
@@ -1108,9 +1108,9 @@ public partial class datum_component_construction_mecha_ripley : datum_component
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:412
-[DmPath("/datum/component/construction/mecha/gygax"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha_gygax : datum_component_construction_mecha
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:412 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha/gygax")]
+public partial class datum_component_construction_mecha_gygax
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:412
     public datum_component_construction_mecha_gygax()
@@ -1127,9 +1127,9 @@ public partial class datum_component_construction_mecha_gygax : datum_component_
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:441
-[DmPath("/datum/component/construction/mecha/clarke"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha_clarke : datum_component_construction_mecha
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:441 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha/clarke")]
+public partial class datum_component_construction_mecha_clarke
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:441
     public datum_component_construction_mecha_clarke()
@@ -1145,9 +1145,9 @@ public partial class datum_component_construction_mecha_clarke : datum_component
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:505
-[DmPath("/datum/component/construction/mecha/honker"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha_honker : datum_component_construction_mecha
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:505 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha/honker")]
+public partial class datum_component_construction_mecha_honker
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:505
     public datum_component_construction_mecha_honker()
@@ -1164,7 +1164,7 @@ public partial class datum_component_construction_mecha_honker : datum_component
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:636
-[DmPath("/datum/component/construction/mecha/durand"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/mecha/durand"), DmGeneratedOnly]
 public partial class datum_component_construction_mecha_durand : datum_component_construction_mecha
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:636
@@ -1182,9 +1182,9 @@ public partial class datum_component_construction_mecha_durand : datum_component
     }
 }
 
-// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:662
-[DmPath("/datum/component/construction/mecha/phazon"), DmGeneratedOnly, DmInert]
-public partial class datum_component_construction_mecha_phazon : datum_component_construction_mecha
+// tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:662 (the var block of a hand-written class)
+[DmPath("/datum/component/construction/mecha/phazon")]
+public partial class datum_component_construction_mecha_phazon
 {
     public Type required_core = typeof(obj_item_assembly_signaler_anomaly_ectoplasm); // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:675
 
@@ -1204,7 +1204,7 @@ public partial class datum_component_construction_mecha_phazon : datum_component
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:804
-[DmPath("/datum/component/construction/mecha/savannah_ivanov"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/mecha/savannah_ivanov"), DmGeneratedOnly]
 public partial class datum_component_construction_mecha_savannah_ivanov : datum_component_construction_mecha
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:804
@@ -1223,7 +1223,7 @@ public partial class datum_component_construction_mecha_savannah_ivanov : datum_
 }
 
 // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:830
-[DmPath("/datum/component/construction/mecha/odysseus"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/construction/mecha/odysseus"), DmGeneratedOnly]
 public partial class datum_component_construction_mecha_odysseus : datum_component_construction_mecha
 {
     // tg: code/modules/vehicles/mecha/mecha_construction_paths.dm:830
@@ -1330,9 +1330,9 @@ public partial class datum_component_cult_ritual_item : datum_component
     public datum_weakref linked_action_ref; // tg: code/datums/components/cult_ritual_item.dm:19
 }
 
-// tg: code/datums/components/curse_of_hunger.dm:13
-[DmPath("/datum/component/curse_of_hunger"), DmGeneratedOnly, DmInert]
-public partial class datum_component_curse_of_hunger : datum_component
+// tg: code/datums/components/curse_of_hunger.dm:13 (the var block of a hand-written class)
+[DmPath("/datum/component/curse_of_hunger")]
+public partial class datum_component_curse_of_hunger
 {
     public object add_dropdel; // tg: code/datums/components/curse_of_hunger.dm:13
     public float awakened = 0; // tg: code/datums/components/curse_of_hunger.dm:15
@@ -1341,9 +1341,9 @@ public partial class datum_component_curse_of_hunger : datum_component
     public float current_health = 2; // tg: code/datums/components/curse_of_hunger.dm:21
 }
 
-// tg: code/datums/components/curse_of_polymorph.dm:7
-[DmPath("/datum/component/curse_of_polymorph"), DmGeneratedOnly, DmInert]
-public partial class datum_component_curse_of_polymorph : datum_component
+// tg: code/datums/components/curse_of_polymorph.dm:7 (the var block of a hand-written class)
+[DmPath("/datum/component/curse_of_polymorph")]
+public partial class datum_component_curse_of_polymorph
 {
     public object polymorph_type; // tg: code/datums/components/curse_of_polymorph.dm:7
 }
@@ -1398,9 +1398,9 @@ public partial class datum_component_damage_chain
     public datum_beam chain; // tg: code/datums/components/damage_chain.dm:25
 }
 
-// tg: code/datums/components/dart_insert.dm:10
-[DmPath("/datum/component/dart_insert"), DmGeneratedOnly, DmInert]
-public partial class datum_component_dart_insert : datum_component
+// tg: code/datums/components/dart_insert.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/component/dart_insert")]
+public partial class datum_component_dart_insert
 {
     public DmList var_modifiers; // tg: code/datums/components/dart_insert.dm:10
     public obj_item_ammo_casing holder_casing; // tg: code/datums/components/dart_insert.dm:12
@@ -1647,9 +1647,9 @@ public partial class datum_component_wearertargeting_sitcomlaughter : datum_comp
     }
 }
 
-// tg: code/datums/components/echolocation.dm:3
-[DmPath("/datum/component/echolocation"), DmGeneratedOnly, DmInert]
-public partial class datum_component_echolocation : datum_component
+// tg: code/datums/components/echolocation.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/echolocation")]
+public partial class datum_component_echolocation
 {
     public float echo_range = 5; // tg: code/datums/components/echolocation.dm:3
     public float image_expiry_time = 7; // tg: code/datums/components/echolocation.dm:5
@@ -1832,9 +1832,9 @@ public partial class datum_component_face_decal_splat
     public Type mood_event_type; // tg: code/datums/components/face_decal.dm:124
 }
 
-// tg: code/datums/components/faction_granter.dm:9
-[DmPath("/datum/component/faction_granter"), DmGeneratedOnly, DmInert]
-public partial class datum_component_faction_granter : datum_component
+// tg: code/datums/components/faction_granter.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/component/faction_granter")]
+public partial class datum_component_faction_granter
 {
     public object faction_to_grant; // tg: code/datums/components/faction_granter.dm:11
     public object holy_role_required; // tg: code/datums/components/faction_granter.dm:13
@@ -2153,9 +2153,9 @@ public partial class datum_component_hat_stabilizer
     }
 }
 
-// tg: code/datums/components/hazard_area.dm:9
-[DmPath("/datum/component/hazard_area"), DmGeneratedOnly, DmInert]
-public partial class datum_component_hazard_area : datum_component
+// tg: code/datums/components/hazard_area.dm:9 (the var block of a hand-written class)
+[DmPath("/datum/component/hazard_area")]
+public partial class datum_component_hazard_area
 {
     public DmList area_blacklist; // tg: code/datums/components/hazard_area.dm:9
     public DmList area_whitelist; // tg: code/datums/components/hazard_area.dm:11
@@ -2282,9 +2282,9 @@ public partial class datum_component_holographic_nature
     public float glitch_cooldown = 0; // tg: code/datums/components/holographic_nature.dm:9
 }
 
-// tg: code/datums/components/houlihan_teleport.dm:3
-[DmPath("/datum/component/houlihan_teleport"), DmGeneratedOnly, DmInert]
-public partial class datum_component_houlihan_teleport : datum_component
+// tg: code/datums/components/houlihan_teleport.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/houlihan_teleport")]
+public partial class datum_component_houlihan_teleport
 {
     public string question = "Travel back?"; // tg: code/datums/components/houlihan_teleport.dm:5
     public DmList zlevels; // tg: code/datums/components/houlihan_teleport.dm:7
@@ -2296,9 +2296,9 @@ public partial class datum_component_houlihan_teleport : datum_component
     }
 }
 
-// tg: code/datums/components/igniter.dm:2
-[DmPath("/datum/component/igniter"), DmGeneratedOnly, DmInert]
-public partial class datum_component_igniter : datum_component
+// tg: code/datums/components/igniter.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/igniter")]
+public partial class datum_component_igniter
 {
     public object fire_stacks; // tg: code/datums/components/igniter.dm:2
     public Type fire_type; // tg: code/datums/components/igniter.dm:3
@@ -2774,9 +2774,9 @@ public partial class datum_component_mindbound_martial_arts
     }
 }
 
-// tg: code/datums/components/mirv.dm:2
-[DmPath("/datum/component/mirv"), DmGeneratedOnly, DmInert]
-public partial class datum_component_mirv : datum_component
+// tg: code/datums/components/mirv.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/mirv")]
+public partial class datum_component_mirv
 {
     public Type projectile_type; // tg: code/datums/components/mirv.dm:2
     public object radius; // tg: code/datums/components/mirv.dm:3
@@ -2810,9 +2810,9 @@ public partial class datum_component_mob_harvest
     public object item_harvest_sound = Dm.resource("sound/items/tools/welder2.ogg"); // tg: code/datums/components/mob_harvest.dm:28
 }
 
-// tg: code/datums/components/monitored_area.dm:3
-[DmPath("/datum/component/monitored_area"), DmGeneratedOnly, DmInert]
-public partial class datum_component_monitored_area : datum_component
+// tg: code/datums/components/monitored_area.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/monitored_area")]
+public partial class datum_component_monitored_area
 {
     public datum_motion_group motion_group; // tg: code/datums/components/monitored_area.dm:6
 
@@ -2823,9 +2823,9 @@ public partial class datum_component_monitored_area : datum_component
     }
 }
 
-// tg: code/datums/components/multiple_lives.dm:6
-[DmPath("/datum/component/multiple_lives"), DmGeneratedOnly, DmInert]
-public partial class datum_component_multiple_lives : datum_component
+// tg: code/datums/components/multiple_lives.dm:6 (the var block of a hand-written class)
+[DmPath("/datum/component/multiple_lives")]
+public partial class datum_component_multiple_lives
 {
     public object lives_left; // tg: code/datums/components/multiple_lives.dm:9
 
@@ -2850,9 +2850,9 @@ public partial class datum_component_mutant_hands
     }
 }
 
-// tg: code/datums/components/nuclear_bomb_operator.dm:15
-[DmPath("/datum/component/nuclear_bomb_operator"), DmGeneratedOnly, DmInert]
-public partial class datum_component_nuclear_bomb_operator : datum_component
+// tg: code/datums/components/nuclear_bomb_operator.dm:15 (the var block of a hand-written class)
+[DmPath("/datum/component/nuclear_bomb_operator")]
+public partial class datum_component_nuclear_bomb_operator
 {
     public datum_weakref disky; // tg: code/datums/components/nuclear_bomb_operator.dm:15
     public datum_callback on_disk_collected; // tg: code/datums/components/nuclear_bomb_operator.dm:17
@@ -3213,22 +3213,14 @@ public partial class datum_component_radioactive_emitter
     }
 }
 
-// tg: code/datums/components/radioactive_exposure.dm:3
-[DmPath("/datum/component/radioactive_exposure"), DmGeneratedOnly, DmInert]
-public partial class datum_component_radioactive_exposure : datum_component
+// tg: code/datums/components/radioactive_exposure.dm:3 (the vars the hand-written class does not declare)
+[DmPath("/datum/component/radioactive_exposure")]
+public partial class datum_component_radioactive_exposure
 {
     public object irradiation_chance_base; // tg: code/datums/components/radioactive_exposure.dm:6
     public object irradiation_chance; // tg: code/datums/components/radioactive_exposure.dm:8
     public object irradiation_chance_increment; // tg: code/datums/components/radioactive_exposure.dm:10
     public object irradiation_interval; // tg: code/datums/components/radioactive_exposure.dm:12
-    public Type source; // tg: code/datums/components/radioactive_exposure.dm:14
-    public DmList radioactive_areas; // tg: code/datums/components/radioactive_exposure.dm:16
-
-    // tg: code/datums/components/radioactive_exposure.dm:3
-    public datum_component_radioactive_exposure()
-    {
-        dupe_mode = 1;
-    }
 }
 
 // tg: code/datums/components/ranged_attacks.dm:6 (the var block of a hand-written class)
@@ -3278,9 +3270,9 @@ public partial class datum_component_recharging_attacks : datum_component
     public object crit_refund; // tg: code/datums/components/recharging_attacks.dm:12
 }
 
-// tg: code/datums/components/redirect_attack_hand_from_turf.dm:5
-[DmPath("/datum/component/redirect_attack_hand_from_turf"), DmGeneratedOnly, DmInert]
-public partial class datum_component_redirect_attack_hand_from_turf : datum_component
+// tg: code/datums/components/redirect_attack_hand_from_turf.dm:5 (the var block of a hand-written class)
+[DmPath("/datum/component/redirect_attack_hand_from_turf")]
+public partial class datum_component_redirect_attack_hand_from_turf
 {
     public object adjust_for_pixel_shift; // tg: code/datums/components/redirect_attack_hand_from_turf.dm:5
     public DmList screentip_texts; // tg: code/datums/components/redirect_attack_hand_from_turf.dm:9
@@ -3792,16 +3784,16 @@ public partial class datum_component_smooth_tunes
     public float viable_for_final_effect = 0; // tg: code/datums/components/smooth_tunes.dm:17
 }
 
-// tg: code/datums/components/soapbox.dm:3
-[DmPath("/datum/component/soapbox"), DmGeneratedOnly, DmInert]
-public partial class datum_component_soapbox : datum_component
+// tg: code/datums/components/soapbox.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/soapbox")]
+public partial class datum_component_soapbox
 {
     public DmList soapboxers; // tg: code/datums/components/soapbox.dm:3
 }
 
-// tg: code/datums/components/soul_stealer.dm:8
-[DmPath("/datum/component/soul_stealer"), DmGeneratedOnly, DmInert]
-public partial class datum_component_soul_stealer : datum_component
+// tg: code/datums/components/soul_stealer.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/component/soul_stealer")]
+public partial class datum_component_soul_stealer
 {
     public Type soulstone_type; // tg: code/datums/components/soul_stealer.dm:8
     public DmList soulstones; // tg: code/datums/components/soul_stealer.dm:10
@@ -3966,9 +3958,9 @@ public partial class datum_component_spinny
     }
 }
 
-// tg: code/datums/components/spirit_holding.dm:8
-[DmPath("/datum/component/spirit_holding"), DmGeneratedOnly, DmInert]
-public partial class datum_component_spirit_holding : datum_component
+// tg: code/datums/components/spirit_holding.dm:8 (the var block of a hand-written class)
+[DmPath("/datum/component/spirit_holding")]
+public partial class datum_component_spirit_holding
 {
     public float attempting_awakening = 0; // tg: code/datums/components/spirit_holding.dm:8
     public float allow_renaming = 1; // tg: code/datums/components/spirit_holding.dm:10
@@ -4091,9 +4083,9 @@ public partial class datum_component_subtype_picker
     public datum_callback on_picked_callback; // tg: code/datums/components/subtype_picker.dm:15
 }
 
-// tg: code/datums/components/summoning.dm:3
-[DmPath("/datum/component/summoning"), DmGeneratedOnly, DmInert]
-public partial class datum_component_summoning : datum_component
+// tg: code/datums/components/summoning.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/summoning")]
+public partial class datum_component_summoning
 {
     public DmList mob_types; // tg: code/datums/components/summoning.dm:3
     public object spawn_chance; // tg: code/datums/components/summoning.dm:5
@@ -4213,9 +4205,9 @@ public partial class datum_component_tameable
     public object current_tame_chance; // tg: code/datums/components/tameable.dm:10
 }
 
-// tg: code/datums/components/tattoo.dm:10
-[DmPath("/datum/component/tattoo"), DmGeneratedOnly, DmInert]
-public partial class datum_component_tattoo : datum_component
+// tg: code/datums/components/tattoo.dm:10 (the var block of a hand-written class)
+[DmPath("/datum/component/tattoo")]
+public partial class datum_component_tattoo
 {
     public object tattoo_description; // tg: code/datums/components/tattoo.dm:10
 }
@@ -4402,9 +4394,9 @@ public partial class datum_component_transforming
     public float transform_cooldown = 0; // tg: code/datums/components/transforming.dm:54
 }
 
-// tg: code/datums/components/trapdoor.dm:14
-[DmPath("/datum/component/trapdoor"), DmGeneratedOnly, DmInert]
-public partial class datum_component_trapdoor : datum_component
+// tg: code/datums/components/trapdoor.dm:14 (the var block of a hand-written class)
+[DmPath("/datum/component/trapdoor")]
+public partial class datum_component_trapdoor
 {
     public obj_item_assembly_trapdoor assembly; // tg: code/datums/components/trapdoor.dm:16
     public object trapdoor_turf_path; // tg: code/datums/components/trapdoor.dm:18
@@ -4687,9 +4679,9 @@ public partial class datum_component_personal_crafting_machine
     }
 }
 
-// tg: code/datums/components/fantasy/_fantasy.dm:2
-[DmPath("/datum/component/fantasy"), DmGeneratedOnly, DmInert]
-public partial class datum_component_fantasy : datum_component
+// tg: code/datums/components/fantasy/_fantasy.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/component/fantasy")]
+public partial class datum_component_fantasy
 {
     public object quality; // tg: code/datums/components/fantasy/_fantasy.dm:4
     public object canFail; // tg: code/datums/components/fantasy/_fantasy.dm:6
@@ -5118,9 +5110,9 @@ public partial class datum_component_riding_creature
     }
 }
 
-// tg: code/datums/components/riding/riding_mob.dm:218
-[DmPath("/datum/component/riding/creature/human"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_creature_human : datum_component_riding_creature
+// tg: code/datums/components/riding/riding_mob.dm:218 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/creature/human")]
+public partial class datum_component_riding_creature_human
 {
     // tg: code/datums/components/riding/riding_mob.dm:218
     public datum_component_riding_creature_human()
@@ -5140,9 +5132,9 @@ public partial class datum_component_riding_creature_cyborg
     }
 }
 
-// tg: code/datums/components/riding/riding_mob.dm:358
-[DmPath("/datum/component/riding/creature/mulebot"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_creature_mulebot : datum_component_riding_creature { }
+// tg: code/datums/components/riding/riding_mob.dm:358 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/creature/mulebot")]
+public partial class datum_component_riding_creature_mulebot { }
 
 // tg: code/datums/components/riding/riding_mob.dm:371 (the var block of a hand-written class)
 [DmPath("/datum/component/riding/creature/cow")]
@@ -5337,9 +5329,9 @@ public partial class datum_component_riding_creature_spider
     }
 }
 
-// tg: code/datums/components/riding/riding_mob.dm:811
-[DmPath("/datum/component/riding/creature/ed_bot"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_creature_ed_bot : datum_component_riding_creature
+// tg: code/datums/components/riding/riding_mob.dm:811 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/creature/ed_bot")]
+public partial class datum_component_riding_creature_ed_bot
 {
     // tg: code/datums/components/riding/riding_mob.dm:811
     public datum_component_riding_creature_ed_bot()
@@ -5350,9 +5342,9 @@ public partial class datum_component_riding_creature_ed_bot : datum_component_ri
     }
 }
 
-// tg: code/datums/components/riding/riding_mob.dm:842
-[DmPath("/datum/component/riding/creature/ed_bot/nukie"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_creature_ed_bot_nukie : datum_component_riding_creature_ed_bot { }
+// tg: code/datums/components/riding/riding_mob.dm:842 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/creature/ed_bot/nukie")]
+public partial class datum_component_riding_creature_ed_bot_nukie { }
 
 // tg: code/modules/mob/living/basic/icemoon/wolf/wolf_extras.dm:12 (the var block of a hand-written class)
 [DmPath("/datum/component/riding/creature/wolf")]
@@ -5379,9 +5371,9 @@ public partial class datum_component_riding_vehicle_atv
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:132
-[DmPath("/datum/component/riding/vehicle/bicycle"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_bicycle : datum_component_riding_vehicle
+// tg: code/datums/components/riding/riding_vehicle.dm:132 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/bicycle")]
+public partial class datum_component_riding_vehicle_bicycle
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:132
     public datum_component_riding_vehicle_bicycle()
@@ -5435,9 +5427,9 @@ public partial class datum_component_riding_vehicle_janicart
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:185
-[DmPath("/datum/component/riding/vehicle/scooter"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_scooter : datum_component_riding_vehicle
+// tg: code/datums/components/riding/riding_vehicle.dm:185 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/scooter")]
+public partial class datum_component_riding_vehicle_scooter
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:185
     public datum_component_riding_vehicle_scooter()
@@ -5446,9 +5438,9 @@ public partial class datum_component_riding_vehicle_scooter : datum_component_ri
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:203
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_scooter_skateboard : datum_component_riding_vehicle_scooter
+// tg: code/datums/components/riding/riding_vehicle.dm:203 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard")]
+public partial class datum_component_riding_vehicle_scooter_skateboard
 {
     public float can_slow_down = 1; // tg: code/datums/components/riding/riding_vehicle.dm:206
 
@@ -5461,7 +5453,7 @@ public partial class datum_component_riding_vehicle_scooter_skateboard : datum_c
 }
 
 // tg: code/datums/components/riding/riding_vehicle.dm:260
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/pro"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/pro"), DmGeneratedOnly]
 public partial class datum_component_riding_vehicle_scooter_skateboard_pro : datum_component_riding_vehicle_scooter_skateboard
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:260
@@ -5471,9 +5463,9 @@ public partial class datum_component_riding_vehicle_scooter_skateboard_pro : dat
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:264
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/hover"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_scooter_skateboard_hover : datum_component_riding_vehicle_scooter_skateboard
+// tg: code/datums/components/riding/riding_vehicle.dm:264 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/hover")]
+public partial class datum_component_riding_vehicle_scooter_skateboard_hover
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:264
     public datum_component_riding_vehicle_scooter_skateboard_hover()
@@ -5483,15 +5475,15 @@ public partial class datum_component_riding_vehicle_scooter_skateboard_hover : d
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:327
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/hover/holy"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_scooter_skateboard_hover_holy : datum_component_riding_vehicle_scooter_skateboard_hover
+// tg: code/datums/components/riding/riding_vehicle.dm:327 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/hover/holy")]
+public partial class datum_component_riding_vehicle_scooter_skateboard_hover_holy
 {
     public float is_slown_down = 0; // tg: code/datums/components/riding/riding_vehicle.dm:327
 }
 
 // tg: code/datums/components/riding/riding_vehicle.dm:342
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys"), DmGeneratedOnly]
 public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys : datum_component_riding_vehicle_scooter_skateboard
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:342
@@ -5503,7 +5495,7 @@ public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys :
 }
 
 // tg: code/datums/components/riding/riding_vehicle.dm:346
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys/rollerskates"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys/rollerskates"), DmGeneratedOnly]
 public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys_rollerskates : datum_component_riding_vehicle_scooter_skateboard_wheelys
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:346
@@ -5513,9 +5505,9 @@ public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys_r
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:349
-[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys/skishoes"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys_skishoes : datum_component_riding_vehicle_scooter_skateboard_wheelys
+// tg: code/datums/components/riding/riding_vehicle.dm:349 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/scooter/skateboard/wheelys/skishoes")]
+public partial class datum_component_riding_vehicle_scooter_skateboard_wheelys_skishoes
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:349
     public datum_component_riding_vehicle_scooter_skateboard_wheelys_skishoes()
@@ -5537,9 +5529,9 @@ public partial class datum_component_riding_vehicle_secway
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:380
-[DmPath("/datum/component/riding/vehicle/speedbike"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_speedbike : datum_component_riding_vehicle
+// tg: code/datums/components/riding/riding_vehicle.dm:380 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/speedbike")]
+public partial class datum_component_riding_vehicle_speedbike
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:380
     public datum_component_riding_vehicle_speedbike()
@@ -5561,9 +5553,9 @@ public partial class datum_component_riding_vehicle_speedwagon : datum_component
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:444
-[DmPath("/datum/component/riding/vehicle/wheelchair"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_wheelchair : datum_component_riding_vehicle
+// tg: code/datums/components/riding/riding_vehicle.dm:444 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/wheelchair")]
+public partial class datum_component_riding_vehicle_wheelchair
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:444
     public datum_component_riding_vehicle_wheelchair()
@@ -5573,20 +5565,20 @@ public partial class datum_component_riding_vehicle_wheelchair : datum_component
     }
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:465
-[DmPath("/datum/component/riding/vehicle/wheelchair/hand"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_wheelchair_hand : datum_component_riding_vehicle_wheelchair
+// tg: code/datums/components/riding/riding_vehicle.dm:465 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/wheelchair/hand")]
+public partial class datum_component_riding_vehicle_wheelchair_hand
 {
     public float delay_multiplier = 6.2f; // tg: code/datums/components/riding/riding_vehicle.dm:465
 }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:473
-[DmPath("/datum/component/riding/vehicle/wheelchair/motorized"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_wheelchair_motorized : datum_component_riding_vehicle_wheelchair { }
+// tg: code/datums/components/riding/riding_vehicle.dm:473 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/wheelchair/motorized")]
+public partial class datum_component_riding_vehicle_wheelchair_motorized { }
 
-// tg: code/datums/components/riding/riding_vehicle.dm:487
-[DmPath("/datum/component/riding/vehicle/golfcart"), DmGeneratedOnly, DmInert]
-public partial class datum_component_riding_vehicle_golfcart : datum_component_riding_vehicle
+// tg: code/datums/components/riding/riding_vehicle.dm:487 (the var block of a hand-written class)
+[DmPath("/datum/component/riding/vehicle/golfcart")]
+public partial class datum_component_riding_vehicle_golfcart
 {
     // tg: code/datums/components/riding/riding_vehicle.dm:487
     public datum_component_riding_vehicle_golfcart()
@@ -5638,9 +5630,9 @@ public partial class datum_component_trader : datum_component
     }
 }
 
-// tg: code/datums/status_effects/cuffed_item.dm:352
-[DmPath("/datum/component/chained_together"), DmGeneratedOnly, DmInert]
-public partial class datum_component_chained_together : datum_component
+// tg: code/datums/status_effects/cuffed_item.dm:352 (the var block of a hand-written class)
+[DmPath("/datum/component/chained_together")]
+public partial class datum_component_chained_together
 {
     public datum_weakref chained_to_weakref; // tg: code/datums/status_effects/cuffed_item.dm:354
     public datum_component_leash link_effect; // tg: code/datums/status_effects/cuffed_item.dm:356

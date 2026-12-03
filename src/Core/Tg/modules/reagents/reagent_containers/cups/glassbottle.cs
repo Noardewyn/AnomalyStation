@@ -22,8 +22,32 @@ public partial class obj_item_reagent_containers_cup_glass_bottle : obj_item_rea
         object dot = base.Initialize(mapload, __extra);
         // var/static/list/recipes = list(/datum/crafting_recipe/molotov); AddElement(/datum/element/slapcrafting, recipes)
         Waiting.NoSleep(AddElement(typeof(datum_element_slapcrafting), Dm.list(typeof(datum_crafting_recipe_molotov))));
-        // register_item_context(): the context tips (screentips, not now)
+        register_item_context();
         return dot;
+    }
+
+    // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:39
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (Dm.truthy(message_in_a_bottle))
+            return NONE;
+        if (held_item is obj_item_paper || held_item is obj_item_stack_spacecash || held_item is obj_item_photo)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert message");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
+    }
+
+    // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:47
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (Dm.truthy(message_in_a_bottle) && HAS_TRAIT(target, TRAIT_MESSAGE_IN_A_BOTTLE_LOCATION))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Toss message");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return NONE;
     }
 
     // tg: code/modules/reagents/reagent_containers/cups/glassbottle.dm:53

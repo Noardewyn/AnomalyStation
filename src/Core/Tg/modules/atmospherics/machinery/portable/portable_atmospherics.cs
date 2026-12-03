@@ -11,9 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M4b slice 2: the canisters and portable machines): the init (the air from initial_gas_mix or the room's
 // temperature, SSair's processing), Destroy, process_atmos (the reactions), take_atmos_damage, return_air and
-// return_analyzable_air, connect, Move, disconnect, unregister_holding and insert_nob_crystal. Deferred leaves: the
-// standing height (the elevation element: the client's structure top, D239), the
-// screentips (M9); M5 slice 1: the atmos damage itself (take_damage, which DV27's guard keeps from the type until its
+// return_analyzable_air, connect, Move, disconnect, unregister_holding and insert_nob_crystal; the standing height (the
+// elevation element: the client stands a climber on the model's top, DV154, DV818). Deferred leaves: the screentips (M9); M5 slice 1: the atmos damage itself (take_damage, which DV27's guard keeps from the type until its
 // atom_break and atom_fix rows are translated); M5x slice 3: ex_act (a devastated can releases its air). Generated live-partial stubs:
 // the map export (M10), the construction and deconstruction (M5), the context tips (M9), the tool, tank and item acts (welder; the wrench onto a connector port, the alt-click tank removal, replace_tank and item_interaction since the M5 leftovers),
 // the break and repair and a hit's log (M5). The var block is generated.
@@ -40,9 +39,9 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
         air_contents.volume = volume;
         SSair.start_processing_machine(this);
         Waiting.NoSleep(AddElement(typeof(datum_element_climbable), Dm.named("climb_time", 3 * SECONDS), Dm.named("climb_stun", 3 * SECONDS)));
-        // AddElement(/datum/element/elevation, pixel_shift = 8): standing on it (D239: the client's structure top)
-        // register_context() (datums/screentips/atom_context.dm:5): the screentip context (M9)
-        Dm.Deferred("code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:64", "Initialize: AddElement(/datum/element/elevation, pixel_shift = 8) (the raised position of what stands on it: the client draws a standing mob on the structure's top instead (D239, DV154)) and register_context (screentips, M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_elevation), Dm.named("pixel_shift", 8)));
+        // tg: code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:65
+        register_context();
         return dot;
     }
 
@@ -108,6 +107,20 @@ public partial class obj_machinery_portable_atmospherics : obj_machinery
         }
 
         return ITEM_INTERACT_SUCCESS;
+    }
+
+    // tg: code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:125
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+        if (!isliving(user) || !Dm.truthy(Waiting.NoSleep(Adjacent(user))))
+            return dot;
+        if (Dm.eq(held_item?.tool_behaviour, TOOL_WELDER))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Repair";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
     }
 
     // tg: code/modules/atmospherics/machinery/portable/portable_atmospherics.dm:136

@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 
 // The M7 delamination slice (G6, D167): the whole file, the dimensional anomaly's themes. The floors, walls and objects a theme
 // puts in are tg's types; those whose own code is not translated yet are made inert (D112: drawn with their sprite, their own
-// behaviour comes with their milestone; not-translated.md 38). The disco floor's colour waits for the light floor (M10+).
+// behaviour comes with their milestone; not-translated.md 38).
 // `window_colour` is declared here as tg's untyped var (object: a material's colour may be a colour matrix, a list, as
 // tg's glass's); the rest of the var blocks is generated (D111).
 
@@ -32,10 +32,7 @@ public partial class datum_dimension_theme : datum
         if (Dm.truthy(material))
         {
             datum_material using_mat = await SSmaterials.get_material(material) as datum_material;
-            // GAP(lead): the meat and pizza materials are generated-only (DV25; food, M8), so SSmaterials makes none: their themes
-            // keep the default window colour (and apply_materials puts no material on their tiles)
-            if (using_mat != null)
-                window_colour = using_mat.color;
+            window_colour = using_mat.color;
         }
     }
 
@@ -271,9 +268,6 @@ public partial class datum_dimension_theme : datum
     public virtual async DmTask apply_materials(turf affected_turf = null)
     {
         object material_ref = await SSmaterials.get_material(material);
-        // GAP(lead): no meat or pizza material is made (DV25; food, M8; New above)
-        if (material_ref == null)
-            return;
         DmList custom_materials = Dm.list(Dm.kv(material_ref, SHEET_MATERIAL_AMOUNT));
 
         if (affected_turf is turf_open_floor_material || affected_turf is turf_closed_wall_material)
@@ -344,10 +338,10 @@ public partial class datum_dimension_theme_disco : datum_dimension_theme
         dot = await base.transform_floor(affected_floor);
         if (!Dm.truthy(dot))
             return dot;
-        // var/turf/open/floor/light/disco_floor = affected_floor; disco_floor.currentcolor = pick(disco_floor.coloredlights); disco_floor.update_appearance()
-        // GAP(lead): the light floor (game/turfs/open/floor/light_floor.dm) is not translated: its static coloredlights is not
-        // declared and its own update_appearance would not run (inert), so the disco floor keeps its default cyan light
-        Dm.Deferred("code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:446", "transform_floor: the disco floor's random colour (the light floor, light_floor.dm, is not translated; M10+)");
+        // TURF-IDENTITY: tg's affected_floor names the location, the new light floor from here on
+        turf_open_floor_light disco_floor = (turf_open_floor_light)turf.dm_identity(affected_floor);
+        disco_floor.currentcolor = Dm.str(pick(turf_open_floor_light.coloredlights));
+        disco_floor.update_appearance();
         return dot;
     }
 }

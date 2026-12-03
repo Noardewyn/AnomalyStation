@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps J5, D298): the backpack tanks with their misters and the atmospheric firepack with its nozzle (the extinguisher, the resin launcher and resin foam).
-// The chemical injector backpack (:370 on) stays inert, not a starting item.
+// The whole file (gaps J5, D298): the backpack tanks with their misters, the atmospheric firepack with its nozzle (the extinguisher,
+// the resin launcher and resin foam) and the backpack chemical injector.
 
 //Hydroponics tank and base code
 // tg: code/game/objects/items/tanks/watertank.dm:2
@@ -430,4 +430,103 @@ public partial class obj_effect_resin_container : obj_effect
     // Please don't spacedrift thanks
     // tg: code/game/objects/items/tanks/watertank.dm:361
     public override async DmTask<object> newtonian_move(object inertia_angle = null, float? instant = null, float? start_delay = null, float? drift_force = null, object controlled_cap = null, float? force_loop = null) => TRUE;
+}
+
+// tg: code/game/objects/items/tanks/watertank.dm:370
+public partial class obj_item_reagent_containers_chemtank : obj_item_reagent_containers
+{
+    // tg: code/game/objects/items/tanks/watertank.dm:393
+    public override async DmTask<object> ui_action_click(mob user = null, object action = null)
+    {
+        toggle_injection();
+        return null;
+    }
+
+    // tg: code/game/objects/items/tanks/watertank.dm:396
+    public virtual void toggle_injection()
+    {
+        mob_living_carbon_human user = usr as mob_living_carbon_human;
+        if (user == null)
+            return;
+        if (user.get_item_by_slot(ITEM_SLOT_BACK) != this)
+        {
+            to_chat(user, span_warning(I18n.T("The chemtank needs to be on your back before you can activate it!")));
+            return;
+        }
+        if (Dm.truthy(on))
+            turn_off();
+        else
+            turn_on();
+    }
+
+    //Todo : cache these.
+    // tg: code/game/objects/items/tanks/watertank.dm:408
+    public override object worn_overlays(mutable_appearance standing = null, float? isinhands = null, object icon_file = null, float? bodyshape = null)
+    {
+        isinhands ??= FALSE;
+        bodyshape ??= NONE;
+        DmList dot = base.worn_overlays(standing, isinhands, icon_file, bodyshape) as DmList;
+        //inhands + reagent_filling
+        if (Dm.truthy(isinhands) || !Dm.truthy(((datum_reagents)reagents).total_volume))
+            return dot;
+
+        mutable_appearance filling = (mutable_appearance)mutable_appearance(Dm.resource("icons/obj/medical/reagent_fillings.dmi"), "backpackmob-10");
+        float percent = round((Dm.num(((datum_reagents)reagents).total_volume) / Dm.num(volume)) * 100);
+        if (percent >= 0 && percent <= 15)
+            filling.icon_state = "backpackmob-10";
+        else if (percent >= 16 && percent <= 60)
+            filling.icon_state = "backpackmob50";
+        else if (percent >= 61)
+            filling.icon_state = "backpackmob100";
+
+        filling.color = mix_color_from_reagents(((datum_reagents)reagents).reagent_list);
+        Dm.append(ref dot, filling);
+        return dot;
+    }
+
+    // tg: code/game/objects/items/tanks/watertank.dm:426
+    public virtual void turn_on()
+    {
+        on = TRUE;
+        START_PROCESSING(SSobj, this);
+        if (ismob(loc))
+            to_chat(loc, span_notice(I18n.T("[] turns on.", this)));
+    }
+
+    // tg: code/game/objects/items/tanks/watertank.dm:432
+    public virtual void turn_off()
+    {
+        on = FALSE;
+        STOP_PROCESSING(SSobj, this);
+        if (ismob(loc))
+            to_chat(loc, span_notice(I18n.T("[] turns off.", this)));
+    }
+
+    // tg: code/game/objects/items/tanks/watertank.dm:438
+    public override object process(object seconds_per_tick = null, params object[] __extra)
+    {
+        if (!ishuman(loc))
+        {
+            turn_off();
+            return null;
+        }
+        if (!Dm.truthy(((datum_reagents)reagents).total_volume))
+        {
+            turn_off();
+            return null;
+        }
+        mob_living_carbon_human user = (mob_living_carbon_human)loc;
+        if (user.back != this)
+        {
+            turn_off();
+            return null;
+        }
+
+        float inj_am = injection_amount * Dm.num(seconds_per_tick);
+        float used_amount = inj_am / usage_ratio;
+        Waiting.NoSleep(((datum_reagents)reagents).trans_to(user, used_amount, usage_ratio, methods: INJECT));
+        update_appearance();
+        Waiting.NoSleep(user.update_worn_back()); //for overlays update
+        return null;
+    }
 }

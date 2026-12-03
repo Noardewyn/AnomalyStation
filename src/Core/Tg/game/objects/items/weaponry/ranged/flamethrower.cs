@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // igniter and the plasma tank put in, the screwdriver that secures the igniter, the wrench that takes it apart, the
 // igniter toggle (its sounds, the light, SSobj processing that heats its turf), the jet along the line to the target
 // (5% of the tank's air per turf, its plasma fivefold, the turf's hotspot) and the recharger's refill. Deferred leaves: the
-// bullet interception component (projectiles, after the core version), the combat log and the admin message (M10). The
+// combat log and the admin message (M10). The
 // examine is translated (D291). The var blocks are generated.
 
 // tg: code/game/objects/items/weaponry/ranged/flamethrower.dm:1
@@ -321,9 +321,13 @@ public partial class obj_item_flamethrower : obj_item
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = Initialize__d0(mapload, __extra);
-        // AddComponent(/datum/component/bullet_intercepting, block_chance = 15, ...): a held flamethrower's tank stopping a
-        // bullet or a laser and bursting (intercepted_bullet_reaction, check_tank)
-        Dm.Deferred("code/game/objects/items/weaponry/ranged/flamethrower.dm:243", "Initialize: AddComponent(/datum/component/bullet_intercepting, ...), the tank that stops a bullet and bursts (projectiles, after the core version)");
+        // a held flamethrower's tank stops a bullet or a laser and bursts
+        Waiting.NoSleep(AddComponent(typeof(datum_component_bullet_intercepting),
+            Dm.named("block_chance", 15),
+            Dm.named("on_intercepted", Dm.@new<datum_callback>(this, nameof(intercepted_bullet_reaction))),
+            Dm.named("active_slots", ITEM_SLOT_HANDS),
+            Dm.named("block_type", Dm.list(BULLET, LASER)),
+            Dm.named("is_blocking_check", Dm.@new<datum_callback>(this, nameof(check_tank)))));
         if (Dm.truthy(create_full))
         {
             if (!Dm.truthy(weldtool))
@@ -342,9 +346,13 @@ public partial class obj_item_flamethrower : obj_item
     }
 
     // tg: code/game/objects/items/weaponry/ranged/flamethrower.dm:271
-    public virtual void intercepted_bullet_reaction(mob_living holder = null, obj_projectile bullet = null)
+    public virtual async DmTask intercepted_bullet_reaction(mob_living holder = null, obj_projectile bullet = null)
     {
-        Dm.NotTranslated("code/game/objects/items/weaponry/ranged/flamethrower.dm:273", "intercepted_bullet_reaction: the tank burst by a projectile (projectiles, after the core version)");
+        holder.visible_message(span_danger(I18n.T("\\The [] hits the fuel tank on []'s [], rupturing it! What a shot!", bullet, holder, name)));
+        turf target_turf = get_turf(holder);
+        holder.log_message(Dm.text("held a flamethrower tank detonated by a projectile ([])", bullet), LOG_GAME);
+        await igniter.ignite_turf(this, target_turf as turf_open, release_amount: 100);
+        qdel(ptank);
     }
 
     // tg: code/game/objects/items/weaponry/ranged/flamethrower.dm:278

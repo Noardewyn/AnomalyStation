@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (M10x slice G6: the admin help's links): CheckAdminHref and the holder's Topic as far as its first keys, the tickets' (ahelp,
 // ahelp_tickets); syndicate A1 (D316): the antagonist tools' keys (traitor, check_teams, team_command); syndicate A3: gamemode_panel;
-// syndicate N1c: force_war, give_reinforcement; the admin tools campaign (D358): del_tag, show_tags, mark_datum. Not translated: every other key
+// syndicate N1c: force_war, give_reinforcement; the admin tools campaign (D362): del_tag, show_tags, mark_datum. Not translated: every other key
 // (the admin panels' links: the port's admin tools are the console's commands, D275).
 
 // tg: code/modules/admin/holder2.dm:12

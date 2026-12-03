@@ -49,6 +49,10 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
     // The cell as the object it is once Initialize made it (tg reads `cell.` on its typed var).
     private obj_item_stock_parts_power_store_cell cell_obj => cell as obj_item_stock_parts_power_store_cell;
 
+    // tg: code/game/machinery/portagrav.dm:50 (Initialize's var/static/list/tool_behaviors)
+    private static DmList tool_behaviors => TgState.Current.obj_machinery_power_portagrav__tool_behaviors ??= Dm.list(
+        Dm.kv(TOOL_WRENCH, Dm.list(Dm.kv(SCREENTIP_CONTEXT_LMB, "Anchor"))));
+
     // tg: code/game/machinery/portagrav.dm:38
     public override object Initialize(object mapload = null, params object[] __extra)
     {
@@ -62,8 +66,7 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
             typeof(datum_element_contextual_screentip_bare_hands),
             Dm.named("rmb_text", "Toggle power")));
 
-        // var/static/list/tool_behaviors = list(TOOL_WRENCH = list(SCREENTIP_CONTEXT_LMB = "Anchor"))
-        Dm.Deferred("code/game/machinery/portagrav.dm:53", "Initialize: AddElement(/datum/element/contextual_screentip_tools, tool_behaviors): screentips (M10+)");
+        Waiting.NoSleep(AddElement(typeof(datum_element_contextual_screentip_tools), tool_behaviors));
         return dot;
     }
 
@@ -383,4 +386,9 @@ public partial class obj_machinery_power_portagrav : obj_machinery_power
         }
         return dot;
     }
+}
+
+public sealed partial class TgState
+{
+    internal DmList obj_machinery_power_portagrav__tool_behaviors;
 }

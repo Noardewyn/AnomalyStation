@@ -9,7 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the screentips (add_context: a live-partial row, D264), gaps S3 (D298). The blade is a hatchet subtype: it
+// The whole file, gaps S3 (D298), with the screentips. The blade is a hatchet subtype: it
 // lives with the hatchet (hydroponics' tools), an inert prop in the cutter until then. The var blocks are generated.
 
 // tg: code/modules/paperwork/paper_cutter.dm:1
@@ -34,6 +34,45 @@ public partial class obj_item_papercutter : obj_item
         if (stored_blade != null)
             QDEL_NULL(ref stored_blade);
         return base.Destroy(force);
+    }
+
+    // tg: code/modules/paperwork/paper_cutter.dm:38
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = base.add_context(source, context, held_item, user);
+
+        if (held_item != null)
+        {
+            if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+            {
+                if (stored_blade == null)
+                    return NONE;
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("[] blade", Dm.truthy(blade_secured) ? I18n.T("Unsecure") : I18n.T("Secure"));
+            }
+            if (held_item is obj_item_paper)
+            {
+                if (stored_paper != null)
+                    return NONE;
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert paper");
+            }
+            if (held_item is obj_item_hatchet_cutterblade)
+            {
+                if (stored_blade != null)
+                    return NONE;
+                context[SCREENTIP_CONTEXT_LMB] = I18n.T("Insert blade");
+            }
+        }
+
+        if (stored_paper != null)
+        {
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Remove paper");
+            if (stored_blade != null && Dm.truthy(blade_secured))
+                context[SCREENTIP_CONTEXT_RMB] = I18n.T("Cut paper");
+        }
+        else if (stored_blade != null && !Dm.truthy(blade_secured))
+            context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Remove blade");
+
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 
     // tg: code/modules/paperwork/paper_cutter.dm:65

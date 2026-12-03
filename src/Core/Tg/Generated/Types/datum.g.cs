@@ -2584,9 +2584,9 @@ public partial class datum_hud_ghost
 [DmPath("/datum/hud/guardian")]
 public partial class datum_hud_guardian { }
 
-// tg: code/_onclick/hud/ooze.dm:2
-[DmPath("/datum/hud/living/ooze"), DmGeneratedOnly, DmInert]
-public partial class datum_hud_living_ooze : datum_hud_living { }
+// tg: code/_onclick/hud/ooze.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/hud/living/ooze")]
+public partial class datum_hud_living_ooze { }
 
 // tg: code/_onclick/hud/slime.dm:2
 [DmPath("/datum/hud/living/slime"), DmGeneratedOnly, DmInert]
@@ -4431,9 +4431,9 @@ public partial class datum_dynamic_ruleset_roundstart_extended
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500
-[DmPath("/datum/dynamic_ruleset/roundstart/meteor"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_roundstart_meteor : datum_dynamic_ruleset_roundstart
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/roundstart/meteor")]
+public partial class datum_dynamic_ruleset_roundstart_meteor
 {
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_roundstart.dm:500
     public datum_dynamic_ruleset_roundstart_meteor()
@@ -6751,9 +6751,9 @@ public partial class datum_atom_hud_alternate_appearance_basic_silicons { }
 [DmPath("/datum/atom_hud/alternate_appearance/basic/ais")]
 public partial class datum_atom_hud_alternate_appearance_basic_ais { }
 
-// tg: code/game/atom/alternate_appearance.dm:181
-[DmPath("/datum/atom_hud/alternate_appearance/basic/observers"), DmGeneratedOnly, DmInert]
-public partial class datum_atom_hud_alternate_appearance_basic_observers : datum_atom_hud_alternate_appearance_basic
+// tg: code/game/atom/alternate_appearance.dm:181 (the var block of a hand-written class)
+[DmPath("/datum/atom_hud/alternate_appearance/basic/observers")]
+public partial class datum_atom_hud_alternate_appearance_basic_observers
 {
     // tg: code/game/atom/alternate_appearance.dm:181
     public datum_atom_hud_alternate_appearance_basic_observers()
@@ -7019,9 +7019,9 @@ public partial class datum_movement_packet
     }
 }
 
-// tg: code/datums/numbered_display.dm:3
-[DmPath("/datum/numbered_display"), DmGeneratedOnly, DmInert]
-public partial class datum_numbered_display : datum
+// tg: code/datums/numbered_display.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/numbered_display")]
+public partial class datum_numbered_display
 {
     public obj_item sample_object; // tg: code/datums/numbered_display.dm:3
     public object number; // tg: code/datums/numbered_display.dm:4
@@ -10033,9 +10033,9 @@ public partial class datum_bodypart_texture_carpskin : datum_bodypart_texture
     }
 }
 
-// tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:44
-[DmPath("/datum/bodypart_texture/checkered"), DmGeneratedOnly, DmInert]
-public partial class datum_bodypart_texture_checkered : datum_bodypart_texture
+// tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:44 (the var block of a hand-written class)
+[DmPath("/datum/bodypart_texture/checkered")]
+public partial class datum_bodypart_texture_checkered
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:44
     public datum_bodypart_texture_checkered()
@@ -10059,9 +10059,9 @@ public partial class datum_bodypart_texture_fishscale : datum_bodypart_texture
     }
 }
 
-// tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:58
-[DmPath("/datum/bodypart_texture/mesh"), DmGeneratedOnly, DmInert]
-public partial class datum_bodypart_texture_mesh : datum_bodypart_texture
+// tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:58 (the var block of a hand-written class)
+[DmPath("/datum/bodypart_texture/mesh")]
+public partial class datum_bodypart_texture_mesh
 {
     public string displacement_icon_state = "mesh_mask_displacement"; // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:62
     public object displacement_icon = Dm.resource("icons/mob/clothing/tail_suit_mask.dmi"); // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:64
@@ -10081,7 +10081,7 @@ public partial class datum_bodypart_texture_mesh : datum_bodypart_texture
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:103
-[DmPath("/datum/bodypart_texture/mesh/black"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/black"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_black : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:103
@@ -10093,7 +10093,7 @@ public partial class datum_bodypart_texture_mesh_black : datum_bodypart_texture_
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:107
-[DmPath("/datum/bodypart_texture/mesh/white"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/white"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_white : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:107
@@ -10105,7 +10105,7 @@ public partial class datum_bodypart_texture_mesh_white : datum_bodypart_texture_
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:111
-[DmPath("/datum/bodypart_texture/mesh/biosuit"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/biosuit"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_biosuit : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:111
@@ -10117,7 +10117,7 @@ public partial class datum_bodypart_texture_mesh_biosuit : datum_bodypart_textur
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:115
-[DmPath("/datum/bodypart_texture/mesh/biosuit_dark"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/biosuit_dark"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_biosuit_dark : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:115
@@ -10129,7 +10129,7 @@ public partial class datum_bodypart_texture_mesh_biosuit_dark : datum_bodypart_t
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:119
-[DmPath("/datum/bodypart_texture/mesh/bombsuit"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/bombsuit"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_bombsuit : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:119
@@ -10141,7 +10141,7 @@ public partial class datum_bodypart_texture_mesh_bombsuit : datum_bodypart_textu
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:123
-[DmPath("/datum/bodypart_texture/mesh/bombsuit_white"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/bombsuit_white"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_bombsuit_white : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:123
@@ -10153,7 +10153,7 @@ public partial class datum_bodypart_texture_mesh_bombsuit_white : datum_bodypart
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:127
-[DmPath("/datum/bodypart_texture/mesh/bombsuit_red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/bombsuit_red"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_bombsuit_red : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:127
@@ -10165,7 +10165,7 @@ public partial class datum_bodypart_texture_mesh_bombsuit_red : datum_bodypart_t
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:131
-[DmPath("/datum/bodypart_texture/mesh/firesuit"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/firesuit"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_firesuit : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:131
@@ -10177,7 +10177,7 @@ public partial class datum_bodypart_texture_mesh_firesuit : datum_bodypart_textu
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:135
-[DmPath("/datum/bodypart_texture/mesh/drake"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/drake"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_drake : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:135
@@ -10189,7 +10189,7 @@ public partial class datum_bodypart_texture_mesh_drake : datum_bodypart_texture_
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:139
-[DmPath("/datum/bodypart_texture/mesh/cult"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/cult"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_cult : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:139
@@ -10201,7 +10201,7 @@ public partial class datum_bodypart_texture_mesh_cult : datum_bodypart_texture_m
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:143
-[DmPath("/datum/bodypart_texture/mesh/heretic"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/heretic"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_heretic : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:143
@@ -10213,7 +10213,7 @@ public partial class datum_bodypart_texture_mesh_heretic : datum_bodypart_textur
 }
 
 // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:147
-[DmPath("/datum/bodypart_texture/mesh/space"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/bodypart_texture/mesh/space"), DmGeneratedOnly]
 public partial class datum_bodypart_texture_mesh_space : datum_bodypart_texture_mesh
 {
     // tg: code/datums/bodypart_overlays/texture_bodypart_overlay.dm:147
@@ -10544,9 +10544,9 @@ public partial class datum_track_default : datum_track
     }
 }
 
-// tg: code/datums/components/monitored_area.dm:38
-[DmPath("/datum/motion_group"), DmGeneratedOnly, DmInert]
-public partial class datum_motion_group : datum
+// tg: code/datums/components/monitored_area.dm:38 (the var block of a hand-written class)
+[DmPath("/datum/motion_group")]
+public partial class datum_motion_group
 {
     public DmList motion_cameras; // tg: code/datums/components/monitored_area.dm:38
     public DmList motion_targets; // tg: code/datums/components/monitored_area.dm:40
@@ -11107,9 +11107,9 @@ public partial class datum_aas_config_entry_vendomat_age_control : datum_aas_con
     }
 }
 
-// tg: code/datums/components/fantasy/affix.dm:3
-[DmPath("/datum/fantasy_affix"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix : datum
+// tg: code/datums/components/fantasy/affix.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix")]
+public partial class datum_fantasy_affix
 {
     public string name = "SOMEONE DIDN'T SET AN ADMIN NAME FOR THIS"; // tg: code/datums/components/fantasy/affix.dm:3
     public object placement; // tg: code/datums/components/fantasy/affix.dm:4
@@ -11117,9 +11117,9 @@ public partial class datum_fantasy_affix : datum
     public float weight = 10; // tg: code/datums/components/fantasy/affix.dm:6
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:2
-[DmPath("/datum/fantasy_affix/cosmetic_prefixes"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_cosmetic_prefixes : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/cosmetic_prefixes")]
+public partial class datum_fantasy_affix_cosmetic_prefixes
 {
     public DmList goodPrefixes; // tg: code/datums/components/fantasy/prefixes.dm:6
     public DmList badPrefixes; // tg: code/datums/components/fantasy/prefixes.dm:7
@@ -11133,9 +11133,9 @@ public partial class datum_fantasy_affix_cosmetic_prefixes : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:43
-[DmPath("/datum/fantasy_affix/tactical"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_tactical : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:43 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/tactical")]
+public partial class datum_fantasy_affix_tactical
 {
     // tg: code/datums/components/fantasy/prefixes.dm:43
     public datum_fantasy_affix_tactical()
@@ -11147,9 +11147,9 @@ public partial class datum_fantasy_affix_tactical : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:54
-[DmPath("/datum/fantasy_affix/pyromantic"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_pyromantic : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:54 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/pyromantic")]
+public partial class datum_fantasy_affix_pyromantic
 {
     // tg: code/datums/components/fantasy/prefixes.dm:54
     public datum_fantasy_affix_pyromantic()
@@ -11160,9 +11160,9 @@ public partial class datum_fantasy_affix_pyromantic : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:64
-[DmPath("/datum/fantasy_affix/vampiric"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_vampiric : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:64 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/vampiric")]
+public partial class datum_fantasy_affix_vampiric
 {
     // tg: code/datums/components/fantasy/prefixes.dm:64
     public datum_fantasy_affix_vampiric()
@@ -11174,9 +11174,9 @@ public partial class datum_fantasy_affix_vampiric : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:82
-[DmPath("/datum/fantasy_affix/beautiful"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_beautiful : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:82 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/beautiful")]
+public partial class datum_fantasy_affix_beautiful
 {
     // tg: code/datums/components/fantasy/prefixes.dm:82
     public datum_fantasy_affix_beautiful()
@@ -11187,9 +11187,9 @@ public partial class datum_fantasy_affix_beautiful : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:96
-[DmPath("/datum/fantasy_affix/ugly"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_ugly : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:96 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/ugly")]
+public partial class datum_fantasy_affix_ugly
 {
     // tg: code/datums/components/fantasy/prefixes.dm:96
     public datum_fantasy_affix_ugly()
@@ -11200,9 +11200,9 @@ public partial class datum_fantasy_affix_ugly : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:110
-[DmPath("/datum/fantasy_affix/venomous"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_venomous : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:110 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/venomous")]
+public partial class datum_fantasy_affix_venomous
 {
     // tg: code/datums/components/fantasy/prefixes.dm:110
     public datum_fantasy_affix_venomous()
@@ -11213,9 +11213,9 @@ public partial class datum_fantasy_affix_venomous : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:149
-[DmPath("/datum/fantasy_affix/soul_stealer"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_soul_stealer : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:149 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/soul_stealer")]
+public partial class datum_fantasy_affix_soul_stealer
 {
     // tg: code/datums/components/fantasy/prefixes.dm:149
     public datum_fantasy_affix_soul_stealer()
@@ -11226,9 +11226,9 @@ public partial class datum_fantasy_affix_soul_stealer : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/prefixes.dm:167
-[DmPath("/datum/fantasy_affix/thunderfury"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_thunderfury : datum_fantasy_affix
+// tg: code/datums/components/fantasy/prefixes.dm:167 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/thunderfury")]
+public partial class datum_fantasy_affix_thunderfury
 {
     // tg: code/datums/components/fantasy/prefixes.dm:167
     public datum_fantasy_affix_thunderfury()
@@ -11240,9 +11240,9 @@ public partial class datum_fantasy_affix_thunderfury : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:2
-[DmPath("/datum/fantasy_affix/cosmetic_suffixes"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_cosmetic_suffixes : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/cosmetic_suffixes")]
+public partial class datum_fantasy_affix_cosmetic_suffixes
 {
     public DmList goodSuffixes; // tg: code/datums/components/fantasy/suffixes.dm:6
     public DmList badSuffixes; // tg: code/datums/components/fantasy/suffixes.dm:7
@@ -11256,9 +11256,9 @@ public partial class datum_fantasy_affix_cosmetic_suffixes : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:58
-[DmPath("/datum/fantasy_affix/bane"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_bane : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:58 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/bane")]
+public partial class datum_fantasy_affix_bane
 {
     // tg: code/datums/components/fantasy/suffixes.dm:58
     public datum_fantasy_affix_bane()
@@ -11269,9 +11269,9 @@ public partial class datum_fantasy_affix_bane : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:89
-[DmPath("/datum/fantasy_affix/summoning"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_summoning : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:89 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/summoning")]
+public partial class datum_fantasy_affix_summoning
 {
     // tg: code/datums/components/fantasy/suffixes.dm:89
     public datum_fantasy_affix_summoning()
@@ -11283,9 +11283,9 @@ public partial class datum_fantasy_affix_summoning : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:131
-[DmPath("/datum/fantasy_affix/shrapnel"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_shrapnel : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:131 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/shrapnel")]
+public partial class datum_fantasy_affix_shrapnel
 {
     // tg: code/datums/components/fantasy/suffixes.dm:131
     public datum_fantasy_affix_shrapnel()
@@ -11296,9 +11296,9 @@ public partial class datum_fantasy_affix_shrapnel : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:167
-[DmPath("/datum/fantasy_affix/strength"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_strength : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:167 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/strength")]
+public partial class datum_fantasy_affix_strength
 {
     // tg: code/datums/components/fantasy/suffixes.dm:167
     public datum_fantasy_affix_strength()
@@ -11309,9 +11309,9 @@ public partial class datum_fantasy_affix_strength : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:184
-[DmPath("/datum/fantasy_affix/fool"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_fool : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:184 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/fool")]
+public partial class datum_fantasy_affix_fool
 {
     // tg: code/datums/components/fantasy/suffixes.dm:184
     public datum_fantasy_affix_fool()
@@ -11322,9 +11322,9 @@ public partial class datum_fantasy_affix_fool : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:195
-[DmPath("/datum/fantasy_affix/curse_of_hunger"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_curse_of_hunger : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:195 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/curse_of_hunger")]
+public partial class datum_fantasy_affix_curse_of_hunger
 {
     // tg: code/datums/components/fantasy/suffixes.dm:195
     public datum_fantasy_affix_curse_of_hunger()
@@ -11336,9 +11336,9 @@ public partial class datum_fantasy_affix_curse_of_hunger : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:221
-[DmPath("/datum/fantasy_affix/curse_of_polymorph"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_curse_of_polymorph : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:221 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/curse_of_polymorph")]
+public partial class datum_fantasy_affix_curse_of_polymorph
 {
     // tg: code/datums/components/fantasy/suffixes.dm:221
     public datum_fantasy_affix_curse_of_polymorph()
@@ -11349,9 +11349,9 @@ public partial class datum_fantasy_affix_curse_of_polymorph : datum_fantasy_affi
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:255
-[DmPath("/datum/fantasy_affix/speed"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_speed : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:255 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/speed")]
+public partial class datum_fantasy_affix_speed
 {
     // tg: code/datums/components/fantasy/suffixes.dm:255
     public datum_fantasy_affix_speed()
@@ -11362,9 +11362,9 @@ public partial class datum_fantasy_affix_speed : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:275
-[DmPath("/datum/fantasy_affix/doot"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_doot : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:275 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/doot")]
+public partial class datum_fantasy_affix_doot
 {
     // tg: code/datums/components/fantasy/suffixes.dm:275
     public datum_fantasy_affix_doot()
@@ -11376,9 +11376,9 @@ public partial class datum_fantasy_affix_doot : datum_fantasy_affix
     }
 }
 
-// tg: code/datums/components/fantasy/suffixes.dm:290
-[DmPath("/datum/fantasy_affix/windseeker"), DmGeneratedOnly, DmInert]
-public partial class datum_fantasy_affix_windseeker : datum_fantasy_affix
+// tg: code/datums/components/fantasy/suffixes.dm:290 (the var block of a hand-written class)
+[DmPath("/datum/fantasy_affix/windseeker")]
+public partial class datum_fantasy_affix_windseeker
 {
     // tg: code/datums/components/fantasy/suffixes.dm:290
     public datum_fantasy_affix_windseeker()
@@ -21953,7 +21953,7 @@ public partial class datum_wires_airlock_shell
 }
 
 // tg: code/datums/wires/apc.dm:2 (the var block of a hand-written class)
-[DmPath("/datum/wires/apc"), DmInert]
+[DmPath("/datum/wires/apc")]
 public partial class datum_wires_apc
 {
     // tg: code/datums/wires/apc.dm:2
@@ -22001,9 +22001,9 @@ public partial class datum_wires_big_manipulator
     }
 }
 
-// tg: code/datums/wires/collar_bomb.dm:2
-[DmPath("/datum/wires/collar_bomb"), DmGeneratedOnly, DmInert]
-public partial class datum_wires_collar_bomb : datum_wires
+// tg: code/datums/wires/collar_bomb.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/wires/collar_bomb")]
+public partial class datum_wires_collar_bomb
 {
     // tg: code/datums/wires/collar_bomb.dm:2
     public datum_wires_collar_bomb()
@@ -22289,9 +22289,9 @@ public partial class datum_wires_shieldwallgen
     }
 }
 
-// tg: code/datums/wires/suit_storage_unit.dm:2
-[DmPath("/datum/wires/suit_storage_unit"), DmGeneratedOnly, DmInert]
-public partial class datum_wires_suit_storage_unit : datum_wires
+// tg: code/datums/wires/suit_storage_unit.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/wires/suit_storage_unit")]
+public partial class datum_wires_suit_storage_unit
 {
     // tg: code/datums/wires/suit_storage_unit.dm:2
     public datum_wires_suit_storage_unit()
@@ -27724,9 +27724,9 @@ public partial class datum_golem_food_buff_lightbulb : datum_golem_food_buff
     }
 }
 
-// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99
-[DmPath("/datum/golem_food_buff/gibtonite"), DmGeneratedOnly]
-public partial class datum_golem_food_buff_gibtonite : datum_golem_food_buff
+// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99 (the var block of a hand-written class)
+[DmPath("/datum/golem_food_buff/gibtonite")]
+public partial class datum_golem_food_buff_gibtonite
 {
     // tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:99
     public datum_golem_food_buff_gibtonite()
@@ -27737,9 +27737,9 @@ public partial class datum_golem_food_buff_gibtonite : datum_golem_food_buff
     }
 }
 
-// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:118
-[DmPath("/datum/golem_food_buff/bluespace"), DmGeneratedOnly]
-public partial class datum_golem_food_buff_bluespace : datum_golem_food_buff
+// tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:118 (the var block of a hand-written class)
+[DmPath("/datum/golem_food_buff/bluespace")]
+public partial class datum_golem_food_buff_bluespace
 {
     // tg: code/game/objects/items/stacks/golem_food/golem_food_buff.dm:118
     public datum_golem_food_buff_bluespace()
@@ -28074,9 +28074,9 @@ public partial class datum_greyscale_modify_menu
     public float unlocked = 0; // tg: code/modules/admin/greyscale_modify_menu.dm:40
 }
 
-// tg: code/modules/admin/greyscale_modify_menu.dm:354
-[DmPath("/datum/greyscale_modify_menu/spray_paint"), DmGeneratedOnly, DmInert]
-public partial class datum_greyscale_modify_menu_spray_paint : datum_greyscale_modify_menu
+// tg: code/modules/admin/greyscale_modify_menu.dm:354 (the var block of a hand-written class)
+[DmPath("/datum/greyscale_modify_menu/spray_paint")]
+public partial class datum_greyscale_modify_menu_spray_paint
 {
     public obj_item_toy_crayon_spraycan spraycan; // tg: code/modules/admin/greyscale_modify_menu.dm:354
 }
@@ -46966,30 +46966,26 @@ public partial class datum_language_menu
     public datum_language_holder language_holder; // tg: code/modules/language/_language_menu.dm:2
 }
 
-// tg: code/modules/library/admin_only.dm:278 (the var block of a hand-written class)
+// tg: code/modules/library/admin_only.dm:278 (the vars the hand-written class does not declare)
 [DmPath("/datum/book_history_entry")]
 public partial class datum_book_history_entry
 {
-    public Type id; // tg: code/modules/library/admin_only.dm:278
     public object book; // tg: code/modules/library/admin_only.dm:280
     public object reason; // tg: code/modules/library/admin_only.dm:282
     public object ckey; // tg: code/modules/library/admin_only.dm:284
     public object datetime; // tg: code/modules/library/admin_only.dm:286
-    public Type action; // tg: code/modules/library/admin_only.dm:288
     public object ip_addr; // tg: code/modules/library/admin_only.dm:290
 }
 
-// tg: code/modules/library/admin_only.dm:306 (the var block of a hand-written class)
+// tg: code/modules/library/admin_only.dm:306 (the vars the hand-written class does not declare)
 [DmPath("/datum/admin_book_viewer")]
 public partial class datum_admin_book_viewer
 {
     public datum_weakref owner_ref; // tg: code/modules/library/admin_only.dm:306
     public float view_raw = 0; // tg: code/modules/library/admin_only.dm:308
-    public Type id; // tg: code/modules/library/admin_only.dm:310
     public object author; // tg: code/modules/library/admin_only.dm:312
     public object title; // tg: code/modules/library/admin_only.dm:314
     public object content; // tg: code/modules/library/admin_only.dm:316
-    public Type category; // tg: code/modules/library/admin_only.dm:318
     public object author_ckey; // tg: code/modules/library/admin_only.dm:320
     public object creation_time; // tg: code/modules/library/admin_only.dm:322
     public object deleted; // tg: code/modules/library/admin_only.dm:324
@@ -49130,9 +49126,9 @@ public partial class datum_blood_type_snail
     }
 }
 
-// tg: code/modules/mob/living/blood_types.dm:406
-[DmPath("/datum/blood_type/random_chemical"), DmGeneratedOnly, DmInert]
-public partial class datum_blood_type_random_chemical : datum_blood_type
+// tg: code/modules/mob/living/blood_types.dm:406 (the var block of a hand-written class)
+[DmPath("/datum/blood_type/random_chemical")]
+public partial class datum_blood_type_random_chemical
 {
     // tg: code/modules/mob/living/blood_types.dm:406
     public datum_blood_type_random_chemical()
@@ -50131,9 +50127,9 @@ public partial class datum_mod_part
     public obj_item overslotting; // tg: code/modules/mod/mod_part.dm:16
 }
 
-// tg: code/modules/modular_computers/file_system/programs/betting.dm:139
-[DmPath("/datum/active_bet"), DmGeneratedOnly, DmInert]
-public partial class datum_active_bet : datum
+// tg: code/modules/modular_computers/file_system/programs/betting.dm:139 (the var block of a hand-written class)
+[DmPath("/datum/active_bet")]
+public partial class datum_active_bet
 {
     public object bet_owner; // tg: code/modules/modular_computers/file_system/programs/betting.dm:139
     public object name; // tg: code/modules/modular_computers/file_system/programs/betting.dm:141
@@ -55172,9 +55168,9 @@ public partial class datum_shuttle_event_simple_spawner_black_hole_adminbus : da
     }
 }
 
-// tg: code/modules/shuttle/shuttle_events/blackhole.dm:23
-[DmPath("/datum/shuttle_event/simple_spawner/black_hole/no_escape"), DmGeneratedOnly, DmInert]
-public partial class datum_shuttle_event_simple_spawner_black_hole_no_escape : datum_shuttle_event_simple_spawner_black_hole
+// tg: code/modules/shuttle/shuttle_events/blackhole.dm:23 (the var block of a hand-written class)
+[DmPath("/datum/shuttle_event/simple_spawner/black_hole/no_escape")]
+public partial class datum_shuttle_event_simple_spawner_black_hole_no_escape
 {
     public float probability_rate_of_change = 0.125f; // tg: code/modules/shuttle/shuttle_events/blackhole.dm:31
     public obj_machinery_power_singularity_beacon_syndicate_no_escape beacon; // tg: code/modules/shuttle/shuttle_events/blackhole.dm:33
@@ -57210,11 +57206,11 @@ public partial class particles_unusual_effect : particles
     {
         base.dm_init_vars();
         velocity = Dm.list(0, 0); // tg: code/datums/components/unusual_effect.dm:12
-        Dm.Deferred("code/datums/components/unusual_effect.dm:13", "/particles/unusual_effect.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/datums/components/unusual_effect.dm:14", "/particles/unusual_effect.drift = generator()(\"vector\", list(0, -0.2), list(0, 0.2)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/datums/components/unusual_effect.dm:13
+        drift = Dm.generator("vector", Dm.list(0, -0.2f), Dm.list(0, 0.2f)); // tg: code/datums/components/unusual_effect.dm:14
         gravity = Dm.list(0, 0.95f); // tg: code/datums/components/unusual_effect.dm:15
-        Dm.Deferred("code/datums/components/unusual_effect.dm:16", "/particles/unusual_effect.scale = generator()(\"vector\", list(0.3, 0.3), list(1, 1), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/datums/components/unusual_effect.dm:18", "/particles/unusual_effect.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        scale = Dm.generator("vector", Dm.list(0.3f, 0.3f), Dm.list(1, 1), 1); // tg: code/datums/components/unusual_effect.dm:16
+        spin = Dm.generator("num", -20, 20); // tg: code/datums/components/unusual_effect.dm:18
     }
 }
 
@@ -57260,11 +57256,11 @@ public partial class particles_weather_ash_storm
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("chill_1", 4), Dm.kv("chill_2", 3), Dm.kv("chill_3", 2)); // tg: code/datums/weather/weather_types/ash_storm.dm:40
-        Dm.Deferred("code/datums/weather/weather_types/ash_storm.dm:41", "/particles/weather/ash_storm.position = generator()(\"box\", list(-510, -256, 0), list(400, 512, 0)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-510, -256, 0), Dm.list(400, 512, 0)); // tg: code/datums/weather/weather_types/ash_storm.dm:41
         grow = Dm.list(-0.01f, -0.01f); // tg: code/datums/weather/weather_types/ash_storm.dm:42
         gravity = Dm.list(0, -7, 0.5f); // tg: code/datums/weather/weather_types/ash_storm.dm:43
-        Dm.Deferred("code/datums/weather/weather_types/ash_storm.dm:44", "/particles/weather/ash_storm.drift = generator()(\"box\", list(-1, -1, 0), list(1, 0, 0)): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/datums/weather/weather_types/ash_storm.dm:49", "/particles/weather/ash_storm.spin = generator()(\"num\", -5, 5, 1): initializer not generated (generator(): not generated)");
+        drift = Dm.generator("box", Dm.list(-1, -1, 0), Dm.list(1, 0, 0)); // tg: code/datums/weather/weather_types/ash_storm.dm:44
+        spin = Dm.generator("num", -5, 5, 1); // tg: code/datums/weather/weather_types/ash_storm.dm:49
     }
 }
 
@@ -57338,10 +57334,10 @@ public partial class particles_weather_rain_storm : particles_weather
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/datums/weather/weather_types/rain_storm.dm:82", "/particles/weather/rain_storm.position = generator()(\"box\", list(-510, -256, 0), list(400, 512, 0)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-510, -256, 0), Dm.list(400, 512, 0)); // tg: code/datums/weather/weather_types/rain_storm.dm:82
         grow = Dm.list(-0.01f, -0.01f); // tg: code/datums/weather/weather_types/rain_storm.dm:83
         gravity = Dm.list(0, -10, 0.5f); // tg: code/datums/weather/weather_types/rain_storm.dm:84
-        Dm.Deferred("code/datums/weather/weather_types/rain_storm.dm:85", "/particles/weather/rain_storm.drift = generator()(\"circle\", 0, 1): initializer not generated (generator(): not generated)");
+        drift = Dm.generator("circle", 0, 1); // tg: code/datums/weather/weather_types/rain_storm.dm:85
     }
 }
 
@@ -57369,8 +57365,8 @@ public partial class particles_acid : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("goop_1", 6), Dm.kv("goop_2", 2), Dm.kv("goop_3", 1)); // tg: code/game/objects/effects/particles/acid.dm:4
         gravity = Dm.list(0, 0.15f); // tg: code/game/objects/effects/particles/acid.dm:13
-        Dm.Deferred("code/game/objects/effects/particles/acid.dm:14", "/particles/acid.position = generator()(\"sphere\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/acid.dm:15", "/particles/acid.spin = generator()(\"num\", -15, 15, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 0, 16, 1); // tg: code/game/objects/effects/particles/acid.dm:14
+        spin = Dm.generator("num", -15, 15, 1); // tg: code/game/objects/effects/particles/acid.dm:15
     }
 }
 
@@ -57394,10 +57390,10 @@ public partial class particles_acid_toxic : particles_acid
     {
         base.dm_init_vars();
         velocity = Dm.list(0, 1, 0); // tg: code/game/objects/effects/particles/acid.dm:23
-        Dm.Deferred("code/game/objects/effects/particles/acid.dm:24", "/particles/acid/toxic.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/acid.dm:25", "/particles/acid/toxic.drift = generator()(\"vector\", list(0, -0.2), list(0, 0.2)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/game/objects/effects/particles/acid.dm:24
+        drift = Dm.generator("vector", Dm.list(0, -0.2f), Dm.list(0, 0.2f)); // tg: code/game/objects/effects/particles/acid.dm:25
         gravity = Dm.list(0, 0); // tg: code/game/objects/effects/particles/acid.dm:26
-        Dm.Deferred("code/game/objects/effects/particles/acid.dm:28", "/particles/acid/toxic.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        spin = Dm.generator("num", -20, 20); // tg: code/game/objects/effects/particles/acid.dm:28
     }
 }
 
@@ -57425,11 +57421,11 @@ public partial class particles_brimdust : particles
     {
         base.dm_init_vars();
         velocity = Dm.list(0, 0); // tg: code/game/objects/effects/particles/brimdust.dm:11
-        Dm.Deferred("code/game/objects/effects/particles/brimdust.dm:12", "/particles/brimdust.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/brimdust.dm:13", "/particles/brimdust.drift = generator()(\"vector\", list(-0.2, 0), list(0.2, 0)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/game/objects/effects/particles/brimdust.dm:12
+        drift = Dm.generator("vector", Dm.list(-0.2f, 0), Dm.list(0.2f, 0)); // tg: code/game/objects/effects/particles/brimdust.dm:13
         gravity = Dm.list(0, -0.5f); // tg: code/game/objects/effects/particles/brimdust.dm:14
-        Dm.Deferred("code/game/objects/effects/particles/brimdust.dm:15", "/particles/brimdust.scale = generator()(\"vector\", list(0.3, 0.3), list(1, 1), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/brimdust.dm:17", "/particles/brimdust.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        scale = Dm.generator("vector", Dm.list(0.3f, 0.3f), Dm.list(1, 1), 1); // tg: code/game/objects/effects/particles/brimdust.dm:15
+        spin = Dm.generator("num", -20, 20); // tg: code/game/objects/effects/particles/brimdust.dm:17
     }
 }
 
@@ -57455,9 +57451,9 @@ public partial class particles_echo : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("echo1", 1), Dm.kv("echo2", 1), Dm.kv("echo3", 2)); // tg: code/game/objects/effects/particles/echo.dm:4
         gravity = Dm.list(0, -0.1f); // tg: code/game/objects/effects/particles/echo.dm:11
-        Dm.Deferred("code/game/objects/effects/particles/echo.dm:12", "/particles/echo.position = generator()(\"box\", list(-240, -240), list(240, 240), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/echo.dm:13", "/particles/echo.drift = generator()(\"vector\", list(-0.1, 0), list(0.1, 0)): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/echo.dm:14", "/particles/echo.rotation = generator()(\"num\", 0, 360, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-240, -240), Dm.list(240, 240), 1); // tg: code/game/objects/effects/particles/echo.dm:12
+        drift = Dm.generator("vector", Dm.list(-0.1f, 0), Dm.list(0.1f, 0)); // tg: code/game/objects/effects/particles/echo.dm:13
+        rotation = Dm.generator("num", 0, 360, 1); // tg: code/game/objects/effects/particles/echo.dm:14
     }
 }
 
@@ -57485,11 +57481,11 @@ public partial class particles_bonfire : particles
     {
         base.dm_init_vars();
         velocity = Dm.list(0, 0); // tg: code/game/objects/effects/particles/fire.dm:12
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:13", "/particles/bonfire.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:14", "/particles/bonfire.drift = generator()(\"vector\", list(0, -0.2), list(0, 0.2)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/game/objects/effects/particles/fire.dm:13
+        drift = Dm.generator("vector", Dm.list(0, -0.2f), Dm.list(0, 0.2f)); // tg: code/game/objects/effects/particles/fire.dm:14
         gravity = Dm.list(0, 0.95f); // tg: code/game/objects/effects/particles/fire.dm:15
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:16", "/particles/bonfire.scale = generator()(\"vector\", list(0.3, 0.3), list(1, 1), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:18", "/particles/bonfire.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        scale = Dm.generator("vector", Dm.list(0.3f, 0.3f), Dm.list(1, 1), 1); // tg: code/game/objects/effects/particles/fire.dm:16
+        spin = Dm.generator("num", -20, 20); // tg: code/game/objects/effects/particles/fire.dm:18
     }
 }
 
@@ -57517,10 +57513,10 @@ public partial class particles_embers : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("dot", 4), Dm.kv("cross", 1), Dm.kv("curl", 1)); // tg: code/game/objects/effects/particles/fire.dm:22
         gradient = Dm.list("#FBAF4D", "#FCE6B6", "#FD481C"); // tg: code/game/objects/effects/particles/fire.dm:31
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:32", "/particles/embers.position = generator()(\"box\", list(-12, -16, 0), list(12, 16, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:33", "/particles/embers.drift = generator()(\"vector\", list(-0.1, 0), list(0.1, 0.025), 0): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:34", "/particles/embers.spin = generator()(\"num\", -15, 15, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:35", "/particles/embers.scale = generator()(\"vector\", list(0.5, 0.5), list(2, 2), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-12, -16, 0), Dm.list(12, 16, 0), 1); // tg: code/game/objects/effects/particles/fire.dm:32
+        drift = Dm.generator("vector", Dm.list(-0.1f, 0), Dm.list(0.1f, 0.025f), 0); // tg: code/game/objects/effects/particles/fire.dm:33
+        spin = Dm.generator("num", -15, 15, 1); // tg: code/game/objects/effects/particles/fire.dm:34
+        scale = Dm.generator("vector", Dm.list(0.5f, 0.5f), Dm.list(2, 2), 1); // tg: code/game/objects/effects/particles/fire.dm:35
     }
 }
 
@@ -57555,9 +57551,9 @@ public partial class particles_embers_spark : particles_embers
     {
         base.dm_init_vars();
         gradient = Dm.list("#FBAF4D", "#FCE6B6", "#FFFFFF"); // tg: code/game/objects/effects/particles/fire.dm:43
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:48", "/particles/embers/spark.velocity = generator()(\"circle\", 3, 3, 3): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:49", "/particles/embers/spark.position = generator()(\"sphere\", 0, 0, 2): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/fire.dm:50", "/particles/embers/spark.scale = generator()(\"vector\", list(0.5, 0.5), list(1, 1), 1): initializer not generated (generator(): not generated)");
+        velocity = Dm.generator("circle", 3, 3, 3); // tg: code/game/objects/effects/particles/fire.dm:48
+        position = Dm.generator("sphere", 0, 0, 2); // tg: code/game/objects/effects/particles/fire.dm:49
+        scale = Dm.generator("vector", Dm.list(0.5f, 0.5f), Dm.list(1, 1), 1); // tg: code/game/objects/effects/particles/fire.dm:50
         drift = Dm.list(0); // tg: code/game/objects/effects/particles/fire.dm:51
     }
 }
@@ -57603,7 +57599,7 @@ public partial class particles_stink : particles
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("stink_1", 1), Dm.kv("stink_2", 2), Dm.kv("stink_3", 2)); // tg: code/game/objects/effects/particles/food.dm:4
-        Dm.Deferred("code/game/objects/effects/particles/food.dm:12", "/particles/stink.position = generator()(\"circle\", 0, 16, 0): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 0); // tg: code/game/objects/effects/particles/food.dm:12
         gravity = Dm.list(0, 0.25f); // tg: code/game/objects/effects/particles/food.dm:13
     }
 }
@@ -57631,7 +57627,7 @@ public partial class particles_grav_field_down : particles
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/game/objects/effects/particles/gravity.dm:11", "/particles/grav_field_down.position = generator()(\"circle\", 0, 16, 0): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 0); // tg: code/game/objects/effects/particles/gravity.dm:11
         gravity = Dm.list(0, -0.75f); // tg: code/game/objects/effects/particles/gravity.dm:12
     }
 }
@@ -57671,7 +57667,7 @@ public partial class particles_grav_field_up : particles
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/game/objects/effects/particles/gravity.dm:28", "/particles/grav_field_up.position = generator()(\"circle\", 0, 16, 0): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 0); // tg: code/game/objects/effects/particles/gravity.dm:28
         gravity = Dm.list(0, 0.75f); // tg: code/game/objects/effects/particles/gravity.dm:29
     }
 }
@@ -57699,8 +57695,8 @@ public partial class particles_grav_field_float : particles
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/game/objects/effects/particles/gravity.dm:42", "/particles/grav_field_float.position = generator()(\"circle\", 0, 16, 0): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/gravity.dm:43", "/particles/grav_field_float.velocity = generator()(\"vector\", list(2, 0), list(-2, 0), 0): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 0); // tg: code/game/objects/effects/particles/gravity.dm:42
+        velocity = Dm.generator("vector", Dm.list(2, 0), Dm.list(-2, 0), 0); // tg: code/game/objects/effects/particles/gravity.dm:43
     }
 }
 
@@ -57727,8 +57723,8 @@ public partial class particles_musical_notes : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("note_1", 1), Dm.kv("note_2", 1), Dm.kv("note_3", 1), Dm.kv("note_4", 1), Dm.kv("note_5", 1), Dm.kv("note_6", 1), Dm.kv("note_7", 1), Dm.kv("note_8", 1)); // tg: code/game/objects/effects/particles/note_particles.dm:4
         velocity = Dm.list(0, 0); // tg: code/game/objects/effects/particles/note_particles.dm:21
-        Dm.Deferred("code/game/objects/effects/particles/note_particles.dm:22", "/particles/musical_notes.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/note_particles.dm:23", "/particles/musical_notes.drift = generator()(\"vector\", list(0, -0.2), list(0, 0.2)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/game/objects/effects/particles/note_particles.dm:22
+        drift = Dm.generator("vector", Dm.list(0, -0.2f), Dm.list(0, 0.2f)); // tg: code/game/objects/effects/particles/note_particles.dm:23
         gravity = Dm.list(0, 0.95f); // tg: code/game/objects/effects/particles/note_particles.dm:24
     }
 }
@@ -57847,11 +57843,11 @@ public partial class particles_pollen : particles
     {
         base.dm_init_vars();
         velocity = Dm.list(0, 0); // tg: code/game/objects/effects/particles/plant.dm:12
-        Dm.Deferred("code/game/objects/effects/particles/plant.dm:13", "/particles/pollen.position = generator()(\"circle\", 0, 16, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/plant.dm:14", "/particles/pollen.drift = generator()(\"vector\", list(0, -0.2), list(0, 0.2)): initializer not generated (generator(): not generated)");
+        position = Dm.generator("circle", 0, 16, 1); // tg: code/game/objects/effects/particles/plant.dm:13
+        drift = Dm.generator("vector", Dm.list(0, -0.2f), Dm.list(0, 0.2f)); // tg: code/game/objects/effects/particles/plant.dm:14
         gravity = Dm.list(0, 0.95f); // tg: code/game/objects/effects/particles/plant.dm:15
-        Dm.Deferred("code/game/objects/effects/particles/plant.dm:16", "/particles/pollen.scale = generator()(\"vector\", list(0.3, 0.3), list(1, 1), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/plant.dm:18", "/particles/pollen.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        scale = Dm.generator("vector", Dm.list(0.3f, 0.3f), Dm.list(1, 1), 1); // tg: code/game/objects/effects/particles/plant.dm:16
+        spin = Dm.generator("num", -20, 20); // tg: code/game/objects/effects/particles/plant.dm:18
     }
 }
 
@@ -57907,8 +57903,8 @@ public partial class particles_slime : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("goop_1", 6), Dm.kv("goop_2", 2), Dm.kv("goop_3", 1)); // tg: code/game/objects/effects/particles/slime.dm:4
         gravity = Dm.list(0, -0.05f); // tg: code/game/objects/effects/particles/slime.dm:13
-        Dm.Deferred("code/game/objects/effects/particles/slime.dm:14", "/particles/slime.position = generator()(\"box\", list(-8, -16, 0), list(8, 16, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/slime.dm:15", "/particles/slime.spin = generator()(\"num\", -15, 15, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-8, -16, 0), Dm.list(8, 16, 0), 1); // tg: code/game/objects/effects/particles/slime.dm:14
+        spin = Dm.generator("num", -15, 15, 1); // tg: code/game/objects/effects/particles/slime.dm:15
         scale = Dm.list(0.75f, 0.75f); // tg: code/game/objects/effects/particles/slime.dm:16
     }
 }
@@ -57928,7 +57924,7 @@ public partial class particles_slime_rainbow : particles_slime
     {
         base.dm_init_vars();
         gradient = Dm.list(0, "#f00a", 3, "#0ffa", 6, "#f00a", "loop", Dm.kv("space", 2)); // tg: code/game/objects/effects/particles/slime.dm:20
-        Dm.Deferred("code/game/objects/effects/particles/slime.dm:22", "/particles/slime/rainbow.color = generator()(\"num\", 0, 6, 0): initializer not generated (generator(): not generated)");
+        color = Dm.generator("num", 0, 6, 0); // tg: code/game/objects/effects/particles/slime.dm:22
     }
 }
 
@@ -57956,7 +57952,7 @@ public partial class particles_smoke
         icon_state = Dm.list(Dm.kv("smoke_1", 1), Dm.kv("smoke_2", 1), Dm.kv("smoke_3", 2)); // tg: code/game/objects/effects/particles/smoke.dm:4
         velocity = Dm.list(0, 0.4f, 0); // tg: code/game/objects/effects/particles/smoke.dm:11
         position = Dm.list(6, 0, 0); // tg: code/game/objects/effects/particles/smoke.dm:12
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:13", "/particles/smoke.drift = generator()(\"sphere\", 0, 2, 1): initializer not generated (generator(): not generated)");
+        drift = Dm.generator("sphere", 0, 2, 1); // tg: code/game/objects/effects/particles/smoke.dm:13
         gravity = Dm.list(0, 0.95f); // tg: code/game/objects/effects/particles/smoke.dm:15
     }
 }
@@ -58158,8 +58154,8 @@ public partial class particles_smoke_ash : particles_smoke
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("ash_1", 2), Dm.kv("ash_2", 2), Dm.kv("ash_3", 1), Dm.kv("smoke_1", 3), Dm.kv("smoke_2", 2)); // tg: code/game/objects/effects/particles/smoke.dm:78
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:84", "/particles/smoke/ash.position = generator()(\"vector\", list(-3, 5, 0), list(3, 6.5, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:85", "/particles/smoke/ash.velocity = generator()(\"vector\", list(-0.1, 0.4, 0), list(0.1, 0.5, 0), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("vector", Dm.list(-3, 5, 0), Dm.list(3, 6.5f, 0), 1); // tg: code/game/objects/effects/particles/smoke.dm:84
+        velocity = Dm.generator("vector", Dm.list(-0.1f, 0.4f, 0), Dm.list(0.1f, 0.5f, 0), 1); // tg: code/game/objects/effects/particles/smoke.dm:85
     }
 }
 
@@ -58276,10 +58272,10 @@ public partial class particles_hotspring_steam : particles
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("steam_cloud_1", 1), Dm.kv("steam_cloud_2", 1), Dm.kv("steam_cloud_3", 1), Dm.kv("steam_cloud_4", 1), Dm.kv("steam_cloud_5", 1)); // tg: code/game/objects/effects/particles/smoke.dm:115
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:128", "/particles/hotspring_steam.position = generator()(\"box\", list(-17, -15, 0), list(24, 15, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:129", "/particles/hotspring_steam.scale = generator()(\"vector\", list(0.9, 0.9), list(1.1, 1.1), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:130", "/particles/hotspring_steam.drift = generator()(\"sphere\", -0.01, 0.01, 0): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/smoke.dm:131", "/particles/hotspring_steam.spin = generator()(\"num\", -2, 2, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-17, -15, 0), Dm.list(24, 15, 0), 1); // tg: code/game/objects/effects/particles/smoke.dm:128
+        scale = Dm.generator("vector", Dm.list(0.9f, 0.9f), Dm.list(1.1f, 1.1f), 1); // tg: code/game/objects/effects/particles/smoke.dm:129
+        drift = Dm.generator("sphere", -0.01f, 0.01f, 0); // tg: code/game/objects/effects/particles/smoke.dm:130
+        spin = Dm.generator("num", -2, 2, 1); // tg: code/game/objects/effects/particles/smoke.dm:131
         gravity = Dm.list(0.05f, 0.28f); // tg: code/game/objects/effects/particles/smoke.dm:132
     }
 }
@@ -58306,8 +58302,8 @@ public partial class particles_droplets : particles
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("dot", 2), Dm.kv("drop", 1)); // tg: code/game/objects/effects/particles/water.dm:4
-        Dm.Deferred("code/game/objects/effects/particles/water.dm:12", "/particles/droplets.position = generator()(\"box\", list(-9, -9, 0), list(9, 18, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/game/objects/effects/particles/water.dm:13", "/particles/droplets.scale = generator()(\"vector\", list(0.9, 0.9), list(1.1, 1.1), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-9, -9, 0), Dm.list(9, 18, 0), 1); // tg: code/game/objects/effects/particles/water.dm:12
+        scale = Dm.generator("vector", Dm.list(0.9f, 0.9f), Dm.list(1.1f, 1.1f), 1); // tg: code/game/objects/effects/particles/water.dm:13
         gravity = Dm.list(0, -0.9f); // tg: code/game/objects/effects/particles/water.dm:14
     }
 }
@@ -58335,8 +58331,8 @@ public partial class particles_crimson_curse : particles
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("echo1", 3), Dm.kv("echo2", 1), Dm.kv("echo3", 1)); // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:418
-        Dm.Deferred("code/modules/antagonists/heretic/items/crimson_cleaver.dm:426", "/particles/crimson_curse.position = generator()(\"sphere\", 12, 12, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/heretic/items/crimson_cleaver.dm:427", "/particles/crimson_curse.drift = generator()(\"vector\", list(-1, 1), list(1, 1), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 12, 12, 1); // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:426
+        drift = Dm.generator("vector", Dm.list(-1, 1), Dm.list(1, 1), 1); // tg: code/modules/antagonists/heretic/items/crimson_cleaver.dm:427
     }
 }
 
@@ -58364,8 +58360,8 @@ public partial class particles_void_wall : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("kidnap_1", 1), Dm.kv("kidnap_2", 1), Dm.kv("kidnap_3", 2)); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:3
         velocity = Dm.list(0, 0.4f, 0); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:10
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_particles.dm:11", "/particles/void_wall.position = generator()(\"sphere\", 12, 12, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_particles.dm:12", "/particles/void_wall.drift = generator()(\"sphere\", 0, 1, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 12, 12, 1); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:11
+        drift = Dm.generator("sphere", 0, 1, 1); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:12
         gravity = Dm.list(0, 0.1f); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:14
     }
 }
@@ -58393,8 +58389,8 @@ public partial class particles_void_vomit : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("void_1", 1), Dm.kv("void_2", 5)); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:19
         velocity = Dm.list(0, 0.1f, 0); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:26
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_particles.dm:27", "/particles/void_vomit.position = generator()(\"sphere\", 6, 6, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_particles.dm:28", "/particles/void_vomit.drift = generator()(\"sphere\", 0, 0.05, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 6, 6, 1); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:27
+        drift = Dm.generator("sphere", 0, 0.05f, 1); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:28
         gravity = Dm.list(0, 0.5f); // tg: code/modules/antagonists/voidwalker/voidwalker_particles.dm:30
     }
 }
@@ -58424,9 +58420,9 @@ public partial class particles_void_window : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("goop_1", 6), Dm.kv("goop_2", 2), Dm.kv("goop_3", 1)); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:19
         velocity = Dm.list(0, 0.2f, 0); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:26
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_window.dm:27", "/particles/void_window.position = generator()(\"box\", list(-8, -16, 0), list(8, 16, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_window.dm:28", "/particles/void_window.drift = generator()(\"box\", list(-8, -16, 0), list(8, 16, 0), 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/voidwalker/voidwalker_window.dm:29", "/particles/void_window.spin = generator()(\"num\", -5, 5, 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("box", Dm.list(-8, -16, 0), Dm.list(8, 16, 0), 1); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:27
+        drift = Dm.generator("box", Dm.list(-8, -16, 0), Dm.list(8, 16, 0), 1); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:28
+        spin = Dm.generator("num", -5, 5, 1); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:29
         gravity = Dm.list(0, 0); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:31
         scale = Dm.list(0.75f, 0.85f); // tg: code/modules/antagonists/voidwalker/voidwalker_window.dm:34
     }
@@ -58455,8 +58451,8 @@ public partial class particles_teleport_flux : particles
     {
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("echo1", 3), Dm.kv("echo2", 1), Dm.kv("echo3", 1)); // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:227
-        Dm.Deferred("code/modules/antagonists/wizard/equipment/teleport_rod.dm:235", "/particles/teleport_flux.position = generator()(\"sphere\", 12, 12, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/wizard/equipment/teleport_rod.dm:236", "/particles/teleport_flux.drift = generator()(\"vector\", list(-1, 1), list(1, 1), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 12, 12, 1); // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:235
+        drift = Dm.generator("vector", Dm.list(-1, 1), Dm.list(1, 1), 1); // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:236
     }
 }
 
@@ -58476,8 +58472,8 @@ public partial class particles_teleport_flux_small : particles_teleport_flux
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/modules/antagonists/wizard/equipment/teleport_rod.dm:243", "/particles/teleport_flux/small.position = generator()(\"sphere\", 4, 12, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/antagonists/wizard/equipment/teleport_rod.dm:244", "/particles/teleport_flux/small.drift = generator()(\"vector\", list(-1, 1), list(1, 2), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 4, 12, 1); // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:243
+        drift = Dm.generator("vector", Dm.list(-1, 1), Dm.list(1, 2), 1); // tg: code/modules/antagonists/wizard/equipment/teleport_rod.dm:244
     }
 }
 
@@ -58505,9 +58501,9 @@ public partial class particles_bile : particles
         base.dm_init_vars();
         icon_state = Dm.list(Dm.kv("goop_1", 6), Dm.kv("goop_2", 2), Dm.kv("goop_3", 1)); // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:251
         gravity = Dm.list(0, 0.15f); // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:260
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:261", "/particles/bile.position = generator()(\"sphere\", 0, 8, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:262", "/particles/bile.spin = generator()(\"num\", -15, 15, 1): initializer not generated (generator(): not generated)");
-        Dm.Deferred("code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:263", "/particles/bile.velocity = generator()(\"box\", list(-2, 2), list(2, 4), 1): initializer not generated (generator(): not generated)");
+        position = Dm.generator("sphere", 0, 8, 1); // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:261
+        spin = Dm.generator("num", -15, 15, 1); // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:262
+        velocity = Dm.generator("box", Dm.list(-2, 2), Dm.list(2, 4), 1); // tg: code/modules/mob/living/basic/lavaland/bileworm/bileworm_actions.dm:263
     }
 }
 
@@ -58533,7 +58529,7 @@ public partial class particles_micromissile_impact : particles
     protected internal override void dm_init_vars()
     {
         base.dm_init_vars();
-        Dm.Deferred("code/modules/mod/modules/modules_supply.dm:794", "/particles/micromissile_impact.spin = generator()(\"num\", -20, 20): initializer not generated (generator(): not generated)");
+        spin = Dm.generator("num", -20, 20); // tg: code/modules/mod/modules/modules_supply.dm:794
     }
 }
 

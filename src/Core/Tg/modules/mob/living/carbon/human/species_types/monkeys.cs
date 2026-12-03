@@ -20,14 +20,14 @@ public partial class datum_species_monkey : datum_species
         await base.on_species_gain(human_who_gained_species, old_species, pref_load, regenerate_icons, replace_missing);
         if (Dm.truthy(pref_load))
             ADD_TRAIT(human_who_gained_species, TRAIT_BORN_MONKEY, INNATE_TRAIT); // Not a species trait, you cannot escape your genetic destiny
-        Dm.Deferred("code/modules/mob/living/carbon/human/species_types/monkeys.dm:46", "on_species_gain: dna.add_mutation(/datum/mutation/race, MUTATION_SOURCE_ACTIVATED): the monkey mutation (genetics, P3)");
+        await human_who_gained_species.dna.add_mutation(typeof(datum_mutation_race), MUTATION_SOURCE_ACTIVATED);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/monkeys.dm:48
     public override async DmTask on_species_loss(mob_living_carbon_human human = null, datum_species new_species = null, object pref_load = null, params object[] __extra)
     {
         await base.on_species_loss(human, new_species, pref_load, __extra);
-        Dm.Deferred("code/modules/mob/living/carbon/human/species_types/monkeys.dm:50", "on_species_loss: dna.remove_mutation(/datum/mutation/race, MUTATION_SOURCE_ACTIVATED): the monkey mutation (genetics, P3)");
+        await human.dna.remove_mutation(typeof(datum_mutation_race), MUTATION_SOURCE_ACTIVATED);
     }
 
     // tg: code/modules/mob/living/carbon/human/species_types/monkeys.dm:52

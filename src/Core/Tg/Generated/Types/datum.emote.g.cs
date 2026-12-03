@@ -2095,9 +2095,9 @@ public partial class datum_emote_living_carbon_human_wag
     }
 }
 
-// tg: code/modules/mob/living/carbon/human/emote.dm:208
-[DmPath("/datum/emote/living/carbon/human/wing"), DmGeneratedOnly, DmInert]
-public partial class datum_emote_living_carbon_human_wing : datum_emote_living_carbon_human
+// tg: code/modules/mob/living/carbon/human/emote.dm:208 (the var block of a hand-written class)
+[DmPath("/datum/emote/living/carbon/human/wing")]
+public partial class datum_emote_living_carbon_human_wing
 {
     // tg: code/modules/mob/living/carbon/human/emote.dm:208
     public datum_emote_living_carbon_human_wing()
@@ -3013,9 +3013,9 @@ public partial class datum_emote_mouse_squeak : datum_emote_mouse
     }
 }
 
-// tg: code/modules/mob/living/brain/emote.dm:2
-[DmPath("/datum/emote/brain"), DmGeneratedOnly, DmInert]
-public partial class datum_emote_brain : datum_emote
+// tg: code/modules/mob/living/brain/emote.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/emote/brain")]
+public partial class datum_emote_brain
 {
     // tg: code/modules/mob/living/brain/emote.dm:2
     public datum_emote_brain()
@@ -3034,7 +3034,7 @@ public partial class datum_emote_brain : datum_emote
 }
 
 // tg: code/modules/mob/living/brain/emote.dm:14
-[DmPath("/datum/emote/brain/alarm"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/emote/brain/alarm"), DmGeneratedOnly]
 public partial class datum_emote_brain_alarm : datum_emote_brain
 {
     // tg: code/modules/mob/living/brain/emote.dm:14
@@ -3046,7 +3046,7 @@ public partial class datum_emote_brain_alarm : datum_emote_brain
 }
 
 // tg: code/modules/mob/living/brain/emote.dm:18
-[DmPath("/datum/emote/brain/alert"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/emote/brain/alert"), DmGeneratedOnly]
 public partial class datum_emote_brain_alert : datum_emote_brain
 {
     // tg: code/modules/mob/living/brain/emote.dm:18
@@ -3058,7 +3058,7 @@ public partial class datum_emote_brain_alert : datum_emote_brain
 }
 
 // tg: code/modules/mob/living/brain/emote.dm:22
-[DmPath("/datum/emote/brain/flash"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/emote/brain/flash"), DmGeneratedOnly]
 public partial class datum_emote_brain_flash : datum_emote_brain
 {
     // tg: code/modules/mob/living/brain/emote.dm:22
@@ -3071,7 +3071,7 @@ public partial class datum_emote_brain_flash : datum_emote_brain
 }
 
 // tg: code/modules/mob/living/brain/emote.dm:27
-[DmPath("/datum/emote/brain/notice"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/emote/brain/notice"), DmGeneratedOnly]
 public partial class datum_emote_brain_notice : datum_emote_brain
 {
     // tg: code/modules/mob/living/brain/emote.dm:27
@@ -3083,7 +3083,7 @@ public partial class datum_emote_brain_notice : datum_emote_brain
 }
 
 // tg: code/modules/mob/living/brain/emote.dm:31
-[DmPath("/datum/emote/brain/whistle"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/emote/brain/whistle"), DmGeneratedOnly]
 public partial class datum_emote_brain_whistle : datum_emote_brain
 {
     // tg: code/modules/mob/living/brain/emote.dm:31

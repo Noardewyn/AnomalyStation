@@ -9,9 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL (gaps J3, D298): matches, cigarettes, cigars, pipes, butts and rolling paper; the e-cigarette since gaps OD1 (D333). Left: the smoke
-// particles (no particle holder drawn), the choking on a cigarette (the choke status effect), the cigarette eater's achievement. The var
-// blocks are generated.
+// PARTIAL (gaps J3, D298): matches, cigarettes, cigars, pipes, butts and rolling paper; the e-cigarette since gaps OD1 (D333); the smoke
+// particles, which the client draws (DV687); choking on a cigarette swallowed on a heavy hit. Left: the cigarette eater's
+// achievement. The var blocks are generated.
 
 ///////////
 //MATCHES//
@@ -333,7 +333,7 @@ public partial class obj_item_cigarette : obj_item
     {
         if (!Dm.truthy(major))
             return;
-        Dm.Deferred("code/game/objects/items/cigarettes.dm:320", "on_forcesay: apply_status_effect(/datum/status_effect/choke, ...): choking on a cigarette when hit (the choke status effect, datums/status_effects/debuffs/choke.dm, not ported)");
+        Waiting.NoSleep(source.apply_status_effect(typeof(datum_status_effect_choke), this, lit, Dm.truthy(choke_forever) ? -1 : rand(25 * SECONDS, choke_time_max)));
     }
 
     // tg: code/game/objects/items/cigarettes.dm:322

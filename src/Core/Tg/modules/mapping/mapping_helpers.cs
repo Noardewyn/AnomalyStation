@@ -13,8 +13,8 @@ namespace Anomaly.Core.Tg;
 // welds, access and the abandoned airlocks of the map), broken_floor and burnt_floor; M4b slice 2: the air alarm helpers
 // (the locks, accesses, thresholds, sensor links and the surgery scrubbers); gaps G3 (D291): the APC helpers, the lights-off
 // helper, the dead body placer (its bodies deferred: the morgue is inert), Ian's birthday and new year helpers and the request
-// console helpers. The injectors and the file's other helpers stay inert (D112) until their milestones.
-// Gaps BR1 (D339): the baseturf helper (:6-46). The var blocks are generated (D111).
+// console helpers. The damaged window helper (a virtual domain's cracked windows). The injectors and the file's other helpers stay inert (D112) until their milestones.
+// Gaps BR1 (D339): the baseturf helper (:6-46). The trapdoor placer (:1193). The var blocks are generated (D111).
 
 // Gaps BR1 (D339): the baseturf helper, the virtual domains lay their binary floor under every tile of their area
 // tg: code/modules/mapping/mapping_helpers.dm:6
@@ -869,20 +869,8 @@ public partial class obj_effect_mapping_helpers_turn_off_lights_with_lightswitch
         area needed_area = get_area(this) as area;
         if (!Dm.truthy(needed_area.lightswitch))
             stack_trace(Dm.text("[] at [] [] tried to turn lights off but they are already off!", this, AREACOORD(this), needed_area.type), "code/modules/mapping/mapping_helpers.dm", 692);
-        // RULE-GAP: tg's `locate(/obj/machinery/light_switch) in needed_area`: the port's area.contents lists only its turfs
-        // (Builtin/area.builtin.cs), so the switch is looked for on the area's turfs, the first one found as BYOND's would be
-        obj_machinery_light_switch light_switch = null;
-        foreach (DmList zlevel_turfs in Dm.each_cast<DmList>(needed_area.get_zlevel_turf_lists()))
-        {
-            foreach (turf area_turf in Dm.each_cast<turf>(zlevel_turfs))
-            {
-                light_switch = Dm.locate<obj_machinery_light_switch>(area_turf);
-                if (light_switch != null)
-                    break;
-            }
-            if (light_switch != null)
-                break;
-        }
+        // `locate() in` an area walks its turfs and what stands on them, as BYOND's area contents (Builtin/area.builtin.cs)
+        obj_machinery_light_switch light_switch = Dm.locate<obj_machinery_light_switch>(needed_area);
         if (light_switch == null)
             throw Dm.CRASH(Dm.text("Trying to turn off lights with lightswitch in area without lightswitches. In [] to be precise.", needed_area.type), "code/modules/mapping/mapping_helpers.dm", 695);
         light_switch.set_lights(FALSE);
@@ -1121,6 +1109,52 @@ public partial class obj_effect_mapping_helpers_burnt_floor : obj_effect_mapping
     }
 }
 
+// tg: code/modules/mapping/mapping_helpers.dm:1334
+public partial class obj_effect_mapping_helpers_damaged_window : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1343
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        if (!Dm.truthy(mapload))
+        {
+            log_mapping(Dm.text("[] spawned outside of mapload!", this));
+            return INITIALIZE_HINT_QDEL;
+        }
+        return INITIALIZE_HINT_LATELOAD;
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1350
+    public override void LateInitialize(params object[] __extra)
+    {
+        obj_structure_window target = Dm.locate<obj_structure_window>(loc);
+
+        if (target == null)
+        {
+            area target_area = get_area(this) as area;
+            log_mapping(Dm.text("[] failed to find a window at [] ([]).", this, AREACOORD(this), target_area.type));
+            qdel(this);
+            return;
+        }
+        else
+            payload(target);
+
+        target.update_appearance();
+        qdel(this);
+    }
+
+    // tg: code/modules/mapping/mapping_helpers.dm:1364
+    public virtual void payload(obj_structure_window target = null)
+    {
+        if (Dm.num(target.get_integrity()) < Dm.num(target.max_integrity))
+        {
+            area area = get_area(target) as area;
+            log_mapping(Dm.text("[] at [] [] tried to damage [] but it's already damaged!", this, AREACOORD(this), area.type, target));
+        }
+        Waiting.NoSleep(target.take_damage(rand(Dm.num(target.max_integrity) * integrity_damage_min, Dm.num(target.max_integrity) * integrity_damage_max)));
+    }
+}
+
 //requests console helpers
 // tg: code/modules/mapping/mapping_helpers.dm:1371
 public partial class obj_effect_mapping_helpers_requests_console : obj_effect_mapping_helpers
@@ -1352,6 +1386,25 @@ public partial class obj_effect_mapping_helpers_airlock_note_placer : obj_effect
             return;
         }
         log_mapping(Dm.text("[] at [],[] could not find an airlock on current turf, cannot place paper note.", this, x, y));
+        qdel(this);
+    }
+}
+
+/// Makes the floor under it a hidden trapdoor (no overlay, no examine hint), opened by a trapdoor remote linked to it.
+// tg: code/modules/mapping/mapping_helpers.dm:1193
+public partial class obj_effect_mapping_helpers_trapdoor_placer : obj_effect_mapping_helpers
+{
+    // tg: code/modules/mapping/mapping_helpers.dm:1198
+    // set waitfor = FALSE (inherited from /atom/LateInitialize): the trapdoor component's setup changes the turf's baseturfs
+    public override void LateInitialize(params object[] __extra)
+    {
+        Waiting.WaitforFalse(LateInitialize__body());
+    }
+
+    private async DmTask LateInitialize__body()
+    {
+        turf component_target = get_turf(this);
+        await component_target.AddComponent(typeof(datum_component_trapdoor), Dm.named("starts_open", FALSE), Dm.named("conspicuous", FALSE));
         qdel(this);
     }
 }

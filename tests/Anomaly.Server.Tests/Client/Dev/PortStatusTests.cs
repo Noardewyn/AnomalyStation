@@ -63,11 +63,12 @@ public class PortStatusTests
         _out.WriteLine($"{index.TypeCount} types in {watch.ElapsedMilliseconds} ms");
         Assert.True(index.TypeCount > 40000);
 
-        Assert.Equal(PortLevel.Red, index.Of("/obj/vehicle/sealed/mecha/ripley").Level); // inert at the index's commit (the vending machines were the example until S2, the holopad until silicons SI4)
-        // the extinguisher cabinet was the example until gaps ST5 translated its attack_tk
-        PortReport bin = index.Of("/obj/structure/bedsheetbin");
-        Assert.Equal(PortLevel.Yellow, bin.Level); // add_context is a deferred stub (the screentips, D264)
-        Assert.Contains(bin.Own, p => p.Name == "item_interaction" && p.Ported);
+        Assert.Equal(PortLevel.Red, index.Of("/obj/item/spellbook").Level); // inert at the index's commit, the wizard's (the vending machines were the example until S2, the holopad until silicons SI4, the Ripley until its AI and MMI pilots)
+        // the extinguisher cabinet was the example until gaps ST5 translated its attack_tk, the linen bin until the world's screentips, the
+        // bedsheet until the items' screentips
+        PortReport photo = index.Of("/obj/item/photo");
+        Assert.Equal(PortLevel.Yellow, photo.Level); // the Rename photo verb is a deferred stub (the verbs)
+        Assert.Contains(photo.Own, p => p.Name == "item_interaction" && p.Ported);
     }
 
     private static string RepoRoot()

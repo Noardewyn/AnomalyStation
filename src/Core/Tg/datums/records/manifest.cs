@@ -48,7 +48,7 @@ public partial class datum_manifest : datum
                 inject(readied_player.new_character as mob_living_carbon_human);
             CHECK_TICK();
         }
-        // if(length(players_to_log)) SSblackbox.ReportRoundstartManifest(players_to_log): the database's manifest table (SSdbcore, M10+)
+        // if(length(players_to_log)) SSblackbox.ReportRoundstartManifest(players_to_log): the database's manifest table (the SQL database: never, translation-rules 13)
     }
 
     /// Gets the current manifest.

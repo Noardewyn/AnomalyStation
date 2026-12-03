@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate G4c, D316: the united surplus crate) but the key's screentip (a live-partial row, D264). The var blocks
-// are generated (D111).
+// The whole file (syndicate G4c, D316: the united surplus crate), with the key's screentip. The var blocks are generated (D111).
 
 // tg: code/game/objects/structures/crates_lockers/crates/syndicrate.dm:1
 public partial class obj_structure_closet_crate_secure_syndicrate : obj_structure_closet_crate_secure
@@ -95,5 +94,18 @@ public partial class obj_item_syndicrate_key : obj_item
         object dot = base.Initialize(mapload, __extra);
         register_item_context();
         return dot;
+    }
+
+    // tg: code/game/objects/structures/crates_lockers/crates/syndicrate.dm:85
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        object dot = base.add_item_context(source, context, target, user);
+
+        if (target is not obj_structure_closet_crate_secure_syndicrate target_structure)
+            return NONE;
+        if (Dm.truthy(target_structure.created_items))
+            return NONE;
+        context[SCREENTIP_CONTEXT_LMB] = I18n.T("Unlock Syndicrate");
+        return CONTEXTUAL_SCREENTIP_SET;
     }
 }

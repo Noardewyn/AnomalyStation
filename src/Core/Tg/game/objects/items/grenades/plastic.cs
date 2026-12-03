@@ -9,13 +9,32 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M5x slice 4 (D149, D150): C4. Left in docs/ai/specs/live-partial.txt: the fantasy bonuses (M10), the suicide and its shout
-// (M10). The X-4 (/obj/item/grenade/c4/x4) is a var-only subtype and lives with it. The var block is generated.
+// M5x slice 4 (D149, D150): C4. Left in docs/ai/specs/live-partial.txt: the fantasy bonuses (M10). The suicide and its shout are translated. The X-4 (/obj/item/grenade/c4/x4) is a var-only subtype and lives with it. The var block is generated.
 
 // tg: code/game/objects/items/grenades/plastic.dm:1
 [DmPath("/obj/item/grenade/c4")]
 public partial class obj_item_grenade_c4 : obj_item_grenade
 {
+
+    // tg: code/game/objects/items/grenades/plastic.dm:34
+    public override void apply_grenade_fantasy_bonuses(object quality = null)
+    {
+        float devIncrease = Dm.round(Dm.num(quality) / 10);
+        float heavyIncrease = Dm.round(Dm.num(quality) / 5);
+        float lightIncrease = Dm.round(Dm.num(quality) / 2);
+        boom_sizes[1] = modify_fantasy_variable("devIncrease", boom_sizes[1], devIncrease);
+        boom_sizes[2] = modify_fantasy_variable("heavyIncrease", boom_sizes[2], heavyIncrease);
+        boom_sizes[3] = modify_fantasy_variable("lightIncrease", boom_sizes[3], lightIncrease);
+    }
+
+    // tg: code/game/objects/items/grenades/plastic.dm:42
+    public override void remove_grenade_fantasy_bonuses(object quality = null)
+    {
+        boom_sizes[1] = reset_fantasy_variable("devIncrease", boom_sizes[1]);
+        boom_sizes[2] = reset_fantasy_variable("heavyIncrease", boom_sizes[2]);
+        boom_sizes[3] = reset_fantasy_variable("lightIncrease", boom_sizes[3]);
+    }
+
     // tg: code/game/objects/items/grenades/plastic.dm:47
     public override object Initialize(object mapload = null, params object[] __extra)
     {
@@ -45,9 +64,7 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
     {
         if (Dm.truthy(is_wire_tool(item)))
         {
-            // tg: :63  wires.interact(user): the wires window, where cutting or pulsing any wire sets the charge off (wire
-            // hacking, M7, D150)
-            Dm.NotTranslated("code/game/objects/items/grenades/plastic.dm:63", "attackby: wires.interact(user), C4's wire panel (wire hacking, M7, D150)");
+            await wires.interact(user);
             return null;
         }
         else
@@ -194,5 +211,43 @@ public partial class obj_item_grenade_c4 : obj_item_grenade
         to_chat(user, span_notice(I18n.T("You plant the bomb. Timer counting down from [].", det_time)));
         _addtimer(Dm.@new<datum_callback>(this, nameof(detonate)), det_time * 10, file: "code/game/objects/items/grenades/plastic.dm", line: 154);
         return TRUE;
+    }
+
+    // tg: code/game/objects/items/grenades/plastic.dm:157
+    public virtual async DmTask shout_syndicate_crap(mob player = null)
+    {
+        if (!Dm.truthy(player))
+            throw Dm.CRASH(Dm.text("[] proc shout_syndicate_crap called without a mob to shout crap from!", this), "code/game/objects/items/grenades/plastic.dm", 159);
+
+        object final_message = "FOR NO RAISIN!!";
+        if (Dm.truthy(player.mind))
+        {
+            // Give our list of antag datums a shuffle and pick the first one with a suicide_cry to use as our shout.
+            DmList shuffled_antag_datums = shuffle(player.mind.antag_datums) as DmList;
+            foreach (datum_antagonist found_antag in Dm.each<datum_antagonist>(shuffled_antag_datums))
+            {
+                if (Dm.truthy(found_antag.suicide_cry))
+                {
+                    final_message = found_antag.suicide_cry;
+                    break;
+                }
+            }
+        }
+
+        await player.say(final_message, forced: "C4 suicide");
+    }
+
+    // tg: code/game/objects/items/grenades/plastic.dm:172
+    public override async DmTask<object> suicide_act(mob_living user = null)
+    {
+        message_admins(Dm.text("[] suicided with [] at []", ADMIN_LOOKUPFLW(user), this, ADMIN_VERBOSEJMP(user)));
+        user.log_message(Dm.text("suicided with [].", this), LOG_ATTACK);
+        log_game(Dm.text("[] suicided with [] at []", key_name(user), this, AREACOORD(user)));
+        user.visible_message(span_suicide(I18n.T("[] activates [] and holds it above [] head! It looks like [] going out with a bang!", user, this, user.p_their(), user.p_theyre())));
+        await shout_syndicate_crap(user);
+        await explosion(user, heavy_impact_range: 2, explosion_cause: this); //Cheap explosion imitation because putting detonate() here causes runtimes
+        await user.gib(DROP_BODYPARTS);
+        qdel(this);
+        return null;
     }
 }

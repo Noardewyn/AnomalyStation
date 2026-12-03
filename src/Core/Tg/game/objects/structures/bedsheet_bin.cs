@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate G3c, D316: the uplink's syndicate bedsheet): the bedsheets and the linen bins. The context tips are not
-// ported (D264). The var blocks are generated (D111).
+// The whole file (syndicate G3c, D316: the uplink's syndicate bedsheet): the bedsheets and the linen bins, with their
+// screentips. The var blocks are generated (D111).
 
 /*
 CONTAINS:
@@ -32,11 +32,32 @@ public partial class obj_item_bedsheet : obj_item
             stack_amount *= 2;
             dying_key = DYE_REGISTRY_DOUBLE_BEDSHEET;
         }
-        // register_context(), register_item_context(): the context tips (D264)
+        register_context();
+        register_item_context();
         return dot;
     }
 
-    // tg: code/game/objects/structures/bedsheet_bin.dm:50  add_context, :57  add_item_context: the context tips (D264)
+    // tg: code/game/objects/structures/bedsheet_bin.dm:50
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        if (held_item != null && (Dm.eq(held_item.tool_behaviour, TOOL_WIRECUTTER) || Dm.truthy(held_item.get_sharpness())))
+            context[SCREENTIP_CONTEXT_LMB] = I18n.T("Shred into cloth");
+
+        context[SCREENTIP_CONTEXT_ALT_LMB] = I18n.T("Rotate");
+        return CONTEXTUAL_SCREENTIP_SET;
+    }
+
+    // tg: code/game/objects/structures/bedsheet_bin.dm:57 (tg's handler names its third argument, the hovered thing, target)
+    public override object add_item_context(obj_item source = null, DmList context = null, atom target = null, mob_living user = null)
+    {
+        if (isliving(target) && Dm.eq(((mob_living)target).body_position, LYING_DOWN))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("Cover");
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        return NONE;
+    }
 
     // tg: code/game/objects/structures/bedsheet_bin.dm:64
     public override async DmTask<object> interact_with_atom_secondary(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
@@ -183,7 +204,7 @@ public partial class obj_structure_bedsheetbin : obj_structure
     public override object Initialize(object mapload = null, params object[] __extra)
     {
         object dot = base.Initialize(mapload, __extra);
-        // register_context(): the context tips (D264)
+        register_context();
         return dot;
     }
 
@@ -200,7 +221,44 @@ public partial class obj_structure_bedsheetbin : obj_structure
         return dot;
     }
 
-    // tg: code/game/objects/structures/bedsheet_bin.dm:613  add_context: the context tips (D264)
+    // tg: code/game/objects/structures/bedsheet_bin.dm:613
+    public override object add_context(atom source = null, DmList context = null, obj_item held_item = null, mob user = null)
+    {
+        object dot = null;
+        if (held_item == null)
+        {
+            if (Dm.truthy(amount))
+            {
+                context[SCREENTIP_CONTEXT_LMB] = "Take bedsheet";
+                return CONTEXTUAL_SCREENTIP_SET;
+            }
+            return dot;
+        }
+
+        if (istype(held_item, typeof(obj_item_bedsheet)))
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Put in";
+            return CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.eq(held_item.tool_behaviour, TOOL_SCREWDRIVER))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = "Disassemble";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        else if (Dm.eq(held_item.tool_behaviour, TOOL_WRENCH))
+        {
+            context[SCREENTIP_CONTEXT_RMB] = I18n.T("[]nchor", Dm.truthy(anchored) ? "Una" : "A");
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+
+        if (Dm.truthy(amount) && held_item.w_class < WEIGHT_CLASS_BULKY)
+        {
+            context[SCREENTIP_CONTEXT_LMB] = "Hide item in";
+            dot = CONTEXTUAL_SCREENTIP_SET;
+        }
+        return dot;
+    }
 
     // tg: code/game/objects/structures/bedsheet_bin.dm:636
     public override DmTask<object> update_icon_state(params object[] __extra)

@@ -9,9 +9,9 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M5 slice 8 (crafting): the file's only proc. The recipes themselves are var blocks (generated, D111); the static
-// valid_types lives in TgState (rules 10.6). Crayons are not translated (generated-only types, M9): use_charges and
-// check_empty are not declared, so the shuttle blueprints never pass their tool check (a NotTranslated leaf).
+// M5 slice 8 (crafting): the file's only proc, the crude shuttle blueprints' check that a blue or rainbow crayon or a spray can
+// has ten charges (spent on the final check). The recipes themselves are var blocks (generated, D111); the static valid_types
+// lives in TgState (rules 10.6).
 
 // tg: code/datums/components/crafting/tools.dm:83
 public partial class datum_crafting_recipe_shuttle_blueprints : datum_crafting_recipe
@@ -27,8 +27,8 @@ public partial class datum_crafting_recipe_shuttle_blueprints : datum_crafting_r
         {
             if (!Dm.truthy(is_type_in_typecache(crayon, valid_types)))
                 continue;
-            // if(final_check ? crayon.use_charges(user, 10) : !crayon.check_empty(user, 10)) return TRUE
-            Dm.NotTranslated("code/datums/components/crafting/tools.dm:108", "shuttle_blueprints check_tools: the crayon's use_charges and check_empty (crayons, M10+)");
+            if (Dm.truthy(final_check) ? Dm.truthy(Waiting.NoSleep(crayon.use_charges(user as mob, 10))) : !Dm.truthy(crayon.check_empty(user as mob, 10)))
+                return TRUE;
         }
         return FALSE;
     }

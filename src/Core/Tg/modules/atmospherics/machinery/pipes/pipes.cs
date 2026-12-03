@@ -140,16 +140,13 @@ public partial class obj_machinery_atmospherics_pipe : obj_machinery_atmospheric
     // tg: code/modules/atmospherics/machinery/pipes/pipes.dm:104
     public override void replace_pipenet(datum_pipeline old_pipenet = null, datum_pipeline new_pipenet = null)
     {
-        // The gas visuals (vis_contents -= / += parent.GetGasVisual('icons/obj/pipes_n_cables/!pipe_gas_overlays.dmi'),
-        // :105-106 and :110-111) are later in M4b: GetGasVisual is a deferred leaf that returns null, and null is no
-        // vis_contents member.
-        if (parent != null && Dm.truthy(has_gas_visuals) && parent.GetGasVisual(null /* 'icons/obj/pipes_n_cables/!pipe_gas_overlays.dmi': the deferred gas visuals take no icon yet */) is object old_visual)
-            Dm.remove(vis_contents, old_visual);
+        if (parent != null && Dm.truthy(has_gas_visuals))
+            Dm.remove(vis_contents, parent.GetGasVisual(Dm.resource("icons/obj/pipes_n_cables/!pipe_gas_overlays.dmi")));
 
         parent = new_pipenet;
 
-        if (parent != null && Dm.truthy(has_gas_visuals) && parent.GetGasVisual(null /* 'icons/obj/pipes_n_cables/!pipe_gas_overlays.dmi': the deferred gas visuals take no icon yet */) is object new_visual) // null is a valid argument here
-            Dm.append(vis_contents, new_visual);
+        if (parent != null && Dm.truthy(has_gas_visuals)) // null is a valid argument here
+            Dm.append(vis_contents, parent.GetGasVisual(Dm.resource("icons/obj/pipes_n_cables/!pipe_gas_overlays.dmi")));
     }
 
     // tg: code/modules/atmospherics/machinery/pipes/pipes.dm:113

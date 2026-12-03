@@ -9,9 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// PARTIAL: only the syringe gun's spring (M8 slice C, D190); the mech syringe gun's branch of ready_proj is not translated
-// (mechs, after the core version); the DNA gun's spring (syndicate G4a, D316); the reagent gun's dart synthesiser (syndicate G4b,
-// D316). The var blocks are generated.
+// PARTIAL: only the syringe gun's spring (M8 slice C, D190) and the exosuit syringe gun's dart; the DNA gun's spring
+// (syndicate G4a, D316); the reagent gun's dart synthesiser (syndicate G4b, D316). The var blocks are generated.
 
 // tg: code/modules/projectiles/ammunition/special/syringe.dm:1
 public partial class obj_item_ammo_casing_syringegun : obj_item_ammo_casing
@@ -53,7 +52,17 @@ public partial class obj_item_ammo_casing_syringegun : obj_item_ammo_casing
             return;
         }
 
-        Dm.NotTranslated("code/modules/projectiles/ammunition/special/syringe.dm:35", "ready_proj: the mech syringe gun's dart (mechs, after the core version)");
+        // tg: syringe.dm:35 - the exosuit's syringe gun fills the dart from its own reagent store, up to one syringe's volume.
+        obj_item_mecha_parts_mecha_equipment_medical_syringe_gun syringe_gun = (obj_item_mecha_parts_mecha_equipment_medical_syringe_gun)loc;
+        obj_item_reagent_containers_syringe loaded_syringe = (obj_item_reagent_containers_syringe)syringe_gun.syringes[1];
+        obj_projectile_bullet_dart shot_dart = (obj_projectile_bullet_dart)loaded_projectile;
+        datum_reagents gun_reagents = (datum_reagents)syringe_gun.reagents;
+        await gun_reagents.trans_to(shot_dart, Dm.min(Dm.num(loaded_syringe.volume), Dm.num(gun_reagents.total_volume)), transferred_by: user);
+        shot_dart.name = loaded_syringe.name;
+        shot_dart.inject_flags = loaded_syringe.inject_flags;
+        LAZYREMOVE(ref syringe_gun.syringes, loaded_syringe);
+        qdel(loaded_syringe);
+        await base.ready_proj(target, user, quiet, zone_override, fired_from);
     }
 
     // tg: code/modules/projectiles/ammunition/special/syringe.dm:45

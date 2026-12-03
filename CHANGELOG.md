@@ -32,6 +32,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Shutters closed over a window cover every face of the window block, not just the two faces of their own plane.
+- MetaStation Tall: thin windows go up to the roof, and glass doors have the same thin window above them.
 - MetaStation Tall: doors and shutters on the second level face the same way as the ones under them.
 - MetaStation Tall: shutters in the upper windows stand on both faces of the glass again, not inside the window block.
 - MetaStation Tall: open shutters in two-level windows no longer hang a hazard stripe halfway up; only the upper one shows under the roof.

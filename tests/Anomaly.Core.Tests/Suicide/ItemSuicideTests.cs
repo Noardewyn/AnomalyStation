@@ -115,7 +115,7 @@ public class ItemSuicideTests
         r.Step(Second);
         var wrench = Hold<obj_item_wrench>(r, bob);
         Assert.Equal(BRUTELOSS, Dm.num(Act(r, wrench, bob, 2)));
-        Assert.True(feed.Chat.Any(c => ReferenceEquals(c.Target, alice) && c.Html.Contains("self to death with the wrench!", StringComparison.Ordinal)));
+        Assert.Contains(feed.Chat, c => ReferenceEquals(c.Target, alice) && c.Html.Contains("self to death with the wrench!", StringComparison.Ordinal));
         Assert.NotEmpty(r.Sounds.Of(alice, "sound/items/weapons/genhit.ogg"));
 
         // the verb's damage: tg's apply_suicide_damage puts the whole of 200 in the one type, then final_checkout kills the body

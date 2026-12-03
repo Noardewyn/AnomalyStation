@@ -5,7 +5,7 @@ namespace Anomaly.Server.Tests.Client.Play;
 
 /// <summary>
 /// ui-overhaul.md 18, "The wheel": the wheel's geometry and colours (Shared/Play/RadialWheel). Every label box stays clear of the others and of the
-/// ring and on the screen for 1 to 30 entries, at the crosshair and at a pointer near the screen's edges; every theme has readable ink on its accent.
+/// ring and on the screen (720, 1080, 1440 and 2160 lines) for 1 to 30 entries, at the crosshair and at a pointer near the screen's edges; every theme has readable ink on its accent.
 /// </summary>
 public class RadialWheelTests
 {
@@ -19,9 +19,9 @@ public class RadialWheelTests
         ("Examine", "Shift-LMB"), ("Throw at", ""), ("Swap hand", ""), ("Cancel", ""),
     };
 
-    private static readonly (float W, float H)[] Screens = { (1280f, 720f), (1920f, 1080f) };
+    private static readonly (float W, float H)[] Screens = { (1280f, 720f), (1920f, 1080f), (2560f, 1440f), (3840f, 2160f) };
 
-    private static readonly float[] UiScales = { 1f, 1.5f }; // 100 %, the spec's reference, and 150 %, a new player's (PlayOptions.DefaultUiScale)
+    private static readonly float[] Sizes = { 0.5f, 1f, 2f }; // the wheels' size option (PlayOptions.RadialScale): its least, its default and its most
 
     // A pessimistic estimate of the drawn width (the client measures its font): 0.62 of the font size per character.
     private static float[] Widths(int n, WheelSizes s) => Enumerable.Range(0, n).Select(i =>
@@ -71,9 +71,9 @@ public class RadialWheelTests
     {
         int checkedLayouts = 0;
         foreach ((float w, float h) in Screens)
-            foreach (float ui in UiScales)
+            foreach (float ui in Sizes)
             {
-                WheelSizes s = WheelSizes.For(h, ui);
+                WheelSizes s = WheelSizes.For(w, h, ui);
                 foreach ((float cx, float cy) in Centres(w, h, s))
                     for (int n = 1; n <= RadialWheel.MaxEntries; n++)
                         foreach ((string kind, float[] widths) in new[] { ("realistic", Widths(n, s)), ("budget-wide", Budget(n, s)) })
@@ -83,13 +83,13 @@ public class RadialWheelTests
                             checkedLayouts++;
                         }
             }
-        Assert.Equal(2 * 2 * 10 * 30 * 2, checkedLayouts);
+        Assert.Equal(4 * 3 * 10 * 30 * 2, checkedLayouts);
     }
 
     [Fact]
     public void EightOrFewerStandBesideTheirSectorsAndMoreFormTwoColumnsFirstHalfOnTheRight()
     {
-        WheelSizes s = WheelSizes.For(720f, 1f);
+        WheelSizes s = WheelSizes.For(1280f, 720f, 1f);
         const float cx = 640f, cy = 360f;
         WheelLabel[] eight = RadialWheel.Place(cx, cy, Widths(8, s), s, 1280f, 720f);
         Assert.Equal(new[] { 0, 1, 1, 1, 0, -1, -1, -1 }, eight.Select(l => l.Side)); // top and bottom centred, the rest by their sector's side
@@ -117,7 +117,7 @@ public class RadialWheelTests
     [Fact]
     public void AColumnNearTheScreensEdgeIsMovedOntoIt()
     {
-        WheelSizes s = WheelSizes.For(720f, 1f);
+        WheelSizes s = WheelSizes.For(1280f, 720f, 1f);
         WheelLabel[] labels = RadialWheel.Place(640f, 150f, Widths(30, s), s, 1280f, 720f); // a wheel too high for its columns
         Assert.All(labels, l => Assert.True(l.Top >= s.Edge - 0.01f));
         Assert.Equal(s.Edge, labels.Min(l => l.Top), 0.01f);
@@ -127,22 +127,33 @@ public class RadialWheelTests
     [Fact]
     public void CentreNearKeepsAPointerInTheMiddleAndMovesOneAtTheEdgeIn()
     {
-        WheelSizes s = WheelSizes.For(720f, 1f);
+        WheelSizes s = WheelSizes.For(1280f, 720f, 1f);
         Assert.Equal((640f, 360f), RadialWheel.CentreNear(640f, 360f, 1280f, 720f, s));
         (float x, float y) = RadialWheel.CentreNear(0f, 720f, 1280f, 720f, s);
         Assert.Equal(s.LabelRadius + s.ColumnGap + s.LabelBudget + s.Edge, x, 0.01f); // room for a budget-wide label left of the ring
         Assert.True(y < 720f - s.LabelRadius - s.Row);
-        Assert.Equal((320f, 180f), RadialWheel.CentreNear(0f, 0f, 640f, 360f, WheelSizes.For(720f, 1f))); // a screen too small: its middle
+        Assert.Equal((320f, 180f), RadialWheel.CentreNear(0f, 0f, 640f, 360f, new WheelSizes(1f))); // a screen too small: its middle
     }
 
     [Fact]
-    public void SizesFollowTheScreensHeightAndTheUiScale()
+    public void SizesFollowTheScreensHeightAndTheWheelsOwnSizeOption()
     {
-        WheelSizes reference = WheelSizes.For(720f, 1f);
+        WheelSizes reference = WheelSizes.For(1280f, 720f, 1f);
         Assert.Equal((70f, 80f, 146f, 10f, 166f, 14f, 11f), (reference.Disc, reference.Inner, reference.Outer, reference.Lift, reference.LabelRadius, reference.LabelFont, reference.ChordFont));
-        Assert.Equal(146f * 1.5f, WheelSizes.For(1080f, 1f).Outer, 0.01f);
-        Assert.Equal(146f * 1.5f, WheelSizes.For(720f, 1.5f).Outer, 0.01f);
-        Assert.Equal(146f * 2f, WheelSizes.For(720f, 5f).Outer, 0.01f); // the UI scale is clamped to 2
+        Assert.Equal(146f * 1.5f, WheelSizes.For(1920f, 1080f, 1f).Outer, 0.01f);
+        Assert.Equal(146f * 3f, WheelSizes.For(3840f, 2160f, 1f).Outer, 0.01f);
+        Assert.Equal(146f * 1.5f, WheelSizes.For(1280f, 720f, 1.5f).Outer, 0.01f);
+        Assert.Equal(146f * 0.5f, WheelSizes.For(1280f, 720f, 0.2f).Outer, 0.01f); // the option is kept from 50 %
+        Assert.Equal(146f, WheelSizes.For(1920f, 1080f, 0.5f).Outer * 2f / 1.5f, 0.01f);
+        // 200 % is more than a 16:9 screen holds with the widest labels beside the ring: the scale stops where the margins CentreNear keeps fit
+        foreach ((float w, float h) in Screens)
+        {
+            WheelSizes most = WheelSizes.For(w, h, 2f);
+            (float mx, float my) = RadialWheel.Margins(most);
+            Assert.True(2f * mx <= w + 0.01f && 2f * my <= h + 0.01f, $"{w}x{h}: margins {mx}x{my}");
+            Assert.True(most.Scale < 2f * h / 720f && most.Scale > WheelSizes.For(w, h, 1.5f).Scale, $"{w}x{h}: {most.Scale}");
+            Assert.Equal(most.Scale, WheelSizes.For(w, h, 9f).Scale); // and is kept from 200 %
+        }
     }
 
     [Fact]

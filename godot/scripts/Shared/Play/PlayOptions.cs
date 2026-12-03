@@ -983,6 +983,13 @@ public sealed class PlayOptions
     /// <summary><see cref="RadialOpacityPercent"/> as a factor.</summary>
     public float RadialOpacity => Math.Clamp(RadialOpacityPercent, 10, 100) / 100f;
 
+    /// <summary>ui-overhaul.md 18: the size of the client's wheels (the world's, the inventory's, the emote wheel, a grid cell's) and of the "Things here"
+    /// grid, 50 to 200 per cent; 100 by default. Their own, not the HUD's UI scale.</summary>
+    public int RadialScalePercent { get; set; } = 100;
+
+    /// <summary><see cref="RadialScalePercent"/> as a factor, kept from 0.5 to 2.</summary>
+    public float RadialScale => Math.Clamp(RadialScalePercent, 50, 200) / 100f;
+
     /// <summary>DV760: the mode the hints start in, one constant: Classic, upstream's hints, until a player picks another.</summary>
     public const HintMode DefaultHintMode = HintMode.Classic;
 
@@ -1378,6 +1385,7 @@ public sealed class PlayOptions
         sb.Append("window_opacity=").Append(WindowOpacityPercent.ToString(c)).Append('\n');
         sb.Append("hud_text_opacity=").Append(HudTextOpacityPercent.ToString(c)).Append('\n');
         sb.Append("radial_opacity=").Append(RadialOpacityPercent.ToString(c)).Append('\n');
+        sb.Append("radial_scale=").Append(RadialScalePercent.ToString(c)).Append('\n');
         sb.Append("hints=").Append(Hints.ToString().ToLowerInvariant()).Append('\n');
         sb.Append("crosshair_hints=").Append(CrosshairHints ? "true" : "false").Append('\n');
         sb.Append("held_strip=").Append(HeldStrip ? "true" : "false").Append('\n');
@@ -1760,6 +1768,14 @@ public sealed class PlayOptions
                 return TryChoice(value, PostLook.Outlines.Select(x => x.Width), v => OutlineWidth = v, out problem);
             case "outline_strength":
                 return TryPercent(value, v => OutlinePercent = v, out problem);
+            case "radial_scale":
+                if (int.TryParse(value, NumberStyles.None, c, out int radialScale) && radialScale >= 50 && radialScale <= 200)
+                {
+                    RadialScalePercent = radialScale;
+                    return true;
+                }
+                problem = "expected 50 to 200";
+                return false;
             case "radial_opacity":
                 if (int.TryParse(value, NumberStyles.None, c, out int radialOpacity) && radialOpacity >= 10 && radialOpacity <= 100)
                 {

@@ -46,6 +46,7 @@ public partial class GameScene
     private bool InventoryShown => _inventoryOpen && _mouse.CursorMode && _hudLayer?.HumanHud == true;
     // DV694: the open sticky wheel is the inventory's right-click wheel on an item (_radialTarget), centred at the pointer; on the active hand's item
     private bool _inventoryMenu, _inventoryMenuHand;
+    private bool _inventoryMenuWorld; // ui-overhaul.md 18: that wheel is the world wheel of an item lying in the world (the "Things here" grid's, the Nearby panel's)
     private ClickTarget _rightTarget, _radialTarget;
     private PickRay? _throwRay; // D328: the crosshair's ray this frame, for the one-key throw
     private bool _throwThird;
@@ -156,6 +157,7 @@ public partial class GameScene
         _statsCorner = new StatsCorner { Visible = false };
         ui.AddChild(_statsCorner);
         ui.MoveChild(_statsCorner, 1);
+        BuildThingsHere(ui, replica, textures); // ui-overhaul.md 18: under the wheel, which opens over it on an item of the grid
         _radial = new Radial();
         ui.AddChild(_radial);
         _radial.Bind(_radialModel, replica, textures);
@@ -213,7 +215,9 @@ public partial class GameScene
         // DV694: the answer to the hover of the inventory wheel's item brings its action buttons and tg's context entries
         if (_inventoryMenu && _radialModel.Phase == RadialPhase.Open && HintsFor(_radialTarget) == hints)
         {
-            List<RadialEntry> entries = InventoryRules.MenuEntries(hints, _inventoryMenuHand, _feed.Replica?.Actions, _feed.Replica?.Screen);
+            // ui-overhaul.md 18: an item lying in the world (a cell of the "Things here" grid or of the Nearby panel) has the world wheel's entries
+            List<RadialEntry> entries = _inventoryMenuWorld ? RadialModel.Build(hints, 0, true)
+                : InventoryRules.MenuEntries(hints, _inventoryMenuHand, _feed.Replica?.Actions, _feed.Replica?.Screen);
             if (!entries.SequenceEqual(_radialModel.Entries))
                 _radialModel.SetEntries(entries);
             if (KeyChips.ServerName(hints) is string named)
@@ -289,8 +293,10 @@ public partial class GameScene
         }
         else if (LiveHud.IsOurs(_hudHover))
         {
-            // slice 4B-2: an item in a storage panel's cell or a belt cell of the bar is named from the server's Storages message
-            if (server != null || _hudLayer.ItemOf(_hudLayer.PlaceOf(_hudHover)).Name is not string item)
+            // slice 4B-2: an item in a storage panel's cell or a belt cell of the bar is named from the server's Storages message; ui-overhaul.md 18:
+            // the Nearby panel names its item in its footer, no tooltip over it
+            InvPlace place = _hudLayer.PlaceOf(_hudHover);
+            if (server != null || place.Kind == InvKind.Nearby || _hudLayer.ItemOf(place).Name is not string item)
                 return server;
             text = KeyChips.TooltipText(null, item, []);
         }
@@ -412,6 +418,7 @@ public partial class GameScene
         if (_selfDrag.Lost(_feed.OwnEntity, firstPerson, _mouse.CursorMode, panels, _ownBodyShowable, SelfDragOverlay, Input.IsMouseButtonPressed(MouseButton.Left), _feed.Replica?.Own.HandsBlocked == true))
             _selfDrag.Cancel();
         UpdateMovePulled(now);
+        UpdateThingsHere(); // ui-overhaul.md 18
         bool pointerAim = (firstPerson || thirdPerson) && _mouse.CursorMode && !panels && !_drag.Dragging && !PointerHud().IsSet;
         bool aiming = (firstPerson || thirdPerson) && !_mouse.CursorMode && !panels || pointerAim;
         _hit = default;
@@ -484,9 +491,15 @@ public partial class GameScene
         bool menu = _inventoryMenu && _radialModel.Phase == RadialPhase.Open;
         if (menu)
             hover = _radialTarget;
+        else if (_pileOpen)
+            hover = PileAimedTarget(); // ui-overhaul.md 18: the "Things here" grid's aimed item, so the server's hints are its (its wheel)
+        // ui-overhaul.md 18: the item of the Tab inventory's Nearby cell under the pointer, named in the panel's footer
+        InvPlace hovered = _hudLayer.InventoryOpen && hover.Kind == TargetKind.Screen ? _hudLayer.PlaceOf(hover) : default;
+        _hudLayer.NearbyAimed = hovered.Kind == InvKind.Nearby ? hovered.Item : 0;
         _session.Hover(hover, now);
         _hudHover = hover.Kind == TargetKind.Screen && !menu ? hover : default;
-        _crosshair.Visible = (firstPerson || thirdPerson) && !PanelsOpen && !_mouse.CursorMode && !_selfDrag.Holding; // DV695: the drag mark replaces it
+        // DV695: the drag mark replaces it; ui-overhaul.md 18: the wheel of an item of the "Things here" grid hides it (its disc is elsewhere)
+        _crosshair.Visible = (firstPerson || thirdPerson) && !PanelsOpen && !_mouse.CursorMode && !_selfDrag.Holding && !(_pileOpen && menu);
         _crosshair.Set(_hit.Kind == TargetKind.Entity, reach);
         GunSightMessage sight = _shotGunSight ?? _feed.GunSight; // DV96: the shooter's crosshair while a gun is held (a shot scenario's own, below)
         _crosshair.SetGun(sight.Gun, sight.ConeDegrees, _rig.FovDegrees);
@@ -556,7 +569,8 @@ public partial class GameScene
         if (_radialModel.Phase == RadialPhase.Pressed && _radialModel.Update(now))
             OpenRadial();
         // DV694: the inventory wheel is aimed by the free pointer from its centre; it ends when the wheel closes (a pick, a cancel, cursor mode off)
-        if (_inventoryMenu && (!_radialSticky || _radialModel.Phase != RadialPhase.Open || _radialModel.ServerMenu != 0 || !_mouse.CursorMode))
+        // (ui-overhaul.md 18: the "Things here" grid's item wheel, with the pointer freed for the grid and no cursor mode, stays)
+        if (_inventoryMenu && (!_radialSticky || _radialModel.Phase != RadialPhase.Open || _radialModel.ServerMenu != 0 || !_mouse.CursorMode && !_pileOpen))
             EndInventoryMenu();
         else if (_inventoryMenu && _radial.Centre is Vector2 wheel)
         {
@@ -575,7 +589,7 @@ public partial class GameScene
             if (lit >= 0 && lit < _radialModel.Entries.Count && _radialModel.Entries[lit].ClickOnHover)
                 PickServerRadial(); // tg's click_on_hover
         }
-        _radial.UiScale = _options.UiScale;
+        (_radial.UiScale, _radial.WheelSize) = (_options.UiScale, _options.RadialScale); // ui-overhaul.md 18: the wheel's own size; tg's menus keep the UI scale
         _radial.Opacity = _options.RadialOpacity;
         _radial.Refresh();
         UpdateFeedback(now, camera, aiming, pointerAim);
@@ -629,7 +643,8 @@ public partial class GameScene
         if (_selfDrag.Holding)
             // DV695: while dragging oneself, only the name of a thing in reach under the crosshair (DV691), no action lines
             name = SelfDrag.PromptName(_target, aiming ? KeyChips.PromptName(HintsFor(_target), _feed is not FakeFeed, TargetName(_target)) : null);
-        else if (aiming && _options.CrosshairHints && _target.IsSet && _target.Kind != TargetKind.Screen && _radialModel.Phase != RadialPhase.Open)
+        // ui-overhaul.md 18: no prompts while the "Things here" grid is open (its footer names the aimed item)
+        else if (!_pileOpen && aiming && _options.CrosshairHints && _target.IsSet && _target.Kind != TargetKind.Screen && _radialModel.Phase != RadialPhase.Open)
         {
             ContextHintsMessage answer = HintsFor(_target);
             string targetName = KeyChips.PromptName(answer, _feed is not FakeFeed, TargetName(_target)) ?? "";
@@ -818,6 +833,8 @@ public partial class GameScene
     {
         bool automated = App.Instance.Args.Automated;
         bool wheel = button.Pressed && button.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown;
+        if (OnThingsHereMouse(button))
+            return; // ui-overhaul.md 18: the "Things here" grid's own
         if (wheel && OrbitZoomable(button.ShiftPressed))
         {
             _rig.Zoom(button.ButtonIndex == MouseButton.WheelUp ? -1 : 1); // third-person play: the wheel zooms the view in and out
@@ -853,8 +870,8 @@ public partial class GameScene
             GetViewport().SetInputAsHandled(); // the dev menu's map tool took it (GameScene.DevTools.cs)
             return;
         }
-        if (Input.MouseMode != Input.MouseModeEnum.Captured && !automated && !_mouse.CursorMode)
-            return; // D282: a panel has the pointer (SyncMouse captures it again when the panel closes)
+        if (Input.MouseMode != Input.MouseModeEnum.Captured && !automated && !_mouse.CursorMode && !_pileOpen)
+            return; // D282: a panel has the pointer (SyncMouse captures it again when the panel closes); ui-overhaul.md 18: not the grid's item wheel
         if (_selfDrag.Holding && button.ButtonIndex == MouseButton.Right)
         {
             _selfDrag.Cancel(); // DV695: the right button drops the drag of oneself, and is nothing more
@@ -906,6 +923,9 @@ public partial class GameScene
                 EndInventoryMenu();
             if (sticky == RadialOutcome.Choice)
                 ExecuteChoice(picked, _radialTarget);
+            // ui-overhaul.md 18: a pick on the "Things here" grid's item closes everything; Cancel, the centre or another button go back to the grid
+            if (_pileOpen && sticky == RadialOutcome.Choice && picked.Kind != RadialKind.Cancel)
+                CloseThingsHere("picked on its item's wheel");
             return;
         }
         // slice 4E (SS14's MovePulledObject): the right button bound with a modifier moves the pulled thing with the cursor captured; in cursor mode
@@ -1168,32 +1188,43 @@ public partial class GameScene
     // DV694: a right click (a tap, no modifier) on an item of the inventory (a hand box, a bar cell, a worn slot's cell, a storage panel's cell) opens
     // the wheel of what can be done with it where it is, centred at the pointer and kept on the screen (InventoryRules.MenuItem, MenuEntries); false
     // anywhere else, where the right click stays what it was. The item is hovered at once so the server's hints for it fill the wheel (OnHints).
+    // ui-overhaul.md 18: a right click on an item of the Nearby panel opens its world wheel (InventoryRules.WorldMenuItem), as on the grid's cells.
     private bool OpenInventoryMenu(Vector2 at, ClickModifiers modifiers)
     {
         InvPlace place = _hudLayer.PlaceOf(PointerHud());
         long item = InventoryRules.MenuItem(place, modifiers);
+        bool world = item == 0 && (item = InventoryRules.WorldMenuItem(place, modifiers)) != 0;
         if (item == 0)
             return false;
-        _radialTarget = InventoryRules.MenuTarget(item);
-        _inventoryMenuHand = place.Kind == InvKind.Hand && place.Index == _hudLayer.ActiveHand;
-        _inventoryMenu = true;
-        _radialSticky = true;
-        _radialModel.OpenSticky(InventoryRules.MenuEntries(HintsFor(_radialTarget), _inventoryMenuHand, _feed.Replica?.Actions, _feed.Replica?.Screen));
-        _radial.Centre = _radial.CentreNear(at);
-        _radial.MoveToFront(); // over the docked chat column, which the wheel may reach into
-        _radial.Title = _hudLayer.ItemOf(place).Name ?? KeyChips.ServerName(HintsFor(_radialTarget)) ?? string.Empty;
-        _session.Rehover(); // fresh hints for what is possible now
-        _session.Hover(_radialTarget, App.NowSeconds);
-        _radial.Refresh();
+        OpenItemWheel(item, world, place.Kind == InvKind.Hand && place.Index == _hudLayer.ActiveHand, at, _hudLayer.ItemOf(place).Name);
         if (App.Instance.Args.Automated)
             GD.Print($"[anomaly] inventory wheel: opened on item #{item} ({place.Kind}) at {_radial.Centre.Value.X:0},{_radial.Centre.Value.Y:0}: {string.Join(", ", _radialModel.Entries.Select(e => "\"" + e.Label + "\""))}");
         return true;
     }
 
+    // DV694: the sticky wheel of an item centred near `at`, aimed by the pointer and picked by a left click: the inventory's entries for an item the
+    // player has (InventoryRules.MenuEntries, on its screen target), or with `world` the world wheel's for an item lying in the world
+    // (RadialModel.Build, on the item itself; ui-overhaul.md 18). The item is hovered at once so the server's hints for it fill the wheel (OnHints).
+    private void OpenItemWheel(long item, bool world, bool activeHand, Vector2 at, string title)
+    {
+        _radialTarget = world ? new ClickTarget(TargetKind.Entity, item, 0, 0, 0, 16, 16) : InventoryRules.MenuTarget(item);
+        (_inventoryMenuHand, _inventoryMenuWorld) = (activeHand && !world, world);
+        _inventoryMenu = true;
+        _radialSticky = true;
+        ContextHintsMessage hints = HintsFor(_radialTarget);
+        _radialModel.OpenSticky(world ? RadialModel.Build(hints, 0, true) : InventoryRules.MenuEntries(hints, _inventoryMenuHand, _feed.Replica?.Actions, _feed.Replica?.Screen));
+        _radial.Centre = _radial.CentreNear(at);
+        _radial.MoveToFront(); // over the docked chat column, which the wheel may reach into
+        _radial.Title = title ?? KeyChips.ServerName(hints) ?? string.Empty;
+        _session.Rehover(); // fresh hints for what is possible now
+        _session.Hover(_radialTarget, App.NowSeconds);
+        _radial.Refresh();
+    }
+
     // DV694: the inventory wheel is over (picked, cancelled, replaced by a server menu, cursor mode off): the client's wheel is drawn at the crosshair again
     private void EndInventoryMenu()
     {
-        _inventoryMenu = false;
+        (_inventoryMenu, _inventoryMenuWorld) = (false, false);
         _radial.Centre = null;
         _radial.Refresh();
     }
@@ -1422,26 +1453,12 @@ public partial class GameScene
         _radial.Title = _radialTarget.IsSet ? TargetName(_radialTarget) : "Nothing here";
     }
 
-    // The things lying on the tile of the target: entities that are not mobs (a pile).
+    // The things lying on the tile of the target: entities that are not mobs (a pile), at most ThingsGrid.MaxItems (GameScene.ThingsHere).
     private List<ReplicaEntity> PileAt(in ClickTarget target)
     {
         var pile = new List<ReplicaEntity>();
-        if (!target.IsSet || target.Kind == TargetKind.Screen)
-            return pile;
-        int tx, ty, tz;
-        if (target.Kind is TargetKind.Turf or TargetKind.Ceiling)
-            (tx, ty, tz) = (target.X, target.Y, target.Z);
-        else if (_feed.Replica.TryGet(target.Id, out ReplicaEntity e))
-            (tx, ty, tz) = (e.State.X, e.State.Y, e.State.Z);
-        else
-            return pile;
-        foreach (ReplicaEntity other in _feed.Replica.Entities)
-        {
-            if (!other.IsMob() && other.State.X == tx && other.State.Y == ty && other.State.Z == tz && other.Id != _feed.OwnEntity)
-                pile.Add(other);
-            if (pile.Count >= 10)
-                break;
-        }
+        if (TileOfTarget(target, out (int X, int Y, int Z) tile))
+            PileOn(tile, pile);
         return pile;
     }
 
@@ -1488,11 +1505,7 @@ public partial class GameScene
                 _session.Keybinding(KeybindingCode.ActivateInhand);
                 break;
             case RadialKind.ThingsHere:
-                var items = PileAt(target).Select(e => new RadialEntry(RadialKind.Item, string.IsNullOrEmpty(e.State.Name) ? "thing #" + e.Id : e.State.Name, ClickButton.Left, ClickModifiers.None, e.Id, Icon: e.State.Appearance)).ToList();
-                items.Add(new RadialEntry(RadialKind.Cancel, "Cancel"));
-                _radialSticky = true;
-                _radialModel.OpenSticky(items);
-                _radial.Title = "Things here";
+                OpenThingsHere(target); // ui-overhaul.md 18: the grid of the pile (GameScene.ThingsHere)
                 break;
             case RadialKind.Item:
                 SendClick(new ClickTarget(TargetKind.Entity, choice.ItemId, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None);
@@ -1540,6 +1553,7 @@ public partial class GameScene
         {
             if (InLobby) // the lobby has no view to give the mouse to: a stray Tab would only hide the pointer
                 return;
+            CloseThingsHere("the cursor-mode key"); // ui-overhaul.md 18: the key then does what it does
             // DEVIATION(DV721): held, the cursor-mode key frees a captured pointer on its press and captures it again on its release (OnKeyUp)
             if (action == PlayAction.CursorMode && _options.FreeCursorHold && _mouse.CursorMode != _cursorKeyLetGo)
                 return;
@@ -1837,7 +1851,8 @@ public partial class GameScene
     }
 
     // D292: Esc closes the top window, a machine's first, then the open storage (tg's close button); false when none is open
-    private bool CloseTopWindow() => CloseInventoryMenu() || CloseActionsMenu() || _tguiWindows?.CloseTop() == true || CloseStorage();
+    // (ui-overhaul.md 18: the "Things here" grid's item wheel back to the grid, then the grid)
+    private bool CloseTopWindow() => CloseInventoryMenu() || CloseThingsHere("Esc") || CloseActionsMenu() || _tguiWindows?.CloseTop() == true || CloseStorage();
 
     // D292: the close-windows key (Shift+Esc)
     private void CloseAllWindows()
@@ -1906,6 +1921,7 @@ public partial class GameScene
     // Cursor mode was turned on or off (by Tab or by a window, MouseOwner); the pointer follows in SyncMouse.
     private void CursorModeChanged()
     {
+        CloseThingsHere("cursor mode"); // ui-overhaul.md 18
         _radialModel.Reset();
         _radialSticky = false;
         if (_inventoryMenu)
@@ -1921,7 +1937,7 @@ public partial class GameScene
             _dragIcon.Visible = false;
     }
 
-    // ---- the scripted shot scenarios (ANOMALY_SHOT=hover|radial|radial3|radial8|radial20|invwheel|hud|container|throw|livehud|gun|pointer, with --fake-server; see godot/tools/README) ----
+    // ---- the scripted shot scenarios (ANOMALY_SHOT=hover|radial|radial3|radial8|radial20|invwheel|things|thingswheel|nearby3|nearbyscroll|hud|container|throw|livehud|gun|pointer, with --fake-server; see godot/tools/README) ----
 
     private FakeServer FakeServerOrNull => (_feed as FakeFeed)?.Server;
 
@@ -1979,6 +1995,40 @@ public partial class GameScene
                         Input.WarpMouse(wheel + new Vector2(70f, -40f));
                 });
                 break;
+            case "things":
+            case "thingswheel":
+                // ui-overhaul.md 18: twelve things on the toolbox's tile (it and eleven tools), the wheel's "Things here" on it, the pointer on the
+                // third cell; then (thingswheel) a right click on the fourth cell opens its wheel, the pointer aimed up and right
+                At(0.5, () => server.ShotPile(server.ToolboxId, 11));
+                At(0.8, () => AimAtEntity(server.ToolboxId));
+                At(1.8, () => ExecuteChoice(new RadialEntry(RadialKind.ThingsHere, "Things here"), _target));
+                At(2.2, () => ShotWarpToCell(2));
+                if (scenario == "thingswheel")
+                {
+                    At(2.5, () => ShotPress(MouseButton.Right, ShotCell(3)));
+                    At(2.9, () =>
+                    {
+                        if (_radial.Centre is Vector2 wheel)
+                            Input.WarpMouse(wheel + new Vector2(70f, -40f) * WheelSizes.For(ScreenSize.X, ScreenSize.Y, _options.RadialScale).Scale);
+                    });
+                }
+                break;
+            case "nearby3":
+            case "nearbyscroll":
+                // ui-overhaul.md 18: the Tab inventory's Nearby panel: three items lying near (the toolbox, the welder and a tool), the pointer on the
+                // second; or (nearbyscroll) forty more and a worn backpack of 21 slots, so the panel grows up to the backpack's panel and scrolls
+                At(0.5, () => server.ShotPile(server.ToolboxId, scenario == "nearby3" ? 1 : 40));
+                if (scenario == "nearbyscroll")
+                    At(0.5, () => server.ShotBackpack(21, 9));
+                At(1.5, () => OnInteractionKey(PlayAction.Inventory));
+                At(2.2, () =>
+                {
+                    if (ShotFind(place => place.Kind == InvKind.Nearby && place.Index == 1) is Vector2 at)
+                        Input.WarpMouse(at);
+                });
+                if (scenario == "nearbyscroll")
+                    At(2.5, () => ShotPress(MouseButton.WheelDown, GetViewport().GetMousePosition()));
+                break;
             case "hud":
                 Pick(server.ToolboxId, 0.8);
                 At(2.0, () => SetCursorMode(true));
@@ -2032,6 +2082,9 @@ public partial class GameScene
         foreach (UiTheme theme in Enum.GetValues<UiTheme>())
             if (InterfaceColors.IdOf(theme) == themeId)
                 At(0.1, () => InterfaceThemes.Current = theme);
+        // ANOMALY_SHOT_RADIAL_SCALE=<percent> (50 to 200): the wheels' and the "Things here" grid's size option for the shot, not saved
+        if (int.TryParse(System.Environment.GetEnvironmentVariable("ANOMALY_SHOT_RADIAL_SCALE"), out int radialScale))
+            At(0.1, () => _options.RadialScalePercent = Math.Clamp(radialScale, 50, 200));
         _shotSteps.Sort((a, b) => a.At.CompareTo(b.At));
         GD.Print($"[anomaly] shot scenario: {scenario} ({_shotSteps.Count} steps)");
     }
@@ -2062,14 +2115,34 @@ public partial class GameScene
     }
 
     // Where on the screen the HUD shows an item the inventory's wheel opens on (a hand box, a cell); null when it is not shown.
-    private Vector2? ShotFindItem(long item)
+    private Vector2? ShotFindItem(long item) => ShotFind(place => InventoryRules.MenuItem(place, ClickModifiers.None) == item);
+
+    // Where on the screen the HUD shows an inventory place (searched from the bottom up, the lower part of the screen); null when none is shown.
+    private Vector2? ShotFind(Func<InvPlace, bool> wanted)
     {
         Vector2 size = GetViewport().GetVisibleRect().Size;
-        for (float y = size.Y - 2f; y > size.Y / 3f; y -= 4f)
+        for (float y = size.Y - 2f; y > size.Y / 4f; y -= 4f)
             for (float x = 2f; x < size.X; x += 4f)
-                if (InventoryRules.MenuItem(_hudLayer.PlaceOf(ClickTarget.Of(_hudPicker.PickScreen(x, y))), ClickModifiers.None) == item)
+                if (wanted(_hudLayer.PlaceOf(ClickTarget.Of(_hudPicker.PickScreen(x, y)))))
                     return new Vector2(x, y);
         return null;
+    }
+
+    // ui-overhaul.md 18: the middle of the "Things here" grid's visible cell `visible`, and the pointer moved there
+    private Vector2 ShotCell(int visible)
+    {
+        HudRect cell = _pileLayout.CellAt(visible);
+        return new Vector2(cell.Left + cell.Width / 2f, cell.Top + cell.Height / 2f);
+    }
+
+    private void ShotWarpToCell(int visible) => Input.WarpMouse(ShotCell(visible));
+
+    // a press of a mouse button at a point, through the engine's input as the player's would come
+    private static void ShotPress(MouseButton button, Vector2 at)
+    {
+        Input.WarpMouse(at);
+        Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = button, Pressed = true, Position = at, GlobalPosition = at });
+        Input.ParseInputEvent(new InputEventMouseButton { ButtonIndex = button, Pressed = false, Position = at, GlobalPosition = at });
     }
 
     private void RunShotScript(double now)

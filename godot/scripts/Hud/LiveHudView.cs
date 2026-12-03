@@ -323,6 +323,8 @@ public partial class LiveHudView : Control
         public string Title, Room;
         public bool Locked;
         public readonly List<CellScene> Cells = new();
+        public HudRect FooterRect; // ui-overhaul.md 18: the Nearby panel's footer line (empty: none) and the name in it (null: none)
+        public string Footer;
     }
 
     /// <summary>
@@ -391,6 +393,16 @@ public partial class LiveHudView : Control
                     DrawString(font, new Vector2(left, baseline), title, HorizontalAlignment.Left, -1, size, ChatLines.Rgba(HudChrome.StorageText));
                 foreach (CellScene cell in p.Cells)
                     DrawCellOn(this, font, cell, k, _frame);
+                // ui-overhaul.md 18: the Nearby panel's footer, a line under its rows and the name of the item the pointer is over
+                HudRect footer = p.FooterRect;
+                if (footer.Width > 0f)
+                {
+                    DrawRect(new Rect2(footer.Left, footer.Top - MathF.Ceiling(UiTokens.StoragePanelPad * k / 2f), footer.Width, Math.Max(1f, MathF.Round(k))), ChatLines.Rgba(HudChrome.StorageLine));
+                    string name = p.Footer == null ? null : LiveHud.HintName(p.Footer, footer.Width, t => font.GetStringSize(t, HorizontalAlignment.Left, -1, size).X);
+                    if (!string.IsNullOrEmpty(name))
+                        DrawString(font, new Vector2(footer.Left, footer.Top + (footer.Height + font.GetAscent(size) - font.GetDescent(size)) / 2f), name,
+                            HorizontalAlignment.Left, -1, size, ChatLines.Rgba(HudChrome.StorageText));
+                }
             }
             if (_thumb.Height > 0f)
                 DrawRect(R(_thumb), ChatLines.Rgba(UiTokens.StorageScrollThumb));

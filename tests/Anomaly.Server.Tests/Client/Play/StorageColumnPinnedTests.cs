@@ -47,25 +47,28 @@ public class StorageColumnPinnedTests
     {
         List<StoragePanel> panels = With(Box(7, 2));
         StorageColumnLayout l = StorageColumn.Layout(Column, 48f, 1f, panels, 0f, nearby: 3);
-        // the strip: a backing as wide as the column, 96 tall at its bottom (984): its title's line (36) 4 inside it, under it one row of 48
+        // the Nearby panel (ui-overhaul.md 18): a backing as wide as the column, 136 tall at its bottom (984): its header's line (36) 4 inside it, one
+        // row of 48 under it, its footer's line (36) under that
         NearbyStripRects strip = l.Strip;
-        Assert.Equal(R(1237, 888, 575, 96), strip.Backing);
-        Assert.Equal(R(1241, 892, 567, 36), strip.Title);
-        Assert.Equal(R(1241, 932, 567, 48), strip.Clip);
-        Assert.Equal(Row(1241, 932, 3), strip.Cells);
-        Assert.Equal((0f, 0f), (strip.Scroll, strip.MaxScroll));
+        Assert.Equal(R(1237, 848, 575, 136), strip.Backing);
+        Assert.Equal(R(1241, 852, 567, 36), strip.Title);
+        Assert.Equal(R(1241, 892, 567, 48), strip.Clip);
+        Assert.Equal(R(1241, 944, 567, 36), strip.Footer);
+        Assert.Equal(Row(1241, 892, 3), strip.Cells);
+        Assert.Equal((0f, 0f, 1, 48f), (strip.Scroll, strip.MaxScroll, strip.Rows, strip.RowStep));
+        Assert.Equal(default, strip.Thumb);
         // the box (seven slots, one row) pinned 8 over it, as a carried storage's panel is drawn: its header and one row of seven cells
         Assert.Equal(panels.Count - 1, l.Pinned);
         StoragePanelRects box = l.Panels[l.Pinned];
-        Assert.Equal(R(1237, 784, 575, 96), box.Backing);
-        Assert.Equal(R(1241, 788, 567, 36), box.Header);
-        Assert.Equal(R(1241, 788, 36, 36), box.Picture);
-        Assert.Equal(R(1241, 828, 567, 48), l.PinnedClip);
-        Assert.Equal(Row(1241, 828, 7), box.Cells);
+        Assert.Equal(R(1237, 744, 575, 96), box.Backing);
+        Assert.Equal(R(1241, 748, 567, 36), box.Header);
+        Assert.Equal(R(1241, 748, 36, 36), box.Picture);
+        Assert.Equal(R(1241, 788, 567, 48), l.PinnedClip);
+        Assert.Equal(Row(1241, 788, 7), box.Cells);
         Assert.Equal(0f, l.PinnedMax);
         // the line, 1 thick, in the middle of the gap of 8 over it; the own storages above it, from the column's top, as before
-        Assert.Equal(R(1237, 779, 575, 1), l.Line);
-        Assert.Equal(R(1237, 141, 575, 635), l.Column);
+        Assert.Equal(R(1237, 739, 575, 1), l.Line);
+        Assert.Equal(R(1237, 141, 575, 595), l.Column);
         Assert.Equal(R(1237, 141, 575, 144), l.Panels[0].Backing);
         Assert.Equal(Column, l.Whole);
         // what the HUD pick gets: the box's backing and cells under its panel's ids, the strip's backing and cells under the strip's
@@ -74,11 +77,11 @@ public class StorageColumnPinnedTests
         Assert.Equal(box.Cells[6], drawn.Single(d => d.EntryId == StorageColumn.CellId(l.Pinned, 6)).Rect);
         Assert.Equal(strip.Backing, drawn.Single(d => d.EntryId == StorageColumn.StripId).Rect);
         Assert.Equal(strip.Cells[2], drawn.Single(d => d.EntryId == StorageColumn.StripCellId(2)).Rect);
-        // with no other container the line stands over the strip; with no strip and no other container the column is as slice 4B-2 made it
+        // with no other container the line stands over the Nearby panel (one row: nothing nearby); with neither the column is as slice 4B-2 made it
         StorageColumnLayout plain = StorageColumn.Layout(Column, 48f, 1f, With(null), 0f, nearby: 0);
         Assert.Equal(-1, plain.Pinned);
-        Assert.Equal(R(1237, 883, 575, 1), plain.Line);
-        Assert.Equal(R(1237, 141, 575, 739), plain.Column);
+        Assert.Equal(R(1237, 843, 575, 1), plain.Line);
+        Assert.Equal(R(1237, 141, 575, 699), plain.Column);
         StorageColumnLayout before = StorageColumn.Layout(Column, 48f, 1f, With(null), 0f);
         Assert.Null(before.Strip);
         Assert.Equal(Column, before.Column);
@@ -88,15 +91,15 @@ public class StorageColumnPinnedTests
     [Fact]
     public void ThePinnedPanelTakesAtMostHalfTheHeightOverTheStripAndScrollsItsRowsUnderItsHeader()
     {
-        // a column 700 tall (141 to 841) and a bag of 64 slots: six rows of eleven (288 of grid, 336 of panel) are more than half of the 596 over the
-        // strip (298)
+        // a column 700 tall (141 to 841) and a bag of 64 slots: six rows of eleven (288 of grid, 336 of panel) are more than half of the 556 over the
+        // Nearby panel (one row, 136 tall from 705): 278
         var column = new HudRect(1237, 141, 575, 700);
         List<StoragePanel> panels = With(Box(64, 40));
         StorageColumnLayout top = StorageColumn.Layout(column, 48f, 1f, panels, 0f, nearby: 0);
         StoragePanelRects bag = top.Panels[top.Pinned];
-        Assert.Equal(R(1237, 745 - 8 - 298, 575, 298), bag.Backing);
-        Assert.Equal(R(1241, 483, 567, 250), top.PinnedClip); // under the header (443 to 479) and its gap, 4 inside the backing's bottom
-        Assert.Equal(288f - 250f, top.PinnedMax);
+        Assert.Equal(R(1237, 705 - 8 - 278, 575, 278), bag.Backing);
+        Assert.Equal(R(1241, 463, 567, 230), top.PinnedClip); // under the header (423 to 459) and its gap, 4 inside the backing's bottom
+        Assert.Equal(288f - 230f, top.PinnedMax);
         Assert.Equal(top.PinnedClip.Top, bag.Cells[0].Top);
         // scrolled to its end: the last row ends at the clip's bottom, the header stays; the pick gets each cell only on its part inside the clip
         StorageColumnLayout end = StorageColumn.Layout(column, 48f, 1f, panels, 0f, nearby: 0, otherScroll: float.MaxValue);
@@ -106,71 +109,118 @@ public class StorageColumnPinnedTests
         Assert.Equal(bag.Header, scrolled.Header);
         Assert.Equal(bag.Cells[0].Top - end.PinnedMax, scrolled.Cells[0].Top);
         List<HudDrawn> drawn = DrawnOf(end);
-        HudDrawn first = drawn.Single(d => d.EntryId == StorageColumn.CellId(end.Pinned, 0));
-        Assert.Equal(R(1241, 483, 48, 48 - 38), first.Rect);
+        Assert.DoesNotContain(drawn, d => d.EntryId == StorageColumn.CellId(end.Pinned, 0)); // the first row moved wholly out
+        HudDrawn second = drawn.Single(d => d.EntryId == StorageColumn.CellId(end.Pinned, 11));
+        Assert.Equal(R(1241, 463, 48, 96 - 58), second.Rect);
         Assert.All(Enumerable.Range(0, 64).Select(c => StorageColumn.CellId(end.Pinned, c)),
             id => Assert.All(drawn.Where(d => d.EntryId == id), d => Assert.True(Inside(d.Rect, end.PinnedClip), $"{id} at {d.Rect}")));
         // the scroll kept between its ends; the wheel's step is a row
         Assert.Equal(0f, StorageColumn.Layout(column, 48f, 1f, panels, 0f, nearby: 0, otherScroll: -30f).PinnedScroll);
-        Assert.Equal(38f, StorageColumn.Scrolled(0f, 1, 1f, top.PinnedMax));
+        Assert.Equal(48f, StorageColumn.Scrolled(0f, 1, 1f, top.PinnedMax));
         // the own storages keep the rest above it
-        Assert.Equal(R(1237, 141, 575, 439 - 8 - 141), top.Column);
+        Assert.Equal(R(1237, 141, 575, 419 - 8 - 141), top.Column);
     }
 
     [Fact]
     public void OnAShortColumnTheOwnStoragesGiveWayFirstThenThePinnedPanelAndAColumnTooShortForTheStripPlacesNothing()
     {
         List<StoragePanel> panels = With(Box(64, 40), StorageColumnTests.Many());
-        // 300 tall: 196 over the strip; half (98) would leave the own storages 90, less than their first header and row (96 and the gap): the
-        // pinned panel keeps its header and one row (96) and the own storages get what is left
+        // 300 tall: 156 over the Nearby panel (136); half (78) would leave the own storages 70, less than their first header and row (96 and the gap):
+        // the pinned panel keeps its header and one row (96) and the own storages get what is left
         StorageColumnLayout l = StorageColumn.Layout(R(1237, 141, 575, 300), 48f, 1f, panels, 0f, nearby: 2);
         Assert.Equal(96f, l.Panels[l.Pinned].Backing.Height);
-        Assert.Equal(92f, l.Column.Height);
+        Assert.Equal(52f, l.Column.Height);
         Assert.True(l.MaxScroll > 0f);
-        // 200 tall: 96 over the strip, all of it the pinned panel's (its header and one row of six, which scrolls); the own storages none
-        l = StorageColumn.Layout(R(1237, 141, 575, 200), 48f, 1f, panels, 0f, nearby: 2);
+        // 240 tall: 96 over the Nearby panel, all of it the pinned panel's (its header and one row of six, which scrolls); the own storages none
+        l = StorageColumn.Layout(R(1237, 141, 575, 240), 48f, 1f, panels, 0f, nearby: 2);
         Assert.Equal(96f, l.Panels[l.Pinned].Backing.Height);
         Assert.Equal(0f, l.Column.Height);
         Assert.Equal(default, l.Line);
         Assert.True(l.PinnedMax > 0f);
         Assert.DoesNotContain(DrawnOf(l), d => StorageColumn.Decode(d.EntryId, out int p, out _) && p != l.Pinned);
-        // 100 tall: the strip alone; the pinned panel has no room even for its header
-        l = StorageColumn.Layout(R(1237, 141, 575, 100), 48f, 1f, panels, 0f, nearby: 2);
+        // 140 tall: the Nearby panel alone; the pinned panel has no room even for its header, the own storages none
+        l = StorageColumn.Layout(R(1237, 141, 575, 140), 48f, 1f, panels, 0f, nearby: 2);
         Assert.NotNull(l.Strip);
         Assert.Equal(-1, l.Pinned);
         Assert.DoesNotContain(DrawnOf(l), d => StorageColumn.Decode(d.EntryId, out _, out _));
-        // 95 tall: too short for the strip: nothing
-        l = StorageColumn.Layout(R(1237, 141, 575, 95), 48f, 1f, panels, 0f, nearby: 2);
+        // 135 tall: too short for the Nearby panel's header, a row and its footer: nothing
+        l = StorageColumn.Layout(R(1237, 141, 575, 135), 48f, 1f, panels, 0f, nearby: 2);
         Assert.Null(l.Strip);
         Assert.Empty(l.Panels);
         Assert.Empty(DrawnOf(l));
     }
 
     [Fact]
-    public void TheStripMovesAlongItsRowWhenItsItemsDoNotFitAndShowsOneEmptyCellWithNothingNearby()
+    public void TheNearbyPanelGrowsUpwardARowAtATimeWhileThereIsRoom()
     {
-        // twenty items: 960 of row in 567: the wheel moves it along by a cell, kept between its ends
-        StorageColumnLayout l = StorageColumn.Layout(Column, 48f, 1f, With(null), 0f, nearby: 20);
-        Assert.Equal(20, l.Strip.Cells.Length);
-        Assert.Equal(960f - 567f, l.Strip.MaxScroll);
-        StorageColumnLayout end = StorageColumn.Layout(Column, 48f, 1f, With(null), 0f, nearby: 20, nearbyScroll: float.MaxValue);
-        Assert.Equal(end.Strip.MaxScroll, end.Strip.Scroll);
-        Assert.Equal(end.Strip.Clip.Right, end.Strip.Cells[^1].Right);
-        Assert.Equal(48f, StorageColumn.Scrolled(0f, 1, 1f, end.Strip.MaxScroll));
-        // the pick gets only the parts inside the row
-        List<HudDrawn> drawn = DrawnOf(end);
-        Assert.All(drawn.Where(d => StorageColumn.DecodeStrip(d.EntryId, out int c) && c >= 0), d => Assert.True(Inside(d.Rect, end.Strip.Clip), $"{d.Rect}"));
-        Assert.DoesNotContain(drawn, d => d.EntryId == StorageColumn.StripCellId(0)); // moved wholly out
-        // nothing nearby: its title and one empty cell, the drop target; at most NearbyItems.MaxItems cells
+        // ui-overhaul.md 18: no storage over it: twenty items are two rows of eleven, all shown (88 of header, footer and paddings, 96 of rows)
+        StorageColumnLayout l = StorageColumn.Layout(Column, 48f, 1f, new List<StoragePanel>(), 0f, nearby: 20);
+        NearbyStripRects strip = l.Strip;
+        Assert.Equal(R(1237, 984 - 184, 575, 184), strip.Backing);
+        Assert.Equal(R(1241, 844, 567, 96), strip.Clip);
+        Assert.Equal(R(1241, 944, 567, 36), strip.Footer);
+        Assert.Equal((2, 0f), (strip.Rows, strip.MaxScroll));
+        Assert.Equal(R(1241 + 48 * 10, 844, 48, 48), strip.Cells[10]); // the eleventh closes the first row, the twelfth starts the second
+        Assert.Equal(R(1241, 892, 48, 48), strip.Cells[11]);
+        Assert.Equal(default, strip.Thumb);
+        // sixty-four (the cap) are six rows, still room: all shown; more items are not listed
+        StorageColumnLayout full = StorageColumn.Layout(Column, 48f, 1f, new List<StoragePanel>(), 0f, nearby: 500);
+        Assert.Equal((6, 0f, NearbyItems.MaxItems), (full.Strip.Rows, full.Strip.MaxScroll, full.Strip.Cells.Length));
+        Assert.Equal(88f + 6 * 48f, full.Strip.Backing.Height);
+        // nothing nearby: its title and one empty cell, the drop target, one row
         StorageColumnLayout empty = StorageColumn.Layout(Column, 48f, 1f, With(null), 0f, nearby: 0);
-        Assert.Equal(Row(1241, 932, 1), empty.Strip.Cells);
-        Assert.Equal(0f, empty.Strip.MaxScroll);
-        Assert.Equal(NearbyItems.MaxItems, StorageColumn.Layout(Column, 48f, 1f, With(null), 0f, nearby: 500).Strip.Cells.Length);
+        Assert.Equal(Row(1241, 892, 1), empty.Strip.Cells);
+        Assert.Equal((1, 0f), (empty.Strip.Rows, empty.Strip.MaxScroll));
         // with no storage at all the strip still stands (the column is the human HUD's under Tab)
         StorageColumnLayout bare = StorageColumn.Layout(Column, 48f, 1f, new List<StoragePanel>(), 0f, nearby: 0);
         Assert.NotNull(bare.Strip);
         Assert.False(bare.HasOwn);
         Assert.Equal(default, bare.Line);
+    }
+
+    [Fact]
+    public void TheNearbyPanelStopsGrowingAtTheStorageOverItAndScrollsItsRowsByWholeRows()
+    {
+        // the carried storages (a backpack, a box and a locked box) keep their place from the column's top; sixty-four items want six rows: the
+        // panel in a column 600 tall (141 to 741) grows until another row would reach into the gap over the storages' last panel (ending at 441):
+        // 292 less its header, footer and paddings (88) hold four rows; it scrolls the other two
+        var column = R(1237, 141, 575, 600);
+        List<StoragePanel> panels = With(null);
+        StorageColumnLayout l = StorageColumn.Layout(column, 48f, 1f, panels, 0f, nearby: 64);
+        StorageColumnLayout before = StorageColumn.Layout(column, 48f, 1f, panels, 0f, nearby: 0);
+        NearbyStripRects strip = l.Strip;
+        float lastOwn = l.Panels[^1].Backing.Bottom;
+        Assert.Equal(before.Panels.Select(p => p.Backing), l.Panels.Select(p => p.Backing)); // the storages keep their place
+        Assert.True(strip.Backing.Top >= lastOwn + 8f, $"{strip.Backing} over the storages' last panel ending at {lastOwn}");
+        Assert.True(strip.Backing.Top - strip.RowStep < lastOwn + 8f, "one more row would have fit");
+        Assert.Equal((4, 441f), (strip.Rows, lastOwn));
+        Assert.Equal((6 - strip.Rows) * 48f, strip.MaxScroll);
+        Assert.True(l.Line.Top >= lastOwn && l.Line.Bottom <= strip.Backing.Top, $"the line {l.Line} between them");
+        Assert.True(l.Column.Bottom <= strip.Backing.Top);
+        // a scroll bar's thumb in the backing's right padding, beside the cells, at the top; the wheel moves the rows a row a step
+        Assert.True(strip.Thumb.Height > 0f && strip.Thumb.Left >= strip.Clip.Right && strip.Thumb.Right <= strip.Backing.Right && strip.Thumb.Top == strip.Clip.Top);
+        Assert.Equal(48f, strip.Scrolled(1));
+        Assert.Equal(0f, strip.Scrolled(-1));
+        Assert.Equal(strip.MaxScroll, strip.Scrolled(50));
+        StorageColumnLayout end = StorageColumn.Layout(column, 48f, 1f, panels, 0f, nearby: 64, nearbyScroll: float.MaxValue);
+        Assert.Equal(end.Strip.MaxScroll, end.Strip.Scroll);
+        Assert.Equal(end.Strip.Clip.Bottom, end.Strip.Cells[^1].Bottom); // the last row ends at the rows' bottom
+        Assert.Equal(end.Strip.Clip.Bottom, end.Strip.Thumb.Bottom);
+        List<HudDrawn> drawn = DrawnOf(end);
+        Assert.All(drawn.Where(d => StorageColumn.DecodeStrip(d.EntryId, out int c) && c >= 0), d => Assert.True(Inside(d.Rect, end.Strip.Clip), $"{d.Rect}"));
+        Assert.DoesNotContain(drawn, d => d.EntryId == StorageColumn.StripCellId(0)); // the first row moved wholly out
+
+        // the pinned other container sits on it: no growth, one row that scrolls
+        StorageColumnLayout pinned = StorageColumn.Layout(Column, 48f, 1f, With(Box(7, 2)), 0f, nearby: 64);
+        Assert.Equal((1, 5 * 48f, 136f), (pinned.Strip.Rows, pinned.Strip.MaxScroll, pinned.Strip.Backing.Height));
+        Assert.Equal(pinned.Panels[pinned.Pinned].Backing.Bottom + 8f, pinned.Strip.Backing.Top);
+        // own storages that scroll fill their area: no growth either
+        StorageColumnLayout many = StorageColumn.Layout(Column, 48f, 1f, StorageColumnTests.Many(), 0f, nearby: 64);
+        Assert.True(many.MaxScroll > 0f);
+        Assert.Equal(1, many.Strip.Rows);
+        // and a column with no room at all over its one row keeps that row (at least one)
+        StorageColumnLayout tight = StorageColumn.Layout(R(1237, 141, 575, 136), 48f, 1f, new List<StoragePanel>(), 0f, nearby: 64);
+        Assert.Equal((1, 5 * 48f), (tight.Strip.Rows, tight.Strip.MaxScroll));
     }
 
     [Fact]
@@ -232,9 +282,28 @@ public class StorageColumnPinnedTests
                         Assert.True(nearby >= 0, at);
                         parts.Add(l.Strip.Backing);
                         Assert.InRange(l.Strip.Scroll, 0f, l.Strip.MaxScroll);
-                        Assert.True(Inside(l.Strip.Title, l.Strip.Backing) && Inside(l.Strip.Clip, l.Strip.Backing) && !Overlaps(l.Strip.Title, l.Strip.Clip), at);
-                        Assert.Equal(Math.Max(1, Math.Min(nearby, NearbyItems.MaxItems)), l.Strip.Cells.Length);
-                        Assert.Equal(column.Bottom, l.Strip.Backing.Bottom);
+                        NearbyStripRects s = l.Strip;
+                        Assert.True(Inside(s.Title, s.Backing) && Inside(s.Clip, s.Backing) && Inside(s.Footer, s.Backing), at);
+                        Assert.True(!Overlaps(s.Title, s.Clip) && !Overlaps(s.Clip, s.Footer) && !Overlaps(s.Title, s.Footer) && Whole(s.Clip) && Whole(s.Footer), at);
+                        Assert.Equal(Math.Max(1, Math.Min(nearby, NearbyItems.MaxItems)), s.Cells.Length);
+                        Assert.Equal(column.Bottom, s.Backing.Bottom);
+                        // ui-overhaul.md 18: at least one row, never more than its items fill; the rows it does not show scroll, a whole row a step
+                        int perRow = s.Cells.Count(c => c.Top == s.Cells[0].Top);
+                        int wanted = (s.Cells.Length + perRow - 1) / perRow;
+                        Assert.InRange(s.Rows, 1, wanted);
+                        Assert.Equal((wanted - s.Rows) * s.RowStep, s.MaxScroll);
+                        Assert.Equal(s.Rows * s.RowStep - (s.RowStep - s.Cells[0].Height), s.Clip.Height);
+                        Assert.True(s.MaxScroll == 0f ? s.Thumb.Height == 0f : Inside(s.Thumb, s.Backing) && s.Thumb.Left >= s.Clip.Right, at);
+                        // it grows only while another row stays clear of what keeps its place over it: the pinned panel (no growth), own
+                        // storages that scroll (none), the own storages' last panel and the gap under it, or the column's top
+                        float between = MathF.Round(UiTokens.StoragePanelGap * unit), over = Math.Max(between, Math.Max(1f, MathF.Round(UiTokens.StorageLineWidth * unit)));
+                        int ownCount = l.Panels.Length == 0 ? 0 : panels.Count > 0 && panels[^1].Place == StoragePlace.Other ? panels.Count - 1 : panels.Count;
+                        float limit = l.Pinned >= 0 || l.MaxScroll > 0f ? float.PositiveInfinity
+                            : ownCount > 0 ? l.Panels[ownCount - 1].Backing.Bottom + over : column.Top;
+                        if (s.Rows > 1)
+                            Assert.True(s.Backing.Top >= limit, $"{at}: Nearby grown to {s.Backing} over what ends at {limit}");
+                        if (s.Rows < wanted && !float.IsPositiveInfinity(limit))
+                            Assert.True(s.Backing.Top - s.RowStep < limit, $"{at}: Nearby {s.Backing} stopped with room for another row under {limit}");
                     }
                     for (int i = 0; i < parts.Count; i++)
                     {

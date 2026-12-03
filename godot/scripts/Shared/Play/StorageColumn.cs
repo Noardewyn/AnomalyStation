@@ -19,10 +19,27 @@ public sealed record StoragePanel(long Storage, StoragePlace Place, string Title
 public readonly record struct StoragePanelRects(HudRect Backing, HudRect Header, HudRect Picture, HudRect[] Cells);
 
 /// <summary>
-/// Slice 4C-2: the Nearby strip at the column's bottom: its backing, its title's line, the row its cells are seen in (<see cref="Clip"/>) and the cells,
-/// moved left by <see cref="Scroll"/> (0 to <see cref="MaxScroll"/>) when they do not fit the row.
+/// Slice 4C-2: the Nearby panel at the column's bottom (ui-overhaul.md 18: the "Things here" grid's panel): its backing, its header's line (the
+/// title and the count), the rows its cells are seen in (<see cref="Clip"/>), the cells in rows as a storage panel's, moved up by
+/// <see cref="Scroll"/> (0 to <see cref="MaxScroll"/>) when they do not all fit, and its footer's line (the aimed item's name).
 /// </summary>
-public sealed record NearbyStripRects(HudRect Backing, HudRect Title, HudRect Clip, HudRect[] Cells, float Scroll, float MaxScroll);
+public sealed record NearbyStripRects(HudRect Backing, HudRect Title, HudRect Clip, HudRect[] Cells, float Scroll, float MaxScroll)
+{
+    /// <summary>The footer's line under the rows: the name of the item the pointer is over.</summary>
+    public HudRect Footer { get; init; }
+
+    /// <summary>The rows shown (<see cref="ThingsGrid.NearbyRows"/>), at least one.</summary>
+    public int Rows { get; init; } = 1;
+
+    /// <summary>The scroll bar's thumb in the backing's right padding while the rows scroll; empty otherwise.</summary>
+    public HudRect Thumb { get; init; }
+
+    /// <summary>One row's step (a cell and the gap under it): the mouse wheel scrolls the rows by whole rows (<see cref="Scrolled"/>).</summary>
+    public float RowStep { get; init; }
+
+    /// <summary>The scroll place after <paramref name="steps"/> wheel steps (positive: down) from <see cref="Scroll"/>, a row each, kept from 0 to <see cref="MaxScroll"/>.</summary>
+    public float Scrolled(int steps) => Math.Clamp(Scroll + steps * RowStep, 0f, MaxScroll);
+}
 
 /// <summary>
 /// The right column this frame (<see cref="StorageColumn.Layout"/>): the own storages' area (<see cref="Column"/>), the panels in it, scrolled by
@@ -197,8 +214,11 @@ public static class StorageColumn
     /// its right edge (the panels narrower by it and a gap) and they are moved up by <paramref name="scroll"/>, kept from 0 to the overflow. At
     /// <paramref name="unit"/> screen pixels per reference pixel; everything at whole pixels.
     /// <para>
-    /// Slice 4C-2: with <paramref name="nearby"/> of 0 or more, the Nearby strip stands at the column's very bottom: a backing like a panel's with the
-    /// title's line and one row of <c>max(1, nearby)</c> cells, moved left by <paramref name="nearbyScroll"/> when they do not fit. A last panel of the
+    /// Slice 4C-2: with <paramref name="nearby"/> of 0 or more, the Nearby panel stands at the column's very bottom (ui-overhaul.md 18): a backing like a
+    /// panel's with the header's line, rows of <c>max(1, nearby)</c> cells as a storage panel's, and the footer's line. It grows upward a row at a time
+    /// while the rows fit under what is over it, which keeps its place (<see cref="ThingsGrid.NearbyRows"/>: the pinned panel, sitting on it, allows
+    /// no growth; nor do own storages that scroll; else up to the own storages' last panel, or the column's top), always at least one row; rows that
+    /// do not fit are moved up by <paramref name="nearbyScroll"/>. A last panel of the
     /// other container (<see cref="StoragePlace.Other"/>) is pinned above it, <see cref="UiTokens.StoragePanelGap"/> apart, as tall as its cells need
     /// but at most half of the height left over the strip, and never less than its header and one row while the column holds them (the own storages
     /// give way first) nor so tall that the own storages lose their first header and row where both fit; its rows scroll by
@@ -225,24 +245,14 @@ public static class StorageColumn
         int own = pinned >= 0 ? panels.Count - 1 : panels.Count;
         float floor = column.Bottom; // the top of what is pinned so far
 
-        // the Nearby strip at the very bottom; a column too short for it places nothing
-        NearbyStripRects strip = null;
+        // the Nearby panel at the very bottom, one row high until the panels over it are placed (it grows below); a column too short for it
+        // places nothing
+        float stripFixed = pad + header + pad + pad + header + pad; // its header's and footer's lines, each as tall as a panel's header
         if (nearby >= 0)
         {
-            float height = pad + header + pad + side + pad;
-            if (height > column.Height)
+            if (stripFixed + side > column.Height)
                 return StorageColumnLayout.None with { Column = column };
-            var backing = new HudRect(column.Left, column.Bottom - height, column.Width, height);
-            var title = new HudRect(column.Left + pad, backing.Top + pad, column.Width - 2 * pad, header);
-            var clip = new HudRect(title.Left, title.Bottom + pad, title.Width, side);
-            int n = Math.Max(1, Math.Min(nearby, NearbyItems.MaxItems));
-            float max = Math.Max(0f, n * side + (n - 1) * gap - clip.Width);
-            float moved = Math.Clamp(MathF.Round(nearbyScroll), 0f, max);
-            var cells = new HudRect[n];
-            for (int i = 0; i < n; i++)
-                cells[i] = new HudRect(clip.Left + i * (side + gap) - moved, clip.Top, side, side);
-            strip = new NearbyStripRects(backing, title, clip, cells, moved, max);
-            floor = backing.Top;
+            floor = column.Bottom - stripFixed - side;
         }
 
         // the other container's panel pinned over it
@@ -252,7 +262,7 @@ public static class StorageColumn
         if (pinned >= 0)
         {
             rects[pinned] = new StoragePanelRects(default, default, default, Array.Empty<HudRect>());
-            float below = strip != null ? between : 0f;
+            float below = nearby >= 0 ? between : 0f;
             float usable = floor - below - column.Top;
             int n = panels[pinned].Cells.Length;
             float full = PanelHeight(n, perRow, side, header, pad, gap), oneRow = PanelHeight(Math.Min(n, perRow), perRow, side, header, pad, gap);
@@ -286,6 +296,51 @@ public static class StorageColumn
         }
         var area = new HudRect(column.Left, column.Top, column.Width, Math.Max(0f, ownBottom - column.Top));
         (float content, float ownScroll, float ownMax, HudRect track, HudRect thumb) = PlaceOwn(area, cell, unit, pad, gap, between, bar, panels, own, scroll, rects);
+
+        // ui-overhaul.md 18: the Nearby panel grows upward a row at a time while its rows fit under what is over it, which keeps its place: the
+        // pinned panel (it sits on the Nearby panel: no growth), the own storages' last panel (none while they scroll), else the column's top
+        NearbyStripRects strip = null;
+        if (nearby >= 0)
+        {
+            int n = Math.Max(1, Math.Min(nearby, NearbyItems.MaxItems));
+            bool pinnedPlaced = pinned >= 0 && rects[pinned].Backing.Height > 0f;
+            float oneRowTop = column.Bottom - stripFixed - side;
+            float limit = pinnedPlaced || ownMax > 0f ? oneRowTop : own > 0 ? area.Top + content + over : column.Top;
+            int rows = ThingsGrid.NearbyRows(n, perRow, column.Bottom - limit - stripFixed, side, gap);
+            float height = stripFixed + rows * side + (rows - 1) * gap;
+            var backing = new HudRect(column.Left, column.Bottom - height, column.Width, height);
+            var title = new HudRect(column.Left + pad, backing.Top + pad, column.Width - 2 * pad, header);
+            var clip = new HudRect(title.Left, title.Bottom + pad, title.Width, rows * side + (rows - 1) * gap);
+            int allRows = (n + perRow - 1) / perRow;
+            float rowsHeight = allRows * side + (allRows - 1) * gap;
+            float max = Math.Max(0f, rowsHeight - clip.Height);
+            float moved = Math.Clamp(MathF.Round(nearbyScroll), 0f, max);
+            var cells = new HudRect[n];
+            for (int i = 0; i < n; i++)
+                cells[i] = new HudRect(clip.Left + i % perRow * (side + gap), clip.Top - moved + i / perRow * (side + gap), side, side);
+            HudRect stripThumb = default;
+            if (max > 0f)
+            {
+                // a thin bar in the middle of the backing's right padding, beside the cells
+                float w = Math.Min(pad, Math.Max(1f, MathF.Round(2f * unit)));
+                float h = Math.Min(clip.Height, Math.Max(w * 4f, MathF.Round(clip.Height * clip.Height / rowsHeight)));
+                stripThumb = new HudRect(backing.Right - pad + MathF.Floor((pad - w) / 2f), clip.Top + MathF.Round((clip.Height - h) * moved / max), w, h);
+            }
+            strip = new NearbyStripRects(backing, title, clip, cells, moved, max)
+            {
+                Footer = new HudRect(title.Left, clip.Bottom + pad, title.Width, header),
+                Rows = rows,
+                Thumb = stripThumb,
+                RowStep = side + gap,
+            };
+            if (backing.Top < oneRowTop)
+            {
+                // grown: the own storages' area ends over it, and the line moves up with it
+                ownBottom = backing.Top - over;
+                area = area with { Height = Math.Max(0f, ownBottom - column.Top) };
+                lineRect = own > 0 && ownBottom > column.Top ? new HudRect(column.Left, ownBottom + MathF.Floor((over - line) / 2f), column.Width, line) : default;
+            }
+        }
         return new StorageColumnLayout(area, rects, content, ownScroll, ownMax, track, thumb, cell)
         {
             Whole = column,

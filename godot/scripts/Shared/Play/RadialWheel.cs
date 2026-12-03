@@ -49,12 +49,24 @@ public readonly record struct WheelColors(string Background, string Border, stri
 }
 
 /// <summary>
-/// The wheel's sizes: the numbers are those of a window 720 lines high at 100 % UI scale, scaled by the screen's height and the UI scale, so the
-/// wheel keeps its share of the screen at every resolution.
+/// The wheel's sizes: the numbers are those of a window 720 lines high at 100 %, scaled by the screen's height and the wheels' own size option
+/// (PlayOptions.RadialScale, not the HUD's UI scale), so the wheel keeps its share of the screen at every resolution.
 /// </summary>
 public readonly record struct WheelSizes(float Scale)
 {
-    public static WheelSizes For(float screenHeight, float uiScale) => new(Math.Clamp(uiScale, 0.5f, 2f) * screenHeight / 720f);
+    /// <summary>
+    /// The sizes on a <paramref name="screenWidth"/> x <paramref name="screenHeight"/> screen at <paramref name="size"/> (kept from 0.5 to 2), made
+    /// smaller where the screen cannot hold the largest wheel at that size: a column of <see cref="RadialWheel.MaxEntries"/> labels or a centred
+    /// label above and below the ring in its height, the ring and a label of <see cref="LabelBudget"/> each side in its width
+    /// (<see cref="RadialWheel.CentreNear"/>'s margins), so every label box stays on the screen.
+    /// </summary>
+    public static WheelSizes For(float screenWidth, float screenHeight, float size)
+    {
+        float wanted = Math.Clamp(size, 0.5f, 2f) * screenHeight / 720f;
+        var unit = new WheelSizes(1f);
+        (float marginX, float marginY) = RadialWheel.Margins(unit);
+        return new(Math.Min(wanted, Math.Min(screenHeight / (2f * marginY), screenWidth / (2f * marginX))));
+    }
 
     /// <summary>The centre disc's radius.</summary>
     public float Disc => 70f * Scale;
@@ -87,7 +99,7 @@ public readonly record struct WheelSizes(float Scale)
     public float ColumnGap => 8f * Scale;
 
     /// <summary>The least distance kept between a label box and the screen's edge.</summary>
-    public float Edge => 4f * Scale;
+    public float Edge => 10f * Scale;
 
     /// <summary>The widest label box <see cref="RadialWheel.CentreNear"/> leaves room for beside the ring.</summary>
     public float LabelBudget => 200f * Scale;
@@ -210,12 +222,18 @@ public static class RadialWheel
     /// </summary>
     public static (float X, float Y) CentreNear(float x, float y, float screenWidth, float screenHeight, WheelSizes s)
     {
-        float marginX = s.LabelRadius + s.ColumnGap + s.LabelBudget + s.Edge;
-        int rows = (MaxEntries + 1) / 2;
-        float marginY = Math.Max(s.LabelRadius + s.Row + 2f * s.Scale, (rows - 1) * s.Pitch / 2f + s.Row / 2f) + s.Edge;
+        (float marginX, float marginY) = Margins(s);
         float cx = screenWidth <= 2f * marginX ? screenWidth / 2f : Math.Clamp(x, marginX, screenWidth - marginX);
         float cy = screenHeight <= 2f * marginY ? screenHeight / 2f : Math.Clamp(y, marginY, screenHeight - marginY);
         return (cx, cy);
+    }
+
+    /// <summary>How far from the screen's edges a wheel's centre stays to keep the ring and its labels on it (<see cref="CentreNear"/>).</summary>
+    public static (float X, float Y) Margins(WheelSizes s)
+    {
+        int rows = (MaxEntries + 1) / 2;
+        return (s.LabelRadius + s.ColumnGap + s.LabelBudget + s.Edge,
+            Math.Max(s.LabelRadius + s.Row + 2f * s.Scale, (rows - 1) * s.Pitch / 2f + s.Row / 2f) + s.Edge);
     }
 
     /// <summary>

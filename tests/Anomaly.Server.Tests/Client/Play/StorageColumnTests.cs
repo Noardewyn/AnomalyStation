@@ -387,4 +387,60 @@ public class StorageColumnTests
         Assert.Equal(new TableRef(42, true), StorageColumn.PictureOf(screen, 100));
         Assert.True(StorageColumn.PictureOf(screen, 300).IsNone);
     }
+
+    [Theory]
+    [InlineData(1280, 720, 1f)]
+    [InlineData(1280, 720, 1.5f)]
+    [InlineData(1920, 1080, 1f)]
+    [InlineData(1920, 1080, 1.5f)]
+    [InlineData(2560, 1440, 1f)]
+    [InlineData(2560, 1440, 1.5f)]
+    [InlineData(3840, 2160, 1f)]
+    [InlineData(3840, 2160, 1.5f)]
+    public void OnEachScreenTheNearbyPanelGrowsUnderTheStoragesWithoutOverlappingThemAndScrollsTheRest(int width, int height, float scale)
+    {
+        // ui-overhaul.md 18: the Nearby panel in the Tab inventory's real column at 720, 1080, 1440 and 2160 lines, 100 % and 150 %
+        var metrics = new HudMetrics(width, height, scale);
+        LiveHudLayout vitals = LiveHud.Layout(metrics, human: true);
+        HandsLayout hands = LiveHud.Hands(metrics, true, false, vitals, tab: true);
+        TabInventoryLayout tab = TabInventory.Layout(metrics, hands, vitals, TgDrawn(metrics, vitals, 1));
+        HudRect column = tab.Column;
+        Assert.True(column.Width > 0f && column.Height > 0f, $"{width}x{height} at {scale}: no column");
+        (List<CarriedStorage> carried, HotbarModel bar) = Carried(9, 9);
+        List<StoragePanel> own = StorageColumn.Panels(carried, StorageColumn.BeltOnBar(bar));
+        List<StoragePanel> withOther = new(own) { StorageColumn.Panels(new List<CarriedStorage> { Storage(900, StoragePlace.Other, "crate", 14, 2, 28, new[] { Item(901), Item(902) }) }, null)[0] };
+        foreach ((string what, List<StoragePanel> panels) in new[] { ("none", new List<StoragePanel>()), ("carried", own), ("pinned", withOther), ("many", Many()) })
+        {
+            foreach (int nearby in new[] { 0, 3, 20, 64 })
+            {
+                StorageColumnLayout l = StorageColumn.Layout(column, LiveHud.BarCell(hands, 1).Width, hands.Unit, panels, 0f, nearby);
+                string at = $"{width}x{height} at {scale}, {what}, {nearby} nearby";
+                NearbyStripRects s = l.Strip;
+                Assert.NotNull(s);
+                // at the column's bottom, inside it, whole pixels; its header, rows and footer inside it and apart
+                Assert.True(Inside(s.Backing, column) && s.Backing.Bottom == column.Bottom && Whole(s.Backing) && Whole(s.Clip), at);
+                Assert.True(Inside(s.Title, s.Backing) && Inside(s.Clip, s.Backing) && Inside(s.Footer, s.Backing), at);
+                Assert.True(!Overlaps(s.Title, s.Clip) && !Overlaps(s.Clip, s.Footer), at);
+                // its cells are the storage panels' cells: the same size and as many across, lined up with them
+                if (l.Panels.Length > 0 && l.Panels[0].Cells.Length > 0 && l.MaxScroll == 0f) // (own storages that scroll are narrowed by their scroll bar)
+                    Assert.Equal((l.Panels[0].Cells[0].Width, l.Panels[0].Cells[0].Left), (s.Cells[0].Width, s.Cells[0].Left));
+                // nothing it covers: the pinned panel and own storages that do not scroll (those that do are cut at their area) end above it
+                foreach (StoragePanelRects p in l.Panels.Where((p, i) => p.Backing.Height > 0f && (i == l.Pinned || l.MaxScroll == 0f)))
+                    Assert.True(p.Backing.Bottom <= s.Backing.Top, $"{at}: panel {p.Backing} over the Nearby panel {s.Backing}");
+                Assert.False(Overlaps(l.Line, s.Backing), at);
+                Assert.True(l.Column.Bottom <= s.Backing.Top, at);
+                // at least one row; the rows its items fill unless something over it stops it; what is not shown scrolls, a row a step
+                int perRow = s.Cells.Count(c => c.Top == s.Cells[0].Top);
+                int wanted = (s.Cells.Length + perRow - 1) / perRow;
+                Assert.InRange(s.Rows, 1, wanted);
+                Assert.Equal((wanted - s.Rows) * s.RowStep, s.MaxScroll);
+                if (l.Pinned >= 0 || l.MaxScroll > 0f)
+                    Assert.Equal(1, s.Rows); // the pinned panel sits on it; own storages that scroll fill their area
+                if (what == "none")
+                    Assert.True(s.Rows == wanted || s.Backing.Top - s.RowStep < column.Top, $"{at}: stopped with room left");
+                if (what == "carried" && s.Rows < wanted && l.MaxScroll == 0f)
+                    Assert.True(s.Backing.Top - s.RowStep < l.Panels[^1].Backing.Bottom + Math.Max(MathF.Round(UiTokens.StoragePanelGap * hands.Unit), 1f), $"{at}: stopped with room left");
+            }
+        }
+    }
 }

@@ -2243,8 +2243,14 @@ branch, laid out for a window 720 lines high.
   `#10151c`, border `#5b6b80`, control `#1b2430`, text `#eef2f6`, dim `#9aa7b5`, accent `#f2d94d` (today's amber),
   danger `#d9534f`. The teal rim is `#58c7a6` in every theme. The "Radial menu opacity" option still scales the
   backgrounds; text and icons stay solid.
-- **Size.** It keeps its share of the screen at every resolution and follows the UI scale, as today; at 720 lines and
-  100 %: centre disc radius 70, ring 80 to 146, lift 10, labels 20 px outside the ring, label text 14 px, chord 11 px.
+- **Size.** It keeps its share of the screen at every resolution; at 720 lines and 100 %: centre disc radius 70, ring
+  80 to 146, lift 10, labels 20 px outside the ring, label text 14 px, chord 11 px. Its scale is its own option, not
+  the HUD's UI scale (the designer, on seeing W1 at the default 150 % UI scale: "the wheel and things menu look really
+  big"): Settings > Interface, "Wheel and Things here size", beside "Radial menu opacity", 50 to 200 % in steps of 5,
+  100 % by default, saved as `radial_scale`; one slider sizes the wheels (world, inventory, emote, a grid cell's) and
+  the "Things here" grid together. The Tab inventory's Nearby panel keeps the inventory's own size. As built, the
+  size is also capped so a full wheel's margins fit the screen: on a 16:9 screen the wheel reaches at most about
+  167 %, so 170 % to 200 % look the same there.
   `CentreNear` keeps a wheel opened at the pointer (the inventory's) on the screen with its labels.
 - tg's own radial menus (`show_radial_menu`, `DrawServer`) keep tg's pictures and are not changed.
 

@@ -473,7 +473,7 @@ public partial class GameScene : Node3D
         if (App.Instance.Args.Automated || DisplayServer.GetName() == "headless" || !GetWindow().HasFocus())
             return;
         // the map editor: the pointer is free but while the right mouse button turns the view
-        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PanelsOpen || DevMenuHasMouse)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PanelsOpen || DevMenuHasMouse || _pileOpen)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
         if (Input.MouseMode != want)
             Input.MouseMode = want;
     }
@@ -1017,6 +1017,8 @@ public partial class GameScene : Node3D
             return; // the list input's selection moves with the arrow keys
         if (key.CtrlPressed && !_console.IsOpen && _tguiHost?.Typing != true && WindowScaleKey(key.PhysicalKeycode))
             return;
+        if (!_console.IsOpen && !_optionsPanel.IsOpen && OnThingsHereKey(key))
+            return; // ui-overhaul.md 18: the "Things here" grid's number keys, never the hotbar's while it is open
         if (!_console.IsOpen && !_optionsPanel.IsOpen && OnServerRadialKey(key))
             return;
         if (_optionsPanel.IsOpen || _console.IsOpen)

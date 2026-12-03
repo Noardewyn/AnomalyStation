@@ -36,8 +36,11 @@ public partial class Radial : Control
     /// <summary>The target's name, shown in the centre disc.</summary>
     public string Title { get; set; } = string.Empty;
 
-    /// <summary>The HUD scale (the options' UI scale).</summary>
+    /// <summary>The HUD scale (the options' UI scale): tg's own radial menus' size (<see cref="DrawServer"/>).</summary>
     public float UiScale { get; set; } = 1f;
+
+    /// <summary>ui-overhaul.md 18: the client's wheel's own size (PlayOptions.RadialScale), not the UI scale.</summary>
+    public float WheelSize { get; set; } = 1f;
 
     /// <summary>The owner (2026-10-30): how opaque the backgrounds and buttons are (PlayOptions.RadialOpacity); text and icons stay solid.</summary>
     public float Opacity { get; set; } = 1f;
@@ -45,7 +48,7 @@ public partial class Radial : Control
     /// <summary>DV694: where the client's own wheel is centred (the inventory's right-click wheel: at the pointer); null: the screen's centre, the crosshair.</summary>
     public Vector2? Centre { get; set; }
 
-    private WheelSizes Sizes() => WheelSizes.For(GetViewportRect().Size.Y, UiScale);
+    private WheelSizes Sizes() => WheelSizes.For(GetViewportRect().Size.X, GetViewportRect().Size.Y, WheelSize);
 
     /// <summary>DV694: the centre for a wheel opened at <paramref name="at"/>, moved in from the screen's edges so the ring and its labels stay on it.</summary>
     public Vector2 CentreNear(Vector2 at)
@@ -192,7 +195,7 @@ public partial class Radial : Control
         }
 
         // the centre: the target until an entry is aimed, then the entry and its click; a pointer on its edge toward the aim
-        DrawCircle(c, s.Disc, t.Background with { A = 0.93f * op });
+        DrawCircle(c, s.Disc, t.Background with { A = 1f }); // opaque whatever the opacity option: the crosshair never shows through the words
         DrawArc(c, s.Disc, 0f, Mathf.Tau, 64, t.Border with { A = 0.95f * op }, line, true);
         (double aimX, double aimY) = _model.Aim;
         if (aimX * aimX + aimY * aimY >= RadialModel.DeadZone * RadialModel.DeadZone)

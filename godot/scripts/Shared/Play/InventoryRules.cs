@@ -395,6 +395,14 @@ public static class InventoryRules
         => modifiers == ClickModifiers.None && at.Kind is InvKind.Hand or InvKind.Belt or InvKind.Slot or InvKind.Cell ? at.Item : 0;
 
     /// <summary>
+    /// ui-overhaul.md 18: the item lying in the world a right click (a tap) with no modifier held at <paramref name="at"/> opens its world wheel for (the
+    /// entries of holding right click on it in the world, <see cref="RadialModel.Build"/>, acting on the item where it lies): an item in a cell of
+    /// the Nearby panel; 0 anywhere else (its empty cell, its header, every other place).
+    /// </summary>
+    public static long WorldMenuItem(in InvPlace at, ClickModifiers modifiers)
+        => modifiers == ClickModifiers.None && at.Kind == InvKind.Nearby ? at.Item : 0;
+
+    /// <summary>
     /// What the wheel's entries act on: the item itself named as a screen target, as tg's screen shows it (an item in a hand or a worn slot is drawn
     /// in tg's slot; a stored one the server takes for an item the player's own listed storages show, DV696).
     /// </summary>

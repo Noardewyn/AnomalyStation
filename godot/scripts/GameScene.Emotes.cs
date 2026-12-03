@@ -31,7 +31,7 @@ public partial class GameScene
             Vector2 pointer = GetViewport().GetMousePosition() - GetViewport().GetVisibleRect().Size / 2f;
             _emoteWheel.Model.AimAt(pointer.X, pointer.Y);
         }
-        _emoteRadial.UiScale = _options.UiScale;
+        (_emoteRadial.UiScale, _emoteRadial.WheelSize) = (_options.UiScale, _options.RadialScale); // ui-overhaul.md 18
         _emoteRadial.Opacity = _options.RadialOpacity;
         _emoteRadial.Refresh();
     }

@@ -58,6 +58,58 @@ public class ModelTests
     }
 
     [Fact]
+    public void AnExtraEntrysIconIsGuessedFromItsLabelSpecificPhrasesFirst()
+    {
+        // ui-overhaul.md 18: the server's extras (the table's Flip, Turn around, an item's action buttons) no longer all share one icon
+        string Extra(string label) => new RadialEntry(RadialKind.Extra, label).IconName;
+        Assert.Equal("undo", Extra("Turn over"));
+        Assert.Equal("undo", Extra("Flip"));
+        Assert.Equal("sync-alt", Extra("Turn around")); // not "turn"'s power-off
+        Assert.Equal("gift", Extra("Offer item"));
+        Assert.Equal("sliders-h", Extra("Adjust"));
+        Assert.Equal("power-off", Extra("Activate"));
+        Assert.Equal("power-off", Extra("Toggle flashlight"));
+        Assert.Equal("lungs", Extra("Toggle internals")); // the specific phrase before "toggle"
+        Assert.Equal("hand-holding", Extra("Use in hand"));
+        Assert.Equal("sign-in-alt", Extra("Climb in"));
+        Assert.Equal("sign-in-alt", Extra("Climb on"));
+        Assert.Equal("door-open", Extra("Open the hatch")); // the hints' words after the extras' own
+        Assert.Equal(RadialEntry.NeutralIcon, Extra("Honk"));
+        Assert.Equal(RadialEntry.NeutralIcon, Extra(null));
+        // the extras now differ from one another
+        Assert.Equal(6, new[] { "Turn over", "Turn around", "Offer item", "Adjust", "Activate", "Honk" }.Select(Extra).Distinct().Count());
+        // the hints keep their guesses: "turn on" stays power-off, an unknown verb the hand
+        RadialEntry Hint(string label) => new(RadialKind.Hint, label, ClickButton.Left);
+        Assert.Equal("power-off", Hint("Turn on").IconName);
+        Assert.Equal("door-open", Hint("Open").IconName);
+        Assert.Equal("hand-pointer", Hint("Honk").IconName);
+    }
+
+    [Fact]
+    public void EveryIconTheWheelCanAskForIsInTheFont()
+    {
+        // the stylesheet the client reads its Font Awesome names from (FontAwesomeFont: godot/assets/tg/fonts/font-awesome/all.min.css, converted from
+        // tg's html/font-awesome), else tg's own beside the repository; as FontAwesomeNamesTests, nothing to check on a checkout with neither
+        string css = null;
+        for (string up = AppContext.BaseDirectory; css == null && !string.IsNullOrEmpty(up); up = System.IO.Path.GetDirectoryName(up))
+        {
+            foreach (string candidate in new[] { System.IO.Path.Combine(up, "godot", "assets", "tg", "fonts", "font-awesome", "all.min.css"),
+                System.IO.Path.Combine(up, "tgstation", "html", "font-awesome", "css", "all.min.css") })
+                if (css == null && System.IO.File.Exists(candidate))
+                    css = candidate;
+        }
+        if (css == null)
+            return;
+        Dictionary<string, string> names = Anomaly.Client.Shared.Tgui.FontAwesomeNames.Parse(System.IO.File.ReadAllText(css));
+        var asked = new HashSet<string>(RadialEntry.HintIcons.Concat(RadialEntry.ExtraIcons).Select(w => w.Icon)) { RadialEntry.NeutralIcon };
+        foreach (RadialKind kind in Enum.GetValues<RadialKind>())
+            foreach (string label in new[] { "Honk", "Climb in", "Turn over" })
+                if (new RadialEntry(kind, label).IconName is string icon)
+                    asked.Add(icon);
+        Assert.All(asked, icon => Assert.True(names.ContainsKey(icon), $"\"{icon}\" is not in the font"));
+    }
+
+    [Fact]
     public void Version36HintActionsBecomeTheirRadialKinds()
     {
         var hints = new ContextHintsMessage { TargetKind = TargetKind.Entity, Target = 7, Name = "chair" };

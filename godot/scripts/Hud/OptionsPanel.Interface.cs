@@ -67,6 +67,8 @@ public partial class OptionsPanel
         ui.AddChild(partsFrame);
         ui.AddChild(Slider("HUD text opacity (top right corner, camera mode)", 10, 100, 5, options.HudTextOpacityPercent, v => options.HudTextOpacityPercent = (int)v, "%"));
         ui.AddChild(Slider("Radial menu opacity", 10, 100, 5, options.RadialOpacityPercent, v => options.RadialOpacityPercent = (int)v, "%"));
+        // ui-overhaul.md 18: the wheels' and the "Things here" grid's own size, not the HUD's UI scale
+        ui.AddChild(Slider("Wheel and Things here size", 50, 200, 5, options.RadialScalePercent, v => options.RadialScalePercent = (int)v, "%"));
     }
 
     // the windows' and the chat window's own rows

@@ -338,6 +338,29 @@ public class PlayOptionsTests
     }
 
     [Fact]
+    public void TheWheelsOwnSizeIsSavedAndKeptFrom50To200()
+    {
+        // ui-overhaul.md 18: "Wheel and Things here size", its own option, not the UI scale
+        var options = new PlayOptions();
+        Assert.Equal((100, 1f), (options.RadialScalePercent, options.RadialScale));
+        options.RadialScalePercent = 155;
+        Assert.Contains("radial_scale=155\n", options.ToText());
+        Assert.Equal(155, PlayOptions.Parse(options.ToText(), null).RadialScalePercent);
+        Assert.Equal(1f, PlayOptions.Parse(new PlayOptions { UiScalePercent = 250 }.ToText(), null).RadialScale); // the UI scale does not size it
+        Assert.True(options.TrySet("radial_scale", "50", out _));
+        Assert.True(options.TrySet("radial_scale", "200", out _));
+        Assert.Equal(200, options.RadialScalePercent);
+        foreach (string bad in new[] { "45", "205", "-100", "big", "" })
+        {
+            Assert.False(options.TrySet("radial_scale", bad, out string problem), bad);
+            Assert.Equal("expected 50 to 200", problem);
+        }
+        Assert.Equal(200, options.RadialScalePercent); // a bad value leaves it as it was
+        // a factor kept from 0.5 to 2 whatever was set in code
+        Assert.Equal((0.5f, 2f), (new PlayOptions { RadialScalePercent = 10 }.RadialScale, new PlayOptions { RadialScalePercent = 900 }.RadialScale));
+    }
+
+    [Fact]
     public void TheFullscreenResolutionIsSaved()
     {
         var options = new PlayOptions();

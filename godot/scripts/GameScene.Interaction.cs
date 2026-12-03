@@ -498,8 +498,10 @@ public partial class GameScene
         _hudLayer.NearbyAimed = hovered.Kind == InvKind.Nearby ? hovered.Item : 0;
         _session.Hover(hover, now);
         _hudHover = hover.Kind == TargetKind.Screen && !menu ? hover : default;
-        // DV695: the drag mark replaces it; ui-overhaul.md 18: the wheel of an item of the "Things here" grid hides it (its disc is elsewhere)
-        _crosshair.Visible = (firstPerson || thirdPerson) && !PanelsOpen && !_mouse.CursorMode && !_selfDrag.Holding && !(_pileOpen && menu);
+        // DV695: the drag mark replaces it; ui-overhaul.md 18: the wheel of an item of the "Things here" grid hides it (its disc is elsewhere), and
+        // the client's own wheels (world, inventory, emote) hide it too, so it never shows through their see-through centre disc
+        bool wheelOpen = (_radialModel.Phase == RadialPhase.Open && _radialModel.ServerMenu == 0) || _emoteWheel.IsOpen;
+        _crosshair.Visible = (firstPerson || thirdPerson) && !PanelsOpen && !_mouse.CursorMode && !_selfDrag.Holding && !(_pileOpen && menu) && !wheelOpen;
         _crosshair.Set(_hit.Kind == TargetKind.Entity, reach);
         GunSightMessage sight = _shotGunSight ?? _feed.GunSight; // DV96: the shooter's crosshair while a gun is held (a shot scenario's own, below)
         _crosshair.SetGun(sight.Gun, sight.ConeDegrees, _rig.FovDegrees);
@@ -643,8 +645,8 @@ public partial class GameScene
         if (_selfDrag.Holding)
             // DV695: while dragging oneself, only the name of a thing in reach under the crosshair (DV691), no action lines
             name = SelfDrag.PromptName(_target, aiming ? KeyChips.PromptName(HintsFor(_target), _feed is not FakeFeed, TargetName(_target)) : null);
-        // ui-overhaul.md 18: no prompts while the "Things here" grid is open (its footer names the aimed item)
-        else if (!_pileOpen && aiming && _options.CrosshairHints && _target.IsSet && _target.Kind != TargetKind.Screen && _radialModel.Phase != RadialPhase.Open)
+        // ui-overhaul.md 18: no prompts while the "Things here" grid is open (its footer names the aimed item), nor under an open wheel
+        else if (!_pileOpen && aiming && _options.CrosshairHints && _target.IsSet && _target.Kind != TargetKind.Screen && _radialModel.Phase != RadialPhase.Open && !_emoteWheel.IsOpen)
         {
             ContextHintsMessage answer = HintsFor(_target);
             string targetName = KeyChips.PromptName(answer, _feed is not FakeFeed, TargetName(_target)) ?? "";

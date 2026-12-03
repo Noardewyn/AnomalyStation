@@ -181,7 +181,7 @@ public partial class Radial : Control
             float r1 = s.Outer + s.Lift * p, gap = n == 1 ? 0f : s.Gap;
             float o0 = a0 + gap / 2f / r1, o1 = a1 - gap / 2f / r1, i0 = a0 + gap / 2f / s.Inner, i1 = a1 - gap / 2f / s.Inner;
             Vector2[] outline = Sector(c, s.Inner, r1, i0, i1, o0, o1);
-            FillSector(c, s.Inner, r1, i0, i1, o0, o1, t.Background with { A = 0.86f * op });
+            FillSector(c, s.Inner, r1, i0, i1, o0, o1, t.Background with { A = WheelColors.Fill(op) });
             if (p > 0f)
                 FillSector(c, s.Inner, r1, i0, i1, o0, o1, t.Accent with { A = p });
             DrawPolyline(outline, p > 0.5f ? Colors.White : t.Border with { A = 0.95f * op }, line, true);
@@ -246,7 +246,7 @@ public partial class Radial : Control
         }
 
         // the centre: the target until an entry is aimed, then the entry and its click; a pointer on its edge toward the aim
-        DrawCircle(c, s.Disc, t.Background with { A = 1f }); // opaque whatever the opacity option: the crosshair never shows through the words
+        DrawCircle(c, s.Disc, t.Background with { A = WheelColors.Fill(op) }); // as see-through as a resting sector; its words stay solid
         DrawArc(c, s.Disc, 0f, Mathf.Tau, 64, t.Border with { A = 0.95f * op }, line, true);
         (double aimX, double aimY) = _model.Aim;
         if (aimX * aimX + aimY * aimY >= RadialModel.DeadZone * RadialModel.DeadZone)

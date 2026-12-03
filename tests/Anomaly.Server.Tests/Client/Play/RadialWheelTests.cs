@@ -210,6 +210,16 @@ public class RadialWheelTests
     }
 
     [Fact]
+    public void TheFillIsTheSectorsAlphaScaledByTheOpacityOption()
+    {
+        // ui-overhaul.md 18: a resting sector and the centre disc share this fill
+        Assert.Equal(0.86f, WheelColors.Fill(1f), 5);
+        Assert.Equal(0.86f * 0.85f, WheelColors.Fill(new PlayOptions().RadialOpacity), 5); // the default option
+        Assert.Equal(0.86f * 0.4f, WheelColors.Fill(0.4f), 5);
+        Assert.Equal((0f, 0.86f), (WheelColors.Fill(-1f), WheelColors.Fill(3f))); // kept from 0 to the full fill
+    }
+
+    [Fact]
     public void TheChordShownIsTgsClickAndExaminesShiftClick()
     {
         List<RadialEntry> entries = RadialModel.Build(null, pileCount: 2, targetIsEntity: true);

@@ -23,6 +23,12 @@ public readonly record struct WheelColors(string Background, string Border, stri
     /// <summary>The ink is dark where the accent's luminance is above this.</summary>
     public const double LightAccent = 0.55;
 
+    /// <summary>A resting sector's and the centre disc's fill alpha at full opacity (the "Wheel opacity" option scales it).</summary>
+    public const float FullFill = 0.86f;
+
+    /// <summary>The fill alpha of a resting sector and of the centre disc at the opacity option's factor (kept from 0 to 1).</summary>
+    public static float Fill(float opacity) => FullFill * Math.Clamp(opacity, 0f, 1f);
+
     /// <summary>A theme's wheel colours: the theme's roles, or the wheel's own for Classic.</summary>
     public static WheelColors Of(UiTheme theme)
     {

@@ -77,11 +77,11 @@ public partial class OptionsPanel : PanelContainer
         highlights.AddChild(Check("Outline the thing under the crosshair", options.HighlightThing, v => options.HighlightThing = v));
         // D319: the chat translator, off until turned on; turning it on downloads the chosen language's models
         VBoxContainer chat = Group(gameplay, "gameplay.chat_translation", I18n.T("Chat translation"), false);
-        chat.AddChild(Check("Translate other players' chat lines, the original under the translation (Helsinki-NLP's Opus-MT models, CC BY 4.0)", options.ChatTranslation, v =>
+        chat.AddChild(Check("Translate other players' chat lines, the original under the translation (Tencent's Hy-MT3 model, Apache-2.0)", options.ChatTranslation, v =>
         {
             options.ChatTranslation = v;
             if (v)
-                EnsureTranslation(options);
+                EnsureTranslation();
         }));
         var translation = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         foreach ((string code, string name) in ChatTranslation.Targets)
@@ -91,19 +91,14 @@ public partial class OptionsPanel : PanelContainer
             if (code == options.ChatTranslationLanguage)
                 translation.Selected = translation.ItemCount - 1;
         }
-        translation.ItemSelected += index => Apply(() =>
-        {
-            options.ChatTranslationLanguage = translation.GetItemMetadata((int)index).AsString();
-            if (options.ChatTranslation)
-                EnsureTranslation(options);
-        });
+        translation.ItemSelected += index => Apply(() => options.ChatTranslationLanguage = translation.GetItemMetadata((int)index).AsString());
         chat.AddChild(Row("Translate the chat into", translation));
         chat.AddChild(_translationStatus = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart });
         _translationDelete = new Button { Text = "Delete the downloaded translation files", FocusMode = FocusModeEnum.None, Visible = false, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
         _translationDelete.Pressed += () =>
         {
-            foreach (SpeechModel model in ChatTranslation.Models.Values.Where(SpeechDownloads.CanDelete))
-                ModelDeleteRequested?.Invoke(model);
+            if (SpeechDownloads.CanDelete(ChatTranslation.Model))
+                ModelDeleteRequested?.Invoke(ChatTranslation.Model);
         };
         chat.AddChild(_translationDelete);
 
@@ -256,10 +251,16 @@ public partial class OptionsPanel : PanelContainer
         {
             options.SpeechToText = v;
             if (v)
-                SpeechDownloads.Ensure(SpeechModel.Stt);
+                SpeechDownloads.Ensure(SpeechModel.SttFor(options.RecognitionLanguages()));
         }));
         stt.AddChild(_sttStatus = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart });
-        stt.AddChild(_sttDelete = DeleteButton(SpeechModel.Stt));
+        _sttDelete = new Button { Text = "Delete the downloaded speech to text files", FocusMode = FocusModeEnum.None, Visible = false, SizeFlagsHorizontal = SizeFlags.ShrinkBegin };
+        _sttDelete.Pressed += () =>
+        {
+            foreach (SpeechModel model in SttModels.Where(SpeechDownloads.CanDelete))
+                ModelDeleteRequested?.Invoke(model);
+        };
+        stt.AddChild(_sttDelete);
         // D313: speech to text in one chosen language, or the closest picked one
         _recognition = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         _recognition.ItemSelected += index => Apply(() => options.SpeechToTextLanguage = _recognition.GetItemMetadata((int)index).AsString());
@@ -390,19 +391,17 @@ public partial class OptionsPanel : PanelContainer
         if (!Visible || _ttsStatus == null)
             return;
         _ttsStatus.Text = SpeechDownloads.Status(SpeechModel.Tts);
-        _sttStatus.Text = SpeechDownloads.Status(SpeechModel.Stt);
+        _sttStatus.Text = SpeechDownloads.Status(SpeechModel.SttFor(_options.RecognitionLanguages()));
         // D310: a model's files can go once its option is off
         _ttsDelete.Visible = !_options.TextToSpeech && SpeechDownloads.CanDelete(SpeechModel.Tts);
-        _sttDelete.Visible = !_options.SpeechToText && SpeechDownloads.CanDelete(SpeechModel.Stt);
-        _translationStatus.Text = string.Join('\n', ChatTranslation.ModelsFor(_options.ChatTranslationLanguage).Select(SpeechDownloads.Status));
-        _translationDelete.Visible = !_options.ChatTranslation && ChatTranslation.Models.Values.Any(SpeechDownloads.CanDelete);
+        _sttDelete.Visible = !_options.SpeechToText && SttModels.Any(SpeechDownloads.CanDelete);
+        _translationStatus.Text = SpeechDownloads.Status(ChatTranslation.Model);
+        _translationDelete.Visible = !_options.ChatTranslation && SpeechDownloads.CanDelete(ChatTranslation.Model);
     }
 
-    private static void EnsureTranslation(PlayOptions options)
-    {
-        foreach (SpeechModel model in ChatTranslation.ModelsFor(options.ChatTranslationLanguage))
-            SpeechDownloads.Ensure(model);
-    }
+    private static readonly SpeechModel[] SttModels = { SpeechModel.Stt, SpeechModel.Whisper };
+
+    private static void EnsureTranslation() => SpeechDownloads.Ensure(ChatTranslation.Model);
 
     private Button DeleteButton(SpeechModel model)
     {

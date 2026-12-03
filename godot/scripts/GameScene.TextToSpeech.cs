@@ -164,7 +164,7 @@ public partial class GameScene
             _tts?.Dispose();
             _tts = null;
         }
-        else if (model == SpeechModel.Stt)
+        else if (model == SpeechModel.Stt || model == SpeechModel.Whisper)
         {
             _stt?.Dispose();
             _stt = null;

@@ -7,7 +7,7 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Client;
 
-// D307: speech to text (opt-in, Settings > Speech). Holding the push to talk key records the microphone; on release Whisper turns the
+// D307: speech to text (opt-in, Settings > Speech). Holding the push to talk key records the microphone; on release the model turns the
 // phrase into text, which goes after what is typed in the open chat input, or is said at once when no input is open (D357). The player
 // reads, fixes and sends a typed one as any typed line. tg has nothing of this.
 public partial class GameScene
@@ -62,10 +62,11 @@ public partial class GameScene
             _balloon.Add("Speech to text is off (Settings, Speech)", App.NowSeconds);
             return;
         }
-        if (!SpeechStore.IsInstalled(SpeechModel.Stt))
+        SpeechModel model = SpeechModel.SttFor(_options.RecognitionLanguages());
+        if (!SpeechStore.IsInstalled(model))
         {
-            SpeechDownloads.Ensure(SpeechModel.Stt);
-            _balloon.Add(SpeechDownloads.Status(SpeechModel.Stt), App.NowSeconds);
+            SpeechDownloads.Ensure(model);
+            _balloon.Add(SpeechDownloads.Status(model), App.NowSeconds);
             return;
         }
         StartMic();

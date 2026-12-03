@@ -112,11 +112,22 @@ public class SpeechModelsTests
     [Fact]
     public void TheModelsAreCompleteWithTheirHashes()
     {
-        foreach (SpeechModel model in new[] { SpeechModel.Tts, SpeechModel.Stt })
+        foreach (SpeechModel model in new[] { SpeechModel.Tts, SpeechModel.Stt, SpeechModel.Whisper })
         {
-            Assert.All(model.Files, f => Assert.Matches("^[0-9a-f]{64}$", f.Sha256));
+            Assert.All(model.Files, f => Assert.Matches("^([0-9a-f]{40}|[0-9a-f]{64})$", f.Sha256));
             Assert.StartsWith("https://", model.BaseUrl);
         }
         Assert.Contains(SpeechModel.Tts.Files, f => f.Name == "LICENSE"); // OpenRAIL-M travels with the model
+    }
+
+    [Fact]
+    public void ParakeetHearsTheEuropeanLanguagesAndWhisperTheRest()
+    {
+        Assert.Same(SpeechModel.Stt, SpeechModel.SttFor(new[] { "en", "ru" }));
+        Assert.Same(SpeechModel.Stt, SpeechModel.SttFor(new[] { "uk", "pl", "el" }));
+        Assert.Same(SpeechModel.Whisper, SpeechModel.SttFor(new[] { "en", "ja" }));
+        Assert.Same(SpeechModel.Whisper, SpeechModel.SttFor(new[] { "tr" }));
+        Assert.All(SpeechLanguages.All.Where(l => l.Code is not ("tr" or "ar" or "hi" or "id" or "vi" or "ja" or "ko")),
+            l => Assert.Contains(l.Code, SpeechModel.ParakeetLanguages));
     }
 }

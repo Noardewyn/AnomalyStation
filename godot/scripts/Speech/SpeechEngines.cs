@@ -82,10 +82,14 @@ public sealed class TtsEngine : IDisposable
     }
 }
 
-/// <summary>D307: Whisper base through sherpa-onnx on the client: a recorded phrase to text, off the main thread.</summary>
+/// <summary>
+/// D307: speech to text through sherpa-onnx on the client, a recorded phrase to text off the main thread: Parakeet when it hears all the
+/// player's languages, else Whisper base (<see cref="SpeechModel.SttFor"/>).
+/// </summary>
 public sealed class SttEngine : IDisposable
 {
     private readonly SemaphoreSlim _gate = new(1, 1);
+    private OfflineRecognizer _parakeet;
     private OfflineRecognizer _recognizer;
     private SpokenLanguageIdentification _identifier;
     private bool _disposed;
@@ -93,8 +97,9 @@ public sealed class SttEngine : IDisposable
     private string _lastPhraseLanguage;
 
     /// <summary>
-    /// The phrase in one of the player's <paramref name="languages"/> (Whisper language codes). D312: with several, Whisper's language
-    /// identification hears it and the closest picked one is decoded (SpeechLanguages.Closest), never a language the player did not pick.
+    /// The phrase in one of the player's <paramref name="languages"/> (Whisper language codes). Parakeet hears the language itself
+    /// (DEVIATION(DV800): it cannot be held to the picked ones). With Whisper (D312) and several languages, its language identification
+    /// hears it and the closest picked one is decoded (SpeechLanguages.Closest), never a language the player did not pick.
     /// </summary>
     public Task<string> Recognize(float[] samples, int rate, IReadOnlyList<string> languages) => Task.Run(async () =>
     {
@@ -102,6 +107,11 @@ public sealed class SttEngine : IDisposable
         try
         {
             ObjectDisposedException.ThrowIf(_disposed, this);
+            if (SpeechModel.SttFor(languages) == SpeechModel.Stt)
+            {
+                _parakeet ??= LoadParakeet();
+                return Decode(_parakeet, samples, rate);
+            }
             string language = languages[0];
             if (languages.Count > 1)
             {
@@ -117,10 +127,7 @@ public sealed class SttEngine : IDisposable
                 _recognizer = Load(language);
                 _language = language;
             }
-            using OfflineStream stream = _recognizer.CreateStream();
-            stream.AcceptWaveform(rate, samples);
-            _recognizer.Decode(stream);
-            return stream.Result.Text.Trim();
+            return Decode(_recognizer, samples, rate);
         }
         finally
         {
@@ -128,9 +135,35 @@ public sealed class SttEngine : IDisposable
         }
     });
 
-    private static OfflineRecognizer Load(string language)
+    private static string Decode(OfflineRecognizer recognizer, float[] samples, int rate)
+    {
+        using OfflineStream stream = recognizer.CreateStream();
+        stream.AcceptWaveform(rate, samples);
+        recognizer.Decode(stream);
+        return stream.Result.Text.Trim();
+    }
+
+    private static OfflineRecognizer LoadParakeet()
     {
         SpeechModel m = SpeechModel.Stt;
+        var config = new OfflineRecognizerConfig();
+        OfflineModelConfig model = config.ModelConfig;
+        OfflineTransducerModelConfig transducer = model.Transducer;
+        transducer.Encoder = SpeechStore.PathOf(m, "encoder.int8.onnx");
+        transducer.Decoder = SpeechStore.PathOf(m, "decoder.int8.onnx");
+        transducer.Joiner = SpeechStore.PathOf(m, "joiner.int8.onnx");
+        model.Transducer = transducer;
+        model.Tokens = SpeechStore.PathOf(m, "tokens.txt");
+        model.ModelType = "nemo_transducer";
+        model.NumThreads = TtsEngine.Threads;
+        model.Provider = "cpu";
+        config.ModelConfig = model;
+        return new OfflineRecognizer(config);
+    }
+
+    private static OfflineRecognizer Load(string language)
+    {
+        SpeechModel m = SpeechModel.Whisper;
         var config = new OfflineRecognizerConfig();
         OfflineModelConfig model = config.ModelConfig;
         OfflineWhisperModelConfig whisper = model.Whisper;
@@ -149,7 +182,7 @@ public sealed class SttEngine : IDisposable
     // D312: Whisper's own language identification, from the same model files
     private static SpokenLanguageIdentification LoadIdentifier()
     {
-        SpeechModel m = SpeechModel.Stt;
+        SpeechModel m = SpeechModel.Whisper;
         var config = new SpokenLanguageIdentificationConfig { NumThreads = TtsEngine.Threads, Provider = "cpu" };
         config.Whisper.Encoder = SpeechStore.PathOf(m, "base-encoder.int8.onnx");
         config.Whisper.Decoder = SpeechStore.PathOf(m, "base-decoder.int8.onnx");
@@ -161,6 +194,8 @@ public sealed class SttEngine : IDisposable
     {
         _gate.Wait();
         _disposed = true;
+        _parakeet?.Dispose();
+        _parakeet = null;
         _recognizer?.Dispose();
         _recognizer = null;
         _identifier?.Dispose();

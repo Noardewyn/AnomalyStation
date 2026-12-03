@@ -36,8 +36,30 @@ public sealed record SpeechModel(string Folder, string Title, string BaseUrl, IR
             new SpeechModelFile("LICENSE", "0dfe0d0ba84416fe3879d9a34f4909d8d0137c78d1e95834177b0414ac096fa2", 1070),
         });
 
+    /// <summary>
+    /// NVIDIA's Parakeet TDT 0.6B v3 in sherpa-onnx's int8 export (CC BY 4.0): 25 European languages, heard without being told which,
+    /// with punctuation; far fewer mistakes than Whisper base in Russian and faster.
+    /// </summary>
+    public static readonly SpeechModel Stt = new("parakeet-tdt-0.6b-v3", "Parakeet TDT 0.6B v3 by NVIDIA, CC BY 4.0 (speech to text)",
+        "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/ed5d745623472f97cfc2e6c2916ee248798fc5a8/", new[]
+        {
+            new SpeechModelFile("encoder.int8.onnx", "1afbe69c1ffdabee94755f42e4daf1d93549131a3da11356bda84fcef0f2c479", 652282294),
+            new SpeechModelFile("decoder.int8.onnx", "0222a86147299d4dee90edf95b6d13827edb42ad8b7c9cf0b2582f030937c0b5", 11845274),
+            new SpeechModelFile("joiner.int8.onnx", "cbd02f3696e9944970111fb439d9c3fd365a80374565f13f2b9c7007d253fc98", 6355277),
+            new SpeechModelFile("tokens.txt", "fc43e1c723e262df60b70e1919614417162d1fe2", 93939),
+        });
+
+    /// <summary>The speech languages <see cref="Stt"/> hears; the others (Turkish, Arabic, Hindi, Indonesian, Vietnamese, Japanese, Korean) need <see cref="Whisper"/>.</summary>
+    public static readonly IReadOnlySet<string> ParakeetLanguages = new HashSet<string>
+    {
+        "en", "ru", "uk", "de", "fr", "es", "it", "pt", "pl", "cs", "sk", "sl", "hr", "bg", "ro", "hu", "nl", "da", "sv", "fi", "et", "lv", "lt", "el",
+    };
+
+    /// <summary>The speech to text model for the player's recognition <paramref name="languages"/>: Parakeet when it hears them all, else Whisper.</summary>
+    public static SpeechModel SttFor(IEnumerable<string> languages) => languages.All(ParakeetLanguages.Contains) ? Stt : Whisper;
+
     /// <summary>OpenAI's multilingual Whisper base in sherpa-onnx's int8 export (MIT): 99 languages.</summary>
-    public static readonly SpeechModel Stt = new("whisper-base", "Whisper base (speech to text)",
+    public static readonly SpeechModel Whisper = new("whisper-base", "Whisper base (speech to text)",
         "https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/main/", new[]
         {
             new SpeechModelFile("base-encoder.int8.onnx", "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11", 29120534),

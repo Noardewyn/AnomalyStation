@@ -25,6 +25,26 @@ public static class SpeechStore
     public static bool IsInstalled(SpeechModel model) =>
         model.Files.All(f => new FileInfo(PathOf(model, f.Name)) is { Exists: true } info && info.Length == f.Bytes);
 
+    /// <summary>Deletes, off the main thread, the files of models the client no longer uses (the Opus-MT translator's, up to 1.3 GB).</summary>
+    public static void DeleteObsoleteModels()
+    {
+        string root = ProjectSettings.GlobalizePath("user://speech");
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                if (!Directory.Exists(root))
+                    return;
+                foreach (string folder in Directory.GetDirectories(root).Where(f => ChatTranslation.IsObsoleteFolder(Path.GetFileName(f))))
+                    Directory.Delete(folder, recursive: true);
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                GD.PushWarning($"[anomaly] speech: old model files not deleted: {e.Message}");
+            }
+        });
+    }
+
     /// <summary>Downloads the missing files; <paramref name="progress"/> gets the fraction done (0 to 1) from a worker thread.</summary>
     public static async Task Download(SpeechModel model, Action<float> progress, CancellationToken cancel)
     {

@@ -30,6 +30,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- Speech to text uses NVIDIA Parakeet for 24 languages: far more accurate and faster; Whisper stays for the other seven.
+- The chat translator uses Tencent's Hy-MT3, made for translation: lines go straight between 31 languages and SS13 slang is understood.
 - Settings: rows are grouped for easier navigation and a less overwhelming first look; the window remembers which groups were open.
 
 ### Fixed

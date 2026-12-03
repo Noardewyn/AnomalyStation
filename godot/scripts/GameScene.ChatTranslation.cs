@@ -40,19 +40,16 @@ public partial class GameScene
 
     /// <summary>The translator is on and <paramref name="words"/> are not in its language (nor the player's own line).</summary>
     private bool WillTranslate(string words) =>
-        _options?.ChatTranslation == true && !ChatTranslation.Mine(words, _sentLines) && ChatTranslation.Route(words, _options.ChatTranslationLanguage).Count > 0;
+        _options?.ChatTranslation == true && !ChatTranslation.Mine(words, _sentLines) && ChatTranslation.NeedsTranslation(words, _options.ChatTranslationLanguage);
 
     /// <summary>The words in the translator's language, or null (no translation: the models are not there yet, it failed, nothing changed).</summary>
     private async Task<string> Translated(string words)
     {
         string target = _options.ChatTranslationLanguage;
-        foreach (SpeechModel model in ChatTranslation.ModelsFor(target))
+        if (!SpeechStore.IsInstalled(ChatTranslation.Model))
         {
-            if (!SpeechStore.IsInstalled(model))
-            {
-                SpeechDownloads.Ensure(model); // the option is on and the files are not there (yet): fetch them
-                return null;
-            }
+            SpeechDownloads.Ensure(ChatTranslation.Model); // the option is on and the files are not there (yet): fetch them
+            return null;
         }
         _translator ??= new ChatTranslator();
         string translated;
@@ -62,7 +59,7 @@ public partial class GameScene
         }
         catch (Exception e)
         {
-            GD.PushWarning($"[anomaly] chat translation failed: {e.Message}");
+            GD.PushWarning($"[anomaly] chat translation failed: {e.GetBaseException().Message}");
             return null;
         }
         return string.IsNullOrWhiteSpace(translated) || ChatTranslation.Same(translated, words) || !IsInstanceValid(this) ? null : translated;

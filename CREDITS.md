@@ -53,6 +53,7 @@ Most of the game's logic is translated from [/tg/station](https://github.com/tgs
 | [ImGui.NET](https://github.com/ImGuiNET/ImGui.NET) and [Dear ImGui](https://github.com/ocornut/imgui) | MIT | client dev tools |
 | [ONNX Runtime](https://github.com/microsoft/onnxruntime) | MIT | client speech |
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) | Apache-2.0 | client speech |
+| [LLamaSharp](https://github.com/SciSharp/LLamaSharp) and [llama.cpp](https://github.com/ggml-org/llama.cpp) | MIT | client chat translation |
 | [Microsoft.Data.Sqlite](https://github.com/dotnet/efcore) | MIT | server |
 | [SQLitePCLRaw](https://github.com/ericsink/SQLitePCL.raw) | Apache-2.0 | server |
 | [SQLite](https://sqlite.org/copyright.html) | public domain | server |
@@ -67,7 +68,8 @@ Downloaded by the client only when the player turns the option on (Settings > Sp
 |---|---|---|
 | Supertonic 3 (sherpa-onnx int8 export) | Supertone | OpenRAIL-M (its LICENSE is downloaded beside it) |
 | Whisper base (sherpa-onnx int8 export) | OpenAI | MIT |
-| OPUS-MT translation models (ONNX exports by Xenova and TigreGotico) | Helsinki-NLP | CC BY 4.0 |
+| Parakeet TDT 0.6B v3 (sherpa-onnx int8 export) | NVIDIA | CC BY 4.0 |
+| Hy-MT3 1.8B (GGUF, Q4_K_M) | Tencent | Apache-2.0 (its LICENSE.txt is downloaded beside it) |
 
 ## Thanks
 

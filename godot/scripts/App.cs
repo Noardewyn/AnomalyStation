@@ -243,6 +243,7 @@ public partial class App : Node
         DisplayServer.WindowSetTitle((StartsAsEditor ? ClientArgs.EditorName : "Anomaly Station") + " " + Anomaly.Protocol.BuildInfo.Display);
         TakeFirstWindow(splash: StartsAsEditor && Args.Errors.Count == 0);
         AddVersionTag();
+        Speech.SpeechStore.DeleteObsoleteModels();
         Render.AssetPreload.Start(); // the sounds, the models and the sheets' bytes, on worker threads while the connect screen is up
         Dev.TracyPhases.Install(this);
         // a game's setting: the runtime collects the old generation in the background and does not stop the threads for a full blocking

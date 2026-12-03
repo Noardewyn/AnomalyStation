@@ -1,80 +1,49 @@
-using System.Text;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Speech;
 
 namespace Anomaly.Server.Tests.Client.Speech;
 
-/// <summary>D319: the chat translator's engine-free half: the tokenizer, the route, the words of a line and the translated line.</summary>
+/// <summary>D319: the chat translator's engine-free half: what is translated, the prompt, the words of a line and the translated line.</summary>
 public class ChatTranslationTests
 {
     [Fact]
-    public void ALineSplitsIntoTheBestScoredPieces()
+    public void ALineNeedsTranslationOnlyOutOfAnotherLanguage()
     {
-        const char s = SentencePiece.Space;
-        var model = new SentencePiece(new[] { ($"{s}hello", -1f), ($"{s}he", -2f), ("llo", -2f), ($"{s}", -3f), ("w", -4f), ("orld", -2f), ($"{s}world", -1.5f) });
-        Assert.Equal(new[] { $"{s}hello", $"{s}world" }, model.Encode("hello   world"));
-        // a character no piece covers is an unknown piece of its own
-        Assert.Equal(new[] { $"{s}hello", $"{s}", "#", "w", "orld" }, model.Encode("hello #world"));
-        Assert.Equal("hello world", SentencePiece.Decode(new[] { $"{s}hello", $"{s}wor", "ld" }));
+        Assert.False(ChatTranslation.NeedsTranslation("Привет, как дела?", "ru"));
+        Assert.True(ChatTranslation.NeedsTranslation("Hello, how are you?", "ru"));
+        Assert.True(ChatTranslation.NeedsTranslation("Привет, как дела?", "en"));
+        Assert.True(ChatTranslation.NeedsTranslation("Bonjour, où est la cuisine ?", "ru"));
+        Assert.False(ChatTranslation.NeedsTranslation("!!! ...", "ru"));
     }
 
     [Fact]
-    public void TheModelProtoIsRead()
+    public void ThePromptTellsHowToTranslateTheStationsJargon()
     {
-        // a ModelProto: an unknown piece, a control piece, two normal pieces, then a trainer spec longer than 127 bytes (a two-byte length)
-        var proto = new List<byte>();
-        void Piece(string text, float score, int type)
-        {
-            byte[] utf8 = Encoding.UTF8.GetBytes(text);
-            var body = new List<byte> { 0x0A, (byte)utf8.Length };
-            body.AddRange(utf8);
-            body.Add(0x15);
-            body.AddRange(BitConverter.GetBytes(score));
-            body.AddRange(new byte[] { 0x18, (byte)type });
-            proto.AddRange(new byte[] { 0x0A, (byte)body.Count });
-            proto.AddRange(body);
-        }
-        Piece("<unk>", 0, 2);
-        Piece("</s>", 0, 3);
-        Piece("▁hi", -1, 1);
-        Piece("▁", -5, 1);
-        proto.AddRange(new byte[] { 0x12, 0x96, 0x01 }); // field 2, 150 bytes
-        proto.AddRange(new byte[150]);
-        Piece("▁there", -1, 1); // after the long field: read only when the skip lands right
-        SentencePiece model = SentencePiece.Load(proto.ToArray());
-        Assert.Equal(new[] { "▁hi", "▁there" }, model.Encode("hi there"));
-        Assert.Equal(new[] { "▁", "<", "/", "s", ">" }, model.Encode("</s>")); // a control piece never splits text
+        Assert.Equal(new[] { "СБ translates to Security", "комбезе translates to jumpsuit" },
+            ChatTranslation.TermsIn("СБ, арестуйте этого в оранжевом комбезе!", "en"));
+        Assert.Equal(new[] { "sec translates to СБ", "maint translates to техтоннели" }, ChatTranslation.TermsIn("sec, he's in maint, SEC!", "ru"));
+        // a line's own term needs no line, nor a word that only starts like a whole-word term
+        Assert.Empty(ChatTranslation.TermsIn("The Medbay is on fire", "en"));
+        Assert.Empty(ChatTranslation.TermsIn("ice cream for those", "ru"));
+        Assert.Equal(new[] { "техах translates to maintenance tunnels" }, ChatTranslation.TermsIn("он в техах, у тех дверей", "en"));
+        // a language without its own names takes the station's English ones
+        Assert.Equal(new[] { "медбее translates to Medbay" }, ChatTranslation.TermsIn("в медбее пожар", "de"));
+
+        string prompt = ChatTranslation.Prompt("кто спер мою айдишку", "en");
+        Assert.StartsWith("Reference the following translations:\nайдишку translates to ID card\n\nTranslate the following text into English.", prompt);
+        Assert.EndsWith("\n\nкто спер мою айдишку", prompt);
+        Assert.StartsWith("Translate the following text into Russian.", ChatTranslation.Prompt("hello there", "ru"));
     }
 
     [Fact]
-    public void ALineTakesTheRouteToTheChosenLanguage()
+    public void TheTranslatorIsOneModelForEveryTarget()
     {
-        Assert.Empty(ChatTranslation.Route("Привет, как дела?", "ru"));
-        Assert.Equal(new[] { "en-zle" }, ChatTranslation.Route("Hello, how are you?", "ru"));
-        Assert.Equal(new[] { "zle-en" }, ChatTranslation.Route("Привет, как дела?", "en"));
-        Assert.Equal(new[] { "mul-en", "en-zle" }, ChatTranslation.Route("Bonjour, où est la cuisine ?", "ru"));
-        Assert.Empty(ChatTranslation.Route("!!! ...", "ru"));
-        // Ukrainian into Russian: through the any-language model the Russian target already has; the big model takes the target token
-        Assert.Equal(new[] { "mul-en", "en-zle" }, ChatTranslation.Route("Привіт, де їжак? Що це?", "ru"));
-        Assert.Equal(new[] { "mul-en", "zle-en", "en-de" }, ChatTranslation.ModelsFor("de").Select(m => m.Folder.Replace("opus-mt-tc-big-", "").Replace("opus-mt-", "")));
-        Assert.Equal(">>ukr<<", ChatTranslation.TargetToken("en-zle", "uk"));
-        Assert.Null(ChatTranslation.TargetToken("en-de", "de"));
-        Assert.Equal(new[] { "Help!", "I'm hit.", "Where?" }, ChatTranslation.Sentences(" Help! I'm hit. Where? "));
-    }
-
-    [Fact]
-    public void TheTargetsHaveTheirModels()
-    {
-        Assert.Contains(ChatTranslation.Targets, t => t.Code == "en");
-        Assert.Contains(ChatTranslation.Targets, t => t.Code == "ru");
-        foreach ((string code, _) in ChatTranslation.Targets)
-            Assert.Equal(code is "en" or "ru" or "uk" ? 2 : 3, ChatTranslation.ModelsFor(code).Count);
-        foreach (SpeechModel model in ChatTranslation.Models.Values)
-        {
-            Assert.Equal(5, model.Files.Count);
-            Assert.All(model.Files, f => Assert.Matches("^([0-9a-f]{40}|[0-9a-f]{64})$", f.Sha256));
-            Assert.StartsWith("https://huggingface.co/", model.BaseUrl);
-        }
+        Assert.Equal(SpeechLanguages.All, ChatTranslation.Targets);
+        Assert.Equal(2, ChatTranslation.Model.Files.Count);
+        Assert.All(ChatTranslation.Model.Files, f => Assert.Matches("^([0-9a-f]{40}|[0-9a-f]{64})$", f.Sha256));
+        Assert.StartsWith("https://huggingface.co/", ChatTranslation.Model.BaseUrl);
+        Assert.True(ChatTranslation.IsObsoleteFolder("opus-mt-tc-big-en-zle"));
+        Assert.False(ChatTranslation.IsObsoleteFolder(ChatTranslation.Model.Folder));
     }
 
     [Theory]

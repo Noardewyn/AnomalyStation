@@ -18,7 +18,7 @@ public partial class OptionsPanel
     private PlayerInfoMessage _autoWordsOf;
     private bool _autoWordsShown;
 
-    /// <summary>The player info the server last sent (protocol 102), for the character filter's names and the automatic entry's words; set by the scene.</summary>
+    /// <summary>The player info the server last sent (protocol 105), for the character filter's names and the automatic entry's words; set by the scene.</summary>
     public Func<PlayerInfoMessage> PlayerInfo { get; set; }
 
     /// <summary>tg's "Apply now": the chat's kept lines are to be highlighted again with the settings.</summary>

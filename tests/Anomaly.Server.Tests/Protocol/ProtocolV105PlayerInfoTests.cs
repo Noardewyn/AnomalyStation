@@ -3,8 +3,8 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Server.Tests.Protocol;
 
-/// <summary>Protocol version 102 (chat.md 7.3): tg's chat panel "player/set", the job, the character and the saved characters.</summary>
-public class ProtocolV102PlayerInfoTests
+/// <summary>Protocol version 105 (chat.md 7.3): tg's chat panel "player/set", the job, the character and the saved characters.</summary>
+public class ProtocolV105PlayerInfoTests
 {
     [Fact]
     public void APlayerInfoRoundTripsWithItsNamesAndWithoutThem()

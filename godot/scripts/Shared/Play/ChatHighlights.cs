@@ -319,7 +319,7 @@ public sealed class ChatHighlight
 
 /// <summary>
 /// tg's chat renderer's highlight parsers (setHighlight) for the player's job and character (setJob, setCharacter: tg's "player/set",
-/// protocol 102), with the automatic name and job entry: <see cref="Match"/> finds a line's highlights; <see cref="Apply"/> draws them over the line's styles.
+/// protocol 105), with the automatic name and job entry: <see cref="Match"/> finds a line's highlights; <see cref="Apply"/> draws them over the line's styles.
 /// </summary>
 public sealed class ChatHighlighter
 {

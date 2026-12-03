@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // tg's chat panel is a browser window in the player's BYOND client (/datum/tgui_panel); the port's client draws its own chat (D148, chat.md),
 // so the panel datum is not declared. Its send_player_info is translated onto the client: the window message "player/set" becomes a record in
-// client.dm_player_info, which the host sends to the player's client as the protocol 102 PlayerInfo message after the tick.
+// client.dm_player_info, which the host sends to the player's client as the protocol 105 PlayerInfo message after the tick.
 
 /// <summary>tg's "player/set" payload (tgui_panel.dm:215): the job title, the character's name and the saved characters' names (null for an empty slot).</summary>
 public sealed record PlayerInfo(string Job, string Character, IReadOnlyList<string> Characters);

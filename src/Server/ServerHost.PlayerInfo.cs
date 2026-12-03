@@ -4,7 +4,7 @@ using Anomaly.Protocol;
 
 namespace Anomaly.Server;
 
-// Protocol version 102 (chat.md section 7.3): tg's chat panel "player/set". The world records it on the client where tg sends it (a mob's
+// Protocol version 105 (chat.md section 7.3): tg's chat panel "player/set". The world records it on the client where tg sends it (a mob's
 // Login, a mind's new role: client.send_player_info, which writes client.dm_player_info); after the tick, or at the join for a client that
 // took its mob this tick, the host sends the last record as a PlayerInfo message, its names cut to the protocol's caps and the empty save
 // slots and repeats left out, as tg's chat panel drops them.

@@ -5,7 +5,7 @@ namespace Anomaly.Client;
 
 // chat.md 7.3: tg's text highlights (Shared/Play/ChatHighlights). Each new chat line is highlighted once, for the chat window's log (and the
 // say bar's chat lines, which draw the log) and for the chat lines over the view; the sound of a matching setting plays with it. The
-// highlighter is made again when the options change or the server sends another player info (protocol 102); like tg, a change applies to new
+// highlighter is made again when the options change or the server sends another player info (protocol 105); like tg, a change applies to new
 // lines, and the settings' "Apply now" highlights the kept ones again.
 public partial class GameScene
 {

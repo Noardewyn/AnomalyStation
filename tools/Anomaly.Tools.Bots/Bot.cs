@@ -528,7 +528,7 @@ public sealed partial class Bot : IDisposable
                 break;
 
             case MessageId.PlayerInfo:
-                // version 102: tg's chat panel "player/set" (a bot highlights nothing, but one it cannot read is a decode error)
+                // version 105: tg's chat panel "player/set" (a bot highlights nothing, but one it cannot read is a decode error)
                 if (!Codec.TryDecode(message, out PlayerInfoMessage _, out _)) Stats.DecodeErrors++;
                 break;
 

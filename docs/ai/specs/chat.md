@@ -134,5 +134,5 @@ of one side of the screen" in SS13 and SS14, which "feels weird in first person 
   Settings > Interface, starting at the player's `window_opacity`), and the windows' slider is now "Windows opacity".
 - D252 changes: while the say bar is open, the chat window's log stands in the window's place and does not fade; the
   fading lines are unchanged otherwise.
-- A protocol change: version 102's PlayerInfo (protocol.md section 105), tg's `send_player_info`; a release follows.
-- The automatic "Name and job" highlight is beyond tg (Starlight's), on by default (DV799).
+- A protocol change: version 105's PlayerInfo (protocol.md section 109), tg's `send_player_info`; a release follows.
+- The automatic "Name and job" highlight is beyond tg (Starlight's), on by default (DV914).

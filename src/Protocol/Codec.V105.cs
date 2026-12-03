@@ -1,6 +1,6 @@
 namespace Anomaly.Protocol;
 
-// Version 102 (MessagesV102.cs, docs/ai/specs/protocol.md section 105; chat.md section 7.3):
+// Version 105 (MessagesV105.cs, docs/ai/specs/protocol.md section 109; chat.md section 7.3):
 //
 //   PlayerInfo (server to client, State): [u8 id = 38] [str(1..128) job, or none] [str(1..128) character, or none]
 //     [varuint count 0..MaxPlayerInfoCharacters] count x [str(1..128) a saved character's name]

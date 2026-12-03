@@ -10,7 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Server.Tests.Integration;
 
 /// <summary>
-/// chat.md 7.3 through the real server with a headless client: tg's chat panel "player/set" (protocol 102) reaches the client at the join with the
+/// chat.md 7.3 through the real server with a headless client: tg's chat panel "player/set" (protocol 105) reaches the client at the join with the
 /// player's job and character name (mob/Login), and again when the mind's role changes (set_assigned_role); the client's highlights then filter
 /// on the new job and its automatic entry takes the new job's words.
 /// </summary>

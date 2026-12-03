@@ -780,7 +780,7 @@ public class CodecTests
         Assert.Equal(MessageId.Actions, actions);
         Assert.True(Codec.TryPeekId(new byte[] { 37 }, out MessageId uiActPart)); // version 101
         Assert.Equal(MessageId.UiActPart, uiActPart);
-        Assert.True(Codec.TryPeekId(new byte[] { 38 }, out MessageId playerInfo)); // version 102
+        Assert.True(Codec.TryPeekId(new byte[] { 38 }, out MessageId playerInfo)); // version 105
         Assert.Equal(MessageId.PlayerInfo, playerInfo);
         Assert.False(Codec.TryPeekId(new byte[] { 39 }, out _));
         Assert.False(Codec.TryPeekId(new byte[] { 255 }, out _));

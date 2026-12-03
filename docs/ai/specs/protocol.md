@@ -3667,4 +3667,4 @@ name and job entry takes its words. The world records it on the client where tg 
 (tg sends it again when the panel is ready, `tgui_panel.dm:89`: the join). The server cuts each name to 128 bytes and leaves out empty save slots
 and repeats, 16 names at most; a present string is never empty and a saved name never missing, or the message is refused.
 
-Tests: `Protocol/ProtocolV102PlayerInfoTests`, `Integration/PlayerInfoGameplayTests`, `Client/Play/ChatHighlightTests`.
+Tests: `Protocol/ProtocolV105PlayerInfoTests`, `Integration/PlayerInfoGameplayTests`, `Client/Play/ChatHighlightTests`.

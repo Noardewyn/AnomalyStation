@@ -49,6 +49,20 @@ Most of the game's logic is translated from [/tg/station](https://github.com/tgs
 | Spess Font | MTandi | made for /tg/station |
 | Font Awesome Free 6.7.2 | Fonticons, Inc. | fonts SIL OFL 1.1, icons CC BY 4.0, code MIT ([license](https://fontawesome.com/license/free)) |
 
+## Space Station 14 and Starlight
+
+The chat's automatic "Name and job" highlight (`godot/scripts/Shared/Play/ChatHighlights.cs`, `AutoHighlight`) is
+translated from Space Station 14's text highlighting as the [Starlight](https://github.com/ss14Starlight/space-station-14)
+fork carries it (`Content.Client/UserInterface/Systems/Chat/ChatUIController.Highlighting.cs`, the way a character's
+name is split into parts) and from its job word lists (`Resources/Locale/en-US/chat/highlights.ftl`), keyed here by tg's
+job titles.
+
+- Space Station 14, Copyright (c) 2017-2026 Space Wizards Federation; Starlight, Copyright (c) 2024-2026 Starlight:
+  MIT license.
+- Part of it (the single-comma name rule and a few job words) comes from Starlight contributions made between
+  2024-11-04 and 2026-02-28, which are under the Starlight License, a modified MIT license that asks any use to
+  attribute the Starlight project as its source: https://github.com/ss14Starlight/space-station-14.
+
 ## Engine and libraries
 
 | Component | License | Used in |

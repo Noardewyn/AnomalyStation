@@ -18,7 +18,8 @@ namespace Anomaly.Client.Shared;
 // line's plain text and drawn as runs of its own over the line's styles (Apply): a match may run across a style or a link, and no player's
 // word ever reaches markup (the window and the chat lines draw runs, not BBCode).
 // Original copyright and license: tgui-panel, Aleksej Komarov 2020 and tgstation contributors, MIT (tgui/packages/tgui-panel). See
-// ../tgstation/LICENSE. Starlight: Space Wizards Federation and Starlight, MIT.
+// ../tgstation/LICENSE. The automatic entry: Space Station 14 (Space Wizards Federation, MIT) as carried by Starlight
+// (https://github.com/ss14Starlight/space-station-14; MIT, partly the Starlight License, which asks for this attribution); see CREDITS.md.
 
 /// <summary>tg's <c>HighlightSetting</c> (settings/types.ts): one entry of the chat's text highlights.</summary>
 public sealed class HighlightSetting
@@ -377,7 +378,7 @@ public sealed class ChatHighlighter
         AutoWords = auto.Select(w => w.Whole ? "\"" + w.Word + "\"" : w.Word).ToList();
         if (auto.Count > 0)
         {
-            // Starlight: the longest first, so "Security" is taken before "Sec"
+            // Space Station 14's: the longest first, so "Security" is taken before "Sec"
             string pattern = string.Join('|', auto.OrderByDescending(w => w.Word.Length)
                 .Select(w => w.Whole ? @"(?<!\w)" + Regex.Escape(w.Word) + @"(?!\w)" : Regex.Escape(w.Word)));
             MaptextMarkup.TryColor(options.AutoColor, out uint colour);

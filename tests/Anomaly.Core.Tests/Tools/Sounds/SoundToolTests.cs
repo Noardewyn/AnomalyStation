@@ -364,7 +364,7 @@ public class SoundToolTests : IDisposable
         Assert.Equal(25.0, Entry(run.Index, "sound/b/three.ogg").GetProperty("ds").GetDouble());
     }
 
-    [Fact]
+    [FfmpegFact]
     public void TheEncoderWritesTheSameMonoVorbisNoteEveryTime()
     {
         var samples = new float[MidiRenderer.SampleRate / 2];
@@ -375,7 +375,7 @@ public class SoundToolTests : IDisposable
         Assert.Equal(a, b); // a rerun leaves the committed renders unchanged
         OggInfo info = OggInfo.Read(a);
         Assert.Equal(("ogg", MidiRenderer.SampleRate, 1), (info.Format, info.SampleRate, info.Channels));
-        Assert.InRange(info.Deciseconds, 5.0, 5.5); // the whole half second, and a little silence after it
+        Assert.Equal(5.0, info.Deciseconds); // the whole half second
         Assert.Contains("sound/runtime/instruments/violin/An4.mid", Encoding.UTF8.GetString(a)); // its comment names its source
     }
 
@@ -526,5 +526,15 @@ public class SoundToolTests : IDisposable
     {
         Attributions a = Read("cutlery sounds made by grungussuss, license: CC-BY-SA\n", "cutlery_drop1.ogg", "cutlery_drop2.ogg");
         Assert.Equal("CC BY-SA", a.Of("cutlery_drop2.ogg").Label);
+    }
+}
+
+/// <summary>A fact that needs ffmpeg on the PATH (the MIDI renders' encoder); skipped without it.</summary>
+public sealed class FfmpegFactAttribute : FactAttribute
+{
+    public FfmpegFactAttribute()
+    {
+        if (!MidiRenderer.HasFfmpeg())
+            Skip = "no ffmpeg on the PATH (the MIDI renders encode with its libvorbis)";
     }
 }

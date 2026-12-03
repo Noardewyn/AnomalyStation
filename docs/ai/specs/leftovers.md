@@ -1272,9 +1272,9 @@ tg does (`wanted_poster.dm:71`, `:100`), and a resource's cap is 8192 bytes sinc
 instruments: the sound tool's render mode (`--render-midi --soundfont <sf2>`) synthesizes tg's 531 `sound/runtime/instruments/**/*.mid`
 notes once with MeltySynth 2.4.1 (MIT, https://github.com/sinshu/meltysynth) and the GeneralUser GS 2.0.3 soundfont by S. Christian
 Collins (https://github.com/mrbumpy409/GeneralUser-GS, GeneralUser GS License v2.0: use in music and software, commercial included, is
-allowed), and encodes them with OggVorbisEncoder 1.2.2 (MIT, https://github.com/SteveLillis/.NET-Ogg-Vorbis-Encoder) as dry mono
+allowed), and encodes them with libvorbis through FFmpeg (OggVorbisEncoder 1.2.2 wrote setup headers libvorbis rejects) as dry mono
 44.1 kHz Ogg Vorbis, the tail trimmed at -60 dB, one gain per instrument (its median note to the median loudness of tg's own Ogg
-instrument notes, the peak at most -1 dBFS); 5.5 MB of renders are committed in `tools/Anomaly.Tools.Sounds/rendered/` (the soundfont
+instrument notes, the peak at most -1 dBFS); 5.1 MB of renders are committed in `tools/Anomaly.Tools.Sounds/rendered/` (the soundfont
 is not). The violin's four highest notes (F8, G♭8, G8, C9) have no sample in the soundfont and are resampled from the nearest note
 that sounds. The copy indexes each `.mid` under its own tg path with its render, so the server's `fexists` finds the note
 (`play_legacy.dm`) and the client plays the render; the violin, saxophone, recorder, accordion, glockenspiel, xylophone, harmonica and

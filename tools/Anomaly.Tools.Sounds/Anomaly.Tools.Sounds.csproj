@@ -17,9 +17,8 @@
     <Compile Include="../../src/Core/Tg/Infrastructure/SoundLicences.cs" Link="SoundLicences.cs" />
   </ItemGroup>
   <ItemGroup>
-    <!-- The render mode (MidiRenderer.cs): MeltySynth synthesizes tg's MIDI instrument notes with a General MIDI soundfont, and
-         OggVorbisEncoder (a C# port of libvorbis's encoder) writes them as Ogg Vorbis. Both MIT. -->
+    <!-- The render mode (MidiRenderer.cs): MeltySynth synthesizes tg's MIDI instrument notes with a General MIDI soundfont (MIT);
+         ffmpeg's libvorbis, run from the PATH, writes them as Ogg Vorbis. -->
     <PackageReference Include="MeltySynth" Version="2.4.1" />
-    <PackageReference Include="OggVorbisEncoder" Version="1.2.2" />
   </ItemGroup>
 </Project>

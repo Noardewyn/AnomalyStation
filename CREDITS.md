@@ -65,7 +65,7 @@ Most of the game's logic is translated from [/tg/station](https://github.com/tgs
 | [SQLite](https://sqlite.org/copyright.html) | public domain | server |
 | [rust-g](https://github.com/tgstation/rust-g) 7.0.0 (map generation, rewritten in C#) and the dbpnoise crate | MIT | server |
 | Roslyn (Microsoft.CodeAnalysis), xUnit, Microsoft.NET.Test.Sdk | MIT / Apache-2.0 / MIT | build tools and tests only |
-| [MeltySynth](https://github.com/sinshu/meltysynth) and [OggVorbisEncoder](https://github.com/SteveLillis/.NET-Ogg-Vorbis-Encoder) | MIT | the sound tool's MIDI renders only |
+| [MeltySynth](https://github.com/sinshu/meltysynth) | MIT | the sound tool's MIDI renders only (encoded by FFmpeg's libvorbis, BSD-3-Clause, not shipped) |
 
 ## Speech and translation models
 

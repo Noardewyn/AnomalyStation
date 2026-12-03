@@ -5,5 +5,5 @@ the .mid's own path, so the server's sound keys stay tg's.
 Soundfont: GeneralUser-GS.sf2 (GeneralUser GS 2.0.3 BETA, 1997-2025 by S. Christian Collins), GeneralUser GS by S. Christian Collins,
 https://github.com/mrbumpy409/GeneralUser-GS, under the GeneralUser GS License v2.0, which allows its use in music and
 software, commercial included, and the distribution of what is made with it.
-Synthesized with MeltySynth (MIT, https://github.com/sinshu/meltysynth), encoded with OggVorbisEncoder (MIT,
-https://github.com/SteveLillis/.NET-Ogg-Vorbis-Encoder).
+Synthesized with MeltySynth (MIT, https://github.com/sinshu/meltysynth), encoded with libvorbis (BSD-3-Clause,
+https://xiph.org/vorbis/) through FFmpeg.

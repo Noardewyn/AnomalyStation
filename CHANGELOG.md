@@ -20,6 +20,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - Speech to text uses NVIDIA Parakeet for 24 languages: far more accurate and faster; Whisper stays for the other seven.
 - The chat translator uses Tencent's Hy-MT3, made for translation: lines go straight between 31 languages and SS13 slang is understood.
 
+### Fixed
+
+- The violin, sax and other MIDI instruments are really heard now: their notes are re-encoded, and the client no longer logs 531 errors at start.
+
 ## [1.20.0-pre-alpha] - 2026-12-03
 
 ### Protocol

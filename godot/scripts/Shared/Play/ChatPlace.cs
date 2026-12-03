@@ -82,6 +82,36 @@ public static class ChatPlace
     public static float BackingAlpha(bool typing, bool cursorMode, bool pointerOver)
         => typing || (cursorMode && pointerOver) ? 1f : UiTokens.ChatRestAlpha;
 
+    /// <summary>
+    /// chat.md 7.1: whether the chat's text is drawn with its dark outline: whenever the backing is at its rest share (<paramref name="backing"/>
+    /// under 1) and, at a chat opacity (<paramref name="opacity"/>) of 0, always, as there is no backing under it then.
+    /// </summary>
+    public static bool TextOutlined(float opacity, float backing) => backing < 1f || opacity <= 0f;
+
+    /// <summary>
+    /// chat.md 7.2: where the chat's recent lines stand while the say bar is open: the round's chat window's place and size, screen pixels, as
+    /// <see cref="Placed"/> puts the window (the player's saved top left, <paramref name="share"/>, and size at scale 1, <paramref name="size"/>, at
+    /// least the window's least size, else <see cref="RoundDefault"/>'s), never the lobby's, and never docked.
+    /// </summary>
+    public static HudRect Mini(in HudMetrics metrics, float scale, (float X, float Y)? share, (float Width, float Height)? size)
+        => Placed(RoundDefault(metrics, scale), metrics.Width, metrics.Height, scale, share,
+            size is (float w, float h) ? (Math.Max(MinWidth, w), Math.Max(MinHeight, h)) : null);
+
+    /// <summary>
+    /// chat.md 7.2: the oldest of the drawn messages from which the rest, to the newest, fit whole in <paramref name="height"/>: the messages' tops in
+    /// the text (<paramref name="tops"/>, oldest first) and the text's whole height (<paramref name="contentHeight"/>); the newest alone when even it
+    /// does not fit (it is cut at the top). 0 with none.
+    /// </summary>
+    public static int FirstFitting(IReadOnlyList<float> tops, float contentHeight, float height)
+    {
+        for (int i = 0; i < tops.Count; i++)
+        {
+            if (contentHeight - tops[i] <= height)
+                return i;
+        }
+        return Math.Max(0, tops.Count - 1);
+    }
+
     /// <summary>The chat lines' left edge, screen pixels, at their scale <paramref name="scale"/> (the HUD's text scale times their own share).</summary>
     public static float LinesLeft(float scale) => 16f * scale;
 

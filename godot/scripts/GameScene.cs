@@ -860,7 +860,7 @@ public partial class GameScene : Node3D
             _tguiHost.Opacity = _options.WindowOpacity;
         if (_chatWindow != null)
         {
-            _chatWindow.Opacity = _options.WindowOpacity;
+            _chatWindow.Opacity = _options.ChatOpacity; // chat.md 7.1: the chat's own opacity, apart from the tgui windows'
             _chatWindow.CursorMode = _mouse.CursorMode;
             _chatWindow.Docked = InLobby ? null : _hudLayer.ChatDock; // slice 4A: the left column of the Tab inventory
         }
@@ -870,6 +870,7 @@ public partial class GameScene : Node3D
         UpdateMic();
         UpdateTextToSpeech();
         _chatWindow?.Update(chatScale);
+        UpdateMiniChat(chatScale);
         UpdateEmoteWheel(now);
         // Protocol version 19: the tooltip under the pointer, while the pointer is free (cursor mode hovers the HUD).
         _tooltipView?.Show(HudTooltip(_feed.Replica?.Tooltip), GetViewport().GetMousePosition(), GetViewport().GetVisibleRect().Size, windowScale, _mouse.CursorMode || WindowsOpen);

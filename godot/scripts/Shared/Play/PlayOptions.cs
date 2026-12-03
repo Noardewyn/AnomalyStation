@@ -869,13 +869,25 @@ public sealed class PlayOptions
     public float ChatLinesScale => Math.Clamp(ChatLinesScalePercent, MinChatLinesScale, MaxChatLinesScale) / 100f;
 
     /// <summary>
-    /// The owner (2026-10-29): how opaque the backgrounds of tg's windows (the machines', the items') and the chat window are, 10 to 100 per cent;
-    /// 50 by default. Their text and controls stay solid. The Esc menu and the Settings window keep their own look.
+    /// The owner (2026-10-29): how opaque the backgrounds of tg's windows (the machines', the items') are, 10 to 100 per cent; 50 by default. Their
+    /// text and controls stay solid. The Esc menu and the Settings window keep their own look; the chat window has <see cref="ChatOpacityPercent"/>.
     /// </summary>
     public int WindowOpacityPercent { get; set; } = 50;
 
     /// <summary><see cref="WindowOpacityPercent"/> as a factor.</summary>
     public float WindowOpacity => Math.Clamp(WindowOpacityPercent, 10, 100) / 100f;
+
+    /// <summary>
+    /// chat.md 7.1: how opaque the chat window's backing is (its frame, the log's backing, the title bar, the buttons), and the chat lines' backing
+    /// while the say bar is open, 0 to 100 per cent (0: no backing at all). A file with no <c>chat_opacity</c> line takes its <c>window_opacity</c>,
+    /// which the chat followed before (<see cref="Parse"/>); with neither it is <see cref="WindowOpacityPercent"/>'s default.
+    /// </summary>
+    public int ChatOpacityPercent { get; set; } = 50;
+
+    /// <summary><see cref="ChatOpacityPercent"/> as a factor.</summary>
+    public float ChatOpacity => Math.Clamp(ChatOpacityPercent, 0, 100) / 100f;
+
+    private bool _chatOpacityRead; // a chat_opacity line was read: the file's window_opacity is not taken for it
 
     /// <summary>The owner (2026-11-01): how opaque the HUD's plain text is (the version tag, the stats and the screentip at the top right, the camera mode's name), 10 to 100 per cent.</summary>
     public int HudTextOpacityPercent { get; set; } = 55;
@@ -1376,6 +1388,7 @@ public sealed class PlayOptions
         sb.Append("chat_scale=").Append(ChatScalePercent.ToString(c)).Append('\n');
         sb.Append("chat_lines_scale=").Append(ChatLinesScalePercent.ToString(c)).Append('\n');
         sb.Append("window_opacity=").Append(WindowOpacityPercent.ToString(c)).Append('\n');
+        sb.Append("chat_opacity=").Append(ChatOpacityPercent.ToString(c)).Append('\n');
         sb.Append("hud_text_opacity=").Append(HudTextOpacityPercent.ToString(c)).Append('\n');
         sb.Append("radial_opacity=").Append(RadialOpacityPercent.ToString(c)).Append('\n');
         sb.Append("hints=").Append(Hints.ToString().ToLowerInvariant()).Append('\n');
@@ -1469,6 +1482,8 @@ public sealed class PlayOptions
             else if (!options.TrySet(key, value, out string problem))
                 errors?.Add($"'{line}': {problem}");
         }
+        if (!options._chatOpacityRead)
+            options.ChatOpacityPercent = options.WindowOpacityPercent; // chat.md 7.1: the chat keeps the opacity it had before its own option
         options.Upgrade();
         if (preset != null && !options.TrySet("control_preset", preset, out string presetProblem))
             errors?.Add($"'{presetLine}': {presetProblem}");
@@ -1663,6 +1678,8 @@ public sealed class PlayOptions
                 }
                 problem = "expected 10 to 100";
                 return false;
+            case "chat_opacity":
+                return TryPercent(value, v => (ChatOpacityPercent, _chatOpacityRead) = (v, true), out problem);
             case "master_volume":
                 return TryPercent(value, v => MasterVolumePercent = v, out problem);
             case "effects_volume":

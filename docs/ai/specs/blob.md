@@ -1,6 +1,21 @@
 # The Blob (group 4, D358)
 
-Status: draft for the owner's review. tg snapshot `1d99bd7f`, reference-first (D86), with its visuals and sounds (D142). The questions marked *owner* in section 3 need the owner's answer before slice B1 starts.
+tg snapshot `1d99bd7f`, reference-first (D86), with its visuals and sounds (D142).
+
+## 0. Decisions
+
+The owner left the blob's design decisions to the contributor (2026-12-03, on the plan's pull request). Settled:
+
+- The blob is the first antagonist of group 4.
+- **Q1:** the overmind sees through the ghost's orbit camera around its eye, ceilings off, with F5 for first person. The server sends only what tg's eye would see.
+- **Q2:** the eye is a capsule flown by the server, like the AI eye, at the ghost's 7 tiles a second. tg's `Move` rules apply: before placement it goes anywhere on station ground; after placement it must stay next to a blob.
+- **Q3:** clicks are as in section 3. The radial lists tg's screentip labels.
+- **Q4:** node, factory and resource blobs are built on the eye's own tile, as in tg, marked by tg's `marker` sprite lying flat.
+- **Q5:** movement is exactly tg's: a blob tile is dense, never blocks sight, and blob creatures pass it. The look is the blob carpet (slice B2). Until then, slice B1 shows tg's sprites as fixed-frame billboards.
+- **Q6:** the crew see the blob as tg shows it. There is no grow tween.
+- **Q7:** the stat-panel numbers (blobs to win, the placement timers, rerolls) wait for group 2's stat panel. They are a gap row with the blob, as D142 allows.
+- **Q8:** the victory's area recolour is a gap row.
+- **Protocol:** a slice that changes the wire raises the protocol without a release commit. The owner makes the release after the merge, as with the chat's protocol 105.
 
 ## 1. Scope (tg's numbers)
 

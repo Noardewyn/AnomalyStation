@@ -37,6 +37,8 @@ public sealed class OwnExcludingView : ICollisionView
 
     public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
 
+    public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
+
     public (int Dx, int Dy) TramCarry(int x, int y, int z) => _inner.TramCarry(x, y, z);
 
     public (float Dx, float Dy) TramDrawShift(int x, int y, int z, float phase) => _inner.TramDrawShift(x, y, z, phase);
@@ -83,6 +85,8 @@ internal sealed class OpenCellView : ICollisionView
     public bool OnLift(int x, int y, int z) => _inner.OnLift(x, y, z);
 
     public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
+
+    public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
 
     public (int Dx, int Dy) TramCarry(int x, int y, int z) => _inner.TramCarry(x, y, z);
 

@@ -313,6 +313,8 @@ public static partial class LocomotionSeam
 
         public bool LadderAt(int x, int y, int z) => LocomotionSeam.LadderAt(_world, x, y, z);
 
+        public bool DoorAt(int x, int y, int z) => LocomotionSeam.DoorAt(_world, x, y, z);
+
         public TileEdges EdgesOf(int x, int y, int z) => LocomotionSeam.FacesOf(_world, x, y, z);
 
         public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into)

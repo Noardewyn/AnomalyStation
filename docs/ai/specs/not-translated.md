@@ -112,7 +112,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/modules/mob/login.dm:90` | Login: `reload_huds()` | `mob/Login` | M8-M10 (the atom HUDs) | `modules/mob/login.cs` |
 | `code/modules/mob/login.dm:94` | Login: `add_click_catcher()` | `mob/Login` | M2 (clicks) | `modules/mob/login.cs` |
 | `code/modules/mob/login.dm:129` | Login: `client.set_stat_panel()` | `mob/Login` | M9-M10 (the stat panel) | `modules/mob/login.cs` |
-| `code/modules/mob/login.dm:132` | Login: `client.tgui_panel?.send_player_info()` (`tgui_panel` is not declared) | `mob/Login` | M9 (the chat panel) | `modules/mob/login.cs` |
 | `code/modules/mob/login.dm:147` | Login: the reboot HUD after the round (`SSticker.IsPostgame`, `reboot_hud`) | `mob/Login` | M10 (the round loop) | `modules/mob/login.cs` |
 | `code/game/world.dm:393` | update_status: the BYOND hub status line (`world.status`, `game_state`) | `mob/Login`, `client/New` (the first host) | never (the BYOND hub, rules 13) | `game/world.cs` |
 | `code/datums/achievements/_achievement_data.dm:14` | achievement_data/New: `InitializeData()` once `SSachievements` is initialized (without a database it loads nothing) | `/datum/persistent_client/New` (client/New of a new key) | M10 (achievements; their database part never) | `datums/achievements/_achievement_data.cs` |
@@ -618,7 +617,6 @@ Teleport buttons, the chat links (`Topic`, `observer_view`), the double click (`
 | `code/modules/mob/dead/dead.dm:24`, `:36-77` | the Server Hop verb and its assignment with a cross-server config (`Dm.NotTranslated`) | a cross-server config | after the core version (one server) | `modules/mob/dead/dead.cs` |
 | `code/datums/mind/initialization.dm:13` | `mind_initialize`: the antagonist HUD's alternate appearance (`Dm.Deferred`) | every player's Login | M10 (antagonists) | `datums/mind/initialization.cs` |
 | `code/datums/mind/initialization.dm:24-40` | the AI's and pAI's `mind_initialize` (their job datums; the cyborg's came with silicons SI2) | not declared | silicons SI4, SI6 | `datums/mind/initialization.cs` |
-| `code/datums/mind/_mind.dm:500` | `set_assigned_role`: the chat panel's job info (`Dm.Deferred`) | a role set on a mind with a body | M9 (the tgui chat panel) | `datums/mind/_mind.cs` |
 | `code/datums/mind/_mind.dm`, `antag.dm` (the rest) | the antagonist panel and procs (but `has_antag_datum`), `serialize_list`, `vv_edit_var` (`transfer_to` is translated, M6 slice 5; the memories, `witnessed_death` and `experienced_death` since G4, section 101) | antagonists, reagents | M8-M10 | `datums/mind/*.cs` |
 | `code/modules/mob/dead/observer/observer.dm:984`, `observer/login.dm:18`, `code/modules/mob/mob.dm:1235` (`sync_lighting_plane_cutoff`) | the ghost's lighting cutoff: tg's observer sees the dark at `LIGHTING_CUTOFF_MEDIUM` (the server sets `lighting_cutoff`, the client draws no viewer cutoff), so a ghost in an unlit place is drawn as dark as the place (a presentation gap, D142) | every ghost's view | M9 (the client's per-viewer lighting: night vision, mesons, the ghost's cutoff) | `GameScene`, the light layer |
 

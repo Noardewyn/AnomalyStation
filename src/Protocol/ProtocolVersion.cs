@@ -225,7 +225,9 @@ public static class ProtocolVersion
     /// Version 101, also (DV703): the own motion parameters' handhold flags byte has bit 8, Turn around's ask to turn the own view
     /// (<c>MotionParams.TurnSeq</c>, <c>TurnYaw</c>), a number and a compass yaw after the pulled world id; the radial's Turn around (a
     /// ContextPick) on a standing body.
-    public const ushort Current = 101;
+    /// Version 102 (chat.md section 7.3; docs/ai/specs/protocol.md section 105; MessagesV102.cs): the PlayerInfo message (id 38), tg's chat panel
+    /// "player/set": the own job title, the character's name and the saved characters' names, for the client's text highlights.
+    public const ushort Current = 102;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

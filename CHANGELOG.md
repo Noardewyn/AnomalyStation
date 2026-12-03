@@ -26,6 +26,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Changed
 
 - Settings > Interface: the chat has its own background opacity, down to none; typing in the say bar shows the chat in its window's place.
+- Settings > Chat: tg's text highlights, plus your name and job highlighted automatically.
 - Settings: rows are grouped for easier navigation and a less overwhelming first look; the window remembers which groups were open.
 
 ### Fixed

@@ -19,7 +19,8 @@ public sealed partial class MiniChat : Control
     private Control _clip;
     private RichTextLabel _text;
     private bool _outlined;
-    private readonly List<(ChatEntry Entry, string Plain, int Times)> _drawn = new();
+    private readonly List<(ChatEntry Entry, string Plain, int Times, ChatHighlight Highlight)> _drawn = new();
+    private bool _drawnSinceShown; // false while hidden: the next Show draws afresh, an empty page too
     private readonly List<int> _paragraphs = new(); // the paragraph each drawn message starts at
     private readonly List<float> _tops = new();
 
@@ -69,7 +70,10 @@ public sealed partial class MiniChat : Control
     public void Close()
     {
         Visible = false;
+        _drawnSinceShown = false;
+        _text?.Clear();
         _drawn.Clear();
+        _paragraphs.Clear();
     }
 
     /// <summary>
@@ -113,14 +117,9 @@ public sealed partial class MiniChat : Control
     private void Redraw(IReadOnlyList<ChatEntry> visible, int most)
     {
         int from = Math.Max(0, visible.Count - most);
-        bool same = _drawn.Count == visible.Count - from;
-        for (int i = 0; same && i < _drawn.Count; i++)
-        {
-            ChatEntry entry = visible[from + i];
-            same = _drawn[i].Entry == entry && ReferenceEquals(_drawn[i].Plain, entry.Plain) && _drawn[i].Times == entry.Times;
-        }
-        if (same)
+        if (ChatPlace.MiniUpToDate(_drawnSinceShown, _drawn, visible, from))
             return;
+        _drawnSinceShown = true;
         _text.Clear();
         _drawn.Clear();
         _paragraphs.Clear();
@@ -133,7 +132,7 @@ public sealed partial class MiniChat : Control
             _paragraphs.Add(paragraphs);
             ChatWindow.AppendEntry(_text, entry);
             paragraphs = _text.GetParagraphCount();
-            _drawn.Add((entry, entry.Plain, entry.Times));
+            _drawn.Add((entry, entry.Plain, entry.Times, entry.Highlight));
         }
     }
 }

@@ -404,6 +404,8 @@ public partial class GameScene : Node3D
         ui.AddChild(_optionsPanel);
         _optionsPanel.Bind(_options, new WindowChrome(_optionsPanel, "settings", _options, SaveOptions));
         _optionsPanel.Changed += OnOptionsChanged;
+        _optionsPanel.PlayerInfo = () => _feed?.PlayerInfo; // chat.md 7.3: the character filter's names and the automatic entry's words
+        _optionsPanel.HighlightsApplied += RehighlightChat;
         InterfaceThemes.Current = _options.Theme; // DV740: the saved theme, for every surface that follows it
         ApplyDevUiScale();
         BuildInteractionUi(ui, textures);
@@ -1235,6 +1237,7 @@ public partial class GameScene : Node3D
         _crosshair.SetScale(_options.CrosshairScalePercent / 100f);
         _session.Options.HeadBob = _options.HeadBob;
         ApplyPlayAudio();
+        ForgetHighlighter(); // chat.md 7.3: new lines take the new highlight settings
         SaveOptions();
     }
 
@@ -1617,7 +1620,10 @@ public partial class GameScene : Node3D
         string styled = HtmlText.ToPlain(text.Html, links, spans);
         // D184: tg's boxed message (a scan) whole in its box, as is the dev command analyze's reply
         ChatBox? box = where == TextDestination.Analyzer ? ChatBox.Plain : ChatBox.Of(text.Html, text.Type);
-        ChatFeed.Line feedLine = _chat.Add(styled, App.NowSeconds, links, spans, box);
+        ChatHighlight highlight = HighlightNew(styled, text.Html, quiet: entry == null); // chat.md 7.3
+        if (entry != null)
+            entry.Highlight = highlight;
+        ChatFeed.Line feedLine = _chat.Add(styled, App.NowSeconds, links, spans, box, highlight);
         TranslateChat(entry, feedLine); // D319
         PingOoc(entry);
         _lastServerText = ServerTextLog.OneLine(plain);

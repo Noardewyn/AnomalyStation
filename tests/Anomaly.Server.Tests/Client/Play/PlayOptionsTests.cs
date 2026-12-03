@@ -309,7 +309,7 @@ public class PlayOptionsTests
     [Fact]
     public void TheWindowOpacityIsHalfByDefaultAndSaved()
     {
-        // the owner (2026-10-29): the tgui windows' backgrounds, 50 % by default
+        // the tgui windows' backgrounds, 50 % by default
         var options = new PlayOptions();
         Assert.Equal(0.5f, options.WindowOpacity);
         options.WindowOpacityPercent = 80;

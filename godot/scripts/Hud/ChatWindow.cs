@@ -570,10 +570,36 @@ public sealed partial class ChatWindow : Control
     }
 
     /// <summary>One line of the log into <paramref name="label"/> (the window's log, or the chat lines over the view while the say bar is open, chat.md
-    /// 7.2): its text in its styles and links, then tg's badge when it was repeated.</summary>
+    /// 7.2): its text in its styles and links, then tg's badge when it was repeated; chat.md 7.3: its highlights over its styles, and a highlighted
+    /// whole line in tg's ChatMessage--highlighted (a bar of the colour at its left on a faint background of it).</summary>
     internal static void AppendEntry(RichTextLabel label, ChatEntry entry)
     {
         string text = entry.Plain;
+        IReadOnlyList<ChatSpan> spans = entry.Highlight != null ? ChatHighlighter.Apply(entry.Spans, text.Length, entry.Highlight) : entry.Spans;
+        uint whole = entry.Highlight?.Whole ?? 0;
+        if (whole != 0)
+        {
+            label.PushTable(2);
+            label.SetTableColumnExpand(0, false);
+            label.SetTableColumnExpand(1, true, 1, false);
+            label.PushCell();
+            label.SetCellRowBackgroundColor(ToColor(whole | 0xFF), ToColor(whole | 0xFF));
+            label.SetCellPadding(new Rect2(1, 0, 1, 0));
+            label.Pop();
+            label.PushCell();
+            label.SetCellRowBackgroundColor(ToColor(ChatHighlighter.WholeBack(whole)), ToColor(ChatHighlighter.WholeBack(whole)));
+            label.SetCellPadding(new Rect2(LogFontSize * 0.5f, 0, 0, 0));
+        }
+        AppendBody(label, entry, text, spans);
+        if (whole != 0)
+        {
+            label.Pop();
+            label.Pop();
+        }
+    }
+
+    private static void AppendBody(RichTextLabel label, ChatEntry entry, string text, IReadOnlyList<ChatSpan> spans)
+    {
         if (entry.Box is ChatBox box)
         {
             // D184: a boxed message, a framed block of the log's width in its box's colours: a cell in the border's colour whose padding
@@ -590,14 +616,14 @@ public sealed partial class ChatWindow : Control
             label.PushCell();
             label.SetCellRowBackgroundColor(ToColor(box.Bg), ToColor(box.Bg));
             label.SetCellPadding(new Rect2(LogFontSize * 0.75f, LogFontSize * 0.5f, LogFontSize * 0.75f, LogFontSize * 0.5f));
-            ChatText.Append(label, text, entry.Spans, entry.Links, LogFontSize);
+            ChatText.Append(label, text, spans, entry.Links, LogFontSize);
             label.Pop();
             label.Pop();
             label.Pop();
             label.Pop();
         }
         else
-            ChatText.Append(label, text, entry.Spans, entry.Links, LogFontSize);
+            ChatText.Append(label, text, spans, entry.Links, LogFontSize);
         if (entry.Times > 1)
         {
             // tg's Chat__badge: "x" and the count, white on red

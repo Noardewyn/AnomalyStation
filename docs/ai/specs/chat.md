@@ -103,10 +103,12 @@ of one side of the screen" in SS13 and SS14, which "feels weird in first person 
   (comma-separated; `/.../` is a regular expression), its colour, and tg's options: enabled, highlight the whole
   message, match whole words, match case, play a sound (tg's highlight sounds, its volume), limited to jobs (tg's
   `jobFilter`) and to characters (tg's `characterFilter`). The renderer's rules come with it: radio channel labels are
-  not highlighted, nor messages that are the player's own action ("You put on your helmet."), and tg's warning after
+  not highlighted; the player's own action ("You put on your helmet.") is highlighted but plays no sound, as tg's
+  `isSelfActionMessage` does (corrected after the build: tg silences these, it does not skip them); tg's warning after
   many settings.
-- The settings live where tg puts them, the chat panel's settings (the chat window's own settings view, or Settings >
-  Chat if the window has none), and are saved in the client's options.
+- The settings live where tg puts them, the chat panel's settings; the chat window has no settings view, so they are
+  Settings > Chat ("Text highlights", then "Name and job"), and are saved in the client's options (`highlight.*`
+  lines, at most 32 settings).
 - The server sends tg's `player/set` (`code/modules/tgui_panel/tgui_panel.dm:215` `send_player_info`: the job title,
   the character name, the saved character names) where tg does (`mob/login.dm:132`, `mind/_mind.dm:500`,
   `tgui_panel.dm:89`), as a new message of the protocol (a protocol change: the protocol and game versions are raised
@@ -125,3 +127,12 @@ of one side of the screen" in SS13 and SS14, which "feels weird in first person 
   options' save and load (with the `window_opacity` fallback), and the mini chat's placement.
 - A gameplay test that the server sends the player info on login and on a job change.
 - Screenshots: the chat at 0 %, 50 % and 100 %; the mini chat while typing; highlighted lines.
+
+### 7.5 To tell the owner (the contributor does this; `DECISIONS.md` is not edited by us)
+
+- D290 changes: the chat's backing no longer follows `window_opacity`; it has its own `chat_opacity` (0 to 100 %, in
+  Settings > Interface, starting at the player's `window_opacity`), and the windows' slider is now "Windows opacity".
+- D252 changes: while the say bar is open, the chat window's log stands in the window's place and does not fade; the
+  fading lines are unchanged otherwise.
+- A protocol change: version 102's PlayerInfo (protocol.md section 105), tg's `send_player_info`; a release follows.
+- The automatic "Name and job" highlight is beyond tg (Starlight's), on by default (DV799).

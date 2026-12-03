@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Anomaly.Client.Shared;
 using Anomaly.Protocol;
 
@@ -315,5 +317,31 @@ public class ChatPlaceTests
             Assert.Equal(before, bottom);
         // the lobby has no bottom row: the lines stay where they were
         Assert.Equal(before, ChatPlace.LinesBottom(metrics, lines, bottomRow: false));
+    }
+
+    // chat.md 7.2: the say bar's lines are drawn afresh each time they show, so a page emptied or changed while they were hidden shows as it is now
+    [Fact]
+    public void TheSayBarsLinesNeverKeepWhatAnEmptiedPageNoLongerHas()
+    {
+        var log = new ChatLog();
+        log.Add(ChatLog.TypeLocalChat, "<span class='game say'>Bob says, \"hi\"</span>", 1);
+        log.Add(ChatLog.TypeLocalChat, "<span class='game say'>Bob says, \"bye\"</span>", 2);
+        var drawn = log.Visible.Select(e => (e, e.Plain, e.Times, e.Highlight)).ToList();
+        Assert.True(ChatPlace.MiniUpToDate(true, drawn, log.Visible, 0)); // shown and unchanged: no redraw
+        Assert.False(ChatPlace.MiniUpToDate(false, drawn, log.Visible, 0)); // shown again after being hidden: drawn afresh
+
+        // hidden, then the window switched to an empty tab: the next showing draws the empty page, not the old lines
+        var none = new List<(ChatEntry, string, int, ChatHighlight)>();
+        log.ChangePage(log.Pages.First(p => p.Name == "Dead"));
+        Assert.Empty(log.Visible);
+        Assert.False(ChatPlace.MiniUpToDate(false, none, log.Visible, 0));
+        Assert.True(ChatPlace.MiniUpToDate(true, none, log.Visible, 0)); // once drawn (empty), nothing more to do
+
+        // a line highlighted again ("Apply now") is drawn again
+        log.ChangePage(log.Pages[0]);
+        drawn = log.Visible.Select(e => (e, e.Plain, e.Times, e.Highlight)).ToList();
+        log.Visible[1].Highlight = new ChatHighlight { Marks = new[] { new HighlightMark(0, 3, 0xFFDD44FF) } };
+        Assert.False(ChatPlace.MiniUpToDate(true, drawn, log.Visible, 0));
+        Assert.False(ChatPlace.MiniUpToDate(true, drawn.Take(1).ToList(), log.Visible, 0)); // a new line came
     }
 }

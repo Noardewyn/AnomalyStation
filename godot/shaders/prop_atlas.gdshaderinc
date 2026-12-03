@@ -80,7 +80,7 @@ void vertex() {
 		bool glass = UV2.y < -8.0;
 		float steps = glass ? floor((-UV2.y + 8.0) / 16.0) : 0.0;
 		vec2 slide = vec2(UV2.x, UV2.y + 16.0 * steps);
-		// Shutters with their twin straight above (MapRenderer.PodDoorStacked, the flag in z) rise by the whole wall: no lip hangs halfway up a two-level window.
+		// A shutter sheet flagged in z (MapRenderer.WrapBlock: the side, top and bottom sheets of a window block) rises by the whole wall and leaves no lip.
 		if (INSTANCE_CUSTOM.z > 0.5 && slide.x == 0.0 && slide.y > 0.0) {
 			slide.y = wall_height;
 		}

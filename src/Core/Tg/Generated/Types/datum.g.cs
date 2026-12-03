@@ -46965,30 +46965,26 @@ public partial class datum_language_menu
     public datum_language_holder language_holder; // tg: code/modules/language/_language_menu.dm:2
 }
 
-// tg: code/modules/library/admin_only.dm:278 (the var block of a hand-written class)
+// tg: code/modules/library/admin_only.dm:278 (the vars the hand-written class does not declare)
 [DmPath("/datum/book_history_entry")]
 public partial class datum_book_history_entry
 {
-    public Type id; // tg: code/modules/library/admin_only.dm:278
     public object book; // tg: code/modules/library/admin_only.dm:280
     public object reason; // tg: code/modules/library/admin_only.dm:282
     public object ckey; // tg: code/modules/library/admin_only.dm:284
     public object datetime; // tg: code/modules/library/admin_only.dm:286
-    public Type action; // tg: code/modules/library/admin_only.dm:288
     public object ip_addr; // tg: code/modules/library/admin_only.dm:290
 }
 
-// tg: code/modules/library/admin_only.dm:306 (the var block of a hand-written class)
+// tg: code/modules/library/admin_only.dm:306 (the vars the hand-written class does not declare)
 [DmPath("/datum/admin_book_viewer")]
 public partial class datum_admin_book_viewer
 {
     public datum_weakref owner_ref; // tg: code/modules/library/admin_only.dm:306
     public float view_raw = 0; // tg: code/modules/library/admin_only.dm:308
-    public Type id; // tg: code/modules/library/admin_only.dm:310
     public object author; // tg: code/modules/library/admin_only.dm:312
     public object title; // tg: code/modules/library/admin_only.dm:314
     public object content; // tg: code/modules/library/admin_only.dm:316
-    public Type category; // tg: code/modules/library/admin_only.dm:318
     public object author_ckey; // tg: code/modules/library/admin_only.dm:320
     public object creation_time; // tg: code/modules/library/admin_only.dm:322
     public object deleted; // tg: code/modules/library/admin_only.dm:324

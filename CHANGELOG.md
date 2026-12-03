@@ -9,8 +9,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Library uploads last across rounds, wanted posters show the person's photo, and the violin, sax and other MIDI instruments are heard.
 - Drags onto yourself in the radial (open a bag, fold a wheelchair), raptor taming's arrows and hearts on the HUD, and the psyker's echo sight.
-- The radial offers tg's drags onto yourself: open a bag, take a watertank off your back, fold a wheelchair, open a pet's strip menu.
 - Carry a grabbed, lying crewmate over your shoulders or ride piggyback on your grabber (Carry and Piggyback on the radial); the view rides along.
 - Sleepers: shut a patient inside and inject chems from its window; the syndicate, old and party pods come too, and an emag scrambles the buttons.
 - Trash bags scoop up a whole pile, blocked shots flash, the tram's slam breaks floors, slips drop held items, sheets or cable mend robotic limbs.

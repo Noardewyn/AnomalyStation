@@ -86743,20 +86743,20 @@ proc	/obj/machinery/computer/libraryconsole	convert_ambiguous_input	code/modules
 proc	/obj/machinery/computer/libraryconsole	update_db_info	code/modules/library/lib_machines.dm:170		yes	full	proc root
 proc	/obj/machinery/computer/libraryconsole	has_anything_changed	code/modules/library/lib_machines.dm:187		yes	full	proc root
 proc	/obj/machinery/computer/libraryconsole	hash_search_info	code/modules/library/lib_machines.dm:192		yes	full	proc root
-proc	/obj/machinery/computer/libraryconsole	update_page_contents	code/modules/library/lib_machines.dm:195		yes	partial	proc root
-proc	/obj/machinery/computer/libraryconsole	update_page_count	code/modules/library/lib_machines.dm:227		yes	skeleton	proc root
+proc	/obj/machinery/computer/libraryconsole	update_page_contents	code/modules/library/lib_machines.dm:195		yes	full	proc root
+proc	/obj/machinery/computer/libraryconsole	update_page_count	code/modules/library/lib_machines.dm:227		yes	full	proc root
 type	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	/obj/machinery/computer/libraryconsole	code/modules/library/admin_only.dm:6	live	obj_machinery_computer_libraryconsole_admin_only_do_not_map_in_you_fucker	1	0
 proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	can_db_request	code/modules/library/admin_only.dm:17		yes	full	proc
 proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	hash_search_info	code/modules/library/admin_only.dm:22		yes	full	proc
-proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	update_page_contents	code/modules/library/admin_only.dm:26		yes	partial	proc
-proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	update_page_count	code/modules/library/admin_only.dm:61		yes	skeleton	proc
+proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	update_page_contents	code/modules/library/admin_only.dm:26		yes	full	proc
+proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	update_page_count	code/modules/library/admin_only.dm:61		yes	full	proc
 proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	ui_status	code/modules/library/admin_only.dm:83	user,state	yes	full	proc
 proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	ui_act	code/modules/library/admin_only.dm:91	action,params,ui	yes	full	proc
 proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	ui_data	code/modules/library/admin_only.dm:138	user	yes	full	proc
-proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	view_book	code/modules/library/admin_only.dm:150	id,show_to	yes	partial	proc root
-proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	get_book_history	code/modules/library/admin_only.dm:181	id	yes	partial	proc root
-proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	hide_book	code/modules/library/admin_only.dm:206	id,reason,admin	yes	partial	proc root
-proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	unhide_book	code/modules/library/admin_only.dm:241	id,reason,admin	yes	partial	proc root
+proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	view_book	code/modules/library/admin_only.dm:150	id,show_to	yes	full	proc root
+proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	get_book_history	code/modules/library/admin_only.dm:181	id	yes	full	proc root
+proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	hide_book	code/modules/library/admin_only.dm:206	id,reason,admin	yes	full	proc root
+proc	/obj/machinery/computer/libraryconsole/admin_only_do_not_map_in_you_fucker	unhide_book	code/modules/library/admin_only.dm:241	id,reason,admin	yes	full	proc root
 type	/obj/machinery/computer/libraryconsole/bookmanagement	/obj/machinery/computer/libraryconsole	code/modules/library/lib_machines.dm:278	live	obj_machinery_computer_libraryconsole_bookmanagement	1	1
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	Initialize	code/modules/library/lib_machines.dm:319	mapload	yes	full	proc
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	ui_static_data	code/modules/library/lib_machines.dm:324	user	yes	full	proc
@@ -86772,11 +86772,11 @@ proc	/obj/machinery/computer/libraryconsole/bookmanagement	inventory_update	code
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	checkout_update	code/modules/library/lib_machines.dm:578		yes	full	proc root
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	print_forbidden_lore	code/modules/library/lib_machines.dm:582	user	yes	full	proc root
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	shun_the_corp	code/modules/library/lib_machines.dm:591	user	yes	full	proc root
-proc	/obj/machinery/computer/libraryconsole/bookmanagement	upload_from_scanner	code/modules/library/lib_machines.dm:595	upload_category	yes	partial	proc root
+proc	/obj/machinery/computer/libraryconsole/bookmanagement	upload_from_scanner	code/modules/library/lib_machines.dm:595	upload_category	yes	full	proc root
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	attempt_print	code/modules/library/lib_machines.dm:633	call_after	yes	full	proc root
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	print_bible	code/modules/library/lib_machines.dm:642		yes	full	proc root
 proc	/obj/machinery/computer/libraryconsole/bookmanagement	print_poster	code/modules/library/lib_machines.dm:651	poster_name	yes	full	proc root
-proc	/obj/machinery/computer/libraryconsole/bookmanagement	print_book	code/modules/library/lib_machines.dm:657	id	yes	partial	proc root
+proc	/obj/machinery/computer/libraryconsole/bookmanagement	print_book	code/modules/library/lib_machines.dm:657	id	yes	full	proc root
 type	/obj/machinery/computer/vaultcontroller	/obj/machinery/computer	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:46	inert	obj_machinery_computer_vaultcontroller	0	0
 proc	/obj/machinery/computer/vaultcontroller	process	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:68		no	-	proc
 proc	/obj/machinery/computer/vaultcontroller	update_cable	code/modules/mapfluff/ruins/spaceruin_code/TheDerelict.dm:76		no	-	proc root

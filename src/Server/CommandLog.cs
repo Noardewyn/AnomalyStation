@@ -26,6 +26,7 @@ namespace Anomaly.Server;
 /// wallheight 3 (when not 2)
 /// spreadscale 0.5 (when not 1, tg's: a log without it was written before the setting)
 /// c APPLY_TICK SESSION SEQ KIND EXTRA TEXT
+/// lib TEXT
 /// end TICK
 /// hash HEX
 /// </code>
@@ -36,7 +37,8 @@ namespace Anomaly.Server;
 /// adds <c>aim,menu,element,window,params,overKind,overTarget,overX,overY,overZ,dragTime</c>), or <c>s</c> and <c>type,channel,visible</c>
 /// (version 38: a <see cref="ActionKind.Say"/>, its type and channel as hex UTF-8, <c>-</c> for no channel; the entry is the TEXT), or <c>w</c> (version 97: a Join
 /// of a client that loads the world first, DV597); TEXT is <c>-</c> for none or <c>:</c> followed by
-/// the text with <c>\</c>, newlines and tabs escaped (<c>\\</c>, <c>\n</c>, <c>\r</c>, <c>\t</c>).
+/// the text with <c>\</c>, newlines and tabs escaped (<c>\\</c>, <c>\n</c>, <c>\r</c>, <c>\t</c>). A <c>lib</c> line is an answer of
+/// the library's archive (<see cref="ArchiveAnswers"/>), a TEXT field.
 /// </para>
 /// </summary>
 public sealed class CommandLog
@@ -125,6 +127,21 @@ public sealed class CommandLog
     /// <summary>The applied commands, in application order.</summary>
     public IReadOnlyList<QueuedCommand> Commands => _commands;
 
+    private readonly List<string> _archive = new();
+
+    /// <summary>
+    /// The library archive's answers, in the order the world asked (world input: the archive is the server's database, which a
+    /// replay does not have); each one is JSON, written as a <c>lib</c> line as it is given. A replay answers from them in order.
+    /// </summary>
+    public IReadOnlyList<string> ArchiveAnswers => _archive;
+
+    /// <summary>Appends an answer of the library's archive.</summary>
+    public void AddArchiveAnswer(string json)
+    {
+        _archive.Add(json);
+        _writer?.WriteLine("lib " + EscapeText(json));
+    }
+
     /// <summary>The last tick of the recorded run (null until it ended).</summary>
     public long? EndTick { get; private set; }
 
@@ -205,6 +222,8 @@ public sealed class CommandLog
             _writer.WriteLine(Inv($"realtime {RealtimeStart:R}"));
         foreach (QueuedCommand c in _commands)
             _writer.WriteLine(Line(c));
+        foreach (string answer in _archive)
+            _writer.WriteLine("lib " + EscapeText(answer));
     }
 
     /// <summary>Appends an applied command.</summary>
@@ -245,6 +264,7 @@ public sealed class CommandLog
             Protocol = Protocol, Map = Map, RoundId = RoundId, RealtimeStart = RealtimeStart,
         };
         copy._commands.AddRange(_commands);
+        copy._archive.AddRange(_archive);
         copy.WriteTo(sw);
         if (EndTick.HasValue)
         {
@@ -277,6 +297,7 @@ public sealed class CommandLog
         ulong sounds = 0;
         string round = null;
         var commands = new List<QueuedCommand>();
+        var archive = new List<string>();
         string[] lines = (text ?? "").Split('\n');
         for (int n = 0; n < lines.Length; n++)
         {
@@ -329,6 +350,7 @@ public sealed class CommandLog
                     case "end": end = long.Parse(f[1], CultureInfo.InvariantCulture); break;
                     case "sounds": sounds = ulong.Parse(f[1], NumberStyles.HexNumber, CultureInfo.InvariantCulture); break;
                     case "round": round = f[1]; break;
+                    case "lib": archive.Add(UnescapeText(line.Substring(4))); break;
                     case "hash": hash = ulong.Parse(f[1], NumberStyles.HexNumber, CultureInfo.InvariantCulture); break;
                     case "c":
                         if (f.Length != 7) { error = where + ": a command has 6 fields"; return null; }
@@ -354,6 +376,7 @@ public sealed class CommandLog
             Map = map, SoundsDigest = sounds, RoundId = round, RealtimeStart = realtime,
         };
         log._commands.AddRange(commands);
+        log._archive.AddRange(archive);
         return log;
     }
 

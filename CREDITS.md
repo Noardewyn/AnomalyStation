@@ -28,6 +28,12 @@ Most of the game's logic is translated from [/tg/station](https://github.com/tgs
   `ANOMALY_SKIP_NC=1` leaves them out, as any commercial release must. No sound without a license is shipped: tg's lobby
   tracks `title1.mod`, `title2.ogg` and `title3.ogg`, `music/elevator/robocop-short.ogg`, `announcer/alarm/clownops.ogg`
   and `announcer/alarm/airraid.ogg` are left out.
+- **The legacy instruments' MIDI notes** (the violin, saxophone, recorder, accordion, glockenspiel, xylophone, harmonica
+  and trombone, tg's `sound/runtime/instruments/**/*.mid`) are the one exception: the game plays them as Ogg Vorbis
+  renders committed in `tools/Anomaly.Tools.Sounds/rendered/`, made once with the
+  [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS) 2.0.3 soundfont by S. Christian Collins, whose
+  GeneralUser GS License v2.0 allows its use in music and software, commercial included. The renders keep the tg
+  files' license (CC BY-SA 3.0); the folder's `SOURCE.txt` says how they were made.
 - Content whose license forbids commercial use is not ported: code tg marks as derived from Goonstation
   (CC BY-NC-SA 3.0), and Cards Against Spess (`code/modules/cards/deck/cas.dm`, a parody of Cards Against Humanity
   with CC BY-NC-SA 2.0 card texts).
@@ -58,6 +64,7 @@ Most of the game's logic is translated from [/tg/station](https://github.com/tgs
 | [SQLite](https://sqlite.org/copyright.html) | public domain | server |
 | [rust-g](https://github.com/tgstation/rust-g) 7.0.0 (map generation, rewritten in C#) and the dbpnoise crate | MIT | server |
 | Roslyn (Microsoft.CodeAnalysis), xUnit, Microsoft.NET.Test.Sdk | MIT / Apache-2.0 / MIT | build tools and tests only |
+| [MeltySynth](https://github.com/sinshu/meltysynth) and [OggVorbisEncoder](https://github.com/SteveLillis/.NET-Ogg-Vorbis-Encoder) | MIT | the sound tool's MIDI renders only |
 
 ## Speech and translation models
 

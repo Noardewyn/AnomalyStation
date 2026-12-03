@@ -2608,11 +2608,11 @@ doll's update (`living.dm:843`), `is_guest_key`, the airlock's pAI cable. The de
 Translated: `modules/instruments/` whole (the song datum with its editor, the synthesized and legacy playback, the instrument data and
 keys, the instrument items, the piano and the minimoog, the synthesizer and the headphones), SSinstruments, the spooky element, the
 good music status effect, the instrument item action. BYOND's `fexists` sees tg's sound files through the host's sound index (a legacy
-instrument plays a note whose file exists).
+instrument plays a note whose file exists). The MIDI instruments' notes (the violin, saxophone, recorder, accordion, glockenspiel,
+xylophone, harmonica and trombone, and the spectral doots) play from the sound tool's Ogg renders (leftovers LO29, DV391 retired).
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `instrument_data/hardcoded.dm` (the `mid` instruments), `items.dm:131`, `:159`, `:190` | the MIDI note files of the violin, saxophone, recorder, accordion, glockenspiel, xylophone, harmonica and trombone (and the spectral doots): DV391, silent | playing one of them | Ogg renders (an owner question) | — |
 | `songs/_song.dm:403` | `vv_edit_var` (admin variable editing; `live-partial.txt`) | an admin | M10+ | (generated stub) |
 
 ## 160. Maintenance drones (silicons SI7, D326)
@@ -3283,7 +3283,7 @@ console's board (`computer_circuitboards.dm:470-524`), the hard drive's steal ob
 ## 198. The records consoles (gaps SC2, D333)
 
 Translated whole: `machinery/computer/records/records.dm` and `medical.dm`, `security.dm` (its circuit components since gaps CI3), `computer/warrant.dm`,
-`effects/wanted_poster.dm` (DV498), `datums/records/medical_note.dm`; the record's photos of `datums/records/record.dm` (`get_front_photo`,
+`effects/wanted_poster.dm` (its mugshot blended in since leftovers LO29), `datums/records/medical_note.dm`; the record's photos of `datums/records/record.dm` (`get_front_photo`,
 `get_side_photo`, `recreate_manifest_photos`, `delete_photos`, `get_photo`, `make_photo`, DV497) with the manifest's and the prisoner's
 pictures; the list defines `PHYSICAL_STATUSES`, `MENTAL_STATUSES` and `WANTED_STATUSES`; `STRIP_HTML_FULL` and `strip_html_full`
 (`__DEFINES/text.dm:59`, `__HELPERS/text.dm:48`); the security HUD's photo links and investigate logs (`carbon/human/human.dm:173`, `:295`,
@@ -3293,7 +3293,6 @@ pictures; the list defines `PHYSICAL_STATUSES`, `MENTAL_STATUSES` and `WANTED_ST
 |---|---|---|---|---|
 | `security.dm:228`, `:240`, `:258`, `:265`, `warrant.dm:132`, `carbon/human/human.dm:340`, `:353` | `SSblackbox.ReportCitation`: the database's citation table (comments, translation rules 13) | every crime and citation written, edited or paid | with the database (not planned) | `security.cs`, `warrant.cs`, `human.cs` |
 | `computer/records/records.dm:11` | `isAdminGhostAI`: an admin ghost or AI's view of a console it is not logged in to | an admin observing | with the admin tools | `game/machinery/computer/records/records.cs` |
-| `effects/wanted_poster.dm:71` (DV498) | the mugshot on a hung wanted or missing poster: its overlay's recipe, a dressed human's flat picture shifted and cropped, is longer than a resource (512 bytes, `Limits.MaxResourceBytes`), so the poster shows its paper and header only (the rolled poster is tg's sprite) | hanging a printed poster | the owner's choice: a larger resource cap or flat pictures carried another way | `game/objects/effects/wanted_poster.cs` |
 | `effects/wanted_poster.dm:76-78` | the poster's own `wanted`, `poster_being_set` and `poster_ripped` states (`Insert`): the port's `/icon` holds one state (D104), so the hanging flick of a printed poster shows nothing | hanging or ripping a printed poster | with icon states in the recipes (D104) | `game/objects/effects/wanted_poster.cs` |
 | `modules_ninja.dm:222`, `:232`, `:246` | the space ninja's drain and hack of the security records (live-partial rows of section "Gaps SC2") | a ninja's hacker module on the console | M10+ (antagonists, D333) | (generated stubs) |
 
@@ -3358,11 +3357,11 @@ Translated whole: `game/objects/structures/curtains.dm` (with `assembly/doorcont
 `controllers/subsystem/library.dm` (with `datums/callback.dm`'s `callback_select`, which loads its shelves), `game/objects/structures/displaycase.dm` but its `vv_edit_var` (with `area/areas.dm`'s
 `burglaralert` and `close_and_lock_door`), `showcase.dm`, `mannequin.dm` (with the eyepatch it wears, `glasses/_glasses.dm:194-249`), `tank_holder.dm` (with the tank holder component's
 `try_attach`), `broken_flooring.dm`, `modules/basketball/hoop.dm` and `basketball.dm`, `structures/plaques/_plaques.dm` and
-`static_plaques.dm`. A mapped bookcase leaves an inert book (the space law manual, the granters: no book data before their
+`static_plaques.dm`. The random books' query (`random_books.dm:71-90`) reads the library's archive in the server's database
+(section 245, leftovers LO29). A mapped bookcase leaves an inert book (the space law manual, the granters: no book data before their
 Initialize is translated) out of its area's library list (DV27). DV500 (the windows' pictures), DV501 (the vend-a-tray takes an item); the hoop's emissive digits are DV12's.
 | `structures/displaycase.dm:45` | the display case's `vv_edit_var` (an admin's edit of `showpiece` or `start_showpiece_type` respawns the showpiece): a live-partial row (`docs/ai/specs/live-partial.txt`) | an admin's View Variables edit | M10+ (admin variable editing) | `Generated/LivePartial/obj.g.cs` |
 | `controllers/subsystem/persistence/trophies.dm:78-89` | the trophies kept between rounds: the trophy case's `set_up_trophy` (`displaycase.dm:387`) is translated but nothing calls it, and the cases' recorded trophies are not saved at the round's end | the round start (a holographic trophy from an earlier round) and the round's end | SSpersistence (owner-deferred) | `game/objects/structures/displaycase.cs` |
-| `library/random_books.dm:71-90` | the random books' database query (`SSdbcore`'s `library` table): with no database connection the random shelves stay empty but for tg's error book (`fail_loud`, or 5 %), and the library areas' book lists hold only the mapped books | a random bookcase's load, the library console's random books | M10+ (the database; never SQL itself, rules 13) | `modules/library/random_books.cs` |
 | `modules/basketball/controller.dm`, `basketball_map_loading.dm`, `basketball_teams.dm`, `referee.dm` | the basketball minigame: its controller and lobby (the BasketballPanel window), the stadium maps, the teams' outfits and the referee; the minigame hoop's `team_ckeys` are set by the controller only | a ghost's minigames menu | the minigames (PORT-CHECKLIST 11.3) | `modules/basketball/hoop.cs` |
 
 ## 205. The assemblies (gaps AS1, D333)
@@ -4353,14 +4352,15 @@ scanned, its binding flick and its 4.1 s bind; the borrowbook datum; `library_up
 its book viewer, the LibraryAdmin and AdminBookViewer windows), `book.dm`'s DSM and IDC manuals (the DSMBook and IDCBook windows on tg's
 paginated book), the barcode scanner's book scans, the library console's board and its screwdriver switch, `spells/spell_types/self/forcewall.dm`
 whole (the wizard's forcewall, the cult's shield, the mime's invisible blockade) with the wizard's forcefield of `effects/forcefields.dm`,
-`spells/spell_types/pointed/finger_guns.dm` whole, the emote invocations' `%PRONOUN_` (`spell.dm:372`, the mime's spells are the first to use them), and `SSdbcore`'s `Connect`, `IsConnected` and `Disconnect` up to the SQL pool. tg keeps
-the library's archive in its SQL database (`SSdbcore`); the port has none (D76 keeps the host's own data, D332 keeps persistence out), so
-`Connect` fails as tg's does with SQL off and the consoles take tg's own no-connection paths: the archive's windows show "Unable to
-retrieve book listings", an upload or an archive print says "Connection to Archive has been severed. Aborting.", and the admins' console
-closes its window. The scanner's and the binder's flicks play on their models' working surfaces (`models.json`). Kept as tg has it: the
-news post without a news network says so and goes on into it; the check-out's period is `max(params, 1)`; the admins' window reads an
-`author_ckey` field its console never sends. Left:
-| `lib_machines.dm:200-224`, `:229-243`, `:617-629`, `:663-688`; `admin_only.dm:31-79`, `:156-275` | the archive's SQL: the search and its page count, the upload, the archive's print, and the admins' search, history, view, hide and unhide (`Dm.NotTranslated` behind the failed `Connect`) | a tg database | an owner's question: backing the archive with the host's SQLite (D76, D332) | `modules/library/lib_machines.cs`, `admin_only.cs` |
+`spells/spell_types/pointed/finger_guns.dm` whole, the emote invocations' `%PRONOUN_` (`spell.dm:372`, the mime's spells are the first to use them), and `SSdbcore`'s `Connect`, `IsConnected` and `Disconnect` up to the SQL pool. The archive
+is tg's `library` and `library_action` tables in the server's SQLite database (D76, leftovers LO29), answering tg's queries through
+`LibraryArchiveSeam`: the archive's search and page count, the upload, the archive's print, the admins' search, history, view, hide and
+unhide, and the random books; its answers go into the replay log. A world without the server's database (the Core tests) is tg's with SQL
+off: `Connect` fails and the consoles take tg's own no-connection paths ("Unable to retrieve book listings", "Connection to Archive has
+been severed. Aborting.", the admins' window closing). The scanner's and the binder's flicks play on their models' working surfaces
+(`models.json`). Kept as tg has it: the
+news post without a news network says so and goes on into it; the check-out's period is `max(params, 1)`; the admins' window reads the
+`author_ckey` of the uploader its page query sends. Left:
 | `controllers/subsystem/dbcore.dm:266-301`, `:363`, `:371` | the SQL connection pool (rust-g, rules 13) | `SQL_ENABLED` in the config | never (rules 13) | `controllers/subsystem/dbcore.cs` |
 | `lib_machines.dm:584` | the forbidden lore's cult dagger (`/obj/item/melee/cultblade/dagger`) is inert | an emagged console's lore | the cult (antagonists, D333) | (generated) |
 | Meta's library | the cult's archives in the library (`structures/destructible/cult/item_dispenser/archives/library`) are inert | always | the cult (antagonists, D333) | (generated) |

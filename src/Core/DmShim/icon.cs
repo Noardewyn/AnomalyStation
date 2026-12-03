@@ -255,7 +255,7 @@ public class icon
     }
 
     // The M7 husks slice: a part URI-escapes only what the recipe's syntax needs (% and |; a field inside an operation also ,), which
-    // the client's URI unescaping reads as before; a husk's limb recipe must fit Limits.MaxResourceBytes (512).
+    // the client's URI unescaping reads as before; a recipe must fit Limits.MaxResourceBytes.
     private static string Part(string text) => text.Replace("%", "%25").Replace("|", "%7C");
 
     private static string Field(string text) => Part(text).Replace(",", "%2C");

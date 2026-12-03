@@ -10,9 +10,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The admins' library console (LibraryAdmin) and its book viewer (AdminBookViewer): the archive's moderation, hiding and restoring
-// uploaded books with a logged reason. All of it is tg's SQL library table (SSdbcore): the port connects to no tg database, so the
-// console's window closes at once (ui_status, tg's own no-connection path) and the queries behind a connection are not translated
-// (rules 13). The var blocks are generated.
+// uploaded books with a logged reason. The library and library_action tables are the host's archive (LibraryArchiveSeam, D76),
+// answering tg's queries (rules 13); without an archive the console's window closes at once (ui_status, tg's own no-connection
+// path). The var blocks are generated but the database rows' untyped vars, held here as DM values (the converter typed them as
+// paths).
 
 // tg: code/modules/library/admin_only.dm:5
 public partial class obj_machinery_computer_libraryconsole_admin_only_do_not_map_in_you_fucker : obj_machinery_computer_libraryconsole
@@ -44,21 +45,44 @@ public partial class obj_machinery_computer_libraryconsole_admin_only_do_not_map
             return;
         sending_request = TRUE;
         search_page = clamp(search_page, 0, page_count);
-        // tg: :31-44  the library table's page query with the deleted books and the uploaders' ckeys (SSdbcore.NewQuery, Execute):
-        // SQL is not translated (rules 13), and nothing reaches it without a connection; the rest is tg's failed query
-        Dm.NotTranslated("code/modules/library/admin_only.dm:31", "update_page_contents: the library table's admin page query (SQL)");
+        // tg: :31-44  the library table's page query with the deleted books and the uploaders' ckeys (SELECT id, author, title,
+        // category, ckey, deleted ... ORDER BY id DESC LIMIT :skip, :take): the host's archive
+        List<LibraryBookRow> query_library_list_books = LibraryArchiveSeam.Current?.Search(search_terms(), (int)(BOOKS_PER_PAGE * search_page), (int)BOOKS_PER_PAGE);
         await DmTask.CompletedTask;
         sending_request = FALSE;
         page_content.Cut();
+        if (query_library_list_books == null)
+            return;
+        foreach (LibraryBookRow row in query_library_list_books)
+        {
+            page_content.Add(Dm.list(Dm.list(
+                Dm.kv("id", (float)row.Id),
+                Dm.kv("author", Dm.html_decode(row.Author)),
+                Dm.kv("title", Dm.html_decode(row.Title)),
+                Dm.kv("category", row.Category),
+                Dm.kv("author_ckey", row.Ckey),
+                Dm.kv("deleted", row.Deleted is long deleted ? (float)deleted : null)
+            )));
+        }
     }
+
+    // The admins' terms: tg's admin queries add the uploader's ckey and, with show_deleted, the hidden books (admin_only.dm:29-34).
+    public override LibrarySearch search_terms() => base.search_terms() with { Ckey = Dm.text("[]", ckey), ShowDeleted = Dm.truthy(show_deleted) };
 
     // tg: code/modules/library/admin_only.dm:62
     public override async DmTask update_page_count()
     {
-        // tg: :63-79  the library table's admin count query (SSdbcore.NewQuery, warn_execute): SQL is not translated (rules 13), and
-        // nothing reaches it without a connection; tg returns on a failed query
-        Dm.NotTranslated("code/modules/library/admin_only.dm:64", "update_page_count: the library table's admin count query (SQL)");
+        float bookcount = 0;
+        // tg: :63-72  the library table's admin count query (SELECT COUNT(id) ... with the ckey and show_deleted terms): the host's
+        // archive; tg returns on a failed query
+        long? query_library_count_books = LibraryArchiveSeam.Current?.Count(search_terms());
         await DmTask.CompletedTask;
+        if (query_library_count_books == null)
+            return;
+        bookcount = query_library_count_books.Value;
+
+        page_count = round(MathF.Max(bookcount - 1, 0) / BOOKS_PER_PAGE); //This is just floor()
+        search_page = clamp(search_page, 0, page_count);
     }
 
     // tg: code/modules/library/admin_only.dm:84
@@ -66,7 +90,7 @@ public partial class obj_machinery_computer_libraryconsole_admin_only_do_not_map
     {
         if (!Dm.truthy(check_rights_for(user.client, R_BAN)))
             return UI_CLOSE;
-        if (!Dm.truthy(SSdbcore.Connect()))
+        if (!Dm.truthy(library_archive_connect()))
         {
             can_connect = FALSE;
             return UI_CLOSE;
@@ -158,34 +182,65 @@ public partial class obj_machinery_computer_libraryconsole_admin_only_do_not_map
     // tg: code/modules/library/admin_only.dm:150
     public virtual async DmTask view_book(object id = null, mob show_to = null)
     {
-        if (!Dm.truthy(SSdbcore.Connect()))
+        if (!Dm.truthy(library_archive_connect()))
         {
             can_connect = FALSE;
             message_admins(I18n.T("Failed to establish database connection."));
             return;
         }
 
-        // tg: :156-179  the book's query (SSdbcore.NewQuery, Execute) filling a /datum/admin_book_viewer that opens its window:
-        // SQL is not translated (rules 13), and nothing reaches it without a connection
-        Dm.NotTranslated("code/modules/library/admin_only.dm:156", "view_book: the library table's book query (SQL)");
-        await DmTask.CompletedTask;
+        // tg: :156-159  SELECT * FROM library WHERE id=:id: the host's archive, the hidden books included
+        List<LibraryBookRow> query_library_view = LibraryArchiveSeam.Current?.Find(Dm.text("[]", id), withDeleted: true);
+        if (query_library_view == null)
+            return;
+        foreach (LibraryBookRow row in query_library_view)
+        {
+            datum_admin_book_viewer viewer = Dm.@new<datum_admin_book_viewer>();
+            viewer.set_owner(this);
+            viewer.id = (float)row.Id;
+            viewer.author = row.Author;
+            viewer.title = row.Title;
+            viewer.content = row.Content;
+            viewer.category = row.Category;
+            viewer.author_ckey = row.Ckey;
+            viewer.creation_time = row.Datetime;
+            viewer.deleted = row.Deleted is long deleted ? (float)deleted : null;
+            viewer.creation_round = row.RoundIdCreated is long round_id ? (float)round_id : null;
+            viewer.history = (DmList)await get_book_history(id);
+            await viewer.ui_interact(show_to);
+            break;
+        }
     }
 
     // tg: code/modules/library/admin_only.dm:181
     public virtual async DmTask<object> get_book_history(object id = null)
     {
-        // tg: :182-204  the library_action table's query (SSdbcore.NewQuery, Execute) made /datum/book_history_entry records: SQL is not
-        // translated (rules 13), and nothing reaches it without a connection (the window that asks for it closes, ui_status); a
-        // failed query gives tg's empty list
-        Dm.NotTranslated("code/modules/library/admin_only.dm:182", "get_book_history: the library_action table's query (SQL)");
+        // tg: :182-187  SELECT id, book, reason, ckey, datetime, action, INET_NTOA(ip_addr) FROM library_action WHERE book=:id: the
+        // host's archive; a failed query (or no archive) gives tg's empty list
+        List<LibraryActionRow> query_book_history = LibraryArchiveSeam.Current?.History(Dm.text("[]", id));
         await DmTask.CompletedTask;
-        return Dm.list();
+        if (query_book_history == null)
+            return Dm.list();
+        DmList full_history = Dm.list();
+        foreach (LibraryActionRow row in query_book_history)
+        {
+            datum_book_history_entry history = Dm.@new<datum_book_history_entry>();
+            history.id = (float)row.Id;
+            history.book = (float)row.Book;
+            history.reason = row.Reason;
+            history.ckey = row.Ckey;
+            history.datetime = row.Datetime;
+            history.action = row.Action;
+            history.ip_addr = row.IpAddr;
+            full_history.Add(history);
+        }
+        return full_history;
     }
 
     // tg: code/modules/library/admin_only.dm:206
     public virtual async DmTask hide_book(object id = null, object reason = null, client admin = null)
     {
-        if (!Dm.truthy(SSdbcore.Connect()))
+        if (!Dm.truthy(library_archive_connect()))
         {
             can_connect = FALSE;
             to_chat(admin, span_danger(I18n.T("Failed to establish database connection.")));
@@ -198,16 +253,21 @@ public partial class obj_machinery_computer_libraryconsole_admin_only_do_not_map
             return;
         }
 
-        // tg: :217-239  the UPDATE that hides the book, the library_action log's INSERT (BOOK_ADMIN_DELETE), log_admin_private,
-        // library_updated() and update_db_info(): SQL is not translated (rules 13), and nothing reaches it without a connection
-        Dm.NotTranslated("code/modules/library/admin_only.dm:217", "hide_book: the library table's UPDATE and the library_action log (SQL)");
-        await DmTask.CompletedTask;
+        // tg: :217-237  UPDATE library SET deleted = 1, then the library_action row (BOOK_ADMIN_DELETE): the host's archive
+        if (LibraryArchiveSeam.Current?.SetDeleted(Dm.text("[]", id), true) != true)
+            return;
+        if (LibraryArchiveSeam.Current?.LogAction(Dm.text("[]", id), reason == null ? null : Dm.text("[]", reason), admin.ckey, BOOK_ADMIN_DELETE, admin.address == null ? null : Dm.text("[]", admin.address)) != true)
+            return;
+        string log_reason = Dm.text("([]) hid book #[][]", admin.ckey, id, Dm.truthy(reason) ? Dm.text(": \"[]\"", reason) : "");
+        log_admin_private(log_reason);
+        library_updated();
+        await update_db_info();
     }
 
     // tg: code/modules/library/admin_only.dm:241
     public virtual async DmTask unhide_book(object id = null, object reason = null, client admin = null)
     {
-        if (!Dm.truthy(SSdbcore.Connect()))
+        if (!Dm.truthy(library_archive_connect()))
         {
             can_connect = FALSE;
             to_chat(admin, span_danger(I18n.T("Failed to establish database connection.")));
@@ -220,10 +280,14 @@ public partial class obj_machinery_computer_libraryconsole_admin_only_do_not_map
             return;
         }
 
-        // tg: :252-275  the UPDATE that restores the book, the library_action log's INSERT (BOOK_ADMIN_RESTORE), log_admin_private,
-        // library_updated() and update_db_info(): SQL is not translated (rules 13), and nothing reaches it without a connection
-        Dm.NotTranslated("code/modules/library/admin_only.dm:252", "unhide_book: the library table's UPDATE and the library_action log (SQL)");
-        await DmTask.CompletedTask;
+        // tg: :252-271  UPDATE library SET deleted = NULL, then the library_action row (BOOK_ADMIN_RESTORE): the host's archive
+        if (LibraryArchiveSeam.Current?.SetDeleted(Dm.text("[]", id), false) != true)
+            return;
+        if (LibraryArchiveSeam.Current?.LogAction(Dm.text("[]", id), reason == null ? null : Dm.text("[]", reason), admin.ckey, BOOK_ADMIN_RESTORE, admin.address == null ? null : Dm.text("[]", admin.address)) != true)
+            return;
+        log_admin_private(Dm.text("([]) unhid book #[]", admin.ckey, id));
+        library_updated();
+        await update_db_info();
     }
 }
 
@@ -231,6 +295,10 @@ public partial class obj_machinery_computer_libraryconsole_admin_only_do_not_map
 // tg: code/modules/library/admin_only.dm:277
 public partial class datum_book_history_entry : datum
 {
+    // tg: code/modules/library/admin_only.dm:278, :288  var/id, var/action: a row's values (a number and a text), not paths
+    public object id;
+    public object action;
+
     // tg: code/modules/library/admin_only.dm:292
     public virtual object serialize()
     {
@@ -250,6 +318,10 @@ public partial class datum_book_history_entry : datum
 // tg: code/modules/library/admin_only.dm:305
 public partial class datum_admin_book_viewer : datum
 {
+    // tg: code/modules/library/admin_only.dm:310, :318  var/id, var/category: a row's values (a number and a text), not paths
+    public object id;
+    public object category;
+
     // tg: code/modules/library/admin_only.dm:330
     public virtual void set_owner(obj_machinery_computer_libraryconsole_admin_only_do_not_map_in_you_fucker owner = null)
     {

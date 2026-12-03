@@ -1644,6 +1644,10 @@
 /datum/language_holder/synthetic	spoken_languages	init	code/modules/language/_language_holder.dm:490	{"K":"list","N":0,"L":[{"Key":{"K":"type","N":0,"S":"/datum/language/common"},"Value":{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"atom"}}]}},{"Key":{"K":"type","N":0,"S":"/datum/language/uncommon"},"Value":{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"atom"}}]}},{"Key":{"K":"type","N":0,"S":"/datum/language/machine"},"Value":{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"atom"}}]}}]}
 /datum/language_holder/atom_basic	understood_languages	init	code/modules/language/_language_holder.dm:699	{"K":"list","N":0,"L":[{"Key":{"K":"type","N":0,"S":"/datum/language/common"},"Value":{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"atom"}}]}}]}
 /datum/language_holder/atom_basic	spoken_languages	init	code/modules/language/_language_holder.dm:700	{"K":"list","N":0,"L":[{"Key":{"K":"type","N":0,"S":"/datum/language/common"},"Value":{"K":"list","N":0,"L":[{"Value":{"K":"str","N":0,"S":"atom"}}]}}]}
+/datum/book_history_entry	id	decl	code/modules/library/admin_only.dm:278	{"K":"null","N":0}
+/datum/book_history_entry	action	decl	code/modules/library/admin_only.dm:288	{"K":"null","N":0}
+/datum/admin_book_viewer	id	decl	code/modules/library/admin_only.dm:310	{"K":"null","N":0}
+/datum/admin_book_viewer	category	decl	code/modules/library/admin_only.dm:318	{"K":"null","N":0}
 /datum/log_category	category	decl	code/modules/logging/log_category.dm:4	{"K":"null","N":0}
 /datum/log_category	schema_version	decl	code/modules/logging/log_category.dm:8	{"K":"str","N":0,"S":"0.0.1"}
 /datum/log_category	master_category	decl	code/modules/logging/log_category.dm:11	{"K":"null","N":0}

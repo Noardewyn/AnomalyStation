@@ -190,21 +190,19 @@ public class RecordsSC2Tests
         var structure = c.R.In(() => poster.poster_structure as obj_structure_sign_poster_wanted);
         Assert.NotNull(structure);
         Assert.Equal(("Missing", "Last seen in the bar."), c.R.In(() => (Dm.str(structure.posterHeaderText), Dm.str(structure.desc))));
-        // the paper, with the mugshot and the header's seven letters over it (DV498: overlays, not one blended icon)
-        Assert.Equal("icons/obj/poster_wanted.dmi", c.R.In(() => (structure.icon as icon)?.dm_resource()));
-        var recipes = c.R.In(() => Dm.each(structure.overlays).OfType<IDmAppearance>().Select(a => (a.icon as icon)?.dm_resource() ?? "").ToList());
-        _output.WriteLine("the poster's overlays' recipes: " + string.Join(", ", recipes.Select(x => x.Length)) + " bytes");
-        Assert.Equal(8, recipes.Count);
-        Assert.Contains("bodyparts", recipes[0], StringComparison.Ordinal); // the mugshot: the record's flat picture, shifted and cropped
-        Assert.EndsWith("|102,-5,-2,k,26,29", recipes[0], StringComparison.Ordinal);
-        // DV498: the mugshot's recipe alone is longer than a resource (Limits.MaxResourceBytes), so the client does not draw it yet
-        Assert.True(recipes[0].Length > 512, "the mugshot's recipe: " + recipes[0].Length + " bytes");
-        Assert.All(recipes.Skip(1), letter =>
-        {
-            Assert.StartsWith("iconops:icons/testing/Font_Minimal.dmi|", letter, StringComparison.Ordinal);
-            Assert.True(letter.Length <= 512, "a letter fits a resource (Limits.MaxResourceBytes): " + letter.Length);
-        });
-        Assert.Equal("MISSING", string.Concat(recipes.Skip(1).Select(letter => letter.Split('|')[1])));
+        // the paper with the mugshot and the header's seven letters blended over it, as tg does: one icon, no overlays
+        string recipe = c.R.In(() => (structure.icon as icon)?.dm_resource());
+        _output.WriteLine("the poster's recipe: " + recipe.Length + " bytes");
+        Assert.StartsWith("iconops:icons/obj/poster_wanted.dmi|", recipe, StringComparison.Ordinal);
+        Assert.Equal(0, c.R.In(() => Dm.each(structure.overlays).Count()));
+        int mugshot = recipe.IndexOf("bodyparts", StringComparison.Ordinal); // the mugshot: the record's flat picture, shifted and cropped
+        Assert.True(mugshot > 0, recipe);
+        Assert.Contains("|102,-5,-2,k,26,29", recipe, StringComparison.Ordinal);
+        var letters = recipe.Split('|').Where(part => part.Contains(",i,icons/testing/Font_Minimal.dmi,", StringComparison.Ordinal)).ToList();
+        Assert.Equal("MISSING", string.Concat(letters.Select(letter => letter.Split(',')[5])));
+        Assert.All(letters, letter => Assert.True(recipe.IndexOf(letter, StringComparison.Ordinal) > mugshot, "the letters are blended after the mugshot"));
+        // the whole picture fits one resource, so the client draws it
+        Assert.True(System.Text.Encoding.UTF8.GetByteCount(recipe) <= Anomaly.Protocol.Limits.MaxResourceBytes, "the poster's recipe: " + recipe.Length + " bytes");
 
         // the record keeps the photo it made
         var front = c.R.In(() => c.Record.get_front_photo() as obj_item_photo);

@@ -11,9 +11,9 @@ namespace Anomaly.Core.Tg;
 
 // The whole file: the random manual and get_random_manual (syndicate N2c, D316: a spent language manual turns into a random manual);
 // gaps ST2 (D333): the random book, the random bookcases (fiction with its chuunibyou granter, non-fiction, religion, adult, reference
-// with its random manuals, the wizard's with its cheese granter) and create_random_books. The books come from the library's database,
-// which the port does not have (D76, M10+): as in tg without one, a random bookcase gets no database books and a random book read
-// with none reads the database's apology. The var blocks are generated (D111).
+// with its random manuals, the wizard's with its cheese granter) and create_random_books. The books come from the library's archive,
+// the server's database (LibraryArchiveSeam, D76); a world without one is tg without a database: a random bookcase gets no
+// archive books and a random book read with none may read the database's apology. The var blocks are generated (D111).
 
 // tg: code/modules/library/random_books.dm:1
 public partial class obj_item_book_manual_random : obj_item_book_manual
@@ -104,14 +104,35 @@ public static partial class GlobalProcs
         object dot = Dm.list();
         if (amount < 1)
             return dot;
-        // if (!SSdbcore.Connect()): the port has no database (D76, M10+), so it never connects
-        if (existing_book != null && (Dm.truthy(fail_loud) || prob(5)))
+        if (!Dm.truthy(library_archive_connect()))
         {
-            string error_text = I18n.T("There once was a book from Nantucket<br>But the database failed us, so f*$! it.<br>I tried to be good to you<br>Now this is an I.O.U<br>If you're feeling entitled, well, stuff it!<br><br><font color='gray'>~</font>");
-            existing_book.book_data = Dm.@new<datum_book_info>(I18n.T("Strange Book"), "???", error_text);
+            if (existing_book != null && (Dm.truthy(fail_loud) || prob(5)))
+            {
+                string error_text = I18n.T("There once was a book from Nantucket<br>But the database failed us, so f*$! it.<br>I tried to be good to you<br>Now this is an I.O.U<br>If you're feeling entitled, well, stuff it!<br><br><font color='gray'>~</font>");
+                existing_book.book_data = Dm.@new<datum_book_info>(I18n.T("Strange Book"), "???", error_text);
+            }
+            return dot;
         }
-        // tg: :69-90  the query of the library table's random books (SSdbcore.NewQuery), each made a book named "Book: <title>" with
-        // a random cover: unreachable without the database (M10+)
+        if (category == BOOK_CATEGORY_RANDOM)
+            category = null;
+        // tg: :71-76  the library table's random books (SELECT title, author, content ... ORDER BY rand() LIMIT :limit): the host's archive
+        List<LibraryBookRow> query_get_random_books = LibraryArchiveSeam.Current.RandomBooks(category, (int)amount);
+        if (query_get_random_books != null)
+        {
+            foreach (LibraryBookRow book_deets in query_get_random_books)
+            {
+                obj_item_book to_randomize = existing_book ?? Dm.@new<obj_item_book>(location);
+
+                to_randomize.book_data = Dm.@new<datum_book_info>();
+                datum_book_info data = to_randomize.book_data;
+                data.set_title(book_deets.Title, trusted: TRUE);
+                data.set_author(book_deets.Author, trusted: TRUE);
+                data.set_content(book_deets.Content, trusted: TRUE);
+                to_randomize.name = Dm.text("Book: []", to_randomize.book_data.title);
+                if (existing_book == null)
+                    to_randomize.gen_random_icon_state();
+            }
+        }
         await DmTask.CompletedTask;
         return dot;
     }

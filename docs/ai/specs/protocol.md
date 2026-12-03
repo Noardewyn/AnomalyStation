@@ -491,8 +491,8 @@ default value. An entry with nothing set is the single byte `00`.
 
 ### 5.6 Tables
 
-Three tables per run (public) and per session (private): **resources** (at most 65536 entries, 512 bytes each: file paths and GAGS
-references), **strings** (at most 2^20, 1024 bytes since version 18: icon states, maptext) and **appearances** (at most 2^22). Index 0 is "none" and index 1 the
+Three tables per run (public) and per session (private): **resources** (at most 65536 entries, 8192 bytes each since version 104: file paths, GAGS references and
+icon recipes), **strings** (at most 2^20, 1024 bytes since version 18: icon states, maptext) and **appearances** (at most 2^22). Index 0 is "none" and index 1 the
 first entry. An entry never changes and is never removed. The Snapshot carries the public tables whole and the private tables
 whole (inside the private block); a Delta carries the rows its tick added (4.1, 4.3), so a table grows on the client exactly as on the
 server and a late joiner holds the same table as an early one.
@@ -658,7 +658,7 @@ deterministic, independent of the wall clock and replays exactly from `LoopbackO
 | `ScreenEntry.Group` | 0 to 6 (`HudGroup`) | codec, replica |
 | input seq lead | 1200 frames past the last applied | the host (a forged seq is a strike) |
 | jitter buffer | 4 frames per session (`Limits.MaxJitterBufferFrames`; 3 until the M2 integration) | the host |
-| resource table (public, or one session's private) | 65536 entries, 512 bytes each | codec, replicator |
+| resource table (public, or one session's private) | 65536 entries, 8192 bytes each (512 before version 104) | codec, replicator |
 | string table | 2^20 entries, 1024 bytes each (256 before version 18) | codec, replicator |
 | appearance table | 262144 entries (the Snapshot carries a table whole) | codec, replicator |
 | table entries added in one message | 2^20 (resources, strings and appearances together) | codec |
@@ -3644,3 +3644,15 @@ carrier's facing (`RiderPose`, `EntityLayer`); the own mob with a mount has its 
 instead of stepping from tile to tile with his snapped capsule (DV187). An object host stays the tile's (DV573).
 
 Tests: `Protocol/ProtocolV103MountTests`, `Replication/ReplicatorV2Tests` (server); `Client/Play/RiderPoseTests` (client).
+## 108. Version 104 (DV498 retired: a hung wanted poster's picture)
+
+tg's hung wanted and missing poster (`effects/wanted_poster.dm:51-80`) is one icon: its paper (`poster_wanted.dmi`, the background
+state) with the crew record's front photo shifted and cropped and the header's letters (`Font_Minimal.dmi`, recoloured) blended over
+it. The port sends a blended `/icon` as its recipe (section 34.3), and this one, a dressed human's flat picture and seven letters,
+is a few kilobytes: over the old resource cap of 512 bytes, so the poster drew its paper and header as overlays without the photo
+(DV498). Version 104 raises the cap of a resource to 8192 bytes (`Limits.MaxResourceBytes`) in every table that carries one (the
+Snapshot's public table, a Delta's new resources, the own block's new private resources); nothing else on the wire changes, and the
+poster blends as tg does. A table's decoder still reads a string at a time against the message's bytes, so the larger cap does not
+let a message make a client allocate more than its own length.
+
+Tests: `Protocol/ProtocolV104ResourceTests`, `Integration/WantedPosterGameplayTests` (server); `Gaps/RecordsSC2Tests` (core).

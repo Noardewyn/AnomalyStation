@@ -6,7 +6,7 @@ using Anomaly.Tools.Sounds;
 
 namespace Anomaly.Core.Tests.Tools.Sounds;
 
-/// <summary>tools/Anomaly.Tools.Sounds (M4b): the Ogg header reader, the index over a built clone, non-commercial routing, the incremental copy, the attribution formats.</summary>
+/// <summary>tools/Anomaly.Tools.Sounds (M4b): the Ogg header reader, the index over a built clone, non-commercial routing, the incremental copy, the attribution formats, the MIDI notes' renders.</summary>
 public class SoundToolTests : IDisposable
 {
     private readonly string _root = Path.Combine(Path.GetTempPath(), "anomaly-sounds-" + Guid.NewGuid().ToString("N"));
@@ -48,7 +48,8 @@ public class SoundToolTests : IDisposable
         var output = new StringWriter();
         var errors = new StringWriter();
         string outDir = Path.Combine(_root, name);
-        int code = SoundCopier.Run(new SoundToolOptions(tg, outDir, skipNc), output, errors);
+        // the clone's own render folder (empty unless a test writes one), never the committed renders beside the tool
+        int code = SoundCopier.Run(new SoundToolOptions(tg, outDir, skipNc, Path.Combine(_root, "rendered")), output, errors);
         string indexPath = Path.Combine(outDir, "sound", "index.json");
         JsonElement index = File.Exists(indexPath) ? JsonDocument.Parse(File.ReadAllText(indexPath)).RootElement.Clone() : default;
         return (code, output.ToString(), errors.ToString(), index);
@@ -320,6 +321,99 @@ public class SoundToolTests : IDisposable
         Assert.Equal(both, File.ReadAllText(sourceFile));
     }
 
+    // ---- The MIDI notes' renders ----
+
+    [Fact]
+    public void AMidiNoteIsIndexedUnderItsOwnPathAndPlayedFromItsRender()
+    {
+        string tg = MakeClone();
+        Write(Path.Combine(tg, "sound/b/unrendered.mid"), new byte[] { 1, 2, 3 });
+        byte[] render = OggBuilder.Make(44100, 1, 66150);
+        Write(Path.Combine(_root, "rendered", "sound/b/song.ogg"), render);
+        var run = Run(tg);
+        Assert.Equal(0, run.Code);
+        Assert.Equal("", run.Err);
+        string outDir = Path.Combine(_root, "out");
+
+        // the server's key stays tg's .mid path; the client's file is the render, copied beside it with .ogg
+        JsonElement song = Entry(run.Index, "sound/b/song.mid");
+        Assert.Equal(15.0, song.GetProperty("ds").GetDouble());
+        Assert.Equal((44100, 1), (song.GetProperty("rate").GetInt32(), song.GetProperty("channels").GetInt32()));
+        Assert.Equal("ogg", song.GetProperty("format").GetString());
+        Assert.Equal("sound/b/song.ogg", song.GetProperty("file").GetString());
+        Assert.Equal("sound/b/song.ogg", song.GetProperty("render").GetString());
+        Assert.Equal("CC BY-SA 3.0 (tg README)", song.GetProperty("licence").GetString()); // the .mid's own licence, not the render's
+        Assert.Equal(render, File.ReadAllBytes(Path.Combine(outDir, "sound/b/song.ogg")));
+        Assert.False(Entry(run.Index, "sound/a/one.ogg").TryGetProperty("render", out _));
+
+        // a .mid without a render is skipped and counted, as before
+        Assert.DoesNotContain(run.Index.GetProperty("files").EnumerateArray(), e => e.GetProperty("path").GetString() == "sound/b/unrendered.mid");
+        Assert.Contains(".mid 1", run.Out);
+        Assert.Contains("MIDI notes indexed with their Ogg renders: 1", run.Out);
+    }
+
+    [Fact]
+    public void ARenderIsNeverCopiedOverTgsOwnOgg()
+    {
+        string tg = MakeClone();
+        Write(Path.Combine(tg, "sound/b/three.mid"), new byte[] { 1, 2, 3 });
+        Write(Path.Combine(_root, "rendered", "sound/b/three.ogg"), OggBuilder.Make(44100, 1, 100));
+        var run = Run(tg);
+        Assert.Equal(1, run.Code);
+        Assert.Contains("would overwrite tg's own sound/b/three.ogg", run.Err);
+        Assert.Equal(25.0, Entry(run.Index, "sound/b/three.ogg").GetProperty("ds").GetDouble());
+    }
+
+    [Fact]
+    public void TheEncoderWritesTheSameMonoVorbisNoteEveryTime()
+    {
+        var samples = new float[MidiRenderer.SampleRate / 2];
+        for (int i = 0; i < samples.Length; i++)
+            samples[i] = 0.3f * MathF.Sin(i * 2 * MathF.PI * 440 / MidiRenderer.SampleRate);
+        byte[] a = MidiRenderer.Encode(samples, "sound/runtime/instruments/violin/An4.mid", "Test Bank");
+        byte[] b = MidiRenderer.Encode(samples, "sound/runtime/instruments/violin/An4.mid", "Test Bank");
+        Assert.Equal(a, b); // a rerun leaves the committed renders unchanged
+        OggInfo info = OggInfo.Read(a);
+        Assert.Equal(("ogg", MidiRenderer.SampleRate, 1), (info.Format, info.SampleRate, info.Channels));
+        Assert.InRange(info.Deciseconds, 5.0, 5.5); // the whole half second, and a little silence after it
+        Assert.Contains("sound/runtime/instruments/violin/An4.mid", Encoding.UTF8.GetString(a)); // its comment names its source
+    }
+
+    [Fact]
+    public void AnInstrumentsGainBringsItsMedianNoteToTheTargetUnderThePeakCeiling()
+    {
+        static MidiRenderer.Render Note(float loudness, float peak) => new("n", new float[1], peak, loudness);
+        // the median of 0.01, 0.02, 0.04 is 0.02: three times as loud reaches 0.06
+        Assert.Equal(3f, MidiRenderer.Gain(new[] { Note(0.01f, 0.1f), Note(0.02f, 0.1f), Note(0.04f, 0.2f) }), 3);
+        // a loud peak caps the gain at the ceiling
+        Assert.Equal(MidiRenderer.PeakCeiling / 0.5f, MidiRenderer.Gain(new[] { Note(0.01f, 0.5f) }), 3);
+
+        // the trimmed end fades to silence over 10 ms; the rest takes the gain
+        var samples = Enumerable.Repeat(0.5f, MidiRenderer.FadeSamples * 3).ToArray();
+        float[] done = MidiRenderer.Finish(samples, 0.5f, 1.5f);
+        Assert.Equal(0.75f, done[0], 4);
+        Assert.Equal(0.75f, done[MidiRenderer.FadeSamples * 2 - 1], 4);
+        Assert.True(done[^1] < 0.01f);
+    }
+
+    [Fact]
+    public void TheCommittedRendersAreMonoVorbisNotesOfTgsLegacyInstruments()
+    {
+        string root = SoundToolOptions.DefaultRenderedDirectory();
+        Assert.NotNull(root);
+        string[] renders = Directory.GetFiles(Path.Combine(root, "sound"), "*.ogg", SearchOption.AllDirectories);
+        string[] instruments = renders.Select(r => Path.GetFileName(Path.GetDirectoryName(r))).Distinct().OrderBy(n => n, StringComparer.Ordinal).ToArray();
+        Assert.Equal(new[] { "accordion", "glockenspiel", "harmonica", "recorder", "saxophone", "trombone", "violin", "xylophone" }, instruments);
+        Assert.True(renders.Length > 500, renders.Length + " renders");
+        foreach (string file in renders)
+        {
+            OggInfo info = OggInfo.Read(File.ReadAllBytes(file));
+            Assert.True(info.Format == "ogg" && info.SampleRate == MidiRenderer.SampleRate && info.Channels == 1, file);
+            Assert.True(info.Deciseconds is > 1 and < 100, file + ": " + info.Deciseconds + " ds"); // the xylophone's highest notes are short
+        }
+        Assert.Contains(MidiRenderer.SourceMarker, File.ReadAllText(Path.Combine(root, "SOURCE.txt")));
+    }
+
     // ---- The command line ----
 
     [Fact]
@@ -335,6 +429,12 @@ public class SoundToolTests : IDisposable
         Assert.NotNull(error);
         Assert.False(SoundToolOptions.TryParse(new[] { "--help" }, out _, out error));
         Assert.Null(error);
+
+        // the render mode needs no --out but a soundfont
+        Assert.True(SoundToolOptions.TryParse(new[] { "--tg", "t", "--render-midi", "--soundfont", "gm.sf2", "--rendered=r" }, out SoundToolOptions c, out _));
+        Assert.Equal(new SoundToolOptions("t", null, false, "r", true, "gm.sf2"), c);
+        Assert.False(SoundToolOptions.TryParse(new[] { "--tg", "t", "--render-midi" }, out _, out error));
+        Assert.NotNull(error);
     }
 
     // ---- The attribution formats ----

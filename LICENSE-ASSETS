@@ -10,6 +10,8 @@ Attribution-ShareAlike 3.0 Unported license (CC BY-SA 3.0), whose full text foll
   - godot/assets/ui/      interface images.
   - godot/icon.png        the game's icon.
   - docs/shots/, docs/ai/art/  screenshots and art previews.
+  - tools/Anomaly.Tools.Sounds/rendered/  Ogg renders of /tg/station's MIDI instrument notes (CC BY-SA 3.0, as
+                          tg's), made with the GeneralUser GS soundfont; its SOURCE.txt names the sources.
 
 Not in this repository: tg's icons, sounds and fonts, which the build copies from a tgstation clone into
 godot/assets/tg/. They keep their own licenses (CC BY-SA 3.0 unless indicated otherwise); see CREDITS.md.

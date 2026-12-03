@@ -1208,7 +1208,6 @@ not-translated s157		programs/portrait_printer.dm:83	SITE
 not-translated s158		pai/debug.dm:1	B	2: admin verbs (Make pAI)				
 not-translated s158		pai/card.dm:92	B	2: admin VV				
 not-translated s158		_onclick/hud/pai.dm:9	SITE					
-not-translated s159		instrument_data/hardcoded.dm (the mid instruments), items.dm:131, :159, :190	A	the MIDI instruments' sound (DV391; allowed by D359; a design choice)	midi instruments			LO29
 not-translated s159		songs/_song.dm:403	B	2: admin VV				
 not-translated s160		basic/drone/_drone.dm:213	SITE					
 not-translated s160		basic/drone/drones_as_items.dm:42	SITE					
@@ -1315,7 +1314,6 @@ not-translated s196		mapfluff/ruins/spaceruin_code/oldstation/oldstation_rnd.dm	
 not-translated s196		rdconsole.dm:202, programs/techweb.dm:40	C	DV44: the client's own spritesheets				
 not-translated s198		security.dm:228, :240, :258, :265, warrant.dm:132, carbon/human/human.dm:340, :3	C	SQL: the citation table (rules 13)				
 not-translated s198		computer/records/records.dm:11	B	2: admin ghost AI (isAdminGhostAI)				
-not-translated s198		effects/wanted_poster.dm:71 (DV498)	A	the wanted poster's picture size (DV498; allowed by D359)	wanted poster			LO29
 not-translated s198		effects/wanted_poster.dm:76-78	C	D104: the port's /icon holds one state				
 not-translated s198		modules_ninja.dm:222, :232, :246	B	4: antag: ninja				
 not-translated s201		antagonists/blood_worm/blood_worm_mob.dm:285	B	4: antag: blood worms				
@@ -1331,7 +1329,6 @@ not-translated s202		cards_ids.dm:2162, :2191-2196	B	2: interface: chat icons (i
 not-translated s203		structures/flora.dm:318, :1122 (DV499)	SITE					
 not-translated s203		structures/flora.dm:1144 (DV12)	SITE					
 not-translated s204		controllers/subsystem/persistence/trophies.dm:78-89	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
-not-translated s204		library/random_books.dm:71-90	A	the library archive without tg's SQL table (D332, D356 (3); allowed by D359; a storage choice)	library archive			LO29
 not-translated s204		modules/basketball/controller.dm, basketball_map_loading.dm, basketball_teams.dm	B	2: minigames: basketball				
 not-translated s206		items/granters/magic/ (the wizard's)	B	4: antag: wizard (spellbooks)				
 not-translated s207		crates_lockers/closet_see_inside.dm (the datum whole)	C	presentation: 2D see-inside images; first-person view by design				

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Converts tg's data from the read-only tgstation clone into the forms the client reads, then imports them into Godot:
 #   1. tg's icons and map fonts into the git-ignored godot/assets/tg (tools/Anomaly.Tools.Icons);
-#   2. tg's sounds and their index into godot/assets/tg/sound, when the index is missing (tools/Anomaly.Tools.Sounds);
+#   2. tg's sounds and their index into godot/assets/tg/sound, when the index is missing or older than the MIDI renders (tools/Anomaly.Tools.Sounds);
 #   3. tg's maps through tools/convert-maps.sh, which converts nothing over the checked-in, editor-edited maps/;
 #   4. Godot's headless import of the project (creates godot/.godot).
 # Nothing is built or run here: the builds are `dotnet build`, the client's checks godot/tools/smoke.sh (docs/building.md).
@@ -33,7 +33,8 @@ fi
 echo "== convert tg's icons (tools/Anomaly.Tools.Icons)"
 dotnet run --project "$repo/tools/Anomaly.Tools.Icons" -c Debug -- --tg "$tg" --out "$assets"
 
-if [ ! -f "$assets/sound/index.json" ]; then
+# the copy runs again for an index from before the MIDI notes' renders (tools/Anomaly.Tools.Sounds/rendered), which has no "render"
+if [ ! -f "$assets/sound/index.json" ] || ! grep -q '"render":' "$assets/sound/index.json"; then
     echo "== copy tg's sounds (tools/Anomaly.Tools.Sounds)"
     dotnet run --project "$repo/tools/Anomaly.Tools.Sounds" -c Debug -- --tg "$tg" --out "$assets"
 fi

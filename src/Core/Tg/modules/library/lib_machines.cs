@@ -11,9 +11,10 @@ namespace Anomaly.Core.Tg;
 
 // The library's machines: the visitor console and its archive search (LibraryVisitor), the book management console with its
 // inventory, check-outs, archive, upload, printing and forbidden lore (LibraryConsole), the scanner (LibraryScanner) and the book
-// binder. The archive is tg's SQL library table (SSdbcore): the port connects to no tg database, so SSdbcore.Connect() fails and
-// the consoles take tg's own no-connection paths (the window's "unable to retrieve book listings", the "connection to Archive has
-// been severed" lines); the queries behind a connection are not translated (rules 13). The var blocks are generated.
+// binder. The archive is tg's library table, held by the server's database and reached through LibraryArchiveSeam (D76): its
+// queries are the host's (rules 13), with tg's columns and conditions, and the consoles' searches, uploads and prints are tg's. A
+// world without an archive is tg without a database: the consoles take tg's own no-connection paths (the window's "unable to
+// retrieve book listings", the "connection to Archive has been severed" lines). The var blocks are generated.
 
 /*
  * Library Machines
@@ -49,6 +50,12 @@ public static partial class GlobalProcs
     {
         GLOB.library_table_modified = WRAP_UID(GLOB.library_table_modified + 1);
     }
+
+    /// <summary>
+    /// The library's <c>SSdbcore.Connect()</c>: the archive is the host's (LibraryArchiveSeam), not tg's SQL pool, so a world with
+    /// one is connected; without one, tg's own Connect answers (no database: not connected).
+    /// </summary>
+    public static object library_archive_connect() => LibraryArchiveSeam.Current != null ? TRUE : SSdbcore.Connect();
 }
 
 /*
@@ -222,7 +229,7 @@ public partial class obj_machinery_computer_libraryconsole : obj_machinery_compu
     {
         if (!Dm.truthy(has_anything_changed())) //You're not allowed to make the same search twice, waste of resources
             return;
-        if (!Dm.truthy(SSdbcore.Connect()))
+        if (!Dm.truthy(library_archive_connect()))
         {
             can_connect = FALSE;
             page_count = 0;
@@ -260,21 +267,42 @@ public partial class obj_machinery_computer_libraryconsole : obj_machinery_compu
             return;
         sending_request = TRUE;
         search_page = clamp(search_page, 0, page_count);
-        // tg: :200-212  the library table's page query (SSdbcore.NewQuery, Execute): SQL is not translated (rules 13), and nothing
-        // reaches it without a connection (update_db_info); the rest is tg's failed query
-        Dm.NotTranslated("code/modules/library/lib_machines.dm:200", "update_page_contents: the library table's page query (SQL)");
+        // tg: :200-212  the library table's page query (SELECT author, title, category, id ... ORDER BY id DESC LIMIT :skip, :take):
+        // the host's archive; update_db_info reaches it only when connected
+        List<LibraryBookRow> query_library_list_books = LibraryArchiveSeam.Current?.Search(search_terms(), (int)(BOOKS_PER_PAGE * search_page), (int)BOOKS_PER_PAGE);
         await DmTask.CompletedTask;
         sending_request = FALSE;
         page_content.Cut();
+        if (query_library_list_books == null)
+            return;
+        foreach (LibraryBookRow row in query_library_list_books)
+        {
+            page_content.Add(Dm.list(Dm.list(
+                Dm.kv("author", Dm.html_decode(row.Author)),
+                Dm.kv("title", Dm.html_decode(row.Title)),
+                Dm.kv("category", row.Category),
+                Dm.kv("id", (float)row.Id)
+            )));
+        }
     }
+
+    /// <summary>The console's search fields as the archive's search (lib_machines.dm:200-209's parameters).</summary>
+    public virtual LibrarySearch search_terms()
+        => new LibrarySearch(Dm.text("[]", author), Dm.text("[]", title), Dm.text("[]", category), Dm.truthy(book_id) ? Dm.text("[]", book_id) : null);
 
     // tg: code/modules/library/lib_machines.dm:227
     public virtual async DmTask update_page_count()
     {
-        // tg: :228-243  the library table's count query (SSdbcore.NewQuery, warn_execute): SQL is not translated (rules 13), and
-        // nothing reaches it without a connection (update_db_info); tg returns on a failed query
-        Dm.NotTranslated("code/modules/library/lib_machines.dm:229", "update_page_count: the library table's count query (SQL)");
+        float bookcount = 0;
+        // tg: :228-243  the library table's count query (SELECT COUNT(id) ...): the host's archive; tg returns on a failed query
+        long? query_library_count_books = LibraryArchiveSeam.Current?.Count(search_terms());
         await DmTask.CompletedTask;
+        if (query_library_count_books == null)
+            return;
+        bookcount = query_library_count_books.Value;
+
+        page_count = round(MathF.Max(bookcount - 1, 0) / BOOKS_PER_PAGE); //This is just floor()
+        search_page = clamp(search_page, 0, page_count);
     }
 }
 
@@ -704,7 +732,7 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
             await say(I18n.T("No cached book found. Aborting upload."));
             return;
         }
-        if (!Dm.truthy(SSdbcore.Connect()))
+        if (!Dm.truthy(library_archive_connect()))
         {
             await say(I18n.T("Connection to Archive has been severed. Aborting."));
             return;
@@ -725,9 +753,19 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
             await say(I18n.T("No content detected. Aborting"));
             return;
         }
-        // tg: :616-629  the upload's INSERT into the library table (SSdbcore.NewQuery, Execute), its log, library_updated() and
-        // update_db_info(): SQL is not translated (rules 13), and nothing reaches it without a connection
-        Dm.NotTranslated("code/modules/library/lib_machines.dm:617", "upload_from_scanner: the library table's INSERT (SQL)");
+        string msg = Dm.text("has uploaded the book titled [], [] signs", book.title, length(book.content));
+        // tg: :617-620  the upload's INSERT INTO library (author, title, content, category, ckey, datetime, round_id_created): the host's archive
+        bool query_library_upload = LibraryArchiveSeam.Current?.Upload(Dm.text("[]", book.author), Dm.text("[]", book.title), Dm.text("[]", book.content),
+            Dm.text("[]", upload_category), Dm.text("[]", (usr as mob)?.ckey), GLOB.round_id == null ? null : Dm.text("[]", GLOB.round_id)) == true;
+        if (!query_library_upload)
+        {
+            await say(I18n.T("Database error encountered uploading to Archive"));
+            return;
+        }
+        (usr as mob)?.log_message(msg, LOG_GAME);
+        library_updated();
+        await say(I18n.T("Upload Complete. Uploaded title will be available for printing in a moment"));
+        await update_db_info();
     }
 
     /// Call this proc to attempt a print. It will return false if the print failed, true otherwise, longside some ux
@@ -771,16 +809,41 @@ public partial class obj_machinery_computer_libraryconsole_bookmanagement : obj_
     // tg: code/modules/library/lib_machines.dm:657
     public virtual async DmTask print_book(object id = null)
     {
-        if (!Dm.truthy(SSdbcore.Connect()))
+        if (!Dm.truthy(library_archive_connect()))
         {
             await say(I18n.T("Connection to Archive has been severed. Aborting."));
             can_connect = FALSE;
             return;
         }
 
-        // tg: :663-688  the book's query (SSdbcore.NewQuery, Execute) and the printed book named "Book: <title>" with its author,
-        // content and a random cover: SQL is not translated (rules 13), and nothing reaches it without a connection
-        Dm.NotTranslated("code/modules/library/lib_machines.dm:663", "print_book: the library table's book query (SQL)");
+        // tg: :663-666  SELECT * FROM library WHERE id=:id AND isnull(deleted): the host's archive
+        List<LibraryBookRow> query_library_print = LibraryArchiveSeam.Current?.Find(Dm.text("[]", id), withDeleted: false);
+        if (query_library_print == null)
+        {
+            await say(I18n.T("PRINTER ERROR! Failed to print document (0x0000000F)"));
+            return;
+        }
+
+        foreach (LibraryBookRow row in query_library_print)
+        {
+            string author = row.Author;
+            string title = row.Title;
+            string content = row.Content;
+            if (!QDELETED(this))
+            {
+                obj_item_book printed_book = Dm.@new<obj_item_book>(get_turf(this));
+                printed_book.name = Dm.text("Book: []", title);
+                printed_book.book_data = Dm.@new<datum_book_info>();
+                datum_book_info fill = printed_book.book_data;
+                fill.set_title(title, trusted: TRUE);
+                fill.set_author(author, trusted: TRUE);
+                fill.set_content(content, trusted: TRUE);
+                printed_book.gen_random_icon_state();
+                visible_message(span_notice(I18n.T("[]'s printer hums as it produces a completely bound book. How did it do that?", this)));
+                log_paper(Dm.text("[] has printed \"[]\" (id: []) by [] from a book management console.", key_name(usr), title, id, author));
+            }
+            break;
+        }
     }
 }
 

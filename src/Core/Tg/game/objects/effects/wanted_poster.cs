@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (gaps SC2, D333): the wanted and missing posters the security records console prints, rolled up and hung on a
-// wall with the record's mugshot and the header across their top. The var blocks are generated (D111). DV498: the mugshot and the
-// header's letters are the hung poster's overlays over its paper, not blended into one icon.
+// wall with the record's mugshot and the header across their top. The var blocks are generated (D111).
 
 /*
 	This type poster is of 3 parts: picture, foreground, background
@@ -88,10 +87,9 @@ public partial class obj_structure_sign_poster_wanted : obj_structure_sign_poste
         person_icon.Shift(SOUTH, 7);
         person_icon.Crop(7, 4, 26, 30);
         person_icon.Crop(-5, -2, 26, 29);
-        // DEVIATION(DV498): the_icon.Blend(person_icon, ICON_OVERLAY), and print_across_top's letters below, are the poster's overlays drawn
-        // in the same order over its paper: the client composes an /icon from its recipe (D104), which a resource caps at 512 bytes, and
-        // the mugshot's and seven letters' recipes blended into one overflow it, so the hung poster would draw nothing
-        add_overlay(Dm.image(person_icon));
+        // The client composes the blended /icon from its recipe (D104): the paper, the mugshot (a dressed human's flat picture) and the
+        // header's letters make one recipe of a few kilobytes, which a resource holds (Limits.MaxResourceBytes).
+        the_icon.Blend(person_icon, ICON_OVERLAY);
 
         // Print text on top of poster.
         print_across_top(the_icon, postHeaderText, postHeaderColor);
@@ -125,7 +123,7 @@ public partial class obj_structure_sign_poster_wanted : obj_structure_sign_poste
             letter_icon.Shift(EAST, startX); //16 - (2*n)
             letter_icon.Shift(SOUTH, 2);
             letter_icon.SwapColor(rgb(255, 255, 255), color);
-            add_overlay(Dm.image(letter_icon)); // DEVIATION(DV498): poster_icon.Blend(letter_icon, ICON_OVERLAY), an overlay over the paper
+            poster_icon.Blend(letter_icon, ICON_OVERLAY);
             startX = startX + 4;
         }
     }

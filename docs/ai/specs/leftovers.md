@@ -41,13 +41,13 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 |---|---|---|---|---|---|---|---|
 | `Dm.Deferred` sites | 0 | 222 | 191 | 0 | 0 | 5 | 418 |
 | `live-partial.txt` rows | 0 | 155 | 29 | 0 | 0 | 0 | 184 |
-| `not-translated.md` rows | 9 | 383 | 180 | 0 | 366 | 0 | 938 |
+| `not-translated.md` rows | 6 | 383 | 180 | 0 | 366 | 0 | 935 |
 | inert types of PORT-CHECKLIST rows, D356's items | 0 | 7 | 1 | 0 | 0 | 0 | 8 |
-| All | 9 | 767 | 401 | 0 | 366 | 5 | 1548 |
+| All | 6 | 767 | 401 | 0 | 366 | 5 | 1545 |
 
-Counted after LO1 to LO28 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO29 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO29 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO30 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -85,7 +85,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO26 | The fireman carry and the piggyback (D359) (**done**, section 8) | 7 | 3 h | yes |
 | LO27 | The sleeper (D359, revising D216) (**done**, section 8) | 3 | 3 h | yes |
 | LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself (**done**, section 8) | 4 | 4 h | no |
-| LO29 | The library archive, the MIDI instruments' sound, the wanted poster's picture | 3 | 3 h | yes |
+| LO29 | The library archive, the MIDI instruments' sound, the wanted poster's picture (**done**, section 8) | 3 | 3 h | yes |
 
 About 101 hours in all. LO26 to LO29 are the pieces the owner had deferred, allowed by D359; LO28 and LO29 each wait for an
 owner design choice, proposed in their entries.
@@ -1261,3 +1261,25 @@ hidden while it is on. Outside the files: the echo fullscreen's severity takes t
 `DragOntoSelfTests` (7) and `EcholocationTests` (5), seeds 17601-17612; server `DragOntoSelfGameplayTests` (2),
 `RidingMinigameHudGameplayTests` (2), `EcholocationGameplayTests` (2), `EcholocationFocusWindowTests` (1), seeds 17651-17656; client
 `RidingMinigameHudTests` (5) and `EchoViewTests` (6).
+
+**LO29, the library archive, the MIDI instruments' sound and the wanted poster's picture (2026-12-03).** In three parts, each in the
+form D360 accepted. The library archive: tg's `library` and `library_action` tables are migration 2 of the server's SQLite database
+(`ServerDatabase`, D76), and the library's queries (`lib_machines.dm`'s search, page count, upload and print, `admin_only.dm`'s search,
+view, history, hide and restore, `random_books.dm:71-90`'s random books) answer through a host seam (`LibraryArchiveSeam`,
+`ILibraryArchive`) with tg's columns and conditions; uploads last across rounds, and the replay log records the archive's answers
+(world input, D31). The wanted poster's picture: the hung poster blends the record's mugshot and the header's letters into its paper as
+tg does (`wanted_poster.dm:71`, `:100`), and a resource's cap is 8192 bytes since protocol version 104 (DV498 retired). The MIDI
+instruments: the sound tool's render mode (`--render-midi --soundfont <sf2>`) synthesizes tg's 531 `sound/runtime/instruments/**/*.mid`
+notes once with MeltySynth 2.4.1 (MIT, https://github.com/sinshu/meltysynth) and the GeneralUser GS 2.0.3 soundfont by S. Christian
+Collins (https://github.com/mrbumpy409/GeneralUser-GS, GeneralUser GS License v2.0: use in music and software, commercial included, is
+allowed), and encodes them with OggVorbisEncoder 1.2.2 (MIT, https://github.com/SteveLillis/.NET-Ogg-Vorbis-Encoder) as dry mono
+44.1 kHz Ogg Vorbis, the tail trimmed at -60 dB, one gain per instrument (its median note to the median loudness of tg's own Ogg
+instrument notes, the peak at most -1 dBFS); 5.5 MB of renders are committed in `tools/Anomaly.Tools.Sounds/rendered/` (the soundfont
+is not). The violin's four highest notes (F8, G♭8, G8, C9) have no sample in the soundfont and are resampled from the nearest note
+that sounds. The copy indexes each `.mid` under its own tg path with its render, so the server's `fexists` finds the note
+(`play_legacy.dm`) and the client plays the render; the violin, saxophone, recorder, accordion, glockenspiel, xylophone, harmonica and
+trombone and the spectral instruments' doots are heard (DV391 retired). No row left: the not-translated rows of sections 159, 198 and
+204 closed. Tests: core `LibraryArchiveTests`, `RecordsSC2Tests`, `SoundToolTests` (the renders' index, the encoder, the gain, the
+committed renders); server `LibraryArchiveGameplayTests` (a book uploaded and found after a reboot), `WantedPosterGameplayTests`,
+`ProtocolV104ResourceTests`, `MidiInstrumentGameplayTests` (a violin's notes reach a listener as their `.mid` paths, which his index
+resolves to the renders).

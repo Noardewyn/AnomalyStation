@@ -2,6 +2,7 @@ using System.Linq;
 using System.IO;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Anomaly.Core.Tg;
 
 namespace Anomaly.Tools.Sounds;
@@ -33,7 +34,7 @@ public sealed class SoundIndexEntry
     /// <summary>The attribution file that names the sound (relative to the clone's sound/), null for the default licence.</summary>
     public string Attribution { get; set; }
 
-    /// <summary>"ogg", "mp3", or "wav" for a RIFF/WAVE file that tg names .ogg (Godot's Ogg loader cannot play it).</summary>
+    /// <summary>"ogg" (a .mid's render too), "mp3", or "wav" for a RIFF/WAVE file that tg names .ogg (Godot's Ogg loader cannot play it).</summary>
     public string Format { get; set; }
 
     /// <summary>The size of the file in bytes.</summary>
@@ -44,6 +45,10 @@ public sealed class SoundIndexEntry
 
     /// <summary>The copy's path relative to the output folder (null when absent): <c>sound/machines/airlock/airlock.ogg</c> or <c>sound-nc/...</c>.</summary>
     public string File { get; set; }
+
+    /// <summary>For a .mid: its Ogg render's path below the renders' folder (<see cref="MidiRenderer"/>), which the copy copies; null otherwise.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string Render { get; set; }
 }
 
 /// <summary>
@@ -51,8 +56,9 @@ public sealed class SoundIndexEntry
 /// <c>&lt;out&gt;/sound/&lt;path below sound/&gt;</c> (the tg path <c>sound/x.ogg</c> is the key; the folder mirrors tg's), and
 /// <c>&lt;out&gt;/sound/index.json</c> lists each with length, sample rate, channels and licence. Files under a non-commercial licence
 /// go to <c>&lt;out&gt;/sound-nc/</c> beside a NOTICE (<c>--skip-nc</c> leaves them out and marks them absent). A file whose size and
-/// modification time already match is not rewritten. tg's one .mp3 is copied as it is (the index says <c>mp3</c>); the .mid and
-/// .mod files of tg's sound/ tree are skipped and counted. D344: <see cref="SoundLicences"/> corrects the licence of the files
+/// modification time already match is not rewritten. tg's one .mp3 is copied as it is (the index says <c>mp3</c>). A .mid (a legacy
+/// instrument's note) is indexed under its own tg path with its committed Ogg render (<see cref="MidiRenderer"/>, the renders' folder),
+/// copied to the .mid's path with .ogg; a .mid without a render and the .mod files are skipped and counted. D344: <see cref="SoundLicences"/> corrects the licence of the files
 /// whose source names one tg's text leaves out, and the files with no licence at all are indexed but never copied.
 /// </summary>
 public static class SoundCopier
@@ -72,13 +78,14 @@ public static class SoundCopier
             return 2;
         }
 
+        string renderRoot = options.RenderedDirectory ?? SoundToolOptions.DefaultRenderedDirectory();
         var otherExtensions = new SortedDictionary<string, int>(StringComparer.Ordinal);
         var oggs = new List<string>();
         foreach (string file in Directory.EnumerateFiles(soundRoot, "*", SearchOption.AllDirectories))
         {
             string rel = Path.GetRelativePath(soundRoot, file).Replace('\\', '/');
             string ext = Path.GetExtension(rel).ToLowerInvariant();
-            if (ext == ".ogg" || ext == ".mp3")
+            if (ext == ".ogg" || ext == ".mp3" || (ext == ".mid" && renderRoot != null && File.Exists(RenderOf(renderRoot, rel))))
             {
                 oggs.Add(rel);
                 continue;
@@ -104,9 +111,14 @@ public static class SoundCopier
         long totalBytes = 0, ncBytes = 0;
         foreach (string rel in oggs)
         {
-            string source = Path.Combine(soundRoot, rel);
+            bool midi = Path.GetExtension(rel).Equals(".mid", StringComparison.OrdinalIgnoreCase);
+            // a .mid is played from its render, copied to the .mid's path with .ogg (no tg file has that path: checked below)
+            string source = midi ? RenderOf(renderRoot, rel) : Path.Combine(soundRoot, rel);
+            string copyRel = midi ? Path.ChangeExtension(rel, ".ogg") : rel;
             try
             {
+                if (midi && File.Exists(Path.Combine(soundRoot, copyRel)))
+                    throw new IOException($"the render's copy would overwrite tg's own sound/{copyRel}");
                 byte[] bytes = File.ReadAllBytes(source);
                 OggInfo info = OggInfo.Read(bytes);
                 FileLicence licence = attributions.Of(rel);
@@ -129,7 +141,8 @@ public static class SoundCopier
                     Format = info.Format,
                     Bytes = bytes.Length,
                     Where = where,
-                    File = where == null ? null : where + "/" + rel,
+                    File = where == null ? null : where + "/" + copyRel,
+                    Render = midi ? Path.GetRelativePath(renderRoot, source).Replace('\\', '/') : null,
                 };
                 entries.Add(entry);
                 totalBytes += bytes.Length;
@@ -137,7 +150,7 @@ public static class SoundCopier
                     ncBytes += bytes.Length;
 
                 // The other place may hold a copy from an earlier run (the licence reading changed): remove it.
-                DeleteIfExists(Path.Combine(licence.NonCommercial ? soundOut : ncOut, rel));
+                DeleteIfExists(Path.Combine(licence.NonCommercial ? soundOut : ncOut, copyRel));
                 if (noLicence)
                 {
                     unlicensed++;
@@ -148,7 +161,7 @@ public static class SoundCopier
                     absent++;
                     continue;
                 }
-                string dest = Path.Combine(where == "sound" ? soundOut : ncOut, rel);
+                string dest = Path.Combine(where == "sound" ? soundOut : ncOut, copyRel);
                 if (IsUpToDate(dest, source, bytes.Length))
                 {
                     upToDate++;
@@ -208,6 +221,9 @@ public static class SoundCopier
         return failed == 0 ? 0 : 1;
     }
 
+    /// <summary>The render of tg's <c>sound/&lt;rel&gt;</c> .mid in <paramref name="renderRoot"/>: <c>sound/&lt;rel with .ogg&gt;</c>.</summary>
+    public static string RenderOf(string renderRoot, string rel) => Path.Combine(renderRoot, "sound", Path.ChangeExtension(rel, ".ogg"));
+
     /// <summary>The index file's text: a header line, then one entry per line (stable order, so a rerun changes nothing).</summary>
     public static string WriteIndex(IReadOnlyList<SoundIndexEntry> entries)
     {
@@ -241,7 +257,9 @@ public static class SoundCopier
         output.WriteLine($"  copied {copied}, already up to date {upToDate}, absent (non-commercial, --skip-nc) {absent}, not copied (no licence, D344) {unlicensed}, failed {failed}");
         output.WriteLine("  skipped by extension: " + (otherExtensions.Count == 0
             ? "none"
-            : string.Join(", ", otherExtensions.Select(kv => $"{kv.Key} {kv.Value}"))) + " (only .ogg and .mp3 are copied)");
+            : string.Join(", ", otherExtensions.Select(kv => $"{kv.Key} {kv.Value}"))) + " (only .ogg, .mp3 and the rendered .mid are copied)");
+        int renders = entries.Count(e => e.Render != null);
+        output.WriteLine($"  MIDI notes indexed with their Ogg renders: {renders}");
         output.WriteLine("  licences:");
         foreach (var group in entries.GroupBy(e => e.Licence).OrderByDescending(g => g.Count()).ThenBy(g => g.Key, StringComparer.Ordinal))
         {

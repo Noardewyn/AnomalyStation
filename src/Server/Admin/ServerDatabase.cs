@@ -14,7 +14,7 @@ namespace Anomaly.Server.Admin;
 /// <c>PRAGMA user_version</c>. tg's queries are SQL through rust-g, which is not translated (rules 13): the host runs these in their
 /// place, with tg's columns and conditions. Times are the server's local time as <c>yyyy-MM-dd HH:mm:ss</c> (tg's DATETIME, NOW()).
 /// </summary>
-public sealed class ServerDatabase : IRoundDatabase, IDisposable
+public sealed partial class ServerDatabase : IRoundDatabase, IDisposable
 {
     private readonly SqliteConnection _connection;
     private readonly Func<DateTime> _now;
@@ -76,6 +76,30 @@ public sealed class ServerDatabase : IRoundDatabase, IDisposable
             deleted INTEGER NOT NULL DEFAULT 0,
             deleted_ckey TEXT NULL);
         CREATE INDEX idx_msg_type_ckey_time ON messages (type, targetckey, timestamp, deleted);
+        """,
+        // 2: tg's library and library_action tables (SQL/tgstation_schema.sql:259-293), the library's archive. The category keeps tg's
+        // enum as a check; the action's address is its text (tg stores INET_ATON's number and reads INET_NTOA's text back), null for a
+        // client without one
+        """
+        CREATE TABLE library (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            author TEXT NOT NULL,
+            title TEXT NOT NULL,
+            content TEXT NOT NULL,
+            category TEXT NOT NULL CHECK (category IN ('Any', 'Fiction', 'Non-Fiction', 'Adult', 'Reference', 'Religion')),
+            ckey TEXT NOT NULL DEFAULT 'LEGACY',
+            datetime TEXT NOT NULL,
+            deleted INTEGER NULL,
+            round_id_created INTEGER NULL);
+        CREATE INDEX idx_lib_search ON library (deleted, author, title, category);
+        CREATE TABLE library_action (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            book INTEGER NOT NULL,
+            reason TEXT NULL,
+            ckey TEXT NOT NULL DEFAULT '',
+            datetime TEXT NOT NULL,
+            action TEXT NOT NULL DEFAULT '',
+            ip_addr TEXT NULL);
         """,
     };
 

@@ -234,7 +234,10 @@ public static class ProtocolVersion
     /// byte's bit 64 in a record), the world id of the mob it is buckled to: the client draws a body carried over the shoulders or a piggyback
     /// rider on its carrier at tg's riding offsets, and the rider's own eye rides with the carrier. The posture byte's
     /// <see cref="PostureBits.Buckled"/> is set for a mob buckled to a mob too.
-    public const ushort Current = 103;
+    /// Version 104 (DV498; docs/ai/specs/protocol.md section 108): a resource holds up to 8192 bytes (<see cref="Limits.MaxResourceBytes"/>,
+    /// 512 before), so an icon recipe as long as a hung wanted poster's (its paper, the record's photo and the header's letters blended
+    /// into one icon, as tg does) travels whole.
+    public const ushort Current = 104;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

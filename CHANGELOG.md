@@ -36,6 +36,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Thin windows stacked on two levels join into one pane, with no frame across the line between the levels, as the full-tile windows do.
 - Smoke and steam stay under the ceiling of their room instead of rising through it as a cloud over the roof.
 - Rooms two levels high are lit evenly: the bounced lamp light no longer steps darker at the line between the levels.
+- Burning air is brighter: its flames glow and fill more of the tile, so a fire reads clearly from outside and inside.
 - Shutters closed over a window cover every face of the window block, not just the two faces of their own plane.
 - A space ruin's steam or smoke no longer floats as a cloud in the sky over MetaStation Tall's roof.
 - MetaStation Tall: thin windows go up to the roof, and glass doors have the same thin window above them.

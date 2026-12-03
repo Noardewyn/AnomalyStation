@@ -12,9 +12,10 @@ uniform sampler3D noise_tex : repeat_enable, filter_linear;
 uniform vec3 core_half = vec3(1.0, 1.5, 1.0); // half the tile's air: a box this big has full glow, the rest of the box is the overlap
 uniform float overlap = 0.35; // metres each side: the box reaches this far past its tile, the glow fades over twice this
 uniform float noise_scale = 0.32;
+uniform float hot_boost = 2.5; // the palest bands glow past white, so the bloom marks them as flames from afar and from inside
 uniform float rise = 0.9; // metres a second the flames climb
-uniform float glow = 0.9; // how fast the fire met along the ray brightens to the palest band (per metre of the hottest air)
-uniform float near_fade = 1.2; // metres: air this near the eye glows less, or a fire around the eye would whiten the screen
+uniform float glow = 1.6; // how fast the fire met along the ray brightens to the palest band (per metre of the hottest air)
+uniform float near_fade = 0.8; // metres: air this near the eye glows less, or a fire around the eye would whiten the screen
 
 const int STEPS = 8;
 const float FRAME = 0.1; // tg's fire sprite steps at 10 frames a second
@@ -89,5 +90,6 @@ void fragment() {
 	float v = floor((1.0 - exp(-burn * glow)) * BANDS) / BANDS;
 	if (v <= 0.0)
 		discard;
-	ALBEDO = pow(palette(v) * (0.3 + 0.7 * v) * alpha, vec3(2.2)); // tg's colours are sRGB, ALBEDO is linear
+	ALBEDO = pow(palette(v) * (0.3 + 0.7 * v) * alpha, vec3(2.2)) // tg's colours are sRGB, ALBEDO is linear
+		* (1.0 + hot_boost * v * v);
 }

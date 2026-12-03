@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.20.0-pre-alpha] - 2026-12-03
+
+### Protocol
+
+- Network protocol 102: clients and servers older than 1.20.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - Settings > Interface: themes recolour the HUD, windows and chat, and draw /tg/ sprites across 9 HUD styles, unchanged. Classic is as before.

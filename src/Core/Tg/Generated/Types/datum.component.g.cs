@@ -1647,9 +1647,9 @@ public partial class datum_component_wearertargeting_sitcomlaughter : datum_comp
     }
 }
 
-// tg: code/datums/components/echolocation.dm:3
-[DmPath("/datum/component/echolocation"), DmGeneratedOnly, DmInert]
-public partial class datum_component_echolocation : datum_component
+// tg: code/datums/components/echolocation.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/component/echolocation")]
+public partial class datum_component_echolocation
 {
     public float echo_range = 5; // tg: code/datums/components/echolocation.dm:3
     public float image_expiry_time = 7; // tg: code/datums/components/echolocation.dm:5

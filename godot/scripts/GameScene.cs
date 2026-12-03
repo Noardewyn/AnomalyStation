@@ -113,6 +113,8 @@ public partial class GameScene : Node3D
     private Render.ViewBlurLayer _viewBlur; // protocol version 29: the game plane's blur (tg's eye blur) over the 3D view
     private Render.LookLayer _look; // D298: the colour grade, the grain and the vignette, under every 2D layer
     private Render.OutlinePass _outline; // D298: the edge outlines, under the camera
+    private Render.EcholocationPass _echoPass; // DV900: the echolocation's view, under the camera
+    private readonly Shared.Play.EchoView _echoView = new();
     private Render.MirrorPass _mirrors; // the live mirror's reflection
     private DevConsolePanel _console;
     private MinimapPanel _minimap;
@@ -337,6 +339,8 @@ public partial class GameScene : Node3D
         AddChild(_mirrors);
         _outline = new Render.OutlinePass { Name = "Outline" };
         _rig.Camera.AddChild(_outline);
+        _echoPass = new Render.EcholocationPass { Name = "Echolocation" };
+        _rig.Camera.AddChild(_echoPass);
         Quality.AmbientOcclusion = new Render.AmbientOcclusionPass { Name = "AmbientOcclusion" };
         _rig.Camera.AddChild(Quality.AmbientOcclusion);
         // gaps E2a: the weather of the own level (protocol 84), a haze under the camera and its precipitation around it
@@ -848,6 +852,13 @@ public partial class GameScene : Node3D
         _handsShown = _rig.Mode == CameraMode.FirstPerson && hasOwn && !ghost && !observing && !limp && _scopeZoom < 1.01f;
         _viewBlur.Update(corpse ? null : _feed.Replica);
         _mesonLayer.Update(_feed.Replica, pose.X, pose.Y, (int)pose.Z, hasOwn && ObserverVision.Mesons(vision, ghost, posture), delta);
+        // DV900: the echolocation's view: black but for the pale outlines of what the echo reaches round the eye
+        if (EditorOn || !hasOwn)
+            _echoView.Update(null, 0, 0, 0, now);
+        else
+            _echoView.Update(_feed.Replica, (int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), now);
+        _echoPass.Update(_echoView, _feed.Replica, _entities.Textures, now);
+        _entities.HideImages = _echoView.Active;
         // protocol version 31 (DV81): tg's lighting cutoff lifts the dark (the light grid's floor, light_grid.gdshaderinc)
         (float R, float G, float B) floor = EditorOn ? EditorLightFloor : vision.LightFloor; // (the map editor's own: its dark areas shown lit)
         if (floor != _lightFloor)

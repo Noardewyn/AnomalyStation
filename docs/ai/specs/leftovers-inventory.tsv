@@ -215,7 +215,6 @@ Dm.Deferred	360	code/modules/mining/equipment/mineral_scanner.dm:80	B	3: offstat
 Dm.Deferred	361	code/modules/mining/equipment/miningradio.dm:13	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the radio (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/miningradio.cs:22	
 Dm.Deferred	362	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:117	
 Dm.Deferred	363	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:173	
-Dm.Deferred	365	code/modules/religion/burdened/psyker.dm:20	A	the psyker's echolocation (allowed by D359; a 3D design choice)	echolocation	on_mob_insert: the echolocation component (blindness and the echo images), the first-person view's own decision	src/Core/Tg/modules/religion/burdened/psyker.cs:27	LO28
 Dm.Deferred	366	code/modules/religion/burdened/psyker.dm:403	C	2D field of view: the first-person view is its own FOV (presentation)		spawn_wall: play_fov_effect (presentation)	src/Core/Tg/modules/religion/burdened/psyker.cs:458	
 Dm.Deferred	367	code/modules/bitrunning/antagonists/netguardian.dm:81	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the netguardian's lights (DEVIATION DV12)	src/Core/Tg/modules/bitrunning/antagonists/netguardian.cs:53	
 Dm.Deferred	368	code/modules/bitrunning/antagonists/netguardian.dm:101	C	DV12: emissives are the client's lighting (D24)		Activate: emissive_appearance of the scan (DEVIATION DV12)	src/Core/Tg/modules/bitrunning/antagonists/netguardian.cs:73	
@@ -763,7 +762,6 @@ not-translated s1	line 236	code/game/objects/items/stacks/stack_recipe.dm:67	SIT
 not-translated s1	line 239	code/game/objects/items/weaponry/ranged/flamethrower.dm:243	SITE	the register row of a current Dm.Deferred site				
 not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	3/4: per-type receivers (sleeper inert, others per milestone); DNA scanner, implant chair, pet carrier live				
 not-translated s6		`code/datums/elements/drag_activation.dm`, `code/game/objects/items/pet_carrier.	B	3/4: duplicate of the row above (per-type receivers)				
-not-translated s6		(first person)	A	drags onto oneself in first person (allowed by D359; a design choice)	self drags			LO28
 not-translated s7		`code/game/turfs/closed/wall/misc_walls.dm:22-30`	B	4: antagonists: the cult (D333): the artificer's runed stone wall; the other mineral, cult, bronze, rust and material walls are live (LO6)	mineral walls		mineral_walls.dm; Generated/Types/turf.closed.g.cs	
 not-translated s7		`code/game/turfs/open/floor/reinforced_floor.dm`	SITE	reinforced_floor.dm:203, :205 sites (cult floor glow)				
 not-translated s7		`code/game/turfs/open/_open.dm:647`	B	3: offstation: shuttle construction (shuttle_construction_lattice inert)				
@@ -1456,7 +1454,6 @@ not-translated s235		the fauna's 3D models	C	models: required-models.md (Lavalan
 not-translated s241		game/machinery/experimental_cloner/experimental_cloner_scanner.dm:136	B	4: the experimental cloner (inert)				
 not-translated s241		vehicles/cars/car.dm:27, cars/golfcart/golfcart.dm:207, golfcart_rear.dm:172	B	4: vehicles: cars and golf cart (inert)				
 not-translated s241		antagonists/abductor/machinery/experiment.dm:26, antagonists/fugitive/hunters/hu	B	4: antags: abductors, fugitive hunters				
-not-translated s241		game/objects/structures/crates_lockers/closets.dm:987	A	Climb in's two steps (DV640; allowed by D359)	climb in			LO28
 not-translated s241		species_parts/lizard_bodyparts.dm	C	models: required-models.md (the lizard's 3D body)				
 not-translated s241		modules_supply.dm:192 bump_mine	C	D355 (3): the MOD drill digs as the pickaxe does, no bump dig (DV354)				
 not-translated s236		datums/mapgen/Cavegens/IcemoonCaves.dm, _maps/RandomRuins/IceRuins/ (the lodge, 	B	3: offstation: ice moon (caves and ruins)				
@@ -1553,4 +1550,3 @@ PORT-CHECKLIST/types		/obj/item/reagent_containers/cup/beaker/unholywater	B	4: a
 PORT-CHECKLIST/types		/obj/item/reagent_containers/cup/phylactery (eldritch flask)	B	4: antag: heretic				
 PORT-CHECKLIST/types		/obj/item/food/grown/flower/poppy/blessed	B	4: antag: heretic				
 PORT-CHECKLIST/types		/obj/item/food/pie/cream/magical	B	4: antag: wizard				
-D356 (1)		code/datums/components/riding/riding_minigame.dm:44-61	A	the riding minigame's arrows and hearts for the rider (D356 (1); allowed by D359; a 3D design choice)	riding minigame		datums/components/riding/riding_minigame.cs	LO28

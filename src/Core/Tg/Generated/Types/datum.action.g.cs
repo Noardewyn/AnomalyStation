@@ -121,9 +121,9 @@ public partial class datum_action_personality_commune
     }
 }
 
-// tg: code/datums/components/echolocation.dm:286
-[DmPath("/datum/action/echolocation_focus"), DmGeneratedOnly, DmInert]
-public partial class datum_action_echolocation_focus : datum_action
+// tg: code/datums/components/echolocation.dm:286 (the var block of a hand-written class)
+[DmPath("/datum/action/echolocation_focus")]
+public partial class datum_action_echolocation_focus
 {
     public DmList selected_options; // tg: code/datums/components/echolocation.dm:292
 

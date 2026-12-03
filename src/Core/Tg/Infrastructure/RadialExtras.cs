@@ -33,6 +33,12 @@ public enum RadialExtra : byte
     /// <summary>A human dragged onto oneself: tg's strip menu (<c>/datum/element/strippable</c>'s <c>mouse_drop_onto</c>, M8z slice B, D238).</summary>
     Strip = 6,
 
+    /// <summary>
+    /// DV898: the held or looked-at thing dragged onto oneself where one of tg's receivers of that drag acts (a bag opened, a watertank taken off
+    /// the back, a wheelchair folded, a pet's strip menu; <see cref="OntoSelf"/>), labelled by what it does.
+    /// </summary>
+    OntoSelf = 17,
+
     /// <summary>DV639: oneself into (or onto) the thing whose tg <c>mouse_drop_receive</c> would take him: tg's drag of oneself onto it (an exosuit's <c>mob_try_enter</c>, a netpod's, a scanner's or a chair's <c>close_machine</c>, a disposal bin's <c>stuff_mob_in</c>, the photocopier, a morgue tray; <see cref="atom_movable.dm_climb_in_label"/>).</summary>
     Enter = 7,
 
@@ -109,6 +115,9 @@ public static class RadialExtras
         // DV694: the thing's tg verbs the player could use on it where it is (both wheels)
         foreach (TargetVerb verb in TargetVerbs.For(user, target))
             entries.Add((RadialExtra.Verb, verb.Name));
+        // DEVIATION(DV898): tg's drags of the thing onto the own sprite, which first person never shows (the held thing too)
+        if (user is mob_living dragger && target is atom_movable dragged)
+            entries.AddRange(OntoSelf.Of(dragger, dragged));
         if (user is not mob_living living || target is not atom_movable thing || thing == user || QDELETED(thing) || QDELETED(user)
             || !isturf(thing.loc) || !Dm.truthy(Waiting.NoSleep(thing.Adjacent(user))))
             return entries;

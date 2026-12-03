@@ -7823,14 +7823,14 @@ type	/datum/action/personality_commune	/datum/action	code/datums/actions/mobs/pe
 proc	/datum/action/personality_commune	New	code/datums/actions/mobs/personality_commune.dm:13	Target	yes	full	proc
 proc	/datum/action/personality_commune	Grant	code/datums/actions/mobs/personality_commune.dm:19	grant_to	yes	full	proc
 proc	/datum/action/personality_commune	Trigger	code/datums/actions/mobs/personality_commune.dm:25	clicker,trigger_flags	yes	full	proc
-type	/datum/action/echolocation_focus	/datum/action	code/datums/components/echolocation.dm:286	inert	datum_action_echolocation_focus	0	0
-proc	/datum/action/echolocation_focus	New	code/datums/components/echolocation.dm:294	Target	no	-	proc
-proc	/datum/action/echolocation_focus	update_echocomp	code/datums/components/echolocation.dm:310		no	-	proc root
-proc	/datum/action/echolocation_focus	Trigger	code/datums/components/echolocation.dm:316	clicker,trigger_flags	no	-	proc
-proc	/datum/action/echolocation_focus	ui_status	code/datums/components/echolocation.dm:323	user,state	no	-	proc
-proc	/datum/action/echolocation_focus	ui_interact	code/datums/components/echolocation.dm:326	user,ui	no	-	proc
-proc	/datum/action/echolocation_focus	ui_data	code/datums/components/echolocation.dm:332	user	no	-	proc
-proc	/datum/action/echolocation_focus	ui_act	code/datums/components/echolocation.dm:340	action,params,ui,state	no	-	proc
+type	/datum/action/echolocation_focus	/datum/action	code/datums/components/echolocation.dm:286	live	datum_action_echolocation_focus	1	0
+proc	/datum/action/echolocation_focus	New	code/datums/components/echolocation.dm:294	Target	yes	full	proc
+proc	/datum/action/echolocation_focus	update_echocomp	code/datums/components/echolocation.dm:310		yes	full	proc root
+proc	/datum/action/echolocation_focus	Trigger	code/datums/components/echolocation.dm:316	clicker,trigger_flags	yes	full	proc
+proc	/datum/action/echolocation_focus	ui_status	code/datums/components/echolocation.dm:323	user,state	yes	full	proc
+proc	/datum/action/echolocation_focus	ui_interact	code/datums/components/echolocation.dm:326	user,ui	yes	full	proc
+proc	/datum/action/echolocation_focus	ui_data	code/datums/components/echolocation.dm:332	user	yes	full	proc
+proc	/datum/action/echolocation_focus	ui_act	code/datums/components/echolocation.dm:340	action,params,ui,state	yes	full	proc
 type	/datum/action/swap_arts	/datum/action	code/datums/martial/_action.dm:2	live	datum_action_swap_arts	1	0
 proc	/datum/action/swap_arts	Destroy	code/datums/martial/_action.dm:10		yes	full	proc
 proc	/datum/action/swap_arts	New	code/datums/martial/_action.dm:14	Target,starting_style	yes	full	proc
@@ -18460,15 +18460,15 @@ type	/datum/component/wearertargeting/sitcomlaughter	/datum/component/wearertarg
 proc	/datum/component/wearertargeting/sitcomlaughter	Initialize	code/datums/components/sitcomlaughter.dm:17	post_comedy_callback,laugh_delay	no	-	proc
 proc	/datum/component/wearertargeting/sitcomlaughter	Destroy	code/datums/components/sitcomlaughter.dm:25	force	no	-	proc
 proc	/datum/component/wearertargeting/sitcomlaughter	EngageInComedy	code/datums/components/sitcomlaughter.dm:30	source	no	-	proc root
-type	/datum/component/echolocation	/datum/component	code/datums/components/echolocation.dm:3	inert	datum_component_echolocation	0	0
-proc	/datum/component/echolocation	Initialize	code/datums/components/echolocation.dm:38	echo_range,image_expiry_time,fade_in_time,fade_out_time,echo_icon	no	-	proc
-proc	/datum/component/echolocation	Destroy	code/datums/components/echolocation.dm:101	force	no	-	proc
-proc	/datum/component/echolocation	deafness_check	code/datums/components/echolocation.dm:128		no	-	proc root
-proc	/datum/component/echolocation	hud_created	code/datums/components/echolocation.dm:137		no	-	proc root
-proc	/datum/component/echolocation	process	code/datums/components/echolocation.dm:146		no	-	proc
-proc	/datum/component/echolocation	echolocate	code/datums/components/echolocation.dm:153		no	-	proc root
-proc	/datum/component/echolocation	fade_images	code/datums/components/echolocation.dm:254	from_time	no	-	proc root
-proc	/datum/component/echolocation	cleanup_images	code/datums/components/echolocation.dm:264	from_time	no	-	proc root
+type	/datum/component/echolocation	/datum/component	code/datums/components/echolocation.dm:3	live	datum_component_echolocation	1	0
+proc	/datum/component/echolocation	Initialize	code/datums/components/echolocation.dm:38	echo_range,image_expiry_time,fade_in_time,fade_out_time,echo_icon	yes	full	proc
+proc	/datum/component/echolocation	Destroy	code/datums/components/echolocation.dm:101	force	yes	full	proc
+proc	/datum/component/echolocation	deafness_check	code/datums/components/echolocation.dm:128		yes	full	proc root
+proc	/datum/component/echolocation	hud_created	code/datums/components/echolocation.dm:137		yes	full	proc root
+proc	/datum/component/echolocation	process	code/datums/components/echolocation.dm:146		yes	full	proc
+proc	/datum/component/echolocation	echolocate	code/datums/components/echolocation.dm:153		yes	full	proc root
+proc	/datum/component/echolocation	fade_images	code/datums/components/echolocation.dm:254	from_time	yes	full	proc root
+proc	/datum/component/echolocation	cleanup_images	code/datums/components/echolocation.dm:264	from_time	yes	full	proc root
 type	/datum/component/edit_complainer	/datum/component	code/datums/components/edit_complainer.dm:3	live	datum_component_edit_complainer	1	0
 proc	/datum/component/edit_complainer	Initialize	code/datums/components/edit_complainer.dm:5	text	yes	full	proc
 proc	/datum/component/edit_complainer	var_edit_react	code/datums/components/edit_complainer.dm:21	source,arguments	yes	full	proc root
@@ -50499,9 +50499,9 @@ type	/atom/movable/screen/fullscreen/lighting_backdrop/unlit	/atom/movable/scree
 type	/atom/movable/screen/fullscreen/see_through_darkness	/atom/movable/screen/fullscreen	code/_onclick/hud/screen_objects/fullscreen.dm:246	live	atom_movable_screen_fullscreen_see_through_darkness	0	0
 type	/atom/movable/screen/fullscreen/static_vision	/atom/movable/screen/fullscreen	code/_onclick/hud/screen_objects/fullscreen.dm:253	live	atom_movable_screen_fullscreen_static_vision	0	0
 type	/atom/movable/screen/fullscreen/static_vision/cyborg	/atom/movable/screen/fullscreen/static_vision	code/_onclick/hud/screen_objects/fullscreen.dm:260	live	atom_movable_screen_fullscreen_static_vision_cyborg	0	0
-type	/atom/movable/screen/fullscreen/echo	/atom/movable/screen/fullscreen	code/datums/components/echolocation.dm:271	inert	atom_movable_screen_fullscreen_echo	0	0
-proc	/atom/movable/screen/fullscreen/echo	Initialize	code/datums/components/echolocation.dm:276	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/fullscreen/echo	Destroy	code/datums/components/echolocation.dm:280		no	-	proc
+type	/atom/movable/screen/fullscreen/echo	/atom/movable/screen/fullscreen	code/datums/components/echolocation.dm:271	live	atom_movable_screen_fullscreen_echo	1	0
+proc	/atom/movable/screen/fullscreen/echo	Initialize	code/datums/components/echolocation.dm:276	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/fullscreen/echo	Destroy	code/datums/components/echolocation.dm:280		yes	full	proc
 type	/atom/movable/screen/fullscreen/cursor_catcher	/atom/movable/screen/fullscreen	code/game/objects/effects/cursor_catcher.dm:3	live	atom_movable_screen_fullscreen_cursor_catcher	1	0
 proc	/atom/movable/screen/fullscreen/cursor_catcher	assign_to_mob	code/game/objects/effects/cursor_catcher.dm:21	owner	yes	full	proc root
 proc	/atom/movable/screen/fullscreen/cursor_catcher	on_move	code/game/objects/effects/cursor_catcher.dm:29	source,oldloc,dir,forced	yes	full	proc root

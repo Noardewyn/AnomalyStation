@@ -1447,6 +1447,13 @@ public partial class GameScene
 
     private void ExecuteChoice(in RadialEntry choice, in ClickTarget target)
     {
+        if (choice.DragsOntoSelf)
+        {
+            // DV898: tg's drag of the held or looked-at thing onto oneself (a long drag: never tg's quick drag as a click); no strip window follows
+            if (_feed.OwnEntity != 0)
+                _session.Drop(new DragRelease(target, new ClickTarget(TargetKind.Entity, _feed.OwnEntity, 0, 0, 0, 16, 16), ClickButton.Left, ClickModifiers.None, 255));
+            return;
+        }
         switch (choice.Kind)
         {
             case RadialKind.Hint:

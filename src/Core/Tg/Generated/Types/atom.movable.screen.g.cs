@@ -4786,9 +4786,9 @@ public partial class atom_movable_screen_fullscreen_static_vision_cyborg : atom_
     }
 }
 
-// tg: code/datums/components/echolocation.dm:271
-[DmPath("/atom/movable/screen/fullscreen/echo"), DmGeneratedOnly, DmInert]
-public partial class atom_movable_screen_fullscreen_echo : atom_movable_screen_fullscreen
+// tg: code/datums/components/echolocation.dm:271 (the var block of a hand-written class)
+[DmPath("/atom/movable/screen/fullscreen/echo")]
+public partial class atom_movable_screen_fullscreen_echo
 {
     // tg: code/datums/components/echolocation.dm:271
     public atom_movable_screen_fullscreen_echo()

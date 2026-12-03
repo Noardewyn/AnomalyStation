@@ -142,6 +142,9 @@ public partial class EntityLayer : Node3D
     public RampResolver RampOn { get; set; }
     public Func<bool> OwnCanStandOn { get; set; }
 
+    /// <summary>DV900: true while the echolocation's view is on: the private images (the replica's visuals numbered below zero) are not drawn.</summary>
+    public bool HideImages { get; set; }
+
     /// <summary>The pose source (M2 P8's <see cref="IPoseSource"/>); null: the layer reads the replica's samples itself.</summary>
     public IPoseSource Poses { get; set; }
 
@@ -1219,6 +1222,13 @@ public partial class EntityLayer : Node3D
             if (IsVisualHelper(v.TypePath))
             {
                 e.Node.Visible = false; // drawn into its host's picture (FindInsets)
+                continue;
+            }
+            // DV900: in the echolocation's view tg's colour matrix turns every private image on the game planes black (the view draws
+            // the echoes of their tiles instead: Render/EcholocationPass.cs)
+            if (v.Id < 0 && HideImages)
+            {
+                e.Node.Visible = false;
                 continue;
             }
             // Version 30 (DV75): a T-ray image (the replica numbers it below zero) of something that lies on the floor lies on its tile.

@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 
 // The game's arrows and hearts are tg's images in the rider's client.images, at the rider's own screen position (ABOVE_HUD_PLANE).
-// The first-person client draws no private image on its viewer's own body, so the rider does not see them yet: how the game
-// shows in first person is still open (a row in not-translated.md).
+// DEVIATION(DV899): the server sends their vis_contents as the rider's own screen objects over the middle of his screen
+// (Replicator.HudImages.cs), and the client turns each arrow to the movement key that wins it (RidingMinigameHud.cs).
 
 //a simple minigame players must win to mount and tame a mob
 // tg: code/datums/components/riding/riding_minigame.dm:9

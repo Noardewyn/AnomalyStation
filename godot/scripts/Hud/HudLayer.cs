@@ -547,10 +547,11 @@ void fragment() {
             _order.Add(item);
         }
         item.Entry = entry;
-        item.Hidden = InWindow(entry);
         item.HasSpec = ScreenLoc.TryParse(entry.ScreenLoc, out item.Spec);
         item.Analyze = true;
         item.Layer = _replica.TryGetAppearance(entry.Appearance, out AppearanceEntry appearance) ? appearance.Layer : 0f;
+        // DV900: the echo fullscreen is the black behind the echolocation's view, which the 3D view draws itself (Render/EcholocationPass.cs)
+        item.Hidden = InWindow(entry) || appearance != null && Shared.Play.EchoView.IsBackdrop(_replica.ResolveResource(appearance.Icon), _replica.ResolveString(appearance.IconState));
         item.Splash = appearance != null && appearance.Plane == SplashscreenPlane;
         // tg's FULLSCREEN_PLANE is under the HUD planes: a text-only object there (the round-start spawn text) goes on the fullscreens' layer, under the panels
         item.UnderHud = appearance != null && appearance.Plane == FullscreenPlane;
@@ -1539,6 +1540,9 @@ void fragment() {
             return;
         }
         if (item.Scanner != null) item.Scanner.Visible = false;
+        // DV899: the riding minigame's arrows turned with the view (RidingMinigameHud), each composed in the direction it stands for
+        RidingArrowTurn turn = real != null ? RidingMinigameHud.TurnOf(_replica, item.Entry.Appearance, CameraBearing()) : RidingArrowTurn.None;
+        byte dir = turn.IsArrow ? turn.WorldDir : (byte)2;
         AnimatedLook look = AnimatedLook.None;
         bool playing = real != null && HudLook.TryPlay(_replica, item.Entry, tick, out look);
         // Version 26 (D156): its filters' chains and its vis_contents children's (the health doll's limbs pulse their wound outlines).
@@ -1554,7 +1558,7 @@ void fragment() {
         if (playing || filtering || tables != null)
         {
             // Composed with the root opaque: a chain that ends transparent (a fullscreen's fade) draws its alpha over the picture (as a visual's, slice 3).
-            if (!real.TryGet(tables ?? real.TablesOf(_replica), shown, 2, seconds, out ComposedRaster raster, out GodotPicture picture, rootOffset: true, rootOpaque: playing, filterLooks))
+            if (!real.TryGet(tables ?? real.TablesOf(_replica), shown, dir, seconds, out ComposedRaster raster, out GodotPicture picture, rootOffset: true, rootOpaque: playing, filterLooks))
             {
                 if (item.Whole != null)
                     item.Whole.Visible = false;
@@ -1563,7 +1567,7 @@ void fragment() {
             }
             composed = new ComposedAppearance(picture.Texture, raster.Image.Width, raster.Image.Height, raster.OriginX, raster.OriginY);
         }
-        else if (!_textures.TryCompose(_replica, shown, 2, seconds, out composed))
+        else if (!_textures.TryCompose(_replica, shown, dir, seconds, out composed))
         {
             if (item.Whole != null)
                 item.Whole.Visible = false;
@@ -1583,11 +1587,20 @@ void fragment() {
         if (playing)
         {
             float perPixel = composed.PixelWidth > 0 ? rect.Width / composed.PixelWidth : pixelScale;
-            item.Whole.PivotOffset = new Vector2((composed.OriginX + 16) * perPixel, rect.Height - (composed.OriginY + 16) * perPixel);
+            // the picture holds its own pixel offset (rootOffset), so its icon's centre is that far from the icon square's (the minigame's hearts)
+            (int shiftX, int shiftY) = _replica.TryGetAppearance(item.Entry.Appearance, out AppearanceEntry own) ? (own.PixelX + own.PixelW, own.PixelY + own.PixelZ) : (0, 0);
+            item.Whole.PivotOffset = new Vector2((composed.OriginX + shiftX + 16) * perPixel, rect.Height - (composed.OriginY + shiftY + 16) * perPixel);
             item.Whole.Position += new Vector2(moved.MoveX, moved.MoveY);
         }
         item.Whole.Rotation = moved.Rotation;
         item.Whole.Scale = new Vector2(moved.ScaleX, moved.ScaleY);
+        if (turn.IsArrow)
+        {
+            float perPixel = composed.PixelWidth > 0 ? rect.Width / composed.PixelWidth : pixelScale;
+            item.Whole.PivotOffset = new Vector2((composed.OriginX + turn.CentreX) * perPixel, rect.Height - (composed.OriginY + turn.CentreY) * perPixel);
+            item.Whole.Position += new Vector2(turn.ShiftPixels * perPixel, 0f);
+            item.Whole.Rotation += turn.Rotation;
+        }
         // D70: a limit on the strength of fullscreen effects (flashes, the damage and crit overlays).
         item.Whole.Modulate = new Color(moved.Red, moved.Green, moved.Blue, moved.Alpha * (fullscreen ? _options.FullscreenStrength : 1f));
         item.Whole.Visible = !fullscreen || _options.FullscreenStrength > 0.001f;

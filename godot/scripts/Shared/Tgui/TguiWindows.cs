@@ -71,6 +71,7 @@ public static class TguiInterfaces
         ["ImplantPad"] = ImplantPad.Render, // gaps DV2
         ["HighLuminosityEyesMenu"] = HighLuminosityEyesMenu.Render, // gaps OG1
         ["TacVisorEyesMenu"] = TacVisorEyesMenu.Render, // gaps OG1
+        ["EcholocationFocus"] = EcholocationFocus.Render,
         ["ImplantChair"] = ImplantChair.Render, // gaps DV2
         ["MODsuit"] = MODsuit.Render, // gaps MO1
         ["MODpaint"] = MODpaint.Render, // gaps MO1

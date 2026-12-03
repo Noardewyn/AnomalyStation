@@ -39,15 +39,15 @@ lead's, at the gaps campaign's rate (about 0.1 h a proc with its test), and each
 
 | Source | A | B | C | D | SITE | X | All |
 |---|---|---|---|---|---|---|---|
-| `Dm.Deferred` sites | 1 | 222 | 191 | 0 | 0 | 5 | 419 |
+| `Dm.Deferred` sites | 0 | 222 | 191 | 0 | 0 | 5 | 418 |
 | `live-partial.txt` rows | 0 | 155 | 29 | 0 | 0 | 0 | 184 |
-| `not-translated.md` rows | 11 | 383 | 180 | 0 | 366 | 0 | 940 |
-| inert types of PORT-CHECKLIST rows, D356's items | 1 | 7 | 1 | 0 | 0 | 0 | 9 |
-| All | 13 | 767 | 401 | 0 | 366 | 5 | 1552 |
+| `not-translated.md` rows | 9 | 383 | 180 | 0 | 366 | 0 | 938 |
+| inert types of PORT-CHECKLIST rows, D356's items | 0 | 7 | 1 | 0 | 0 | 0 | 8 |
+| All | 9 | 767 | 401 | 0 | 366 | 5 | 1548 |
 
-Counted after LO1 to LO27 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
+Counted after LO1 to LO28 (section 8). LO0 removed the 406 stale rows and moved two partly stale ones to A (s110 to LO19, s152 to
 LO23); before them the counts were A 797, B 757, C 391, SITE 475, X 5, 2,425 in all. A `not-translated.md` row is counted once
-even when it names several sites; a live-partial row is one proc. The A items left are in LO28 to LO29 (LO21 and LO22 moved to
+even when it names several sites; a live-partial row is one proc. The A items left are in LO29 to LO29 (LO21 and LO22 moved to
 group 2 by D359, section 4).
 
 ## 3. The packages (in order)
@@ -84,7 +84,7 @@ touch one file, they are in one package. "Sites and rows" is generated from the 
 | LO25 | Fantasy affixes (**done**, section 8) | 39 | 3 h | yes |
 | LO26 | The fireman carry and the piggyback (D359) (**done**, section 8) | 7 | 3 h | yes |
 | LO27 | The sleeper (D359, revising D216) (**done**, section 8) | 3 | 3 h | yes |
-| LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself | 4 | 4 h | no |
+| LO28 | First-person design pieces: the psyker's echolocation, the riding minigame, Climb in's two steps, drags onto oneself (**done**, section 8) | 4 | 4 h | no |
 | LO29 | The library archive, the MIDI instruments' sound, the wanted poster's picture | 3 | 3 h | yes |
 
 About 101 hours in all. LO26 to LO29 are the pieces the owner had deferred, allowed by D359; LO28 and LO29 each wait for an
@@ -1240,3 +1240,24 @@ radial's entries and their drops) and tg's `mutant_hands_consistency`; server `P
 and `FiremanCarryGameplayTests` (2: a carrier grabs a lying player, picks Carry, walks at tg's slower speed with the body and sets
 it down by dropping the offhand; a grabbed player picks Piggyback, rides and is shoved off; in both the carried client draws its
 own body where it draws the carrier every frame, moving evenly).
+
+**LO28, the first-person design pieces (2026-12-02).** In four parts, each in the form D360 accepted. Climb in's two steps needed no
+code: DV640 already steps onto the closet's tile and shuts it in one action; its owner question is closed and its rows removed. The
+drags onto oneself (DV898, `Infrastructure/OntoSelf.cs`): a radial entry per tg receiver of a drag of the held or looked-at thing onto
+the own mob, labelled by what it does (a storage's Open, Pick up for `drag_pickup`, a holdable grabbed mob and the skateboard, Use in
+hand for `drag_to_activate` and the headset, a wheelchair's Fold up, the pH booklet's Take a page, the desk bell, a pet's Strip, the
+alien's Devour, the MULEbot's Load, a cyborg's Give a ride), sent as tg's real drop. The riding minigame's arrows and hearts (DV899,
+`riding_minigame.dm:44-61`): the server sends the vis_contents of a player's own HUD-plane images as his own screen objects from the
+screen's middle, so the rider's HUD draws tg's arrows a tile right of the middle and the hearts a tile below it with their flicks and
+animate() chains; the client turns each arrow to the movement key that wins it (`RidingMinigameHud.cs`). The psyker's echolocation
+(DV900): `datums/components/echolocation.dm` whole (the blindness with the sight bypass while he hears, the echo fullscreen with its
+particles, the hidden names, each fast-process pulse's echo images with tg's times, the focus action and its EcholocationFocus
+window), given by the psyker brain (`psyker.dm:20`); first person draws the view black (the fullscreen's own picture and drifting
+particles) but for the surfaces within five tiles of the eye as pale outlines, an edge shader over the 3D world
+(`echolocation.gdshader`, `Render/EcholocationPass.cs`, `Shared/Play/EchoView.cs`): each tile in range is echoed at every 0.2 s
+pulse and fades in, lingers and fades out with tg's image times, the door and danger marks drawn on their tiles, the private images
+hidden while it is on. Outside the files: the echo fullscreen's severity takes tg's text, the shim's image copy keeps
+`mouse_opacity`. Nothing is left: no section 284. Deviations DV898-DV900 (DV901 unused); no converter change. Tests: core
+`DragOntoSelfTests` (7) and `EcholocationTests` (5), seeds 17601-17612; server `DragOntoSelfGameplayTests` (2),
+`RidingMinigameHudGameplayTests` (2), `EcholocationGameplayTests` (2), `EcholocationFocusWindowTests` (1), seeds 17651-17656; client
+`RidingMinigameHudTests` (5) and `EchoViewTests` (6).

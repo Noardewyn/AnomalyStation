@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file: the psyker (the head and brain of a burdened chaplain at burden nine, slow_psykerize and psykerize), the null rod's
 // transmogrification into the chaplain's revolver with its prayer refill and lucky bullets, and the psychic spells (projection,
-// booster, wall). The psyker brain's echolocation waits for the view's own decision (not-translated.md section 244). The var blocks
-// are generated (D111).
+// booster, wall), with the psyker brain's echolocation (datums/components/echolocation.cs). The var blocks are generated (D111).
 
 // tg: code/modules/religion/burdened/psyker.dm:1
 public partial class obj_item_organ_brain_psyker : obj_item_organ_brain
@@ -22,9 +21,7 @@ public partial class obj_item_organ_brain_psyker : obj_item_organ_brain
     {
         mob_living_carbon inserted_into = organ_owner;
         object dot = await base.on_mob_insert(organ_owner, special, movement_flags);
-        // echolocation_component = WEAKREF(inserted_into.AddComponent(/datum/component/echolocation, echo_icon = "psyker")): the blind
-        // psyker's sight by echoes waits for how a first-person view shows it (not-translated.md section 244)
-        Dm.Deferred("code/modules/religion/burdened/psyker.dm:20", "on_mob_insert: the echolocation component (blindness and the echo images), the first-person view's own decision");
+        echolocation_component = WEAKREF(await inserted_into.AddComponent(typeof(datum_component_echolocation), Dm.named("echo_icon", "psyker")) as datum) as datum_weakref;
         antimagic_component = WEAKREF(await inserted_into.AddComponent(typeof(datum_component_anti_magic), Dm.named("antimagic_flags", MAGIC_RESISTANCE_MIND)) as datum) as datum_weakref;
         return dot;
     }

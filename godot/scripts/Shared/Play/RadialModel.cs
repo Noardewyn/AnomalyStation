@@ -95,10 +95,16 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
     }
 
     /// <summary>
+    /// DV898: one of the server's drags of the thing onto oneself (a bag opened, a wheelchair folded: RadialExtras' OntoSelf), told apart
+    /// from the strip menu's and the fireman carry's drops by their English labels; its icon is guessed from its verb, as a hint's.
+    /// </summary>
+    public bool DragsOntoSelf => Kind == RadialKind.DropOntoSelf && Label is not ("Strip" or "Carry");
+
+    /// <summary>
     /// The owner (2026-10-30): the Font Awesome icon drawn on the client's own entry (a hint's guessed from its tg label's verb, the hand
     /// otherwise); null for a pile item, which shows its own sprite, and for a server slice, which has tg's picture.
     /// </summary>
-    public string IconName => Kind switch
+    public string IconName => DragsOntoSelf ? HintIcon(Label) : Kind switch
     {
         RadialKind.Hint => HintIcon(Label),
         RadialKind.Examine => "eye",

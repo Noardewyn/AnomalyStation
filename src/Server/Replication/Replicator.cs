@@ -482,7 +482,7 @@ public sealed partial class Replicator : IReplicator
         {
             _animationScratch.Clear();
             foreach (long animatedId in _animations.Changed)
-                if (!_index.ContainsKey(animatedId) && !IsLiveScreenObject(animatedId)) _animationScratch.Add(animatedId);
+                if (!_index.ContainsKey(animatedId) && !IsLiveScreenObject(animatedId) && !IsHudImageChild(animatedId)) _animationScratch.Add(animatedId);
             foreach (long gone in _animationScratch)
             {
                 KeepTextChain(gone, tick);
@@ -2048,6 +2048,8 @@ public sealed partial class Replicator : IReplicator
             // The screen objects now: the client's screen list, the atoms with an id, in increasing id order.
             _current.Clear();
             _groupOf.Clear();
+            _hudImageLocs.Clear();
+            _hudImages.Clear();
             client player = null;
             if (inputs.ClientId != 0 && owner._registry.TryGet(inputs.ClientId, out object c) && c is client found)
             {
@@ -2058,6 +2060,7 @@ public sealed partial class Replicator : IReplicator
                 float seeInvisible = player.mob?.see_invisible ?? Defines.SEE_INVISIBLE_LIVING;
                 for (int i = 1; i <= screen.Count; i++)
                     if (screen[(float)i] is atom_movable m && m.dm_id != 0 && m.invisibility <= seeInvisible) _current.Add(m);
+                CollectHudImages(player, seeInvisible); // DV899: the children of the own HUD-plane images (the riding minigame's)
                 _current.Sort(static (a, b) => a.dm_id.CompareTo(b.dm_id));
                 FillGroups(player);
             }
@@ -2077,7 +2080,7 @@ public sealed partial class Replicator : IReplicator
                 if (id == previous) continue; // the same screen object listed twice
                 previous = id;
                 if (++count > Limits.MaxScreenEntries) break;
-                string loc = m.screen_loc;
+                string loc = _hudImageLocs.TryGetValue(id, out string fromImage) ? fromImage : m.screen_loc;
                 byte group = _groupOf.TryGetValue(id, out byte g) ? g : HudGroup.None;
                 bool known = _shadow.TryGetValue(id, out ScreenShadow shadow);
                 // Version 11: the screen object's flick (tg's resist button) and animate() chains (an alert sliding in, a fullscreen
@@ -2215,6 +2218,7 @@ public sealed partial class Replicator : IReplicator
                 {
                     if (images[(float)i] is not image img) continue;
                     if (_staticImages.Contains(img)) continue; // version 78 (DV386): a camera chunk's static travels as its chunk's mask
+                    if (_hudImages.Contains(img)) continue; // DV899: its children are screen entries (CollectHudImages)
                     if (!_imageIds.TryGetValue(img, out ImageId box))
                     {
                         box = new ImageId { Value = _nextImageId++ };

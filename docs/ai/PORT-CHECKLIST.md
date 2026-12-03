@@ -1,15 +1,15 @@
 # What is not ported yet: the tg port checklist
 
-Status: recounted 2026-12-02 (1.19.0-pre-alpha). A list of everything in tg's MetaStation round that
+Status: recounted 2026-12-03 (1.19.0-pre-alpha). A list of everything in tg's MetaStation round that
 the port does not have yet, to tick off as it is ported. Things that are not on MetaStation, cut or obsolete are listed apart
 in section 12; they will most likely not be ported.
 
 Sources:
 - tg's snapshot `1d99bd7f` (2026-10-04) in `../tgstation/`;
-- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-02): 46,051 tg types, of them 41,730
-  live and 4,311 inert; 65,645 tg procs, of them 54,351 translated (82%) and 187 stubbed;
+- the translation tracker `docs/ai/specs/generated/types-index.tsv` (recounted 2026-12-03): 46,051 tg types, of them 41,733
+  live and 4,308 inert; 65,645 tg procs, of them 54,368 translated (82%) and 187 stubbed;
 - MetaStation's map (`_maps/map_files/MetaStation/MetaStation.dmm`): how many of each type it places;
-- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 357 of tg's 444 interfaces;
+- the client's tgui windows (`godot/scripts/Shared/Tgui/TguiWindows.cs`): 358 of tg's 444 interfaces;
 - `docs/ROADMAP.md`, `docs/ai/DECISIONS.md`, `docs/ai/specs/not-translated.md` for what is planned, deferred or cut by the owner.
 
 How to read a row:
@@ -29,14 +29,14 @@ How to read a row:
 
 ## 0. Overview by tg area
 
-Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-02 by
-`tools/checklist/refresh-port-checklist.py`. All of `code/`: 54,538/65,645 (83%). An area at 100% can still have leaves in
+Share of tg's procs declared in each area of `code/` (translated or stubbed), recounted 2026-12-03 by
+`tools/checklist/refresh-port-checklist.py`. All of `code/`: 54,555/65,645 (83%). An area at 100% can still have leaves in
 `not-translated.md`; the rows below say what of it runs.
 
 | State | Areas (procs declared / tg procs) |
 |---|---|
 | Done (100%) | AI modules 71/71, art 98/98, brain traumas 216/216, detective work 36/36, dna 104/104, dna infuser 174/174, economy 45/45, experisci 127/127, food and drinks 969/969, forensics 37/37, grenades 141/141, hallucination 236/236, holiday 110/110, holodeck 65/65, hydroponics 529/529, instruments 97/97, library 228/228, lost crew 38/38, mafia 124/124, materials 197/197, memory 188/188, meteors 78/78, mining 947/947, mutations 235/235, newscaster 71/71, paperwork 407/407, plumbing 148/148, porta turrets 105/105, power 994/994, rcd 182/182, recycling (disposal pipes) 232/232, religion 283/283, research 993/993, robot items 198/198, security levels 20/20, silicons 528/528, simple animals 448/448, skills 13/13, species (`carbon/human/species_types`) 273/273, station goals 94/94, TCG 67/67, telecomms 123/123, transit tubes 74/74, water structures 60/60, weather 66/66, wounds 182/182 |
-| Mostly ported (70-99%) | fishing 785/787, modular computers 749/751, storage 216/217, transport 366/368, computers 522/525, explorer drones 205/207, bitrunning 274/277, structures 1,368/1,383, reagents 2,018/2,041, stacks 393/398, station traits 136/138, language 64/65, surgery dir (bodyparts, organs) 1,591/1,616, pai 121/123, items 1,256/1,280, tools 254/259, wiremod 1,042/1,063, manufactorio 95/97, atmospherics 1,151/1,178, devices 706/724, clothing 1,143/1,173, wires 190/195, doors 362/372, weaponry 414/426, diseases 299/308, machinery 1,660/1,715, cards 59/61, movespeed and actionspeed 27/28, photography 102/106, carbon 1,130/1,182, vending 141/148, `mob/living` base 599/631, vehicles and mechs 831/876, uplink 55/58, AI controllers 806/853, tgui 136/144, turfs 708/761, MODsuits 817/882, cargo 368/398, status effects 687/755, actions 222/246, elements 1,051/1,200, martial arts 143/164, jobs 218/251, mapping 341/393, components 3,041/3,579, lobby menu 26/31, effects 726/876, projectiles 952/1,153, implants 131/160, basic mobs 2,174/2,756, `__HELPERS` 824/1,108, subsystems 1,155/1,578, `_onclick` 679/935, shuttles 285/401, events 398/564 |
+| Mostly ported (70-99%) | fishing 785/787, modular computers 749/751, storage 216/217, transport 366/368, computers 522/525, explorer drones 205/207, bitrunning 274/277, structures 1,368/1,383, reagents 2,018/2,041, stacks 393/398, station traits 136/138, language 64/65, surgery dir (bodyparts, organs) 1,591/1,616, pai 121/123, items 1,256/1,280, tools 254/259, wiremod 1,042/1,063, manufactorio 95/97, atmospherics 1,151/1,178, devices 706/724, clothing 1,143/1,173, wires 190/195, doors 362/372, weaponry 414/426, diseases 299/308, machinery 1,660/1,715, cards 59/61, movespeed and actionspeed 27/28, photography 102/106, carbon 1,130/1,182, vending 141/148, `mob/living` base 599/631, vehicles and mechs 831/876, uplink 55/58, AI controllers 806/853, tgui 136/144, turfs 708/761, MODsuits 817/882, cargo 368/398, status effects 687/755, actions 222/246, elements 1,051/1,200, martial arts 143/164, jobs 218/251, mapping 341/393, components 3,058/3,579, lobby menu 26/31, effects 726/876, projectiles 952/1,153, implants 131/160, basic mobs 2,174/2,756, `__HELPERS` 824/1,108, subsystems 1,155/1,578, `_onclick` 679/935, shuttles 285/401, events 398/564 |
 | Partly (2-69%) | mob spawners 78/116, basketball 29/51, awaymissions 74/136, client 384/737, mapfluff 135/268, spells 203/426, keybindings 28/71, antagonists 949/3,715, admin 196/1,643, admin verbs 86/975, quirks 11/287 |
 | Not started (0-1%) | achievements 1/72, minimap 1/127, buildmode 0/102, CTF 0/101, deathmatch 0/113, tutorials 0/48 |
 
@@ -241,7 +241,7 @@ scanner's mutations, eye damage, the brain item, the choke, the bronchodilation 
 - [x] **Bar**: the drinks' effects, drunkenness and the cocktails' job, healing and special effects (done, gaps RG1); drinks and glassware (done, gaps H3: the glass styles, the drinking and shot glasses, the bottles, cans, the mauna mug and the organ jar; Meta 41), the bar sign (done, gaps H3; Meta 1), the jukebox and the radiant dance machine (done, gaps H3; win: Jukebox; not mapped), shakers (Meta 5; live), condiments (`/obj/item/reagent_containers/condiment` 46/46; Meta 19), the coffee maker (Meta 1; done, gaps H2), the fermenting barrel (Meta 1; `/obj/structure/fermenting_barrel` 3/3), Pun Pun (section 7, done)
 - [x] **Botany** (`modules/hydroponics` 529/529, gaps P2; the botanical encyclopedia waits for S4): hydroponics trays and soil (Meta 39), 158 seed types with plant genes and mutations, growing, weeds, pests and harvesting, the seed extractor (Meta 4; win: SeedExtractor), the biogenerator (Meta 4; win: Biogenerator), plant analyzers (Meta 7; win: PlantAnalyzer), cultivators (9), hatchets (4), shovels and spades (4), secateurs, plant bags, watering cans (9), fertilizers and the nutrient vendor, beehives and bees, the botanical encyclopedia (win: NtosBotanicalEncyclopedia)
 - [x] **Janitor** (gaps H4; the other ridden vehicles' riding came with them, leftovers LO18): the mop and bucket (Meta 6+3), the janitorial cart (Meta 1) and the janicart with its key and upgrades (Meta 1), the advanced mop, the wet floor signs, soap (1), rags (8), the push broom (2), plungers (2), cleaning decals, trash bags; the light replacer and holosigns are live; soap (done, syndicate G3b)
-- [ ] **Chapel** (`modules/religion` 283/283): the religion choice, bibles (Meta 3) and blessing, holy water, the null rod and its 33 forms (Meta 1), the 10 sects and the altar of the gods (Meta 1; win: ReligiousTool), the rites, the sects' traumas and the dreams, the soulstone (Meta 1; win: AntagInfoShade), sparring (win: SparringContract) (the sects, altar, rites, soulstone and sparring: done, gaps CH1; the null rod's forms whole with the possessed blade's spirit, the carp-sie plushie, the sinister shard's vorpal scythe and the psyker's psychic wall: done, leftovers LO11; the holy skateboard: done, leftovers LO18; the psyker's echolocation waits for LO28), the chapel's mass driver (Meta 1; gaps OR1)
+- [x] **Chapel** (`modules/religion` 283/283): the religion choice, bibles (Meta 3) and blessing, holy water, the null rod and its 33 forms (Meta 1), the 10 sects and the altar of the gods (Meta 1; win: ReligiousTool), the rites, the sects' traumas and the dreams, the soulstone (Meta 1; win: AntagInfoShade), sparring (win: SparringContract) (the sects, altar, rites, soulstone and sparring: done, gaps CH1; the null rod's forms whole with the possessed blade's spirit, the carp-sie plushie, the sinister shard's vorpal scythe and the psyker's psychic wall: done, leftovers LO11; the holy skateboard: done, leftovers LO18; the psyker's echolocation, its first-person echo view: done, leftovers LO28), the chapel's mass driver (Meta 1; gaps OR1)
 - [x] **Library and curator** (`modules/library` 228/228; gaps LB1): books (Meta 58), bookcases (Meta 15; done with the library subsystem, gaps ST2), the library console and the book management consoles (Meta 1+2; win: LibraryConsole, LibraryVisitor, LibraryAdmin, AdminBookViewer; done, gaps LB1: the archive is tg's database, which the port has not, so the consoles take tg's no-connection paths, not-translated.md 245), the library scanner (Meta 1; win: LibraryScanner; done), the bookbinder (Meta 1; done), the barcode scanner's scans (done), the tgui books (the DSM, the IDC, the infuser book; Meta 8; win: DSMBook, IDCBook, InfuserBook; done), display and trophy cases (Meta 9; win: Trophycase, Vendatray; done, gaps ST2)
 - [x] **Theatre**: the clown's and the mime's kit and powers (mime spells, the invisible wall; done, gaps J2; the advanced guides' invisible blockade and finger guns, gaps LB1), costumes (the costume spawners), the theatre's curtains (Meta 8; done with the curtain button, gaps ST2)
 - [x] **Washing and household** (gaps H1; the toilet's fish kept alive and the puddle's tadpoles since gaps FI1; the toilet's fishing spot since gaps FI2): sinks (Meta 32), showers (Meta 31), toilets (14) and urinals (5), puddles (3), washing machines (Meta 4), bedsheets (13) and their bins (2) (done, syndicate G3c), dressers (6), mirrors (13) and razors (3) for hair and beards
@@ -394,7 +394,7 @@ ruins, the CentCom level and the transit and reserved levels. The port runs the 
 
 ### 11.1 Interface and HUD
 
-- [ ] The tgui windows the client does not draw: 87 of tg's 444; the full index is section 13
+- [ ] The tgui windows the client does not draw: 86 of tg's 444; the full index is section 13
 - [ ] The HUDs of other mobs (`/datum/hud`: pAI (done, silicons SI6), alien and larva (done, gaps X5), blob overmind, revenant, guardian and dextrous (done, syndicate X2), soulscythe); the human and ghost HUDs are live (the robot's: silicons SI2, the AI's: SI4)
 - [ ] Action buttons: item actions (`/datum/action/item_action` 118/125 live); spells (226), innate actions (`/datum/action/innate` 114/162) and vehicle actions (`/datum/action/vehicle` 33/43) come with their owners
 - [ ] The remaining screen alerts (`/atom/movable/screen/alert` 192/201 live)
@@ -476,7 +476,7 @@ Well-known SS13 mechanics that are not in tg any more; nothing to port. Checked 
 
 ## 13. Index of the tgui windows not drawn yet
 
-396 of tg's 444 windows (the client drew 48 when this index was made); 311 of the 396 are ticked now. One row per
+396 of tg's 444 windows (the client drew 48 when this index was made); 312 of the 396 are ticked now. One row per
 window, grouped by where its mechanic sits above; tick it when the client draws it (a registration in TguiWindows.cs), in the
 package that draws it. Windows of section 12 are listed for completeness.
 
@@ -545,9 +545,9 @@ package that draws it. Windows of section 12 are listed for completeness.
 - [x] Uplink (syndicate A2)
 - [x] VotePanel (the owner, 2026-11-08: votes)
 
-### Jobs, character and ghosts (section 4): 10 (8 drawn)
+### Jobs, character and ghosts (section 4): 10 (9 drawn)
 
-- [ ] EcholocationFocus
+- [x] EcholocationFocus (LO28)
 - [x] GhostMenu (silicons SI6; the extra view distance left out, DV390)
 - [x] HighLuminosityEyesMenu (gaps OG1)
 - [x] LanguageMenu (gaps L2)

@@ -500,4 +500,35 @@ public class RadialWheelTests
             }
         Assert.Equal(8 * 4 * 6 * 12, checkedFits);
     }
+
+    [Fact]
+    public void MarginsScaledFromScaleOneMatchTheFullLayoutAtEveryScaleUsed()
+    {
+        // WheelSizes.For asks at scale 1: the very numbers of the full layout
+        var unit = new WheelSizes(1f);
+        Assert.Equal(RadialWheel.MarginsAt(unit), RadialWheel.Margins(unit));
+        // every scale a wheel is laid out at (CentreNear's margins): each screen at each step of the size option (50 to 200 % by 5) and each step
+        // RadialWheel.Fit takes down from it to its floor; scaling one number instead of adding the scaled terms differs by float rounding only
+        int checkedScales = 0;
+        float worst = 0f;
+        foreach ((float w, float h) in Screens.Concat(new[] { (1366f, 768f), (1600f, 900f), (800f, 600f) }))
+            for (int percent = 50; percent <= 200; percent += 5)
+            {
+                WheelSizes start = WheelSizes.For(w, h, percent / 100f);
+                float floor = Math.Min(start.Scale, WheelSizes.For(w, h, 0.5f).Scale);
+                for (int step = 0; ; step++)
+                {
+                    var s = new WheelSizes(Math.Max(floor, start.Scale * (1f - RadialWheel.FitStep * step)));
+                    (float x, float y) = RadialWheel.Margins(s);
+                    (float fullX, float fullY) = RadialWheel.MarginsAt(s);
+                    worst = Math.Max(worst, Math.Max(Math.Abs(x - fullX), Math.Abs(y - fullY)));
+                    Assert.True(Math.Abs(x - fullX) <= 1e-3f && Math.Abs(y - fullY) <= 1e-3f, $"{w}x{h} at {percent} %, scale {s.Scale}: ({x}, {y}) against ({fullX}, {fullY})");
+                    checkedScales++;
+                    if (s.Scale <= floor)
+                        break;
+                }
+            }
+        Assert.True(checkedScales > 11 * 31, $"{checkedScales} scales");
+        Assert.True(worst <= 1e-3f, $"worst {worst} px");
+    }
 }

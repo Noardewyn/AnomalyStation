@@ -17,6 +17,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- Settings > Interface: the chat has its own background opacity, down to none; typing in the say bar shows the chat in its window's place.
 - Speech to text uses NVIDIA Parakeet for 24 languages: far more accurate and faster; Whisper stays for the other seven.
 - The chat translator uses Tencent's Hy-MT3, made for translation: lines go straight between 31 languages and SS13 slang is understood.
 

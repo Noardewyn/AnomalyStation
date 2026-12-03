@@ -76,6 +76,7 @@ public partial class OptionsPanel
     {
         ui.AddChild(Slider("Windows and tooltips scale (Ctrl+=, Ctrl+-)", PlayOptions.MinWindowScale, PlayOptions.MaxWindowScale, 5, options.WindowScalePercent, v => options.WindowScalePercent = (int)v, "%"));
         ui.AddChild(Slider("Chat window scale", PlayOptions.MinWindowScale, PlayOptions.MaxWindowScale, 5, options.ChatScalePercent, v => options.ChatScalePercent = (int)v, "%"));
-        ui.AddChild(Slider("Windows and chat opacity", 10, 100, 5, options.WindowOpacityPercent, v => options.WindowOpacityPercent = (int)v, "%"));
+        ui.AddChild(Slider("Windows opacity", 10, 100, 5, options.WindowOpacityPercent, v => options.WindowOpacityPercent = (int)v, "%"));
+        ui.AddChild(Slider("Chat background opacity", 0, 100, 5, options.ChatOpacityPercent, v => options.ChatOpacityPercent = (int)v, "%")); // chat.md 7.1
     }
 }

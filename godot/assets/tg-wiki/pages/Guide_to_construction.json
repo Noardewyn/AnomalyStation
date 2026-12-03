@@ -1,0 +1,742 @@
+{
+  "title": "Guide to construction",
+  "foot": "From the /tg/station wiki: \"Guide to construction\" (https://wiki.tgstation13.org/Guide_to_construction). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Pen.png[/img][/cell][cell][b]This page needs revising![/b]\nThe following page is out of date and/or needs to be revised. If the page's guide needs revision, see here for an example.\nThe revision reason is: [b]\"this doc is really big and really scary and there are things that are wrong with it that i dont even realize are wrong yet because thats how big and scary it is. TODO:[/b] Update floor tiles icon, update gold icon, update silver icon, update uranium icon, update titanium icon, update diamond icon, reformat pipes page at the bottom to fit with the UI of the rest of the doc.\"[/cell][/table]\nIf you want to do a job, like [url=gb:Station Engineer]Station Engineer[/url], you need to know how to build and deconstruct stuff.",
+      "aliases": [
+        "Basic construction",
+        "Coffin",
+        "Construction",
+        "Locker",
+        "Metal r",
+        "Reinforced walls",
+        "Rwall"
+      ]
+    },
+    {
+      "heading": "Basic Tools",
+      "level": 2,
+      "anchor": "Basic_Tools",
+      "text": "Before you can begin any construction or deconstruction you need to gather a few useful tools.\nThese tools can be found in any blue [url=gb:General items#Mechanical_Toolbox]Mechanical Toolbox[/url] on the station. They can also be made in an [url=gb:Autolathe]Autolathe[/url] or dispensed from a [url=gb:Vending machines#YouTool]YouTool vending machine[/url].\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][table=1][cell][b][url=gb:Engineering items#Crowbar]Crowbar[/url][/b][/cell][/table][/cell][/table][/cell][/table]\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][table=1][cell][b]Screwdriver[/b][/cell][/table][/cell][/table][/cell][/table]\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][cell][table=1][cell][b][url=gb:Engineering items#Welding_Tool]Welder[/url][/b][/cell][/table][/cell][/table][/cell][/table]\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img][/cell][cell][table=1][cell][b]Wirecutters[/b][/cell][/table][/cell][/table][/cell][/table]\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][table=1][cell][b]Wrench[/b][/cell][/table][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Materials",
+      "level": 2,
+      "anchor": "Materials",
+      "text": "To build anything, you need materials. Keep in mind that most materials can be used to make walls, doors, floor tiles, chairs, tables and statues.",
+      "aliases": []
+    },
+    {
+      "heading": "Metal",
+      "level": 3,
+      "anchor": "Metal",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]\n[b]Metal[/b][/cell][cell][b]Found in:[/b] Ready stacks in [url=gb:Engineering]Engineering[/url], [url=gb:Auxiliary Tool Storage]Auxiliary Tool Storage[/url], [url=gb:E.V.A.]E.V.A.[/url], [url=gb:Robotics Lab]Robotics[/url] and [url=gb:Atmospherics]Atmospherics[/url].\n[url=gb:Shaft Miner]Shaft Miners[/url] have the ability to smelt more from iron ore and [url=gb:Cargo Bay]Cargo[/url] can order more.\n[b]Used for:[/b] Constructing various things from supportive elements to decorations\n[b]Strategy:[/b] Hold in active hand and activate to start building[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Metal in your hand and activating it:[/b]\n[ul][url=gb:Guide to construction#Chairs]Stool[/url] (1 sheet)\n[url=gb:Guide to construction#Chairs]Bar Stool[/url] (1 sheet)\n[url=gb:Guide to construction#Chairs]Chair[/url] (1 sheet)\n[url=gb:Guide to construction#Chairs]Swivel Chair[/url] (i.e. office chairs) (5 sheets)\n[url=gb:Guide to construction#Chairs]Comfy Chair[/url] (2 sheets)\n[url=gb:Guide to construction#Beds]Bed[/url] (2 sheets)\n[url=gb:Guide to construction#Rack]Rack parts[/url] (1 sheets)\n[url=gb:Guide to construction#Lockers]Closet[/url] (2 sheets)\nCanister frame (5 sheets) (can be made into a tier 0-3 canister)\n[url=gb:Guide to construction#Floor_tile]4x Floor tiles[/url] (1 sheet)\n[url=gb:Guide to construction#Rods]2x Metal rods[/url] (1 sheet)\n[url=gb:Guide to construction#Wall]Wall girders[/url] (2 sheets)\n[url=gb:Guide to construction#Computers]Computer frame[/url] (5 sheets)\n[url=gb:Guide to construction#Modular_console]Modular console[/url] (10 sheets)\n[url=gb:Guide to construction#Machine]Machine frame[/url] (5 sheets)\n[url=gb:Guide to construction#Airlock]Airlock assembly[/url] (4 sheets)\n[url=gb:Guide to construction#Firelock]Firelock frame[/url] (3 sheets)\n[url=gb:Guide to construction#Turret]Turret frame[/url] (5 sheets)\nMeatspike frame (5 sheets)\n[url=gb:Guide to construction#Reflector]Reflector frame[/url] (5 sheets)\n[url=gb:Grenade]Grenade Casing[/url] (1 sheet)\n[url=gb:Guide to construction#%23Light_Fixture]Light fixture frame[/url] (2 sheets)\n[url=gb:Guide to construction#%23Light_Fixture]Small light fixture frame[/url] (1 sheet)\n[url=gb:Guide to construction#APC]APC frame[/url] (2 sheets)\n[url=gb:Guide to construction#%23Air_Alarm]Air alarm frame[/url] (2 sheets)\n[url=gb:Guide to construction#Fire_Alarm]Fire alarm frame[/url] (2 sheets)\n[url=gb:Guide to construction#Extinguisher_Cabinet]Extinguisher cabinet frame[/url] (2 sheets)\n[url=gb:Guide to construction#Button]Button frame[/url] (1 sheet)\n[url=gb:Guide to construction#Door]Iron Door[/url] (20 sheets)\nFloodlight frame (5 sheets)\nVoting box (15 sheets)\n[img width=32 height=32]res://assets/tg-wiki/images/Pestle.png[/img] Pestle (1 sheet). Use with [url=gb:Guide to construction#Mortar]mortar[/url] for [url=gb:Guide to Ghetto Chemistry]ghetto[/url] grinding.\nIncomplete [url=gb:Guide to robotics#Hygienebot]hygienebot[/url] assembly (2 sheets)\nShower Frame (2 metal sheets)\nSink Frame (1 metal sheet)\nChair (1 metal sheet)\nToilet (1 metal sheet)[/ul]\n[b]Other things you can do with Metal:[/b]\n[ul]Turn a scooter frame into a skateboard, a scooter without a handle. (5 sheets)\n[url=gb:Guide to construction#Tables]Metal tables[/url] when added to table frame. (1 sheet)\nFinish wall girders into walls. (2 sheets)\nRepair broken walls. (1 sheet)\nAdd armor to turret frames. (5 sheets)\nRefill an Exosuit Fabricator, Autolathe or Protolathe/Techfab. (2000 material per sheet)[/ul]\nSee [url=gb:Guide to construction#Constructions]Constructions[/url].\n[b]How to produce Metal:[/b]\nSmelt iron ore at the Mining furnace.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Glass and Reinforced Glass",
+      "level": 3,
+      "anchor": "Glass_and_Reinforced_Glass",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img]\n[b]Glass and Reinforced Glass[/b][/cell][cell][b]Found in:[/b] Stacks exist in [url=gb:Engineering]Engineering[/url], [url=gb:Auxiliary Tool Storage]Auxiliary Tool Storage[/url], [url=gb:E.V.A.]E.V.A.[/url], [url=gb:Atmospherics]Atmospherics[/url] and [url=gb:Robotics Lab]Robotics[/url].\n[url=gb:Shaft Miner]Shaft Miners[/url] have the ability to smelt more from sand and [url=gb:Cargo Bay]Cargo[/url] can order more.\n[b]Used for:[/b] Constructing windows and other things\n[b]Strategy:[/b] Hold in active hand and activate to start building[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Plasma_glass.png[/img][b]Glass:[/b]\nThings you can make by having Glass or Plasmaglass in your hand and activating it:\n[indent][indent][ul][url=gb:Guide to construction#One_directional]One Directional Glass panel[/url]\n[url=gb:Guide to construction#Full]Full Glass panel[/url] (2 sheets)[/ul][/indent][/indent]\nOther things you can do with Glass:\n[indent][indent][ul][url=gb:Guide to construction#Tables]Glass Tables[/url] when added to table frames (1 sheet)\nGlass Lenses to grenade casings.\nRefill a Circuit Imprinter, Autolathe or Protolathe/Techfab. (2000 material per sheet)[/ul][/indent][/indent]\n[img width=32 height=32]res://assets/tg-wiki/images/Glass_r.png[/img][b]Reinforced Glass:[/b]\nThings you can make by having Reinforced Glass in your hand and activating it:\n[indent][indent][ul][url=gb:Guide to construction#One_directional]One Directional Reinforced Glass panel[/url]\n[url=gb:Guide to construction#Full]Full Reinforced Glass panel[/url] (2 sheets)\nWindoor frame (5 sheets)[/ul][/indent][/indent]\nOther things you can do with Reinforced Glass:\n[indent][indent][ul]Part of AI Core assembling\nAdd windows into [url=gb:Guide to construction#Airlock]Airlocks[/url]\nRefill a Circuit Imprinter, Autolathe or Protolathe/Techfab. (2000 glass and 1000 metal materials per sheet)[/ul][/indent][/indent]\n[img width=32 height=32]res://assets/tg-wiki/images/Reinforced_plasma_glass_sheet1.png[/img][b]Reinforced Plasma Glass:[/b]\nThings you can make by having Reinforced Plasma Glass in your hand and activating it:\n[indent][indent][ul][url=gb:Guide to construction#One_directional]One Directional Reinforced Glass panel[/url]\n[url=gb:Guide to construction#Full]Full Reinforced Glass panel[/url] (2 sheets)[/ul][/indent][/indent]\n[b]How to produce Glass:[/b]\nSmelt sand at the [url=gb:Machines#Ore_Redemption_Machine]Ore Redemption Machine[/url], or the Mining furnace, or smelt Glass shards with a Welding Tool to reform them into Glass sheets.\n[b]How to produce Reinforced Glass:[/b]\nUse [b]rods[/b] [img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img] on [img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img] [b]glass[/b].\n[b]How to produce Plasma Glass:[/b]\nPrint [i]Plasma + Glass alloy[/i] from cargo, engineering or science [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url].\n[b]How to produce Reinforced Plasma Glass:[/b]\nUse [b]rods[/b] [img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img] on [img width=32 height=32]res://assets/tg-wiki/images/Plasma_glass.png[/img] [b]plasma glass[/b].[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Plasma",
+      "level": 3,
+      "anchor": "Plasma",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Plasmadone.png[/img]\n[b]Plasma[/b][/cell][cell][b]Found in:[/b] From mining and some other sources.\n[b]Used for:[/b] Making a few products, burning down the station, or used in a departmental Protolathe/Techfab\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Plasma sheets in your hand and activating them:[/b]\n[ul]Plasma door (10 plasma sheets)\n4x plasma tiles (1 plasma sheet)\nScientist Statue (5 plasma sheets)[/ul]\n[b]Some other things you can do with Plasma:[/b]\n[ul]Light it on fire with a lighter to turn it into burning gas.\nGrind it for liquid plasma, useful for a large number of things, such as [url=gb:Guide to xenobiology#Plasma]xenobiology[/url].\nInsert into a Protolathe/Techfab. Some products need this material.[/ul]\n[b]How to produce Plasma:[/b] Smelt plasma ore in the [url=gb:Machines#Ore_Redemption_Machine]Ore Redemption Machine[/url] or Mining furnace.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Plasteel",
+      "level": 3,
+      "anchor": "Plasteel",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal_r.png[/img]\n[b]Plasteel[/b][/cell][cell][b]Found in:[/b] Deliver iron and plasma ores to the [url=gb:Machines#Ore_Redemption_Machine]ORM[/url]. Print [i]Plasma + Iron alloy[/i] from [url=gb:Machines#Ore_Silo]silo[/url]-linked cargo, engineering or science [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url]. Stacks may exists in [url=gb:Engineering]Engineering[/url], [url=gb:E.V.A.]E.V.A.[/url] and [url=gb:Robotics Lab]Robotics[/url].\n[url=gb:Cargo Bay]Cargo[/url] can order more, but they are very expensive.\n[b]Used for:[/b] Reinforcing walls, mechs, building an AI Core\n[b]Strategy:[/b] Hold in active hand and activate to start building[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Plasteel is an alloy of [url=gb:Plasma]plasma[/url] and [url=gb:Shaft Miner#The_Ores]iron[/url].\n[b]Things you can make by having Plasteel in your hand and activating it:[/b]\n[ul][url=gb:Guide to construction#AI_Core]AI core[/url] (4 sheets)\n[url=gb:Guide to construction#Bomb_Assembly]Bomb Assembly[/url] (10 sheets)\nAirlock Assemblies\n[ul]High security airlock assembly (4 plasteel sheets)\nVault door assembly (6 plasteel sheets)[/ul][/ul]\n[b]Other things you can do with Plasteel:[/b]\n[ul][url=gb:Guide to construction#Reinforced_walls_2]Reinforcing, repairing and finalizing walls[/url] (2 sheets)\n[url=gb:Guide to construction#Tables]Reinforced Tables[/url] when added to table frames (1 sheet)[/ul]\nSee [url=gb:Guide to construction#Constructions]Constructions[/url].[/cell][/table][/cell][/table]",
+      "aliases": [
+        "Plasteel"
+      ]
+    },
+    {
+      "heading": "Rods",
+      "level": 3,
+      "anchor": "Rods",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img]\n[b]Rods[/b][/cell][cell][b]Found in:[/b] Stacks exist in [url=gb:Engineering]Engineering[/url], [url=gb:Auxiliary Tool Storage]Auxiliary Tool Storage[/url], [url=gb:E.V.A.]E.V.A.[/url].\nMore can be made from Metal sheets.\n[b]Used for:[/b] Constructing grilles and reinforcing\n[b]Strategy:[/b] Hold in active hand and use it on things[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having rods in your hand and activating them:[/b]\n[ul][url=gb:Guide to construction#Grille]Grille[/url] (by clicking in your hand)\nMake a scooter frame[/ul]\n[b]Other things you can do with rods:[/b]\n[ul][url=gb:Guide to construction#Lattice]Lattice[/url] (for floors, by clicking on a space tile)\nReinforcing plating (by clicking on the plating)\nReinforcing normal glass into reinforced glass (have rods in hand while clicking glass sheet)\nPut a handle on a skateboard and turn it into a scooter\nCan be turned back into metal sheets by being welded with a Welding Tool[/ul]\nSee [url=gb:Guide to construction#Constructions]Constructions[/url]\n[b]How to produce Rods:[/b]\nUse [url=gb:Guide to construction#Metal]Metal[/url] and click \"2x metal rods\" (makes two sets of rods).[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Floor Tiles",
+      "level": 3,
+      "anchor": "Floor_Tiles",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Floor_Tiles.png[/img]\n[b]Floor Tiles[/b][/cell][cell][b]Found in:[/b] Can be made from metal or removed from the floor with a crowbar\n[b]Used for:[/b] Constructing [url=gb:Guide to construction#Plating]Plating[/url] or [url=gb:Guide to construction#Steel_Floor]Steel Floor[/url][/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Tiles used to construct floors.\n[b]Things you can do with Floor Tiles:[/b]\n[ul]Use on lattice to build plating.\nUse on plating to build steel floor.\nUse on another type of already placed floor tile while holding a [url=gb:Engineering items#Crowbar]crowbar[/url] in other hand to replace existing floor.\nUse on [url=gb:Guide to chemistry#Smart_Metal_Foam]Metal Foam[/url] floor to convert it to plating.[/ul]\nSee [url=gb:Guide to construction#Constructions]Constructions[/url].\n[b]How to produce Floor Tiles:[/b]\nUse [url=gb:Guide to construction#Metal]metal[/url] or almost any other material and click \"4x floor tiles\" (makes 4 floor tiles).[/cell][/table][/cell][/table]",
+      "aliases": [
+        "Floor tile"
+      ]
+    },
+    {
+      "heading": "Silver",
+      "level": 3,
+      "anchor": "Silver",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Silverdone.png[/img]\n[b]Silver[/b][/cell][cell][b]Found in:[/b] Deliver silver ore to the [url=gb:Machines#Ore_Redemption_Machine]ORM[/url]. Eject silver from [url=gb:Machines#Ore_Redemption_Machine]ORM[/url] or any [url=gb:Machines#Ore_Silo]silo[/url]-linked [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url].\n[b]Used for:[/b] Making a few products, or used in a departmental Protolathe/Techfab\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having silver bars in your hand and activating them:[/b]\n[ul]Silver door (10 silver bars)\n4x silver tiles (1 silver bar)\nMed Officer Statue (5 silver bars)\nJanitor Statue (5 silver bars)\nSec Officer Statue (5 silver bars)\nSec Borg Statue (5 silver bars)\nMed Borg Statue (5 silver bars)[/ul]\n[b]Some other things you can do with Silver:[/b]\n[ul]Insert into a Protolathe/Techfab. Some products need this material.\n[url=gb:Guide to construction#Tables]Operating table[/url] [img width=32 height=32]res://assets/tg-wiki/images/OpTable.png[/img][/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Gold",
+      "level": 3,
+      "anchor": "Gold",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Golddone.png[/img]\n[b]Gold[/b][/cell][cell][b]Found in:[/b] Deliver gold ore to the [url=gb:Machines#Ore_Redemption_Machine]ORM[/url]. Eject gold from [url=gb:Machines#Ore_Redemption_Machine]ORM[/url] or any [url=gb:Machines#Ore_Silo]silo[/url]-linked [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url].\n[b]Used for:[/b] Making a few products, or used in a departmental Protolathe/Techfab\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Gold bars in your hand and activating them:[/b]\n[ul]Golden door (10 gold bars)\n4x gold tiles (1 gold bar)\nHoS Statue (5 gold bars)\nHoP Statue (5 gold bars)\nCE Statue (5 gold bars)\nRD Statue (5 gold bars)\nSimple Crown (5 gold bars)\nCMO Statue (5 gold bars)[/ul]\n[b]Some other things you can do with Gold:[/b]\n[ul]Insert into a Protolathe/Techfab. Some products need this material.[/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Uranium",
+      "level": 3,
+      "anchor": "Uranium",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Uraniumdone.png[/img]\n[b]Uranium[/b][/cell][cell][b]Found in:[/b] Deliver uranium ore to the [url=gb:Machines#Ore_Redemption_Machine]ORM[/url]. Eject uranium from [url=gb:Machines#Ore_Redemption_Machine]ORM[/url] or any [url=gb:Machines#Ore_Silo]silo[/url]-linked [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url].\n[b]Used for:[/b] Making a few products, or used in a departmental Protolathe/Techfab\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Uranium sheets in your hand and activating them:[/b]\n[ul]Uranium door (10 uranium sheets)\n4x uranium tiles (1 uranium sheet)\nNuke Statue (5 uranium sheets)\nEngineer Statue (5 uranium sheets)[/ul]\nMay cause tiny amounts of radiation when constructing stuff with it.\n[b]Some other things you can do with Uranium:[/b]\n[ul]Insert into a Protolathe/Techfab. Some products need this material.[/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Titanium",
+      "level": 3,
+      "anchor": "Titanium",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Titaniumdone.png[/img]\n[b]Titanium[/b][/cell][cell][b]Found in:[/b] Deliver titanium ore to the [url=gb:Machines#Ore_Redemption_Machine]ORM[/url]. Eject titanium from [url=gb:Machines#Ore_Redemption_Machine]ORM[/url] or any [url=gb:Machines#Ore_Silo]silo[/url]-linked [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url].\n[b]Used for:[/b] Used in a departmental Protolathe/Techfab and in [url=gb:Robotics Lab]Robotics[/url]\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Titanium sheets in your hand and activating them:[/b]\n[ul]4x titanium tiles (1 titanium sheet)\nShuttle seat (2 titanium sheets)[/ul]\n[b]Some other things you can do with Titanium:[/b]\n[ul]Insert into a Protolathe/Techfab. Some products need this material.\nInsert into an exosuit fabricator. Roboticists need this for [url=gb:Guide to robotics#Exosuit_operation_and_maintenance]mechs[/url].[/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Titanium Glass",
+      "level": 3,
+      "anchor": "Titanium_Glass",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Titanium_glass.png[/img]\n[b]Titanium Glass[/b][/cell][cell][b]Found in:[/b] Deliver titanium ores and ash/sand/glass to the [url=gb:Machines#Ore_Redemption_Machine]ORM[/url]. Print [i]Titanium + Glass alloy[/i] from [url=gb:Machines#Ore_Silo]silo[/url]-linked cargo, engineering or science [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url].\n[b]Used for:[/b] Construction\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having sheets in your hand and activating them:[/b]\n[ul]Shuttle window (2 titanium glass sheets)[/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Plastitanium",
+      "level": 3,
+      "anchor": "Plastitanium",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Plastitanium_sheet.png[/img]\n[b]Plastitanium[/b][/cell][cell][b]Found in:[/b] Deliver titanium and plasma ores to the [url=gb:Machines#Ore_Redemption_Machine]ORM[/url]. Print [i]Plasma + Titanium alloy[/i] from [url=gb:Machines#Ore_Silo]silo[/url]-linked cargo, engineering or science [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url].\n[b]Used for:[/b] Construction\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having sheets in your hand and activating them:[/b]\n[ul]4x plastitanium tiles (1 plastitanium sheet)[/ul]\n[b]Some other things you can do with Plastitanium:[/b]\n[ul]Use on wall girders to build a durable wall.[/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Plastitanium Glass",
+      "level": 3,
+      "anchor": "Plastitanium_Glass",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Plastitanium_glass.png[/img]\n[b]Plastitanium Glass[/b][/cell][cell][b]Found in:[/b] Deliver ores for plasma, titanium and glass to the [url=gb:Machines#Ore_Redemption_Machine]ORM[/url]. Print [i]Plasma + Titanium + Glass alloy[/i] from [url=gb:Machines#Ore_Silo]silo[/url]-linked cargo, engineering or science [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url].\n[b]Used for:[/b] Construction\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having sheets in your hand and activating them:[/b]\n[ul]Plastitanium window (2 plastitanium glass sheets)[/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Diamond",
+      "level": 3,
+      "anchor": "Diamond",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Diamonddone.png[/img]\n[b]Diamond[/b][/cell][cell][b]Found in:[/b] Deliver diamond ore to the [url=gb:Machines#Ore_Redemption_Machine]ORM[/url]. Eject diamond from [url=gb:Machines#Ore_Redemption_Machine]ORM[/url] or any [url=gb:Machines#Ore_Silo]silo[/url]-linked [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url].\n[b]Used for:[/b] Making a few products, or used in a departmental Protolathe/Techfab\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Diamonds in your hand and activating them:[/b]\n[ul]Diamond door (10 diamonds)\n4x diamond tiles (1 diamond)\nCaptain Statue (5 diamonds)\nAI Hologram Statue (5 diamonds)\nAI Core Statue (5 diamonds)[/ul]\n[b]Some other things you can do with Diamond:[/b]\n[ul]Insert into a Protolathe/Techfab. Some products need this material.[/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Bluespace Polycrystal",
+      "level": 3,
+      "anchor": "Bluespace_Polycrystal",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/BS_polycrystal.png[/img]\n[b]Bluespace Polycrystal[/b][/cell][cell][b]Found in:[/b] Deliver raw bluespace crystals to the [url=gb:Machines#Ore_Redemption_Machine]ORM[/url]. Eject bluespace crystal from [url=gb:Machines#Ore_Redemption_Machine]ORM[/url] or any [url=gb:Machines#Ore_Silo]silo[/url]-linked [url=gb:Guide to Research and Development#Protolathe]protolathe/techfab[/url].\n[b]Used for:[/b] Used in a departmental Protolathe/Techfab or to make refined bluespace crystals[img width=32 height=32]res://assets/tg-wiki/images/Bluespace_Crystal.png[/img].\n[b]Strategy:[/b] Use with other hand to make refined bluespace crystals.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]This is the crystal you get when ejecting \"bluespace crystal\" from the silo network. It can't be used for much except turning it back into what is essentially the same thing as a raw crystal, which can be used for a few things.\n[b]Some things you can do with Bluespace Polycrystal:[/b]\n[ul]Insert into a Protolathe/Techfab. Some products need this material.\nHold in one hand and click it with other hand to break off a refined bluespace crystal [img width=32 height=32]res://assets/tg-wiki/images/Bluespace_Crystal.png[/img].\nUse \"raw\", artificial or refined bluespace bluespace crystals in hand to teleport.\n\"Raw\", artificial and refined bluespace crystals all work when contructing [url=gb:Machines#Bluespace_Launchpad]teleporting machinery[/url] or [url=gb:Makeshift weapons#Teleprod]teleprods[/url].[/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Bananium",
+      "level": 3,
+      "anchor": "Bananium",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Bananiumdone.png[/img]\n[b]Bananium[/b][/cell][cell][b]Found in:[/b] Ruins in space, on Lavaland or in Xenobio\n[b]Used for:[/b] Making a few clown related products, or used in a departmental Protolathe/Techfab\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Bananium sheets in your hand and activating them:[/b]\n[ul]4x bananium tiles (1 bananium sheet)\nClown Statue (5 bananium sheets)[/ul]\n[b]Some other things you can do with Bananium:[/b]\n[ul]Insert into a Protolathe/Techfab. Some products need this material, such as the air horn.\nInsert into an exosuit fabricator. Roboticists need this to make the [url=gb:Guide to robotics#Exosuit_operation_and_maintenance]H.O.N.K exosuit[/url] and the Clown Module.[/ul]\n[b]How to produce Bananium:[/b] Find in certain space or lavaland ruins. There you can also find bananium ore which you can smelt in the [url=gb:Machines#Ore_Redemption_Machine]Ore Redemption Machine[/url] or Mining furnace.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Runite",
+      "level": 3,
+      "anchor": "Runite",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Runite_stack.png[/img]\n[b]Runite[/b][/cell][cell][b]Found in:[/b] Ruin on Lavaland\n[b]Used for:[/b] Making things with [url=gb:Autolathe]Autolathe[/url] that let you use custom materials\n[b]Strategy:[/b] Insert into an autolathe. Print toolbox or knight armor.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Rare material you may find. Can only be used to make things that let you use custom materials, such as the knight armor or toolbox from the [url=gb:Autolathe]Autolathe[/url]. The knight armor requires the [i]Magic Disk of Smithing[/i] to be inserted into the [url=gb:Autolathe]Autolathe[/url] first.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Planks",
+      "level": 3,
+      "anchor": "Planks",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img]\n[b]Planks[/b][/cell][cell][b]Found in:[/b] Ready stacks can be found nowhere, can be made from deconstructing tables.\n[b]Used for:[/b] Constructing various wooden things and barricading doors and windows\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Planks in your hand and activating them:[/b]\n[ul]Wooden Sandals (1 plank)\n[url=gb:Guide to construction#Wood_Floor]Wood floor tile[/url] 4x (1 plank)\nWooden table frame (2 planks)\n[url=gb:Makeshift weapons#Improvised_Shotgun]Rifle stock[/url] (10 planks)\nRolling pin (2 planks)\nWooden [url=gb:Guide to construction#Chair]chair[/url] (3 planks)\nWinged wooden [url=gb:Guide to construction#Chair]chair[/url] (3 planks)\nWooden [url=gb:Guide to construction#Barricade]barricade[/url] (5 planks)\nWooden [url=gb:Guide to construction#Door]door[/url] (10 planks)\n[url=gb:Guide to construction#Locker]Coffin[/url] (5 planks)\n[url=gb:Guide to construction#Bookcase]Bookcase[/url] (4 planks)\n[url=gb:Guide to construction#Drying_Rack]Drying Rack[/url] (10 planks)\n[url=gb:Guide to construction#Guide_to_hydroponics%23Fermentation_Barrel]Wooden barrel[/url] (8 planks)\nDog bed (10 planks)\nDresser (10 planks)\nPicture frame (1 plank)\n[url=gb:Guide to construction#Display_Case]Display case chassis[/url] (5 planks)\n[url=gb:Guide to Combat#Damage_Prevention]Wooden buckler[/url] (20 planks)\n[url=gb:Beekeeping]Apiary[/url] (40 planks)\nTiki mask (2 planks)\n[url=gb:Beekeeping]Honey frame[/url] (5 planks)\nWooden bucket (3 planks)\nRake (5 planks)\nOre box (4 planks)\nWooden crate (6 planks)\n[url=gb:Makeshift weapons#Baseball_Bat]Baseball Bat[/url] (5 planks)\nLoom (10 planks)\n[img width=32 height=32]res://assets/tg-wiki/images/Mortar1.png[/img] Mortar (3 planks). Use with [url=gb:Guide to construction#Pestle]pestle[/url] for [url=gb:Guide to Ghetto Chemistry]ghetto[/url] grinding. Can hold 100u.\nFirebrand (2 planks)\nPew (3 planks)\nBonfire (10 planks)[/ul]\n[b]How to produce Planks:[/b]\nGrow [url=gb:Guide to hydroponics#Plants]Tower Caps[/url] and cut them up with a sharp item, for example a [url=gb:Botanist#%23Tools_of_the_Trade]Hatchet[/url].[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Leather",
+      "level": 3,
+      "anchor": "Leather",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Sheet_leather1.png[/img]\n[b]Leather[/b][/cell][cell][b]Found in:[/b] Ready stacks can be found nowhere, but can be produced.\n[b]Used for:[/b] Making leather products such as toolbelts and bandoliers\n[b]Strategy:[/b] Hold in active hand and use it to craft things[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Leather in your hand and activating it:[/b]\n[ul]Wallet (1 piece)\nMuzzle (2 pieces)\nBotany gloves (3 pieces)\nToolbelt (4 pieces)\nLeather satchel (5 pieces)\nBandolier (5 pieces)\nLeather jacket (7 pieces)\nLeather overcoat (10 pieces)[/ul]\n[b]How to produce Leather:[/b]\nEither use the [url=gb:Guide to hydroponics#Biogenerators]Biogenerator[/url] inside Hydroponics or Garden,\nor create leather through tanning:\n[ol type=1]Slaughter/gib certain animals/creatures for their hides. [img width=32 height=32]res://assets/tg-wiki/images/Sheet_hide1.png[/img]\nUse a sharp weapon on a hide to turn it into hairless hide. [img width=32 height=32]res://assets/tg-wiki/images/Sheet_hairless_hide1.png[/img]\nWash the hairless hide by using water on it, to turn it into wet leather. [img width=32 height=32]res://assets/tg-wiki/images/Sheet_wet_leather1.png[/img]\nDry the wet leather by [s]using it on a drying rack, or by heating it above 500 Kelvin for some time.[/s] throwing it into the fucking microwave. Alternatively, add some metal rods to a bonfire to make a grill, and place the wet leather on top. [img width=32 height=32]res://assets/tg-wiki/images/Sheet_leather1.png[/img][/ol][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Cloth",
+      "level": 3,
+      "anchor": "Cloth",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Sheet_cloth1.png[/img]\n[b]Cloth[/b][/cell][cell][b]Found in:[/b] Ready stacks can be found nowhere, but can be produced.\n[b]Used for:[/b] Crafting certain textiles and repairing damaged clothes\n[b]Strategy:[/b] Hold in active hand and use it to craft things.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Use on clothes damaged by fire or acid to repair them.\n[b]Things you can make by having Cloth in your hand and activating it:[/b]\n[ul]Grey jumpsuit (3 rolls)\nBlack shoes (2 rolls)\nBackpack (4 rolls)\nDuffel bag (6 rolls)\nPlant bag (4 rolls)\nBook bag (4 rolls)\nMining satchel (4 rolls)\nChemistry bag (4 rolls)\nBio bag (4 rolls)\nConstruction bag (4 rolls)\n2x improvised gauzes (1 roll)\nRag (1 roll)\nBedsheet (3 rolls)\nEmpty sandbag (4 rolls)\nFingerless gloves (1 roll)\nBlack gloves (3 rolls)\nBlindfold (2 rolls)\n19x19 canvas (3 rolls)\n23x19 canvas (4 rolls)\n23x23 canvas (5 rolls)[/ul]\n[b]How to produce Cloth:[/b]\nUse the [url=gb:Guide to hydroponics#Biogenerators]Biogenerator[/url] inside Hydroponics or Garden, or use [url=gb:Engineering items#Wirecutters]Wirecutters[/url] on bedsheets.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Plastic",
+      "level": 3,
+      "anchor": "Plastic",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Sheet_plastic1.png[/img]\n[b]Plastic[/b][/cell][cell][b]Found in:[/b] Ready stacks can be found nowhere, but can be produced.\n[b]Used for:[/b] Making a few plastic products, or used in a departmental Protolathe/Techfab\n[b]Strategy:[/b] Hold in active hand and use it to craft things[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Plastic in your hand and activating it:[/b]\n[ul]4x plastic floor tiles (1 plastic sheet)\nFolding plastic chair (2 plastic sheets)\nPlastic flaps (5 plastic sheets)\nWater bottle (1 plastic sheet)\nLarge water bottle (3 plastic sheets)\nColo cups (1 plastic sheet)\nWet floor sign (2 plastic sheets)\nBlank sign (1 plastic sheet)[/ul]\n[b]Other things you can do with Plastic:[/b]\n[ul]Insert into a Protolathe/Techfab. Some products need this material, such as XL beakers[/ul]\n[b]How to produce Plastic:[/b]\nMade in the [url=gb:Guide to chemistry#Plastic_Sheets]Chemistry lab[/url].[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Cardboard",
+      "level": 3,
+      "anchor": "Cardboard",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Sheet_cardboard1.png[/img]\n[b]Cardboard[/b][/cell][cell][b]Found in:[/b] Can sometimes be found in [url=gb:Maintenance]Maintenance[/url].\n[b]Used for:[/b] Making a few items\n[b]Strategy:[/b] Hold in active hand and use it to craft things[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Cardboard in your hand and activating it:[/b]\n[ul]Box (1 cardboard sheet)\nLight tubes (1 cardboard sheet)\nLight bulbs (1 cardboard sheet)\nMouse traps (1 cardboard sheet)\nCardborg suit (3 cardboard sheets)\nCardborg helmet (1 cardboard sheet)\nPizza box (1 cardboard sheet)\nFolder (1 cardboard sheet)\nLarge box (4 cardboard sheets)\nCardboard cutout (5 cardboard sheets)\nFancy boxes (many types) (1 cardboard sheet)[/ul]\n[b]How to produce Cardboard:[/b]\nEmpty a box and activate it in your hand to turn it into cardboard. Most crewmembers start with a box in their backpack.\nCan be produced with a [url=gb:Guide to hydroponics#Biogenerators]biogenerator[/url].[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Sand",
+      "level": 3,
+      "anchor": "Sand",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Sandore.png[/img]\n[b]Sand and Volcanic ash[/b][/cell][cell][b]Found in:[/b] Crafted by using [url=gb:Guide to construction#Sand]sand[/url] or [url=gb:Guide to construction#Volcanic_Ash]volcanic ash[/url] in hand.\n[b]Used for:[/b] Turning into [url=gb:Guide to construction#Glass]glass[/url] or [url=gb:Guide to construction#Sandstone]sandstone[/url].\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Sand [img width=32 height=32]res://assets/tg-wiki/images/Sandore.png[/img] and ash [img width=32 height=32]res://assets/tg-wiki/images/Volcanic_ash.png[/img] are both basically the same thing but with different sprites.\n[b]Things you can make by having piles of Sand or Ash in your hand and activating them:[/b]\n[ul]Sandstone (1 sand pile)\nAesthetic volcanic floor tile (2 sand piles)[/ul]\n[b]Other things you can do with Sand and Ash:[/b]\n[ul]Smelt in the [url=gb:Machines#Ore_Redemption_Machine]Ore Redemption Machine[/url] or Mining furnace to create [url=gb:Guide to construction#Glass]glass[/url].\nUse on an empty sandbag to create a sandbag.[/ul]\n[b]How to produce Volcanic Ash:[/b] Mine volcanic ash from [url=gb:Lavaland]lavaland[/url] ground.\n[b]How to produce Sand:[/b] Mine volcanic ash from [url=gb:Lavaland]lavaland[/url] ground, and use it in hand to make [url=gb:Guide to construction#Sandstone]Sandstone[/url] Bricks. Then use the [url=gb:Guide to construction#Sandstone]Sandstone[/url] in hand to turn it into sand. Can be renewably obtained by using grown grass in your hand to make grass tiles, placing them, and using a shovel or spade on them. Don't ask how that works.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Sandstone",
+      "level": 3,
+      "anchor": "Sandstone",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Sandstone_brick.png[/img]\n[b]Sandstone[/b][/cell][cell][b]Found in:[/b] Crafted by using [url=gb:Guide to construction#Sand]sand[/url] or [url=gb:Guide to construction#Volcanic_Ash]volcanic ash[/url] in hand.\n[b]Used for:[/b] Making a few products, and ghetto [url=gb:Guide to hydroponics]hydroponics[/url].\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][b]Things you can make by having Sandstone bricks in your hand and activating them:[/b]\n[ul]Pile of dirt (3 sandstone bricks)\nSandstone door (10 sandstone bricks)\nAssistant Statue (5 sandstone bricks)\nBreakdown into sand (1 sandstone brick)[/ul]\n[b]How to produce Sandstone:[/b] Mine volcanic ash from [url=gb:Lavaland]lavaland[/url] ground, and use it in hand.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Blocks of Sand",
+      "level": 3,
+      "anchor": "Blocks_of_Sand",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Sandstone_brick.png[/img]\n[b]Blocks of sand[/b][/cell][cell][b]Found in:[/b] Crafted by using [url=gb:Guide to construction#Sand]sand[/url] or [url=gb:Guide to construction#Volcanic_Ash]volcanic ash[/url] on a sink.\n[b]Used for:[/b] Construction material.\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Lets you build some things made out of sand.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Meat",
+      "level": 3,
+      "anchor": "Meat",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Meat_sheet.png[/img]\n[b]Meat[/b][/cell][cell][b]Found in:[/b] Insert raw slabs of meat [img width=32 height=32]res://assets/tg-wiki/images/Meat.png[/img] into a [url=gb:Machines#Sheet-meister_2000]Sheet-meister 2000[/url].\n[b]Used for:[/b] Making a few products.\n[b]Strategy:[/b] Hold in active hand and activate it to start constructing.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]An edible material which also makes squishy sounds.\n[b]Things you can make by having Meat sheets in your hand and activating them:[/b]\n[ul]Chair (1 meat sheet)\nToilet (1 meat sheet)\nSink (1 meat sheet)\n4x Floor tiles (1 meat sheet)\nCarving Block (5 meat sheets)\nAirlock Assembly (5 meat sheets)[/ul]\n[b]Some other things you can do with meat sheets:[/b]\n[ul]Meat walls\nMeat tables\nMeat Toolboxes[/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Constructions",
+      "level": 2,
+      "anchor": "Constructions",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Floors",
+      "level": 3,
+      "anchor": "Floors",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Lattice",
+      "level": 4,
+      "anchor": "Lattice",
+      "text": "The basic base for all types of construction, this is placed directly in space.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Lattice.png[/img]\nLattice[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img]x1[/cell][cell]Use the rod on an empty space tile.[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Use [b]wirecutters[/b] to cut the lattice into one rod.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Catwalk",
+      "level": 4,
+      "anchor": "Catwalk",
+      "text": "Just like a lattice, except you can place wires on it.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Catwalk.png[/img]\nCatwalk[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img]x1[/cell][cell]Use the rods on a lattice.[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Use [b]wirecutters[/b] to cut the catwalk into 2 rods.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Plating",
+      "level": 4,
+      "anchor": "Plating",
+      "text": "The basic floor which you put things like wires and pipes upon. 'All' floors and walls are built on top of this.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Plating.png[/img]\nPlating[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Floor_Tiles.png[/img]x1[/cell][cell]Use a floor tile on a lattice or catwalk.[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Use a [b]crowbar[/b] on [i]broken[/i] plating, otherwise it does not deconstruct.\nCan be deconstructed with an [url=gb:Engineering items#Tools]RCD[/url].[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]How to repair[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Use a [b]welder[/b] on broken plating to repair it.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Iron Floor Tile",
+      "level": 4,
+      "anchor": "Iron_Floor_Tile",
+      "text": "This is the basic \"nice\" floor, this floor should be considered used in all public areas, hence why there's none of these in maintenance tunnels.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Floor.png[/img]\nSteel Floor[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Floor_Tiles.png[/img]x1[/cell][cell]Use a floor tile on plating.[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Use a [b]crowbar[/b] on a floor tile to remove it. It will be destroyed if broken.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Wood Floor",
+      "level": 4,
+      "anchor": "Wood_Floor",
+      "text": "This is a fancy floor, used in the library and similar places.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Wood_Floor.png[/img]\nWood Floor[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wood_Tile.png[/img]x1[/cell][cell]Use a wood tile on plating. Wood tiles can be made of [url=gb:Guide to construction#Planks]planks of wood[/url].[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Detach the tile with a [b]screwdriver[/b].\nAlternately:\nDestroy it with a [b]crowbar[/b]. This will not give you a wood tile back.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] or [img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Reinforced Floor",
+      "level": 4,
+      "anchor": "Reinforced_Floor",
+      "text": "This is a reinforced floor, used in science and similar areas for better protection against fire or explosions.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Reinforced_Floor.png[/img]\nReinforced Floor[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img]x2[/cell][cell]Use rods on a plating.[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Use a [b]wrench[/b] to dismantle it to two rods.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Carpeted Floor",
+      "level": 4,
+      "anchor": "Carpeted_Floor",
+      "text": "This is a carpeted floor, used to make your office look fancy.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Carpeted_Floor.png[/img]\nCarpeted Floor[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Carpet_Tile.png[/img]x1[/cell][cell]Use any type of carpet floor on a plating.[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Use a [b]crowbar[/b] to pick up the carpet tile.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]\nSome other carpets available from [url=gb:Supply crates#Exotic_Carpet_Crate]cargo[/url] (and their constructable [url=gb:Guide to construction#Tables]tables[/url]):\n[img width=511 height=192]res://assets/tg-wiki/images/Twaticus_carpet_comparison_oct2019.webp[/img]\nOther kinds of carpet exist, like funky arcade carpets, or garishly beautiful corporate carpets with [url=gb:Common Core:Nanotrasen]NT[/url] written on them everywhere. Red carpets can be reskinned to have other religious symbols, or star shapes.",
+      "aliases": []
+    },
+    {
+      "heading": "Light Floor",
+      "level": 4,
+      "anchor": "Light_Floor",
+      "text": "A fancy, more futuristic floor that lights up its surroundings.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/LightFloor.png[/img]\nLight Floor[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x5[/cell][cell][ol type=1]Use the cable wire on glass.\nUse the metal on the tile you get.\n[i](Deconstruct the floor to plating, if needed.)[/i]\nPlace the light tile on a plating.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Use a [b]crowbar[/b] on the light tile to remove the metal.\nUse [b]wirecutters[/b] on the resulting tile to separate wires from glass.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Light floor"
+      ]
+    },
+    {
+      "heading": "Walls",
+      "level": 3,
+      "anchor": "Walls",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Normal Wall",
+      "level": 4,
+      "anchor": "Normal_Wall",
+      "text": "This is the standard type of wall found around the station, they are easy to construct and remove but are not as strong as reinforced walls. They also come in a hidden door variety. Walls can also be made out of different minerals. They're useful for:\n[ul]Keeping people out.\nKeeping people in.\nKeeping people from going places.[/ul]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Wall.png[/img]\nWall[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x4[/cell][cell][ol type=1]Stand where you want the wall.\nClick the [b]metal[/b] in your hand to open the construction panel.\nChoose 'Build wall girders' from the list.\nUse the remaining 2 sheets of [b]metal[/b] on the girder.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Weld[/b] off the plating.\nUse a [b]Wrench[/b] to unsecure the girder.\n[b]Screwdriver[/b] to disassemble the girder.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Reinforced Wall",
+      "level": 4,
+      "anchor": "Reinforced_Wall",
+      "text": "This is the reinforced type of wall found in secure areas of station, they are reasonably simple to construct, but are very time consuming to remove. They also can be made as a hidden door. They're useful for:\n[ul]Keeping people in and out of high security areas.[/ul]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/R_wall.png[/img]\nReinforced Wall[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x2 [img width=32 height=32]res://assets/tg-wiki/images/Metal_r.png[/img]x2[/cell][cell][ol type=1]Stand where you want the reinforced wall.\nClick the [b]metal[/b] in your hand to open the construction panel.\nChoose 'Build wall girders' form the list.\nUse the [b]plasteel[/b] on the girders to reinforce them.\nUse the last [b]plasteel[/b] sheet on the reinforced girders to finish the wall.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Wirecutters[/b] to cut the outer grille.\n[b]Screwdriver[/b] to remove the support lines.\n[b]Weld[/b] through the metal cover.\n[b]Crowbar[/b] to pry off the cover.\n[b]Wrench[/b] to loosen the support rods.\n[b]Weld[/b] through the support rods.\n[b]Crowbar[/b] to pry off the outer sheath.\n[b]Screwdriver[/b] to unsecure the support struts.\n[b]Wirecutters[/b] to remove the support struts.\n[b]Wrench[/b] to unsecure the girder.\n[b]Screwdriver[/b] to disassemble it.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Normal/Reinforced Hidden Door",
+      "level": 4,
+      "anchor": "Normal/Reinforced_Hidden_Door",
+      "text": "Also known as \"Fake Walls\" or \"Hidden Walls\". With a little imagination, hidden doors can be used in many marvelous tactics, varying from ambushes to passages into your very own secret hideaway room.\n[ul]Click to open.\nAn almost undetectable escape route.\nOtherwise, same as a regular wall.[/ul]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/False_Wall.png[/img]\nHidden Door\n[img width=32 height=32]res://assets/tg-wiki/images/False_Wall_r.png[/img]\nReinforced Hidden Door[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x4 or\n[img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x2 [img width=32 height=32]res://assets/tg-wiki/images/Metal_r.png[/img]x2[/cell][cell][ol type=1]Stand where you want the door.\nClick the [b]metal[/b] in your hand to open the construction panel.\nChoose 'Build wall girder' from the list.\nUse wrench on the girder and wait a few seconds for it to dislodge.\nUse the remaining 2 sheets of [b]metal[/b], or [b]plasteel[/b] for a reinforced type, on the girder.[/ol]\nTo turn a normal wall into a hidden door, deconstruct it until the final screwdriving of the girder, and instead use 2 sheet of metal on the girder.[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Screwdriver[/b] to tighten the bolts and turn it into a regular wall. Or...\n[b]Weld[/b] to dismantle the false wall.\n[b]Screwdriver[/b] again to disassemble the girder.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Normal/Reinforced Windows",
+      "level": 3,
+      "anchor": "Normal/Reinforced_Windows",
+      "text": "Windows are aesthetically quite pleasing because they are almost invisible. You can build two types of windows:\n[ul]Full: A see-through wall. Usually only used if you don't have enough for 2-4 one-directionals or the metal for a wall.[/ul]\n[ul]One Direction: Stops movement only from the way it faces.[/ul]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Glass_panel.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Glass_wall.png[/img]\nWindows\n[img width=32 height=32]res://assets/tg-wiki/images/Glass_panel_r.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Glass_wall_r.png[/img]\nReinforced Windows[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img]x1/x2 (single/full)\nor\n[img width=32 height=32]res://assets/tg-wiki/images/Glass_r.png[/img]x1/x2 (single/full)[/cell][cell][ol type=1]Click the [b]glass/reinforced glass[/b] in hand.\nSelect Full or One Direction from the menu.\nDrag where you want it.\nAlt-click to rotate to the direction you want if one-directional.\nScrewdriver it in place.\nCrowbar (Pop pane in).[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Normal window (including plasmaglass):\n[ol type=1][b]Screwdriver[/b] to unscrew the window from the frame.\n[b]Crowbar[/b] to pop out panel\n[b]Screwdriver[/b] to unscrew the window from the floor.\n[b]Wrench[/b] to deconstruct the window.[/ol]\nHitting a normal pane repeatedly with a weapon will smash it into glass shards. Normal windows have 100 integrity (health), while plasma windows have 300. Directional windows have half integrity.\nReinforced window (including reinforced plasmaglass):\n[ol type=1][b]Welder[/b] to heat one way screws (15 seconds, right click)\n[b]Screwdriver[/b] to unscrew one way screws (5 seconds, must be done within 30 seconds of step 1, right click)\n[b]Crowbar[/b] to pop out panel (4 seconds, right click)\n[b]Wirecutters[/b] to cut connecting bars (2 seconds, right click)\n[b]Wrench[/b] to unbolt frame (4 seconds, right click)[/ol]\nReinforced windows require a melee item over 11 damage to damage at all, have 150 integrity, and 80 melee armor. This is approximately 1 minute of sustained beating with a toolbox. Reinforced plasma windows require a melee item over 21 damage to damage at all, have 1000 integrity, and 80 melee armor. Breaks down into glass shards and a metal rods. Directional windows have half integrity.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Wall Mountings",
+      "level": 3,
+      "anchor": "Wall_Mountings",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "APC",
+      "level": 4,
+      "anchor": "APC",
+      "text": "[url=gb:Engineering items#APC]Info about Area Power Controllers can be found here.[/url]\nIf broken, you will have to deconstruct then construct the APC. An entire set of fresh parts will be needed.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/ModernAPC.png[/img]\nAPC[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x2\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img] Power Control Module x1\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Power_cell.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Id_regular.png[/img]x1[/cell][cell][ol type=1]Use the [b]metal[/b] and make an APC frame.\nUse the frame on the wall you want the APC on. May only be placed in areas which have been defined as a Station Area using the Chief Engineer's [url=gb:High-risk items]Station Blueprints[/url]) or by creating a new area with the \"create new area\" hud-button (looks like a lizard face). The area used is the area in which the person placing the frame is standing.\nAdd a Power Control Module.\nRemove any floor tile in front of it.\nAdd cable coil. This creates a terminal on the floor.\nWire the power network into a powered wire under the terminal, for external power.\nScrewdriver the APC electronics into place.\nAdd the power cell.\nCrowbar shut. It starts unlocked with the cover engaged and the main breaker turned off.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Swipe [b]Card[/b] to unlock APC, and then disengage cover lock. Alternatively, if the APC is broken (tilted and cracked cover), try using a fire extinguisher to smash off the cover, allowing access to the battery.\n[b]Crowbar[/b] to open the cover.\nRemove power cell by [b]hand[/b].\n[b]Screwdriver[/b] to unsecure electronics.\n[b]Crowbar[/b] to lift floor tile in front of APC.\n[b]Wirecutters[/b] on APC to remove cable and terminal from floor.\n[b]Crowbar[/b] to remove Power Control Board. (You can click on the broken frame with a new APC frame here to skip to step three of construction)\n[b]Welder[/b] to remove from wall.\n[b]Wrench[/b] the frame, that is now detached from the wall, deconstructs it to two metal sheets.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Id_regular.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Air Alarm",
+      "level": 4,
+      "anchor": "Air_Alarm",
+      "text": "[url=gb:Atmospherics items#Air_Alarm]Info about Air Alarms can be found here.[/url]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/AirAlarm.png[/img]\nAir Alarm[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x2\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img] Air Alarm Electronics x1\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][ol type=1]Use the metal and make an Air Alarm frame.\nUse the frame on the wall you want it on.\nPut in the Air Alarm Electronics.\nWire it with 5 cable pieces.\nScrewdriver to close.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Open cover with [b]screwdriver[/b].\nCut all wires except the syphon wire using [b]wirecutters[/b].\nUse [b]wirecutters[/b] on the air alarm to cut the remaining wires.\nPry out the circuit using the [b]crowbar[/b].\nRemove the frame from the wall using the [b]wrench[/b].[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Air Alarm Electronics"
+      ]
+    },
+    {
+      "heading": "Fire Alarm",
+      "level": 4,
+      "anchor": "Fire_Alarm",
+      "text": "[url=gb:Atmospherics items#Fire_Alarm]Info about Fire Alarms can be found here.[/url]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/FireAlarm.png[/img]\nFire Alarm[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x2\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img] Fire Alarm Electronics x1\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][ol type=1]Use the metal and make an Fire Alarm frame.\nUse the frame on the wall you want it on.\nPut in the Fire Alarm Electronics.\nWire it with 5 cable pieces.\nScrewdriver to close.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Open cover with [b]screwdriver[/b].\nCut all the wires using [b]wirecutters[/b].\nPry out the circuit using the [b]crowbar[/b].\nRemove the frame from the wall using the [b]wrench[/b].[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Fire Alarm Electronics"
+      ]
+    },
+    {
+      "heading": "Security Camera",
+      "level": 4,
+      "anchor": "Security_Camera",
+      "text": "Electric eyes of the AI or for camera monitors to look through.\nCamera upgrades:\n[ul]Solid Plasma for EMP-proofing.\nAnalyzer for X-ray.\nProximity Sensor for motion alarm.[/ul]\n[url=gb:Hacking#Security_Cameras]See here how to hack a Security Camera.[/url]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Security_Camera.png[/img]\nSecurity Camera[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Autolathe.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x1(400units per camera)\n[img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img]x1(250units per camera)\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][ol type=1]Use the autolathe to print a Camera Assembly.\nAttach the Camera Assembly to a wall.\nWeld it to the wall.\nAdd wire.\nOPTIONAL: Add any additional upgrades (plasma, analyzer or prox sensor).\nScrewdriver the camera to complete it.\nSet camera network (default is SS13).[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Screwdriver[/b] the camera to open the back panel.\nOPTIONAL:[b]Crowbar[/b] the camera assembly to remove any upgrades.\nUse your [b]wirecutter[/b] to deactivate the camera (does not alert AI).\nUse your [b]welder[/b] to unweld the camera from the wall.\n[b]Wrench[/b] the camera to detach it from the wall.[/ol]\nThe AI will receive a camera alarm upon re-activation of a camera, or if it gets deactivated from brute force.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Camera Assembly",
+        "Security Camera"
+      ]
+    },
+    {
+      "heading": "Light Fixture",
+      "level": 4,
+      "anchor": "Light_Fixture",
+      "text": "Provides light for the people. Bulb fixture is much dimmer than the tube-one.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Light_Fixture.png[/img]\nLight Fixture[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x1/x2\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Light_Tube.png[/img]x1 or\n[img width=32 height=32]res://assets/tg-wiki/images/Light_Bulb.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]x1\n[i]OPTIONAL:[/i] [img width=32 height=32]res://assets/tg-wiki/images/Powercell.png[/img]x1[/cell][cell][ol type=1]Build frame from 2 metal sheets (or 1 metal sheet for small fixtures).\nPlace frame on wall.\nAdd wires.\n[i](OPTIONAL)[/i] Add the cell. The Light fixture cell from the autolathe comes pre-charged.\nScrewdriver.\nAdd light tube (or light bulb for small fixtures).[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Turn off the light if needed and remove the light tube or bulb from the fixture.\n[b]Screwdriver[/b] the light fixture to expose the wires.\n[b]Wirecutters[/b] to cut the wires.\nRemove the cell with an empty hand, if there is one.\n[b]Wrench[/b] the fixture frame to deconstruct it.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Light fixture"
+      ]
+    },
+    {
+      "heading": "Floodlight",
+      "level": 4,
+      "anchor": "Floodlight",
+      "text": "Provides a lot of light for a lot of people. Comes with several settings of light due to its brightness and power draw. Must be placed on a tile with a wire on it.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Floodlight_on.png[/img]\nFloodlight[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x5\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x5\n[img width=32 height=32]res://assets/tg-wiki/images/Light_Tube.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]x1[/cell][cell][ol type=1]Build frame from 5 metal sheets\nAdd wires.\nScrewdriver.\nAdd light tube.\nSecure with wrench so it doesn't get pushed and disconnected from the wire.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Doesn't seem like you can yet. Throw it out into space. Pollution ho![/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Requests Console",
+      "level": 4,
+      "anchor": "Requests_Console",
+      "text": "Can be found in every room where someone is supposed to work. The Requests Consoles can be used to request low/high urgency assistance, request supplies with low/high priority, relay anonymous information or view sent and received messages. All of these produce a message to the selected Request Console and can be swiped with an ID to confirm the identity of the sender. Can be [url=gb:Hacking#Requests_Console]hacked[/url] to enable the 'EXTREME' priority for your requests.\nThe [url=gb:Bridge]Bridge[/url] and Heads' Offices have special Requests Consoles which can send station-wide announcements if swiped with an authorized ID.\nCan also be used to call for help from Engineering / Security / Medical which will give temporary door access using the [url=gb:Guide To RETA]RETA[/url] system.\n[table=4][cell][b][img width=64 height=64]res://assets/tg-wiki/images/Requests_Console.png[/img]\nRequests Console[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x7[/cell][cell][ol type=1]Build Requests console frame from 7 metal sheets\nAttach frame to wall[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Can't be deconstructed without violence.[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Newscaster",
+      "level": 4,
+      "anchor": "Newscaster",
+      "text": "The newscaster is a widespread type of wall console, thanks to [url=gb:Common Core:Nanotrasen]NanoTrasen[/url] wanting to keep you up to date with the latest news.\nYou can view newsfeeds other crewmembers have made, or make your own! You can even attach photos to the news!\nEvery Newscaster can print out 15 newspapers for people who enjoy reading stuff from the paper.\nSecurity Newscasters can be found in [url=gb:Brig]Brig[/url] and can make \"Wanted\" Issues, censor out harmful newsfeed stories, or lock down a whole channel with a D-Notice.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Newscaster.png[/img]\nNewscaster[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell]1x newscaster frame (from [url=gb:Autolathe]Autolathe[/url])[/cell][cell]Attach newscaster frame to wall.[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Wrench[/b] to remove the frame from the wall.\n[b]Wrench[/b] to disassemble the frame.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Bounty Board",
+      "level": 4,
+      "anchor": "Bounty_Board",
+      "text": "Used for players to request favors or items from other players for a price.\n[b]To create a bounty:[/b] Click the bounty board. Click [i]New Bounty[/i]. Write your request in the empty field, then set a price in the next field, then click submit. Your name will show up in a list.\n[b]To complete someone elses bounty:[/b] Click the name of the requester in the bounty board. Click [i]apply[/i]. Your name shows up as [i]Requested Applicant[/i]. Deliver the item or complete the request of the issuer.\n[b]To pay someone for completing your bounty:[/b] Open the bounty console. Click your name. Click the little icon next to name of the person who completed your bounty (under [i]Request Applicants[/i]). This will pay that person. You can click multiple times to pay extra. Then remove the bounty with [i]DELETE[/i] if it is no longer wanted.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Bounty_board.png[/img]\nBounty Board[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell]1x bounty board frame (from [url=gb:Autolathe]Autolathe[/url])[/cell][cell]Attach bounty board frame to wall.[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Wrench[/b] to remove the frame from the wall.\n[b]Wrench[/b] to disassemble the frame.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Status Display",
+      "level": 4,
+      "anchor": "Status_Display",
+      "text": "Used by heads to display random text to the crew, as well as giving shuttle ETA's.\n[b]To set a picture or text, use the PDA Status Display app, or the command console screen.[/b]\n[b]To make the first line display as a header, begin and end the line with a dash (-).[/b]\n[table=4][cell][b][img width=64 height=64]res://assets/tg-wiki/images/Status_display.png[/img]\nStatus Display[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell]1x status display frame (from [url=gb:Autolathe]Autolathe[/url])[/cell][cell]Attach status display frame to wall.[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Wrench[/b] to remove the frame from the wall.\n[b]Wrench[/b] to disassemble the frame.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Other",
+      "level": 3,
+      "anchor": "Other",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Grille",
+      "level": 4,
+      "anchor": "Grille",
+      "text": "Grilles are usually used in combination with directional windows. They allow gases and energy rounds to pass through them, but stop other objects. They can also be electrified for high security areas by building them on top of a live power wire.\n[ul]Keeping people in or out.\nSecuring an area with electrified grilles.[/ul]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Grille.png[/img]\nGrille[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img]x2[/cell][cell][ol type=1]Stand where you would like the grille to be placed.\nClick on the stack of 2 [b]rods[/b] with the hand you have them in.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ul]Use [b]wirecutters[/b] to neatly cut the grille, or\n...Use a [b]screwdriver[/b] to unfasten and drag it away, or\n...[b]Smash[/b] it down.[/ul][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img] or\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Barricade",
+      "level": 4,
+      "anchor": "Barricade",
+      "text": "The poor man's barrier, not nearly as strong or cool looking. Useful for:\n[ul]Keeping people in or out, for a short while.[/ul]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Wooden_Barricade.png[/img]\nWooden Barricade[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img]x5[/cell][cell][ol type=1]Stand where you would like the barricade to be placed.\nClick on the stack of planks in your hands and choose \"Wooden Barricade\".[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][b]Crowbar[/b] to get [img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img] x3 back.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]How to repair[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Use [b]wooden planks[/b] to repair.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Barricade"
+      ]
+    },
+    {
+      "heading": "Windoor (Window-door)",
+      "level": 4,
+      "anchor": "Windoor_(Window-door)",
+      "text": "Like a door, but with access controls. Windoors can't be hacked or even pried open with jaws of life. They can be pried open with a crowbar [img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img] if unpowered, and [url=gb:Emag]emagging[/url] works.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Windoor.png[/img]\nWindoor[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Glass_r.png[/img]x5\n[img width=32 height=32]res://assets/tg-wiki/images/Metal_r.png[/img]x2\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Door_electronics.png[/img] Airlock Electronics x1[/cell][cell][ol type=1]Click the [b]reinforced glass[/b] pane.\nClick the \"Windoor\" button.\nWrench.\nPlasteel (Optional: To create a secure windoor).\nCable.\nAirlock Electronics.\nCrowbar.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Open the windoor.\n[b]Screwdriver[/b] to open the maintenance panel.\n[b]Crowbar[/b] out the airlock electronics.\nRemove wires from the assembly with [b]wirecutters[/b].\nUnanchor it by [b]wrenching[/b].\n[b]Weld[/b] it to deconstruct the assembly into reinforced glass and rods.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Windoor"
+      ]
+    },
+    {
+      "heading": "Button",
+      "level": 4,
+      "anchor": "Button",
+      "text": "This is a button - it can remotely control an airlock. You can also put a signaler in one to have it pulse the signaler when pressed.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/AirLockButton.png[/img]\nButton[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[b]OPTIONAL[/b][img width=32 height=32]res://assets/tg-wiki/images/Door_electronics.png[/img]Airlock Electronics x1[/cell][cell][ol type=1]Use the metal and make a Button Frame.\nUse the Button Frame on a wall.\nClick the Button Frame on the wall to change its button type.\nAdd a signaler (other assemblies may work, untested) or airlock controller (normally unobtainable, but this is what makes them work when map-spawned).\nAdd the Airlock Electronics Board to the button frame if you want the button to require a certain access to activate or deconstruct. (You need to program this.) You can also use a [url=gb:General items#Blast_Door_Controller]Blast Door Controller[/url] to control objects like [url=gb:Guide to construction#Shutters]Shutters[/url].\nScrewdriver the Button Frame to close it.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]([b]Screwdriver[/b] the button open.)\nRemove the airlock electronics.\n[b]Wrench[/b] the open button frame.\n[b]Weld[/b] it to deconstruct to metal plates.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Firelock",
+      "level": 4,
+      "anchor": "Firelock",
+      "text": "This is a firelock - it locks an area when a fire alarm in the area is triggered. Don't get squished!\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Firelock.png[/img]\nFirelock[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x3\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[i]OPTIONAL:[/i][img width=32 height=32]res://assets/tg-wiki/images/Metal_r.png[/img]x2\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img]Firelock Circuitry x1\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][ol type=1]Use the metal and make a Firelock frame.\nAdd the Firelock Circuitry to the firelock frame.\n[i](OPTIONAL)[/i] Add Plasteel to make a heavy firelock.\nWrench to bolt it and finish.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]([b]Crowbar[/b] the firelock shut.)\n[b]Weld[/b] the firelock shut.\n[b]Screw[/b] to unlock the firelock's floor bolts.\n[b]Wrench[/b] the firelock unfasten the floor bolts.\n[b]Crowbar[/b] to pry out the circuit board.\n[b]Weld[/b] to deconstruct into metal plates.[/ol]\nHas 40% chance to drop a frame when destroyed by force.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Reflector",
+      "level": 4,
+      "anchor": "Reflector",
+      "text": "This is an angular beam reflector. Any energy projectiles hitting it will be reflected at an angle depending on rotation. There are also \"box\" reflectors that change the direction of struck projectiles to face a single way, regardless of where they impact the reflector. The supermatter engine uses reflectors to make its emitters' beams go through a single path. [i]Ballistic projectiles will not be reflected![/i]\n[ul]You can [b]weld[/b] it to anchor it to or unanchor it from the floor, or to repair it.\nUse a [b]screwdriver[/b] to lock or unlock its rotation.\n[b]Alt-click[/b] it to rotate its angle.[/ul]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Energy_reflector.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Energy_reflector_double.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Energy_reflector_box.png[/img]\nReflector[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x5\n[img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img]x5 [b]OR[/b] [img width=32 height=32]res://assets/tg-wiki/images/Glass_r.png[/img]x10 [b]OR[/b] [img width=32 height=32]res://assets/tg-wiki/images/Diamonddone.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][cell][ol type=1]Use the metal and make a reflector frame.\n[b]Option 1:[/b] Add 5 glass sheets to make a single-sided reflector.\n[b]Option 2:[/b] Add 10 reinforced glass sheets to make a double-sided reflector.\n[b]Option 3:[/b] Add 1 diamond sheet to make a box reflector.\n[b]Weld[/b] the reflector to the floor (or don't, it'll still work).[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Weld[/b] the reflector to cut it free from the floor.\n[b]Wrench[/b] the reflector to disassemble it.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Airlock",
+      "level": 4,
+      "anchor": "Airlock",
+      "text": "This is an airlock - it locks air. Everyone just calls them doors, although they are not actual [url=gb:Guide to construction#Door]doors[/url]. If you want to hack an airlock, [url=gb:Hacking#Airlocks]see here[/url].\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Airlock.png[/img]\nAirlock[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x4\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[i]OPTIONAL:[/i] [img width=32 height=32]res://assets/tg-wiki/images/Pen.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Glass_r.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Door_electronics.png[/img]Airlock Electronics x1\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][ol type=1]Use the metal and make an Airlock Assembly.\nWrench it in place.\n[i](Optional)[/i] Use Pen to name the airlock.\n[i](Optional)[/i] Add Reinforced Glass to make a glass airlock.\nAdd Wires.\nUse the Airlock Electronics Board and set the access level.\nAdd the Airlock Electronics Board to the airlock frame.\n[i](Optional)[/i] Use 2 sheets of Metal or Plasteel for added security\nScrewdriver to finish.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]If the airlock has been [url=gb:Syndicate Items#Cryptographic_Sequencer][b]emagged[/b][/url], skip to step 4.\n[ol type=1][b]Weld[/b] the door shut with [img width=24 height=42]res://assets/tg-wiki/images/Rightclick.png[/img]Ordinary right-click. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or not..\n[b]Screwdriver[/b] the door.\nUse [b]multitool[/b] and/or [b]wirecutters[/b] to disable the power whilst keeping the doorbolts up as detailed [url=gb:Hacking#Airlocks]here.[/url]\n[b]Crowbar[/b] the electronics out. (Make sure you have exposed the panel with a screwdriver first.)\n[b]Wirecut[/b] the wires out.\nUnsecure it with a [b]wrench[/b].\n[b]Weld[/b] it to deconstruct to metal plates.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Multitool.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Airlock",
+        "Airlock Electronics"
+      ]
+    },
+    {
+      "heading": "Turret",
+      "level": 4,
+      "anchor": "Turret",
+      "text": "To ensure no one trespasses an area. Its options are (first option is the default setting):\n[ul][b]Status: [i]On/Off[/i][/b] - wether the turret's power is on or off.\n[b]Behaviour control are [i]locked/unlocked[/i][/b] - can be unlocked with a Security level ID.\n[ul][b]Check for Weapon Authorization: [i]No/Yes[/i][/b] - neutralizes people who have a weapon out but are not Heads or Security staff.\n[b]Check Security Records: [i]Yes/No[/i][/b] - searches Security Records for criminals.\n[b]Neutralize Identified Criminals: [i]Yes/No[/i][/b] - neutralizes crew members set to Arrest on the Security Records.\n[b]Neutralize All Non-Security and Non-Command Personnel: [i]No/Yes[/i][/b] - self explanatory.\n[b]Neutralize All Unidentified Life Signs: [i]Yes/No[/i][/b] - neutralizes aliens.[/ul][/ul]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Turret.png[/img]\nTurret[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x7\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Hybrid_taser.png[/img] Any energy-based gun x1\n[img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img]x1[/cell][cell][ol type=1]Build a turret frame from [b]metal[/b].\nUse a wrench to secure the turret frame(it can be moved around before being secured).\nUse metal on the turret frame to build the cover.\nUse a wrench on the frame to bolt the cover.\nAdd the gun.\nAdd the prox sensor.\nUse a screwdriver to secure it all.\nUse more [b]metal[/b] on the frame.\nFinally use a welder to secure the second layer of metal.[/ol]\n(use ID and hand to unlock and change turret settings, or turn it off and use wrench to move it)[/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]If the turret is not finished (only works before construction step 9):\n[ol type=1][b]Crowbar[/b] to pry off metal coverage.\n[b]Screwdriver[/b] to open the internal access hatch.\nRemove Proximity sensor by [b]hand[/b].\nRemove gun by [b]hand[/b].\n[b]Wrench[/b] to remove turret's metal armor bolts.\n[b]Weld[/b] to remove turret's interior metal armor.\n[b]Wrench[/b] to unfasten external bolts.\n[b]Crowbar[/b] to dismantle the turret frame.[/ol]\nIf the turret is finished:\n[ol type=1]Destroy the turret with any weapon.\n[b]Crowbar[/b] to pry off metal coverage (70% chance to recover gun).[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Turret",
+        "Turrets"
+      ]
+    },
+    {
+      "heading": "AI Core",
+      "level": 4,
+      "anchor": "AI_Core",
+      "text": "The [url=gb:AI]AI[/url]'s house.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/AI.png[/img]\nAI Core[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal_r.png[/img]x4\n[img width=32 height=32]res://assets/tg-wiki/images/Glass_r.png[/img]x2\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img]x1\nOptional:\n[img width=32 height=32]res://assets/tg-wiki/images/Brain.png[/img]x1[/cell][cell][ol type=1][img width=32 height=32]res://assets/tg-wiki/images/0AICore.png[/img] Build AI Core Frame from 4 [b]Plasteel Sheets[/b].\nWrench into place.\n[img width=32 height=32]res://assets/tg-wiki/images/1AICore.png[/img] Add Circuit board.\n[img width=32 height=32]res://assets/tg-wiki/images/2AICore.png[/img] Screwdriver.\n[img width=32 height=32]res://assets/tg-wiki/images/3AICore.png[/img] Add wires.\n[i](Optional)[/i] Upload any custom laws that you'd like to this AI core with an AI module. It comes pre-loaded with Asimov.\n[img width=32 height=32]res://assets/tg-wiki/images/4AICore.png[/img] Add brain placed in an MMI (only if you want a NEW AI).\n[img width=32 height=32]res://assets/tg-wiki/images/5AICore.png[/img] Add [b]reinforced glass[/b].\nScrewdriver.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Crowbar[/b] to remove glass panel.\n[b]Crowbar[/b] to remove brain.\n[b]Wirecutters[/b] to remove cables.\n[b]Screwdriver[/b] to unfasten the circuit board.\n[b]Wrench[/b] to unfasten the frame.\n[b]Welder[/b] to deconstruct assembly.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Solar Panels and Trackers",
+      "level": 4,
+      "anchor": "Solar_Panels_and_Trackers",
+      "text": "You can [url=gb:Solars]generate power[/url] with these things.\n[table=4][cell][b][img width=32 height=48]res://assets/tg-wiki/images/Solar_panel.png[/img]\nSolar Panel\n[img width=32 height=48]res://assets/tg-wiki/images/Solar_tracker.png[/img]\nSolar Tracker[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Solar_assembly.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img]x2 or\n[img width=32 height=32]res://assets/tg-wiki/images/Glass_r.png[/img]x2\nTracker:\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img] x1[/cell][cell][ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Solar_assembly.png[/img] Place the solar assembly on where you want to construct your solar panel/tracker. To connect it to a wire you must construct it under a wire node.\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img] Wrench the solar assembly into place.\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img] (OPTIONAL) Add the electronics if you want to create a solar tracker.\n[img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img] or [img width=32 height=32]res://assets/tg-wiki/images/Glass_r.png[/img] Finish the construction by placing glass, or reinforced glass, into the assembly frame.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Take out the panel with a [b]crowbar[/b].\n[i]If you are deconstructing a tracker:[/i] Take out the electronics with your [b]crowbar[/b].\n[b]Wrench[/b] the leftover assembly from it's place and you will be able to move it.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Disposal Pipes and Machinery",
+      "level": 4,
+      "anchor": "Disposal_Pipes_and_Machinery",
+      "text": "The disposal system of the station.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Disposal_bin.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Disposal_outlet.png[/img]\nDisposal Pipes and Machinery[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Disposal_pipe.png[/img]x1 or\n[img width=32 height=32]res://assets/tg-wiki/images/Disposal_bin.png[/img]x1 or\n[img width=32 height=32]res://assets/tg-wiki/images/Disposal_outlet.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][ol type=1]Retrieve the pipe/machine from the Rapid Pipe Dispenser (found in [url=gb:Atmospherics]Atmosia[/url]).\nCrowbar the floor tile, if exists, to access plating.\nMove pipe over plating, rotate and flip using the right-click menu.\nWrench pipe.\nWeld pipe.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][i]If Disposal Bin, start here:[/i] first turn off the pump and use a [b]screwdriver[/b] to remove power connection, and continue...\n[i]If Disposal Pipe, start here:[/i] [b]Welder[/b] it to remove its joints.\n[b]Wrench[/b] to detach it from the plating.[/ol]\n[indent]Note: You can then click the pipe segment with the Rapid Pipe Dispenser to delete it.[/indent][/cell][cell][/cell][cell][/cell][cell]([img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img])\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Computers",
+      "level": 4,
+      "anchor": "Computers",
+      "text": "[url=gb:Computers]Computers[/url] can have various uses.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Solar_0.png[/img]\nComputer[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x5\n[img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img]x2\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x5\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img]x1[/cell][cell][ol type=1]Use the metal and make a Computer Frame.\nWrench it inplace.\nInsert the Circuitboard of your selection.\nScrewdriver.\nWires.\nGlass.\nScrewdriver to finish.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Screwdriver[/b] to detach the screen.\n[b]Crowbar[/b] to pry off the screen.\n[b]Wirecutters[/b] to cut the cables.\n[b]Screwdriver[/b] to detach the circuit lid.\n[b]Crowbar[/b] to pry out the circuitboard.\n[b]Wrench[/b] to detach the frame.\n[b]Welder[/b] to disassemble the frame.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Modular Consoles",
+      "level": 4,
+      "anchor": "Modular_Consoles",
+      "text": "[url=gb:Modular Computers]Modular Consoles[/url] are very flexible devices.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/ModularModern2.png[/img]\nConsole[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x10\n[b]At least:[/b]\none power source\none drive (HDD or SSD)\none processing unit\naccess to programs (network cards or datadisks)[/cell][cell][ol type=1]Use the metal and make a Modular Console.\nAdd your drive (HDD or SSD), processing unit and power source (wired or powercells, powercells require an additional \"powercell controller\" component).\ninstall a network card to access the NET and download more programs.\nUse disks to transfer data or programs from another modular decive in case you cannot access the NET.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Screwdriver[/b] to remove components.\n[b]Wrench[/b] to deconstruct the empty console.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Machines",
+      "level": 4,
+      "anchor": "Machines",
+      "text": "[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Circuit_Frame.png[/img]\nA machine frame with wiring and board installed[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x5\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x5\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img]x1\nComponents as specified by examining the mounted board[/cell][cell][ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Machine_Frame.png[/img] Build a [b]machine frame[/b] from your 5 [b]metal[/b] sheets.\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Wired_Frame.png[/img] Add [b]wires[/b].\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][b]Wrench[/b] it (sometimes optional).\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Circuit_Frame.png[/img] Add a [b]circuitboard[/b].\n[b]Examine[/b] the machine frame and it will tell you what items you need now.\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] When all the parts are added, [b]screwdriver[/b] the machine frame to finish it.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Screwdriver[/b] to open the panel.\n[b]Crowbar[/b] to remove all components.\n[b]Wirecutters[/b] to remove the wires.\n[b]Wrench[/b] to unsecure the frame.\n[b]Screwdriver[/b] to disassemble into sheets.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]\nFor detailed information about each machine: [url=gb:Machines]machine construction guide.[/url]",
+      "aliases": []
+    },
+    {
+      "heading": "Robots, Cyborgs and Mechs",
+      "level": 4,
+      "anchor": "Robots,_Cyborgs_and_Mechs",
+      "text": "Their construction is described at: [url=gb:Guide to robotics#Bots]Robots[/url], [url=gb:Guide to robotics#Cyborgs]Cyborgs[/url] and [url=gb:Guide to robotics#Mechs]Mechs[/url] -pages.",
+      "aliases": []
+    },
+    {
+      "heading": "Mineral Door",
+      "level": 4,
+      "anchor": "Mineral_Door",
+      "text": "The actual doors of the game. Nobody ever uses these poor things and they aren't even airtight. Most materials, including wood, can be made into a door.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Golddoor.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Irondoor.png[/img]\nDoors[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell]The mineral (or wood) of your choice x20[/cell][cell][ol type=1]Stand where you would like the door.\nUse the metal and make a Door.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Wrench[/b] to unwrench it.\n[b]Welder[/b] to disassemble the frame.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Conveyor Belt",
+      "level": 4,
+      "anchor": "Conveyor_Belt",
+      "text": "The Conveyor Belts seen in Cargo, Disposals, and other places around the station can be set up similar to a floor tile, only they require a bit more setting up to become functional. Clicking a placed conveyor belt with an item will put that item on the belt unless it's a wrench, screwdriver, crowbar or you are on Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. .\n[table=4][cell][b]Conveyor Belt and Conveyor Belt Switch\n[img width=32 height=32]res://assets/tg-wiki/images/ConveyorBelt.png[/img]\n[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell]An Autolathe or protolathe/techfab, with enough metal and glass.[/cell][cell][ol type=1]Use the lever on the belt assemblies to link them. This must be done before placing them!\nPlace the belt assemblies by using them on the floor (You can then rotate the belt tiles by using a [b]wrench[/b] or reverse direction with a [b]screwdriver[/b]).\nPlace the lever somewhere by clicking the floor with it.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Crowbar[/b] to remove the Conveyor Belt tiles and Switches.[/ol]\nor attack it with a weapon on Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. .[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Railings",
+      "level": 4,
+      "anchor": "Railings",
+      "text": "Railings are typically used on maps with extra Z-levels to prevent people from falling down.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Railing.png[/img]\nRailings[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img]x2[/cell][cell][ol type=1]Stand where you would like the railings to be placed.\nClick on the stack of [b]rods[/b] with the hand you have them in and choose railings.\nAlt-click the railings to rotate them into desired orientation.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Use [b]Wrench[/b] to unfasten the railings\nUse [b]wirecutters[/b] to cut the railings apart[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Sink",
+      "level": 4,
+      "anchor": "Sink",
+      "text": "Allows you to wash things. Have empty hands and click on sink to wash yourself, or have a tool in hand and click on sink to wash it. If you have nothing in your active hand you will wash your face (if targeting the head, eyes or mouth) or your hands (if targeting anywhere else).\nSinks slowly generate water, up to the max capacity of 100u. Click a sink with a liquid container to fill it with water. Sinks can be connected to a [url=gb:Guide to plumbing]plumbing[/url] system to fill them with custom reagents instead of just water.\n[img width=126 height=117]res://assets/tg-wiki/images/Sink_plumbing_example.png[/img]\n[i]How to connect sinks to a [url=gb:Guide to plumbing]plumbing[/url] system. Angle is important.[/i]\nSome sinks have a cosmetically different appearance (e.g. [img width=32 height=32]res://assets/tg-wiki/images/Sink_alt.png[/img]) but all of them work identically.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Sink.png[/img]\nSink[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x1\n[img width=32 height=32]res://assets/tg-wiki/images/Water_recycler.png[/img]x1[/cell][cell][ol type=1]Use the [b]rigid material[/b] in hand to craft a sink frame.\nDrag the sink frame to desired location.\nAlt-click the sink frame to rotate it.\nAdd a water recycler [img width=32 height=32]res://assets/tg-wiki/images/Water_recycler.png[/img] to finish the sink.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Use [b]Wrench[/b] to disassemble into metal.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Shower",
+      "level": 4,
+      "anchor": "Shower",
+      "text": "The HS-451. Installed in the 2550s by the Nanotrasen Hygiene Division. Switch the shower on and off with an empty hand. Use a wrench [img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img] to adjust the shower water temperature from normal to freezing, from freezing to boiling or from boiling to normal. Use an [url=gb:Engineering items#Analzyer]analyzer[/url] to identify the shower's water temperature without risking burns.\nShowers slowly generate water, up to the max capacity of 200u. Showers can be connected to a [url=gb:Guide to plumbing]plumbing[/url] system to make them spray custom reagents instead of just water. Showering will cause [url=gb:Guide to chemistry#Touch]touch[/url] reactions.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Shower.png[/img]\nShower[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x2\n[img width=32 height=32]res://assets/tg-wiki/images/Water_recycler.png[/img]x1[/cell][cell][ol type=1]Use the [b]metal[/b] in hand to craft a shower frame.\nDrag the shower frame to desired location.\nAlt-click the shower frame to rotate it.\nAdd a water recycler [img width=32 height=32]res://assets/tg-wiki/images/Water_recycler.png[/img] to finish the shower.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Can only be deconstructed by force. Toggle automatic water regeneration with a multitool.[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Shutters",
+      "level": 4,
+      "anchor": "Shutters",
+      "text": "Airtight and surprisingly durable, shutters can be toggled on and off to open or close them and entirely lock down a tile. In order to link a shutter to a button or other device, you'll need a multitool to edit the identifier for that particular shutter.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Shutters.png[/img]\nShutters[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal_r.png[/img]x10\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]x10\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Multitool.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img][/cell][cell][ol type=1]Use the Crafting menu ([img width=28 height=28]res://assets/tg-wiki/images/Crafting_menu_hud_icon.png[/img]) to create the shutters.\nUse a screwdriver to open the shutter's maintenance panel, then use a multitool to designate the shutters' code.\nInstall a [url=gb:General items#Blast_Door_Controller]Blast Door Controller[/url] in a button (after using a multitool on it as well) to operate the shutters.\nDon't forget to screw the panel shut afterwards.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Screwdriver[/b] the shutters open.\n[b]Crowbar[/b] the airlock electronics out.\nUse [b]wirecutters[/b] to remove the cables.\n[b]Weld[/b] the frame to deconstruct it into plasteel sheets.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Shutters"
+      ]
+    },
+    {
+      "heading": "Toiletbong",
+      "level": 4,
+      "anchor": "Toiletbong",
+      "text": "A toilet that has been re-purposed to function as an extravagant, high-level, professional smoking device for the weed connoisseur with high standards. Or perhaps you were just high when you came up with this idea.\nIt's a toilet with an attached flamethrower, able to smokify all kinds of produce and food. Normal people wouldn't smoke a pizza, but if you built this, you are one of the few who might.\nMore information on its general usage can be found [url=gb:Guide to hydroponics#The_Toiletbong_(Getting_high_with_style)]here[/url].\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Toiletbong.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Toiletbong_Side.png[/img]\nToiletbong\n[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/ToiletLidDown.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Flamethrower.png[/img] with[url=gb:Atmospherics items#Plasma_Tank][img width=32 height=32]res://assets/tg-wiki/images/Plasma_tank.png[/img][/url]attached\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][ol type=1]Use the Crafting menu ([img width=28 height=28]res://assets/tg-wiki/images/Crafting_menu_hud_icon.png[/img]) near a toilet, while having a wrench and a flamethrower with a plasma tank attached nearby, or in hand. The entry can be found in the 'Structures'-Tab of the Crafting menu.\nUse a wrench on the finished toiletbong to unsecure it. It can then be rotated or dragged.\nOptional: [url=gb:Emag]Emag it[/url].[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Wrench[/b] the toiletbong to unsecure it.\n[b]Crowbar[/b] the toiletbong to take it apart. This will empty the plasma tank of the flamethrower.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Ladder",
+      "level": 4,
+      "anchor": "Ladder",
+      "text": "Some maps have multiple z-levels (up and down floors). Ladders allow easy travel between them. Left-click to move up a ladder and right-click to move down it.\nA ladder will only work when an additional ladder is placed on the same exact coordinate/square above or below it.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Ladder.png[/img]\nLadder\n[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img]x15[/cell][cell][ol type=1]Position yourself on a floor of the map in a location where making a second ladder above or below you will be possible. You can only build a ladder on solid ground, such as the plating made by an [url=gb:Engineering items#RCD]RCD[/url] (not lattices made by rods).\nWith a stack of rods in your hand, click on it to open its crafting window.\nSelect \"Ladder (15 sheets)\" from the list and building will begin immediately.\nThe ladder is not yet usable. Move to the exact square one floor above or below the ladder and make a second ladder - now travel between them is possible.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ul]Ladders cannot currently be deconstructed.[/ul][/cell][cell][/cell][cell][/cell][cell]N/A[/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Furniture",
+      "level": 3,
+      "anchor": "Furniture",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Chairs",
+      "level": 4,
+      "anchor": "Chairs",
+      "text": "Chairs are for sitting down and making the place look nice. The only real use for chairs are to restrain people, building electric chairs or to buckle in when the shuttle is about to take off. Office chairs can also be used to move buckled people around.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Chair.png[/img]\nChair\n[img width=32 height=32]res://assets/tg-wiki/images/Stool.png[/img]\nStool\n[img width=32 height=32]res://assets/tg-wiki/images/Bar_stool.png[/img]\nBar Stool\n[img width=32 height=32]res://assets/tg-wiki/images/Comfy_Chair.png[/img]\nComfy Chair\n[img width=32 height=32]res://assets/tg-wiki/images/Office_Chair.png[/img]\nOffice Chair\n[img width=32 height=32]res://assets/tg-wiki/images/Wooden_Chair.png[/img]\nWooden Chair\n[img width=32 height=32]res://assets/tg-wiki/images/Winged_wooden_chair.png[/img]\nWinged Wooden Chair[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x1\nor\n[img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x2\nor\n[img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x5\nor\n[img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img]x3[/cell][cell][ol type=1]Stand where you want the chair.\nPick up some metal or planks.\nClick it in hand.\nSelect Chair from menu.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][b]Wrench[/b] a chair to transform it back into the starting material.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Chair"
+      ]
+    },
+    {
+      "heading": "Tables/Reinforced Table",
+      "level": 4,
+      "anchor": "Tables/Reinforced_Table",
+      "text": "Tables are used to hold objects on. The most common ones are metal, glass and reinforced. You can climb onto tables, though it takes a short while. Tables can also be used for [url=gb:Surgery]ghetto surgery[/url].\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Table.png[/img]\nTable\n[img width=32 height=32]res://assets/tg-wiki/images/Woodtable.png[/img]\nWooden Table\n[img width=32 height=32]res://assets/tg-wiki/images/Glass_table.png[/img]\nGlass Table\n[img width=32 height=32]res://assets/tg-wiki/images/Poker_Table.png[/img]\nPoker Table\n[img width=32 height=34]res://assets/tg-wiki/images/Fancy_table.png[/img]\nFancy Table (has many types)\n[img width=32 height=32]res://assets/tg-wiki/images/R-table.png[/img]\nReinforced Table\n[img width=32 height=32]res://assets/tg-wiki/images/OpTable.png[/img]\nOperating Table[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img]x2\nor\n[img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img]x2\n[img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x1\nor\n[img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img]x1\nor\n[img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img]x1\nor\n[img width=32 height=32]res://assets/tg-wiki/images/Carpet_Tile.png[/img]x1\nor\n[img width=32 height=32]res://assets/tg-wiki/images/Metal_r.png[/img]x1\nor\n[img width=32 height=32]res://assets/tg-wiki/images/Silver_bar.png[/img]x1[/cell][cell][ol type=1]Pick up some rods (or wooden planks, if you want to make a poker table).\nStand on the tile where you want the table.\nActivate them in your hand.\nSelect table frame from menu.\nUse material on the table frame:\n[ul]Wood/glass/plasteel/metal for table made of that material.\nAny type of carpet on metal frame for fancy table of that color.\nStandard carpet on wooden frame for poker table.\nSilver on metal frame for operating table.[/ul][/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1](If a Reinforced Table: [img width=24 height=42]res://assets/tg-wiki/images/Rightclick.png[/img]Ordinary right-click. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or not. with [b]Welder[/b] first to weaken the table.)\n[img width=24 height=42]res://assets/tg-wiki/images/Rightclick.png[/img]Ordinary right-click. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or not. with [b]Wrench[/b] to disassemble it or [b]screwdriver[/b] to partly disassemble it.[/ol][/cell][cell][/cell][cell][/cell][cell]([img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img])\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Table"
+      ]
+    },
+    {
+      "heading": "Closet",
+      "level": 4,
+      "anchor": "Closet",
+      "text": "Closet are among the most common and arguably the most useful of containers on the station. Nearly anything can fit inside, barring other closet, [url=gb:Supply crates]crates[/url], and certain especially large objects like [url=gb:Guide to construction#Racks]racks[/url] and [url=gb:Quartermaster]MULEbots[/url].\nBesides being welded shut, some closet can be, well, locked. Several levels of access exist, such as security-, captain-, and private-level access. These can be opened with the proper level [url=gb:Identification Card]identification card[/url], [url=gb:Syndicate Items#Cryptographic_Sequencer]emag[/url] item, or with enough damage. If you don't want to take out your id to open these every time, you can [b]alt-click[/b] them to lock/unlock them.\nIf you yourself are inside a closet, you can see your surroundings. Normally you can move in any direction to exit the closet, but if the closet is locked or welded, you will be unable to exit and you cannot unweld or unlock your cell from inside - at that point if you try to move around you will instead throw yourself against the sides of the closet, making a [b]BANG BANG[/b] sound that can be heard from several squares away. Using the Resist button will allow you to slowly open the locker.\nCoffins count as closets.\nDifferent types of closets: [img width=32 height=32]res://assets/tg-wiki/images/Jumpsuitlocker.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Emergencylocker.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Medicallocker.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Securitylocker.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Firesafetycloset.png[/img][img width=32 height=32]res://assets/tg-wiki/images/L2locker.png[/img][img width=32 height=32]res://assets/tg-wiki/images/L3locker.png[/img][img width=32 height=32]res://assets/tg-wiki/images/L4locker.png[/img][img width=32 height=32]res://assets/tg-wiki/images/Coffin.png[/img]\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Locker.png[/img]\nCloset[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x2 or [img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img]x5 for coffin[/cell][cell][ol type=1]Stand where you want the closet.\nActivate metal in hand.\nChoose closet from the list.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Open the closet.\nWeld the closet with a [b]welder[/b] to disassemble it into metal.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Rack",
+      "level": 4,
+      "anchor": "Rack",
+      "text": "Racks are flat and wide, incapable of being walked over, and bolted together. They can hold any number of items, but they hold them stacked on top of each other like a [url=gb:Guide to construction#Tables/Reinforced_Table]table[/url]. They are most common in [url=gb:Maintenance]maintenance[/url] tunnels and the [url=gb:E.V.A.]EVA[/url] room.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Rack.png[/img]\nRack[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x1[/cell][cell][ol type=1]Activate metal in hand.\nChoose Rack from the list.\nStand where you want the rack.\nActivate Rack Parts in hand.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][img width=24 height=42]res://assets/tg-wiki/images/Rightclick.png[/img]Ordinary right-click. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or not. with a [b]wrench[/b] to dismantle it to some Rack Parts.\n[img width=24 height=42]res://assets/tg-wiki/images/Rightclick.png[/img]Ordinary right-click. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or not. with a [b]wrench[/b] on the Rack Parts to disassemble them into metal.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Beds",
+      "level": 4,
+      "anchor": "Beds",
+      "text": "Get your mind out of the gutter, they're for sleeping! Most station's beds come with a bedsheet, and new beds without sheets can be made with metal. The Medbay's preferred variation of a bed is the movable and collapsible [img width=32 height=32]res://assets/tg-wiki/images/Roller_Bed.png[/img] Roller Bed, which is extremely useful for transporting patients.\nYou use a bed by going on top of it and [i]*sleep[/i]. To buckle someone, put them on the bed and drag their sprite on it, to release click on the bed.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Bed.png[/img]\nBed[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]x2[/cell][cell][ol type=1]Stand where you want the bed.\nActivate metal in hand.\nChoose Bed from the list.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell]Use a [b]wrench[/b] to dismantle it to two sheets of metal.[/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Bed"
+      ]
+    },
+    {
+      "heading": "Bookcase",
+      "level": 4,
+      "anchor": "Bookcase",
+      "text": "Holds any number of books inside.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Bookcase.png[/img]\nBookcase[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img]x5\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][ol type=1]Construct a frame with 4 wooden planks.\nWrench the frame into place.\nAdd a plank to the frame to make a shelf.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1]Remove any books.\n[b]Crowbar[/b] out the shelf.\nUnsecure the frame with a [b]wrench[/b].\nBreak apart the frame with a [b]crowbar[/b].[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Drying Rack",
+      "level": 4,
+      "anchor": "Drying_Rack",
+      "text": "Dries herbs for smoking, meat into jerky and grapes into raisins.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Drying_rack.png[/img]\nDrying rack[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img]x10[/cell][cell][ol type=1]Use the planks in hand.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Wrench[/b] to unsecure the rack.\n[b]Screwdriver[/b] to disassemble it.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Display Case",
+      "level": 4,
+      "anchor": "Display_Case",
+      "text": "Show off an item within a glass case. Use an ID to open a display case.\n[table=4][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Display.png[/img]\nDisplay Case[/b][/cell][cell][b]Requires to build[/b][/cell][cell][b]How to build[/b][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img]x5\n[img width=32 height=32]res://assets/tg-wiki/images/Glass.png[/img]x2[/cell][cell][ol type=1]Use the planks in hand and build a display case chassis.\n(Optional) Use airlock electronics to determine who can/cannot open the case.\nAdd glass to build a normal display case.[/ol][/cell][cell][/cell][cell][b]How to deconstruct[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Tools[/b][/cell][cell][ol type=1][b]Wrench[/b] to disassemble the unfinished frame.[/ol][/cell][cell][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Power Wires",
+      "level": 2,
+      "anchor": "Power_Wires",
+      "text": "Power wires ([url=gb:Engineering items#Cable_Coil]cable coils[/url]) [img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img] are available from autolathes, yellow toolboxes, engineering vending [url=gb:Machines]machines[/url] or scattered about the station's maintenance-, construction- and storage-areas.\n[ul]Wires can be electrified if connected to a power net (a charged [url=gb:Engineering items#SMES_Cell]SMES[/url] or [url=gb:Guide to construction#APC]APC[/url] is attached to the wire), and you will get fried if you place or cut them.\n[url=gb:Clothing and Accessories#Gloves]Insulated gloves[/url] negate any electrical shocks to the player.[/ul]",
+      "aliases": [
+        "Wiring"
+      ]
+    },
+    {
+      "heading": "How Do I Wire?",
+      "level": 3,
+      "anchor": "How_Do_I_Wire?",
+      "text": "After a change in the summer 2019, wires will automatically connect to other wires on tiles in cardinal directions. To place, lift any floor tile with a [url=gb:Engineering items#Crowbar]crowbar[/url] [img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img] to reach the plating. Then click the plating while holding cable coil in your hand to place the wire. To remove wires, use [url=gb:Engineering items#Wirecutters]wirecutters[/url] [img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img] on them. Powered wires will automatically electrify [url=gb:Guide to construction#Grille]grilles[/url] and power some [url=gb:Machines]machines[/url] on top of them.",
+      "aliases": []
+    },
+    {
+      "heading": "Wire Art",
+      "level": 4,
+      "anchor": "Wire_Art",
+      "text": "The wire art that was available before June, 2019 can still be made by using an item called \"pipe cleaner\". See the [url=gb:Guide to wire art]Guide to wire art[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Connecting Machines",
+      "level": 3,
+      "anchor": "Connecting_Machines",
+      "text": "Most [url=gb:Machines]machines[/url] are connected to powernets wirelessly by being in an arbitrary \"area\" containing a charged [url=gb:Engineering items#APC]APC[/url]. Though some [url=gb:Machines]machines[/url] must be connected by having a powered wire under them.\nWith wire knobs now being just what a wire looks like after it's cut, all grilles on top of a wire that has power are shock grilles.\nPlease note those [url=gb:Machines]machines[/url] must also be anchored (generally wrenched down) to be connected.\n[b]Special cases[/b]\u00A0:\n[ul][url=gb:Guide to construction#APC]APCs[/url] are connected to an adjacent powered wire with a special terminal, by doing the cable coil construction step.\nAn exception to the cardinal function is [url=gb:Engineering items#SMES_Cell]SMES[/url], which has an input an output wire next to each other without being connected.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Wire Layers",
+      "level": 3,
+      "anchor": "Wire_Layers",
+      "text": "You can put cables on different layers! Ctrl-click the stack of [url=gb:Engineering items#Cable_Coil]cable coil[/url] to toggle layer.\n[img width=511 height=194]res://assets/tg-wiki/images/Actioninja_cable_layer_PR_46761.png[/img]\nLayers do not connect, and can have separate powernets running along the same tile. Machines and terminals only connect to layer 2, yellow. Cable bridges can be crafted by using the cable coil inhand. Bridges link cables across layers on the same tile, or allow APC's/machines (those that aren't wireless) to connect to layers other than 2 when placed under them.",
+      "aliases": []
+    },
+    {
+      "heading": "Wire-net Reset",
+      "level": 3,
+      "anchor": "Wire-net_Reset",
+      "text": "This is Byond's attempt to \"reset\" the whole power net in order to deal with new/removed wires that shift the power value of a whole system. It will cause APCs to stop charging for a moment, and in huge nets it can shut down the charging of all APCs for a while.\nDon't mess with wires unless you have to, it causes problems to everyone in both OOC (potential lag) and IC (power loss).",
+      "aliases": []
+    },
+    {
+      "heading": "Pipes",
+      "level": 2,
+      "anchor": "Pipes",
+      "text": "Pipes are constructed from [url=gb:Atmospherics items#Pipe_Dispenser]Pipe Dispensers[/url] in [url=gb:Atmospherics]Atmospherics[/url] (or with an RPD if you aren't a complete wally). To use a Pipe Dispenser, follow these steps:\n[ol type=1]Put Dispenser in a powered area.\nWrench Dispenser to lock it into place.\nClick on the Pipe Dispenser with an empty hand and select the pipes you wish to use.\nYou have a pipe to play with now.\nWrench Dispenser to make it mobile once more.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Placing and Removing Pipes",
+      "level": 3,
+      "anchor": "Placing_and_Removing_Pipes",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Disposal Pipes",
+      "level": 4,
+      "anchor": "Disposal_Pipes",
+      "text": "[ol type=1]Rotate the pipe to the direction you wish the pipe to be in.\nWrench the pipe to the ground.\nUse a lit welder to fuse the pipe to the ground.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Gas Pipes",
+      "level": 4,
+      "anchor": "Gas_Pipes",
+      "text": "[ol type=1]Gas pipes act similar to wires. Pipes will form bends, manifolds, etc. depending on other pipes near them. For pipes to connect they must be on the same layer and must be the same color (gray pipes connect to all colors). Pay attention to gas pumps as they are direction dependent.\nWrench into place.\nTurn on the pipe, if necessary.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "How to Remove a Pipe",
+      "level": 4,
+      "anchor": "How_to_Remove_a_Pipe",
+      "text": "[ol type=1]Perform the step you used to set the pipe into place in reverse (make sure the pipe is powered off).\nBrace for any junk that might blast out of the pipe.[/ol]",
+      "aliases": []
+    }
+  ]
+}

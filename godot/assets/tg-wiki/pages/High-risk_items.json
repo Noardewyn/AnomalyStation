@@ -1,0 +1,177 @@
+{
+  "title": "High-risk items",
+  "foot": "From the /tg/station wiki: \"High-risk items\" (https://wiki.tgstation13.org/High-risk_items). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "These are items that are often desired by [url=gb:Traitor]traitors[/url] for themselves or as an objective for the [url=gb:Common Core:The Syndicate]Syndicate[/url]. Thieves who get caught with stealing one of these items are often charged with [url=gb:Space Law#Capital_Crimes]Grand Theft[/url] or even [url=gb:Space Law#Capital_Crimes]Syndicate Collaboration[/url], given sufficient evidence.",
+      "aliases": [
+        "Compressed Matter Cartridge",
+        "Compressed matter cartridge",
+        "Corgi Meat",
+        "High risk items",
+        "High-risk item",
+        "Magboots",
+        "Rapid-Construction-Device",
+        "Rapid-construction-device"
+      ]
+    },
+    {
+      "heading": "Captain's Antique Laser Gun",
+      "level": 3,
+      "anchor": "Captain's_Antique_Laser_Gun",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Captaingun.png[/img]\n[b]Captain's Antique Laser Gun[/b][/cell][cell][b]Found in:[/b] [url=gb:Captain%27s Quarters]Captain's Quarters[/url]\n[b]Used for:[/b] Shooting people.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]This is a special, engraved gun, made with real [url=gb:Assistant]Assistant[/url] leather (which is odd because human skin makes terrible leather).\nThis gun is kept in a glass case in the [url=gb:Captain%27s Quarters]Captain's Quarters[/url], but is hooked up with an anti-theft system. On most maps you need a special Centcom access level ID to be able to open it without using force, which means not even the captain has access to it. Breaking the case will trigger a lockdown, shutting and bolting all the doors out of the room, and the AI will be alerted. Keep this in mind, and plan your heist before you carry it out.\nWhat makes this gun so special? It fires heavily wounding hellfire lasers and automatically regenerates energy without any drawbacks. Enemy agents would kill to steal this for research. They do exactly that a lot.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "X-01 MultiPhase Energy Gun",
+      "level": 3,
+      "anchor": "X-01_MultiPhase_Energy_Gun",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Multiphase_gun_stun.png[/img]\n[b][url=gb:Security items#Multiphase_Energy_Gun]X-01 MultiPhase Energy Gun[/url] (aka head of security's personal laser gun)[/b][/cell][cell][b]Found in:[/b] Head of security's locker in [url=gb:Head of Security%27s Office]Head of Security's office[/url], or carried by the [url=gb:Head of Security]Head of Security[/url]\n[b]Used for:[/b] Subjugating criminals and/or eliminating threats.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Unique weapon held only by the [url=gb:Head of Security]Head of Security[/url]. Functions essentially as a more advanced energy gun, capable of firing in disable, ion, and lethal laser modes. If it's not in Head of Security's locker where it spawns, it's likely carried by the [url=gb:Head of Security]Head of Security[/url].[/cell][/table][/cell][/table]",
+      "aliases": [
+        "Head of security laser",
+        "Head of security's personal laser gun",
+        "Hos laser",
+        "Hos personal laser"
+      ]
+    },
+    {
+      "heading": "Hand Teleporter",
+      "level": 3,
+      "anchor": "Hand_Teleporter",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Tele.png[/img]\n[b]Hand Teleporter[/b][/cell][cell][b]Found in:[/b] Teleporter Room, Captains Office\n[b]Used for:[/b] Teleporting About[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]This is a miniaturized counterpart to the larger one in the [url=gb:Teleporter]Teleporter[/url] Room. It can be found on a table in the [url=gb:Teleporter]Teleporter[/url] room. The Captain also has one in his [url=gb:Captain%27s Quarters]quarters[/url].\nUsing this you can create a portal to a set destination (however this must be set with a large teleporter device, either in the [url=gb:Teleporter]Teleporter[/url] room, Derelict or the Abandoned Satellite). If you find the options severely lacking, you can make new teleport beacons in Research Division OR grab one of the existing ones and move it (suggestion\u00A0: move the bridge beacon somewhere safer).\nHilariously enough, there is a random setting, using it allows you to randomly jump about to a nearby location. This is not advised without an EVA suit and internals. However as an antagonist, it is a very useful tool for escape when you DO NOT have time to take down a wall OR have any tools.\nUnlike large teleporter devices, the hand teleport makes two-way portals. There is a portal both at the hand teleporter's location, and the destination, meaning that it can also be used to extract people from high risk locations, as well as numerous other interesting uses. [img width=24 height=42]res://assets/tg-wiki/images/Rightclick.png[/img]Ordinary right-click. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or not. Directly open portal to the last chosen location.[/cell][/table][/cell][/table]",
+      "aliases": [
+        "Hand Teleporter",
+        "Hand tele",
+        "Hand teleporter",
+        "Tele"
+      ]
+    },
+    {
+      "heading": "Captain's Jetpack",
+      "level": 3,
+      "anchor": "Captain's_Jetpack",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Jetpack-captain.png[/img]\n[b]Captain's Jetpack[/b][/cell][cell][b]Found in:[/b] Captain's Quarters\n[b]Used for:[/b] Propelling yourself in space, usable as oxygen supply[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]The [url=gb:Captain]Captain[/url] has a unique oxygen-filled jetpack that can fit in a backpack while containing more gas than typical jetpacks. Found in the suit storage in captain's office.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "A Functional AI",
+      "level": 3,
+      "anchor": "A_Functional_AI",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Icard.png[/img]\n[b]A Functional AI[/b][/cell][cell][b]Found in:[/b] Intellicards can be found in EVA, AIs are found in the AI core.\n[b]Used for:[/b] Having a friend who cannot escape and will yell at you about human harm constantly.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]An [url=gb:Research items#InteliCard]InteliCard[/url] must be used to take the [url=gb:AI]AI[/url] from its chamber. InteliCards can be found on the [url=gb:Bridge]Bridge[/url] and [url=gb:Technical Storage]Tech Storage[/url]. Research and Development can also produce more, assuming they have the prerequisite research levels.\nBe careful! If you are the [url=gb:Traitor]Traitor[/url] and your objective is to steal a functional AI, remember that AIs can be traitors too, and even regular Asimov AIs will not want to be carded without reason.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Advanced Magboots",
+      "level": 3,
+      "anchor": "Advanced_Magboots",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/AdMaShoe.png[/img]\n[b]Advanced Magboots[/b][/cell][cell][b]Found in:[/b] Chief Engineer's Office\n[b]Used for:[/b] Not getting stuck when the gravity goes out.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]These magboots work similarly to normal magboots. The only difference is that they don't slow down the wearer.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Station Blueprints",
+      "level": 3,
+      "anchor": "Station_Blueprints",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Blueprint.png[/img]\n[b]Station Blueprints[/b][/cell][cell][b]Found in:[/b] Chief Engineer's Locker\n[b]Used for:[/b] Naming every room PRIMARY FART STORAGE[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]These are the plans to make every part of the station, including the [s]gravitational singularity engine[/s] supermatter engine.\nUsing these you can rename existing areas into whatever you want, and create new areas that can have [url=gb:Engineering items#APC]APCs[/url] and [url=gb:Atmospherics items#Air_Alarm]Air Alarms[/url] in them. You can also view the wire coloring scheme for Nanotrasen made devices.\nYou can not take photocopies of these in a photocopier, but you can take an ordinary photo of them with a camera, and that photo will count for the \"steal the station blueprints\" objective. A photo of the blueprints laying on the ground will work. A photo of blueprints held by someone will not.[/cell][/table][/cell][/table]",
+      "aliases": [
+        "Station blueprints"
+      ]
+    },
+    {
+      "heading": "Secret Documents",
+      "level": 3,
+      "anchor": "Secret_Documents",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Documents.png[/img]\n[b]Secret Documents[/b][/cell][cell][b]Found in:[/b] The filing cabinet in the [url=gb:Vault]Vault[/url]\n[b]Used for:[/b] [lb]REDACTED][/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Containing sensitive intelligence, research data, and other corporate secrets, these Top Secret documents are always in high demand by competitors. Nanotrasen keeps some of theirs in the filing cabinet in the [url=gb:Vault]Vault[/url], however the Syndicate will also accept secret documents from rival Syndicate factions.\nJust remember that it's the papers inside that's valuable, not the folder that carries it. Photocopies of these are also valid for the objective's completion.[/cell][/table][/cell][/table]",
+      "aliases": [
+        "Secret Documents"
+      ]
+    },
+    {
+      "heading": "Plutonium Core",
+      "level": 3,
+      "anchor": "Plutonium_Core",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Plutonium_core.png[/img]\n[b]Plutonium Core[/b][/cell][cell][b]Found in:[/b] [url=gb:Vault]Vault[/url]\n[b]Used for:[/b] The blowing up of shit.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]The payload of the station's on-board nuke. Highly radioactive.\nEvery Nanotrasen station is outfitted with an on-board self-destruct device, for those highly unlikely scenarios in which CentCom or the Captain nukes the station to hell. This nuke is powered by highly radioactive, extremely rare weapons-grade plutonium, which the Syndicate would love to get their hands on for [url=gb:Nuclear Operative]their own nuclear purposes[/url]. They've even provided you with a special box to store the thing.\nThe nuke is located in the Vault. To deconstruct the nuke, follow these steps:\n[ul]Use a special screwdriver (with a thin tip, traitors get this with the objective) to open the front panel\nCrowbar to pry off the front panel\nWelding tool, to cut into the warhead\nCrowbar to expose the core\nNuke core container, to store the core, unless you like dying of radiation[/ul]\nIF YOU'RE STEALING THE CORE, DISABLE THE VAULT CAMERAS. THE AI WILL CUCK YOU FOR BREAKFAST.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Supermatter Sliver",
+      "level": 3,
+      "anchor": "Supermatter_Sliver",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Plutonium_core.png[/img]\n[b]Supermatter Sliver[/b][/cell][cell][b]Found in:[/b] [url=gb:Engineering]Engineering[/url]\n[b]Used for:[/b] The powering and dusting of shit.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]A shard from the station's Supermatter Engine. Highly radioactive.\nThe [url=gb:Guide to the Supermatter]Supermatter Engine[/url] is a recent breakthrough in Nanotrasen technology that is both very effective at providing massive amounts of power to station machinery, and very effective at instantly destroying anything it touches, as well as stations whose crew looks at it wrong. Naturally, the Syndicate took a interest.\nThe Supermatter Engine is located in Engineering, and getting access to it will be a challenge in and of itself. To extract a sliver, a special toolkit is provided to Syndicate traitors containing special extraction tools and the following instructions:\n[ol type=1]Protect yourself from radiation with radsuits and mesons, both of which should be located near the engine.\nApproach an active supermatter crystal with radiation shielded personal protective equipment. DO NOT MAKE PHYSICAL CONTACT.\nUse a supermatter scalpel (provided) to slice off a sliver of the crystal. DO NOT USE ANY OTHER TOOLS.\nUse supermatter extraction tongs (also provided) to safely pick up the sliver you sliced off. AGAIN, DO NOT USE OTHER TOOLS\nIn case it isn't clear, physical contact of any object with the sliver will dust the object, as well as yourself.\nUse the tongs to place the sliver into the provided container, which will take some time to seal.\nGet the hell out before the crystal delaminates and/or you are caught.[/ol][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "28 Moles of Plasma (Full Tank)",
+      "level": 3,
+      "anchor": "28_Moles_of_Plasma_(Full_Tank)",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Plasma_tank.png[/img]\n[b]28 Moles of Plasma (Full Tank)[/b][/cell][cell][b]Found in:[/b] Atmos, Engineering, Science\n[b]Used for:[/b] Carrying plasma.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Plasma mined by [url=gb:Common Core:Nanotrasen]NanoTrasen[/url] is very rare to get in many places of the galaxy, and many people want it to make military grade explosives and rival plasma research.\nAs [url=gb:Plasma]Plasma[/url] is being used all over the station, it may be hard, if not impossible to secure all the hand-held storage [url=gb:Atmospherics items#Plasma_Tank]Plasma Tanks[/url].\nThese tanks are obtained from a [url=gb:Engineering items#Tank_storage_unit]Tank Storage Unit[/url] found in [url=gb:Ordnance Lab]Toxins[/url] research, [url=gb:Engineering]Engineering[/url], [url=gb:Atmospherics]Atmospherics[/url], or ordered at the [url=gb:Cargo Bay]Cargo Bay[/url].[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Unused Slime Extract",
+      "level": 3,
+      "anchor": "Unused_Slime_Extract",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Slimecore.png[/img]\n[b]Unused Slime Extract[/b][/cell][cell][b]Found in:[/b] [url=gb:Guide to xenobiology]Xenobiology[/url]\n[b]Used for:[/b] Slime magic[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell][url=gb:Sentient Slime]Slimes[/url] are new rare alien lifeforms that [url=gb:Common Core:Nanotrasen]NanoTrasen[/url] managed to capture. Goo extracted from slimes is particularly valuable and sought after by competition. Its unusual properties have led to rumors of supernatural abilities.\n[url=gb:Research items#Slime_Extract]Slime Extract[/url] need to be extracted from baby Slimes, typically held in [url=gb:Xenobiology Lab]Xenobiology[/url]. Once subdued, use the slime processor to extract the goo. Be warned, extract cannot be taken from adult Slimes![/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Medal of Captaincy",
+      "level": 3,
+      "anchor": "Medal_of_Captaincy",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Goldmedal.png[/img]\n[b]Medal of Captaincy[/b][/cell][cell][b]Found in:[/b] The Captain's jumpsuit, Captain's\nQuarters\n[b]Used for:[/b] Validating your claim as captain[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Nothing is more disgraceful than a Captain losing their symbol of command.\nAnd because enemy agents love to discredit and shame [url=gb:Common Core:Nanotrasen]NanoTrasen[/url], the theft of station command medals are on the rise for just this reason.\nThere are two Medals of Captaincy on each station, [url=gb:Captain]Captain[/url] starts with one attached to his jumpsuit and second can be found in the medal box in his office.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Hypospray",
+      "level": 3,
+      "anchor": "Hypospray",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Hspray.png[/img]\n[b]Hypospray[/b][/cell][cell][b]Found in:[/b] Chief Medical Officer's locker\n[b]Used for:[/b] Injecting people with chemicals[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]An experimental high-end chemical injector which allows for instant injections into any organism. Given to the station's [url=gb:Chief Medical Officer]Chief Medical Officer[/url] to field test, who is usually very protective of it.[/cell][/table][/cell][/table]",
+      "aliases": [
+        "Hypospray"
+      ]
+    },
+    {
+      "heading": "Nuclear Authentication Disk",
+      "level": 3,
+      "anchor": "Nuclear_Authentication_Disk",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/NuclearDisk.png[/img]\n[b]Nuclear Authentication Disk[/b][/cell][cell][b]Found in:[/b] Captain's Quarters\n[b]Used for:[/b] Blowing up the station[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]GET DAT FUKKEN DISK\nThis disk contains the codes needed to unlock nuclear devices used in [url=gb:Nuclear Operative]Nuclear Emergency[/url] and Blob to destroy the entire station.\nIf you are the [url=gb:Captain]Captain[/url], for the love of all that is good in this world protect the disk with your life. Don't leave the damn thing lying in [url=gb:Captain%27s Quarters]your office[/url]. Pocket it, give it to someone trusted, anything rather than leaving it open for anyone to grab. Its location can be tracked with a pinpointer or with the Fission360 program in [url=gb:Emag#Tablet]emagged tablets[/url], so merely hiding it won't help you.\nDestroying or spacing the disk will cause it to respawn in a random pre-designated location on the station. Also, syndicates love getting their grubby little red space suited hands on this. If the object gets in their hands, call all hands on deck and say \"We're fucked\", as a syndicate team with the disk is a good team at that.[/cell][/table][/cell][/table]",
+      "aliases": [
+        "Nuclear Authentication Disk",
+        "Nuclear disk",
+        "Nuke disk"
+      ]
+    },
+    {
+      "heading": "Reflector Trenchcoat",
+      "level": 3,
+      "anchor": "Reflector_Trenchcoat",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Ablativetrenchcoat.png[/img]\n[b]Ablative Trenchcoat[/b][/cell][cell][b]Found in:[/b] Armory\n[b]Used for:[/b] Deflecting energy weaponry[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]An expensive piece of military-grade gear that is designed to withstand or deflect fire from energy weapons. The capture of one of these trenchcoats could be used to bolster Syndicate research and military efforts.\nOne of these is given to station security in the [url=gb:Armory]Armory[/url].[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Reactive Teleport Armor",
+      "level": 3,
+      "anchor": "Reactive_Teleport_Armor",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Reactive_Teleport_Armor.png[/img]\n[b]Reactive Teleport Armor[/b][/cell][cell][b]Found in:[/b] RD's Office, can also be made in science\n[b]Used for:[/b] Warping into space[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Experimental blue-space armor. While active, will attempt to protect it's wearer by displacing them away from physical harm. Due to its oversensitive sensors, it is not recommended for casual use. Can be found in the [url=gb:Research Director%27s Office]Research Director's Office[/url]. Or made with a bluespace anomaly core.[/cell][/table][/cell][/table]",
+      "aliases": [
+        "Reactive Teleport Armor"
+      ]
+    },
+    {
+      "heading": "The Blackbox",
+      "level": 3,
+      "anchor": "The_Blackbox",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Blackbox_recorder.png[/img]\n[b]The Blackbox[/b][/cell][cell][b]Found in:[/b] [url=gb:Telecommunications]Telecommunications[/url]\n[b]Used for:[/b] Nothing. It's really quite boring[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]An indestructible black box containing valuable data. It's bulky and will not fit in most containers. If carried in hand on the escape shuttle (or more likely, on a pod) make sure you're buckled when arriving. Receiving Chameleon from [url=gb:Genetics]Genetics[/url] can be helpful with escaping unmolested.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "The Source Code for Project Goon",
+      "level": 3,
+      "anchor": "The_Source_Code_for_Project_Goon",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Gooncode.png[/img]\n[b]The Source Code for Project Goon[/b][/cell][cell][b]Found in:[/b] [url=gb:Server Room]Server Room[/url]\n[b]Used for:[/b] Generating research points to be used for Research and Development[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Located within the Master R&D server, Nanotrasen's secretive Project Goon... well, no one really knows what in the world they're doing. Something about pettable bees or of the sort. What we do know is that it is an integral part of the Science department's research point generating initiative. Without it, R&D generates points at half the normal rate! Of course, this means that the Syndicate is interested in getting their hands on it.\nTo steal the source code, first enter the [url=gb:Server Room]Server Room[/url]. You want to access the server which has yellow and black hazard tape on it. Do note that the server room is cooled by a freezer, so remember to take an emergency fire suit and internals with you inside to prevent yourself from freezing to death while fiddling with your tools. Given the large amount of action steps required, it is advised that you accumulate an excellent moodlet before attempting this in order to reduce the amount of time spent in the server room. Then follow these steps:\n[ol type=1]Use a special screwdriver (with a proprietary tip, traitors get this with the objective) to open the front panel. You'll have to remove four screws.\nUse a special crowbar (with a claw attached to the end, traitors also get this with the objective) to pry the hard drive out.\nUse a special wirecutter (with a some digital fuckery attached to the head, traitors, need I say, also get this with the objective) to sever the hard drive's connection to the server. You'll have to cut six wires.\nPut that hard drive into your inventory, and escape alive with it![/ol]\nOnce the hard drive containing Project Goon has been extracted, there is no way to reinsert the hard drive back into the master R&D server. Ditto if the server gets blown up, there's no way to remake it.[/cell][/table][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

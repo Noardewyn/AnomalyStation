@@ -1,0 +1,174 @@
+{
+  "title": "Pulsating Tumor",
+  "foot": "From the /tg/station wiki: \"Pulsating Tumor\" (https://wiki.tgstation13.org/Pulsating_Tumor). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=28][cell]Antagonist Portal[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img] ENEMY STAFF [img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell]List of Guides[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img] [url=gb:Jobs#Service]Service[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [url=gb:Jobs#Supply]Supply[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [url=gb:Jobs#Engineering]Engineering[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [url=gb:Jobs#Medical]Medical[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [url=gb:Jobs#Science]Science[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [url=gb:Jobs#Security]Security[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudcaptainV2.png[/img] [url=gb:Jobs#Command]Command[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][table=2][cell][img width=64 height=32]res://assets/tg-wiki/images/Advancedtumor.png[/img]\n[b]Elite Mob[/b][/cell][cell][b]Access:[/b] None\n[b][url=gb:Terminology#Additional_Access]Additional Access[/url]:[/b] Wherever you can bash into\n[b]Difficulty:[/b] Medium\n[b]Supervisors:[/b] The [url=gb:Megafauna#Legion]Legion[/url], and whatever lies beyond the Gates...\n[b]Duties:[/b] RIP AND TEAR\n[b]Guides:[/b] Just mash buttons\n[b]Quote:[/b] [i]me \"conducts interpretive dance\"[/i][/cell][/table][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img] [url=gb:Jobs#Antagonists]Antagonists[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudai.png[/img] [url=gb:Jobs#Non-human]Non-Human[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Jobs#Special]Special[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Lavaland/Space Role]Ghost Roles[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=48 height=48]res://assets/tg-wiki/images/Jobstemp.png[/img] [url=gb:Jobs]Jobs on /tg/station[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]\nPulsating Tumors are land deformities which are found in Lavaland. They emit a GPS signal, so they're easy to find. They are meant as a stepping stone for the aspiring [url=gb:Megafauna]Megafauna[/url]-killer, so if you plan to activate one, do be prepared! Unless you use a core, in which case its actually going to be a lot harder than megafauna, so be double prepared",
+      "aliases": []
+    },
+    {
+      "heading": "Pulsating Tumor",
+      "level": 2,
+      "anchor": "Pulsating_Tumor",
+      "text": "Pulsating Tumors show up as \"Menacing Signals\" on your GPS. At least one is guaranteed to spawn, although it's possible for there to spawn much more. You can interact with a tumor to spawn in an AI-controlled elite mob, which doesn't do much besides chase you and use abilities. Killing this AI-controlled mob drops a necropolis chest and nothing else. The pulsating tumor will also disappear, along with its GPS signal. You should probably start by doing this, since losing doesn't mean that your fellow miners have to deal with a pissed off monster tearing down the mining base.\nAlternatively, you can use a legion core (stabilized or unstabilized) on the tumor before activating it, and the resulting elite mob will be controlled by a ghost, in return for special loot. When you kill a boosted elite mob, there is a 50% chance that it will either drop a tumor shard or a special type of loot unique to the Elite Mob. Do note that if you do lose to a boosted elite mob, it'll be freed and released to create general havoc. This freed Elite Mob has its health halved and does not regenerate health naturally, although it can heal by standing on top of a pulsating tumor.",
+      "aliases": []
+    },
+    {
+      "heading": "Tumor Shard",
+      "level": 3,
+      "anchor": "Tumor_Shard",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Tumorshard.png[/img]\n[b]Tumor Shard[/b][/cell][cell][b]Found in:[/b] Dropped after defeating a boosted (player-controlled) Elite Mob\n[b]Used for:[/b] Making an Elite Mob subservient to you\n[b]Strategy:[/b] Use it on the corpse of an Elite Mob to revive it.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Upon using a Tumor Shard to revive an Elite Mob:\n[ul]It gets healed back to full health, but its maximum health gets slashed by half (to 500 health).\nA small excerpt is added to the end of the description, stating that \"However, this one appears appears less wild in nature, and calmer around people.\"\nIt becomes completely non-harmful to its master, which means that its abilities don't have the capability to friendly fire its master to death.\nIt can now also be revived with a Lazarus Injector, if it happens to die.\nIt is still mute, so it can only communicate with gestures.\nBesides that, it still maintains all of its abilities, as well the damage of its melee attack.[/ul][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Goliath Broodmother",
+      "level": 2,
+      "anchor": "Goliath_Broodmother",
+      "text": "[img width=64 height=64]res://assets/tg-wiki/images/Broodmother.png[/img]\nAn example of sexual dimorphism, this female goliath looks much different than the males of her species. She is, however, just as dangerous, if not more.",
+      "aliases": []
+    },
+    {
+      "heading": "Statistics",
+      "level": 3,
+      "anchor": "Statistics",
+      "text": "[b]Health:[/b] 1000\n[b]Melee Damage:[/b] 30\n[b]Armor Piercing:[/b] 30\n[b]Speed:[/b] Slow",
+      "aliases": []
+    },
+    {
+      "heading": "Abilities",
+      "level": 3,
+      "anchor": "Abilities",
+      "text": "An AI-controlled Goliath Broodmother will simply use these abilities whenever they're available. If it's controlled by a ghost, they can conserve these abilities or somehow combo them together.\n[ul][b]Spawn Tentacles (Cooldown: Passive):[/b] The Goliath Broodmother will start passively spawning burrowing tentacles around her once she goes below 50% health. The rate of which these tentacles spawn are doubled once she dips below 25% health. If you get hit by these tentacles, you will receive 10—15 brute damage and be stunned for 10 seconds. Try not to be hit by these. These tentacles somehow (intended?) continue to spawn even after the Goliath Broodmother dies.[/ul]\n[ul][b]Tentacle Patch (Cooldown: 1.5 seconds):[/b] The Goliath Broodmother will spawn a 3x3 square patch combined with a 5x5 cross patch of tentacles at a target. If you get hit by these tentacles, you will receive 20-25 brute damage and be stunned for 5 seconds. Try not to be hit by these.[/ul]\n[ul][b]Enrage (Cooldown: 10 seconds):[/b] The Goliath Broodmother emits a noise and becomes substantially faster for 6.5 seconds. In the 7 seconds after it enrages, however, the Goliath Broodmother will become substantially slower.[/ul]\n[ul][b]Spawn Children (Cooldown: 4 seconds):[/b] The Goliath Broodmother spawns 2 baby goliaths at her current position. A maximum of 8 baby goliaths can be present at any one time. These baby goliaths are slow, have 30 health, and they only deal 5 melee damage. If their target is not within melee range, they will, with a short delay, burrow a tentacle under its target, which is identical to the passively spawned tentacles. If you completely ignore these baby goliaths, it can bite you later, considering the sheer amount of tentacles each baby goliath produces is bound to catch you off-guard sooner rather than later. When a baby goliath is killed, it gibs in a small, but fiery explosion. This has the capability of knocking out an unaware miner.[/ul]\n[ul][b]Call Children (Cooldown: 6 seconds):[/b] The Goliath Broodmother transmits a message to her children directing them to converge at a particular location.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Loot",
+      "level": 3,
+      "anchor": "Loot",
+      "text": "Besides having a guaranteed chance of dropping a necropolis chest, if the Goliath Broodmother is boosted with sentience, it has a 50% chance of dropping a Tumor Shard, and a 50% chance of dropping its own unique loot: the Broodmother Tongue. It is worth noting that the Goliath Broodmother's corpse somehow continues to passively generate tentacles around it, so you could weaponize it and drag it onto the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Broodmother Tongue",
+      "level": 4,
+      "anchor": "Broodmother_Tongue",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Broodmothertongue.png[/img]\n[b]Broodmother Tongue[/b][/cell][cell][b]Found in:[/b] 50% chance of dropping from a boosted (sentient) Goliath Broodmother\n[b]Used for:[/b] Upgrading your Kinetic Crusher or becoming temporarily immune to lava\n[b]Strategy:[/b] Attach it to your Kinetic Crusher to grant a buff , or use it in hand for 10 sec lava immunity[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]When you detonate a mark with your Kinetic Crusher, this upgrade gives a 10% chance of spawning a patch of tentacles at the location of the detonation. When the tongue is instead used in hand the user becomes immune to lava for 10 seconds. 60 second cooldown.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Pandora",
+      "level": 2,
+      "anchor": "Pandora",
+      "text": "[img width=32 height=64]res://assets/tg-wiki/images/Pandora.png[/img]\nA large magic box with similar power and design to the Hierophant. Once it opens, it's not easy to close it.",
+      "aliases": []
+    },
+    {
+      "heading": "Statistics",
+      "level": 3,
+      "anchor": "Statistics_2",
+      "text": "[b]Health:[/b] 1000\n[b]Melee Damage:[/b] 15\n[b]Speed:[/b] Very Slow",
+      "aliases": []
+    },
+    {
+      "heading": "Abilities",
+      "level": 3,
+      "anchor": "Abilities_2",
+      "text": "An AI-controlled Pandora will simply use these abilities whenever they're available. If it's controlled by a ghost, they can conserve these abilities or somehow combo them together. When it goes below 50% health, the cooldown of these abilities are reduced by 25%, and when Pandora goes below 25% health, the cooldown of these abilities are reduced by 25% again. All of the abilities that Pandora conducts deal 30 burn damage.\n[ul][b]Blast Line (Cooldown: 1/.75/.5 seconds):[/b] Pandora fires off a single line of chasers from either a cardinal or a diagonal position. These chasers will follow targets, albeit rather ineffectively. They should be relatively easy to dodge.[/ul]\n[ul][b]Magic Box (Cooldown: 2/1.5/1 seconds):[/b] Pandora surrounds a target with a 6x6 square of hierophant blasts, but leaves a 3x3 safe square in the middle. This serves to discourage mindless running around to dodge the chasers.[/ul]\n[ul][b]Teleport (Cooldown: 4/3/2 seconds):[/b] Pandora, after a short cue, teleports from one location to another. A 3x3 square of hierophant blasts are present from the initial location and at the end location.[/ul]\n[ul][b]AOE Blast (Cooldown: 2/1.5/1 seconds):[/b] Pandora emits a 7x7 square of hierophant blasts, progressing quickly from the center. Unlike the Hierophant, the target does not to be within melee range for this ability to be used.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Loot",
+      "level": 3,
+      "anchor": "Loot_2",
+      "text": "Besides having a guaranteed chance of dropping a necropolis chest, if Pandora is boosted with sentience, it has a 50% chance of dropping a Tumor Shard, and a 50% chance of dropping its own unique loot: Hope.",
+      "aliases": []
+    },
+    {
+      "heading": "Hope",
+      "level": 4,
+      "anchor": "Hope",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Hope.png[/img]\n[b]Hope[/b][/cell][cell][b]Found in:[/b] 50% chance of dropping from a boosted (sentient) Pandora\n[b]Used for:[/b] Attaching to your uniform\n[b]Strategy:[/b] Attach it to your uniform for a significant mood buff[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]You can attach Hope to your uniform like a medal. This creates a permanent positive moodlet affecting the person who is wearing it.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Legionnaire",
+      "level": 2,
+      "anchor": "Legionnaire",
+      "text": "[img width=32 height=64]res://assets/tg-wiki/images/Legionnaire.png[/img]\nA towering skeleton, embodying the terrifying power of Legion.",
+      "aliases": []
+    },
+    {
+      "heading": "Statistics",
+      "level": 3,
+      "anchor": "Statistics_3",
+      "text": "[b]Health:[/b] 1000\n[b]Melee Damage:[/b] 35\n[b]Speed:[/b] Medium",
+      "aliases": []
+    },
+    {
+      "heading": "Abilities",
+      "level": 3,
+      "anchor": "Abilities_3",
+      "text": "An AI-controlled Legionnaire will simply use these abilities whenever they're available. If it's controlled by a ghost, they can conserve these abilities or somehow combo them together.\n[ul][b]Legionnaire Charge (Cooldown: 4 seconds):[/b] After a short half-second windup, Legionnaire charges forward 4 tiles. If it makes contact with a mob, it will deal a whopping 50 damage and fling its target forward considerably. Whilst charging, a player-controlled Legionnaire can adjust its path slightly. Best to be careful, as getting hit by this ability can be crippling.[/ul]\n[ul][b]Skull Detach (Cooldown: 1 second):[/b] Legionnaire detaches its skull, which will then chase its target around. The skull has 80 health, but if the skull is destroyed, a new skull simply regenerates back onto Legionnaire's head. At 100% health, it will deal 20 brute damage, but if it goes below 50% health, the skull will start dealing 30 damage, and below 25% health, the skull will begin dealing 40 damage. The legionnaire can also use this ability again to recall its skull back to its body. It can control the skull by clicking terrain with the middle-mouse button.[/ul]\n[ul][b]Bone Bonfire (Cooldown: 0.5 seconds):[/b] If there exists no Bone Bonfire, Legionnaire will place one at its current location. If there exists a Bone Bonfire, using this ability will swap locations between the Legionnaire and the Bone Bonfire. The Bone Bonfire has 100 health, and can be destroyed. If a mob walks over the Bone Bonfire, it is set aflame.[/ul]\n[ul][b]Smoke Spew (Cooldown: 4 seconds):[/b] If Legionnaire's skull is detached, then a plume of smoke will spew from the skull. If Legionnaire's skull is not detached, then a plume of smoke will spew from its current location. This smoke can obscure vision and make mobs cough, leading to them dropping their inhand items.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Loot",
+      "level": 3,
+      "anchor": "Loot_3",
+      "text": "Besides having a guaranteed chance of dropping a necropolis chest, if Legionnaire is boosted with sentience, it has a 50% chance of dropping a Tumor Shard, and a 50% chance of dropping its own unique loot: Legionnaire Spine.",
+      "aliases": []
+    },
+    {
+      "heading": "Legionnaire Spine",
+      "level": 4,
+      "anchor": "Legionnaire_Spine",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Legionnairespine.png[/img]\n[b]Legionnaire Spine[/b][/cell][cell][b]Found in:[/b] 50% chance of dropping from a boosted (sentient) Legionnaire\n[b]Used for:[/b] Upgrading your Kinetic Crusher\n[b]Strategy:[/b] Attach it to your Kinetic Crusher to grant a buff, or use in hand to summon legion skulls[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]When you detonate a mark with your Kinetic Crusher, this upgrade gives a 20% chance to spawn a legion skull, which will attack its target for 10 seconds before despawning. If used in hand, the Legionnaire Spine will summon legion skulls with a 4 second cooldown.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Herald",
+      "level": 2,
+      "anchor": "Herald",
+      "text": "[img width=64 height=64]res://assets/tg-wiki/images/Herald.png[/img]\nA monstrous beast which fires deadly projectiles at threats and prey.",
+      "aliases": []
+    },
+    {
+      "heading": "Statistics",
+      "level": 3,
+      "anchor": "Statistics_4",
+      "text": "[b]Health:[/b] 1000\n[b]Melee Damage:[/b] 20\n[b]Speed:[/b] Slow",
+      "aliases": []
+    },
+    {
+      "heading": "Abilities",
+      "level": 3,
+      "anchor": "Abilities_4",
+      "text": "An AI-controlled Herald will simply use these abilities whenever they're available. If it's controlled by a ghost, they can conserve these abilities or somehow combo them together. It is worth noting that the death bolts that Herald fires deal 20 brute damage, with 60% armor penetration. This is in comparison to the death bolts that [url=gb:Megafauna#Colossus]Colossus[/url] fires, which deal 30 brute damage, with 100% armor penetration.\n[ul][b]Tri-Shot (Cooldown: 3 seconds):[/b] Herald fires a small spread of 3 death bolts at its target. If Herald is below 50% health, it will instead fire two spread of 3 death bolts consecutively after each other.[/ul]\n[ul][img width=64 height=64]res://assets/tg-wiki/images/Heraldenraged.png[/img] [b]Spread-Shot (Cooldown: 5 seconds):[/b] Herald raises its arms and shakes violently before spraying death bolts in all cardinal and diagonal directions. If Herald is below 50% health, it will shoot two waves of death bolts instead of just one.[/ul]\n[ul][b]Tele-Shot (Cooldown: 3 seconds):[/b] Herald fires a golden bolt, which does not damage. If it strikes something, then Herald will teleport to that location. Useful in combination with Tri-Shot.[/ul]\n[ul][img width=64 height=64]res://assets/tg-wiki/images/Heraldmirror.png[/img][b]Mirror (Cooldown: 4 seconds):[/b] Herald summons a mirror at its current location. This mirror will replicate all of the Herald's attacks, except for the second wave of death bolts generated from Tri-Shot and Spread-Shot when Herald's health is low. It is worth nothing that Tele-Shot will also teleport the mirror, if its golden bolt makes contact with something. Herald's Mirror is destructible, and has 60 health. It is advisable that you destroy the mirror as soon as possible before the Herald can take advantage of it.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Loot",
+      "level": 3,
+      "anchor": "Loot_4",
+      "text": "Besides having a guaranteed chance of dropping a necropolis chest, if Legionnaire is boosted with sentience, it has a 50% chance of dropping a Tumor Shard, and a 50% chance of dropping its own unique loot: Cloak of the Prophet.",
+      "aliases": []
+    },
+    {
+      "heading": "Cloak of the Prophet",
+      "level": 4,
+      "anchor": "Cloak_of_the_Prophet",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Heraldcloak.png[/img]\n[b]Cloak of the Prophet[/b][/cell][cell][b]Found in:[/b] 50% chance of dropping from a boosted (sentient) Herald\n[b]Used for:[/b] Snazzy fashion, reactive defense\n[b]Strategy:[/b] Wear it on your cloak slot, profit![/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]If you are wearing the Cloak of the Prophet, whenever you are attacked, there is a 20% chance that the cloak will fire off a spread of nine Herald (15 damage, non-structure destroying) death bolts around the cardinal and diagonal directions. The cloak behaves similarly to the [url=gb:High-risk items#Reactive_Teleport_Armor]Reactive Teleport Armor[/url].[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Relevant Code Changes",
+      "level": 2,
+      "anchor": "Relevant_Code_Changes",
+      "text": "[ul]#46566 Adds Pulsating Tumor Ruin and Lavaland Elites[/ul]",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,1156 @@
+{
+  "title": "Terminology",
+  "foot": "From the /tg/station wiki: \"Terminology\" (https://wiki.tgstation13.org/Terminology). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][img width=62 height=63]res://assets/tg-wiki/images/Lizardman.png[/img]\n\u00A0[/cell][cell][b]Speaks-His-Mind the Maintenance Dweller says:[/b]\n[i]\"SSSo, lassst I heard the AI wasss helping the Redssshirts in sssome operation to robussst sssome sssort of cult in Aft Maintenance. I sssuggessst you ssstay clear of there, ssstranger. I wouldn't want to be on the wrong end of a ssstunbaton, no no...\"[/i][/cell][/table]\nA big bad list of common terminology and slang commonly used by resident Spacemen (players).",
+      "aliases": [
+        "Adminhelp",
+        "Glossary",
+        "Lagtime"
+      ]
+    },
+    {
+      "heading": "Admin",
+      "level": 3,
+      "anchor": "Admin",
+      "text": "The people who run the server. Have a variety of power-abuse buttons to keep the game from being fun.",
+      "aliases": [
+        "Admin",
+        "Gods"
+      ]
+    },
+    {
+      "heading": "Adminhelp/Ahelp",
+      "level": 3,
+      "anchor": "Adminhelp/Ahelp",
+      "text": "A command which lets you send a message to the admins. Can be accessed by typing Adminhelp in game or by pressing [code]F1[/code].\nUse this (instead of the OOC-channel) if you think someone is griefing or if you otherwise have something to ask the admins about.\nThese can include questions about etiquette, the rules, or in-game procedures such as the starting the engine, etc.\nIt should be noted that even when no admins are online, any messages sent in adminhelp are logged.",
+      "aliases": []
+    },
+    {
+      "heading": "Additional Access",
+      "level": 3,
+      "anchor": "Additional_Access",
+      "text": "Under certain circumstances, such as a low server population, admin-toggled, or simply set in the server configuration by the host, jobs may be granted additional access when they join the round.",
+      "aliases": []
+    },
+    {
+      "heading": "Aft",
+      "level": 3,
+      "anchor": "Aft",
+      "text": "Nautical term. It means the back of a ship, or in our case, south.",
+      "aliases": []
+    },
+    {
+      "heading": "AI",
+      "level": 3,
+      "anchor": "AI",
+      "text": "The Artificial Intelligence, the station's computer which can access machinery on the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Analyzer",
+      "level": 3,
+      "anchor": "Analyzer",
+      "text": "Most often refers to [url=gb:Medical items#Health_Analyzer]Health Analyzers[/url], but can also refer to Atmospheric Analyzers, [url=gb:Botanist]Botany[/url]'s Plant Analyzers, or [url=gb:Scientist]Research & Development[/url]'s Destructive Analyzer.",
+      "aliases": []
+    },
+    {
+      "heading": "Anomaly",
+      "level": 3,
+      "anchor": "Anomaly",
+      "text": "A kind of [url=gb:Random events#Anomalies]random event[/url] announced over comms that can cause station damage if not dealt with in time.",
+      "aliases": []
+    },
+    {
+      "heading": "Antag",
+      "level": 3,
+      "anchor": "Antag",
+      "text": "Antagonist. The \"opponent\", \"enemy\". Every [url=gb:Game Mode]Game Mode[/url] (except extended and secret extended) has at least one.",
+      "aliases": [
+        "Antag",
+        "Antagonist"
+      ]
+    },
+    {
+      "heading": "APC",
+      "level": 3,
+      "anchor": "APC",
+      "text": "The Area Power Controller, a square box on the wall that provides power to the room and is the purview of [url=gb:Station Engineer]Station Engineers[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Asimov",
+      "level": 3,
+      "anchor": "Asimov",
+      "text": "The default laws that the [url=gb:AI]AIs[/url] and therefore the [url=gb:Cyborg]Cyborgs[/url] are held to. Taken from Isaac Asimov's short stories and the Three Laws of Robotics.\nBasically makes robots follow orders and unable to harm people.",
+      "aliases": []
+    },
+    {
+      "heading": "Atmos",
+      "level": 3,
+      "anchor": "Atmos",
+      "text": "Either an [url=gb:Atmospheric Technician]Atmospheric Technician[/url] (which are also commonly known as Atmos Tech) or the [url=gb:Atmospherics]Atmospherics[/url] area itself which deals with the air supply.",
+      "aliases": []
+    },
+    {
+      "heading": "Ayys/Ayyliens",
+      "level": 3,
+      "anchor": "Ayys/Ayyliens",
+      "text": "An Abductor, not to be confused with a [url=gb:Xenos]Xenomorph[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Badmin",
+      "level": 3,
+      "anchor": "Badmin",
+      "text": "Bad Admin, refers to an admin who abuses their powers.",
+      "aliases": []
+    },
+    {
+      "heading": "Ban",
+      "level": 3,
+      "anchor": "Ban",
+      "text": "Term not really specific to ss13 as almost any internet group/game/site has blocking or banning. Blocking a person from access to the SS13 server for a period of time. This can happen if a person is not obeying the given rules.\nRead the guide to evading getting banned for further guidelines.",
+      "aliases": [
+        "Ban"
+      ]
+    },
+    {
+      "heading": "Beepsky/Officer Beepsky",
+      "level": 3,
+      "anchor": "Beepsky/Officer_Beepsky",
+      "text": "A [url=gb:Security items#Securitron]Securitron[/url] that starts in Security. Will chase, stun, and handcuff anyone set to be arrested in the [url=gb:Computers#Security_Records]security records[/url].",
+      "aliases": [
+        "Officer beepsky"
+      ]
+    },
+    {
+      "heading": "Blob",
+      "level": 3,
+      "anchor": "Blob",
+      "text": "Can refer to the Blob game mode, or the Blob that spawns in Blob mode and sometimes in random events.\nA big jelly thing that spreads quickly, causes enormous damage, beats the shit out of people and is weak to fire.",
+      "aliases": []
+    },
+    {
+      "heading": "Bolt/Bolted",
+      "level": 3,
+      "anchor": "Bolt/Bolted",
+      "text": "A feature of [url=gb:Guide to construction#Airlock]Airlocks[/url]. When the bolts are dropped, the door cannot move from its current position, be it open or closed. They can be lifted by the AI or [url=gb:Hacking]hacking[/url] the airlock.",
+      "aliases": []
+    },
+    {
+      "heading": "Bluebox/IEDbox/Box payload/B.payload",
+      "level": 3,
+      "anchor": "Bluebox/IEDbox/Box_payload/B.payload",
+      "text": "An advanced and extremely powerful yet short-ranged Improvised explosive device made out of one container with multiple [url=gb:Makeshift weapons#Improvised_Explosive_Device_(IED)]IEDs[/url] and one Water and Potassium [url=gb:Grenade]grenade[/url] in it with the trigger of the maker's choice. The container used to make the bluebox is usually a cardboard box, but it can be a paper sack or other containers. The Box Payload can also be filled with multiple grenades.",
+      "aliases": []
+    },
+    {
+      "heading": "Utility Chest Payload/U.C.P.",
+      "level": 3,
+      "anchor": "Utility_Chest_Payload/U.C.P.",
+      "text": "An assortment of grenades, either foam or smoke or just raw chemicals with the triggers of your choice in a container like a box or paper sack, cavity implanted into their chest so they can activate any of them without anyone knowing. These grenades in the Utility Chest Payload could be used for many uses, including using microfoam grenades to load their bloodstream with explosive chemicals like gunpowder before heating themselves up with a CLF3 puff grenade to cause a massive explosion.",
+      "aliases": []
+    },
+    {
+      "heading": "Borg",
+      "level": 3,
+      "anchor": "Borg",
+      "text": "A [url=gb:Cyborg]Cyborg[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Borging",
+      "level": 3,
+      "anchor": "Borging",
+      "text": "Making a Cyborg out of someone. Done in [url=gb:Robotics Lab]Robotics[/url] usually.",
+      "aliases": []
+    },
+    {
+      "heading": "Braindead",
+      "level": 3,
+      "anchor": "Braindead",
+      "text": "Refers to a player who has logged off or been disconnected. Examining a braindead character reveals the message; \"They have a blank, absent-minded stare and appears completely unresponsive to anything. They may snap out of it soon.\"\nWhile these players are not in-game, they should generally be left alone (or preferably dragged somewhere safe) The rules still apply to braindead characters.\n[b]NOTE: This person can still come back to the game![/b] Who knows, maybe their computer just crashed for a minute.",
+      "aliases": []
+    },
+    {
+      "heading": "Bridge",
+      "level": 3,
+      "anchor": "Bridge",
+      "text": "The command center of the ship where the heads start. Found in the center of the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Brig",
+      "level": 3,
+      "anchor": "Brig",
+      "text": "An area where people are held by security after being arrested.",
+      "aliases": []
+    },
+    {
+      "heading": "Bwoink",
+      "level": 3,
+      "anchor": "Bwoink",
+      "text": "Receiving an Admin PM, named after the sound effect played when an admin PMs you.",
+      "aliases": []
+    },
+    {
+      "heading": "BYOND",
+      "level": 3,
+      "anchor": "BYOND",
+      "text": "The shitty, [url=gb:Terminology#Lag.2FSpacetime_distortions]laggy[/url] platform SS13 was coded on. You need it to be able to play the game, unfortunately.",
+      "aliases": []
+    },
+    {
+      "heading": "Cargo",
+      "level": 3,
+      "anchor": "Cargo",
+      "text": "A shortened version of either the cargo bay, or the whole of the supply section, not including mining dock and mining outpost.",
+      "aliases": []
+    },
+    {
+      "heading": "Catatonic",
+      "level": 3,
+      "anchor": "Catatonic",
+      "text": "A player who has ghosted while alive, disabling them from returning to play. When such a player is examined, it gives a message stating there is no hope of recovery.\nThese people are as considered corpses and can be taken to the [url=gb:Morgue]Morgue[/url] or [url=gb:Kitchen and Freezer]Kitchen[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "CE",
+      "level": 3,
+      "anchor": "CE",
+      "text": "The Chief Engineer.",
+      "aliases": []
+    },
+    {
+      "heading": "Centcom (CC)",
+      "level": 3,
+      "anchor": "Centcom_(CC)",
+      "text": "Short for \"Central Command\", the administration branch of Nanotrasen which runs SS13. Will periodically send messages to the station which are usually of debatable usefulness.\nAlso refers to the area the Emergency [url=gb:Escape Shuttle]Escape Shuttle[/url] goes to when it leaves SS13.",
+      "aliases": []
+    },
+    {
+      "heading": "Clone/Cloning",
+      "level": 3,
+      "anchor": "Clone/Cloning",
+      "text": "To revive someone back to life through cloning their dead body. Used to be done in [url=gb:Medbay]Medbay[/url] until cloning was removed Feb, 2020.",
+      "aliases": []
+    },
+    {
+      "heading": "CMO",
+      "level": 3,
+      "anchor": "CMO",
+      "text": "The Chief Medical Officer.",
+      "aliases": []
+    },
+    {
+      "heading": "CO2",
+      "level": 3,
+      "anchor": "CO2",
+      "text": "Carbon Dioxide, an invisible gas kept in black canisters. Will knock you out and suffocate you. A small trace amount of it makes up breathable air.",
+      "aliases": []
+    },
+    {
+      "heading": "Comdom",
+      "level": 3,
+      "anchor": "Comdom",
+      "text": "A derogatory name for an incompetent and abusive [url=gb:Captain]Captain[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Corporate",
+      "level": 3,
+      "anchor": "Corporate",
+      "text": "A lawset for the [url=gb:AI]AI[/url], which makes it a ruthless profits-maximizing, efficiency-enforcing machine.",
+      "aliases": []
+    },
+    {
+      "heading": "Crew",
+      "level": 3,
+      "anchor": "Crew",
+      "text": "This is everybody on [url=gb:Space Station 13]Space Station 13[/url] who is officially employed on the station and not a [url=gb:Nuclear Operative]Syndicate Operative[/url], Wizard, [url=gb:Xenos]Alien[/url], or whatever. Usually, if you started the round on the station or arrived via the Arrivals Shuttle, you are crew!\nTypically what they do is get the station into shape, like setting up the [url=gb:Station Engineer]singularity[/url] and [url=gb:Quartermaster]ordering supplies[/url]. Oh, and beating the shit out of each other, of course!",
+      "aliases": []
+    },
+    {
+      "heading": "Crit",
+      "level": 3,
+      "anchor": "Crit",
+      "text": "To be in a critical state. At this point, your character has lost consciousness and will slowly die from lack of oxygen.",
+      "aliases": []
+    },
+    {
+      "heading": "Cryo",
+      "level": 3,
+      "anchor": "Cryo",
+      "text": "The big green glass things in Medbay. Putting dying people in here can save them.",
+      "aliases": []
+    },
+    {
+      "heading": "Cuban Pete",
+      "level": 3,
+      "anchor": "Cuban_Pete",
+      "text": "[i]They call me Cuban Pete, I'm the king of the rhumba beat.[/i]\n[i]When I play my maracas I go[/i]\n[i]Chick chicky boom, chick chicky boom[/i]\nA notorious griefer who applied the bomb-making knowledge of a mysterious first scientist mentor who had invented ludicrous sized bombs. The station was turned into nearly dust every round he was on, antagonist or not. Because of him there was a bombcap hardcoded into the game.",
+      "aliases": []
+    },
+    {
+      "heading": "Clown Care",
+      "level": 3,
+      "anchor": "Clown_Care",
+      "text": "A purposely unfinished surgery used to either benefit the patient or other players at the patient's expense.",
+      "aliases": []
+    },
+    {
+      "heading": "Cult",
+      "level": 3,
+      "anchor": "Cult",
+      "text": "Refers to either the Blood Cult game mode, or the cultists within.",
+      "aliases": []
+    },
+    {
+      "heading": "Deadchat",
+      "level": 3,
+      "anchor": "Deadchat",
+      "text": "A chat channel dead/observing players speak on using the say command. Can only be seen by other dead/observing players. Deadchat is mostly considered to be out-of-character, and here you are allowed to talk about anything happening in the round (unlike in the OOC channel).\nNote that what you learn here is forgotten by your character if you're revived.",
+      "aliases": []
+    },
+    {
+      "heading": "Deadmin",
+      "level": 3,
+      "anchor": "Deadmin",
+      "text": "Most commonly read as dead-min (as in dead admin), but actually stands for de-admin, meaning the action of removing administrative powers from an administrator.",
+      "aliases": []
+    },
+    {
+      "heading": "Disk",
+      "level": 3,
+      "anchor": "Disk",
+      "text": "Infrequently a science or genetics research disk, but most often refers to the [url=gb:High-risk items#Nuclear_Authentication_Disk]Nuclear Authentication Disk[/url], used in [url=gb:Nuclear Operative#ACTIVATING_THE_NUKE!]Nuclear Mode[/url]. If you are the [url=gb:Captain]captain[/url], guard it with your life.\nIf you are a traitor with it as your objective, GET DAT FUKKEN DISK.",
+      "aliases": []
+    },
+    {
+      "heading": "Donk/Bangin' Donk",
+      "level": 3,
+      "anchor": "Donk/Bangin'_Donk",
+      "text": "wait wait hold on, you know what you wanna do with that right? you wanna put a bangin' donk on it",
+      "aliases": []
+    },
+    {
+      "heading": "Doorjack/Airmag",
+      "level": 3,
+      "anchor": "Doorjack/Airmag",
+      "text": "Another name for the Airlock Authentication Override Card - the item that permanently opens (or closes) airlocks, formerly a part of the Cryptographic Sequencer.",
+      "aliases": []
+    },
+    {
+      "heading": "Doorjacked/Airmagged",
+      "level": 3,
+      "anchor": "Doorjacked/Airmagged",
+      "text": "Refers to doors that have been \"hacked\" using the Airlock Authentication Override Card. These doors are also sometimes still called “emagged” in reference to the [url=gb:Syndicate Items#Cryptographic_Sequencer]Cryptographic Sequencer[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Drone",
+      "level": 3,
+      "anchor": "Drone",
+      "text": "Either a type of [url=gb:Xenos]alien[/url] or a [url=gb:Drone]player-controlled repair bot[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Electrified/Shocked",
+      "level": 3,
+      "anchor": "Electrified/Shocked",
+      "text": "Another feature of [url=gb:Guide to construction#Airlock]Airlocks[/url]. If an electrified airlock is touched by someone without insulated gloves, they will receive an electric shock, taking damage and being stunned for some time.\nThe AI and airlock hacking can activate or disable electrification. Some grilles are also electrified -- cutting a cable without wearing insulated gloves will also electrify you.",
+      "aliases": []
+    },
+    {
+      "heading": "Emag",
+      "level": 3,
+      "anchor": "Emag",
+      "text": "Another name for the [url=gb:Syndicate Items#Cryptographic_Sequencer]Cryptographic Sequencer[/url] traitor item, which in the past used to permanently open doors and still has a myriad of other uses.",
+      "aliases": []
+    },
+    {
+      "heading": "Emagged/Emaged",
+      "level": 3,
+      "anchor": "Emagged/Emaged",
+      "text": "Used either as a verb to describe the action of using an [url=gb:Emag]emag[/url] on something, or as an adjective to describe an object that someone has used an emag on",
+      "aliases": []
+    },
+    {
+      "heading": "Emoji",
+      "level": 3,
+      "anchor": "Emoji",
+      "text": "A.K.A. smileys, except smile is not mandatory. Learn them all!",
+      "aliases": []
+    },
+    {
+      "heading": "EMP",
+      "level": 3,
+      "anchor": "EMP",
+      "text": "Stands for Electromagnetic pulse. It affects nearby electronics, turning off [url=gb:Clothing and Accessories#Earpieces]headsets[/url], stunning [url=gb:Cyborg]cyborgs[/url], disabling [url=gb:Guide to construction#Security_Camera]security cameras[/url], shutting [url=gb:Surgery#Cybernetic_Implants]Cybernetics[/url] off, randomly pulsing [url=gb:Hacking#Hackables]wires[/url], decharging [url=gb:Engineering items#Power_Cell]power cells[/url], among other chaos-inducing effects, which depend on the affected unit. May be caused by a [url=gb:Guide to chemistry#EMP]chemical reaction[/url], [url=gb:Syndicate Items#EMP_Kit]various[/url] [url=gb:Syndicate Items#Syndicate_EMP_Bomb]specialized[/url] [url=gb:Syndicate Items#EMP_Flashlight]equipment[/url], or magic.",
+      "aliases": [
+        "EMP"
+      ]
+    },
+    {
+      "heading": "End of round grief (EORG)",
+      "level": 3,
+      "anchor": "End_of_round_grief_(EORG)",
+      "text": "The practice of killing and/or causing destruction after the end round report has appeared, but before the server restarts. This is traditionally allowed on /tg/station.",
+      "aliases": []
+    },
+    {
+      "heading": "Engine",
+      "level": 3,
+      "anchor": "Engine",
+      "text": "The large area in the south of the station that is used to start and contain a gravitational singularity that provides power to the station.",
+      "aliases": []
+    },
+    {
+      "heading": "ERP",
+      "level": 3,
+      "anchor": "ERP",
+      "text": "Erotic Role Play (ERP) is the action of when a player or players engages in roleplaying that is erotic in nature.\nAn inherently controversial subject, people's reactions to ERP ranges from upset and rage to taking off one's clothes and joining to ding dong bannu. ERP is banned on /tg/station and you will get in trouble for it.\nDespite that, when used in-character, ERP stands for \"Erotica, Rape, and Pornography\", as you may find in the \"NO ERP\" poster's description.",
+      "aliases": []
+    },
+    {
+      "heading": "EVA",
+      "level": 3,
+      "anchor": "EVA",
+      "text": "A room where space suits, magboots, jetpacks and the RCD are kept. Stands for Extra-Vehicular Activity.",
+      "aliases": []
+    },
+    {
+      "heading": "Fore",
+      "level": 3,
+      "anchor": "Fore",
+      "text": "Nautical term. It means the front of a ship, or in our case, north.",
+      "aliases": []
+    },
+    {
+      "heading": "Ghost",
+      "level": 3,
+      "anchor": "Ghost",
+      "text": "Refers to a command you can use to leave your body (permanently!) and become a ghost, or refers to the actual ghosts themselves.\nGhosts can speak on deadchat, move around the station freely, see everything, and can't interact with anything meaningful.\nThey are used to observe the game after you have died. Cannot be seen directly by living players unless something is very wrong.",
+      "aliases": []
+    },
+    {
+      "heading": "Gibs",
+      "level": 3,
+      "anchor": "Gibs",
+      "text": "The bloody, torn apart remnants of a former living being. Created by people and monkeys exploding. A cyborg that blows up has its own version of gibs: robot debris.\nTo gib something is to turn it into gibs, usually by a [url=gb:Guide to Ordnance]bomb[/url] or the Chef's machine that turns people into meat, the [url=gb:Machines#Gibber]Gibber[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Gimmick",
+      "level": 3,
+      "anchor": "Gimmick",
+      "text": "Can refer to a player gimmick or a gimmick round. Basically a round or player which plays with a certain \"theme\".\nCan be amusing once or twice but doing this regularly runs it into the ground very quickly.",
+      "aliases": []
+    },
+    {
+      "heading": "Grayshirt/Grays",
+      "level": 3,
+      "anchor": "Grayshirt/Grays",
+      "text": "[url=gb:Assistant]Assistants[/url], named after their signature gray uniform. Not to be confused with ayyliens. AKA grayshits. AKA,",
+      "aliases": []
+    },
+    {
+      "heading": "Graytide",
+      "level": 3,
+      "anchor": "Graytide",
+      "text": "Originated from a bug in the job selection system, causing the majority of the crew to be roundstart [url=gb:Assistant]Assistants[/url], dressed in gray. This resulted in swarms of Assistants storming the Brig and antagonize security. Now the word refers to any griefy behavior of that bent.",
+      "aliases": []
+    },
+    {
+      "heading": "Greentext",
+      "level": 3,
+      "anchor": "Greentext",
+      "text": "An alternate way of describing a victory as an antagonist. Derived from the green text used for 'success'.",
+      "aliases": []
+    },
+    {
+      "heading": "Grief",
+      "level": 3,
+      "anchor": "Grief",
+      "text": "A.K.A. Griefing/Griefer/Griffed/Griff/Griffon/Gruffer/Grover/Shitler/Chucklefuck/(Pulling a) Cuban Pete.\nIntentionally ruining the game for others without the metagame pardon of being an antagonist.\nNote that this is subjective and up to the admin's interpretation, not yours. Report this using adminhelp to keep the servers tidy!",
+      "aliases": []
+    },
+    {
+      "heading": "Gulag",
+      "level": 3,
+      "anchor": "Gulag",
+      "text": "The Russian term for the [url=gb:Labor Camp]Labor Camp[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Hacking",
+      "level": 3,
+      "anchor": "Hacking",
+      "text": "The act of breaking the security measures on equipment such as Airlocks or APCs by illicit means.",
+      "aliases": []
+    },
+    {
+      "heading": "HoG",
+      "level": 3,
+      "anchor": "HoG",
+      "text": "Abbreviation for the Hand of God game mode.",
+      "aliases": []
+    },
+    {
+      "heading": "Heads",
+      "level": 3,
+      "anchor": "Heads",
+      "text": "The station's [url=gb:Chain of Command]Heads of Staff[/url], each in command of a department. They are also the targets of a [url=gb:Revolutionary]revolution[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Honk/Hunke",
+      "level": 3,
+      "anchor": "Honk/Hunke",
+      "text": "[url=gb:Clown]hh-ho-ooonn-nk-kkk ww-hhh-yy i-iss-s see-ccu-uur-rrttt-yy bb-eeaa-tt-iinn-gg m-mme-ee hh-hoo-oon-nnk-kk[/url]",
+      "aliases": []
+    },
+    {
+      "heading": "HoP",
+      "level": 3,
+      "anchor": "HoP",
+      "text": "[url=gb:Head of Personnel]Head of Personnel[/url]. Should assign jobs and shit, but usually ends up giving himself Captain-level access, ignoring his job, and acting like a supercop in an owl costume.",
+      "aliases": []
+    },
+    {
+      "heading": "HoS",
+      "level": 3,
+      "anchor": "HoS",
+      "text": "The [url=gb:Head of Security]Head of Security[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Hulk",
+      "level": 3,
+      "anchor": "Hulk",
+      "text": "Used to refer to the [url=gb:Genetics]superpower[/url] or a person in possession of it. People with the Hulk gene turn green and become super strong, being able to punch through walls, windows, and other fixtures. Hurts like hell if one hits you. Hulks are an exception to some killing rules (see the Rules for details)",
+      "aliases": []
+    },
+    {
+      "heading": "Husk",
+      "level": 3,
+      "anchor": "Husk",
+      "text": "A corpse which has turned into a gray, ugly... mummified thing.\nThis has either happened by extreme heat (fire), extreme cold (space) or liquid suckification (changeling sucked their juices/DNA out). Not a nice thing to witness at first, but you get used to it.\n[url=gb:Guide to medicine#Husk]How to Unhusk[/url]",
+      "aliases": [
+        "Husk"
+      ]
+    },
+    {
+      "heading": "Hypo",
+      "level": 3,
+      "anchor": "Hypo",
+      "text": "[url=gb:High-risk items#Hypospray]Hypospray[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "IC",
+      "level": 3,
+      "anchor": "IC",
+      "text": "In Character. Stuff that is happening in the game.",
+      "aliases": [
+        "IC"
+      ]
+    },
+    {
+      "heading": "IC in OOC",
+      "level": 3,
+      "anchor": "IC_in_OOC",
+      "text": "The act of describing anything happening in the game over the OOC channel. The rule of thumb is [b]if a person not involved in the incident or not observing the game can still tell what's going on[/b], it's IC in OOC. Usually comes with a chastising and a thousand mini-mods squawking out \"ICKY OCKY!!!\" but excessive use results in a ban. (See the OOC page for details)",
+      "aliases": [
+        "Ic in ooc"
+      ]
+    },
+    {
+      "heading": "Internals",
+      "level": 3,
+      "anchor": "Internals",
+      "text": "Usually an [url=gb:Atmospherics items#Oxygen_Tank]oxygen tank[/url] of some sort and a [url=gb:Clothing and Accessories#Masks]gas mask[/url]. Basically any worn item that lets you breathe when you otherwise can't.",
+      "aliases": []
+    },
+    {
+      "heading": "Internals Box/Survival Box",
+      "level": 3,
+      "anchor": "Internals_Box/Survival_Box",
+      "text": "That box which comes in a spawned player's backpack, containing a transparent breath mask, one emergency-sized tank of pure oxygen, and an epinehrine medipen.\nThere's a lot of spare room in there, so it's great place to keep things you don't access a lot but want to keep on you.",
+      "aliases": []
+    },
+    {
+      "heading": "Job Ban",
+      "level": 3,
+      "anchor": "Job_Ban",
+      "text": "Similar to a [url=gb:Terminology#Ban]Ban[/url], except in this case you'll be prevented from playing a specific role, such as a team-based antagonist or a [url=gb:Head of Security]head of staff[/url]. You may even get banned from playing an entire department if you demonstrate an inability to follow the rules.",
+      "aliases": []
+    },
+    {
+      "heading": "Kudzu",
+      "level": 3,
+      "anchor": "Kudzu",
+      "text": "Space vines. Can start growing randomly or be planted.",
+      "aliases": []
+    },
+    {
+      "heading": "Kentucky Rifle/Super Kentucky Rifle",
+      "level": 3,
+      "anchor": "Kentucky_Rifle/Super_Kentucky_Rifle",
+      "text": "A nickname for the Pipegun or regal pipegun respectively",
+      "aliases": []
+    },
+    {
+      "heading": "Lag/Space Lag/Spacetime Distortions",
+      "level": 3,
+      "anchor": "Lag/Space_Lag/Spacetime_Distortions",
+      "text": "Concept common to almost all online gaming. Not worth explaining in depth here - basically it's the server (server-side lag) or your own computer (client-side lag) being slow and causing gaps between you doing stuff and it actually happening to grow. Sometimes referred as 'time warp' or something similar when players are in character.",
+      "aliases": []
+    },
+    {
+      "heading": "Lathe",
+      "level": 3,
+      "anchor": "Lathe",
+      "text": "Short for the [url=gb:Autolathe]Autolathe[/url], located in [url=gb:Cargo Bay]Cargo[/url]. Could also be [url=gb:Guide to Research and Development#Protolathe]Protolathe[/url], located in [url=gb:Research and Development Lab]R&D Lab[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Law/Laws",
+      "level": 3,
+      "anchor": "Law/Laws",
+      "text": "Rules which the [url=gb:AI]AI[/url] and [url=gb:Cyborg]Cyborgs[/url] must follow. Are somewhat open to interpretation by the player, but the majority consensus and badmin rulings are what really count. May be modified or changed at an [url=gb:AI Upload]AI Upload Terminal[/url] using various modules, wiped back to the basic three using the Reset Module, or purged entirely with the Purge Module. Note that core modules cannot be removed by the standard reset module.",
+      "aliases": []
+    },
+    {
+      "heading": "Ling",
+      "level": 3,
+      "anchor": "Ling",
+      "text": "A [url=gb:Changeling]Changeling[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Malf",
+      "level": 3,
+      "anchor": "Malf",
+      "text": "Short for malfunction. Can refer to either the Malfunction game mode, or to describe the AI in said mode.",
+      "aliases": []
+    },
+    {
+      "heading": "Mass Driver",
+      "level": 3,
+      "anchor": "Mass_Driver",
+      "text": "Computer or switch operated devices found in Toxins, the Chapel and arrivals Disposals.\nAny objects on them when they are activated will be thrown forward at high speed, either into the bomb testing area (Toxins) or space (Chapel).",
+      "aliases": []
+    },
+    {
+      "heading": "Maxcap",
+      "level": 3,
+      "anchor": "Maxcap",
+      "text": "From \"Maximum Capacity.\" A bomb with an explosive radius that reaches the minimum cutoff, above which a larger radius is impossible. The radius itself is determined by the map and server.",
+      "aliases": []
+    },
+    {
+      "heading": "Mini-mod",
+      "level": 3,
+      "anchor": "Mini-mod",
+      "text": "Those players without admin or mod powers or responsibilities who chastise other players and list server rule infractions incessantly. They should be ignored.",
+      "aliases": []
+    },
+    {
+      "heading": "MMI",
+      "level": 3,
+      "anchor": "MMI",
+      "text": "A Man-Machine-Interface. Essentially player-cyborg-interface. A [url=gb:Cyborg]cyborg[/url] has one inside it. Enables the brain to speak and see.\nPut a brain into an empty MMI, insert the whole thing into an empty [url=gb:Cyborg]cyborg[/url] and you can bring it back to life!",
+      "aliases": []
+    },
+    {
+      "heading": "Microfoam",
+      "level": 3,
+      "anchor": "Microfoam",
+      "text": "A foam grenade with a very small amount of foam reagents and a very large amount of other reagents. This can cause a lot of reagents to be absorbed into the target's bloodstream.",
+      "aliases": []
+    },
+    {
+      "heading": "Mod",
+      "level": 3,
+      "anchor": "Mod",
+      "text": "Could be used to refer to Moderator, the rank, or any admin.",
+      "aliases": []
+    },
+    {
+      "heading": "Murderboning",
+      "level": 3,
+      "anchor": "Murderboning",
+      "text": "Going on a killing spree.",
+      "aliases": [
+        "Murderbone"
+      ]
+    },
+    {
+      "heading": "N2",
+      "level": 3,
+      "anchor": "N2",
+      "text": "Nitrogen, an invisible gas kept in red canisters. Mostly useless but makes up a certain percentage of breathable air. Not to be confused with chemical reagent nitrogen from chemistry.",
+      "aliases": []
+    },
+    {
+      "heading": "N2O",
+      "level": 3,
+      "anchor": "N2O",
+      "text": "Nitrous Oxide, also known as laughing gas or anesthetic. White gas kept in red canisters with a white stripe, that will knock you out and suffocate you at high enough concentrations.",
+      "aliases": []
+    },
+    {
+      "heading": "Nanotrasen",
+      "level": 3,
+      "anchor": "Nanotrasen",
+      "text": "The autonomous super-corporation that built and operates the station, according to the [url=gb:Common Core:Common Core]Common Core[/url].\nCommon misspellings include NanoTrasen, Nanotressen, Nanotransen, Nanotracer, and You Know That Fucking Company We Work For. (See CentCom for the difference between Nanotrasen and CentCom)",
+      "aliases": []
+    },
+    {
+      "heading": "Nar-Sie/Nar-Nar",
+      "level": 3,
+      "anchor": "Nar-Sie/Nar-Nar",
+      "text": "The eldritch deity whom cultists serve and often wish to summon.",
+      "aliases": []
+    },
+    {
+      "heading": "Notes",
+      "level": 3,
+      "anchor": "Notes",
+      "text": "A command which displays \"[b]Notes[/b]\" kept in your character's memory, which you add with the \"[b]Add-Note[/b]\" command. Some notes are automatically added depending on the circumstances, such as [url=gb:Revolutionary]revolutionaries[/url] having the list of rev members memorized, [url=gb:Common Core:The Syndicate]Syndicate[/url] leaders having the nuclear bomb code memorized, or the time of your death. Also refers to the top secret notes [url=gb:Terminology#Admin]admins[/url] keep on players, usually if they get banned.",
+      "aliases": []
+    },
+    {
+      "heading": "Nuke",
+      "level": 3,
+      "anchor": "Nuke",
+      "text": "Can refer to either the [url=gb:Game Mode#Nuclear_Emergency]Nuclear game mode[/url] (also known as Syndicate), or the Nuclear Fission Explosive used in said mode.",
+      "aliases": []
+    },
+    {
+      "heading": "O2",
+      "level": 3,
+      "anchor": "O2",
+      "text": "[url=gb:Guide to Atmospherics#O2]Oxygen[/url]. Invisible gas usually kept in blue and white [url=gb:Atmospherics items#Canister]Canisters[/url]. Vital for reasons that you should already know, but deadly for reasons you may not.",
+      "aliases": []
+    },
+    {
+      "heading": "One-Human(ed)",
+      "level": 3,
+      "anchor": "One-Human(ed)",
+      "text": "Referring to a custom AI law that designates only one member of the crew as a human. Usually accompanied with an order to purge \"non-humans.\"",
+      "aliases": []
+    },
+    {
+      "heading": "OOC",
+      "level": 3,
+      "anchor": "OOC",
+      "text": "The blue bolded chat channel which is shown to all players. Don't use this to talk about anything going on in the game (until right at the end of the game generally).\nMight get switched off occasionally if it gets too idiotic. You can toggle the visibility of the ooc channel by using the corresponding command.",
+      "aliases": []
+    },
+    {
+      "heading": "OOC in IC",
+      "level": 3,
+      "anchor": "OOC_in_IC",
+      "text": "The inverse of the much more common [url=gb:Terminology#IC_in_OOC]IC in OOC[/url]. Whenever a game mechanic, metafeature, or player-to-player conversation is referenced in the say or emote channels.\nHeavily frowned upon as it ruins MY IMMERSIONNNN!\nTalking ((Like this)) is still OOC in IC.",
+      "aliases": []
+    },
+    {
+      "heading": "Ops/Operatives",
+      "level": 3,
+      "anchor": "Ops/Operatives",
+      "text": "Short for [url=gb:Nuclear Operative]nuke ops[/url]. Generally heard over the radio shortly before the station goes boom.",
+      "aliases": []
+    },
+    {
+      "heading": "ORM",
+      "level": 3,
+      "anchor": "ORM",
+      "text": "Short for the Ore Redemption Machine, which is used to turn the materials miners bring into usable sheets. Often found in Cargo.",
+      "aliases": []
+    },
+    {
+      "heading": "Paladin",
+      "level": 3,
+      "anchor": "Paladin",
+      "text": "A lawset for the [url=gb:AI]AI[/url], your stereotypical white-knight good-guy role.",
+      "aliases": []
+    },
+    {
+      "heading": "Parapen",
+      "level": 3,
+      "anchor": "Parapen",
+      "text": "The [url=gb:Syndicate Items#Sleepy_Pen]Sleepy Pen[/url] was previously called Parapen, short for Paralysis Pen.",
+      "aliases": []
+    },
+    {
+      "heading": "PDA",
+      "level": 3,
+      "anchor": "PDA",
+      "text": "Short for Personal Digital Assistant, a [url=gb:PDA]handheld device[/url] that acts as a pager, flashlight and other useful functions, depending on what cartridge is inserted.",
+      "aliases": []
+    },
+    {
+      "heading": "Perma/Permabrig",
+      "level": 3,
+      "anchor": "Perma/Permabrig",
+      "text": "The [url=gb:Prison Wing]Prison Wing[/url] in the fore section of security, where prisoners are kept permanently.",
+      "aliases": []
+    },
+    {
+      "heading": "Plasma",
+      "level": 3,
+      "anchor": "Plasma",
+      "text": "A.K.A. [url=gb:Plasma]Biotoxin[/url]. Purple gas kept in orange canisters. Poisonous and flammable.\nResearch into uses and properties of plasma is the station's prime reason for existence, according to the [url=gb:Common Core:Common Core]Common Core[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Port",
+      "level": 3,
+      "anchor": "Port",
+      "text": "Nautical term. It means the side of a ship on the left when one is facing forward, or in our case, west.\nIf you're the kind of person who likes mnemonic devices, it's useful to remember that [i]PORT[/i] has the same number of letters as [i]LEFT[/i].",
+      "aliases": []
+    },
+    {
+      "heading": "Pulling",
+      "level": 3,
+      "anchor": "Pulling",
+      "text": "Punches that are intended to stamcrit or knockdown via focusing a leg or arm, as if the other guy is \"Pulling their punches\".",
+      "aliases": []
+    },
+    {
+      "heading": "QM",
+      "level": 3,
+      "anchor": "QM",
+      "text": "Usually refers to the [url=gb:Quartermaster]Quartermaster[/url], but can also mean the [url=gb:Cargo Bay]Cargo Bay[/url] or the people who [url=gb:Cargo Technician]work there[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "RnD/R&D",
+      "level": 3,
+      "anchor": "RnD/R&D",
+      "text": "Refers to [url=gb:Guide to Research and Development]Research and Development[/url], or the [url=gb:Research and Development Lab]Laboratory[/url] that carries it out.",
+      "aliases": []
+    },
+    {
+      "heading": "Radio",
+      "level": 3,
+      "anchor": "Radio",
+      "text": "Normally refers to the headset on your head which can be used with the command '[code]say \";help that fucking traitor is griefing me\"[/code]', for example. Can also refer to station bounced radios and intercoms. Shows up as green text with a symbol and frequency appended to it. Additional department-specific radios also exsist. To use the equipped department radio's default department frequency use '[code]say \".h Hello Department!\"[/code]'. (See [url=gb:Radio channels]Radio[/url] for details or how to use the radio when it has multiple department frequencies available)",
+      "aliases": []
+    },
+    {
+      "heading": "RCD",
+      "level": 3,
+      "anchor": "RCD",
+      "text": "[url=gb:Engineering items#RCD]Rapid Construction Device[/url]. A piece of equipment that can quickly make and break floors, regular walls, and airlocks.",
+      "aliases": []
+    },
+    {
+      "heading": "RD",
+      "level": 3,
+      "anchor": "RD",
+      "text": "The [url=gb:Research Director]Research Director[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Records",
+      "level": 3,
+      "anchor": "Records",
+      "text": "Comes in two flavors, [url=gb:Computers]Security and Medical[/url], both accessible from terminals with red or white screens, respectively.\nMedical Records are mostly useless and thus mostly unused, but Security Records contain useful fingerprint information and can be used to have [url=gb:Security items#Securitron]Beepsky[/url] arrest people on sight.",
+      "aliases": []
+    },
+    {
+      "heading": "Redshirt",
+      "level": 3,
+      "anchor": "Redshirt",
+      "text": "[url=gb:Security Officer]Security Officers[/url], named for their signature red uniforms and tendency to die at the hands of everything.",
+      "aliases": []
+    },
+    {
+      "heading": "Redtext",
+      "level": 3,
+      "anchor": "Redtext",
+      "text": "An alternate way of describing a loss as an antagonist. Derived from the red text used for 'fail'.",
+      "aliases": []
+    },
+    {
+      "heading": "Report/Centcom Report/Traitor Report",
+      "level": 3,
+      "anchor": "Report/Centcom_Report/Traitor_Report",
+      "text": "A document printed out from communications consoles at the start of most [url=gb:Game Mode]game modes[/url]. Lists who might be the traitor and what might be their targets.\nInaccurate to the point where it's usually false. Do not treat this report as proof of anything.",
+      "aliases": []
+    },
+    {
+      "heading": "Rev",
+      "level": 3,
+      "anchor": "Rev",
+      "text": "Could refer to the game mode [url=gb:Game Mode#Revolution]Revolution[/url], a member of the Revolution in said game mode, or a Revenant.",
+      "aliases": []
+    },
+    {
+      "heading": "Revhead",
+      "level": 3,
+      "anchor": "Revhead",
+      "text": "One of the leaders of the revolution in [url=gb:Game Mode#Revolution]Revolution[/url] game mode.",
+      "aliases": []
+    },
+    {
+      "heading": "Robust/Robusting",
+      "level": 3,
+      "anchor": "Robust/Robusting",
+      "text": "The game's ROBUST COMBAT SYSTEM. To robust someone is to beat the shit out of them or at least win in a fight.\nThe definition of what exactly makes a crewmember robust varies from person to person, but it's almost universally agreed to mean being skilled despite the inherently clunky interface.",
+      "aliases": []
+    },
+    {
+      "heading": "RP",
+      "level": 3,
+      "anchor": "RP",
+      "text": "(MY IMMERSION) \"Role Play\". Basically acting within the mental/emotional confines of your in-game character and not yourself. This is encouraged on our servers.",
+      "aliases": []
+    },
+    {
+      "heading": "Shitcurity",
+      "level": 3,
+      "anchor": "Shitcurity",
+      "text": "A derogatory term for [url=gb:Security Officer]Security Officers[/url] who are abusive, incompetent or generally shit. Can usually be heard shouted by the guy who just got arrested.",
+      "aliases": []
+    },
+    {
+      "heading": "Shuttle",
+      "level": 3,
+      "anchor": "Shuttle",
+      "text": "Most of the time refers to the Emergency [url=gb:Escape Shuttle]Escape Shuttle[/url] which shows up at the end of the round. Can also refer to the Arrival Shuttle (where you start if you join late), the [url=gb:Common Core:The Syndicate]syndicate[/url] or wizard shuttle (which you'll rarely see, if ever), the Supply Shuttle (which brings items to the [url=gb:Quartermaster]Cargo Bay[/url]), or the mining and prison shuttles (which move people between the mining and prison stations, respectively).",
+      "aliases": []
+    },
+    {
+      "heading": "Signal",
+      "level": 3,
+      "anchor": "Signal",
+      "text": "A beep sent from a Remote Signalling Device. \"Default Signal\" is used to refer to the default setting of the devices, which is Frequency 147.9, Code 30.\nRandomly signaling the default frequency/code is a good idea, and will cause nothing bad to happen ever.",
+      "aliases": []
+    },
+    {
+      "heading": "Silicon",
+      "level": 3,
+      "anchor": "Silicon",
+      "text": "A term for [url=gb:AI]AI[/url] or [url=gb:Cyborg]cyborg[/url] players, contrast with \"human.\"",
+      "aliases": []
+    },
+    {
+      "heading": "Singulo/Singuloth/Sing",
+      "level": 3,
+      "anchor": "Singulo/Singuloth/Sing",
+      "text": "The gravitational singularity, what is essentially a black hole that emits radiation, this radiation is converted to power. It [b]should[/b] be contained with a shield, if it isn't, don't stop to take in the view, get those legs moving.",
+      "aliases": []
+    },
+    {
+      "heading": "Slings",
+      "level": 3,
+      "anchor": "Slings",
+      "text": "Shadowlings, one of the station's many antagonist types.",
+      "aliases": []
+    },
+    {
+      "heading": "Skeleton access",
+      "level": 3,
+      "anchor": "Skeleton_access",
+      "text": "[url=gb:Terminology#Additional_Access]Additional Access[/url] when it occurs due to low station population at roundstart.",
+      "aliases": []
+    },
+    {
+      "heading": "Space Wind",
+      "level": 3,
+      "anchor": "Space_Wind",
+      "text": "Shifts in air pressure that can cause players and items they're dragging to be knocked into space.",
+      "aliases": []
+    },
+    {
+      "heading": "Spacing",
+      "level": 3,
+      "anchor": "Spacing",
+      "text": "The act of forcing or throwing someone out an airlock into space, usually for [url=gb:Traitor]malicious purposes[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "SS13",
+      "level": 3,
+      "anchor": "SS13",
+      "text": "[url=gb:Space Station 13]Space Station 13[/url]. Generally used to refer to the game rather than the actual station.",
+      "aliases": []
+    },
+    {
+      "heading": "SSD",
+      "level": 3,
+      "anchor": "SSD",
+      "text": "Stands for Space Sleep Disorder or Sudden Sleep Disorder. An in-character explanation for someone that has disconnected or has gone AFK.",
+      "aliases": [
+        "SSD"
+      ]
+    },
+    {
+      "heading": "Starboard",
+      "level": 3,
+      "anchor": "Starboard",
+      "text": "Nautical term. It means the side of a ship on the right when one is facing forward, or in our case, east.",
+      "aliases": []
+    },
+    {
+      "heading": "SM",
+      "level": 3,
+      "anchor": "SM",
+      "text": "The [url=gb:Guide to the Supermatter]Supermatter[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Syndie/Synd",
+      "level": 3,
+      "anchor": "Syndie/Synd",
+      "text": "Can refer to the organization known as the [url=gb:Common Core:The Syndicate]Syndicate[/url], a coalition of companies that execs their hate of [url=gb:Common Core:Nanotrasen]Nanotrasen[/url], according to the [url=gb:Common Core:Common Core]Common Core[/url], or to raid groups and operatives of said coalition. [url=gb:Traitor]Traitors[/url], traitor [url=gb:Cyborg]Cyborgs[/url] and traitor [url=gb:AI]AIs[/url] are Syndicate affiliates and [url=gb:Game Mode#Nuclear_Emergency]Nuclear mode's[/url] premise revolves around a direct Syndicate attack. Ingame, they have randomized company names that usually look something like \"GeoDyne West Operative #2\" or \"Waffle Co. Czar\" and there are usually at least two of them and up to six. They also have access to a lot of special syndicate gear.",
+      "aliases": []
+    },
+    {
+      "heading": "Tabling",
+      "level": 3,
+      "anchor": "Tabling",
+      "text": "The act of grabbing someone then clicking a table to instantly knock them down on it, usually followed by a toolbox in the skull or being stripped.",
+      "aliases": []
+    },
+    {
+      "heading": "Tele",
+      "level": 3,
+      "anchor": "Tele",
+      "text": "While usually referring to the [url=gb:High-risk items#Hand_Teleporter]Hand Teleporter[/url], it could also be referring to the full-fledged [url=gb:Teleporter]Teleporter[/url] in the [url=gb:Teleporter]Teleporter Room[/url]. Most people have no idea how to use it.",
+      "aliases": []
+    },
+    {
+      "heading": "Tesla",
+      "level": 3,
+      "anchor": "Tesla",
+      "text": "The Tesla Engine. An alternative engine that [url=gb:Engineering]Engineering[/url] can build. Also commonly referred to as the \"goofball\", so named for the programmer who created it.",
+      "aliases": []
+    },
+    {
+      "heading": "Testmerge",
+      "level": 3,
+      "anchor": "Testmerge",
+      "text": "Trying out new features or significant changes usually means temporarily merging that feature into the server in order to gather bug reports and feedback",
+      "aliases": [
+        "Testmerge"
+      ]
+    },
+    {
+      "heading": "Tcomms/Telecomms",
+      "level": 3,
+      "anchor": "Tcomms/Telecomms",
+      "text": "[url=gb:Telecommunications]Telecommunications[/url], the room holding servers that allows headsets to work. Does not affect [url=gb:General items#Intercom]Intercoms[/url] or Station Bounced Radios.",
+      "aliases": []
+    },
+    {
+      "heading": "Thermals",
+      "level": 3,
+      "anchor": "Thermals",
+      "text": "[url=gb:Syndicate Items#Thermal_Imaging_Glasses]Optical Thermal Scanners[/url]. Green glasses which let you see people through walls and in the dark. The only thing they can't see through is hiding in closets. Generally not available to the crew.",
+      "aliases": []
+    },
+    {
+      "heading": "Toxins",
+      "level": 3,
+      "anchor": "Toxins",
+      "text": "That section of the station east of [url=gb:Medbay]Medbay[/url], better called the [url=gb:Research Division]Research Division[/url] containing [url=gb:Guide to Research and Development]Research and Development[/url], [url=gb:Xenobiology Lab]Xenobiology[/url], the [url=gb:Ordnance Lab]Toxins Lab[/url] and the [url=gb:Research Director]Research Director[/url]'s office.\nIt is very rarely not filled with fire, hot gas, poisonous vapors, blood, acid, foam of all kinds and dangers, or the aftermath of all this destruction.",
+      "aliases": []
+    },
+    {
+      "heading": "Traitor/tot",
+      "level": 3,
+      "anchor": "Traitor/tot",
+      "text": "Used to refer to the [url=gb:Game Mode]mode[/url] or an actual [url=gb:Traitor]Traitor[/url] (assigned by the game mode or by admins).",
+      "aliases": []
+    },
+    {
+      "heading": "TraitorChan",
+      "level": 3,
+      "anchor": "TraitorChan",
+      "text": "Used to refer to the [url=gb:Game Mode#Traitor.2BChangeling]game mode[/url], a combination of [url=gb:Traitor]Traitor[/url] and [url=gb:Changeling]Changeling[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Typebaiting",
+      "level": 3,
+      "anchor": "Typebaiting",
+      "text": "The act of baiting someone into saying something so that you can then attack them as they are unable to respond while typing. Generally frowned upon, and could even lead to administrative action.",
+      "aliases": []
+    },
+    {
+      "heading": "Valid/Validhunting",
+      "level": 3,
+      "anchor": "Valid/Validhunting",
+      "text": "Adjective: Someone whom it is allowed under the Rules to kill, usually on grounds of being a loud traitor. Verb: The act of killing or deliberately seeking out said kill. An inherently controversial subject.",
+      "aliases": []
+    },
+    {
+      "heading": "Voice in Your Head",
+      "level": 3,
+      "anchor": "Voice_in_Your_Head",
+      "text": "A subtle, in-character message from an admin.",
+      "aliases": []
+    },
+    {
+      "heading": "Vote",
+      "level": 3,
+      "anchor": "Vote",
+      "text": "A command which lets you call a vote to restart the game or change the game mode (which will restart the game anyway), or a request by other players indicating that the command should be typed. Calling votes when an unruined game is in progress for any reason is looked down upon, but it's not like votes work when the game really is ruined either. All votes are liable to being canceled by admins.",
+      "aliases": []
+    },
+    {
+      "heading": "VOX",
+      "level": 3,
+      "anchor": "VOX",
+      "text": "The audio announcement system that the [url=gb:AI]AI[/url] will use to [s]curse at[/s] send messages to the crew.",
+      "aliases": []
+    },
+    {
+      "heading": "WGW",
+      "level": 3,
+      "anchor": "WGW",
+      "text": "The legendary tale of Woody's Got Wood. The book obtained from the library. This vile tome is highly forbidden, and someone will eventually print it to spam over the radio any chance they get. Doing so will usually result in a [s]station-wide manhunt, or the admin spawning a Space Carp named \"Video Games\" outside your hidey hole.[/s] ban.",
+      "aliases": []
+    },
+    {
+      "heading": "Wormhole",
+      "level": 3,
+      "anchor": "Wormhole",
+      "text": "A black swirly portal that shows up during the Space-Time Anomaly random event or the verb used when thrown through a wormhole by an aggressor or your own stupidity. Anything coming into contact with a wormhole will be teleported to a random area on or off the station. They can be fairly dangerous or cause temporary blockades. Not to be confused with portals made from the Handheld Teleporter, which are blue or (more rarely) orange.",
+      "aliases": []
+    },
+    {
+      "heading": "Xeno",
+      "level": 3,
+      "anchor": "Xeno",
+      "text": "Can refer to [url=gb:Xenos]Aliens[/url], or [url=gb:Xenobiology Lab]Xenobiology[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Wizard",
+      "level": 3,
+      "anchor": "Wizard",
+      "text": "Usually refers to the Wizard game mode, or a Wizard player who has access to a number of spells and will probably wreck your shit on sight or die in the first 12 seconds of a Wizard game.",
+      "aliases": []
+    },
+    {
+      "heading": "Z-Level",
+      "level": 3,
+      "anchor": "Z-Level",
+      "text": "Another area/map which the game consists of. Gameplay-wise, it's just a level.\nZ-levels are areas you randomly spawn into when you go over the edge of an area. Part of BYOND's functionality. For example, the station, DJ station, Central Command and the Derelict are all on different Z-levels. Going off the edge of one Z-Level will take you to another.",
+      "aliases": [
+        "Z-level"
+      ]
+    }
+  ]
+}

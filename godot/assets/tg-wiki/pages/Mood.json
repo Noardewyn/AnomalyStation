@@ -1,0 +1,44 @@
+{
+  "title": "Mood",
+  "foot": "From the /tg/station wiki: \"Mood\" (https://wiki.tgstation13.org/Mood). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "Mood & Sanity",
+      "level": 2,
+      "anchor": "Mood_&_Sanity",
+      "text": "[b]Mood[/b] reflects how happy your character is in Space Station 13, and changes dynamically based on things that happen to or around you that would realistically impact it. Mood has significant effects on gameplay; as bad mood will decrease, and good mood will increase your sanity. [b]Sanity[/b] has various effects depending on its state. Good sanity has effects such as making you hungry less fast, and allowing you to perform certain actions faster. However, if your sanity is low, you might have trouble focusing, perform actions more slowly, and even walk at a shuffle.\nYou can see the current status of your character by clicking on the HUD icon on your screen which resembles a face.\n[img width=897 height=560]res://assets/tg-wiki/images/MoodExplained.webp[/img]",
+      "aliases": []
+    },
+    {
+      "heading": "Moodlets",
+      "level": 2,
+      "anchor": "Moodlets",
+      "text": "A mood event is called a [i]moodlet[/i]. In simple terms, your overall mood is directly related to the moodlets you have. Each moodlet has a modifier and sometimes a time; modifiers are the amount of mood that the event will add or remove, and it will do these for as long as its time has not expired, or the event hasn't ended. For instance, if a moodlet has a modifier of +1 for 3 minutes, you will have that slight boost to your mood for three minutes, but once this time has ended, you will not, or if you enter an ugly room, you will gain a bad moodlet until you leave the room.\nMany actions and factors play into different moodlets, from something as simple as petting a corgi to something more complex like how filthy your surroundings are. As a rule of thumb, taking care of yourself and treating your body well will make you happier, while neglecting needs such as hunger and getting very hurt will make you sad.\nSome traits also modify moods in some way. Jolly and Depressed will make you randomly happier or sadder with no prompting, and Apathetic will reduce all mood impacts by 20%.",
+      "aliases": [
+        "Moodlet",
+        "Moodlets"
+      ]
+    },
+    {
+      "heading": "Mood Thresholds",
+      "level": 2,
+      "anchor": "Mood_Thresholds",
+      "text": "There are nine different mood thresholds that allow you to see your general morale state as an icon on your HUD:\n[table=4][cell][b]Icon[/b][/cell][cell][b]Name[/b][/cell][cell][b]Threshold[/b][/cell][cell][b]Sanity Change / tick[/b][/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/MoodEcstatic.png[/img][/b][/cell][cell]Ecstatic[/cell][cell]>=15[/cell][cell]0.4[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/MoodVeryHappy.png[/img][/b][/cell][cell]Very Happy[/cell][cell]10 to 15[/cell][cell]0.25[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/MoodPleased.png[/img][/b][/cell][cell]Happy[/cell][cell]6 to 10[/cell][cell]0.2[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/MoodHappy.png[/img][/b][/cell][cell]Content[/cell][cell]2 to 6[/cell][cell]0.15[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/MoodNeutral.png[/img][/b][/cell][cell]Neutral[/cell][cell]-3 to 2[/cell][cell]0.1[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/MoodMeh.png[/img][/b][/cell][cell]Down[/cell][cell]-10 to -3[/cell][cell]-0.05[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/MoodSad.png[/img][/b][/cell][cell]Sad[/cell][cell]-15 to -10[/cell][cell]-0.15[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/MoodVerySad.png[/img][/b][/cell][cell]Very Sad[/cell][cell]-20 to -15[/cell][cell]-0.25[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/MoodDepressed.png[/img][/b][/cell][cell]Depressed[/cell][cell]<=-20[/cell][cell]-0.4[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Sanity Thresholds",
+      "level": 2,
+      "anchor": "Sanity_Thresholds",
+      "text": "Similar to mood, Sanity has 6 thresholds which can be reached.\n[table=3][cell][b]Name[/b][/cell][cell][b]Threshold[/b][/cell][cell][b]Description Ingame[/b][/cell][cell]Great[/cell][cell]125>[/cell][cell]My mind feels like a temple![/cell][cell]Neutral[/cell][cell]100 to 125[/cell][cell]I have been feeling great lately![/cell][cell]Disturbed[/cell][cell]75 to 100[/cell][cell]I have felt quite decent lately.[/cell][cell]Unstable[/cell][cell]50 to 75[/cell][cell]I'm feeling a little bit unhinged...[/cell][cell]Crazy[/cell][cell]25 to 50[/cell][cell]I'm freaking out!![/cell][cell]Insane[/cell][cell]<25[/cell][cell]AHAHAHAHAHAHAHAHAHAH!![/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Sanity Effects",
+      "level": 2,
+      "anchor": "Sanity_Effects",
+      "text": "Sanity has notable effects on your character:\n[ul]Very sad characters will move more slowly.\nThe screen will become progressively more blurred as you become more sad, to represent inability to focus.\nAction speeds vary with mood, up to a maximum of -25% speed for the severely depressed and +10% speed for the very happy.\nHunger rate is proportional to mood. Depression will spurn you to eat more, while contentedness will make you eat less.[/ul]",
+      "aliases": []
+    }
+  ]
+}

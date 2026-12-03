@@ -1,0 +1,143 @@
+{
+  "title": "Chain of Command",
+  "foot": "From the /tg/station wiki: \"Chain of Command\" (https://wiki.tgstation13.org/Chain_of_Command). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "The chain of command represents how orders are distributed throughout the station. It is part of a power structure: usually seen as the most vulnerable and also the most powerful part of it. Starting from the most authorized, the Captain, through the Head of some Department, down to the lowliest subordinate to finally accomplish the task needed, to make the station function as efficiently as possible.\nThe Heads should [b]not[/b] start doing the simplest tasks themselves unless the station is already beyond saving.",
+      "aliases": [
+        "Command Staff",
+        "Guide to Command",
+        "Heads of Staff"
+      ]
+    },
+    {
+      "heading": "Demotion and Access",
+      "level": 2,
+      "anchor": "Demotion_and_Access",
+      "text": "[b]Heads can demote their staff by using the [url=gb:Computers#Identification_Console]Identification Console[/url] and removing the subordinate's access to their department from their ID.[/b]\n[b]So if one of your guys isn't acting like an appropriate team player, don't hesitate to show them who's boss.[/b]\n[img width=1024 height=526]res://assets/tg-wiki/images/Job_tree3.webp[/img]",
+      "aliases": []
+    },
+    {
+      "heading": "Heads of Staff",
+      "level": 2,
+      "anchor": "Heads_of_Staff",
+      "text": "[img width=300 height=83]res://assets/tg-wiki/images/Bridge_small.webp[/img]\n[i]The Bridge, safe heaven of the Heads.[/i]\n[b]A.K.A. the command staff.[/b] These are the men and women charged with the administration of the station. Each of them has access to the [url=gb:Bridge]Bridge[/url] and [url=gb:Brig]Brig[/url], the keycard authentication devices, the command radio channel (accessed with :c), the ability to make station-wide announcements, access to identification consoles and may call/recall the [url=gb:Escape Shuttle]Escape Shuttle[/url] using a communications console. They are also the targets during a [url=gb:Revolutionary]Revolution[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Captain",
+      "level": 3,
+      "anchor": "Captain",
+      "text": "The Commanding Officer with authority over the entire station. Eventually dies and has the Head of Personnel take over. Limited only by style - Just don't forget the [url=gb:High-risk items#Nuclear_Authentication_Disk]disk[/url]. The only position that can issue death warrants without a trial.\n[b]Required knowledge:[/b] How the AI works. What other Heads should be doing.\n[b]Round-start to-do list:[/b] Check in with your Heads of Staff. Secure the nuclear authorization disk and give the pinpointer to [url=gb:Clown]someone trustworthy[/url] for maximum safety.\n[b]Main tasks:[/b] Make sure your heads are doing their jobs, figure out what needs to be done and delegate. Keep the disk close to you.\n[b]Main problems:[/b] Many [url=gb:High-risk items]high-risk items[/url] start in your office or directly in your possession. And your shiny gold id card is coveted by almost every troublemaker. Expect many attempts to be made in your life for these things.",
+      "aliases": []
+    },
+    {
+      "heading": "Head of Personnel",
+      "level": 3,
+      "anchor": "Head_of_Personnel",
+      "text": "Equal rank with all other non-captain Heads of Staff. Becomes acting Captain if the original Captain is dead or MIA. Responsible for staffing and HR-related duties. Authority over the service department, including the [url=gb:Janitor]Janitor[/url], [url=gb:Cook]Chef[/url], [url=gb:Bartender]Barman[/url], [url=gb:Clown]Clown[/url], [url=gb:Mime]Mime[/url], [url=gb:Assistant]Assistants[/url], [url=gb:Lawyer]Lawyers[/url], [url=gb:Chaplain]Chaplain[/url], [url=gb:Curator]Curator[/url], and [url=gb:Botanist]Botanists[/url].\nThe Head of Personnel can either be a Godsend or worse than a banana-flinging clown for the station. He can also savour the prestige or feel shackled to the [url=gb:Computers#ID_Modification_Console]ID computer[/url]. If you find yourself wearing teal, make the most of it by doing your job correctly.\n[b]1. Support the Captain.[/b]\nAlways be on the captain's side, at least publicly. Remember that since you'll take up his banner if, or more often when, he's slain, you're the [i]de facto[/i] second in command. Be sure to work as a team to lead the crew. If he's demanding, be persuasive. If he's soft-spoken, be a taskmaster. This means anyone annoyed at his leadership style will likely follow yours, but it also means he has to trust you. Earn this trust by making frequent use of command chat (:c) and deferring to him on matters of great importance, like assigning new Heads or calling the shuttle. Recognize, however, that you do not outrank any other Heads of Staff. You are simply sitting at the Captain's right hand, entrusted to the keys to the station, while all other Heads must beg at your feet for access to so much as the bar. Don't let it go to your head, and the Head of Security won't brain you.\n[b]2. Uphold the Rights of Crewmen.[/b]\nOnly the Captain can authorize a death warrant, and you are sometimes tasked with judging trials under [url=gb:Space Law]Space Law[/url]. You are normally considered the most impartial officer for this task, which prevents the appearance of a mere kangaroo court. Furthermore, Security often commits excesses and the Captain is either dead or personally involved in a case. For these reasons, you need to be sure to call for trials for high crimes before the accused gets left to rot in prison forever. While this may put you at odds with Security, you should find them fanatically loyal to the Captain, who hopefully makes clear his full confidence in you. This delicate balance of power prevents excesses against the crew. Almost always, a weak Captain and Head of Personnel will result in shitcurity.\n[b]3. Follow the Principle of Least Privilege.[/b]\nWhen assigning new access levels or creating new jobs, ask yourself just how much access is needed to perform the task. If a hardworking engineer wants EVA access, consider if he really needs access or just for you to open the door for him while he gets a suit. If the chaplain is being proactive about finding bodies but often needs people to open doors, maybe the risk of giving him more access is less than the gain from increasing his effectiveness. Decisions like these keep the station more secure from thieves weaselling their way to their targets and cut down on the number of accidental arrests made by Security for assumed trespassing. Remember to write their increased access or privileged items on a sheet of paper and give it a good stamping so the janitor will be able to show why he's mopping Medbay's floors.\n[b]4. Talk to the Crew.[/b]\nThe Captain gets nervous when someone stands next to him for too long. The Head of Security is too busy beating the clown. The Research Director is on fire, the Chief Medical Officer is up to his elbows in gore, the Chief Engineer is trying to keep everyone warm and breathing in a vacuum, and the Quartermaster is busy selling crates and plasma. You're the only head able to take time and listen to the crew. Invite crewmen to talk to you when there are conflicts. Defuse the interpersonal and interdepartmental problems you discover during these conversations, and prevent grievances from becoming grief. Advocate on behalf of the shitcurity victims, and generally reduce the frequency and intensity of mutinies.\n[b]5. Manage your Department First.[/b]\nWhile technically you can demote everyone whose ID you seize to the assistant, managing civilian workers not under another head is your immediate responsibility. Keeping janitors on task, directing the chef to throw a pizza party, and getting the records up to date is the first thing to do after assigning jobs and access changes. Demoting bad security officers or stepping in for an absent department head also falls on your desk, but going into other departments to micromanage in front of their heads is both bad form and likely to make you reviled. Always clear a demotion with their department head, or ideally, have all the Heads aware they can send troublesome employees your way to be sent to the mining base. This lets you focus on your immediate underlings and avoid stepping on toes.\n[b]Required knowledge:[/b] How to use the Identification Console. A rough idea of how access is distributed throughout the station. What Kitchen, Hydroponics and the Janitor should be doing?\n[b]Round-start to-do list:[/b] Stay at your desk for at least the first 10 minutes to manage the shift-start rush.\n[b]Main tasks:[/b] Manage IDs.\n[b]Main problems:[/b] Your department (the service department) doesn't ever acknowledge you as their boss. You must make that a thing of the past!",
+      "aliases": []
+    },
+    {
+      "heading": "Head of Security",
+      "level": 3,
+      "anchor": "Head_of_Security",
+      "text": "Although he technically has access, other Heads may deny him from entering their departments. In times of crisis, he may force himself into the position of acting Captain to better control the crisis. Oversees security matters with authority over [url=gb:Security Officer]Security Officers[/url], the [url=gb:Warden]Warden[/url] and the [url=gb:Detective]Detective[/url]. Expected to detain and handle those who endanger the station, including other heads of staff, and in some cases, the Captain.\n[b]Required knowledge:[/b] How to use security equipment, a firm grasp of Space Law, and a rough idea of what kind of threats the station will have to face and how to deal with them.\n[b]Round-start to-do list:[/b] Get your officers to report in, if they don't, remind them that the security force doesn't work without teamwork and communication, and have them demoted if they're still acting like a lone mute wolf.\n[b]Main tasks:[/b] Try to keep the crew as safe as possible. Keep your officers from degenerating to shitcurity when things get rough.\n[b]Main problems:[/b] Assistants pushing each other is [b]not[/b] a big problem, you shouldn't have to spend much time on those. Focus on the big fish instead.",
+      "aliases": []
+    },
+    {
+      "heading": "Research Director",
+      "level": 3,
+      "anchor": "Research_Director",
+      "text": "Oversees research efforts with authority over [url=gb:Scientist]Scientists[/url], [url=gb:Roboticist]Roboticists[/url], and [url=gb:Geneticist]Geneticists[/url]. Maintains the integrity of the [url=gb:AI]AI[/url] and its [url=gb:Cyborg]Cyborgs[/url].\n[b]Required knowledge:[/b] Know how R&D works, how to upgrade machines, how xenobiology works, how genetics work and how robotics work.\n[b]Round-start to-do list:[/b] Make sure every sector is taken care of and fill in if needed. Ask if there are miners around and request the minerals the upgrades and Robotics both need.\n[b]Main tasks:[/b] Doing research. Watching over the cyborgs, the AI and the Science Team, and acting accordingly. Upgrading machines across the station.\n[b]Main problems:[/b] Bombs made in ordnance usually get sneaked out and exploded. Check on them from time to time. Malfs, emagged borgs and Mechs used irresponsibly.",
+      "aliases": []
+    },
+    {
+      "heading": "Chief Engineer",
+      "level": 3,
+      "anchor": "Chief_Engineer",
+      "text": "Oversees the maintenance of the station, with authority over [url=gb:Station Engineer]Station Engineers[/url] and [url=gb:Atmospheric Technician]Atmospheric Technicians[/url]. Authority over [url=gb:Guide to Telecommunications]Telecoms[/url] maintenance.\n[b]Required knowledge:[/b] How telecommunications, atmospherics, solars and the [url=gb:Guide to the Supermatter]supermatter[/url] work. How to deconstruct an APC.\n[b]Round-start to-do list:[/b] Have your team start the [url=gb:Guide to the Supermatter]supermatter[/url] correctly and have power flowing to the station. Make sure the atmospheric system is set up correctly.\n[b]Main tasks:[/b] Listening to the radio for people yelling about station damage and delegating your engineers there with appropriate tools and materials.\n[b]Main problems:[/b] The station is bound to have explosions or at least minor holes in it during the shift. Learn how to tackle the exploded telecommunications -situation and you'll be irreplaceable in more than one shift, guaranteed.",
+      "aliases": []
+    },
+    {
+      "heading": "Chief Medical Officer",
+      "level": 3,
+      "anchor": "Chief_Medical_Officer",
+      "text": "If a Head of Staff is acting medically unstable, the CMO must disable and treat them till they are once again fit for duty (which could be never). Oversees station-wide medical issues with authority over the [url=gb:Chemist]Chemists[/url] and [url=gb:Medical Doctor]Medical Doctors[/url].\n[b]Required knowledge:[/b] How to cure viruses and create vaccines. Formulas for the most common medicines. How to perform basic surgeries.\n[b]Round-start to-do list:[/b] Make an announcement to the crew about maxing out their suit sensors so you'll be able to help them when they get in trouble. Check that the cryogenic tubes get set up, possibly with a more efficient mixture of chemicals from the chemist.\n[b]Main tasks:[/b] Check the Crew Monitoring Console from time to time for dead/dying people.\n[b]Main problems:[/b] Medical jobs are a common choice for new players seeking a relevant role. So when not absent, dead, or traitorous, expect your staff to need constant babysitting and guidance on how to perform even basic treatments.",
+      "aliases": []
+    },
+    {
+      "heading": "Quartermaster",
+      "level": 3,
+      "anchor": "Quartermaster",
+      "text": "In charge of the station's finances and supply sector which delivers materials, food, medicine, weapons, mail and other goods. Has authority over the [url=gb:Cargo Technician]Cargo Technicians[/url] and [url=gb:Shaft Miner]Shaft Miners[/url].\n[b]Required knowledge:[/b] Managing Cargo Tech, how to operate the Cargo Bay.\n[b]Round-start to-do list:[/b] Check how many Cargo Techs are on shift, and get them doing something useful such as collecting crates.\n[b]Main tasks:[/b] Processing crew order requests.\n[b]Main problems:[/b] Hostile and impatient crew members, syndicate sympathizers, miners not appreciating you taking some plasma for points, inept cargo techs, miners dying in the first five minutes, lava land lizards, and Security. Depending on your loyalty to the station you will either face problems from Security or revolutionaries/cultists/the greytide.",
+      "aliases": []
+    },
+    {
+      "heading": "Acting Captainship",
+      "level": 2,
+      "anchor": "Acting_Captainship",
+      "text": "Whenever the Captain doesn't show up at the start of the shift one of the heads will become the Acting Captain. This means they get a paper biscuit which contains a code for the Captain's spare ID safe, which they return after a real Captain shows up.\nThe list of the hierarchy of who gets the Acting Captainship, the highest gets it:\n[ol type=1][url=gb:Head of Personnel]Head of Personnel[/url]\n[url=gb:Research Director]Research Director[/url]\n[url=gb:Chief Engineer]Chief Engineer[/url]\n[url=gb:Chief Medical Officer]Chief Medical Officer[/url]\n[url=gb:Head of Security]Head of Security[/url]\n[url=gb:Quartermaster]Quartermaster[/url][/ol]\nIn a situation where every head is absent, the Acting Captainship won't be forced on anyone. As such any crew member can get the Captain's spare ID safe code by requesting it at the communications console.",
+      "aliases": []
+    },
+    {
+      "heading": "Mutiny 101",
+      "level": 2,
+      "anchor": "Mutiny_101",
+      "text": "Mutiny is a crime in [url=gb:Space Law]Space Law[/url], but sometimes crimes have to be committed. If (Acting) [url=gb:Captain]Captain[/url] is an asshole, incompetent, or just a [url=gb:Traitor]Traitor[/url] you might want to replace him with someone else. As a Head of Staff think of this as just a \"gentle\" coup.",
+      "aliases": []
+    },
+    {
+      "heading": "Official Action",
+      "level": 3,
+      "anchor": "Official_Action",
+      "text": "First thing you should try is sending a fax or a message to the [url=gb:Central Command]Central Command[/url] about the horrible actions of Captain and ask for them to give an order to demote them.\nThis plan has little chance of success as [url=gb:Central Command]Central Command[/url] is usually busy with more important matters to answer your petty calls, but it never hurts to try.",
+      "aliases": []
+    },
+    {
+      "heading": "Forced Shifting",
+      "level": 3,
+      "anchor": "Forced_Shifting",
+      "text": "For mutiny, you need to sway the other Heads on your side for them to agree that [url=gb:Captain]Captain[/url] actually needs replacement. The most important to sway is the [url=gb:Head of Security]HoS[/url] as they control the station Security Department. Meet with them somewhere privately and explain everything bad about [url=gb:Captain]Captain[/url], but make sure they won't rat you out or else entire plan is blown!\nAfter you get Heads and [url=gb:Head of Security]HoS[/url] on your side, arm everyone up and meet [url=gb:Captain]Captain[/url] at some private place like [url=gb:Bridge]Bridge[/url]. After meeting him demand that he gives up his position. If he refuses - detain them as peacefully as possible, as mostly likely he will immediately try to slip away with a [url=gb:High-risk items#Hand_Teleporter]Hand Teleporter[/url]. You can always find him with a [url=gb:Pinpointer]Nuclear Pinpointer[/url].\nNow announce the Station that you're in charge and that [url=gb:Captain]Captain[/url] is a criminal, if they was shit Crew wouldn't mind the shift.",
+      "aliases": []
+    },
+    {
+      "heading": "Other Management Roles",
+      "level": 2,
+      "anchor": "Other_Management_Roles",
+      "text": "While the following jobs have management roles, they are not Heads of Staff and get none of the perks associated with being a Head of Staff.",
+      "aliases": []
+    },
+    {
+      "heading": "Warden",
+      "level": 3,
+      "anchor": "Warden",
+      "text": "Subordinate to the [url=gb:Head of Security]Head of Security[/url].\nAuthority over the brig, [url=gb:Security Officer]Security Officers[/url], and all personnel of equal rank and below as long as they are within the brig.\n[b]Required knowledge:[/b] Processing prisoners, managing Security operations and personnel and keeping the brig secure.\n[b]Round-start to-do list:[/b] Ensure the brig is secure, and check if there is an HoS/Sec Officers present.\n[b]Main tasks:[/b] Keeping the brig as secure as possible, ensuring no one attempts to loot the brig, keeping prisoners in check and ensuring they are released on schedule.\n[b]Main problems:[/b] Non-compliant Security Officers. HoP handing out Armory access. People attempting to break into the brig.",
+      "aliases": []
+    },
+    {
+      "heading": "Veteran Security Advisor",
+      "level": 3,
+      "anchor": "Veteran_Security_Advisor",
+      "text": "Subordinate of the [url=gb:Head of Security]Head of Security[/url], but HoS is expected to listen closely to words of VSA.\nYour role is to advise HoS and [url=gb:Captain]Captain[/url] on matters of Security, for this you get a High-Volume headset with Security and Command, alongside Bridge access. Alongside with this you must mentor new Officers on how to do their job properly. But note that you're not meant to fight! Even though you have a gun, you're not meant to go around shooting people but teaching people on how to shoot people.\n[b]Required knowledge:[/b] How to properly operate Security, [url=gb:Space Law]Space Law[/url], and Strategy with Tactics in general\n[b]Round-start to-do list:[/b] Check-in with HoS and Captain, find out if there is any New Officers.\n[b]Main tasks:[/b] Advise HoS and Captain, Mentor New Officers\n[b]Main problems:[/b] Shitcurity, mentally challenged HoS and Captain, your disability and PTSD.",
+      "aliases": []
+    },
+    {
+      "heading": "Centcom Official",
+      "level": 3,
+      "anchor": "Centcom_Official",
+      "text": "Subordinate with the [url=gb:Captain]Captain[/url] while he is at the station.\nDepending on his rank, he may have the authority to dismiss the Captain from his position, or even outrank the Captain. Otherwise, he possesses no actual authority over anyone on the station and is reliant on ingratiating himself with the command staff.\n[b]Required knowledge:[/b] The Chain of Command, knowing what your assigned task is from Central Command. Having good social skills.\n[b]Round-start to-do list:[/b] Inform the command staff of your presence.\n[b]Main tasks:[/b] Whatever Central Command assigned you.\n[b]Main problems:[/b] Suspicious Security Officers, non-compliant heads of staff and enemies of the corporation.",
+      "aliases": []
+    },
+    {
+      "heading": "Captain Ian",
+      "level": 3,
+      "anchor": "Captain_Ian",
+      "text": "The Captain the station deserves.\nAuthority over snacks. Obey.\n[b]Required knowledge:[/b] Yip!\n[b]Round-start to-do list:[/b] Get dressed.\n[b]Main tasks:[/b] Dance.\n[b]Main problems:[/b] Head of Personnel is often incompetent and needs watching over.",
+      "aliases": []
+    }
+  ]
+}

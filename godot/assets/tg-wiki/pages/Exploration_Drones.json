@@ -1,0 +1,37 @@
+{
+  "title": "Exploration Drones",
+  "foot": "From the /tg/station wiki: \"Exploration Drones\" (https://wiki.tgstation13.org/Exploration_Drones). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Paper.png[/img][/cell][cell][b]This page needs expansion![/b]\nNot all information about the exploration drones is given, lack a list of exploration sites[/cell][/table]\nExploration drones are a system which allows various site explorations to be performed by [url=gb:Cargo Bay]Cargo[/url]. Drones are controlled and launched from a special room usually near or in [url=gb:Cargo Bay]Cargo[/url].\nSites contain interesting loot and information about world history.",
+      "aliases": [
+        "Guide To Exploration Drones",
+        "Guide to Exploration Drones"
+      ]
+    },
+    {
+      "heading": "Scanning",
+      "level": 2,
+      "anchor": "Scanning",
+      "text": "First, you need to find a place for the drone to land, this is done through scanner arrays that can be built.\nAfter the scanner array is [url=gb:Guide to construction]built[/url] you need to select which types of sites are you scanning, and also the ability to scan every site deeply on amount of enemies and opportunities.\nCertain sites require scanners to be in certain places to be scanned. Those scanning usually required as one of the science experiments.",
+      "aliases": []
+    },
+    {
+      "heading": "Drones and Launching",
+      "level": 2,
+      "anchor": "Drones_and_Launching",
+      "text": "[img width=300 height=231]res://assets/tg-wiki/images/Exploration_drone_pre_launch_.webp[/img]\n[i]Selection of a launch site[/i]\nAfter locating the site, equip the drone with tools appropriate for the site, or you can go blind and have extra space for loot as tools and loot take up the same space. Any loot that will be found when the drone is full - will be lost forever.\nTo launch the drone you need a fuel tank that can be created in the atmospheric crystallizer. Better fuel makes drones faster at their actions.\nLoad fuel into the drone launcher when you're ready - and launch the drone!",
+      "aliases": []
+    },
+    {
+      "heading": "On-site Adventures",
+      "level": 2,
+      "anchor": "On-site_Adventures",
+      "text": "[img width=300 height=231]res://assets/tg-wiki/images/Exploration_drones_adventure_.webp[/img]\n[i]During adventure log and controls[/i]\nWhen on site the computer's screen will report what's drone is encountering in the form of a text.",
+      "aliases": []
+    }
+  ]
+}

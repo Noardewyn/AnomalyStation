@@ -1,0 +1,36 @@
+{
+  "title": "Lavaland/Space Role",
+  "foot": "From the /tg/station wiki: \"Lavaland/Space Role\" (https://wiki.tgstation13.org/Lavaland/Space_Role). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Lavaland and the depths of space possess a wide array of ghost playable roles, ranging from some simple farmers to trained soldiers. All roles have unique objectives, characteristics and ultimately unique goals, they all have different ways they are expected to tackle dealing with the inhabitants of lavaland and the station.\nCheck \"spawners\" under the Ghost tab to take one of these roles, if any are available. Not all of these roles will be available to play in one shift due to the random generation of space and lavaland.\nFree slots for fugitive hunters and crafted golem shells also appear in this menu. Posibrains and most antag roles do not. If you want to be a space pirate but missed the roll, you'll need to find their ship and click a sleeper.",
+      "aliases": [
+        "Lavaland Role"
+      ]
+    },
+    {
+      "heading": "Neutral Roles",
+      "level": 2,
+      "anchor": "Neutral_Roles",
+      "text": "Generally indifferent to everyone else.\nKeep in mind that escalation rules against ghost roles are relaxed - crew are free to attack golems for minerals, podpeople for their somatorays and so on.\n[table=2][cell][b]Job[/b][/cell][cell][b]Role[/b][/cell][cell][b][img width=62 height=64]res://assets/tg-wiki/images/Podman.png[/img]\nSeed Vault Dwellers[/b][/cell][cell]Be created to spread virtue and peace. Waste your time growing dope and revolvers. Shoot yourself with the Revolvers. Honestly you're just a botanist who does not have to worry about assistants rushing you.[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Generic_barman.png[/img]\nBeach Bum[/b][/cell][cell]Serve drinks to miners, serve drinks to lifeguards, serve drinks to yourself. Die of alcohol poisoning.[/cell][cell][b][img width=64 height=64]res://assets/tg-wiki/images/Hermit.png[/img]\nHermit[/b][/cell][cell]Live in a hole in the wall. Dig your way to freedom or subsist off of mushrooms. Suffocate because your oxygen mask and tank are located across the room and you don't have a flashlight. Generally act like the Assistant of lavaland.[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Golem.png[/img]\nFree Golem[/b][/cell][cell]Yeah, go do whatever.[/cell][cell][b][img width=64 height=64]res://assets/tg-wiki/images/ProtoRIG.png[/img]\nAncient Station Role[/b][/cell][cell]Spawn on a derelict station abandoned for over one hundred years. Die to lack of oxygen. Suicide when you destroy all your food supplies. Die when the space carp kill you. Die when the Xenomorphs kill you. Against all odds, maybe survive and thrive.[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Hostile Roles",
+      "level": 2,
+      "anchor": "Hostile_Roles",
+      "text": "These roles are almost always hostile, or at least very avoidant towards any outside faction.\n[table=2][cell][b]Job[/b][/cell][cell][b]Role[/b][/cell][cell][b][img width=64 height=64]res://assets/tg-wiki/images/SyndiComms.png[/img]\n[url=gb:Syndicate Lavaland Base Personnel]Syndicate Lavaland Base Personnel[/url][/b][/cell][cell]Use your syndicate comms to [s]sow paranoia and panic among the Nanotrasen scum[/s] shitpost very loudly. Create [s]biological weapons of mass terror and destruction[/s] the biggest drug lab in history. Shoot [s]Nanotrasen invaders in the head[/s] each other with donksoft guns.[/cell][cell][b][img width=64 height=64]res://assets/tg-wiki/images/SyndiComms.png[/img]\nLone Syndicate Comms Agent[/b][/cell][cell]Impersonate CentComm. Generally annoy the hell out of Nanotrasen crew from the comfort of your tiny base. Fight crippling loneliness and get murdered by a powergaming space explorer. Get granted a bigger base, and also friends, by the gods.[/cell][cell][b][img width=64 height=64]res://assets/tg-wiki/images/Ashwalker.png[/img]\n[url=gb:Ashwalkers]Ashwalker[/url][/b][/cell][cell]Be lava Lizards. Prove you don't need fancy guns to beat Goliaths. Die to a Watcher. Either be a minor nuisance to the miners, or proceed to annex the Mining Base. Spam lizard talk on the general radio. Get killed by security for spamming the radio, and coincidentally killing the miners.[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Removed Roles",
+      "level": 2,
+      "anchor": "Removed_Roles",
+      "text": "Removed, disabled, or sometimes never implemented for unclear reasons. Whatever the case might be, there's no way you'll find them anywhere\n[table=2][cell][b]Job[/b][/cell][cell][b]Role[/b][/cell][cell][b][img width=32 height=64]res://assets/tg-wiki/images/Devil.png[/img]\nDemonic Friend[/b][/cell][cell]Try to act as a guardian devil. Watch in horror as the assistant you're guarding suicides. Get cast back into the pits of hell.[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Lavadwarf.png[/img]\nLava Dwarf[/b][/cell][cell]Gain 2D graphics. Get drunk. Make uranium armour and don't question the safety hazards. Get drunk. Strip mine half the planet. Get drunk. Kill those damn elves! Get drunk. Attack an Ash Drake for\u00A0!!FUN!! Get drunk.[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Cow.png[/img]\nAnimal Hospital[/b][/cell][cell]Essentially spawn as a Medical Doctor in hell, but without patients. Get lucky and heal a weary miner, or get unlucky and suicide from boredom.\nOccasionally host a book club.[/cell][cell][b]Escaped Prisoners[/b][/cell][cell]Try to murder the miners. Be sad because all the miners have already died in the first 10 minutes and the mining shuttle console is smashed to bits. Eventually return to the code as an on-station midround antagonist.[/cell][cell][b]Ironhawk Marine[/b][/cell][cell]Survive a violent crash landing. Shoot lavaland monsters with your crummy gun. Shoot all the windows on the mining outpost.[/cell][cell][b]Penitent Exile[/b][/cell][cell]Try to redeem yourself. Fail because the game doesn't specify what you can do to redeem yourself. Cry because you will never be fully implemented.[/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

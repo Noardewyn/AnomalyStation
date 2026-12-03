@@ -1,0 +1,36 @@
+{
+  "title": "Bitrunner domains",
+  "foot": "From the /tg/station wiki: \"Bitrunner domains\" (https://wiki.tgstation13.org/Bitrunner_domains). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Pen.png[/img][/cell][cell][b]This page needs revising![/b]\nThe following page is out of date and/or needs to be revised. If the page's guide needs revision, see here for an example.\nThe revision reason is: [b]\"Screenshots are from StrongDMM and the page is poorly written.\"[/b][/cell][/table]\nVirtual domains are the places where bitrunners can go to through a bitrunner pod. All domains have a preset point cost, point reward, and mineral reward, with some also having bonus items earned through beating the domain and/or collecting bonus cache briefcases during the sim.",
+      "aliases": [
+        "Domain"
+      ]
+    },
+    {
+      "heading": "Domain Templates",
+      "level": 1,
+      "anchor": "Domain_Templates",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Information",
+      "level": 3,
+      "anchor": "Information",
+      "text": "What the different icons in the images mean.\n[ul]Rainbow swanky guy or Human with SIMPLE HUMAN written on it = Enemy spawner\nCrate with BIT above it = Bitrunning cache/loot spawn\nHouse with eyes = Your safehouse\nDead body with DEAD above it = Corpse spawner\nBinary turf = Domain bounds\nGun with a question mark above it = Armory contraband spawner[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Warning",
+      "level": 3,
+      "anchor": "Warning",
+      "text": "[ul]These images are from the game's mapping editor, StrongDMM. This means that modular domains will not have their modules loaded in.\nAll safehouses are 7 by 7 rooms (5 by 5 interior surrounded by walls) with three spawner tiles for bitrunners, at least one tile to retrieve caches on, and various tools for the domain.\nThe drunken miner domain is not included since it is a copy of the ash drake domain.[/ul]\n[table=2][cell][b]Domain Type[/b][/cell][cell][b]Image[/b][/cell][cell]Alien Ship[/cell][cell][img width=500 height=443]res://assets/tg-wiki/images/Abductordomain.webp[/img]\n[i]Abductor ship domain[/i][/cell][cell]Ash Drake Arena[/cell][cell][img width=500 height=657]res://assets/tg-wiki/images/Ashdrakedomain.webp[/img]\n[i]Ash drake domain[/i][/cell][cell]Beach Bar[/cell][cell][img width=500 height=500]res://assets/tg-wiki/images/Beachbardomain.webp[/img]\n[i]Beach bar domain[/i][/cell][cell]Breeze Bay[/cell][cell][img width=500 height=500]res://assets/tg-wiki/images/Breezebaydomain.webp[/img]\n[i]Breeze bay domain[/i][/cell][cell]Bubblegum Arena[/cell][cell][img width=500 height=509]res://assets/tg-wiki/images/Bubblegumdomain.webp[/img]\n[i]Bubblegum domain[/i][/cell][cell]Clown Planet[/cell][cell][img width=500 height=667]res://assets/tg-wiki/images/Clownplanetdomain.webp[/img]\n[i]Clown planet domain[/i][/cell][cell]Colossus Arena[/cell][cell][img width=500 height=511]res://assets/tg-wiki/images/Colossusdomain.webp[/img]\n[i]Colossus domain[/i][/cell][cell]Gondola Asteroid[/cell][cell][img width=500 height=581]res://assets/tg-wiki/images/Gondoladomain.webp[/img]\n[i]Gondola planet domain[/i][/cell][cell]Heirophant Arena[/cell][cell][img width=500 height=760]res://assets/tg-wiki/images/Hierophantdomain.webp[/img]\n[i]Hierophant domain[/i][/cell][cell]Disposal Pipe Factory[/cell][cell][img width=500 height=667]res://assets/tg-wiki/images/Pipedreamdomain.webp[/img]\n[i]Pipedream domain[/i][/cell][cell]Pirate Bay[/cell][cell][img width=500 height=568]res://assets/tg-wiki/images/Piratedomain.webp[/img]\n[i]Pirates domain[/i][/cell][cell]Psyker Crate Chaos[/cell][cell][img width=500 height=448]res://assets/tg-wiki/images/Psykershuffledomain.png[/img]\n[i]Psyker shuffle domain[/i][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

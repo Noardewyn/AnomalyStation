@@ -1,0 +1,83 @@
+{
+  "title": "Station Goals",
+  "foot": "From the /tg/station wiki: \"Station Goals\" (https://wiki.tgstation13.org/Station_Goals). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Station Goals are special long-term objectives for the crew to pursue, which result in very special and powerful machines.\nThe Station Goal for each round is random, and communicated in the Blue Alert report at every communications console. In the event the round mode is Extended, all three goals are available to be built.",
+      "aliases": []
+    },
+    {
+      "heading": "Goals",
+      "level": 1,
+      "anchor": "Goals",
+      "text": "[b]Bluespace Artillery[/b]\n[b]DNA Vault[/b]\n[b]Station Shield[/b]",
+      "aliases": []
+    },
+    {
+      "heading": "Bluespace Artillery",
+      "level": 2,
+      "anchor": "Bluespace_Artillery",
+      "text": "[img width=850 height=351]res://assets/tg-wiki/images/BSA_cinematic.webp[/img]\nTo complete this station goal you'll need to build a functional Bluespace Artillery!\n[img width=300 height=264]res://assets/tg-wiki/images/Bsasetup.webp[/img]\n[i]A correctly configured Bluespace Artillery for a west-facing cannon.[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Steps to Complete",
+      "level": 3,
+      "anchor": "Steps_to_Complete",
+      "text": "[ol type=1]To start with, you'll need to order the circuit boards from cargo; the crate costs 15000 credits and is only unlocked if this is the station objective. It can be ordered multiple times.\nNext you need to set up three machine frames [b]horizontally[/b], and another machine frame below the middle, forming a T. When positioning it remember the cannon will destroy everything in front of it, so point it at space and not towards the station. The cannon will also require a 10 tile wide horizontal space to complete. This doesn't include space tiles, so make sure to put down floor tiles if need be.\nStart [url=gb:Machines]building the machines[/url]. The Artillery Generator is the back part, the Artilery Bore is the front, and the Artillery Fusor goes in the middle. The machine frame below will be the console, and requires no parts.\nCollect the materials to make the machines. The Generator requires 5 [url=gb:Research items#Quadratic_Capacitor]Quadratic Capacitors[/url], the Bore requires 5 [url=gb:Research items#Femto_Manipulator]Femto-Manipulators[/url], and the Fusor requires 20 [url=gb:Research items#Bluespace_Crystal]Bluespace Crystals[/url].\nAfter you complete all the parts, use a multitool to link both ends of the artillery to the fusor in the middle. Then use the console to finalize the construction; if the full sprite appears, you now have a functional bluespace artillery.\nIn order to power the BSA, it will need to be in its own room as defined by the station's blueprints. That means it needs to be in an airtight room that doesn't already have a name. You will also need to wire the console to the APC once you've constructed one.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Benefits",
+      "level": 3,
+      "anchor": "Benefits",
+      "text": "Building the Bluespace Artillery will let you fire it at will! To do so it'll need a lot of power, drawn from the room's APC. The target is chosen with the console, which can aim at any GPS signal. Firing the Artillery will then obliterate the target and anything around it. The BSA is not limited by Z-Levels, and can be used towards lavaland or even CentCom, if you manage to get a GPS in there.\nRemember to not stay in front of the artillery when it fires, unless you enjoy being vaporized!\nA word of caution to those foolish enough to build the Bluespace Artillery in an unsecured area, it can be emagged, causing the next person to fire it to be the one targeted by the blast instead.",
+      "aliases": []
+    },
+    {
+      "heading": "DNA Vault",
+      "level": 2,
+      "anchor": "DNA_Vault",
+      "text": "[img width=316 height=316]res://assets/tg-wiki/images/Dna_vault_cinematic.png[/img]\nTo complete this station goal you'll need to build and stock a DNA Vault!",
+      "aliases": []
+    },
+    {
+      "heading": "Steps to Complete",
+      "level": 3,
+      "anchor": "Steps_to_Complete",
+      "text": "[ol type=1]To start with, you need to order the circuit boards from cargo; the crate costs 12000 credits and is only unlocked if this is the station objective. It can be ordered multiple times.\nBuild a machine frame where you want the vault to be located. It corresponds to the top part seen in the image above. Ideally this should be built on a public or semi-public area to allow anyone to deliver DNA and to get the reward. Insert the board, 5 super capacitors and 5 pico-manipulators (QUADRATIC CAPACITORS AND FEMTO MANIPULATORS WILL NOT WORK) then use a screwdriver on it to build the vault.\nOrder at least a DNA Vault Samplers crate from cargo. Each costs 3000 credits and contains 5 DNA probes, which are reusable.\nUse the probes to collect DNA samples! You need:\n[ul]15-20 animal samples, obtained from scanning simple animals like [url=gb:Ian]Ian[/url] or [url=gb:Sentient Slime]slimes[/url]. Animals have to be of different species. [b]Xenobiology is extremely helpful for this[/b]\n20-25 plant samples, obtained from scanning hydroponic trays with ready-to-harvest plants. Plants need to be of different species too; you'll have to [url=gb:Guide to hydroponics]mutate[/url] them to reach the quota.\n75% of the station's roundstart population in human samples. The samples do not necessarily have to be of the initial crew, and [url=gb:Guide to genetics]monkeymen[/url] can be used as well.[/ul]\nUpload the samples onto the DNA Vault by using the samplers on it.\nWhen all the requirements are fulfilled, the DNA Vault will become active, fulfill the goal, and give genetic upgrades for free![/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Benefits",
+      "level": 3,
+      "anchor": "Benefits",
+      "text": "When a DNA Vault is complete, everyone who uses it receives a choice between [b]two[/b] of these. Picking one will apply that upgrade permanently. This has no cost and can be done on anyone who visits the Vault.\n[ul][b]Toxin Adaptation:[/b] Makes the user able to breathe toxins harmlessly, and gives total virus immunity.\n[b]Lung Enhancement:[/b] The user no longer needs to breathe. As a side effect, they'll take brute damage instead of oxygen when in crit.\n[b]Thermal Regulation:[/b] Makes the user fireproof while also causing them to take half burn damage from any source.\n[b]Neural Repathing:[/b] Halves stun times.\n[b]Bone Reinforcement:[/b] Gives a 30% armor bonus to all forms of damage.\n[b]Leg Muscle Stimulus:[/b] Move faster, less effected by slowdowns from wearing things that slow you down when worn\n[b]Arm Muscle Stimulus:[/b] Act faster, less cooldown between actions taken. [s]Powergamer choice[/s][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Station Shield",
+      "level": 2,
+      "anchor": "Station_Shield",
+      "text": "[img width=449 height=216]res://assets/tg-wiki/images/Meteor_shield.png[/img]\n[i]Unactivated satellites[/i]\nTo complete this station goal you'll need to build a ring of meteor defense satellites!",
+      "aliases": []
+    },
+    {
+      "heading": "Steps to Complete",
+      "level": 3,
+      "anchor": "Steps_to_Complete",
+      "text": "[ol type=1]To begin, you will probably want to grab a hardsuit from either EVA storage, or engineering department\nAs with most other station goals, the supplies you will need are going to need can be ordered from cargo.\n[ul]The satellite crate, which comes with 3 satellites can be ordered for 3K points\nThe satellite board crate, which comes with the required computer board can be ordered for 5K points.[/ul]\nI would recommend starting out with the satellite crate as it is both cheaper, and requires some moving around.\nInside the satellite crate you will find 3 meteor point defense satellites which can only be activated in space, and will act as the shield to protect the station.\nTake the satellites into space, and activate them around the station. Some recommended locations are:\n[ul]Near the AI sat, to protect the AI\nNear to armory, to protect from being open to space\nNear SM, to make sure it doesn't delaminate[/ul]\nFeel free to order more than one sat crate. You can have many satellites online at a time.\nNext, you will need to get the board crate which, contains the board\nIn a secure space, such as your office or the brig, construct a machine frame, wrench it down, add the board, and screwdriver it.\n( It is worth noting that this is definitely the easiest station goal to get, you require nothing except cargo points. )\nFinally, the console should be online, and you will be able to use your newfound point-defense satellites![/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Benefits",
+      "level": 3,
+      "anchor": "Benefits",
+      "text": "[ul]Fairly straightforward, you don't have to worry about meteors!\nThe satellites destroy meteors with pinpoint precision at a high range, no matter the speed or size!\nThey also generally reduce the chance of a meteor shower...\n...unless they're [url=gb:Emag]emagged[/url], which will instead significantly increase the chance of meteors![/ul]",
+      "aliases": []
+    }
+  ]
+}

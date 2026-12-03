@@ -1,0 +1,209 @@
+{
+  "title": "Languages",
+  "foot": "From the /tg/station wiki: \"Languages\" (https://wiki.tgstation13.org/Languages). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "Languages",
+      "level": 1,
+      "anchor": "Languages",
+      "text": "[url=gb:Curator]Curators[/url] can speak all languages by default due to their many years of study, and [url=gb:Personal AI]pAI[/url] can download software that gives them the same but without all of the hard work.\nWhile exploring space, you can also encounter discarded language manuals, which allow you to learn voltaic, nekomimetic, draconic, moffic, or calcic.\nDrones native to Kosmicheskaya Stantsiya 13 must often make do with foreign machinery, and have thus come up with a low tech solution to their high tech problems: the Dronespeak Manual. The cover reads: \"Understanding Dronespeak - An exercise in futility.\" The book is written entirely in binary, non-silicons probably won't understand it. Apply book to silicon head.\nThe [url=gb:Common Core:The Syndicate]Syndicate[/url] has streamlined the language learning process as well (see: stole from the drones). Nothing makes you understand Codespeak Manuals like a swift smack to the head.\nIf you know a language, you can either set your default language in the IC tab Language menu, or preface your speech with a prefix (much like [url=gb:Radio channels]departmental radios[/url]!). For example, \".e,b I fear no radiation!\" will cause you to speak Calcic over the engineering radio.",
+      "aliases": []
+    },
+    {
+      "heading": "Common Languages",
+      "level": 2,
+      "anchor": "Common_Languages",
+      "text": "The languages of the races that [url=gb:Common Core:Nanotrasen]Nanotrasen[/url] commonly employs.",
+      "aliases": []
+    },
+    {
+      "heading": "Galactic Common",
+      "level": 3,
+      "anchor": "Galactic_Common",
+      "text": "Key: ,0\n\"Sao chua guang zhan alion pukai hong shanislun e sheng tha. Arnotpoha. Orle lao. Re shan qiang shuaithe are le es.\"\nThe common galactic tongue. All races on Nanotrasen space stations speak this language. ...usually. Central Command has been known to hire foreigners from time to time who don't understand Galactic Common.",
+      "aliases": []
+    },
+    {
+      "heading": "Galactic Uncommon",
+      "level": 3,
+      "anchor": "Galactic_Uncommon",
+      "text": "Key: ,!\n\"Fama tevorega. Kemafofe sejo jadazo ve. Ho va joma dadola. Sajo novo babebe re zaca save sa mo vene ya. Je jabo.\"\nThe second-most spoken [url=gb:Humans]human[/url] language. Spoken primarily by human foreigners.",
+      "aliases": []
+    },
+    {
+      "heading": "Nekomimetic",
+      "level": 3,
+      "anchor": "Nekomimetic",
+      "text": "Key: ,f\n\"Nya hewo kyaa nyan nekochuu etto nyanmunyadesusunemunyaicha uhuhu kawaiimunyachuu kitdesu nyaboop kyaa boop sou.\"\nTo the casual observer, this langauge is an incomprehensible mess of broken Japanese. To the [url=gb:Felinids]felinids[/url], it's somehow comprehensible.",
+      "aliases": []
+    },
+    {
+      "heading": "Draconic",
+      "level": 3,
+      "anchor": "Draconic",
+      "text": "Key: ,o\n\"Ss rueh usuh shzuul lusr sk huro sz uk oru he elolso ar. Rsku suok sz zalo uh iksuah. Rasi si ilro sh sielo. Ek.\"\nThe common language of [url=gb:Lizardperson]lizard-people[/url] and [url=gb:Ashwalkers]ashwalkers[/url], composed of sibilant hisses and rattles.",
+      "aliases": []
+    },
+    {
+      "heading": "Moffic",
+      "level": 3,
+      "anchor": "Moffic",
+      "text": "Key: ,m\n\"Sekygglitomånkönvii. Detdetdår møtmå. Ån. Gårköndagint. Viitehjaomköntyclaviinæbraånhönledetygglithankäytokmo sek.\"\nThe language of the [url=gb:Mothpeople]mothpeople[/url] borders on complete unintelligibility.",
+      "aliases": []
+    },
+    {
+      "heading": "Calcic",
+      "level": 3,
+      "anchor": "Calcic",
+      "text": "Key: ,b\n\"Ck aaaiskraa. Iskbdspktahskbackwkiskpkraaaaalihsshskacrkmkiswswsiktakdkbkhsaktatakbkisktaktakkclla. Hsla la. Aaa.\"\nThe disjointed and staccato language of [url=gb:Plasmaman]plasmamen[/url]. Also understood by [url=gb:Guide to races#Skeletons]skeletons[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Voltaic",
+      "level": 3,
+      "anchor": "Voltaic",
+      "text": "Key: ,v\n\"Zztbzztbzt vzmzzvzzzpzzzzskzzmmmdzztzzzzp hzz tk vzhzzhzztkshzdzztbzztzshzvztmmmskrrthzzthmmtzdtzdt. Tzpzztztzrrt.\"\nA [url=gb:Ethereals]sparky[/url] language made by manipulating electrical discharge.",
+      "aliases": []
+    },
+    {
+      "heading": "Encoded Audio Language",
+      "level": 3,
+      "anchor": "Encoded_Audio_Language",
+      "text": "Key: ,6\n\"Tzzzwurrboopbeepkssshbeephissbuzz keeyhsshisshsswurrboopdoo wahh. Buzzdoohisshssbeepboopbeepkeeyhss. Tzzzdeebeep.\"\nAn efficient language of encoded tones developed by [url=gb:AI]synthetics[/url] and [url=gb:Cyborg]cyborgs[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Uncommon Languages",
+      "level": 2,
+      "anchor": "Uncommon_Languages",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Slime",
+      "level": 3,
+      "anchor": "Slime",
+      "text": "Key: ,k\n\"Qix quum. Qil qoovol qilzixqr quum. Zaoo qr*vol qil xrim qu-uuzix !qu-uu qil volqu-uu zix.\"\nA melodic and complex language spoken by [url=gb:Sentient Slime]slimes[/url]. Some of the notes are inaudible to humans. [url=gb:Guide to races#Jelly_and_Slime_Mutants]Slimepeople[/url] can understand the slime language, but can't speak it.",
+      "aliases": []
+    },
+    {
+      "heading": "Monkey",
+      "level": 3,
+      "anchor": "Monkey",
+      "text": "Key: ,1\n\"Eek eek oop aak chee aak oop oop aak oop oop aak chee. Chee chee chee. Chee oop aak aak oop aak oop eek eek eek.\"\nOok ook ook.",
+      "aliases": []
+    },
+    {
+      "heading": "Buzzwords",
+      "level": 3,
+      "anchor": "Buzzwords",
+      "text": "Key: ,z\n\"Zzzzzzzzzz. Bzzzzzzzzbzzzz. Bzzzbzbbzzzzzzbzzbz. Bzzzzbzzzzzzzzzzzzzz. Bzzbzbzzzzbzbzzzbzzzzzzzzzzzzzzzbzzzzzzz.\"\nA common language to [url=gb:Flyperson]flypeople[/url] and spiders, made by the rhythmic beating of wings.",
+      "aliases": []
+    },
+    {
+      "heading": "Gibbering",
+      "level": 3,
+      "anchor": "Gibbering",
+      "text": "Key: ,i\n\"Hinl. Ughaoeghum n nngho. Mra ghhis ahrinn. N mrhlus e iri nsmamasreih. Ghno r hn. Ssghms h hi. Nreghr. Eunhehro.\"\nIt is theorized that any sufficiently [url=gb:Guide to Traumas#Severe]brain-damaged[/url] person can speak this language.",
+      "aliases": []
+    },
+    {
+      "heading": "Offstation Languages",
+      "level": 2,
+      "anchor": "Offstation_Languages",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Drone",
+      "level": 3,
+      "anchor": "Drone",
+      "text": "Key: ,d\n\"....||.||.|.....||||.|..|..|.|..||||..|.|||.||.|.|.||.|.||....||.|..|.|||||...||...|.... |.....|||.|.|...|||||.\"\nA heavily encoded damage control coordination stream for [url=gb:Drone]drones[/url], with special flags for hats.",
+      "aliases": []
+    },
+    {
+      "heading": "Sylvan",
+      "level": 3,
+      "anchor": "Sylvan",
+      "text": "Key: ,h\n\"Nasyu qip. Maaeobwex tisyudilamel tok. Eresnas aeqedointyuala haqipbalriifalbisvilbisinthaaearasbisalaqeuis. Pii.\"\nA complicated, ancient language spoken by [url=gb:Guide to races#Podpeople]podpeople[/url] and other [url=gb:Guide to hydroponics#Kudzu]sentient plants[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Terrum",
+      "level": 3,
+      "anchor": "Terrum",
+      "text": "Key: ,g\n\"Lo' yahlom nanabokshavulo. Tzalomerevni. Mol nah ' naharshyom' ' imolchahin. Shloimhishra lakal' lirlo hakkas hak.\"\nThe language of the [url=gb:Guide to races#Golems]golems[/url]. Sounds similar to old-earth Hebrew.",
+      "aliases": []
+    },
+    {
+      "heading": "Beachbum",
+      "level": 3,
+      "anchor": "Beachbum",
+      "text": "Key: ,u\n\"Four-twenty triumphant ding epic. Beach epic dah. Rad sick catch chilldah brah tail trim beach pot. Wahwah epicyes.\"\nAn ancient language from the distant Beach Planet. People magically learn to speak it under the influence of space drugs.",
+      "aliases": []
+    },
+    {
+      "heading": "Mushroom",
+      "level": 3,
+      "anchor": "Mushroom",
+      "text": "Key: ,y\n\"Puffpuffpffpooof puffpiff pff puff pfffff pFfFpuff pfffffpoofpoofpoofpfffff piffpoof puffpuff puff pffpifpafpofpuf.\"\nA language that consists of the sound of periodic gusts of spore-filled air being released. No known species uses this, but there are rumors that Nanotrasen has some massive fungal men hiding away somewhere.",
+      "aliases": []
+    },
+    {
+      "heading": "Antagonist Languages",
+      "level": 2,
+      "anchor": "Antagonist_Languages",
+      "text": "If you hear someone speaking these, you might want to run for help (or there might be a mischievous [url=gb:Shaft Miner]miner[/url] who found a [url=gb:Shaft Miner#Book_of_Babel]Book of Babel[/url]).",
+      "aliases": []
+    },
+    {
+      "heading": "Codespeak",
+      "level": 3,
+      "anchor": "Codespeak",
+      "text": "Key: ,t\n\"Nettles, hats, vodka and tonic, airlocks, zombies, engineering, Lawyer, petes, Captain, hungry, white russians, Darell Briner, peaceful, drunken blumpkin.\"\n[url=gb:Common Core:The Syndicate]Syndicate[/url] operatives can use a series of codewords to convey complex information, while sounding like random concepts and drinks to anyone listening in.",
+      "aliases": []
+    },
+    {
+      "heading": "Xenocommon",
+      "level": 3,
+      "anchor": "Xenocommon",
+      "text": "Key: ,4\n\"SssSSS SSSsss SSSsssSSSsssSSS sSs sSs sSssssssssss sssssssSsssssSs sSssss sss SSS. SSs SSS SSSsssSSSSSSssssssSSS.\"\nThe common tongue of the [url=gb:Xenos]xenomorphs[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Piratespeak",
+      "level": 3,
+      "anchor": "Piratespeak",
+      "text": "Key: ,p\n\"Timbers grog scallywag timbers scallywag scallywag matey me matey timbers rum shiver arr bucko bucko blimey shiver.\"\nThe language of space pirates. Also for pirate aficionados who don a pirate hat.",
+      "aliases": []
+    },
+    {
+      "heading": "Shadowtongue",
+      "level": 3,
+      "anchor": "Shadowtongue",
+      "text": "Key: ,x\n\"Dashilus'witbal neibahrigher balmuthersudassera gherenf'lah otjibudamjulandash alnef gher. N'wahmorh wahgher. Ujil.\"\nWhat a grand and intoxicating innocence.",
+      "aliases": []
+    },
+    {
+      "heading": "Nar'sian",
+      "level": 3,
+      "anchor": "Nar'sian",
+      "text": "Key: ,n\n\"Arta'v. Lyr-sas kal'ig btohfara rethrfikk nisha o'nqaragga-qha. D'o nikt'ma kal'uloft vkal ines'btoh ath'dedo tok'nikt.\"\nThe ancient, blood-soaked, impossibly complex language of Nar'Sian cultists.",
+      "aliases": []
+    },
+    {
+      "heading": "Removed Languages",
+      "level": 2,
+      "anchor": "Removed_Languages",
+      "text": "For one reason or another, these languages have been removed from the codebase. They are kept here for the sake of archival.",
+      "aliases": []
+    },
+    {
+      "heading": "Swarmer",
+      "level": 3,
+      "anchor": "Swarmer",
+      "text": "Key: ,s\n\"D# F D# Eb E E Ab F G G# Db E B G# C F F# Gb C F C# D G Gb Eb F A C Db A Eb Ab Ab D Gb G# G# Db C# D Db E F F# D.\"\nThe swarmer language, consisting only of musical notes.",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "title": "Engineering",
+  "foot": "From the /tg/station wiki: \"Engineering\" (https://wiki.tgstation13.org/Engineering). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[b][url=gb:Station Engineer]For the Guide to Engineering, click here.[/url][/b]\n[table=2][cell][b]Engineering Area[/b][/cell][cell][/cell][cell][img width=300 height=497]res://assets/tg-wiki/images/Engineering.webp[/img]\n[b]Engineering[/b][/cell][cell][/cell][cell]Welcome to Engineering: the fortress at the starboard (east) end of the station where the [url=gb:Chief Engineer]Chief Engineer[/url] and his [url=gb:Station Engineer]goons[/url] make sure the Supermatter blows up part of the station and leaves everyone powerless. In the rare case that this is NOT what you want to happen, read [url=gb:Guide to the Supermatter]this guide[/url].[/cell][cell][/cell][cell][b]Obvious exits[/b][/cell][cell]Hallway north, [url=gb:Maintenance]maintenance[/url] west, singularity south, [url=gb:Space]space[/url] and the [url=gb:AI Satellite]AI Satellite[/url] southeast[/cell][cell][b]Purpose[/b][/cell][cell]Powers the station, holds equipment to repair inevitable damage to the station[/cell][cell][b]Access level[/b][/cell][cell]Engineering for main area, Power Equipment for the Particle Accelerator and Power Storage areas, CE Private for his office[/cell][cell][b]Noteworthy contents[/b][/cell][cell]Two [url=gb:MODsuits#Engineering_MODsuit]Engineering MODsuits[/url], power control modules, oxygen and plasma tank dispenser, a P.A.C.M.A.N.-type portable generator and three station's main SMES cells[/cell][cell][b]Clearance[/b][/cell][cell][url=gb:Captain]Captain[/url], [url=gb:Chief Engineer]Chief Engineer[/url], Engineer, [url=gb:Head of Personnel]Head of Personnel[/url], [url=gb:Head of Security]Head of Security[/url], Engineering [url=gb:Security Officer]Security Officer[/url][/cell][cell][b]Security level[/b][/cell][cell]Medium[/cell][cell][b]Style[/b][/cell][cell]Engineering[/cell][cell][b]Balance Requirements[/b][/cell][cell][/cell][cell][b]Other Notes[/b][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on /tg/station[/b][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Facilities",
+      "level": 2,
+      "anchor": "Facilities",
+      "text": "Engineering Department has rooms all around the station.\nThese facilities are located [b]inside the Engineering-wing:[/b]\n[ul][url=gb:Chief Engineer%27s Office]Chief Engineer's Office[/url]\n[url=gb:Engineering#SMES_Room]SMES Room[/url]\n[url=gb:Engineering#Power_Storage_Room]Power Storage Room[/url]\n[url=gb:Engineering#Engineering_Secure_Storage]Engineering Secure Storage[/url]\n[url=gb:Engineering#Department_Lobby_and_Break_Area]Department Lobby and Break Area[/url]\n[url=gb:Security Posts]Engineering Security Post[/url]\n[url=gb:Guide to the Supermatter]Supermatter Engine[/url]\n[url=gb:Engineering#Escape_Pod]Escape Pod[/url]\nAI Satellite Access\n[url=gb:Engineering items#Gravity_Generator]Gravity Generator[/url][/ul]\nThese facilities are located [b]somewhere else:[/b]\n[ul][url=gb:Atmospherics]Atmospherics[/url]\n[url=gb:Construction Area]Construction Area[/url]\n[url=gb:Electrical Maintenance]Electrical Maintenance[/url]\n[url=gb:Solars]Solars[/url]\n[url=gb:Technical Storage]Technical Storage[/url]\n[url=gb:Telecommunications]Telecommunications[/url]\n[url=gb:Vacant Office]Vacant Office[/url][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Supermatter",
+      "level": 2,
+      "anchor": "Supermatter",
+      "text": "The main engine of the station. Can be dangerous as it is able to blow up a large part of it if mishandled. The Supermatter chamber can be sealed off with shutters using the nearby controls to help against radiation from the active Supermatter.",
+      "aliases": []
+    },
+    {
+      "heading": "SMES Room",
+      "level": 2,
+      "anchor": "SMES_Room",
+      "text": "Used to house the [url=gb:Engineering items#Gravity_Generator]Gravity Generator[/url], then housed nothing, and now is the location of the three [url=gb:Engineering items#SMES_Cell]SMES cells[/url] that provide power to the station. This room is a prime target of antagonists looking to black out the station, so check every once in a while to make sure it is not a hole in space.",
+      "aliases": [
+        "SMES Room"
+      ]
+    },
+    {
+      "heading": "Power Storage Room",
+      "level": 2,
+      "anchor": "Power_Storage_Room",
+      "text": "This room houses various equipment and tools for engineers. Found here:\n[ul]Two [url=gb:MODsuits#Engineering_MODsuit]Engineering MODsuits[/url]\nA Tank Dispenser with 10 oxygen and plasma tanks\nA few batteries\nAirlock and power control modules\nSome metal, metal rods, and glass\nEarmuffs\nInsulated gloves\nA crate that contains extra solar panels and a solar tracking beacon\nA water tank\nA fuel tank\nAn O2 canister\nTools\nCable coils\nA box of replacement lights\nA PACMAN portable generator[/ul]",
+      "aliases": [
+        "Power Storage Room",
+        "Power cells"
+      ]
+    },
+    {
+      "heading": "Engineering Secure Storage",
+      "level": 2,
+      "anchor": "Engineering_Secure_Storage",
+      "text": "The only button to open the shutters to this room is in the CE's office. It contains spare materials, some parts to contain a singularity - should you have some reason to create one - and a plasma canister. [url=gb:Quartermaster]Some[/url] [url=gb:Cargo Technician]people[/url] will try to break in here to steal the emitters to open locked crates.\nHas:\n[ul]A [url=gb:Supply crates]crate[/url] with spare construction materials and [url=gb:Plasma]Solid Plasma[/url]\nA [url=gb:Plasma]Plasma[/url] Canister\nTwo [url=gb:Engineering items#Anti-Breach_Shielding_Projector]Anti-Breach Shielding Projector[/url]\nFour [url=gb:Engineering items#Emitter]Emitters[/url]\nFour [url=gb:Engineering items#Field_Generator]Field Generators[/url]\nA fire-safety closet[/ul]",
+      "aliases": [
+        "Engineering Secure Storage"
+      ]
+    },
+    {
+      "heading": "Department Lobby and Break Area",
+      "level": 2,
+      "anchor": "Department_Lobby_and_Break_Area",
+      "text": "The shared area between Engineering and [url=gb:Atmospherics]Atmospherics[/url]. Used by both as a common access hall and a break room. While not too exciting, it at least contains a few snacks and some distractions. The [url=gb:Security Posts]Engineering Security Post[/url] is housed here.",
+      "aliases": []
+    },
+    {
+      "heading": "Escape Pod",
+      "level": 2,
+      "anchor": "Escape_Pod",
+      "text": "In case of an evacuation, the engineering pod is usually the safest pod to take, assuming the singularity doesn't threaten you.\n[b]Station[/b]\n[b]EVA[/b]\n[table=10][cell][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on the Station[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudU.png[/img] [b]General[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img] [b]Service[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [b]Medical[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [b]Supply[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [b]Research[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [b]Engineering[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [b]Security[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudcentcom1.png[/img] [b]Command[/b][/cell][cell][/cell][cell][/cell][cell][ul][url=gb:Arrivals]Arrivals[/url]\n[url=gb:Art Storage]Art Storage[/url]\n[url=gb:Auxiliary Tool Storage]Auxiliary Tool Storage[/url]\n[url=gb:Emergency Storage]Emergency Storage[/url]\n[url=gb:Escape Pods]Escape Pods[/url]\n[url=gb:Escape Shuttle Hallway]Escape Shuttle Hallway[/url]\n[url=gb:Garden]Garden[/url]\n[url=gb:Primary Tool Storage]Primary Tool Storage[/url]\n[url=gb:Maintenance]Maintenance[/url]\n[url=gb:Counterfeit Robotics Lab]Counterfeit Robotics Lab[/url]\n[url=gb:Vacant Office]Vacant Office[/url]\n[url=gb:Dormitory]Dormitory[/url]\n[url=gb:Holodeck]Holodeck[/url][/ul][/cell][cell][ul][url=gb:Bar]Bar[/url]\n[url=gb:Chapel]Chapel[/url]\n[url=gb:Hydroponics]Hydroponics[/url]\n[url=gb:Kitchen and Freezer]Kitchen and Freezer[/url]\n[url=gb:Library]Library[/url]\n[url=gb:Locker Room]Locker Room[/url]\nTheatre\n[url=gb:Service Hallway]Service Hallway[/url]\n[url=gb:Custodial Closet]Custodial Closet[/url]\n[url=gb:Law Office]Law Office[/url]\n[url=gb:Psychology Office]Psychology Office[/url]\n[url=gb:Coroner Office]Coroner Office[/url][/ul][/cell][cell][ul][url=gb:Medbay]Medbay[/url]\n[url=gb:Chemistry Lab]Chemistry Lab[/url]\n[url=gb:Chief Medical Officer%27s Office]Chief Medical Officer's Office[/url]\n[url=gb:Medbay#Medbay_Storage]Medbay Storage[/url]\n[url=gb:Morgue]Morgue[/url]\n[url=gb:Operating Theatre]Operating Theatre[/url]\n[url=gb:Medbay#Patient_Rooms]Patient Room[/url]\n[url=gb:Medbay#Recovery_Room]Recovery Room[/url]\n[url=gb:Virology]Virology[/url]\n[url=gb:Psychology Office]Psychology Office[/url]\n[url=gb:Coroner Office]Coroner Office[/url][/ul][/cell][cell][ul][url=gb:Supplies]Supplies[/url]\n[url=gb:Cargo Bay]Cargo Bay[/url]\n[url=gb:Cargo Office]Cargo Office[/url]\n[url=gb:Delivery Office]Delivery Office[/url]\n[url=gb:Drone Bay]Drone Bay[/url]\n[url=gb:Mining Dock]Mining Dock[/url]\n[url=gb:Bitrunning Den]Bitrunning Den[/url]\n[url=gb:Quartermaster%27s Office]Quartermaster's Office[/url]\n[url=gb:Waste Disposal]Waste Disposal[/url]\n[url=gb:Vault]Vault[/url][/ul][/cell][cell][ul][url=gb:Research Division]Research Division[/url]\n[url=gb:Experimental Lab]Experimental Lab[/url]\n[url=gb:Genetics]Genetics[/url]\n[url=gb:Research and Development Lab]Research and Development Lab[/url]\n[url=gb:Research Director%27s Office]Research Director's Office[/url]\n[url=gb:Robotics Lab]Robotics Lab[/url]\n[url=gb:Server Room]Server Room[/url]\n[url=gb:Ordnance Lab]Ordnance Lab[/url]\n[url=gb:Ordnance Lab#Ordnance_Testing_Lab]Ordnance Test Chamber[/url]\nTesting Lab\n[url=gb:Xenobiology Lab]Xenobiology Lab[/url][/ul][/cell][cell][ul]Engineering\n[url=gb:Atmospherics]Atmospherics[/url]\n[url=gb:Auxiliary Base Construction Area]Auxilliary Base Construction[/url]\n[url=gb:Chief Engineer%27s Office]Chief Engineer's Office[/url]\n[url=gb:Construction Area]Construction Area[/url]\n[url=gb:Electrical Maintenance]Electrical Maintenance[/url]\n[url=gb:Gravity Generator Room]Gravity Generator Room[/url]\n[url=gb:Solars]Solars[/url]\n[url=gb:Supermatter Engine]Supermatter Engine[/url]\n[url=gb:Technical Storage]Technical Storage[/url]\n[url=gb:Telecommunications]Telecommunications[/url]\n[url=gb:Incinerator]Incinerator[/url][/ul][/cell][cell][ul][url=gb:Armory]Armory[/url]\n[url=gb:Brig]Brig[/url]\n[url=gb:Courtroom]Courtroom[/url]\n[url=gb:Detective%27s Office]Detective's Office[/url]\n[url=gb:Brig#Interrogation_Room]Interrogation[/url]\n[url=gb:Head of Security%27s Office]Head of Security's Office[/url]\n[url=gb:Law Office]Law Office[/url]\n[url=gb:Prison Wing]Prison Wing[/url]\n[url=gb:Labor Camp]Labor Camp[/url]\nSecurity Office\n[url=gb:Security Posts]Security Posts[/url]\nWarden's Office[/ul][/cell][cell][ul][url=gb:AI Satellite]AI Satellite[/url]\n[url=gb:AI Upload]AI Upload[/url]\n[url=gb:Bridge]Bridge[/url]\n[url=gb:Captain%27s Quarters]Captain's Quarters[/url]\n[url=gb:Conference Room]Conference Room[/url]\n[url=gb:E.V.A.]E.V.A.[/url]\n[url=gb:Gateway]Gateway[/url]\n[url=gb:Head of Personnel%27s Office]Head of Personnel's Office[/url]\n[url=gb:Teleporter]Teleporter[/url]\n[url=gb:Vault]Vault[/url]\n[url=gb:Corporate Showroom]Corporate Showroom[/url][/ul][/cell][cell][/cell][cell][/cell][/table]\n[table=10][cell][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Notable Offstation Locations[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudminer.png[/img] [b]Mining[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [b]Space[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][ul][url=gb:Lavaland]Lavaland[/url]\nIcemoon\n[url=gb:Mining Station]Mining Station[/url]\n[url=gb:Labor Camp]Labor Camp[/url][/ul][/cell][cell][ul][url=gb:Escape Shuttle]Escape Shuttle[/url]\n[url=gb:Space]Space[/url]\nSpace Ruins\nAbandoned Satellite\n[url=gb:Central Command]Central Command[/url]\nDerelict\nWhite Ship\nCharlie Station[/ul][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

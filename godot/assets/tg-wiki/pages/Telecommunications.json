@@ -1,0 +1,85 @@
+{
+  "title": "Telecommunications",
+  "foot": "From the /tg/station wiki: \"Telecommunications\" (https://wiki.tgstation13.org/Telecommunications). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[b]BoxStation[/b]\n[b]MetaStation[/b]\n[table=2][cell][b]Engineering Area[/b][/cell][cell][/cell][cell][img width=300 height=235]res://assets/tg-wiki/images/Tcomms.webp[/img]\n[b]Telecommunications[/b][/cell][cell][/cell][cell]The telecommunication system can look overly complicated, and it is.[/cell][cell][/cell][cell][b]Obvious exits[/b][/cell][cell]South Primary Hallway east[/cell][cell][b]Purpose[/b][/cell][cell]Gives the station a way to communicate through different radio channels[/cell][cell][b]Access level[/b][/cell][cell][/cell][cell][b]Noteworthy contents[/b][/cell][cell][/cell][cell][b]Clearance[/b][/cell][cell][url=gb:Captain]Captain[/url], [url=gb:Chief Engineer]Chief Engineer[/url], Engineer[/cell][cell][b]Security level[/b][/cell][cell]High[/cell][cell][b]Style[/b][/cell][cell]Server storage[/cell][cell][b]Balance Requirements[/b][/cell][cell][/cell][cell][b]Other Notes[/b][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on /tg/station[/b][/cell][cell][/cell][/table]\nLocated near engineering at the aft end of the station, this area houses the many complex servers and equipment needed to allow radio headset communication. Requires Telecommunications access to enter.\n[b][url=gb:Guide to Telecommunications]For the Guide to Telecommunications, click here.[/url][/b]",
+      "aliases": [
+        "Tcomms"
+      ]
+    },
+    {
+      "heading": "Control Room",
+      "level": 2,
+      "anchor": "Control_Room",
+      "text": "This room contains a monitor and control console that oversee and manage station-wide communication systems. In addition to Telecommunications access, Bridge access is required here.",
+      "aliases": []
+    },
+    {
+      "heading": "Automated Arrivals Announcement System",
+      "level": 3,
+      "anchor": "Automated_Arrivals_Announcement_System",
+      "text": "This system announces the name and rank of a new crew member when they join. If a head of staff joins late, it will announce the new arrival on the departmental radio channel as well.",
+      "aliases": []
+    },
+    {
+      "heading": "Server Monitoring Console",
+      "level": 3,
+      "anchor": "Server_Monitoring_Console",
+      "text": "This console logs all communication over all radio channels. Useful if you really want to listen in on security or command radio and can't get a headset.",
+      "aliases": []
+    },
+    {
+      "heading": "Message Monitor Console",
+      "level": 3,
+      "anchor": "Message_Monitor_Console",
+      "text": "This console logs the PDA messages that go through the server. This requires a decryption key that starts in the [url=gb:Chief Engineer]Chief Engineer[/url]'s office. A traitor AI can also acquire this key by bruteforcing it, it will take 10 seconds for every character the decryption key has, so don't let a human catch you doing this. In turn you can keep the key secret by changing the key to something no one will figure out, meaning you will have the message logs all to yourself.\nA new feature of the message console is the added ability to send admin messages, you can of course change the name of the sender to anyone you like. For example, you could impersonate the Captain and order energy guns for the Science department to \"research\". Be careful though, if the Quartermaster replies his message will go to the Captain.",
+      "aliases": []
+    },
+    {
+      "heading": "Server Room",
+      "level": 2,
+      "anchor": "Server_Room",
+      "text": "The equipment in this room runs in a super-cooled environment to avoid overheating. Entering this room without the proper protective equipment can be fatal.\n[table=2][cell][b]Engineering Area[/b][/cell][cell][/cell][cell][img width=300 height=330]res://assets/tg-wiki/images/TcommsMETA.webp[/img]\n[b]Telecommunications[/b][/cell][cell][/cell][cell]The telecommunication system can look overly complicated, and it is.[/cell][cell][/cell][cell][b]Obvious exits[/b][/cell][cell]North to the AI Satellite[/cell][cell][b]Purpose[/b][/cell][cell]Gives the station a way to communicate through different radio channels[/cell][cell][b]Access level[/b][/cell][cell][/cell][cell][b]Noteworthy contents[/b][/cell][cell][/cell][cell][b]Clearance[/b][/cell][cell][url=gb:Captain]Captain[/url], [url=gb:Chief Engineer]Chief Engineer[/url], Engineer[/cell][cell][b]Security level[/b][/cell][cell]High[/cell][cell][b]Style[/b][/cell][cell]Server storage[/cell][cell][b]Balance Requirements[/b][/cell][cell][/cell][cell][b]Other Notes[/b][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on /tg/station[/b][/cell][cell][/cell][/table]\nLocated on the [url=gb:AI Satellite]AI Satellite[/url], this area houses the many complex servers and equipment needed to allow radio headset communication. Requires Telecommunications access to enter.\n[b][url=gb:Guide to Telecommunications]For the Guide to Telecommunications, click here.[/url][/b]",
+      "aliases": []
+    },
+    {
+      "heading": "Control Room",
+      "level": 2,
+      "anchor": "Control_Room",
+      "text": "This room contains monitors and control consoles that oversee and manage station-wide communication systems. Also, there are some Donkpockets if you get hungry.\nIn addition to Telecommunications access, Bridge access is required here.",
+      "aliases": []
+    },
+    {
+      "heading": "Automated Arrivals Announcement System",
+      "level": 3,
+      "anchor": "Automated_Arrivals_Announcement_System",
+      "text": "This system announces the name and rank of a new crew member when they join. If a head of staff joins late, it will announce the new arrival on the departmental radio channel as well.",
+      "aliases": []
+    },
+    {
+      "heading": "Server Monitoring Console",
+      "level": 3,
+      "anchor": "Server_Monitoring_Console",
+      "text": "This console logs all communication over all radio channels. Useful if you really want to listen in on security or command radio and can't get a headset.",
+      "aliases": []
+    },
+    {
+      "heading": "Message Monitor Console",
+      "level": 3,
+      "anchor": "Message_Monitor_Console",
+      "text": "This console logs the PDA messages that go through the server. This requires a decryption key that starts in the [url=gb:Chief Engineer]Chief Engineer[/url]'s office. A traitor AI can also acquire this key by bruteforcing it, it will take 10 seconds for every character the decryption key has, so don't let a human catch you doing this. In turn you can keep the key secret by changing the key to something no one will figure out, meaning you will have the message logs all to yourself.\nA new feature of the message console is the added ability to send admin messages, you can of course change the name of the sender to anyone you like. For example, you could impersonate the Captain and order energy guns for the Science department to \"research\". Be careful though, if the Quartermaster replies his message will go to the Captain.",
+      "aliases": []
+    },
+    {
+      "heading": "Server Room",
+      "level": 2,
+      "anchor": "Server_Room",
+      "text": "The equipment in this room runs in a super-cooled environment to avoid overheating. Entering this room without the proper protective equipment can be fatal.\n[b]Station[/b]\n[b]EVA[/b]\n[table=10][cell][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on the Station[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudU.png[/img] [b]General[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img] [b]Service[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [b]Medical[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [b]Supply[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [b]Research[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [b]Engineering[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [b]Security[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudcentcom1.png[/img] [b]Command[/b][/cell][cell][/cell][cell][/cell][cell][ul][url=gb:Arrivals]Arrivals[/url]\n[url=gb:Art Storage]Art Storage[/url]\n[url=gb:Auxiliary Tool Storage]Auxiliary Tool Storage[/url]\n[url=gb:Emergency Storage]Emergency Storage[/url]\n[url=gb:Escape Pods]Escape Pods[/url]\n[url=gb:Escape Shuttle Hallway]Escape Shuttle Hallway[/url]\n[url=gb:Garden]Garden[/url]\n[url=gb:Primary Tool Storage]Primary Tool Storage[/url]\n[url=gb:Maintenance]Maintenance[/url]\n[url=gb:Counterfeit Robotics Lab]Counterfeit Robotics Lab[/url]\n[url=gb:Vacant Office]Vacant Office[/url]\n[url=gb:Dormitory]Dormitory[/url]\n[url=gb:Holodeck]Holodeck[/url][/ul][/cell][cell][ul][url=gb:Bar]Bar[/url]\n[url=gb:Chapel]Chapel[/url]\n[url=gb:Hydroponics]Hydroponics[/url]\n[url=gb:Kitchen and Freezer]Kitchen and Freezer[/url]\n[url=gb:Library]Library[/url]\n[url=gb:Locker Room]Locker Room[/url]\nTheatre\n[url=gb:Service Hallway]Service Hallway[/url]\n[url=gb:Custodial Closet]Custodial Closet[/url]\n[url=gb:Law Office]Law Office[/url]\n[url=gb:Psychology Office]Psychology Office[/url]\n[url=gb:Coroner Office]Coroner Office[/url][/ul][/cell][cell][ul][url=gb:Medbay]Medbay[/url]\n[url=gb:Chemistry Lab]Chemistry Lab[/url]\n[url=gb:Chief Medical Officer%27s Office]Chief Medical Officer's Office[/url]\n[url=gb:Medbay#Medbay_Storage]Medbay Storage[/url]\n[url=gb:Morgue]Morgue[/url]\n[url=gb:Operating Theatre]Operating Theatre[/url]\n[url=gb:Medbay#Patient_Rooms]Patient Room[/url]\n[url=gb:Medbay#Recovery_Room]Recovery Room[/url]\n[url=gb:Virology]Virology[/url]\n[url=gb:Psychology Office]Psychology Office[/url]\n[url=gb:Coroner Office]Coroner Office[/url][/ul][/cell][cell][ul][url=gb:Supplies]Supplies[/url]\n[url=gb:Cargo Bay]Cargo Bay[/url]\n[url=gb:Cargo Office]Cargo Office[/url]\n[url=gb:Delivery Office]Delivery Office[/url]\n[url=gb:Drone Bay]Drone Bay[/url]\n[url=gb:Mining Dock]Mining Dock[/url]\n[url=gb:Bitrunning Den]Bitrunning Den[/url]\n[url=gb:Quartermaster%27s Office]Quartermaster's Office[/url]\n[url=gb:Waste Disposal]Waste Disposal[/url]\n[url=gb:Vault]Vault[/url][/ul][/cell][cell][ul][url=gb:Research Division]Research Division[/url]\n[url=gb:Experimental Lab]Experimental Lab[/url]\n[url=gb:Genetics]Genetics[/url]\n[url=gb:Research and Development Lab]Research and Development Lab[/url]\n[url=gb:Research Director%27s Office]Research Director's Office[/url]\n[url=gb:Robotics Lab]Robotics Lab[/url]\n[url=gb:Server Room]Server Room[/url]\n[url=gb:Ordnance Lab]Ordnance Lab[/url]\n[url=gb:Ordnance Lab#Ordnance_Testing_Lab]Ordnance Test Chamber[/url]\nTesting Lab\n[url=gb:Xenobiology Lab]Xenobiology Lab[/url][/ul][/cell][cell][ul][url=gb:Engineering]Engineering[/url]\n[url=gb:Atmospherics]Atmospherics[/url]\n[url=gb:Auxiliary Base Construction Area]Auxilliary Base Construction[/url]\n[url=gb:Chief Engineer%27s Office]Chief Engineer's Office[/url]\n[url=gb:Construction Area]Construction Area[/url]\n[url=gb:Electrical Maintenance]Electrical Maintenance[/url]\n[url=gb:Gravity Generator Room]Gravity Generator Room[/url]\n[url=gb:Solars]Solars[/url]\n[url=gb:Supermatter Engine]Supermatter Engine[/url]\n[url=gb:Technical Storage]Technical Storage[/url]\nTelecommunications\n[url=gb:Incinerator]Incinerator[/url][/ul][/cell][cell][ul][url=gb:Armory]Armory[/url]\n[url=gb:Brig]Brig[/url]\n[url=gb:Courtroom]Courtroom[/url]\n[url=gb:Detective%27s Office]Detective's Office[/url]\n[url=gb:Brig#Interrogation_Room]Interrogation[/url]\n[url=gb:Head of Security%27s Office]Head of Security's Office[/url]\n[url=gb:Law Office]Law Office[/url]\n[url=gb:Prison Wing]Prison Wing[/url]\n[url=gb:Labor Camp]Labor Camp[/url]\nSecurity Office\n[url=gb:Security Posts]Security Posts[/url]\nWarden's Office[/ul][/cell][cell][ul][url=gb:AI Satellite]AI Satellite[/url]\n[url=gb:AI Upload]AI Upload[/url]\n[url=gb:Bridge]Bridge[/url]\n[url=gb:Captain%27s Quarters]Captain's Quarters[/url]\n[url=gb:Conference Room]Conference Room[/url]\n[url=gb:E.V.A.]E.V.A.[/url]\n[url=gb:Gateway]Gateway[/url]\n[url=gb:Head of Personnel%27s Office]Head of Personnel's Office[/url]\n[url=gb:Teleporter]Teleporter[/url]\n[url=gb:Vault]Vault[/url]\n[url=gb:Corporate Showroom]Corporate Showroom[/url][/ul][/cell][cell][/cell][cell][/cell][/table]\n[table=10][cell][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Notable Offstation Locations[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudminer.png[/img] [b]Mining[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [b]Space[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][ul][url=gb:Lavaland]Lavaland[/url]\nIcemoon\n[url=gb:Mining Station]Mining Station[/url]\n[url=gb:Labor Camp]Labor Camp[/url][/ul][/cell][cell][ul][url=gb:Escape Shuttle]Escape Shuttle[/url]\n[url=gb:Space]Space[/url]\nSpace Ruins\nAbandoned Satellite\n[url=gb:Central Command]Central Command[/url]\nDerelict\nWhite Ship\nCharlie Station[/ul][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

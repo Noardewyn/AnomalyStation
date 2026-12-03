@@ -1,0 +1,114 @@
+{
+  "title": "Holoparasite",
+  "foot": "From the /tg/station wiki: \"Holoparasite\" (https://wiki.tgstation13.org/Holoparasite). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=28][cell]Antagonist Portal[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img] ENEMY STAFF [img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell]List of Guides[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img] [url=gb:Jobs#Service]Service[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [url=gb:Jobs#Supply]Supply[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [url=gb:Jobs#Engineering]Engineering[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [url=gb:Jobs#Medical]Medical[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [url=gb:Jobs#Science]Science[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [url=gb:Jobs#Security]Security[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudcaptainV2.png[/img] [url=gb:Jobs#Command]Command[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Stand.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Guardianspirits.png[/img]\n[b]Guardian Spirit[/b][/cell][cell][b]Access:[/b] Depends on the type of spirit\n[b][url=gb:Terminology#Additional_Access]Additional Access[/url]:[/b] Wherever your summoner takes you\n[b]Difficulty:[/b] Medium\n[b]Supervisors:[/b] Whoever summoned you\n[b]Duties:[/b] Follow your summoner and do what he says; don't die.\n[b]Guides:[/b] This is the guide\n[b]Quote:[/b] [i]ATATATATATATATATATATATATATATATATAT[/i][/cell][/table][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img] [url=gb:Jobs#Antagonists]Antagonists[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudai.png[/img] [url=gb:Jobs#Non-human]Non-Human[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Jobs#Special]Special[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Lavaland/Space Role]Ghost Roles[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=48 height=48]res://assets/tg-wiki/images/Jobstemp.png[/img] [url=gb:Jobs]Jobs on /tg/station[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]\nA [b]holoparasite[/b], also known by its magic variant as a [b]guardian spirit[/b], is a special being that is bound to the single person that summoned it. It is summoned through either a deck of tarot cards for the magic version or a parasitic nanomachine injector for the machine version. The nanomachine injector can be purchased by traitors.\nThe only difference between the magic and tech versions are their summon methods and appearance. They both have access to the same abilities. This means that traitors can get an ally that Wizards are also able to get!",
+      "aliases": [
+        "Guardian Spirit",
+        "Stand"
+      ]
+    },
+    {
+      "heading": "Overview",
+      "level": 2,
+      "anchor": "Overview",
+      "text": "A holoparasite is a special ghost-like being that lives inside of its master. It can communicate with its master telepathically with a hud icon (and the master can communicate back with a button under the new [b]guardian tab[/b]), as well as emerge from and retreat back into its master at will. If the Holoparasite tries to escape its master and moves too far away, it will automatically be moved back to them. The Holoparasite itself is technically invincible on its own, but upon taking damage, the damage is transferred to its master, albeit at a lower amount. If the master dies, the spirit dies, as well. When the user dies, their body is instantly consumed and dusted by the Holoparasite's need for their life energy. This means that the master and the spirit will have to watch out for each other to ensure the survival of both.",
+      "aliases": []
+    },
+    {
+      "heading": "Types of Holoparasites",
+      "level": 2,
+      "anchor": "Types_of_Holoparasites",
+      "text": "When summoned, depending on which item was used the summoner can choose between several different types of spirits/holoparasites/power miners. Each have their own abilities, advantages, and drawbacks. The summoned spirit/holopara will then be able to customize their name and color.\n[ul]Traitor's [url=gb:Syndicate Items#Holoparasites]holoparasite injector[/url] creates a holoparasite. User gets to choose type.\nWizard's guardian deck creates a guardian. User gets to choose type.\nMiner's [url=gb:Shaft Miner#Dusty_Shard]dusty shard[/url] creates a power miner. Type is random.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Standard",
+      "level": 3,
+      "anchor": "Standard",
+      "text": "The classic [s]JoJoke[/s] combat powerhouse. Deals devastating close combat attacks by rapidly hitting the target, and has high damage resist. Can smash through weak walls.\nThe Standard Holoparasite also has access to some minor customization: The Holoparasite can select a Battle Cry that they will automatically shout over and over upon attacking. This is limited to six letters. For instance, putting in \"ORA\" for the battle cry will make you shout\n[b]\"ORAORAORAORAORAORAORAORAORA!!\"[/b]",
+      "aliases": []
+    },
+    {
+      "heading": "Assassin",
+      "level": 3,
+      "anchor": "Assassin",
+      "text": "Does medium damage and takes full damage, but can enter stealth, causing its next attack to do massive damage and ignore armor. However, it becomes briefly unable to recall after attacking from stealth.",
+      "aliases": []
+    },
+    {
+      "heading": "Gaseous",
+      "level": 3,
+      "anchor": "Gaseous",
+      "text": "Can expel its choice of gas into the atmosphere, from the benign options of O2, N2, and CO2, to the annoying BZ (which causes hallucinations) and H2O (which makes the floor slippery), to the incredibly dangerous options of N2O (knocks people out!) or Plasma (toxic and flammable!). Its punches cause sparks (VERY dangerous combined with plasma) and it automatically keeps it's users temperature stable and extinguishes them.",
+      "aliases": []
+    },
+    {
+      "heading": "Charger",
+      "level": 3,
+      "anchor": "Charger",
+      "text": "Moves extremely fast, does medium damage on attack, and can charge at targets, damaging the first target hit and forcing them to drop any items they are holding.",
+      "aliases": []
+    },
+    {
+      "heading": "Explosive",
+      "level": 3,
+      "anchor": "Explosive",
+      "text": "High damage resist and medium power attack. Can turn any object, including objects too large to pick up, into a bomb by alt-clicking them, dealing explosive damage to the next person to touch it. The object will return to normal after the trap is triggered or after a delay. Examining a trapped item will say [b]\"It glows with a strange light\u00A0! \"[/b].",
+      "aliases": []
+    },
+    {
+      "heading": "Gravitokinetic",
+      "level": 3,
+      "anchor": "Gravitokinetic",
+      "text": "Normal speed, attack damage and damage resistances. Attacks will apply a field of heavy gravity on the target, slowing them and making them drop held items. Can alt-click ground to manually place heavy gravity fields. Recalling or moving over 10 tiles away from the fields will remove them.",
+      "aliases": []
+    },
+    {
+      "heading": "Lightning",
+      "level": 3,
+      "anchor": "Lightning",
+      "text": "Attacks apply lightning chains to targets. Has a lightning chain to the user. Lightning chains shock everything near them, doing constant damage.",
+      "aliases": []
+    },
+    {
+      "heading": "Protector",
+      "level": 3,
+      "anchor": "Protector",
+      "text": "Causes you to teleport to it when out of range. Has two modes:\n[ul]Combat[/ul]\nIt does and takes medium damage.\n[ul]Protection[/ul]\nIt does and takes almost no damage but moves slightly slower.",
+      "aliases": []
+    },
+    {
+      "heading": "Ranged",
+      "level": 3,
+      "anchor": "Ranged",
+      "text": "Has two modes, and can lay surveillance snares, which alert it when crossed. The second one fires a constant stream of weak, armor-ignoring projectiles.",
+      "aliases": []
+    },
+    {
+      "heading": "Dexterous",
+      "level": 3,
+      "anchor": "Dexterous",
+      "text": "Does low damage on attack, but is capable of holding items and storing a single item within it. It will drop items held in its hands when it recalls, but it will retain the stored item.",
+      "aliases": []
+    },
+    {
+      "heading": "Support",
+      "level": 3,
+      "anchor": "Support",
+      "text": "Has two modes, and can deploy a bluespace beacon and warp targets to it (including your host). Deploy a beacon by clicking its verb in your guardian tab. Then teleport people by alt-clicking them. Teleporting is not instant.",
+      "aliases": []
+    },
+    {
+      "heading": "Healer",
+      "level": 4,
+      "anchor": "Healer",
+      "text": "Heals instead of damages, but has low damage resist and slow movement.",
+      "aliases": []
+    }
+  ]
+}

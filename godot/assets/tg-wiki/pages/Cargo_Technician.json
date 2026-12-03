@@ -1,0 +1,164 @@
+{
+  "title": "Cargo Technician",
+  "foot": "From the /tg/station wiki: \"Cargo Technician\" (https://wiki.tgstation13.org/Cargo_Technician). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=28][cell]Supply Portal[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] SUPPLY STAFF [img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell]List of Guides[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img] [url=gb:Jobs#Service]Service[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [url=gb:Jobs#Supply]Supply[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [url=gb:Jobs#Engineering]Engineering[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [url=gb:Jobs#Medical]Medical[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [url=gb:Jobs#Science]Science[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [url=gb:Jobs#Security]Security[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudcaptainV2.png[/img] [url=gb:Jobs#Command]Command[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Generic_cargo.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Cargo.png[/img]\n[b]Cargo Technician[/b][/cell][cell][b]Access:[/b] [url=gb:Cargo Bay]Cargo Bay[/url], [url=gb:Cargo Office]Cargo Office[/url], [url=gb:Maintenance]Maintenance[/url]\n[b][url=gb:Terminology#Additional_Access]Additional Access[/url]:[/b] [url=gb:Mining Station]Mining Station[/url], Mining Station EVA, Mineral Storage\n[b]Difficulty:[/b] Easy\n[b]Supervisors:[/b] [url=gb:Quartermaster]Quartermaster[/url]\n[b]Duties:[/b] Distribute supplies to the departments that ordered them, collect empty crates, load, unload the supply shuttle...\n[b]Guides:[/b] [url=gb:Supply crates]List of Supply Crates[/url], [url=gb:Cargo Bounties]Cargo Bounties[/url], [url=gb:Exploration Drones]Guide to Exploration Drones[/url]\n[b]Quote:[/b] [i]I get pushed around more than the cargo.[/i][/cell][/table][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img] [url=gb:Jobs#Antagonists]Antagonists[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudai.png[/img] [url=gb:Jobs#Non-human]Non-Human[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Jobs#Special]Special[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Lavaland/Space Role]Ghost Roles[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=48 height=48]res://assets/tg-wiki/images/Jobstemp.png[/img] [url=gb:Jobs]Jobs on /tg/station[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]\nBasically, you load and unload crates, order things for people, deliver orders, make things with the autolathe, and ghost-ride the MULE. It's fun and easy.\n[b]Bare minimum requirements:[/b] Pull full crates out of the cargo shuttle, and push empty crates back into it. Stamp the paper that comes glued onto the crate with the green stamp and put it back on the shuttle. Deliver items to who requested them. Yell at everyone to come pick up their DAAAAMN MAAAIL\n[img width=608 height=634]res://assets/tg-wiki/images/Metastation_Cargobay.webp[/img]\n[i]The [url=gb:Cargo Bay]Cargo Bay[/url][/i]",
+      "aliases": [
+        "Cargo Tech"
+      ]
+    },
+    {
+      "heading": "Your workplace",
+      "level": 2,
+      "anchor": "Your_workplace",
+      "text": "The [url=gb:Cargo Bay]Cargo Bay[/url] is your home as a Cargo Tech and, naturally, where you spawn at the beginning of the round. It contains a Hand Labeler, a [url=gb:Engineering items#Cell_Charger]Cell Charger[/url] and [url=gb:Engineering items#Power_Cell]Power Cell[/url] set, a Station Bounced Radio, some Rods, a Multitool, a [url=gb:Medical items#Medical_Kits]Med-kit[/url], some empty [url=gb:Supply crates]Crates[/url], a [url=gb:Quartermaster#MULEbot]MULE[/url], and an [url=gb:Autolathe]Autolathe[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Your equipment",
+      "level": 3,
+      "anchor": "Your_equipment",
+      "text": "You will start the shift equipped with the following equipment:\n[img width=32 height=32]res://assets/tg-wiki/images/Export_scanner.png[/img] [b]Export Scanner[/b], which can be used to scan items to check their value, as well as scanning BOUNTY CUBES to receive a handling tip.\n[img width=32 height=32]res://assets/tg-wiki/images/Boxcutter.png[/img] [b]Boxcutter[/b], which can be used to remove the package wrapping off of a box or package without creating a mess. It can also be used as a makeshift knife if need be.",
+      "aliases": []
+    },
+    {
+      "heading": "I need my order NOW!!!",
+      "level": 2,
+      "anchor": "I_need_my_order_NOW!!!",
+      "text": "Cargo Techs can order crates and approve requests made from a terminal near the foyer via a supply console in the cargo bay or at the front desk. Ask over the supply channel if there are any more orders before sending the shuttle, so other people don't have to wait for it to arrive, be unloaded, and sent back before they can order what they need.",
+      "aliases": []
+    },
+    {
+      "heading": "Your Boss",
+      "level": 2,
+      "anchor": "Your_Boss",
+      "text": "You answer to the [url=gb:Quartermaster]Quartermaster![/url] The majority of QM's will leave you to your own devices, provided you're not abusing your position or rejecting perfectly reasonable orders so you can save credits for guns or a hat crate. [url=gb:Hacking]Hacking[/url] MULEBots and the autolathe would best be done with his/her permission, but most players don't care/expect these to be hacked.",
+      "aliases": []
+    },
+    {
+      "heading": "Paperwork and Other Things",
+      "level": 2,
+      "anchor": "Paperwork_and_Other_Things",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/Paper_words.png[/img][b]Forms:[/b] You will largely be dealing with two types of paperwork in cargo, those being requisition forms, and manifests.\nRequisition forms are created when someone puts in a request on a cargo console. The console will print a requisition form that typically includes the name of the item, who it was requested by, and why they requested it. This can be useful if you forget who ordered an item as you can simply refer to the requisition form.\nManifests are receipts attached to cargo crates as they come in on the shuttle. These manifests include the name of the crate and its contents. Manifest can be stamped and loaded onto the shuttle, and if correctly filed, it will reward cargo with an 80 credit bonus. This may not seem like a lot, but it can add up quickly in a busy cargo bay.\n[img width=32 height=32]res://assets/tg-wiki/images/Bounty_cube.png[/img][url=gb:Supply crates#Bounties][b]Bounty Cubes[/b][/url]: Any bounty cubes that come out of the civilian bounty console must be sent back to Centcom for processing. Afterward, the crewmember who did the bounty will receive their credits. When a bounty cube is created, it has a speedy delivery bonus. This speedy delivery bonus last five minutes, after which the speedy delivery bonus is lost. In addition, you can scan a bounty for a handling tip, which scales in proportion to how much the bounty was worth!\n[img width=32 height=32]res://assets/tg-wiki/images/Secure_locked.png[/img][url=gb:Supply crates#Goodies][b]Goodies[/b][/url]: You may ask, why are people bothering to do bounties? Good question! It's so they can purchase Goodies. Goodies are unique and that can only be purchased via a [url=gb:Supply crates#Buying_Privately] private order.[/url] You cannot order it via the cargo budget. Goodie Cases will arrive via the cargo shuttle, and the person who ordered the goodies can open it with their ID.",
+      "aliases": []
+    },
+    {
+      "heading": "Galactic Materials Market",
+      "level": 2,
+      "anchor": "Galactic_Materials_Market",
+      "text": "Are you ever bored and feel that desire to start investing? You may [url=gb:Supply crates#Galactic_Materials_Market_Crate]order from the comfort of your home[/url] a Galactic Materials Market, which allows you to see the current trade value and market availability of [url=gb:Shaft Miner#The_Ores]each material[/url] (Iron, Glass, Silver, Uranium, Gold, Titanium, Bluespace Crystal, and Diamond). These values will vary every 60 seconds, allowing each material to individually trend up or down, so you can make your own mindful investments.\nYou may buy materials through the Market's interface, delivering your order on the next cargo shipment.\nTo sell materials, insert stacks of the material into the Galactic Materials Market, which will give you a stock block [img width=32 height=32]res://assets/tg-wiki/images/Market_stock_block.png[/img]. You may send this through the Cargo Shuttle to finish your transference.",
+      "aliases": []
+    },
+    {
+      "heading": "Methods of Delivery",
+      "level": 2,
+      "anchor": "Methods_of_Delivery",
+      "text": "So the cargo shuttle has arrived? Now what? Well, you'll need to deliver everyone's orders, of course! Generally, there are three methods of doing so.",
+      "aliases": []
+    },
+    {
+      "heading": "Hand Delivery",
+      "level": 3,
+      "anchor": "Hand_Delivery",
+      "text": "Simply walk over and hand a department their order!",
+      "aliases": []
+    },
+    {
+      "heading": "Advantages",
+      "level": 4,
+      "anchor": "Advantages",
+      "text": "[ul]The most simple form of cargo delivery, almost impossible to mess up.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Disadvantages",
+      "level": 4,
+      "anchor": "Disadvantages",
+      "text": "[ul]Potentially leaving your department unmanned, which can leave the department vulnerable.\nAt best, you can only transport two crates at a time (via pulling one crate and pushing the other crate) unless you are utilizing the [url=gb:MODsuits#Loader_MODsuit]Cargo Modsuit[/url], which isn't available on all maps.\nYou'll be leaving the cargo crate in front of whatever department you're dropping the crate off at, which can result in it being stolen.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "MULEbot",
+      "level": 3,
+      "anchor": "MULEbot",
+      "text": "[b]Using a MULEbot:[/b]\nYou can control the MULEbot by clicking on it and unlocking its controls, but it's a lot easier and safer with the PDA.\n[ol type=1]Drag the crate you want to deliver next to the MULE.\nDrag the crate's sprite on top of MULE's sprite. It should load on.\nOpen your PDA.\nClick [i]Delivery Bot Control[/i].\nClick [i]Scan for Active Bots[/i].\nChoose your MULE.\nClick on [i]Destination: (set)[/i].\nChoose a destination and click OK.\nClick [i]Proceed[/i].[/ol]\nYour MULE should be on its way to the destination, with the default settings of also coming back home when the job is finished. Sometimes the MULEbot will make a funny sound when it encounters something in its way; this is the MULEbot nervously farting.\nIt's common for the Cargo Tech to, at the very least, [url=gb:Hacking#MULEbot]enable nonstandard cargo and speed the motor up[/url]. The MULE is one of your best tools as a Cargo Tech, and can make your life (and subsequently the lives of the rest of the crew) so much better.\nYou can also turn on an AI personality for the MULEbot using its controls panel. (Unlike other bots, the MULEbot does not have this setting enabled at roundstart.) This allows a [url=gb:Ghost]ghost[/url] to take control of the MULEbot and help you out.",
+      "aliases": [
+        "Mulebot"
+      ]
+    },
+    {
+      "heading": "Advantages",
+      "level": 4,
+      "anchor": "Advantages_2",
+      "text": "It is extremely simple to set up. Depending on the map, there are typically one or two MULEbots in the cargo bay at round start.",
+      "aliases": []
+    },
+    {
+      "heading": "Disadvantages",
+      "level": 4,
+      "anchor": "Disadvantages_2",
+      "text": "[ul]Slower than the delivery system.\nMULEbots can potentially get stuck in unintended places.\nMULEbots can be destroyed.\nMULEbots can have the crate they are carrying stolen.\nMULEbots can open almost any door, allowing crewmembers who don't have access to get into the department.[/ul]\n[img width=320 height=256]res://assets/tg-wiki/images/Metastation_Delivery_Office.webp[/img]\n[i][url=gb:MetaStation]MetaStation[/url] Delivery Office, which includes both a delivery system on the right, as well as a direct way to ship to departments to the south via the chutes with respective signs above each chute.[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "The Delivery System",
+      "level": 3,
+      "anchor": "The_Delivery_System",
+      "text": "In addition to MULEs and hand-deliveries, you can also make use of the disposals mailing system. Note that a break in the disposal piping could cause your package to be lost (this hardly ever happens), so this is not always the most secure ways to deliver something. You can wrap up a piece of paper and mail it the same way if you (or someone at the desk) wants to mail a letter.\n[ol type=1]Wrap your item/crate in packaging paper.\nUse the [img width=32 height=32]res://assets/tg-wiki/images/Cargo_Tagger.png[/img] destinations tagger to choose where to send it.\nTag the package.\nStick it on the conveyor and let the system handle it.[/ol]\n[b]Alternatively[/b] Metastation possesses a series of direct mail chutes that will deliver directly to departments without the need of packaging paper and being destination tagged inside its mail office.",
+      "aliases": []
+    },
+    {
+      "heading": "Advantages",
+      "level": 4,
+      "anchor": "Advantages_3",
+      "text": "[ul]The fastest way to deliver packages.\nTypically delivers the order into the department itself, which drastically reduces the chance of crewmembers stealing orders.\nAllows you to still stay in your department while still sending packages to departments, which can be extremely useful if you do not wish to leave your department.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Disadvantages",
+      "level": 4,
+      "anchor": "Disadvantages_3",
+      "text": "[ul]Untagged items, such as crates, wrapped crates, and wrapped items/packages will be treated as trash and sent to the trash disposal room. This can even result in the package being destroyed by the recycler if the conveyor is running!\nAny disruption to the station's piping (usually explosions, or construction projects attached to the pipe network) will result in packages shooting out of wherever a pipe was breached.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Exploration Drones",
+      "level": 2,
+      "anchor": "Exploration_Drones",
+      "text": "The Cargo has a [url=gb:Exploration Drones]exploration drone[/url] bay on every station, usually in the Cargo or near it in the maintenance.\nExploration drones can retrieve great loot from the exploration sites you send them to, which can give you a advantage or profit!\nSo, if you have nothing better to do, go on adventures with exploration drones!",
+      "aliases": []
+    },
+    {
+      "heading": "King of the Hill",
+      "level": 2,
+      "anchor": "King_of_the_Hill",
+      "text": "On occasion, Cargo can become a battleground between antagonists and security forces.\n[img width=32 height=32]res://assets/tg-wiki/images/Assistant.png[/img] [b][url=gb:Revolutionary]Revolutionaries[/url][/b]\n[ul]Security will, more likely than not, will begin to ship in as many loyalty implants, lasers, and armor as the budget can afford if there are believed to be revolutionaries. Once revolutionaries are confirmed, cargo is usually the first department to be mindshielded and fortified.\nRevolutionaries will likely want to destroy cargo to stop the shipment of mindshield implants, kill the [url=gb:Quartermaster]Quartermaster[/url], or even take over cargo to ship in weapons and armor for themselves to use![/ul]\n[img width=35 height=32]res://assets/tg-wiki/images/Cultist.png[/img] [b]Blood Cult[/b]\n[ul]While it is far less likely, Blood Cult may take an interest in capturing or disabling cargo. This is usually done to stop the shipment of mindshields and especially holy water, if the [url=gb:Chaplain]Chaplain[/url] is dead or if there wasn't one, to begin with.[/ul]\n[img width=32 height=32]res://assets/tg-wiki/images/Generic_nukesyndie.png[/img] [b][url=gb:Nuclear Operative]Nuclear Operatives[/url][/b]\n[ul]Nuclear Operatives may try to disable cargo in order to cut off any shipments of lasers or armor. In fact, cargo is often a point that Nuclear Operatives will strike first![/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Revenge of the Crates",
+      "level": 2,
+      "anchor": "Revenge_of_the_Crates",
+      "text": "If you're a [url=gb:Traitor]Traitor[/url], spawn a [url=gb:Emag]Cryptographic Sequencer[/url] and you'll have easy access to just about [url=gb:Supply crates]anything you want[/url] - but make sure to grab a lighter or welding tool and burn those ordering forms. Make sure the cargo manifests and emagged crates are sent back on the shuttle. A hacked autolathe can create .357 ammunition for traitor revolvers, handcuffs, and circular saws (powerful melee weapons). Be careful not to be caught ordering or making things you shouldn't be.\nEmagging the supply ordering console enables you to order [url=gb:Supply crates]cheap special ops crates[/url].\nRemember that the area around cargo is usually a high-traffic area, which can make doing illegal actions tricky or impossible. [url=gb:Security Officer#Assignments]In addition, there may be security officers who are stationed in cargo.[/url]",
+      "aliases": []
+    },
+    {
+      "heading": "Opening ID-locked Crates",
+      "level": 3,
+      "anchor": "Opening_ID-locked_Crates",
+      "text": "These can be opened with any of the following:\n[ul]The [url=gb:Supply crates]correct ID[/url].\nAn [url=gb:Emag#Cryptographic_Sequencer]Emag[/url].\nRepeated EMP blasts.\nDamage from a laser, shotgun, wielded fireaxe, chainsaw, or a thrown spear.\nEmitter beams.\nDragging the crate over [url=gb:Lavaland]lava[/url], with the help from a [url=gb:Shaft Miner]friendly miner[/url].\nA Kinetic Accelerator. Keep in mind that a Kinetic Accelerator does more damage in an unpressurized environment.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Tips",
+      "level": 2,
+      "anchor": "Tips",
+      "text": "[ul]There will usually be metal rods, metal sheets, and glass sheets in the auxiliary and primary tool storage areas. This can be a useful way to fill up the Autolathe at the start of the shift. If someone has already taken the materials, then some can either be ordered via the ordering console, or you can wait for the miners to bring up their mining hauls.[/ul]\n[ul]Make sure to send any and all crates that came on the cargo shuttle back to CentCom to increase the budget of cargo. Crates can also be found in maintenance, among other places. Other station items, like water/fuel tanks and stray materials, can be sold for credits.[/ul]\n[ul]Consider checking all the crates in cargo for items. There may be junk or even something valuable! It's probably going to be mostly trash, though.[/ul]\n[ul]When the shuttle arrives, activate the conveyor with the lever beside it. Consolidate the contents of the crates you ordered into one crate, leaving the manifests on the floor. Put what you ordered into one of the ID locked cargo tech lockers (lock them by clicking on them with your ID in your hand), to prevent trespassers being able to help themselves to it.[/ul]\n[ul]Once there is enough metal, consider building a [url=gb:Guide to construction#Conveyor_Belt]conveyor system[/url] to unload the cargo shuttle faster.[/ul]\n[ul]Similarly to packaged crates, you can use the destination tagger on mail to send it directly to a department.[/ul]\n[ul]If any crew members have created a bounty cube, make sure to place it in the shuttle. Delivering it fast enough will give extra credits to Cargo and the cube's creator. Check the radio for updates on new cubes or cubes that are close to passing the bonus time limit![/ul]\n[ul]Make sure no one else has any crates they want to load onto the shuttle by asking through Supply, then send back the shuttle.[/ul]\n[ul]Make sure to close the shutters on the shuttle before launching it. Otherwise, it will have all the air sucked out of it! This can even suck out packages, crates, and so on out of the shuttle while it's in transit![/ul]\n[ul]Alternatively, you can build [url=gb:Guide to construction#Plastic]plastic[/url] shutters, which will prevent the contents of the shuttle from being sucked out, even if the shutters are left open.[/ul]\n[ul]Remember, your job is to order supplies for people, so if you're called to your desk, make sure to answer. All cargo officers come equipped with a desk bell that crewmembers can ring.[/ul]\n[ul]If you're looking to make a lot of money as a cargo technician without doing bounties, throw bounty cubes inside the cargo shuttle [b]then[/b] scan them with your export scanner to receive a handling tip.[/ul]\n[ul][url=gb:Machines#Autolathe]Moving[/url] the [url=gb:Autolathe]Autolathe[/url] out into the lobby will typically drastically reduce the number of break-ins into cargo itself.[/ul]\n[ul]Order manifest can be incorrect sometimes. This can range from the contents not fully matching up with the manifest, such as in ingredient crates, to the crate being entirely empty! Deny these manifests with the DENIED stamp.\nIf you accidentally approve a wrong manifest, you can still deny the manifest by using the deny stamp. If you accidentally deny a correct manifest, you're screwed.[/ul]\n[ul]You can [url=gb:Hacking#Supply_Shuttle_Console]hack cargo consoles[/url] to unlock additional things to order.[/ul]\n[ul]You can order most base minerals, such as glass and iron via the cargo console in the event that mining is slow, robotics is building a ton of stuff, or if you or someone else needs a lot of materials for a construction project.[/ul]\n[ul]If you are looking for a large quick cash injection, you can dispense some plasma from the ORM and load it up on the shuttle. A stack of 50 plasma sheets typically nets 4,000 credits.[/ul]\n[ul]Alternatively, if you want some of those credits for yourself, you can use a package wrapper to wrap up the plasma, then scan it with a sales tagger to give yourself a cut of the credits. You can take upwards of 50% of the credits.[/ul]\n[ul]Mail for the crew doesn't come in on Sundays![/ul]",
+      "aliases": []
+    }
+  ]
+}

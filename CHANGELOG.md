@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins: View Variables' header links rename, rotate, hurt and tweak; View Tags lists tagged objects in its own window.
 - Admins: ASay, DSay, DeAdmin and `readmin`, Set Admin Notice, Stop All Playing Sounds and Reload Admins, as in tg.
 - Admins: tg's Admin Verb Panel lists the ported admin verbs by category and runs them; `admin-verb` runs any of them from the console.
+- Esc > Guidebook: the /tg/station wiki in game, searchable with Ctrl+K, with pages listing your controls, the maps and the settings.
 
 ### Changed
 

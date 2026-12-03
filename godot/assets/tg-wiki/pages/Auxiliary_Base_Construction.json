@@ -1,0 +1,27 @@
+{
+  "title": "Auxiliary Base Construction",
+  "foot": "From the /tg/station wiki: \"Auxiliary Base Construction\" (https://wiki.tgstation13.org/Auxiliary_Base_Construction). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][b]Supply Area[/b][/cell][cell][/cell][cell][img width=300 height=221]res://assets/tg-wiki/images/AuxBase.webp[/img]\n[b]Auxiliary Base Construction[/b][/cell][cell][/cell][cell]Where miners make a neat base[/cell][cell][/cell][cell][b]Obvious exits[/b][/cell][cell][url=gb:Arrivals]Arrivals[/url] south[/cell][cell][b]Purpose[/b][/cell][cell]Serve as a construction zone for a forward operating base[/cell][cell][b]Access level[/b][/cell][cell][/cell][cell][b]Noteworthy contents[/b][/cell][cell]Construction computer, materials, mining equipment[/cell][cell][b]Clearance[/b][/cell][cell][url=gb:Captain]Captain[/url], [url=gb:Quartermaster]Quartermaster[/url], [url=gb:Shaft Miner]Shaft Miners[/url][/cell][cell][b]Security level[/b][/cell][cell]Low[/cell][cell][b]Style[/b][/cell][cell]Trash outlet/post office[/cell][cell][b]Balance Requirements[/b][/cell][cell]No major balance requirements[/cell][cell][b]Other Notes[/b][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on /tg/station[/b][/cell][cell][/cell][/table]\nThe Auxiliary Base Construction area of the station allows someone to construct a new structure, or forward base, that can be sent down to the surface of Lavaland. This provides two benefits, it acts as a more robust forward operating base for Miners, and it can also allow for the mining shuttle to dock and land at the new auxiliary base, allowing for faster transportation of miners and equipment.",
+      "aliases": []
+    },
+    {
+      "heading": "Construction Time",
+      "level": 1,
+      "anchor": "Construction_Time",
+      "text": "Located near a station's arrivals, the Construction area for the Auxiliary base utilises a highly advance, remote controlled, RCD Drone that can allow a user to rapidly construct a base from scratch. This RCD Drone is fully equipped with an expanded supply of RCD matter charges, and is capable of quickly building a large suite of structures.\nThe RCD Drone can construct the following.\n[ul]Standard compliment of walls, airlocks and windows.\nUp to four 'fans', these fans prevent air from being sucked out into Lavaland from an open airlock. The fan should be placed after an airlock has been placed.\nUp to four defence turrets. These turrets will fend off local wildlife. They will only deal full damage if exposed to the outside pressure of Lavaland, and as such should be placed outside the base.[/ul]\nThe base also comes with the following unique equipment.\n[ul]Shuttle Dock - This, when activated, will allow the Mining Shuttle to land at the beacon anywhere on Lavaland. So long as it does not crash into the Aux Base.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Deployment",
+      "level": 1,
+      "anchor": "Deployment",
+      "text": "In order to deploy an Aux Base onto Lavaland a Miner first has to activate a Landing Beacon where they want it to land, this device is found inside any Miner Personal Locker. Once placed a warning will be sent to the station that a drop point has been deployed, and the base can be sent at any time.\nIn order to send the actual base, someone has to physically interact with the console at the center of the Aux Base, after a few moments this will launch the base down to the beacon.\nNote that an intrepid crew can launch multiple Auxiliary Bases, this can allow a crew to link up multiple buildings and create a large, and sprawling, Auxiliary Base.",
+      "aliases": []
+    }
+  ]
+}

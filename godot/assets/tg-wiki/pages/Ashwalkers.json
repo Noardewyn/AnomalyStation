@@ -1,0 +1,57 @@
+{
+  "title": "Ashwalkers",
+  "foot": "From the /tg/station wiki: \"Ashwalkers\" (https://wiki.tgstation13.org/Ashwalkers). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][img width=64 height=64]res://assets/tg-wiki/images/Ashwalker.png[/img]\n[b]Ashwalker[/b][/cell][cell][b]Access:[/b] N/A\n[b][url=gb:Terminology#Additional_Access]Additional Access[/url]:[/b] N/A\n[b]Difficulty:[/b] Hard\n[b]Supervisors:[/b] The Underground\n[b]Duties:[/b] Protect the Tendril, remove the intruders\n[b]Guides:[/b] This is the guide\n[b]Quote:[/b] [i]\"Allright, which one of you chucklefucksss releasssed the Legion?\"[/i][/cell][/table]\nYou are an ash walker, one among [url=gb:Lavaland]the plains[/url]. The land is bountiful of prey and sustenance, but foreign powers move to exploit your land. You must build up your tribe and expel these aliens from your home.\nYou are essentially a group of tribal Lizards who must [s]craft low tech weapons and armor[/s] pick up wepons from the ground and loot corpses to fight off the more technologically advanced, but fewer in number, Human (or Lizard or Plasmaman) invaders.",
+      "aliases": [
+        "Ash lizard"
+      ]
+    },
+    {
+      "heading": "For the Underground",
+      "level": 2,
+      "anchor": "For_the_Underground",
+      "text": "[table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Morph.png[/img]\n\u00A0[/cell][cell][b]Sir Badmin VI says:[/b]\n[i]\"[b]Please note that invading the station as an ash walker is very much in a grey area. If you're a shitter and scout out a path to the mining station, and go up to murderbone, you'll probably get bwoinked. Same goes for shitters who go up so they can intentionally be culted or rev-ed. At the same time, there is some leeway. If you've driven out all the miners from lavaland, and the tendril is secure and guarded, it's often acceptable to organize an invasion. Probably best to a-help first.\"[/b][/i][/cell][/table]\nYour base of operations is small and humble, its lifeblood: the ash walker nest, a tendril converted and tamed to rapidly grow Ash Walker eggs near instantly when fed. Whenever any dead biological corpse (Anything from Legion corpses to dead goliaths to miners) is brought next to the nest, it'll be consumed, its belongings and entrails scattered, and its blood used to feed the many eggs. Every pair of bodies sacrificed will produce a new egg, and with it the opportunity for a new member of the tribe.\nMost importantly, your tendril provides a healing function. Simply sleep on a tile adjacent to the tendril (the lava tiles) and it will carefully pull your body, dropping all your gear and you will respawn fully healed near it after approximately 40 seconds. Your name will stay the same and your memories intact. Additionally, if your fellow walker has been killed and still has a soul or is in crit, you can pull them to the tendril for full healing and revival.\nAlso inside the nest are two adorable little friends: Gubbuck and Guthen. These gutlunches are the tribe's cattle, and they are extremely precious. As the nest consumes corpses, it will spill gibs and organs everywhere; Gubbuck and Guthen will happily slurp these up, producing delicious, frothy milk to fill a bucket with and share with the tribe. You might need to give them a little kick to get them to eat; this is normal, gutlunches don't typically get hungry unless they need to patch themselves up. Alternatively, you can hold these fussy eaters over the food till they start eating. Also, the milk happens to be a [url=gb:Guide to chemistry#Saline-Glucose_Solution]Saline-glucose solution[/url], so it'll veeeery slowly heal those who drink it, and you can even use it as replacement blood in a pinch.\nOutside there are a few small building, one with basic equipment for combat and farming, the other holding more advanced items, some necessary for exploration, and loot your tribe collected from past raids. Around the area you'll find a bonfire that can smelt ores, and a small garden where you can grow mushrooms.\nThe village and nest must be protected at all costs, its destruction would spell doom for your tribe.",
+      "aliases": []
+    },
+    {
+      "heading": "Foreign Invaders",
+      "level": 2,
+      "anchor": "Foreign_Invaders",
+      "text": "These strange aliens clad in dark clothing have begun to invade your village. You must drive them off. They are armed with better weapons and armour, but they are few in numbers and are far away from home. Use your numbers to your advantage and you'll kill them easily.\nTheir weapons are [s]too complex and advanced for your kind to understand[/s] built for those with tiny, weak hands, and cannot accommodate the mighty, meaty mitts of an ashwalker. As such you cannot use them. Except the blasting spear they call the \"crusher.\" That is fair game.",
+      "aliases": []
+    },
+    {
+      "heading": "The Wildlife",
+      "level": 2,
+      "anchor": "The_Wildlife",
+      "text": "In order to grow and prosper you must find and hunt down the wildlife of this land, for sustenance, reproduction and resources. The main reason to hunt the wildlife is to acquire bones and sinew, these resources are critical in crafting the more advanced tribal gear on offer to you. Please note that animals can't see you while you're in the room containing the tendril, so you can hide there if something goes wrong.\n[ul]Legions: The easiest prey, their attacks deal low damage and they are weak to your spears. The greatest advantage of the legions are their souls and their host. The host can be returned and reborn as an Ash Walker, while their Souls can be used for healing, or implanted to make them last. These creatures sadly do not drop crafting materials.[/ul]\n[ul]Watchers: Deadly creatures, they should never be approached alone. Their freeze attacks will slow you in place while they rip you to shreds. Attack in numbers. Watchers drop the coveted sinew, which is a necessary component for crafting higher tier weapons and armour. They also drop a single piece of bone.[/ul]\n[ul]Goliaths: Powerful creatures, but easily kited and killed by a skilled warrior. Do not allow them to stick you in place, keep mobile and rapidly move in, hit them, then move back. These creatures are a good prize to kill and can be killed by a single warrior. They are a worthy prey as they drop two bones and a goliath plate upon death.[/ul]\n[ul]Megafauna: Don't. Just stop. You'll get annihilated and possibly lure the beast to your nest, killing everyone.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Tribal Equipment",
+      "level": 2,
+      "anchor": "Tribal_Equipment",
+      "text": "The following is a list of tribal equipment you can craft\n[table=3][cell][b]Item[/b][/cell][cell][b]Description[/b][/cell][cell][b]Material Needed[/b][/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Bdagger.png[/img]\nBone Dagger[/b][/cell][cell]A respectable and cheap weapon to craft, deals 15 damage.[/cell][cell]Bone: 2[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Bspear.png[/img]\nBone Spear[/b][/cell][cell]A powerful two handed weapon, deals 20 damage, 22 damage if thrown. Slightly armor piercing.[/cell][cell]Bone: 4\nSinew: 1[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Baxe.png[/img]\nBone Axe[/b][/cell][cell]The most powerful crafted weapon avaliable, also needed to do surgery, deals 23 damage when dual-wielded.[/cell][cell]Bone: 6\nSinew: 3[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Barmor.png[/img]\nBone Armor[/b][/cell][cell]Respectable armor, provides mediocre protection\nmelee = 35, bullet = 25, laser = 25, energy = 35, bomb = 25, fire = 50, acid = 50[/cell][cell]Bone: 6[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Talisman.png[/img]\nBone Talisman[/b][/cell][cell]Attached to bone armor, provides a small boost to base protection but a massive boost to bomb and biological protection. (Useless if worn as an accessory, as those don't provide protection)\nmelee = 5, bullet = 5, laser = 5, energy = 5, bomb = 20, fire = 0, acid = 25[/cell][cell]Bone: 2\nSinew: 1[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Bracer.png[/img]\nBone Bracer[/b][/cell][cell]Provides moderate protection to both arms of the wearer.\nmelee = 15, bullet = 25, laser = 15, energy = 15, bomb = 20, fire = 0, acid = 0[/cell][cell]Bone: 2\nSinew: 1[/cell][cell][b][img width=32 height=32]res://assets/tg-wiki/images/Shelmet.png[/img]\nSkull Helmet[/b][/cell][cell]Provides moderate protection to the wearers head.\nmelee = 35, bullet = 25, laser = 25, energy = 35, bomb = 25, fire = 50, acid = 50[/cell][cell]Bone: 4[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Your Starting Gear",
+      "level": 3,
+      "anchor": "Your_Starting_Gear",
+      "text": "[ul]You get a [url=gb:Syndicate Items#Fully_Loaded_Toolbox]Syndicate Toolbox[/url], useful if you want to take the fight to the mining base\nYou also happen to get a Rapid Construction Device (RCD), also handy for breaking into a place in a pinch.\nYou get an AI Combat Upgrade also. Firstly, this makes your tendril rather enticing for miners, as it gives the Station AI all the powers that a [url=gb:Guide to malfunction]Malfunctioning AI[/url] would have, without the whole plasma flooding and killing part of the equation. If you can somehow get an AI onto the station z-level which is subverted to you, and has a combat upgrade installed, fun things will happen.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Things to do",
+      "level": 2,
+      "anchor": "Things_to_do",
+      "text": "[ul]Forage local plant fauna. Construct a [url=gb:Guide to hydroponics#Wood_and_Drying_Racks]drying rack[/url] and smoke pipe to enjoy exotic mushrooms.\nLearn to fish. Construct a [url=gb:Fishing]fishing rod[/url] with equipment and test your skills fishing in the water pool, lava, and chasms.\nBecome a carpenter or mason. By growing tower caps or digging to make sandstone blocks, you can craft a large amount of equipment and structures.\nExperiment with chemistry. Craft a [url=gb:Ashwalkers#Mortar]mortar[/url] and [url=gb:Ashwalkers#Pestle]pestle[/url] for [url=gb:Guide to Ghetto Chemistry]ghetto[/url] grinding.\nPractice your ranching skills. Gutlunchers can be breed and fed to increase health, speed, and damage.[/ul]",
+      "aliases": []
+    }
+  ]
+}

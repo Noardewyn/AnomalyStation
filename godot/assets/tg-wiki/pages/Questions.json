@@ -1,0 +1,97 @@
+{
+  "title": "Questions",
+  "foot": "From the /tg/station wiki: \"Questions\" (https://wiki.tgstation13.org/Questions). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "Jobs",
+      "level": 2,
+      "anchor": "Jobs",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Command",
+      "level": 3,
+      "anchor": "Command",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell]If the captain is missing who will be the acting captain?[/cell][cell]The order of succession goes as follows:\n1.Head of Personal\n2. Research Director\n3.Chief Engineer\n4.Chief Medical Officer\n5.Head of Security\n6.Quartermaster[/cell][cell]March 9, 2023[/cell][cell]Hoolny[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Engineering",
+      "level": 3,
+      "anchor": "Engineering",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Medical",
+      "level": 3,
+      "anchor": "Medical",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Science",
+      "level": 3,
+      "anchor": "Science",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Security",
+      "level": 3,
+      "anchor": "Security",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell]How do you help prevent getting outplayed as sec?[/cell][cell]Bind your \"equip from bag\" or \"equip from belt\" to an easily reachable key (like R). Quickdraw your baton with this key and only pull it out right before you use it. This prevents you from getting disarmed before you reach your target.\nDo not chase people into maints without help or knowing what you are doing. The darkness obscures slips that have been placed (water puddles, soaps) and the narrow corridor funnels you into a predictable path. You are also unable to dodge incoming projectiles.[/cell][cell]March 8, 2023[/cell][cell]maskenary[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Service",
+      "level": 3,
+      "anchor": "Service",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Supply",
+      "level": 3,
+      "anchor": "Supply",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Mechanics",
+      "level": 2,
+      "anchor": "Mechanics",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Combat",
+      "level": 3,
+      "anchor": "Combat",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell]How do you throw bodies?[/cell][cell][img width=45 height=21]res://assets/tg-wiki/images/PULL.png[/img]\nsomeone twice and set it to [img width=45 height=21]res://assets/tg-wiki/images/THROW.png[/img] clicking on the screen will cause the body to be thrown[/cell][cell]March 7, 2023[/cell][cell]Hoolny[/cell][cell]How to cuff people without a baton?[/cell][cell]Combo: KNOCKDOWN (ex. shove against wall, slip, heretic grasp) > Shove > Begin cuffing > Grab > Grab (upgrade to aggressive). There is a chance for the enemy to resist out of the second grab before cuffing completes.[/cell][cell]March 8, 2023[/cell][cell]maskenary[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Construction",
+      "level": 3,
+      "anchor": "Construction",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell]How do you Deconstruct a Reinforced Wall?[/cell][cell][ol type=1][b]Wirecutters[/b] to cut the outer grille.\n[b]Screwdriver[/b] to remove the support lines.\n[b]Welding Tool[/b] through the metal cover.\n[b]Crowbar[/b] to pry off the cover.\n[b]Wrench[/b] to loosen the support rods.\n[b]Welding Tool[/b] through the support rods.\n[b]Crowbar[/b] to pry off the outer sheath.\n[b]Screwdriver[/b] to unsecure the support struts.\n[b]Wirecutters[/b] to remove the support struts.\n[b]Wrench[/b] to unsecure the girder.\n[b]Screwdriver[/b] to disassemble it.[/ol][/cell][cell]March 7, 2023[/cell][cell]Hoolny[/cell][cell]How do you Deconstruct a Reinforced Window?[/cell][cell][ol type=1][b]Welder[/b] to heat one way screws (15 seconds, right click)\n[b]Screwdriver[/b] to unscrew one way screws (5 seconds, must be done within 30 seconds of step 1, right click)\n[b]Crowbar[/b] to pop out panel (4 seconds, right click)\n[b]Wirecutters[/b] to cut connecting bars (2 seconds, right click)\n[b]Wrench[/b] to unbolt frame (4 seconds, right click)[/ol][/cell][cell]March 7, 2023[/cell][cell]Hoolny[/cell][cell]How do you Make a Hidden Door?[/cell][cell][ol type=1]Stand where you want the door.\nClick the [b]metal[/b] in your hand to open the construction panel.\nChoose 'Build wall girder' from the list.\nUse a [b]wrench[/b] on the girder and wait a few seconds for it to dislodge.\nUse the remaining 2 sheets of [b]metal[/b], or [b]any material[/b], on the girder.[/ol][/cell][cell]March 7, 2023[/cell][cell]Hoolny[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Communications",
+      "level": 3,
+      "anchor": "Communications",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell]What is the [lb]Common] frequency for station-side radio?[/cell][cell]145.9 kHz[/cell][cell]March 7, 2023[/cell][cell]Hoolny[/cell][cell]What is the [lb]AI private] frequency for station-side radio?[/cell][cell]144.7 kHz[/cell][cell]March 7, 2023[/cell][cell]Hoolny[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Healing",
+      "level": 3,
+      "anchor": "Healing",
+      "text": "[table=4][cell][b]Question[/b][/cell][cell][b]Answer[/b][/cell][cell][b]Date[/b][/cell][cell][b]Player[/b][/cell][cell]How do I reattach a limb?[/cell][cell][b]Prosthetic Replacement[/b]\nStep 0: [b]Acquire[/b] the required limb.\nStep 1: [b]Drapes[/b] target the missing body part\nStep 1: \u00A0[b]Scalpel[/b]: make an incision.\nStep 2: \u00A0[b]Retractor[/b]: retract the skin.\nStep 3: \u00A0[b]Hemostat[/b]: clamp bleeders.\nStep 4: [b]Limb/Cyborg limb[/b]: replace the limb.[/cell][cell]March 8, 2023[/cell][cell]Hoolny[/cell][cell]How much damage can someone have to be revived?[/cell][cell]Below 180 [b]Brute[/b] and 180 [b]Burn[/b], [b]Suffocation[/b] and [b]Toxin[/b] do not affect revivability[/cell][cell]March 7, 2023[/cell][cell]Hoolny[/cell][cell]What's the best way to remove chemicals inside someone?[/cell][cell]5u potassium and 5u water separate, together they do a mild explosion removing the reagents inside someone[/cell][cell]March 11, 2023[/cell][cell]Hoolny[/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "title": "Random events",
+  "foot": "From the /tg/station wiki: \"Random events\" (https://wiki.tgstation13.org/Random_events). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "These are random events that occur during a game regardless of gamemode. They have a relatively low chance of occurring, and are often (but not always) accompanied by a broadcasted message from CentCom. Some may only occur after so much time has elapsed during a round, or a certain number of players are present in the game.",
+      "aliases": [
+        "Random event",
+        "Wormhole"
+      ]
+    },
+    {
+      "heading": "Events",
+      "level": 1,
+      "anchor": "Events",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Anomalies",
+      "level": 2,
+      "anchor": "Anomalies",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Varies\n[i][b]\"<Anomaly type> detected on long range scanners. Expected location: <area name>.\"[/b][/i]\nA random type of anomaly spawns in a random location on the station! These tend to cause bad things if left alone. So hop to it! To neutralize an anomaly, grab an analyzer from a toolbox and a remote signaling device. Scan the anomaly with the analyzer, then send the signal with the frequency shown! This will neutralize the anomaly and leave behind a core, a relatively valuable item to science.\nThe anomalies will move around, so a bit of hunting may be necessary if it happens to stray from its location.\n[b]Types of anomalies[/b]\n[ul][b]Unstable bluespace anomaly[/b] (Rare)\n[ul]If left unchecked, it will eventually detonate, warping every object in the area into a random location. Virology may end up in space! Tech storage may suddenly appear in the security wing![/ul]\n[b]Localized hyper-energetic flux wave[/b] (Very common, 10 players minimum)\n[ul]If left alone, it will eventually erupt in a violent explosion.[/ul]\n[b]Pyroclastic anomaly[/b] (Very common)\n[ul]Creates plasma fires![/ul]\n[b]Gravitational anomaly[/b] (Very common)\n[ul]Pulls and flings objects everywhere nearby.[/ul]\n[b]Localized high-intensity vortex anomaly[/b] (Rare, 20 players minimum)\n[ul]The rarest of the bunch. Consumes objects and creates hull breaches. Nasty![/ul]\n[b]Hallucination anomaly[/b]\n[ul]Causes anyone nearby to hallucinate vividly.[/ul]\n[b]Bioscrambler anomaly[/b]\n[ul]Randomly swaps your limbs and organs with those of other species. Will not disappear on its own, and will instead continue pulsating until it is neutralized.[/ul]\n[b]Ectoplasmic anomaly[/b] (Rare)\n[ul]This event increases in power as more observers (dead players) orbit it. If only a few are orbiting the anomaly, it might only end up making a mess of the surrounding area or begin to haunt nearby objects. You can estimate how \"powerful\" one of these anomalies will be by examining it.\nIf a majority of ghosts are orbiting the anomaly, it will summon a spooky ghost portal and spawn those players back into the world as (hostile) vengeful spirits. If you see one of these portals, you can destroy it and send them packing back to the realm of the dead!\nPlayers orbiting the anomaly can control the direction it moves in by speaking directional commands into deadchat.[/ul][/ul]",
+      "aliases": [
+        "Anomalies",
+        "Anomaly"
+      ]
+    },
+    {
+      "heading": "Aurora Caelus",
+      "level": 2,
+      "anchor": "Aurora_Caelus",
+      "text": "Minimum round time: 5 minutes\nChance of occurrence: Overwhelmingly Low\n[i][b]\"<Station Name>: A harmless cloud of ions is approaching your station, and will exhaust their energy battering the hull. Nanotrasen has approved a short break for all employees to relax and observe this very rare event. During this time, starlight will be bright but gentle, shifting between quiet green and blue colors. Any staff who would like to view these lights for themselves may proceed to the area nearest to them with viewing ports to open space. We hope you enjoy the lights.\"[/b][/i]\nThe space around the hull glows with varying shades of green and blue as the ions batter themselves against the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Brand Intelligence",
+      "level": 2,
+      "anchor": "Brand_Intelligence",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 15\nChance of occurrence: Low\n[i][b]\"Rampant brand intelligence has been detected aboard <station name>. Please inspect any <machine brand> brand vendors for aggressive marketing tactics, and reboot them if necessary.\"[/b][/i]\nOne of the machine type specified in the CentCom notice has become sentient! If not stopped, it will begin to spread a virus to all other vending machines, causing them to animate and attack anything in sight!\nThe origin machine can be any of the vending machines in the station, from the soda machine in escape to the cigarette dispenser in the captain's office. It will shout aggressive speech at anyone nearby and launch products at anything in sight. To stop it and prevent it from infecting any other vendors, it must be either [url=gb:Machines#Vendor]deconstructed[/url] or its [url=gb:Hacking]wires all cut[/url], or just simply screwdriver the panel open and flick the speaker switch to off.",
+      "aliases": []
+    },
+    {
+      "heading": "Bureaucratic Error",
+      "level": 2,
+      "anchor": "Bureaucratic_Error",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Low\n[i][b]\"A recent bureaucratic error in the Organic Resources Department may result in personnel shortages in some departments and redundant staffing in others.\"[/b][/i]\nRandomly sets the overflow role (the infinite slot one, default is Assistant) to any job in the game. You might end up wading in [url=gb:Warden]Wardens[/url] or drowning in [url=gb:Clown]Clowns[/url]",
+      "aliases": []
+    },
+    {
+      "heading": "Camera Failure",
+      "level": 2,
+      "anchor": "Camera_Failure",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Extremely High\nOne or two random cameras around the station will be deactivated.",
+      "aliases": []
+    },
+    {
+      "heading": "Carp Migration",
+      "level": 2,
+      "anchor": "Carp_Migration",
+      "text": "Minimum round time: 10 minutes\nMinimum players: 12\nChance of occurrence: Above average\n[i][b]\"Unknown biological entities have been detected near <station name>, please stand-by.\"[/b][/i]\n[url=gb:Critters#Hostile]Space carp[/url] spawn around the station, with a migratory path that takes them directly through the station. Take care and have a good weapon handy when heading out into space, or if a carp has teleported into your workplace. Remember to watch yourself when around windows!",
+      "aliases": []
+    },
+    {
+      "heading": "Chasmic Earthquake",
+      "level": 2,
+      "anchor": "Chasmic_Earthquake",
+      "text": "Minimum round time: 35 minutes\nMinimum players: 20\nChance of occurrence: Below average\n[i][b]\"Planetary monitoring systems indicate a devastating seismic event in the near future.\"[/b][/i]\nA violent earthquake shakes the entire planet. Eventually, it will tear a large chasm in the structure of the station. If you see the floor tiles shaking, move out of the way unless you want to take a nasty fall!\nThis event can only occur on terrestrial maps, such as Icebox.",
+      "aliases": []
+    },
+    {
+      "heading": "Clogged Vents",
+      "level": 2,
+      "anchor": "Clogged_Vents",
+      "text": "Minimum players: 5\nChance of occurrence: High\n[i][b]\"<severity> biological obstruction detected in the ventilation network. Blockage is believed to be in <area>.\"[/b][/i]\nOne of the station scrubbers will clog and begin pumping out creatures. These creatures are usually harmless, but there is a chance something truly nasty or bizarre might start crawling out instead. You can unclog a vent and stop the creatures with a plunger.",
+      "aliases": []
+    },
+    {
+      "heading": "Communications Blackout",
+      "level": 2,
+      "anchor": "Communications_Blackout",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Very High\n[i][b]\"Ionospheric anomalies dete'fZ\\\\kg5_0-BZZZZZT\"[/b][/i]\nTelecommunications goes down temporarily. The crew isn't often alerted of this, but the AI always is. Sometimes confused due to crew incompetence with the Ion Storm, detailed below.",
+      "aliases": []
+    },
+    {
+      "heading": "Disease Outbreak: Advanced",
+      "level": 2,
+      "anchor": "Disease_Outbreak:_Advanced",
+      "text": "Minimum round time: 15 minutes\nMinimum players: 35\nChance of occurrence: Above average\n[i][b]\"Confirmed outbreak of level 7 viral biohazard aboard <station name>. All personnel must contain the outbreak.\"[/b][/i]\nGet your asses in gear, medbay! A virus has somehow made it aboard the station.\nThese viruses are randomly generated, and the longer the round has gone on, the worse the virus!\nDue to the similar CentCom alert, expect many confused/dumb crewmen to fill communications with cries of \"WHERE'S THE BLOB?\" or \"LYNCH VIRO.\"",
+      "aliases": []
+    },
+    {
+      "heading": "Disease Outbreak: Classic",
+      "level": 2,
+      "anchor": "Disease_Outbreak:_Classic",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 10\nChance of occurrence: Low\nA variant of the Disease Outbreak event that uses pre-fabricated diseases over random ones.\nCould be the common cold, could be the confusing space retrovirus, could be the crippling brainrot, or maybe just regular old Tuberculosis.",
+      "aliases": []
+    },
+    {
+      "heading": "Electrical Storm",
+      "level": 2,
+      "anchor": "Electrical_Storm",
+      "text": "Minimum round time: 10 minutes\nMinimum players: 5\nChance of occurrence: Above Average\n[i][b]\"An electrical storm has been detected in your area, please repair potential electronic overloads.\"[/b][/i]\nA bunch of lights short out in a general area on the station. Annoying at best, but at least it gives the janitor something to do other than mop blood trails.",
+      "aliases": []
+    },
+    {
+      "heading": "Fake Virus",
+      "level": 2,
+      "anchor": "Fake_Virus",
+      "text": "Chance of occurrence: Above Average\nOne to three random crewmembers will start experiencing random virus symptoms, such as a headache, coughing, or sneezing. These symptoms will gradually increase in frequency and become more severe over the course of three minutes, after which the symptoms will vanish. A [url=gb:Medical items#Health_Analyzer]Health Analyzer[/url] should clear the misconception up. In addition, shortly after the first one to three crewmembers are afflicted, another one to five other random crewmembers will cough, sneeze, or feel lightheaded exactly once.",
+      "aliases": []
+    },
+    {
+      "heading": "False Alarm",
+      "level": 2,
+      "anchor": "False_Alarm",
+      "text": "Minimum round time: 20 Minutes\nChance of occurrence: Above Average\nPlays a false alarm message for about any other event. Fun with meteors.",
+      "aliases": []
+    },
+    {
+      "heading": "Greytide Virus",
+      "level": 2,
+      "anchor": "Greytide_Virus",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 5\nChance of occurrence: Average\n[i][b]\"Gr3y.T1d3 virus detected in <station name> imprisonment subroutines. Recommend station AI involvement.\"[/b][/i]\nAll of the doors in a specific department or multiple departments become bolted open. The [url=gb:AI]AI[/url] or [url=gb:Cyborg] cyborgs[/url] can fix this quickly, but hacking will do in a pinch.",
+      "aliases": []
+    },
+    {
+      "heading": "Grid Check",
+      "level": 2,
+      "anchor": "Grid_Check",
+      "text": "Minimum round time: 20 Minutes\nChance of occurrence: Average\n[i][b]\"Abnormal activity detected in station name's powernet. As a precautionary measure, the station's power will be shut off for an indeterminate duration.\"[/b][/i]\nShuts down all APCs stationwide for 30 to 120 seconds, with the exception of Engineering. Usually leads to stationwide looting once Assistants crowbar open airlocks.\nCan be fixed early by hitting the APC's \"Reset\" button.",
+      "aliases": []
+    },
+    {
+      "heading": "Immovable Rod",
+      "level": 2,
+      "anchor": "Immovable_Rod",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 15\nChance of occurrence: Average\n[i][b]\"What the fuck was that?!\"[/b][/i]\nSomething of a humorous physics joke, an immovable rod will travel through the station in a straight line causing reasonable amounts of damage to the structure and killing anybody unfortunate to be in its path. They take some time to travel through the station, make an immense amount of noise, and as such are avoidable to players with quick reflexes. They will often open up secure areas, resulting in looting. If an Immovable Rod's path includes the arrivals shuttle, or any of the escape pods, you will find out what happens when an unstoppable force meets an immovable object.",
+      "aliases": []
+    },
+    {
+      "heading": "Ion Storm",
+      "level": 2,
+      "anchor": "Ion_Storm",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 2, with at least one [url=gb:AI]AI[/url] existing\nChance of occurrence: Above Average\n[i][b]\"Ion storm detected near the station. Please check all AI-controlled equipment for errors.\"[/b][/i]\nAll AIs aboard the station are uploaded with a random, glitched law! These new laws have random symbols for numbers, and thus are listed as the highest priority laws. New AI laws can range from bizarre and humorous to outright dangerous. A few examples include \"CARGO REQUIRES THE STATION'S UNDERWEAR,\" \"THE STATION IS HAPPIER WITHOUT VIPERS,\" and \"JOHN SMITH IS A XENO.\" This sometimes results in someone having to reset the AI.\nIon storms can also cause the order of laws to be rearranged. Have fun with an AI that doesn't have \"you may not harm a human\" as priority #1!\nEven better, Ion storms can sometimes replace laws or even whole lawsets.",
+      "aliases": [
+        "Ion storm"
+      ]
+    },
+    {
+      "heading": "Market Crash",
+      "level": 2,
+      "anchor": "Market_Crash",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Average\n[i][b]\"Due to [lb]reason], prices for on-station vendors will be increased for a short period.\"[/b][/i]\nVending machine prices become extremely expensive for a short duration. Not to be confused with the [url=gb:Syndicate Items#Protocol_Crab-17_Phone]SpaceCoin market crash[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Mass Hallucination",
+      "level": 2,
+      "anchor": "Mass_Hallucination",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Average\nEveryone shares a hallucination! Doesn't even have a CentCom notice. Might result in mass panic due to an imaginary delta alert notice.",
+      "aliases": []
+    },
+    {
+      "heading": "Meteor Wave",
+      "level": 2,
+      "anchor": "Meteor_Wave",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 15/25/25 (Normal/Threatening/Catastrophic)\nChance of occurrence: Below Average\n[i][b]\"Meteors have been detected on collision course with the station.\"[/b][/i]\nMeteors begin to spawn on the outer edges of the map, hurling across space! These are capable of dealing heavy damage, if not instantly annihilating anything they collide with. Capable of even releasing the singularity with a few bad hits!",
+      "aliases": []
+    },
+    {
+      "heading": "Meateor Wave",
+      "level": 2,
+      "anchor": "Meateor_Wave",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Very Low\n[i][b]\"Meaty ores have been detected on collision course with the station.\"[/b][/i]\nLike meteors, but with meat and gibs instead of minerals.",
+      "aliases": []
+    },
+    {
+      "heading": "Mice Migration",
+      "level": 2,
+      "anchor": "Mice_Migration",
+      "text": "Minimum round time: 20 Minutes\nChance of occurrence: Average\n[i][b]\"Migration Alert.\"[/b][/i]\nSpawns a bunch of cable-chewing mice all over the station's maintenance tunnels. It's a good idea to send in Engineers/cats/snakes/lizardpeople.",
+      "aliases": []
+    },
+    {
+      "heading": "Obsession Awakening",
+      "level": 2,
+      "anchor": "Obsession_Awakening",
+      "text": "Minimum round time: 20 Minutes\nMinimum players: 20\nChance of occurrence: Average\nA random crewmember is overcome by psychotic delusions, and develops an [url=gb:Obsessed]obsession[/url] with someone!",
+      "aliases": []
+    },
+    {
+      "heading": "Portal Storm",
+      "level": 2,
+      "anchor": "Portal_Storm",
+      "text": "Minimum round time: 30 minutes\nMinimum players: 15\nChance of occurrence: Very Low\n[i][b]\"Massive bluespace anomaly detected en route to <station name>. Brace for impact.\"[/b][/i]\nA bunch of green portals start appearing on the station, spawning syndicate shocktroops.",
+      "aliases": []
+    },
+    {
+      "heading": "Processor Overload",
+      "level": 2,
+      "anchor": "Processor_Overload",
+      "text": "Minimum round time: 20 Minutes\nMinimum players: 20\nChance of occurrence: Above average\n[i][b]\"Exospheric bubble inbound. Processor overload is likely. Please contact you*%xp25)`6cq-BZZT\"[/b][/i]\nBlows up telecommunication processors and causes Engineers to despair as none of them know how to fix tcomms.",
+      "aliases": []
+    },
+    {
+      "heading": "Radiation Leak",
+      "level": 2,
+      "anchor": "Radiation_Leak",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Above Average\n[i][b]\"A radiation leak happens somewhere on the station, emanating radiation around a machine in the area. Engineering can stop the leak by using certain tools on it.\"[/b][/i]\nA random machine in a random department will begin emitting deadly radiation. The radiation can be stopped by using the correct tool on the machinery, which you can determine by examining it.",
+      "aliases": []
+    },
+    {
+      "heading": "Radiation Storm",
+      "level": 2,
+      "anchor": "Radiation_Storm",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Average\n[i][b]\"High levels of radiation detected near the station. Maintenance is best shielded from radiation.\"[/b][/i]\nEveryone caught outside of protected zones is subject to a hefty dose of radiation. If you're particularly unlucky, you might get a bad mutation, or an extra strong radiation pulse. If you're lucky, you might get a genetic power!",
+      "aliases": []
+    },
+    {
+      "heading": "Random Heart Attack",
+      "level": 2,
+      "anchor": "Random_Heart_Attack",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 40\nChance of occurrence: High\nUnlucky spessmen get heart disease, which if it reaches stage 5, causes a heart attack. The only permanent cure for heart disease is surgery, albeit corazone can help stop the progression of heart disease. Using gym equipment will grant a hidden exercise buff that prevents heart disease for 20 minutes.",
+      "aliases": []
+    },
+    {
+      "heading": "Random Human-level Intelligence",
+      "level": 2,
+      "anchor": "Random_Human-level_Intelligence",
+      "text": "Minimum round time: 20 Minutes\nChance of occurrence: Average\n[i][b]\"Based on [lb]data], we believe that one of the station's [lb]pets] has developed [lb]random] level intelligence, and the ability to communicate.\"[/b][/i]\nGrants a ghost control over one of the station's simple animals/robots.",
+      "aliases": []
+    },
+    {
+      "heading": "Sandstorm",
+      "level": 2,
+      "anchor": "Sandstorm",
+      "text": "Minimum round time: 35 minutes\nMinimum players: 35\nChance of occurrence: Average\n[i][b]\"A large wave of space dust is approaching from the [lb]start_side_text] side of the station. Impact is expected in the next two minutes. All employees are encouraged to assist in repairs and damage mitigation if possible.\"[/b][/i]\nWaves of space dust batter a single side of the station for a while. Seriously damages windows, walls, and anything outside of the station in its path.",
+      "aliases": []
+    },
+    {
+      "heading": "Scrubber Overflow",
+      "level": 2,
+      "anchor": "Scrubber_Overflow",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 10\nChance of occurrence: Average\n[i][b]\"The scrubbers network is experiencing a backpressure surge. Some ejection of contents may occur.\"[/b][/i]\nAll of the station's scrubbers begin to eject various colors of slippery foam, filled with different chemicals that range from humorous to annoying to dangerous. This generally tends to make moving around in most areas slow and annoying. Foam doesn't go on tables; climb up onto one if you want to avoid filling your body with goop and gunk.",
+      "aliases": []
+    },
+    {
+      "heading": "Shuttle Catastrophe",
+      "level": 2,
+      "anchor": "Shuttle_Catastrophe",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Average\n[i][b]\"Your emergency shuttle had its shuttle inspector put the shuttle in reverse instead of park, causing the shuttle to crash into the hangar.\"[/b][/i]\nA disaster has unfolded while [url=gb:Central Command]Centcom[/url] was preparing your [url=gb:Escape Shuttle]emergency shuttle[/url]. The original/purchased emergency shuttle design will be swapped out with a random, different one.",
+      "aliases": []
+    },
+    {
+      "heading": "Shuttle Insurance",
+      "level": 2,
+      "anchor": "Shuttle_Insurance",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Average\n[i][b]\"Incoming subspace communication. Secure channel opened at all communication consoles.\"[/b][/i]\n...Fortunately, you can purchase insurance to prevent that from happening. If a shuttle catastrophe does occur, and you happened to have insurance, the station budget gets a bonus. Sweet!",
+      "aliases": []
+    },
+    {
+      "heading": "Shuttle Loan",
+      "level": 2,
+      "anchor": "Shuttle_Loan",
+      "text": "Minimum round time: 7 Minutes\nChance of occurrence: Average\nCentCom takes control of the Supply Shuttle and recalls it for some purpose they state in the announcement.\nCargo Bay can decide whether they want to loan the Supply Shuttle to CentCom for 5 minutes through the [url=gb:Computers#Supply_Shuttle_Console]Supply Shuttle Console[/url]. The station receives a nice sum of bonus cargo points, in exchange for the following...\n[ul][i][b]\"The syndicate are trying to infiltrate your station. If you let them hijack your shuttle, you'll save us a headache.\"[/b][/i]\n[ul]A number of syndicate mobs come aboard the supply shuttle when it next comes. Have security arm up to take them out and safely confiscate any weapons they bring with them.[/ul]\n[i][b]\"A group of angry russians want to have a party, can you send them your cargo shuttle then make them disappear?\"[/b][/i]\n[ul]A number of armed and angry Russians, plus a bear or two come with the next supply shuttle. Kill them for some sweet duds![/ul]\n[i][b]\"The Spider Clan has sent us a mysterious gift, can we ship it to you to see what's inside?\"[/b][/i]\n[ul]The next supply shuttle comes loaded with giant spiders, nasty![/ul]\n[i][b]\"Your station has been chosen for an epidemiological research project. Send us your cargo shuttle to receive your research samples.\"[/b][/i]\n[ul]The next shuttle comes with human corpses ridden with various viruses, to be used for the benefit of science or [url=gb:Traitor]traitoring[/url]. May also include virus culture bottles.[/ul]\n[i][b]\"Seems we've ordered doubles of our department resupply packages this month. Can we send them to you?\"[/b][/i]\n[ul]The next shuttle comes loaded with a variety of free goodies. Sweet! (Does not include extra points. Dang.)[/ul]\n[i][b]\"It looks like a neighbouring station accidentally delivered their pizza to you instead.\"[/b][/i]\n[ul]You get a bunch of free pizzas! May or may not include [url=gb:Syndicate Items]a pizza bomb[/url].[/ul]\n[i][b]\"One of our freighters carrying a bee shipment has been attacked by eco-terrorists. Can you clean up the mess for us?\"[/b][/i]\n[ul]The next shuttle arrives containing some beekeeping gear, and some bees. Bee careful![/ul]\n[i][b]\"We have discovered an active Syndicate bomb near our VIP shuttle's fuel lines. If you feel up to the task, we will pay you for defusing it.\"[/b][/i]\n[ul]The shuttle arrives with a LIVE SYNDICATE BOMB on it. You get a huge sum of credits for accepting it, but is it really worth the risk?[/ul]\n[i][b]\"A neighboring station needs some help handling some paperwork. Could you help process it for us?\"[/b][/i]\n[ul]The station gets a bunch of paperwork, addressed to the various heads of staff. Make sure they stamp them and send them back to Central Command through cargo![/ul][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Space Dust",
+      "level": 2,
+      "anchor": "Space_Dust",
+      "text": "Minimum round time: None\nChance of occurrence: Overwhelmingly High\nSpawns some high-speed space dust that can break grilles or windows on the edge of the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Space Dust (Major)",
+      "level": 2,
+      "anchor": "Space_Dust_(Major)",
+      "text": "Minimum round time: 15 minutes\nChance of occurrence: Above Average\n[i][b]\"A neighbouring station is throwing rocks at you. Perhaps they've grown tired of your messages.\"[/b][/i]\nSpawns a few waves of space dust. Will cause damage to the hull/windows.",
+      "aliases": []
+    },
+    {
+      "heading": "Space Vines",
+      "level": 2,
+      "anchor": "Space_Vines",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 10\nChance of occurrence: Above Average\nA plant which spreads extremely rapidly around the station. Space vines will grow thicker with time, first getting thick enough to block vision, then capable of entangling people. You can resist entanglement, but it is safer to avoid the vines. Airlocks, fire doors and windows will stop their growth until someone opens them. If in an open area, the vines will continue to expand until they engulf every space not blocked off!\nTo fight the vines:\n[ul]Drag a goat, either Pete or one ordered from cargo into the vines. It'll eat any vine it passes into, and even quickly consume them on its own so long as there's any nearby.\nA scythe from a weed control crate is effective.\nPlant-b-gone spray from botany and weedkiller grenades from cargo are also good options.\nFire will also kill vines dead. Not recommended, as it will also kill anyone unfortunate to be caught around it.[/ul]",
+      "aliases": [
+        "Space Vines"
+      ]
+    },
+    {
+      "heading": "Spontaneous Brain Trauma",
+      "level": 2,
+      "anchor": "Spontaneous_Brain_Trauma",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 5\nChance of occurrence: High\nSometimes your brain goes a little wrong.\nAs a wise man once said: \"Didn't make sense not to live for fun, Your brain gets smart, but your head gets dumb\"",
+      "aliases": []
+    },
+    {
+      "heading": "Stray Cargo Pod",
+      "level": 2,
+      "anchor": "Stray_Cargo_Pod",
+      "text": "Minimum round time: 10 minutes\nChance of occurrence: High\n[i][b]\"Stray cargo pod detected on long-range scanners. Expected location of impact: [lb]impact_area.name].\"[/b][/i]\nA pod containing a random [url=gb:Supply crates]cargo supply pack[/url] lands in a random part of the station. Contraband included!",
+      "aliases": []
+    },
+    {
+      "heading": "Stray Syndicate Cargo Pod",
+      "level": 2,
+      "anchor": "Stray_Syndicate_Cargo_Pod",
+      "text": "Minimum round time: 30 minutes\nChance of occurrence: Low\n[i][b]\"Stray cargo pod detected on long-range scanners. Expected location of impact: [lb]impact_area.name].\"[/b][/i]\nA pod containing a crate loaded with 30 telecrystals worth of [url=gb:Syndicate Items]Syndicate Items[/url] lands in a random part of the station. A blast from the past.",
+      "aliases": []
+    },
+    {
+      "heading": "Stray Meteor",
+      "level": 2,
+      "anchor": "Stray_Meteor",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 15\nChance of occurrence: Above Average\n[i][b]\"Our <meteor> sensors have detected an incoming signature approaching <station_name>. Please brace for impact.\"[/b][/i]\nA single, random type of meteor flies in the direction of the station. Impact is not guaranteed.",
+      "aliases": []
+    },
+    {
+      "heading": "Supermatter Surge",
+      "level": 2,
+      "anchor": "Supermatter_Surge",
+      "text": "Minimum round time: 20 minutes\nMinimum Players: 3 Engineers\nChance of occurrence: Above Average\n[i][b]\"The Crystal Integrity Monitoring System has detected unusual atmospheric properties in the supermatter chamber, energy output from the supermatter crystal has increased significantly. Engineering intervention is required to stabilize the engine.\"[/b][/i]\nThe supermatter has a mild flare-up, retaining more energy and generating more heat than usual. Engineering must stabilize and maintain the engine for the duration of this event.",
+      "aliases": []
+    },
+    {
+      "heading": "Tram Malfunction",
+      "level": 2,
+      "anchor": "Tram_Malfunction",
+      "text": "Minimum round time: 15 minutes\nChance of occurrence: Very High\n[i][b]\"Our automated control system has lost contact with the tram's on board computer. Please take extra care while we diagnose and resolve the issue. Signals and emergency braking may not be available during this time.\"[/b][/i]\nTram crossing signals go haywire, and tram collisions are more damaging. Only occurs on stations where a [url=gb:Tramstation]tram[/url] is present. Remember to look both ways before you cross the tracks!",
+      "aliases": []
+    },
+    {
+      "heading": "Wormholes",
+      "level": 2,
+      "anchor": "Wormholes",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 2\nChance of occurrence: Very Low\n[i][b]\"Space-time anomalies detected on the station. There is no additional data.\"[/b][/i]\nWormholes start appearing randomly around the station for several minutes. Going into one of these wormholes will teleport you to a random location. Sometimes you might be lucky enough to wind up [url=gb:Armory]somewhere good[/url]. Sometimes you might find yourself out in the middle of space.\nIf you have no intention of taking the gamble, you should move around the station in Walk mode. Wormholes that spawn directly on you will not warp you, so remaining perfectly still will ensure your safety. But take care not to let [url=gb:Assistant]some[/url] [url=gb:Clown]chucklefuck[/url] push you into one!",
+      "aliases": []
+    },
+    {
+      "heading": "Wisdom Cow",
+      "level": 2,
+      "anchor": "Wisdom_Cow",
+      "text": "Chance of occurrence: High - but it can only happen once!\n[i][b]\"A wise cow has been spotted in the area. Be sure to ask for her advice.\"[/b][/i]\nA cow spawns in a random area on the station. Centcom doesn't tell you where, but the cow will wander around a bit. The first person who interacts with the wisdom cow will receive a puzzling piece of advice, and become a master at a random skill, upon which the wisdom cow will vanish.",
+      "aliases": []
+    },
+    {
+      "heading": "Antagonist Events",
+      "level": 1,
+      "anchor": "Antagonist_Events",
+      "text": "These events spawn various player-controlled antags that are announced to ghosts. Due to how [url=gb:Game Mode]antagonist selection[/url] works, these events typically run independently of the random event timer.",
+      "aliases": []
+    },
+    {
+      "heading": "Abductors",
+      "level": 2,
+      "anchor": "Abductors",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 20\nChance of occurrence: Average\nSpawns an abductor team that will kidnap and experiment on the crew.",
+      "aliases": []
+    },
+    {
+      "heading": "Alien Infestation",
+      "level": 2,
+      "anchor": "Alien_Infestation",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 10\nChance of occurrence: Low\n[i][b]\"Unidentified lifesigns detected coming aboard <station name>. Secure any exterior access, including ducting and ventilation.\"[/b][/i]\nOne or more [url=gb:Xenos]alien larva[/url] spawn in random locations aboard the station, their players pulled from ghosts with the role enabled.",
+      "aliases": []
+    },
+    {
+      "heading": "Bitrunning Glitch",
+      "level": 2,
+      "anchor": "Bitrunning_Glitch",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 1\nChance of occurrence: Average\nA hostile, violent glitch in the virtual domain is brought forth into the [url=gb:Bitrunner]Bitrunning[/url] world. These take many forms, but have the singular purpose of murdering everything in sight, and hacking their way into the REAL WORLD if possible...",
+      "aliases": []
+    },
+    {
+      "heading": "Blob",
+      "level": 2,
+      "anchor": "Blob",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 20\nChance of occurrence: Low\n[i][b]\"Confirmed outbreak of level 5 biohazard aboard <station name>. All personnel must contain the outbreak.\"[/b][/i]\nA Blob spawns in a random location on the station. This will prevent the shuttle from leaving until it is either destroyed or kills everyone on station.",
+      "aliases": []
+    },
+    {
+      "heading": "Changeling Meteor",
+      "level": 2,
+      "anchor": "Changeling_Meteor",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 20\nChance of occurrence: Below Average\nA fleshy meateor containing a live [url=gb:Changeling]changeling[/url] collides with the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Fugitives / Hunters",
+      "level": 2,
+      "anchor": "Fugitives_/_Hunters",
+      "text": "Minimum round time: 30 minutes\nMinimum players: 20\nChance of occurrence: Low\nSpawns a team of Fugitives in a random spot in [url=gb:Maintenance]Maintenance[/url], with no access and a single toolbox to hack around with. After 10 minutes, a team of Hunters, with basic access, is spawned in through a shuttle, and is assigned to capture the fugitives.",
+      "aliases": []
+    },
+    {
+      "heading": "Lone Operative",
+      "level": 2,
+      "anchor": "Lone_Operative",
+      "text": "Minimum round time: None\nChance of occurrence: None, unless the [url=gb:High-risk items#Nuclear_Authentication_Disk]Nuclear Authentication Disk[/url] is unsecured, in which case it slowly ticks up the chance infinitely, until a Solo Operative does spawn.\nSpawns a single [url=gb:Nuclear Operative]Nuclear Operative[/url], with 20 Telecrystals in their uplink.",
+      "aliases": []
+    },
+    {
+      "heading": "Nightmare",
+      "level": 2,
+      "anchor": "Nightmare",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 15\nChance of occurrence: Average\nSpawns a sentient Nightmare.",
+      "aliases": []
+    },
+    {
+      "heading": "Sentient Disease",
+      "level": 2,
+      "anchor": "Sentient_Disease",
+      "text": "Minimum round time: None\nChance of occurrence: Low\nSpawns a Sentient Disease on station.",
+      "aliases": []
+    },
+    {
+      "heading": "Slaughter Demon",
+      "level": 2,
+      "anchor": "Slaughter_Demon",
+      "text": "Minimum round time: 1 hour\nChance of occurrence: Extremely Low\nSpawns a Slaughter Demon on station.",
+      "aliases": []
+    },
+    {
+      "heading": "Space Dragon",
+      "level": 2,
+      "anchor": "Space_Dragon",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 20\nChance of occurrence: Low\n[i][b]\"A large organic energy flux has been recorded near your station, please stand-by.\"[/b][/i]\nSpawns a Space Dragon outside the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Space Ninja",
+      "level": 2,
+      "anchor": "Space_Ninja",
+      "text": "Minimum round time: 1 hour\nMinimum players: 15\nChance of occurrence: Average\nA Space Ninja spawns. 'nuff said here.",
+      "aliases": []
+    },
+    {
+      "heading": "Spider Infestation",
+      "level": 2,
+      "anchor": "Spider_Infestation",
+      "text": "Minimum round time: 20 minutes\nMinimum players: 20\nChance of occurrence: Medium\n[i][b]\"Unidentified lifesigns detected coming aboard <station name>. Secure any exterior access, including ducting and ventilation.\"[/b][/i]\nSpawns two Broodmother Spider eggs in maintenance. Spiders are aggressive, swarming creatures that grow from eggs laid by a Broodmother and can quickly overwhelm the station if not contained.",
+      "aliases": []
+    },
+    {
+      "heading": "Swarmers",
+      "level": 2,
+      "anchor": "Swarmers",
+      "text": "Minimum round time: 30 minutes\nChance of occurrence: Below Average\n[i][b]\"Our long-range sensors have detected an odd signal emanating from your station's gateway. We recommend immediate investigation of your gateway, as something may have come through.\"[/b][/i]\nSpawns a Swarmer shell on station. As of 2022, Swarmers have been completely removed from /tg/station code.",
+      "aliases": []
+    },
+    {
+      "heading": "Pirates",
+      "level": 2,
+      "anchor": "Pirates",
+      "text": "Minimum round time: 30 minutes\nMinimum players: 10\nChance of occurrence: Low\n[b]Yar har! We're here for your credits![/b]\nThe station receives a communication extorting current station funds (80% of ya'rr points to be exact!). If they answer yes, the money is just gone and nothing of interest happens.\nIf the station refuses to pay or is silent for 3 minutes, a pirate shuttle arrives somewhere in space.\nPirates can activate the Data Siphon - a device that steals station funds and shuts down RnD servers as well as the cargo shuttle. However, this reveals the pirate shuttle with a GPS beacon.",
+      "aliases": []
+    },
+    {
+      "heading": "Revenant",
+      "level": 2,
+      "anchor": "Revenant",
+      "text": "Minimum round time: 20 minutes\nChance of occurrence: Below average\nSpawns a Revenant on station.",
+      "aliases": []
+    },
+    {
+      "heading": "Other Events",
+      "level": 1,
+      "anchor": "Other_Events",
+      "text": "There exist certain events that can only occur only under special circumstances!",
+      "aliases": []
+    },
+    {
+      "heading": "Wiznerd Events",
+      "level": 3,
+      "anchor": "Wiznerd_Events",
+      "text": "The big bad list of all the devious magical events that replace the usual random events on the station. These happen upon purchasing the [b]Summon Events[/b] ritual at least once, and their frequency increases with each purchase. These also may occur as one of the forced random events when completing an invocation at a Grand Ritual Rune.\n[table=4][cell][b]Special Events[/b][/cell][cell][b]Prompt[/b][/cell][cell][b]Effects[/b][/cell][cell][b]Chance[/b][/cell][cell]Blobies[/cell][cell]None[/cell][cell]All human corpses turn into non-sentient Blob Zombies.[/cell][cell]Average[/cell][cell]Change Faces[/cell][cell]None[/cell][cell]All sentient beings (including the wizard) swap their faces randomly.[/cell][cell]High[/cell][cell]Change Minds[/cell][cell]None[/cell][cell]All sentient beings (except for the wizard) swap their minds randomly. An assistant can have his mind swapped with the captain, antags are carried along with the mind, but if you're a changeling, you're sort of boned.[/cell][cell]Very Low[/cell][cell]Change Places[/cell][cell]None[/cell][cell]All sentient beings swap places randomly (if they are in the station).[/cell][cell]Low[/cell][cell]Cursed Items[/cell][cell]None[/cell][cell][url=gb:Shaft Miner#The_Loot]Cursed Katanas[/url], Fake Wizard Robes, LSD Laced Cigarettes, Boxing Gloves, Luchador Masks, Chameleon Masks, and Cat Ears are distributed among the crew.[/cell][cell]Average[/cell][cell]Department Revolt[/cell][cell]The nation of [lb]nation] has been formed. Affected jobs are [lb]message][/cell][cell][b]You are a separatist! [lb]nation] forever! Protect the sovereignty of your newfound land with your comrades in arms![/b] A random department (greytide, medbay, engineering, science, cargo, or civilian) secedes from the station. [i]OH CARGONIA...[/i][/cell][cell]Very Low[/cell][cell]Embedpocalypse[/cell][cell]None[/cell][cell][i]Everything, everywhere, becomes sticky and will stick to anyone it hits.[/i][/cell][cell]Low[/cell][cell]Fake Explosion[/cell][cell]None[/cell][cell]Nuclear alarms go off, makes everyone shit their pants.[/cell][cell]Extremely Low[/cell][cell]Ghosts![/cell][cell]None[/cell][cell]Ghosts become visible.[/cell][cell]Low[/cell][cell]Greentext[/cell][cell]The mythical greentext appear at your feet! Pick it up if you dare...[/cell][cell]Anyone who picks up the greentext gains an objective to escape alive while carrying the greentext. Problem is, the greentext is absolutely gargantuan and weighs a literal ton.[/cell][cell]High[/cell][cell]Identity Spoof[/cell][cell]None[/cell][cell]Everyone gets random wizard names, including the wizard. Will the real wizard please stand up?[/cell][cell]Very High[/cell][cell]Imposter[/cell][cell]None[/cell][cell]A fake, identical body double to the real wizard spawns. Can cast fake spells to confuse and scare the crew.[/cell][cell]Very Low[/cell][cell]Improved Casting[/cell][cell]None[/cell][cell]The cooldown of a single spell for the Wizard is decreased as if that spell had been taken again.[/cell][cell]Average[/cell][cell]Invincible[/cell][cell]None[/cell][cell]A random humanoid is injected with 40 units of adminordrazine, making them invincible for 100 ticks.[/cell][cell]Average[/cell][cell]Lava[/cell][cell][b]Warning[/b]:\nYou feel the ground beneath you getting hot. Waves of heat distort the air.\n[b]Start[/b]:\nThe floor is lava! Get on top of something!\n[b]End[/b]:\nThe ground cools and returns to its usual form.[/cell][cell]The ground turns into surprisingly cool lava, lightly damaging anything on the floor. Flood the station with plasma for optimal effect.[/cell][cell]Low[/cell][cell]Magical Rain[/cell][cell]None[/cell][cell]A magical thunderstorm rains down below, drenching anyone caught in it with mysterious rain.[/cell][cell]Average[/cell][cell]Magicarp[/cell][cell]Unknown magical entities have been detected near [lb]station_name()], please stand-by.[/cell][cell]Magicarps and Chaos Magicarps are spawned around the station.[/cell][cell]Very Low[/cell][cell]Object Rain[/cell][cell]None[/cell][cell]Random objects will thematically fall from the sky, from cats and dogs to meatballs.[/cell][cell]Low[/cell][cell]Petsplosion[/cell][cell]None[/cell][cell]The bane of every HOP, animals around the station start to randomly gib.[/cell][cell]Low[/cell][cell]Possession[/cell][cell]You suddenly feel a welling of new spooky powers...[/cell][cell]Ghosts become visible to the crew, and can possess objects and spook people.[/cell][cell]Low[/cell][cell]Race Swap[/cell][cell]You feel somehow... different?[/cell][cell]Everyone turns into a random different species. Very unfortunate if you happen to turn into a Plasmaman.[/cell][cell]Low[/cell][cell]RPG Loot[/cell][cell]None[/cell][cell]All items get a snazzy little pronoun which either buffs or nerfs the item. Items can be buffed by using an item fortification scroll.[/cell][cell]Average[/cell][cell]RPG Titles[/cell][cell]None[/cell][cell]Everyone gains an RPG title hovering below them.[/cell][cell]Average[/cell][cell]Robeless Casting[/cell][cell]None[/cell][cell]The wizard can now cast all of his spells without any of his robes.[/cell][cell]Low[/cell][cell]Summon Guns[/cell][cell]None[/cell][cell]Everyone get guns, some get a survival objective.[/cell][cell]Very Low[/cell][cell]Summon Magic[/cell][cell]None[/cell][cell]Everyone gets a wand, some get an objective to steal magical items.[/cell][cell]Very Low[/cell][cell]Tower of Babel[/cell][cell]You feel a magical force affecting your speech patterns![/cell][cell]The wizard gains knowledge of every language. Everyone else is cursed and forgets all languages but are given a single randomized one as a replacement.[/cell][cell]Average[/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

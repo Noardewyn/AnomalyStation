@@ -1,0 +1,41 @@
+{
+  "title": "Humans",
+  "foot": "From the /tg/station wiki: \"Humans\" (https://wiki.tgstation13.org/Humans). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][b]HUMANS[/b][/cell][cell][/cell][cell][img width=62 height=63]res://assets/tg-wiki/images/Human.png[/img]\n[b]Human[/b][/cell][cell][b]Genus:[/b] Homo Sapiens Sapiens\n[b]Homeworld:[/b] Earth\n[b]Central Authority:[/b] United Earth Government\n[b]Restricted Job Roles:[/b] N/A\n[b]Guides:[/b] No external guides\n[b]Spoken Languages:[/b] [url=gb:Languages#Galactic_Common]Galactic Common[/url][/cell][/table]\nHumans are the dominant species in the known galaxy, their kind extend from old Earth to the edges of known space.\nHumans are the default race in SS13.",
+      "aliases": []
+    },
+    {
+      "heading": "History",
+      "level": 1,
+      "anchor": "History",
+      "text": "See the [url=gb:Common Core:Common Core]backstory[/url] page for a overview of human history.\nTo summarize, Humanity is the dominant race in the known Galaxy. The only other known intelligent and sapient race (To Humans anyway) are the Lizardpeople, who are subjugated under the control of the United Earth Government for reasons many either don't know or don't want to remember.",
+      "aliases": []
+    },
+    {
+      "heading": "Roleplay",
+      "level": 1,
+      "anchor": "Roleplay",
+      "text": "Humans of the 26th century hold social values remarkably similar to the Humans of the 21st century, even down to much of their technology intentionally taking the appearance of items and aesthetics of 21st century technology. This is due to a combination of much Human knowledge being lost in the Void Wars, and a sense of nostalgia over days gone by. This also means Humans communicate and act in a manner similar to what people of the 21st century do.\nHumans hold a smug sense of superiority over non-Humans, which until recently have just comprised of just Lizardpeople. However some Humans either have no opinion, or even are supportive, of non-Humans, however they are in the minority, for now. Make no mistake as the only reason Nanotrasen began to employ non-human Lizardpeople was due to them being able to employ Lizardpeople for barely a fraction of the pay for a Human equilivant. This backfired when they realized they don't pay their workers in the first place.\nCertain fringe [url=gb:Common Core:The Syndicate]organisations[/url] hold a far more progressive view on non-humans. Whether this is due to these groups being more open to non-humans, or simply due to them desperately needing anyone with the right skill set irrespective of their race, is up to debate and personal interpretation. They're still not allowed into the [url=gb:Nuclear Operative]Kool Kids Klub[/url]",
+      "aliases": []
+    },
+    {
+      "heading": "Special Snowflakes",
+      "level": 1,
+      "anchor": "Special_Snowflakes",
+      "text": "Nanotrasen is not the first organization to meddle with the human genome. Occasionally (descendants of) humans who have been spliced with other creatures will find their way into employment (usually in very low-ranking jobs). These mutants are officially qualified as non-human, and their social status is below even that of Lizardpeople because of their nature as [s]disgusting special snowflakes[/s] humans with filth mixed into their DNA.\n[i]Mutant humans are a separate server config option from other species, and if job restrictions are enabled on a server, it'll lock mutant humans out of even more jobs than lizards.[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Gameplay",
+      "level": 1,
+      "anchor": "Gameplay",
+      "text": "Humans are the primary race in SS13, and the default race all players start as. Humans have no unique advantages or disadvantages in terms of physical capabilities, however only Humans can be selected for a command role prior to the start of a round, in addition they are the only sentient race to be protected under Silicon's laws at round start.\n[table=3][cell][b][url=gb:Guide to races]Humanoid Species[/url] on /tg/station[/b]\n[url=gb:Guide to races][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img][/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Roundstart[/b][/cell][cell][url=gb:Ethereals]Ethereals[/url], Humans, [url=gb:Lizardperson]Lizardperson[/url], [url=gb:Mothpeople]Mothpeople[/url], [url=gb:Plasmaman]Plasmaman[/url][/cell][cell][/cell][cell][b]Other[/b][/cell][cell]Abductor, [url=gb:Flyperson]Flyperson[/url], [url=gb:Golem]Golem[/url], [url=gb:Podman]Podman[/url], [url=gb:Guide to races#Jellypeople]Jellypeople[/url], [url=gb:Guide to races#Skeletons]Skeletons[/url], [url=gb:Guide to races#Zombies]Zombies[/url], [url=gb:Guide to races#Shadowpeople]Shadowpeople[/url][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

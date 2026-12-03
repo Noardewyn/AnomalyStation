@@ -1,0 +1,92 @@
+{
+  "title": "Mining Station",
+  "foot": "From the /tg/station wiki: \"Mining Station\" (https://wiki.tgstation13.org/Mining_Station). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][b]Outside/Supply Area[/b][/cell][cell][/cell][cell][img width=300 height=172]res://assets/tg-wiki/images/Lavaland_base_june_2019_by_vuonojenmustaturska.webp[/img]\n[b]Mining Station[/b][/cell][cell][/cell][cell]Then there was the whole concept of [s]coal[/s] plasma mining, which is a culture unto itself, the most dangerous occupation in the world, and which draws and develops a certain kind of man.[/cell][cell][/cell][cell][b]Obvious exits[/b][/cell][cell]Depends on location, almost every direction out to [url=gb:Lavaland]Lavaland[/url], the mining shuttle or public lavaland shuttle back to the Station[/cell][cell][b]Purpose[/b][/cell][cell]To mine [url=gb:Common Core:Common Core#Reasons_for_Existence]precious plasma[/url] and other minerals[/cell][cell][b]Access level[/b][/cell][cell]Mining Station[/cell][cell][b]Noteworthy contents[/b][/cell][cell]Three mining spacesuits and other mining equipment[/cell][cell][b]Clearance[/b][/cell][cell][url=gb:Captain]Captain[/url], [url=gb:Head of Personnel]Head of Personnel[/url], [url=gb:Quartermaster]Quartermaster[/url], [url=gb:Shaft Miner]Shaft Miner[/url][/cell][cell][b]Security level[/b][/cell][cell]None[/cell][cell][b]Style[/b][/cell][cell]Derelict satellite[/cell][cell][b]Balance Requirements[/b][/cell][cell]No major balance requirements[/cell][cell][b]Other Notes[/b][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on /tg/station[/b][/cell][cell][/cell][/table]\nThis base is the primary workplace for the brave [url=gb:Shaft Miner]Shaft Miners[/url].\nThe largest and and only official Nanotrasen established base on the planet known as lavaland, the mining station is roughly split into living quarters and ore processing/EVA. Most doors require Mining access. Mining Station access is required for external airlocks and EVA.\nAs the mining asteroid exists on a different Z-level from the station, it is often used as a place of exile for [url=gb:Chain of Command]Heads of Staff[/url] and [url=gb:Revolutionary]Head Revolutionaries[/url]. It is also spared annihilation in case of a [url=gb:Nuclear Operative#ACTIVATING_THE_NUKE!]nuclear explosion[/url] or [url=gb:Guide to malfunction]self-destruct[/url].\nMining station is also often a hive of [url=gb:Changeling]scum[/url] and villainy.",
+      "aliases": [
+        "Asteroid"
+      ]
+    },
+    {
+      "heading": "Lavaland",
+      "level": 2,
+      "anchor": "Lavaland",
+      "text": "After exhausting all the [s]hostile wildlife[/s] minerals on the asteroid, Nanotrasen scoured space around the station for a new source for that sweet, sweet Plasma. [s]un[/s]Luckily for you, they found a young planet almost completely covered in lava and a host of deadly creatures. Did we mention the ash storms? There are ash storms as well. Don't forget to grab a bluespace shelter capsule. You're definitely gonna want one of those.\nWelcome to Lavaland.",
+      "aliases": []
+    },
+    {
+      "heading": "Shuttle",
+      "level": 2,
+      "anchor": "Shuttle",
+      "text": "[img width=360 height=495]res://assets/tg-wiki/images/Mining_shuttle.webp[/img]\n[i]Mining Shuttle[/i]\nThis is the lifeline between the main station and the planet. It's the only reliable way to get between the station and the lavaland. Contains a crate for processed minerals. Also contains an ore crate, which you will probably want to use. Shuttle consoles (both inside and on stations) can be destroyed to prevent the shuttle from moving.\n[url=gb:Traitor]It can also carry megafauna from the mining base to the station.[/url]",
+      "aliases": []
+    },
+    {
+      "heading": "Mining Base",
+      "level": 2,
+      "anchor": "Mining_Base",
+      "text": "[img width=480 height=452]res://assets/tg-wiki/images/MiningRight.webp[/img]\n[i]Mining Base[/i]\nThis is the part of the mining station that contains most of what you need.",
+      "aliases": []
+    },
+    {
+      "heading": "EVA Room",
+      "level": 3,
+      "anchor": "EVA_Room",
+      "text": "Contents:\n[ul]3 suit storage units containing explorer suits and gas masks.\nA pickaxe.\nA mechanical toolbox.\nA tank dispenser, which has 10 pure O2 tanks ready for use.\nA cyborg and mech recharging station.\n2 ore boxes in the airlock.\nGPS devices for when you die so that your colleagues can locate your body.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Old Smeltery",
+      "level": 3,
+      "anchor": "Old_Smeltery",
+      "text": "Before the Ore Redemption Machine existed, miners smelted their minerals using this set of machines. In case you need to use them, they work by putting an ore crate on the top right, on the input of ore loader. This machine will grab ores from the crate and put them on the conveyor belt, which will feed them to a smelter. Interactig with the console will let you choose which ores to smelt; do not smelt two different ores at the same time unless you want slag to come out (or plasteel in the case of plasma and iron). The resulting minerals will be carried out by the conveyor belt, on the bottom side of the room.",
+      "aliases": []
+    },
+    {
+      "heading": "Living Quarters",
+      "level": 2,
+      "anchor": "Living_Quarters",
+      "text": "[img width=480 height=392]res://assets/tg-wiki/images/MiningLeft.webp[/img]\n[i]Living Quarters before june 2019[/i]\nThis is the more rarely used side of the Mining Station.",
+      "aliases": []
+    },
+    {
+      "heading": "Medbay",
+      "level": 3,
+      "anchor": "Medbay",
+      "text": "Only stocked with a few medkits, an IV and some blood packs, but it is usually enough to fix the damage you might incur while exploring [url=gb:Lavaland]Lavaland[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunications",
+      "level": 3,
+      "anchor": "Telecommunications",
+      "text": "The machine inside this room is the only thing that allows you to hear and speak on the station's radio channels. If it is disabled or destroyed it'll cut off all radio communications in Lavaland.",
+      "aliases": []
+    },
+    {
+      "heading": "Equipment Room",
+      "level": 3,
+      "anchor": "Equipment_Room",
+      "text": "Here you can find a second set of mining equipment, useful for those who become miners through the HoP. This room also contains a cyborg recharger, for mining cyborgs. Useful for finding a second KA to dual-wield.",
+      "aliases": []
+    },
+    {
+      "heading": "Kitchen and Bedrooms",
+      "level": 3,
+      "anchor": "Kitchen_and_Bedrooms",
+      "text": "The kitchen has some food in the form of donk pockets and a vending machine, plus loads of beer. The bedrooms aren't particularly useful, which makes them great for hiding contraband or cult runes.",
+      "aliases": []
+    },
+    {
+      "heading": "Storage Room",
+      "level": 3,
+      "anchor": "Storage_Room",
+      "text": "This room contains the power and air supply of the mining base; additionally, it starts with a locked crate which contains random loot. The crate can be opened by guessing the correct combination; a multitool will aid in this. Pushing the crate into lava will result in explosion.\n[img width=480 height=335]res://assets/tg-wiki/images/Mining_station_pipes.webp[/img]\n[i]Mining station's piping layout August, 2020.[/i]\n[b]Station[/b]\n[b]EVA[/b]\n[table=10][cell][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on the Station[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudU.png[/img] [b]General[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img] [b]Service[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [b]Medical[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [b]Supply[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [b]Research[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [b]Engineering[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [b]Security[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudcentcom1.png[/img] [b]Command[/b][/cell][cell][/cell][cell][/cell][cell][ul][url=gb:Arrivals]Arrivals[/url]\n[url=gb:Art Storage]Art Storage[/url]\n[url=gb:Auxiliary Tool Storage]Auxiliary Tool Storage[/url]\n[url=gb:Emergency Storage]Emergency Storage[/url]\n[url=gb:Escape Pods]Escape Pods[/url]\n[url=gb:Escape Shuttle Hallway]Escape Shuttle Hallway[/url]\n[url=gb:Garden]Garden[/url]\n[url=gb:Primary Tool Storage]Primary Tool Storage[/url]\n[url=gb:Maintenance]Maintenance[/url]\n[url=gb:Counterfeit Robotics Lab]Counterfeit Robotics Lab[/url]\n[url=gb:Vacant Office]Vacant Office[/url]\n[url=gb:Dormitory]Dormitory[/url]\n[url=gb:Holodeck]Holodeck[/url][/ul][/cell][cell][ul][url=gb:Bar]Bar[/url]\n[url=gb:Chapel]Chapel[/url]\n[url=gb:Hydroponics]Hydroponics[/url]\n[url=gb:Kitchen and Freezer]Kitchen and Freezer[/url]\n[url=gb:Library]Library[/url]\n[url=gb:Locker Room]Locker Room[/url]\nTheatre\n[url=gb:Service Hallway]Service Hallway[/url]\n[url=gb:Custodial Closet]Custodial Closet[/url]\n[url=gb:Law Office]Law Office[/url]\n[url=gb:Psychology Office]Psychology Office[/url]\n[url=gb:Coroner Office]Coroner Office[/url][/ul][/cell][cell][ul][url=gb:Medbay]Medbay[/url]\n[url=gb:Chemistry Lab]Chemistry Lab[/url]\n[url=gb:Chief Medical Officer%27s Office]Chief Medical Officer's Office[/url]\n[url=gb:Medbay#Medbay_Storage]Medbay Storage[/url]\n[url=gb:Morgue]Morgue[/url]\n[url=gb:Operating Theatre]Operating Theatre[/url]\n[url=gb:Medbay#Patient_Rooms]Patient Room[/url]\n[url=gb:Medbay#Recovery_Room]Recovery Room[/url]\n[url=gb:Virology]Virology[/url]\n[url=gb:Psychology Office]Psychology Office[/url]\n[url=gb:Coroner Office]Coroner Office[/url][/ul][/cell][cell][ul][url=gb:Supplies]Supplies[/url]\n[url=gb:Cargo Bay]Cargo Bay[/url]\n[url=gb:Cargo Office]Cargo Office[/url]\n[url=gb:Delivery Office]Delivery Office[/url]\n[url=gb:Drone Bay]Drone Bay[/url]\n[url=gb:Mining Dock]Mining Dock[/url]\n[url=gb:Bitrunning Den]Bitrunning Den[/url]\n[url=gb:Quartermaster%27s Office]Quartermaster's Office[/url]\n[url=gb:Waste Disposal]Waste Disposal[/url]\n[url=gb:Vault]Vault[/url][/ul][/cell][cell][ul][url=gb:Research Division]Research Division[/url]\n[url=gb:Experimental Lab]Experimental Lab[/url]\n[url=gb:Genetics]Genetics[/url]\n[url=gb:Research and Development Lab]Research and Development Lab[/url]\n[url=gb:Research Director%27s Office]Research Director's Office[/url]\n[url=gb:Robotics Lab]Robotics Lab[/url]\n[url=gb:Server Room]Server Room[/url]\n[url=gb:Ordnance Lab]Ordnance Lab[/url]\n[url=gb:Ordnance Lab#Ordnance_Testing_Lab]Ordnance Test Chamber[/url]\nTesting Lab\n[url=gb:Xenobiology Lab]Xenobiology Lab[/url][/ul][/cell][cell][ul][url=gb:Engineering]Engineering[/url]\n[url=gb:Atmospherics]Atmospherics[/url]\n[url=gb:Auxiliary Base Construction Area]Auxilliary Base Construction[/url]\n[url=gb:Chief Engineer%27s Office]Chief Engineer's Office[/url]\n[url=gb:Construction Area]Construction Area[/url]\n[url=gb:Electrical Maintenance]Electrical Maintenance[/url]\n[url=gb:Gravity Generator Room]Gravity Generator Room[/url]\n[url=gb:Solars]Solars[/url]\n[url=gb:Supermatter Engine]Supermatter Engine[/url]\n[url=gb:Technical Storage]Technical Storage[/url]\n[url=gb:Telecommunications]Telecommunications[/url]\n[url=gb:Incinerator]Incinerator[/url][/ul][/cell][cell][ul][url=gb:Armory]Armory[/url]\n[url=gb:Brig]Brig[/url]\n[url=gb:Courtroom]Courtroom[/url]\n[url=gb:Detective%27s Office]Detective's Office[/url]\n[url=gb:Brig#Interrogation_Room]Interrogation[/url]\n[url=gb:Head of Security%27s Office]Head of Security's Office[/url]\n[url=gb:Law Office]Law Office[/url]\n[url=gb:Prison Wing]Prison Wing[/url]\n[url=gb:Labor Camp]Labor Camp[/url]\nSecurity Office\n[url=gb:Security Posts]Security Posts[/url]\nWarden's Office[/ul][/cell][cell][ul][url=gb:AI Satellite]AI Satellite[/url]\n[url=gb:AI Upload]AI Upload[/url]\n[url=gb:Bridge]Bridge[/url]\n[url=gb:Captain%27s Quarters]Captain's Quarters[/url]\n[url=gb:Conference Room]Conference Room[/url]\n[url=gb:E.V.A.]E.V.A.[/url]\n[url=gb:Gateway]Gateway[/url]\n[url=gb:Head of Personnel%27s Office]Head of Personnel's Office[/url]\n[url=gb:Teleporter]Teleporter[/url]\n[url=gb:Vault]Vault[/url]\n[url=gb:Corporate Showroom]Corporate Showroom[/url][/ul][/cell][cell][/cell][cell][/cell][/table]\n[table=10][cell][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Notable Offstation Locations[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudminer.png[/img] [b]Mining[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [b]Space[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][ul][url=gb:Lavaland]Lavaland[/url]\nIcemoon\nMining Station\n[url=gb:Labor Camp]Labor Camp[/url][/ul][/cell][cell][ul][url=gb:Escape Shuttle]Escape Shuttle[/url]\n[url=gb:Space]Space[/url]\nSpace Ruins\nAbandoned Satellite\n[url=gb:Central Command]Central Command[/url]\nDerelict\nWhite Ship\nCharlie Station[/ul][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "title": "Mobs",
+  "foot": "From the /tg/station wiki: \"Mobs\" (https://wiki.tgstation13.org/Mobs). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Mobs are, generally speaking, moving entities. In SS13 they can be separated in various categories of complexity, each of which has it subcategories. The categories are named as they are in the game code.",
+      "aliases": [
+        "Mob"
+      ]
+    },
+    {
+      "heading": "Non-Interactive Mobs",
+      "level": 1,
+      "anchor": "Non-Interactive_Mobs",
+      "text": "The most basic form of mob, it's generally unable to interact with other elements of the game, unless they have specific skills that allow them to do so.",
+      "aliases": []
+    },
+    {
+      "heading": "Ghosts",
+      "level": 2,
+      "anchor": "Ghosts",
+      "text": "[url=gb:Ghost]Ghosts[/url], or observers, are what a player controls while dead or observing. They have unlimited movement, cannot be damaged or destroyed, and are unable to influence the round in any way (with rare exceptions, such as wizard events, ouija boards, and so on).",
+      "aliases": []
+    },
+    {
+      "heading": "Communication",
+      "level": 4,
+      "anchor": "Communication",
+      "text": "Ghosts can hear and understand everything, but can only be heard by other ghosts or by using arcane means of contacting the dead.",
+      "aliases": []
+    },
+    {
+      "heading": "Living Mobs",
+      "level": 1,
+      "anchor": "Living_Mobs",
+      "text": "Living mobs are the simplest form of \"actual\" mob.",
+      "aliases": []
+    },
+    {
+      "heading": "Health",
+      "level": 4,
+      "anchor": "Health",
+      "text": "Living mobs usually have a single pool of health; any kind of damage taken will impact that pool, and when it runs out the Living Mob dies. While playing a Living mob the health amount can usually be seen in the Status tab on the right as a percent value. Losing health has no negative effect by itself; it only matters if it runs out. Their health can be seen by using [url=gb:Medical items]Medical scanners or HUDs[/url], and replenished with [url=gb:Medical items#Bruise_pack]Bruise Packs[/url]. They are also usually immune to all status effects, (with few exceptions, like [url=gb:Drone]drones[/url]).",
+      "aliases": []
+    },
+    {
+      "heading": "Interaction",
+      "level": 4,
+      "anchor": "Interaction",
+      "text": "They can usually only do a single action (most often attacking) through clicking. A few mobs have a ranged attack which can be activated by clicking at a non-adjacent tile from the mob. They are generally able to speak normally, and can use devices like intercoms with the .i prefix.",
+      "aliases": []
+    },
+    {
+      "heading": "Simple Animals",
+      "level": 3,
+      "anchor": "Simple_Animals",
+      "text": "Simple animals are the most common Living mob type. Animals have simple AI behaviour if not controlled by a player; depending on the animal, it can be aggressive or passive (sometimes passive-aggressive in the case of Poly).\n[b]Notable Simple Animals:[/b]\n[ul][url=gb:Sentient Slime]Slimes[/url]\nPets\nSpace Carps\nGiant Spiders\nLavaland Mobs, and [url=gb:Megafauna]Megafauna[/url][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "AI",
+      "level": 4,
+      "anchor": "AI",
+      "text": "What separates Animals from basic Living mobs is their ability to act on their own. Usually, however, this is limited to chasing and attacking their prey.",
+      "aliases": []
+    },
+    {
+      "heading": "Bots",
+      "level": 4,
+      "anchor": "Bots",
+      "text": "Bots are a special kind of Simple Animal that acts following a specific AI, related to its task. Officer Beepsky, Cleanbots, MULEbots, and so on are classified as bots. Their actions can be altered slightly via an interface that can be accessed by players. They can also be hacked or [url=gb:Emag]emagged[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Drones",
+      "level": 2,
+      "anchor": "Drones",
+      "text": "Always player-controlled, drones have a few features from more complex mobs: hands and inventory. They can pick up, drop, and use items, wear hats and backpacks, and are pretty much humans-lite. However, their laws prevent them from meaningfully impacting other members of the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Brains/MMIs",
+      "level": 2,
+      "anchor": "Brains/MMIs",
+      "text": "Brains are an odd mob/object combination. While they work as object in almost every aspect, they hold a \"mob\" inside, that can be revived or made able to communicate by using an [url=gb:Research items#MMI]MMI[/url]. Attacking the brain will damage and eventually kill it.",
+      "aliases": []
+    },
+    {
+      "heading": "Other",
+      "level": 2,
+      "anchor": "Other",
+      "text": "Many unique creatures are also classified as Living. Constructs and shades, for example, are Living, as well as Blobbernauts and blob zombies, bees, and so on. You can generally recognize a Living mob by the single-type health pool and their immunity to stuns and chemicals.",
+      "aliases": []
+    },
+    {
+      "heading": "Carbons",
+      "level": 1,
+      "anchor": "Carbons",
+      "text": "Carbons are mobs that approach human-grade mechanics, but not quite. It's a mob type used for complex living entities.",
+      "aliases": []
+    },
+    {
+      "heading": "Health",
+      "level": 4,
+      "anchor": "Health_2",
+      "text": "Carbons can take several types of damage, the same way humans can. To heal damage they need to heal the particular type of damage that was taken. Losing enough health incurs a speed penalty.",
+      "aliases": []
+    },
+    {
+      "heading": "Status Effects",
+      "level": 4,
+      "anchor": "Status_Effects",
+      "text": "Carbons are generally vulnerable to most status effects.",
+      "aliases": []
+    },
+    {
+      "heading": "Interactions",
+      "level": 4,
+      "anchor": "Interactions",
+      "text": "Carbons are able to [img width=24 height=42]res://assets/tg-wiki/images/Help_action.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img]Left-click with Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. toggled off. , [img width=24 height=42]res://assets/tg-wiki/images/Rightclick.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Disarm_32.png[/img]Right-click a person with your hand empty. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or off. , [img width=24 height=42]res://assets/tg-wiki/images/Grab_action.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Grab_32.png[/img]Hold CTRL and left-click a person with your hand empty. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or off. Repeat after a short delay to upgrade grab to aggressive (lvl 2), neck (lvl 3) and strangling (lvl 4). and [img width=24 height=42]res://assets/tg-wiki/images/Harm_action.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img]Turn on Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. and then left-click a person with your hand empty. .",
+      "aliases": []
+    },
+    {
+      "heading": "Reagents",
+      "level": 4,
+      "anchor": "Reagents",
+      "text": "Carbons interact with chemicals and is affected by most of them.",
+      "aliases": []
+    },
+    {
+      "heading": "Interaction",
+      "level": 4,
+      "anchor": "Interaction_2",
+      "text": "Carbons usually have hands, which means they can pick up and use items.",
+      "aliases": []
+    },
+    {
+      "heading": "Monkeys",
+      "level": 2,
+      "anchor": "Monkeys",
+      "text": "Monkeys are commonly used as test subjects or pets on the station. Because of this, they are even closer to humans in regards to mechanics.",
+      "aliases": []
+    },
+    {
+      "heading": "DNA",
+      "level": 4,
+      "anchor": "DNA",
+      "text": "Monkeys have DNA and relative mutations, which can be changed with [url=gb:Genetics]Genetics[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Inventory",
+      "level": 4,
+      "anchor": "Inventory",
+      "text": "Monkeys have a limited inventory, and can equip backpacks and a few clothing items.",
+      "aliases": []
+    },
+    {
+      "heading": "Xenomorphs",
+      "level": 2,
+      "anchor": "Xenomorphs",
+      "text": "Xenomorphs are defined as carbons and share the common characteristics. While they do have hands, they can only use them to pick up facehuggers.",
+      "aliases": []
+    },
+    {
+      "heading": "Silicons",
+      "level": 1,
+      "anchor": "Silicons",
+      "text": "Branching out from Living mobs there are also Silicons. This category is composed of [url=gb:Cyborg]Cyborgs[/url] and the [url=gb:AI]AI[/url], each of which has their own special mechanics.",
+      "aliases": []
+    },
+    {
+      "heading": "Health",
+      "level": 4,
+      "anchor": "Health_3",
+      "text": "Silicons only take Brute and Burn damage, and are immune to other types. The AI can also take pseudo-oxygen damage when losing power. Losing health does not slow them down, but it will lock [url=gb:Cyborg]Cyborg[/url] modules.",
+      "aliases": []
+    },
+    {
+      "heading": "Status Effects",
+      "level": 4,
+      "anchor": "Status_Effects_2",
+      "text": "Silicons are immune to most status effects; they can be [url=gb:Status Effects#Stun]stunned[/url] through [url=gb:Terminology#EMP]EMPs[/url] or flashes, and cyborgs can be locked down to prevent them from acting.",
+      "aliases": []
+    },
+    {
+      "heading": "Interaction",
+      "level": 4,
+      "anchor": "Interaction_3",
+      "text": "Silicons do not have hands. Cyborgs have a set of tools that can be used to interact with other things, but generally cannot pick up items. AIs can interact with electronics but has no physical power otherwise.",
+      "aliases": []
+    },
+    {
+      "heading": "Batteries",
+      "level": 4,
+      "anchor": "Batteries",
+      "text": "Silicons have limited energy, and are powerless when out of energy. Cyborgs must recharge every once in a while, and [url=gb:AI]AIs[/url] will die slowly if left in an unpowered room.",
+      "aliases": []
+    },
+    {
+      "heading": "Laws",
+      "level": 4,
+      "anchor": "Laws",
+      "text": "Silicons are bound by laws, which they must follow with descending priority.",
+      "aliases": []
+    },
+    {
+      "heading": "Humans",
+      "level": 1,
+      "anchor": "Humans",
+      "text": "The main characters of the game. Despite the name, this category includes all humanoids.",
+      "aliases": []
+    },
+    {
+      "heading": "DNA",
+      "level": 4,
+      "anchor": "DNA_2",
+      "text": "Humans are defined in appearance by their DNA. Bleeding or touching objects can leave DNA traces reconducible to whoever left them. Additionally, the DNA can be modified through [url=gb:Genetics]Genetics[/url] to alter the human's appearance or to induce mutations.",
+      "aliases": []
+    },
+    {
+      "heading": "Species",
+      "level": 4,
+      "anchor": "Species",
+      "text": "Humans can be of different [url=gb:Guide to races]species[/url], each with its own traits. Only a few can be chosen at roundstart, but there are more, obtainable in various ways during the game.",
+      "aliases": []
+    }
+  ]
+}

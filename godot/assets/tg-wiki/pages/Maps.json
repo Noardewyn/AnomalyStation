@@ -1,0 +1,125 @@
+{
+  "title": "Maps",
+  "foot": "From the /tg/station wiki: \"Maps\" (https://wiki.tgstation13.org/Maps). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][b]Maps on /tg/station[/b]\n[url=gb:Maps][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img][/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]In Use[/b][/cell][cell][url=gb:MetaStation]MetaStation[/url], DeltaStation, IceBoxStation, [url=gb:Tramstation]Tramstation[/url], KiloStation, NebulaStation, CatwalkStation[/cell][cell][/cell][cell][b]Outdated, removed, or not in rotation[/b][/cell][cell]Wawastation, AsteroidStation, BirdboatStation, BoxStation, PubbyStation, CereStation, Discstation, DonutStation, Dreamstation, EfficiencyStation, MiniStation, OmegaStation, Birdshot, [url=gb:The North Star]The North Star[/url], RuntimeStation[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Map Rotation",
+      "level": 2,
+      "anchor": "Map_Rotation",
+      "text": "The server currently uses a unique map rotation feature that will swap between maps based on player map preferences, these being located in your character setup page. The game is weighed to use [url=gb:MetaStation]MetaStation[/url] as the default station, but will have a varying chance to use another map depending on player preferences, how long the current round has lasted, and player count. Ultimately, the next map will be chosen by a vote that is either initiated by a player, or automatically triggered when the emergency shuttle departs and the round is about to end. Maps with the most amount of votes are chosen, and choices that are tied will be randomly selected.\nInformation on the current and next selected map is located in the 'Status' tab.",
+      "aliases": []
+    },
+    {
+      "heading": "In Rotation Maps",
+      "level": 1,
+      "anchor": "In_Rotation_Maps",
+      "text": "These maps are currently in rotation, and can be selected and played on.\nMaps with multiple Z-levels (Z-1, Z-2, etc) allow a player to ascend or descend stairs, elevators, ladders, etc to move up or down floors, allowing multiple maps to stack together efficiently for more playable space.",
+      "aliases": []
+    },
+    {
+      "heading": "MetaStation",
+      "level": 2,
+      "anchor": "MetaStation",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][b][b]Z-1Z-1[/b]\n[/b][/cell][cell][b][url=gb:MetaStation]MetaStation[/url][/b] was originally created as an alternative to BoxStation. It was previously the default map on the /tg/ servers Badger and later Basil, and various edited versions have run on NoxStation, /vg/, and Paradise Station.\nMetaStation ran on Basil for a long time and was generally well received. It was originally created and maintained by [b]Metacide[/b], though it uses the work of many others, and has been worked on by various other people who have updated and maintained the map over its history. In July 2020, it replaced Box as the default map for /tg/.[/cell][cell][ul]It was geared towards higher populations than BoxStation.\nKey areas are more evenly spread to reduce local overcrowding.\nIt feels much more open, attacks in public are harder to get away with.\nIt has a large maintenance system covering most of the station, useful for stealthier tactics.\n[b]Feedback is welcome[/b] in this thread on the tgstation forums.[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "DeltaStation",
+      "level": 2,
+      "anchor": "DeltaStation",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][b][b]Z-1Z-1[/b]\n[/b][/cell][cell][b]DeltaStation[/b] is a map heavily influenced by Meta and Box, with a large centralized bridge area. Intended for higher populations, the map features a more fleshed out and spacious interior lushly decorated and accomodating a large number of potted plants. A large maintenance with a number of useful half-built rooms and areas give antagonists a large variety of spacious areas to make their on station bases and hiding places. It was originally created by Okand37.[/cell][cell][ul]This map is best suited for 50+ players.\nAn expansive maintenance is included with this station, largely recognized as a 'second station' with a number of areas, tools, items and machines.\n[b]Feedback is welcomed[/b] in this thread on the tgstation forums.[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "IceBoxStation",
+      "level": 2,
+      "anchor": "IceBoxStation",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][b][b]Z-3[/b]\n[b]Z-2[/b]\n[b]Z-1[/b]\n[/b][/cell][cell][b]IceBoxStation[/b] is a reworking/reimagining of BoxStation, placing the station on an ice planet. The map is unique in that it does not utilize space nor Lavaland, and mining is instead done on two levels below the station, with more danger on the lower levels.[/cell][cell][ul]The layout of the map used to be almost identical to BoxStation, but has seen many major changes to better accommodate the mining sublevels.\nThe station's mining layers have different challenges and ruins when compared to Lavaland.\nDue to being on a planet, the exterior atmosphere outside the station is at a safe pressure, however it is much colder- this makes a warm jacket and a breath mask all that is necessary to go outdoors.[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Tramstation",
+      "level": 2,
+      "anchor": "Tramstation",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][b][b]Z-2[/b]\n[b]Z-1[/b]\n[/b][/cell][cell][b]Tramstation[/b] is a unique station layout where departments are segmented into 3 main groups by their typical cooperation, chained together by a large lower maintenance and an upper tram for transit all while sitting inside a large red asteroid. Created by MMMiracles.[/cell][cell][ul]The map is multi-z from the ground up, design and layout taking into consideration the newfound possibilities of an extra level.\nThe upper level is light on maintenance while the lower level has most of the tunnels. To compromise, upper floors have several radiation shelters scattered near departments or public halls for shelter.\nThe asteroid itself can spawn small amounts of low-tier ore, such as silver, gold, and mostly iron. Very rarely it can also spawn small specks of uranium, plasma, and diamond. No, you can't find gibtonite here.[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "KiloStation",
+      "level": 2,
+      "anchor": "KiloStation",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][/cell][cell][b]Kilostation[/b] is a low to mid-population map designed around dense departments, keeping unused hallway space to a minimum and encouraging player interaction. KiloStation is themed to be a station where destruction, murder and intrigue are commonplace, and has a more run down and abused appearance than most other maps. Rusted walls, boarded up maintenance rooms and areas with cosmetic damage are common. It was created by Okand37.[/cell][cell][ul]Deviation from the MetaStation 'formula' when reasonable is a goal of KiloStation.\nMany low traffic areas such as the bar, chapel and library are in the center of the map rather than the edges, to boost their use and visibility.\nDepartments are designed to be compact and have high visibility to encourage engagement.\nThe station has a disproportionately large and diverse maintenance area.\nThere are hostile mobs and unusual loot in maintenance.[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "NebulaStation",
+      "level": 2,
+      "anchor": "NebulaStation",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][b][b]Z-2[/b]\n[b]Z-1[/b]\n[/b][/cell][cell][b]NebulaStation[/b] is a glamorously aesthetical station that aims at deceiving you with easing cozyness, just to later strike with its' extensive and puzzling Maintenance tunnels. Created by KikoWen0 in late 2024.[/cell][cell][ul]Inaugurates new areas, such as an on-board Laser Tag Arena\nContains map-exclusive shuttle designs for the Ferry, Mining, Arrivals, Evacuation and Cargo[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "CatwalkStation",
+      "level": 2,
+      "anchor": "CatwalkStation",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][b][b]Z-1[/b]\n[b]Z-2[/b]\n[/b][/cell][cell][b]CatwalkStation[/b] is a map made by Fazzie. Its main distinguishing feature, or 'gimmick', is the fact that the upper one of its two Z-levels contains an abundance of catwalk platforms that offer an alternative option for maneuvering around the station.[/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Not in Rotation",
+      "level": 1,
+      "anchor": "Not_in_Rotation",
+      "text": "These maps either aid in maintaining the game, or are historically significant.",
+      "aliases": []
+    },
+    {
+      "heading": "RuntimeStation",
+      "level": 2,
+      "anchor": "RuntimeStation",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][/cell][cell][b]Runtime Station[/b] designed to test new features without having to load a whole new station every time.[/cell][cell][ul]All doors bear no access.\nHas a simple engine room.\nHas two large testing areas.\nSpawns with fully equipped medical/RnD/engineering areas and a rudimentary atmos setup (no scrubbers).\nRoundstart mice spawns and space/lavaland ruins can be disabled in config.[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "BoxStation",
+      "level": 2,
+      "anchor": "BoxStation",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][/cell][cell][b]BoxStation[/b] is widely regarded as the \"official\" map of SS13. It may be confusing at first, but it is actually neatly organized, so that every department gets their own wing. The Command Sector is in a centralized location, holding the [url=gb:Bridge]Bridge[/url], the [url=gb:Engineering items#Gravity_Generator]Gravity Generator[/url] and the [url=gb:AI Upload]AI Upload[/url]. Other departments extend out into various wings around the command sector.[/cell][cell][ul]The map has been used consistently on /tg/station since 2010.\nThe station is heavily central on the starboard wing -- all the action happens there.\nThere are several small crevices to perform distasteful acts.\nMaintenance is designed to provide an outer shell to most of the station.\nMost Locations information on this wiki is sourced from BoxStation.[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "The North Star",
+      "level": 2,
+      "anchor": "The_North_Star",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][/cell][cell][b]The North Star[/b] is a highpop map designed around a special multi-Z layout. It's not a station in the traditional sense- rather, it's themed as an expansive spaceship with four decks connected by elevators and stairwells. Ported to /tg/station by Cheshify.[/cell][cell][ul]The tallest on the /tg/station codebase to date, The North Star has a unique aesthetic and layout. Departments are mostly, but not entirely located on a single Z-level.\nDecks are designed around a single, wide hallway for easier navigation.\nSprawling and dangerous maintenance tunnels are replete with various threats. Be wary of falling all the way into the lower decks![/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Birdshot",
+      "level": 2,
+      "anchor": "Birdshot",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][/cell][cell][b]Birdshot[/b] is a map based off BirdboatStation, although larger and less of a metal deathtrap. It was created by Zytolg.[/cell][cell][ul]Similar layout to Birdboat, but greatly expanded and improved.\nService is the centre of the map, with all departments revolving around it\nThe prison has its own area which you need to take a tram too (I ran out of cool stuff to say about it)[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Wawastation",
+      "level": 2,
+      "anchor": "Wawastation",
+      "text": "[table=3][cell][b]Map Image[/b][/cell][cell][b]Information[/b][/cell][cell][b]Additional Points[/b][/cell][cell][b][b]Z-2[/b]\n[b]Z-1[/b]\n[/b][/cell][cell][b]Wawastation[/b] is an asteroid map which revolves around two z-levels. It was created by jimmyl.[/cell][cell][ul]It has two z-levels with most of the station, primary halls included, being on the bottom z-level as to avoid roundremoving people like Icebox\nThe higher z-level contains an extensive range of caverns, and most departments have some of their rooms on this level as well[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Contributing Tips",
+      "level": 1,
+      "anchor": "Contributing_Tips",
+      "text": "If users have an interest in updating the above map images, the following are not required but recommended:\n[ol type=1]Use StrongDMM\n[ul]The cogwheel in the top-right of a loaded map has a screenshot function.\nDeselect items in the left Environment sidebar before taking a screenshot to only show what you want.\n[ul]Remove spawners, landmarks (except maybe the AI), power cables, \"hidden\" pipes, disposal pipes, etc.[/ul]\nRight-click on tiles in the map editor to see the exact location of objects in the Environment sidebar.[/ul]\nCrop the images to remove most of the empty space around some stations (Photoshop, Photopea, etc)\n[ul]Consider also hiding other small objects floating around the station for a bit of mystery/surprise if someone goes EVA'ing.[/ul]\nCompress the resulting PNG files to make them smaller without losing quality. The largest map (DeltaStation) can be reduced to around 5-6 MB with ease, and with some time and testing could go even lower. Examples:\n[ul]compressor.io\npngcrush\nsquoosh.app[/ul][/ol]",
+      "aliases": []
+    }
+  ]
+}

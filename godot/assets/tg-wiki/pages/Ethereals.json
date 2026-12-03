@@ -1,0 +1,43 @@
+{
+  "title": "Ethereals",
+  "foot": "From the /tg/station wiki: \"Ethereals\" (https://wiki.tgstation13.org/Ethereals). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][b]Ethereal[/b][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Light_Bulb.png[/img]\n[b]Ethereal[/b][/cell][cell][b]Genus:[/b] Ethereal\n[b]Homeworld:[/b] Sprout\n[b]Central Authority:[/b] Scattered collectives\n[b]Restricted Job Roles:[/b] Command Roles\n[b]Guides:[/b] No external guides\n[b]Spoken Languages:[/b] [url=gb:Languages#Galactic_Common]Galactic Common[/url], [url=gb:Languages#Voltaic]Voltaic[/url][/cell][/table]\nEthereals are organic humanoid beings with a blood that has strange luminiscent and electrical properties. Ethereals are barred from most authority roles on Nanotrasen stations and are not protected by the AI's default Asimov laws.",
+      "aliases": [
+        "Ethereal"
+      ]
+    },
+    {
+      "heading": "Lore",
+      "level": 1,
+      "anchor": "Lore",
+      "text": "See [url=gb:Common Core:Ethereals]Common Core:Ethereals[/url]",
+      "aliases": []
+    },
+    {
+      "heading": "Roleplay",
+      "level": 1,
+      "anchor": "Roleplay",
+      "text": "Ethereal names are of the form \"[lb]celestial body] [lb]two capital letters]\". Celestial bodies include planets, stars, and galaxies. Vega HD, Pluto EP, and Andromeda LX are examples of good ethereal names.",
+      "aliases": []
+    },
+    {
+      "heading": "Gameplay",
+      "level": 1,
+      "anchor": "Gameplay",
+      "text": "Ethereals are a optional playable race. When you create an Ethereal character, you can customize the color of your glow. However, [url=gb:Emag]emags[/url] make your glow change color like a disco ball.\nWhen attacking with their hands, Ethereals deal burn instead of brute damage. Ethereals take 1.25x as much brute damage as humans do.",
+      "aliases": []
+    },
+    {
+      "heading": "Charge Mechanics",
+      "level": 3,
+      "anchor": "Charge_Mechanics",
+      "text": "Instead of nutrition, they have to keep an eye on their electrical charge — if it gets too low, their glow fades, they become even more vulnerable to brute damage and will start taking toxin damage (compared to a complete discharge, [url=gb:Xenos]chestbusters[/url]' toxin damages tickle). 75–100 is the ideal power charge to have. Overloading will also cause toxin damages; from 100–125 you will begin to take minor toxin damage. Above 125, you take more toxin damage, and there is a 10% chance each tick for you to begin a discharge process, shooting arcs of electricity. There is a 10% chance to get a heart attack during a discharge. The shock is weak.\nTheir nutrition/charge can be recharged with [url=gb:Machines#Cyborg_Recharging_Station]cyborg recharging stations[/url], by touching lightbulbs, touching energy cells, or by consuming special food like High-power energy bars and [url=gb:Guide to food#Burgers]empowered burgers[/url]. You can also charge through APC's: touch an APC while Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on to drain its energy.\nAdditionally, Ethereals that get struck by electric shocks take a little less damage while gaining some charge.\n[table=3][cell][b][url=gb:Guide to races]Humanoid Species[/url] on /tg/station[/b]\n[url=gb:Guide to races][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img][/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Roundstart[/b][/cell][cell]Ethereals, [url=gb:Humans]Humans[/url], [url=gb:Lizardperson]Lizardperson[/url], [url=gb:Mothpeople]Mothpeople[/url], [url=gb:Plasmaman]Plasmaman[/url][/cell][cell][/cell][cell][b]Other[/b][/cell][cell]Abductor, [url=gb:Flyperson]Flyperson[/url], [url=gb:Golem]Golem[/url], [url=gb:Podman]Podman[/url], [url=gb:Guide to races#Jellypeople]Jellypeople[/url], [url=gb:Guide to races#Skeletons]Skeletons[/url], [url=gb:Guide to races#Zombies]Zombies[/url], [url=gb:Guide to races#Shadowpeople]Shadowpeople[/url][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

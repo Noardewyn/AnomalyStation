@@ -1,0 +1,141 @@
+{
+  "title": "Cargo Bounties",
+  "foot": "From the /tg/station wiki: \"Cargo Bounties\" (https://wiki.tgstation13.org/Cargo_Bounties). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Bounties are one of the primary ways for the [url=gb:Cargo Technician]Supply[/url] [url=gb:Quartermaster]Department[/url], as well as individual crew members, to make money. They involve a list of things CentCom wants and how much they'll give for it, sending them to CentCom, and actually redeeming both pocket money and cargo points.",
+      "aliases": [
+        "Bounties"
+      ]
+    },
+    {
+      "heading": "How to do Bounties",
+      "level": 2,
+      "anchor": "How_to_do_Bounties",
+      "text": "You can view bounties at a Bounty Console. These are located in front of the [url=gb:Cargo Bay]Cargo Bay[/url]. Each crew member may see a selection of 3 random bounties depending on their department and roundstart job (the QM's, HoP's, and cargo techs' are fully random).\nCompleting one bounty grants a bounty cube, that Cargo has to send to CentComm through the shuttle. Once arrived, you will receive the reward of the bounty (Cargo will receive an increased amount as well). You will then be offered a new selection of bounties.\nBounty cubes on the shuttle may be scanned with an export scanner to grant a small handling tip on arrival to the one who scanned it (usually Cargo Techs).",
+      "aliases": []
+    },
+    {
+      "heading": "List of Possible Bounties",
+      "level": 2,
+      "anchor": "List_of_Possible_Bounties",
+      "text": "Bounties are secretly divided into 13 different categories, so that medics aren't asked gas mixes, or atmos tech slime extracts.",
+      "aliases": []
+    },
+    {
+      "heading": "Assistant",
+      "level": 3,
+      "anchor": "Assistant",
+      "text": "[table=3][cell][b]Bounty[/b][/cell][cell][b]Description[/b][/cell][cell][b]Payout[/b][/cell][cell][b]Strange Object[/b][/cell][cell]Nanotrasen has taken an interest in strange objects. Find one in maint, and ship it off to CentCom right away.[/cell][cell]480 Credits[/cell][cell][b]Scooter[/b][/cell][cell]Nanotrasen has determined walking to be wasteful. Ship a scooter to CentCom to speed operations up.[/cell][cell]432 Credits[/cell][cell][b]Skateboard[/b][/cell][cell]Nanotrasen has determined walking to be wasteful. Ship a skateboard to CentCom to speed operations up.[/cell][cell]360 Credits[/cell][cell][b]Stunprod[/b][/cell][cell]CentCom demands a stunprod to use against dissidents. Craft one, then ship it.[/cell][cell]520 Credits[/cell][cell][b]Soap x3[/b][/cell][cell]Soap has gone missing from CentCom's bathrooms and nobody knows who took it. Replace it and be the hero CentCom needs.[/cell][cell]800 Credits[/cell][cell][b]Spears x5[/b][/cell][cell]CentCom's security forces are going through budget cuts. You will be paid if you ship a set of spears.[/cell][cell]800 Credits[/cell][cell][b]Toolboxes x6[/b][/cell][cell]There's an absence of robustness at Central Command. Hurry up and ship some toolboxes as a solution.[/cell][cell]800 Credits[/cell][cell][b]Statue[/b][/cell][cell]Central Command would like to commision an artsy statue for the lobby. Ship one out, when possible.[/cell][cell]800 Credits[/cell][cell][b]Clown Box[/b][/cell][cell]The universe needs laughter. Stamp cardboard with a clown stamp and ship it out.[/cell][cell]600 Credits[/cell][cell][b]Cheesie Honkers x3[/b][/cell][cell]Apparently the company that makes Cheesie Honkers is going out of business soon. CentCom wants to stock up before it happens![/cell][cell]480 Credits[/cell][cell][b]Baseball Bat x5[/b][/cell][cell]Baseball fever is going on at CentCom! Be a dear and ship them some baseball bats, so that management can live out their childhood dream.[/cell][cell]800 Credits[/cell][cell][b]Extendo-Hand[/b][/cell][cell]Commander Betsy is getting old, and can't bend over to get the telescreen remote anymore. Management has requested an extendo-hand to help her out.[/cell][cell]1000 Credits[/cell][cell][b]Donuts x10[/b][/cell][cell]CentCom's security forces are facing heavy losses against the Syndicate. Ship donuts to raise morale.[/cell][cell]1200 Credits[/cell][cell][b]Donk-Pockets x10[/b][/cell][cell]Consumer safety recall: Warning. Donk-Pockets manufactured in the past year contain hazardous lizard biomatter. Return units to CentCom immediately.[/cell][cell]1200 Credits[/cell][cell][b]Briefcase x5[/b][/cell][cell]Central Command will be holding a business convention this year. Ship a few briefcases in support.[/cell][cell]1000 Credits[/cell][cell][b]Sunglasses x2[/b][/cell][cell]A famous blues duo is passing through the sector, but they've lost their shades and they can't perform. Ship new sunglasses to CentCom to rectify this.[/cell][cell]1200 Credits[/cell][cell][b]Monkey Hide[/b][/cell][cell]One of the scientists at CentCom is interested in testing products on monkey skin. Your mission is to acquire monkey's hide and ship it.[/cell][cell]600 Credits[/cell][cell][b]Comfy Chairs x5[/b][/cell][cell]Commander Pat is unhappy with his chair. He claims it hurts his back. Ship some alternatives out to humor him.[/cell][cell]600 Credits[/cell][cell][b]Geraniums x3[/b][/cell][cell]Commander Zot has the hots for Commander Zena. Send a shipment of geraniums - her favorite flower - and he'll happily reward you.[/cell][cell]1600 Credits[/cell][cell][b]Poppies x3[/b][/cell][cell]Commander Zot really wants to sweep Security Officer Olivia off her feet. Send a shipment of Poppies - her favorite flower - and he'll happily reward you.[/cell][cell]400 Credits[/cell][cell][b]Shady Jim's[/b][/cell][cell]There's an irate officer at CentCom demanding that he receive a box of Shady Jim's cigarettes. Please ship one. He's starting to make threats.[/cell][cell]200 Credits[/cell][cell][b]Potted Plants x8[/b][/cell][cell]Central Command is looking to commission a new BirdBoat-class station. You've been ordered to supply the potted plants.[/cell][cell]800 Credits[/cell][cell][b]Monkey Cubes x3[/b][/cell][cell]Due to a recent genetics accident, Central Command is in serious need of monkeys. Your mission is to ship monkey cubes.[/cell][cell]800 Credits[/cell][cell][b]IED x3[/b][/cell][cell]Nanotrasen's maximum security prison at CentCom is undergoing personnel training. Ship a handful of IEDs to serve as a training tools.[/cell][cell]800 Credits[/cell][cell][b]Raw Corgi Meat[/b][/cell][cell]The Syndicate recently stole all of CentCom's Corgi meat. Ship out a replacement immediately.[/cell][cell]1200 Credits[/cell][cell][b]Action Figures x5[/b][/cell][cell]The vice president's son saw an ad for action figures on the telescreen and now he won't shut up about them. Ship some to ease his complaints.[/cell][cell]1600 Credits[/cell][cell][b]Dead Mice x5[/b][/cell][cell]Station 14 ran out of freeze-dried mice. Ship some fresh ones so their janitor doesn't go on strike.[/cell][cell]2000 Credits[/cell][cell][b]Paper Bins x5[/b][/cell][cell]Our accounting division is all out of paper. We need a new shipment immediately.[/cell][cell]1000 Credits[/cell][cell][b]Crayons x24[/b][/cell][cell]Dr Jones' kid ate all our crayons again. Please send us yours.[/cell][cell]800 Credits[/cell][cell][b]Pens x10[/b][/cell][cell]We are hosting the intergalactic pen balancing competition. We need you to send us some standardized ball point pens.[/cell][cell]800 Credits[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Botany",
+      "level": 3,
+      "anchor": "Botany",
+      "text": "\"Central Command's head chef is looking to prepare a fine [lb]Food] with [lb]Plant]. [lb]Potential bonus]\"\nAll of these have a base payout of 2000 credits, but some have an additional multipliers x 400 added on for rarer plants. CentCom always asks for 5–10 of a plant.\n2000 Credits\n[ul]Ambrosia Vulgaris Leaves\nBanana\nWheat Grains\nRice Grains\nChili Peppers\nLimes\nLemons\nOranges\nEggplants\nWatermelons\nGlowshrooms\nPineapples\nTomatoes\nLit Bonfire[/ul]\n2800 Credits\n[ul]Bluespace Bananas\nKoi Beans\nDeath Berries\nGlow-Berries\nChilly Peppers\nGhost Chili Peppers\nEgg-Plants\nHoly Melons\nGlowcaps\nShadowshrooms\nDeath Nettles\nOats[/ul]\n3600 Credits\n[ul]Ambrosia Gaia Leaves\nGolden Apple\nCannabis Leaves\nKudzu Pods\nBluespace Tomatoes[/ul]\n4400 Credits\n[ul]Lifeweed Leaves\nDeathweed Leaves\nOmega Weed Leaves[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Chef",
+      "level": 3,
+      "anchor": "Chef",
+      "text": "[table=3][cell][b]Bounty[/b][/cell][cell][b]Description[/b][/cell][cell][b]Payout[/b][/cell][cell][b]Birthday Cake[/b][/cell][cell]Nanotrasen's birthday is coming up! Ship them a birthday cake to celebrate![/cell][cell]1600 Credits[/cell][cell][b]Soup x3[/b][/cell][cell]To quell the homeless uprising, Nanotrasen will be serving soup to all underpaid workers. Ship any type of soup.[/cell][cell]1200 Credits[/cell][cell][b]Popcorn Bags x3[/b][/cell][cell]Upper management wants to host a movie night. Ship bags of popcorn for the occasion.[/cell][cell]1200 Credits[/cell][cell][b]Onion Rings x3[/b][/cell][cell]Nanotrasen is remembering Saturn day. Ship onion rings to show the station's support.[/cell][cell]1200 Credits[/cell][cell][b]Ice Cream Sandwiches x3[/b][/cell][cell]Upper management has been screaming non-stop for ice cream. Please send some.[/cell][cell]1600 Credits[/cell][cell][b]Strawberry Ice Cream Sandwiches x3[/b][/cell][cell]Upper management has been screaming non-stop for more flavourful ice cream. Please send some.[/cell][cell]2000 Credits[/cell][cell][b]Bread[/b][/cell][cell]Problems with central planning have led to bread prices skyrocketing. Ship some bread to ease tensions.[/cell][cell]400 Credits[/cell][cell][b]Pie[/b][/cell][cell]3.14159? No! CentCom management wants edible pie! Ship a whole one.[/cell][cell]3142 Credits[/cell][cell][b]Salad or Rice Bowls x3[/b][/cell][cell]CentCom management is going on a health binge. Your order is to ship salad or rice bowls.[/cell][cell]1200 Credits[/cell][cell][b]Carrot Fries x3[/b][/cell][cell]Night sight can mean life or death! A shipment of carrot fries is the order.[/cell][cell]1400 Credits[/cell][cell][b]Super Bite Burger[/b][/cell][cell]Commander Tubbs thinks he can set a competitive eating world record. All he needs is a super bite burger shipped to him.[/cell][cell]4800 Credits[/cell][cell][b]Poppy Pretzel[/b][/cell][cell]Central Command needs a reason to fire their HR head. Send over a poppy pretzel to force a failed drug test.[/cell][cell]1200 Credits[/cell][cell][b]Cuban Carp[/b][/cell][cell]To celebrate the birth of Castro XXVII, ship one cuban carp to CentCom.[/cell][cell]3200 Credits[/cell][cell][b]Hot Dog[/b][/cell][cell]Nanotrasen is conducting taste tests to determine the best hot dog recipe. Ship your station's version to participate.[/cell][cell]3200 Credits[/cell][cell][b]Eggplant Parmigianas x3[/b][/cell][cell]A famous singer will be arriving at CentCom, and their contract demands that they only be served Eggplant Parmigiana. Ship some, please![/cell][cell]1400 Credits[/cell][cell][b]Muffins x3[/b][/cell][cell]The Muffin Man is visiting CentCom, but he's forgotten his muffins! Your order is to rectify this.[/cell][cell]1200 Credits[/cell][cell][b]Chawanmushi[/b][/cell][cell]Nanotrasen wants to improve relations with its sister company, Japanotrasen. Ship Chawanmushi immediately.[/cell][cell]3200 Credits[/cell][cell][b]Kebabs x3[/b][/cell][cell]Remove all kebab from station you are best food. Ship to CentCom to remove from the premises.[/cell][cell]1400 Credits[/cell][cell][b]Soylent Green[/b][/cell][cell]CentCom has heard wonderful things about the product 'Soylent Green', and would love to try some. If you endulge them, expect a pleasant bonus.[/cell][cell]2000 Credits[/cell][cell][b]Pancakes x13[/b][/cell][cell]Here at Nanotrasen we consider employees to be family. And you know what families love? Pancakes. Ship a baker's dozen.[/cell][cell]2000 Credits[/cell][cell][b]Chicken Nuggets x6[/b][/cell][cell]The vice president's son won't shut up about chicken nuggies. Would you mind shipping some?[/cell][cell]1600 Credits[/cell][cell][b]Corgi Hides x12[/b][/cell][cell]Admiral Weinstein's space yacht needs new upholstery. A dozen Corgi furs should do just fine.[/cell][cell]12000 Credits[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Engineering",
+      "level": 3,
+      "anchor": "Engineering",
+      "text": "The bounties for engineering require either a \"full\" (at least 20 moles) tank of gas, an emitter, or an hydroponics tray.\n[table=3][cell][b]Bounty[/b][/cell][cell][b]Description[/b][/cell][cell][b]Payout[/b][/cell][cell][b]Full Tank of Pluoxium[/b][/cell][cell]CentCom RnD is researching extra compact internals. Ship us a tank full of Pluoxium and you'll be compensated.[/cell][cell]3000 Credits[/cell][cell][b]Full tank of Nitrium[/b][/cell][cell]The non-human staff of Station 88 has been volunteered to test performance enhancing drugs. Ship them a tank full of Nitrium so they can get started.[/cell][cell]3000 Credits[/cell][cell][b]Full Tank of Freon[/b][/cell][cell]The Supermatter of station 33 has started the delamination process. Deliver a tank of Freon gas to help them stop it![/cell][cell]3000 Credits[/cell][cell][b]Full Tank of Tritium[/b][/cell][cell]Station 49 is looking to kickstart their research program. Ship them a tank full of Tritium.[/cell][cell]3000 Credits[/cell][cell][b]Full Tank of Hydrogen[/b][/cell][cell]Our R&D department is working on the development of more efficient electrical batteries using hydrogen as a catalyst. Ship us a tank full of it.[/cell][cell]3000 Credits[/cell][cell][b]Emitter[/b][/cell][cell]We think there may be a defect in your station's emitter designs, based on the sheer number of delaminations your sector seems to see. Ship us one of yours.[/cell][cell]1000 Credits[/cell][cell][b]Hydroponics Tray[/b][/cell][cell]The lab technicians are trying to figure out how to lower the power drain of hydroponics trays, but we fried our last one. Mind building one for us?[/cell][cell]800 Credits[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Mech",
+      "level": 3,
+      "anchor": "Mech",
+      "text": "\"Upper management has requested one [lb]Type] mech be sent as soon as possible. Ship it to receive a large payment.\"\n[table=2][cell][b]Bounty[/b][/cell][cell][b]Payout[/b][/cell][cell][b]APLU MK-II \"Ripley\"[/b][/cell][cell]5200 Credits[/cell][cell][b]Clarke[/b][/cell][cell]6400 Credits[/cell][cell][b]Odysseus[/b][/cell][cell]4400 Credits[/cell][cell][b]Gygax[/b][/cell][cell]11200 Credits[/cell][cell][b]Durand[/b][/cell][cell]8000 Credits[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Medical",
+      "level": 3,
+      "anchor": "Medical",
+      "text": "All of these require either butchering animals, a [url=gb:Machines#Limb_Grower]limb grower[/url], an [url=gb:Machines#Organ_Harvester]organ harvester[/url] or surgery to be performed on (hopefully) dead bodies. Unless it's an appendix, those can come from living people. You may also use tier 2 and 3 cybernetics (excluding the \"basic\" models) if those alternatives exist ...and you are not asked organic eyes.\n[table=3][cell][b]Bounty[/b][/cell][cell][b]Description[/b][/cell][cell][b]Payout[/b][/cell][cell][b]Heart[/b][/cell][cell]Commander Johnson is in critical condition after suffering yet another heart attack. Doctors say he needs a new heart fast. Ship one, pronto![/cell][cell]1200 Credits[/cell][cell][b]Lungs x3[/b][/cell][cell]A recent explosion at Central Command has left multiple staff with punctured lungs. Ship spare lungs to be rewarded.[/cell][cell]4000 Credits[/cell][cell][b]Appendix[/b][/cell][cell]Chef Gibb of Central Command wants to prepare a meal using a very special delicacy: an appendix. If you ship one, he'll pay.[/cell][cell]2000 Credits[/cell][cell][b]Ears x3[/b][/cell][cell]Multiple staff at Station 12 have been left deaf due to unauthorized clowning. Ship them new ears.[/cell][cell]2000 Credits[/cell][cell][b]Livers x3[/b][/cell][cell]Multiple high-ranking CentCom diplomats have been hospitalized with liver failure after a recent meeting with Third Soviet Union ambassadors. Help us out, will you?[/cell][cell]2000 Credits[/cell][cell][b]Organic Eyes x3[/b][/cell][cell]Station 5's Research Director Willem is requesting a few pairs of non-robotic eyes. Don't ask questions, just ship them.[/cell][cell]4000 Credits[/cell][cell][b]Tongues x3[/b][/cell][cell]A recent attack by Mime extremists has left staff at Station 23 speechless. Ship some spare tongues.[/cell][cell]4000 Credits[/cell][cell][b]Lizard Tail[/b][/cell][cell]The Wizard Federation has made off with Nanotrasen's supply of lizard tails. While CentCom is dealing with the wizards, can the station spare a tail of their own?[/cell][cell]1200 Credits[/cell][cell][b]Cat Tail[/b][/cell][cell]Central Command has run out of heavy duty pipe cleaners. Can you ship over a cat tail to help us out?[/cell][cell]1200 Credits[/cell][cell][b]Chainsaw[/b][/cell][cell]A CMO at CentCom is having trouble operating on golems. She requests one chainsaw, please.[/cell][cell]1000 Credits[/cell][cell][b]Nine Tails whip[/b][/cell][cell]Commander Jackson is looking for a fine addition to her exotic weapons collection. She will reward you handsomely for either a Cat or Liz o' Nine Tails.[/cell][cell]1600 Credits[/cell][cell][b]Surgery Computer[/b][/cell][cell]After another freak bombing incident at our annual cheesefest at centcom, we have a massive stack of injured crew on our end. Please send us a fresh surgery computer, if at all possible.[/cell][cell]2400 Credits[/cell][cell][b]Operating Table[/b][/cell][cell]After a recent influx of infected crew members recently, we've seen that masks just aren't cutting it alone. Silver Operating tables might just do the trick though, send us one to use.[/cell][cell]1200 Credits[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Mining",
+      "level": 3,
+      "anchor": "Mining",
+      "text": "[table=3][cell][b]Bounty[/b][/cell][cell][b]Description[/b][/cell][cell][b]Payout[/b][/cell][cell][b]Lava-Cooked Goliath Steaks x3[/b][/cell][cell]Admiral Pavlov has gone on hunger strike ever since the canteen started serving only monkey and monkey byproducts. She is demanding lava-cooked Goliath steaks.[/cell][cell]2000 Credits[/cell][cell][b]Goliath Hide Boat[/b][/cell][cell]Commander Menkov wants to participate in the annual Lavaland Regatta. He is asking your shipwrights to build the swiftest boat known to man.[/cell][cell]4000 Credits[/cell][cell][b]Bone Oars x2[/b][/cell][cell]Commander Menkov requires oars to participate in the annual Lavaland Regatta. Ship a pair over.[/cell][cell]1600 Credits[/cell][cell][b]Bone Axe[/b][/cell][cell]Station 12 has had their fire axes stolen by marauding clowns. Ship them a bone axe as a replacement.[/cell][cell]3000 Credits[/cell][cell][b]Bone Armor[/b][/cell][cell]Station 14 has volunteered their lizard crew for ballistic armor testing. Ship over some bone armor.[/cell][cell]2000 Credits[/cell][cell][b]Skull Helmet[/b][/cell][cell]Station 42's Head of Security has her birthday tomorrow! We want to suprise her with a fashionable skull helmet.[/cell][cell]1600 Credits[/cell][cell][b]Bone Talismans x3[/b][/cell][cell]Station 14's Research Director claims that pagan bone talismans protect their wearer. Ship them a few so they can start testing.[/cell][cell]3000 Credits[/cell][cell][b]Bone Daggers x3[/b][/cell][cell]Central Command's canteen is undergoing budget cuts. Ship over some bone daggers so our Chef can keep working.[/cell][cell]2000 Credits[/cell][cell][b]Mushroom Bowl[/b][/cell][cell]Lieutenant Jeb dropped his favorite mushroom bowl. Cheer him up by shipping a new one, will you?[/cell][cell]3000 Credits[/cell][cell][b]Mushroom Caps x3[/b][/cell][cell]Our botanist claims that he can distill tasty liquor from absolutely any plant. Let's see what he'll do with Inocybe mushroom caps.[/cell][cell]3000 Credits[/cell][cell][b]Mushroom Leaves x3[/b][/cell][cell]Porcini mushroom leaves are rumored to have healing properties. Our researchers want to put that claim to the test.[/cell][cell]3000 Credits[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Reagent",
+      "level": 3,
+      "anchor": "Reagent",
+      "text": "This encompasses both [url=gb:Guide to chemistry]Chemicals[/url] from [url=gb:Chemist]Chemists[/url] and [url=gb:Guide to drinks]Drinks[/url] from the [url=gb:Bartender]Bartender[/url]. This category is split into \"Simple\" and \"Complex\" drinks and chemicals.",
+      "aliases": []
+    },
+    {
+      "heading": "Drinks",
+      "level": 4,
+      "anchor": "Drinks",
+      "text": "Simple Drinks pay from 600 to 1600 credits.\n[i]\"CentCom is thirsty! Send a shipment of [lb]name] to CentCom to quench the company's thirst.\"[/i]\nComplex Drinks pay from 1600 to 3600 credits.\n[i]\"CentCom is offering a reward for talented mixologists. Ship a container of [lb]name] to claim the prize.\"[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Chemicals",
+      "level": 4,
+      "anchor": "Chemicals",
+      "text": "Simple Chemicals pay from 1600 to 6000 credits, and require at least 30u of the chemical.\n[i]\"CentCom is in desperate need of the chemical [lb]name]. Ship a container of it to be rewarded.\"[/i]\nRare Chemicals pay from 2400 to 6150 credits, and require at least 20u of the chemical.\nThose usually require cooperation from multiple departments (mainly the botanist and the xenobiologist).\n[i]\"CentCom is paying premium for the chemical [lb]name]. Ship a container of it to be rewarded.\"[/i]\nSimple Pill bounties pay 4000 to 10000 credits, but require between 1 and 60 pills, each requiring a certain amount of chemical (between 1u and 20u).\n[i]\"CentCom requires [lb]nb of pills] of [lb]name] containing at least [lb]volume] each. Ship a container of it to be rewarded.\"[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Science",
+      "level": 3,
+      "anchor": "Science",
+      "text": "[table=3][cell][b]Bounty[/b][/cell][cell][b]Description[/b][/cell][cell][b]Payout[/b][/cell][cell][b]E.X.P.E.R.I-MENTORially Discovered Devices (activated strange objects)[/b][/cell][cell]Psst, hey. Don't tell the assistants, but we're undercutting them on the value of those 'strange objects' they've been finding. Fish one up and send us a discovered one by using the E.X.P.E.R.I-MENTOR.[/cell][cell]1600 Credits[/cell][cell][b]Reformatted Tech Disk[/b][/cell][cell]It turns out the diskettes the BEPIS prints experimental nodes on are extremely space-efficient. Send us one of your spares when you're done with it.[/cell][cell]1600 Credits[/cell][cell][b]Genetics Disability Mutator[/b][/cell][cell]Understanding the humanoid genome is the first step to curing many spaceborn genetic defects, and exceeding our basest limits. We want a DNA injector whose total instability is higher than [i][lb]random value between 10 and 40][/i] points.[/cell][cell]400 + [i][lb]instab. x 40][/i] Credits\n(1600 max)[/cell][cell][b]Modular Tablets x4[/b][/cell][cell]Turns out that NTNet wasn't actually a fad afterall, who knew. Ship us some fully constructed tablets and send it turned on.[/cell][cell]1200 Credits[/cell][cell][b]Modular Laptops x2[/b][/cell][cell]Central command brass need something more powerful than a tablet, but more portable than a console. Help these old fogeys out by shipping us some working laptops. Send it turned on.[/cell][cell]600 Credits[/cell][cell][b]Modular Computer Console[/b][/cell][cell]Our big data devision [i](sic)[/i] needs more powerful hardware to play 'Outbomb Cuban Pe-', err, to closely monitor threats in your sector. Send us a working modular computer console.[/cell][cell]1200 Credits[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Security",
+      "level": 3,
+      "anchor": "Security",
+      "text": "[table=3][cell][b]Bounty[/b][/cell][cell][b]Description[/b][/cell][cell][b]Payout[/b][/cell][cell][b]Rechargers x3[/b][/cell][cell]Nanotrasen military academy is conducting marksmanship exercises. They request that rechargers be shipped.[/cell][cell]800 Credits[/cell][cell][b]Pepperspray x4[/b][/cell][cell]We've been having a bad run of riots on Space Station 76. We could use some new pepperspray cans.[/cell][cell]1200 Credits[/cell][cell][b]Prison Uniforms x4[/b][/cell][cell]Terragov has been unable to source any new prisoner uniforms, so if you have any spares, we'll take them off your hands.[/cell][cell]800 Credits[/cell][cell][b]License Plates x10[/b][/cell][cell]As a result of a bad clown car crash, we could use an advance on some of your prisoner's license plates.[/cell][cell]400 Credits[/cell][cell][b]Earmuffs[/b][/cell][cell]Central Command is getting tired of your station's messages. They've ordered that you ship some earmuffs to lessen the annoyance.[/cell][cell]400 Credits[/cell][cell][b]Handcuffs x5[/b][/cell][cell]A large influx of escaped convicts have arrived at Central Command. Now is the perfect time to ship out spare handcuffs (or restraints).[/cell][cell]400 Credits[/cell][cell][b]Routine Security Inspection[/b][/cell][cell]Perform a routine security inspection using an N-spect scanner on the following station area: [lb]area][/cell][cell]1000 Credits[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Slime",
+      "level": 3,
+      "anchor": "Slime",
+      "text": "\"Nanotrasen's science lead is hunting for the rare and exotic [lb]blank] Slime Extract. A bounty has been offered for finding it.\"\nThe Xenobiology bounties are always a random payout from 1200 to 3200 Credits.\n[ul]Green Slime Extract\nPink Slime Extract\nGold Slime Extract\nOil Slime Extract\nBlack Slime Extract\nLight Pink Slime Extract\nAdamantine Slime Extract\nRainbow Slime Extract[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Special",
+      "level": 3,
+      "anchor": "Special",
+      "text": "[table=3][cell][b]Bounty[/b][/cell][cell][b]Description[/b][/cell][cell][b]Payout[/b][/cell][cell][b]Alien Organs x3[/b][/cell][cell]Nanotrasen is interested in studying Xenomorph biology. Ship a set of organs to be thoroughly compensated.[/cell][cell]10000 Credits[/cell][cell][b]Syndicate Documents[/b][/cell][cell]Intel regarding the syndicate is highly prized at CentCom. If you find syndicate documents, ship them. You could save lives.[/cell][cell]6000 Credits[/cell][cell][b]Adamantine x10[/b][/cell][cell]Nanotrasen's anomalous materials division is in desparate need for Adamantine. Send them a large shipment and we'll make it worth your while.[/cell][cell]14000 Credits[/cell][cell][b]Trash x10[/b][/cell][cell]Recently a group of janitors have run out of trash to clean up, without any trash Centcom wants to fire them to cut costs. Send a shipment of trash to keep them employed, and they'll give you a small compensation.[/cell][cell]400 Credits[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Virus",
+      "level": 3,
+      "anchor": "Virus",
+      "text": "Virus bounties always ask for a virus with a certain stat. They pay anywhere from 2000 to 2800 credits. They will always ask for Resistance, Stage Speed, Stealth, or Transmissible to be from 4 to 11 or -4 to -11.\n[i]\"Nanotrasen is interested in a virus with a [lb]stat_name] stat of exactly [lb]stat_value]. Central Command will pay handsomely for such a virus.\"[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Tips",
+      "level": 2,
+      "anchor": "Tips",
+      "text": "[ul]People will be more willing to help you do bounties if you let them know there will actually be something in it for them (and actually follow up when they ask for something from you or your department).[/ul]",
+      "aliases": []
+    }
+  ]
+}

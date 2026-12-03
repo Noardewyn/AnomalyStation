@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Anomaly.Tools.Guidebook</RootNamespace>
+    <AssemblyName>Anomaly.Tools.Guidebook</AssemblyName>
+  </PropertyGroup>
+  <!--
+    The in-game guidebook's content pipeline (docs/ai/specs/guidebook.md): reads a scrape of the /tg/station wiki (outside
+    the repository) and writes godot/assets/tg-wiki/: the kept pages as BBCode sections, the contents and the aliases, and
+    the images, scaled through Godot headless (images.gd). References nothing new: the icon tool for its GIF reader and
+    PNG writer, the client's engine-free guidebook model for the files' shape.
+  -->
+  <ItemGroup>
+    <ProjectReference Include="..\Anomaly.Tools.Icons\Anomaly.Tools.Icons.csproj" />
+    <Compile Include="..\..\godot\scripts\Shared\Guidebook\GuidebookData.cs" Link="ClientShared\GuidebookData.cs" />
+    <None Include="images.gd" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="System.Linq" />
+  </ItemGroup>
+</Project>

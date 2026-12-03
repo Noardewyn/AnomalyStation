@@ -1,0 +1,69 @@
+{
+  "title": "Guide to Crafting",
+  "foot": "From the /tg/station wiki: \"Guide to Crafting\" (https://wiki.tgstation13.org/Guide_to_Crafting). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "Crafting",
+      "level": 1,
+      "anchor": "Crafting",
+      "text": "As a crewmember running about the station, it won't take long to notice that many people are constantly talking about devices such as the \"lathe\" or needing \"more glass.\" These aren't the delusions of a madman, but rather productive people (or lollygagging goons) trying to maintain and upgrade the sorry hunk of metal you're residing in.\nThough there may be a lack of glass, by the time you're done reading this introduction, there will hopefully be some in the [url=gb:Guide to Crafting#Ore_Silo]Ore Silo[/url] for you to play with.",
+      "aliases": []
+    },
+    {
+      "heading": "Crafting Methods",
+      "level": 2,
+      "anchor": "Crafting_Methods",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "In Hand",
+      "level": 3,
+      "anchor": "In_Hand",
+      "text": "By holding a piece (or stack) of material in your hand, a menu will appear showing you a variety of things you can craft using that item. Optionally, if the item can be stacked, multiples will be shown as well.\nThere are few advantages to crafting by hand, but it's still important to know how, here's why:\n[ul]Some items can only be crafted in hand and not by any other method\nFabricators are not always readily accessible and hand crafting can be done anywhere as long as you are standing.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Slap Crafting",
+      "level": 3,
+      "anchor": "Slap_Crafting",
+      "text": "Slap crafting refers to making new items by using one item on another item.\nExamples include making a [url=gb:Makeshift weapons#Spear]spear[/url] by combining an iron rod with cable restraints to make a wired rod and then attaching a glass shard to the wired rod to get a spear, as well as making [url=gb:Guide to robotics#Bots]bots[/url] by attaching items needed to make them to each other in a particular order.\nMost items that can be made with slap crafting can also be found in the visual crafting menu, but slap crafting can sometimes be faster than searching for the needed recipe and many slap-crafted items serve as intermediate items for multiple crafting recipes (like the aforementioned wired rod that can also be used for crafting [url=gb:Makeshift weapons#Stunprod]stunprods[/url] or [url=gb:Makeshift weapons#Teleprod]teleprods[/url]).",
+      "aliases": []
+    },
+    {
+      "heading": "Fabrication",
+      "level": 3,
+      "anchor": "Fabrication",
+      "text": "Instead of crafting items in your hand like a heathen, you can opt to place that material into an [url=gb:Autolathe]Autolathe[/url] and interact with it to show a crafting interface.\nCrafting using a fabricator has several advantages:\n[ul]Wider variety of recipes available to craft\nCan craft items using more than one material\nCan craft multiples of any item even if they don't stack[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Autolathe",
+      "level": 3,
+      "anchor": "Autolathe",
+      "text": "The [url=gb:Autolathe]Autolathe[/url] is a frequently encountered machine capable of performing a large amount of crafting tasks, click on the link to read more.",
+      "aliases": []
+    },
+    {
+      "heading": "Protolathe",
+      "level": 3,
+      "anchor": "Protolathe",
+      "text": "The [url=gb:Machines#Protolathe]Protolathe[/url] is an extremely versatile crafting station. Each department is supplied with one, conveniently accessible for people with relevant access in a centralized location. Each department's Protolathe comes with a specific set of recipes that are unlocked by default, and unlike the [url=gb:Guide to Crafting#Autolathe]Autolathe[/url] is linked to the [url=gb:Machines#Ore_Silo]Ore Silo[/url]",
+      "aliases": []
+    },
+    {
+      "heading": "Materials",
+      "level": 2,
+      "anchor": "Materials",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Ore Silo",
+      "level": 3,
+      "anchor": "Ore_Silo",
+      "text": "The [url=gb:Machines#Ore_Silo]Ore Silo[/url] acts as a critical component of the ship's economy. At the beginning of the round, all Protolathes and Autolathes, among several other devices, are linked to the Ore Silo located inside the station's vault. Linked devices are able to draw from this resource pool, draining it and adding to it when resources are inserted via an appropriate machine.\n[b]The Ore Silo accepts a particular list of Materials[/b]\n[table=1][cell]Iron[/cell][cell]Glass[/cell][cell]Silver[/cell][cell]Gold[/cell][cell]Diamonds[/cell][cell]Plasma[/cell][cell]Uranium[/cell][cell]Bananium[/cell][cell]Titanium[/cell][cell]Bluespace Crystals[/cell][cell]Plastic[/cell][/table]\nOnly ores can be deposited into the ore silo directly, already processed materials like sheets or crystals must be inserted into an appropriate machine to be added back into the system.",
+      "aliases": []
+    }
+  ]
+}

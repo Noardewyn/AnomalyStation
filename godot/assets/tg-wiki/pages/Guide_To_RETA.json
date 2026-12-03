@@ -1,0 +1,132 @@
+{
+  "title": "Guide To RETA",
+  "foot": "From the /tg/station wiki: \"Guide To RETA\" (https://wiki.tgstation13.org/Guide_To_RETA). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[img width=64 height=64]res://assets/tg-wiki/images/Requests_Console.png[/img]\n[i]A Requests Console used for RETA[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "What is RETA?",
+      "level": 1,
+      "anchor": "What_is_RETA?",
+      "text": "Request Emergency Temporary Access (RETA) is a system that automatically grants temporary access to emergency responders when someone calls for help using a Requests Console.\nAllowing help to be mobilised without extra access required and without compromising station security.",
+      "aliases": []
+    },
+    {
+      "heading": "Key Features",
+      "level": 2,
+      "anchor": "Key_Features",
+      "text": "[ul]Automatic: No command intervention needed, responders get access instantly\nTemporary: Access expires after 5 minutes\nTargeted: Only responders in the called department get access\nLimited: Only grants basic departmental access, not sensitive areas\nLogged: All calls are recorded with caller information\nSillicons: Can use the RETA system as well via request consoles[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Using Emergency Calls",
+      "level": 1,
+      "anchor": "Using_Emergency_Calls",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Step 1: Find a Requests Console",
+      "level": 2,
+      "anchor": "Step_1:_Find_a_Requests_Console",
+      "text": "Requests Consoles are found throughout the station, typically in:\n[ul]Department lobbies and main areas\nHallway intersections\nImportant work areas\nMost departments have at least one[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Step 2: Call for Help",
+      "level": 2,
+      "anchor": "Step_2:_Call_for_Help",
+      "text": "[ul]Click on the Requests Console to open its interface\nPress the appropriate emergency button:[/ul]\n[code]  [b]Call Medical[/b] - For injuries, illness, or medical emergencies\n  [b]Call Security[/b] - For threats, violence, or security breaches\n  [b]Call Engineering[/b] - For power, atmosphere, or structural problems[/code]\n[ul]The system radios both your department and the responders department\nResponders in that department get temporary access to your area\nYour name and job title is included in the announcement[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Anti-Abuse Features",
+      "level": 1,
+      "anchor": "Anti-Abuse_Features",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Department Restrictions",
+      "level": 2,
+      "anchor": "Department_Restrictions",
+      "text": "[ul]You cannot call your own department\nEngineers pressing \"Call Engineering\" won't grant engineers any access to that area\nAn Engineer can call Medical or Security to that area[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Cooldowns",
+      "level": 2,
+      "anchor": "Cooldowns",
+      "text": "[ul]Department-wide cooldown prevents system overload\nCalling medical will prevent medical being called again on all consoles in that department temporarily[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Tips and Strategies",
+      "level": 1,
+      "anchor": "Tips_and_Strategies",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Building More Requests Consoles",
+      "level": 2,
+      "anchor": "Building_More_Requests_Consoles",
+      "text": "[ul]Craft Requests Console frames from 7 metal sheets\nAttach the frame to any wall\nUseful for areas lacking emergency coverage\nConsider placing them in isolated departments or important areas\nEssential for triggering RETA in unmapped areas[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Strategic Placement",
+      "level": 2,
+      "anchor": "Strategic_Placement",
+      "text": "[ul]Learn where consoles are located on your station\nSome areas may lack console coverage, build one if needed\nEmergency access is most useful when you can quickly reach a console\nRemember: the console's location determines which temporary access is granted[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Why Use Requests Consoles",
+      "level": 1,
+      "anchor": "Why_Use_Requests_Consoles",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Communication Hub",
+      "level": 2,
+      "anchor": "Communication_Hub",
+      "text": "[ul]Send messages between departments\nRequest supplies and assistance\nCoordinate multi-department responses\nGet help when radio channels are compromised or jammed[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Station Announcements",
+      "level": 2,
+      "anchor": "Station_Announcements",
+      "text": "[ul]Department heads can make station-wide announcements\nRequires proper ID card authentication\nUseful for coordinating station-wide responses\nCan alert crew to major threats or procedural changes[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Administrators",
+      "level": 1,
+      "anchor": "Administrators",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Admin Verb",
+      "level": 2,
+      "anchor": "Admin_Verb",
+      "text": "Use \"RETA Door Access\" verb under events to grant temporary access either for story purposes or gameplay adjustment.\n[ul]You can pick one department, and choose multiple other departments to get extra access\nSend Sec/Service/Med to Engineering all at once is one example\nYou can adjust how long the extra access is given[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Logging",
+      "level": 2,
+      "anchor": "Logging",
+      "text": "[ul]Admins can monitor for misuse\nSeparate RETA log file tracks all activity[/ul]",
+      "aliases": []
+    }
+  ]
+}

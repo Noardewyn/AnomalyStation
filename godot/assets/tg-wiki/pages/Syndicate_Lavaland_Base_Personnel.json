@@ -1,0 +1,55 @@
+{
+  "title": "Syndicate Lavaland Base Personnel",
+  "foot": "From the /tg/station wiki: \"Syndicate Lavaland Base Personnel\" (https://wiki.tgstation13.org/Syndicate_Lavaland_Base_Personnel). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][img width=64 height=64]res://assets/tg-wiki/images/SyndiComms.png[/img]\n[b]Syndicate Lavaland Agent[/b][/cell][cell][b]Access:[/b] [url=gb:Common Core:The Syndicate]Syndicate[/url]\n[b][url=gb:Terminology#Additional_Access]Additional Access[/url]:[/b] Maintenance (but you won't use it)\n[b]Difficulty:[/b] Easy\n[b]Supervisors:[/b] [url=gb:Common Core:The Syndicate]The Syndicate[/url]\n[b]Duties:[/b] Do science, make hellfoam, make an ungodly disease, and [s]get mauled to death by miners[/s] shitpost over radio.\n[b]Guides:[/b] [url=gb:Radio channels]Radio channels[/url], [url=gb:Guide to chemistry]Guide to chemistry[/url]\n[b]Quote:[/b] [i];So we rigged up some bronze boots and a conveyor...[/i][/cell][/table]\nBeing a member of Syndicate Lavaland will likely leave you as one of two roles, the Syndicate Researcher, whose job is to research biological weaponry and create ungodly hellfoams that can turn even the strongest miners into a puddle of ash, and the Syndicate Comms Agent, whose job is to shitpost over radio and essentially be the base's commander because they spawned first and rushed the fancy MODsuit.",
+      "aliases": []
+    },
+    {
+      "heading": "Syndicate Research and Development",
+      "level": 2,
+      "anchor": "Syndicate_Research_and_Development",
+      "text": "As a Syndicate scientist, your job is to work in the chemistry or virology labs. You're issued with a 50cal rifle and 1 spare magazine, alongside a makarov with 1 spare magazine.\nHowever, beware, as the base is likely a target of miners, who will know EXACTLY where it is once the comms agent wakes up thanks to the GPS in their gasmask.\nThe chemistry lab has bluespace beakers, so you can get right to creating hellfoam nades and setting up a smoke machine that lights up the hallways and turns miners into ash.\nThe virology lab has all you need to create a disease to rival whatever your stationside counterpart makes, and quite possibly that one disease that got the power to name itself.\nAt the same time, you're issued with an experimentation lab, which can take one of three states:\nMinimal - An airlock to the outside that lacks a tiny fan. There is a turret though.\nStandard - A reinforced-floor test chamber used for testing hellfoams and grenades. Warning, the walls may be laced with gunpowder.\nSupermatter - HOLD IT BUCKAROO. THIS NEEDS A SPECIAL GUIDE.",
+      "aliases": []
+    },
+    {
+      "heading": "Syndicate Supermatter",
+      "level": 2,
+      "anchor": "Syndicate_Supermatter",
+      "text": "The supermatter in Syndicate Lavaland is a highly basic setup, however it can be set up within about ten to twenty minutes to rival the station's SM.\nFirst: Take an SMES from Engineering. Put its parts in a BSRPED (found in the cargo bay) and set it up so the cables connected to the SM are hooked up. This includes the emitter, so there's a hacky bypass for that.\nSecond: Get mesons from the table and a radsuit, so entering the chamber doesn't turn you into a genetic abomination.\nThird: Add radiation shielding - this is basically extra walls made of plastitanium. This will essentially make working near the chamber less dangerous.\nFourth: ADD AN EXTRA SCRUBBER AND LINK IT TO THE FILTER before you seal the SM chamber. This will allow enough gas to be siphoned away for the SM to work. It should fit snugly on the tile the shard is on.\nFifth: Upgrade both of the tesla coils with a BSRPED. DO NOT upgrade the emitter, or it will shoot too much for the cooling system to handle.\nSixth: Upgrade both of the cooling units, and wrench in the N2.\nSeventh: Set the 2 scrubbers in the SM to siphon, and the vent to Internal 0. MAKE SURE YOU'RE HANDLING THE RIGHT VENTS. YOU DO NOT WANT TO EMPTY THE DISTRO.\nEighth: Double check that the SM is being cooled as much as possible, and ensure that the plasmaglass windows of the core are all secured.\nNinth: SET THE SMES INPUT TO 0 and the output to 100 or 200. Then, activate the emitter and blow a kiss or two at the SM. This will give it enough of a jolt to power the emitter.\nTenth: Increase SMES input so that it is about 5kw below what is available - this will leave power for the emitters. Do note, a gap of 15kw is more optimal due to slight output deviations.\nEleventh: Check on it every few minutes just in case a [url=gb:Shaft Miner]little shit[/url] quietly broke in and screwed with the cooling and filters.\nAnd you're all done.",
+      "aliases": []
+    },
+    {
+      "heading": "Syndicate Comms",
+      "level": 2,
+      "anchor": "Syndicate_Comms",
+      "text": "As a comms agent under Syndicate Lavaland, you get exactly the same gear as the one in space, and can also communicate with them should both bases be active. Keep an eye on the station, and especially Supply radio, as this is where [url=gb:Shaft Miner]the only people realistically able to kill you[/url] will coordinate an attack. Your gas mask has an encrypted signal GPS in it, so if you do not intend on shitposting, lob it in the lava to conceal your base. Do note, if you decide to shitpost later you will regret it.\nAlso, don't post a very specific forbidden text. The gods WILL smite you and quite possibly blow the fuck out of the base.",
+      "aliases": []
+    },
+    {
+      "heading": "Oh Shit They're Here",
+      "level": 2,
+      "anchor": "Oh_Shit_They're_Here",
+      "text": "The inevitable arrival of Shaft Miners tends to happen. Most of the time, they intend on killing you and taking all of your loot. Sometimes, however, they may wish to trade. This can sometimes go amazingly and get you a BSA to shoot at CentCom, and can sometimes result in them \"\"\"accidentally\"\"\" dragging Bubblegum in to fucking murder you.\nTreat Shaft Miners with suspicion, always. Do not hand over any of your weaponry under any circumstances. Memorise [url=gb:Guide to Combat]exactly how to use what you have[/url] to great effect. If they do decide to be friendly, though, you've got a robust supply line and the station may have risked the wrath of Nanotrasen coming down upon them, so keep an eye out. You may just be able to place the station under the control of [url=gb:Common Core:The Syndicate]your benefactors.[/url] Or they'll just PKA the shit out of you and drag in an ash drake.",
+      "aliases": []
+    },
+    {
+      "heading": "Abandoning The Base",
+      "level": 2,
+      "anchor": "Abandoning_The_Base",
+      "text": "The base's vault is equipped with a self-destruct device and contains secret documents. These documents are not to fall into [url=gb:Shaft Miner]enemy hands[/url] under any circumstances, and the self destruct is to be kept ready just in case they come knocking. It may be a good idea to find out the detonation wire (perhaps by tricking security into doing defusal practice) and rig it up to a health scanner and a signaller so that if someone dies the whole base pops.",
+      "aliases": []
+    },
+    {
+      "heading": "Conclusion",
+      "level": 2,
+      "anchor": "Conclusion",
+      "text": "You are a powerful ghostrole capable of causing a lot of damage to the station's supply chain if you outrobust the miners coming to take your fancy shit, but at the same time you are vulnerable, as a single megafauna coming close can require the activation of the self-destruct.\nAlso, only leave your base in dire emergencies. DO NOT activate the self destruct and run the fuck out when there isn't an emergency, that's bad practice and deadchat will probably yell at you. Alongside admins.",
+      "aliases": []
+    }
+  ]
+}

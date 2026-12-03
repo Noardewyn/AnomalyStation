@@ -1,0 +1,804 @@
+{
+  "title": "Chemical recipes",
+  "foot": "From the /tg/station wiki: \"Chemical recipes\" (https://wiki.tgstation13.org/Chemical_recipes). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Pen.png[/img][/cell][cell][b]This page needs revising![/b]\nThe following page is out of date and/or needs to be revised. If the page's guide needs revision, see here for an example.\nThe revision reason is: [b]\"Notice: Chemical recipes may be outdated. Chemical and drink recipes are expected to merge with their respective guide pages.\"[/b][/cell][/table]\nTired of juggling bottles when mixing complicated chemicals? Give these a try and feel free to add your own recipes.\nUnless stated otherwise, it's assumed that you're using a 100u container (large beaker/large water bottle/shaker etc.) for mixing.",
+      "aliases": []
+    },
+    {
+      "heading": "Chemical Recipe Recording",
+      "level": 1,
+      "anchor": "Chemical_Recipe_Recording",
+      "text": "You can record recipes by clicking the chem/booze/drink dispenser, and clicking \"Record Recipe\". Then dispense some reagents, then click \"Save\". See this gif for an example:\n[img width=530 height=516]res://assets/tg-wiki/images/JJRcops_chem_recording_example.png[/img]",
+      "aliases": []
+    },
+    {
+      "heading": "Chemical Macros",
+      "level": 1,
+      "anchor": "Chemical_Macros",
+      "text": "August 2019, the macros feature was removed from /tg/station, and replaced with recipe recording. This list is kept for other stations using older /tg/ code.\nClick expand to see the list:\nYou can save recipes in the chem dispenser to instantly dispense a certain combination of chemicals at the touch of a button at the remaining cost of dispenser power.\nRecipes are tied to a specific Chem Dispenser, and anyone using that dispenser will be able to see, use and erase recipes in it. You also cannot remove individual recipes, as the dispenser only allows you to add recipes and erase all recipes saved.\nYou can give your recipe any name, and you enter the ingredients in the format [code]<ingredient_id>=<amount>[/code], separated by semicolons. For example:\n[table=1][cell][code]oxygen=20;nitrogen=15;carbon=10[/code][/cell][cell][code]water=100[/code][/cell][cell][code]sulfur=10;ethanol=50[/code][/cell][/table]\nIf your recipe doesn't appear in the chem dispenser menu, then you've most likely entered it incorrectly, so try again.\n[b]\"Dispenser Reagents\"[/b]\n[table=2][cell][b]Name[/b][/cell][cell][b]Ingredient ID[/b][/cell][cell]Welding Fuel[/cell][cell]welding_fuel[/cell][cell]Stable Plasma[/cell][cell]stable_plasma[/cell][cell]Carbon Dioxide[/cell][cell]co2[/cell][cell]Oxygen[/cell][cell]oxygen[/cell][cell]Hydrogen[/cell][cell]hydrogen[/cell][cell]Nitrogen[/cell][cell]nitrogen[/cell][cell]Chlorine[/cell][cell]chlorine[/cell][cell]Fluorine[/cell][cell]fluorine[/cell][cell]Mercury[/cell][cell]mercury[/cell][cell]Sulfur[/cell][cell]sulfur[/cell][cell]Sulphuric acid[/cell][cell]sacid[/cell][cell]Silicon[/cell][cell]silicon[/cell][cell]Iodine[/cell][cell]iodine[/cell][cell]Ethanol[/cell][cell]ethanol[/cell][cell]Bromine[/cell][cell]bromine[/cell][cell]Radium[/cell][cell]radium[/cell][cell]Lithium[/cell][cell]lithium[/cell][cell]Phosphorus[/cell][cell]phosphorus[/cell][cell]Sodium[/cell][cell]sodium[/cell][cell]Sugar[/cell][cell]sugar[/cell][cell]Silver[/cell][cell]silver[/cell][cell]Iron[/cell][cell]iron[/cell][cell]Copper[/cell][cell]copper[/cell][cell]Aluminum[/cell][cell]aluminum[/cell][cell]Space Drugs[/cell][cell]space_drugs[/cell][cell]Morphine[/cell][cell]morphine[/cell][cell]Miner's Salve[/cell][cell]mine_salve[/cell][cell]Toxin[/cell][cell]toxin[/cell][cell]Carpotoxin[/cell][cell]carpotoxin[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Useful Player Submitted Macros",
+      "level": 2,
+      "anchor": "Useful_Player_Submitted_Macros",
+      "text": "[b]These can no longer be used on /tg/station.[/b]\nClick this spreadsheet for a large and player maintained list of macros.Submitted July 21 2019.\n[b]Old/outdated list below:[/b] Many of the following macros are outdated and no longer work. Some of them may only work at a later tech level since you need to upgrade the manipulators in the machine to dispense less than 5u (down to 1u minimum).\nClick expand to see the list:\n[ul]Oil (3u): welding_fuel=1;carbon=1;hydrogen=1\nPhenol(9u): welding_fuel=1;carbon=1;hydrogen=1;water=3;chlorine=3\nAcetone (9u): welding_fuel=4;carbon=1;hydrogen=1;oxygen=3[/ul]\n[ul]Diethylamine (60u): hydrogen=30;nitrogen=10;ethanol=30\nSaltpetre (30u): potassium=10;nitrogen=10;oxygen=30\nUnstable Mutagen (90u): chlorine=30;phosphorus=30;radium=30[/ul]\n[ul]Silver Sulfadiazine (90u): hydrogen=18;nitrogen=6;silver=18;sulfur=18;oxygen=18;chlorine=18\nStyptic Powder (100u): aluminium=25;hydrogen=25;oxygen=25;sacid=25\nSaline Glucose (90u): sodium=10;chlorine=10;water=40;sugar=30\nTricordrazine(90u): nitrogen=10;silicon=25;potassium=10;carbon=25;oxygen=10;sugar=10\nCryoxadone (90u): chlorine=10;phosphorus=10;radium=10;welding_fuel=14;carbon=4;hydrogen=4;oxygen=10;stable_plasma=30\nClonexadone (add 5u of plasma): chlorine=5;phosphorus=5;radium=5;welding_fuel=7;carbon=2;hydrogen=2;oxygen=5;stable_plasma=15;sodium=45\nMannitol(99u): hydrogen=33;water=33;sugar=33\nSalicylic Acid(45u): welding_fuel=1;carbon=10;hydrogen=1;water=3;chlorine=3;sodium=9;oxygen=9;sacid=9\nOxandrolone (54u): welding_fuel=1;carbon=28;hydrogen=10;water=3;chlorine=3;oxygen=9\nPerfluorodecalin (heat to 370): hydrogen=4;fluorine=3;welding_fuel=1;carbon=1\nAtropine(45u): sacid=9;welding_fuel=5;carbon=2;hydrogen=8;oxygen=3;water=3;chlorine=3;ethanol=15;nitrogen=2\nMutadone (90u): chlorine=10;phosphorus=10;radium=10;welding_fuel=14;carbon=4;hydrogen=4;oxygen=10;bromine=30[/ul]\n[ul]Ephedrine(24u): hydrogen=11;nitrogen=1;ethanol=3;sugar=6;welding_fuel=2;carbon=2\nEpinephrine (54u): welding_fuel=5;carbon=2;hydrogen=17;water=3;oxygen=12;chlorine=12;nitrogen=2;ethanol=6\nDiphenhydramine (24u): welding_fuel=2;carbon=8;hydrogen=5;bromine=6;nitrogen=1;ethanol=9\nSynaptizine(30u): sugar=10;lithium=10;water=10\nSpaceacillin(60u): welding_fuel=5;carbon=2;hydrogen=17;water=3;oxygen=22;chlorine=12;nitrogen=2;ethanol=6;potassium=10;sugar=10\nHaloperidol(45u): welding_fuel=3;carbon=3;hydrogen=3;potassium=5;iodine=5;aluminium=9;fluorine=9;chlorine=9\nPentetic acid(54u): stable_plasma=1;radium=1;phosphorus=1;welding_fuel=4;carbon=4;hydrogen=16;nitrogen=4;oxygen=14;oxygen=12;ethanol=12;silver=12;oxygen=10;oxygen=12;hydrogen=36;nitrogen=12;sodium=36;chlorine=36;welding_fuel=36[/ul]\n[ul]Methamphetamine(Heat to 374): hydrogen=35;nitrogen=1;ethanol=3;sugar=6;welding_fuel=2;carbon=2;iodine=24;phosphorus=24\nSpace Drugs (30u): lithium=10;mercury=10;sugar=10[/ul]\n[ul]Napalm(9u): welding_fuel=4;carbon=1;hydrogen=1;ethanol=3[/ul]\n[ul]Space Cleaner (18u): nitrogen=3;hydrogen=9;water=9\nSpace Lube (12u): oxygen=3;silicon=3;water=3[/ul]\n[ul]Chloral Hydrate(20u): chlorine=60;ethanol=20;water=20\nSulfonal(27u): welding_fuel=4;carbon=1;hydrogen=7;oxygen=3;nitrogen=2;ethanol=6;sulfur=9\nLipolicide (36u): hydrogen=17;nitrogen=3;ethanol=9;sugar=6;welding_fuel=2;carbon=2;mercury=12\nFormaldehyde(9u, heat to 420): ethanol=3;oxygen=3;silver=3\nFentanyl(30u, heat to 674): lithium=10;mercury=10;sugar=10\nCyanide (9u): welding_fuel=1;carbon=1;hydrogen=4;nitrogen=1;oxygen=3\nHeparin (60u, heat to 420): ethanol=5;oxygen=5;silver=5;sodium=15;chlorine=15;lithium=15[/ul]\n[ul]Antihol + Inacusiate + Oculine Step 01/02: sodium=5;chlorine=5;water=5;welding_fuel=5;carbon=5;hydrogen=5\nAntihol + Inacusiate + Oculine Step 02/02: carbon=20;ethanol=10;copper=10;water=10;hydrogen=10 //then heat the mix\nFluorosulfuric Acid (100u): fluorine=25;hydrogen=25;potassium=25;sacid=25 //then heat the mix[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Manual Recipes for Drinks",
+      "level": 1,
+      "anchor": "Manual_Recipes_for_Drinks",
+      "text": "Here follows a list of simplified step-by-step instructions to mix drinks and change lives. Anyone can edit the wiki page to add additional recipes or update outdated ones.",
+      "aliases": []
+    },
+    {
+      "heading": "Bacchus' Blessing",
+      "level": 2,
+      "anchor": "Bacchus'_Blessing",
+      "text": "Acquire [b]5u[/b] Universal Enzyme and a bottle of Absinthe.\nUniversal Enzyme is found in the kitchen or ordered at Cargo.\n[ul]Add [b]60u[/b] Ethanol, [b]30u[/b] Welder Fuel, [b]5u[/b] Universal Enzyme (catalyst)\nRemove Universal Enzyme, set beaker aside\nAdd [b]25u[/b] Beer, [b]20u[/b] Ale, [b]10u[/b] Whiskey\nAdd [b]5u[/b] Cola\nRemove [b]10u[/b]\nAdd [b]25u[/b] Hooch+Absinthe[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Hearty Punch",
+      "level": 2,
+      "anchor": "Hearty_Punch",
+      "text": "You'll need a spray bottle to mix this - most maps start with a bunch in the medical area.\nGrab a bottle of Absinthe and Kahlua from the bar fridge\n[ul]Add [b]60u[/b] Beer, [b]40u[/b] Whiskey, [b]20u[/b] Cola\nRemove [b]45u[/b]\nAdd [b]50u[/b] Tequila, [b]25u[/b] Kahlua\nAdd [b]75u[/b] Absinthe\nHeat to >315°K[/ul]\n-> Results in [b]15u[/b]",
+      "aliases": []
+    },
+    {
+      "heading": "Neurotoxin",
+      "level": 2,
+      "anchor": "Neurotoxin",
+      "text": "Neurotoxin is also a very good toxin.\n[ul]Add [b]10u[/b] Gin, Vodka, Whiskey, Cognac, Lime Juice\nAdd [b]50u[/b] Morphine (found in Nanomed Plus)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Changeling Sting",
+      "level": 2,
+      "anchor": "Changeling_Sting",
+      "text": "[ul]Add [b]20u[/b] Vodka\nAdd [b]10u[/b] Orange Juice\nAdd [b]50u[/b], then an additional [b]10u[/b] of Lemon-Lime[/ul]\n[ul]You probably want to disguise the drink, lest you get beaten up by security.\nRemove [b]40u[/b], then remove an additional [b]5u[/b]\nAdd [b]50u[/b], the an additional [b]5u[/b] of whatever. The main point is to disguise the cocktail.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Bahama Mama",
+      "level": 2,
+      "anchor": "Bahama_Mama",
+      "text": "[ul]Add [b]30u[/b] Rum, Orange Juice\nAdd [b]15u[/b] Lime Juice, Ice[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Cuba Libre",
+      "level": 2,
+      "anchor": "Cuba_Libre",
+      "text": "[ul]Add [b]30u[/b] Space Cola (found in Booze-O-Mat)\nAdd [b]60u[/b] Rum[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Demons Blood",
+      "level": 2,
+      "anchor": "Demons_Blood",
+      "text": "[ul]Add [b]25u[/b] Space Mountain Wind, Dr. Gibb (both found in Robust Softdrinks), Rum, Blood[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Doctor's Delight",
+      "level": 2,
+      "anchor": "Doctor's_Delight",
+      "text": "[b]Skip this part if you already have 20u Cryoxadone ready[/b]\n[ul]Add [b]5u[/b] Carbon, Hydrogen, Welding Fuel\nAdd [b]15u[/b] Oxygen, Welding Fuel\nRemove [b]15u[/b]\nAdd [b]5u[/b] Chlorine, Phosphorus, Radium\nAdd [b]15u[/b] Stable Plasma\nRemove [b]25u[/b][/ul]\n-> [b]20u[/b] Cryoxadone\n[ul]Add [b]20u[/b] Lime Juice, Tomato Juice, Orange Juice, Milk Cream (found in Booze-O-Mat)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Fetching Fizz",
+      "level": 2,
+      "anchor": "Fetching_Fizz",
+      "text": "[ul]Add [b]60u[/b] Space Cola\nAdd [b]10u[/b] Uranium (found by grinding uranium ore sheets)\nRemove [b]20u[/b]\nAdd [b]50u[/b] Iron[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Three Mile Island Iced Tea",
+      "level": 2,
+      "anchor": "Three_Mile_Island_Iced_Tea",
+      "text": "[ul]Add [b]5u[/b] Space Cola (found in Booze-O-Mat)\nAdd [b]10u[/b] Rum\nAdd [b]15u[/b] Vodka, Gin, Tequila\nRemove [b]10u[/b]\nAdd [b]10u[/b] Uranium (found by grinding uranium ore sheets)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Telepole",
+      "level": 2,
+      "anchor": "Telepole",
+      "text": "[ul]Add [b]35u[/b] Sol Dry\nAdd [b]15u[/b] Rum\nAdd [b]25u[/b] Voltaic Yellow Wine (found in Booze-O-Mat)\nAdd [b]25u[/b] Sake[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Pod Tesla",
+      "level": 2,
+      "anchor": "Pod_Tesla",
+      "text": "Skip to step 5 if you already have telepole\n[ul]Add [b]35u[/b] Sol Dry\nAdd [b]15u[/b] Rum\nAdd [b]25u[/b] Voltaic Yellow Wine (found in Booze-O-Mat)\nAdd [b]25u[/b] Sake\nGet a Second Glass bottle from Booze-O-Mat\nAdd [b]60u[/b] Navy Rum\nAdd [b]20u[/b] Vermouth\nAdd [b]20u[/b] Fernet (found in [url=gb:Hacking]hacked[/url] Booze-O-Mat)\nGet a Third Glass Bottle\nAdd [b]5u[/b] Kahlua\nAdd [b]10u[/b] Tequila\nAdd [b]25u[/b] of telepole from Bottle 1\nAdd [b]25u[/b] of admiralty from Bottle 2\nRepeat the last 4 steps until Bottles 1 and 2 are empty[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Atomic Bomb",
+      "level": 2,
+      "anchor": "Atomic_Bomb",
+      "text": "[ul]Add [b]20u[/b] Whiskey\nAdd [b]10u[/b] Milk Cream (found in Booze-O-Mat)\nAdd [b]30u[/b] Kahlúa, Cognac\nRemove [b]30u[/b], then remove an additional [b]10u[/b]\nAdd [b]10u[/b] Uranium (found by grinding uranium ore sheets)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Manual Recipes for Medicines",
+      "level": 1,
+      "anchor": "Manual_Recipes_for_Medicines",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Cryoxadone and Mutadone",
+      "level": 2,
+      "anchor": "Cryoxadone_and_Mutadone",
+      "text": "[ul]Add [b]5u[/b] Carbon, Hydrogen, Welding Fuel\nAdd [b]15u[/b] Oxygen, Welding Fuel\nRemove [b]15u[/b] from the beaker\nAdd [b]10u[/b] Chlorine, Phosphorus, Radium\n[url=gb:Guide to chemistry#Mutadone]Mutadone[/url]: Add [b]30u[/b] Bromine\n[url=gb:Guide to chemistry#Cryoxadone]Cryoxadone[/url]: Add [b]30u[/b] Stable Plasma[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Clonexadone",
+      "level": 3,
+      "anchor": "Clonexadone",
+      "text": "[ul]Remove [b]40u[/b], then remove an additional [b]5u[/b] of the [url=gb:Guide to chemistry#Cryoxadone]Cryoxadone[/url]\nAdd [b]40u[/b], then an additional [b]5u[/b] of Sodium\nAdd [b]5u[/b] of Plasma (Chemistry starts the shift with some plasma on the desk. Grind the plasma up!)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Atropine",
+      "level": 2,
+      "anchor": "Atropine",
+      "text": "[ul]Add [b]10u[/b] Carbon, Hydrogen, Welding Fuel\nRemove [b]10u[/b]\nAdd [b]10u[/b] Chlorine, Water, Welding Fuel, Oxygen\nAdd [b]15u[/b] Hydrogen, Ethanol\nAdd [b]5u[/b] Nitrogen\nRemove [b]30u[/b]\nAdd [b]20u[/b] Ethanol, Sulphuric Acid[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Pentetic Acid",
+      "level": 2,
+      "anchor": "Pentetic_Acid",
+      "text": "[ul]Add [b]5u[/b] Carbon, Hydrogen, Nitrogen, Welding Fuel\nAdd [b]15u[/b] Hydrogen, Oxygen\nRemove [b]30u[/b]\nHeat to 380°K\nAdd [b]5u[/b] Ethanol, Oxygen, Silver\nHeat to >420°K\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Chlorine, Hydrogen, Sodium, Welding Fuel[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Salbutamol",
+      "level": 2,
+      "anchor": "Salbutamol",
+      "text": "[ul]Add [b]5u[/b] Carbon, Hydrogen, Welding Fuel\nRemove [b]10u[/b]\nAdd [b]5u[/b] Chlorine, Water\nRemove [b]5u[/b]\nAdd [b]10u[/b] Carbon, Oxygen, Sulphuric Acid, Sodium\nRemove [b]20u[/b]\nAdd [b]30u[/b] Hydrogen\nAdd [b]10u[/b] Nitrogen\nRemove [b]20u[/b]\nAdd [b]20u[/b] Aluminum, Bromine, Lithium[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Epinephrine",
+      "level": 2,
+      "anchor": "Epinephrine",
+      "text": "[ul]Add [b]15u[/b] Ethanol+Hydrogen, [b]5u[/b] Nitrogen\nRemove [b]15u[/b]\nAdd [b]5u[/b] Carbon, Hydrogen, Welding Fuel\nAdd [b]5u[/b] Chlorine, Oxygen, Water, Welding Fuel\nAdd [b]15u[/b] Chlorine, Hydrogen, Oxygen\nRemove [b]5u[/b] Oil with ChemMaster[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Synthflesh",
+      "level": 2,
+      "anchor": "Synthflesh",
+      "text": "For 90u, impure Synthflesh ([i]very[/i] likely to heal inefficiently):\n[ul]Add [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nRemove [b]10u[/b]\nAdd [b]5u[/b] Chlorine, Water\nRemove [b]5u[/b]\nAdd [b]10u[/b] Nitrogen, Oxygen\nAdd [b]30u[/b] Carbon, Blood (or 5u Blood + 25u Unstable Mutagen)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Anacea",
+      "level": 2,
+      "anchor": "Anacea",
+      "text": "[ul]Add [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nRemove [b]5u[/b]\nAdd [b]5u[/b] Potassium, Iodine\nAdd [b]10u[/b] Chlorine, Fluorine, Aluminum\nRemove [b]20u[/b]\nAdd [b]15u[/b] Mercury, Oxygen, Sugar\nAdd [b]30u[/b] Radium[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Sulfonal",
+      "level": 2,
+      "anchor": "Sulfonal",
+      "text": "[ul]Add [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nRemove [b]5u[/b]\nAdd [b]10u[/b] Welding Fuel, Oxygen\nAdd [b]15u[/b] Hydrogen, Ethanol\nAdd [b]5u[/b] Nitrogen\nAdd [b]30u[/b] Sulfur[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Antihol + Inacusiate + Oculine",
+      "level": 2,
+      "anchor": "Antihol_+_Inacusiate_+_Oculine",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]20u[/b] Carbon\nAdd [b]10u[/b] Ethanol, Copper, Water, Hydrogen\nHeat to >480°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Antihol",
+      "level": 2,
+      "anchor": "Antihol",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to >480°K\nAdd [b]15u[/b] Ethanol, Copper[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Inacusiate",
+      "level": 2,
+      "anchor": "Inacusiate",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to >480°K\nAdd [b]15u[/b] Carbon, Water[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Oculine",
+      "level": 2,
+      "anchor": "Oculine",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to >480°K\nAdd [b]15u[/b] Carbon, Hydrogen[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Salicyclic Acid",
+      "level": 2,
+      "anchor": "Salicyclic_Acid",
+      "text": "[ul]Add [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Water, Chlorine\nRemove [b]20u[/b], then remove an additional [b]5u[/b]\nAdd [b]20u[/b] Sodium, Carbon, Oxygen, Sulphuric Acid[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Oxandrolone",
+      "level": 2,
+      "anchor": "Oxandrolone",
+      "text": "[ul]Add [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Water, Chlorine\nRemove [b]30u[/b]\nAdd [b]45u[/b] Carbon\nAdd [b]15u[/b] Hydrogen, Oxygen[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Strange Reagent",
+      "level": 2,
+      "anchor": "Strange_Reagent",
+      "text": "[ul]Add [b]10u[/b] Chlorine, Phosphorus, Radium\nAdd [b]30u[/b] Holy Water (Ask the chaplain to bless it for you)\nAdd [b]30u[/b] Omnizine (Found in heated Donk Pockets, Ambrosia Deus, and in the CMO's hypospray)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Haloperidol",
+      "level": 2,
+      "anchor": "Haloperidol",
+      "text": "[ul]Add [b]10u[/b] Welding Fuel, Carbon, Hydrogen\nRemove [b]10u[/b]\nAdd [b]10u[/b] Potassium, Iodine\nAdd [b]20u[/b] Chlorine, Fluorine, Aluminum[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Rezadone",
+      "level": 2,
+      "anchor": "Rezadone",
+      "text": "[ul]Carpotoxin, an ingredient in Rezadone, can only be found from Space Carp, Koi Beans, or Emagged Chem Dispensers[/ul]\n[ul]Add [b]10u[/b] Oxygen, Potassium, Sugar\nAdd [b]30u[/b] [url=gb:Guide to chemistry#Carpotoxin]Carpotoxin[/url]\nAdd [b]30u[/b] Copper[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Saline-Glucose Solution",
+      "level": 2,
+      "anchor": "Saline-Glucose_Solution",
+      "text": "[ul]Add [b]10u[/b] Sodium, Chlorine, Water\nAdd [b]30u[/b] Water, Sugar[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Multiver (previously Charcoal)",
+      "level": 2,
+      "anchor": "Multiver_(previously_Charcoal)",
+      "text": "[ul]Add [b]15u[/b] Sodium, Chlorine, Water\nAdd [b]15u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to >480°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Spaceacillin",
+      "level": 2,
+      "anchor": "Spaceacillin",
+      "text": "[ul]Add [b]15u[/b] Hydrogen\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Ethanol\nRemove [b]20u[/b]\nGet a separate beaker\nAdd [b]10u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Welding Fuel, Oxygen, Water, Chlorine\nRemove [b]70u[/b]\nAdd [b]20u[/b] of the resulting [url=gb:Guide to chemistry#Acetone]Acetone[/url] and [url=gb:Guide to chemistry#Phenol]Phenol[/url] to the main beaker\nAdd [b]10u[/b] Oxygen, Chlorine, Hydrogen\nRemove [b]15u[/b]\nAdd [b]15u[/b] Oxygen, Potassium, Sugar[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Higadrite",
+      "level": 2,
+      "anchor": "Higadrite",
+      "text": "[ul]Add [b]10u[/b] Welding Fuel, Carbon, Hydrogen\nRemove [b]10u[/b]\nAdd [b]20u[/b] Water, Chlorine\nAdd [b]30u[/b] Lithium[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Leporazine",
+      "level": 2,
+      "anchor": "Leporazine",
+      "text": "[ul]Add [b]45u[/b] Copper, Silicon\nAdd [b]5u[/b] Plasma (found in grinded sheets of plasma ore)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Diphenhydramine",
+      "level": 2,
+      "anchor": "Diphenhydramine",
+      "text": "[ul]Add [b]30u[/b] Hydrogen\nAdd [b]10u[/b] Nitrogen\nRemove [b]10u[/b]\nGet a separate beaker\nAdd [b]10u[/b] Welding Fuel, Carbon, Hydrogen\nRemove [b]10u[/b]\nAdd [b]20u[/b] of the resulting [url=gb:Guide to chemistry#Oil]Oil[/url] to the main beaker\nAdd [b]20u[/b] Carbon, Bromine, Ethanol[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Lenturi (Previously Ichiyuri)",
+      "level": 2,
+      "anchor": "Lenturi_(Previously_Ichiyuri)",
+      "text": "(Ichiyuri is now a failed chem acquired from failing to make Lenturi.)\n[ul]Add [b]30u[/b] Hydrogen\nAdd [b]10u[/b] Nitrogen\nRemove [b]10u[/b]\nAdd [b]20u[/b] Silver, Sulfur, Oxygen, Chlorine[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Ephedrine",
+      "level": 2,
+      "anchor": "Ephedrine",
+      "text": "[ul]Add [b]15u[/b] Hydrogen, Ethanol\nAdd [b]5u[/b] Nitrogen\nAdd [b]10u[/b] Welding Fuel, Carbon, Hydrogen\nRemove [b]10u[/b]\nAdd [b]25u[/b] Sugar, Hydrogen[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Sterilizine",
+      "level": 2,
+      "anchor": "Sterilizine",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to >480°K\nAdd [b]30u[/b] Chlorine, Ethanol[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Pyroxadone",
+      "level": 2,
+      "anchor": "Pyroxadone",
+      "text": "[ul]Add [b]5u[/b] Carbon, Hydrogen, Welding Fuel\nAdd [b]15u[/b] Oxygen, Welding Fuel\nRemove [b]15u[/b] from the beaker\nAdd [b]10u[/b] Chlorine, Phosphorus, Radium\nAdd [b]30u[/b] Stable Plasma\nRemove [b]45u[/b]\nAdd [b]45u[/b] [url=gb:Guide to chemistry#Slime_Jelly]Slime Jelly[/url][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Energized Jelly",
+      "level": 2,
+      "anchor": "Energized_Jelly",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to 480°K. Adding the following chemicals will cool the mix below the explosion threshold.\nAdd [b]10u[/b] Potassium, Nitrogen\nAdd [b]30u[/b] Oxygen\nAdd [b]30u[/b] Sulfur\nRemove [b]50u[/b], then remove an additional [b]20u[/b] and [b]5u[/b]\nAdd [b]15u[/b] Stable Plasma, Silver\nHeat to 400°K\nAdd [b]45u[/b] [url=gb:Guide to chemistry#Slime_Jelly]Slime Jelly[/url][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Manual Recipes for Pyrotechnics",
+      "level": 1,
+      "anchor": "Manual_Recipes_for_Pyrotechnics",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Gunpowder",
+      "level": 2,
+      "anchor": "Gunpowder",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to 481°K. Adding the following chemicals will cool the mix below the explosion threshold.\nAdd [b]10u[/b] Potassium, Nitrogen\nAdd [b]30u[/b] Oxygen\nAdd [b]30u[/b] Sulfur[/ul]\nNote: Gunpowder ignites at 474°K.",
+      "aliases": []
+    },
+    {
+      "heading": "Nitroglycerin",
+      "level": 2,
+      "anchor": "Nitroglycerin",
+      "text": "[ul]Add [b]30u[/b] Corn Oil (bug botany)\nAdd [b]10u[/b] Sulphuric Acid\nRemove [b]10u[/b]\nGet a separate beaker\nAdd [b]10u[/b] Fluorine, Hydrogen, Potassium, Sulphuric Acid\nHeat to >380°K\nRemove [b]10u[/b]\nAdd [b]30u[/b] of the resulting [url=gb:Guide to chemistry#Fluorosulfuric_Acid]Fluorosulfuric Acid[/url] to the main beaker\nGet a separate beaker\nAdd [b]5u[/b] Iron, Oxygen, Hydrogen\nUse a dropper to draw [b]1u[/b] of the resulting [url=gb:Guide to chemistry#Stabilizing_Agent]Stabilizing Agent[/url] to the main beaker\nDispose of the separate beaker\nAdd [b]30u[/b] Sulphuric Acid[/ul]\n[ul]Heat to >474°K for the solution to explode[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Napalm",
+      "level": 2,
+      "anchor": "Napalm",
+      "text": "[ul]Add [b]10u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]30u[/b] Welding Fuel, Ethanol[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Meth Explosion",
+      "level": 2,
+      "anchor": "Meth_Explosion",
+      "text": "[ul]Add [b]15u[/b] Hydrogen\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Ethanol\nRemove [b]5u[/b]\nAdd [b]25u[/b] Iodine Phosphorus\nCool to about 0°K using the space heater\nAdd [b]25u[/b] Hydrogen[/ul]\n[ul]Heat to 300°K (room temperature) to activate an explosion[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Teslium",
+      "level": 2,
+      "anchor": "Teslium",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to 480°K. Adding the following chemicals will cool the mix below the explosion threshold.\nAdd [b]10u[/b] Potassium, Nitrogen\nAdd [b]30u[/b] Oxygen\nAdd [b]30u[/b] Sulfur\nRemove [b]50u[/b], then remove an additional [b]20u[/b] and [b]5u[/b]\nAdd [b]15u[/b] Stable Plasma, Silver\nHeat to 400°K[/ul]\n[ul]Heat to >474°K to activate an explosion[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Chlorine Trifluoride",
+      "level": 2,
+      "anchor": "Chlorine_Trifluoride",
+      "text": "[ul]Add [b]50u[/b], then add an additional [b]25u[/b] Fluorine\nAdd [b]25u[/b] Chlorine\nHeat to >424°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Fluorosulfuric Acid",
+      "level": 2,
+      "anchor": "Fluorosulfuric_Acid",
+      "text": "[ul]Add [b]25u[/b] Fluorine, Hydrogen, Potassium, Sulphuric Acid\nHeat to >380°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Manual Recipes for Drugs",
+      "level": 1,
+      "anchor": "Manual_Recipes_for_Drugs",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Morphine",
+      "level": 2,
+      "anchor": "Morphine",
+      "text": "[ul]Add [b]30u[/b] Carbon, Hydrogen\nAdd [b]15u[/b] Ethanol, Oxygen\nHeat to >480K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Meth",
+      "level": 2,
+      "anchor": "Meth",
+      "text": "[ul]Add 15u Hydrogen\nAdd 5u Nitrogen\nAdd 15u Ethanol\nRemove 15u\nAdd 5u Welding Fuel, Carbon, Hydrogen\nAdd 15 Sugar, Hydrogen\nRemove 30u Then 5u\nAdd 25u Iodine, Phosphorus, Hydrogen\nSplit Into 4 Bottles 25u Each (with ChemMaster or by hand)\nHeat Each Bottle Separately To >374°k NOTHING MORE NOTHING LESS\nPlease Make Sure To Cool Other Chems to BELOW >380°k Before Adding The Meth[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "NEEDS UPDATING CURRENTLY MAKES YOU EXPLODE",
+      "level": 3,
+      "anchor": "NEEDS_UPDATING_CURRENTLY_MAKES_YOU_EXPLODE",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Krokodil",
+      "level": 2,
+      "anchor": "Krokodil",
+      "text": "[ul]Add [b]15u[/b] Hydrogen\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Ethanol\nRemove [b]15u[/b]\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Carbon, Bromine, Ethanol\nRemove [b]30u[/b], then remove an additional [b]15u[/b]\nGet a separate beaker\nAdd [b]15u[/b] Hydrogen\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Water\nRemove [b]15u[/b]\nAdd [b]15u[/b] of the resulting [url=gb:Guide to chemistry#Space_Cleaner]Space Cleaner[/url] to the main beaker\nAdd [b]15u[/b] Potassium, Phosphorus, Welding Fuel)\nAdd [b]15u[/b] Morphine (Dispensed in the Nanomed Plus)\nHeat to >390°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Aranesp",
+      "level": 2,
+      "anchor": "Aranesp",
+      "text": "[ul]Add [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Water, Chlorine\nRemove [b]30u[/b]\nGet a separate beaker\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Welding Fuel, Oxygen\nRemove [b]30u[/b]\nAdd [b]15u[/b] of the resulting [url=gb:Guide to chemistry#Acetone]Acetone[/url] to the main beaker\nGet a separate beaker\nAdd [b]15u[/b] Hydrogen\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Ethanol\nRemove [b]15u[/b]\nAdd [b]15u[/b] of the resulting [url=gb:Guide to chemistry#Diethylamine]Diethylamine[/url] to the main beaker\nAdd [b]15u[/b] Oxygen, Chlorine, Hydrogen\nRemove [b]30u[/b], then remove an additional [b]15u[/b]\nGet a separate beaker\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Welding Fuel, Oxygen\nGet a separate beaker\nAdd [b]15u[/b] Hydrogen\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Ethanol\nAdd [b]15u[/b] of the resulting [url=gb:Guide to chemistry#Diethylamine]Diethylamine[/url] to the beaker containing Acetone\nGet a separate beaker\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Water, Chlorine\nRemove [b]30u[/b]\nAdd [b]15u[/b] of the resulting [url=gb:Guide to chemistry#Phenol]Phenol[/url] to the beaker containing Acetone\nAdd [b]15u[/b] of Ethanol, Sulphuric Acid\nRemove [b]30u[/b]\nAdd [b]30u[/b] of the resulting [url=gb:Guide to chemistry#Atropine]Atropine[/url] to the main beaker\nAdd [b]30u[/b] Morphine (Dispensed in the Nanomed Plus)[/ul]\nAlternate:\n[ul]Add 30u of Epinephrine (from the Nanomed Plus)\nAdd 30u of Morphine (from the Nanomed Plus)\nGet a Seperate Beaker\nAdd [b]10u[/b] Carbon, Hydrogen, Welding Fuel\nRemove [b]10u[/b]\nAdd [b]10u[/b] Chlorine, Water, Welding Fuel, Oxygen\nAdd [b]15u[/b] Hydrogen, Ethanol\nAdd [b]5u[/b] Nitrogen\nRemove [b]30u[/b]\nAdd [b]20u[/b] Ethanol, Sulphuric Acid\nTake 30u of the resulting Atropine and combine it with the Epinephrine and Morphine[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Space Drugs",
+      "level": 2,
+      "anchor": "Space_Drugs",
+      "text": "[ul]Add [b]30u[/b] Lithium, Mercury, Sugar[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Fentanyl",
+      "level": 3,
+      "anchor": "Fentanyl",
+      "text": "[ul]Heat to >674°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Bath Salts",
+      "level": 2,
+      "anchor": "Bath_Salts",
+      "text": "[ul]Add [b]15u[/b] Hydrogen\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Water\nRemove [b]20u[/b]\nGet a separate beaker\nAdd [b]5u[/b] Potassium, Nitrogen\nAdd [b]15u[/b] Oxygen\nRemove [b]5u[/b]\nAdd [b]10u[/b] of the resulting [url=gb:Guide to chemistry#Saltpetre]Saltpetre[/url] to the beaker containing Space Cleaner\nAdd [b]10u[/b] Bad Food, (grind some human burgers) Nutriment, (grind some normal food, food from a vending machine will suffice) Tea, (found in the bartender's non-alcoholic drink dispenser) Universal Enzyme, (bug cargo, chef is going to be rather protective of the stuff), Mercury\nHeat to >374°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Modafinil",
+      "level": 2,
+      "anchor": "Modafinil",
+      "text": "[ul]Add 5u Welding Fuel, Carbon, Hydrogen\nRemove 5u\nAdd 5u Welding Fuel, Oxygen, Chlorine, Water\nRemove 10u\nAdd 15u Hydrogen\nAdd 5u Ethanol, Nitrogen\nAdd 10u Sulfuric Acid, Bromine (catalyst)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Manual Recipes for Toxins",
+      "level": 1,
+      "anchor": "Manual_Recipes_for_Toxins",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Cyanide",
+      "level": 2,
+      "anchor": "Cyanide",
+      "text": "[ul]Add [b]10u[/b] Welding Fuel, Carbon, Hydrogen, Nitrogen\nAdd [b]30u[/b] Hydrogen\nAdd [b]30u[/b] Oxygen\nHeat to >380°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Heparin",
+      "level": 2,
+      "anchor": "Heparin",
+      "text": "[ul]Add [b]10u[/b] Ethanol, Oxygen, Silver\nHeat to >420°K\nRemove [b]5u[/b]\nAdd [b]25u[/b] Sodium, Chlorine, Lithium[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Lipolicide",
+      "level": 2,
+      "anchor": "Lipolicide",
+      "text": "[ul]Add [b]15u[/b] Hydrogen\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Ethanol\nRemove [b]15u[/b]\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Sugar, Hydrogen\nRemove [b]30u[/b]\nAdd [b]15u[/b] Hydrogen\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Ethanol\nAdd [b]30u[/b] Mercury[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Mute Toxin",
+      "level": 2,
+      "anchor": "Mute_Toxin",
+      "text": "[ul]Add [b]25u[/b] Water, Carbon\nAdd [b]50u[/b] Uranium (found by grinding uranium ore sheets)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Sulfonal",
+      "level": 2,
+      "anchor": "Sulfonal_2",
+      "text": "[ul]Add [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Welding Fuel, Oxygen\nRemove [b]15u[/b]\nAdd [b]15u[/b] Hydrogen\nAdd [b]5u[/b] Nitrogen\nAdd [b]15u[/b] Ethanol\nAdd [b]30u[/b] Sulfur[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Mulligan Toxin",
+      "level": 2,
+      "anchor": "Mulligan_Toxin",
+      "text": "[ul]Add [b]5u[/b] Chlorine, Phosphorus, Radium\nUse a dropper set to transfer 1u amounts to move [b]2u[/b] of [url=gb:Guide to chemistry#Unstable_Mutagen]Unstable Mutagen[/url] to another beaker\nAdd [b]1u[/b] Unstable Mutation Toxin, (found from injecting green slime extracts with radium, contact xenobiology) Blood[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Mindbreaker Toxin",
+      "level": 2,
+      "anchor": "Mindbreaker_Toxin",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to >480°K\nAdd [b]30u[/b] Hydrogen, Silicon[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Formaldehyde",
+      "level": 2,
+      "anchor": "Formaldehyde",
+      "text": "[ul]Add [b]30u[/b] Ethanol, Oxygen, Silver\nHeat to >420°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Zombie Powder",
+      "level": 2,
+      "anchor": "Zombie_Powder",
+      "text": "Probably the most powerful toxin in the game currently, 1u can incapacitate for 1 minute\nAdd [b]30u[/b] of:\n[ul]Carpotoxin (can be found from Space Carp, [url=gb:Guide to hydroponics#Koibean]Koi Beans[/url], or Emagged Chem Dispensers)\nMorphine (found in nanomed plus)\nCopper[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Itching Powder",
+      "level": 2,
+      "anchor": "Itching_Powder",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to >480°K\nAdd [b]30u[/b] Hydrogen\nAdd [b]10u[/b] Nitrogen\nAdd [b]30u[/b] Fuel (drag a fuel tank out of maintenance)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Miner's Salve",
+      "level": 2,
+      "anchor": "Miner's_Salve",
+      "text": "[ul]Add [b]10u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]30u[/b] Iron, Water[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Pax",
+      "level": 2,
+      "anchor": "Pax",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to >480°K\nAdd [b]10u[/b] Sugar, Lithium, Water\nAdd [b]30u[/b] Water[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Rotatium",
+      "level": 2,
+      "anchor": "Rotatium",
+      "text": "[ul]Add [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to >480°K\nRemove [b]20u[/b]\nAdd [b]10u[/b] Hydrogen, Silicon\nGet a separate beaker\nAdd [b]5u[/b] Sodium, Chlorine, Water\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nHeat to 480°K. Adding the following chemicals will cool the mix below the explosion threshold.\nAdd [b]10u[/b] Potassium, Nitrogen\nAdd [b]30u[/b] Oxygen\nAdd [b]30u[/b] Sulfur\nRemove [b]50u[/b], then remove an additional [b]30u[/b]\nAdd [b]10u[/b] Silver, Stable Plasma\nHeat to >400°K, but below 474°K\nAdd [b]30u[/b] of the resulting [url=gb:Guide to chemistry#Teslium]Teslium[/url] to the main beaker\nGet a separate beaker\nAdd [b]10u[/b] Lithium, Mercury, Sugar\nHeat to >674°K\nAdd [b]30u[/b] of the resulting [url=gb:Guide to chemistry#Neurotoxin]Neurotoxin[/url] to the main beaker[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Skewium",
+      "level": 3,
+      "anchor": "Skewium",
+      "text": "Skewium no longer exists.\n[ul]Remove [b]50u[/b]\nAdd [b]40u[/b] of Plasma (grind some raw plasma)\nAdd [b]20u[/b] of Sulphuric Acid[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Carbon Dioxide",
+      "level": 2,
+      "anchor": "Carbon_Dioxide",
+      "text": "[ul]Add [b]30u[/b] Carbon\nAdd [b]60u[/b] Oxygen\nHeat to >777°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Herbicides",
+      "level": 2,
+      "anchor": "Herbicides",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Weed Killer",
+      "level": 3,
+      "anchor": "Weed_Killer",
+      "text": "[ul]Add [b]60u[/b] Hydrogen\nAdd [b]20u[/b] Nitrogen\nAdd [b]30u[/b] Hydrogen\nAdd [b]10u[/b] Nitrogen\nRemove [b]10u[/b]\nAdd [b]20u[/b] Toxin (found in hacked Nanomed Plus)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Pest Killer",
+      "level": 3,
+      "anchor": "Pest_Killer",
+      "text": "[ul]Add [b]80u[/b] Ethanol\nAdd [b]20u[/b] Toxin (found in hacked Nanomed Plus)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Plant-B-Gone",
+      "level": 3,
+      "anchor": "Plant-B-Gone",
+      "text": "[ul]Add [b]80u[/b] Water\nAdd [b]20u[/b] Toxin (found in hacked Nanomed Plus)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Manual Recipes for Utility",
+      "level": 1,
+      "anchor": "Manual_Recipes_for_Utility",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Plastic sheets",
+      "level": 2,
+      "anchor": "Plastic_sheets",
+      "text": "The main use for plastic sheets is making large water bottles - these are functionally identical to large beakers.\n[ul]Add 30 units each of Welding Fuel, Carbon and Hydrogen to a large beaker.\nThis combines into [url=gb:Guide to chemistry#Oil]Oil[/url]. Discard 10 units.\nSeparate 30 units of [url=gb:Guide to chemistry#Oil]Oil[/url], then heat the bottle to 1000°K until it turns to Ash.\nTo the remaining [url=gb:Guide to chemistry#Oil]Oil[/url], add 20 units [url=gb:Guide to chemistry#Active_Pure_Chemicals]Sulphuric Acid[/url].\nAdd the Ash to the [url=gb:Guide to chemistry#Oil]Oil[/url]/[url=gb:Guide to chemistry#Active_Pure_Chemicals]Sulphuric Acid[/url] mix.\nNow, heat the resulting mix to roughly 375°K.\nYou now have enough [url=gb:Guide to construction#Plastic]Plastic[/url] sheets to make a lot of large bottles![/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Metal foam grenade",
+      "level": 2,
+      "anchor": "Metal_foam_grenade",
+      "text": "While not as elegant as smart foam, this one is great for dealing with AI turrets and containing Critter outbreaks.\n[ul]Make enough [url=gb:Guide to chemistry#Fluorosulfuric_Acid]Fluorosulfuric Acid[/url] and [url=gb:Guide to chemistry#Foaming_Agent]Foaming Agent[/url] that you end up with 30u each.\nFill beaker A with 90 units of Iron and insert into the grenade casing.\nPut 30u of [url=gb:Guide to chemistry#Fluorosulfuric_Acid]Fluorosulfuric Acid[/url] and [url=gb:Guide to chemistry#Foaming_Agent]Foaming Agent[/url] each into beaker B and finish up the grenade.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Firefighting Foam",
+      "level": 2,
+      "anchor": "Firefighting_Foam",
+      "text": "[ul]Add [b]20u[/b] Carbon, Fluorine\nAdd [b]10u[/b] Sulphuric Acid\nRemove [b]20u[/b]\nAdd [b]10u[/b] Iron, Oxygen, Hydrogen\nAdd [b]30u[/b] Carbon\nCool to 200°K[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Manual Recipes for Virology",
+      "level": 1,
+      "anchor": "Manual_Recipes_for_Virology",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Virus Food",
+      "level": 2,
+      "anchor": "Virus_Food",
+      "text": "[ul]Add [b]30u[/b] Water, Milk (found by using a Biogenerator. Or milk a goat or a cow. Or from [img width=32 height=32]res://assets/tg-wiki/images/Milk.png[/img] Space Milk cartons, 50 units in each. 5 are found in kitchen freezer. Ordered food crate has one.)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Virus Rations",
+      "level": 3,
+      "anchor": "Virus_Rations",
+      "text": "[ul]Remove [b]30u[/b], then remove an additional [b]15u[/b]\nAdd [b]15u[/b] Sugar, Lithium, Water[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Mutagenic Agar",
+      "level": 3,
+      "anchor": "Mutagenic_Agar",
+      "text": "[ul]Remove [b]30u[/b], then remove an additional [b]15u[/b]\nAdd [b]15u[/b] Chlorine, Phosphorus, Radium[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Sucrose Agar",
+      "level": 4,
+      "anchor": "Sucrose_Agar",
+      "text": "[ul]Remove [b]30u[/b], then remove an additional [b]10u[/b]\nAdd [b]50u[/b] of Sugar or Saline-Glucose Solution[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Virus Plasma",
+      "level": 3,
+      "anchor": "Virus_Plasma",
+      "text": "[ul]Remove [b]30u[/b], then remove an additional [b]10u[/b]\nAdd [b]50u[/b] of Plasma (found when grinding plasma ore)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Weakened Virus Plasma",
+      "level": 4,
+      "anchor": "Weakened_Virus_Plasma",
+      "text": "[ul]Remove [b]30u[/b], then remove an additional [b]15u[/b]\nAdd [b]15u[/b] Sugar, Lithium, Water[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Unstable Uranium Gel",
+      "level": 4,
+      "anchor": "Unstable_Uranium_Gel",
+      "text": "[ul]Remove [b]50u[/b], then remove an additional [b]25u[/b]\nAdd [b]50u[/b], then an additional [b]25u[/b] of Uranium (found when grinding uranium ore)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Decaying Uranium Gel",
+      "level": 3,
+      "anchor": "Decaying_Uranium_Gel",
+      "text": "[ul]Remove [b]30u[/b], then remove an additional [b]10u[/b]\nAdd [b]50u[/b] of Uranium (found when grinding uranium ore)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Stable Uranium Gel",
+      "level": 2,
+      "anchor": "Stable_Uranium_Gel",
+      "text": "[ul]Add [b]30u[/b], then an additional [b]10u[/b] of Silver, Uranium (found when grinding uranium ore)\nAdd [b]4u[/b] of Plasma (found when grinding plasma ore) using a dropper set to use 1u amounts[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "'Fun'",
+      "level": 1,
+      "anchor": "'Fun'",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Carpet smoke grenade",
+      "level": 2,
+      "anchor": "Carpet_smoke_grenade",
+      "text": "Want to spruce up the station? Start throwing these grenades everywhere. Obscures vision for a while.\n[ul]Make 30 units of [url=gb:Guide to chemistry#Space_Drugs]Space Drugs[/url] and extract 30u of Blood from someone.\nBeaker A: 30u [url=gb:Guide to chemistry#Space_Drugs]Space Drugs[/url], 30u Potassium.\nBeaker B: 30u Phosphorus, 30u Blood, 30u Sugar.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Colorful Reagent",
+      "level": 2,
+      "anchor": "Colorful_Reagent",
+      "text": "Grab a spray bottle to mix.\n[b]Skip this part if you already have 60u Cryoxadone ready[/b]\n[ul]Add [b]5u[/b] Carbon, Hydrogen, Welding Fuel\nAdd [b]15u[/b] Oxygen, Welding Fuel\nRemove [b]15u[/b] from the beaker\nAdd [b]10u[/b] Chlorine, Phosphorus, Radium\nAdd [b]30u[/b] Stable Plasma\nRemove [b]30u[/b] from the beaker[/ul]\n--> [b]60u[/b] Cryoxadone\n[ul](Add [b]60u[/b] Cryoxadone)\nAdd [b]20u[/b] Lithium, Mercury, Sugar\nRemove [b]20u[/b][/ul]\n--> [b]50u[/b] Cryoxadone and Space Drugs\n[ul]Add [b]10u[/b] Lemon+Lime+Orange Juice (Triple Citrus)\nAdd [b]50u[/b] Radium, Stable Plasma[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Corgium",
+      "level": 2,
+      "anchor": "Corgium",
+      "text": "[b]Skip this part if you already have 15u Cryoxadone ready[/b]\n[ul]Add [b]5u[/b] Carbon, Hydrogen, Welding Fuel\nAdd [b]15u[/b] Oxygen, Welding Fuel\nRemove [b]15u[/b]\nAdd [b]5u[/b] Chlorine, Phosphorus, Radium\nAdd [b]15u[/b] Stable Plasma\nRemove [b]30u[/b][/ul]\n-> [b]15u[/b] Cryoxadone\n[ul](Add [b]15u[/b] Cryoxadone)\nGo to the bar, ask the bartender for some Triple Citrus. If the bartender isn't there, climb onto the table, and access the non-alcoholic drink dispenser. (It isn't ID locked!) Add [b]5u[/b] Lemon Juice, Lime Juice, Orange Juice\nAdd [b]5u[/b] Lithium, Mercury, Sugar\nAdd [b]15u[/b] Stable Plasma, Radium\nRemove [b]50u[/b], then remove an additional [b]10u[/b]\nGet a separate beaker (a normal beaker which can hold 50u will do just fine, albeit by this point you should probably have bluespace beakers or large water bottles)\nAdd [b]5u[/b] Chlorine, Phosphorus, Raddium\nRemove [b]10u[/b]\nAdd [b]5u[/b] Holy Water (get the chaplain to bless it for you)\nAdd [b]5u[/b] Omnizine (You can get omnizine through grinding heated donk pockets, or through nicely asking the botanist, since omnizine is naturally found in Ambrosia Deus. If you're lucky, the CMO starts the shift with his/her hypospray loaded with omnizine.)\nAdd [b]15u[/b] of the resulting [url=gb:Guide to chemistry#Strange_Reagent]Strange Reagent[/url] to the original beaker\nAdd [b]15u[/b] of Nutriment (Just vend some food from the Getmore Chocolate Corp and grind it up)\nGet a separate beaker (normal beaker is aforementioned fine)\nAdd [b]15u[/b] of Blood\nHeat the beaker containing only blood to about 1000°K[/ul]\n[b]How to maxcap the station with absolute adorableness[/b]\n[ul]Acquire a dropper, and adjust it to transfer in 1u amounts\nGo to your target destination\nDraw 1u of the heated blood (Solutions do not lose heat over time! The only way to change the temperature of a solution is by using a heater or a freezer.)\nInject 1u of the heated blood into your other beaker. Every time 1u of blood is injected into the other beaker, an independent reaction occurs, which produces a corgi.\nRepeat. All your hard work will eventually lead to 15 corgis being let loose onto the station.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Life",
+      "level": 2,
+      "anchor": "Life",
+      "text": "[ul]Add [b]5u[/b] Chlorine, Phosphorus, Radium\nAdd [b]15u[/b] Holy Water (Ask the chaplain to bless it for you, or ask the botanist for holymelons)\nAdd [b]15u[/b] Omnizine (Found in heated Donk Pockets, Ambrosia Deus, and in the CMO's hypospray)\nRemove [b]15u[/b]\nGet a separate beaker for [url=gb:Chemical recipes#Synthflesh]Synthflesh[/url] (this will need buffers, or it will fail)\nAdd [b]5u[/b] Welding Fuel, Carbon, Hydrogen\nRemove [b]10u[/b]\nAdd [b]5u[/b] Chlorine, Water\nRemove [b]5u[/b]\nAdd [b]10u[/b] Nitrogen, Oxygen\nAdd [b]30u[/b] Carbon, Blood (or 5u Blood + 25u Unstable Mutagen)\nAdd [b]30u[/b] of the resulting Synthflesh to the main beaker\nAdd [b]30u[/b] Blood (for hostile life) or [b]30u[/b] Sugar (for friendly life)[/ul]\nHeat beaker to at least 375K.",
+      "aliases": []
+    },
+    {
+      "heading": "Quantum Hair Dye",
+      "level": 2,
+      "anchor": "Quantum_Hair_Dye",
+      "text": "[b]Skip this part if you already have 15u Cryoxadone ready[/b]\n[ul]Add [b]5u[/b] Carbon, Hydrogen, Welding Fuel\nAdd [b]15u[/b] Oxygen, Welding Fuel\nRemove [b]15u[/b]\nAdd [b]5u[/b] Chlorine, Phosphorus, Radium\nAdd [b]15u[/b] Stable Plasma\nRemove [b]30u[/b][/ul]\n-> [b]15u[/b] Cryoxadone\n[ul](Add [b]15u[/b] Cryoxadone)\nGo to the bar, ask the bartender for some Triple Citrus. If the bartender isn't there, climb onto the table, and access the non-alcoholic drink dispenser. (It isn't ID locked!) Add [b]5u[/b] Lemon Juice, Lime Juice, Orange Juice\nAdd [b]5u[/b] Lithium, Mercury, Sugar\nAdd [b]15u[/b] Stable Plasma, Radium\nRemove [b]30u[/b], then remove an additional [b]15u[/b]\nAdd [b]10u[/b] Lithium, Mercury, Sugar\nAdd [b]30u[/b] Radium[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Barber's Aid",
+      "level": 2,
+      "anchor": "Barber's_Aid",
+      "text": "[ul]Add [b]5u[/b] Lithium, Mercury, Sugar\nAdd [b]15u[/b] Blood\nAdd [b]10u[/b] Lithium, Mercury, Sugar\nAdd [b]30u[/b] Radium[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Concentrated Barber's Aid",
+      "level": 3,
+      "anchor": "Concentrated_Barber's_Aid",
+      "text": "[ul]Remove [b]30u[/b] and then remove an additional [b]15u[/b]\nAdd [b]15u[/b] Chlorine, Phosphorus, Radium[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Condensed Capsaicin",
+      "level": 2,
+      "anchor": "Condensed_Capsaicin",
+      "text": "[ul]Add [b]15u[/b] of Capsaicin (bug botany for chilis)\nAdd [b]75u[/b] of Ethanol[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Spray Tan",
+      "level": 2,
+      "anchor": "Spray_Tan",
+      "text": "[ul]Add [b]15u[/b] Welding Fuel, Carbon, Hydrogen\nAdd [b]15u[/b] Orange Juice (found in the bartender's non-alcoholic drink dispenser)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Nitrous Oxide",
+      "level": 2,
+      "anchor": "Nitrous_Oxide",
+      "text": "[ul]Add [b]30u[/b], and then an additional [b]15u[/b] of Hydrogen\nAdd [b]15u[/b] of Nitrogen\nRemove [b]5u[/b]\nAdd [b]20u[/b] Nitrogen\nAdd [b]40u[/b] Oxygen\nHeat to 525°K[/ul]\nNote: Nitrous Oxide explodes at 575°K",
+      "aliases": []
+    },
+    {
+      "heading": "Laughter",
+      "level": 2,
+      "anchor": "Laughter",
+      "text": "A suitable substitute gift for the clown. Unlike Space Lube, will most likely not get you lynched.\n[ul]Add [b]50u[/b] Sugar, Banana Juice (can only be acquired through juicing raw bananas, which can be found in botany)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Synthmeat",
+      "level": 2,
+      "anchor": "Synthmeat",
+      "text": "[b]Skip this part if you already have 15u Cryoxadone ready[/b]\n[ul]Add [b]5u[/b] Carbon, Hydrogen, Welding Fuel\nAdd [b]15u[/b] Oxygen, Welding Fuel\nRemove [b]15u[/b]\nAdd [b]5u[/b] Chlorine, Phosphorus, Radium\nAdd [b]15u[/b] Stable Plasma\nRemove [b]30u[/b][/ul]\n-> [b]15u[/b] Cryoxadone\n[ul](Add [b]15u[/b] Cryoxadone)\nAdd [b]75u[/b] Blood[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Carpet",
+      "level": 2,
+      "anchor": "Carpet",
+      "text": "[ul]Add [b]15u[/b] Lithium, Mercury, Sugar\nAdd [b]45u[/b] Blood[/ul]",
+      "aliases": []
+    }
+  ]
+}

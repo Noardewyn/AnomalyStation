@@ -1,0 +1,78 @@
+{
+  "title": "Ghost",
+  "foot": "From the /tg/station wiki: \"Ghost\" (https://wiki.tgstation13.org/Ghost). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Ghost.png[/img]\n[b]Ghost[/b][/cell][cell][b]Access:[/b] You can fly through walls\n[b][url=gb:Terminology#Additional_Access]Additional Access[/url]:[/b] N/A\n[b]Difficulty:[/b] None\n[b]Supervisors:[/b] Nobody! You're finally free!\n[b]Duties:[/b] Whine, complain, be dead.\n[b]Guides:[/b] Ghost around, [s]spook people[/s], complain about antags being boring.\n[b]Quote:[/b] [i]i ded plz restart[/i][/cell][/table]\nSo you've tried to fight THE MAN and lost, eh? Never fear, you are now a ghost! You've probably already noticed you can go through walls and jump to people and shit, pretty cool huh? Well, guess what, you can't do anything else. Yeah, to be honest, the only \"good\" thing about being a ghost is that you can randomly become an [url=gb:Xenos]Alien[/url] when some silly gentleman has a bad encounter with a facehugger.",
+      "aliases": [
+        "Dead"
+      ]
+    },
+    {
+      "heading": "Travelling to the Astral Plane",
+      "level": 3,
+      "anchor": "Travelling_to_the_Astral_Plane",
+      "text": "The \"ghost\" command allows you to become a ghost, whether you are dead or alive. [b]CAUTION[/b]! Ghosts can re-enter their body (assuming their body isn't gibs or ashes) if they ghosted after death, allowing that body to be revived if anyone ever finds it. However, if you ghost before you die, your body will appear as \"catatonic\" and can't be re-entered or revived.\nOnce you're a ghost, odds are you're going to stay a ghost until the end of the round. But never fear! Besides being chosen to be an [url=gb:Xenos]alien[/url], ghosts may also become pAIs or [url=gb:Golem]adamantine golems[/url] if the right mortal beings seek you out (and your game settings allow it)! If the [url=gb:Terminology#Admin]gods[/url] are especially playful, you might even get the chance to become something else!",
+      "aliases": []
+    },
+    {
+      "heading": "Revision 4876",
+      "level": 3,
+      "anchor": "Revision_4876",
+      "text": "This revision completely changed the game forever. Before this revision, ghosts could interact with the living realm. They had the ability to rotate chairs, use the \"Boo!\" verb which flickered lights on and off, and speech would leak into the world, although in a muffled in-cohesive manner. However, this was considered too fun for the station and was removed due to it being abused by players to acquire meta information.",
+      "aliases": []
+    },
+    {
+      "heading": "Hey, Chaplain, Hey Chaplain, why can't you hear me?!",
+      "level": 3,
+      "anchor": "Hey,_Chaplain,_Hey_Chaplain,_why_can't_you_hear_me?!",
+      "text": "Quite some time ago, ghosts were easily able to be heard by the living. Unfortunately, this increased staff turnover as often the ghosts made the living go homicidal. And so, Nanotrasen added a \"no listening to crazy ghost\" clause to their contract of employment. Sorry ghosts, you can't be heard by the living any more, try [s]twiddling chairs.[/s] not dying.\nIt is rumored that ghosts can commune with certain practitioners of the dark arts should they use specific magics, but of course such things would never happen on a tightly controlled Nanotrasen station.",
+      "aliases": []
+    },
+    {
+      "heading": "Dead Chat",
+      "level": 3,
+      "anchor": "Dead_Chat",
+      "text": "Dead chat is considered to be both OOC and [url=gb:Terminology#IC]IC[/url], so feel free to [s]talk about anything[/s] bitch about that shitty-ass player you hate here.",
+      "aliases": []
+    },
+    {
+      "heading": "Oh the chatter, MAKE IT STOP!!",
+      "level": 3,
+      "anchor": "Oh_the_chatter,_MAKE_IT_STOP!!",
+      "text": "There are several verbs for you to use so you can filter out what the living people are saying/doing/whispering/messaging etc. so you're not flooded with everyone on the station screaming over each other.\n[ul][b]Toggle Ghost HUD:[/b] Toggles the HUD\n[b]Show/Hide GhostEars:[/b] Hear everyone's speech\n[b]Show/Hide GhostPDA:[/b] See everyone's PDA messages\n[b]Show/Hide GhostSight:[/b] See everyone's emotes\n[b]Show/Hide GhostWhispers:[/b] Hear everyone's whispers[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Now where's that disk gone",
+      "level": 3,
+      "anchor": "Now_where's_that_disk_gone",
+      "text": "Ghosts have 5 basic commands in their HUD, if enabled:\n[ul][b]Teleport to Mob:[/b] Will let you choose between a list of all mobs in game to teleport to. Useful for tracking nonsetient mobs such as lavaland bosses.\n[b]Orbit:[/b] This will show a list of all sentient mobs and points of interest to choose from. Picking one will teleport you to it and make you start orbiting it. PoI include the nuke disk, the nuke, ghost role spawn locations, gang dominators, and so on. [b]Double-clicking[/b] any element will also cause you to orbit it.\n[b]Re-enter Corpse:[/b] Will cause you to go back inside your corpse, if you still have one. This also makes you go back to your body if you're using a Blood Cult Astral Projection rune or a Wizard's scrying orb.\n[b]Teleport (to location):[/b] Gives a list of areas, allowing you to teleport to any of them. Useful for z-level crossing, as without this you can't watch CentCom.\n[b]pAI candidacy:[/b] Allows you to make yourself available for download as a pAI. Upon clicking you'll be able to edit your name and description, which the people looking for pAIs can check to decide who to download.[/ul]\nA lesser-known command, not in the HUD, is \"observe\", which can be found in the ghost tab. Using it works similarly to orbit, but it will show you the perspective of the observed person, along with their HUD.",
+      "aliases": []
+    },
+    {
+      "heading": "High-Definition Observation",
+      "level": 3,
+      "anchor": "High-Definition_Observation",
+      "text": "Ghosts have a few tools to observe every move of the living with maximum comfort.\n[ul][b]Toggle Inquisitiveness:[/b] Reaching the SHIFT key is hard! With this toggled on, you'll examine everything you click.\n[b]Toggle Darkness:[/b] Don't let a simple lack of light prevent you from seeing those maint-stalkers!\n[b]Toggle Sec/Med/Diag HUD:[/b] Turns on every HUD at once!\n[b]Change View Range:[/b] Having ascended from your mortal coil, your sight is no longer limited to seven meters; use this verb to expand your horizons. Or reduce them if you want to for some reason.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Ghost Roles",
+      "level": 3,
+      "anchor": "Ghost_Roles",
+      "text": "Lavaland, and to a lesser degree, space, can sometimes spawn special ruins containing [b]ghost role spawners[/b]. These objects can be clicked as a ghost to spawn as a special neutral role such as the [url=gb:Golem#Free_Golems]free golems[/url] or the [url=gb:Ashwalkers]ashwalkers[/url]. These roles are in a grey area between antagonist and station crew; the rule of thumb is usually to not commit antagonistic acts unless threatened, except for ashwalkers, which are intended to be somewhat hostile to other lifeforms. Every role can have additional rules which are explained in bright red text upon spawning. And remember: [b]you do not remember your past life, so using a ghost role to get revenge will lead to a ban.[/b]",
+      "aliases": []
+    },
+    {
+      "heading": "GHOST IAN GHOST IAN WHO'S A GOOD GHOST IAN",
+      "level": 3,
+      "anchor": "GHOST_IAN_GHOST_IAN_WHO'S_A_GOOD_GHOST_IAN",
+      "text": "BYOND subscribers can change the color or appearance of their ghost sprites!\n[table=3][cell][b][url=gb:Jobs]Jobs[/url] on /tg/station[/b]\n[url=gb:Jobs][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img][/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudcentcom1.png[/img]\n[b]Command[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudcaptainV2.png[/img] [b][url=gb:Captain]Captain[/url][/b] • [img width=8 height=8]res://assets/tg-wiki/images/Hudhop.png[/img] [url=gb:Head of Personnel]Head of Personnel[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudhosV2.png[/img] [url=gb:Head of Security]Head of Security[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudceV2.png[/img] [url=gb:Chief Engineer]Chief Engineer[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudrdV2.png[/img] [url=gb:Research Director]Research Director[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudcmoV2.png[/img] [url=gb:Chief Medical Officer]Chief Medical Officer[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudqmV2.png[/img] [url=gb:Quartermaster]Quartermaster[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudbridgeassistant.png[/img] [i][url=gb:Bridge Assistant]Bridge Assistant[/url][/i][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img]\n[b]Security[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudhosV2.png[/img] [b][url=gb:Head of Security]Head of Security[/url][/b] • [img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [url=gb:Security Officer]Security Officer[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudwardenV2.png[/img] [url=gb:Warden]Warden[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Huddetective.png[/img] [url=gb:Detective]Detective[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudveteranadvisor.png[/img] [i][url=gb:Veteran Security Advisor]Veteran Security Advisor[/url][/i] • [img width=8 height=8]res://assets/tg-wiki/images/Hudprisoner.png[/img] [url=gb:Prisoner]Prisoner[/url][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img]\n[b]Engineering[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudceV2.png[/img] [b][url=gb:Chief Engineer]Chief Engineer[/url][/b] • [img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [url=gb:Station Engineer]Station Engineer[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudatmosV2.png[/img] [url=gb:Atmospheric Technician]Atmospheric Technician[/url][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img]\n[b]Science[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudrdV2.png[/img] [b][url=gb:Research Director]Research Director[/url][/b] • [img width=8 height=8]res://assets/tg-wiki/images/HudgenV2.png[/img] [url=gb:Geneticist]Geneticist[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [url=gb:Scientist]Scientist[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudrobo.png[/img] [url=gb:Roboticist]Roboticist[/url][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img]\n[b]Medical[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudcmoV2.png[/img] [b][url=gb:Chief Medical Officer]Chief Medical Officer[/url][/b] • [img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [url=gb:Medical Doctor]Medical Doctor[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudparamedic.png[/img] [url=gb:Paramedic]Paramedic[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudchem.png[/img] [url=gb:Chemist]Chemist[/url] • [img width=16 height=16]res://assets/tg-wiki/images/Coroner_Job_Hud.png[/img] [url=gb:Coroner]Coroner[/url][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img]\n[b]Supply[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudqmV2.png[/img] [b][url=gb:Quartermaster]Quartermaster[/url][/b] • [img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [url=gb:Cargo Technician]Cargo Technician[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudminer.png[/img] [url=gb:Shaft Miner]Shaft Miner[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudbitrunner.png[/img] [url=gb:Bitrunner]Bitrunner[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [i][url=gb:Cargorilla]Cargorilla[/url][/i][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img]\n[b]Service[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudhop.png[/img] [b][url=gb:Head of Personnel]Head of Personnel[/url][/b] • [img width=8 height=8]res://assets/tg-wiki/images/HudjanitorV2.png[/img] [url=gb:Janitor]Janitor[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudbarV2.png[/img] [url=gb:Bartender]Bartender[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudchefV2.png[/img] [url=gb:Cook]Cook[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudbotanistV2.png[/img] [url=gb:Botanist]Botanist[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudhonk.png[/img] [url=gb:Clown]Clown[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudmime.png[/img] [url=gb:Mime]Mime[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudchapV2.png[/img] [url=gb:Chaplain]Chaplain[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudbookV2.png[/img] [url=gb:Curator]Curator[/url] • [img width=8 height=8]res://assets/tg-wiki/images/HudlawyerV2.png[/img] [url=gb:Lawyer]Lawyer[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudpsychologist.png[/img] [url=gb:Psychologist]Psychologist[/url] • [img width=8 height=8]res://assets/tg-wiki/images/Hudhelp.png[/img] [i][url=gb:Assistant]Assistant[/url][/i][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudai.png[/img]\n[b]Non-human[/b][/cell][cell][b][url=gb:AI]AI[/url][/b] • [i][b][url=gb:Human AI]Human AI[/url][/b][/i] • [url=gb:Cyborg]Cyborg[/url] • [url=gb:Positronic Brain]Positronic Brain[/url] • [url=gb:Drone]Drone[/url] • [url=gb:Personal AI]Personal AI[/url] • Construct • [url=gb:Imaginary Friend]Imaginary Friend[/url] • [url=gb:Split Personality]Split Personality[/url] • Ghost[/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img]\n[b]Antagonists[/b][/cell][cell][url=gb:Traitor]Traitor[/url] • [url=gb:Guide to malfunction]Malfunctioning AI[/url] • [url=gb:Changeling]Changeling[/url] • [url=gb:Nuclear Operative]Nuclear Operative[/url] • Blood Cultist • [url=gb:Revolutionary]Revolutionary[/url] • Wizard • Heretic • Spy • Blood Worm • Blob • Abductor • [url=gb:Holoparasite]Holoparasite[/url] • [url=gb:Xenos]Xenomorph[/url] • Spider • Revenant • Morph • Nightmare • Space Ninja • Slaughter Demon • Pirate • [url=gb:Obsessed]Obsessed[/url] • Fugitives • Hunters • Space Dragon • [url=gb:Pulsating Tumor]Elite Mobs[/url] • [url=gb:Sentient Slime]Sentient Slime[/url] • [url=gb:Regal Rat]Regal Rat[/url] • Paradox Clone • Voidwalker[/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img]\n[b]Special[/b][/cell][cell][b]CentCom Official[/b] • Death Squad Officer • Emergency Response Officer • Chrono Legionnaire • Highlander • [url=gb:Ian]Ian[/url] • [url=gb:Lavaland/Space Role]Lavaland or Space Role[/url] • CentCom Intern[/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

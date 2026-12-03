@@ -1,0 +1,127 @@
+{
+  "title": "AI Satellite",
+  "foot": "From the /tg/station wiki: \"AI Satellite\" (https://wiki.tgstation13.org/AI_Satellite). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[b]BoxStation[/b]\n[b]MetaStation[/b]\n[table=2][cell][b]Command Area[/b][/cell][cell][/cell][cell][img width=300 height=417]res://assets/tg-wiki/images/AIcore.webp[/img]\n[b]AI Satellite[/b][/cell][cell][/cell][cell]A well protected off-station satellite.[/cell][cell][/cell][cell][b]Obvious exits[/b][/cell][cell]North to Engineering Break Room[/cell][cell][b]Purpose[/b][/cell][cell]Houses the AI.[/cell][cell][b]Access level[/b][/cell][cell]AI Upload[/cell][cell][b]Noteworthy contents[/b][/cell][cell]AI[/cell][cell][b]Clearance[/b][/cell][cell][url=gb:Captain]Captain[/url], [url=gb:Head of Personnel]Head of Personnel[/url], [url=gb:Research Director]Research Director[/url][/cell][cell][b]Security level[/b][/cell][cell]Maximum[/cell][cell][b]Style[/b][/cell][cell][/cell][cell][b]Balance Requirements[/b][/cell][cell][/cell][cell][b]Other Notes[/b][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on /tg/station[/b][/cell][cell][/cell][/table]",
+      "aliases": [
+        "AI Mini Satellite",
+        "AI Mini-Sat",
+        "AI Mini-Satellite",
+        "AI Mini-sat",
+        "AI Mini-satellite",
+        "AI Minisat",
+        "AI Minisatellite",
+        "AI Sat"
+      ]
+    },
+    {
+      "heading": "AI Satellite",
+      "level": 2,
+      "anchor": "AI_Satellite",
+      "text": "Located to the south-east of engineering, and disconnected to the station. This contains the [url=gb:AI]AI[/url]'s physical core. The chamber is designed to support up to three functional AIs. Additional AIs will spawn in the slots at the sides.\nThe satellite contains an wide array of defensive technology to protect the AI from intruders. The first line of defence is the fact that the satellite is housed off station, requiring people to enter either via the transit tube, teleporter or via space. The satellite exterior is protected with a wall of grilles, reinforced windows, reinforced walls and over watching security cameras. The main foyer is defended by Officer Pingsky, a Securitron, and two turrets. The AI Core itself is protected by a double Rwall on the outside, along with four centrally controlled turrets, wall mounted flashers and four liquid dispensers which knock over anyone who steps in the liquid produced. Suffice it to say, breaching the AI Core is a difficult task.\nThere are three main methods to gain entry to the satellite, the primary method is a transit tube running from engineering to the satellite foyer, the second method is by using the station's teleporter. The final method is to make a quick EVA and enter via the two external airlocks, do note the airlocks are access restricted and not all access.",
+      "aliases": []
+    },
+    {
+      "heading": "Satellite Rooms",
+      "level": 2,
+      "anchor": "Satellite_Rooms",
+      "text": "The satellite is divided into six separate areas.",
+      "aliases": []
+    },
+    {
+      "heading": "Foyer",
+      "level": 3,
+      "anchor": "Foyer",
+      "text": "The main entrance, connects to the AI Core proper, external walkway and the teleporter room.",
+      "aliases": []
+    },
+    {
+      "heading": "Teleporter Room",
+      "level": 3,
+      "anchor": "Teleporter_Room",
+      "text": "Housing a secondary teleport system, only the RD and Captain have access. Has a internal shutter to allow people to freely enter and leave.",
+      "aliases": []
+    },
+    {
+      "heading": "External Walkway",
+      "level": 3,
+      "anchor": "External_Walkway",
+      "text": "Connects the Foyer to the Sat Maintenance as well as two external airlocks. Also servers as a barrier against external forces",
+      "aliases": []
+    },
+    {
+      "heading": "Satellite Maintenance",
+      "level": 3,
+      "anchor": "Satellite_Maintenance",
+      "text": "Contains the satellites primary power storage unit, oxygen tanks, backup power generator, a recharging station and emergency repair tools.",
+      "aliases": []
+    },
+    {
+      "heading": "AI Core",
+      "level": 3,
+      "anchor": "AI_Core",
+      "text": "The main feature of the Satellite, houses the AI. Has a second overkill power storage unit just for the AI.\nThis satellite is one of the most secure areas on station. Breaking into or trespassing in here is justification for [url=gb:Space Law]permanent incarceration[/url]. Both AIs and security are advised to keep a close eye on the satellite By default, AI Satellite is only accessible by the HoP, [url=gb:Research Director]RD[/url] and the [url=gb:Captain]Captain[/url].\n[table=2][cell][b]Command Area[/b][/cell][cell][/cell][cell][img width=300 height=215]res://assets/tg-wiki/images/AisatelliteMETA.webp[/img]\n[b]AI Satellite[/b][/cell][cell][/cell][cell]A well protected off-station satellite.[/cell][cell][/cell][cell][b]Obvious exits[/b][/cell][cell]West to Engineering Break Room[/cell][cell][b]Purpose[/b][/cell][cell]Houses the AI.[/cell][cell][b]Access level[/b][/cell][cell]AI Upload[/cell][cell][b]Noteworthy contents[/b][/cell][cell]AI[/cell][cell][b]Clearance[/b][/cell][cell][url=gb:Captain]Captain[/url], [url=gb:Head of Personnel]Head of Personnel[/url], [url=gb:Research Director]Research Director[/url][/cell][cell][b]Security level[/b][/cell][cell]Maximum[/cell][cell][b]Style[/b][/cell][cell][/cell][cell][b]Balance Requirements[/b][/cell][cell][/cell][cell][b]Other Notes[/b][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on /tg/station[/b][/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "AI Satellite",
+      "level": 2,
+      "anchor": "AI_Satellite",
+      "text": "Located to the east of engineering, and disconnected to the station. This contains the [url=gb:AI]AI[/url]'s physical core. The chamber is designed to support up to three functional AIs. Additional AIs will spawn in the slots at the sides.\nThe satellite contains an wide array of defensive technology to protect the AI from intruders. The first line of defence is the fact that the satellite is housed off station, requiring people to enter either via the transit tube, teleporter or via space. The satellite exterior is protected with a wall of grilles, reinforced windows, reinforced walls and over watching security cameras. The main foyer is defended by Officer Pingsky, a Securitron, and two turrets. The AI Core itself is protected by a double Rwall on the outside, along with four centrally controlled turrets, wall mounted flashers and four liquid dispensers which knock over anyone who steps in the liquid produced. Suffice it to say, breaching the AI Core is a difficult task.\nThere are three main methods to gain entry to the satellite, the primary method is a transit tube running from engineering to the satellite foyer, the second method is by using the station's teleporter. The final method is to make a quick EVA and enter via the two external airlocks, do note the airlocks are access restricted and not all access.",
+      "aliases": []
+    },
+    {
+      "heading": "Satellite Rooms",
+      "level": 2,
+      "anchor": "Satellite_Rooms",
+      "text": "The satellite is divided into six separate areas.",
+      "aliases": []
+    },
+    {
+      "heading": "The Ring",
+      "level": 3,
+      "anchor": "The_Ring",
+      "text": "Where one first arrives through space or the tube. Contains an AI holopad to present yourself properly to the AI, as well as a foam dispenser for when you get rejected. Also, a back entrance to the mainteinance area.",
+      "aliases": []
+    },
+    {
+      "heading": "Teleporter Room",
+      "level": 3,
+      "anchor": "Teleporter_Room",
+      "text": "Housing a secondary teleport system, the beacon in this room is an alternate mean to get on the satellite.",
+      "aliases": []
+    },
+    {
+      "heading": "Foyer",
+      "level": 3,
+      "anchor": "Foyer",
+      "text": "The central part of the satellite. Telecomms are to the south, the AI is to the north. To the west, the maintenance area.",
+      "aliases": []
+    },
+    {
+      "heading": "Satellite Maintenance",
+      "level": 3,
+      "anchor": "Satellite_Maintenance",
+      "text": "Contains the satellites primary power storage unit, a recharging station as well as backup power source, spare pressurized air, repair materials and tools.",
+      "aliases": []
+    },
+    {
+      "heading": "AI Core",
+      "level": 3,
+      "anchor": "AI_Core",
+      "text": "The main feature of the Satellite, houses the AI. Has a second overkill power storage unit just for the AI.",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunications",
+      "level": 3,
+      "anchor": "Telecommunications",
+      "text": "This is where all station radio traffic goes through. Contains monitoring consoles, a cold cold room housing the servers, and some donk pockets to get you back on your feet. For more informations: [url=gb:Telecommunications]Telecommunications[/url].\nThis satellite is one of the most secure areas on station. Breaking into or trespassing in here is justification for [url=gb:Space Law]permanent incarceration[/url]. Both AIs and security are advised to keep a close eye on the satellite By default, AI Satellite is only accessible by the HoP, [url=gb:Research Director]RD[/url] and the [url=gb:Captain]Captain[/url].\n[b]Station[/b]\n[b]EVA[/b]\n[table=10][cell][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Locations on the Station[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudU.png[/img] [b]General[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img] [b]Service[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [b]Medical[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [b]Supply[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [b]Research[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [b]Engineering[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [b]Security[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudcentcom1.png[/img] [b]Command[/b][/cell][cell][/cell][cell][/cell][cell][ul][url=gb:Arrivals]Arrivals[/url]\n[url=gb:Art Storage]Art Storage[/url]\n[url=gb:Auxiliary Tool Storage]Auxiliary Tool Storage[/url]\n[url=gb:Emergency Storage]Emergency Storage[/url]\n[url=gb:Escape Pods]Escape Pods[/url]\n[url=gb:Escape Shuttle Hallway]Escape Shuttle Hallway[/url]\n[url=gb:Garden]Garden[/url]\n[url=gb:Primary Tool Storage]Primary Tool Storage[/url]\n[url=gb:Maintenance]Maintenance[/url]\n[url=gb:Counterfeit Robotics Lab]Counterfeit Robotics Lab[/url]\n[url=gb:Vacant Office]Vacant Office[/url]\n[url=gb:Dormitory]Dormitory[/url]\n[url=gb:Holodeck]Holodeck[/url][/ul][/cell][cell][ul][url=gb:Bar]Bar[/url]\n[url=gb:Chapel]Chapel[/url]\n[url=gb:Hydroponics]Hydroponics[/url]\n[url=gb:Kitchen and Freezer]Kitchen and Freezer[/url]\n[url=gb:Library]Library[/url]\n[url=gb:Locker Room]Locker Room[/url]\nTheatre\n[url=gb:Service Hallway]Service Hallway[/url]\n[url=gb:Custodial Closet]Custodial Closet[/url]\n[url=gb:Law Office]Law Office[/url]\n[url=gb:Psychology Office]Psychology Office[/url]\n[url=gb:Coroner Office]Coroner Office[/url][/ul][/cell][cell][ul][url=gb:Medbay]Medbay[/url]\n[url=gb:Chemistry Lab]Chemistry Lab[/url]\n[url=gb:Chief Medical Officer%27s Office]Chief Medical Officer's Office[/url]\n[url=gb:Medbay#Medbay_Storage]Medbay Storage[/url]\n[url=gb:Morgue]Morgue[/url]\n[url=gb:Operating Theatre]Operating Theatre[/url]\n[url=gb:Medbay#Patient_Rooms]Patient Room[/url]\n[url=gb:Medbay#Recovery_Room]Recovery Room[/url]\n[url=gb:Virology]Virology[/url]\n[url=gb:Psychology Office]Psychology Office[/url]\n[url=gb:Coroner Office]Coroner Office[/url][/ul][/cell][cell][ul][url=gb:Supplies]Supplies[/url]\n[url=gb:Cargo Bay]Cargo Bay[/url]\n[url=gb:Cargo Office]Cargo Office[/url]\n[url=gb:Delivery Office]Delivery Office[/url]\n[url=gb:Drone Bay]Drone Bay[/url]\n[url=gb:Mining Dock]Mining Dock[/url]\n[url=gb:Bitrunning Den]Bitrunning Den[/url]\n[url=gb:Quartermaster%27s Office]Quartermaster's Office[/url]\n[url=gb:Waste Disposal]Waste Disposal[/url]\n[url=gb:Vault]Vault[/url][/ul][/cell][cell][ul][url=gb:Research Division]Research Division[/url]\n[url=gb:Experimental Lab]Experimental Lab[/url]\n[url=gb:Genetics]Genetics[/url]\n[url=gb:Research and Development Lab]Research and Development Lab[/url]\n[url=gb:Research Director%27s Office]Research Director's Office[/url]\n[url=gb:Robotics Lab]Robotics Lab[/url]\n[url=gb:Server Room]Server Room[/url]\n[url=gb:Ordnance Lab]Ordnance Lab[/url]\n[url=gb:Ordnance Lab#Ordnance_Testing_Lab]Ordnance Test Chamber[/url]\nTesting Lab\n[url=gb:Xenobiology Lab]Xenobiology Lab[/url][/ul][/cell][cell][ul][url=gb:Engineering]Engineering[/url]\n[url=gb:Atmospherics]Atmospherics[/url]\n[url=gb:Auxiliary Base Construction Area]Auxilliary Base Construction[/url]\n[url=gb:Chief Engineer%27s Office]Chief Engineer's Office[/url]\n[url=gb:Construction Area]Construction Area[/url]\n[url=gb:Electrical Maintenance]Electrical Maintenance[/url]\n[url=gb:Gravity Generator Room]Gravity Generator Room[/url]\n[url=gb:Solars]Solars[/url]\n[url=gb:Supermatter Engine]Supermatter Engine[/url]\n[url=gb:Technical Storage]Technical Storage[/url]\n[url=gb:Telecommunications]Telecommunications[/url]\n[url=gb:Incinerator]Incinerator[/url][/ul][/cell][cell][ul][url=gb:Armory]Armory[/url]\n[url=gb:Brig]Brig[/url]\n[url=gb:Courtroom]Courtroom[/url]\n[url=gb:Detective%27s Office]Detective's Office[/url]\n[url=gb:Brig#Interrogation_Room]Interrogation[/url]\n[url=gb:Head of Security%27s Office]Head of Security's Office[/url]\n[url=gb:Law Office]Law Office[/url]\n[url=gb:Prison Wing]Prison Wing[/url]\n[url=gb:Labor Camp]Labor Camp[/url]\nSecurity Office\n[url=gb:Security Posts]Security Posts[/url]\nWarden's Office[/ul][/cell][cell][ul]AI Satellite\n[url=gb:AI Upload]AI Upload[/url]\n[url=gb:Bridge]Bridge[/url]\n[url=gb:Captain%27s Quarters]Captain's Quarters[/url]\n[url=gb:Conference Room]Conference Room[/url]\n[url=gb:E.V.A.]E.V.A.[/url]\n[url=gb:Gateway]Gateway[/url]\n[url=gb:Head of Personnel%27s Office]Head of Personnel's Office[/url]\n[url=gb:Teleporter]Teleporter[/url]\n[url=gb:Vault]Vault[/url]\n[url=gb:Corporate Showroom]Corporate Showroom[/url][/ul][/cell][cell][/cell][cell][/cell][/table]\n[table=10][cell][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img] [b]Notable Offstation Locations[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudminer.png[/img] [b]Mining[/b][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [b]Space[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][ul][url=gb:Lavaland]Lavaland[/url]\nIcemoon\n[url=gb:Mining Station]Mining Station[/url]\n[url=gb:Labor Camp]Labor Camp[/url][/ul][/cell][cell][ul][url=gb:Escape Shuttle]Escape Shuttle[/url]\n[url=gb:Space]Space[/url]\nSpace Ruins\nAbandoned Satellite\n[url=gb:Central Command]Central Command[/url]\nDerelict\nWhite Ship\nCharlie Station[/ul][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

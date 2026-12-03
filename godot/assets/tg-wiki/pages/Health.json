@@ -1,0 +1,157 @@
+{
+  "title": "Health",
+  "foot": "From the /tg/station wiki: \"Health\" (https://wiki.tgstation13.org/Health). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/HealthMax.png[/img]\n[i]Maximum Health[/i]\n[img width=32 height=32]res://assets/tg-wiki/images/HealthLow.png[/img]\n[i]Low Health[/i]\nHealth, in general, measures how much damage you can take before dying. If the sum of your damage lowers your health to 0, you will fall in [url=gb:Health#Critical_Statis]critical status[/url]. Further damage will lower health into negative numbers; you'll die if you reach the opposite of your max health.\nHealth is not precisely visible normally; all you have is a green pulse that gets redder and smaller when you get hurt. You will also have a Health Doll, which shows which limbs have been hurt. To heal from damage with sutures, meshes, bruise packs, or ointment, you'll have to target the hurt limbs first.\n[url=gb:Medical items#Health_Analyzer]Health Analyzers[/url] can be used to obtain a detailed readout of the health of a humanoid, showing precisely how much of each type of damage has been taken, and where. It will also tell in broad terms if the target is suffering from special damage types. Advanced health analyzers, available from the CMO or printed after research, can show detailed info like STAM, or organ damage.\n[url=gb:Clothing and Accessories#Health_Scanner_HUD]Health Scanner HUDs[/url] are a special type of glasses that will show a lifebar on top of all living beings. The bar will go from full to empty when going from alive to [url=gb:Health#Critical_Status]crit[/url]; when in [url=gb:Health#Critical_Status]crit[/url], the bar will start flashing red, with the flashes becoming more frequent as the target approaches death.\nBy default, humans and humanoids have 100 health (and consequently up to -100 crit health).",
+      "aliases": [
+        "Cellular Damage",
+        "Cloneloss",
+        "Oxygen Damage",
+        "Oxyloss",
+        "Stamina",
+        "Suffocation",
+        "Toxin",
+        "Toxin Damage"
+      ]
+    },
+    {
+      "heading": "BLOOD",
+      "level": 2,
+      "anchor": "BLOOD",
+      "text": "Most humanoids have BLOOD. The base amount is 560u, which generally remains at that level. BLOOD can be drawn and injected with [url=gb:Medical items#Syringe]syringes[/url] and [url=gb:Guide to medicine#BLEEDING]IV drips[/url], can be lost from BLEEDING WOUNDs and regenerated through chemicals. BLOOD regenerates slowly over time, and regenerates faster the better fed you are. Water, iron, and nutriment are easy ways to restore lost BLOOD.\nThere are also blood types, which follow the general real world rules. [url=gb:Lizardperson]Lizardpeople[/url] have a special bloodtype, marked L, which can only receive from and donate to the L blood type. [url=gb:Ethereals]Ethereals[/url] have liquid electricity as their BLOOD, and can only give and receive that type. [url=gb:Plasmaman]Plasmamen[/url] have no blood. See the table below to see which blood types can receive which. Transfusing an incompatible blood type will add 0.5 units of [url=gb:Guide to chemistry#Toxin]Toxin[/url] to the patient per unit transfused.\n[table=12][cell][/cell][cell][/cell][cell]Donor[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell]A+[/cell][cell]A-[/cell][cell]B+[/cell][cell]B-[/cell][cell]AB+[/cell][cell]AB-[/cell][cell]0+[/cell][cell]0-[/cell][cell]L[/cell][cell][/cell][cell]Receiver[/cell][cell]A+[/cell][cell]Y[/cell][cell]Y[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]Y[/cell][cell]Y[/cell][cell]N[/cell][cell][/cell][cell][/cell][cell]A-[/cell][cell]N[/cell][cell]Y[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]Y[/cell][cell]N[/cell][cell][/cell][cell][/cell][cell]B+[/cell][cell]N[/cell][cell]N[/cell][cell]Y[/cell][cell]Y[/cell][cell]N[/cell][cell]N[/cell][cell]Y[/cell][cell]Y[/cell][cell]N[/cell][cell][/cell][cell][/cell][cell]B-[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]Y[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]Y[/cell][cell]N[/cell][cell][/cell][cell][/cell][cell]AB+[/cell][cell]Y[/cell][cell]Y[/cell][cell]Y[/cell][cell]Y[/cell][cell]Y[/cell][cell]Y[/cell][cell]Y[/cell][cell]Y[/cell][cell]N[/cell][cell][/cell][cell][/cell][cell]AB-[/cell][cell]N[/cell][cell]Y[/cell][cell]N[/cell][cell]Y[/cell][cell]N[/cell][cell]Y[/cell][cell]N[/cell][cell]Y[/cell][cell]N[/cell][cell][/cell][cell][/cell][cell]0+[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]Y[/cell][cell]Y[/cell][cell]N[/cell][cell][/cell][cell][/cell][cell]0-[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]Y[/cell][cell]N[/cell][cell][/cell][cell][/cell][cell]L[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]N[/cell][cell]Y[/cell][cell][/cell][/table]",
+      "aliases": [
+        "Blood"
+      ]
+    },
+    {
+      "heading": "Damage Types",
+      "level": 2,
+      "anchor": "Damage_Types",
+      "text": "To restore lost health the specific type of damage dealt must be fixed. As damage increases, you will suffer a speed malus, the strength of which will increase with the total damage you have sustained. Certain items, abilities, or chemicals can prevent this, such as [url=gb:Guide to chemistry#Morphine]Morphine[/url], [url=gb:Changeling#Adrenaline_Sacs]Changeling[/url] [url=gb:Guide to chemistry#Changeling_Adrenaline]Adrenaline[/url], or [url=gb:Syndicate Items#Stimpack]Stimulants[/url].",
+      "aliases": [
+        "Damage"
+      ]
+    },
+    {
+      "heading": "Main Damage Types",
+      "level": 3,
+      "anchor": "Main_Damage_Types",
+      "text": "There are five types of damage that affect your overall health (HP), and some other forms of damage which does not directly harm it. See the [url=gb:Guide to medicine#Treatment]Guide to medicine[/url] for suggestions on how to heal different types of damage.",
+      "aliases": []
+    },
+    {
+      "heading": "BRUTE",
+      "level": 4,
+      "anchor": "BRUTE",
+      "text": "BRUTE is the most common: it's caused by being hit with physical weapons, pressure or lack thereof, explosions, acid, surgery, and so on.\nBRUTE can cause bone or BLEEDING WOUNDs.",
+      "aliases": [
+        "Brute",
+        "Brute Damage"
+      ]
+    },
+    {
+      "heading": "BURN",
+      "level": 4,
+      "anchor": "BURN",
+      "text": "The second most common damage, BURN is usually dealt by extremes of temperature or energy, such as lasers, hot weapons like welding tools, electric shocks, explosions, fire, hypothermia, and other such effects.\nBURN can cause BURN WOUNDs, and corpses affected by enough BURN become [url=gb:Guide to medicine#Husk]husks[/url], becoming hard to identify.",
+      "aliases": [
+        "Burn",
+        "Burn Damage"
+      ]
+    },
+    {
+      "heading": "TOX",
+      "level": 4,
+      "anchor": "TOX",
+      "text": "The least common (normal) damage is TOX. It's caused mainly by, obviously, [url=gb:Guide to chemistry#Toxins]toxins[/url], and miscellaneous poisoning. Ethereal starvation, certain gasses, and infection can all cause TOX.\nUnlike BRUTE or BURN, TOX leaves no physical marks, making it invisible to bystanders examining you unless they have the Empath quirk. It can still be detected by using a [url=gb:Medical items#Health_Analyzer]Health Analyzer[/url]. You can't directly detect the presence of on yourself without one either, but you can usually tell by checking the health bar on the [url=gb:Medical items#Health_Scanner_HUD]health scanner HUD[/url], the still visible damage overlay and health icon, or from the fact that you are slowed down without being hurt in other ways.",
+      "aliases": []
+    },
+    {
+      "heading": "OXY",
+      "level": 4,
+      "anchor": "OXY",
+      "text": "OXY is taken when not breathing, when unable to breathe, or when otherwise asphyxiating, such as from strangulation or the effects of certain poisons.\nOXY, unlike other forms of damage, will heal quickly over time if you're breathing, making it generally not too threatening on its own. However, it still counts as normal damage when calculating crit and death, so continued lack of breathing will still end up being lethal. If you take 50 or more OXY, you [url=gb:Status Effects#Unconscious]pass out[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Special Damage Types",
+      "level": 3,
+      "anchor": "Special_Damage_Types",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "STAM",
+      "level": 4,
+      "anchor": "STAM",
+      "text": "STAM is basically \"fake\" damage: it will change your health icon as if it was real damage, but it's not calculated for crit or death. If you take STAM you get slowed just like with normal damage. However, if the body takes 100+ STAM total you'll get inflicted with a special variety of [url=gb:Status Effects#Paralyze]paralyze[/url] for some time, a [b]stamcrit[/b] which works separately from ordinary [url=gb:Status Effects#Paralyze]paralyze[/url]. This paralyze can not be reduced with \"stun time reduction\" chems or abilities, but stun immunities will still make you immune to it. The moment you enter stamcrit you take 30 extra STAM damage. STAM does not stack with normal damage when calculating slowdown and stamcrit thresholds.\nAdditional info:\n[ul]Normally caused by disablers and similar weapons, damage from holograms made by the [url=gb:Holodeck]holodeck[/url], some [url=gb:Guide to chemistry#Tirizene]toxins[/url], and [url=gb:Status Effects#Hallucinations]hallucinations[/url].\nSTAM (including stamcrit) will be instantly purged 10 seconds after last time you took such damage. Your stamina-critical state ([url=gb:Status Effects#Paralyze]paralyze[/url]) will also end if you regenerate to under 100 STAM.\nSTAM will regenerate faster the longer you are in stamcrit, preventing infinite stun times.\nStamcrit time can not be reduced with stun reduction drugs, unless they make you regenerate to under 100 STAM.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "BRAIN",
+      "level": 4,
+      "anchor": "BRAIN",
+      "text": "BRAIN can be caused by hits to the head, some [url=gb:Guide to chemistry#Impedrezene]chemicals[/url] and [url=gb:Guide to chemistry#Fentanyl]toxins[/url], the [url=gb:Chaplain]chaplain[/url] with his bible, and some [url=gb:Infections]diseases[/url].\nBy itself it does nothing, but BRAIN has a chance of inflicting [url=gb:Guide to Traumas]Brain Traumas[/url]. This chance scales both with the amount of BRAIN dealt by the hit and the BRAIN you already have.\n[url=gb:Guide to Traumas]Brain Traumas[/url] can be Mild, Severe or Special. See the [url=gb:Guide to Traumas#Brain_Trauma_Prefixes]Guide to Traumas[/url] for info about how to cure different traumas.\nIf BRAIN reaches extremely high levels (200 hp) you'll die of brain death. You can still fix this by splashing some [url=gb:Guide to chemistry#Mannitol]Mannitol[/url] on the brain. It will heal its damage instantly.",
+      "aliases": [
+        "Brain Damage"
+      ]
+    },
+    {
+      "heading": "BLEEDING",
+      "level": 4,
+      "anchor": "BLEEDING",
+      "text": "BLEEDING is generally caused by WOUND, and rarely by embedded objects or [url=gb:Guide to chemistry#Heparin]heparin[/url]. When BLEEDING, your BLOOD decreases over time. When it starts getting low, you'll start seeing messages like [i]\"You start to feel tired...\"[/i]. If it gets even lower, you'll start rapidly taking oxygen damage, proportionally to the amount of blood lost. Injecting epi pens, applying gauze to wounds, grabbing wounds by targeting them with an empty hand and ctrl clicking, lying down, and taking chems like iron or saline glucose can all help fight bloodloss.\nIf your blood volume gets too low, you'll die even if you managed to stave off the oxygen damage.",
+      "aliases": []
+    },
+    {
+      "heading": "RAD",
+      "level": 4,
+      "anchor": "RAD",
+      "text": "RAD can be gained through [url=gb:Genetics]genetics[/url] testing, radiation storms, staying too close to the [url=gb:Guide to the Supermatter]supermatter[/url], fusion and its nuclear particles as well as hot tritium (probably due to atmos techs), or by certain weapons and traitor devices. Once you have RAD, you slowly take TOX and occasionally take spikes of BURN along with BURN WOUND. Staying under a shower prevents these spikes, but doesn't treat the problem! Reducing a RAD affected person's TOX to 0 will remove the RAD status. While items can turn green, this does not pose any risk and is purely cosmetic.",
+      "aliases": []
+    },
+    {
+      "heading": "WOUNDs",
+      "level": 4,
+      "anchor": "WOUNDs",
+      "text": "While these are better covered [url=gb:Guide to Wounds]here[/url], WOUNDs are a special kind of harm received when you take too strong of damage from a single source. There are four types, being piercing, slashing, blunt, and burn. Each of them have their own problems and methods of treatment, and in higher stages they can be extremely lethal through extra damage or BLOOD loss.",
+      "aliases": []
+    },
+    {
+      "heading": "Organ Damage",
+      "level": 4,
+      "anchor": "Organ_Damage",
+      "text": "Fully covered in [url=gb:Guide to medicine#Organ_damage]this page[/url], but organ damage is the most varied of the damage types you can take. Each organ has its own penalties for damage, but every organ but the eyes, ears, and stomach will quickly cause damage until death upon failure.\nThe main way to get organ damage is through decay while dead, but some have special ways like flashbangs for the ears and alcohol for the liver. Most organs have special surgeries or chems to heal them, but others simply need replacement or removal.\n[b]Losebreath[/b]\nCertain toxins, status effects, drugs, and abilities may inflict Losebreath.\nEach point of Losebreath will prevent you from taking one breath, treating you as if you were suffocating instead of breathing and removing one point of Losebreath.\nHealing Losebreath is usually a matter of healing the OXY it causes or the poisons causing it, but some chemicals, such as the OXY healer [url=gb:Guide to chemistry#Convermol]Convermol[/url], may reduce Losebreath directly.",
+      "aliases": []
+    },
+    {
+      "heading": "Critical Status",
+      "level": 2,
+      "anchor": "Critical_Status",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/HealthCrit.png[/img]\n[i]Critical Health[/i]\nAlso referred to as Crit, critical status happens when you fall below 0 health. This essentially means that you are barely alive, and are on the verge of death. Reaching this means you you will most likely require assistance from another crewmember to have a chance of living. Ask to be injected with an Epinephrine pen to keep your health from decaying!\nThere are two kinds of critical status, which are nicknamed Softcrit and Hardcrit. After losing around 100 hp (changes depending on [url=gb:Mood]mood[/url]) you enter softcrit. You are severely hurt and are close to passing out; all you can do in this state is slowly crawl and whisper, which can help you hide or get away to saftey.\nAfter reaching -50 HP, you will enter Hardcrit. You are still technically alive, but you are effectively helpless: you'll be deaf, mute, blind and unable to move or act. You'll also start slowly suffocating, meaning that eventually you will die if nobody saves you. Whispering (#) while in hardcrit will allow you to whisper a short message in your last breath to those who are close to you; however, doing so will kill you instantly.\nDeathgasp (*deathgasp) can also be used while in crit (or at anytime). It's an emote that mimics your death message, which may fool bystanders (or your killer) into thinking you died, buying you some time.",
+      "aliases": [
+        "Crit",
+        "Critical",
+        "Critical status"
+      ]
+    },
+    {
+      "heading": "Death",
+      "level": 2,
+      "anchor": "Death",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/HealthDead.png[/img]\n[i]RIP[/i]\nThe final stage. This occurs once you've reached -100 health. You are completely unable to do anything in this stage and will have to wait to be revived, usually by [url=gb:Guide to medicine#Revival_methods]defibrillators[/url].\nOtherwise, enjoy spectating the round as a [url=gb:Ghost]Ghost[/url], or take one of the [url=gb:Lavaland/Space Role]Ghost Roles[/url]. There are also special opportunities and events where ghosts can enter a round again as another role or [url=gb:Terminology#Antag]antagonist[/url]. All of these are separate lives, and you cannot use knowledge gained in a previous life while playing them.",
+      "aliases": []
+    },
+    {
+      "heading": "Simple Animals",
+      "level": 1,
+      "anchor": "Simple_Animals",
+      "text": "Simple animals handle health in a simpler way: They have a health value, which is displayed to the player as a percentage in the Status tab on the right. Any damage taken will lower the health value, which in most cases can be healed by sutures, bruise packs, or in rare cases self-healing. Simple animals cannot ingest or be injected with chems, will not breathe in toxic air (though are still harmed by heat/cold and pressure!), are immune to radiation, cannot receive wounds, do not separate brute and burn damage, and are otherwise immune to most things that affect humans like disease\n[b]Monkeys are not simplemobs and have human-like health[/b]",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "title": "Tramstation",
+  "foot": "From the /tg/station wiki: \"Tramstation\" (https://wiki.tgstation13.org/Tramstation). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][b][url=gb:Maps]Maps[/url] on /tg/station[/b]\n[url=gb:Maps][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img][/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]In Use[/b][/cell][cell][url=gb:MetaStation]MetaStation[/url], DeltaStation, IceBoxStation, Tramstation, KiloStation, NebulaStation, CatwalkStation[/cell][cell][/cell][cell][b]Outdated, removed, or not in rotation[/b][/cell][cell]Wawastation, AsteroidStation, BirdboatStation, BoxStation, PubbyStation, CereStation, Discstation, DonutStation, Dreamstation, EfficiencyStation, MiniStation, OmegaStation, Birdshot, [url=gb:The North Star]The North Star[/url], RuntimeStation[/cell][/table]\n[img width=1024 height=150]res://assets/tg-wiki/images/Tram_Logo.webp[/img]\n[i][b]Tramstation on the top floor[/b] . Click for full resolution.[/i]\n[i][b]Tramstation on the bottom floor[/b]. Click for full resolution.[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "About",
+      "level": 2,
+      "anchor": "About",
+      "text": "[b]Tramstation[/b] is branching off from the standard station layout, dividing the various departments into 3 separate segments inter-connected by both a central monorail system and lower level maintenance tunnels. Every segment has a central docking platform where a moving tram can be called to and sent from to other segments. This map was created by [b]MMMiracles[/b] in early 2021.\n[b]Key points to note are that:[/b]\n[ul]3 separated segments connected via an actual moving tram system. Getting hit by the tram is ill-advised but not an immediate death sentence.\nBuilt into a large red asteroid that can spawn small amounts of various simple ore.\nDesigned with multi-z in mind from the ground up (2 floors)\nUpper floor is light on maintenance, with the lower section having winding tunnels and half-finished carved out segments that are randomly open/closed.\nHas certain maintenance rooms randomly generated, meaning they will not always be the same every round.\nTo compensate for lighter upper maintenance, some departments have been designed with radiation shelters to weather out radstorms.\n4 ladder hatches can be located at each tram dock to allow quick access to the lower maintenance tunnel that runs below the tram line.\nSeveral spots along the station have engineering-secured rooms that route the power and distro between the floors, including ladder access as well.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Departmental Layouts",
+      "level": 2,
+      "anchor": "Departmental_Layouts",
+      "text": "Due to the planned usage of multi-z, some departments have had some unique overhauls to take advantage of the mechanic.",
+      "aliases": []
+    },
+    {
+      "heading": "Left Segment",
+      "level": 4,
+      "anchor": "Left_Segment",
+      "text": "[b]Command Wing[/b]\n[ul]Located on the central segment, top section.\nHas hatch access inside the bridge that leads to the Vault on the lower floor.[/ul]\n[b]Security Wing[/b]\n[ul]Located on the central segment, top section.\nNested directly above the bridge and other sensitive areas (EVA, Teleporter, Gateway)\nCircular Armory design\nVault access is via a ladder in the armory\nLabor dock leads to an elevator that brings you to the lower prison wing\nCentralized prison design that uses a newer genpop system to combine both long-term and temporary inmates into a shared prison area.[/ul]\n[b]Service Wing[/b]\n[ul]Located on the left segment, top section.\nUpper service wing holds the courtroom, hydroponics, and the kitchen.\nHydroponics has a lower section dedicated to beekeeping with a simple starter kit.\nKitchen has a glass floor looking down into the new underground bar segment.\nUnderground bar accessed via 2 staircases besides the kitchen, leading into the lower tunnel system.[/ul]\n[b]Civilian Wing[/b]\n[ul]Located on the left segment, bottom section.\nUpper floor is a large dorm section with a glass overhang looking into the lower lounge area.\nLower floor is a centralized area with all major civilian rooms, include the Chapel, Library, and the holodeck in the center.\nThe dorms fitting room area has been replaced with a Landromat with the same clothing options you'd expect and a lot more washing machines.\nThe restrooms are actually rigged up with a fluid pipe system stored in a nearby maintenance shaft under custodial access.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Central Segment",
+      "level": 4,
+      "anchor": "Central_Segment",
+      "text": "[b]Service Wing[/b]\n[ul]Located on the left segment, top section.\nUpper service wing holds the courtroom, hydroponics, and the kitchen.\nHydroponics has a lower section dedicated to beekeeping with a simple starter kit.\nKitchen has a glass floor looking down into the new underground bar segment.\nUnderground bar accessed via 2 staircases besides the kitchen, leading into the lower tunnel system.[/ul]\n[b]Medical Wing[/b]\n[ul]Located on the central segment, bottom section.\nCentral security outpost overlooks entire departments.[/ul]\n[b]Engineering Wing[/b]\n[ul]Located on the central wing, bottom section on the lower floor.\nTelecomms is integrated to Engineering.\nTech Storage is located to the left, above Engineering's Foyer.\nAtmospherics has a firefighting foam tank, a direct access line to the turbine, and an experimentation room for a certain engine.\nThe CE's office has full view into both Engineering and Atmospherics, able to quickly walk between both.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Right Segment",
+      "level": 4,
+      "anchor": "Right_Segment",
+      "text": "[b]Cargo Wing[/b]\n[ul]Located on the right segment, top section.\nDue to map complexity and tram layout, mulebots aren't exactly viable here, so Cargo has been given a recharge bay and a ripley (no pressurized cabin).\nMail room is on the floor directly above disposals for easy trash access.\nMining has a lower section with a mini dorms area and break room that can be accessed via a central staircase in the main cargo area.[/ul]\n[b]Research Wing[/b]\n[ul]Located on the right segment, bottom section.\nRD's office is mostly centralized with glass looking out.\nMulti-Z Xenobiology with upper overhangs looking into the lower containment chambers for slimes. Each floor has a kill chamber for easy management.\nAccess to the AI core is in the lower-right through the hallway segment.\nAccess to the AI's upload is right outside of the entrance to the AI core, right of the RD's office.\nRnD, Robotics, Server Room, and Genetics are located on the upper floor.\nExperimentor, Toxins, and the break room are located on the lower floor.[/ul]\n[b]AI Core[/b]\n[ul]Located below the right segment, with a pressurized entrance being accessible through the Research wing.\nBeefy 2-story fortress equipped with it's own solar array for self-sufficient power.\nUpper floor has an overhang that looks into the lower section that leads into the core itself.\nLower floor has a large open section that leads to the central maintenance shaft or upper access.\nLooks cool.[/ul]\n[b]Further info[/b] regarding Tramstation can be found in this thread on the /tg/ forums, showing the initial progress and updates. Feedback is welcomed.",
+      "aliases": []
+    },
+    {
+      "heading": "Issue Tracker",
+      "level": 2,
+      "anchor": "Issue_Tracker",
+      "text": "a lot lol",
+      "aliases": []
+    },
+    {
+      "heading": "Planned Changes",
+      "level": 2,
+      "anchor": "Planned_Changes",
+      "text": "[i]To suggest changes, click here.[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Simple",
+      "level": 3,
+      "anchor": "Simple",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Significant",
+      "level": 3,
+      "anchor": "Significant",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Changelogs and Downloads",
+      "level": 2,
+      "anchor": "Changelogs_and_Downloads",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Recent Changes",
+      "level": 3,
+      "anchor": "Recent_Changes",
+      "text": "",
+      "aliases": []
+    }
+  ]
+}

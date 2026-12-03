@@ -1,0 +1,36 @@
+{
+  "title": "Podman",
+  "foot": "From the /tg/station wiki: \"Podman\" (https://wiki.tgstation13.org/Podman). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][b]PODMEN[/b][/cell][cell][/cell][cell][img width=62 height=64]res://assets/tg-wiki/images/Podman.png[/img]\n[b]Podman[/b][/cell][cell][b]Genus:[/b] Paederia Lanta Poderus\n[b]Homeworld:[/b] None\n[b]Central Authority:[/b] None\n[b]Restricted Job Roles:[/b] N/A\n[b]Guides:[/b] No external guides\n[b]Spoken Languages:[/b] [url=gb:Languages#Galactic_Common]Galactic Common[/url], [url=gb:Languages#Sylvan]Sylvan[/url][/cell][/table]\nThe mysterious Replica Pod can be used to harvest a half man, half plant being, that preserves the memories of a deceased humanoid.\nInstructions on how to make your own, or become one yourself, can be found [url=gb:Guide to hydroponics#Replica_Pod_Cloning]here[/url].",
+      "aliases": [
+        "Podmen"
+      ]
+    },
+    {
+      "heading": "History",
+      "level": 1,
+      "anchor": "History",
+      "text": "Little is known of podmen, aside from the fact that they are a known side effect of replica pods.",
+      "aliases": []
+    },
+    {
+      "heading": "Roleplay",
+      "level": 1,
+      "anchor": "Roleplay",
+      "text": "A podman is usually a former Human, or a a Lizardperson/Plasmaman, who was cloned via a yet mysterious method of plant growth. As such a podman maintains all the traits and personality of its cloned host.",
+      "aliases": []
+    },
+    {
+      "heading": "Gameplay",
+      "level": 1,
+      "anchor": "Gameplay",
+      "text": "Podmen are a non-selectable alien race. Players may become a Podman if they are cloned from a replica pod, or through Xenobiology, as with other races.\nThey have the unique ability of regenerating nutrition and health so long as they are near a light source, but they also start to starve quickly in darkness. Gaining nutrition this way may give the overweight alert, but unless they eat more food it won't last enough to apply the slowdown effect. In addition [url=gb:Captain]certain[/url] [url=gb:Head of Personnel]crew members[/url] may show caution, fear or awe towards you, which may be a improvement if you were a Lizard or Plasma man. But hey, special snowflake healing!\nIf they're starving for too long they'll actually take damage, and they're vulnerable to anything that affects plants, such as Plant-B-Gone and Floral Somatorays. While the Somatoray's yield function will simply feed (or overfeed) them, the mutation function will burn and mutate, usually negatively, podpeople. You can scan the health and reagents of podpeople with a plant analyzer instead of a health analyzer.\nPodmen can, and will get brutalized by goats. Stay far, far away from Pete.",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "MetaStation/Solars",
+  "foot": "From the /tg/station wiki: \"MetaStation/Solars\" (https://wiki.tgstation13.org/MetaStation/Solars). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "MetaStation Solar Arrays",
+      "level": 2,
+      "anchor": "MetaStation_Solar_Arrays",
+      "text": "There are a total of 141 solar panels already outside the station ready to be wired to the network. On top of this, the station has allocated space for a total of 215 panels. Additional solar panels can be retrieved from the engineering wing on the east end of the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Fore Port Array",
+      "level": 3,
+      "anchor": "Fore_Port_Array",
+      "text": "[table=1][cell][img width=600 height=324]res://assets/tg-wiki/images/Metastation_Fore_Port_Solar_Array_Infographic.webp[/img]\n[i]MetaStation's northwestern solar array as of 08JUL2024[/i][/cell][cell][img width=300 height=506]res://assets/tg-wiki/images/Metastation_Fore_Starboard_Solar_Array_Infographic.webp[/img]\n[i]MetaStation's northeastern solar array as of 08JUL2024[/i][/cell][/table]\nAccessed via the north hallway of Fore Port Maintenance. The maintenance entrance is north of the Cargo Lobby. Go north from the Bounty Pad and then west of the Vault entrance. Once inside go north, slightly to the left, and then further north to the control room entrance.\nThe array itself is in a damaged state, and will need significant work to repair.",
+      "aliases": []
+    }
+  ]
+}

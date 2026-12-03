@@ -1,0 +1,190 @@
+{
+  "title": "Guide to power",
+  "foot": "From the /tg/station wiki: \"Guide to power\" (https://wiki.tgstation13.org/Guide_to_power). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Pen.png[/img][/cell][cell][b]This page needs revising![/b]\nThe following page is out of date and/or needs to be revised. If the page's guide needs revision, see here for an example.\nThe revision reason is: [b]\"This page requires in-game image examples & better advise on problem solving. Alongside update to dead image link\"[/b][/cell][/table]",
+      "aliases": [
+        "Power"
+      ]
+    },
+    {
+      "heading": "Introduction",
+      "level": 1,
+      "anchor": "Introduction",
+      "text": "Understanding the intricacies of the power dynamic in the station is key to keeping the station in order. Many, especially the [url=gb:Head of Personnel]HoP[/url], believe that the [url=gb:Captain]Captain[/url] is the seat of power on the station. This is untrue as having the Captain wired into the station's power grid provides minimal power at best.\nThe real source of power comes from [url=gb:Engineering]Engineering[/url] because without [url=gb:Station Engineer]Station Engineers[/url] to set up the power sources at the beginning of a shift, the station would cease to function normally and devolve into a degenerative society with no more power than a uncivilized horde of lowly [url=gb:Assistant]Assistants[/url], who, it should be noted, also provide even less power when wired directly to the grid.",
+      "aliases": []
+    },
+    {
+      "heading": "Power Sources",
+      "level": 1,
+      "anchor": "Power_Sources",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Supermatter Engine",
+      "level": 2,
+      "anchor": "Supermatter_Engine",
+      "text": "The supermatter is a giant pile of exotic material capable of emitting both ionizing radiation and (flammable) gases. While the generation of these elements is normally rather low, the supermatter can be \"activated\" into releasing more by, well, most anything: even gasses can start the delamination process if they hold enough energy (heat, usually). You see where this is going? That's right, self-induced chain reactions. Your main job as an engineer will be to cool the supermatter down to prevent it from exploding (luckily a very easy job), while simultaneously exciting it to harvest arcs of electricity. It's not an unforgiving engine, some would say it's even too stable to sabotage in a timely manner; read the [url=gb:Guide to the Supermatter] Guide[/url] carefully and it will be hard to mess it up.",
+      "aliases": []
+    },
+    {
+      "heading": "Singularity/Tesla Engine",
+      "level": 2,
+      "anchor": "Singularity/Tesla_Engine",
+      "text": "[table=3][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Gavel.png[/img][/cell][cell][b]Tesla and singularity engines have been removed![/b]\nAs of August 2020, tesla and singularity engines have been removed from /tg/station. A singularity can still be formed from a [url=gb:Guide to the Supermatter]Supermatter[/url] delamination.\nSee the Pull Request here.[/cell][/table]\n[img width=280 height=269]res://assets/tg-wiki/images/Singularity_engine.webp[/img]",
+      "aliases": []
+    },
+    {
+      "heading": "Singularity Engine",
+      "level": 3,
+      "anchor": "Singularity_Engine",
+      "text": "The usable power emitted by a singularity takes the form of ionizing radiation pulses. These can interact with the mysterious substance called \"plasma\" so as to generate electricity. The more plasma available, and the stronger and more frequent the pulses, the more power is generated. The net power output can be measured directly by using a multitool on the collector's wire, checking the first SMES unit connected for available power, or by looking it up on a power monitoring console (though the latter will give skewed results if other power sources such as solars are connected).",
+      "aliases": []
+    },
+    {
+      "heading": "Tesla Engine",
+      "level": 3,
+      "anchor": "Tesla_Engine",
+      "text": "This giant ball of incandescent energy regularly regurgitates power in the form of electric arcs. These arcs can be partially captured by tesla generators, and will generally flow along the most conductive/least resisting path. Metal structures are prime target for its strikes, and grounding rods are the safest there is, drawing arcs to themselves and subsequently dissipating them into the whole station. The latter are regularly used to direct lighting through tesla generators, and are best deployed between the engine and anything you hold dear.",
+      "aliases": []
+    },
+    {
+      "heading": "Solar Arrays",
+      "level": 2,
+      "anchor": "Solar_Arrays",
+      "text": "[i]See: [url=gb:Solars]Solars[/url].[/i]\nThe solar arrays act as a secondary power source. They are composed of 60 panels per array and there are 4 arrays on the station.\nEach panel can produce 2.5 kW of power for a total of 150 kW per array and can be upgraded to produce even more power with titanium glass > plasma glass > plastitanium glass. [img width=150 height=25]res://assets/tg-wiki/images/Solar_Panels.png[/img]\nThe solar arrays only produce power when directly facing the local star. (The star is off-screen from the station and cannot be located by the player directly.) or in the case of a planetary map, clearing out the nearby area will usually suffice.\nA solar tracking module can be wired into the solar array circuitry, and, with the help of a solar power console, the solar panels can be made to automatically track the local star, which maximizes the power generation for each panel. However, as the station revolves around the star (which, again, is unseen by the player), the solar arrays often land in the shadow of the station which negatively affects solar power generation at the affected arrays. This effectively gives the solar arrays a solar day-night cycle, where it generates power during the day cycle and does not generate power during the night cycle. Because of the solar cycle, a given array will be able to generate power about 50% (estimated but unconfirmed) of the time, which can be translated to an average 60~ kW per unit time, rather than the full 150 kW.\nThe solar panels themselves can be, and often are, broken by debris floating in space. Each broken panel reduces the total power generation of the array.\nThe solar arrays can typically power the entire station on their own, once the arrays are wired properly.\n[table=3][cell][b]Maximum[/b][/cell][cell][/cell][cell][b]Average[/b][/cell][cell][b]per panel[/b][/cell][cell][b]per array[/b][/cell][cell][b]per array[/b][/cell][cell]2500 W (2.5 kW)[/cell][cell]1500000 W (150 kW)[/cell][cell]60000 W (60 kW)[/cell][/table]\n[table=3][cell][b]Maximum[/b][/cell][cell][/cell][cell][b]Average[/b][/cell][cell][b]per panel[/b][/cell][cell][b]per array[/b][/cell][cell][b]per array[/b][/cell][cell]1000 W (10 kW)[/cell][cell]600000 W (600 kW)[/cell][cell]330000 W (330 kW)[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Connecting Solars to the Grid",
+      "level": 3,
+      "anchor": "Connecting_Solars_to_the_Grid",
+      "text": "There are two main schools of thought when wiring the solar arrays:\n[ul]use the Solar SMESs to distribute power into the grid.\nwire the solar array directly into the power grid.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Distributing via SMESs",
+      "level": 4,
+      "anchor": "Distributing_via_SMESs",
+      "text": "Distributing solar power through the SMESs is the generally preferred method of wiring the solars, mainly because it provides a steady power output and requires no extra wiring. One benefit of the pre-laid wiring to the SMES is that during a night cycle of the solar array the Engineer does not need insulated gloves to wire the solar array.\nThe maximum power generation of a typical solar array is 150 kW, and it is advised to set SMES inputs to the maximum 200 kW.\nThe output on the SMES should be at most 50% of the 150 kW generated by the cells due to the revolution of the station around the local star (percentage estimated but unconfirmed). Since the solar has to collect enough energy in the day cycle of the array to output for both day and night, it's usually good to round down a little more. Additionally, if the solar is initially wired during its day cycle, it typically won't be able to collect enough to keep it charged for the first night cycle, resulting in a little bit of lag in the output of the solars. For example, if solar cells generate 85500 W (85.5 kW), the output shouldn't be bigger than 42750 W (42.75 kW). Typically, 40 kW is a good round number for long-term power output.\nIf more power storage is desired, say in the initial stage of the set-up, the engineer may want to reduce or even eliminate power output for the first few solar cycles, before setting the long-term power output.\nOnce all four Solar SMESs are adequately charged and outputting long-term power, they will provide a very dependable power output with almost no oversight needed. In our example, the station would receive 160 kW (4 arrays x 40 kW SMES output) from solars, which is usually more than enough to sustain most station on its own without the engine assuming that no machinery have been upgraded. This system is also modular, so that even if only three out of four Solar SMESs are used, the total power output is reduced accordingly but still completely steady.\nThat being said, if unchecked, power sinks can drain the solar SMESs, which if depleted would need to go through a solar cycle again before being able to provide steady, adequate power to the station. It is also possible for upgraded solar to eventually detonate a powersink due to the sheer power output overtime, although is is quite rare.\n[b]Pros:[/b] Steady power supply, no additional wiring necessary, stores power, modular, does not require insulated gloves. Does not have much risk post-setup\n[b]Cons:[/b] Lag due to first night cycle and initial SMES charging, prone to being set up improperly, some power loss to correct for potentially broken panels, can be drained by power sinks.",
+      "aliases": []
+    },
+    {
+      "heading": "Wiring to the Grid",
+      "level": 4,
+      "anchor": "Wiring_to_the_Grid",
+      "text": "Wiring the solar arrays directly to the grid is often used as a more straight-forward approach to hooking up the solars, which benefits the Engineer by bypassing the intricacies of the SMES and generating a generally larger power output but at the expense of a less steady, less modular electrical source. This is often helpful in the emergency circumstances where the supermatter crystal has delaminated, taking out the whole of Engineering with it, or when the Singularity or Tesla gets loose.\nTo achieve this, the Engineer usually just wires together the cable leading from the array directly to the cable leading out from the solar maintenance room. Typically, insulated gloves are a necessity since the Engineer will need to tap the solar power lines into the main power grid. However, as easy as that sounds, rookie Engineers tend to mangle the wiring so much that the array power lines never make it to the grid.\nOnce all the arrays are wired, and because of the day-night cycle, on average, about two solar arrays worth of power will be generated at any given time, equating to about 180 kW of power. However, the exact number will fluctuate depending on how much light reaches individual panels. Additionally, if not all of the solars are wired to the grid, the output will be drastically lower and may cause brown outs in the station.\nOn the plus side, wiring the solars directly to the grid prevents wiring sabotage since anyone cutting the wires also needs insulated gloves. Also, power sinks pose little risk as the solar power is immediate and not distributed from an SMES.\n[b]Pros:[/b] Straight-forward explanation, avoids setting SMES, deters sabotage, acts as primary power source, not prone to power sinks.\n[b]Cons:[/b] Minor fluctuations in power if fully implemented, severe fluctuations if incompletely implemented, requires insulated gloves, often incorrectly wired.",
+      "aliases": []
+    },
+    {
+      "heading": "Dual-Wiring: The Best of Both Worlds",
+      "level": 4,
+      "anchor": "Dual-Wiring:_The_Best_of_Both_Worlds",
+      "text": "There is another, less used option that utilizes the benefits from both wiring ideologies while mitigating the risk: dual-wire the solar arrays both to the Solar SMESs and directly into the grid at the same time.\nInitially, the Engineer would want to charge the SMESs enough to where they could give an adequate supply of power. Then, if the Engineer is skilled enough at wiring, both the SMES and the solar arrays can be wired to the grid at the same time. Since the station only draws about 150 kW, but the solars wired to grid produce 180 kW, there's a spare 30 kW to split between the Solar SMESs for recharging. Setting all four Solar SMESs to charge at 6 kW is feasible (reduced from 7.5 kW to account for broken solar panels). The output setting on the SMES can be any value so long as the station draws full power from the solars wired directly. This effectively makes the Solar SMESs a backup power source.\nThe drawbacks though are that the Solar SMES input levels should not be put higher than 6 kW since a Solar SMES located at an array going through the night cycle will attempt to draw power from a Solar SMES higher upstream in the [url=gb:Guide to power#Power_Queue]#power queue[/url], cannibalizing the power from that SMES.\nAlso, the 2 conventional Backup SMESs can't be charged for the same reason of the power queue. However, since the 4 Solar SMESs act as backups, this trade-off is in favor of the dual-wiring of the solars.\nThe Solar SMESs will still be prone to power sinks, but since the solars are wired directly to the grid it doesn't matter much.\nThe drawback that all solars must be wired directly to the grid to prevent severe fluctuation. The same is not true of the SMES-side of this set-up. Each SMES acts like an independent backup, so any undesired SMESs don't have to be set, making the system semi-modular.\n[b]Pros:[/b] acts primary and backup power source, deters sabotage, resistant to power sinks, semi-modular, resistant to brownouts\n[b]Cons:[/b] severe fluctuations if incompletely implemented, requires insulated gloves, often incorrectly wired, requires initial charging and follow up on the SMESs before implementation",
+      "aliases": []
+    },
+    {
+      "heading": "Gas Turbine Generator",
+      "level": 2,
+      "anchor": "Gas_Turbine_Generator",
+      "text": "[img width=150 height=233]res://assets/tg-wiki/images/Incinerator.webp[/img]\n[i]Main Page: [url=gb:Gas turbine]Incinerator[/url][/i]\nThe gas turbine generator is a tertiary power source that was recently installed in the incinerator. By utilizing the temperature differential between very hot air and very cold air, the turbine generator is able to create a nominal amount of electricity. The hot air is created by burning plasma and oxygen gas mixtures. The cold air is creating by passing air through cooling tubes located in space.\nAlthough it's usually the last power source set up on the station, it's the only power source that can be accessed by Atmospherics (only). Also, they're the only ones who can turn on and mix the gas feed needed to sustain the generator without the use of gas canisters. The exact gas mixture for optimal power generation is unknown at this point. With a common recipe being simply 15% Plasma and 85% Oxygen. Although some may run it at lower.\nOn average it can produce upward of 200 Kw, if upgraded it may produce up to 1 megawatts of power. Be prepared to field questions from [s]overprotective[/s] proactive [url=gb:AI]AIs[/url] who notice plasma in the mixtank.\n[b]Pros:[/b] Serve as another form of passive power generation and gas-fire chamber in one go. it also can be fed directly from supermatter output.\n[b]Cons:[/b] Extremely esoteric, requires upgrade to be truly viable.",
+      "aliases": []
+    },
+    {
+      "heading": "Portable Generators",
+      "level": 2,
+      "anchor": "Portable_Generators",
+      "text": "Portable generators are failsafes when all other systems fail. They require fuel that is fed directly into the generator by hand. The type of fuel is dependent which type of generator is being used.\nPortable generators can be upgraded using parts created by a protolathe.\n[b]Fuel Required by Portable Generator Type[/b]\n[table=2][cell][b]Type[/b][/cell][cell][b]Fuel[/b][/cell][cell]P.A.C.M.A.N. Portable Generator[/cell][cell]Plasma[/cell][cell][s]M.R.S.P.A.C.M.A.N. Portable Generator[/s] (removed)[/cell][cell]Diamond[/cell][cell]S.U.P.E.R.P.A.C.M.A.N. Portable Generator[/cell][cell]Uranium[/cell][/table]\nOne PACMAN generator is located in the normal engineering storage or secure storage, with plasma located in secure storage, and it will be needed when you take too long to set up the supermatter and there isn't enough juice left in the SMES to power the emitters, or when, during a powersink, you need power to an isolated room.",
+      "aliases": []
+    },
+    {
+      "heading": "Power Cells",
+      "level": 2,
+      "anchor": "Power_Cells",
+      "text": "Power cells are used to power devices smaller than the station such as APCs and cyborgs. Constructed with a protolathe, typical power cells come in several different flavors, in increasing capacity: the default power cell, the high-capacity power cell, the super-capacity power cell, or the hyper-capacity power cell.\nThere are also atypical cells such as a potato cell and a slime core cell.\n[i]See: [url=gb:Engineering items#Power_Cell]Power Cells[/url][/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Power Distribution",
+      "level": 1,
+      "anchor": "Power_Distribution",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Power Grid",
+      "level": 2,
+      "anchor": "Power_Grid",
+      "text": "To most people they're just wires that burn the shit out of you when you try to cut them without wearing insulated gloves. But really, the power grid is the electrical backbone of the station, powering everything from the emitters containing the singularity to the APC that controls the bathrooms in the locker room that you never go to. Also, it burns the shit out of you if you try to cut it without wearing insulated gloves.",
+      "aliases": []
+    },
+    {
+      "heading": "SMES",
+      "level": 2,
+      "anchor": "SMES",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/SMES_Charging.png[/img]\nA Superconducting Magnetic Energy Storage (SMES) Cell is the spess version of a giant rechargeable battery. The standard set-up for an SMES involves:\n1. a wiring input from a power source, such as Solars or the Singularity Engine, or from the power grid itself, in the case of the Backups SMESs, and\n2. a wiring output to the local power grid, or to a closed system like the AI or mining stations",
+      "aliases": []
+    },
+    {
+      "heading": "SMES Properties",
+      "level": 3,
+      "anchor": "SMES_Properties",
+      "text": "SMES have a modifiable storage capacity, dependent on the [url=gb:Engineering items#Power_Cell]power cells[/url] installed in the SMES upon fabrication. All SMESs present at the beginning of a typical shift have a default capacity of 3.33 MJ.\n[table=3][cell][b]Power Cell[/b][/cell][cell][b]Capacity[/b][/cell][cell][/cell][cell][/cell][cell][b]per cell installed[/b][/cell][cell][b]per 5 cells installed[/b][/cell][cell][b]Typical[/b][/cell][cell][/cell][cell][/cell][cell][url=gb:Engineering items#Power_Cell]Standard[/url][/cell][cell]1.33 MJ[/cell][cell]6.66 MJ[/cell][cell]High-Capacity[/cell][cell]13.33 MJ[/cell][cell]66.66 MJ[/cell][cell]Super-Capacity[/cell][cell]26.66 MJ[/cell][cell]133.33 MJ[/cell][cell]Hyper-Capacity[/cell][cell]40.00 MJ[/cell][cell]200.00 MJ[/cell][cell][b]Atypical[/b][/cell][cell][/cell][cell][/cell][cell]Potato Cell[/cell][cell]0.40 MJ[/cell][cell]2 MJ[/cell][cell]Cyborg Cell[/cell][cell]TBD[/cell][cell]TBD[/cell][cell]Slime Core/SMES Cell[/cell][cell]TBD[/cell][cell]TBD[/cell][/table]\nSMES input (charging) and output levels can be modified using [url=gb:Research items#Capacitor]capacitors[/url]. All SMESs present at the beginning of a typical shift have a basic capacitor with default i/o levels of 200 kW.\n[b]SMES Input/Output Levels vs Capacitor[/b]\n[table=3][cell][b]Capacitor[/b][/cell][cell][b]Max Input Level[/b][/cell][cell][b]Max Output Level[/b][/cell][cell][url=gb:Research items#Capacitor]Basic[/url][/cell][cell]200000 W (200 kW)[/cell][cell]200000 W (200 kW)[/cell][cell]Advanced[/cell][cell]400000 W (400 kW)[/cell][cell]400000 W (400 kW)[/cell][cell]Super[/cell][cell]600000 W (600 kW)[/cell][cell]600000 W (600 kW)[/cell][cell]Quadratic[/cell][cell]800000 W (800 kW)[/cell][cell]800000 W (800 kW)[/cell][/table]\nSMESs will only output when the level of charge is above the output level specified on the SMES settings panel.",
+      "aliases": []
+    },
+    {
+      "heading": "APCs",
+      "level": 2,
+      "anchor": "APCs",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/APC2.png[/img]\nAPCs, or Automated Power Controllers, are found on the walls of the room they're powering or, more likely, in maintenance just outside the room. They can be used to toggle the room's equipment, lighting and environmental (a.k.a. ventilation) systems on and off.",
+      "aliases": []
+    },
+    {
+      "heading": "Concepts",
+      "level": 1,
+      "anchor": "Concepts",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "System Power",
+      "level": 2,
+      "anchor": "System_Power",
+      "text": "System power is the amount of power available to the station at any given time. Power is made available through charged SMESs outputting power and through immediate power from power sources wired directly to the grid.\n(System Power) = (Total Output Power of SMESs) + (Power Sources Wired to the Grid)",
+      "aliases": []
+    },
+    {
+      "heading": "Power Queue",
+      "level": 2,
+      "anchor": "Power_Queue",
+      "text": "To maintain a stable source of power for station equipment, the station power grid follows a [i]power queue[/i] where an electrical component with higher rank on the queue has its power draw from the grid evaluated before an electrical component with a lower priority. APCs are typically the lowest priority since they only draw power, while the power sources on the station are the highest priority since they only produce power.\n[table=3][cell][b]Power Queue[/b][/cell][cell][/cell][cell][/cell][cell][b]Rank[/b][/cell][cell][b]Category[/b][/cell][cell][b]Location[/b][/cell][cell]1[/cell][cell]All Power Sources[/cell][cell][/cell][cell]2[/cell][cell]Power Sink[/cell][cell]You wish I told you[/cell][cell]3[/cell][cell]Solar SMES #1[/cell][cell]Starboard Forward Solar Access[/cell][cell]4[/cell][cell]Solar SMES #2[/cell][cell]Port Forward Solar Access[/cell][cell]5[/cell][cell]Solar SMES #3[/cell][cell]Starboard Aft Solar Access[/cell][cell]6[/cell][cell]Solar SMES #4[/cell][cell]Port Aft Solar Access[/cell][cell]7[/cell][cell]Singlo SMES #1[/cell][cell]SMES Room[/cell][cell]8[/cell][cell]Singlo SMES #2[/cell][cell]SMES Room[/cell][cell]9[/cell][cell]Singlo SMES #3[/cell][cell]SMES Room[/cell][cell]??[/cell][cell]Gas Turbine SMES[/cell][cell]Incinerator Access (Gas Turbine Power Room)[/cell][cell]10[/cell][cell]Backups SMES #1[/cell][cell]Electrical Maintenance[/cell][cell]11[/cell][cell]Backups SMES #2[/cell][cell]Electrical Maintenance[/cell][cell]12[/cell][cell]Station APC Queue[/cell][cell][/cell][cell][b]Isolated SMESs[/b][/cell][cell][/cell][cell][/cell][cell]N/A[/cell][cell]Gravity SMES[/cell][cell]Gravity Generator Chamber[/cell][cell]N/A[/cell][cell]AI SMES[/cell][cell]AI Chamber[/cell][cell]N/A[/cell][cell]Mining Output SMES[/cell][cell]Mining Outpost[/cell][cell]N/A[/cell][cell]North Mining Output SMES[/cell][cell]North Mining Outpost[/cell][cell]N/A[/cell][cell]West Mining Output SMES[/cell][cell]West Mining Outpost[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Power Output and the Power Queue",
+      "level": 3,
+      "anchor": "Power_Output_and_the_Power_Queue",
+      "text": "The most visible effect of the power queue is that if there is not enough output power available on the grid because a component with higher rank is requesting it, then a lower rank component will not charge. For example, if the Backup SMESs are set to input 200 kW each from the grid and the APCs draw 150 kW, but the grid only provides 250 kW total, then the second Backup SMES will not charge and around two out of three APCs will go unpowered as well.",
+      "aliases": []
+    },
+    {
+      "heading": "SMES Charging and the Power Queue",
+      "level": 3,
+      "anchor": "SMES_Charging_and_the_Power_Queue",
+      "text": "[i]The three Singlo SMESs in the SMES Room.[/i]\nSimilarly, if a higher rank component has a high enough output level to handle the station's power draw, then the station will draw all of its power from the higher rank component instead of splitting the draw with a lower rank component. This phenomenon is seen often when the singlo is set up. An unaware Engineer will purposefully set all three Singlo SMESs to output at a very high value, say 100 kW, or 300 kW, thinking that this will be more than enough to power the station. While this is technically correct, it isn't advised since it slows down the time it takes until all SMESs are completely full.\nAn example is the best way to see this. The total power draw on the station is usually near 150 kW. This means the station will draw 100 kW from Singlo SMES #1, 50 kW from Singlo SMES #2, and 0 kW from Singlo SMES #3, resulting in different charging rates of the SMESs. Since SMESs have a capacity of 3,333,333 J (3.33 MJ) and assuming an input level of 200 kW, it should take 33.3 cycles before all the SMESs are completely charged (9.99 MJ total energy stored).\n[table=7][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Charge at n Cycles[/b][/cell][cell][/cell][cell][/cell][cell][b]Singlo Cell[/b][/cell][cell][b]Input Level[/b][/cell][cell][b]Draw[/b][/cell][cell][b]Charge Rate[/b][/cell][cell][b]17[/b][/cell][cell][b]23[/b][/cell][cell][b]34[/b][/cell][cell]SMES #1[/cell][cell]200 kW[/cell][cell]100 kW[/cell][cell]100 kW[/cell][cell]1.70 MJ[/cell][cell]2.30 MJ[/cell][cell][i]3.33 MJ[/i][/cell][cell]SMES #2[/cell][cell]200 kW[/cell][cell]50 kW[/cell][cell]150 kW[/cell][cell]2.55 MJ[/cell][cell][i]3.33 MJ[/i][/cell][cell][i]3.33 MJ[/i][/cell][cell]SMES #3[/cell][cell]200 kW[/cell][cell]0 kW[/cell][cell]200 kW[/cell][cell][i]3.33 MJ[/i][/cell][cell][i]3.33 MJ[/i][/cell][cell][i]3.33 MJ[/i][/cell][cell][b]Total[/b][/cell][cell][b]600 kW[/b][/cell][cell][b]150 kW[/b][/cell][cell][b]450 kW[/b][/cell][cell][b]7.58 MJ[/b][/cell][cell][b]8.96 MJ[/b][/cell][cell][i][b]9.99 MJ[/b][/i][/cell][/table]\nA better way is to set output levels on Singlo SMESs #1 and #2 to a third of the total power draw of the station (here, 50 kW), while allowing the remainder (also, 50 kW) to draw from Singlo SMES #3, which would be set higher than that to account for power fluctuations. For the same case where the total draw was 150 kW, we would set SMES #1 and #2 to 50 kW and SMES #3 to something higher like 200 kW. This would have all three SMESs charged in 22.2 cycles -- 33% faster than the situation above.\n[i]The optimal number of cycles it takes to charge the singlo SMESs is dependent on both not outputting too little, and not outputting too much.[/i]\n[table=6][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Charge at n Cycles[/b][/cell][cell][/cell][cell][b]Singlo Cell[/b][/cell][cell][b]Input Level[/b][/cell][cell][b]Draw[/b][/cell][cell][b]Charge Rate[/b][/cell][cell][b]17[/b][/cell][cell][b]23[/b][/cell][cell]SMES #1[/cell][cell]200 kW[/cell][cell]50 kW[/cell][cell]150 kW[/cell][cell]2.55 MJ[/cell][cell][i]3.33 MJ[/i][/cell][cell]SMES #2[/cell][cell]200 kW[/cell][cell]50 kW[/cell][cell]150 kW[/cell][cell]2.55 MJ[/cell][cell][i]3.33 MJ[/i][/cell][cell]SMES #3[/cell][cell]200 kW[/cell][cell]50 kW[/cell][cell]150 kW[/cell][cell]2.55 MJ[/cell][cell][i]3.33 MJ[/i][/cell][cell][b]Total[/b][/cell][cell][b]600 kW[/b][/cell][cell][b]150 kW[/b][/cell][cell][b]450 kW[/b][/cell][cell][b]7.65 MJ[/b][/cell][cell][i][b]9.99 MJ[/b][/i][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "ENGINEERING WHY ARE WE LOSING POWER",
+      "level": 1,
+      "anchor": "ENGINEERING_WHY_ARE_WE_LOSING_POWER",
+      "text": "Sooner or later, on every barely functional space station, the power will go out. This is where you - YES, YOU, YOU LAZY FUCK - come in and call out to recall that shuttle because you can fix it! Power can go out for many reasons. Your first port of call should be the Power Monitoring console in engineering, assuming it still exists. Or if you're smart, use your PDA or a laptop with the power monitoring app. Use your multitool on wires to check for if there's still power in the net, if there is none. That means a wire has been disconnected.\n[ul][b]Power goes out everywhere, in under 10 seconds or so?[/b] This is most likely a power sink. Power sinks have the odd quirk of still powering the area they are placed in, so your best bet is to get searching for somewhere where the lights are still on, or if it's in maint', where you don't have to crowbar the doors. Additionally, power sinks produce a TON of heat based on how much power it's consuming. If you enter an area and suddenly feel very warm, there's a good chance the power sink is hidden somewhere nearby. Follow the wires and narrow down the possible location,.\n[b]Power goes out everywhere, but gradually, section by section?[/b] This means there's a problem in Engineering itself as the rest of the station is being topped up with charge. It'll be immediately obvious if the engine isn't on/has delaminated. Your next port of call should be the SMES cells. Check they're outputting enough power to overcome the drain OR if no APCs are showing on the Power Monitoring computer, it means a wire has been cut either inside or immediately outside the Engineering area and is not being supplied to the rest of the station.\n[b]Power is out across a small area?[/b] This is most commonly a broken wire, the easiest way to find it is with familiarity with the power-net and using that in conjunction with the power monitoring computer. If an area has had all wires sending power to it snipped, its APCs will no longer show on the power monitoring computer. For example, if Medbay as a whole has lost power and isn't showing any of its APCs on the power monitor, the wire cut is most likely in the maint tunnel behind Medbay. The more familiar you become with the power nets, the quicker you will be able to work out where the break is and be able to recognize common spots used.\n[b]Power is out across 2 small rooms or in one room?[/b] This is most likely an APC that has been tampered with in some way. Either hacked by an AI/Saboteur, destroyed somehow or just had its cell ripped out. Again, if the APC doesn't show up on the Power Monitoring computer, it means it's been severed from the power net and wire either inside that room or very close to the APC has been cut.\n[b]Power is intermittent across the station. Stuff turns off for a while, starts working, then goes off again?[/b] Your SMES aren't outputting enough power to keep the APCs charged. This happens most often when the output is just under the drain so therefore some APCs get enough power, while others don't.\n[b]The smes'es cycle between getting power and not getting power for seemingly no reason[/b] Bug. admin help it. Can be fixed by admins by restarting the master controller.\n[b]Power isn't actually out?[/b] Either someone is crying wolf or something else has happened to make it [i]look[/i] like power went out, most likely an [url=gb:Random events#Electrical_Storm]electrical storm[/url].[/ul]\nNow that you know what's wrong with power, it's your job to fix it! [s]If the singularity is about to be fucked, [i]TURN OFF THE PA IMMEDIATELY[/i] (it may be worth asking the AI)[/s] What singularity?\nIf the supermatter is losing power due to a powersink , immediately disconnect the APC wire to the supermatter area, keep the emitter firing (assuming it is not on fire) get a PACMAN to power the APC and emitter area, a powersink will eventually overload, and, explode after consuming enough power. Otherwise, if the supermatter is on fire, turn the emitter off. disconnect APC wire and use inducer on it to keep the area briefly powered to stabilize it. You only need the airalarm to be powered on enough for it to properly cooldown the supermatter, and, with careful application of fire extinguishers. Keep it from being on fire again.\nA smart way to prevent this from happening altogether would be to build SME to power the Supermatter APC and Emitter grid.\nGo wire solars, if they aren't already wired and also upgrade them with plasmaglass. It might also be necessary to replace equipment. There is a PACMAN located in the SMES room and a spare SMES unit located in [url=gb:Electrical Maintenance]Electrical Maintenance[/url], both of which no one ever remembers. You could also rebuild everything. The tools to build a new SMES are located in [url=gb:Technical Storage]Tech Storage[/url], and cargo can order new solar equipment and even a new goddamn PA! ...Assuming they haven't already done so and pointed it your way, that is.",
+      "aliases": []
+    }
+  ]
+}

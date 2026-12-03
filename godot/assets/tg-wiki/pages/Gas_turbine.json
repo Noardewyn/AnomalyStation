@@ -1,0 +1,73 @@
+{
+  "title": "Gas turbine",
+  "foot": "From the /tg/station wiki: \"Gas turbine\" (https://wiki.tgstation13.org/Gas_turbine). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[img width=150 height=176]res://assets/tg-wiki/images/Gas_turbine_metastation.webp[/img]\n[i]Gas turbine on MetaStation[/i]",
+      "aliases": [
+        "Gas turbine generator",
+        "Guide to gas turbine",
+        "Turbine"
+      ]
+    },
+    {
+      "heading": "What is the gas turbine",
+      "level": 1,
+      "anchor": "What_is_the_gas_turbine",
+      "text": "The [url=gb:Machines#Gas_Turbine_Generator]gas turbine[/url] is an alternative way to produce power on the station, and is typically exclusive to [url=gb:Atmospheric Technician]Atmospheric Technicians[/url]. Unupgraded it is capable of producing upwards of 100 kW if set up correctly and may even produce more power with further upgrades and tinkering. Gas turbines require a lot of pressure to in order to run effectively. This can be accomplished by setting up a burn mix which will create a large amount of pressure when ignited. The burn chamber used for the gas turbine is also commonly used for creating [url=gb:Guide to Atmospherics#Fusion]fusion[/url] or [url=gb:Guide to Ordnance]bombs[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "How To Set Up the Turbine",
+      "level": 1,
+      "anchor": "How_To_Set_Up_the_Turbine",
+      "text": "To make the gas turbine generate power, you need to create a burn mix and ignite it. This guide to is based on MetaStation on default setup Aug 2019 without changing any pipes. It's completely unoptimized and is only intended to produce power. This should work on any station with a pre-built turbine.",
+      "aliases": []
+    },
+    {
+      "heading": "Tools you might need",
+      "level": 2,
+      "anchor": "Tools_you_might_need",
+      "text": "[ul]Rapid Pipe Dispenser or Pipe Dispenser\nWrench\nAtmospheric Access\nBasic Atmospheric Knowledge\nA working crystallizer and crowbar if you plan on upgrading the turbine[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Preparing the burn mix",
+      "level": 2,
+      "anchor": "Preparing_the_burn_mix",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "What to do in atmospherics",
+      "level": 3,
+      "anchor": "What_to_do_in_atmospherics",
+      "text": "[img width=150 height=150]res://assets/tg-wiki/images/Atmos_to_turbine_metastation.webp[/img]\n[i]Pipes from atmospherics to the incinerator on MetaStation[/i]\nGo to [url=gb:Atmospherics]atmospherics[/url].\n[ol type=1]Max the O2 to Pure gas pump and turn it on.\nMax the Plasma to Pure gas pump and turn it on.\nSet the plasma mixer to node 1: 60%, and node 2: 40%. Max the output pressure and turn it on. This mixer should now be mixing 60% oxygen and 40% plasma (debatable mix, so feel free to experiment).\nMax all gas pumps that lead from the plasma mixer to the turbine. On MetaStation that's Pure to Ports, Port Mix to East Ports and Port to Fuel Pipe.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "What to do in the incinerator room",
+      "level": 3,
+      "anchor": "What_to_do_in_the_incinerator_room",
+      "text": "[img width=150 height=203]res://assets/tg-wiki/images/Incinerator_access_metastation.webp[/img]\n[i]Incinerator access on MetaStation[/i]\nGo to the incinerator room.\n[ol type=1]Use the Incinerator Access Console to cycle to interior airlock. This will let you reach the two gas pumps in there.\nMax the two gas pumps leading into and out of the turbine burn chamber (the place with an igniter). Make sure they are on.\nOpen up the air alarm on the wall. Click Scrubber Controls.\n[ul]You should see the settings for more than one scrubber. One of them is in the burn chamber, and the other is in the area you are standing in.\nTo find out which one is in the burn chamber, hover with your mouse over the air scrubber in the burn chamber to see its name (probably Incinerator air scrubber #2 on MetaStation).\nIn the air alarm, set that air scrubber to filter everything except oxygen, plasma and tritium. Set its range to Expanded.[/ul]\nThe output pipe leads to a gas filter. Turn it on. You can keep it on \"nothing\" unless you plan to harvest certain [url=gb:Guide to Atmospherics#The_Gases_and_Their_Functions]gases[/url].\nTurn on the manual vault leading to space.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Final preparations",
+      "level": 3,
+      "anchor": "Final_preparations",
+      "text": "Put on a hardsuit and go to space.\n[ul]Outside of the incinerator, max any gas pump (or better, replace with a straight pipe). Else it will clog and block the hot waste from entering space.\nMax the air injector in space, and make sure it's on.[/ul]\nGo back inside to the [url=gb:Incinerator]incinerator room[/url].\n[ol type=1]Use the gas turbine control computer. Click \"on\" to make power generation possible.\nMake sure any blast doors are closed, or they might vent the burn mix.\nMax the Fuel Pipe to Incinerator gas pump, and turn it on. The burn chamber should now start filling with plasma and oxygen.\nClick the combustion chamber ignition switch. The console should now show it generate power.\nUse the SMES [img width=32 height=32]res://assets/tg-wiki/images/SMES_Turn_on.png[/img]. Max its target input. Output can either be maxed or set to slightly under input.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Power Output",
+      "level": 3,
+      "anchor": "Power_Output",
+      "text": "Without upgrades, the turbine should soon spin up to the max of 125000 RPM and generate power over 100kW. To get more power, you'll need to pry out the parts of the incinerator (Screwdriver [img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] + [b]right[/b] click [img width=20 height=35]res://assets/tg-wiki/images/Rightclick.png[/img] each part of the incinerator with a crowbar), then apply materials to upgrade each part by clicking on them with the materials in hand;\n[b]Upgrade costs[/b]\n[table=4][cell][b]Tier[/b][/cell][cell][b]Compressor Part[/b][/cell][cell][b]Rotor Part[/b][/cell][cell][b]Stator Part[/b][/cell][cell][b]2[/b][/cell][cell]10 [url=gb:Guide to construction#Plasteel]Plasteel[/url] Sheets each[/cell][cell][/cell][cell]15 Titanium Sheets[/cell][cell][b]3[/b][/cell][cell]10 Titanium Sheets each[/cell][cell][/cell][cell]15 [url=gb:Guide to Atmospherics#Crystallizer]Metal Hydrogen[/url] Sheets[/cell][cell][b]4[/b][/cell][cell]5 [url=gb:Guide to Atmospherics#Crystallizer]Metal Hydrogen[/url] Sheets each[/cell][cell][/cell][cell]10 [url=gb:Guide to Atmospherics#Crystallizer]Zaukerite[/url] Crystals[/cell][/table]\nThen, print a bluespace RPED [img width=32 height=32]res://assets/tg-wiki/images/BS_RPED.png[/img] and [url=gb:Guide to Research and Development#Upgrading_Machines]stock parts[/url] from the engineering [url=gb:Guide to Research and Development#Protolathe]protolathe[/url] and use it to [url=gb:Guide to Research and Development#Upgrading_Machines]upgrade[/url] the SMES. At tier 4, it should now be able to produce around 800 kW power, until the oxygen or plasma runs out.",
+      "aliases": []
+    }
+  ]
+}

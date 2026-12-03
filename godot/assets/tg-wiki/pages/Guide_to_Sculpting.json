@@ -1,0 +1,15 @@
+{
+  "title": "Guide to Sculpting",
+  "foot": "From the /tg/station wiki: \"Guide to Sculpting\" (https://wiki.tgstation13.org/Guide_to_Sculpting). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[img width=289 height=225]res://assets/tg-wiki/images/SculptingBlockMats.webp[/img]\n[i]The material used will affect the overall look of your sculpture. Choose wisely![/i]\n[ol type=1]Obtain a Chisel. They are usually found in [url=gb:Art Storage]Art Storage[/url], and also can be printed from an [url=gb:Autolathe]Autolathe[/url].\nCraft a [b]Carving Block[/b] by [u]using[/u] 5 sheets of almost any [url=gb:Shaft Miner#The_Ores] material[/url].\nWith the chisel equipped and selected, stand next to and click on the [b]Carving Block[/b]. Do not move away from the block.\nNext, click on [b]any subject[/b] that you want to sculpt. This is a ranged action, anything that's visible can be selected.\nFinally, click on the [b]Carving Block[/b] again to begin sculpting. After a few seconds, your masterpiece will be complete![/ol]",
+      "aliases": [
+        "Sculpting"
+      ]
+    }
+  ]
+}

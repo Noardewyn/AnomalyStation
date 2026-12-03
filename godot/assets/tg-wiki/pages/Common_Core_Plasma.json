@@ -1,0 +1,27 @@
+{
+  "title": "Common Core:Plasma",
+  "foot": "From the /tg/station wiki: \"Common Core:Plasma\" (https://wiki.tgstation13.org/Common_Core:Plasma). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][/cell][cell][url=gb:Common Core:Common Core][img width=100 height=100]res://assets/tg-wiki/images/NTlogo.webp[/img][/url][/cell][cell][b]This page is a part of the [url=gb:Common Core:Common Core]Common Core[/url] lore project.[/b]\nCommon Core is /tg/station's open source lore project: https://github.com/tgstation/common_core[/cell][/table]\nOften described as the \"miracle material\" of the modern day, plasma is arguably the most important discovery a civilisation can make on their road to the stars- and upon which empires are built and fall.",
+      "aliases": []
+    },
+    {
+      "heading": "Purple Gold",
+      "level": 1,
+      "anchor": "Purple_Gold",
+      "text": "Plasma was originally discovered by humanity in the Amenthes sector on Mars, from which it draws its scientific name- Amenthium. Much of the human supply of plasma still comes from the vast mines of Mars, although this struggles to produce quantities high enough to keep up with demand. To this end, much of the Bluespace Era has been characterised by the pursuit of plasma beyond the Sol System, and in stretching the supplies available to humanity by cleverly applying its chemical properties.\nSignificant quantities have since been discovered across human space, although none have been as large as the most recent finds across the [url=gb:Common Core:The Spinward Sector]Spinward Sector[/url], which is, for unknown reasons, particularly rich in plasma. Extraction of plasma is hampered by economic viability- solid ores are the most preferred form of natural plasma due to ease of extraction, followed by gaseous and liquid deposits. Other more strange sources also exist, such as extraction of plasma rich swamps, as was attempted in the Hawkings-Eta field, but these methods are typically economically non-viable, delivering a poor yield with high costs.",
+      "aliases": []
+    },
+    {
+      "heading": "Plasma's Role in the Bluespace Age",
+      "level": 1,
+      "anchor": "Plasma's_Role_in_the_Bluespace_Age",
+      "text": "As bronze was to the ancient world, or coal was to the industrial revolution, plasma is to modern science. It presents a number of useful applications directly, such as being an incredible source of chemical energy- giving it an application as starship fuel, primarily by the catalytic method for peak efficiency- or its capability for easy alloying, allowing the production of strong yet workable materials such as plastitanium or plasteel, which have seen extensive use in astroengineering. But it is a secondary function of plasma that makes it so important to the modern day- its use in the production of artificial bluespace crystals, which are key to making technology such as subspace communications or faster-than-light travel possible. It is for this reason that access to the resource essentially gates technological development- proven by numerous precursor sites which show the use of bluespace technology in their own FTL engines, or by the current galactic situation, where lizardkind finds itself with poor access to plasma, and therefore technologically stunted when compared with their more plasma-flush human neighbours.",
+      "aliases": []
+    }
+  ]
+}

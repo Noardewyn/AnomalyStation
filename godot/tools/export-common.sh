@@ -82,13 +82,16 @@ ensure_tg_data() {
 }
 
 # The client's plain-file data into the folder $1 (Render/DataPaths.cs finds it there): tg's icons and sounds, the 3D models without their Blender
-# sources and READMEs (docs/ai/specs/models.md), and the maps.
+# sources and READMEs (docs/ai/specs/models.md), the maps, and the guidebook's wiki folder (assets/tg-wiki).
 copy_client_data() {
     mkdir -p "$1/assets"
-    rm -rf "$1/assets/tg" "$1/assets/models" "$1/maps" "$1/map_patches" # (map_patches: a folder of an export from before 2026-11-17)
+    rm -rf "$1/assets/tg" "$1/assets/tg-wiki" "$1/assets/models" "$1/maps" "$1/map_patches" # (map_patches: a folder of an export from before 2026-11-17)
     cp -R "$repo/godot/assets/tg" "$1/assets/tg"
-    # D345: a free build keeps the non-commercial sounds; ANOMALY_SKIP_NC=1 leaves them out (before any commercial release or paid perks)
-    if [ "${ANOMALY_SKIP_NC:-0}" = 1 ]; then rm -rf "$1/assets/tg/sound-nc"; fi
+    # the guidebook's wiki pages and images (docs/ai/specs/guidebook.md): .gdignore'd like tg's icons, the client reads the files itself
+    cp -R "$repo/godot/assets/tg-wiki" "$1/assets/tg-wiki"
+    # D345: a free build keeps the non-commercial sounds and the guidebook's wiki pages (CC BY-NC-SA); ANOMALY_SKIP_NC=1 leaves them out (before any
+    # commercial release or paid perks), and the guidebook then says its wiki pages are not included
+    if [ "${ANOMALY_SKIP_NC:-0}" = 1 ]; then rm -rf "$1/assets/tg/sound-nc" "$1/assets/tg-wiki"; fi
     if [ -d "$repo/godot/assets/models" ]; then
         cp -R "$repo/godot/assets/models" "$1/assets/models"
         find "$1/assets/models" \( -name "*.blend" -o -name "*.blend1" -o -name "*.md" \) -delete

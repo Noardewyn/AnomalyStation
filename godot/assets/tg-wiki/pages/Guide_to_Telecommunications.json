@@ -1,0 +1,205 @@
+{
+  "title": "Guide to Telecommunications",
+  "foot": "From the /tg/station wiki: \"Guide to Telecommunications\" (https://wiki.tgstation13.org/Guide_to_Telecommunications). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "Easy Guide to Fixing Telecomms",
+      "level": 1,
+      "anchor": "Easy_Guide_to_Fixing_Telecomms",
+      "text": "The radio stopped working all of a sudden? Or did someone just blow up the tcomms again? Here's a quick checklist-guide to see what's wrong and how to fix it:\n[ol type=1][b]Has it been partly blown up?[/b]\n[ol type=1]Ensure that the room APC has power.\nSee which of these machine/machines are missing/blown up: Receiver, Bus, Processor, Broadcaster.\nReset one of each machines, which are still functional, with a multitool (unlink and remove all frequencies).\nGo to [url=gb:Guide to Telecommunications#Can_We_Fix_It?]Can We Fix It[/url], build the missing machines and link them by following instructions.\n[ol type=1](For example, if everything except the SMES, APC, Receiver and Bus has been destroyed, you still need a Processor and a Broadcaster. Reset the Receiver and Bus, construct Processor and Broadcaster, link them to the Bus and voíla.)[/ol][/ol]\n[b]Completely blown to shit or stolen?[/b]\n[ol type=1]Go to [url=gb:Guide to Telecommunications#Can_We_Fix_It?]Can We Fix It[/url] and follow instructions.[/ol]\n[b]Everything intact but machines are off (no pretty flashing lights on the machines)?[/b]\n[ol type=1]Was there a Central Command Update for something like [i]\"Ionospheric anomalies detected. Temporary telec#MCi46:5.;@63-BZZZZT\"[/i], if so, wait a few minutes and equipment will come back online automatically. Note that this can happen without sending you any kind of warning, so just wait 5 minutes if nothing else works to see if the machines come back alive on their own.\nCheck APC: Main breaker and equipment should be on. If not, turn them back on.\nCheck equipment with a multitool and see if Power is set to [i]on[/i]? If no, turn back on.[/ol]\n[b]Equipment is on, but still nothing heard through radio?[/b]\n[ol type=1]Check Telecommunication Hub with a multitool.\n[ol type=1]Network name set to [i]tcommsat[/i]? If no, set it back to [i]tcommsat[/i] and...\n[ol type=1]Go down the Telecommunication Hub's menu until you see [i]MULTITOOL BUFFER[/i].\nClick [i][lb]Add Machine][/i], the Hub's info is now inside your multitool's memory.\nUse multitool on a Subspace Receiver (for example, you will have to do this for every machine anyway).\nScroll down the menu and click [i][lb]Link][/i] to link the machine back to the Hub.\nRepeat this for every machine (except processors, smes, blackbox recorder, messaging server, and computers).\n[ol type=1]Processor must be connected to the corresponding bus[/ol][/ol][/ol]\nCheck other devices that they have power on and correct network name.\n[ol type=1]Go to Telecommunications Traffic Control Console.\nLog in.\nScan for servers.\nClick on a server.\nGo back to main menu and repeat steps for all servers.[/ol][/ol][/ol]",
+      "aliases": [
+        "Telecomms",
+        "Telecoms"
+      ]
+    },
+    {
+      "heading": "Quick Guide to Telecommunications",
+      "level": 1,
+      "anchor": "Quick_Guide_to_Telecommunications",
+      "text": "[b]If you just want to know how to fix everything incredibly easy, skip to [url=gb:Guide to Telecommunications#Can_We_Fix_It?]Can We Fix It?[/url].[/b]",
+      "aliases": []
+    },
+    {
+      "heading": "The room",
+      "level": 2,
+      "anchor": "The_room",
+      "text": "The room is usually full of super-cooled gas. Put on your internals and maybe an insulated jacket before going inside. It has its own [url=gb:Engineering items#SMES_Cell]SMES[/url] and [url=gb:Engineering items#APC]APC[/url]. If the APC is destroyed, replace it immediately. If temporary and unexplained outages are common, you may want to check the APC wires for a [url=gb:Guide to Telecommunications#signaler]remote signaler[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "The tools",
+      "level": 2,
+      "anchor": "The_tools",
+      "text": "All machines are accessed and controlled by a multitool. To link machines, you add a machine to the multitool buffer then use the multitool on the machine to link to and hit [lb]Link] at the bottom. Links are two-way, and will automatically be added to the buffered machine. Most telecomms machines will also have FILTERS to determine which frequencies are sent through which pieces of machinery. Additionally, each machine has an IDENTIFICATION STRING, which is just its unique name, and a NETWORK, defaulted to tcommsat, which allows it to link to machines on the same network name only.\n[b]Changing the network name will unlink associated machines. Changing the hub's network name is a common method of sabotage.[/b]",
+      "aliases": []
+    },
+    {
+      "heading": "Standard Structure",
+      "level": 2,
+      "anchor": "Standard_Structure",
+      "text": "Each step is sent through the HUB typically\n[ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Station_Bounced_Radio.png[/img] Signal goes from headset/intercom/etc\n[img width=32 height=32]res://assets/tg-wiki/images/Sreceiver.png[/img] to a RECEIVER\n[img width=32 height=32]res://assets/tg-wiki/images/Bus.png[/img] Signal is sent to the appropriate BUS MAINFRAME\n[img width=32 height=32]res://assets/tg-wiki/images/Pro.png[/img] Signal is sent to the bus's corresponding PROCESSOR. Note that THE PROCESSOR AND BUS MUST BE DIRECTLY CONNECTED\n[img width=32 height=32]res://assets/tg-wiki/images/Bus.png[/img] Signal is returned to the BUS MAINFRAME\n[img width=32 height=32]res://assets/tg-wiki/images/Server.png[/img] Signal is logged at the SERVER\n[img width=32 height=32]res://assets/tg-wiki/images/Broad.png[/img] Signal is sent to the BROADCASTER\n[img width=32 height=32]res://assets/tg-wiki/images/Headset.png[/img] Signal is sent to all appropriate radio devices[/ol]\nSignals can technically be sent using only a [b]Subspace Receiver[/b], a [b]Bus Mainframe[/b], and a [b]Subspace Broadcaster[/b]. However, without a [b]Processor Unit[/b] connected to the bus to decrypt the signal, it will look something like:\n[lb]145.9] Selene Avery says, \"*ok at a;<th$>/e >$s>*v p*is#$*& ot**ng tr#nsl%/****\"\n[b]Selene Avery[/b] [i]says, \"Look at all these massive penises not being translated.\"[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Can We Fix It?",
+      "level": 2,
+      "anchor": "Can_We_Fix_It?",
+      "text": "[b]NOW TO IGNORE EVERYTHING ABOVE AND TELL YOU HOW TO FIX TELECOMMS INCREDIBLY EASILY NO MATTER WHAT'S DONE TO IT.[/b]\n[b]Tools you need:[/b]\n[ul][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] Screwdriver\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img] Wrench\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img] Wirecutters\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img] Crowbar[/ul]\n[b]Total list of items you need (NOTE: some items may be found in [url=gb:Technical Storage]Technical Storage[/url]. You can try to salvage whatever is left of the existing or destroyed telecomms machines, or print the parts from the protolathe if R&D has researched the parts.):[/b]\n[ul]1x [img width=32 height=32]res://assets/tg-wiki/images/Module.png[/img] Subspace Receiver Board, 1x [img width=32 height=32]res://assets/tg-wiki/images/Module.png[/img] Bus Mainframe Board, 1x [img width=32 height=32]res://assets/tg-wiki/images/Module.png[/img] Processor Unit Board, 1x [img width=32 height=32]res://assets/tg-wiki/images/Module.png[/img] Subspace Broadcaster Board\n1x [img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img] Cable Coil\n9x [img width=32 height=32]res://assets/tg-wiki/images/Micro_Manipulator.png[/img] Micro Servos\n1x [img width=32 height=32]res://assets/tg-wiki/images/Scanning_Module_2.png[/img] Scanning Module\n3x [img width=32 height=32]res://assets/tg-wiki/images/Micro-laser.png[/img] High-Power Micro Laser\n4x [img width=32 height=32]res://assets/tg-wiki/images/Hyperwave_filter.png[/img] Hyperwave Filter\n3x [img width=32 height=32]res://assets/tg-wiki/images/Subspace_ansible.png[/img] Subspace Ansible\n1x [img width=32 height=32]res://assets/tg-wiki/images/Ansible_crystal.png[/img] Ansible Crystal\n1x [img width=32 height=32]res://assets/tg-wiki/images/Subspace_Analyzer.png[/img] Subspace Wavelength Analyzer\n1x [img width=32 height=32]res://assets/tg-wiki/images/Subspace_amplifier_2.png[/img] Subspace Amplifier[/ul]\n[img width=286 height=216]res://assets/tg-wiki/images/Simple_telecomms.png[/img]\n[i]An extremely simple, but still functional version of telecommunications.[/i]\n[b]Machines you need to build:[/b]\n[ul][img width=32 height=32]res://assets/tg-wiki/images/Sreceiver.png[/img] [url=gb:Machines]Subspace Receiver[/url]\n[img width=32 height=32]res://assets/tg-wiki/images/Bus.png[/img] [url=gb:Machines]Bus Mainframe[/url]\n[img width=32 height=32]res://assets/tg-wiki/images/Pro.png[/img] [url=gb:Machines]Processor Unit[/url]\n[img width=32 height=32]res://assets/tg-wiki/images/Broad.png[/img] [url=gb:Machines]Subspace Broadcaster[/url][/ul]\nThese can be done in any room/hallway with a powered APC, including a bombed-out telecomms room or anywhere else.\n[b]After building:[/b]\n[ol type=1]Clear ANY frequency filters on the machines.\nSet network to [i]tcommsat[/i] on every machine. [b]This will unlink machines so do it before the next step[/b].\nAdd the Bus Mainframe to your multitool buffer (down on the list, click \"Add Machine\")\nLink it to the Broadcaster, Processor, and Receiver (click \"Link\").[/ol]\nThat's it. You're done. It'll process all telecomms signals with very minor lag, but no static or other loss of functionality. Note that to receive and send messages across z-levels, you'll also need to have a hub and relays.\nTo add a hub and relays, first link the hub to all relays. Then, link the hub to the receiver, the bus, and the broadcaster. Now the [url=gb:Shaft Miner]miners[/url] can finally hear the station from [url=gb:Lavaland]lavaland[/url]. You can unlink the bus from the receivers and broadcasters if you want, but this isn't necessary as the hub automatically gets priority.",
+      "aliases": []
+    },
+    {
+      "heading": "A More Elaborate Guide to Telecommunications",
+      "level": 1,
+      "anchor": "A_More_Elaborate_Guide_to_Telecommunications",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "The Central Compartment",
+      "level": 2,
+      "anchor": "The_Central_Compartment",
+      "text": "[img width=448 height=352]res://assets/tg-wiki/images/TelecommEg.webp[/img]\n[i]A basic example of a telecommunication central compartment. All essential machines, including a monitoring and logging computer, are present.[/i]\nA functional telecommunication central compartment (otherwise known as the \"Server Room\") contains several machines, each with its own isolated function. These machines make up a usually independent telecommunication network, with a pre-specified array of frequencies to process. Optionally, monitoring computers may be used to keep track of telecommunication activity and network integrity. The compartment is usually super-cooled, but the machines can operate normally in most environmental conditions.\nA [i]central[/i] communications compartment is not necessary for a functional telecommunications network. In fact, it may be more efficient to separate the network into sub-nets. Nanotrasen Tech Department, however, strongly suggests the centralization of the machinery for easier maintenance and bookkeeping. While a strong central compartment may be easier to maintain, it is also easier to sabotage or blow up. The only thing worse than explosive concussion damage and massive atmospheric de-stabilization is a downed communication grid. A central compartment should be well-fortified and stable, and fortunately for the crew, Nanotrasen cannot pinch for pennies in this department. The station will either receive a robust Communications Satellite or inner-station Server Room.",
+      "aliases": []
+    },
+    {
+      "heading": "The Machines",
+      "level": 2,
+      "anchor": "The_Machines",
+      "text": "There are 5 different kinds of machines essential for a healthy telecommunication network. Without one or the other, the entire system would cease to function or would not function optimally. All telecommunication machines idle until they receive a signal, and all the machines are built with Hyperwave Filtering modules that allow for the scanning of signal's frequency regardless of intensity. This means each machine can selectively choose which signals to pay attention to, if there are any specified frequencies to tune into.",
+      "aliases": []
+    },
+    {
+      "heading": "Subspace Receivers",
+      "level": 3,
+      "anchor": "Subspace_Receivers",
+      "text": "[i]Subspace Receivers[/i] are essential to a subspace telecommunication network. They have a long-term subspace window open at all times, and create the subspace-equivalent of a gravity well in its warped version of space-time. FTL signals traveling in subspace are going too \"fast\" to be sucked into the gravity well, but a carbon copy of the signal is produced whenever a signal passes through the pocket. This signal is then converted into a real radio wave by the Subspace Receiver and passed onto either linked hubs or linked buses, with hubs having priority. In a typical scenario only the hub would receive the signal.",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunication Relays",
+      "level": 3,
+      "anchor": "Telecommunication_Relays",
+      "text": "[i]Telecommunication Relays[/i] are very essential creating a full network. They allow the network to expand by being able to send signals past Z levels. Meaning that when saying something in the radio, after the message is received by the relay, it will be transmitted to all linked relays. It works by charging atoms for an almost faster than light signal. It then gets sent to the hub (if the hub is linked to a receiver), the only other telecomms machine that can receive these almost-light speed signals. When the signal is processed by the hub, it is broadcasted back using these relays.",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunication Hub",
+      "level": 3,
+      "anchor": "Telecommunication_Hub",
+      "text": "[i]Telecommunication Hub[/i] is the main junction for the network. It is connected to many relays that are scattered along space, waiting to send and receive information to and from buses, relays, and broadcasters. It uses a high level technology of circuits to send information as efficiently and as fast as possible.\n[img width=640 height=480]res://assets/tg-wiki/images/SpessChart.webp[/img]\n[i]A simple visual synopsis of a basic radio telecommunication network. It shows the \"route\" a subspace transmission travels before it reaches its end destination(s).[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Bus Mainframes",
+      "level": 3,
+      "anchor": "Bus_Mainframes",
+      "text": "[i]Bus Mainframes[/i] regulate and handle the transfer of massive quantities of data at near instantaneous speeds. They are not essential to a network, but are required to keep data transfer instant. They are necessary to transfer data back and forth between processor units and servers. If a Bus Mainframe is missing, network output may be unreliable or slow.",
+      "aliases": []
+    },
+    {
+      "heading": "Processor Units",
+      "level": 3,
+      "anchor": "Processor_Units",
+      "text": "[i]Processor Units[/i] decrypt, clean and stretch hyper-compressed radio signals. Radio signals are sent into subspace using a preset encryption hash but random seed, which makes the process of encrypting and sending very light but unpacking and decrypting heavy due to the weird nature of subspace. Processor Units can instantly make signals readable by other machines. They are not essential to a subspace network but if one is missing, network output may not be understandable.",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunication Servers",
+      "level": 3,
+      "anchor": "Telecommunication_Servers",
+      "text": "[i]Telecommunication Servers[/i] log network statistics and signal traffic for easy maintenance. Each server represents a \"channel\" in the Nanotrasen default settings. They can listen in to multiple channels, however. For each signal that is sent to a server, a database entry is created and the signal's information is stored. The servers also help by sorting the order in which signals are transferred to subspace broadcasters, which is vital for instantaneous signal transferring.\nAdditionally, servers are responsible for assigning the name and color of assigned channels. For example, the parameters on the Engineering Server will assign frequency 135.7 with the name and color parameters being \"Engineering\" and orange respectively. It will look something like this: [b]135.7 kHz[/b] [lb]Engineering]. Experiment with colors and names by adding new or changing existing channels to a server. A list of default frequencies can be found [url=gb:Radio channels#Radio_Frequencies]here[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Subspace Broadcasters",
+      "level": 3,
+      "anchor": "Subspace_Broadcasters",
+      "text": "[i]Subspace Broadcasters[/i] are impressive pieces of hardware that are capable of opening large enough subspace windows to transfer de-compressed data bursts, in encoded radio waves, through. They are necessary for any network that is expected to output information back to receiving radio devices. They operate by directing high-powered lasers into a small subspace window and fluctuating the amplitude of radio waves through subspace, allowing the large data packets easier entering and exiting of subspace.",
+      "aliases": []
+    },
+    {
+      "heading": "Messaging Servers",
+      "level": 3,
+      "anchor": "Messaging_Servers",
+      "text": "[i]Messaging Servers[/i] process and route PDA and request console messages. It may take up to 15 minutes of calibration before it starts to work if newly constructed.\nUse a multitool to configure its settings and link it to the (tcommsat) network and hub. If there is no active messaging server, PDA and request console messages won't work.",
+      "aliases": []
+    },
+    {
+      "heading": "NTNet Quantum Relay",
+      "level": 3,
+      "anchor": "NTNet_Quantum_Relay",
+      "text": "The [i]NTNet Quantum Relay[/i] connects [url=gb:PDA]PDAs[/url] and [url=gb:Modular Computers]Modular Computers[/url] to the NTNet, allowing them to not only download, but also access and use the applications that are available to them.",
+      "aliases": []
+    },
+    {
+      "heading": "Blackbox Recorder",
+      "level": 3,
+      "anchor": "Blackbox_Recorder",
+      "text": "Only used for keeping [url=gb:High-risk items#The_Blackbox]The Blackbox[/url] theft objective.",
+      "aliases": []
+    },
+    {
+      "heading": "Maintenance Checklist",
+      "level": 2,
+      "anchor": "Maintenance_Checklist",
+      "text": "[img width=274 height=273]res://assets/tg-wiki/images/Multitool-tcomm.png[/img]\n[i]The multitool-telecomm interface.[/i]\nIf one or more machines are destroyed, chances are the entire communication grid or at least part of it will be down. While intercoms and station bounced radios are capable of limited non-subspace communication, it is most definitely not reliable. It should be maximum priority to get those machines up again.\n[ul]If you suspect the machines aren't working properly (or at all), you should identify the cause first. Probably the most common issue is an exploded central compartment. Repair any structural damage and assess the machines. If they're still on (flashing/blinking lights, etc) then they are relatively functional.[/ul]\n[ul]If signals are coming through, but the messages come out garbled and unintelligible, the problem is likely at the processor.[/ul]\n[ul]If the machines have been completely destroyed, you're going to want to build more. You can salvage some parts from other toasted telecomm machines, or print some more from the protolathe if R&D has unlocked the technology. Keep in mind, you don't have to reconstruct ALL the machines. [url=gb:Guide to Telecommunications#Can_We_Fix_It?]At the very minimum you need 1 receiver, 1 processor, 1 bus, and 1 broadcaster[/url]. You might have to manually reconnect to relays if they are destroyed, this involves a long walk.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunication Polymorphism",
+      "level": 2,
+      "anchor": "Telecommunication_Polymorphism",
+      "text": "The machines can be retrofitted manually to work with other machines that normally would not be very common or wise. In the case of an emergency, however, it can be a life-saver. You can use a multitool to interface with telecommunication machines, which will allow you to modify some of the machines' properties. You can also link together machines with this interface, which is possibly the most important function.\nIn order to link two machines, access one of them with your multitool. Select [lb]Add Machine] at the bottom of the window to store this machine in the buffer of the multitool. Now access the other machine with the same multitool. The machine previously buffered should still be in the buffer of the multitool. Select [lb]Link] to add the machine currently buffered to the list of machine links of the machine currently accessed. This will establish a link between these two machines. (Note that it is possible to link a machine to itself; this is both harmless and pointless.)",
+      "aliases": []
+    },
+    {
+      "heading": "Subspace Receiver",
+      "level": 3,
+      "anchor": "Subspace_Receiver",
+      "text": "You can link Subspace Receivers to either Buses or Hubs. If you want to send signals across z-levels, you'll need to link it to a hub that's linked to a relay. Otherwise, you can link it to a bus with no loss of functionality.",
+      "aliases": []
+    },
+    {
+      "heading": "Bus Mainframes",
+      "level": 3,
+      "anchor": "Bus_Mainframes_2",
+      "text": "While it is technically optional, if you do not link the bus to a Processor Unit, signals' readability will suffer substantially. Linking to a processor is all but necessary.\nYou can link Bus Mainframes to the hub or directly to [i]Subspace Broadcasters[/i] if you are unable to link to a functional server. Note that if you link directly to the broadcaster, relays connected to the hub won't be used and other z-levels won't receive the signal. Otherwise, this will not have much of an effect besides a very minuscule performance decrease.",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunication Relay",
+      "level": 3,
+      "anchor": "Telecommunication_Relay",
+      "text": "Relays must be connected to a Hub in order to add information to the signal about the Z level it is in, and which will broadcast in. It cannot be linked to any other machine usefully.",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunication Hub",
+      "level": 3,
+      "anchor": "Telecommunication_Hub_2",
+      "text": "This machine is essential when creating relays that allow you to send and receive signals to and from different Z-levels. It is ordinarily connected to relays, receivers, buses, servers, and broadcasters. When it receives information from relays it sends it to linked receivers, and those receivers send it to the hub, and then the hub sends it to all linked buses. If the hub receives information from a machine that isn't a receiver (either the bus or a server), it assumes it's ready-to-transmit data and then sends it to all linked relays and broadcasters.",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunication Servers",
+      "level": 3,
+      "anchor": "Telecommunication_Servers_2",
+      "text": "These can either be linked directly to a broadcaster or to a hub. They must be linked to the hub in order to broadcast information to relays on other z-levels, but otherwise there's no benefit.",
+      "aliases": []
+    },
+    {
+      "heading": "Subspace Broadcasters",
+      "level": 3,
+      "anchor": "Subspace_Broadcasters_2",
+      "text": "Broadcasters are the output, there is nothing you can do with these in terms of polymorphism.",
+      "aliases": []
+    },
+    {
+      "heading": "Being An Ass",
+      "level": 1,
+      "anchor": "Being_An_Ass",
+      "text": "Now downing the radio may seem like something the captain does when he stubs his toe too hard, but downing the radios is something even the most [url=gb:Assistant]clueless trouble maker[/url] can do, provided they have the tools. Here are some easy ways to make nobody hear the screams of the station's inhabitants.\n[ul]Destroy the sub-space broadcaster. Those screams will be uttered, But not heard.[/ul]\n[ul]Deconstruct the processor. This makes the radio blast gibberish that nobody can comprehend.[/ul]\n[ul]Deconstruct the server and it's bus. Depending on which ones you knock out you can disable most of the command channels and such.[/ul]\n[ul]Add Filtered Frequencies to the Hub in order to only allow people to speak on those frequencies. You can do this on any machine and department channels will also suffer from not being able to pass the filter.[/ul]",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "Guide to wire art",
+  "foot": "From the /tg/station wiki: \"Guide to wire art\" (https://wiki.tgstation13.org/Guide_to_wire_art). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "June 2019 [url=gb:Guide to construction#How_Do_I_Wire?]wiring[/url] with [url=gb:Engineering items#Cable_Coil]cable coils[/url] [img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img] was simplified and can no longer be done. Instead the \"wire art\" functionality was moved to an item called \"Pipe Cleaner\". Most of the images on this guide come from before that change, but wiring pipe cleaners should work the same as described.",
+      "aliases": [
+        "Pipe cleaner",
+        "Pipe cleaner art",
+        "Wire art",
+        "Wiring art"
+      ]
+    },
+    {
+      "heading": "Wire Art",
+      "level": 1,
+      "anchor": "Wire_Art",
+      "text": "[img width=97 height=96]res://assets/tg-wiki/images/Wiring.png[/img]\nPipe cleaners are directionally dependent on where you set them down, and will apply adjacently to each \"tile\" you are standing by. Pipe cleaners will always face inwards to you, sort of like above. You can wire pipe cleaners both under and on top of floor tiles.\n[img width=96 height=96]res://assets/tg-wiki/images/Wire_laying1.png[/img]\nThis image was made by standing in the center tile with pipe cleaners in hand and clicking on all 8 surrounding tiles.\nIn situations where you can't wire pipe cleaners like this you have an alternative way. Just stand on a tile, face the direction you want it to go (ctrl+arrow key) and click the tile you're standing on.\n[img width=32 height=32]res://assets/tg-wiki/images/Wire_laying2.png[/img]\nThis image was made by standing on the tile, pressing ctrl + left arrow key and then clicking the tile. The pipe cleaner was in my active hand.\nIf you ever make a mistake with a pipe cleaner, use the wirecutters to trim them!",
+      "aliases": []
+    },
+    {
+      "heading": "Knot Wiring",
+      "level": 2,
+      "anchor": "Knot_Wiring",
+      "text": "Let's say you have a situation that you need to fix:\n[img width=96 height=96]res://assets/tg-wiki/images/Wiring_situation.png[/img]\nThe easiest method of wiring is knot-wiring. Also known as unsmooth or non-smooth wiring.\nFixing this is simple:\n[img width=32 height=32]res://assets/tg-wiki/images/Wire_1_1.png[/img] → [img width=32 height=32]res://assets/tg-wiki/images/Wire_1_2.png[/img] → [img width=32 height=32]res://assets/tg-wiki/images/Wire_1_3.png[/img] Done.\nYou just position yourself properly and click the tile to wire the pipe cleaner. Make sure you click on the plating (floor) and not the already laid pipe cleaners. This is because:\n[img width=32 height=32]res://assets/tg-wiki/images/Wire_2_1.png[/img] + [img width=32 height=32]res://assets/tg-wiki/images/Wire_2_2.png[/img] = [img width=32 height=32]res://assets/tg-wiki/images/Wire_2_3.png[/img]\nThis might look about the same as in the previous image, however it's not. In the previous image your ending result had three pieces of pipe cleaner, one going from the east to the center, one going from the north to the center and one going from the west to the center. In this situation you have two pieces of pipe cleaner. One going east to west and one going north to center. The two pipe cleaners don't meet in the center, because the horizontal pipe cleaner is going east-west without it having a point (or knot) in the center.",
+      "aliases": []
+    },
+    {
+      "heading": "Smooth Wiring",
+      "level": 2,
+      "anchor": "Smooth_Wiring",
+      "text": "Just click on pipe cleaners that are \"knotted\" at on one end (you just need to click on the pipe cleaner, not the little knotted dot).\nTo fix this situation with smooth wiring you'll have to follow the steps:\n[img width=32 height=32]res://assets/tg-wiki/images/Wire_1_1.png[/img] → [img width=32 height=32]res://assets/tg-wiki/images/Wire_3_2.png[/img] → [img width=32 height=32]res://assets/tg-wiki/images/Wire_3_3.png[/img] → [img width=32 height=32]res://assets/tg-wiki/images/Wire_3_4.png[/img] Done.\nIn this method you first lay one cable to go from one of the directions to the center (image 1). You then position yourself in another direction and click on the already laid pipe cleaner piece (and not the floor!). This will make the already placed piece and the new piece combine into one smooth piece of wiring (image 2). You then place another piece to go from the last remaining direction to the center (image 3) and click it from the last direction to make a 2nd smooth piece of wiring (image 4).\nThis method often uses up more pipe cleaner than dot-wiring, but it's prettier.\nMore examples of wiring connections you can make:\n[table=3][cell][/cell][cell][/cell][cell][/cell][cell][img width=213 height=116]res://assets/tg-wiki/images/Connected.png[/img][/cell][cell][/cell][cell][img width=75 height=37]res://assets/tg-wiki/images/Not_connected.png[/img] [img width=92 height=54]res://assets/tg-wiki/images/Not_connected_2.png[/img][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Wire Art Example",
+      "level": 2,
+      "anchor": "Wire_Art_Example",
+      "text": "Hone your wiring skills and you might be able to make something like this one day.\n[img width=496 height=532]res://assets/tg-wiki/images/Naltronix_lotus_wire_art_2017.png[/img]",
+      "aliases": []
+    }
+  ]
+}

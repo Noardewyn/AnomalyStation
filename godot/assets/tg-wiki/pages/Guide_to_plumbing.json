@@ -1,0 +1,197 @@
+{
+  "title": "Guide to plumbing",
+  "foot": "From the /tg/station wiki: \"Guide to plumbing\" (https://wiki.tgstation13.org/Guide_to_plumbing). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "This guide will primarily be useful for [url=gb:Chemist]chemists[/url], or someone else willing to play with pipes.\nIn summary: Plumbing is the creation of factories to automate chemical production, for bulk amounts of [s]methamphetamine[/s] healing chemicals.",
+      "aliases": [
+        "Plumbing"
+      ]
+    },
+    {
+      "heading": "The Basics",
+      "level": 2,
+      "anchor": "The_Basics",
+      "text": "Plumbing is a system for the creation of chemical factories.\nThe plumbing system is made up of three basic parts: A supplier, a duct network and a demander. A supplier supplies chems through a network of fluid ducts to a machine that demands that reagent. Component machines have connectors that duct networks will automatically connect to; red is mean so red ports take, blue is nice so blue ports give. A machine can be both a supplier and a demander. Machines next to each other can be connected without having [url=gb:Guide to plumbing#Fluid_Ducts]ducts[/url] between them.\nThe maximum transfer amount is 10 units per 2 seconds.",
+      "aliases": []
+    },
+    {
+      "heading": "Fluid Ducts",
+      "level": 3,
+      "anchor": "Fluid_Ducts",
+      "text": "These can be found in stacks in autolathes and in the chemical laboratorium. Simply click them on a tile to place them down. You can click it in-hand to change the color and layer, and different colors and layers will not connect to one another automatically. You can force two different colors to connect by click dragging them to each other while holding a wrench. You can connect two different layers by using a pluming layer mantifold.\nTo pick up a placed duct and turn it back into an item, use a wrench on it.",
+      "aliases": []
+    },
+    {
+      "heading": "Physics",
+      "level": 3,
+      "anchor": "Physics",
+      "text": "Plumbing physics might not be entirely as you expect. Due to pressure technology, there will never be any leftover in ducts. Thus, reagents transfer instantly from supplier to demander.\nIf a machine holds 5 water, 5 sugar and 5 mannitol and a machine requests 5 units, the requesting machine will receive 5 water for the first request. Normal chemistry would get you 1.66... water, 1.66... sugar and 1.66... mannitol. This might seem illogical, but it's necessary for [s]Floating Point Errors[/s] advanced factories.",
+      "aliases": []
+    },
+    {
+      "heading": "Machinery",
+      "level": 2,
+      "anchor": "Machinery",
+      "text": "Most of the basic plumbing machinery is available through a specialized plumbing RCD, which can be found in the chemical lab or medical techfab. These machines can be deconstructed by welding. The ducting layer can be changed by using a layer-mode plunger on it (click in-hand and use alt to cycle through layers).\nRemember, just because they aren't in the plumbing RCD doesn't mean they don't take chems. The smoker is one of those machines. Have fun.",
+      "aliases": []
+    },
+    {
+      "heading": "Synthesizer",
+      "level": 3,
+      "anchor": "Synthesizer",
+      "text": "These buggers create the chemicals, much like normal chem dispensers. You select an amount (from 1u to 5u) and a reagent, and they'll create that every five seconds. They need a valid output to keep going, since the synthesizer only stores one dose.",
+      "aliases": []
+    },
+    {
+      "heading": "Reaction Chamber",
+      "level": 3,
+      "anchor": "Reaction_Chamber",
+      "text": "An unmissable tool to ensure purity is achieved and reactions are kept precise. Simply enter the chemicals and their amounts, and the reaction chamber will draw all the chems in in the set volumes (starting at the top). Extremely useful and basically a must have because otherwise your factory is gonna be too huge to fit on the station. Additionally, reagents can be specified as catalysts in the UI. These will draw reagents into the chamber like normal, but will prevent them from being removed when the reaction ends.\nThe yellow port takes acid buffer via the second duct layer and the green port takes basic buffer through the fourth duct layer. When the pH goes above what you set at Acid Threshold, it'll apply buffer until it reaches the threshold again. Ditto for the basic buffer. Note that the machine starts without buffers. Reaction Chambers also have a reaction volume. It'll keep the reagents in stasis until this threshold is reached, and when it's done reacting it'll empty out into whoever can receive it.",
+      "aliases": []
+    },
+    {
+      "heading": "Automated bufferer",
+      "level": 3,
+      "anchor": "Automated_bufferer",
+      "text": "Basically a cooler reaction chamber, apart from the fact it requires an insane amount of space and is inferior in every other way (except it makes cool beeps)\nVery often you'll want to react three chems, where two of the chems are easily synthesizable and the third is not. The bufferer will allow you to 'wait' till all reagents are present. Simply make sure they are next to each other and then screwdriver them. If succesful, all connected chambers will briefly flash yellow. You can also set a threshold to when a bufferer is marked as 'ready' by right clicking one. If a bufferer does not have enough reagents, it will flash red; if a bufferer has enough reagents, but the other chambers do not, it'll flash yellow; if all bufferers are ready, they will flash green and start emptying until one goes below the threshold again.",
+      "aliases": []
+    },
+    {
+      "heading": "Acclimator",
+      "level": 3,
+      "anchor": "Acclimator",
+      "text": "The automated brother of the chemical heater. You simply give it a temperature and it will heat or cool its contents. You should set Allowed Temperature Difference to something aswell. It wont empty till it reaches the target temperature, wich takes extremely long if you want it precise. Setting Allowed Temperature Difference to 4 and target temperature to 379 means it will heat to 379 but start the emptying phase at 375.\nThe acclimator will not empty until all of its contents reach the desired temperature, which can be painfully slow if it's drawing new chems as it works, or attempting to reach an extreme temperature. To alleviate this, the Allowed Temperature Difference setting will allow the acclimater to release its contents within a certain range of temperature. For example, if the target temperature is 300k, and the ATD is 5, chems will start to be released once the machine reaches 295k or 305k.\nThe acclimator's holding capacity can also be manually lowered, to avoid the buildup of leftover chems. If you're heating chemicals that are deposited in batches of 3u, consider setting the capacity to a number divisible by 3.\nJust like the reaction chamber, the acclimator cannot fill and drain simultaneously, to avoid leftover contaminants.",
+      "aliases": []
+    },
+    {
+      "heading": "Chemical Grinder",
+      "level": 3,
+      "anchor": "Chemical_Grinder",
+      "text": "Sucks grind-able plants placed on its tile and extract their reagents. Use a [url=gb:Guide to construction#Conveyor_Belt]conveyor belt[/url] on the same tile or empty a plant bag unto it.",
+      "aliases": []
+    },
+    {
+      "heading": "Filter",
+      "level": 3,
+      "anchor": "Filter",
+      "text": "A simple filter. Give it one or two chemicals, and those chems will be rerouted to the filter's side, allowing everything else to pass straight through.",
+      "aliases": []
+    },
+    {
+      "heading": "Splitter",
+      "level": 3,
+      "anchor": "Splitter",
+      "text": "Got 15 of a reagent and only want 10? This cheap machine allows you to do just that. Set it to a 10 to 5 ratio and it will send 10 through and 5 left.",
+      "aliases": []
+    },
+    {
+      "heading": "Disposer",
+      "level": 3,
+      "anchor": "Disposer",
+      "text": "The simplest machine of all, the disposer breaks down any and all chemicals that enter it into nothing. Use it to dispose of any leftovers you don't want in the system.\nNote that chemical reactions can occur inside the disposer.",
+      "aliases": []
+    },
+    {
+      "heading": "Chemical Press",
+      "level": 3,
+      "anchor": "Chemical_Press",
+      "text": "[img width=200 height=153]res://assets/tg-wiki/images/200511_Antropod_pillpress_screenshot.webp[/img]\n[i]The different tabs of the pill press menu.[/i]\nThis is where the fun begins. Choose a setting and it'll constantly pump out either pills, patches or bottles with whatever it's supplied with.",
+      "aliases": []
+    },
+    {
+      "heading": "Chemical Bottler",
+      "level": 3,
+      "anchor": "Chemical_Bottler",
+      "text": "Puts reagents into containers, like bottles and beakers. The bottler takes empty containers on the side [b]opposite[/b] its input direction and dispenses them towards its input direction (where the red pipe is).",
+      "aliases": []
+    },
+    {
+      "heading": "Chemical Fermenter",
+      "level": 3,
+      "anchor": "Chemical_Fermenter",
+      "text": "Plumbing version of the [url=gb:Guide to hydroponics#Fermentation_Barrel]fermentation barrel[/url]. Turns plants into various types of booze.",
+      "aliases": []
+    },
+    {
+      "heading": "Tank",
+      "level": 3,
+      "anchor": "Tank",
+      "text": "Technically not a machine, the tank simply holds up to 400u of any chemicals.",
+      "aliases": []
+    },
+    {
+      "heading": "Input",
+      "level": 3,
+      "anchor": "Input",
+      "text": "Accepts manual chemical input. Pour something into it from a container to add something new to the system.",
+      "aliases": []
+    },
+    {
+      "heading": "Output",
+      "level": 3,
+      "anchor": "Output",
+      "text": "Accepts manual chemical output. Simply grab a beaker and fill it up with whatever's in the network.",
+      "aliases": []
+    },
+    {
+      "heading": "Liquid Pump",
+      "level": 3,
+      "anchor": "Liquid_Pump",
+      "text": "Can be wrenched to [url=gb:Guide to plumbing#Geysers]geysers[/url] in-order to extract chemicals. Does not need to be powered.",
+      "aliases": []
+    },
+    {
+      "heading": "Chemical Beacon",
+      "level": 3,
+      "anchor": "Chemical_Beacon",
+      "text": "Essentially a plumbing teleporter. Chemical Beacons send their reagents to a Chemical Recipient they've been connected with. To connect: Hit the Chemical Recipient with a multitool and then all subsequent Chemical Beacons with that same multitool. Multiple Chemical Beacons can be used with one Chemical Recipient. Note that the Chemical Recipient is bluespace tech and needs to be printed from the medlathe and constructed. Chemical Beacons do not need power, but Chemical Recipients do. Ideal for transporting geyser chems.",
+      "aliases": []
+    },
+    {
+      "heading": "Automated IV Drip",
+      "level": 3,
+      "anchor": "Automated_IV_Drip",
+      "text": "A modified IV drip with plumbing connects. Reagents received from the connect are injected directly into their bloodstream. Blood that is drawn goes to the internal storage and then into the ducting. Draws on red mode and injects on blue mode, similarly to an ordinary [url=gb:Medical items#IV_Drip]IV drip[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Equipment",
+      "level": 2,
+      "anchor": "Equipment",
+      "text": "In addition to the machines, there are a few pieces of equipment available for chemists wanting to be plumbers. Including these and probably a few more I forgot.",
+      "aliases": []
+    },
+    {
+      "heading": "Plumbing Constructor",
+      "level": 3,
+      "anchor": "Plumbing_Constructor",
+      "text": "The magical plumbing RCD. It can construct the basic plumbing machinery; click on it in hand to select what to build. It can also deconstruct plumbing machinery (but not ducts) by whacking it. Alt click to change the machines main ducting layer.\nThe plumbing constructor requires matter units to function. If it runs dry, simply add more sheets of metal or glass. You can see how many matter units are left in the Plumbing Constructor my examining it.\nCan also be constructed in a medical techfab.",
+      "aliases": []
+    },
+    {
+      "heading": "Plunger",
+      "level": 3,
+      "anchor": "Plunger",
+      "text": "All of the basic plumbing machinery can be plungered to empty their contents on the floor; simply use the plunger on them to flush them clean. Can be very useful if you got some machines that need to be emptied quickly, or for solving clogs. Can be printed in the medical and engineering lathe.\nYou can use the plunger in-hand to toggle to layer mode. You can now select a layer with alt and turn machinery to that layer.",
+      "aliases": []
+    },
+    {
+      "heading": "Geysers",
+      "level": 2,
+      "anchor": "Geysers",
+      "text": "Scattered around lavaland are geysers, a limitless source of chemicals. Luckily miners can scan these for mining points, at which point they will become visible on a GPS and easily trackable for you.\nGeysers are active by default, and you can give them a taste-test with a beaker if you so desire\nEach geyser produces a single chemical. Current loot table: - Wittel geyser: 16% chance. Wittel doesn't do anything, but can make chems so powerful you can turn the station into uranium or make 400hp super zombies - Random geyser: 5% chance. Works like botanies strange seeds or the pills in maint. Can have anything, from beer to plasmaman mutation toxin - Plasma-oxide: 26% chance. Useful for certain stabilizers in bomb-making - Protozine: 26% chance. A weak variant of omnizine. Works in strange reagent crafting - Hollow water: 26% chance. Reacts with holy water to make more holy water (yes you can make infinite strange reagent with geysers)\nThis table is bound to get outdated (or not since I'm the only one making this shit and I also maintain this wiki page), [url=gb:Guide to chemistry]Guide to Chemistry[/url] is very updated, simply look for chemicals that are created by geysers for the most recent overview.",
+      "aliases": []
+    },
+    {
+      "heading": "Tips for your Industrial Revolution",
+      "level": 2,
+      "anchor": "Tips_for_your_Industrial_Revolution",
+      "text": "[ul]Resist the urge to crank every single synthesizer to 5u. Many recipes require different amounts of each ingredient, such as a 1u/1u/3u mixture.\nEven if you aren't making reactions, reaction chambers are invaluable for being able to pull precise amounts of specific chems out of a network.\nIf you're lazy, connecting a ton of tanks to one another from both ends can create an enormous buffer of basic chems that you can simply have reaction chambers pull from. Be careful of accidental reactions!\npH can be a factor in large-volume chemical reactions, or reactions with multiple steps. If you're struggling with pH, try reducing the volume of your reactor chambers and acclimators. You can also deliver buffer reagents directly into reactor chambers via the alternate pipe layer, though reactors sometimes struggle with temperature-dependent reactions.\nA lazy way to avoid using buffers is to add a lot of chems to a reaction with the needed pH. If you've got a basic reaction that needs to be more acidic, just add a lot of hydrogen instead of acidic buffer. Useful for when making a buffer factory isn't worth it for small scale projects\nPlumbing constructions that make Atmospheric Chemical smoke like CO2 smoke, [url=gb:Guide to Atmospherics#N2O]N2O[/url] smoke, [url=gb:Guide to Atmospherics#O2]Oxygen[/url] smoke or unstabilized phlogiston reactions can be used for making more valuable gasses with nothing but a box of iron walls with one reinforced Plasma-glass window or as a ghetto Gas Miner since atmos chemicals release trace amounts of gas when spilled, \"spilling atmos chems\" also includes making a Atmospheric Chemical foam or smoke factory.[/ul]\n[table=11][cell][b]Guides on /tg/station[/b]\n[url=gb:Jobs][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img][/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img]\n[b]New Player[/b][/cell][cell]Tutorial • The Rules • Keyboard Shortcuts • Guide to HUD Icons • [url=gb:Job selection and assignment]Job Selection and Assignment[/url] • [url=gb:Terminology]Terminology[/url] • Frequently Asked Questions • Guide to Avoiding Bans[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img]\n[b]Security[/b][/cell][cell][url=gb:Space Law]Space Law[/url] • [url=gb:Standard Operating Procedure]Standard Operating Procedure[/url] • [url=gb:Guide to trials]Guide to Trials[/url] • [url=gb:Guide to security]Guide to Security[/url] • Guide to Shitcurity (What NOT to do) • [url=gb:Guide to the Labor Camp]Guide to the Labor Camp[/url] • [url=gb:Chain of Command]Chain of Command[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img]\n[b]Engineering[/b][/cell][cell][url=gb:Guide to construction]Guide to Construction[/url] • [url=gb:Machines]Guide to Machine Construction[/url] • [url=gb:Solars]Guide to the Solars[/url] • [url=gb:Guide to the Supermatter]Guide to the Supermatter Engine[/url] • [url=gb:Gas turbine]Guide to the Gas Turbine[/url] • [url=gb:Guide to power]Guide to Power[/url] • [url=gb:Guide to Atmospherics]Guide to Atmospherics[/url] • [url=gb:Guide to Telecommunications]Guide to Telecommunications[/url] • [url=gb:Guide to disposals]Guide to Disposals[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img]\n[b]Science[/b][/cell][cell][url=gb:Guide to Research and Development]Guide to Research and Development[/url] • Guide to Technology Tree • [url=gb:Guide to robotics]Guide to Robotics[/url] • [url=gb:Guide to Ordnance]Guide to Ordnance[/url] • [url=gb:Guide to genetics]Guide to Genetics[/url] • Guide to UE Modification • [url=gb:Guide to xenobiology]Guide to Xenobiology[/url] • [url=gb:Guide to cytology]Guide to Cytology[/url] • [url=gb:Guide to Circuits]Guide to Circuits[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img]\n[b]Medical[/b][/cell][cell][url=gb:Guide to medicine]Guide to Medicine[/url] • [url=gb:Guide to chemistry]Guide to Chemistry[/url] • [url=gb:Guide to Ghetto Chemistry]Guide to Ghetto Chemistry[/url] • Guide to Plumbing • [url=gb:Grenade]Guide to Grenade Construction[/url] • [url=gb:Infections]Guide to Diseases[/url] • [url=gb:Surgery]Guide to Surgery[/url] • [url=gb:Guide to Traumas]Guide to Traumas[/url] • [url=gb:Guide to Wounds]Guide to Wounds[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img]\n[b]Supply[/b][/cell][cell][url=gb:Paper Markdown]Guide to Paperwork[/url] • [url=gb:Supply crates]List of Supply Crates[/url] • [url=gb:Guide to making money]Guide to making money[/url] • [url=gb:Paper Markdown#Forms_Ready_for_Use]Forms[/url] • [url=gb:Exploration Drones]Guide to Exploration Drones[/url] • [url=gb:Cargo Bounties]Cargo Bounties[/url] • [url=gb:Lavaland]Lavaland[/url] • [url=gb:Megafauna]Megafauna[/url] • [url=gb:Auxiliary Base Construction]Auxiliary Base Construction[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img]\n[b]Service[/b][/cell][cell][url=gb:Guide to food]Guide to Food[/url] • [url=gb:Guide to drinks]Guide to Drinks[/url] • [url=gb:Guide to Restaurant]Guide to Restaurant[/url] • [url=gb:Guide to hydroponics]Guide to Hydroponics[/url] • [url=gb:Religion]Religion[/url] • [url=gb:Sects]Sects[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudai.png[/img]\n[b]Other[/b][/cell][cell][url=gb:AI modules]Guide to AI Modules[/url] • [url=gb:Guide to Awesome Miscellaneous Stuff]Guide to Awesome Miscellaneous Stuff[/url] • [url=gb:Guide to Organ Harvesting]Guide to Organ Harvesting[/url] • Creatures (Player controlled beings) • [url=gb:Critters]Critters (Game controlled beings)[/url] • [url=gb:Guide to races]Guide to Races[/url] • Guide to Playing Music • [url=gb:Random events]Random Events[/url] • [url=gb:Makeshift weapons]Makeshift Weapons[/url] • Deep Lore • [url=gb:Guide to wire art]Guide to Wire Art[/url] • [url=gb:Guide to Sculpting]Guide to Sculpting[/url] • Guide to Space Exploration • [url=gb:Mafia]Guide to Mafia[/url] • Guide to Gorilla • [url=gb:Exploration Drones]Guide to Exploration Drones[/url] • [url=gb:Vehicles]Guide to Vehicles[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img][b]Antagonists[/b][/cell][cell][url=gb:Traitor]How to be a No Good Dirty Traitor[/url] • [url=gb:Makeshift weapons]Makeshift Weapons[/url] • [url=gb:Hacking]Guide to Hacking[/url] • [url=gb:Guide to Combat]Guide to Combat[/url] • [url=gb:Syndicate Items]Syndicate Items[/url] • [url=gb:Illicit Access]Guide to Illicit Access[/url] • [url=gb:Revolutionary]Guide to Revolution[/url] • Cults for the Uninitiated • [url=gb:Nuclear Operative]Top Secret: Nuclear Operative's Field Guide[/url] • [url=gb:Guide to malfunction]Guide to Malfunction[/url] • [url=gb:Xenos]How to Play an Alien[/url] • Abductor guide • Heretic[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudcyborg.png[/img]\n[b]Development[/b][/cell][cell]Guide to Contributing to the Game • Setting up Git (TG13 Source Control) • Guide to working with tgstation as an upstream repository • Downloading the Source Code • Understanding SS13 Code • SS13 for Experienced Programmers • Text Formatting • Guide to Spriting • Guide to Mapping • Map Merger • Guide to Changelogs • Getting your pull accepted • Guide to Contributing to the Wiki • Reporting Issues • Starter Guide to Admin Tools • Autowiki[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell]Find more Guides here[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

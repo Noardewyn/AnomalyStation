@@ -1,0 +1,34 @@
+{
+  "title": "Plasma",
+  "foot": "From the /tg/station wiki: \"Plasma\" (https://wiki.tgstation13.org/Plasma). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "A miracle substance, this is one of the things SS13 mines and researches. What little NT has been able to glean so far indicates it is an alien element that has never been encountered across human conquered space. It has multiple properties that make it a target for NT to develop into a market ready product.\nAreas of specific research include\n[ul]Use as a dense energy efficient fuel\nIts ability to generate electricity when exposed to radiation.\nIts extreme volatility and potential as an explosive\nReaction of local xenobiology to being exposed to plasma.\nUtility in multiple chemical reactions with standard earth elements[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "The States of Plasma",
+      "level": 1,
+      "anchor": "The_States_of_Plasma",
+      "text": "Plasma has a number of different states.\n[ul][b]Plasma Ore[/b]\n[ul][i]Plasma Ore[/i] is mined by [url=gb:Shaft Miner]Shaft Miners[/url] on the [url=gb:Mining Station]mining outpost[/url].[/ul]\n[b]Solid Plasma[/b]\n[ul][i]Plasma Ore[/i] can be smelted into [i]Solid Plasma[/i] bars using [url=gb:Cargo Bay]Cargo[/url]'s ore redemption device.[/ul]\n[b]Liquefied Plasma[/b]\n[ul][url=gb:Medical items#Reagent_Grinder]Reagent Grinders[/url] are used to liquify [i]Solid Plasma[/i].[/ul]\n[b]Plasma Gas[/b]\n[ul][url=gb:Atmospherics]Atmospherics[/url], [url=gb:Engineering]Engineering[/url] and the [url=gb:Research Division]Research Division[/url] have canisters. Pouring [i]Liquefied Plasma[/i] from a container on the floor creates a 1x1 tile of plasma compressed to expand to whatever kPa based on how much liquefied plasma there was.[/ul][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Most Common Uses",
+      "level": 1,
+      "anchor": "Most_Common_Uses",
+      "text": "[ul][url=gb:Guide to chemistry]Chemistry[/url].\nMaking slime reactions in [url=gb:Guide to xenobiology]Xenobiology[/url]\nDoing [url=gb:Infections]disease[/url] research\nMaking [url=gb:Guide to Ordnance]bombs[/url].\nPoisoning people.\n[url=gb:Engineering items#PACMAN_Generator]P.A.C.M.A.N.[/url] fuel.\nFuel for [url=gb:Engineering items#Radiation_Collector]Radiation Collectors[/url] to generate power from singularity and [url=gb:Guide to the Supermatter]supermatter[/url] radiation.\nGaining more points with the [url=gb:Supply crates]Supply Shuttle[/url]\n[url=gb:Guide to Atmospherics]Starting[/url] fires.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "NT research on Plasma",
+      "level": 1,
+      "anchor": "NT_research_on_Plasma",
+      "text": "[url=gb:Plasma/potential earth like equivalents]Plasma and compounds with similar properties found on earth[/url]",
+      "aliases": []
+    }
+  ]
+}

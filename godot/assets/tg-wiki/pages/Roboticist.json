@@ -1,0 +1,97 @@
+{
+  "title": "Roboticist",
+  "foot": "From the /tg/station wiki: \"Roboticist\" (https://wiki.tgstation13.org/Roboticist). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=28][cell]Science Portal[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] SCIENCE STAFF [img width=8 height=8]res://assets/tg-wiki/images/Hudrobo.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell]List of Guides[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img] [url=gb:Jobs#Service]Service[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [url=gb:Jobs#Supply]Supply[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [url=gb:Jobs#Engineering]Engineering[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [url=gb:Jobs#Medical]Medical[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [url=gb:Jobs#Science]Science[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [url=gb:Jobs#Security]Security[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudcaptainV2.png[/img] [url=gb:Jobs#Command]Command[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Roboticist.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Roboticist_action.png[/img]\n[b]Roboticist[/b][/cell][cell][b]Access:[/b] [url=gb:Robotics Lab]Robotics[/url], [url=gb:Technical Storage]Technical Storage[/url], [url=gb:Morgue]Morgue[/url], [url=gb:Research Division]Research Division[/url], Mineral Storage\n[b][url=gb:Terminology#Additional_Access]Additional Access[/url]:[/b] Research Labs, [url=gb:Ordnance Lab]Ordnance Lab[/url], [url=gb:Xenobiology Lab]Xenobiology[/url], [url=gb:Genetics]Genetics[/url]\n[b]Difficulty:[/b] Easy\n[b]Supervisors:[/b] [url=gb:Research Director]Research Director[/url]\n[b]Duties:[/b] Create and maintain a cybernetic and robotic army, then suit up in METAL GEAR.\n[b]Guides:[/b] [url=gb:Guide to robotics]Guide to robotics[/url], [url=gb:MODsuits]MODsuits[/url], [url=gb:Exosuits]Exosuits[/url], [url=gb:Surgery]Surgery[/url]\n[b]Quote:[/b] [i]Alright, who wants to donate their brain to science?[/i][/cell][/table][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img] [url=gb:Jobs#Antagonists]Antagonists[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudai.png[/img] [url=gb:Jobs#Non-human]Non-Human[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Jobs#Special]Special[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Lavaland/Space Role]Ghost Roles[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=48 height=48]res://assets/tg-wiki/images/Jobstemp.png[/img] [url=gb:Jobs]Jobs on /tg/station[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]\nThe Roboticist's job is to create and maintain the station's cybernetic sevitors, including cyborgs and the various useful bots that are often seen patrolling the hallways. When provided with resources, they can construct powerful Exosuits for their utility and combat power.\n[img width=300 height=220]res://assets/tg-wiki/images/Robotics.webp[/img]\n[i][url=gb:Robotics Lab]Robotics and Mech Bay[/url][/i]\n[b]Bare minimum requirements:[/b] Build and maintain cyborgs.",
+      "aliases": []
+    },
+    {
+      "heading": "Your Job",
+      "level": 2,
+      "anchor": "Your_Job",
+      "text": "First on the agenda is to fulfill any early requests to turn people into Cyborgs. Fill the [url=gb:Research items#Exosuit_Fabricator]Exosuit Fabricators[/url] with metal and get them churning out some cyborg bits. Place flashes in the cyborg head, and cables and a power cell in the torso, then add all the pieces onto the Exoskeleton.\nThere will likely be one or two people waiting around for you, so either let them in via the service window or go actually open your door for them. Oblige them. After all, this is what you are here to do. Take out their brains via [url=gb:Surgery]surgery[/url], and put the brains in MMIs. Then, stuff the brainless corpses [s]down disposals[/s] in the Morgue. Finally, insert the MMIs into the cyborg shells. You now have cyborgs!",
+      "aliases": []
+    },
+    {
+      "heading": "The Lab",
+      "level": 2,
+      "anchor": "The_Lab",
+      "text": "[url=gb:Robotics Lab]Robotics[/url] is your home as a Roboticist. It contains [url=gb:Research items#Exosuit_Fabricator]Exosuit Fabricators[/url], used for the creation of any robotic component you require, a few cyborg recharging stations, a few Exosuit recharging stations, a chest with multiple sheets of metal, [url=gb:Engineering#Power_Storage_Room]Power Cell[/url], and a [url=gb:Engineering items#Cable_coil]coil of wire[/url], and scattered tables with a multitool, tool boxes, a few Flashes, a [url=gb:Engineering items#Crowbar]crowbar[/url], a [url=gb:General items#Proximity_Sensor]proximity sensor[/url], more scattered power cells, and a [url=gb:Engineering items#Cell_Charger]cell charger[/url]. Most of these items are components for use in creating bots and cyborgs.",
+      "aliases": []
+    },
+    {
+      "heading": "Life on the Assembly Line",
+      "level": 2,
+      "anchor": "Life_on_the_Assembly_Line",
+      "text": "Try to keep at least 1 complete cyborg body on standby for the inevitable train of corpses that will be coming through your door. In the downtime, feel free to devote your precious metal and time to building [url=gb:Guide to robotics#Bots]robots[/url] or [url=gb:Guide to robotics#Exosuits]exosuits[/url]. If Mining all died off or R&D is uncooperative, keep busy by stealing a bucket from Hydroponics (Or the Cargo Autolathe) and creating Cleanbots, or using up all your Medkits for more Medibots.\nSync your Exosuit Fabricators for extra miscellaneous parts and cyborg upgrades, and get building. Mining should obtain the metals you need. You will have a love-hate relationship with the R&D lab and its residents; on the one hand they are required for you to obtain mech circuits and equipment, but on the other they are taking all that wonderful silver from you that could be going to making a [url=gb:Guide to robotics#Durand]Durand[/url]. Once you do get enough ores though, it's smooth sailing. Make exosuits, give them to people with little-to-no authorization, and watch the ensuing chaos from your comfy chair.",
+      "aliases": []
+    },
+    {
+      "heading": "As you work...",
+      "level": 2,
+      "anchor": "As_you_work...",
+      "text": "Keep your metal organized, and understand how much each machine will take (and you will always need more metal). Glass is important for your robotics work, as are various devices, security equipment and rare minerals. Don't waste them. Third, have a plan before you start building anything huge, like an exosuit (without obtaining the necessary circuitry, they are useless). Fourth, make sure to perform maintenance on cyborgs that come in; Nanotrasen usually doesn't load them with anything but the minimum required power cells. Fifth, tech storage is your friend. It has two flashes, two power cells, and insulated gloves. For bonus points, beg the Chief Engineer/Research Director/AI to let you into secure tech storage to get a robotics/exosuit circuitboard to control what you make in case it decides to kill everyone. Finally, ensure you have proper eye protection when you weld, or you'll become blind quickly.",
+      "aliases": []
+    },
+    {
+      "heading": "Do's and Don'ts",
+      "level": 2,
+      "anchor": "Do's_and_Don'ts",
+      "text": "[b]Do:[/b]\n[ul]Make cyborg bodies and install MMI's in them.\nTry to borg antagonists instead of having security kill them. They fail their objectives and are no longer a danger, being restricted by their laws.\nCut LawSync and reset cyborg laws when the AI is rogue.\nMake useful bots and leave them around the station.\nMake drone shells so players can [s]steal all your metal and glass[/s] rejoin the round.\nPut beacons in all Exosuits, and DNA lock them, lest they get stolen.\nMake a Cyborg and Exosuit Control Console.\nTry to make your own boards by [s]raiding R&D[/s] getting R&D to unlock the mech technologies.\nRecognize that the QM might be more inclined to get you some more metals if you don't eat up all of their points with Ripley boards.[/ul]\n[b]Don't:[/b]\n[ul]Put an MMI in a cyborg shell without making sure it isn't braindead (they can speak you know). Examine the MMI to see if there's any life in it.\nBlow all the cyborgs because one was emagged.\nImmediately blow all cyborgs when the AI is malfunctioning - Instead, take apart your Robotics Control console and relocate it somewhere off camera so you can lock the cyborgs and reset them to become a powerful ally against the AI.\nTry to make an exosuit you don't have materials for, nothing is more useless than a pile of Durand limbs while you beg for metal and silver.\nGo on exosuit rocket launcher rampages 'because you can'.\nBe an asshat.\nBuild an exosuit for anyone who just comes by and asks for one (and won't accept a Tracking Beacon).[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Tips",
+      "level": 2,
+      "anchor": "Tips",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Robots",
+      "level": 3,
+      "anchor": "Robots",
+      "text": "[ul]Medibots are a bit more robust than people often seem to account for. They're capable of stabilising multiple people in critical condition, and have infinite basic chemicals.\n[ul]Additionally, you can make medical bots out of any of the different colors of first aid kit available on the station, and the resulting medical bot will keep that color.\nA good tweak to do to medical bots is to reduce their healing threshold. Use your PDA/ID to unlock their interface, and reduce it to 5 - they will heal people who are at 95% health or less now, which is great for topping people up. Remember to lock it after you are done.\nRemember to synchronize the Medibots with researches; that way they will be much more efficient.\nYou can stop an already-deployed Medibot from running away after the nearest hurt person as you drag them towards where they're needed the most simply by temporarily turning them off, or by setting them to stationary mode.\nMedical robots all use the same chemicals as standard, so it won't stack if they inject a lot of it into you at once or if multiple medical robots inject you. The chemical will, however, linger in your body at high concentrations - a person can be brought out of crit by having multiple medical robots healing them before a fight.\nIf there are [url=gb:Guide to races#Jelly_and_Slime_Mutants]slimefolks[/url] and green Medibots, [s]enjoy the show[/s] put them on stationary or disable them before the slimes get more TOX damage than engineers around the SM.\nThe Derelict has all the materials needed to create a medical bot. Start your search at the broken Medbay near the chapel.[/ul]\nAnywhere between adding the robotic arm and the sensor module, you can write on a robot assembly with a pen to rename the resulting robot, much like cyborgs. This is useful for keeping track of medical robots, as otherwise they're all just named \"Medibot\".\nSmall robot assemblies can be carried in your backpack. Leaving the final piece out of a robot assembly and slamming it together in your backpack at the site of an issue makes for an effective response.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Exosuits/Mechs",
+      "level": 3,
+      "anchor": "Exosuits/Mechs",
+      "text": "[ul]Mechs are space worthy as long as you seal the cabin and ensure it is filled with air. This can be useful if you don't have a space suit and you need to cross dangerous breaches.\nLosing a mech to an explosion will eject you completely unharmed (probably a good idea to be in space gear though).\nMech drills can bust open lockers to get the goodies inside.\nMechs all have a melee attack \"punch\" that varies in damage depending on the model. Some have special properties, like the Gygax's knockdown punch or the Phazon's togglealbe elemental punches.[/ul]\n[ul]RIPLEYs are a Roboticist's best friend, as they are cheap to make and can mount a wide range of utility and construction equipment. Imagine it like a humanoid forklift.\n[ul]It has fairly robust armor for not being a combat exosuit and can resist continuous laser fire from multiple sources for several seconds. Ripley MK1 pilots can be shot if hit from the front or sides due to the open air cabin, however.\nMining drills can cut through almost anything including most items, walls, even blast doors. The diamond drill can even cut through Reinforced walls. It can gib corpses, or deal a lot of damage to an incapacitated victim.\nHydraulic claws are useful for picking up and transporting large amounts of crates, but can also be used to squeeze people as a sort of melee attack. This can make up for the Ripley's default pitiful slap of a punch.[/ul][/ul]\n[ul]The Odysseus is a force to be reckoned with. It can scan any chemicals, including drinks. The Odysseus' internal generator makes infinite amounts of any chemical, and syringes fired with the syringe gun can be recovered, meaning you can fire infinite amounts of liquid to use as reagents.\n[ul]You can mix five different chemicals in any syringe (which still only holds 15u, meaning 5 chems equals 3 of each). This can be used to create an amazing healing concoction or an extremely powerful killer syringe. For instance:\n[ul]Healing mixture: Libital, Aiuri, Epinephrine.\nHarming mixture: Lexorin, Unstable mutagen, Beepsky Smash.[/ul]\nClicking a box of syringes while in an Odysseus with syringe gun equipped will load every syringe from the box in the Odysseus.\nYou can scan ANY chemical with the Odysseus, even rare chems such as nanomachines or traitor poisons.[/ul][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Armored Core",
+      "level": 2,
+      "anchor": "Armored_Core",
+      "text": "Being an antagonist Roboticist is fun and easy, especially since you spawn with flashes, and an expectation of building very dangerous machines. Your high station access, and access to tech storage will allow you to get pretty much anywhere, considering that you can have gloves off the bat. And, of course, [url=gb:Syndicate Items#Cryptographic_Sequencer]emagging[/url] any of your basic creations as a Traitor serves to cause havoc and chaos. The Traitor's toxins kit's contents poured into a single large beaker of an emagged Medibot can create a very dangerous 'helper'. Emagging the [url=gb:Cyborg]cyborgs[/url] equips them with a Syndicate lawset, gives them special new tools, and prevents them from being fucked with on a control console. Though remember, cyborgs slaved to a [url=gb:Guide to malfunction]malfunctional AI[/url] can not be [url=gb:Syndicate Items#Emag]emagged[/url]. If you want to make a cyborg despite having no volunteers, it's never a bad idea to simple drag the body of your last murder victim back to the lab for a debraining - Rarely do people question you once the body is already being operated on.\nAnd of course, stomping around in a big combat exosuit of your own creation blasting people with big arm cannons is always a special kind of joy.",
+      "aliases": []
+    },
+    {
+      "heading": "General Tips",
+      "level": 3,
+      "anchor": "General_Tips",
+      "text": "[ul]People can't tell who you are when you are inside a mech and have to go by the mechs name... which you can change at any time. Changed your mechs name to some other mech and you can walk across the station as a confirmed traitor, so long as you don't speak. The only exception to this is Ripley MK1 mechs, as people can see your face in the exposed cabin.\nYou can load a Medibot with [b]any[/b] chemical mixture. Insert [url=gb:Guide to chemistry#Skewium]skewium[/url] in a medibot and have it wander around injecting people? Sure!\nCybernetic implants can be installed alone if the body part being worked on is augmented. Have the other roboticist or a willing Medical Doctor augment you so you can implant yourself with as many questionable cybernetics as you wish without question.\nReviver implants are powerful for recovering from moments of mutual destruction. If you manage to put a security officer into critical condition but get downed yourself in the process, your Reviver can get you back on your feet to finish the job rather than slowly dying off in crit.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Traitor Tips",
+      "level": 3,
+      "anchor": "Traitor_Tips",
+      "text": "[ul]Some cybernetics can be emagged to enable a special function. For instance, the toolset arm implant can be emagged to add a retractable combat knife to the list of concealed tools.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Changeling Tips",
+      "level": 3,
+      "anchor": "Changeling_Tips",
+      "text": "[ul]Be careful about regenerating when using augments and/or cybernetics. Often these inorganic parts will be ejected from your body and replaced with biological originals should you use the Regenerate power.[/ul]",
+      "aliases": []
+    }
+  ]
+}

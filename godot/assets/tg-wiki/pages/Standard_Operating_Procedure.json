@@ -1,0 +1,111 @@
+{
+  "title": "Standard Operating Procedure",
+  "foot": "From the /tg/station wiki: \"Standard Operating Procedure\" (https://wiki.tgstation13.org/Standard_Operating_Procedure). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=1][cell][b]Note:[/b] This page is merely [b]guidelines[/b], much like the article concerning [url=gb:Space Law]Space Law[/url] in general. Enforcement is fully up-to players and not admins.[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Alert Levels",
+      "level": 2,
+      "anchor": "Alert_Levels",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Code Green - All Clear",
+      "level": 3,
+      "anchor": "Code_Green_-_All_Clear",
+      "text": "Standard operating level. No immediate or clear threat to the station. All departments may carry out work as normal.\n[ul][url=gb:Suit sensors]Suit sensors[/url] are not required to be on.\nWeapons worn by security are to be hidden except when in the case of an emergency.\nCrew members may freely walk in the hallways.\nAI/Cyborgs have no need to bolt down any secure areas.\nSecurity must respect the privacy of crew members and no unauthorized searches are allowed.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Code Blue - Confirmed Threat",
+      "level": 3,
+      "anchor": "Code_Blue_-_Confirmed_Threat",
+      "text": "Elevated alert level. There are reports or other proof available to indicate that there is a threat to the station. When a [url=gb:Central Command]CentCom[/url] threat summary is received and printed at communication consoles (happens automatically every roundstart), the Blue Alert level is applied.\n[ul]Suit sensors are mandatory, but coordinate positions are not required.\nSecurity may have weapons visible.\nCrew members may be searched by security with probable cause.\nAI/Cyborgs may bolt down high secure areas.\nEnergy guns, laser guns and riot gear are allowed to be given out to security personnel if the [url=gb:Head of Security]HoS[/url] or [url=gb:Warden]Warden[/url] agree.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Code Red - Immediate Threat",
+      "level": 3,
+      "anchor": "Code_Red_-_Immediate_Threat",
+      "text": "Maximum alert level. There is an immediate threat to the station or severe damage. Martial Law is in effect.\n[ul]Suit sensors are to be turned fully on at all times.\nSecurity can raid departments and arrest any crew member deemed a threat to the station.\nAll crew members must remain in their departments or any other safe area, unless they are required to do so for their job ([url=gb:Paramedic]Paramedics[/url] fetching dead people, Engineers fixing hull breaches, etc.)\nAI/Cyborgs may bolt down maintenance and airlocks leading to space.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Code Delta - Imminent Destruction",
+      "level": 3,
+      "anchor": "Code_Delta_-_Imminent_Destruction",
+      "text": "The station's self destruct mechanism has been engaged due to overwhelming threat to the station. Martial Law is in effect. Any threat which can cause Code Delta (Blob, [url=gb:Nuclear Operative]Nukies[/url], Cult, [url=gb:Guide to malfunction]Malf AI[/url]) [i][u]de factoin fact, whether by right or not.[/u][/i] constitutes Code Delta.\n[ul]Suit sensors are to be turned fully on at all times.\nAll orders from Heads of Staff and Security must be followed, any disobedience is punishable by death.\nAll crew members are to evacuate immediately, [url=gb:Escape Shuttle]Emergency Shuttle[/url] must be early launched.\n[ul]If Emergency Shuttle is not reachable or called, Crew must evacuate to [url=gb:Lavaland]Lavaland[/url] via [url=gb:Escape Pods]Escape Pods[/url] and [url=gb:Mining Dock]Mining Shuttles[/url].[/ul][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Different Situations",
+      "level": 2,
+      "anchor": "Different_Situations",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Evacuation",
+      "level": 3,
+      "anchor": "Evacuation",
+      "text": "[ul]All personnel are to evacuate on the escape pods or the emergency shuttle, which Central Command sends.\nAll personnel are required to assist with evacuation. All crew must be evacuated, regardless of their consciousness.\nPrisoners are to be brought to the secure area of the escape shuttle, except for prisoners who pose a severe threat.\n[url=gb:AI]AI[/url] units may be brought to Central Command on portable card devices ([url=gb:Research items#InteliCard]InteliCards[/url]) if structural failure is likely or AI units wish to leave.\n[url=gb:Guide to robotics#Mechs]Mechs[/url] and [url=gb:Cyborg]Cyborg[/url] units are to be hauled to the escape shuttle for Central Command to inspect.\nAuthorizing early shuttle launches is [b]not allowed[/b] unless there is an immediate threat to shuttle integrity.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Fire and Other Environmental Hazards",
+      "level": 3,
+      "anchor": "Fire_and_Other_Environmental_Hazards",
+      "text": "[ul]Immediate evacuation of all untrained personnel.\nFire alarms to be used to control the hazard.\n[url=gb:Atmospheric Technician]Atmospheric Technicians[/url] and [url=gb:Station Engineer]Station Engineers[/url] are to remove the hazard.\nPump air back into the area when fixed.\nEnsure the damage is repaired.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Radiation Storm",
+      "level": 3,
+      "anchor": "Radiation_Storm",
+      "text": "[ul]All crew to move to the maintenance tunnels or radiation shelters.\n[ul][url=gb:AI]AI[/url] or [url=gb:Captain]Captain[/url] must activate Emergency Maintenance Access so everyone can reach them.[/ul]\nWait a while until it's safe to move again, and continue your business. Report to [url=gb:Medbay]Medbay[/url] if you're feeling strange.\nMedbay staff should be ready to administer [url=gb:Guide to chemistry#Mutadone]mutadone[/url] to the ones who got caught in the storm.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Level 7 Biohazard (Viral Outbreak)",
+      "level": 3,
+      "anchor": "Level_7_Biohazard_(Viral_Outbreak)",
+      "text": "[ul]If severe viral strain is on board the station, the [url=gb:Chief Medical Officer]Chief Medical Officer[/url] is required to quarantine infected parts of the station with the help of Security.\nAll infected crew are to be isolated in [url=gb:Virology]Virology[/url] or [url=gb:Medbay]Medbay[/url].\nBio Suits and internals are mandatory for medical personnel and recommended for crew.\n[ul]Sterile masks and gloves to be mass given to Crew[/ul]\n[url=gb:Chemistry Lab]Chemistry[/url] and [url=gb:Virology]Virology[/url] must start working on cure ASAP.\nQuarantine must be maintained until the outbreak is contained and resolved.\nIf the Emergency Shuttle is called, Medical and Security are to ensure no infected crew board the shuttle.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Meteor Storm",
+      "level": 3,
+      "anchor": "Meteor_Storm",
+      "text": "[ul]All crew to move to central parts of the station.\nDamage is to be repaired by [url=gb:Engineering]engineering[/url] personnel after the threat has passed.\nShuttle must be called if the station becomes unsalvageable.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Extraterrestrial Takeover (Xenomorphs)",
+      "level": 3,
+      "anchor": "Extraterrestrial_Takeover_(Xenomorphs)",
+      "text": "[ul]Station Command is to prevent infection from spreading to Central Command by ensuring the emergency shuttle is not called until the threat is contained or terminated.\n[ul]If Emergency Shuttle is called it entrances must be secured and watched to make sure no extraterrestrial lifeforms board it.[/ul]\nDestroy all extraterrestrial sources on the station.\nRound up all forms of extraterrestrial lifeforms and contain or terminate them, do not terminate if there is a chance of containment.\nIf extraterrestrial forces cannot be defeated, arm and detonate the [url=gb:Nuclear Operative#ACTIVATING_THE_NUKE!]Nuclear Fission Explosive[/url] to ensure their suppression.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Level 5 Biohazard (Blob)",
+      "level": 3,
+      "anchor": "Level_5_Biohazard_(Blob)",
+      "text": "[ul]Emergency Shuttle cannot depart the Station unless Biohazard is defeated.\nThe location of Biohazard must be found by crew and reported back to [url=gb:Chain of Command]Command Staff[/url] as there is chance of it being a false alarm.\n[ul]After location is found out and confirmed it must be publicly announced to everyone.\nThe type of Biohazard must be monitored, any change of it must be reported to ensure Crew will use the best strategy.[/ul]\nLaser Guns must be spread among Security and Crew, EVA suits are recommended.\n[ul]More weapons to be ordered from [url=gb:Cargo Bay]Cargo[/url] if necessary.\nEngineering should construct [url=gb:Engineering items#Emitter]Emitters[/url] to hold off Biohazard growth.[/ul]\nSecurity and Crew must destroy the Biohazard at any cost.\n[url=gb:Security items#Recharger]Rechargers[/url] to be relocated from [url=gb:Security Posts]Security Outposts[/url] near the location of Biohazard.\nAfter Biohazard is defeated all of the weapons to be returned back to [url=gb:Armory]Armory[/url].[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Malfunctioning AI",
+      "level": 3,
+      "anchor": "Malfunctioning_AI",
+      "text": "[ul]All of the Security Cameras to be cut immediately, priority put to important areas of Station ([url=gb:Brig]Brig[/url], [url=gb:Bridge]Bridge[/url], [url=gb:Research Director%27s Office]RD Office[/url]).\nCrew to be announced about Malfunctioning AI.\n[url=gb:Robotics Lab]Robotics[/url] to cease Cyborg construction, [url=gb:Roboticist]Roboticists[/url] to be investigated on any cooperation with Malfunctioning AI.\nAll Cyborgs must be unsynced from AI, if not possible - destroyed.\n[ul]Cyborgs can be stunned with Flashes and Flashbangs, also locked down with RD Console.[/ul]\n[url=gb:AI Satellite]AI Satellite[/url] must be raided and AI carded, if carding impossible - destroyed.\n[ul]If AI not found on Satellite all of the station must be searched to locate it.[/ul]\nCarded AI to be repaired or brought to [url=gb:Central Command]CentCom[/url] for investigation.[/ul]",
+      "aliases": []
+    }
+  ]
+}

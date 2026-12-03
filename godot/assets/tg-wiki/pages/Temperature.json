@@ -1,0 +1,34 @@
+{
+  "title": "Temperature",
+  "foot": "From the /tg/station wiki: \"Temperature\" (https://wiki.tgstation13.org/Temperature). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Pen.png[/img][/cell][cell][b]This page needs revising![/b]\nThe following page is out of date and/or needs to be revised. If the page's guide needs revision, see here for an example.\nThe revision reason is: [b]\"I'm pretty sure this isn't how temperatures work here. Needs to be updated by someone who is familiar with atmos.\"[/b][/cell][/table]\nTemperature is an aspect of life on the station that many people don't think about until it kills them. Almost always you will be kept at a comfortable temperature thanks to [url=gb:Atmospheric Technician]Atmos[/url], but things can and do [url=gb:Traitor]go wrong[/url]. You can check the surrounding temperature with your [url=gb:PDA]PDA[/url]. All temperatures are recorded in Centigrade.",
+      "aliases": []
+    },
+    {
+      "heading": "Heat",
+      "level": 2,
+      "anchor": "Heat",
+      "text": "High temperature can occur for a few reasons. Typically it means there is a [url=gb:Traitor#Fire]fire[/url] somewhere. Lizard people are especially susceptible to extreme heats. You will be warned that you are burning alive by your sidebar, and the message \"You feel your face burning and a searing heat in your lungs!\"\nThis is how heat works on the station:\n[ul]Heat will pass through windows, grilles, glass doors, and airlocks.\nIf you are next to a room that has a plasma fire with windows between you, the heat will very quickly transfer into your room. You won't burn in the fire, but you will be oven roasted you if you are foolish enough to remain.\nHeat kills extremely quickly. Once you get the searing heat message, get as far away from the fire as you can. Don't bother going back for anyone else. If they have collapsed, the heat is already so intense you will surely die before you can get there and back again.\nThe [url=gb:Clothing and Accessories#Firesuit]firesuit[/url] will provide protection to the heat of a fire. It will not work without an atmospheric technician's firefighting helmet with it.\nWalls and floors can heat up as well, but heat will not transfer through them. An intense enough fire will melt non reinforced floors away though, opening the room to space.\nHeat can be contained in canisters and used for [url=gb:Guide to Ordnance]bombs[/url].[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Fire",
+      "level": 3,
+      "anchor": "Fire",
+      "text": "Fire is hot. People know this. You can be set on fire under certain circumstances, such as a crazed [url=gb:Assistant]assistant[/url] drenching you in welding fuel and lighting you with a cheap lighter. If you are on fire, your temperature will rise and you will take constant burn damage. Fire is signified by flames all over your character's body. You can put yourself out by pressing the Resist button, causing you to drop on the floor for a few seconds as you roll yourself out. [url=gb:Atmospherics items#Fire_Extinguisher]Fire extinguishers[/url], showers and the VOID OF SPACE also put out fires.",
+      "aliases": []
+    },
+    {
+      "heading": "Cold",
+      "level": 2,
+      "anchor": "Cold",
+      "text": "In space, no one can hear your teeth chatter. Space is very, very cold, and going out into a vacuum will cause you to die of freezing before you die of depressurization. This is what makes spacewalks so deadly, even if you have internals. Warm yourself with a hot drink or just returning to a part of the station with air. You will be warned of cold by your sidebar, and the message \"You feel ice-sickles forming in your lungs!\"\nThis is how cold works on the station:\n[ul]Coldness slows your body down. In space, this can be fatal. In [url=gb:Guide to medicine#Cryogenics_Tube]cryogenics[/url], this can save your life.\nIf your corpse is exposed to cold temperatures for too long, your body will freeze over, turning you unrecognizable. This is very useful for [url=gb:Changeling]changelings[/url] to help disguise their killings.\nThe colder you are, the slower you move. Plan ahead if you want to make a quick jaunt into the ether -- you might not make it back.\nActivating the thermal regulator on a [url=gb:Clothing and Accessories#Hardsuit]hardsuit[/url] will protect you completely from coldness, given the helmet is also active.[/ul]",
+      "aliases": []
+    }
+  ]
+}

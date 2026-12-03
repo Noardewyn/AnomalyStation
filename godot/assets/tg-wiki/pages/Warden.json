@@ -1,0 +1,167 @@
+{
+  "title": "Warden",
+  "foot": "From the /tg/station wiki: \"Warden\" (https://wiki.tgstation13.org/Warden). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=28][cell]Security Portal[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] SECURITY STAFF [img width=8 height=8]res://assets/tg-wiki/images/HudwardenV2.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell]List of Guides[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img] [url=gb:Jobs#Service]Service[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [url=gb:Jobs#Supply]Supply[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [url=gb:Jobs#Engineering]Engineering[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [url=gb:Jobs#Medical]Medical[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [url=gb:Jobs#Science]Science[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [url=gb:Jobs#Security]Security[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudcaptainV2.png[/img] [url=gb:Jobs#Command]Command[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Generic_warden.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Warden.png[/img]\n[b]Warden[/b][/cell][cell][b]Access:[/b] [url=gb:Armory]Armory[/url], Security, [url=gb:Brig]Brig[/url], [url=gb:Prison Wing]Holding Cells[/url], [url=gb:Courtroom]Courtroom[/url], Weapon Permit\n[b][url=gb:Terminology#Additional_Access]Additional Access[/url]:[/b] [url=gb:Maintenance]Maintenance[/url], [url=gb:Morgue]Morgue[/url], [url=gb:Detective%27s Office]Detective's Office[/url]\n[b]Difficulty:[/b] Hard\n[b]Supervisors:[/b] [url=gb:Head of Security]Head of Security[/url]\n[b]Duties:[/b] Watch over the [url=gb:Brig]Brig[/url] and [url=gb:Prison Wing]Prison Wing[/url], release prisoners when their time is up, issue equipment to security, be a [url=gb:Security Officer]security officer[/url] when they all eventually die.\n[b]Guides:[/b] [url=gb:Guide to security]Guide to security[/url], [url=gb:Space Law]Space Law[/url], [url=gb:Guide to trials]Guide to Trials[/url], [url=gb:Guide to the Labor Camp]Guide to the Labor Camp[/url], [url=gb:Paper Markdown#For_the_Warden]a few forms[/url]\n[b]Quote:[/b] [i]Eh? No sir, the armory's fine, see- Oh bugger.[/i][/cell][/table][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img] [url=gb:Jobs#Antagonists]Antagonists[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudai.png[/img] [url=gb:Jobs#Non-human]Non-Human[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Jobs#Special]Special[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Lavaland/Space Role]Ghost Roles[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=48 height=48]res://assets/tg-wiki/images/Jobstemp.png[/img] [url=gb:Jobs]Jobs on /tg/station[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]\nThe Warden is a member of the security staff, responsible for the [url=gb:Brig]Brig[/url], the [url=gb:Prison Wing]Prison Wing[/url] and the management of the prisoners. He essentially acts as a right-hand man to the [url=gb:Head of Security]Head of Security[/url] and runs most of the operations within the Brig in the absence of the HoS. The Warden is also tasked with guarding his most valued treasure: The Armory, filled with Security's best gear and armaments.\n[b]Bare minimum requirements:[/b] Make sure no one [url=gb:Assistant]who shouldn't[/url] is in the armory. Set a timer for arrested people and make sure they don't break out.\n[img width=300 height=189]res://assets/tg-wiki/images/Security.webp[/img]\n[i]Your Domains: The [url=gb:Brig]Brig[/url] + Security Office + [url=gb:Prison Wing]Prison Wing[/url] + Your Office. Also pictured, the courtroom, where suffering comes knocking.[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Watch Hound",
+      "level": 2,
+      "anchor": "Watch_Hound",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/StunBaton.png[/img][b][url=gb:Guide to security]See here to view the Guide to Security to learn the full in-and-outs of being a Warden. Read this religiously if you want to be competent at being a Warden.[/url][/b][img width=32 height=32]res://assets/tg-wiki/images/StunBaton.png[/img]\nHalf of your job is to look after the prisoners, make sure they don't die or get unfair [url=gb:Space Law]sentences[/url], and make sure they don't escape. The other half of your job is to arm security with weapons in times of war. You are not a [url=gb:Security Officer]Security Officer[/url] and do not have to go outside of the brig (and really should not go out of the brig). [b]Stay in the brig.[/b]\nOnce more: [i][b]STAY IN THE GODDAMN BRIG[/b][/i]\nEven more important: [i][b]WATCH THE DAMN ARMORY.[/b][/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Mister Dispatcher",
+      "level": 2,
+      "anchor": "Mister_Dispatcher",
+      "text": "If you have no prisoners to watch out for, you should be coordinating the [url=gb:Security Officer]Security Officers[/url] over the security radio channel.\nPeople often make accusations of crime on the radio that you can follow up on. You can ensure all arrest records are filled in on your security records console with information from the security radio channel to make sure officers don't wonder why a particular person is wanted.\nYou can also check on the [url=gb:Computers#Security_Cameras]cameras[/url] for reported disturbances and update the records of anyone involved (which should be done regularly). Your fellow officers will appreciate your help in sending them where they can make a difference. You really have the opportunity to make Security run like a well-oiled machine. Frequently check security officers' positions and health on your crew monitoring console so you know if they're dead and where they are.",
+      "aliases": []
+    },
+    {
+      "heading": "Second in Command",
+      "level": 2,
+      "anchor": "Second_in_Command",
+      "text": "As the Warden, you have authority over the brig and any security officers inside the Brig. Should anything happen to the Head of Security, you are expected to take up his position and command the security staff.",
+      "aliases": []
+    },
+    {
+      "heading": "The Detective",
+      "level": 3,
+      "anchor": "The_Detective",
+      "text": "Just give the detective space, he's the loose cannon that runs around and scans for prints. In the rare cases where they do drag someone in, they'll need help with the Brig timers and securing evidence. Since almost anyone (even lawyers) with brig access has access to evidence storage, the more dangerous evidence should go in the appropriate locker in the armory.",
+      "aliases": []
+    },
+    {
+      "heading": "Security Officers",
+      "level": 3,
+      "anchor": "Security_Officers",
+      "text": "Nominally, officers aren't under your command and are not required to follow your orders. That being said, if they're in the brig and mucking around, you are well within your duties to order them to leave. Otherwise, try to be the benevolent eye in the sky and keep tabs on the whereabouts of your team.",
+      "aliases": []
+    },
+    {
+      "heading": "Lawyers",
+      "level": 3,
+      "anchor": "Lawyers",
+      "text": "When used correctly, the station's legal counselors can provide an extra layer of security by keeping an eye on things or by policing the various debris and detritus that crops up over the course of a shift. Pass out some spare sunglasses or a SecHUD (if you're feeling particularly generous) and don't refuse their clients' right to counsel. If you wind with a [i][url=gb:Traitor]criminal[/url] attorney[/i] on your hands, don't hesitate to bring the hammer down.",
+      "aliases": []
+    },
+    {
+      "heading": "Prisoners",
+      "level": 3,
+      "anchor": "Prisoners",
+      "text": "Prisoners answer to any Security member, but don't expect permabrigged [url=gb:Traitor]Traitors[/url] to be very obedient to you. The Prisoners who spawn at permabrig roundstart are non-violent and can be trusted enough, but they will still try to escape if they find a opportunity for it. Generally just keep good relations with them by fulfilling their requests and chatting once in a while, but don't hesitate on punishing them for bad behavior.",
+      "aliases": []
+    },
+    {
+      "heading": "Equipment",
+      "level": 2,
+      "anchor": "Equipment",
+      "text": "[img width=300 height=294]res://assets/tg-wiki/images/ArmoryNew.webp[/img]\n[i]The [url=gb:Armory]Armory[/url][/i]\n[b][url=gb:Security items]See here for most security items and how to use them.[/url][/b]\n[b][url=gb:Guide to security#Security_Equipment]See here how to equip yourself so you'll be ready for everything the station may throw at you.[/url][/b]\nGiven the ever-present threat of prison breaks and riots, a skilled Warden is a well-equipped warden. Your locker contains your personal gear: a brig door remote, a box of flashbangs some extra zip ties and burn resistant gloves that teach you the Kaza Ruk martial art (detailed in the tips section). Stuff some of that in your bag. Also, consider grabbing a laser weapon: being next to the armory is no use if somebody has blown up the APC and you can't get through the now de-powered windoors to stop them cleaning the place out.\nNot only that, but your Armory contains a plethora of gear that can help you in your quest to defend the Brig. Barricades are excellent if someone has broken the Brig doors. Portable flashers are very useful at stopping poorly equipped attackers or budding escapees... along with any moth officers. You also have a toolbox to help you install the flashers and make other basic adjustments. Make sure no one gets your ID, and that you know who the [url=gb:Head of Security]Head of Security[/url] is (in the very real case that someone murders them and steals their identity). Your ID is a high-value target, so make sure no one gets their grubby hands on it. You also have access to the Security Door Control Remote, which you can use to bolt down certain doors in the brig.\nDon't forget that your loot includes anything you might have created at the Security Protolathe or have confiscated from [url=gb:Traitor]Traitors[/url] and other [url=gb:Nuclear Operative]agents of[/url] chaos. It's best to keep these confiscated weapons and items away from the Officers; Only let you or the Head of Security handle them. There's a better chance that the Head of Security will know how to put that gear to good use.",
+      "aliases": []
+    },
+    {
+      "heading": "Implants",
+      "level": 3,
+      "anchor": "Implants",
+      "text": "The [url=gb:Armory]Armory[/url] contains different sets of implants which you may want to make use of for prisoner control. You can look up and remotely neutralize most of the implants via the Prisoner Management Console.",
+      "aliases": []
+    },
+    {
+      "heading": "Chemical Implants",
+      "level": 4,
+      "anchor": "Chemical_Implants",
+      "text": "Will put a chemical implant under the skin of a person's chest. Load the implant with up to 50 units of chemicals by injecting it with a filled syringe while it's still in its original case. You can then remotely inject the implanted chems with the Prisoner Management Console in your office.\nImplant will last so long as the subject is alive. However, if the subject suffers from malnutrition, the implant may become unstable and either pre-maturely inject the subject or simply break. Can be loaded with sedatives or even lethal injections. For larger doses, a subject may be implanted multiple times. Disintegrates 10 minutes after the death of the host, unless revived. Also leaves a blinking blue dot if the subject is observed with a Security HUD.",
+      "aliases": []
+    },
+    {
+      "heading": "Tracking Implants",
+      "level": 4,
+      "anchor": "Tracking_Implants",
+      "text": "Will implant a tracking beacon under the skin of a person's chest. The Prisoner Management Console in your office can then be used to check the implanted person's location and even send messages into their mind. Use a bluespace locator to track implanted targets. Locators can be printed from the security techfab after research. Disintegrates 10 minutes after the death of the host, unless revived. Also leaves a blinking red dot if the subject is observed with a Security HUD.",
+      "aliases": []
+    },
+    {
+      "heading": "Mindshield Implants",
+      "level": 4,
+      "anchor": "Mindshield_Implants",
+      "text": "[url=gb:Security items#Mindshield_Implant]Mindshield Implants[/url] will revert the effects of [url=gb:Revolutionary]Revolutionaries[/url], however if someone resists them they are most likely the [url=gb:Revolutionary]ringleader[/url]. Mindshield implants will also prevent brainwashing from [url=gb:Revolutionary] Commies[/url] and Cultists. However they cannot deconvert anyone but a [url=gb:Revolutionary]revolutionary[/url]. More can be ordered in the [url=gb:Cargo Bay]Cargo Bay[/url], albeit at an extremely high cost.\nAll Security forces are automatically implanted at the beginning of the shift, so ensure all security personnel are [url=gb:Security items#Mindshield_Implant]Mindshield[/url] implanted by checking your Security HUD. Sometimes you'll catch someone [url=gb:Changeling]impersonating[/url] an [url=gb:Traitor]officer[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Beacon Implants",
+      "level": 4,
+      "anchor": "Beacon_Implants",
+      "text": "Beacon implant allows you to teleport to the person with a Teleporter or [url=gb:High-risk items#Hand_Teleporter]Hand Teleporter[/url] wherever they are. The Prisoner Management Console won't say his location, but will point out if he is in a dangerous location like Space.",
+      "aliases": []
+    },
+    {
+      "heading": "Bluespace Grounding Implants",
+      "level": 4,
+      "anchor": "Bluespace_Grounding_Implants",
+      "text": "Bluespace Ground implant prevents the implanted person from being teleported in any way. Using this implant you can safely secure anyone who could've just teleported from the Prison like a Heretic, or protect important people from being kidnapped via teleportation. Anyone attempting to teleport while implanted with one will be stunned on the ground for several seconds.",
+      "aliases": []
+    },
+    {
+      "heading": "Exile Implants",
+      "level": 4,
+      "anchor": "Exile_Implants",
+      "text": "Exile implant prevents the implanted person from returning back to the Station with a gateway. Also, the implanted person cannot use shuttle consoles at Lavaland.",
+      "aliases": []
+    },
+    {
+      "heading": "Don't Just Sit Around",
+      "level": 2,
+      "anchor": "Don't_Just_Sit_Around",
+      "text": "Sitting at your desk is alright, but you should make sure to scan the cell blocks every once in a while to make sure no one is hurt in the cells, or that no one has broken in. Your job is to protect all of security from people busting in, or out. A quick sweep every few minutes should be fine - Being a warden is a mostly relaxing job, just make sure to stun anyone who looks suspicious in the brig (or security office area) and hold them till the head of security comes. Remember, DISARM FIRST, kill if that's your only option. Anyone unauthorized inside the Armory is counted as dangerous and can be shot on sight.\nIf you are going to sit around, the least you can do is update the security records for your prisoners and anyone mentioned on the radio.\n[b]Do not forget to check on the Armory once in a while. While it may seem impenetrable, there are ways people can get inside without a loud boom.[/b]",
+      "aliases": []
+    },
+    {
+      "heading": "Clearance Level Check",
+      "level": 2,
+      "anchor": "Clearance_Level_Check",
+      "text": "Referring back to the [url=gb:Chain of Command]chain of command[/url], remember that the [url=gb:Head of Personnel]Head of Personnel[/url] is not your superior, nor are they a member of the security team. If they are trying to break into the armory without prior authorization, throw them in a cell so the Head of Security or Captain can have a talk with them. Remember they might not be the [url=gb:Traitor]Head of Personnel[/url] [url=gb:Changeling]at[/url] all!\nThis goes double for anyone promoted to security. If the [url=gb:Clown]clown[/url] or [url=gb:Mime]mime[/url] shows up requesting gear, check with the Head of Security first. [b]The Head of Security is the first and only authority on who may or may not be promoted to security.[/b]\nMake sure that all officers and heads of staff have a mindshield implant or else you might have a [url=gb:Revolutionary]bad[/url] time.",
+      "aliases": []
+    },
+    {
+      "heading": "Lockdown",
+      "level": 2,
+      "anchor": "Lockdown",
+      "text": "Sometimes, things get so bad you need to close everything off. You luckily have access to a grid of buttons nearby in your office, allowing you to selectively activate lockdown shutters and blast doors on the front of the Brig, the front desk at the entrance to the Brig, the Perma wing, and the Armory. Use this when the [url=gb:Revolutionary]angry mob[/url] shows up to bust down the front door of the Brig.\nAdditionally, you can use the [url=gb:Security items#Deployable_Barrier_Grenade]Deployable Barrier Grenades[/url] found in the [url=gb:Armory]Armory[/url] to quickly seal areas. They are essentially a super strong version of the wooden barricades that can be built. Once damaged they can be repaired with a welder.",
+      "aliases": []
+    },
+    {
+      "heading": "Prison Wing",
+      "level": 2,
+      "anchor": "Prison_Wing",
+      "text": "[img width=299 height=357]res://assets/tg-wiki/images/Perma.webp[/img]\n[i][url=gb:Prison Wing]Prison Wing[/url][/i]\nSpace Station 13's secure [url=gb:Prison Wing]Prison Wing[/url]. Once you check in, you don't check out. There are no times here - this is a place for hardened criminals. Expect to use this rarely, as many traitors get killed before this becomes an option. Only you, the [url=gb:Head of Security]Head of Security[/url], or the [url=gb:Captain]Captain[/url] should ever be taking people to it and only for the most heinous crimes.\nFor some reason, Nanotrasen has equipped all the prisoners with backpacks where they can store contraband. However, it is considered griefing to remove these. Make sure to remove any tools, weapons, or contraband from them before locking the prisoner away.\nIf you do not pay attention, sometimes the Prison Wing may become a death camp. Periodically check it and make sure [url=gb:Security Officer]shitcurity[/url], space carp, [url=gb:Changeling]other traitors[/url], or micro-meteors aren't abusing the prisoners.",
+      "aliases": []
+    },
+    {
+      "heading": "Labor Camp",
+      "level": 2,
+      "anchor": "Labor_Camp",
+      "text": "Space Station 13 has a completely functional labor camp. Consider sending prisoners here if they are particularly unruly and need a well-deserved vacation from the station. Before sending a prisoner to labor camp, use a prisoner ID and set a point goal for them to achieve. Make sure to point out the card console in the labor ship as it is often overlooked. Prisoners are given a small medbay, toilets and mining equipment. Be aware that many a foolish officer has died to the labor camp pickaxe. For this reason and many others be very cautious when sending prisoners here. Again, remember to give the prisoners a point goal or else they may be stuck there forever.",
+      "aliases": []
+    },
+    {
+      "heading": "Tips",
+      "level": 2,
+      "anchor": "Tips",
+      "text": "[ul]Keep a very close eye on the back of the [url=gb:Armory]Armory[/url]. Most stations have an external security camera in space outside the armory that can be viewed through a security camera console. It is common for [url=gb:Traitor]crafty individuals[/url] to dismantle or even detonate the back portion of the Armory from Space. If you can hear them using their tools before they finish, you might be able to grab a Security Hardsuit in time to get out there and catch them!\nYour Kaza Ruk gloves are a [i]very[/i] strong part of your personal gear. They give all of your shove attacks the chance to disarm an item from an opponent, placing it straight into your hand. You also gain abilities through 3 action buttons, pressing them will turn your next attack into the ability instead. The Low Sweep instantly knocks down opponents and deals some stamina damage - Follow it up with a shove or a stun baton. The Lung Punch does high oxygen damage; a few lung punches can knock out any [url=gb:Assistant]hooligans causing trouble[/url] for a good 5 minutes. The Neck Chop makes the target mute for a short time; this is only really useful for preventing the Wizard from speaking spells, if you can even get in range without being turned to dust. The gloves also give you a 50% chance to automatically throw a follow-up attack after hitting someone bare-handed, doing a third of the base damage but with an increased chance of breaking bones.\n[ul]If you can both mute and stun the Wizard, you can then safely handcuff them, remove their robes, and put a muzzle on them to render the wizard useless. (Keep in mind that the wizard could still use wands and melee weapons while muted) Successfully taking a wizard into custody is the highest achievement a warden can accomplish.[/ul]\nKeep watch for any [url=gb:Chemist]suspi[/url][url=gb:Scientist]cious[/url] [url=gb:Assistant]indiv[/url][url=gb:Clown]iduals[/url] loitering outside the Brig. Believe it or not, a lot of Officers die just after they walk out the doors of the Brig. Even worse, someone could be preparing to set up a [url=gb:Ordnance Lab]nasty suprise[/url] for you.\nTry not to visibly harm the human prisoners out in the open. You never know when the ever-present [url=gb:AI]AI[/url] might be watching you dish out some pain to some criminal scum. Despite them being criminals, it is the AI's job to prevent [i]human[/i] harm. This may change however if anyone decides to program the AI's laws differently.\n[ul]Yes, you can beat the [url=gb:Felinids]Catpeople[/url]. Despite their appearance, they are not human and can be treated with utmost disrespect if you like. The AI will not care.[/ul][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Warden from Hell",
+      "level": 2,
+      "anchor": "Warden_from_Hell",
+      "text": "[b]NOTE: By default, the Warden cannot be an antagonist.[/b]\nSo, you're a traitor. You start with gloves, an energy gun, armor, and sunglasses. You have access to a ton of guns, and a ton of other things no station member could dream of. Problem is, you have poor access to the station, but you have a whole brig and gulag to play with (depends on how sadistic you are) and may create your own private death camp. You are less likely to be \"needed\" compared to a head of security, and less likely to be expected to respond to call than a security officer. Yet, running about station will attract attention (aka, \"GTFO warden and back to the brig\"), so get done what you need to and do it fast and remain in the safety of the brig.\nIf you have a \"steal\" objective, there's an okay chance that someone else tried to break in and steal that item, you can just take it from them. If it's an assassinate objective, well, most people go through the brig at least once. Just stun, strip, and space them. People going entirely missing from the brig isn't usually investigated if you just say their time was up. If that pesky security is getting on your case for all those dead assistants in your office, head to the execution chamber, grab a canister of co2, go back to brig and hook the canister up to the airflow and kill everyone in security.",
+      "aliases": []
+    }
+  ]
+}

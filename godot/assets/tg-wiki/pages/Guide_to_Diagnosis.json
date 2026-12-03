@@ -1,0 +1,62 @@
+{
+  "title": "Guide to Diagnosis",
+  "foot": "From the /tg/station wiki: \"Guide to Diagnosis\" (https://wiki.tgstation13.org/Guide_to_Diagnosis). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "The Problem",
+      "level": 1,
+      "anchor": "The_Problem",
+      "text": "So you want to be a Doctor. Great. You have your trusty health analyzer and your somewhat less trusty scalpel, drapes and hemostat. A guy walks in, he's got 90 BRUTE. You tend his wounds. He dies anyway. Whatever could have happened? A lot of things, and a basic health analyzer reveals about half of them at best. This guide should help you reveal the other half.",
+      "aliases": []
+    },
+    {
+      "heading": "Diagnosis: Or, How Not To Be A Terrible Doctor Who Sucks",
+      "level": 1,
+      "anchor": "Diagnosis:_Or,_How_Not_To_Be_A_Terrible_Doctor_Who_Sucks",
+      "text": "Now, being a terrible doctor who sucks is bad, most would agree. So to not be a TDWS, you need to know these three basic facts:\n[ol type=1]The analyzer is good but it's not the end-all be-all.\nYou always have the capacity to fix almost any problem.\nYou do not always have the knowledge to fix almost any problem.[/ol]\nToday, we learn the first of the two things you need to fix almost any problem, which is knowing thy enemy, for knowing is half the battle. (The other half is, traditionally, red and blue lasers).",
+      "aliases": []
+    },
+    {
+      "heading": "Your Tools:",
+      "level": 2,
+      "anchor": "Your_Tools:",
+      "text": "Your diagnostic implements are your first defense against angry nerds in ghost chat. They will typically consist of:",
+      "aliases": []
+    },
+    {
+      "heading": "Your Eyeballs",
+      "level": 3,
+      "anchor": "Your_Eyeballs",
+      "text": "You get these for free, and thereby you may as well use them. The most powerful function of your eyeballs is their ability to examine people. You will use this a lot. Empaths are especially good at examining people, and will receive extra information.\nExamining someone reveals:\n[ol type=1]If they're dead (\"limp and unresponsive\", if you're a clown or the person has tinted shades and is buckled to a wheelchair, they'll appear to be sleeping instead)\nIf they're sleeping or in hard-crit (\"isn't responding to anything\")\nAny embedded objects, like glass shards, thrown knives, or metal shrapnel.\nIf they're in soft-crit (\"barely concious\")\nLevels of BRUTE (\"bruise\", \"dent\") and BURN (\"burn\", \"char\") (<25 is \"minor\", <50 is \"moderate\", 50+ is \"severe\")\nTheir apparent BLOOD volume, levels as follows. If the person you're examining has the Albino skin tone, they look as if they have an additive 25% less BLOOD than they actually do.:\n[ol type=1]100-85%: nothing\n85-70%: \"pale skin\"\n70-40%: \"pale death\"\n<40%: \"crushed juice pouch\"[/ol]\nBLEEDING limbs\nIf they're husked (\"grotesque husk\")\nEmpathy Specific Information (There's a lot of this, Empath rules.):\n[ol type=1]If they're in combat mode (\"on guard\")\nIf they have at least 10 OXY (\"winded\")\nIf they have at least 10 TOX (\"sickly\")\nIf they have low sanity (\"distressed\")\nIf they're blind (\"staring off into space\")\nIf they're deaf (\"not responding to noises\")\nIf they're hyperthermic (\"flushed and wheezing\")\nIf they're hypothermic (\"shivering\")\nIf they're evil (\"nothing but darkness\")[/ol][/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Penlight",
+      "level": 3,
+      "anchor": "Penlight",
+      "text": "The penlight is a staple of both real world and fictional diagnostic medicine. This, strictly speaking, doesn't have to be a penlight, as any flashlight that has a high enough light power stat works, but I recommend using a UV paramedic penlight because they're cheap to print and can be used to treat BURN WOUND infections. Using a penlight on different areas of the body provides different information.\nUsing a penlight on a patient's eyes tells you:\n[ol type=1]If they're blind, dead, or have welding protective eyes (\"don't react\")\nIf they have at least 20 brain damage (\"contract unevenly\")\nIf they have X-ray vision (\"eerie glow\")\nIf they're druggy or in a hypnotic trance (\"entirely unfocused\")\nIf they're stoned (\"wide, lazy, and bloodshot\")\nTheir eye type, based on what kind of pupils they have.\nIf they have an active (ie. causes TOX) romerol tumor (\"fibrous black tendrils\")[/ol]\nUsing a penlight on a patient's mouth tells you:\n[ol type=1]All their mouth organs\nIf they have any toothpills, and if so, how many\nIf they have at least 20 OXY (\"appear blue\")\nIf their BLOOD volume is between 85% and 70%. (\"returns slowly\")\nIf their BLOOD volume is below 70%. (\"does not return\")[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Stethoscope",
+      "level": 3,
+      "anchor": "Stethoscope",
+      "text": "The stethoscope is A. very useful and B. snazzy and fits on your neck slot. Thereby I see no reason to ever not wear a stethoscope unless you use a MODlink. The part of the body you use the stethoscope on determines the info it gives you.\nUsing a stethoscope on a patient's chest tells you:\n[ol type=1]If they're dead, have no lungs, don't need to breathe, are faking death, or suffocating (\"not breathing!\")\nIf their lungs have at least 10 damage (\"hear fluid\")\nIf they have at least 10 OXY (\"breathing heavily\")\nThe kind of lungs they have, via the sound of their breaths.\nIf they're dead or their heart stopped or they have none (\"don't hear\")\nIf they have more than 10 heart damage or less than 70% BLOOD volume (\"weak heartbeat\")\nIf they're having a heart attack (\"rapid, irregular\")\nThe kind of heart they have, via the sound of their heartbeats.[/ol]\nUsing a stethoscope on a patent's groin tells you:\n[ol type=1]If they have no liver (\"cant feel where liver would be\")\nIf they have no appendix (\"cant feel where appendix would be\")\nIf they have more than 10 liver damage (\"liver feels firm\")\nIf they have more than 10 appendix damage and are conscious (they scream in pain)[/ol]\nUsing a stethoscope on a patient's limb or head tells you:\n[ol type=1]If they have no heart, a stopped heart, <70% BLOOD volume, or are dead (\"can't find a pulse\")\nIf they're having a heart attack (\"irregular\")\nIf they have at least 10 heart damage (\"weak\")\nIf they have between 85% and 70% BLOOD volume (\"thready\")[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "The Hammer Thing",
+      "level": 3,
+      "anchor": "The_Hammer_Thing",
+      "text": "Yes, you can do the hammer thing. Courtroom gavels, the hammer null rods, and most importantly the cheap and printable Reflex Hammer all work for this. Use the reflex hammer, it's cheap. Buckle a living person to a chair or bed, target a leg, and right click them with the hammer with combat mode off.\nData is as follows:\n[ol type=1]Brain damage less than mild traumas threshold (\"sharply\")\nBrain damage less than severe traumas threshold (\"after a moment\")\nBrain damage over severe traumas threshold (\"weakly\")[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Tips",
+      "level": 2,
+      "anchor": "Tips",
+      "text": "[ol type=1]Using these tools to examine cursed organs created by Heretic sacrifice is a bad idea, by which I mean:\n[ol type=1]Listening to lungs which whisper secrets beyond the ken of man and nature will strike you temporarily deaf and also beat your mood over the head with a baseball bat.\nListening to a heart that beats with the sound of the shattering panes of glass between the realities will cause your blood to spray forcefully from your ears, necessitating medical attention.\nUsing a penlight to look at eyes which gaze into the primordial nothing from which all something is derived will strike you blind.[/ol]\nPressing a metal disk to the chest of a guy who's heart is an arc flash hazard and emitting visible electrical bolts is also a bad idea, by which I mean that using a stethoscope on a guy with an active voltaic combat cyberheart will horribly electrocute you.[/ol]",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "title": "Beekeeping",
+  "foot": "From the /tg/station wiki: \"Beekeeping\" (https://wiki.tgstation13.org/Beekeeping). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Bees are gentle, hard-working animals that help plants pollinate and produce sweet honey to survive the long cold winters.\nBees in space, on the other hand, are far more aggressive, but all the more useful: since there is no winter in space (as far as we know) all honey produced by bees can be harvested, making beekeeping really easy. They have also outgrown carrying pollen, a largely obsolete task given the small quarters and relatively strong air currents on space stations, and have since evolved to help plants in their fruition phase, granting boost to the potency of their products. They are a great addition to any hydroponic farm that can afford them.",
+      "aliases": []
+    },
+    {
+      "heading": "The birds and the bees",
+      "level": 2,
+      "anchor": "The_birds_and_the_bees",
+      "text": "To start keeping your bees, you will need to procure yourself a queen bee [img width=32 height=32]res://assets/tg-wiki/images/Beequeen.png[/img]. They can be obtained from the special beekeper starter pack crate, available at [url=gb:Cargo Bay]Cargo[/url] for 1500 points. The crate contains:\n[ul]The queen bee.[img width=32 height=32]res://assets/tg-wiki/images/Beequeen.png[/img]\nAn Apiary [img width=32 height=32]res://assets/tg-wiki/images/Apiary.png[/img]for the bees to live in, as well as 3 honeycomb frames [img width=32 height=32]res://assets/tg-wiki/images/Honey_frame.png[/img].\nA beekeeper suit, which will protect one person from bee stings.\nA flyswatter, a very robust tool against small, fast insects.[/ul]\nAdditional suits can be ordered for 1000 points a pair. Additional apiaries can be built for 40 wooden planks each, and additional frames for 5 planks. Each apiary can carry maximum 3 frames. [b]BEE careful[/b]: the Apiary from a crate will deploy as soon as the crate is opened. You will need to unwrench the bolts if you want to move it.\nOnce you have deployed your Apiary, pick up the queen bee and gently introduce her to her new home. Assuming some plants are around to sustain a hive, she will get right to work.",
+      "aliases": []
+    },
+    {
+      "heading": "Sweet slave labor",
+      "level": 2,
+      "anchor": "Sweet_slave_labor",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/Apiary.png[/img]\n[i]the sugar mine[/i]\nOnce your queen bee is at home producing the workforce and there is plenty of plants to procure nectar from, it's time to reap the benefits.\n[b]Examining[/b] an apiary will present you with information regarding the colony:\n[ul]Resources: goes from 0 to 100, and reflects how much nectar the bees have currently stored.\nResources towards a cell: in percentage points, reflects how much of the needed nectar for honeycomb production has been harvested.\nResources towards a bee: in percentage points, reflects how much of the needed nectar for a new bee has been harvested. Always half of a honeycomb.\nTotal honeycombs: How many honeycombs are currently in the Apiary. If this line isn't present, there are none.[/ul]\nBees are half as cheap for an hive to produce than a honeycomb, and though their production is based on chance, it is very likely for a hive to overproduce bees as long as they have room for more. The maximum number of bees a hive can support is half the maximum number of honeycombs. Since each honeycomb frame can support 10 honeycomb clusters, and each apiary can house 3 frames, the maximum number of bees is either 5, 10 or 15, and the maximum number of honeycombs is 10, 20 or 30.\nFor early honey production, it is advised to put just one frame in the apiary.\nTo harvest honey, simply remove a honeycomb frame. Each honeycomb cluster provides 5 units of honey once processed in a grinder.",
+      "aliases": []
+    },
+    {
+      "heading": "The fruits of our labor",
+      "level": 2,
+      "anchor": "The_fruits_of_our_labor",
+      "text": "So, what CAN you do with honey?\n[img width=32 height=32]res://assets/tg-wiki/images/Mead.png[/img] Mead, a fermented drink from honey produced with universal enzymes. Good alcohol content.\n[img width=32 height=32]res://assets/tg-wiki/images/Honeybun.png[/img] Honeybun, a pastry.\n[img width=32 height=32]res://assets/tg-wiki/images/Honeybar.png[/img] Honey nut bar, a healthy snack made with oats, nut free.\n[img width=32 height=32]res://assets/tg-wiki/images/SMed.png[/img] Healing wounds. Honey heals you about as quickly as Omnizine, without the risk of an immediate overdose. Keep in mind that you can still go into a diabetic (sugar) coma from eating huge amounts.\n[img width=32 height=32]res://assets/tg-wiki/images/OpTable.png[/img] Surgery! Honey is the strongest available disinfectant, improving the success rate for surgery steps by 60%. You can splash it on, put it in a spray bottle or make a patch to apply it.\n[img width=32 height=32]res://assets/tg-wiki/images/Beequeen.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Beequeen.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Beequeen.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Beequeen.png[/img]The [url=gb:Guide to chemistry#Bee_Explosion]beesplosion[/url] reaction. This reaction will create short-lived, angry bees that can carry special chemicals.\n[img width=32 height=32]res://assets/tg-wiki/images/Beequeen.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Beequeen.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Bottle.png[/img] [url=gb:Guide to chemistry#Royal_Bee_Jelly]Royal Bee Jelly[/url]. Injecting a queen bee with at least 5u of this will cause her to split into two queens.",
+      "aliases": []
+    },
+    {
+      "heading": "Advanced beekeeping",
+      "level": 2,
+      "anchor": "Advanced_beekeeping",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "More bees, MORE BEES",
+      "level": 3,
+      "anchor": "More_bees,_MORE_BEES",
+      "text": "Once you have a Queen Bee, you don't need to order more from cargo - you can force them to reproduce by mitosis!\nTo do so, you need [url=gb:Guide to chemistry#Royal_Bee_Jelly]Royal Bee Jelly[/url], made from 40u of honey and 10u of [url=gb:Guide to chemistry#Unstable_Mutagen]Unstable Mutagen[/url] (resulting in 5u). Injecting the queen with at least 5u will make her split into two queens, allowing you to expand your bee empire. You can then build more Apiaries out of wood to house them.",
+      "aliases": []
+    },
+    {
+      "heading": "Miracles of beeology",
+      "level": 3,
+      "anchor": "Miracles_of_beeology",
+      "text": "What separates Space Bees from normal bees is that they can bio-synthesize any reagent!\nBy simply injecting a queen bee with 5u of the desired chemical, the queen will transfer the mutation to all its bees; they will then only inject that chemical when stinging people, and their honeycombs will contain 5u of it on top of the honey.\nThe exact number is 5u of the mutated chemical with each sting. Regular bees sting with plain old toxin. Keep in mind that most beneficial chemicals have overdose thresholds!",
+      "aliases": []
+    }
+  ]
+}

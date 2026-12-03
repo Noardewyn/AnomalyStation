@@ -1,0 +1,201 @@
+{
+  "title": "Makeshift weapons",
+  "foot": "From the /tg/station wiki: \"Makeshift weapons\" (https://wiki.tgstation13.org/Makeshift_weapons). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Pen.png[/img][/cell][cell][b]This page needs revising![/b]\nThe following page is out of date and/or needs to be revised. If the page's guide needs revision, see here for an example.\nThe revision reason is: [b]\"missing a couple of weapons.\"[/b][/cell][/table]\nMakeshift weapons are offensive weaponry or equipment that can be made with relatively common and low-tech items. They are significantly less effective than more modern and effective [url=gb:Security items]Security items[/url], but these weapons can prove to be very useful in a pinch and can surprise even the most [url=gb:Head of Security]hardy[/url] [url=gb:Captain]of[/url] [url=gb:Clown]people[/url].",
+      "aliases": [
+        "Bola",
+        "Explosive lance",
+        "Improvised weapons",
+        "Stunprod"
+      ]
+    },
+    {
+      "heading": "Construction",
+      "level": 2,
+      "anchor": "Construction",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Cablecuffs",
+      "level": 4,
+      "anchor": "Cablecuffs",
+      "text": "Cable cuffs are makeshift handcuffs. They are easier to break out of, and wirecutters will remove them instantly, but otherwise they still function as normal handcuffs. You need at least 15 coils.\n[table=1][cell][b]Requires[/b][/cell][cell]15 x [url=gb:Engineering items#Cable_Coil][img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][/url][/cell][/table]\n[code] Click on the Cable Coil in your hand and select \"Make Cable Restraints\".\n Alternatively, you can hold some cable and click 'Make Cable Restraints' in the object tab.[/code]",
+      "aliases": [
+        "Cablecuffs"
+      ]
+    },
+    {
+      "heading": "Spear",
+      "level": 4,
+      "anchor": "Spear",
+      "text": "The spear is a makeshift melee weapon which can only be held in hand or on your back. It does 10 brute when wielded with one hand, and 18 brute when wielded in both hands. Press z to wield with both hands. You can impale a decapitated head on the spear, and display it for all to see. However, this essentially nullifies the spear as a weapon. (you can just make another one, but, eh...) Throwing the spear deals even more brute damage (enough to damage lockers!) and has a decent chance to embed into a target for massive damage and bleeding. You can make it with a Plasma, Titanium or Plastitanium shard for even more damage.\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img], 15 x [url=gb:Engineering items#Cable_Coil][img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][/url], 1x [url=gb:Guide to Combat#Glass_Shard][img width=32 height=32]res://assets/tg-wiki/images/Shard.png[/img][/url][/cell][/table]\n[code] Make Cable Restraints from the Cable Coil.\n Use the Rods on the Cable Restraints.\n Use the Glass/Plasma-glass/Titanium Shard on the Wired Rod.[/code]",
+      "aliases": [
+        "Spear"
+      ]
+    },
+    {
+      "heading": "Stunprod",
+      "level": 4,
+      "anchor": "Stunprod",
+      "text": "The Stunprod is a makeshift [url=gb:Security items#Stun_Baton]Stun Baton[/url] which consumes much more battery life, and is much, much bulkier, which means that it can't be stored in backpacks (it will only fit on your back slot, and in the armor slot of certain bodywear). Expect to get thrown in the brig if caught with this weapon by Security. It is possible to recharge a Stunprod after depleting its power supply by using a Screwdriver on the prod to remove the [url=gb:Engineering items#Power_Cell]Power Cell[/url] and either replacing it with a fresh cell or putting the dead cell in a [url=gb:Engineering items#Cell_Charger]Cell Charger[/url]. Rechargers are also surprisingly compatible with Stunprods.\nWhile the Stunprod is great for self-defence, it deals almost no damage.\nNote that basic power cells can't be inserted into a stunprod. You'll be told that you need a higher-capacity cell for them.\nSimilarly to the [url=gb:Security items#Stun_Baton]Stun Baton[/url], hitting someone with it will result in 50 instant stamina damage, and then a 5 second [url=gb:Status Effects#Knockdown]knockdown[/url] 2 seconds after the hit. Has a 2.5 second cooldown between [url=gb:Status Effects#Knockdown]knockdown[/url] hits.\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Igniter.png[/img], 15 x [url=gb:Engineering items#Cable_Coil][img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][/url], 1x [url=gb:Engineering items#Power_Cell][img width=32 height=32]res://assets/tg-wiki/images/Powercell.png[/img][/url][/cell][/table]\n[code] Make Cable Restraints from 15 Cable Coil.\n Use the Rods on the Cable Restraints\n Use the Igniter on the Rods\n Use the Power Cell on the assembled rod.\n =========Alternatively=============\n Collect all components and place them within one tile of you.\n Open the crafting menu (T hud icon).\n Find and select \"Stunprod\" and wait a few seconds.[/code]",
+      "aliases": [
+        "Stun prod"
+      ]
+    },
+    {
+      "heading": "Teleprod",
+      "level": 4,
+      "anchor": "Teleprod",
+      "text": "The Teleprod is similar to the Stunprod, but instead of just stunning the target, it also teleports the target a short distance away. Excellent for giving yourself some breathing room if you're running away/fighting too many opponents. Hopefully it sends the target straight off into deep-space.\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Igniter.png[/img], 15 x [url=gb:Engineering items#Cable_Coil][img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][/url], 1x [url=gb:Research items#Bluespace_Crystal][img width=32 height=32]res://assets/tg-wiki/images/Bluespace_Crystal.png[/img][/url][/cell][/table]\n[code] Make Cable Restraints from the Cable Coil.\n Use the Rods on the Cable Restraints\n Use the Igniter on the Rods\n Use the Bluespace Crystal on the assembled rod.\n =========Alternatively=============\n Collect all components and place them within one tile of you.\n Open the crafting menu (T hud icon).\n Find and select \"Teleprod\" and wait a few seconds.[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Snatcher prod",
+      "level": 4,
+      "anchor": "Snatcher_prod",
+      "text": "It functions exactly the same as a stunprod, with the added ability of teleporting the victim's held item into your hand. If both your hand slots are occupied, the item is dropped onto the tile you are standing on. Legends tell of the horrors that unfold when the [url=gb:Assistant]wrong people[/url] get hold of this.\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Igniter.png[/img], 15 x [url=gb:Engineering items#Cable_Coil][img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][/url], 1x [url=gb:Research items#Bluespace_Crystal][img width=32 height=32]res://assets/tg-wiki/images/Telecrystal.png[/img][/url][/cell][/table]\n[code] Make Cable Restraints from the Cable Coil.\n Use the Rods on the Cable Restraints\n Use the Igniter on the Rods\n Use the Telecrystal on the assembled rod.\n =========Alternatively=============\n Collect all components and place them within one tile of you.\n Open the crafting menu (T hud icon).\n Find and select \"Snatcher prod\" and wait a few seconds.[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Strobe Shield",
+      "level": 4,
+      "anchor": "Strobe_Shield",
+      "text": "A standard issue security riot shield, but it has a built in flash with the ability to blind and disorient the target.\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Wallflashframe.png[/img], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Flash.png[/img], 1x [url=gb:Security items#Riot_Shield][img width=32 height=32]res://assets/tg-wiki/images/RiotS.png[/img][/url][/cell][/table]\n[code] Use the Mounted Flash Frame on the Riot Shield\n Use the Flash on the Strobe Shield assembly\n =========Alternatively=============\n Collect all components and place them within one tile of you.\n Open the crafting menu (T hud icon).\n Find and select \"Strobe Shield\" and wait a few seconds.[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Chainsaw",
+      "level": 4,
+      "anchor": "Chainsaw",
+      "text": "The Chainsaw is a glorified version of the [url=gb:Surgery#Circular_Saw]circular saw[/url], with extra robustness. You can even surgically replace your arms with chainsaws, if you would like your dream about the unstoppable Double Chainsaw Griffon Man to come true. They can be crafted using a circular saw, a plasteel sheet, some cable coil, and a welding tool. Don't forget to turn it on!\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [url=gb:Surgery#Circular_Saw][img width=32 height=32]res://assets/tg-wiki/images/Saw.png[/img][/url], 3x [url=gb:Engineering items#Cable_Coil][img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][/url], 5x [url=gb:Guide to construction#Plasteel][img width=32 height=32]res://assets/tg-wiki/images/Metal_r.png[/img][/url], [img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][/table]\n[code] Collect all components and place them within one tile of you.\n Open the crafting menu (T hud icon).\n Find and select \"Chainsaw\" and wait a few seconds.[/code]",
+      "aliases": [
+        "Chainsaw"
+      ]
+    },
+    {
+      "heading": "Improvised Explosive Device (IED)",
+      "level": 4,
+      "anchor": "Improvised_Explosive_Device_(IED)",
+      "text": "The IED is a firebomb made out of a soda can. It is weak but it can do lots of damage if used correctly, from setting fire to crew to breaking power wires. It has a random timer between 0 and 8 seconds, so use it wisely!\nIED technique: The \"Bluebox\"\n[ul]IEDs can be set off by small explosives, so by putting a water and potassium grenade with the trigger of your choice along with multiple IEDs in the same container, you would have made an extremely powerful, yet short range explosive that doesn't cause hull-breaches.[/ul]\n[table=1][cell][b]Requires[/b][/cell][cell]1 x soda can, 1 x [img width=32 height=32]res://assets/tg-wiki/images/Igniter.png[/img], 50u Welding Fuel, 1 x [url=gb:Engineering items#Cable_Coil][img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][/url][/cell][/table]\n[code] Fill the can with welding fuel.\n Put the can, the igniter, and the cable coil within one tile of you.\n Open the crafting menu (T hud icon).\n Find and select \"Improvised Explosive Device\" and wait a few seconds.[/code]",
+      "aliases": [
+        "IED",
+        "Ied"
+      ]
+    },
+    {
+      "heading": "Molotov Cocktail",
+      "level": 4,
+      "anchor": "Molotov_Cocktail",
+      "text": "Bash it on your target, watch him burst into flames. Highly recommended for rioters and revolutionaries alike. Light and toss. Fwooosh.\nThey also splash their contents when thrown, just like regular bottles.\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [url=gb:Medical items#Bottle][img width=32 height=32]res://assets/tg-wiki/images/Vodka_bottle.png[/img][/url], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Rag.png[/img], 100u [img width=32 height=32]res://assets/tg-wiki/images/Hud-fire.png[/img][/cell][/table]\n[code]Fill the bottle with 100 units of an accelerant, a highly flammable substance which will go up in flames when set alight.\n(Examples include: Ethanol, Welding Fuel, [url=gb:Guide to chemistry#Chlorine_Trifluoride]Chlorine Trifluoride[/url], [url=gb:Guide to chemistry#Phlogiston]Phlogiston[/url], [url=gb:Guide to chemistry#Napalm]Napalm[/url], [url=gb:Shaft Miner#hellwater]Hellwater[/url], Liquid Plasma, and Burning Spore Toxin.)\nPlace bottle and a rag on a table. Craft using the crafting menu.[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Flamethrower",
+      "level": 4,
+      "anchor": "Flamethrower",
+      "text": "The flamethrower creates a stream of flame that superheats the air and causes those caught in the flame to catch on fire. It has a range of about three tiles and is most effective against [url=gb:Xenos]alien[/url] weeds and [url=gb:Random events#Space_Vines]space vines[/url]; while very effective against the aforementioned two infestations, the flamer is at best a suppression weapon against human targets and at worst a suicide attack to yourself. You are better off using a Stun Prod or a Toolbox to do direct damage, however the flamethrower is great for area denial, AoE attacks, and damage done over time (both from catching on fire and the hot state that it leaves the surrounding air in). When using a flamethrower either wear a [url=gb:Clothing and Accessories#Firesuit]Firesuit[/url] to protect you against the high heat or move back as soon as you fire the weapon.\nMay simply cause masses of [url=gb:Plasma]plasma[/url] to be spewed everywhere if the pressure settings are too high.\nAlso, keep in mind that the tank can contain anything - from a burnmix over N20 to supercooled water vapor.\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img], [img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Igniter.png[/img], 1 x [url=gb:Atmospherics items#Plasma_Tank][img width=32 height=32]res://assets/tg-wiki/images/Plasma_tank.png[/img][/url][/cell][/table]\n[code] Screwdriver the Welder\n Add Rods to the Welder to create the Flamethrower\n Screwdriver the Igniter\n Add the Igniter to the Flamethrower\n Screwdriver to finish\n Load a Plasma Tank\n=========Alternatively=============\n Put the Welder, Rods, and Igniter within one tile of you.\n Have a screwdriver available.\n Open the crafting menu (T hud icon).\n Find and select \"Flamethrower\" and wait a few seconds.\n Load a Plasma Tank[/code]\nYou can also get one from a hacked [url=gb:Autolathe]Autolathe[/url], minus the plasma tank.\nIt should also be noted that the fuel inside the plasma tank determines the properties of the shot flame. Mixes of plasma and other gases can create different results when using the flamethrower, namely in temperature.",
+      "aliases": [
+        "Flamethrower"
+      ]
+    },
+    {
+      "heading": "Pipegun",
+      "level": 4,
+      "anchor": "Pipegun",
+      "text": "An improvised rifle constructed from various makeshift parts. A symbol that the true masters of this place are not those who merely inhabit it, but the one willing to twist it towards a killing intent.\nFires junk rounds, which are difficult to predict as to what the results could be, but are all useful. Deals roughly 40 damage with each shot. Can only hold one round at a time, and the bolt must be pulled open before it can be reloaded, then dropped to fire. Can have a bayonet attached by using a knife on the gun while it has the bolt open.\nTo utilize a pipegun, take note of the following:\n[ul]Junk rounds may not directly tell you their contents, but you can partially predict what kind of projectile may be inside of a loaded pipegun by examining its combat potential. Some rounds have inaccurate damage readouts due to the bullet itself doing additional damage via their bonus effects.\nYou can fit junk rounds inside of bandoliers, which can be made from leather. Bandoliers sort junk rounds into their subtypes. With a bit of experimentation and investigation, it is possible to work out what the contents of a shell is using bandoliers. Work with other assistants to get a predetermined loadout of your favorite ammunition types.\nPipeguns can fit in the suit storage of typically unarmored jackets. Bomber jackets, leather jackets, blood-red letterman jackets and even wet floor signs worn as armor can fit a pipegun. Useful for easy storage without having to resort to finding armor vests.\nPipeguns do a sizable chunk of damage in a single round, but are slow to fire due to their ammo limitations. It is best to use them as hit and run weaponry, or used alongside other people as support weapons.\nPipegun projectiles are ballistic, which makes them useful for getting past the block chance of energy swords and double-bladed energy swords.\nPipeguns can be fired even while you are wearing insulated gloves. If you're worried about shocked doors, a pipegun is a good weapon to use during an emergency.\nGolems are capable of using pipeguns. If you have an army of golems you want to arm up, pipeguns are a cheap and easy solution to mass produce from a hidden location.[/ul]\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Modular_Receiver.png[/img], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Rifle_Stock.png[/img], 2 x [img width=32 height=32]res://assets/tg-wiki/images/Atmospheric_Pipe.png[/img], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Sticky_tape.png[/img], 1 x [url=gb:General items#Mechanical_Toolbox][img width=32 height=32]res://assets/tg-wiki/images/BlueToolbox.png[/img][/url] [img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][/table]\n[code] Collect all the materials (make Modular Receiver from a [url=gb:Hacking#Autolathe]hacked[/url] Autolathe, make Rifle Stock from 10 wooden planks, find Sticky Tape in maintenance, find Toolbox anywhere with tools)\n Put them within one tile of you.\n Have a Screwdriver available, Collect all components and place them within one tile of you.\n Open the crafting menu (T hud icon).\n Find and select \"Pipegun\" and wait a few seconds.[/code]\nIf you're lucky, you can find the diary of a dead assistant book and get a chance to craft a better pipegun.",
+      "aliases": []
+    },
+    {
+      "heading": "Junk Shell",
+      "level": 4,
+      "anchor": "Junk_Shell",
+      "text": "An improvised cartridge. When constructed, the shell's contents are indistinguishable just from a glance.\nHere is a list of the various ammunition types.\n[code] Basic Junk Round (50%): Standard round. Every junk round has Robot bane on it, dealing x1.5 extra damage to robots.\n Incendiary Junk Round (20%): Shoots a big gout of fire, and has the potential to hit multiple targets in a line. Could cause friendly fire, but highly desirable if fired into a cluster of opponents.\n Shock Junk Round (20%): Electrocutes the target, causing half brute and burn damage. Doesn't do damage to electricity immune targets, but does even more damage to robots.\n Hunter Junk Round (20%): Works like a basic junk round, but does very high damage to various special mobs and animals. This includes some rare antagonistic mobs like Space Dragons and Holoparasites, or Blood Cult Constructs.\n Phasic Junk Round (5%): Goes through solid objects, only stopping if it hits a creature. Otherwise works like a standard round. Good when paired with some form of x-ray vision or thermal vision.\n Ripper Junk Round (5%): Does overall less damage(10), but causes massive hemorrhaging on impact. Aim for unarmored targets or limbs to make the most of this round.\n Reaper Junk Round (1%): Fires a hitscan round, but otherwise functions as a standard round. Hitscan means if there is a straight, unobstructed line between yourself and what you click, the bullet instantly hits.[/code]\n[table=1][cell][b]Requires[/b][/cell][cell]10u Welding Fuel, 2 x Metal Sheet, 1 x Cable Piece, 1 x Glass Shard, [img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img][/cell][/table]\n[code] Collect all components and place them within one tile of you.\n Have a Screwdriver available.\n Open the crafting menu (T hud icon).\n Find and select \"Junk Shell\" and wait 1.2 seconds.[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Advanced Shotgun Shells",
+      "level": 4,
+      "anchor": "Advanced_Shotgun_Shells",
+      "text": "Some special shotgun shells can be crafted from [url=gb:Research items#Unloaded_Technological_Shell]Unloaded Technological Shells[/url], which are printable from some techfabs/protolathes after research. Look [url=gb:Research items#Unloaded_Technological_Shell]here[/url] for the recipes.",
+      "aliases": []
+    },
+    {
+      "heading": "Improvised Pneumatic Cannon",
+      "level": 4,
+      "anchor": "Improvised_Pneumatic_Cannon",
+      "text": "A unique gas-powered gun that can fire anything loaded into it. Can be loaded with 10 tiny items or equivalent. It fires one item at a time.\nComes with three pressure settings, which increase the amount of gas, throw speed and range of items loaded into it. The third setting knocks the user down.\nIn practice, the cannon is best used with items that embed and hurt when thrown - such as combat knives, survival knives, bone daggers, eswords/edaggers and throwing stars. It can also be used to hide an active proximity grenade so it goes off on whoever picks the cannon up.\nThe cannon can also be used as an improvised container if you want to keep stuff a secret, you can even lock the thing by removing the tank.\n[table=1][cell][b]Requires[/b][/cell][cell]2 x [img width=32 height=32]res://assets/tg-wiki/images/Atmospheric_Pipe.png[/img], 8 x [img width=32 height=32]res://assets/tg-wiki/images/Package_Wrapper.png[/img], 6 x [img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img], [img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img], [img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][/table]\n[code] Collect all components and place them within one tile of you.\n Have the tools available.\n Open the crafting menu (T hud icon).\n Find and select \"Pneumatic Cannon\" and wait a few seconds.\n Acquire a medium-large sized gas tank (even plasma works) to power the cannon.[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Heated rebar crossbow",
+      "level": 4,
+      "anchor": "Heated_rebar_crossbow",
+      "text": "A high - power crossbow that heats up iron rods and then shoots them using a bowstring.\nHigh damage output, especially against unarmored targets, but you have to stand still for three seconds to load the next round. Holds two rounds at a time - one ready, and one in reserve.\nRequires the iron rods to be sharpened first, which can be crafted using iron rods inhand, along with other, more exotic ammo types made in the [url=gb:Guide to Atmospherics]crystallizer in atmospherics.[/url] A quiver to hold it can be made from n oxygen tank, some wires, and a welder.\nBest used as an opener during combat - chances are you wont have the time to reload it when someone (or something) is actively trying to beat the tar out of you. Stowable in the back slot, or the suit slot of most engineering gear.\nYou can also craft it with a crowbar to allow you to rack the bow much faster the with the caveat of you now having a 25% chance to shoot yourself with all the ammo still loaded when firing it. If this happens with a full mag it will probably just kill you.\n[table=1][cell][b]Requires[/b][/cell][cell]6 x [img width=32 height=32]res://assets/tg-wiki/images/Rods.png[/img], 12 x [url=gb:Engineering items#Cable_Coil][img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][/url], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Inducer.png[/img], [img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][/table]\n[code] Collect all components and place them within one tile of you. (Note: requires a [b]yellow[/b] inducer from engineering - [b]science's purple ones will not work.[/b])\n Have the tools available.\n Open the crafting menu (T hud icon).\n Find and select \"Heated rebar crossbow\" and wait a few seconds.[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Bola",
+      "level": 4,
+      "anchor": "Bola",
+      "text": "A simple device fashioned from a cable and weights on the end, designed to entangle enemies by wrapping around their legs upon being thrown at them. The victim can remove them rather quickly, however.\n[table=1][cell][b]Requires[/b][/cell][cell]1x [url=gb:Makeshift weapons#Cablecuffs][img width=32 height=32]res://assets/tg-wiki/images/Cablecuffs.png[/img][/url], 6 [img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img][/cell][/table]\n[code] Collect all components and place them within one tile of you.\n Have the tools available.\n Open the crafting menu (T hud icon).\n Find and select \"Bola\" and wait a few seconds.[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Shiv",
+      "level": 4,
+      "anchor": "Shiv",
+      "text": "The only one of these that you'll be able to get your hands on while in [url=gb:Prison Wing]Perma[/url]. Stand your ground and use it as a last resource if needed. You can hide it inside of books.\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Shard.png[/img], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Sheet_cloth1.png[/img][/cell][/table]\n[code]Use cloth on a glass shard of any type[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Extendo-Hand",
+      "level": 4,
+      "anchor": "Extendo-Hand",
+      "text": "Lets you reach things that are 2 tiles away and interact with them as if you were using your bare hand on them. Too long and awkward to use on things that are adjacent to you though. Basically you can fistfight/disarm people from a tile away assuming they don't close the distance or anything, plus you can unlock lockers or open doors from a tile away and stuff.\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_left_arm.png[/img], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Boxinghands.png[/img][/cell][/table]\n[code] Attach a boxing glove to the cyborg arm[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Baseball Bat",
+      "level": 3,
+      "anchor": "Baseball_Bat",
+      "text": "The baseball bat does moderate damage and knocks back mobs. Also can knock back projectiles and thrown weapons.\n[table=1][cell][b]Requires[/b][/cell][cell]5x [img width=32 height=32]res://assets/tg-wiki/images/Planks.png[/img][/cell][/table]\n[code] Click on the wooden planks in your hand and select \"baseball bat\".[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Liz O' Nine Tails",
+      "level": 3,
+      "anchor": "Liz_O'_Nine_Tails",
+      "text": "For displaying your dominance over those filthy lizards.\n[table=1][cell][b]Requires[/b][/cell][cell]1x [url=gb:Engineering items#Cable_Coil][img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][/url], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Liggertail.png[/img][/cell][/table]\n[code] Attach a piece of cable coil to a cut off lizard tail.[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Cat O' Nine Tails",
+      "level": 3,
+      "anchor": "Cat_O'_Nine_Tails",
+      "text": "For displaying your dominance over those filthy catgirls.\n[table=1][cell][b]Requires[/b][/cell][cell]1x [url=gb:Engineering items#Cable_Coil][img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img][/url], 1 x [img width=32 height=32]res://assets/tg-wiki/images/Cattail.png[/img][/cell][/table]\n[code] Attach a piece of cable coil to a cut off cat tail.[/code]",
+      "aliases": []
+    },
+    {
+      "heading": "Singletank Bomb",
+      "level": 3,
+      "anchor": "Singletank_Bomb",
+      "text": "Singletank bombs are, unlike TTV bombs, constructed from a singular tank. As a result, they tend towards less explosive power but make up for it by being very easy to create in comparison. Experiment with gas mixtures.\n[table=1][cell][b]Requires[/b][/cell][cell]1x [img width=32 height=32]res://assets/tg-wiki/images/Igniter.png[/img], 1x detonator of your choice, 1x[url=gb:Atmospherics items#Plasma_Tank][img width=32 height=32]res://assets/tg-wiki/images/Plasma_tank.png[/img][/url], [img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img][/cell][/table]\n[code] Create an igniter assembly, usually this is a signaler, by screwdrivering the igniter and detonator and combining them by slapping them together.\n (If you're using a signaler, make sure to change it from default frequency to reduce the risk of someone randomly signaling your bomb).\n Attach the assembly to the tank by hitting it on the tank.\n Weld a pressure hole into the tank with a welding tool.[/code]",
+      "aliases": [
+        "Singletank bomb"
+      ]
+    },
+    {
+      "heading": "Chemical Payload",
+      "level": 3,
+      "anchor": "Chemical_Payload",
+      "text": "Two [url=gb:Grenade]Grenade[/url] casings and a piece of [url=gb:Syndicate Items#Plastic_Explosive_charge_(C4)]C4[/url] or [url=gb:Shaft Miner#The_Ores]Gibtonite[/url] are stuffed into a matter bin. The finished payload can then be loaded with 2-7 beakers. If you used large grenade casings you get room for one extra beaker each, and a higher quality matter bin increases this number by 1 per tier, up to the maximum of 7.\nYou should ideally place the payload into a bomb assembly (crafted from 10 plasteel) to provide a way to actually detonate it. Merge the wires of the bomb assembly with a wirecutter before finishing or the bomb will give an error when trying to activate it. Finish the assembly by closing it with a screwdriver. You can now drag it and activate it to set a timer. If the bomb is wrenched down and its timer is ticking, it cannot be unwrenched unless disarmed or unbolted through [url=gb:Hacking#Syndicate_Bomb]Hacking[/url]. If you choose to leave the payload open, however, it will detonate with quite a small explosion, but fit in a backpack. A gray dufflebag with a payload and a chemical grenade with a signaler is a lot less panic inducing than a massive, beeping bomb.\nA useful way to bypass the countdown of the bomb (and create an instant explosion) is to strap a signaler onto the boom wire of the bomb. If you can get your hand on some bluespace beakers, the chemical payload can theoretically detonate 2100 units of [url=gb:Guide to chemistry#Pyrotechnics]chemicals[/url]/[url=gb:Guide to chemistry#Toxins]toxins[/url]. Capable of very great destruction or other things.\n[table=1][cell][b]Requires[/b][/cell][cell]1x [url=gb:Research items#Matter_Bin][img width=32 height=32]res://assets/tg-wiki/images/Matter_bin.png[/img][/url], 2x [url=gb:Grenade][img width=32 height=32]res://assets/tg-wiki/images/Grenade_Casing.png[/img][/url], 1x [img width=32 height=32]res://assets/tg-wiki/images/C4.png[/img] OR [img width=32 height=32]res://assets/tg-wiki/images/Gibtoniteore.png[/img][/cell][/table]\n[code] Step 1:\n Put two [url=gb:Grenade]Grenade[/url] casings into the matter bin\n Put the detonator (the C4 or Gibtonite) into the matter bin\n =========Alternatively=============\n Collect all components and place them within one tile of you.\n Open the crafting menu (T hud icon).\n Find and select \"Chemical Payload\" and wait a few seconds.\n\n Step 2:\n Fill the Chemical Payload with 2-7 beakers of chemicals\n Use 10 plasteel to make a bomb assembly\n Put the Chemical Payload into the bomb assembly\n Merge the bomb wires with a wirecutter\n Attach a signaller onto the boom wire of the bomb (optional)\n Screwdriver to close the assembly\n Make the bomb actually go boom (optional)[/code]",
+      "aliases": []
+    }
+  ]
+}

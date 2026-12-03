@@ -1,0 +1,76 @@
+{
+  "title": "PDA",
+  "foot": "From the /tg/station wiki: \"PDA\" (https://wiki.tgstation13.org/PDA). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img][/cell][cell][b]This page is currently under construction![/b]\nThe following page is currently in the process of being created, is undergoing a major structural rework and/or is being moved.\nThe reason for this is: [b]\"PDAs have been reworked, all information on this page is incomplete.\"[/b][/cell][/table]\nShort for [b]Personal Data Assistant[/b], PDAs are usually useful to their owners, as they have a variety of functions, such as note keeping and messaging, as well as job-specific functions like controlling [url=gb:Security items#Securitron]Beepsky[/url] and [url=gb:Detective]analyzing fingerprints or blood stains[/url], sending [url=gb:Quartermaster]deliveries[/url], analyzing the atmosphere around you, scanning for [url=gb:Medical Doctor]disease[/url] or [url=gb:Scientist]components[/url], checking how much [url=gb:Station Engineer]power[/url] is in the APCs around the station and [url=gb:Traitor]causing[/url] [url=gb:Syndicate Items]chaos[/url].\nThe PDA's message function rely's on the RD's message server. If it is powerless or broken then no one will be able to send messages to each other. The message server also logs your dirty little messages so don't expect to be able to get away with using them to rally a rebellion.\nYour primary use of the PDA will likely be the handy flashlight feature it comes with. Once the station descends into chaos, you won't have to go hunting around for a flashlight, as you have a weak one built right in. As long as it is in your hand, your pocket, your ID slot, or your belt, the light will work. This light will also count for the stacking effect other flashlights have. The flashlight also does not have any effect on your PDA's battery.",
+      "aliases": []
+    },
+    {
+      "heading": "Default Features",
+      "level": 2,
+      "anchor": "Default_Features",
+      "text": "All PDAs have a slot for an ID, a personal AI, a data disk, and a pen slot.",
+      "aliases": []
+    },
+    {
+      "heading": "Available PDAs",
+      "level": 2,
+      "anchor": "Available_PDAs",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Command",
+      "level": 3,
+      "anchor": "Command",
+      "text": "[table=3][cell][b]PDA[/b][/cell][cell][b]Job[/b][/cell][cell][b]Extra Starting Programs[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Captainpda.png[/img][/cell][cell][url=gb:Captain][img width=32 height=32]res://assets/tg-wiki/images/Generic_captain.png[/img][/url]\n[b][url=gb:Captain]Captain[/url][/b][/cell][cell][ul]Plexagon Crew List[/ul]\n[ul]Status Display[/ul]\n[ul]Nanotrasen Science Hub[/ul]\n[ul]BotKeeper[/ul]\n[ul]NT IRN[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Security",
+      "level": 3,
+      "anchor": "Security",
+      "text": "[table=3][cell][b]PDA[/b][/cell][cell][b]Job[/b][/cell][cell][b]Extra Starting Programs[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Hospda.png[/img][/cell][cell][url=gb:Head of Security][img width=32 height=32]res://assets/tg-wiki/images/Generic_hos.png[/img][/url]\n[b][url=gb:Head of Security]Head of Security[/url][/b][/cell][cell][ul]Plexagon Crew List[/ul]\n[ul]Status Display[/ul]\n[ul]Nanotrasen Science Hub[/ul]\n[ul]BotKeeper[/ul]\n[ul]NT IRN[/ul]\n[ul]Security Records[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wardenpda.png[/img][/cell][cell][url=gb:Warden][img width=32 height=32]res://assets/tg-wiki/images/Generic_warden.png[/img][/url]\n[b][url=gb:Warden]Warden[/url][/b][/cell][cell][ul]Security Records[/ul]\n[ul]Plexagon Crew List[/ul]\n[ul]BotKeeper[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Detectivepda.png[/img][/cell][cell][url=gb:Detective][img width=32 height=32]res://assets/tg-wiki/images/Generic_detective.png[/img][/url]\n[b][url=gb:Detective]Detective[/url][/b][/cell][cell][ul]Security Records[/ul]\n[ul]Plexagon Crew List[/ul]\n[ul]BotKeeper[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Securitypda.png[/img][/cell][cell][url=gb:Security Officer][img width=32 height=32]res://assets/tg-wiki/images/Generic_security.png[/img][/url]\n[b][url=gb:Security Officer]Security Officer[/url][/b][/cell][cell][ul]Security Records[/ul]\n[ul]Plexagon Crew List[/ul]\n[ul]BotKeeper[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Engineering",
+      "level": 3,
+      "anchor": "Engineering",
+      "text": "[table=3][cell][b]PDA[/b][/cell][cell][b]Job[/b][/cell][cell][b]Extra Starting Programs[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Chiefengineerpda.png[/img][/cell][cell][url=gb:Chief Engineer][img width=32 height=32]res://assets/tg-wiki/images/Generic_ce.png[/img][/url]\n[b][url=gb:Chief Engineer]Chief Engineer[/url][/b][/cell][cell][ul]Plexagon Crew List[/ul]\n[ul]Status Display[/ul]\n[ul]Nanotrasen Science Hub[/ul]\n[ul]BotKeeper[/ul]\n[ul]NT IRN[/ul]\n[ul]AtmoZphere[/ul]\n[ul]Canary[/ul]\n[ul]NT CIMS[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Engineerpda.png[/img][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Generic_engineer.png[/img]\n[b]Engineer[/b][/cell][cell][ul]NT CIMS[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Atmospda.png[/img][/cell][cell][url=gb:Atmospheric Technician][img width=32 height=32]res://assets/tg-wiki/images/Generic_atmos.png[/img][/url]\n[b][url=gb:Atmospheric Technician]Atmospheric Technician[/url][/b][/cell][cell][ul]AtmoZphere[/ul]\n[ul]Canary[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Science",
+      "level": 3,
+      "anchor": "Science",
+      "text": "[table=3][cell][b]PDA[/b][/cell][cell][b]Job[/b][/cell][cell][b]Extra Starting Programs[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Reasearchdirectorpda.png[/img][/cell][cell][url=gb:Research Director][img width=32 height=32]res://assets/tg-wiki/images/Generic_rd.png[/img][/url]\n[b][url=gb:Research Director]Research Director[/url][/b][/cell][cell][ul]Plexagon Crew List[/ul]\n[ul]Status Display[/ul]\n[ul]Nanotrasen Science Hub[/ul]\n[ul]BotKeeper[/ul]\n[ul]NT IRN[/ul]\n[ul]SignalCommander[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Sciencepda.png[/img][/cell][cell][url=gb:Scientist][img width=32 height=32]res://assets/tg-wiki/images/Scientist_generic.png[/img][/url]\n[b][url=gb:Scientist]Scientist[/url][/b][/cell][cell][ul]AtmoZphere[/ul]\n[ul]SignalCommander[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Roboticistpda.png[/img][/cell][cell][url=gb:Roboticist][img width=32 height=32]res://assets/tg-wiki/images/Roboticist.png[/img][/url]\n[b][url=gb:Roboticist]Roboticist[/url][/b][/cell][cell][ul]BotKeeper[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Geneticistpda.png[/img][/cell][cell][url=gb:Geneticist][img width=32 height=32]res://assets/tg-wiki/images/Geneticist.png[/img][/url]\n[b][url=gb:Geneticist]Geneticist[/url][/b][/cell][cell][ul]Medical Records[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Medical",
+      "level": 3,
+      "anchor": "Medical",
+      "text": "[table=3][cell][b]PDA[/b][/cell][cell][b]Job[/b][/cell][cell][b]Extra Starting Programs[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Chiefmedicalpda.png[/img][/cell][cell][url=gb:Chief Medical Officer][img width=32 height=32]res://assets/tg-wiki/images/Generic_cmo.png[/img][/url]\n[b][url=gb:Chief Medical Officer]Chief Medical Officer[/url][/b][/cell][cell][ul]Plexagon Crew List[/ul]\n[ul]Status Display[/ul]\n[ul]Nanotrasen Science Hub[/ul]\n[ul]BotKeeper[/ul]\n[ul]NT IRN[/ul]\n[ul]Physical Scanner[/ul]\n[ul]Medical Records[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Medicalpda.png[/img][/cell][cell][url=gb:Medical Doctor][img width=32 height=32]res://assets/tg-wiki/images/MedicalDoctor.png[/img][/url]\n[url=gb:Medical Doctor]Medical Doctor[/url][/cell][cell][ul]Medical Records[/ul]\n[ul]BotKeeper[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Medicalpda.png[/img][/cell][cell][url=gb:Paramedic][img width=32 height=32]res://assets/tg-wiki/images/Paramedic_basic2.png[/img][/url]\n[url=gb:Paramedic]Paramedic[/url][/cell][cell][ul]Medical Records[/ul]\n[ul]Lifeline[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Chemistpda.png[/img][/cell][cell][url=gb:Chemist][img width=32 height=32]res://assets/tg-wiki/images/Chemist.png[/img][/url]\n[url=gb:Chemist]Chemist[/url][/cell][cell][ul][b]None[/b][/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Coronerpda.png[/img][/cell][cell][url=gb:Coroner][img width=32 height=32]res://assets/tg-wiki/images/Generic_coroner.png[/img][/url]\n[url=gb:Coroner]Coroner[/url][/cell][cell][ul]Medical Records[/ul]\n[ul]Plexagon Crew List[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Supply",
+      "level": 3,
+      "anchor": "Supply",
+      "text": "[table=3][cell][b]PDA[/b][/cell][cell][b]Job[/b][/cell][cell][b]Extra Starting Programs[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Quterpda.png[/img][/cell][cell][url=gb:Quartermaster][img width=32 height=32]res://assets/tg-wiki/images/Generic_qm.png[/img][/url]\n[b][url=gb:Quartermaster]Quartermaster[/url][/b][/cell][cell][ul]Plexagon Crew List[/ul]\n[ul]Status Display[/ul]\n[ul]Nanotrasen Science Hub[/ul]\n[ul]BotKeeper[/ul]\n[ul]NT IRN[/ul]\n[ul]GrandArk Exporter[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Cargopda.png[/img][/cell][cell][url=gb:Cargo Technician][img width=32 height=32]res://assets/tg-wiki/images/Generic_cargo.png[/img][/url]\n[url=gb:Cargo Technician]Cargo Technician[/url][/cell][cell][ul]GrandArk Exporter[/ul]\n[ul]NT IRN[/ul]\n[ul]BotKeeper[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Minerpda.png[/img][/cell][cell][url=gb:Cargo Technician][img width=32 height=32]res://assets/tg-wiki/images/Generic_cargo.png[/img][/url]\n[url=gb:Cargo Technician]Cargo Technician[/url][/cell][cell][ul]GrandArk Exporter[/ul]\n[ul]NT IRN[/ul]\n[ul]BotKeeper[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Minerpda.png[/img][/cell][cell][url=gb:Shaft Miner][img width=32 height=32]res://assets/tg-wiki/images/Generic_shaft.png[/img][/url]\n[url=gb:Shaft Miner]Shaft Miner[/url][/cell][cell][ul]ExperTrak Skill Tracker[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Service",
+      "level": 3,
+      "anchor": "Service",
+      "text": "[table=3][cell][b]PDA[/b][/cell][cell][b]Job[/b][/cell][cell][b]Extra Starting Programs[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Hoppda.png[/img][/cell][cell][url=gb:Head of Personnel][img width=32 height=32]res://assets/tg-wiki/images/Generic_hop.png[/img][/url]\n[b][url=gb:Head of Personnel]Head of Personnel[/url][/b][/cell][cell][ul]Plexagon Crew List[/ul]\n[ul]Status Display[/ul]\n[ul]Nanotrasen Science Hub[/ul]\n[ul]BotKeeper[/ul]\n[ul]NT IRN[/ul]\n[ul]Security Records[/ul]\n[ul][b]Plexagon HR Core[/b][/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Janitorpda.png[/img][/cell][cell][url=gb:Janitor][img width=32 height=32]res://assets/tg-wiki/images/Generic_janitor.png[/img][/url]\n[url=gb:Janitor]Janitor[/url][/cell][cell][ul]ExperTrak Skill Tracker[/ul]\n[ul]Custodial Locator[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Chaplainpda.png[/img][/cell][cell][url=gb:Chaplain][img width=32 height=32]res://assets/tg-wiki/images/Generic_chaplain.png[/img][/url]\n[url=gb:Chaplain]Chaplain[/url][/cell][cell][ul][b]None[/b][/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Lawyerpda.png[/img][/cell][cell][url=gb:Lawyer][img width=32 height=32]res://assets/tg-wiki/images/Generic_lawyer.png[/img][/url]\n[url=gb:Lawyer]Lawyer[/url][/cell][cell][ul]Security Records[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Hydroponicspda.png[/img][/cell][cell][url=gb:Botanist][img width=32 height=32]res://assets/tg-wiki/images/Generic_botanist.png[/img][/url]\n[url=gb:Botanist]Botanist[/url][/cell][cell][ul][b]None[/b][/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Medicpda.png[/img][/cell][cell][url=gb:Cook][img width=32 height=32]res://assets/tg-wiki/images/Generic_chef.png[/img][/url]\n[url=gb:Cook]Cook[/url][/cell][cell][ul][b]None[/b][/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Bartenderpda.png[/img][/cell][cell][url=gb:Bartender][img width=32 height=32]res://assets/tg-wiki/images/Generic_barman.png[/img][/url]\n[url=gb:Bartender]Bartender[/url][/cell][cell][ul][b]None[/b][/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Clownpda.png[/img][/cell][cell][url=gb:Clown][img width=32 height=32]res://assets/tg-wiki/images/Generic_clown.png[/img][/url]\n[url=gb:Clown]Clown[/url][/cell][cell][ul][b]None[/b][/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Mimepda.png[/img][/cell][cell][url=gb:Mime][img width=32 height=32]res://assets/tg-wiki/images/Generic_mime.png[/img][/url]\n[url=gb:Mime]Mime[/url][/cell][cell][ul]EmojiPedia[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Librarianpda.png[/img][/cell][cell][url=gb:Curator][img width=32 height=32]res://assets/tg-wiki/images/Generic_librarian.png[/img][/url]\n[url=gb:Curator]Curator[/url][/cell][cell][ul]EmojiPedia[/ul]\n[ul]Newscaster[/ul][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Normalpda.png[/img][/cell][cell][url=gb:Assistant][img width=32 height=32]res://assets/tg-wiki/images/Generic_assistant2.png[/img][/url]\n[url=gb:Assistant]Assistant[/url][/cell][cell][ul]Bounty Board Request Network[/ul][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

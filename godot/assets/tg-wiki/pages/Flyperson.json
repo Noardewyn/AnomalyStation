@@ -1,0 +1,29 @@
+{
+  "title": "Flyperson",
+  "foot": "From the /tg/station wiki: \"Flyperson\" (https://wiki.tgstation13.org/Flyperson). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][b]FLYPERSON[/b][/cell][cell][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Flyperson.png[/img]\n[b]Flypeople[/b][/cell][cell][b]Genus:[/b] Musca Disgustus\n[b]Homeworld:[/b] Centration\n[b]Central Authority:[/b] Scattered collectives\n[b]Restricted Job Roles:[/b] Command Roles\n[b]Guides:[/b] No external guides\n[b]Spoken Languages:[/b] [url=gb:Languages#Galactic_Common]Galactic Common[/url], [url=gb:Languages#Buzzwords]Buzzwords[/url][/cell][/table]\nFlypeople are mutant races similar to the Earth housefly, sometimes found upon Nanotrasen space stations. Flypeople are barred from most authority roles on Nanotrasen stations and are not protected by the AI's default Asimov laws.",
+      "aliases": [
+        "Fly"
+      ]
+    },
+    {
+      "heading": "History",
+      "level": 1,
+      "anchor": "History",
+      "text": "[i][b]### ERROR: REMOTE INTERCEPT - INFORMATION MAY HAVE BEEN REDACTED FROM THIS DOCUMENT FOR YOUR SAFETY ###[/b][/i]\nMutations into a fly-like organism have been known on Space Station 13 for some time, usually the side effect of unfortunate bluespace teleportation accidents. [s]It is widely speculated that uptick in the number fly people is the result of Nanotrasen conducting experiments on crewmembers.[/s]\n[i][b]### REMOTE INTERCEPT ENDS - HAVE A SECURE DAY ###[/b][/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Gameplay",
+      "level": 1,
+      "anchor": "Gameplay",
+      "text": "[ul]Flypeople were a optional playable race. Back then, You could make a flyperson character in the character panel. One can also become a flyperson by using a teleporter without properly calibrating it first; this deals some toxin damage to the person.[/ul]\n[ul]Flypeople do not have any aspects that may be customized.[/ul]\n[ul]Flypeople tend to buzz instead of properly talking. They also do not feed on the same food everyone else on the station does. Instead, they vomit up any nutrients they might intake and then eat the resulting pile of vomit. But hey, ancient science-fiction references![/ul]\n[ul]Flyperson organs are unidentifiable.[/ul]\n[table=3][cell][b][url=gb:Guide to races]Humanoid Species[/url] on /tg/station[/b]\n[url=gb:Guide to races][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img][/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Roundstart[/b][/cell][cell][url=gb:Ethereals]Ethereals[/url], [url=gb:Humans]Humans[/url], [url=gb:Lizardperson]Lizardperson[/url], [url=gb:Mothpeople]Mothpeople[/url], [url=gb:Plasmaman]Plasmaman[/url][/cell][cell][/cell][cell][b]Other[/b][/cell][cell]Abductor, Flyperson, [url=gb:Golem]Golem[/url], [url=gb:Podman]Podman[/url], [url=gb:Guide to races#Jellypeople]Jellypeople[/url], [url=gb:Guide to races#Skeletons]Skeletons[/url], [url=gb:Guide to races#Zombies]Zombies[/url], [url=gb:Guide to races#Shadowpeople]Shadowpeople[/url][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Suit sensors",
+  "foot": "From the /tg/station wiki: \"Suit sensors\" (https://wiki.tgstation13.org/Suit_sensors). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Nanotrasen has equipped all crew member [url=gb:Clothing and Accessories#Jumpsuits]jumpsuits[/url] for their safety! Used by the [url=gb:Chief Medical Officer]Chief Medical Officer[/url], other [url=gb:Chain of Command]Heads of Staff[/url] and the [url=gb:AI]AI[/url] to locate you through the [url=gb:Computers#Crew_Monitoring_Console]Crew Monitoring Console[/url] in case you go missing. If a head glances at the console just at the right time, he could even witness your ongoing murder, have security interfere and catch the murderer!\nThe suit sensors are located on your [url=gb:Clothing and Accessories#Jumpsuits]jumpsuit[/url]. You can change them by right-clicking on your jumpsuit. [url=gb:Prison Wing]Prisoners[/url]' jumpsuits cannot have their sensors altered, they are automatically on high.",
+      "aliases": []
+    },
+    {
+      "heading": "What It Tells Them",
+      "level": 2,
+      "anchor": "What_It_Tells_Them",
+      "text": "Depending on how high you set yours, more information will be available to Crew Monitoring Consoles.\n[b]Off[/b]\nTells them nothing. You don't even show up on the monitor.\n[b]Binary Life Signs[/b]\nTells them if you are alive or deceased. The name that shows up on the monitor is the same one on the ID that is being worn. If no ID is worn, you will show up as 'Unknown'.\n[b]Vital Tracker[/b]\nTells them what your vital statistics are. Separates damage by Suffocation, Toxin, Burn, and Brute.\n[b]Tracking Beacon[/b]\nThe maximum level. Tells them what area of the station you're currently in, and your co-ordinate location.",
+      "aliases": []
+    }
+  ]
+}

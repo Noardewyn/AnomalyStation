@@ -1,0 +1,49 @@
+{
+  "title": "Identification Card",
+  "foot": "From the /tg/station wiki: \"Identification Card\" (https://wiki.tgstation13.org/Identification_Card). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Every worker of Space Station 13 is issued an identification card. Your ID has your name, occupation, and a device that broadcasts your access to the station's autonomous systems, which is used both to identify the holder and open up airlocks the worker has access to. For example, the [url=gb:Quartermaster]Quartermaster[/url] has access to the Cargo Bay and Quartermaster's Office, while Assistants, for example, do not. ID cards can have their access modified by the [url=gb:Captain]Captain[/url] or [url=gb:Head of Personnel]Head of Personnel[/url]. When your face is covered your ID is the only way of identifying you. Alt clicking an ID card allows you to withdraw credits, or if no account is set allows you to link an account (number found in IC tab under memories.) Smacking an ID card or a PDA with an ID inside with money, holochip or cash, will deposit credits into the account. Money is also occasionally added depending on job and species and the HoP's office has a terminal which can view certain purchases made with ID cards.",
+      "aliases": [
+        "I.D",
+        "I.D.",
+        "ID",
+        "ID card",
+        "Id"
+      ]
+    },
+    {
+      "heading": "Types of ID cards",
+      "level": 1,
+      "anchor": "Types_of_ID_cards",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/Id_regular.png[/img] [b]Standard ID[/b] - The basic card. This only has two [url=gb:Identification Card#Wildcard_Slots]wildcard slots[/url] and can carry only common accesses.\n[img width=32 height=32]res://assets/tg-wiki/images/Id_silver.png[/img] [b]Silver ID[/b] - The [url=gb:Chain of Command]Heads of Staff[/url] card of choice. This has five [url=gb:Identification Card#Wildcard_Slots]wildcard slots[/url] for extra accesses that can carry up to 6 common, 2 command and 1 private command access.\n[img width=32 height=32]res://assets/tg-wiki/images/Id_gold.png[/img] [b]Captain's ID[/b] - The card of choice for all access. This has unlimited [url=gb:Identification Card#Wildcard_Slots]wildcard slots[/url] at the [url=gb:Captain]Captain[/url] level, capable of taking all station accesses.\n[img width=32 height=32]res://assets/tg-wiki/images/Id_silver.png[/img] [b]Platinum ID[/b] - The [url=gb:Head of Personnel]Head of Personnel[/url]'s ID card. It has unlimited common [url=gb:Identification Card#Wildcard_Slots]wildcard slots[/url], but remains limited to 2 command and 1 private command slot.\n[img width=32 height=32]res://assets/tg-wiki/images/Id_centcom.png[/img] [b]Centcom ID[/b] - Identification card issued only to Centcom officials, including Death squad officers. The card of Central Command. This has unlimited [url=gb:Identification Card#Wildcard_Slots]wildcard slots[/url] at the Centcom level, capable of taking all station and Centcom accesses.\n[img width=32 height=32]res://assets/tg-wiki/images/ID_black.png[/img] [b]Syndicate ID[/b] - A black card of syndicate origin. This has unlimited [url=gb:Identification Card#Wildcard_Slots]wildcard slots[/url] at the Syndicate level, capable of taking all station and Syndicate accesses.\n[img width=32 height=32]res://assets/tg-wiki/images/Id_orange.png[/img] [b]Prisoner ID[/b] - Identification card issued to prisoners, so they can be identified on the crew monitoring console and keep track of [url=gb:Labor Camp] labor points[/url]. No [url=gb:Identification Card#Wildcard_Slots]wildcard slots[/url] at all.",
+      "aliases": []
+    },
+    {
+      "heading": "Holopay",
+      "level": 2,
+      "anchor": "Holopay",
+      "text": "Simply hold the Alt key and press [img width=24 height=41]res://assets/tg-wiki/images/Leftclick.png[/img]Ordinary left-click. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or not. on the ID card to dispense a chip containing the amount of credits of your choosing! People are much more likely to do the things you request if there is some monetary gain involved, and it's also useful for giving tips! You can insert money into your id as well. This works with more than just credit chips, space cash and coins also work. If you need to set up a more permanent method of transactions, Right click an ID to set up a holographic pay stand! Within it, you can customize the paystand's name and minimal fee along with its logo. When someone swipes their ID or deposits holochips into the paystand, the credits go directly into your account! How dandy is that!.\nIn the case of an emergency, or if you for some reason need an object to throw at someone, you can dispense a chip containing 1 credit, this is helpful if you find yourself stuck in space.",
+      "aliases": [
+        "Paystand"
+      ]
+    },
+    {
+      "heading": "Trims",
+      "level": 2,
+      "anchor": "Trims",
+      "text": "[img width=200 height=176]res://assets/tg-wiki/images/PDA_ID_Painter_UI.png[/img]\n[i]UI of the PDA & ID Painter machine. Here you can change trim of a card.[/i]\nCan be edited with a PDA & ID Painter machine. The trim determines which [i]basic access slots[/i] a card have, and also how the card holder will appear on [url=gb:Security items#HUDSunglasses]secHUDs[/url]. A card can be granted all its current trim's basic slots without consuming [url=gb:Identification Card#Wildcard_Slots]wildcard slots[/url].\nGrey ID cards cannot hold Head of Staff or Captain trims. Silver ID cards can hold Head of Staff trims but not Captain trims. Gold ID cards can hold all access.",
+      "aliases": []
+    },
+    {
+      "heading": "Wildcard Slots",
+      "level": 2,
+      "anchor": "Wildcard_Slots",
+      "text": "These are any additional accesses a card can get that are not part of the card's trim. Lower rarity ID cards have fewer wildcards and the wildcards they do have are of lower rarity (common vs command).",
+      "aliases": []
+    }
+  ]
+}

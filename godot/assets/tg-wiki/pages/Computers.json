@@ -1,0 +1,408 @@
+{
+  "title": "Computers",
+  "foot": "From the /tg/station wiki: \"Computers\" (https://wiki.tgstation13.org/Computers). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "This is a list of the more common Computer Terminals which can be found in different parts of the station. Look [url=gb:Guide to construction#Computers]here[/url] to see how to build computers.",
+      "aliases": [
+        "Computer",
+        "Consoles",
+        "Crew Monitoring Console",
+        "Medical records",
+        "Order Request Console",
+        "Prisoner Management Console",
+        "R&D Console",
+        "Requests Console",
+        "Security records",
+        "Station Alert Computer",
+        "Supply Shuttle Console",
+        "Telepad Control Console",
+        "Terminals"
+      ]
+    },
+    {
+      "heading": "Miscellaneous",
+      "level": 1,
+      "anchor": "Miscellaneous",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Modular Hardware",
+      "level": 3,
+      "anchor": "Modular_Hardware",
+      "text": "The latest and greatest in Nanotrasen technology, these modular consoles get their programs from the cloud, and can hold as many as they have memory for, as well as run multiple simultaneously depending on their CPU power. Laptop and tablet frames can be built on an autolathe, while a console can be built directly from metal. Components are usually printed at [url=gb:Research and Development Lab]the lab[/url], or found in the elusive laptop vendor. Every modular machine requires at least:\n[ul]one power source\none hard drive\none processing unit\naccess to a network to download programs OR disks loaded with said programs[/ul]\nA full guide to modular computers can be found [url=gb:Modular Computers]HERE[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Library Computer",
+      "level": 3,
+      "anchor": "Library_Computer",
+      "text": "A computer located over the librarian's desk, one in the library amongst shelves and the prison wing. The one located over the librarian's desk is different from others, since it's the only one which can [url=gb:Curator#How_To_Add_A_Book_To_The_Database]add a new book into the database[/url] and print out books. The other computers are able to access the database and only search for the names of the books.",
+      "aliases": [
+        "Library Computer"
+      ]
+    },
+    {
+      "heading": "Holodeck Control Console",
+      "level": 3,
+      "anchor": "Holodeck_Control_Console",
+      "text": "Controls the holodeck. Can be emagged to disable safety protocols.",
+      "aliases": []
+    },
+    {
+      "heading": "Arcade Machines",
+      "level": 3,
+      "anchor": "Arcade_Machines",
+      "text": "[indent]The easiest way to waste time, [b]Arcade Machines[/b] can be found all over the station including [url=gb:Arrivals]Arrivals[/url], the [url=gb:Bar]bar[/url] and [url=gb:Escape Shuttle Hallway]escape[/url]. There are two different games: an RPG, which may go by several different names, or the Orion Trail, which is definitely not a cute ripoff of an ancient educational video game.[/indent]",
+      "aliases": [
+        "Arcade Machine",
+        "Arcade machine"
+      ]
+    },
+    {
+      "heading": "Defeat Lord ERPer",
+      "level": 4,
+      "anchor": "Defeat_Lord_ERPer",
+      "text": "While all of these games may have different names, they all play the same way: namely, like an RPG. Basically, you and your CPU-controlled opponent take turns attacking. You can also heal (at the cost of MP) or recharge MP (at the cost of a turn).\n[indent]Defeating your opponent nets you a prize of some sort.[/indent]\n[indent]You lose if your HP or MP is zero or less. Your attacks do 2-8 damage, healing restores 6-14 health for 1-4 MP, and charging regains 4-11 points. But none of that really matters. Although you can't see the enemy stats it's not too difficult to just whittle it down. It will attack doing 3-9 damage for some time. Eventually when its health is low enough it will start healing instead of attacking (4 points at a time), and shortly after when it runs out of MP it will steal yours. It won't ever steal more than 5 per turn, but you'll lose instantly if that puts you below 0.[/indent]\n[indent]Charging so you have at least 6 MP, healing so you have at least 10 HP and attacking otherwise is bound to work eventually, but there are faster methods.[/indent]\n[indent]Emagging this machine turns it into Outbomb Cuban Pete, which is harder and has higher stakes![/indent]",
+      "aliases": []
+    },
+    {
+      "heading": "The Orion Trail",
+      "level": 4,
+      "anchor": "The_Orion_Trail",
+      "text": "You start out with four people, 80 food, 60 fuel, and one each of engine parts, hull panels and electronics. Your goal is to make it to Orion. Your goal in reality is to crunch a bunch of numbers and hope the RNG favors you.\n[indent]The more people you have and the more time you spend, the more food you use up. Every person consumes 2 food per day, and a normal leg of your journey takes 1 day.[/indent]\n[indent]The more detours you take, the more fuel you use up. A normal leg of your journey takes 5 fuel.[/indent]\n[indent]Raiders will sometimes steal a random amount of food and fuel, and collisions may vent it out into space. Certain events will use up engine parts or kill crew members, or offer you a risky option or a safe option that uses more food/fuel.[/indent]\n[indent]You will probably not make it to Orion if all of you live! There is not enough food unless you get really lucky with the black hole. Hope for death.[/indent]",
+      "aliases": []
+    },
+    {
+      "heading": "Mediborg's Amputation Adventure",
+      "level": 4,
+      "anchor": "Mediborg's_Amputation_Adventure",
+      "text": "Rare. Put your hand in the machine if you aren't a coward.",
+      "aliases": []
+    },
+    {
+      "heading": "List of Prizes",
+      "level": 4,
+      "anchor": "List_of_Prizes",
+      "text": "[indent]The prize selected is random, unless the machine is [url=gb:Syndicate Items#Cryptographic_Sequencer]emagged[/url]. They're all annoying, useless or dangerously similar to illegal items. Have fun!\n[ul]Plushes\nSnap-pop box\nBlink toy\nTacticool Turtleneck\nToy sword\nCap gun & ammo\nFoam-dart crossbow\nReplica red spacesuit and helmet\nBox of crayons\n'Singularity' spinning toy\nToy AI\nNuclear Fission Device toy (oh god)\nWindup tool box (oh GOD)\nOne of eleven toy mech figurines.\nChasm and space looking floor tiles. [img width=32 height=32]res://assets/tg-wiki/images/HiddenSatchel.png[/img] If you can get a space suit and some plating in the middle of space, fake space tiles can be very useful!\nGrenades full of glitter that coincidentally looks just like plasma or N2O.\nFake cult items. Security hates them!\nRoller shoes and light-up shoes. Radical.\nTactical(tm) snack(tm) rigs that come prestocked with a selection of random gamer fuel.\nOther fake traitor items, like an emag, a red button or a hot potato.[/ul][/indent]\n[b]Emagged prizes[/b]\nBattle arcade:\n[indent]You get both of these, GUARANTEED! The arcade machine resets after, so you'll have to emag it [i]again[/i] and win [i]again[/i] to get more. It's probably faster to just go make a bomb yourself.\n[ul]Syndicate bomb\nCollectable Cuban Pete hat[/ul][/indent]\nOrion Trail:\n[indent][ul]Orion settler ship replica. It explodes in a big fireball, just like the ship it's based on. Aw.[/ul][/indent]",
+      "aliases": []
+    },
+    {
+      "heading": "Supply",
+      "level": 1,
+      "anchor": "Supply",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Supply Console",
+      "level": 4,
+      "anchor": "Supply_Console",
+      "text": "The Supply Console allows you to [url=gb:Supply crates#Ordering_Crates]order and approve[/url] already [url=gb:Supply crates]ordered items[/url], plus call or send the supply shuttle. Can be [url=gb:Hacking#Supply_Shuttle_Console]hacked[/url] to order contraband.",
+      "aliases": []
+    },
+    {
+      "heading": "Supply Request Console",
+      "level": 4,
+      "anchor": "Supply_Request_Console",
+      "text": "The Supply Request Console lets you request things from the [url=gb:Cargo Technician]greedy bastards[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Express Supply Console",
+      "level": 4,
+      "anchor": "Express_Supply_Console",
+      "text": "The Express Supply Console immediately drops the order in a drop pod in a random location within the Cargo Bay. You can also print a Supply Pod Beacon for 500 credits.",
+      "aliases": []
+    },
+    {
+      "heading": "Outpost Cameras",
+      "level": 4,
+      "anchor": "Outpost_Cameras",
+      "text": "The Outpost Cameras terminal allows you to access all of the [url=gb:Mining Station]mining station's[/url] cameras.",
+      "aliases": [
+        "Outpost Cameras"
+      ]
+    },
+    {
+      "heading": "Mining Shuttle Console",
+      "level": 4,
+      "anchor": "Mining_Shuttle_Console",
+      "text": "The Mining Shuttle Console lets you to operate the mining shuttle, calling it to the [url=gb:Mining Dock]Mining Dock[/url] or sending it to the [url=gb:Mining Station]Mining Station[/url].",
+      "aliases": [
+        "Mining Shuttle Console"
+      ]
+    },
+    {
+      "heading": "Exploration Drone Control Console",
+      "level": 4,
+      "anchor": "Exploration_Drone_Control_Console",
+      "text": "The Exploration Drone Control Console allows a user to control and utilize the exploration drones for remote exploration.",
+      "aliases": []
+    },
+    {
+      "heading": "Scanner Array Control Console",
+      "level": 4,
+      "anchor": "Scanner_Array_Control_Console",
+      "text": "The Scanner Array Control Console utilizes all constructed [url=gb:Machines#Scanner_Array]exoscanners[/url] to discover points of interest for the exploration drones, and information about them.",
+      "aliases": []
+    },
+    {
+      "heading": "Medical",
+      "level": 1,
+      "anchor": "Medical",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Crew Monitoring Console/Operating Computer",
+      "level": 4,
+      "anchor": "Crew_Monitoring_Console/Operating_Computer",
+      "text": "The Crew Monitoring Console reports the location and vital statistics of the crew via their [url=gb:Suit sensors]suit sensors[/url]. The downside is that it's entirely dependent on the crew bothering to turn those sensors on. Usually only the Heads and AIs have access to it.\nThe Operating Computer reports the vital statistics of the patient during surgery.",
+      "aliases": []
+    },
+    {
+      "heading": "Medical Records Console",
+      "level": 4,
+      "anchor": "Medical_Records_Console",
+      "text": "Contains the records of all Nanotrasen employees, a virus information database, and updates on the station's medbots. It has a lot more personal information than the Crew Monitoring computer, but most of it is never important and none of it updates automatically. DNA search function may be very useful for the [url=gb:Detective]Detective[/url] to compare with samples of DNA taken from evidence. You can also set a person's their mental status to Insane and Security bots will arrest them if they cross paths.",
+      "aliases": [
+        "Medical Records Console"
+      ]
+    },
+    {
+      "heading": "PanD.E.M.I.C. 2200",
+      "level": 4,
+      "anchor": "PanD.E.M.I.C._2200",
+      "text": "This computer is used in [url=gb:Infections#PanD.E.M.I.C_2200]virology[/url] to work with viruses.",
+      "aliases": []
+    },
+    {
+      "heading": "Engineering",
+      "level": 1,
+      "anchor": "Engineering",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Solars Control",
+      "level": 4,
+      "anchor": "Solars_Control",
+      "text": "The Solars Control computer allows, when configured, manipulation of [url=gb:Solars]solar panels[/url] to track the local star that is nearby.",
+      "aliases": []
+    },
+    {
+      "heading": "Power Monitoring Console",
+      "level": 4,
+      "anchor": "Power_Monitoring_Console",
+      "text": "The Power Monitoring Console shows you the station's detected APC's, their current cell power charge, current powerload, and station's overall power output and power input (from the [url=gb:Engineering items#SMES_Cell]SMES's[/url]).",
+      "aliases": [
+        "Power Monitoring Console"
+      ]
+    },
+    {
+      "heading": "Station/Atmospheric Alert Console",
+      "level": 4,
+      "anchor": "Station/Atmospheric_Alert_Console",
+      "text": "The Station Alert Console shows you the power-problem-areas on the station. It shows a power-alarm where the [url=gb:Engineering items#APC]APC[/url] doesn't have enough cell-charge.\nThe Atmospheric Alert Console shows you where the [url=gb:Atmospherics]atmospheric alerts[/url] are located on the station.",
+      "aliases": [
+        "Atmospheric Alert Console",
+        "Station Alert Console"
+      ]
+    },
+    {
+      "heading": "Tank Monitor/Distribution and Waste Monitor/Gas Supply Control",
+      "level": 4,
+      "anchor": "Tank_Monitor/Distribution_and_Waste_Monitor/Gas_Supply_Control",
+      "text": "Tank Monitor shows the pressures inside each tanks (the huge things in outer space right outside [url=gb:Atmospherics]Atmospherics[/url].\nDistribution and Waste Monitor shows more in-depth information about the Mixed In Tank's status and the Distribution and Waste Loops.\nGas Supply Controls are located near the atmos tanks, one for each, and control the input and output pressure of those tanks, while also showing pressure and temperature information.",
+      "aliases": []
+    },
+    {
+      "heading": "Toxins Mixing Air Control",
+      "level": 4,
+      "anchor": "Toxins_Mixing_Air_Control",
+      "text": "This computer can be found in Science Toxins Lab. It monitors the pressure and temperature inside the toxins mixing chamber.",
+      "aliases": []
+    },
+    {
+      "heading": "Gas Turbine Control Computer",
+      "level": 4,
+      "anchor": "Gas_Turbine_Control_Computer",
+      "text": "Controls the power turbine.",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunications Monitoring Console",
+      "level": 4,
+      "anchor": "Telecommunications_Monitoring_Console",
+      "text": "Read-only access to Telecomms machine settings.",
+      "aliases": []
+    },
+    {
+      "heading": "Telecommunications Server Monitoring Console/Messaging Monitor Console",
+      "level": 4,
+      "anchor": "Telecommunications_Server_Monitoring_Console/Messaging_Monitor_Console",
+      "text": "Access logs from the Telecoms Servers.",
+      "aliases": []
+    },
+    {
+      "heading": "Research",
+      "level": 1,
+      "anchor": "Research",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Core R&D Console/Robotics R&D Console/R&D Server Controller",
+      "level": 4,
+      "anchor": "Core_R&D_Console/Robotics_R&D_Console/R&D_Server_Controller",
+      "text": "Core R&D Consoles and Robotics R&D Consoles let you do [url=gb:Guide to Research and Development]research[/url]. [s]Using a screwdriver on the circuit board lets you toggle \"Access protocols\", which can allow or disallow spending research points with it.[/s] They also control Protolathes, Circuit Printers and Destructive Analyzers, and are necessary to use an [url=gb:E.X.P.E.R.I-MENTOR]E.X.P.E.R.I-MENTOR[/url].\nThe R&D Server Controller can be used to read research logs or disable R&D Servers.",
+      "aliases": []
+    },
+    {
+      "heading": "Mech Bay Power Control Console",
+      "level": 4,
+      "anchor": "Mech_Bay_Power_Control_Console",
+      "text": "Controls the Mechbay Power Port (that recharges Mechs). Shows the amount of charge left in the mech.",
+      "aliases": []
+    },
+    {
+      "heading": "AI System Integrity Restorer",
+      "level": 4,
+      "anchor": "AI_System_Integrity_Restorer",
+      "text": "Used to restore a dead [url=gb:AI]AI[/url] back to life. Using the Research Director's Console, select the \"NT FRK\" program. Then, use the [url=gb:Research items#InteliCard]InteliCard[/url] to collect the dead AI and insert it into the computer, and activate the repair function.",
+      "aliases": [
+        "AI System Integrity Restorer"
+      ]
+    },
+    {
+      "heading": "Robotics Control",
+      "level": 4,
+      "anchor": "Robotics_Control",
+      "text": "This console allows you to remotely lock down those pesky [url=gb:Cyborg]borgs[/url] if they start acting up. It can also blow up drones remotely if they're being annoying.",
+      "aliases": [
+        "Robotics Control"
+      ]
+    },
+    {
+      "heading": "Exosuit Control",
+      "level": 4,
+      "anchor": "Exosuit_Control",
+      "text": "Used for tracking and locking down exosuits. Exosuits need to have a tracking beacon (built from Exosuit Fabricators) on them to appear on this console. EMPing mechs with this will destroy the tracking beacon.",
+      "aliases": [
+        "Exosuit Control"
+      ]
+    },
+    {
+      "heading": "DNA Scanner Console",
+      "level": 4,
+      "anchor": "DNA_Scanner_Console",
+      "text": "DNA Scanner Console uses radiation through a nearby DNA Scanner to [url=gb:Guide to genetics]manipulate the genes[/url] of a person inside. It has a Radiation Emitter Menu for manipulating and a Buffer Menu for saving the manipulated genes and/or making injectors out of them so they can be spread around.",
+      "aliases": []
+    },
+    {
+      "heading": "Slime Managment Console",
+      "level": 4,
+      "anchor": "Slime_Managment_Console",
+      "text": "Used to feed, watch, and manage slimes in [url=gb:Guide to xenobiology]xenobiology[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Security",
+      "level": 1,
+      "anchor": "Security",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Security Records Console",
+      "level": 4,
+      "anchor": "Security_Records_Console",
+      "text": "Security records computers keep a digital log of everything Security is keeping track of, plus a fingerprint database which is extremely useful for the Detective.\nWhile Security can edit the records to keep very specific data about criminal history, sentencing, parole hearings, and other information, mostly the records are used to keep track of who is set to arrest. Persons of interest will have their names brightly lit up on a red background, while people who are incarcerated or have been released will have other colors as well. Anyone who can get into the record system can freely edit it once it is unlocked, and can set anyone else to arrest without needing a [url=gb:Security items#Security_HUD]Security HUD[/url].",
+      "aliases": [
+        "Security Records",
+        "Security Records Console"
+      ]
+    },
+    {
+      "heading": "Security Cameras",
+      "level": 4,
+      "anchor": "Security_Cameras",
+      "text": "This console allows you to access all of the station's camera feeds, and switch into any camera that is connected. They are found strictly in areas with security-only access.",
+      "aliases": [
+        "Security Cameras"
+      ]
+    },
+    {
+      "heading": "Prisoner Management Console/Labor Camp Teleporter Console",
+      "level": 4,
+      "anchor": "Prisoner_Management_Console/Labor_Camp_Teleporter_Console",
+      "text": "For locating persons implanted with a tracking implant. Shows location and an option to send a message straight into their minds. It is also used to give [url=gb:Identification Card]Prisoner IDs[/url] goals in the [url=gb:Labor Camp]Labor Camp[/url], to buy their freedom. You can also use it to track the amount of points the prisoner has collected.",
+      "aliases": []
+    },
+    {
+      "heading": "Prisoner Shuttle Console/Labor Shuttle Console",
+      "level": 4,
+      "anchor": "Prisoner_Shuttle_Console/Labor_Shuttle_Console",
+      "text": "Controls the Prisoner Shuttle.",
+      "aliases": []
+    },
+    {
+      "heading": "Advanced Camera Console",
+      "level": 4,
+      "anchor": "Advanced_Camera_Console",
+      "text": "Lets the user's view float freely where there are cameras. Usually available to certain antagonist bases, but the board can be printed with the security techfab after researching illegal technology.",
+      "aliases": []
+    },
+    {
+      "heading": "Command",
+      "level": 1,
+      "anchor": "Command",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Communications Console",
+      "level": 4,
+      "anchor": "Communications_Console",
+      "text": "Or short Comms Console; can be found on the [url=gb:Bridge]Bridge[/url], and in the [url=gb:Captain%27s Quarters]Captain's Quarters[/url].\nThis is where [url=gb:Common Core:Common Core#Central_Command]CentCom[/url] sends every important announcement. Admin-sent CentCom reports will be printed here. You can look up the reports under: Received Messages.\nThis is also, where the emergency evacuation procedure is initiated or canceled that will call the [url=gb:Escape Shuttle]escape shuttle[/url] after a countdown, effectively ending the round. The Captain can also send transmissions to CentCom and change the security level of the station. Has GPS-signal when fully constructed.",
+      "aliases": [
+        "Communications Console"
+      ]
+    },
+    {
+      "heading": "Emergency Shuttle Console",
+      "level": 4,
+      "anchor": "Emergency_Shuttle_Console",
+      "text": "Controls the Emergency Shuttle. The Shuttle departure timer can be shortened to 10 seconds by [url=gb:Emag]emagging[/url] or using 3 Head ID on the console. Most [url=gb:Terminology#Antag]antagonists[/url] can hijack the shuttle by alt-clicking this console five times, even during flight.",
+      "aliases": []
+    },
+    {
+      "heading": "Identification Console",
+      "level": 4,
+      "anchor": "Identification_Console",
+      "text": "The Identification Console is a [url=gb:Modular Computers]modular computer[/url] with [b]Plexagon[/b] crew management programs preinstalled. It allows you to change all the properties of an [url=gb:Identification Card]ID Card[/url], provided you are a Head of Staff. You can change what rooms it has access too, what job it is, and what is the name on it. You may also open and close non-command positions for new crewmates to join as.\nWhile only the HoP and [url=gb:Captain]Captain[/url] has access all it's functions, the other heads can still use it to manage access to their departments, and demote their subordinates.\nInsert IDs by clicking it with ID in hand while not on Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. . Eject an ID with alt-click. You can also see the crew manifest and print it, which does not require any card.",
+      "aliases": [
+        "Identification Console"
+      ]
+    },
+    {
+      "heading": "Teleporter Control Console",
+      "level": 4,
+      "anchor": "Teleporter_Control_Console",
+      "text": "Locks the teleporting destination into any possible tracking beacon (or [url=gb:Security items#Tracking_Implant]tracking implant[/url]).",
+      "aliases": []
+    },
+    {
+      "heading": "AI Upload/Cyborg Upload",
+      "level": 4,
+      "anchor": "AI_Upload/Cyborg_Upload",
+      "text": "The AI Upload terminal allows you to upload laws to the AI, using [url=gb:AI modules]AI modules[/url]. It is located in the [url=gb:AI Upload]AI Upload[/url]. It has a GPS-signal when fully constructed.\nYou upload a law to an AI by first grabbing an AI module of the type you want. Some AI modules (such as Freeform) can be used in hand to get a prompt where you can modify details of the law before uploading it. Then click the [url=gb:Computers#AI_Upload/Cyborg_Upload]AI upload console[/url] with an empty hand to make it cycle targets between available [url=gb:AI]AI's[/url]. Lastly, click the [url=gb:Computers#AI_Upload/Cyborg_Upload]AI upload console[/url] with the AI module in your active hand to instantly upload the law.\nThe Cyborg Upload terminal allows you to modify the laws of any cyborg not linked to an AI. It is also located in the [url=gb:AI Upload]AI Upload[/url].",
+      "aliases": []
+    }
+  ]
+}

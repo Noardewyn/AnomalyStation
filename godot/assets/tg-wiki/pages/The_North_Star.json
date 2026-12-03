@@ -1,0 +1,20 @@
+{
+  "title": "The North Star",
+  "foot": "From the /tg/station wiki: \"The North Star\" (https://wiki.tgstation13.org/The_North_Star). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][b][url=gb:Maps]Maps[/url] on /tg/station[/b]\n[url=gb:Maps][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img][/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]In Use[/b][/cell][cell][url=gb:MetaStation]MetaStation[/url], DeltaStation, IceBoxStation, [url=gb:Tramstation]Tramstation[/url], KiloStation, NebulaStation, CatwalkStation[/cell][cell][/cell][cell][b]Outdated, removed, or not in rotation[/b][/cell][cell]Wawastation, AsteroidStation, BirdboatStation, BoxStation, PubbyStation, CereStation, Discstation, DonutStation, Dreamstation, EfficiencyStation, MiniStation, OmegaStation, Birdshot, The North Star, RuntimeStation[/cell][/table]\n[i][b]North Star's 1st Deck[/b] updated 2023-4-15. Click for full resolution.[/i]\n[i][b]North Star's 2nd Deck[/b] updated 2023-4-15. Click for full resolution.[/i]\n[i][b]North Star's 3rd Deck[/b] updated 2023-4-15. Click for full resolution.[/i]\n[i][b]North Star's 4th Deck[/b] updated 2023-4-15. Click for full resolution.[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "About",
+      "level": 2,
+      "anchor": "About",
+      "text": "[b]The North Star[/b] is a map initially made for the now-defunct /tg/station fork Starbloom. It would later be ported to /tg/station itself, test merged in December of 2022. Due to maptick issues, the PR was closed, to later be re-opened at the start of April 2023 once threaded maptick was introduced. After a 2 week process of tests and fixes, it would be merged on April 13th 2023. The map was ported by Cheshify, who served as the map lead on the original project, and was greatly assisted by Fikou, Blue-Berry, Zytolg, InfiniteGalaxies, Striders, Sylphet, Riggle, Soal, Andry, Critawakets, Deranging, and Pumpkin0.\nThe North Star is unique for being the tallest map on the /tg/station codebase, as well as being themed after a vessel, rather than a station. It's comprised of four decks, with many departments being on multiple levels.\n[ul]Deck 1 Contains: Arrivals, Departures, Engineering, Supply, Atmospherics\nDeck 2 Contains: Medbay, Science's entrance, Robotics, Virology, Genetics, half of the Library\nDeck 3 Contains: Most of Service, Dorms, Plenty of Recreation, A Full-Sized Theater, the other half of the Library.\nDeck 4 Contains: The HOP line, The Gateway, Security, the AI SAT, Permabrig, The Bridge, The Chapel[/ul]\n[b]Unique Features Include:[/b]\n[ul]Security lacks departmental offices, instead having an outpost on each deck.\nRobotics is separate from science, and has increased access to the AI SAT.\nMedbay has an Asylum for the psychologist's usage.\nMaintenance is labyrinthine and sprawling, with increased threat of falls, grilles, and floor traps.[/ul]\n[b]Further info[/b] about the North Star can be found in this thread on the /tg/station forums, with map error reports greatly appreciated.",
+      "aliases": []
+    }
+  ]
+}

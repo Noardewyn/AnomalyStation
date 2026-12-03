@@ -1,0 +1,312 @@
+{
+  "title": "Guide to Ordnance",
+  "foot": "From the /tg/station wiki: \"Guide to Ordnance\" (https://wiki.tgstation13.org/Guide_to_Ordnance). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Generic_rd.png[/img]\n\u00A0[/cell][cell][b]Research Director Robert Oppenheimer says:[/b]\n[i]\"Here, have this bomb. Just be aware that I'm not directly responsible for any foolish mass destruction that may or may not occur by it being used.\"[/i][/cell][/table]\n[b]Ordnance[/b] is a section of the Research and Development section of the station. There was a time when being in this place was basically a dead giveaway that you were a [url=gb:Traitor]bad guy[/url] but with the advent of [url=gb:Guide to Research and Development]Research[/url] bombs, this is no longer the case.* Instead, being a robust bomb-maker will get you praise and laudation as the crew realizes you used all the bombmix to complete difficult research experiments and get a lot of credits for the department's research budget rather than using it to turn the Station into a crater-ridden deathtrap! Hooray Science!",
+      "aliases": [
+        "Bombs",
+        "Doppler array",
+        "Guide to toxins",
+        "Suicide vest"
+      ]
+    },
+    {
+      "heading": "Tools of the trade",
+      "level": 1,
+      "anchor": "Tools_of_the_trade",
+      "text": "There are a few items that you will need to grab or at least keep track of.",
+      "aliases": []
+    },
+    {
+      "heading": "Items",
+      "level": 3,
+      "anchor": "Items",
+      "text": "[img width=300 height=142]res://assets/tg-wiki/images/Toxins_meta_roundstart.webp[/img]\n[i]Ordnance is located within the [url=gb:Research Division]Research Division[/url] and is the home of bomb construction with the lab on the left, a passageway in the middle and the observation room on the right.[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Rapid Pipe Dispenser",
+      "level": 4,
+      "anchor": "Rapid_Pipe_Dispenser",
+      "text": "The rapid pipe dispenser can be found in the ordnance lab. You will need it to retool the pipe setup.",
+      "aliases": []
+    },
+    {
+      "heading": "Analyzer",
+      "level": 4,
+      "anchor": "Analyzer",
+      "text": "The analyzer will tell you what is going on with canisters, pipes, the environment, simply [b]Left Click[/b] with it on your hand on things to examine them and [b]Press Z[/b] or [b]Click the analyzer itself[/b] to examine the air around you. [b]Right click[/b] the analyzer icon to open the gas and reaction reference.",
+      "aliases": []
+    },
+    {
+      "heading": "Tablets or Modular Computer",
+      "level": 4,
+      "anchor": "Tablets_or_Modular_Computer",
+      "text": "We will need them to publish papers and read up on the experiments we are about to do. Make sure you have one nearby.",
+      "aliases": []
+    },
+    {
+      "heading": "Holofans",
+      "level": 4,
+      "anchor": "Holofans",
+      "text": "Some stations start with the luxury of having the [url=gb:Atmospherics items#ATMOS_holofan_projector]Atmos Holofan[/url] in the ordnance lab. You can use it to retool the freezer chamber if you want. Simply [b]Click on a tile[/b] with it in-hand to generate a barrier that will let you go through but not air and heat.",
+      "aliases": []
+    },
+    {
+      "heading": "Tools",
+      "level": 4,
+      "anchor": "Tools",
+      "text": "Pipes are reconfigured using tools, you might want to keep a [url=gb:General items#Mechanical_toolbox]toolbox[/url] nearby or have the tools inside your backpack by [b]Click-dragging[/b] the toolbox into your backpack. In particular you will use the [img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img] wrench the most to unwrench and fasten pipes.",
+      "aliases": []
+    },
+    {
+      "heading": "Tanks",
+      "level": 4,
+      "anchor": "Tanks",
+      "text": "In ordnance, tanks are the objects that actually produce explosions from being overpressurized. However, you cannot overpressurize a tank easily by pumping them with regular pumps, which is where ordnance comes in.",
+      "aliases": []
+    },
+    {
+      "heading": "TTV",
+      "level": 4,
+      "anchor": "TTV",
+      "text": "The TTV allows you to combine the contents of two tanks together. This will be the thing you need to make large bombs.",
+      "aliases": []
+    },
+    {
+      "heading": "Machineries",
+      "level": 3,
+      "anchor": "Machineries",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Tank Compressor",
+      "level": 4,
+      "anchor": "Tank_Compressor",
+      "text": "The gas compressor is where you do the Gas shell experiments. They, unlike regular blue pumps, don't have a pressure limit and will allow you to overpressurize a tank very easily.",
+      "aliases": []
+    },
+    {
+      "heading": "Anomaly Refinery",
+      "level": 4,
+      "anchor": "Anomaly_Refinery",
+      "text": "Anomaly refinery allows you to insert Tank Transfer Valves into them to compress Anomaly Cores. They are also equipped with a simulation feature for you to test out bombs without actually losing them, NT won't accept that data though for some reason...",
+      "aliases": []
+    },
+    {
+      "heading": "Doppler Array",
+      "level": 4,
+      "anchor": "Doppler_Array",
+      "text": "The doppler array is a directional device that allows the recording of real explosions. If those explosions happen to be caused by tanks, they can provide insight on the possible causes.",
+      "aliases": []
+    },
+    {
+      "heading": "Additional Machineries",
+      "level": 4,
+      "anchor": "Additional_Machineries",
+      "text": "[url=gb:Atmospherics items#Portable_Scrubber]Portable scrubbers[/url] and [url=gb:Atmospherics items#Portable_Pump]portable pumps[/url] are often used to clean or fill a tank.\n[url=gb:Atmospherics items#Freezer]Thermomachines[/url] are also used very often to cool down or heat up a gas.\nLastly, [url=gb:Atmospherics items#Canister]canisters[/url] store gas and will also be used to contain exotic or very hot gas.",
+      "aliases": []
+    },
+    {
+      "heading": "Papers and You",
+      "level": 1,
+      "anchor": "Papers_and_You",
+      "text": "To complete experiments, as well as to acquire funding and scientific cooperation, you require the NT Frontier application. This can be downloaded on your department's civilian console, or a device like a laptop or tablet[img width=32 height=32]res://assets/tg-wiki/images/Tablet.png[/img].\nTo do this, you need to:\n[ol type=1]Grab your ID [img width=32 height=32]res://assets/tg-wiki/images/Id_regular.png[/img] and insert them into a tablet or a modular computer.\nOpen the [b]NT Software Hub[/b] application and look for the program [b]NT Frontier[/b]. It is in the [b]Science[/b] tab if you didn't find it. Press download and wait for it to finish.[/ol]\nThe application will helpfully list all available experiments as well as their tier requirements. Do note that for experiments which unlock research nodes upon completion, it is not required to reach the maximum tier. However, you should endeavor to do so, as you will otherwise earn less funding and cooperation. Do note that you can only publish one paper per experiment and tier. So, you cannot re-do the same tier later on to gain more rewards if you publish a worse result early.",
+      "aliases": []
+    },
+    {
+      "heading": "Using disks",
+      "level": 3,
+      "anchor": "Using_disks",
+      "text": "In order to publish papers, the relevant file must be on your phone's internal storage. To do this you will need to:\n[ol type=1]Complete the appropriate experiment in the [img width=32 height=32]res://assets/tg-wiki/images/Tachyon_Doppler.png[/img] [b]Tachyon-Doppler Array[/b] or [img width=32 height=32]res://assets/tg-wiki/images/Tank_Compressor.png[/img] [b]Tank Gas Compressor[/b].\nGrab a [img width=32 height=32]res://assets/tg-wiki/images/Portable_Hard_Drive.png[/img][b]portable hard drive[/b] (data disk). These should by lying around near a computer or a doppler array.\nInsert the data disk into the Tachyon-Doppler Array or Tank Gas Compressor and print the experiment to the disk.\nStick the disk into your phone or computer and use the File Manager software to copy the file from the disk to the phone.[/ol]\nNow you will be able to select the experiment in NT Frontier and publish your paper!",
+      "aliases": []
+    },
+    {
+      "heading": "Scientific Cooperation",
+      "level": 3,
+      "anchor": "Scientific_Cooperation",
+      "text": "Other than funding, publishing papers earns scientific cooperation with the partner you select when publishing the papers. In the partner's overview tab, you can see your relations with each partner. Good relations allow you to purchase discounts on research nodes, which will however degrade the relations.",
+      "aliases": []
+    },
+    {
+      "heading": "Practical guide to Gaseous Synthesis",
+      "level": 1,
+      "anchor": "Practical_guide_to_Gaseous_Synthesis",
+      "text": "The station is in chaos, a cruel wizard has kidnapped the captain and holds them hostage. They will accept bombs as ransom, and you are the only scientist on deck. We got you covered!\nOrdnance is about making gas, either for bombs or for gas shells. You can read up on all the gas reactions in the game [url=gb:Guide to Atmospherics#The_Gases_and_Their_Functions]here[/url].\nIf you are just starting out, you are recommended to make [url=gb:Guide to Atmospherics#BZ]BZ[/url] first, then [url=gb:Guide to Atmospherics#Tritium]Tritium[/url], before moving on to the harder gases like [url=gb:Guide to Atmospherics#Hyper-Noblium]Hyper-Noblium[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "BZ Synthesis",
+      "level": 2,
+      "anchor": "BZ_Synthesis",
+      "text": "BZ requires N2O and Plasma in a low-pressure environment to produce. To use this, you can use the freezer chamber to both cool down the reactants (drives the pressure down) and to give a larger area for the reaction to occur (also drives the pressure down).\n[img width=300 height=419]res://assets/tg-wiki/images/BZ_Setup_Ordnance.webp[/img]\n[i]Metastation Ordnance[/i]\n[ol type=1]Wrench the [img width=32 height=32]res://assets/tg-wiki/images/Plasma_Canister.png[/img] plasma canister in to the first mixer port. Set the first mixer to 100% Side Node.\n[indent][b]Color Code:[/b] Red[/indent]\n[indent][b]Why:[/b] As stated above, one of the ingredients for BZ is Plasma. For the mixer, they are supposed to mix two inputs, but in this case, we do not need the oxygen at all so we can route all of the plasma in.[/indent]\nWrench the [img width=32 height=32]res://assets/tg-wiki/images/N2O_Canister.png[/img] N2O canister in to the second mixer port. Set the second mixer to 66.67% Main Node 33.33% Side Node.\n[indent][b]Color Code:[/b] Pink[/indent]\n[indent][b]Why:[/b] As stated above, one of the ingredients for BZ is N2O. The ratio is 66.67% to 33.33% to keep the input and consumption the same. Other ratios might cause gas buildup inside the chamber.[/indent]\nOpen the [img width=32 height=32]res://assets/tg-wiki/images/Dvalve.png[/img] valve connecting the Mix Line (yellow) with the Freezer line (purple)\n[indent][b]Color Code:[/b] Orange[/indent]\n[indent][b]Why:[/b] This will redirect our mixed gas to the freezer chamber.[/indent]\nWrench a [img width=32 height=32]res://assets/tg-wiki/images/Plasma_Canister.png[/img] plasma canister into the freezer port. Turn the [img width=32 height=32]res://assets/tg-wiki/images/Freezer.png[/img] thermomachine on and minimize the target temperature.\n[indent][b]Color Code:[/b] Blue[/indent]\n[indent][b]Why:[/b] The [img width=32 height=32]res://assets/tg-wiki/images/He_pipe.png[/img] heat exchangers on the freezer turf will need gas to start exchanging heat, Plasma is an exceptional coolant since it [url=gb:Guide to Atmospherics#Heat_Capacity]absorbs a lot of heat.[/url][/indent]\nOpen the [img width=32 height=32]res://assets/tg-wiki/images/AirAlarm.png[/img] air alarm and look for the scrubber inside the freezer chamber (match the id). Set it to expanded mode and to scrub BZ.\n[indent][b]Color Code:[/b] Brown[/indent]\n[indent][b]Why:[/b] This will allow us to collect the BZ as they are formed in the chamber.[/indent]\nWrench a [img width=32 height=32]res://assets/tg-wiki/images/Canister.png[/img] canister or a [img width=32 height=32]res://assets/tg-wiki/images/PortablePump.png[/img] portable pump in the output port\n[indent][b]Color Code:[/b] Light Blue[/indent]\n[indent][b]Why:[/b] The BZ collected by the chamber will be deposited to the canister or portable pump. The former is more readily available while the latter allows you to do gas shells very precisely.[/indent]\nLook for the [img width=32 height=32]res://assets/tg-wiki/images/Atmostankcontrol.png[/img] Chamber Monitor, navigate to the Freezer Chamber selection, and in this order: Lower the injector to 1 L/S, and turn it on.\n[indent][b]Color Code:[/b] Yellow,[/indent]\n[indent][b]Why:[/b] This will be the final step that allows our reactants to go inside the chamber. You might be able to optimize it even further by adjusting the input rate up and down as time passes. Aim for somewhere below 50 kPa.[/indent][/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Addendum",
+      "level": 3,
+      "anchor": "Addendum",
+      "text": "If you overpressurized the gas inside the freeze chamber, you might want to:\n[ol type=1]Disconnect the output canister.\nSet the scrubber to siphoning in the Air Alarm.\nTurn on the bypass volume pump.[/ol]\nThough this may not always work, such as when the input line is already at maximum pressure. You can then change the normal gas pump to a volume pump.",
+      "aliases": []
+    },
+    {
+      "heading": "Tritium Synthesis",
+      "level": 2,
+      "anchor": "Tritium_Synthesis",
+      "text": "Tritium is still relatively simple to grasp, but it is prone to failure which can render your workplace hazardous to work in. Don't lose hope if you fail, even experienced players make mistakes.\nThe production of tritium requires the combustion of plasma inside a heavily oxygenated environment. Tritium also combusts relatively rapidly with oxygen, which means you will need to upgrade the scrubber network to get sizable amounts of it. This guide will assume that you do not have the means to do that.\n[img width=300 height=419]res://assets/tg-wiki/images/Trit_Setup_Ordnance.webp[/img]\n[i]Metastation Ordnance[/i]\n[ol type=1]Set the [img width=32 height=32]res://assets/tg-wiki/images/Atmos_mixer.png[/img] first and second mixer to 100% Main Node.\n[indent][b]Color Code:[/b] Red[/indent]\n[indent][b]Why:[/b] We require oxygen in the chamber, this setting will fully pump the oxygen in.[/indent]\nOpen the [img width=32 height=32]res://assets/tg-wiki/images/Dvalve.png[/img] valve connecting the Mix Line (yellow) with the Burn Line (black)\n[indent][b]Color Code:[/b] Orange[/indent]\n[indent][b]Why:[/b] This will route the oxygen into the chamber.[/indent]\nOpen the [img width=32 height=32]res://assets/tg-wiki/images/AirAlarm.png[/img] air alarm and look for the scrubber inside the burn chamber. Set it to expanded mode and to scrub only Tritium.\n[indent][b]Color Code:[/b] Brown[/indent]\n[indent][b]Why:[/b] The first one will allow us to clear the yellow/black line quicker, while the second one will let less tritium burn.[/indent]\nClick the [img width=32 height=32]res://assets/tg-wiki/images/Airlock_Control_Panel.png[/img] chamber control panel, and open the interior airlock. Wait for it to cycle. Then enter the outer part of the chamber and maximize the [img width=32 height=32]res://assets/tg-wiki/images/Ppump.png[/img] pump leading in and pump leading out.\n[indent][b]Color Code:[/b] Beige[/indent]\n[indent][b]Why:[/b] Maximizing the first pump will allow tritium to be produced more quickly, while the second one will let less tritium burn.[/indent]\nOpen the [img width=32 height=32]res://assets/tg-wiki/images/Atmostankcontrol.png[/img] Atmos Monitor, switch the chamber to the Burn Chamber if it isn't already set. turn on the injector and maximize it. Oxygen should be showing up in the sensor.\n[indent][b]Color Code:[/b] Yellow[/indent]\n[indent][b]Why:[/b] The black line is where our oxygen is currently residing, but the injector starts off. So we need to turn it on first.[/indent]\nHead back down to the Oxygen Stationary Tanks, use your analyzer on them and turn the first mixer off (Ctrl-Click) once you are satisfied with how much oxygen is in the chamber.\n[indent][b]Color Code:[/b] Red[/indent]\n[indent][b]Why:[/b] However, much gas you leave in the tanks is completely optional. Keeping a reserve of around 2-3k (around 1-2 canisters) might be a good idea in case you decided to pursue another experiment that needs oxygen.[/indent]\nWait for the black and yellow line to empty out and turn the injector off with the [img width=32 height=32]res://assets/tg-wiki/images/Atmostankcontrol.png[/img] Atmos Monitor. The monitor should read around 1-2k moles of oxygen.\n[indent][b]Color Code:[/b] Yellow[/indent]\n[indent][b]Why:[/b] We will need the plasma to be trickled in slowly, turning the injector off first will give us ample time to prepare the plasma.[/indent]\nWrench a [img width=32 height=32]res://assets/tg-wiki/images/Plasma_Canister.png[/img] plasma canister in to the first mixer side port. Set the Side Node to 100% and turn it on.\n[indent][b]Color Code:[/b] Pink[/indent]\n[indent][b]Why:[/b] We are now ready to route the plasma into the chamber. The black and yellow line should be filling up with unadulterated plasma.[/indent]\nActivate the burn button. Make sure you don't press the vent button.\n[indent][b]Color Code:[/b] Green[/indent]\n[indent][b]Why:[/b] This button will trigger the igniter in the chamber and allow the plasma to ignite.[/indent]\nHead back to the [img width=32 height=32]res://assets/tg-wiki/images/Atmostankcontrol.png[/img] Atmos Monitor and start trickling the plasma. Start with a small number, turn the injector on, and keep adding the rate slowly until the temperature is above 1.7k Kelvins. You are free to increase or decrease the rate afterwards.\n[indent][b]Color Code:[/b] Yellow[/indent]\n[indent][b]Why:[/b] Tritium is made when there are around 100x as much oxygen as plasma, we trickle the plasma slowly, so this ratio is maintained. We also aim for the temperature to be above 1.7k Kelvins because the oxygen consumption is most efficient at that temperature. Higher rates mean more tritium made per second, but it also means a higher burden on your cooling system.[/indent]\nIf all goes well, tritium should be made and collected by the scrubber. Go to the [img width=32 height=32]res://assets/tg-wiki/images/Freezer.png[/img] freezer and crank the temperature down. You should wait a bit and then wrench a [img width=32 height=32]res://assets/tg-wiki/images/Canister.png[/img] canister or a [img width=32 height=32]res://assets/tg-wiki/images/PortablePump.png[/img] portable pump to the output [img width=32 height=32]res://assets/tg-wiki/images/Atmos_Connector.png[/img] connector port when finished.\n[indent][b]Color Code:[/b] Light Blue[/indent]\n[indent][b]Why:[/b] The canister is withheld because wrenching it means a smaller volumetric share for the freezer. Rather than being (200L / Pipe volume), the gas that the freezer can cool directly becomes (200 L / (Pipe volume + Canister volume)). Read more on gas equalization [url=gb:Guide to Atmospherics#Pipeline_and_Pipenet_Theory]here[/url][/indent][/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Addendum",
+      "level": 3,
+      "anchor": "Addendum_2",
+      "text": "In most cases, you will [b]need[/b] to add more scrubbers to the chamber. You should do this before adding anything to the chamber. To do this simply:\n[ol type=1]Grab a firesuit and fire helmet from a [img width=32 height=32]res://assets/tg-wiki/images/Firesafetycloset.png[/img] Fire Closet, wear them.\nEquip and activate [img width=32 height=32]res://assets/tg-wiki/images/AirTank.png[/img] internals.\nUse the [img width=32 height=32]res://assets/tg-wiki/images/Airlock_Control_Panel.png[/img] door control and open the interior airlock. Wait for it to cycle and then enter it.\nOpen the exterior airlock by interfacing with the same console again.\nUnwrench either the scrubber line [img width=32 height=32]res://assets/tg-wiki/images/Ppump.png[/img] pump or pipe and replace them with a [img width=32 height=32]res://assets/tg-wiki/images/Manifold.png[/img] layer manifold of a suitable color.\nAdd four more [img width=32 height=32]res://assets/tg-wiki/images/Scrub.png[/img] scrubbers to the chamber. You will most likely need to do this in another layer, feel free to choose any.\nGo out by using the airlock panel once again. Wait for it to cycle.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Heat Mix Production",
+      "level": 2,
+      "anchor": "Heat_Mix_Production",
+      "text": "For reactionless explosions and tritium bombs, we will need a heat mixture. Thermomachine does the job but not very well.\n[img width=88 height=140]res://assets/tg-wiki/images/Gas_Mixer_Setup.png[/img]\n[i]Gas Mixer Setup[/i]\n[img width=44 height=142]res://assets/tg-wiki/images/Heat_Pump_Setup.png[/img]\n[i]Heat Pump Setup[/i]\nCollecting the results of a burn chamber is quicker more often than not, but is very time sensitive and tends to result in a mix with lower temperature than this method.\n[ol type=1]Prepare a gas mixer contraption as pictured.\n[indent][b]Why:[/b] We are preparing a burn canister for the heat.[/indent]\nWrench a [img width=32 height=32]res://assets/tg-wiki/images/Plasma_Canister.png[/img] plasma can on the main node.\n[indent][b]Why:[/b] A burn mix needs plasma as the fuel.[/indent]\nWrench an [img width=32 height=32]res://assets/tg-wiki/images/O2_Canister.png[/img] oxygen can on the side node.\n[indent][b]Why:[/b] And oxygen as the oxidizer.[/indent]\nWrench an empty [img width=32 height=32]res://assets/tg-wiki/images/Canister.png[/img] can on the output node.\n[indent][b]Why:[/b] We will heat the plasma and oxygen up inside a canister, so the heat is contained inside and not lost to environment like in chamber burns. Read more [url=gb:Guide to Atmospherics#Superconduction]here[/url][/indent]\nPump in a 60-40 mix of plasma - oxygen with the [img width=32 height=32]res://assets/tg-wiki/images/Atmos_mixer.png[/img] mixer. Main node to 60, side node to 40.\n[indent][b]Why:[/b] This is just [i]one[/i] recipe, feel free to experiment and use another one.[/indent]\nUnwrench and hook the resulting canister up to a [img width=32 height=32]res://assets/tg-wiki/images/Freezer.png[/img] thermomachine. Turn shielding on.\n[indent][b]Why:[/b] The heat will exceed the 10 K Kelvin limit allotted to canisters. Without shielding it will melt.[/indent]\nSet the thermomachine to maximum temperature and unwrench the canister once it exceeds the target temperature.\n[indent][b]Why:[/b] Get a higher temperature for better starting efficiency if you can, but anything above 100 Celcius works fine. Unwrenching is to ensure that the thermomachine doesn't end up cooling the burn canister.[/indent]\nPrepare a heat pump contraption as pictured.\n[indent][b]Why:[/b] Simple heat is not enough, we need to have the heat stored in a very dense format (plasma).[/indent]\nWrench a [img width=32 height=32]res://assets/tg-wiki/images/Plasma_Canister.png[/img] plasma canister to the output node, unwrench it.\n[indent][b]Why:[/b] A whole plasma canister is too much! We only need a few moles to fully fill a tank. Less plasma also means less heat capacity which means higher temperature.[/indent]\nWrench a new [img width=32 height=32]res://assets/tg-wiki/images/Canister.png[/img] canister at the output node. Turn shielding on.\n[indent][b]Why:[/b] This will allow us to only heat the moles left in the heat pump instead of the whole plasma canister. Shielding once again for temperature protection.[/indent]\nWrench the previous created burn canister into the input node of the temperature pump\n[indent][b]Why:[/b] We will transfer the heat from the burn can to the plasma.[/indent]\nTurn on the [img width=32 height=32]res://assets/tg-wiki/images/Temperature_Pump.png[/img] heat pump. Maximize it.\n[indent][b]Why:[/b] This will actually transfer the heat from the old canister to the new one, compacting the energy stored to a higher specific heat.[/indent]\nGrab a [img width=32 height=32]res://assets/tg-wiki/images/Plasma_tank.png[/img] tank from a [img width=32 height=32]res://assets/tg-wiki/images/Tank_Dispenser.png[/img] tank dispenser, empty it with a portable scrubber.\n[indent][b]Why:[/b] We will put the hot plasma into this tank so it can be attached to the [img width=32 height=32]res://assets/tg-wiki/images/Explosivebombthatgoesboom.png[/img] TTV. Best make sure its empty first so cold plasma doesn't equalize with the hot one, making an at best lukewarm tank.[/indent]\nInsert the tank into the canister, crank the pressure up, open the valve. In that order.\n[indent][b]Why:[/b] This will fill the tank with the necessary plasma. We are finally done.[/indent]\nDo a last check on the tank using an [img width=32 height=32]res://assets/tg-wiki/images/Analyzer.png[/img] analyzer. There should be a hot (20k Kelvins +) mixture of pure plasma in the tank, with the pressure reading 2533 kPa.\n[indent][b]Why:[/b] If you mess up, best know why and where exactly.[/indent][/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Gas Shells",
+      "level": 1,
+      "anchor": "Gas_Shells",
+      "text": "Before playing with bombs directly, you are recommended to try out gas shells first. They are far less punishing and final than a proper bomb test.\nTo do gas shell experiments, you will need to visit the [img width=32 height=32]res://assets/tg-wiki/images/Tank_Compressor.png[/img] tank compressor. The tank compressor in essence is an overgrown pump. It is mainly used to burst tanks with exotic contents inside, letting it spew into the collection chamber to be evaluated.\nThe tank will then either spring a leak or explode, both of which will be contained by the machine. In case of a leak, it's advised to wait for the tank to empty before removing it from the machine. In case of an explosion, all of the gas content will be outputted to the collection chamber.\nUpon a successful ejection or detonation, the collection chamber's gas data will be finalized and recorded into an experiment file. A printable experiment is then available to be printed into a data disk. Gas in the chamber will also be flushed into the output port.\nTo properly use this contraption, there are two course of action you can take:\n[ul]Overpressurize a tank with the experiment gas\n[ul]Pros: Very quick to do.\nCons: Difficult to clean the input port up, less control.[/ul]\nPrefill a tank with the experiment gas, overpressurize it with another gas in the compressor.\n[ul]Pros: Easier to clean the input port up, more control over the number of moles.\nCons: Takes a bit more time, requires a portable pump in most cases.[/ul][/ul]\nTo do the former, simply:\n[ol type=1]Prepare an empty (or default) tank from the [img width=32 height=32]res://assets/tg-wiki/images/Tank_Dispenser.png[/img] tank dispenser. Insert it into the [img width=32 height=32]res://assets/tg-wiki/images/Tank_Compressor.png[/img] tank compressor.\nWrench the [img width=32 height=32]res://assets/tg-wiki/images/PortablePump.png[/img] portable pump / [img width=32 height=32]res://assets/tg-wiki/images/Canister.png[/img] canister filled with the experiment gas (preferably cooled) to the input port (green pipe) [img width=32 height=32]res://assets/tg-wiki/images/Atmos_Connector.png[/img] connector of the tank compressor.\nMaximize the input rate and activate the compressor using the UI ([b]left click[/b] the machine)\nSet the [img width=32 height=32]res://assets/tg-wiki/images/Atmos_filter.png[/img] filter to filter only the experiment gas and turn it on.\nMove the original canister/pump with the experiment gas to the side node of the filter.[/ol]\nTo do the latter,\n[ol type=1]Prepare an empty (has to be empty) tank from the [img width=32 height=32]res://assets/tg-wiki/images/Tank_Dispenser.png[/img] tank dispenser. Empty it with the [img width=32 height=32]res://assets/tg-wiki/images/PortableScrubber.png[/img] portable scrubber.\nPrepare a [img width=32 height=32]res://assets/tg-wiki/images/PortablePump.png[/img] portable pump (canister is not recommended here) filled with the experiment gas (preferably cooled).\nPut the empty tank in the portable pump, pump until the mole number you want is reached.\n[indent][b]P = nRT/V[/b][/indent]\n[indent]n being the mole that you want (preferably the target mole in the NT Frontier), R being the ideal gas constant (8.31), T being the temperature of the portable pump, V being tank volume (70L), and P being the pressure that you want to set in the portable pump. Eyeballing this, however, is also perfectly fine.[/indent]\nInsert the filled tank into the tank compressor.\nGrab a canister of gas that doesn't react with the experiment gas from the gas storage ([img width=32 height=32]res://assets/tg-wiki/images/N2_Canister.png[/img] Nitrogen tends to be rather stable and thus is recommended).\nWrench the new canister into the input port, turn on the compressor and maximize it.\nSet the [img width=32 height=32]res://assets/tg-wiki/images/Atmos_filter.png[/img] filter to filter only the experiment gas and turn it on.\nMove the original pump with the experiment gas to the side node of the filter.[/ol]\n[b]Try and pay attention to the pressure at which tanks leaks or explodes, we might revisit this concept again later.[/b]\n[b]Available Experiments[/b]\n[table=2][cell][b]Experiment Name[/b][/cell][cell][b]Accepted By[/b][/cell][cell]Nitrous Oxide Gas Shells[/cell][cell]Medical Partner, Ghost Writing[/cell][cell]BZ Gas Shells[/cell][cell]Medical Partner, Ghost Writing[/cell][cell]Hyper-Noblium Gas Shells[/cell][cell]Physics Partner, Ghost Writing[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Making Research Bombs",
+      "level": 1,
+      "anchor": "Making_Research_Bombs",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/Explosivebombthatgoesboom.png[/img]\n[i]OH MY GOD JC A BOMB![/i]\nUseful knowledge: [url=gb:Guide to Atmospherics#Heat_Capacity]Heat capacity[/url], [url=gb:Guide to Atmospherics#Pressure]pressure[/url]\nA TTV does not explode on its own: it only connects two tanks. The tanks themselves explode.\nThe explosion depends entirely on how high the pressure is able to rise inside a tank before it destroys itself or leaks out. There are two main ways to do this:",
+      "aliases": []
+    },
+    {
+      "heading": "Reactionless Explosions",
+      "level": 2,
+      "anchor": "Reactionless_Explosions",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Principles",
+      "level": 3,
+      "anchor": "Principles",
+      "text": "Reactionless explosions are more often than not the easiest to produce. They work by letting a hot gas mixture heat up another gas mixture.\nIn order to do this effectively, we need to do two things:\n[ol type=1]Put as much energy as possible to the system.\n[indent]The more energy we can fit into the first tank, the bigger the explosion.[/indent]\nMake the resultant gas mixture extremely easy to heat up while packing as many moles as possible, I.E. low resultant specific heat capacity.\n[indent]The lower we can push the resultant gas mixture down, the bigger the explosion.[/indent][/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Execution",
+      "level": 3,
+      "anchor": "Execution",
+      "text": "We need a hot gas with high specific heat capacity, and a cold gas with low heat capacity. The former will give more energy, while the latter will drive the resultant heat capacity down and allow more moles to be involved.\n[ul]The easiest gas to obtain with a reasonably high heat capacity is [img width=32 height=32]res://assets/tg-wiki/images/Plasma_Canister.png[/img] Plasma.\nThe easiest gas to obtain with a reasonably low heat capacity is [img width=32 height=32]res://assets/tg-wiki/images/N2_Canister.png[/img] Nitrogen or [img width=32 height=32]res://assets/tg-wiki/images/O2_Canister.png[/img] Oxygen. Though oxygen also burns with plasma, further adding to it's pressure. Read more on reaction explosions [url=gb:Guide to Ordnance#Reaction-Based_Explosions]here[/url][/ul]\nProcure both canisters and heat the plasma and cool the nitrogen/oxygen using a [img width=32 height=32]res://assets/tg-wiki/images/Freezer.png[/img] thermomachine. Simply wrench the canisters to the connector port and adjust the thermomachine directly.\nIf a thermomachine is not available. you may [b]relocate[/b] a thermomachine from the ordnance chambers or [b]build[/b] a new one.\n[ul]To do the former, [img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] [b]screwdriver[/b] the thermomachine, and [img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img] [b]right-click with a wrench[/b] to unwrench it. [b]Left-click with a wrench[/b] to rotate it if necessary.\nTo do the latter, build a machine frame, procure the circuit and necessary components, and build the thermomachine. Read more on construction [url=gb:Machines#Machine_Construction_Steps]here[/url][/ul]\nYou can flush a thermomachine's air contents by reconstructing it too!\nAfter you procured the thermomachine, connect a [img width=32 height=32]res://assets/tg-wiki/images/Atmos_Connector.png[/img] connector port to it's input node using a [img width=32 height=32]res://assets/tg-wiki/images/Rpd.png[/img] RPD.",
+      "aliases": []
+    },
+    {
+      "heading": "Reaction-Based Explosions",
+      "level": 2,
+      "anchor": "Reaction-Based_Explosions",
+      "text": "Another method to make explosions is to have exothermic reactions occur inside them. The reactions will drive the temperature up, which in turn drives the pressure up, causing an explosion.\nTo generate very big theoretical explosions, you will need reactions, especially the very energetic ones like Tritium Combustion and Hyper-Noblium Formation. Both requires tritium which you should already have, if you don't read [url=gb:Guide to Ordnance#Tritium_Synthesis]this[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Production of a Tritium Bomb",
+      "level": 3,
+      "anchor": "Production_of_a_Tritium_Bomb",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Principles",
+      "level": 4,
+      "anchor": "Principles_2",
+      "text": "Tritium combustion have several main properties. Upon the opening of a valve, the tanks will allow [b]exactly two[/b] reaction ticks before exploding. We also know that tritium combustion:\n[ol type=1]Needs to happen above 100 Celsius.\nNeeds 10 times the oxygen as tritium for the highest energetic burn.\nConsumes half as much oxygen than tritium burnt.\nBurns tritium at 5% of the oxygen each tick, up to half of the tritium per tick.\nFactor three and four means the number of oxygen burnt each tick 2.5% of the oxygen each tick, up to 25% of the oxygen each tick.[/ol]\nAll of these factors have led that a 12.85% tritium 87.15% oxygen mixture to be an efficient choice, due to the unique interaction between the reaction ticks and the properties of the tritium burn itself.\nIn essence, the 12.85% tritium 87.15% oxygen mixture which contains more than 6 times oxygen as Tritium, allowing the burn to happen twice near peak efficiency, with as high reaction rate as one can get.\nThe first tick will consume around a third of the tritium and five percent of the oxygen. Paving the way for the second tick to also be energetic.\nThe second tick will consume half of the remaining tritium, leaving a third of the initial tritium left. Letting us make the biggest, baddest bomb possible.\nA lower temperature for the tritium-oxygen mix means a higher reaction rate for the two ticks that are allotted to us, but also means a higher energy requirement to exceed the 100 Celsius threshold for the reaction to occur. Keep this in mind when you are upgrading your mix.",
+      "aliases": []
+    },
+    {
+      "heading": "Execution",
+      "level": 4,
+      "anchor": "Execution_2",
+      "text": "We want an 87.15% 12.85% mix of Oxygen and Tritium (in that order) in the payload tank.\nA very common temperature to aim for is 43 Kelvins at 2533 kPa, which requires a hot plasma mix of around 800 Kelvins to heat the resultant up to 373.15 Kelvins. A hotter plasma mix is very often desirable here, since hotter plasma means a lower resultant heat capacity, which means a larger temperature increase, which means a larger explosion.\nIf you wish to follow this recipe, for the cold tank simply:\n[ol type=1]Pump up to 325.5 kPa of 43.15 Kelvin tritium into a tank.\nPump up to 2533 kPa of 43.15 Kelvin oxygen into a tank.\nAnalyzer the resulting tank and make sure oxygen is above 65.52%[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Production of a Hyper-Nob Bomb",
+      "level": 3,
+      "anchor": "Production_of_a_Hyper-Nob_Bomb",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Principles",
+      "level": 4,
+      "anchor": "Principles_3",
+      "text": "Hyper-Nob bombs are made using their formation reaction, which when unmoderated by BZ releases a lot of energy. This formation involves [img width=32 height=32]res://assets/tg-wiki/images/N2_Canister.png[/img] Nitrogen and also [img width=32 height=32]res://assets/tg-wiki/images/Tritium.png[/img] Tritium.\nThere are a few notable properties about this reaction:\n[ol type=1]Can only occur below 15 Kelvins.\nConsumes nitrogen at twice the rate of tritium. Moderated by BZ but we will not include BZ in this mix at all so it's safe to ignore.\nThe consumption rate for Nitrogen is equal to 10% of the pooled Nitrogen + Tritium mole count. Tritium consumption is half of this.[/ol]\nSince this reaction occurs on very low temperatures and is incredibly exothermic, [b]it will only happen on one tick[/b]. This means we will need to make the first tick occur with as much reaction rate as we can.\nIf we pay attention to how the reaction rate works with the mole consumption, we can see that we will not need to fill the payload with 50% Tritium as this is incredibly wasteful. It is possible to pad out the reaction with Nitrogen to drive the reaction rate high enough so that all of our tritium is consumed, netting us the most tritium-efficient Hyper-Nob burn possible.\nThis ratio works out to be 95-5 Nitrogen-Tritium. The burn will consume Nitrogen equal to 10% of the total mole count and more importantly Tritium equal to 5% of the total mole count, leaving us with a full Tritium consumption. Most of the Nitrogen will be left unreacted, but the station has an abundance of Nitrogen so it should be relatively easy to replenish it.",
+      "aliases": []
+    },
+    {
+      "heading": "Execution",
+      "level": 4,
+      "anchor": "Execution_3",
+      "text": "For this, we will need a significant amount of cooled [img width=32 height=32]res://assets/tg-wiki/images/N2_Canister.png[/img] Nitrogen and also [img width=32 height=32]res://assets/tg-wiki/images/Tritium.png[/img] Tritium.\nNitrogen is already available, so grab a canister from the gas storage and cool it down to below 15 Kelvins on an upgraded [img width=32 height=32]res://assets/tg-wiki/images/Freezer.png[/img] freezer (Tier 3 parts or better)\nTritium on the other hand needs to be made first, so read up on [url=gb:Guide to Ordnance#Tritium_Synthesis]Tritium Synthesis[/url] if you haven't. You will also need to cool it down to below 15 Kelvins using an upgraded freezer.\n[indent][b]Optional:[/b] A padding gas like [img width=32 height=32]res://assets/tg-wiki/images/CO2_Canister.png[/img] Carbon Dioxide or [img width=32 height=32]res://assets/tg-wiki/images/O2_Canister.png[/img] Oxygen can also be used to have more moles in the mix and thus more pressure once the bomb reacts, producing a bigger explosion. Just make sure they are also cooled to below 15 Kelvins or else they might make the resultant gas mixture too hot to react.[/indent]\nThe target mixture is 95-5 Nitrogen-Tritium, we cannot combine both of them inside a tank like in the tritium bomb cold mix, since they will start reacting and explode. So we need to put them in separate tanks. To do this simply:\n[ol type=1]Pump up to 2533 kPa of 13 Kelvin Nitrogen to a tank.\nPump up to 127 kPa of 13 Kelvin Tritium to another tank.\n(Optional) Brim the Tritium tank with 13 Kelvin Carbon Dioxide or Oxygen.\nAnalyzer both of the tanks and make sure both of them are below 15 Kelvins and the Nitrogen mole count is about 19 times the Tritium.[/ol]\n[b]Extra note:[/b] Unlike the tritium burn reaction, messing up the mole count and the ratio of this mixture is not as debilitating. Your bomb might still be able to explode even if you have a little too much Nitrogen or Tritium, as long as the temperature is below 15 Kelvins.",
+      "aliases": []
+    },
+    {
+      "heading": "Using Research Bombs",
+      "level": 1,
+      "anchor": "Using_Research_Bombs",
+      "text": "So, you made your mix and are here to test it? Great. Let's get you started.",
+      "aliases": []
+    },
+    {
+      "heading": "Guide to TTV Assembling",
+      "level": 2,
+      "anchor": "Guide_to_TTV_Assembling",
+      "text": "[b][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] Screwdriver your desired assembly to loosen it, and with it in hand hit the TTV. If you need to adjust it afterwards simply use the TTV in hand and press the gear button in the UI.[/b]\nThere are two primary methods for detonating bombs remotely and safely, namely the timer and the remote signaling device.\n[ol type=1]The [b]timer[/b] is self-explanatory. It will detonate the TTV after a certain time has passed. You can start the countdown by using the aforementioned gear button.\nThe [b]remote signaling device[/b] will open the valve once a signal with a matching frequency and code is sent. Attach one to your TTV, adjust the frequency and/or code, send the bomb to the satellite, and with another signaler send the matching combination.\n[indent]Some jokers like to randomly signal the default frequencies of these devices so before you attach one to a bomb, you'll want to change the frequency and/or code so that you don't get a nasty surprise.[/indent][/ol]\n[b]To attach the [img width=32 height=32]res://assets/tg-wiki/images/OxygenTank.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Plasma_tank.png[/img] tanks, hit the TTV with it in hand. If you need to detach it afterwards simply use the TTV in hand and press the eject button in the UI.[/b]\nIt might be a good idea to deal with the assemblies first before attaching the tanks to prevent accidental detonations.\nClick for a complete list of TTV assemblies.\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Timer.png[/img][/cell][cell][table=1][cell][b][url=gb:General items#Timer]Timer[/url][/b][/cell][/table][/cell][/table][/cell][/table]\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img][/cell][cell][table=1][cell][b][url=gb:General items#Proximity_Sensor]Proximity Sensor[/url][/b][/cell][/table][/cell][/table][/cell][/table]\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Signaler.png[/img][/cell][cell][table=1][cell][b]Remote Signaling Device[/b][/cell][/table][/cell][/table][/cell][/table]\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Voice_Analyzer.png[/img][/cell][cell][table=1][cell][b][url=gb:General items#Voice_Analyzer]Voice Analyzer[/url][/b][/cell][/table][/cell][/table][/cell][/table]\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Infared.png[/img][/cell][cell][table=1][cell][b][url=gb:General items#Infrared_Emitter]Infrared Emitter[/url][/b][/cell][/table][/cell][/table][/cell][/table]\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Mousetrap.png[/img][/cell][cell][table=1][cell][b][url=gb:General items#Mousetrap]Mousetrap[/url][/b][/cell][/table][/cell][/table][/cell][/table]\n[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Health_sensor.png[/img][/cell][cell][table=1][cell][b][url=gb:General items#Health_Sensor]Health Sensor[/url][/b][/cell][/table][/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Testing Your Bomb",
+      "level": 2,
+      "anchor": "Testing_Your_Bomb",
+      "text": "It is possible to test your bomb without actually losing it by fitting a finished bomb inside an [img width=32 height=32]res://assets/tg-wiki/images/Implosion_compressor.png[/img] anomaly refinery and using the [b]Run Simulations[/b] tab in that machine.\nIf you are new or unsure about a particular bomb mix, it is recommended to [b]always[/b] use an [img width=32 height=32]res://assets/tg-wiki/images/Analyzer.png[/img] analyzer on the cold and hot tanks before blowing them up. If you are asking for help from other people the information here will be crucial, and if you are already experienced you will immediately know why a bomb went dud.",
+      "aliases": []
+    },
+    {
+      "heading": "Doppler Array",
+      "level": 2,
+      "anchor": "Doppler_Array_2",
+      "text": "The doppler array is able to capture explosions directly in front of it (indicated by the red light). If the source of the explosion is a tank, it will provide possible causes. These causal data are used to publish papers.\nTo safely detonate a tank and capture it, you will need to head to the Ordnance Launch Site, put the TTV in the [img width=32 height=32]res://assets/tg-wiki/images/Mass_Driver.png[/img] Mass Driver chamber and interface with the [img width=32 height=32]res://assets/tg-wiki/images/Airlock_Control_Panel.png[/img] control button.\nIt might be useful to double check your doppler array to make sure it is on. [b]Explosions that occur when the doppler array is off will not be recorded and will be wasted![/b]\nYou can initiate a launch or open the door and test fire immediately for faster payload delivery. Once the TTV is in the bomb satellite and fully detonated (read the [url=gb:Guide to Ordnance#Guide_to_TTV_Assemblies]previous section[/url] for information on how to detonate your bomb), insert the[img width=32 height=32]res://assets/tg-wiki/images/Portable_Hard_Drive.png[/img]data disk into the doppler array and print it.\nThe requirement for the experiments can be read on NT Frontier, complete with available tiers and the target amount for them. Remember that the target amount only refers to the optimal explosion range for the experiment, not the minimum amount! If your range is too low from the target amount however, the experiment may not be published.\n[b]Available Experiments[/b]\n[table=4][cell][b]Experiment Name[/b][/cell][cell][b]Requirements[/b][/cell][cell][b]Other factors allowed[/b][/cell][cell][b]Accepted By[/b][/cell][cell]Low-Yield[/cell][cell]None[/cell][cell]Yes[/cell][cell]Mining Partner, Ghost Writing[/cell][cell]High-Yield[/cell][cell]Must be from a tank[/cell][cell]Yes[/cell][cell]Defense Partner, Ghost Writing[/cell][cell]Hydrogen Bomb[/cell][cell]Tritium Combustion and/or Hydrogen Combustion[/cell][cell]No[/cell][cell]Defense Partner, Ghost Writing[/cell][cell]Noblium Bomb[/cell][cell]Hyper-Noblium Condensation[/cell][cell]No[/cell][cell]Physics Partner, Ghost Writing[/cell][cell]Pressure Bomb[/cell][cell]Tank overpressurized before reaction[/cell][cell]No[/cell][cell]Defense Partner, Ghost Writing[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Anomaly Refining",
+      "level": 2,
+      "anchor": "Anomaly_Refining",
+      "text": "That funny-looking box in the ordnance launch room does more than just sit around. It's the main way of getting [url=gb:Random events#Anomalies]anomaly cores[/url].\n[b]What's an anomaly core?[/b]\n[img width=32 height=32]res://assets/tg-wiki/images/Flux_core.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Grav_core.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Anomaly_core.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Pyro_core.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Vortex_core.png[/img]\nAnomaly cores are essentially an item with the special property of being able to exist only in a very small number (currently eight) per type. They're used to give functionality to several high-end research items, and can be obtained in one of two ways:\n[ul]Defusing [url=gb:Random events#Anomalies]Anomalies[/url] with an [img width=32 height=32]res://assets/tg-wiki/images/Analyzer.png[/img] analyzer and [img width=32 height=32]res://assets/tg-wiki/images/Signaler.png[/img] signaler, or with an [img width=32 height=32]res://assets/tg-wiki/images/Anomaly_Neutralizer.png[/img] Anomaly Neutralizer[/ul]\n[ul]Buying raw cores from [url=gb:Cargo Bay]Cargo[/url] or using the random one's ordnance spawns with, and activating them in the Anomaly Refinery.[/ul]\nThe refinery will first take the raw core, then accept a TTV with two tanks attached. If the mixture of the two tanks would have provoked a blast that fulfills its requirements, the refinery will rock the station with an equivalent effect of the actual blast, and the raw core will be spit out as a proper, activated core. You'll also get your TTV back, likely with one of the tanks gone. It's that easy!\nRefining more cores will increase the needed blast radius, from 4 light tiles up to 20 light tiles, with increments of 2 per core.",
+      "aliases": []
+    },
+    {
+      "heading": "Final Warning",
+      "level": 1,
+      "anchor": "Final_Warning",
+      "text": "[b]Seriously, don't go and randomly set bombs on the station if you aren't a syndicate or otherwise an antagonistic character, you WILL get job-banned or even permabanned.[/b]\nIf you manage to accidentally blow up or burn down ordnance and maybe even the surrounding Research department once or twice as a beginner, don't panic and just explain what happened to the admins who will likely contact you. They're usually an understanding bunch and know that mistakes happen. [i]Just make sure to learn from them![/i]\nOn the other hand, if you DO know what you're doing, the potential damage you can cause to the station can be extreme and sometimes irreversible, very likely changing the course of the round. There are VERY few instances where you can use these bombs as a weapon while being a normal non-antagonist crew member, and even when faced with a situation where it could be used to save the station, use it only as a last resort.",
+      "aliases": []
+    },
+    {
+      "heading": "Don't Be This Guy",
+      "level": 2,
+      "anchor": "Don't_Be_This_Guy",
+      "text": "We call this one a Toxins Moment.\n[img width=288 height=194]res://assets/tg-wiki/images/Failed.webp[/img]\n[i]Well, shit.[/i]\nHey, at least you'll keep the [url=gb:Atmospheric Technician]Atmospheric Technicians[/url] busy for a bit.",
+      "aliases": []
+    }
+  ]
+}

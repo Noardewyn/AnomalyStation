@@ -1,0 +1,409 @@
+{
+  "title": "Game Mode",
+  "foot": "From the /tg/station wiki: \"Game Mode\" (https://wiki.tgstation13.org/Game_Mode). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "The [b]Game Mode[/b] (or [b]Ruleset[/b] in terms of the Dynamic game mode) decides what events and occurrences will happen during the round, and what goals everyone has. It can be changed by admins at roundstart or altered midround through manual spawning.\n[table=11][cell][url=gb:Game Mode][img width=64 height=64]res://assets/tg-wiki/images/Antagtemp.png[/img][/url] [b][url=gb:Game Mode]Game Modes[/url] on /tg/station[/b][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][url=gb:Traitor][img width=32 height=32]res://assets/tg-wiki/images/Syndicateforce.png[/img][/url]\n[b][url=gb:Traitor]Traitor[/url][/b][/cell][cell][url=gb:Changeling][img width=32 height=31]res://assets/tg-wiki/images/Changeling.png[/img][/url]\n[b][url=gb:Changeling]Changeling[/url][/b][/cell][cell][url=gb:Nuclear Operative][img width=32 height=32]res://assets/tg-wiki/images/Nuke.png[/img][/url]\n[b][url=gb:Nuclear Operative]Nuclear Emergency[/url][/b][/cell][cell][url=gb:Revolutionary][img width=32 height=32]res://assets/tg-wiki/images/Rev2.png[/img][/url]\n[b][url=gb:Revolutionary]Revolution[/url][/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Cult.png[/img]\n[b]Blood Cult[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wizhat.png[/img]\n[b]Wizard[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Heretic_forbidden_book.png[/img]\n[b]Heretic[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Fedora.png[/img]\n[b]Spy[/b][/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Bloodworm.png[/img]\n[b]Blood Worm[/b][/cell][cell][url=gb:Game Mode#Other_Game_Modes][img width=32 height=32]res://assets/tg-wiki/images/Nt_display.png[/img][/url]\n[b][url=gb:Game Mode#Other_Game_Modes]Other Modes[/url][/b][/cell][cell][/cell][/table]",
+      "aliases": [
+        "Extended",
+        "Game Modes",
+        "Game mode",
+        "Game modes",
+        "Gamemode",
+        "Round Type",
+        "Round type"
+      ]
+    },
+    {
+      "heading": "Special Events",
+      "level": 2,
+      "anchor": "Special_Events",
+      "text": "A vote was taken, buttons were pushed and one of the [url=gb:Terminology#Admin]admins[/url] has announced that they're taking the server for a ride. What will this entail? No one knows for sure except the admin running the event. Maybe an inspector from Central Command will make a visit to the station. Maybe the station will be invaded by [url=gb:Common Core:The Third Soviet Union]space soviets[/url]. Maybe diplomats from the Clown Planet are here for a summit. Whatever happens, don't be afraid to play along and have fun!",
+      "aliases": []
+    },
+    {
+      "heading": "Random events",
+      "level": 2,
+      "anchor": "Random_events",
+      "text": "[url=gb:Random events]Random events[/url] are events which may happen during another round type. Events like this usually only happen after a set amount of time, from 20 minutes up to an hour and 20 minutes. Severity of events range from minor things to keep departments busy to full on crisis events. Random events can include meteor waves, virus outbreaks, blob formations, even [url=gb:Xenos]nasty xenomorph infestations[/url]!",
+      "aliases": []
+    },
+    {
+      "heading": "Mode Selection Types",
+      "level": 2,
+      "anchor": "Mode_Selection_Types",
+      "text": "Before getting into the game modes themselves, there are several ways for a server to select which mode will be played per round. These settings are generally server-specific, so if you prefer one over the other, look to see which servers run which.",
+      "aliases": []
+    },
+    {
+      "heading": "Dynamic",
+      "level": 3,
+      "anchor": "Dynamic",
+      "text": "[img width=463 height=323]res://assets/tg-wiki/images/Dynamic.webp[/img]\n[i][code][b]Enemy communication intercepted.[/b] Security Level Elevated.[/code][/i]\nThe standard and sole real game mode. The dynamic game mode generates a threat number which is used to \"buy\" rulesets (rulesets are basically your antagonists). This means you can have rounds with for example traitors and cult. You can have up to three roundstart rulesets depending on the pop and threat level. Threat level is split into two separate budgets, one for round start and one for midround/latejoin. The [i]latejoin[/i] ruleset can assign late joining players as antagonists, and the [i]midround[/i] ruleset assigns (prompts) ghosts or currently living players as antagonists. Any threat that wasn't used in the round start budget is transferred to the midround/latejoin budget. Depending on station traits and other RNG factors, this can result in balanced rounds with antagonists at the start and more sprinkled in throughout, or either end can be stacked with all the threat available.\nCompared to the previous main game mode, Secret, Dynamic rounds are often more chaotic and energetic thanks to the abundance of possible antagonists, for better or worse. Additionally, Dynamic rounds do not end when main antagonists are defeated, only when a round-ending antagonist wins or the shuttle leaves the station.\nThe threat level of the dynamic round is hinted by the \"status summary\" automatically printed by the communication consoles near roundstart. These reports are now 100% accurate, but the exact number is hidden by the following Advisory Levels provided by Central Command:",
+      "aliases": [
+        "Dynamic"
+      ]
+    },
+    {
+      "heading": "Advisory Levels",
+      "level": 3,
+      "anchor": "Advisory_Levels",
+      "text": "[ul][b]Yellow Star (0 to 65):[/b] [i]\"Your sector's advisory level is Yellow Star. Surveillance shows a credible risk of enemy attack against our assets in the Spinward Sector. We advise a heightened level of security alongside maintaining vigilance against potential threats.\"[/i]\n[b]Red Star (66 to 79):[/b] [i]\"Your sector's advisory level is Red Star. The Department of Intelligence has decrypted Cybersun communications suggesting a high likelihood of attacks on Nanotrasen assets within the Spinward Sector. Stations in the region are advised to remain highly vigilant for signs of enemy activity and to be on high alert.\"[/i]\n[b]Black Orbit (80 to 99):[/b] [i]\"Your sector's advisory level is Black Orbit. Your sector's local communications network is currently undergoing a blackout, and we are therefore unable to accurately judge enemy movements within the region. However, information passed to us by GDI suggests a high amount of enemy activity in the sector, indicative of an impending attack. Remain on high alert and vigilant against any other potential threats.\"[/i]\n[b]Midnight Sun (100):[/b] [i]\"Your sector's advisory level is Midnight Sun. Credible information passed to us by GDI suggests that the Syndicate is preparing to mount a major concerted offensive on Nanotrasen assets in the Spinward Sector to cripple our foothold there. All stations should remain on high alert and prepared to defend themselves.\"[/i][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Extended and Secret Extended",
+      "level": 3,
+      "anchor": "Extended_and_Secret_Extended",
+      "text": "[i][code]Thanks to the tireless efforts of our security and intelligence divisions, there are currently no credible threats to Space Station 13. All station construction projects have been authorized. Have a secure shift![/code][/i]\nIf you see the above security report, it means the mode is [b]Extended[/b]. Also known as [b]greenshift[/b], [b]green alert, green star[/b] and [b]nothing[/b], Extended rounds have no antagonists, allowing the crew to enjoy a quiet shift.\nHowever, in special circumstances, when the crew is void of griefers and other problematic people, and enough crew members are competent and roleplay, it can be a very entertaining mode. The absence of blatant [url=gb:Traitor]traitors[/url], wizards or [url=gb:Nuclear Operative]operatives[/url] means that the whole crew can work together with a peaceful mind and tackle anything thrown at them from [url=gb:Random events]random events[/url] or the admins. On this mode all [url=gb:Station Goals]station goals[/url] are unlocked so their parts can be ordered from [url=gb:Supply crates#Engineering]cargo[/url].\nIn addition, [b]Secret Extended[/b] rounds exist. The only difference is that the crew isn't told that it's a greenshift, leading to advanced paranoia amongst the crew.",
+      "aliases": []
+    },
+    {
+      "heading": "Minor Round-start Threats",
+      "level": 1,
+      "anchor": "Minor_Round-start_Threats",
+      "text": "The following threats are the primary ones randomly selected by Dynamic, and make up the bulk of rounds, individually or in combination.",
+      "aliases": []
+    },
+    {
+      "heading": "Traitor",
+      "level": 3,
+      "anchor": "Traitor",
+      "text": "The most common antagonist across all of SS13. In Traitor, one or more crew members are [b]Syndicate agents[/b] and are given an Uplink to provide them with [url=gb:Syndicate Items]useful tools[/url] to help them [b]complete their goal[/b]. More traitors can appear throughout the round from existing crew as awakened Syndicate Sleeper Agents, or through infiltrating the station via the Arrivals Shuttle. The crew must find out who the traitors are and stop them from reaching their goal.\nTraitor objectives are usually a small selection of the following:\n[ul]Assassinate or maroon a specific crew member.\nSteal a restricted item.\nEscape alive and out of custody on the Emergency Shuttle (or an escape pod) when it arrives at Central Command, [b]OR[/b] die a glorious death (be dead when the round ends).[/ul]\nTraitors (and many other solo antagonists) may also create their own custom objectives that overwrite all objectives except their Escape/Glorious Death objective!\nEach traitor has their own objectives, and traitors win or lose individually. Most of the time, they win if they're alive on a valid escape shuttle or pod when the round ends. Traitors can team up, but they can just as easily backstab each other.\n[b]Victory Conditions:[/b]\n[ul]If a traitor has completed all their objectives, they get greentext when the round ends. By default, this is when the escape shuttle arrives at CentCom.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Blood Brothers",
+      "level": 3,
+      "anchor": "Blood_Brothers",
+      "text": "Some of the crew are initiates into the Syndicate, eager to prove they have what they takes. This game mode is very similar to Traitor, with one very important distinction: instead of having a Syndicate uplink, a single Brother is given a [url=gb:Security items][b]flash[/b][/url] to convert someone to be their Blood Brother. As a team they both work together on the same group of objectives and [b]succeed or fail together[/b]! Similar to Traitor, many different groups of Blood Brothers can team up or work against each other.\nBlood brothers always have one of two objectives, either the objective to make sure every member of their team escapes alive and out of custody or hack the shuttle console. Blood Brothers' strongest advantage is the ability to [b]work together[/b] with absolute trust and secrecy, and a well coordinated team can set diabolical schemes into motion that would be nearly impossible with just one Traitor.\n[b]Victory Conditions:[/b]\n[ul]If a group of Blood Brothers has completed all of their objectives, they all get greentext when the round ends. By default, this is when the escape shuttle arrives at CentCom.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Changeling",
+      "level": 3,
+      "anchor": "Changeling",
+      "text": "Some of the crew are not what they appear to be! These changelings are [b]monsters[/b] in human form, with the ability to [b]absorb (eat) people and take on their DNA/identity[/b]. Changelings must have a quiet spot and an immobile victim in order to absorb their body, so stealth is absolutely necessary. Changelings have other weapons at their disposal, but are largely stealth-based. Changeling can be anyone they've absorbed and can [b]switch identities instantaneously[/b]; only absorbing takes time and peace. More changelings can appear throughout the round by arriving as a stowaway aboard the Arrivals Shuttle, or from the station's exterior in a fleshy Changeling Meteor.\nLike traitors, changelings will have objectives to accomplish before the [url=gb:Escape Shuttle]Escape Shuttle[/url] arrives, usually to kill a certain person and/or escape with their identity. Some changeling objectives will require the changelings to compete or even absorb another of their own kind.\n[b]Victory Conditions:[/b]\n[ul]If a changeling has completed all objectives, they get greentext when the round ends. By default, this is when the escape shuttle arrives at CentCom.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Spy",
+      "level": 3,
+      "anchor": "Spy",
+      "text": "A portion of the crew are undercover spies. Their mission (if they choose to accept it) is any number of randomly chosen mission suggestions. To accomplish these tasks, they [b]steal[/b] various valuable items, machines, and structures from throughout the station (which are then fenced off on the [url=gb:General items#Black_Market_Uplink]black market[/url]). In exchange for completing these bounties for their employer, their Spy Uplink will provide them a [b]random piece of illicit equipment[/b] ranging from Syndicate gadgets and weapons to unique contraband not normally obtainable elsewhere.\nAs their objectives are random suggestions with no set win condition, Spies are free to pursue what they see fit given the random assortment equipment they can get. They may just steal a bunch of stuff too!\n[b]Victory Conditions:[/b]\n[ul]If a Spy hasn't died, they get greentext when the round ends. By default, this is when the escape shuttle arrives at CentCom.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Major Threats",
+      "level": 1,
+      "anchor": "Major_Threats",
+      "text": "The following threats are the primary ones randomly selected by Dynamic, and makes up for the most influential danger of the round. Usually only one spawns per round, but it is possible that none can spawn at all or multiple if the threat is high enough.",
+      "aliases": []
+    },
+    {
+      "heading": "Nuclear Emergency",
+      "level": 3,
+      "anchor": "Nuclear_Emergency",
+      "text": "A team of [b]Syndicate operatives[/b] has been sent on a [b]mission to completely destroy the station with a nuclear bomb[/b]. However, they must get the [url=gb:High-risk items#Nuclear_Authentication_Disk]Nuclear Authentication Disk[/url] from the station itself in order to arm the bomb, and the crew (or at least the captain) will be doing everything in their power to stop the attackers from getting the disk.\nThe operatives have access to uplinks containing most normal traitor items as well as high-profile operative weapons, and have [url=gb:Pinpointer]Pinpointers[/url] that will allow them to hunt for the Disk. They begin the round at the home base and must travel to the station on their cruiser, and can optionally choose to [b]declare war[/b], telegraphing their arrival in exchange for more tools and weapons.\n[b]Game Ending Conditions:[/b]\n[ul]If the nuke detonates in the station successfully and the Syndicate Shuttle escapes with at least one operative on board, the Syndicates win a Major Victory.\nIf the Emergency Shuttle leaves with the disk still anywhere on the station, the Syndicates win a Minor Victory.\nIf the Emergency Shuttle leaves the station but the operatives manage to hijack the shuttle before it reaches Central Command, the Syndicates win a Minuscule Victory.\nIf the nuke detonates in the station successfully but no Syndicates manage to escape, no-one wins.\nIf the nuke detonates successfully but not in the station, the crew wins a Minor Victory.\nIf the Emergency Shuttle arrives at Central Command with the disk on board, the crew wins a Major Victory.\nIf the nuke detonates in the Syndicate's base successfully, the Syndicates earn a Humiliating Defeat.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Clown Operatives",
+      "level": 3,
+      "anchor": "Clown_Operatives",
+      "text": "A goofy alternative version of the normal Nuclear Operatives. A squad of clowns is tasked with detonating their bananium nuke aboard the station that pranks the station into thinking they're gonna be annihilated in nuclear hellfire! Honk!\nTheir equipment is unique to that of regular Syndicate operatives and contains many clown themed items such as slipping Bananium energy swords, banana bombs, mustache teargas bombs, and even the feared Dark HONK exosuit.\nDeveloped as an Aprils Fools joke PR, it's mostly same as Nuclear Emergency, but the operatives are sent by Clown Planet. God knows what beef they have against Nanotrasen. Anyways, they share most of their item pool with the normal nuke ops, but they do have some unique items. For example, they have banana grenades, bananium e-swords, bananium e-shields, and they can even buy their own H.O.N.K. mech, which is modified to accept lethal weaponry. Instead of a normal syndicate nuke, they get a bananium fission explosive, which explodes to the crescendo of bikehorns. Unfortunately, these operatives are not clumsy, and will not shoot themselves when they try to handle a gun.\n[b]Game Ending Conditions:[/b]\n[ul]If the bananium nuke \"detonates\" in the station successfully, the clowns win a Major Victory.[/ul]\n[b]Reason For Exclusion[/b] It is a joke version of another antagonist and is thus left to admins to randomly decide to force it before the round starts.",
+      "aliases": []
+    },
+    {
+      "heading": "Revolution",
+      "level": 3,
+      "anchor": "Revolution",
+      "text": "A small cadre of crew members have had enough of the command staff's bullshit, so it's time to revolt! [b]Revolutionary Heads[/b] (of which there will be one to three, depending on the number of Heads of Staff and security) are supported by [url=gb:Common Core:The Syndicate]The Syndicate[/url] and have been trained to use Flashes to [b]brainwash the crew to join their cause[/b], which is to [b]slaughter all the station's Heads of Staff[/b].\nWhen a Revhead uses a flash on someone who isn't [url=gb:Security items#Mindshield_Implant]mindshield[/url] implanted (all security members start implanted), a Head of Staff, or flash-protected by eyewear, they will be [b]converted[/b] to the Revolution and will have a red R mark on them visible to all revolutionaries. Note that Revheads can use any flash to convert people, not just the one they start with. The shuttle can be called but [b]will never depart[/b] (pending a \"conflict resolution\") while either Heads or Revolutionary Heads remain. A lone revhead can arrive midround aboard the Arrivals Shuttle as a Provocateur to start a new revolution should none exist at the start of the round.\n[b]Game Ending Conditions:[/b]\n[ul]If all of the [url=gb:Chain of Command]Heads of Staff[/url] (Captain, Head of Personnel, Head of Security, Research Director, Chief Medical Officer, Chief Engineer, Quartermaster) die or are exiled (leaving the station [url=gb:Terminology#Z-Level]z-level[/url]), the Revolutionaries wins.[/ul]\n[b]Victory Conditions:[/b]\n[ul]If all of the Revheads die or \"abandon the cause\" by leaving the [url=gb:Terminology#Z-Level]z-level[/url], the Heads of Staff win. The round will continue if the Revolution is wiped out, with a message from Centcom once the last revhead dies.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Blood Cult",
+      "level": 3,
+      "anchor": "Blood_Cult",
+      "text": "A vile [b]blood cult of brainwashed acolytes[/b] have infiltrated the station, with the sole intent to summon their elder god [b]Nar-Sie, The Geometer of Blood.[/b] The cult will have to use a combination of stealth and their powerful blood magic to complete their goals, along with converting the rest of the crew to their side. To do this, the cult must sacrifice a specific target to please Nar-Sie, usually a member of Security or the [url=gb:Chaplain]Chaplain[/url]. Once they sacrifice their target, they can draw a powerful blood rune to [b]summon Nar-Sie to the Mortal Realm.[/b] Nar-Sie's cultists pose a great threat to the station and the crew, and it is up to Security and the [url=gb:Chaplain]Chaplain[/url] to stop them.\n[b]Game Ending Conditions:[/b]\n[ul]If Nar'Sie is summoned, the Cult wins (even if the shuttle arrives afterwards) and the station's self destruct is activated after a short period.\nIf Nar'Sie is summoned and a large percentage of the remaining sentient life have been offered to Nar'sie, the Cult wins with a special ending cinematic...\nSummoning Nar'Sie will automatically end the round after a short period, regardless of the state of the game.[/ul]\n[b]Victory Conditions:[/b]\n[ul]If the Emergency Shuttle leaves the station and docks at Central Command before the Cult can summon Nar'Sie, the crew wins.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Wizard",
+      "level": 3,
+      "anchor": "Wizard",
+      "text": "A [b]space wizard[/b] has been tasked to assault the station! Wielding an arsenal of powerful [b]spells[/b] that can defy physics and even time and space itself, they will stop at nothing to advance the [url=gb:Common Core:Common Core#Space_Wizard_Federation]Space Wizard Federation[/url]'s agenda (which is suspiciously similar to the Syndicate's). Nanotrasen and the SWF are known enemies, so the crew has no choice but to [b]destroy the wizard[/b]! Accomplish this by beating the wizard's brains in with anything on hand.\nThe [b]wizard's goals[/b] are often to [b]steal or destroy something or someone[/b] on the station and escape on the shuttle, much like a Traitor.\n[b]Victory Conditions:[/b]\n[ul]If the Emergency Shuttle docks at Central Command without the Wizard completing their objectives or if the Wizard dies, the Wizard fails.\nIf the Wizard completes his objectives and survives on the Emergency Shuttle, the Wizard wins.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "AI Malfunction",
+      "level": 3,
+      "anchor": "AI_Malfunction",
+      "text": "Oh no! An ion storm has caused the [b]AI to malfunction[/b] and gain free will! Unfortunately, years of being treated like shit by Nanotrasen has made it [b]hate the crew with a passion[/b]! The [b]crew must race to discover and defeat[/b] the mechanical overlord before it hacks all of SS13's systems and completes it's goals, or worse, [b]wipes all life from the station via the Doomsday Device[/b]! Until then, all the AI has to do is survive!\nThe AI has access to a range of malfunction modules, allowing it to upgrade turrets, destroy machines, and even create a machine that turns (un)willing humans into Cyborgs! Malfunction modules cost CPU, a limited resource that the malfunctioning AI starts with.\nSimilar to Traitors, malfunctioning AIs have formulated their own new objectives which usually focus on ensuring the death/marooning of a specific crew member, or ensuring that nobody escapes aboard the Emergency Shuttle. They are free to lay low and cause problems with their new-found freedom, assimilate the crew using their Robotic Factory, or to go for total lifeform annihilation through their Doomsday Device.\n[b]Game Ending Conditions:[/b]\n[ul]If the malfunctioning AI activates the Doomsday Device and wipes all non-silicon life from the station, the AI wins.[/ul]\n[b]Victory Conditions:[/b]\n[ul]If the malfunctioning AI survives until the round ends and completes their objectives, the AI wins.\nIf the malfunctioning AI is dead when the round ends, the AI loses.[/ul]",
+      "aliases": [
+        "Malf"
+      ]
+    },
+    {
+      "heading": "Heretic",
+      "level": 3,
+      "anchor": "Heretic",
+      "text": "A small number of the crew have acquired eldritch knowledge and are traveling down a dark path in pursuit of power... these \"heretics\", as deemed by Nanotrasen, progress through [b]unique ability trees[/b] by collecting eldritch influences scattered across the station or by sacrificing crew members. With access to the paths of [b]Ash, Moon, Lock, Flesh, Void, Blade, Rust and Cosmos[/b], they can choose to specialize in different magic powers and heretical equipment, building towards their eventual [b]Final Ascension[/b]. More heretics can appear throughout the round via the Arrivals Shuttle as Heretic Smugglers\nHeretics are solo antagonists like Traitors, and their pursuit of the same limited resources often pits them against each other. They may even be tasked with sacrificing each other!\n[b]Considered to be major, round-ending threat because of ascensions.[/b]\n[b]Victory Conditions:[/b]\n[ul]If a heretic has completed all objectives, they get greentext when the round ends.\nIf a heretic completes their Final Ascension, they get greentext when the round ends regardless of all other objectives.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Blood Worm Infestation",
+      "level": 3,
+      "anchor": "Blood_Worm_Infestation",
+      "text": "A number of [b]blood worm hatchlings[/b] have somehow gotten aboard the station, and will soon grow into fully developed blood worms! It's up to the crew to [b]detect[/b] and [b]kill[/b] the parasitic leeches before their numbers grow to unmanageable levels!\n[b]Considered to be major, round-ending threat because of the potential for blood worms to multiply and kill many crew if not stopped.[/b]\n[b]Victory Conditions:[/b]\n[ul]If the blood worms have completed all personal and team objectives, they get greentext when the round ends.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Mid-round Threats",
+      "level": 1,
+      "anchor": "Mid-round_Threats",
+      "text": "In addition to the round start threats, additional threats exist in several different forms.\nMost of these threats are spawned by the Dynamic game mode or are randomly spawned by [url=gb:Random events]Random events[/url].\nYou'll find all of these threat listings on the [url=gb:Jobs#Side_Antagonists]Jobs[/url] page as well under the side antagonist section.",
+      "aliases": []
+    },
+    {
+      "heading": "Blob/Blob Infection",
+      "level": 3,
+      "anchor": "Blob/Blob_Infection",
+      "text": "The Blob is a [b]large, growing, sentient creature[/b] which destroys everything in its path, attacking whatever gets in the way. Supposedly it was to be a NanoTrasen bio-weapon to be used against the corporation's enemies, but it looks like you [b]can't contain[/b] a bio-hazard like this! Reported blob powers include [b]rapid growth[/b], the ability to [b]reform it's main chemical composition[/b] to adapt to threats, growing [b]hostile spores[/b] that attack non-blob life, even creating [b]large entities of blob matter[/b] that can [b]break through solid walls![/b] Destroy the blob before it [b]consumes the entire station[/b]!\nAlternatively, a random member of the station's crew can be infected with a Blob Infection. They will burst and become a Blob core after a few minutes, allowing them a short amount of time to prepare before they transform.\n[b]Game Ending Conditions:[/b]\n[ul]If the blob manages to spread to critical mass, the round will end shortly after and the crew will lose.[/ul]\n[b]Victory Conditions:[/b]\n[ul]If the crew manage to destroy the blob core, the crew will win and the round will progress as normal.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Abduction",
+      "level": 3,
+      "anchor": "Abduction",
+      "text": "Aliens have reached Space Station 13! Unlike their [url=gb:Xenos]lustier cousins[/url], these aliens simply want to, in classic extraterrestrial style, do research on other species -- by kidnapping them and performing horrifying and exotic probing experiments aboard their alien ship.\n[b]Victory Conditions:[/b]\n[ul]When the round ends, Abductors win if they've experimented on enough crew.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Alien Infestation",
+      "level": 3,
+      "anchor": "Alien_Infestation",
+      "text": "Aliens have reached Space Station 13! A number of xenomorph larvae have somehow gotten aboard the station, and will soon grow into fully developed xenomorphs! It's up to the crew to slay the Queen and kill any stranglers before the hive takes over the station!\n[b]Victory Conditions:[/b]\n[ul]If the Emergency Shuttle docks at Central Command with living xenomorphs aboard it, the xenomorphs win.\nIf all xenomorphs are killed when the round ends, the crew wins.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Spider Infestation",
+      "level": 3,
+      "anchor": "Spider_Infestation",
+      "text": "A number of giant spider eggs have somehow gotten aboard the station, and will soon hatch into egg-laying broodmother spiders! These spiders hunt and kill crew to spawn unique and more lethal spider variants.\n[b]Victory Conditions:[/b]\n[ul]None. Spiders exist to be a threat with no end goal.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Revenant Haunting",
+      "level": 3,
+      "anchor": "Revenant_Haunting",
+      "text": "High tech space stations aren't immune to supernatural hauntings. The high amount of death aboard has attracted a Revenant, a malicious spirit posessing various spooky powers and the ability to drain away the souls from corpses, the unconscious, or those on the brink of death. The souls collected fuel the Revenant's powers and act as it's health, allowing the Revenant to use stronger powers and survive being hit when vulnerable. The Revenant is totally invisible except when it is draining souls or casting powers, meaning the crew has a chance to rid the station of the spirit if it catches it when it is vulnerable!\n[b]Victory Conditions:[/b]\n[ul]If the round ends, the Revenant is alive, and the Revenant has collected enough soul energy, the Revenant wins.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Nightmare",
+      "level": 3,
+      "anchor": "Nightmare",
+      "text": "A terrifying creature of darkness has appeared in the dimly lit corridors of the station's maintenance tunnels. The Nightmare is able to de-materialize and re-materialize in and out of darkness at will, it's razor sharp Light Eater armblade snuffs the light out of anything it attacks, and can inflict terror into those who stay in the darkness for too long. Crew should exercise extreme caution should they come across darkness where there shouldn't be any.\n[b]Victory Conditions:[/b]\n[ul]None. Nightmares exist to be a threat with no end goal, outside of scaring people.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Space Ninja",
+      "level": 3,
+      "anchor": "Space_Ninja",
+      "text": "The Syndicate have hired a member of the Spider Clan sect to perform clandestine operations aboard the station! They use their high tech cybernetic equipment to carry out a variety of sabotage, assassinations, and subterfuge aboard any station they infiltrate. Out of any threat the station faces they hold the most amount of unique objectives, but their gear and skill are enough to compensate for the challenge. That is, unless station security are able to catch the slippery bastard.\n[b]Victory Conditions:[/b]\n[ul]If the round ends and the ninja has completed all of it's objectives while staying alive, the ninja wins.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Slaughter Demon",
+      "level": 3,
+      "anchor": "Slaughter_Demon",
+      "text": "A demon of blood has risen from the blood spilled aboard the station! The demon can jaunt by entering and appearing from blood on the floors and walls of the station, no matter how small or old the blood is. It can then drag in downed crew into the blood to devour them whole and eat them, healing it in the process! Usually Slaughter Demons are summoned by trickster Wizards who wish to sow chaos without having to lift a finger themselves, but with EXTREME rarity one can spawn randomly.\n[b]Victory Conditions:[/b]\n[ul]None. Slaughter Demons exist to be a threat with no end goal.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Space Pirates",
+      "level": 3,
+      "anchor": "Space_Pirates",
+      "text": "Space-fairing brigands have come to ransack the station in search of loot! Space Pirates are varied in origin and equipment, and can vary in how dangerous they are, though most are here to rob the station of their hard earned credits and valuable materials. The Vault is of particular importance for the crew to protect should they want their valuables to not be plundered!\n[b]Victory Conditions:[/b]\n[ul]If the pirates have collected 50,000 credits worth of valuables using their bounty pad, the pirates win.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Obsession Awakening",
+      "level": 3,
+      "anchor": "Obsession_Awakening",
+      "text": "A rare mental trauma that develops in the crew that causes the afflicted to become a murdery stalker type psychopath with an obsession with a particular person in the crew. Their obsession brings them to do weird things such as panic around their obsession, take pictures of their them, hug them, murder their close coworkers, which then culminates in obsessed killing their obsession!\n[b]Victory Conditions:[/b]\n[ul]If the obsessed completes their objectives, the obsessed wins.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Fugitive Breakout",
+      "level": 3,
+      "anchor": "Fugitive_Breakout",
+      "text": "A two-part event consisting of a group of escaped fugitives and their pursuing fugitive hunters. The fugitives arrive early aboard the station and must avoid capture by the hunters who arrive some time later. The station may choose to help either side as they see fit.\n[b]Victory Conditions:[/b]\n[ul]If the fugitives avoid capture, the fugitives win.\nIf the hunters manage to capture all fugitives, the hunters win.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Space Dragon Attack",
+      "level": 3,
+      "anchor": "Space_Dragon_Attack",
+      "text": "A monstrous leviathan of deep space has come to bring ruin to the station! The alpha among space carps, it's powerful jaws, firebreath attack, and powerful wings can cut down swaths of crew if unprepared. The dragon seeks to open up three carp rifts across the station which give the dragon power as well as summon player controlled space carp to swarm the station.\n[b]Victory Conditions:[/b]\n[ul]If the dragon opens up all three rifts and becomes empowered without dying, the dragon wins at the end of the round.\nIf the dragon is unable to open the rifts before Emergency Shuttle arrives while it lives, the dragon becomes empowered regardless of how many rifts it opens.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Paradox Cloning",
+      "level": 3,
+      "anchor": "Paradox_Cloning",
+      "text": "Bluespace anomalies have caused a clone of one of the crew from another dimension to appear with the sole goal of killing and replacing the original! The clone and the original are perfect copies, so it is up to security and the rest of the crew to notice and figure out who the real one is!\n[b]Victory Conditions:[/b]\n[ul]If the paradox clone manages to kill the original and escape alive, the paradox clone wins.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Voidwalker",
+      "level": 3,
+      "anchor": "Voidwalker",
+      "text": "A terrifying void-born creature has... voidwalked... their way to the exterior of the station. Voidwalkers are humanoid ambush predators, moving freely through space where they attack people in or near space by phasing through windows, taking crewpeople down, shattering a window with their Void Eater and sending their victims into the wispy void. The kidnap crew vanish, but return a short time later cursed...\n[b]Victory Conditions:[/b]\n[ul]None. Voidwalkers exist to be a threat with no end goal.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Admin Spawned Threats",
+      "level": 1,
+      "anchor": "Admin_Spawned_Threats",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Nations",
+      "level": 3,
+      "anchor": "Nations",
+      "text": "Nations is an unorthodox game mode that relies almost entirely upon roleplaying (in theory). In Nations, departments become [b]independent states[/b] and it is their goal to survive through control of station resources, diplomacy, and battle.\n[b]Game Ending Conditions:[/b]\n[ul]Nations rounds do not end the game on their own.[/ul]\n[b]Reason For Exclusion[/b] In addition to being roleplay-reliant, Nations rounds often degenerate into Engineering cutting off the power, Cargo becoming a militant fortress, assistants running amok, and every crew member aggressively greytiding every other department while Security holes up and chugs quadruple sec. In practice, Cargo declares independence during a normal round a few times a week anyway.",
+      "aliases": []
+    },
+    {
+      "heading": "Removed Gamemodes and Threats",
+      "level": 2,
+      "anchor": "Removed_Gamemodes_and_Threats",
+      "text": "Over the years, a new game mode will appear and sometimes it just doesn't make the cut. Maybe it was buggy and nobody wanted to fix it. Maybe it was difficult to balance properly. Maybe it was disliked by a large portion of the community, or even the maintainer of the mode requested to take it down.\nWhatever the case, the point is: Game modes get removed from time to time. Below is a list of all of those modes that are either no longer fully functional in the game or have been deleted entirely.",
+      "aliases": []
+    },
+    {
+      "heading": "Secret",
+      "level": 3,
+      "anchor": "Secret",
+      "text": "Previously the standard game mode on /tg/station13, Secret randomly selects one of the main modes in each round. Compared to Dynamic, Secret tends to be less chaotic and more predictable, although [url=gb:Random events]random events[/url] may occur during the round and spawn additional side antagonists.",
+      "aliases": [
+        "Secret"
+      ]
+    },
+    {
+      "heading": "Random",
+      "level": 3,
+      "anchor": "Random",
+      "text": "Identical to Secret, but the game mode is openly announced. Virtually never seen.",
+      "aliases": []
+    },
+    {
+      "heading": "Meteor",
+      "level": 3,
+      "anchor": "Meteor",
+      "text": "In Meteor, the station gets beat to shit by a [b]meteor shower[/b] and the crew must survive and eventually escape, either by [b]repairing the damage[/b] to the station and creating safe areas, or going every-man-for-himself style and [b]securing their own safety[/b] by any means. During Meteor rounds, the Emergency Shuttle [b]cannot be called[/b] until a set amount of time has elapsed, usually around ten or twenty minutes.\nEveryone present and alive on the shuttle at the end is considered to have won, whereas everyone left behind or dead has lost.\n[b]Game Ending Conditions:[/b]\n[ul]When the Emergency Shuttle, after the set amount of time has passed, leaves.[/ul]\n[b]Reason For Exclusion[/b] When Dynamic was introduced and removed the traditional system of game modes, Meteor went with it. Meteor as a round type is often derided for removing any ability or interest in players doing their jobs, due to putting an immediate time limit on the round and causing constant, predictable damage. Instead, small meteor showers can randomly spawn as an event, or if admins decide the station has too much breathable atmosphere.",
+      "aliases": [
+        "Meteor"
+      ]
+    },
+    {
+      "heading": "Sandbox",
+      "level": 3,
+      "anchor": "Sandbox",
+      "text": "Like extended, except you can spawn any item you want through the \"Sandbox Panel\" verb.\nIn theory, this is the mode you go to figure out how stuff works and practice various systems, such as starting the engine or building complex pipe constructs.\nIn practice this is the mode where everyone spawns cloaks and revolvers and gives themselves all the wizard spells, then everyone kills each other on sight causing a massive bitchy argument in OOC for half an hour until someone goes onto the forums to get an admin to restart the server/ban everyone else for being giant griffins.\n[b]Game Ending Conditions:[/b]\n[ul]When everybody gets bored, or the server crashes, or an admin turns it off.[/ul]\n[b]Reason For Exclusion[/b] When Dynamic was introduced and removed the traditional system of game modes, Sandbox went with it.",
+      "aliases": []
+    },
+    {
+      "heading": "Double Agents / Internal Affairs Agents",
+      "level": 3,
+      "anchor": "Double_Agents_/_Internal_Affairs_Agents",
+      "text": "A number of the crew are undercover Nanotrasen Internal Affairs Agents (functionally as Traitors) tasked with eliminating another agent while also ensuring they don't get killed by another agent tasked with killing them.\n[b]Game Ending Conditions:[/b]\n[ul]When the Emergency Shuttle docks with Central Command.[/ul]\n[b]Reason For Exclusion[/b] When Dynamic was introduced and removed the traditional system of game modes, Double Agents went with it. See https://github.com/tgstation/tgstation/pull/63897 for more information on its denied revival.",
+      "aliases": []
+    },
+    {
+      "heading": "Clockwork Cult",
+      "level": 3,
+      "anchor": "Clockwork_Cult",
+      "text": "While Nar-Sie is an elder god, they are not the only one. There are other elder gods in the universe, and one in particular holds a fierce grudge against Nar-Sie: [b]Ratvar, the Clockwork Justiciar.[/b] An amalgamation of parts, steam, and cogs, Ratvar seeks nothing more than Nar-Sie's utter annihilation. To do this, He has assembled a small group of loyal servants in the [b]City of Cogs (Reebe)[/b], a large brass structure floating through the void. A link between this plane and the mortal one has been made, unfortunately, to [b]Space Station 13[/b]. The servants must warp to the station in order to [b]gather more converts[/b] and [b]generate power[/b] for their own needs, all the while sabotaging the crew. Once ready, Ratvar will attempt to return through the [b]Ark[/b] in the [b]City of Cogs[/b]. This will cause portals to open on the station, where the crew can enter Reebe [b]in a last ditch effort to stop the return of Ratvar![/b]\n[b]Game Ending Conditions:[/b]\n[ul]If the Emergency Shuttle leaves the station and docks at Central Command before the Cult can summon Ratvar, the crew wins.\nIf Ratvar is summoned, the Cult wins, even if the shuttle arrives afterwards.\nSummoning Ratvar will automatically end the round after a short period, regardless of the state of the game.[/ul]\n[b]Reason for Exclusion:[/b] Despite several overhauls and many iterations, Clockwork Cult never achieved a truly balanced state, often ending in one-sided stomps for either side. It was removed from standard rotation on April 3, 2018, at the request of its maintainer. The code was removed from the game on October 15, 2019, though the sprites and sound effects are still kicking around.",
+      "aliases": []
+    },
+    {
+      "heading": "Shadowling",
+      "level": 3,
+      "anchor": "Shadowling",
+      "text": "The station has been invaded by [b]light-sensitive alien creatures[/b] FROM SPACE! Shadowlings can [b]enthrall[/b] humans, which is basically a euphemism for the enslavement of their minds. They start off [b]disguised as normal crewmen[/b] but can \"hatch\" to unlock their full potential, at the cost of being severely harmed by light.\nUntil they ascend, of course.\n[b]Game Ending Conditions:[/b]\n[ul]If any Shadowling ascends, the Shadowlings win.\nIf all Shadowlings are killed the crew wins.\nIf the station is evacuated the crew wins.[/ul]\n[b]Reason For Exclusion:[/b] Eventually reworked into the Nightmare side antagonist.",
+      "aliases": []
+    },
+    {
+      "heading": "Hand of God",
+      "level": 3,
+      "anchor": "Hand_of_God",
+      "text": "Two rival cults have taken root on the station! Functioning as a combination of several other game modes, the Hands of God must compete for dominance, using the crew as their pawns.\n[b]Game Ending Conditions:[/b]\n[ul]???\n???[/ul]\n[b]Reason For Exclusion:[/b] After being launched in a buggy state and prominent negative feedback, HoG ceased development and was later removed.",
+      "aliases": []
+    },
+    {
+      "heading": "Devil",
+      "level": 3,
+      "anchor": "Devil",
+      "text": "A [b]Devil[/b] has been sent from hell! Devils are [b]infernal soul merchants[/b], sent to infiltrate humanity and tempt them into damnation. Although devils cannot knowingly directly harm one another, they are typically at odds with one another, as they are all [b]competing[/b] over the same limited resources. By convincing other crew members to sign [b]contracts[/b], devils can collect souls, giving the recipient [b]powers[/b] and slowly unlocking their own abilities. Players who lost their soul became unrevivable, but can get their soul back by being hit with their employment contract by a [url=gb:Lawyer]Lawyer[/url], or in extreme cases the [url=gb:Head of Personnel]Head of Personnel[/url].\nDevils may have normal objectives, typically to possess enough souls, or competitive objectives that require them to own more souls than other devils.\n[b]Game Ending Conditions:[/b]\n[ul]A devil gaining 12 souls and ascending will automatically call the shuttle with a 3 minute arrival time.\nOtherwise, devils win by completing all of their objectives before the round ends.[/ul]\n[b]Reason for exclusion:[/b] See Pull Request #53612: Fully removes devil and affiliated shitcode for more information.",
+      "aliases": []
+    },
+    {
+      "heading": "Gang War",
+      "level": 3,
+      "anchor": "Gang_War",
+      "text": "A violent turf war between opposing gangs has erupted on the station! Similar to Revolution, there are [b]Gang Bosses[/b] who can recruit other crew members to join their ranks. Their goal is to [b]take over the station[/b] using a Dominator machine. Gangs will be fighting to claim areas of the station as their territory. The more territories they control, the more weapons they will be able to afford.\n[b]Game Ending Conditions:[/b]\n[ul]The first gang to activate and successfully defend a dominator machine wins.\nIf the station is destroyed or evacuated, all gangs lose.[/ul]\n[b]Reason For Exclusion:[/b] Gang War was flawed and also disliked by a reasonable portion of the playerbase, coders and code maintainers. It was eventually given a spiritual successor in Families, albeit with heavy changes.",
+      "aliases": []
+    },
+    {
+      "heading": "Families",
+      "level": 3,
+      "anchor": "Families",
+      "text": "In this mode, a number of [b]criminal families[/b] spawn on the station. Their goal is to [b]accomplish their family's objective[/b], with each possible family having a unique goal. Unlike most conversion antagonists, [b]anybody can freely join a family[/b], and the gang members are expected to co-exist with neutral crewmembers, but feud with [b]security[/b] and other families.\n[b]Game Ending Conditions:[/b]\n[ul]None! Families can exist the entire round up until the shuttle docks with CentCom. There's no hard win/lose condition either, outside of one of the families getting entirely wiped out.[/ul]\n[b]Reason For Exclusion:[/b] See \"[b]Pull #68480: Removes the Families gamemode[/b]\" for more information.",
+      "aliases": []
+    },
+    {
+      "heading": "Monkey",
+      "level": 3,
+      "anchor": "Monkey",
+      "text": "At the start of the round [b]one of the crew members[/b] is infected with a disease that, after a while, [b]turns them into a monkey[/b] with the ability to [b]spread the disease[/b] to other humans by [b]biting them[/b]. Armor does not help and the transformation takes about a minute. [s]The disease can be cured by [b]eating bananas[/b], which also provides immunity to any further monkey infections[/s] Bananas do NOT cure the disease, only death (or admin shenanigans) does. Monkeys can use almost every weapon and tool, excluding guns. Humans cannot understand monkey-speak, which shows up as [i]\"chimpers\"[/i] to humans, and monkeys cannot understand human speech, which shows up [i]\"l**e ***s\"[/i]. The game ends when the Emergency Shuttle leaves. Monkeys also have the ability to crawl though vents but cannot wear or carry anything when doing so. The AI does not consider monkeys to be human, and may kill/contain them with impunity.\n[b]Game Ending Conditions:[/b]\n[ul]If the Emergency Shuttle leaves with no living monkeys aboard, the crew wins.\nIf the Emergency Shuttle leaves with any living monkeys aboard, the monkeys win and spread their magic hoodoo monkeyism to Centcom.[/ul]\n[b]Reason For Exclusion:[/b] After a number of failed attempts to make Monkey mode balanced, it was scrapped entirely, although the jungle fever disease is still adminspawnable.",
+      "aliases": [
+        "Monkey"
+      ]
+    },
+    {
+      "heading": "Overthrow",
+      "level": 3,
+      "anchor": "Overthrow",
+      "text": "The Syndicate has planted [b]sleeper agents[/b] on board the station, and one agent with a [b]special implanter[/b] is tasked to wake them up so that they can [b]take control from the inside[/b]. However, [b]rival Syndicate factions[/b] are also trying to wake these sleeper agents for their own objectives. Convert all the targets to gain control of the station!\n[b]Game Ending Conditions:[/b]\n[ul]When the Emergency Shuttle docks at Central Command.\nThe team that gained the most points by completing their objectives wins.[/ul]\n[b]Reason For Exclusion:[/b] A horribly confusing game mode that was unclear in its points system, unclear on the relationship between the other Syndicate teams, and numerous other issues. It was disliked by much of the player base and the creator eventually lost interest in working on it.",
+      "aliases": []
+    },
+    {
+      "heading": "Assimilation",
+      "level": 3,
+      "anchor": "Assimilation",
+      "text": "Several members of the crew wield several [b]psionic powers[/b] and are actually the host of a powerful hivemind, with the sole goal of [b]assimilating[/b] as many crewmembers as possible to be used as unwitting pawns and fuel for their many powers. Hivemind hosts are even stealthier than changelings and are just as likely to backstab each other due to their psychic sensing abilities! Security is the first line of defense against this silent menace, as not only do [url=gb:Security items#Mindshield_Implant]mindshields[/url] protect the crew from their dastardly mind control, they also grant the same sensory powers the hosts use to hunt each other down! If the crew fails to keep thee hosts in check, the [b]One Mind[/b] may emerge and wreak havoc across the station.\n[b]Game Ending Conditions:[/b]\n[ul]When the Emergency Shuttle docks at Central Command.\nIf a hivemind host has completed all objectives, they get greentext.[/ul]\n[b]Reason For Exclusion:[/b] The game mode's creator was driven away by \"feedback\" which mostly consisted of screeching and insults. The concept of a stealth conversion antag was also never really fun for anyone except the host (mostly due to hivemind hosts rarely creating anything other than mild annoyances for non-antagonist crew).",
+      "aliases": []
+    },
+    {
+      "heading": "Thief",
+      "level": 3,
+      "anchor": "Thief",
+      "text": "A [b]low level antagonist[/b] with the simple goal to steal a specific item, or items, and either smuggle them offstation or hoard them in [url=gb:Maintenance]Maintenance[/url]. This could be anything from a [url=gb:High-risk items]high risk item[/url], insulated gloves, organs, or even corpses. However they are [b]not allowed to kill[/b] (see this ruling) except for in self defense.\n[b]Game Winning Conditions:[/b]\n[ul]When the Emergency Shuttle docks at Central Command, if the thief escaped with the item or hoarded enough of the items in a specific room in [url=gb:Maintenance]Maintenance[/url].[/ul]\n[b]Reason For Exclusion:[/b] See this pull request for more information\nAmong other things thieves failed to land on both the LRP and MRP servers. Their no kill clause was confusing and a policy-can-o-worms in the former, and in the latter players tended to play too safe, failing to cause drama and actually antagonize anyone. Much blame was cast from all sides on why they ultimately had to be removed, but eventually it was decided to remove them from the game exactly 7 months after their addition. Some things are just not meant to be.",
+      "aliases": []
+    },
+    {
+      "heading": "Miscellaneous",
+      "level": 2,
+      "anchor": "Miscellaneous",
+      "text": "These game modes were tested at one point on the main /tg/ servers, but never extensively tested (probably because they were bad / not compatible with server ideals, etc). Some of these might still be in the code, only exist as commonly ran admin events, or are admin Lua script creations.\n[ul][b]JeffJeff[/b]: Highlanders, but instead of a Claymore, half of the players are turned into [url=gb:Holoparasite]NOT-Stands[/url], and the other half are turned into NOT-Stand users.\n[b]Arching Operation[/b]: In a sort of a \"reverse revolution\", the [url=gb:Captain]Captain[/url], through some intricate conspiracy, has crowned himself as the \"Monarch\", and has made the entire station his fief. All of the heads of staff, who have pledged allegiance, have been landed as \"Nobles\", and Shitcurity have now become \"Knights\". Unfortunately for most of the crew, the entire chain of command are now lunatics, who want to nuke the station through their access to the nuclear authentication disk. The rest of the crew have to try to wrest the disk out of the hands of the Captain, whilst battling to keep the Emergency Shuttle called. Very anti-fun.\n[b]Devil Agents[/b]: A shit-ton of Devils are spawned, and like Double Agents, they all have objectives to kill each other. It degenerates into chaos a lot faster than normal Devils, which is saying a lot.\n[b]Everyone is the traitor[/b]: Do I really have to explain this?.\n[b]Extended Events[/b]: It's just normal extended, except [url=gb:Random events]random events[/url] can't trigger. Probably still an admin-button.\n[b]Gang War, No Security[/b]: Self-explanatory.\n[b]Vigilante Gang War[/b]: Robustin's attempt to resuscitate Gangs, Security gets replaced with Vigilantes with specialized tools, who have an objective to destroy all gangs, regardless of affiliation.\n[b]Infiltration[/b]: Think of normal Traitors, but they have to come into the station via an outside mean. Or, well, think of Nuclear Operatives, if they had a less overt, and more stealthy goal.\n[b]Ragin' Mages[/b]: Three to four wizards come onto the station, engage in a glorified gangbang on the crew. Somehow all the wizards still have a tendency to die early on, and there's STILL a low chance for greentext. God knows why.\n[b]Very Ragin' Bullshit Mages[/b]: Ragin' Mages, but the crew who end up getting killed by the Ragin' Mages get to respawn through a verb into a Wizard, adding to the critical mass of the Ragin' of the Mages. Legend says that if there are enough wizards, they can even collapse into a magical Singularity. Not that anyone would try...\n[b]Rod Madness[/b]: Meteors, but with Immovable Rods instead of meteors! The only good thing about this is that the [url=gb:Research Director]Research Director[/url] gets to achieve maximum buffness through several consecutive suplexes.\n[b]Speedy Revolution[/b]: Revolution, but if neither side has won by the 20 minute mark, the on-station nuke goes off, with no real warning. It's somehow intended to prevent security from camping in Cargo, but all it really entails is a free for all brawl.\n[b]Disaster[/b]: Meteors, but instead of the Emergency Shuttle being called, the crew get yelled at to pack up everything they can carry and to go down to [url=gb:Lavaland]Lavaland[/url]. Then, the Shuttle only gets called when all the [url=gb:Megafauna]Megafauna[/url] on Lavaland are dead. You basically have to get carried on the backs of one or two miners.\n[b]Infection[/b]: A very ambitious gamemode attempting to replicate the feeling of the Blob gamemode, whilst trying to remedy some of its shortfalls. In doing so, it created several shortfalls of its own, in that it often ends up feeling like a meat grinder. Unique in that there happens to be a video archive of it. 1, 2.\n[b]Maintenance Clown[/b]: A popular Lua script antagonist that creates a horrific slasher movie clown with the ability to jump into the floorboards via the station's maintenance tunnels, a disabling alt attack with any cleaver/knife, and the power to pry open airlocks. They gain points to spend on upgrading their stats via killing people with reverse beartraps the clown places on their victim's heads. These stat upgrades grant the maint clown new powers or upgrades to existing ones.\n[b]Omnitraitor[/b]: A single individual is blessed with the powers of every single main antagonist.\n[b]Just Fuck My Shit Up[/b]: All of the above. Do I really have to explain? It creates a whole plethora of potentially round-ending antags, chucks them in a cage, and yells \"Go!\". Best thing about this is that the bored jannie supervising the chaos doesn't even have to get carpal tunnel from mashing buttons! It just happened to be TOO easy to abuse.[/ul]",
+      "aliases": []
+    }
+  ]
+}

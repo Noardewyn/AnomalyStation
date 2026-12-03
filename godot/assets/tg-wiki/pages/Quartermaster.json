@@ -1,0 +1,127 @@
+{
+  "title": "Quartermaster",
+  "foot": "From the /tg/station wiki: \"Quartermaster\" (https://wiki.tgstation13.org/Quartermaster). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=28][cell]Supply and Command Portal[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] SUPPLY STAFF [img width=8 height=8]res://assets/tg-wiki/images/HudqmV2.png[/img][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell]List of Guides[/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudService.png[/img] [url=gb:Jobs#Service]Service[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudtech.png[/img] [url=gb:Jobs#Supply]Supply[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudengi.png[/img] [url=gb:Jobs#Engineering]Engineering[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Huddoc.png[/img] [url=gb:Jobs#Medical]Medical[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsci.png[/img] [url=gb:Jobs#Science]Science[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudsec.png[/img] [url=gb:Jobs#Security]Security[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/HudcaptainV2.png[/img] [url=gb:Jobs#Command]Command[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Generic_qm.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Quartermaster.png[/img]\n[b]Quartermaster[/b][/cell][cell][b]Access:[/b] Bitrunning Den, [url=gb:Brig]Brig[/url], [url=gb:Cargo Bay]Cargo Bay[/url], [url=gb:Quartermaster%27s Office]Quartermaster's Office[/url], [url=gb:Cargo Office]Delivery Office[/url], [url=gb:Mining Station]Mining Station[/url], Mining EVA, [url=gb:Maintenance]Maintenance[/url], Mineral Storage, [url=gb:Bridge]Bridge[/url], [url=gb:Vault]Vault[/url]\n[b][url=gb:Terminology#Additional_Access]Additional Access[/url]:[/b] [url=gb:Teleporter]Teleporter[/url]\n[b]Difficulty:[/b] Medium\n[b]Supervisors:[/b] [url=gb:Captain]Captain[/url]\n[b]Duties:[/b] Paperwork, order stuff, paperwork, send your underlings to collect crates, paperwork, coordinate mining, paperwork...\n[b]Guides:[/b] [url=gb:Supply crates]List of the supply crates[/url], [url=gb:Paper Markdown#Forms_Ready_for_Use]Forms[/url], [url=gb:Guide to Head of Staff Equipment]Guide to Head of Staff Equipment[/url], [url=gb:Exploration Drones]Guide to Exploration Drones[/url]\n[b]Quote:[/b] [i]\"Why does the Quartermaster have more guns than me?\"[/i] - Jeremiah Swift, Head of Security[/cell][/table][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hud_Syndie.png[/img] [url=gb:Jobs#Antagonists]Antagonists[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudai.png[/img] [url=gb:Jobs#Non-human]Non-Human[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Jobs#Special]Special[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=8 height=8]res://assets/tg-wiki/images/Hudno_id.png[/img] [url=gb:Lavaland/Space Role]Ghost Roles[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][img width=48 height=48]res://assets/tg-wiki/images/Jobstemp.png[/img] [url=gb:Jobs]Jobs on /tg/station[/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][cell][/cell][/table]\nA station thrives on its logistics. You are no lowly [url=gb:Cargo Technician]Cargo Technician[/url], pushing crates around. The Quartermaster is the boss of such things. Central Command has granted the station a resupply shuttle as its primary lifeline to outside the station, and it is up to the Quartermaster to see fit what things come and go.\n[b]Bare minimum requirements:[/b] Try to get some bounties completed and make sure your hard-earned credits aren't wasted.",
+      "aliases": [
+        "QM"
+      ]
+    },
+    {
+      "heading": "King of the Castle",
+      "level": 2,
+      "anchor": "King_of_the_Castle",
+      "text": "As a [b]Quartermaster[/b], your primary job is to [s]flood the station with paperwork and more paperwork[/s] order equipment to help keep the station running. Make sure credits aren't wasted, kick the [url=gb:Clown]clown[/url] out, and make sure your [url=gb:Cargo Technician]Cargo Techs[/url] aren't getting into trouble - and pull their arses out of the fire when they do. You have many helpers to [s]run off with anything not bolted to the ground and ignore you[/s] help you redistribute things throughout the station. You also have authority over mining, and should try and coordinate the [url=gb:Shaft Miner]Shaft Miners[/url] to meet the needs of the station -- primarily, this means passing on requests from [url=gb:Robotics Lab]Robotics[/url], [url=gb:Research Director]Research[/url], and [url=gb:Station Engineer]Engineering[/url]. Finally, you have authority over the [url=gb:Bitrunner]Bitrunners[/url], but there's not much to do for them other than let them do their thing in the [url=gb:Bitrunning Den]Bitrunning Den[/url].\nYou have sunglasses, a unique jumpsuit, mining access, and your own office. As the Quartermaster is now considered a Head, you are no longer shackled to the HoP! Still expect to be bullied by them.\n[b][url=gb:Guide to Head of Staff Equipment#Quartermaster]Have a look at all your unique equipment here.[/url][/b]",
+      "aliases": []
+    },
+    {
+      "heading": "Responsibilities",
+      "level": 2,
+      "anchor": "Responsibilities",
+      "text": "[img width=255 height=161]res://assets/tg-wiki/images/89571531.webp[/img]\n[i][url=gb:Quartermaster%27s Office]Your Lair[/url][/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Being a good Quest Giver",
+      "level": 3,
+      "anchor": "Being_a_good_Quest_Giver",
+      "text": "As a Quartermaster, your meta-job is to provide others around you with something to do. You should delegate as many tasks as you can instead of doing everything yourself. If done properly, it actually makes your life easier, and others' lives more interesting. While people are completing your quests, you should oversee the process and possibly reward them for being good at it.\nHere are some tasks worth delegating:\n[ul]Unloading the cargo shuttle when it arrives. Look at what has been delivered so that nothing gets stolen, and watch your Cargo Technicians unload everything. Rip shipping manifests and stamp them -- for the sake of security, it's better to do the paperwork yourself.\nEncourage the crew to do [url=gb:Cargo Bounties]Cargo Bounties[/url].\nIf a miner gets downed, send somebody to fetch a miner's body. A miner is considered down if they don't respond to radio for more than a few minutes after entering lavaland. It's a good idea to always tell your miners to take a GPS and rename it to their in-game name.\nIf something bad happens and the Detective wants to know who ordered guns, well, make sure that you always keep the requisition forms. Or, if you know too much about where it leads to, make sure nobody finds the forms and shipping manifests...\nTo help the bitrunners, send somebody to get upgraded parts from the [url=gb:Research and Development Lab]RnD lab[/url] to upgrade the quantum server and [url=gb:Guide to chemistry#Mannitol]mannitol[/url] from [url=gb:Chemistry Lab]Chemistry[/url] to heal brain damage.[/ul]\nStay active in the Supplies radio channel. Make sure you always know what your people are doing.\nIf you follow these tips, other players will like you and remember that shift when they were working with you.",
+      "aliases": []
+    },
+    {
+      "heading": "Supply Shuttle Console",
+      "level": 3,
+      "anchor": "Supply_Shuttle_Console",
+      "text": "[i]\"Who the hell blew all our credits on Wizard Costumes?\"[/i]\nThe [url=gb:Cargo Bay]Cargo Bay[/url] and [url=gb:Cargo Office]your office[/url] is filled with paper, paper and more paper. Most importantly, there is a console to order items. Everything that people will expect you to order that cannot be procured from the autolathe will show up on the Supply Shuttle once it arrives at CentCom.\nEach order will produce a requisition form, which is usually best just shoved in the adjacent filing cabinet and forgotten until Security kicks down your door demanding to know who flooded the station with shotguns and clown outfits. Try and make sure that you know who ordered what. Your console and the one in the Cargo Office are ID-locked, requiring Cargo Bay access to function, meaning that only your subordinates ([url=gb:Cargo Technician]Cargo Technicians[/url]) and Superiors ([url=gb:Captain]Captain[/url]) can order stuff unless they somehow got access.",
+      "aliases": []
+    },
+    {
+      "heading": "Cargo Budget",
+      "level": 3,
+      "anchor": "Cargo_Budget",
+      "text": "You have a cargo budget card in your bag. You can insert cash directly into the card and the money will go to the cargo budget, but you cannot take cash out of it or use it to buy privately. Every order on your console requires you to spend credits. The pool of credits is also used for other station purchases, such as custom [url=gb:Escape Shuttle]shuttles[/url], and to fund large station projects. As the QM, it is your job to make sure the station has enough credits to do so. To withdraw physical cash you must use the a machine in the vault.\nCheck out the [url=gb:Supply crates#Making_Money]Supply Crates[/url] page for details about how to make money.",
+      "aliases": []
+    },
+    {
+      "heading": "Direct Deposit, Direct Theft",
+      "level": 3,
+      "anchor": "Direct_Deposit,_Direct_Theft",
+      "text": "The [url=gb:Vault]Vault[/url] contains a machine that accepts physical space cash and coins and adds it to the cargo budget's total credits. This machine can also be robbed by [url=gb:Traitor]unsavory[/url] [url=gb:Assistant]individuals[/url], causing you to lose credits, but there will be a loud warning (\"Unauthorized credit withdrawal\") if this happens. The Quartermaster can enter the vault by using the supply door remote, found in the QM's locker.",
+      "aliases": []
+    },
+    {
+      "heading": "Crates",
+      "level": 2,
+      "anchor": "Crates",
+      "text": "[i]\"Robotics is bugging me for a Ripley Crate - Everyone point and laugh.\"[/i]\nCrates are the lifeblood of your department. Ideally, you'll be ordering quite a few of them. These can be delivered via MULEbot, via the mail office, via people picking them up, or your loyal workforce delivering them themselves.\nThere are very few jobs who will require a crate early into the round, so until something special happens or their progress gates are met, you'll have the pool of cash to play with all to yourself. This includes the Autolathe. While you start with no materials, Auxiliary Tool Storage is just a ten-second walk away and will keep the lathe running for quite some time if you get all the metal and glass.",
+      "aliases": []
+    },
+    {
+      "heading": "What's in Those Crates?",
+      "level": 3,
+      "anchor": "What's_in_Those_Crates?",
+      "text": "See the list of [url=gb:Supply crates]Supply crates[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Crates For You",
+      "level": 3,
+      "anchor": "Crates_For_You",
+      "text": "You start with quite a few credits, so here are some good first choices for the prepared Quartermaster:\n[ul]Insulated Gloves\nEngineering Equipment\nMetal/Glass\nBrute Medkits\nStandard Medkits[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Crates For Everyone Else",
+      "level": 3,
+      "anchor": "Crates_For_Everyone_Else",
+      "text": "Eventually, you'll get a feel for what different people want. The Roboticist will almost always want either metal and glass, while the Virologist will perhaps want a Virus crate. The Bartender might want to borrow a circular saw for his shotgun, and the Botanist might want seeds.\nOne of the marks of a good Quartermaster is the ability to anticipate someone's order and have it ready for them. This often means keeping a stock of insulated gloves and welding masks (if you're the type to hand those out to [url=gb:Assistant]certain people[/url]) and checking out who walks in. If you just hand out everything to everyone, you are a security risk. Use your own judgement - an Assistant should not have an RCD, but an Engineer [url=gb:Hacking#Supply_Shuttle_Console]definitely should[/url]. Likewise, the clown should not have a combat shotgun, but Security can have one if they want it.",
+      "aliases": []
+    },
+    {
+      "heading": "Requisition Me a Beat(ing)",
+      "level": 2,
+      "anchor": "Requisition_Me_a_Beat(ing)",
+      "text": "[i]\"Fun is Contraband. And we're all about contraband.\"[/i]\nMany members of the station know that the QM can make things they aren't supposed to, and most security officers will overlook a little recreational [url=gb:Hacking]hacking[/url], especially with your new command status. Hack the Autolathe to make nifty toys like [url=gb:Engineering items#RCD]RCDs[/url] and [url=gb:Makeshift weapons#Flamethrower]Flamethrowers[/url]. You don't even need a multitool for this. Just snip and fix till you find the one that turns off the blue light - Remember your [url=gb:Clothing and Accessories#Gloves]rubber gloves[/url], because the green light makes it shock you. As long as you don't try to wall off Cargonia with an RCD, most people will forgive you for being prepared.\nIt's common for the Quartermaster to, at the very least, [url=gb:Hacking#MULEbot]enable the MULEbots'[/url] nonstandard cargo and speed the motor up, though you can also upgrade the power cell if you have spares. The MULE is one of your best tools as a Quartermaster, and can make your life (and subsequently the lives of the rest of the crew) so much better.\nSee [url=gb:Cargo Technician#MULEbot]here how to use a MULEbot[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "More Mundane Contraband",
+      "level": 3,
+      "anchor": "More_Mundane_Contraband",
+      "text": "Contraband posters contain inappropriate themes that Nanotrasen has deemed too vulgar and have subsequently banned them from their space stations.\nHow to obtain:\n[ol type=1]Get the circuitboard of your supply computer\nMultitool it and set its receiver to the appropriate spectrum\nPut it back in. You can now order contraband\nNote that contraband is illegal. Security can do whatever they wish to it, and therefore you for bringing it on board[/ol]\nThere's also a [url=gb:Engineering#Engineering_Secure_Storage]certain way[/url] to open crates you shouldn't, if you can [url=gb:Emag]get[/url] [url=gb:Head of Personnel]your[/url] [url=gb:Chief Engineer]hands[/url] on [url=gb:Assistant]it[/url]. Security will often panic about a Quartermaster that is better equipped than they are, so keep your ill-gotten gains hidden and secure until they are needed.",
+      "aliases": []
+    },
+    {
+      "heading": "Enemies of Cargonia",
+      "level": 2,
+      "anchor": "Enemies_of_Cargonia",
+      "text": "[i]\"Confirmed Revs? [url=gb:Security items#Mindshield_Implant]Mindshield Implants[/url] and nothing but!\"[/i] - Anonymous Quartermaster, shortly before suffering a tragic work-related accident\nDuring a [url=gb:Revolutionary]revolution[/url], the Quartermaster quickly becomes one of the most powerful people on the station, able to order endless mindshield implants for the security force. Revolutionaries will also look to take over the Cargo bay to prevent the ordering of mindshields and to acquire weapons for them to fight security. Always watch your back, and IMPLANT IMPLANT IMPLANT.",
+      "aliases": []
+    },
+    {
+      "heading": "Tips",
+      "level": 2,
+      "anchor": "Tips",
+      "text": "[ul]If you're riding a MULEbot, you can't get facehugged.\nYou can flip caps backward by right clicking them in hand or on your head. Don your trusty cap and tell the Captain to eat your shorts as you ride about on a MULEbot.\nLethal projectiles can open crates, albeit slowly. Make use of a .357, the Bartender's shotgun, or any other projectile weapon to bust open Secure Crates.\nWeapons that deal bomb damage are uncommon (outside of, well, bombs), but they're able to slowly damage the locks on crates no matter little damage they do. Thankfully for you, the proto-kinetic accelerators the Shaft Miners use for mining are such a weapon.\nPackaging paper allows you to wrap things up and put them in your backpack when they wouldn't otherwise fit, like space suits!\nListen to the Command channel, and respond accordingly. If there's rumors of a cult, buy Holy Water! If [url=gb:Traitor]someone[/url] spaces armory, buy the [url=gb:Head of Security]HoS[/url] some shiny new guns!\nIt's a good idea at the start of a round to poke your head into the mining office or warehouse (depending on the map) to make sure that mining's boulder retrieval machines get turned on. Even if you have no miners or they don't set up any new vents, all stations start with a single vent on lavaland that sends small boulders of iron and glass regularly. Remember, you have to both turn on the conveyor belt [b]and[/b] right-click the retrieval machine to turn it on.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Ordering a Good Helping of Death",
+      "level": 2,
+      "anchor": "Ordering_a_Good_Helping_of_Death",
+      "text": "[i]\"Why is there a Singularity being built in Escape?\"[/i] - Commissar Jesus, Chief Engineer\nBeing a Traitor QM is one of the best damn things in the game. As a Quartermaster, you have direct and easy access to weapons and tools many other jobs do not, and can easily conceal most of your nefarious deeds. Cutting the cameras is the first step to [s]success[/s] drawing attention to yourself, followed closely by ordering and hiding a weapons crate. Better yet, send the crate back and stash the loot in your locker. Hell, you can even order a ton of weapons and give all of them to the greyshirts. Maybe they'll accomplish your objectives for you.\nIf you're feeling daring, order a [url=gb:Syndicate Items#Cryptographic_Sequencer]Cryptographic Sequencer[/url] and use it to unlock any crate you want. You can also emag the ordering computer to get the Special Ops crate. Problem is, if someone checks the console, they'll know someone in cargo is a traitor. You can emag the console in your office instead, but the tradeoff is that it'll be a dead giveaway that you're the one who did it.\nDon't forget to awaken the MULE's bloodlust -- that'll cause some havoc, creating an amazing distraction, and you can blame one of your slaves to take the heat off yourself.",
+      "aliases": []
+    },
+    {
+      "heading": "Tips for traitoring",
+      "level": 3,
+      "anchor": "Tips_for_traitoring",
+      "text": "[ul]Emitters can open locked crates, as can Gibtonite explosions. If you manage to move cash to your personal ID you can use \"Buy Privately\".\nEmagging a Cargo Console allows a special crate to be ordered:\n[ul]The Spec Ops crate contains several grenades and a sleepypen, as well as other assorted goods[/ul][/ul]",
+      "aliases": []
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "title": "Meteor Guide",
+  "foot": "From the /tg/station wiki: \"Meteor Guide\" (https://wiki.tgstation13.org/Meteor_Guide). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=1][cell][b]Note and disclaimer[/b]\nThe content of this guide may be severely out of date because the event was taken off the normal round cycles a very long time ago.\nSince then, meteor rounds have been extremely rare.[/cell][/table]\n[img width=32 height=32]res://assets/tg-wiki/images/Meteor.png[/img]\nSo there you are, minding your own business in the medbay, eying a pretty little nurse at the desk. Seems like your average day, then a giant FLAMING ROCK OF DEATH mauls that pretty little dame's FACE OFF and leaves you on the ground, freezing and choking.\nWelcome to meteor.",
+      "aliases": []
+    },
+    {
+      "heading": "Well shit, what do I do from here?",
+      "level": 2,
+      "anchor": "Well_shit,_what_do_I_do_from_here?",
+      "text": "First and foremost, you are going to want to get the FUCK out of any extremities of the station. Done? You still alive? Good, you've got more to do. Get your ass to [url=gb:E.V.A.]EVA[/url] and grab a [url=gb:Clothing and Accessories#Bodywear]suit[/url] before they're all gone.",
+      "aliases": []
+    },
+    {
+      "heading": "But what if the suits are gone?",
+      "level": 3,
+      "anchor": "But_what_if_the_suits_are_gone?",
+      "text": "Well you better pray to Space Jesus that the people who took them are doing their job and trying to contain the hull breaches. Find one who is using it for nothing other than to go hit on that pretty nurse's corpse and down manly dorfs? Well shit, [s]get the nearest extinguisher and knock his ass out, take his suit,[/s] Try to find a [s]fire suit[/s] or a chemical way to survive in space and do your duty to the station by [url=gb:Guide to construction]patching[/url] [url=gb:Engineering items#RCD]up[/url] the parts that are now exposed to hard vacuum.",
+      "aliases": []
+    },
+    {
+      "heading": "But I don't know how to fix the station or I'm lazy!",
+      "level": 3,
+      "anchor": "But_I_don't_know_how_to_fix_the_station_or_I'm_lazy!",
+      "text": "Then you give that damn suit up to the station's true heroes and you go hide in the [url=gb:Bar]bar[/url] like the little pansy you are. You ready to actually help the station? Good, cause here's what you're going to do.",
+      "aliases": []
+    },
+    {
+      "heading": "Stockpile the materials you need",
+      "level": 3,
+      "anchor": "Stockpile_the_materials_you_need",
+      "text": "You go find that metal, those rods, and that glass, and you keep them close to your heart. In your [url=gb:Clothing and Accessories#Backwear]backpack[/url]. Which is somehow really close to your heart through space radiation. Environmental computers are a nice tool to have to figure out what's hit, but honestly all you'd really need to do is take three steps and start choking to find damage.",
+      "aliases": []
+    },
+    {
+      "heading": "CAN WE FIX IT?",
+      "level": 2,
+      "anchor": "CAN_WE_FIX_IT?",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "YES WE CAN!",
+      "level": 3,
+      "anchor": "YES_WE_CAN!",
+      "text": "But Marty, what am I supposed to do when there's no ground to speak of? You use those rods to make a lattice by clicking on the tile of empty space, then you click that fancy metal in your hand and make some [url=gb:Guide to construction#Floor_Tiles]floor tiles[/url] (but do not use all your metal on floor tiles unless you want pretty floors surrounded by vacuum,) and place those fuckers right on top of that lattice all nice and pretty.\nNow, find the outer area that's exposed to space, step on that tile, and click the metal in your hand. Build a [url=gb:Guide to construction#Wall]wall girder[/url]. Now that that's built, you wrench that fucker in place. Still with me? With that metal you have, click on the girder. Before you know it, you'll have a nice shiny wall. That will be destroyed in 10 seconds, but it sure is pretty.",
+      "aliases": []
+    },
+    {
+      "heading": "So is this just an endless cycle of me building walls and floors and them getting destroyed again?",
+      "level": 3,
+      "anchor": "So_is_this_just_an_endless_cycle_of_me_building_walls_and_floors_and_them_getting_destroyed_again?",
+      "text": "You're pretty smart, common man whose questions I am making up as I go. Yes. But, once that magic invisible timer hits the right time, the shuttle will be able to be called, and that's where your true job comes in.",
+      "aliases": []
+    },
+    {
+      "heading": "And she's building a stairway to the escape shuttle.",
+      "level": 2,
+      "anchor": "And_she's_building_a_stairway_to_the_escape_shuttle.",
+      "text": "You ever been in [url=gb:Space]space[/url]? No? I don't believe you. In space, you can not freely move short of using a [url=gb:Clothing and Accessories#Jetpack]jetpack[/url]/[url=gb:Atmospherics items#Fire_Extinguisher]fire extinguisher[/url]/throwing shit in the opposite direction of where you want to go. Kind of makes it hard for a man to get to the shuttle, don't you agree? That's where you come in, you manly engineer of the gods. Remember how you replaced those [url=gb:Guide to construction#Floor]floor tiles[/url]? Guess what you can freely walk on in space.\nGo on, guess.\nDid you say floor tiles? I think you did, and that means you're right. Your prize? You get to build a bridge to the [url=gb:Escape Shuttle Hallway]escape shuttle doors[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "How do I begin?",
+      "level": 3,
+      "anchor": "How_do_I_begin?",
+      "text": "I will assume you know enough of the map layout to realize where the escape shuttle door will be, but if you don't, once you hit the escape hallway it's straight right from the middle of the three airlocks leading to that hall. Is that whole portion of the station space? Well shit, you'll just have to make a jagged ass bridge. You're going to need some iron rods and floor tiles, you can use the rest of your metal to make these since by this point hull breaches are pretty much worthless to repair. Build your bridge tile by tile, placing lattice then floor tile, until you reach that shuttle door.",
+      "aliases": []
+    },
+    {
+      "heading": "I built that bridge, yessir. Built it good, I did.",
+      "level": 2,
+      "anchor": "I_built_that_bridge,_yessir._Built_it_good,_I_did.",
+      "text": "Good job! But your work's not done.",
+      "aliases": []
+    },
+    {
+      "heading": "You mean I can't hide in a sleeper until the shuttle leaves?",
+      "level": 3,
+      "anchor": "You_mean_I_can't_hide_in_a_sleeper_until_the_shuttle_leaves?",
+      "text": "You can, but you're more of a man than that. Seeing as if you've followed this guide you have an [url=gb:E.V.A.]EVA[/url] suit or are some sort of vampire demon invincible to vacuum and suffocation like in my one Inuyasha fanfiction, you are one of the few people left who can save people and get them on the shuttle. So you're gonna walk back out on that bridge and look for people not in EVA gear who are slowly moving across it, and you're going to pull them in to that shuttle, by god. Remember, it's not about if you win or lose, it's about being the hero the station [s]deserves[/s] needs and getting [s]mad props and crazy pussy[/s] robusted by an [url=gb:Assistant]assistant[/url] for doing it. (If you're lucky, an admin might spawn you a medal of honor.)",
+      "aliases": []
+    },
+    {
+      "heading": "I think I saved everyone I could, now what?",
+      "level": 3,
+      "anchor": "I_think_I_saved_everyone_I_could,_now_what?",
+      "text": "Listen to the meteors hit the shuttle and BY GOD do not stand near a window. [s]If possible, wrench a chair and make a locker out of the metal then close yourself in it, it's a well known fact that lockers are made of magicium, a special mineral that can take a meteor blast and leave the inhabitants of the locker untouched while the locker is turned in to magicium dust.[/s] Due to resource shortages, Nanotrasen has used up all the magicium in constructing these lockers, forcing Space Wizards to hoard the rest and pissing them off even more. So no locker hiding for you.",
+      "aliases": []
+    },
+    {
+      "heading": "IF SHIT GOES BAD",
+      "level": 2,
+      "anchor": "IF_SHIT_GOES_BAD",
+      "text": "Here's what you do",
+      "aliases": []
+    },
+    {
+      "heading": "I couldn't find a suit!",
+      "level": 3,
+      "anchor": "I_couldn't_find_a_suit!",
+      "text": "Hide in the [url=gb:Bar]bar[/url], it is based around the technology proposed in Ronald Reagan's Star Wars speech. Get the air canister from the [url=gb:Emergency Storage]emergency closet[/url] next to botany, and hole up inside the bar with them. if the bar DOES become penetrated by meteors, retreat further towards the [url=gb:Bridge]bridge[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "I'm an engineer!",
+      "level": 3,
+      "anchor": "I'm_an_engineer!",
+      "text": "Turn off that god damn singularity, backpack all the metal and shit you can find, put the rest in a locker, and haul ass to escape with your fancy engineering [url=gb:Clothing and Accessories#Bodywear]space suit[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "No one built a bridge!",
+      "level": 3,
+      "anchor": "No_one_built_a_bridge!",
+      "text": "Well shit. Use a [url=gb:Atmospherics items#Fire_Extinguisher]fire extinguisher[/url] (remember to click on it with it in your hand to turn off the safety) to ghetto-jetpack your way to the shuttle. No fire extinguisher? Double shit. Throw a pen or something in the opposite direction of the shuttle, due to space magic a small pen will propel a human at unsightly speeds in vacuum.",
+      "aliases": []
+    },
+    {
+      "heading": "No one built a bridge but I'm EVA and have a jetpack!",
+      "level": 3,
+      "anchor": "No_one_built_a_bridge_but_I'm_EVA_and_have_a_jetpack!",
+      "text": "Find people who are trying to get to the shuttle and freezing, grab them, and throw them in a straight line at the door (make sure it hits the actual open door or they will bounce off and at the best wind up hitting you in the face, at the worst taking a scenic visit to the derelict)",
+      "aliases": []
+    },
+    {
+      "heading": "The meteors have hit as far as the bridge!",
+      "level": 3,
+      "anchor": "The_meteors_have_hit_as_far_as_the_bridge!",
+      "text": "Try and find a small room (see: aux tool storage, chemical storage) to hide in, as they tend to not get hit.",
+      "aliases": []
+    },
+    {
+      "heading": "The epilogue",
+      "level": 2,
+      "anchor": "The_epilogue",
+      "text": "With all this being said, meteor rounds don't tend to end very nicely for most players, chances are you are one of the corpses. If that happens, ghost around and laugh at all the carnage. Don't let your death get to you, as meteor rounds take almost no time to end and then it's back to another [url=gb:Game Mode]game mode[/url] (hopefully.)",
+      "aliases": []
+    }
+  ]
+}

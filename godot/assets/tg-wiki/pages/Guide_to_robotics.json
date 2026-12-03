@@ -1,0 +1,233 @@
+{
+  "title": "Guide to robotics",
+  "foot": "From the /tg/station wiki: \"Guide to robotics\" (https://wiki.tgstation13.org/Guide_to_robotics). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Are you a [url=gb:Roboticist]Roboticist[/url]? This guide will explain the creation and maintenance of [url=gb:Cyborg]Cyborgs[/url], bots, [url=gb:MODsuits]MODsuits[/url], and stocky [url=gb:Exosuits]Exosuits[/url].\n[img width=400 height=293]res://assets/tg-wiki/images/Robotics.webp[/img]\n[i][url=gb:Robotics Lab]Robotics and Mech Bay[/url][/i]",
+      "aliases": [
+        "Mech"
+      ]
+    },
+    {
+      "heading": "Exosuit Fabricators",
+      "level": 2,
+      "anchor": "Exosuit_Fabricators",
+      "text": "These are the main machines used in [url=gb:Robotics Lab]Robotics[/url], with them you can create various exosuit and cyborg parts and their upgrade modules. Remember to sync these with the R&D servers frequently for new equipment designs and increased production speeds.\nIf one (or more) of the Exosuit Fabricators gets stuck at updating from R&D servers, use a screwdriver on it and then crowbar that fucker! Remove any metal/glass sheets and then put all the components back into the machine frame, use a screwdriver at the end to reassemble the Exosuit Fabricator.",
+      "aliases": []
+    },
+    {
+      "heading": "Cyborgs",
+      "level": 4,
+      "anchor": "Cyborgs",
+      "text": "Total Part Cost: 100 [img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]\n[table=1][cell][b]Requires[/b][/cell][cell]1 x each Cyborg part (made with the [url=gb:Research items#Exosuit_Fabricator]Exosuit Fabricator[/url])\n2 x [img width=32 height=32]res://assets/tg-wiki/images/Flash.png[/img] ([url=gb:Research items#Exosuit_Fabricator]Exosuit Fabricator[/url])\n1 x [img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Power_cell.png[/img] (preferably at least High-Capacity)\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Brain.png[/img]→ [img width=32 height=32]res://assets/tg-wiki/images/MMI_2.png[/img] OR positronic brain OR B.O.R.I.S. module[/cell][/table]\nThe [url=gb:Cyborg]Cyborg[/url] is the Roboticist's primary creation. They are tasked with helping the station's inhabitants in their daily life and trying to kill everyone when the [url=gb:AI]AI[/url] is insane. Each cyborg is required to follow the AI's laws, and may choose one of the AIs in the event that more than one exists.\nAssuming you already have the necessary components:\n[ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Power_cell.png[/img] Insert a charged power cell into the cyborg's chest\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img] Insert a coil of wire into the cyborg's chest\n[img width=32 height=32]res://assets/tg-wiki/images/Flash.png[/img] Insert two flashes in the cyborg's head (one for each eye socket)\nFor final assembly, take each component and apply it to the cyborg endoskeleton\n[img width=32 height=32]res://assets/tg-wiki/images/Multitool.png[/img] Multitools can be used to give cyborgs names. Simply apply the multitool before the brain is installed. Note that calling a borg 'PenisShitter 5000' will not net you any new friends, however.\n[img width=32 height=32]res://assets/tg-wiki/images/Brain.png[/img] Once it's complete, it's time for the brain. [url=gb:Surgery#Organ_Manipulation]See here how to remove your volunteer's brain.[/url] (If the brain has been removed from the head without surgery, you will need to pour [url=gb:Guide to chemistry#Mannitol]mannitol[/url] on it to fix it)\n[img width=32 height=32]res://assets/tg-wiki/images/MMI_2.png[/img] Now put the brain into your [url=gb:Research items#MMI]MMI[/url], and then the MMI into the cyborg suit. Congratulations, your cyborg is complete. Put the brainless corpse into a body bag and deliver it to the [url=gb:Morgue]Morgue[/url] (or throw it down the disposals because ROBOTICS!). If when you insert the MMI into the cyborg it says \"This MMI does not seem to fit.\" it means the user is job banned from cyborg.\nInstead of a brain, you can insert a positronic brain (controlled by a ghost) or B.O.R.I.S. module (controlled by the AI) into the cyborg as well.[/ol]",
+      "aliases": [
+        "Borging"
+      ]
+    },
+    {
+      "heading": "Cyborg Maintenance",
+      "level": 2,
+      "anchor": "Cyborg_Maintenance",
+      "text": "In the beginning of a maintenance process, you need to open the Cyborg's maintenance cover. To open it:\n[ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Id_regular.png[/img] Use an ID Card, [img width=32 height=32]res://assets/tg-wiki/images/Emag.png[/img] [url=gb:Emag]Emag[/url] it or just ask the Cyborg to unlock its panel\n[img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img] Use a Crowbar to open the cover.[/ol]\nAfter the maintenance process use the same tools in reverse order so the Cyborg doesn't run around with its cover open, like so:\n[ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img] Use a Crowbar to close the cover.\n[img width=32 height=32]res://assets/tg-wiki/images/Id_regular.png[/img] Use your ID Card to lock the Cyborg. Borgs can't lock their panel.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Cyborg Repairs",
+      "level": 3,
+      "anchor": "Cyborg_Repairs",
+      "text": "Cyborgs will often come to you for repairs if damaged.\nFor brute damage:\n[ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]Weld them to fix the dents.[/ol]\nFor burn damage:\n[ol type=1]Unlock and open the Cyborg's cover.\n[img width=64 height=32]res://assets/tg-wiki/images/Hud-hands.png[/img] Use an Empty Hand to remove the battery.\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] Screwdriver to expose wiring.\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img] Rewire the damaged circuits. You may have to do this step more than once.\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] Screwdriver to hide wiring.\nRe-insert the old battery or insert a new one.\nClose the cover and lock the Cyborg.[/ol]\nEngineering cyborgs can repair dents on themselves and on their fellow cyborgs. They cannot repair burn damage though, since they cannot remove power cells to reach the wiring.",
+      "aliases": []
+    },
+    {
+      "heading": "Cyborg Batteries",
+      "level": 3,
+      "anchor": "Cyborg_Batteries",
+      "text": "You will often see at least one Cyborg come to your assembly line to ask for an upgrade.\n[ol type=1]Unlock and open the Cyborg's cover.\n[img width=64 height=32]res://assets/tg-wiki/images/Hud-hands.png[/img] With an Empty Hand, remove the old battery.\n[img width=32 height=32]res://assets/tg-wiki/images/Power_cell.png[/img] Insert a New Battery.\nClose the cover and lock the Cyborg.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Cyborg Radios",
+      "level": 3,
+      "anchor": "Cyborg_Radios",
+      "text": "Cyborgs can be installed with radio encryption keys, allowing them to communicate on secure department channels.\n[ol type=1]Unlock and open the Cyborg's cover.\n[img width=32 height=32]res://assets/tg-wiki/images/Encryption_key.png[/img] Insert a New Encryption Key (or Screwdriver to remove the current Key).\nClose the cover and lock the Cyborg.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Reviving Cyborgs",
+      "level": 3,
+      "anchor": "Reviving_Cyborgs",
+      "text": "A cyborg that has failed but not been turned into scrap can be repaired back to working order.\n[ol type=1]Create an Emergency Restart Module at the Exosuit Fabricator (under Cyborg Upgrade Modules).\nRepair the Cyborg with a welder and/or replace wires.\nUnlock and open the Cyborg's cover.\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img] Insert the Emergency Restart Module.\nClose the cover and lock the Cyborg.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Upgrading Cyborgs",
+      "level": 3,
+      "anchor": "Upgrading_Cyborgs",
+      "text": "[ol type=1]Unlock and open the Cyborg's cover.\n[img width=32 height=32]res://assets/tg-wiki/images/Circuitboard.png[/img] Insert the Upgrade Module (or emag to subvert).\nClose the cover and lock the Cyborg.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Resetting Cyborg models",
+      "level": 3,
+      "anchor": "Resetting_Cyborg_models",
+      "text": "For info on how to reset a cyborg's model, check out the [url=gb:Hacking#Cyborgs]Guide to Hacking[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Deconstructing Cyborgs",
+      "level": 3,
+      "anchor": "Deconstructing_Cyborgs",
+      "text": "Cyborgs can be deconstructed to remove their MMI and get their parts back.\n[ol type=1]Unlock and open the Cyborg's cover.\n[img width=64 height=32]res://assets/tg-wiki/images/Hud-hands.png[/img] Use an Empty Hand to remove battery.\n[img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] Screwdriver to open wiring.\n[img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img] Cut every wire until the [b]lockdown[/b] light turns on.\n[img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img] Wrench to disassemble.[/ol]\n(Alternatively, for steps 4 and 5, you can use a Robotics console)",
+      "aliases": []
+    },
+    {
+      "heading": "Upgrades",
+      "level": 3,
+      "anchor": "Upgrades",
+      "text": "[url=gb:Roboticist]Roboticists[/url] can construct upgrade modules for cyborgs, such as one that increases your movement speed. Should you wish to change models, ask the roboticist to cut and mend your reset wire.\n[table=3][cell][b]Name[/b][/cell][cell][b]Description[/b][/cell][cell][b]Materials to produce\n(unupgraded fabricator)[/b][/cell][cell][b]Cyborg Reclassification Board[/b][/cell][cell]Allows you to rename the borg. Use it in hand to set the name, then apply it to the cyborg.[/cell][cell]5 Iron[/cell][cell][b]Cyborg Emergency Reboot Module[/b][/cell][cell]Used to force a restart of a disabled-but-repaired borg, bringing it back online.\nAn important module! This will allow you to bring a dead, but not blown, Cyborg back to life.[/cell][cell]20 Iron, 5 Glass[/cell][cell][b]Borg Expander[/b][/cell][cell]A cyborg resizer, it makes a cyborg huge.[/cell][cell]200 Iron, 5 titanium[/cell][cell][b]Ion Thruster Upgrade[/b][/cell][cell]An ion-powered thruster system that works like a jetpack for movement in no gravity.[/cell][cell]10 Iron, 6 Glass, 5 Plasma, 6 Uranium[/cell][cell][b]Cyborg Self-Repair Module[/b][/cell][cell]Allows the cyborg to slowly repair iteself over time, increasing power consumption.[/cell][cell]15 Iron, 15 Glass[/cell][cell][b]Illegal Equipment Module[/b][/cell][cell]Enables illegal modules, the same that are enabled when cyborgs are emagged.\nOnly obtainable through admin shenanigans or through researching illegal tech. (deconstruct [url=gb:Syndicate Items]Syndicate Items[/url]!!)[/cell][cell]15 Iron, 15 Glass, 10 Diamond[/cell][cell][b]Circuit Manipulation Apparatus[/b][/cell][cell]An engineering cyborg upgrade allowing for manipulation of circuit boards.[/cell][cell]2 Iron, 0.5 Titanium[/cell][cell][b]Engineering Cyborg RPED[/b][/cell][cell]A rapid part exchange device for the engineering cyborg.[/cell][cell]10 Iron, 5 Glass[/cell][cell][b]Mining Cyborg Diamond Drill[/b][/cell][cell]Upgrades a mining cyborg's drill to be faster.[/cell][cell]10 Iron, 6 Glass, 2 Diamond[/cell][cell][b]Mining Cyborg Satchel of Holding[/b][/cell][cell]Upgrades a mining cyborg's satchel to hold infinite minerals.[/cell][cell]10 Iron, 2 Gold, 1 Uranium[/cell][cell][b]Mining Cyborg Lavaproof Chassis[/b][/cell][cell]Allows a mining cyborg to walk over lava undamaged.[/cell][cell]10 Iron, 4 Plasma, 5 Titanium[/cell][cell][b]Medical Cyborg Crew Pinpointer[/b][/cell][cell]A crew pinpointer module for the medical cyborg. Also permits remote access to the crew monitor.[/cell][cell]1 Iron, 0.5 Glass[/cell][cell][b]Cyborg Piercing Hypospray[/b][/cell][cell]Allows cyborg hyposprays to pierce through thick clothing and MODsuits.[/cell][cell]15 Iron, 15 Glass, 5 Titanium, 3 Diamond[/cell][cell][b]Medical Cyborg Defibrillator[/b][/cell][cell]Gives a Medical Cyborg a [url=gb:Medical items#Defibrillator]defibrillator[/url]. You can also insert an ordinary defibrillator [img width=32 height=32]res://assets/tg-wiki/images/Defib.png[/img] instead, for the same upgrade.[/cell][cell]8 Iron, 5 Glass, 4 Silver, 3 Gold[/cell][cell][b]Beaker Storage Apparatus[/b][/cell][cell]A supplementary beaker storage apparatus for medical cyborgs.[/cell][cell]2 Iron, 2 Glass[/cell][cell][b]Medical Cyborg Surgical Processor[/b][/cell][cell]Gives a Medical Cyborg a Surgical Processor, which can be used on an operating computer to permanently learn any advanced surgeries that were synced on it. These surgeries can then be performed by the cyborg anywhere.[/cell][cell]5 Iron, 4 Glass, 4 Silver[/cell][cell][b]Medical Cyborg Expanded Hypospray[/b][/cell][cell]Adds [url=gb:Cyborg#Quick_reference_to_mediborg_chems]new chemicals[/url] to a Medical Cyborg's hypospray.[/cell][cell]15 Iron, 15 Glass, 8 Plasma, 8 Uranium[/cell][cell][b]Rapid Disabler Cooling Module[/b][/cell][cell]Increases the recharge rate of security cyborg disablers.[/cell][cell]20 Iron, 6 Glass, 2 Gold, 2 Diamond[/cell][cell][b]Janitor Cyborg Trash Bag of Holding[/b][/cell][cell]Upgrades the janitor cyborg's trash bag to one capable of holding vast quantities of garbage.[/cell][cell]2 Gold, 1 Uranium[/cell][cell][b]Janitor Cyborg Advanced Mop[/b][/cell][cell]An advanced self-refiling mop replacement for the janiborg's standard mop.[/cell][cell]2 Iron, 2 Glass[/cell][cell][b]Experimental Push Broom[/b][/cell][cell]An experimental push broom used for efficiently pushing refuse.[/cell][cell]4 Iron, 0.5 Glass[/cell][cell][b]Plating Repair Tool[/b][/cell][cell]Gives janitor cyborgs a tool that can repair damaged floor tiles.[/cell][cell]2.5 Iron, 0.75Glass[/cell][cell][b]Clown Module[/b][/cell][cell]The borg module picker (Clown) allows you to to turn a cyborg into a clown. This is how you create a [url=gb:Cyborg#Clown]Clown[/url] cyborg.[/cell][cell]1.5 Iron, 1.5 Glass, 0.1 Bananium[/cell][/table]\nMining Cyborgs can also have their KA upgraded with kinetic accelerator upgrades.",
+      "aliases": []
+    },
+    {
+      "heading": "Surgery",
+      "level": 2,
+      "anchor": "Surgery",
+      "text": "To initiate most surgeries, first place [img width=32 height=32]res://assets/tg-wiki/images/Drapes.png[/img][b]drapes[/b] over the part of the body you are operating on.",
+      "aliases": []
+    },
+    {
+      "heading": "Removing Brains",
+      "level": 3,
+      "anchor": "Removing_Brains",
+      "text": "[table=2][cell][b]Procedure[/b][/cell][cell][b]Ghetto Analogues[/b][/cell][cell]Step 1: [img width=32 height=32]res://assets/tg-wiki/images/Scalpel.png[/img] [b]Scalpel[/b]: make an incision.[/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Knife.png[/img] (65%) [img width=32 height=32]res://assets/tg-wiki/images/Shard.png[/img] (45%) [img width=32 height=32]res://assets/tg-wiki/images/Sword.png[/img] (75%) Any other sharp item (30%)[/cell][cell]Step 2: [img width=32 height=32]res://assets/tg-wiki/images/Retractor.png[/img] [b]Retractor[/b]: retract the skin.[/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] (45%) [img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img] (35%)[/cell][cell]Step 3: [img width=32 height=32]res://assets/tg-wiki/images/Saw.png[/img] [b]Circular Saw[/b]: saw through bones.[/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Chainsaw.png[/img] (65%) [img width=32 height=32]res://assets/tg-wiki/images/Fireaxe.png[/img] (50%) [img width=32 height=32]res://assets/tg-wiki/images/Chainsaw.png[/img] (50%) [img width=32 height=32]res://assets/tg-wiki/images/Hatchet.png[/img] (35%) [img width=32 height=32]res://assets/tg-wiki/images/Butcherknife.png[/img] (25%) [img width=32 height=32]res://assets/tg-wiki/images/Arm_blade.png[/img] (75%)[/cell][cell]Step 4: [img width=32 height=32]res://assets/tg-wiki/images/Hemostat.png[/img] [b]Hemostat[/b]: clamp the bleeders.[/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img] (60%) [img width=32 height=32]res://assets/tg-wiki/images/Package_Wrapper.png[/img] (35%) [img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img] (15%)[/cell][cell]Step 5: [img width=32 height=32]res://assets/tg-wiki/images/Scalpel.png[/img] [b]Scalpel[/b]: make an incision.[/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Knife.png[/img] (65%) [img width=32 height=32]res://assets/tg-wiki/images/Shard.png[/img] (45%) [img width=32 height=32]res://assets/tg-wiki/images/Sword.png[/img] (75%) Any other sharp item (30%)[/cell][cell]Step 6: [img width=32 height=32]res://assets/tg-wiki/images/Hemostat.png[/img] [b]Hemostat[/b]: remove the brain.[/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Crowbar.png[/img] (55%)[/cell][cell]Step 7: [img width=32 height=32]res://assets/tg-wiki/images/MMI_2.png[/img]Have an MMI in hand.[/cell][cell][/cell][cell]Step 8: Click to remove the brain.[/cell][cell][/cell][/table]\nDespite what some old-timer Roboticists may tell you, [b]DO NOT JUST TAKE THE BONESAW AND CUT THEIR HEAD OFF WITHOUT SURGERY.[/b] Removing a brain without surgery will damage it and may result in the immediate death of the brain.\nIn case this happens, you will need to ask the [url=gb:Chemist]Chemist[/url] to make some [url=gb:Guide to chemistry#Mannitol]Mannitol[/url] to fix it. Once you have a beaker of it, just splash it on the brain and it should be good to go. You can always examine the brain to see if it is still damaged.\nIf a head is not attached to a body, you can simply use a [img width=32 height=32]res://assets/tg-wiki/images/Scalpel.png[/img]scalpel or some other slicing/cutting item on it to cut the brain out. No need for drapes or table.",
+      "aliases": []
+    },
+    {
+      "heading": "Limb Augmentation",
+      "level": 3,
+      "anchor": "Limb_Augmentation",
+      "text": "Replace a limb with a robot part. The head, torso, arms, and legs can all be augmented. Augmenting torso makes you immune to appendicitis and xeno larva.\nRobot limbs are tougher. They need welding to \"heal\" brute damage and wires for burn damage, and cannot be otherwise healed. EMP pulses will hurt augmented humans.\n[img width=32 height=32]res://assets/tg-wiki/images/Cyborg_head.png[/img]\n[i]Cyborg head[/i]\n[img width=32 height=32]res://assets/tg-wiki/images/Cyborg_torso.png[/img]\n[i]Cyborg torso[/i]\n[img width=32 height=32]res://assets/tg-wiki/images/Cyborg_left_arm.png[/img]\n[i]Cyborg arm[/i]\n[i]We can rebuild him. We have the technology.[/i]\n[img width=32 height=32]res://assets/tg-wiki/images/Hud-target.png[/img] [b]Target: Head, chest, legs or arms[/b]\n[table=2][cell][b]Procedure[/b][/cell][cell][b]Ghetto Analogues[/b][/cell][cell]Step 0: [b]Create[/b] the [b]cyborg limb(s)[/b] using an [b]Exosuit Fabricator[/b].[/cell][cell][/cell][cell]Step 1: [img width=32 height=32]res://assets/tg-wiki/images/Scalpel.png[/img] [b]Scalpel[/b]: make an incision.[/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Knife.png[/img] (65%) [img width=32 height=32]res://assets/tg-wiki/images/Shard.png[/img] (45%) [img width=32 height=32]res://assets/tg-wiki/images/Sword.png[/img] (75%) Any other sharp item (30%)[/cell][cell]Step 2: [img width=32 height=32]res://assets/tg-wiki/images/Retractor.png[/img] [b]Retractor[/b]: retract the skin.[/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] (45%) [img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img] (35%)[/cell][cell]Step 3: [img width=32 height=32]res://assets/tg-wiki/images/Hemostat.png[/img] [b]Hemostat[/b]: clamp bleeders.[/cell][cell][img width=32 height=32]res://assets/tg-wiki/images/Wirecutters.png[/img] (60%) [img width=32 height=32]res://assets/tg-wiki/images/Package_Wrapper.png[/img] (35%) [img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img] (15%)[/cell][cell]Step 4: [b]Cyborg limb[/b]: augment the limb.[/cell][cell][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Bots",
+      "level": 2,
+      "anchor": "Bots",
+      "text": "As a Roboticist, you serve another important purpose: making robots. Robots can benefit the station in many ways, and are really damned easy to create. The current list of robots, and how to make them, is as follows:\n[b]Remember:[/b] All bots can be made through the crafting menu (T-like hammer hud-icon). This can save a lot of time during construction, especially if Robotics is busy!",
+      "aliases": []
+    },
+    {
+      "heading": "Medibot",
+      "level": 4,
+      "anchor": "Medibot",
+      "text": "Performs a baby version of [url=gb:Surgery#Tend_Wounds]tend wounds[/url]. The surgery works through clothes and without the patient having to lie down. Amount healed scales with [url=gb:Surgery#Tend_Wounds]tend wounds surgeries[/url] researched. Each researched upgrade of [url=gb:Surgery#Tend_Wounds]tend wounds[/url] increases health healed. Requires a \"refresh\" similarly to operating computers to benefit from research.\nWhen [url=gb:Syndicate Items#Cryptographic_Sequencer]emagged[/url] it will inject 5u [url=gb:Guide to chemistry#Chloral_Hydrate]chloral hydrate[/url] and damage you based on what they would have healed (brute if you don't need treatment) per step.\nWhat damage types the medibot can heal depends on medkit used. If they can heal multiple types the damage type healed will be random per treatment:\n[ul]Advanced first aid kit: All 4 basic damage types.\nBrute kit: 10% extra brute. (other types?)\nBurn kit:\u00A0?\nToxin kit:\u00A0?\nSuffocation kit:\u00A0?[/ul]\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_right_arm.png[/img] Borg Arm (left or right)\n1 x [img width=32 height=32]res://assets/tg-wiki/images/SMed.png[/img] (EMPTY, any color)\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Healthanalyzer.png[/img] or First aid analyzer\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img][/cell][/table]\n[ol type=1]Attach the Borg Arm (left or right, doesn't matter) to an empty [url=gb:Medical items#Medical_Kits]Med-kit[/url]. The color of the Med-kit determines what damage it will heal, as well as its future color (white and pink kits are both for brute dmg).\nYou can pick the assembly up in your hand at this point and name it something clever/funny/stupid by holding your Pen in the other hand and clicking on it, if you wish.\nAdd a [url=gb:Medical items#Health_Analyzer]Medical Analyzer[/url].\nInsert the [url=gb:General items#Proximity_Sensor]Proximity Sensor[/url] and your Medibot is ready![/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Cleanbot",
+      "level": 4,
+      "anchor": "Cleanbot",
+      "text": "Cleanbots are great, as they serve the exact same purpose as the Janitor. What makes it even better is that it uses Space Cleaner to mop, so no slipping on everything! When Emagged (or hacked) it will spew slippery foam and melt people with acid.\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Bucket.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_left_arm.png[/img] Borg Arm (left or right)[/cell][/table]\n[ol type=1]Grab a [url=gb:General items#Bucket]bucket[/url] from the [url=gb:Janitor]Janitor[/url] or make with [url=gb:Autolathe]Autolathe[/url] and insert the [url=gb:General items#Proximity_Sensor]Proximity Sensor[/url] to it\nUse a Pen to name it if you wish.\nAttach a Borg Arm and your Cleanbot is ready![/ol]",
+      "aliases": [
+        "Cleanbot"
+      ]
+    },
+    {
+      "heading": "Floorbot",
+      "level": 4,
+      "anchor": "Floorbot",
+      "text": "Floorbots are nice to have around when some asshole starts crowbarring up floor tiles or some traitor has blown apart a section of the station. They zoom around and repair busted floor tiles. Honestly, they're niche to the point of uselessness. But they make nice pets. Also, if emagged, they will deconstruct the floors into space.\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/BlueToolbox.png[/img] Any toolbox\n10 x [img width=32 height=32]res://assets/tg-wiki/images/Floor_Tiles.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_left_arm.png[/img] Borg Right Arm[/cell][/table]\n[ol type=1]Attach a [url=gb:Guide to construction#Floor_Tiles]Floor tile[/url] to the [url=gb:General items#Mechanical_toolbox]Mechanical Toolbox[/url].\nAdd the [url=gb:General items#Proximity_Sensor]Proximity Sensor[/url].\nInsert a Borg Right Arm and your Floorbot is ready![/ol]",
+      "aliases": [
+        "Floorbot"
+      ]
+    },
+    {
+      "heading": "Firebot",
+      "level": 4,
+      "anchor": "Firebot",
+      "text": "This lil' guy will scoot around and try his best to extinguish burning people and gases around him. If [url=gb:Emag]emagged[/url] he will spray [url=gb:Guide to chemistry#Chlorine_Trifluoride]Chlorine Trifluoride[/url] at anyone who isn't on fire. Firebots retain full movement in space, and automatically dispense Firefighting Foam in a small radius around them in low-pressure conditions.\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Fire_extinguisher.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Fire_Helmet.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_right_arm.png[/img] Borg Arm (left or right)[/cell][/table]\n[ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Cyborg_right_arm.png[/img] Attach a Borg Arm (left or right) to the [img width=32 height=32]res://assets/tg-wiki/images/Fire_extinguisher.png[/img][url=gb:Atmospherics items#Fire_Extinguisher]Fire Extinguisher[/url]. [img width=32 height=32]res://assets/tg-wiki/images/Firebot_assembly1.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Fire_Helmet.png[/img] Add a [url=gb:Clothing and Accessories#Hard_Hat]Fire Helmet[/url]. [img width=32 height=32]res://assets/tg-wiki/images/Firebot_assembly2.png[/img]\n[img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img] Add a [url=gb:General items#Proximity_Sensor]Proximity Sensor[/url] and your Firebot is ready.[/ol]",
+      "aliases": [
+        "Firebot"
+      ]
+    },
+    {
+      "heading": "Honkbot",
+      "level": 4,
+      "anchor": "Honkbot",
+      "text": "Annoying and useless, now with cuffing abilities. The clown might bug you to make one of these in absence of a H.O.N.K. mech. Can be of use to Security if there's no supplies for a [url=gb:Security items#Securitron]Securitron[/url]. God forbid if a traitor [url=gb:Emag]emags[/url] the thing or if [i]anyone[/i] puts a PAI into one.\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Clownbox.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Clownstamp.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Bike_horn.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_left_arm.png[/img] Borg Arm (left or right)[/cell][/table]\n[ol type=1]Stamp a piece of cardboard with the clown stamp. (You may need a clown for this step)\nInsert a Borg Arm\nAdd a [url=gb:General items#Proximity_Sensor]Proximity Sensor[/url].\nAdd a Bike Horn[/ol]",
+      "aliases": [
+        "Honkbot"
+      ]
+    },
+    {
+      "heading": "Vibebot",
+      "level": 4,
+      "anchor": "Vibebot",
+      "text": "It's just out here vibing.\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]2 x [img width=32 height=32]res://assets/tg-wiki/images/Light_Bulb.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_head.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Crayon.png[/img][/cell][/table]\n[ol type=1]Gather up the building materials.\nUse the crafting menu to assemble.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Hygienebot",
+      "level": 4,
+      "anchor": "Hygienebot",
+      "text": "Flying bot which showers people covered in blood, with force if necessary. Showers people in fire if [url=gb:Emag]Emag[/url]ed\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]2 x [img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img]\n1 x [url=gb:Guide to robotics#Plumbing%23Fluid_Ducts][img width=32 height=32]res://assets/tg-wiki/images/Nduct_n_w.png[/img][/url][/cell][/table]\n[ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img] Use metal in hand to craft an [i]incomplete hygienebot assembly[/i].\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img] Weld a hole in the incomplete hygienebot assembly.\n[img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img] Add a [url=gb:General items#Proximity_Sensor]Proximity Sensor[/url].\n[img width=32 height=32]res://assets/tg-wiki/images/Nduct_n_w.png[/img] Add a [url=gb:Guide to plumbing#Fluid_Ducts]Fluid Duct[/url].[/ol]",
+      "aliases": [
+        "Hygenebot"
+      ]
+    },
+    {
+      "heading": "Securitron",
+      "level": 4,
+      "anchor": "Securitron",
+      "text": "Basically, Officer Beepsky without the personality. You usually won't need to build any of these, but they can be hilariously helpful for traitors who have invested in a [url=gb:Syndicate Items#Cryptographic_Sequencer]Cryptographic Sequencer[/url], as they tend to run around stunning and cuffing everyone in sight. Problem is, any of these that report a Level 10 Infraction when spotting people are obviously hacked.\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Signaler.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Helmet.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_right_arm.png[/img] Borg Right Arm\n1 x [img width=32 height=32]res://assets/tg-wiki/images/StunBaton.png[/img][/cell][/table]\n[ol type=1]Use a Remote Signaling Device on a [url=gb:Clothing and Accessories#Helmet]Helmet[/url].\nWeld them together\nAdd a [url=gb:General items#Proximity_Sensor]Proximity Sensor[/url].\nInsert a Borg Arm.\nToss in a [url=gb:Security items#Stun_Baton]Stun Baton[/url] and your Securitron is ready![/ol]\nNote: Destroying a Securitron or Officer Beepsky with a melee weapon is all but impossible by yourself; striking them causes them to immediately stun and cuff you. If you work with another person you can get several hits in while it is cuffing the other person, which is often enough to destroy it outright.",
+      "aliases": []
+    },
+    {
+      "heading": "General Beepsky",
+      "level": 4,
+      "anchor": "General_Beepsky",
+      "text": "This is General Beepsky (or General Grieffous, your pick). A terrifying 4 esword wielding nightmare-bot created by a mad roboticist with the help of some leftover eswords, this thing is a [url=gb:Traitor]traitor's[/url] worst nightmare. It takes down criminals by delivering deadly spin attacks, instantly downing a target with it's rapidly rotating eswords. It gets even worse when a [url=gb:Syndicate Items#Cryptographic_Sequencer]Cryptographic Sequencer[/url] gets involved, as General Beepskey will begin to mercilessly track, kill, maim and subsequently disembowel any target he comes across.\nUnlike normal Securitrons, General Beepsky can deflect projectiles with it's eswords. It's only true weakness is an EMP.\nHas a toy sword version.\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Signaler.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Helmet.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_left_arm.png[/img] Borg Arm (left or right)\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Wrench.png[/img] Wrench\n4 x [img width=32 height=32]res://assets/tg-wiki/images/ESword.png[/img][/cell][/table]\n[ol type=1]Use a Remote Signaling Device on a [url=gb:Clothing and Accessories#Helmet]Helmet[/url].\nWeld them together\nAdd a [url=gb:General items#Proximity_Sensor]Proximity Sensor[/url].\nInsert a Borg Arm.\nUse a Wrench to adjust the arm slots for extra weapons only if you wish to add Energy Swords rather than Toy Swords.\nAttach 4 [url=gb:Syndicate Items#Energy_Sword]Energy Swords[/url] and your death machine is ready to maim.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "ED-209",
+      "level": 4,
+      "anchor": "ED-209",
+      "text": "[b]PUT DOWN YOUR WEAPON. YOU HAVE 15 SECONDS TO COMPLY.[/b]\nBeepsky's bigger brother. Has all of the abilities of a standard Securitron with the addition of a ranged attack.\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_endoskeleton.png[/img] Cyborg Endoskeleton\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img]\n2 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_left_leg.png[/img] Cyborg Leg\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Armor.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Helmet.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Disabler.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Power_cell.png[/img][/cell][/table]\n[ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Cyborg_endoskeleton.png[/img] Build a Cyborg Endoskeleton from the Exosuit Fabricator.\n[img width=32 height=32]res://assets/tg-wiki/images/Metal.png[/img] Use a Metal Sheet on a Cyborg Endoskeleton to reinforce it.\n[img width=32 height=32]res://assets/tg-wiki/images/Cyborg_left_leg.png[/img] Add two Robot Legs\n[img width=32 height=32]res://assets/tg-wiki/images/Armor.png[/img] Add a [url=gb:Security items#Body_armor]Body Armor[/url]\n[img width=32 height=32]res://assets/tg-wiki/images/Welder.png[/img] Weld everything together\n[img width=32 height=32]res://assets/tg-wiki/images/Helmet.png[/img] Add in a security [url=gb:Clothing and Accessories#Helmet]Helmet[/url]\n[img width=32 height=32]res://assets/tg-wiki/images/Prox_Sensor.png[/img] Attach a [url=gb:General items#Proximity_Sensor]Proximity Sensor[/url] to the assembly\n[img width=32 height=32]res://assets/tg-wiki/images/CableCoils.png[/img] Insert wires\n[img width=32 height=32]res://assets/tg-wiki/images/Disabler.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img] Add a [url=gb:Security items#Disabler]Disabler[/url] and attach it with a Screwdriver\n[img width=32 height=32]res://assets/tg-wiki/images/Power_cell.png[/img] Insert a [url=gb:Engineering items#Power_Cell]Power Cell[/url]. Your own exosuit is complete![/ol]\nAn emagged ED-209 fires deadly lasers AND attacks anyone on sight.",
+      "aliases": []
+    },
+    {
+      "heading": "Drone",
+      "level": 4,
+      "anchor": "Drone",
+      "text": "A disposable little drone that runs around and repairs things. Controlled by players, and can't interact with any other beings at all (besides other drones). Usually good to make lots of these to let ghosts get back into the round.\n[ol type=1][img width=32 height=32]res://assets/tg-wiki/images/Droneshell.png[/img] Build a drone shell from the Exosuit Fabricator.[/ol]\nThat's it! Any ghost can click on the drone shell to take control of it and start repairing the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Vim",
+      "level": 4,
+      "anchor": "Vim",
+      "text": "Minature little mecha for sentient small animals, such as pets, to ride around in. Comes with headlights, and the ability to chime or buzz (in case you can't speak galactic common).\nNon-sentient animals cannot pilot it.\nTo manufacture:\n[table=1][cell][b]Requires[/b][/cell][cell]1 x [img width=32 height=32]res://assets/tg-wiki/images/Evahelmet.png[/img]EVA Helmet\n2 x [img width=32 height=32]res://assets/tg-wiki/images/Cyborg_left_leg.png[/img] Borg Leg (left or right)\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Flashlight.png[/img]Flashlight\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Screwdriver_tool.png[/img]Screwdriver\n1 x [img width=32 height=32]res://assets/tg-wiki/images/Voice_Analyzer.png[/img] Voice Analyzer[/cell][/table]\n[ol type=1]Attach two Borg Legs to your EVA Helmet.\nAttach a flashlight to the Vim assembly.\nUse a screwdriver to attach the flashlight.\nUse a Pen to name it if you wish.\nAttach the [url=gb:General items#Voice_Analyzer]Voice Analyzer[/url] to the assembly.[/ol]\nYour mini mech is now ready for Ian to take a joyride in!",
+      "aliases": []
+    },
+    {
+      "heading": "MODsuits",
+      "level": 2,
+      "anchor": "MODsuits",
+      "text": "[url=gb:MODsuits]Click here for the MODsuits page[/url]",
+      "aliases": []
+    },
+    {
+      "heading": "Exosuits",
+      "level": 2,
+      "anchor": "Exosuits",
+      "text": "[url=gb:Exosuits]Click here for the Exosuits page[/url]",
+      "aliases": [
+        "Exosuit",
+        "Marauder"
+      ]
+    }
+  ]
+}

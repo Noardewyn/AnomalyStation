@@ -1,0 +1,34 @@
+{
+  "title": "Guide to the Labor Camp",
+  "foot": "From the /tg/station wiki: \"Guide to the Labor Camp\" (https://wiki.tgstation13.org/Guide_to_the_Labor_Camp). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Labor Camp is a great way to punish people when all of the Brig cells are overcrowded or you require harsher sentencing than a brig timer. The recommended amount of points for various crime severities is listed in [url=gb:Space Law]Space Law[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Security Guide to Using the Gulag",
+      "level": 2,
+      "anchor": "Security_Guide_to_Using_the_Gulag",
+      "text": "[img width=96 height=32]res://assets/tg-wiki/images/Telegulag_set.png[/img]\n[i]Telegulag equipment set. [b]From left to right:[/b] Telegulag Console, Telegulag Chair, Item Retrieval Console[/i]\n[ol type=1]Take cuffed prisoner to labor camp teleporter (AKA telegulag).\nMake sure you put all their items (INCLUDING THEIR ID) ON them, the telegulag will automatically strip and store it, don't leave things lying around on ground!! Except contraband, make sure you take that obviously.\nPut cuffed prisoner in telegulag, click on it to close it.\nIf they try to be funny and don't cooperate (they can instantly resist out of the telegulag even while cuffed), just stun them.\nClick on the console next to the telegulag, hit \"lock\" to lock the telegulag shut. Now they can't resist out of it instantly.\nTake a prisoner ID and put it in the console.\nSet a point target.\nMake sure to say, \"Glory to Nanotrasen.\"\nHit \"process prisoner\" and they will be automatically uncuffed and teleported down to gulag. Pick up your cuffs to re-use.[/ol]\nThey can automatically get their items back once they do their point sentence and come back up; on some maps they can even let themselves out. HOWEVER, make sure you go onto the actual gulag shuttle and get the materials! Then go insert them into the seclathe. In addition, you should set the prisoner's wanted status to \"Discharged\" after they have completed their sentence.\nThe telegulag is a great tool when you have to deal with mobs or riots or just generally processing a lot of people. Once you learn how to do it quick it requires a LOT less time than individually brigging someone, and it also keeps track of their items much more effectively, since things tend to get lost when the brig gets busy.\n[img width=300 height=267]res://assets/tg-wiki/images/Gulag.webp[/img]\n[i]The Gulag[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Prisoner's Guide to Being Gulagged",
+      "level": 2,
+      "anchor": "Prisoner's_Guide_to_Being_Gulagged",
+      "text": "[ol type=1]Welcome to the labor camp, scum. Make sure to let out a mournful sigh and perhaps hum a working man's tune. Then get to work!\nIf it's not already down, go ahead and call the gulag shuttle down. Then use the \"point claim console\" in the wall on the prisoner side of the shuttle to check your points requirement, and how much different materials are worth.\nFirst things you are going to need: Breath mask and oxy tank (found in the blue internals crate)\nNext up: get a manual mining scanner, ore satchel, and of course your trusty pickaxe! Optionally you can also take a flashlight and pair of mesons. Turn those internals on, go out the airlock, and get to work!\nYou are gonna have to manually press Z to use the scanner. Find the nearest ores and start mining towards them. Remember that you can click on several tiles with the pickaxe at once to mine more at the same time, and that rarer materials are worth more points!\nRemember that if it starts to ash storm outside, you need to get your ass back inside!\nOnce you have a good amount of ores, go back inside to the smelter. [b]IMPORTANT: YOU HAVE TO SMELT THE ORES FOR THEM TO BE WORTH ANY POINTS!![/b] Stand in front of the \"unloading machine\" and drop the ores onto the ground, it will automatically pick them up.\nFlip the switch on the conveyor belt.\nFinally you have to use the \"production machine console\". For each ore you are smelting, you have to select it (by pressing the button that says \"not smelting\" so that it says \"smelting\") and then scroll down and turn it on. It starts on iron by default. Note that after it finishes smelting one material, it will turn back off.\nIf you have a bunch of materials, use one of the crates around to move them to the gulag shuttle. You then have to insert them into the \"stacking machine\" by either clicking on it or just dropping/dragging the materials in front of the machine.\nGo to the \"point claim console\" and hit claim points, if you have enough then hit move shuttle. If you don't, go mine some more!\nOnce you are able to send the shuttle up, make sure to stay on board until it launches.\nWhen you get back to station, exit the shuttle and go to the blue \"equipment reclaimer station\" in the wall and click on it, then hit \"retrieve items\" next to your name. Some maps let you exit by yourself, others don't, ask security or the AI to let you out if you have to![/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Gulag Oversight",
+      "level": 2,
+      "anchor": "Gulag_Oversight",
+      "text": "Having someone stationed at the Gulag to oversee prisoners isn't essential. The lava mouth between the Gulag and the rest of the lavaland serves as a natural barrier, making escapes unlikely. However, there is a security outpost nearby which connects to the rest of the mining outpost that can be used. Supervision can also be done remotely using the labor camp monitoring console in the brig. Keep an eye out for dead prisoners! It's easy for them to die in the lava or to lavaland fauna.\n[img width=300 height=264]res://assets/tg-wiki/images/Lavaland_Security_Outpost.webp[/img]\n[i]Security Outpost. Equipped with Security consoles, some food and a Securitron named \"Prison Ofitser\"[/i]",
+      "aliases": []
+    }
+  ]
+}

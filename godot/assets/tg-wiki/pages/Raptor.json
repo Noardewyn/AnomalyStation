@@ -1,0 +1,111 @@
+{
+  "title": "Raptor",
+  "foot": "From the /tg/station wiki: \"Raptor\" (https://wiki.tgstation13.org/Raptor). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Raptors are creatures that have been created through countless xenobiological experiments by Nanotrasen to breed an animal that can withstand the harsh conditions of [url=gb:Lavaland]Lavaland[/url] and aid [url=gb:Shaft Miner]miners[/url]. They're invaluable allies with a unique array of abilities depending on their color and traits, and can be further bred for combat, carrying capacity, and companionship.",
+      "aliases": []
+    },
+    {
+      "heading": "Ranch",
+      "level": 2,
+      "anchor": "Ranch",
+      "text": "[img width=200 height=193]res://assets/tg-wiki/images/Icemoon_Ranch_Loc.webp[/img]\n[i]Icemoon Ranch location, northeast of the middle Z-level of Cargo and Mining.[/i]\n[img width=200 height=112]res://assets/tg-wiki/images/Lavaland_Ranch_Loc.webp[/img]\n[i]Lavaland Ranch location, east of the mining shuttle.[/i]\nMost of the raptors have escaped containment, and are now scattered all across [url=gb:Lavaland]Lavaland[/url] or the Icemoon. However, a few young raptors remain in the Ranch. With care and feeding, they'll grow to adulthood, allowing you to ride them, breed them with other raptors, or bring them with you as companions. You can also find ore troughs for idly feeding adults, soap for grooming raptors, and RaptorDex devices for analyzing their status.",
+      "aliases": []
+    },
+    {
+      "heading": "Taming",
+      "level": 2,
+      "anchor": "Taming",
+      "text": "[img width=200 height=119]res://assets/tg-wiki/images/Raptor_Taming_Minigame.png[/img]\n[i]Still image of the taming minigame, with arrows rising from the bottom.[/i]\nIn your travels on [url=gb:Lavaland]Lavaland[/url] or the Icemoon, you can find some the raptors that escaped the Ranch. They'll need taming before they'll follow your orders.\nTo tame a raptor, try to ride it by click-dragging yourself onto it. Four arrow outlines will appear, and arrows will move upward until they overlap the outlines. Once they overlap, move in the corresponding direction, and you'll be a step closer to having a new friend! If the arrow outlines are red and shaking, the minigame will not register button presses--Just wait it out, and start pressing buttons again when it's done.\nThere's plenty of leeway in timing after the arrow overlaps, and you can make several mistakes before being thrown off and having to start again.",
+      "aliases": []
+    },
+    {
+      "heading": "Breeding",
+      "level": 2,
+      "anchor": "Breeding",
+      "text": "Do you want to expand the flock without scouring Lavaland for lost raptors? Then you're in luck. You can breed them, too!\nYou can breed two raptors together under the following conditions:\n[ul]They are both tamed\nThey are of opposite sex\nNeither raptor has bred in the past 180 seconds[/ul]\nWhile breeding two of the same color together will always result in another of that color, breeding two differing colors can result in a completely different, random color.\n[b]Raptor Breeding Table[/b]\n[table=7][cell][/cell][cell][b]Red[/b][/cell][cell][b]Green[/b][/cell][cell][b]Purple[/b][/cell][cell][b]Yellow[/b][/cell][cell][b]White[/b][/cell][cell][b]Blue[/b][/cell][cell][b]Red[/b][/cell][cell]Red[/cell][cell]Yellow[/cell][cell]Random[/cell][cell]Random[/cell][cell]Random[/cell][cell]Purple[/cell][cell][b]Green[/b][/cell][cell]Yellow[/cell][cell]Green[/cell][cell]White[/cell][cell]Random[/cell][cell]Random[/cell][cell]Random[/cell][cell][b]Purple[/b][/cell][cell]Random[/cell][cell]White[/cell][cell]Purple[/cell][cell]Blue[/cell][cell]Random[/cell][cell]Random[/cell][cell][b]Yellow[/b][/cell][cell]Random[/cell][cell]Random[/cell][cell]Blue[/cell][cell]Yellow[/cell][cell]Red[/cell][cell]Random[/cell][cell][b]White[/b][/cell][cell]Random[/cell][cell]Random[/cell][cell]Random[/cell][cell]Red[/cell][cell]White[/cell][cell]Green[/cell][cell][b]Blue[/b][/cell][cell]Purple[/cell][cell]Random[/cell][cell]Random[/cell][cell]Random[/cell][cell]Green[/cell][cell]Blue[/cell][/table]\nWhen you breed a pair that can have a random result, there's roughly a 1 in 6 chance for each main color. But if you're extremely lucky (a 1 in 199 chance), a Black Raptor may hatch instead.\nIf a raptor has at least six colors in its heritage, then any time a raptor's offspring would be random, it will hatch as a Black Raptor!",
+      "aliases": []
+    },
+    {
+      "heading": "Breeds",
+      "level": 3,
+      "anchor": "Breeds",
+      "text": "Different breeds have different stats, qualities, and special skills. Take the right ones for the job!\n[table=8][cell][b]Color[/b][/cell][cell][b]Unique Trait[/b][/cell][cell][b]HP[/b][/cell][cell][b]Variance[/b][/cell][cell][b]Attack[/b][/cell][cell][b]Variance[/b][/cell][cell][b]Speed[/b][/cell][cell][b]Variance[/b][/cell][cell][b]Red[/b][/cell][cell]Aggressive, will attack you if you shoot it. Can attack while being ridden. High attack.[/cell][cell]300[/cell][cell]30[/cell][cell]15[/cell][cell]5[/cell][cell]7[/cell][cell]3[/cell][cell][b]Green[/b][/cell][cell]Can mine by moving into rock walls. High HP.[/cell][cell]400[/cell][cell]30[/cell][cell]10[/cell][cell]5[/cell][cell]7[/cell][cell]3[/cell][cell][b]Purple[/b][/cell][cell]Small, wearable in backpack slot (can attack from there), holds items, and can fly.[/cell][cell]140[/cell][cell]30[/cell][cell]10[/cell][cell]5[/cell][cell]7[/cell][cell]3[/cell][cell][b]Yellow[/b][/cell][cell]High innate speed.[/cell][cell]220[/cell][cell]30[/cell][cell]10[/cell][cell]5[/cell][cell]10[/cell][cell]-3 / +10[/cell][cell][b]White[/b][/cell][cell]Heals fellow raptors. Retreats if the owner is in crit.[/cell][cell]220[/cell][cell]30[/cell][cell]10[/cell][cell]5[/cell][cell]7[/cell][cell]3[/cell][cell][b]Blue[/b][/cell][cell]Can walk (and carry a rider) safely through lava.[/cell][cell]220[/cell][cell]30[/cell][cell]10[/cell][cell]5[/cell][cell]7[/cell][cell]3[/cell][cell][b]Black[/b][/cell][cell]High innate stats. Can walk through lava, mine, and attack while being ridden. Aggressive like red raptors.[/cell][cell]400[/cell][cell]30[/cell][cell]20[/cell][cell]5[/cell][cell]10[/cell][cell]-3 / +10[/cell][/table]\n[img width=200 height=401]res://assets/tg-wiki/images/Raptor_Common_Colors.webp[/img]\n[i]From left to right, baby, young, and adult life stages. From top to bottom, red, green, purple, yellow, white, and blue colors, all common.[/i]\nSpecial notes for the purple raptor:\n[ul]Its adult sprite is the same as its young sprite.\nIt can only be ridden by characters with the Settler quirk, Dwarfism genetic trait, or possibly other sources of smallness.\n[ul]It flies faster with a small character.[/ul]\nTo carry it, grab it (ctrl-click), then click-drag its sprite onto yours.\nIts flying ability can be activated by clicking a toggle, by default in the top-left of the screen, while it's being worn as a backpack.\nAt 0% Capability, a purple raptor can carry 19 bulk of items (compare to a standard backpack's 21). At 100% Capability, its carrying capacity is 23 bulk.[/ul]\n[img width=200 height=75]res://assets/tg-wiki/images/Raptor_Rare_Black.png[/img]\n[i]The rarest of raptors, the black raptor, combines traits from most other colors.[/i]",
+      "aliases": []
+    },
+    {
+      "heading": "Life Cycle",
+      "level": 3,
+      "anchor": "Life_Cycle",
+      "text": "Raptors have four main life stages.\n[b]Egg[/b]\nRaptors that have just bred will lay an egg. This egg will hatch after about 5 minutes, though it can vary based on random chance, environment, and inherited growth modifiers. It also incubates more slowly if it's not on Lavaland, and incubates more quickly if it's in lava (but won't hatch until it's taken out).\n[b]Baby[/b]\nNewly-hatched raptors (and some roundstart raptors) emerge as a baby. It will passively grow toward its Young stage, but it can be advanced along more quickly by feeding it fruit. It cannot digest meat.\n[b]Young[/b]\nYoung raptors can eat meat, and benefit more from cooked meat. They no longer passively grow toward adulthood, so require food to reach their final stage. If they aren't tamed, feeding them has a chance to tame them, improved with higher happiness.\n[b]Adult[/b]\nAdult raptors are the only ones who can fight, be ridden, and be commanded. Any special abilities unique to their colors now manifest, and they can now breed as well.",
+      "aliases": []
+    },
+    {
+      "heading": "RaptorDex",
+      "level": 3,
+      "anchor": "RaptorDex",
+      "text": "This device (and PDA app) allows you to scan a raptor to view its stats, Inherit Modifiers, and Inherited Traits.",
+      "aliases": []
+    },
+    {
+      "heading": "Stats",
+      "level": 4,
+      "anchor": "Stats",
+      "text": "The stats are the simple values that show how the raptor fares compared to others.\n[ul]Health indicates how much raw damage a raptor can take.\nAttack indicates how much damage a raptor can deal, at minimum.\nSpeed indicates how quickly a raptor moves, including while mounted.\nGender indicates which raptors it can breed with.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Inherit Modifiers",
+      "level": 4,
+      "anchor": "Inherit_Modifiers",
+      "text": "These indicate how much they've been influenced by their parents' genes, and how they may influence their potential offspring.\nThe modifiers' values can range from -100% to 100%.\n[ul]For Health, Attack, and Speed, these are what influence the variance of a given raptor's stats. (For example, a green raptor with a -100% Health modifier would have -30 Health, bringing its max health down to 370.)\nCapability influences the efficacy of a raptor's innate abilities.\nGrowth Speed influences how quickly the raptor hatches and grows from a baby into a young raptor. From that point, though, it will still require the same amount of food to grow to an adult.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Inherited Traits",
+      "level": 4,
+      "anchor": "Inherited_Traits",
+      "text": "These traits generally alter how raptors act, and tend to be passed down from parents to offspring.\n[ul]Coward: The raptor will flee from combat when it's taken a certain amount of damage.\nDepressed: The raptor will often feel sad. Its Happiness (Friendship Bond) will deteriorate more quickly.\nMotherly: If the raptor sees a baby raptor nearby, it will often groom the baby and potentially boost its growth.\nPlayful: If the raptor sees its owner, it will often run toward its owner and try to play with them.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Care",
+      "level": 2,
+      "anchor": "Care",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Happiness",
+      "level": 3,
+      "anchor": "Happiness",
+      "text": "A raptor's Happiness (its Friendship Bond in the RaptorDex) will affect its damage output and, for young raptors, its growth rate. You can make a raptor happier by petting it, grooming it, and feeding it. You can see a representation of its happiness by shift-clicking it; the more hearts that are filled up, the happier! Happiness will decay over time, so don't be afraid to keep feeding your raptors if you have extra food.\n[b]Happiness Values[/b]\n[table=3][cell][b]Action[/b][/cell][cell][b]Happiness Gained[/b][/cell][cell][b]Cooldown[/b][/cell][cell]Pet (left-click)[/cell][cell]50[/cell][cell]10 sec[/cell][cell]Groom (Click with soap in hand)[/cell][cell]200[/cell][cell]30 sec[/cell][cell]Feed (Click with food in hand)[/cell][cell]150[/cell][cell]None[/cell][cell][i]Natural Decay[/i][/cell][cell][i]-1[/i][/cell][cell][i]1 sec[/i][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Ore Troughs",
+      "level": 3,
+      "anchor": "Ore_Troughs",
+      "text": "The troughs in the ranch can be loaded up with ores for raptors to munch on. While ores don't help the young ones grow, they can provide a little more buffer for happiness while a miner or caretaker is away.",
+      "aliases": []
+    },
+    {
+      "heading": "Feeding",
+      "level": 3,
+      "anchor": "Feeding",
+      "text": "Certain foods influence the stat values of that raptor's offspring, though the more foods given, the more diluted the effect is. (For example, 1 type of food will provide the food's full effect to the offspring, while 2 different types of food given in equal proportion will provide half each food's effect.)\nNote that, for the following table:\n[ul]The base stat values are the raw-in-code values, and convert to RaptorDex percentages at different rates.\nAll common colors of raptor have a base chance of 33 in 199.\nBlack raptors have a base chance of 1 in 199.\nIncreasing the Raptor Color Chance value results in the base chance *and* the total chance increasing (it's a weight system).\n[ul]Ex: Increasing black raptor chance by 1 means it goes from 1 in 199 (slightly over 0.5% chance) to 2 in 200 (1% chance).\nEx: Increasing blue raptor chance by 5 means it goes from 33 in 199 (Slightly under 16.6%) to 38 in 204 (Slightly over 18.6%).[/ul][/ul]\n[b]Food Values[/b]\n[table=4][cell][b]Food Type[/b][/cell][cell][b]Stat 1[/b][/cell][cell][b]Stat 2[/b][/cell][cell][b]Raptor Color Chance[/b][/cell][cell]Bug Meat[/cell][cell]Health +2[/cell][cell]N/A[/cell][cell]Blue +2[/cell][cell]Goliath Meat[/cell][cell]Attack +0.5[/cell][cell]Speed -0.05[/cell][cell]Red +5[/cell][cell]Goliath Steak[/cell][cell]Attack +1[/cell][cell]Speed -0.075[/cell][cell]Red +7[/cell][cell]Raw Bluespace Crystal (ore trough)[/cell][cell]Capability +0.05[/cell][cell]Attack +0.5[/cell][cell]Black +1[/cell][cell]Raw Diamond (ore trough)[/cell][cell]Speed +0.05[/cell][cell]Health -1[/cell][cell]Yellow +3[/cell][cell]Lavaloop[/cell][cell]Attack +1.5[/cell][cell]Growth Rate -0.075[/cell][cell]N/A[/cell][cell]Cactus Fruit[/cell][cell]Growth Speed +0.1[/cell][cell]Capability -0.05[/cell][cell]N/A[/cell][cell]Seraka Cap[/cell][cell]Capability +0.1[/cell][cell]N/A[/cell][cell]N/A[/cell][cell]Fire Blossom[/cell][cell]N/A[/cell][cell]N/A[/cell][cell]Blue +5[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Advanced Notes",
+      "level": 2,
+      "anchor": "Advanced_Notes",
+      "text": "[ul]Egg growth speed is handled by two checks:\n[ul]Is the egg is on Lavaland? If not, growth value is multiplied by 0.75.\nIs the egg on a lava tile? If so, growth value is multiplied by 1.5.[/ul]\nEggs will never hatch while they're in lava, but when they're ready to hatch, their examine will display an extra message in bold.\nEggs will not grow if they're not on a turf.\nEggs will not grow if the total number of raptors is greater than the maximum raptor population (default 64).\n[ul]Dead raptors are included in this count.\nA raptor must be gibbed or deleted to stop counting toward the total.[/ul][/ul]\nNerd Notes (For The Code Curious)\n[ul]The \"is on Lavaland\" check requires that ZTRAIT_ASHSTORM appears on the Z level, which Freyja (Icebox station) notably lacks. Raptors will thereby always grow slower on Icebox than other stations.[/ul]",
+      "aliases": []
+    }
+  ]
+}

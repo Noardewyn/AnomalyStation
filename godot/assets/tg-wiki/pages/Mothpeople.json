@@ -1,0 +1,31 @@
+{
+  "title": "Mothpeople",
+  "foot": "From the /tg/station wiki: \"Mothpeople\" (https://wiki.tgstation13.org/Mothpeople). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][b]MOTHMEN[/b][/cell][cell][/cell][cell][img width=64 height=64]res://assets/tg-wiki/images/Moths.png[/img]\n[b]Mothperson[/b][/cell][cell][b]Genus:[/b] Lepidoptera Maiorem\n[b]Homeworld:[/b] The Grand Nomad Fleet\n[b]Central Authority:[/b] The Admiralty Board\n[b]Restricted Job Roles:[/b] Command Roles\n[b]Guides:[/b] No external guides\n[b]Spoken Languages:[/b] [url=gb:Languages#Galactic_Common]Galactic Common[/url], [url=gb:Languages#Moffic]Moffic[/url][/cell][/table]\nMothpeople are an alien species similar to the Earth moth insect, found throughout the galaxy (including Nanotrasen Space Stations). Originally hailing from a planet that has since been lost, the Moths now reside aboard the Grand Nomad Fleet, travelling space on an eternal hunt for a new homeworld.",
+      "aliases": [
+        "Moth",
+        "Mothman",
+        "Mothperson"
+      ]
+    },
+    {
+      "heading": "Lore",
+      "level": 1,
+      "anchor": "Lore",
+      "text": "See [url=gb:Common Core:Moths]Common_Core:Moths[/url]",
+      "aliases": []
+    },
+    {
+      "heading": "Gameplay",
+      "level": 1,
+      "anchor": "Gameplay",
+      "text": "Mothfolk are an optional playable race. You can make a mothperson character in the character panel, and change aspects of its appearance such as markings, antennae and wings.\nMoths attack with their claws to slash and hack people, though this does not deal any additional damage. They are shown to \"flutter\" when speaking and have unique names (usually joke names that revolve around being a moth). Moths can also speak in their own language, Moffic (preceed your speech with ,m), although doing so in front of the human crew might cause problems (for you).\nFor gameplay purposes, moths can flutter around in pressurized low-gravity environments (aka the grav gen dies). However, they get crushed by electric damage, fly swatters and pest spray. Their wings easily burn off too. Not to mention their weak eyes.\nNote that as a moth, the AI does not consider you human and is not obligated to listen to you. Centcom also maintains a strict \"Human-Only\" policy for Command Staff appointments. Fortunately for you, mothfolk are one of the races less likely to be discriminated against by other players. Relax and work on assembling cyborgs while assistants harass the lizardman janitor.\n[table=3][cell][b][url=gb:Guide to races]Humanoid Species[/url] on /tg/station[/b]\n[url=gb:Guide to races][img width=64 height=64]res://assets/tg-wiki/images/Jobstemp.png[/img][/url][/cell][cell][/cell][cell][/cell][cell][/cell][cell][b]Roundstart[/b][/cell][cell][url=gb:Ethereals]Ethereals[/url], [url=gb:Humans]Humans[/url], [url=gb:Lizardperson]Lizardperson[/url], Mothpeople, [url=gb:Plasmaman]Plasmaman[/url][/cell][cell][/cell][cell][b]Other[/b][/cell][cell]Abductor, [url=gb:Flyperson]Flyperson[/url], [url=gb:Golem]Golem[/url], [url=gb:Podman]Podman[/url], [url=gb:Guide to races#Jellypeople]Jellypeople[/url], [url=gb:Guide to races#Skeletons]Skeletons[/url], [url=gb:Guide to races#Zombies]Zombies[/url], [url=gb:Guide to races#Shadowpeople]Shadowpeople[/url][/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

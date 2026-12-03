@@ -1,0 +1,23 @@
+The /tg/station wiki in the guidebook
+
+Everything in this folder (index.json, pages/ and images/) is the text and the images of the /tg/station 13
+wiki (https://wiki.tgstation13.org/), by the wiki's contributors, scraped on 2026-12-03. Each page names its wiki page and
+address at its foot; its authors are listed in that page's history on the wiki.
+
+Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0),
+https://creativecommons.org/licenses/by-nc-sa/4.0/ (full legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode).
+The wiki states this licence for all its content (https://wiki.tgstation13.org/TG13:Privacy_policy); it
+records no other licence for its images, which this licence covers here.
+
+Changes made: the wording is unchanged. The pages were converted from the wiki's HTML to Godot BBCode (the
+wiki's styles, scripts and edit links removed; links to pages not in the guidebook shown as plain text), and
+the images were scaled down to at most 1,024 pixels on the long side, animated GIFs reduced to their first
+frame, sprites and pixel art saved as PNG and screenshots and photos as lossy WebP; full-size station maps
+were left out. The files are made by tools/Anomaly.Tools.Guidebook. When the game draws a table, it drops the
+columns that are empty in every row and shows a row with a single filled cell as a line of its own below
+the table.
+
+This licence is not the licence of the rest of the repository (the code is under the GNU AGPL v3, see
+LICENSE; the art under CC BY-SA 3.0, see LICENSE-ASSETS). It forbids commercial use of this folder's
+content. No file outside this folder copies from it. Neither the /tg/station wiki nor its contributors
+endorse this project.

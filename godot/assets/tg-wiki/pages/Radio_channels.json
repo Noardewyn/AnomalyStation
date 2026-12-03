@@ -1,0 +1,42 @@
+{
+  "title": "Radio channels",
+  "foot": "From the /tg/station wiki: \"Radio channels\" (https://wiki.tgstation13.org/Radio_channels). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "You can speak on a radio channel you have access to by using one of the channel prefixes below. Colons or periods can be used for the prefixes; for example: [b].m[/b] or [b]:m[/b] will both talk on the medical channel. Note that the common channel uses a [b];[/b] prefix.\nTo see a list of radio channels you can talk on, inspect your headset.",
+      "aliases": [
+        "Radio",
+        "Radio channel",
+        "Speaking"
+      ]
+    },
+    {
+      "heading": "Radio Channels",
+      "level": 2,
+      "anchor": "Radio_Channels",
+      "text": "[b]Common[/b]\n[indent][b];[/b] >> [lb]Common] Test[/indent]\n[b]Entertainment[/b]\n[indent][b].p[/b] >> [lb]Entertainment] Test[/indent]\n[b]AI Private[/b]\n[indent][b].o[/b] >> [lb]AI Private] Test[/indent]\n[b]Alien Hivemind[/b]\n[indent][b].a[/b] >> Alien Queen says, Test[/indent]\n[b]Binary[/b]\n[indent][b].b[/b] >> [i]Robotic Talk, Test[/i][/indent]\n[b]Command[/b]\n[indent][b].c[/b] >> [lb]Command] Test[/indent]\n[b]CentCom[/b]\n[indent][b].y[/b] >> [lb]CentCom] Test[/indent]\n[b]Engineering[/b]\n[indent][b].e[/b] >> [lb]Engineering] Test[/indent]\n[b]Medical[/b]\n[indent][b].m[/b] >> [lb]Medical] Test[/indent]\n[b]Science[/b]\n[indent][b].n[/b] >> [lb]Science] Test[/indent]\n[b]Security[/b]\n[indent][b].s[/b] >> [lb]Security] Test[/indent]\n[b]Service[/b]\n[indent][b].v[/b] >> [lb]Service] Test[/indent]\n[b]Supply[/b]\n[indent][b].u[/b] >> [lb]Supply] Test[/indent]\n[b]Syndicate[/b]\n[indent][b].t[/b] >> [lb]Syndicate] Test[/indent]\n[b]Universal Department Prefix (For headsets)[/b]\n[indent][b].h[/b] (with Engineering Headset) >> [lb]Engineering] Test\n[b].h[/b] (with Security Headset) >> [lb]Security] Test[/indent]",
+      "aliases": []
+    },
+    {
+      "heading": "Other Communication Codes",
+      "level": 2,
+      "anchor": "Other_Communication_Codes",
+      "text": "[b]Underlines, italics, and bold characters can be mix-and-matched.[/b]\n[b]Underlines[/b]\n[indent]Underscores around your message, e.g. _This text would be underlined._ would come out as [u][code]This text would be underlined.[/code][/u][/indent]\n[b]Italics[/b]\n[indent]Vertical bars around your message, e.g. |This text would be italicized.| would come out as [i][code]This text would be italicized[/code].[/i][/indent]\n[b]Bold characters[/b]\n[indent]Plus marks around your message, e.g. +This text would be boldened+ would come out as [b][code]This text would be boldened.[/code][/b][/indent]\n[indent]You can also add two or more exclamation marks (!!) at the end of your sentence to achieve the same effect.[/indent]\n[b]Whisper (short range)[/b]\n[indent]# (kills you if in hardcrit)[/indent]\n[b]Sing (music note characters!)[/b]\n[indent]%[/indent]\n[b]Intercom[/b]\n[indent].i (You must be adjacent to the intercom to use this, but it will work if the microphone is off)[/indent]\n[b]Radio (in your left hand)[/b]\n[indent].l[/indent]\n[b]Radio (in your right hand)[/b]\n[indent].r[/indent]\n[b]AI Holopad (For AI)[/b]\n[indent].2 or .h, depending on code version.[/indent]\n[b]Emotes Over Radio[/b]\n;emotehere*, eg.\n[code];smokes loudly over the radio like a gamer.*[/code]\nwould come out as\n[code][lb]Common] Pete Zaparti smokes loudly over the radio like a gamer.[/code]\nAlternatively, ;emotehere*talkyhere, eg.\n[code];smokes loudly over the radio like a gamer, then pulls their microphone closely to their mouth*So, how's everyone else's day been?[/code]\nwould come out as\n[code][lb]Common] Pete Zaparti smokes loudly over the radio like a gamer, then pulls their microphone closely to their mouth, \"So, how's everyone else's day been?\"[/code]\nThe order is as follows: language, radio, voice modifier, action, message. So,\n[code],!;%#audibly stubs his toe, and yells*FUUUCK!![/code]\nwould come out as\n[code][lb]Common] John Foo audibly stubs his toe, and yells, \"♪ ***U*K*! ♪\" (in galactic uncommon)[/code]\nWhispering over the radio will put stars everywhere, and you can't bold a singing message with yelling (you CAN yellwhisper though, weirdly enough).",
+      "aliases": []
+    },
+    {
+      "heading": "Radio Frequencies",
+      "level": 2,
+      "anchor": "Radio_Frequencies",
+      "text": "Frequencies are encrypted, so to listen in on a department is not as easy as using their frequency; you'll need a proper decryption key, which can be obtained by using a screwdriver on a headset which contains it. AI Private channel, Entertainment and Common are an exception and can be tuned into freely with any radio. If you tune into 141.5 you will be able to hear the Curators live audio feed from the Entertainment channel which is also used for allowing you to hear podcasts/radio stations.\nYou can listen to AI without disconnecting from Common by tuning in from one of the abundant station bounced radios everywhere.\n[b]Entertainment[/b]\n[indent]141.5[/indent]\n[b]AI Private[/b]\n[indent]144.7[/indent]\n[b]CentCom[/b]\n[indent]133.7[/indent]\n[b]Command[/b]\n[indent]135.3[/indent]\n[b]Common[/b]\n[indent]145.9[/indent]\n[b]Engineering[/b]\n[indent]135.7[/indent]\n[b]Medical[/b]\n[indent]135.5[/indent]\n[b]Science[/b]\n[indent]135.1[/indent]\n[b]Security[/b]\n[indent]135.9[/indent]\n[b]Service[/b]\n[indent]134.9[/indent]\n[b]Supply[/b]\n[indent]134.7[/indent]\n[b]Syndicate[/b]\n[indent]121.3[/indent]",
+      "aliases": [
+        "Frequencies",
+        "Radio frequencies",
+        "Radio frequency"
+      ]
+    }
+  ]
+}

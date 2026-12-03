@@ -1,0 +1,341 @@
+{
+  "title": "Paper Markdown",
+  "foot": "From the /tg/station wiki: \"Paper Markdown\" (https://wiki.tgstation13.org/Paper_Markdown). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "Writing Tools",
+      "level": 2,
+      "anchor": "Writing_Tools",
+      "text": "",
+      "aliases": [
+        "Guide to paperwork",
+        "Paper BBCode"
+      ]
+    },
+    {
+      "heading": "Pen",
+      "level": 3,
+      "anchor": "Pen",
+      "text": "Pens come in a few different colors, black or blue by default, and some departments will be provided with red pens. Every crew member starts with one in their PDA that can be ejected with ctrl+click.",
+      "aliases": []
+    },
+    {
+      "heading": "Crayon",
+      "level": 3,
+      "anchor": "Crayon",
+      "text": "Crayons work much like pens, except that they are always bold, and lack the list, horizontal rule, and small tags.",
+      "aliases": []
+    },
+    {
+      "heading": "Writing",
+      "level": 2,
+      "anchor": "Writing",
+      "text": "Writing is performed by using any writing tool on paper, with any standard writing utensil.\nUse the Markdown Cheat Sheet for information on how to write formatting elements. However, not all elements are not available in game.\n[table=3][cell][b]Description[/b][/cell][cell][b]You type[/b][/cell][cell][b]You get[/b][/cell][cell]Bold[/cell][cell][code]**Bold Text.**[/code][/cell][cell][b]Bold text.[/b][/cell][cell]Italic[/cell][cell][code]*Italics Text.*[/code][/cell][cell][i]Italics text.[/i][/cell][cell]Code[/cell][cell][code]`Code Text.`[/code][/cell][cell][code]Code Text.[/code][/cell][cell]Strikethrough[/cell][cell][code]~~Strikethrough Text.~~[/code][/cell][cell]S̶t̶r̶i̶k̶e̶t̶h̶r̶o̶u̶g̶h̶ T̶e̶x̶t̶.[/cell][cell]Centering text[/cell][cell][code]<center>Centered text.</center>[/code][/cell][cell]Centered text.[/cell][cell]Horizontal rules[/cell][cell][code]Before line.\n___\nAfter line.[/code][/cell][cell]Before line.\nAfter line.[/cell][cell]Signature[/cell][cell][code]%s[/code][/cell][cell][i]John Smith[/i]\nNote: Signatures can't be faked since they use a different font.\nOnly works within fillable fields.[/cell][cell]Field[/cell][cell][code][lb]_____________][/code][/cell][cell]Displays an editable text input field with a size based on the number of underscores.[/cell][cell]Headers[/cell][cell][code]# H1\n\n## H2\n\n### H3[/code][/cell][cell]Displays an heading with size based on the number of hashtags.[/cell][cell]Table[/cell][cell][code]| Title 1 | Title 2 |\n| ----------- | ----------- |\n| Text 1  | Text 2 |\n| Info 1 | Info 2 |[/code][/cell][cell][table=2][cell][b]Title 1[/b][/cell][cell][b]Title 2[/b][/cell][cell]Text 1[/cell][cell]Text 2[/cell][cell]Info 1[/cell][cell]Info 2[/cell][/table][/cell][cell]List[/cell][cell][code]- Item one\n- Item two\n  - Subitem one[/code][/cell][cell][ul]Item one\nItem two\n[ul]Subitem one[/ul][/ul][/cell][cell]Numbered List[/cell][cell][code]1. First item\n2. Second item\n3. Third item[/code][/cell][cell][ol type=1]First one\nSecond item\nThird item[/ol][/cell][cell]Task List[/cell][cell][code]- [lb]x] Obtain a bar of soap\n- [lb] ] Slip the Captain\n- [lb] ] Evade arrest[/code][/cell][cell]Displays a task list, similar to normal lists but with checkboxes that can be checked off.\nNote: The checkboxes cannot be edited after saving[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Forms Ready for Use",
+      "level": 2,
+      "anchor": "Forms_Ready_for_Use",
+      "text": "Here are some forms you can use to make your life easier:",
+      "aliases": [
+        "Form",
+        "Forms"
+      ]
+    },
+    {
+      "heading": "General Needs",
+      "level": 3,
+      "anchor": "General_Needs",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Simple Request Form",
+      "level": 4,
+      "anchor": "Simple_Request_Form",
+      "text": "For requests of special items, like from the autolathe, it may be a good idea to have a form for people to fill out. The following papercode creates a simple request form:\n[table=1][cell][b]General Request Form[/b]\n[ul]Full Name:\nRequest:\nReason for request:[/ul]\n[i]Sign Below[/i][/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## <center>General Request Form</center>\n___\n- Full Name: [lb]_________________]\n- Request: [lb]_________________]\n- Reason for request: [lb]_________________]\n[lb]______________________]\n[lb]______________________]\n___\n*Sign Below*\n[lb]______________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Complex Request Form",
+      "level": 4,
+      "anchor": "Complex_Request_Form",
+      "text": "For people that you dislike, or maybe anyone who asks for all access.\n[table=1][cell][b]Request Form[/b]\n[ul]Full Name:\nAge:\nBirthdate:\nBloodtype:\nShoe size:\nSSN:\nAstrological Sign:\nJob Title:\nAre you a traitor, changeling, wizard, cultist, or revolutionary?\nRequest:\nReason for request:[/ul]\n[i]Sign Below[/i][/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## Request Form\n\n- Full Name: [lb]__________________________]\n- Age: [lb]____]\n- Birthdate: [lb]______________]\n- Bloodtype: [lb]__________]\n- Shoe size: [lb]______]\n- SSN: [lb]___________]\n- Astrological Sign: [lb]______________]\n- Job Title: [lb]___________]\n- Are you a traitor, changeling, wizard, cultist, or revolutionary? [lb]_______]\n- Request: [lb]_________________________]\n- Reason for request: [lb]___________________________]\n\n\n*Sign Below*\n[lb]______________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Space Suit Sheet",
+      "level": 4,
+      "anchor": "Space_Suit_Sheet",
+      "text": "A proper way to apply for a space suit. If you get the HoP's stamp of approval you're less likely to get robusted by security if you have a space suit. [b]Requires editing in your department and a proper reason.[/b]\n[table=1][cell][b]Application for a space suit[/b]\nI (name) would like to ask for permission for a [b]Space suit[/b] from [b]EVA[/b] in case of a atmospheric emergency that requires I need one.\nSigned,\n(name)[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## Application for a space suit\n___\nI [lb]______________________]  would like to ask for permission for a **Space suit** from **EVA**  in case of a atmospheric emergency that requires I need one.\n___\nSigned,\n[lb]______________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Weapon Permit",
+      "level": 4,
+      "anchor": "Weapon_Permit",
+      "text": "For authorizing Non-Sec Crew members to have a weapon\n[table=1][cell][b]Weapon Permit[/b]\nThis form certifies that its holder is permitted to bear a particular weapon.\n[i]This document requires HOS or Captain stamp and sign.[/i]\nName:\nAssignment:\nPermitted Weapon:\n[i]Signed and stamped:[/i][/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## <center>Weapon Permit</center>\n___\nThis form certifies that its holder is permitted to bear a particular weapon.\n\n*This document requires HOS or Captain stamp and sign.*\n___\nName:[lb]_____________________________]\nAssignment: [lb]_____________________________]\nPermitted Weapon: [lb]_________________________]\n___\n\n*Signed and stamped:*\n[lb]_____________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Complaint Form",
+      "level": 4,
+      "anchor": "Complaint_Form",
+      "text": "Got a complaint?\n[table=1][cell][b]Complaint Form[/b]\n[ul]Complainer's Name:\nComplainer's Job:\nComplaint Against's Name:\nComplaint Against's Job:\nReason For Complaint:[/ul]\nSigned,\n(name)[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]# <center> Complaint Form: </center>\n___\n\n- Complainer's Name: [lb]_____________________________]\n- Complainer's Job: [lb]____________________]\n- Complaint Against's Name: [lb]_____________________________]\n- Complaint Against's Job: [lb]____________________]\n- Reason For Complaint: [lb]_______________________________________________________]\n___\n\nSigned,\n[lb]_____________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Employee of the Month Form",
+      "level": 4,
+      "anchor": "Employee_of_the_Month_Form",
+      "text": "To perform a survey to determine the employee of the month in your department.\n[table=1][cell][b]Employee of the Month Survey[/b]\nFull Name:\nJob Title:\nRecommendation:\nReason for Recommendation\n[i]Sign Below[/i][/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]# <center> Employee of the Month Survey </center>\n\nFull Name: [lb]_____________________________]\nJob Title:  [lb]____________________]\nRecommendation: [lb]____________________]\nReason for Recommendation:  [lb]___________________________________________________]\n\n*Sign Below*\n[lb]_____________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Insulated Gloves Sheet",
+      "level": 4,
+      "anchor": "Insulated_Gloves_Sheet",
+      "text": "A good way to get insulated gloves: Have you ever felt \"oh man I want some insulated gloves\". Well there's two ways to do this. You can do it the ron burgandy way and get a welder, weld into tech storage and have sec chasing you up and down. Or you can get HoP's approval and get some from Cargo Bay. If you have a HoP stamp, Cargonia daren't object to your request... and the HoP is probably happy for a reason to exist (generally a HoP will love it if you do your own paperwork). [b]Requires editing in your department and a proper reason.[/b]\n[table=1][cell][b]Application for insulated gloves[/b]\nI, (name), would like to ask for permission for [b]insulated gloves[/b] from [b]cargo(nia)[/b] in case of a atmospheric emergency that requires I need one.\nsigned,\n(job)\n(signature)[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]# <center> Application for insulated gloves </center>\n___\n\nI, [lb]_____________________________],  would like to ask for permission for **insulated gloves**\nfrom **Cargo(nia)**  in case of a atmospheric emergency that requires I need one.\n___\n\nsigned,\n[lb]____________________]\n[lb]____________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Cyborgization Confirmation Form for Robotics",
+      "level": 4,
+      "anchor": "Cyborgization_Confirmation_Form_for_Robotics",
+      "text": "This is to get those pesky assistants to wait five seconds and fill out a form before they turn on you and start fireaxing the windows down trying to get borged.\n[table=1][cell][b]Nanotrasen Cyborg Application Form C.C.26[/b]\nI, (write name here), do hereby consent to brain removal and cyborgization.\nI also wish to name my model\n[ul](write name here)[/ul]\nsigned,\n(signature field here)[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]# <center> Nanotrasen Cyborg Application Form C.C.26</center>\n\n___\nI, [lb]_____________________________], do hereby consent to brain removal and cyborgization\n\n___\nI also wish to name my model\n- [lb]_____________________________]\n\n___\nsigned,\n[lb]_____________________________]\n\n____[/code][/cell][/table]\nAfter you're done, just add\n[table=1][cell][code]Operation successful\n%s[/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Head of Personnel Job Application Form",
+      "level": 4,
+      "anchor": "Head_of_Personnel_Job_Application_Form",
+      "text": "This sheet just extra paperwork for assistants and clowns and such that want a job change. If you don't think they are cut out for it send them to ask the head of the area for their stamp of approval.\n[table=1][cell][b]Nanotrasen Job Application Form C.C.23[/b]\nI, (write name here), would like to change jobs to (write job here) for the following reasons\n1.\n2.\n3.\nsigned,\n(write name here)[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]# <center> Nanotrasen Job Application Form C.C.23 </center>\n___\n\nI, [lb]_____________________________], would like to change jobs to [lb]____________________] for the following reasons\n___\n1. [lb]__________________________________________________]\n2. [lb]__________________________________________________]\n3. [lb]__________________________________________________]\n___\n\nsigned,\n[lb]_____________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Dungeons & Dragons Sheet",
+      "level": 4,
+      "anchor": "Dungeons_&_Dragons_Sheet",
+      "text": "Modifed LLA Dungeon & Dragons sheet to work with our Microlite20 core rules.\n[table=1][cell][b]Microlite20 Character Sheet[/b]\nRace:\n[i]human, dwarf, elf, halfling[/i]\nClass:\n[i]cleric, fighter, rogue, wizard[/i]\nAlignment:\nHit Points:\nArmor:\nArmor bonus\nStats:\nSTR:\nDEX:\nMIND:\nSkills:\nPhysical:\nSubterfuge:\nKnowledge:\nCommunication:\nWeapon 1:\nWeapon 2:\nSpells:\nItems:\nMoney:[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]# <center> Microlite20 Character Sheet </center>\n___\nRace:  [lb]______________]\n*human, dwarf, elf, halfling*\n\nClass: [lb]______________]\n*cleric, fighter, rogue, wizard*\n\nAlignment: [lb]__________________]\n___\nHit Points: [lb]____]\nArmor: [lb]____]\nArmor Bonus: [lb]____]\n___\nStats:\nSTR: [lb]____]\nDEX: [lb]____]\nMIND: [lb]____]\n\nSkills:\nPhysical: [lb]____]\nSubterfuge:[lb]____]\nKnowledge: [lb]____]\nCommunication: [lb]____]\n___\nWeapon 1: [lb]______________]\nWeapon 2: [lb]______________]\nSpells: [lb]________________________________]\n___\nItems: [lb]________________________________]\n[lb]________________________________]\n[lb]________________________________]\n[lb]________________________________]\n[lb]________________________________]\nMoney: [lb]____][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Inspection Form for Inspecting",
+      "level": 4,
+      "anchor": "Inspection_Form_for_Inspecting",
+      "text": "Inspection form for departmental inspections, etc.\n[table=1][cell][b]INSPECTION FORM[/b]\n[b]Efficiency[/b]\n(field)\n[b]Adherence to Health & Safety Guidelines[/b]\n(field)\n[b]Courtesy shown to Inspector & Overall Approachability[/b]\n(field)\n[b]Overall Grade[/b]\n(field)\n[b]Other Comments[/b]\n(field)\nGlory to Nanotrasen.\nSigned,\n(sign field)[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]# **INSPECTION FORM**\n\n___\n\n**Efficiency**\n [lb]_________________________________________________________]\n\n**Adherence to Health & Safety Guidelines**\n [lb]_________________________________________________________]\n\n**Courtesy shown to Inspector & Overall Approachability**\n [lb]_________________________________________________________]\n\n**Overall Grade**\n [lb]_________________________________________________________]\n\n**Other Comments**\n [lb]_________________________________________________________]\n\nGlory to Nanotrasen.\n\nSigned,\n[lb]_________________________________________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "For the Chef/Bartender",
+      "level": 3,
+      "anchor": "For_the_Chef/Bartender",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Simple Menu",
+      "level": 4,
+      "anchor": "Simple_Menu",
+      "text": "[table=1][cell][b]The Maltese Falcon[/b]\nBar - Restaurant\nBurger\nBig Bite Burger\nSuper Bite Burger\nSandwich\nToasted Sandwich\nGrilled Cheese Sandwich\nMeatbread\nTofubread\nPizza Margherita\nPizza Carbonara\nPizza Funghi\nTomato Pasta\nSpaghetti & Meatballs\nVegetable Soup\nMeatball Soup\nTomato Soup\n[i]Ask about our desserts![/i]\n[b]Other dishes available on request.[/b][/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]##  <center> The Maltese Falcon </center>\n# <center> Bar - Restaurant </center>\n___\n\nBurger\nBig Bite Burger\nSuper Bite Burger\nSandwich\nToasted Sandwich\nGrilled Cheese Sandwich\nMeatbread\nTofubread\nPizza Margherita\nPizza Carbonara\nPizza Funghi\nTomato Pasta\nSpaghetti & Meatballs\nVegetable Soup\nMeatball Soup\nTomato Soup\n*Ask about our desserts!*\n\n### Other dishes available on request.[/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Hamburger Menu",
+      "level": 4,
+      "anchor": "Hamburger_Menu",
+      "text": "[table=1][cell][b]The Maltese Falcon[/b]\nBar and Restaurant\n[b]Burgers[/b]\n[b]Maltese Falcon Burger[/b] 7.85 Credits\nA delicious 1/3 lb. juicy sirloin beef patty topped with Swiss cheese, thinly sliced ham, lettuce, tomato, and a touch of our special Ricotez sauce on a delicious deli roll\n[b]Maltese Falcon Big Bite Burger[/b] 8.99 Credits\nTwo 1/3 lb. patties topped with fresh-cooked MacMeaties Space Bacon in between a premium warm, toasted bun topped off with mayo, and American cheese\n[b]Maltese Falcoln Super Bite Burger[/b] 10.99 Credits\nThis Gigantic 3/4 lb savory fire-grilled sirloin beef patties are topped with juicy tomatoes, fresh cut lettuce, creamy mayonnaise, and crunchy pickles.\n[i]Nanotrasen is not responsible for any heart related trauma if you eat one of these![/i][/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## <center>**The Maltese Falcon**</center>\n# <center>Bar and Restaurant</center>\n___\n\n### <center>Burgers:</center>\n\n**Maltese Falcon Burger** 7.85 Credits\nA delicious 1/3 lb. juicy sirloin beef patty topped with Swiss cheese, thinly sliced ham, lettuce, tomato, and a touch of our special Ricotez sauce on a delicious deli roll\n**Maltese Falcon Big Bite Burger** 8.99 Credits\nTwo 1/3 lb. patties topped with fresh-cooked MacMeaties Space Bacon in between a premium warm, toasted bun topped off with mayo, and American cheese\n**Maltese Falcoln Super Bite Burger** 10.99 Credits\nThis Gigantic 3/4 lb savory fire-grilled sirloin beef patties are topped with juicy tomatoes, fresh cut lettuce, creamy mayonnaise, and crunchy pickles.\n\n*Nanotrasen is not responsible for any heart related trauma if you eat one of these.*\n___[/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Sandwich Menu",
+      "level": 4,
+      "anchor": "Sandwich_Menu",
+      "text": "[table=1][cell][b]Sandwiches and bakery items[/b]\n[b]Captain Ian's Favorite Sandwich[/b] 11.99 Credits\nServed with traditional Italian cold cut Capicola, Thinly cut roast beef, pepperjack cheese, feta chese, lettuce, tomato, white onions, smooth pepperoncini pepers,and a dab of mayo, - served oven toasted or cold. Don't feed to ian too often.\n[b]Captain Ian's Junior Grilled Cheese Sandwich[/b] 4.99 Credits\nMade Just for you! Even the most violent mime syndicate spy won't raise a word of protest if you try to feed him this wonderful sandwich.\n[b]IBLAMETOXINS Meatbread[/b] 3.99 Credits\nThere's nothing that says Horrible home cooking” better than a plate of meatbread!!You thought it couldn't follow you into space but it has!\n[b]2beard Tofubread[/b] 3.99 Credits\nTofu bread? Seriously? Do you want to eat this? Don't say we didn't warn you.[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]### <center>Sandwiches and bakery items</center>\n___\n\n**Captain Ian's Favorite Sandwich** 11.99 Credits\nServed with traditional Italian cold cut Capicola, Thinly cut roast beef, pepperjack cheese, feta chese, lettuce, tomato,\nwhite onions, smooth pepperoncini pepers,and a dab of mayo, - served oven toasted or cold. Don't feed to ian too often.\n\n**Captain Ian's Junior Grilled Cheese Sandwich** 4.99 Credits\nMade Just for you! Even the most violent mime syndicate spy won't raise a word of protest if you try to feed him this wonderful sandwich.\n\n**IBLAMETOXINS Meatbread** 3.99 Credits\nThere's nothing that says Horrible home cooking” better than a plate of meatbread!!You thought it couldn't follow you into space but it has!\n\n**2beard Tofubread** 3.99 Credits\nTofu bread? Seriously? Do you want to eat this? Don't say we didn't warn you.[/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Pizzas",
+      "level": 4,
+      "anchor": "Pizzas",
+      "text": "[table=1][cell][b]Pizzas[/b]\n[b]Margherita Pizza[/b] 12.99 Credits\nA light pizza with olive oil, garlic, fresh basil, fresh tomatoes, mozzarella and Parmesan cheeses. Perfect with a cold space beer on a hot space summer night.\n[b]Cheese Pizza[/b] 9.99 Credits\nThis is a fantastic version of an Italian classic. The feta cheese adds a rich flavor that brings this dish to life. Incredibly easy and incredibly delicious. Do not waste feeding it to assistants.\n[b]Mushroom Pizza[/b] 11.99 Credits\nMade with the souls of walking mushrooms this pizza is undeniably evil. Atmos techs will be all over it![/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]### <center>Pizzas</center>\n__\n\n**Margherita Pizza** 12.99 Credits\nA light pizza with olive oil, garlic, fresh basil, fresh tomatoes, mozzarella and Parmesan cheeses. Perfect with a cold space beer on a hot space summer night.\n___\n\n**Cheese Pizza** 9.99 Credits\nThis is a fantastic version of an Italian classic. The feta cheese adds a rich flavor that brings this dish to life. Incredibly easy and incredibly delicious. Do not waste feeding it to assistants.\n___\n\n**Mushroom Pizza** 11.99 Credits\nMade with the souls of walking mushrooms this pizza is undeniably evil. Atmos techs will be all over it!\n___[/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "For the Warden",
+      "level": 3,
+      "anchor": "For_the_Warden",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Crime and Punishment",
+      "level": 4,
+      "anchor": "Crime_and_Punishment",
+      "text": "To remind you why someone is in permabrig (usually I'll only write things down if they're in there 5 minutes or more).\n[table=1][cell][b]Crimes and name[/b]\n[ul]Name[/ul]\n\u00A0\u00A0 (field)\n[ul]Assignment[/ul]\n\u00A0\u00A0 (field)\n[ul]Crime[/ul]\n\u00A0\u00A0 (field)[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## Crimes and name\n___\n- Name\n   [lb]_____________________________]\n\n- Assignment\n   [lb]____________________]\n\n- Crime\n   [lb]____________________]\n\n___[/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Enemy Retirement Contract",
+      "level": 4,
+      "anchor": "Enemy_Retirement_Contract",
+      "text": "This allows you to process your prisoners quicker. As space law goes, only the Captain can execute people. However it says nothing about voluntary execution scenes. This allows a antagonist to either die with dignity or choose how he wants to spend the rest of the round (if I was an antagonist I'd want to be cyborged). This little piece of paper makes things move faster.\n[table=1][cell][b]Enemy of Nanotrasen Retirement Contract[/b]\n[b]I, (write), do hereby acknowledge I am a hostile threat to the station. By so doing freely I enter a contract with Nanotrasen in which I can pick between becoming a cyborg, life in prison or lethal injection[/b]\n[b]Options[/b]\n[ul][lb]_] Becoming a cyborg[/ul]\n[ul][lb]_] Life in prison[/ul]\n[ul][lb]_] Lethal injection[/ul][/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## <center>Enemy of Nanotrasen Retirement Contract</center>\n___\n\n**I, [lb]_____________________________], do hereby acknowledge I am a hostile threat to the station. By so doing freely I enter a contract with Nanotrasen in which I can pick between becoming a cyborg, life in prison or lethal injection**\n___\n### <center>Options:</center>\n\n- [lb]_] Becoming a cyborg\n\n- [lb]_] Life in prison\n\n- [lb]_] Lethal injection[/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Enemy Retirement Contract, Detailed",
+      "level": 4,
+      "anchor": "Enemy_Retirement_Contract,_Detailed",
+      "text": "This form gives a detailed and legally binding document for an Enemy of Nanotrasen to fill out in order to receive a limited pardon in exchange for all their traitor gear and their word they wont do it again or else. Basically just gives the option to let them go back to their regular duties with the stipulation that Security will have them implanted incase they ever do decide to return to their life of crime.\n[table=1][cell][b]Enemy Retirement Contract[/b]\n[b]This form hereby acknowledges that the signed party has been contracted as an enemy of the corporation of Nanotrasen and would like to formally and legally abstain from any further Enemy conduct. They are to be pardoned from this crime and implanted to continue their originally scheduled duties aboard the station. Please be aware that retirement will likely seek vengeance from their former “employers”.[/b]\n[b]Any act committed by the person after signing this contract that is viewed as malicious or against the corporation will be viewed as a breach of contract and will result in immediate punishment deemed appropriate by the Chain of Command.[/b]\n[b]Name of Retired Enemy:[/b]\n(field)\n[b]Former Enemy Allegiance:[/b]\n(field)\n[b]Primary Objectives issued by the Enemy:[/b]\n\u00A0 1.(field)\n\u00A0 2.(field)\n\u00A0 3.(field)\n[i]I hereby relinquish all contraband and contraband sources, including my uplink, to the Security department for safekeeping.[/i]\n[b]Uplink:[/b]\n(field)\n[b]Uplink Password:[/b]\n(field)\n[b]By Retiring, I hereby approve to be implanted by Security as part of my parole sentencing for being an enemy of Nanotrasen.[/b]\n[b]Signed:[/b]\n(field)[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## Enemy Retirement Contract\n___\n# This form hereby acknowledges that the signed party has been contracted as an enemy of the corporation of Nanotrasen and would like to formally and legally abstain from any further Enemy conduct. They are to be pardoned from this crime and implanted to continue their originally scheduled duties aboard the station. Please be aware that retirement will likely seek vengeance from their former “employers”.\n### Any act committed by the person after signing this contract that is viewed as malicious or against the corporation will be viewed as a breach of contract and will result in immediate punishment deemed appropriate by the Chain of Command.\n___\n**Name of Retired Enemy:**\n[lb]______________________________________]\n**Former Enemy Allegiance:**\n[lb]______________________________________]\n**Primary Objectives issued by the Enemy:**\n1. [lb]______________________________________]\n2. [lb]______________________________________]\n3. [lb]______________________________________]\n___\n*I hereby relinquish all contraband and contraband sources, including my uplink, to the Security department for safekeeping.*\n**Uplink:**\n[lb]______________________________________]\n**Uplink Password:**\n[lb]______________________________________]\n___\n# By Retiring, I hereby approve to be implanted by Security as part of my parole sentencing for being an enemy of Nanotrasen.\n___\n**Signed:**\n[lb]______________________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "For the Detective",
+      "level": 3,
+      "anchor": "For_the_Detective",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Case Notes",
+      "level": 4,
+      "anchor": "Case_Notes",
+      "text": "This is a form that lets you name a case, add some suspects and some clues/details about it.\n[table=1][cell][b]Detective's Case Notes[/b]\n[ul]Case name[/ul]\n[lb]_____________________________________________]\n[ul]Suspected Criminals[/ul]\n[lb]_____________________________________________]\n[ul]Clues[/ul]\n[lb]_____________________________________________] [lb]_____________________________________________] [lb]_____________________________________________] [lb]_____________________________________________] [lb]_____________________________________________] [lb]_____________________________________________]\n[ul]Crime[/ul]\n[lb]_____________________________________________] [lb]_____________________________________________]\n[ul]Case closed?[/ul]\n[lb]_____________________________________________]\n(Signature Field)[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]# Detective's Case Notes\n\n___\n- Case name\n[lb]_____________________________________________]\n\n- Suspected Criminals\n[lb]_____________________________________________]\n\n- Clues\n[lb]_____________________________________________]\n[lb]_____________________________________________]\n[lb]_____________________________________________]\n[lb]_____________________________________________]\n[lb]_____________________________________________]\n[lb]_____________________________________________]\n\n- Crime\n[lb]_____________________________________________]\n[lb]_____________________________________________]\n\n- Case closed?\n[lb]_____________________________________________]\n___\n[lb]_____________________________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "For medical purposes",
+      "level": 3,
+      "anchor": "For_medical_purposes",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Prescription sheet",
+      "level": 4,
+      "anchor": "Prescription_sheet",
+      "text": "This form certifies that you have not only permission, but an important reason, to obtain and use certain \"pharmaceuticals.\"\n[table=1][cell]Medical prescription form\nThis form certifies that its holder, (name here), has a medical need for the following medications, which should be provided by medical staff on demand when possible:\n[ul]Patient: (write in)[/ul]\n[ul]Medication 1: (write in)\n[ul]Dosage: (write in)\nReason: (write in)[/ul][/ul]\n[ul]Medication 2: (write in)\n[ul]Dosage: (write in)\nReason: (write in)[/ul][/ul]\nAuthorized by (job title), (signature)[/cell][/table]\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]# Medical Prescription Form\n___\n\nThis form certifies that its holder, [lb]_____________________________], has a medical need for the following medications, which should be provided by medical staff on patient demand when possible:\n\n- Patient: [lb]_____________________________]\n\n- Medication 1: [lb]____________________]\n - Dosage: [lb]______________]\n - Reason: [lb]_____________________________]\n\n- Medication 2: [lb]____________________]\n - Dosage: [lb]_________________]\n - Reason: [lb]_____________________________]\n\n___\nAuthorized by [lb]_____________________________], [lb]_____________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "For Head of Personnel",
+      "level": 3,
+      "anchor": "For_Head_of_Personnel",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Additional Access Request From",
+      "level": 4,
+      "anchor": "Additional_Access_Request_From",
+      "text": "This form is used for granting additional access.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## <center>Additional Access Request Form</center>\n\n*Caution! This request is valid only for normal access for basic departmental access or (max) two full departments. To receive \"All Access\", you have to fill out \"All Access Request Form\"*\n___\n\n- Full Name: [lb]_____________________________]\n- Age: [lb]___________]; Height: [lb]_____________]\n- Job Title: [lb]______________________________]\n- Department: [lb]__________________________]\n\n\n**Request:**\n[lb]______________________________________________]\n[lb]______________________________________________]\n**Reason for request:**\n[lb]______________________________________________]\n[lb]______________________________________________]\n___\n\n*Place Departmental Head stamp(s) here*\n\n*Place Head of Personnel stamp here*\n\n*Requestor signs Below*\n[lb]______________________________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "All Access Request From",
+      "level": 4,
+      "anchor": "All_Access_Request_From",
+      "text": "This form is used for \"granting\" all access (form mostly useless as HoP console cannot give all access anymore).\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## <center>All Access Request Form</center>\n*Caution! This request can only be processed with proper Supplements (see below)*\n\n___\n\n- Full Name: [lb]_____________________________]\n- Age: [lb]_____________]; Height: [lb]_____________]\n- Job Title: [lb]______________________________]\n- Department: [lb]__________________________]\n\n# Request:\n**Full All Access or All Access without High Risk Area Access**\n[lb]______________________________________________]\n[lb]______________________________________________]\n**Reason for request:**\n[lb]______________________________________________]\n[lb]______________________________________________]\n\n___\n\n**Opinion on mental well-being of a requestor**\n*Fills Captain, CMO or psychologist*\n[lb]______________________________________________]\n[lb]______________________________________________]\n[lb]______________________________________________]\n*above is valid only when stamped or confirmed in person*\n\n**Opinion on a possible danger from a requestor**\n*Fills Captain, HoS or warden*\n[lb]______________________________________________]\n[lb]______________________________________________]\n[lb]______________________________________________]\n*above is valid only when stamped or confirmed in person*\n*above is valid only with printed out Criminal Record*\n\n___\n\n*Place Departmental Head stamp here*\n\n\n-\n\n-\n\n-\n\n*Place Head of Personnel stamp here*\n\n-\n\n-\n\n-\n\n*Requestor signs Below*\n[lb]______________________________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Substitute ID Request From",
+      "level": 4,
+      "anchor": "Substitute_ID_Request_From",
+      "text": "This form is used for requesting new IDs.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]## <center>Substitute ID Request Form</center>\n*Caution! Processing this Request costs 10 credits*\n___\n\n- Full Name: [lb]_____________________________]\n- Age: [lb]___________]; Height: [lb]_____________]\n- Job Title: [lb]______________________________]\n- Department: [lb]__________________________]\n\n# *I declare that my last ID:*\n[lb]______________________________________________]\n[lb]______________________________________________]\n*This form is valid only with printed out Criminal Record*\n\n___\n\n*Place Head of Personnel stamp here*\n\n-\n\n-\n\n-\n\n*Requestor signs Below*\n[lb]______________________________________________][/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Job Change Request Form",
+      "level": 4,
+      "anchor": "Job_Change_Request_Form",
+      "text": "This form is used for requesting a new job.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]<center><b>Job Change Request Form</b></center>\n\n*Caution! This request is valid only with approval from the Head of Department of the requested position*\n\n----\n\n* Full Name: [lb]_____________________________]\n* Age: [lb]___________]; Height: [lb]_____________]\n* Job Title: [lb]______________________________]\n* Department: [lb]__________________________]\n\n----\n\n<b>Requested job:</b>\n[lb]______________________________________________]\n<b>Reason for request:</b>\n[lb]______________________________________________]\n[lb]______________________________________________]\n\n\n----\n\n*Place Departmental Head stamp here*\n\n\n*\n\n*\n\n*\n\n*Place Head of Personnel stamp here*\n\n*\n\n*\n\n*\n\n*Requestor signs Below*[/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "For Head of Personnel - Hardcore Edition",
+      "level": 3,
+      "anchor": "For_Head_of_Personnel_-_Hardcore_Edition",
+      "text": "Think the standard papers are not authoritarian enough? Noticed other jobs also have stamps, which are pretty useless? We can help you.",
+      "aliases": []
+    },
+    {
+      "heading": "Maintenance Access Request Form [MA2a]",
+      "level": 4,
+      "anchor": "Maintenance_Access_Request_Form_[MA2a]",
+      "text": "This form is used for granting maint access, most common request.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][b]Form [lb]MA2a]: Maintenance Access Requisition.[/b]\n[ul]Signature: [lb]_____________________________]\nAge: [lb]____]; Gender: [lb]___] (F/M/B/N/O/I/G/D);\nSpecies: [lb]_______________]; ID: [lb]_____];\nJob Title: [lb]______________________________]\nDepartment: [lb]__________________________][/ul]\n[b]Reason for request:[/b] [lb]______________________________________________] [lb]______________________________________________]\nI [lb]_____________________________], Chief Engineer, approve this person for access to maintenance.\n[ul]Place Chief Engineers stamp here*[/ul]\n- - - OR, I [lb]_____________________________], the Quartermaster, approve this person for access to maintenance.\n[ul]Place Quartermaster's stamp here*[/ul]\n- - -\n[ul]Place Head of Personnel’s stamp here*[/ul]\n- - -[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Safe Areas Access Form [SA1u]",
+      "level": 4,
+      "anchor": "Safe_Areas_Access_Form_[SA1u]",
+      "text": "This form is used for granting access to any safe areas.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][b][lb]Sa1u]: Regular Access Requesition[/b]\nWrite in by clicking on the yellow spaces. The signature is provided by typing in [lb]percentage symbol]s. You start with a pen, alt click on pda.\n[ul]Caution! You can only ask for two access keys to be added to your card at once, and you need to get a recommendation from at least one (or two, per HoP's disclousere) of the employees of the department you want access into, or local deputy. If you want additional access, ask for file [lb]CJ6w]*[/ul]\nEva Access falls under form [lb]SE4x].\nChemistry, Atmospherics, Genetics, Security, Virology, Xenobiology and Command access fall under form [lb]HR5a].\nThis operation costs 20 credits. Glory to the Nanotrasen.\n[ul]Signature: [lb]_____________________________]\nAge: [lb]____]; Gender: [lb]___] (F/M/B/N/O/I/G/D);\nSpecies: [lb]_______________]; ID: [lb]_____];\nJob Title: [lb]______________________________]\nDepartment: [lb]__________________________][/ul]\n[b]Reason for request:[/b] [lb]______________________________________________] [lb]______________________________________________]\nI approve the rights of this individual to have access to my department [lb]_____________________________]. [lb]_____________________________]. [lb]_____________________________]. [lb]_____________________________].\n[ul]Place Head of Personel’s stamp here*[/ul]\n- - -[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Religiously Inclined Access Request Form [RA7c]",
+      "level": 4,
+      "anchor": "Religiously_Inclined_Access_Request_Form_[RA7c]",
+      "text": "This form is used for granting access to chaplains.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][code]<center><b>Substitute ID Request Form</b></center>\n<center><b>[lb]RA7c]: Religiously Inclined Access Requesition</b></center>\n\nWrite in by clicking on the yellow spaces. The signature is provided by typing in <percentage symbol>s. You start with a pen, alt click on pda.\n\n*Caution! You can only ask for two access keys to be added to your card at once, and you need to get a recommendation from at least one of the employees of the department. If you want additional access, ask for form [lb]CJ6w].*\n\nThis operation is free of charge. Glory to the Nanotrasen.\n\n----\n\n* Signature: [lb]_____________________________]\n* Age: [lb]___]; Gender: [lb]___] (F/M/B/N/O/I/G/D);\n* Species: [lb]_______________]; ID: [lb]_____];\n* Religion: [lb]______________________________]\n* Main religious virtues: [lb]__________________________]\n<b>Reason for request:</b>\n[lb]______________________________________________]\n[lb]______________________________________________]\n\n----\n\nI approve the rights of this individual to have access to my department [lb]_____________________________].\n*Place Head of Personel’s stamp here*[/code][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "High Risk Access Request Form [HR5a]",
+      "level": 4,
+      "anchor": "High_Risk_Access_Request_Form_[HR5a]",
+      "text": "This form is used for requesting access to areas with hazardous items.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][b][lb]HR5a]: High Risk Area Access Requesition[/b]\nWrite in by clicking on the yellow spaces. The signature is provided by typing in [lb]percentage symbol]s. You start with a pen, alt click on pda.\n[ul]Caution! You can only ask for one access key to be added to your card through this form.*[/ul]\nEva Access falls under form [lb]SE4x].\nThis operation costs 50 credits due to its severity. Glory to the Nanotrasen.\n[ul]Signature: [lb]_____________________________]\nAge: [lb]____]; Gender: [lb]___] (F/M/B/N/O/I/G/D);\nSpecies: [lb]_______________]; ID: [lb]_____];\nJob Title: [lb]______________________________]\nDepartment: [lb]__________________________][/ul]\n[b]Reason for request:[/b] [lb]______________________________________________] [lb]______________________________________________]\nI, [lb]_____________________________], warden[lb]__]/head of security[lb]__]deem this individual safe of accessing the given area. (Place X by the job)\n[ul]Place stamp of the head of the department area is placed in.*[/ul]\n- - -\n[ul]Place Head of Personel’s stamp here*[/ul]\n- - -[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Prankage Access Request Form [CL8n]",
+      "level": 4,
+      "anchor": "Prankage_Access_Request_Form_[CL8n]",
+      "text": "This form is used for requesting area access with purpose of pranking.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][b][lb]CL8n]: Prankage Access Requesition[/b]\nWrite in by clicking on the yellow spaces. The signature is provided by typing in [lb]percentage symbol]s. You start with a pen, alt click on pda.\n[ul]Caution! You can only ask for two access keys to be added to your card at once. If you want additional access, request form [lb]CJ6w].*[/ul]\nEva Access falls under form [lb]SE4x].\nChemistry, Atmospherics, Genetics, Security, Virology, Xenobiology and Command access fall under form [lb]HR5a].\nThis operation cost is based on the prank. Glory to the Nanotrasen.\n[ul]Signature: [lb]_____________________________]\nAge: [lb]____]; Gender: [lb]___] (F/M/B/N/O/I/G/D);\nSpecies: [lb]_______________]; ID: [lb]_____];\nJob Title: [lb]______________________________]\nDepartment: [lb]__________________________][/ul]\n[b]Prank Details:[/b] [lb]______________________________________________] [lb]______________________________________________]\n[ul]Place Clowns stamp here.*[/ul]\n- - - OR, if *you are* the clown/don’t want to bother them: I [lb]_____________________________], security member, deem the prank this person requests safe.\n[ul]Place Head of Personel’s stamp here*[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Space Exploration Rights Request Form [SE4x]",
+      "level": 4,
+      "anchor": "Space_Exploration_Rights_Request_Form_[SE4x]",
+      "text": "This form is used for requesting a permission to explore space.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][b][lb]SE4x]: Space Exploration Rights Requesition.[/b]\nWrite in by clicking on the yellow spaces. The signature is provided by typing in [lb]percentage symbol]s. You start with a pen, alt click on pda.\n[ul]Caution! Space is dangerous. You will need a companion, so either of you can bring the corpse of the other back if needed. And also, for this form to get approved.”[/ul]\nThis operation costs 50 credits due to its severity, with a 50% discount for curators. Glory to the Nanotrasen.\n[ul]Signature: [lb]_____________________________]\nPartner: [lb]_____________________________]\nRobotocist Signature:* [lb]_____________________________]\nAge: [lb]____]; Gender: [lb]___] (F/M/B/N/O/I/G/D);\nSpecies: [lb]_______________]; ID: [lb]_____];\nJob Title: [lb]______________________________]\nDepartment: [lb]__________________________][/ul]\n[b]Reason for request:[/b] [lb]______________________________________________] [lb]______________________________________________]\n[ul]Only required if your partner is an borg. You pay for them.[/ul]\nI, [lb]_____________________________], declare I will bring back the loot found in space around the station and give it in the ownership of cargo. I also understand that my body will not be dragged back to the station if I die alone, and therefore will do anything to get my partner back to life, even if that means coming to the station prematurely.\n[ul]Place Head of Personel’s stamp here*[/ul][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Job Request Form [JR3e]",
+      "level": 4,
+      "anchor": "Job_Request_Form_[JR3e]",
+      "text": "This form is used for requesting a job, for assistants, golems, prisioners and other jobless folk.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][b][lb]JR3e]: Job Requesition[/b]\nWrite in by clicking on the yellow spaces. The signature is provided by typing in [lb]percentage symbol]s. You start with a pen, alt click on pda.\n[ul]Caution! Any jobs from departament other than personnel require a stamp of the head of said departament. Security jobs in addition require form [lb]MH9s], prisoner's application for a life among regular crew also requires it.*[/ul]\nThis operation costs 35 credits. Glory to the Nanotrasen. If you have none, complete cargo bounties on the provided assistant card to gain them up!\n[ul]Signature: [lb]_____________________________]\nAge: [lb]____]; Gender: [lb]___] (F/M/B/N/O/I/G/D);\nSpecies: [lb]_______________]; ID: [lb]_____];\nJob Title: [lb]______________________________]\nPresented Skills: [lb]__________________________][/ul]\n[lb]______________________________________________] [lb]______________________________________________]\n[b]Requested job:[/b] [lb]______________________________________________]\n[b]Reason for request:[/b] [lb]______________________________________________] [lb]______________________________________________]\n[ul]Place Departmental Head stamp here*[/ul]\n- - -\n[ul]Place Head of Personnel stamp here*[/ul]\n- - -[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Job Change Request Form [JC1f]",
+      "level": 4,
+      "anchor": "Job_Change_Request_Form_[JC1f]",
+      "text": "This form is used for requesting a job change.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][b][lb]JC1f]: Job Change Requesition[/b]\nWrite in by clicking on the yellow spaces. The signature is provided by typing in [lb]percentage symbol]s. You start with a pen, alt click on pda.\n[ul]Caution! Any jobs from departament other than personnel or your current one require a stamp of the head of said departament. Transfer to the security department in addition requires form [lb]MH9s].*[/ul]\nThis operation costs 35 credits. Glory to the Nanotrasen.\n[ul]Signature: [lb]_____________________________]\nAge: [lb]____]; Gender: [lb]___] (F/M/B/N/O/I/G/D);\nSpecies: [lb]_______________]; ID: [lb]_____];\nJob Title: [lb]______________________________]\nPresented Skills: [lb]__________________________][/ul]\n[lb]______________________________________________] [lb]______________________________________________]\n[b]Requested job:[/b] [lb]______________________________________________]\n[b]Reason for request:[/b] [lb]______________________________________________] [lb]______________________________________________]\n[ul]Place Departmental Head stamp here*[/ul]\n- - -\n[ul]Place Head of Personnel stamp here*[/ul]\n- - -[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Custom Job Request Form [CJ6w]",
+      "level": 4,
+      "anchor": "Custom_Job_Request_Form_[CJ6w]",
+      "text": "This form is used for requesting a custom job.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][b][lb]CJ6w]: Custom Job Requesition[/b]\nWrite in by clicking on the yellow spaces. The signature is provided by typing in [lb]percentage symbol]s. You start with a pen, alt click on pda.\nCost of this operation depends on its specifics, as listed below. Glory to the Nanotrasen.\n[ul]I request…\nchange of title [lb]___] 5 credits\nChemistry, Atmospherics, Genetics, Security, Virology, Xenobiology or Command access [lb]___] 50 credits\nAny other access access [lb]___] 15 credits\n(Place X by chosen option)\nSecurity and command access jobs will require form [lb]MH9s].[/ul]\n[ul]Signature: [lb]_____________________________]\nAge: [lb]____]; Gender: [lb]___] (F/M/B/N/O/I/G/D);\nSpecies: [lb]_______________]; ID: [lb]_____];\nJob/Title: [lb]______________________________]\nPresented Skills: [lb]__________________________][/ul]\n[lb]______________________________________________] [lb]______________________________________________]\nRequested Access: [lb]__________________________] [lb]______________________________________________] [lb]______________________________________________]\n[b]Reason for request:[/b] [lb]______________________________________________] [lb]______________________________________________] [lb]______________________________________________]\n[ul]Place stamp of head of the job’s department here*[/ul]\n- - -\n[ul]Place Head of Personnel stamp here*[/ul]\n- - -[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Metaphysical Health Assesment Form [MH9s]",
+      "level": 4,
+      "anchor": "Metaphysical_Health_Assesment_Form_[MH9s]",
+      "text": "This form is used for checking person's health.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell][b][lb]MH9s]: Metaphysical Health Assessment[/b]\nWrite in by clicking on the yellow spaces. The signature is provided by typing in [lb]percentage symbol]s. You start with a pen, alt click on pda.\nThis operation costs 10 credits. Glory to the Nanotrasen.\n[ul]Signature: [lb]_____________________________]\nAge: [lb]____]; Gender: [lb]___] (F/M/B/N/O/I/G/D);\nSpecies: [lb]_______________]; ID: [lb]_____];\nJob Title: [lb]______________________________][/ul]\n–--\nMental Inpection: CMO, Psychologist and Priest are allowed to perform this inspection, and required to fill in all of the rubrics.\n[ul]Inspector’s Signature: [lb]_____________________________]\nPatient’s Mental State: {0/10} [lb]_______]\nPatient’s Spiritual State: {0/10} [lb]_______]\nBeliefs: [lb]_________]\nTraumas: [lb]_________________________________]\nNotes: [lb]___________________________________][/ul]\n[lb]______________________________________________] [lb]______________________________________________]\nPhysical Inspection: A security department member is allowed to perform this inspection, and required to fill in all of the rubrics.\n[ul]Inspector’s Signature: [lb]_____________________________]\nPatient’s skill with guns: {0/10} [lb]_______]\nPatient’s overall condition: {0/10} [lb]_______]\nPatient’s first impression: {0/10} [lb]_______]\nNotes: [lb]___________________________________][/ul]\n[lb]______________________________________________] [lb]______________________________________________][/cell][/table]\n[b]NanoTrasen Medical Association - Psychological Evaluation Form[/b]\nThis form is used for checking person's mental health for submission into Central Command.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell]# <center>NanoTrasen Medical Association</center>\n_<center>Vivamus moriendum est</center>_\n___\n# <center>Psychological Evaluation Form</center>\n**To be completed by the Psychologist or Chief Medical Officer**\nPatient Information:\n**Name:**\n[lb]_______________________________________]\n**Rank/Position:**\n[lb]_______________________________________]\n**Department:**\n[lb]_______________________________________]\n**Date / Time of Evaluation:***\n[lb]_______________] [lb]_________________]\n___\n**Psychological Assessment:**\n**1. Overview:**\nBriefly describe the purpose and context of this evaluation.\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n**2. Behavioral Observations:**\nProvide an assessment of the individual's behavior during routine activities and under stress. Include any notable changes or trends observed.\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n**3. Emotional Stability:**\nRate the individual's emotional stability on a scale of 1 to 10 (1 being extremely unstable, 10 being exceptionally stable). Provide supporting comments.\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n**4. Stress Management:**\nEvaluate the individual's ability to handle stress and pressure. Provide examples of how they cope with challenging situations.\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n**5. Communication Skills:**\nAssess the individual's communication skills, both verbal and non-verbal. Include observations on their ability to work collaboratively with others.\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n**6. Decision-Making Ability:**\nEvaluate the individual's decision-making skills, considering both routine and critical situations. Highlight any instances of indecisiveness or exceptional judgment.\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n**7. Team Interaction:**\nDescribe the individual's interactions within the team. Include observations on leadership, cooperation, and conflict resolution.\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n**8. Adaptability:**\nAssess the individual's adaptability to changing circumstances or unforeseen events. Provide examples of how they handle unexpected challenges.\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n**9. Mental Health History:**\nInquire about any known mental health history or concerns. If applicable, detail any treatments, medications, or therapy received.\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n**10. Recommendations:**\nBased on the evaluation, provide recommendations for professional development, support, or any necessary interventions.\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n[lb]_______________________________________]\n**Confidentiality Note:**\n*This document contains sensitive information and is to be treated with the utmost confidentiality. Access is restricted to authorized personnel involved in the evaluation process.*\n----\n**Completed by:**\n**Name:**\n[lb]_______________________________________]\n**Rank/Position:**\n[lb]_______________________________________]\n**Signature:**\n[lb]_______________________________________]\n**Date / Time:***\n[lb]__________________] [lb]_________________]\n**Approving Chief Medical Officer Stamp**\n\\\n\\\n\\\n\\[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Station Structure and Equipment Report Form",
+      "level": 4,
+      "anchor": "Station_Structure_and_Equipment_Report_Form",
+      "text": "This form is used for reporting a problem with the station.\n[table=1][cell][b]Paper Markdown:[/b][/cell][cell]# <center><b>Station Structure and Equipment Report Failure Report</b></center>\n*This report is addressed to the Chief Engineer of the Engineering Department. An issue has been reported with structure of the station or the station's equipment.*\n----\n### Complainant Information\n* Full Name:\u00A0 [lb]____________________________]\n* Job Title: [lb]______________________________]\n* Department: [lb]__________________________]\nComplainant Signature:\n[lb]______________________________________________]\n---\n### Issue\n*Describe the issue below in full detail, and describe action to be taken if possible.*\n[lb]______________________________________________]\n[lb]______________________________________________]\n[lb]______________________________________________]\n[lb]______________________________________________]\n----\n<b> Chief Engineer Signature:</b>\n[lb]______________________________________________]\n---\n*Place Departmental Head stamp here*\n.\n.\n.[/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

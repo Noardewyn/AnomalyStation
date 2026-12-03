@@ -1,0 +1,706 @@
+{
+  "title": "Emag",
+  "foot": "From the /tg/station wiki: \"Emag\" (https://wiki.tgstation13.org/Emag). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=1][cell][table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Emag.png[/img]\n[b]Cryptographic Sequencer[/b][/cell][cell][b]Found in:[/b] Ordered via syndicate uplink, costs 4 telecrystals.\n[b]Used for:[/b] Gaining entrance to restricted lockers, unlocking hidden features in machinery, bending borgs to your will.\n[b]Strategy:[/b] Use this to unlock special properties of some machinery.[/cell][/table]\n[table=1][cell][b]Description[/b][/cell][cell]Also called an Emag ([b]e[/b]lectro[b]mag[/b]netic card), it allows you to open certain things (and break them in the process) and can alter many many things on the station.\nAlso has several special functions, as it can hack cyborgs to serve you, cause multiple electronic devices to malfunction and become deadly, and can really ruin an engineer's day.\nYou can use it on [url=gb:Robotics Lab]Robots[/url], to make them generally malicious to the station, they can be used on certain computers to gain unusual effects, the most useful of which being allowing you drop the emergency shuttle countdown to 10 seconds if you use it on the shuttle computer. It also works on the QM's computer to order spec ops crates, and is just overall brilliant for QMs, allowing them to unlock crates. Emagging something is different from [url=gb:Hacking]Hacking[/url] something.[/cell][/table][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Things it can be used on",
+      "level": 1,
+      "anchor": "Things_it_can_be_used_on",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Items",
+      "level": 2,
+      "anchor": "Items",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Megaphone",
+      "level": 3,
+      "anchor": "Megaphone",
+      "text": "[ul]Makes text larger and red.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Light replacer",
+      "level": 3,
+      "anchor": "Light_replacer",
+      "text": "[ul]Fills replaced lights with plasma, causing them to explode when turned on (so turn the room's lights off before installing them)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Lockbox",
+      "level": 3,
+      "anchor": "Lockbox",
+      "text": "[ul]Breaks open.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Secure briefcase and safe",
+      "level": 3,
+      "anchor": "Secure_briefcase_and_safe",
+      "text": "[ul]Breaks open.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Toolset Implant",
+      "level": 3,
+      "anchor": "Toolset_Implant",
+      "text": "[ul]Adds a combat knife. Emag the implant by using the emag in the hand with the implant.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Security Gas Mask",
+      "level": 3,
+      "anchor": "Security_Gas_Mask",
+      "text": "[ul]Changes activation phrase and gives you access to a additional hailer voice lines.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "PDA",
+      "level": 3,
+      "anchor": "PDA",
+      "text": "[ul]Unlocks Syndicate programs for download, such as Fission360 which can track [url=gb:High-risk items#Nuclear_Authentication_Disk]nuke disk[/url] and nukes.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Space Suit",
+      "level": 3,
+      "anchor": "Space_Suit",
+      "text": "[ul]Increases the possible temperature range. See [url=gb:Clothing and Accessories#Hardsuits]hardsuits[/url].[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Firing Pin",
+      "level": 3,
+      "anchor": "Firing_Pin",
+      "text": "[ul]Removes authorization checks.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Toy nuke",
+      "level": 3,
+      "anchor": "Toy_nuke",
+      "text": "[ul]Makes it actually explode (with a fuse).[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Mini-metor toy",
+      "level": 3,
+      "anchor": "Mini-metor_toy",
+      "text": "[ul]Makes it explode once thrown.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Portable turret",
+      "level": 3,
+      "anchor": "Portable_turret",
+      "text": "[ul]Makes it shoot everything except dead people.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Toilet bong",
+      "level": 3,
+      "anchor": "Toilet_bong",
+      "text": "[ul]Increases the smoke radius from 1 to 2\nMakes every item get delivered at once on use, instead of only one.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "MODsuit",
+      "level": 3,
+      "anchor": "MODsuit",
+      "text": "[ul]Unlocks the suit[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "HUD glasses",
+      "level": 3,
+      "anchor": "HUD_glasses",
+      "text": "[ul]Gives you a message saying \"display scrambled\" (does literally nothing else).[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "E-Cigarette",
+      "level": 3,
+      "anchor": "E-Cigarette",
+      "text": "[ul]Creates a large smoke cloud when worn, but also has a small chance of causing a small explosion.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Fishing Capsule",
+      "level": 3,
+      "anchor": "Fishing_Capsule",
+      "text": "Will cause the capsule to create tiles of deep water, in which players will drown.",
+      "aliases": []
+    },
+    {
+      "heading": "Door Remote",
+      "level": 3,
+      "anchor": "Door_Remote",
+      "text": "The remote will gain the ability to shock and depower doors it has access to. The shock function shocks the door for 30 seconds, the default electrify time. This function has a cooldown of ten seconds. The depower function works as if you were multitooling it, as in the first hit depowers the main supply, and the backup power comes back on in ten seconds. You can then hit it again to disable the backup power for the full sixty seconds of downtime.",
+      "aliases": []
+    },
+    {
+      "heading": "Machines",
+      "level": 2,
+      "anchor": "Machines",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "NOT Airlocks",
+      "level": 3,
+      "anchor": "NOT_Airlocks",
+      "text": "[ul]Since April 2020 emag doesn't work on airlocks (or most windoors). Instead you need an [url=gb:Syndicate Items#Airlock_Authentication_Override_Card]Airlock Authentication Override Card[/url].[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Supply computer",
+      "level": 3,
+      "anchor": "Supply_computer",
+      "text": "[ul]Unlocks buying/selling contraband as well as 1 new item:[/ul]\nThe 'Spec Ops' crate with a box of EMP grenades, 3 smoke bombs, a sleepypen and an incendiary grenade, costing 800 credits.",
+      "aliases": []
+    },
+    {
+      "heading": "Express supply console",
+      "level": 3,
+      "anchor": "Express_supply_console",
+      "text": "[ul]Lets supply pods crash on a random part of the station instead of cargo bay.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Chem Dispenser",
+      "level": 3,
+      "anchor": "Chem_Dispenser",
+      "text": "[ul]Adds Carptoxin, Toxin, Morphine, Space Drugs and Miner's Salve to the reagent list.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Soda Dispenser",
+      "level": 3,
+      "anchor": "Soda_Dispenser",
+      "text": "[ul]Adds Thirteen Loko, Whiskey Cola, Mindbreaker Toxin and Tirizene to the reagent list.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Booze Dispenser",
+      "level": 3,
+      "anchor": "Booze_Dispenser",
+      "text": "[ul]Adds ethanol, iron, mint toxin and Atomic Bomb to the reagent list.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Mutagen Dispenser (From the podpeople lavaland ruin)",
+      "level": 3,
+      "anchor": "Mutagen_Dispenser_(From_the_podpeople_lavaland_ruin)",
+      "text": "[ul]Adds liquid plasma to the reagent list.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "The Orion Trail",
+      "level": 3,
+      "anchor": "The_Orion_Trail",
+      "text": "[ul]Unlocks 'Realism Mode' - if you die in the game, you die in real life. If you win, you get a kickass toy spaceship that explodes like a minibomb. Also events that happen in game will prompt the machine to do certain things such as spawning several armed hostile npcs.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Arcade",
+      "level": 3,
+      "anchor": "Arcade",
+      "text": "[ul]Turns a regular arcade machine into Outbomb Cuban Pete, which is harder than the standard game. If a player wins, he gets a bomb and a hat. If the player fails, he is gibbed. Un-emags after a victory or if the machine is screwdrivered.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Communications console",
+      "level": 3,
+      "anchor": "Communications_console",
+      "text": "[ul]Unlocks the communications console, acting if a captain-level ID has just logged on. In addition, it reroutes it, enabling you to send a message to the Syndicate, sending a message to game admins, which might just be the extra bit of push to convince them to go along with your gimmick. In addition, it unlocks four new, dangerous shuttles that can be purchased: Disco Inferno, for 10,000 credits, Oh Hi, Daniel, for 10,000 credits, the Hyperfractal Gigashuttle, for 10,000 credits, as well as the Grand Corporate Monastery, for 18,000 credits. Buying a shuttle from an emagged communications console censors the name of the buyer. The emagging can be reversed by simply logging out of the console. Useful if you're planning to hijack.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Holodeck computer",
+      "level": 3,
+      "anchor": "Holodeck_computer",
+      "text": "[ul]Disables safety protocols, allowing you to run the Wildlife Simulation (Spawns several hostile Holocarp), the Burn Simulation (Fills the entire deck with plasma before igniting - Spills out of the holodeck quickly) or the Bees Simulation (Fills the holodeck with bees that inject random toxins, some of which are very dangerous).[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Message monitor",
+      "level": 3,
+      "anchor": "Message_monitor",
+      "text": "[ul]Prints out the password and temporary disables the console.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Emergency shuttle console",
+      "level": 3,
+      "anchor": "Emergency_shuttle_console",
+      "text": "[ul]Shortens launch to 10 seconds.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Deployable Barrier",
+      "level": 3,
+      "anchor": "Deployable_Barrier",
+      "text": "[ul]First use: Removes access restrictions[/ul]\n[ul]Second use: Breaks the ID scanner, leaving the barrier permanently left in the state it's currently in[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Turret",
+      "level": 3,
+      "anchor": "Turret",
+      "text": "[ul]Makes it shoot everyone and boosts fire rate.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Turret Control console",
+      "level": 3,
+      "anchor": "Turret_Control_console",
+      "text": "[ul]Disables access restrictions, letting anyone mess with controls.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Crusher/Recycler",
+      "level": 3,
+      "anchor": "Crusher/Recycler",
+      "text": "[ul]Allows it to grind people and corpses.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Shield generator",
+      "level": 3,
+      "anchor": "Shield_generator",
+      "text": "[ul]Makes parts of shield slowly dissipate.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Telecomms server monitoring console",
+      "level": 3,
+      "anchor": "Telecomms_server_monitoring_console",
+      "text": "[ul]Removes access restrictions.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Traffic control console",
+      "level": 3,
+      "anchor": "Traffic_control_console",
+      "text": "[ul]Removes access restrictions.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Power Flow Console",
+      "level": 3,
+      "anchor": "Power_Flow_Console",
+      "text": "[ul]Disables precise logging and allows you to clear logs.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Computer",
+      "level": 3,
+      "anchor": "Computer",
+      "text": "[ul]Lets you download two new programs. One runs DDoS attacks against other consoles, the other destroys the console.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Vending machines",
+      "level": 3,
+      "anchor": "Vending_machines",
+      "text": "[ul]Removes access restrictions.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Exosuit Fabricator",
+      "level": 3,
+      "anchor": "Exosuit_Fabricator",
+      "text": "[ul][s]Removes access restrictions.[/s] Does nothing.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Mech fabricator",
+      "level": 3,
+      "anchor": "Mech_fabricator",
+      "text": "[ul]Removes access restrictions.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Locker",
+      "level": 3,
+      "anchor": "Locker",
+      "text": "[ul]Breaks open.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Locked crate",
+      "level": 3,
+      "anchor": "Locked_crate",
+      "text": "[ul]Breaks open.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Library computer",
+      "level": 3,
+      "anchor": "Library_computer",
+      "text": "[ul]Lets you print random fake cultist items. You can't use them, but it's still fun to fool Security with.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Labor/Mining shuttle console",
+      "level": 3,
+      "anchor": "Labor/Mining_shuttle_console",
+      "text": "[ul]Allows anyone to pass.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "APC",
+      "level": 3,
+      "anchor": "APC",
+      "text": "[ul]Permanently unlocks interface. Locks the AI out. Turns the APC blue, making it look as if a [url=gb:Guide to malfunction]Malfunctioning AI[/url] had hacked it.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Sleeper",
+      "level": 3,
+      "anchor": "Sleeper",
+      "text": "[ul]Scrambles the chemical buttons, remapping each button to another chemical. (NOTE: Sleepers have been removed from all /tg/ maps and replaced with Stasis Beds.)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Emitter",
+      "level": 3,
+      "anchor": "Emitter",
+      "text": "[ul]Unlocks interface if locked.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "R&D console",
+      "level": 3,
+      "anchor": "R&D_console",
+      "text": "[ul]Removes access restrictions. Currently pointless.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "R&D server",
+      "level": 3,
+      "anchor": "R&D_server",
+      "text": "[ul]Removes access restrictions. Currently pointless.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Limb Grower",
+      "level": 3,
+      "anchor": "Limb_Grower",
+      "text": "[ul]Adds the synthetic arm blade.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Medical Kiosk",
+      "level": 3,
+      "anchor": "Medical_Kiosk",
+      "text": "[ul]Makes it display incorrect information[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Equipment Reclaimer Station",
+      "level": 3,
+      "anchor": "Equipment_Reclaimer_Station",
+      "text": "[ul]Removes access restrictions.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Fire Alarm",
+      "level": 3,
+      "anchor": "Fire_Alarm",
+      "text": "[ul]Prevents the fire alarm from detecting fires.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Bar Sign",
+      "level": 3,
+      "anchor": "Bar_Sign",
+      "text": "[ul]Changes image.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Automated Announcement System",
+      "level": 3,
+      "anchor": "Automated_Announcement_System",
+      "text": "[ul]Changes the announcement messages and prevents interaction until fixed.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Point Claim Console",
+      "level": 3,
+      "anchor": "Point_Claim_Console",
+      "text": "[ul]Allows prisoners to move the labor shuttle. Does not announce returns to security.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Meteor Shield Satellite",
+      "level": 3,
+      "anchor": "Meteor_Shield_Satellite",
+      "text": "[ul]Disables the shield and doubles the chances of meteors.[/ul]\nAnyone can check the status by using a multitool on it - DEBUG_MODE means that it's emagged.\nEmagging ten of these will summon a dark matter meteor, which acts like a singularity that follows people.",
+      "aliases": []
+    },
+    {
+      "heading": "Button",
+      "level": 3,
+      "anchor": "Button",
+      "text": "[ul]Removes access restrictions.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Slot Machine",
+      "level": 3,
+      "anchor": "Slot_Machine",
+      "text": "[ul]Causes the slot machine to throw coins instead of dropping them, injuring or even killing the [s]winner[/s] loser.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Portable Generator (PACMAN, SUPERPACMAN)",
+      "level": 3,
+      "anchor": "Portable_Generator_(PACMAN,_SUPERPACMAN)",
+      "text": "[ul]Removes upper limit for power output, making them the opposite of a powersink. This can be used to overload the PSUs all over the station, causing them to shoot out lightning![/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Organ Harvester",
+      "level": 3,
+      "anchor": "Organ_Harvester",
+      "text": "[ul]Disables the safety system and lets you harvest organs from living people.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Lipid Extractor",
+      "level": 3,
+      "anchor": "Lipid_Extractor",
+      "text": "[ul]Removes the access restrictions and lowers the automatic ejection hunger threshold.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Disposal Outlet",
+      "level": 3,
+      "anchor": "Disposal_Outlet",
+      "text": "[ul]Sets ejection speed to 6.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "(Tram) Crossing Signals",
+      "level": 3,
+      "anchor": "(Tram)_Crossing_Signals",
+      "text": "[ul]Disables motion sensors, causing the signal to appear green regardless of the tram's location.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Morgue",
+      "level": 3,
+      "anchor": "Morgue",
+      "text": "[ul]Makes the morgue always appear as if it contains a braindead body, even if said body has an intact soul.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Destructive analyzer",
+      "level": 3,
+      "anchor": "Destructive_analyzer",
+      "text": "[ul]Disables the safety restrictions that make it unable to scan humans[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Training Machine",
+      "level": 3,
+      "anchor": "Training_Machine",
+      "text": "[ul]Permanently attaches a syndicate toolbox to it and prevents you from interacting with its settings any further.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Fax Machine",
+      "level": 3,
+      "anchor": "Fax_Machine",
+      "text": "[ul]Gives it access to the syndicate network.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Ticket Machine",
+      "level": 3,
+      "anchor": "Ticket_Machine",
+      "text": "[ul]Makes it dispense burning tickets with randomized numbers.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Bitrunning Den",
+      "level": 3,
+      "anchor": "Bitrunning_Den",
+      "text": "[ul]Makes it so virtual antags have a chance of spawning into the real world (once per domain).[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Photobooth",
+      "level": 3,
+      "anchor": "Photobooth",
+      "text": "[ul]Disables access restrictions and makes the booth rapidly flash the occupant several times, causing eye damage.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Digital Clock",
+      "level": 3,
+      "anchor": "Digital_Clock",
+      "text": "[ul]Makes it display random numbers[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Elevator Button",
+      "level": 3,
+      "anchor": "Elevator_Button",
+      "text": "[ul]Disables the elevator's safeties.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Scanner gate",
+      "level": 3,
+      "anchor": "Scanner_gate",
+      "text": "[ul]Unlocks the interface[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Intercom",
+      "level": 3,
+      "anchor": "Intercom",
+      "text": "[ul]Removes its limtations, allowing it to be set to any [url=gb:Radio channels]frequency[/url] (This currently does not work)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Dragnet beacon",
+      "level": 3,
+      "anchor": "Dragnet_beacon",
+      "text": "[ul]Unlocks the beacon[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Anomaly Refinery",
+      "level": 3,
+      "anchor": "Anomaly_Refinery",
+      "text": "[ul]Makes it eject a live ttv when you try to initiate a test (yes, really)[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Silicons and robots",
+      "level": 2,
+      "anchor": "Silicons_and_robots",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "AI",
+      "level": 3,
+      "anchor": "AI",
+      "text": "[ul]Unlocks the cover[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Cyborg",
+      "level": 3,
+      "anchor": "Cyborg",
+      "text": "[ul]Unlocks the panel if it's closed.[/ul]\n[ul]Rewrites cyborg's laws to obey you if opened, and unlocks some special modules depending on the cyborg type. Also unlocks the cyborg's ability to manually detonate itself (if it's not locked down).[/ul]\n[ul]Doing so will cause the interface to \"look damaged...\" for anyone who opens/closes the panel afterwards, making the emagging evident. Cyborgs slaved to a [url=gb:Guide to malfunction]malfunctional[/url] [url=gb:AI]AI[/url] can not be [url=gb:Syndicate Items#Emag]emagged[/url].[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Cleanbot",
+      "level": 3,
+      "anchor": "Cleanbot",
+      "text": "[ul]Unlocks the panel if it's closed.[/ul]\n[ul]If its panel is opened with a screwdriver, it will spray slippery acid foam.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Firebot",
+      "level": 3,
+      "anchor": "Firebot",
+      "text": "[ul]Unlocks the panel if it's closed.[/ul]\n[ul]If its panel is opened with a screwdriver, it will spray people with clf3 instead of water, and will give people very unsafe fire safety tips.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "ED-209 and secbots",
+      "level": 3,
+      "anchor": "ED-209_and_secbots",
+      "text": "[ul]Unlocks the panel if it's closed.[/ul]\n[ul]If its panel is opened with a screwdriver, it will attack everyone in sight with lasers.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Floorbot",
+      "level": 3,
+      "anchor": "Floorbot",
+      "text": "[ul]Unlocks the panel if it's closed.[/ul]\n[ul]If its panel is opened with a screwdriver, it will deconstruct floors into open space.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Medbot",
+      "level": 3,
+      "anchor": "Medbot",
+      "text": "[ul]Unlocks the panel if it's closed.[/ul]\n[ul]If its panel is opened with a screwdriver, it will inject [url=gb:Guide to chemistry#Chloral_Hydrate]5u chloral hydrate[/url] and damage you based on what they would have healed (brute if you don't need treatment) per step.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Honkbot",
+      "level": 3,
+      "anchor": "Honkbot",
+      "text": "[ul]Unlocks the panel if it's closed.[/ul]\n[ul]If its panel is opened with a screwdriver, it will play disturbing noises and HONK people. If attacked, it will HONK the offender into oblivion.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Hygienebot",
+      "level": 3,
+      "anchor": "Hygienebot",
+      "text": "[ul]Cleans people with fire instead of water.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Mulebot",
+      "level": 3,
+      "anchor": "Mulebot",
+      "text": "[ul]Unlocks controls.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Misc",
+      "level": 2,
+      "anchor": "Misc",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Clown car",
+      "level": 3,
+      "anchor": "Clown_car",
+      "text": "[ul]Makes it enter \"party mode\", which makes it randomly do the following;\n[ul]Spawns bananapeel\nSpawns random reagent foam\nMakes the clown car look like a singulo temporarily\nSpawns Laughing chem gas\nDrops oil\nFarts and makes everyone nearby laugh[/ul][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Etherals",
+      "level": 3,
+      "anchor": "Etherals",
+      "text": "[ul]Makes them glow with a shifting rgb pattern.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Motorized wheelchair",
+      "level": 3,
+      "anchor": "Motorized_wheelchair",
+      "text": "[ul]Makes it explode when it crashes into people[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Notes and Known Bugs",
+      "level": 2,
+      "anchor": "Notes_and_Known_Bugs",
+      "text": "[ul]Sometimes you must be on hostile intent while using the emag in order for it to work on containers (like lockers or crates), otherwise you will just smack the container with the emag. This will quite often produce a message saying you \"hit the locker with the Cryptographic Sequencer\", so be very sure you're using the right intent.[/ul]",
+      "aliases": []
+    }
+  ]
+}

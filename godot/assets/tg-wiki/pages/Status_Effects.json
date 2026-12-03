@@ -1,0 +1,153 @@
+{
+  "title": "Status Effects",
+  "foot": "From the /tg/station wiki: \"Status Effects\" (https://wiki.tgstation13.org/Status_Effects). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Spacemen can suffer from a lot of different status effects and temporary afflictions. This page will list them.",
+      "aliases": []
+    },
+    {
+      "heading": "Disables",
+      "level": 1,
+      "anchor": "Disables",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Knockdown",
+      "level": 2,
+      "anchor": "Knockdown",
+      "text": "When knocked down the victim will fall to the floor and drop items in hand, but will be able to crawl, pick up items and fight from the ground. However, while knocked down they won't be able to shove or grab people. In addition, if someone is knocked down when they are already lying on the ground, they will not drop their held items.\nCommon sources of Knockdown: [img width=24 height=42]res://assets/tg-wiki/images/Rightclick.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Disarm_32.png[/img]Right-click a person with your hand empty. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or off. , slipping, [url=gb:Security items#Stun_Baton]Stun Batons[/url].",
+      "aliases": [
+        "Knockdown"
+      ]
+    },
+    {
+      "heading": "Paralyze",
+      "level": 2,
+      "anchor": "Paralyze",
+      "text": "A paralyzed victim will fall down and be unable to act in anyway, however, they can still talk.\nCommon sources of Paralyze: [url=gb:Health#Stamina]stamina crit[/url], [img width=24 height=42]res://assets/tg-wiki/images/Rightclick.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Disarm_32.png[/img]Right-click a person with your hand empty. It doesn't matter if Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. is on or off. applied on someone in Knockdown.",
+      "aliases": [
+        "Stuns"
+      ]
+    },
+    {
+      "heading": "Stun",
+      "level": 2,
+      "anchor": "Stun",
+      "text": "A Stunned victim will not be able to move or perform actions of any sort, but will remain upright and will still be able to speak. Pure stuns are very rare, with [url=gb:Status Effects#Paralyze]Paralyze[/url] being mechanically identical and far more common.\nCommon sources of Stun: Goliaths.",
+      "aliases": [
+        "Stun"
+      ]
+    },
+    {
+      "heading": "Unconscious",
+      "level": 2,
+      "anchor": "Unconscious",
+      "text": "An Unconscious victim will have the same effects of Paralyze, plus the inability to see, hear or speak.\nCommon sources of Unconscious: [url=gb:Health#Critical_Status]Crit[/url], [url=gb:Guide to Atmospherics#CO2]Carbon Dioxide[/url].",
+      "aliases": [
+        "Unconscious"
+      ]
+    },
+    {
+      "heading": "Sleep",
+      "level": 2,
+      "anchor": "Sleep",
+      "text": "A Sleeping victim will have the same effects as an Unconscious one; the difference is that some things that can't help against Unconsciousness can reduce sleeping time, like coffee or being clicked on with [img width=24 height=42]res://assets/tg-wiki/images/Help_action.png[/img] [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img]Left-click with Combat Mode [img width=32 height=32]res://assets/tg-wiki/images/Combat_32.png[/img]Enable with [b]4[/b], disable with [b]1[/b] or toggle with [b]F[/b] by default. Left-clicking people with an empty hand will Harm [img width=32 height=32]res://assets/tg-wiki/images/Harm_32.png[/img] them if on, or Help [img width=32 height=32]res://assets/tg-wiki/images/Help_32.png[/img] them if off. Prevents you from switching places or being pushed when colliding with people. toggled off. .\nSleeping can slowly heal you while you're above 80% of your max health, but space people are [i]extremely[/i] picky about their sleeping conditions. Sleeping while at [url=gb:Mood]high sanity[/url], in the dark (or while wearing a [url=gb:Clothing and Accessories#Blindfold]blindfold[/url]), while [url=gb:Clothing and Accessories#Earmuffs]deaf[/url], on a bed (or table, to a lesser effect), and with a bedsheet can all work to increase healing and cure a bad night of drinking [url=gb:Guide to drinks#Bacchus.27_Blessing]low alcohol juices[/url]. Healing starts at 0.2 a tick for brute and burn and half that for toxins, reaching a maximum near 1 and 0.5 respectively. If you manage to combine all the healing factors, you might even be able to get a good night's sleep.\nSleep quality also converts the exercise status effect into XP for the fitness skill.\nCommon sources of Sleep: The Sleep action, [url=gb:Guide to chemistry#Morphine]Morphine[/url], Abductors' baton.",
+      "aliases": [
+        "Sleep"
+      ]
+    },
+    {
+      "heading": "Other Status Effects",
+      "level": 1,
+      "anchor": "Other_Status_Effects",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Mute",
+      "level": 2,
+      "anchor": "Mute",
+      "text": "A Mute victim will be unable to speak or whisper until the Mute runs out. They can still emote.\nCommon sources of Mute: [url=gb:Guide to chemistry#Mute_Toxin]Mute toxin[/url], being a [url=gb:Mime]Mime[/url], [url=gb:Changeling]Changelings[/url]' [url=gb:Changeling#Mute_Sting]Mute Sting[/url].",
+      "aliases": [
+        "Mute"
+      ]
+    },
+    {
+      "heading": "Confusion",
+      "level": 2,
+      "anchor": "Confusion",
+      "text": "A Confused victim will sometimes take a step in a random direction.\nCommon sources of Confustion: Disgust from food, slipping on [url=gb:Guide to chemistry#Space_Lube]Space Lube[/url], Flashes, [url=gb:Security items#Stun_Baton]Stun Batons[/url].",
+      "aliases": [
+        "Confusion"
+      ]
+    },
+    {
+      "heading": "Convulsion",
+      "level": 2,
+      "anchor": "Convulsion",
+      "text": "A convulsing victim has 40% chance every couple of seconds to drop their in-hand item.",
+      "aliases": []
+    },
+    {
+      "heading": "Disgust",
+      "level": 2,
+      "anchor": "Disgust",
+      "text": "Makes you vomit.",
+      "aliases": []
+    },
+    {
+      "heading": "Dizziness",
+      "level": 2,
+      "anchor": "Dizziness",
+      "text": "A Dizzy victim's screen will keep tilting until the effect runs out.\nCommon sources of Dizziness: Alcohol, Mushrooms, [url=gb:Infections]Diseases[/url].",
+      "aliases": [
+        "Dizziness"
+      ]
+    },
+    {
+      "heading": "Drowsiness",
+      "level": 2,
+      "anchor": "Drowsiness",
+      "text": "Blurs your vision and makes you randomly fall asleep. Used to slow you down as well but that's bugged.\nCommon sources of Drowsiness: [url=gb:Guide to chemistry#Chloral_Hydrate]Chloral hydrate[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Drugginess",
+      "level": 2,
+      "anchor": "Drugginess",
+      "text": "A Druggy victim's screen will display a colored overlay.\nCommon sources of Drugginess: [url=gb:Guide to chemistry#Space_Drugs]Space Drugs[/url], miscellaneous drugs.",
+      "aliases": [
+        "Drugginess"
+      ]
+    },
+    {
+      "heading": "Hallucinations",
+      "level": 2,
+      "anchor": "Hallucinations",
+      "text": "A Hallucinating victim will see and hear things that aren't there. Hallucinations can take many, many forms, with some being more subtle than others.\nCommon sources of Hallucinations: [url=gb:Guide to chemistry#Mindbreaker_Toxin]Mindbreaker Toxin[/url], the [url=gb:Guide to the Supermatter]supermatter[/url], [url=gb:Guide to Atmospherics#BZ]BZ gas[/url].",
+      "aliases": [
+        "Hallucination",
+        "Hallucinations"
+      ]
+    },
+    {
+      "heading": "Jitteriness",
+      "level": 2,
+      "anchor": "Jitteriness",
+      "text": "A jittering person's sprite will shake slightly.\nCommon sources of jitteriness: Electrocution, coffee overdose.",
+      "aliases": []
+    },
+    {
+      "heading": "Stuttering",
+      "level": 2,
+      "anchor": "Stuttering",
+      "text": "Makes you stutter when trying to speak. Does not interfere with [url=gb:General items#Voice_Analyzer]voice analyzer[/url] trigger recognition.",
+      "aliases": []
+    }
+  ]
+}

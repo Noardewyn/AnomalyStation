@@ -38,6 +38,16 @@ Most of the game's logic is translated from [/tg/station](https://github.com/tgs
   (CC BY-NC-SA 3.0), and Cards Against Spess (`code/modules/cards/deck/cas.dm`, a parody of Cards Against Humanity
   with CC BY-NC-SA 2.0 card texts).
 
+### The /tg/station wiki (the in-game guidebook)
+
+The guidebook's pages and their images are the [/tg/station 13 wiki](https://wiki.tgstation13.org/)'s, by the wiki's
+contributors, scraped on 2026-12-03, wording unchanged. They are licensed under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), which forbids commercial use, and live apart in
+`godot/assets/tg-wiki/` with their own `LICENSE`; every page names its wiki page and the licence at its foot. No other
+file copies from that folder. `tools/Anomaly.Tools.Guidebook` makes the folder from the scrape. Like the
+non-commercial sounds, a build made with `ANOMALY_SKIP_NC=1` leaves the folder out, as any commercial release must;
+the guidebook then shows only the game's own pages.
+
 ### Fonts (copied from tg's `interface/fonts` and `html/font-awesome`)
 
 | Font | Author | License |

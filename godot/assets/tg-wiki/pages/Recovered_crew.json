@@ -1,0 +1,55 @@
+{
+  "title": "Recovered crew",
+  "foot": "From the /tg/station wiki: \"Recovered crew\" (https://wiki.tgstation13.org/Recovered_crew). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "Recovered NT Employee corpse",
+      "level": 2,
+      "anchor": "Recovered_NT_Employee_corpse",
+      "text": "Medical may order the body of a previously deceased Nanotrasen employee, either from this station or another.\nThey will arrive inside a a body bag in a freezer. They start with formaldehyde in their bodies so you don't have to worry about decay.\nYour job is to bring them back! Fix whatever killed them, and any decay or organ/limb loss may have occurred. When the body is fixed, you can revive them to bring a new player back into the round! Bodyswapping is not covered by their insurance, so don't do it!\nIf no ghost takes the body, it will die again. Revive it again to retry.\n[img width=205 height=140]res://assets/tg-wiki/images/Recovered_crew_corpses.png[/img]",
+      "aliases": []
+    },
+    {
+      "heading": "On success",
+      "level": 3,
+      "anchor": "On_success",
+      "text": "The new crewmember arrived with a mind-lockbox, make sure they get it! It contains vital equipment for them to get started.\nAfter 3 minutes of continued survival, a medical announcement will inform you of your success, and the original cost of the package + a little extra will be sent to the medical budget.",
+      "aliases": []
+    },
+    {
+      "heading": "Maximizing success",
+      "level": 3,
+      "anchor": "Maximizing_success",
+      "text": "Ghosts can see how messed up the body is. Having a healthy body makes the odds of a ghost taking it quite a bit bigger! No one wants to spend 5 minutes looking at themselves in crit when you could've fixed this beforehand!\nAlso take into account the current server population. There may just not be any ghosts to take the body, in which case [s]make some[/s] just keep it around until there are!",
+      "aliases": []
+    },
+    {
+      "heading": "Upgrades people, Upgrades!",
+      "level": 3,
+      "anchor": "Upgrades_people,_Upgrades!",
+      "text": "Before reviving a recovered crew corpse, consider installing some cybernetic enhancements assuming science has performed the requisite research. This can create crewmembers stronger than shiftstart ones, along with increasing general utility and power, some examples of highly useful implants include...\nNutriment pumps, welding shields, toolset implants: Reduce food consumption, provide welding immunity, or have a suite of fast tools in their arms, removing the need to lug around tools.\nXray and thermal vision, combat implants like revivers, CNS rebooters, and antidrops: Are less useful if the revived crewmember does not see combat often, however installing these in recovered security officers can give you a massive advantage over antagonists, allowing them to retake or maintain control of the station.\nBreathing tubes, implanted thruster implants: are really niche and only useful for space exploration, even less useful on recovered crewmates as most of the time they'll be staying onstation.\nCybernetic organs of all types, from livers to lungs: Don't decay, allowing for easy revival assuming no EMP shenanigans.",
+      "aliases": []
+    },
+    {
+      "heading": "You're not a doctor...",
+      "level": 3,
+      "anchor": "You're_not_a_doctor...",
+      "text": "On occasion, recovered crew corpses may be ordered by departments other than medical, such as robotics who will most likely fully augment, install cybernetic organs on every part of them, and [s]stea[/s]l borrow a defibrillator from medical to revive them. You should let other departments be unless they actively steal corpses you are working from directly from medical.\nKeep in mind antagonists such as traitors, spies, changelings and heretics like to secure recovered crew in order to revive and brainwash them or use their body for their antagonistic goals. On the topic of antagonists, successfully revived recovered crewmembers can roll from any midround dynamic ruleset, from sleeper agents to an obsession awakening.",
+      "aliases": []
+    },
+    {
+      "heading": "Recovered Crew",
+      "level": 2,
+      "anchor": "Recovered_Crew",
+      "text": "[table=2][cell][img width=64 height=64]res://assets/tg-wiki/images/Recovered_crew.png[/img]\n[b]Recovered Crew[/b][/cell][cell][b]Access:[/b] None\n[b][url=gb:Terminology#Additional_Access]Additional Access[/url]:[/b] Random visitor acces\n[b]Difficulty:[/b] Easy\n[b]Supervisors:[/b] Whoever employs you\n[b]Duties:[/b] Work it up\n[b]Guides:[/b] This is the guide\n[b]Quote:[/b] [i]Back from the dead and reporting for duty![/i][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "I. LIVE. AGAIN.",
+      "level": 3,
+      "anchor": "I._LIVE._AGAIN.",
+      "text": "Welcome back! You died anywhere between a few days and a years ago, but were recovered by Nanotrasen and revived by on one of their stations!\nYou should arrive with a mind-lockbox that only you can open, giving you a starters ID and a jumpsuit! If you don't get this box, scream at whoever revived you.\nYou should set your bank account, and find a job! You were assigned visitor acces to a random department to help you get started, talk to the Head of Personnel or a head of staff to get a proper assignment. You don't have to take a job in the department you were assigned, but it may help you find purpose in life!",
+      "aliases": []
+    }
+  ]
+}

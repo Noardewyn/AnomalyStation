@@ -1,0 +1,34 @@
+{
+  "title": "Common Core:Setting",
+  "foot": "From the /tg/station wiki: \"Common Core:Setting\" (https://wiki.tgstation13.org/Common_Core:Setting). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=3][cell][/cell][cell][url=gb:Common Core:Common Core][img width=100 height=100]res://assets/tg-wiki/images/NTlogo.webp[/img][/url][/cell][cell][b]This page is a part of the [url=gb:Common Core:Common Core]Common Core[/url] lore project.[/b]\nCommon Core is /tg/station's open source lore project: https://github.com/tgstation/common_core[/cell][/table]\nThe year is 2566. It is the Bluespace Age: wonderful scientific advancements have finally put space within easy reach of humankind, and a new frontier has been born. As [url=gb:Common Core:TerraGov]Earth's government[/url] set their sights on expansion firmly coreward, corporations instead carry the torch for humanity spinward, and with them, they bring conflict.\nHumanity's largest corporations openly skirmish in the frontier sectors, while shaking hands and pretending to play nice on Earth under the watchful gaze of the Government.\nAnd it is in this world that you, the player, find yourself. Specifically, your character will, at most times, be an employee of [url=gb:Common Core:Nanotrasen]Nanotrasen[/url], the largest and most powerful of Earth's megacorporations.",
+      "aliases": []
+    },
+    {
+      "heading": "The Basics",
+      "level": 1,
+      "anchor": "The_Basics",
+      "text": "Space Station 13 is a mining and research outpost set up by Nanotrasen to stake a claim over [url=gb:Common Core:Indecipheres]Indecipheres[/url], a hellish world which has an abundant supply of [url=gb:Common Core:Plasma]plasma[/url]- the lifeblood of technological advancement in the Bluespace Age. This claim has been contested by [url=gb:Common Core:Cybersun Industries]Cybersun Industries[/url]- humanity's second largest megacorporation, who had, until the discovery of Indecipheres, controlled the majority of the known viable plasma deposits within human space on Mars. This dispute has boiled over into a full-scale corporate conflict, as Cybersun has brought together a coalition of likeminded organisations upset by Nanotrasen's dominance in the market, which has come to be known as the [url=gb:Common Core:The Syndicate]the Syndicate[/url].",
+      "aliases": []
+    },
+    {
+      "heading": "Nanotrasen",
+      "level": 1,
+      "anchor": "Nanotrasen",
+      "text": "Nanotrasen is your employer. Originally founded as a computer hardware company in the late 20th Century, they have, through a series of merger and cutthroat corporate politics, found themselves as the largest megacorporation in human space, with stakes in almost every sector. This has given them the power and influence to be one of the driving forces behind the recent expansion in the Spinward Sector.",
+      "aliases": []
+    },
+    {
+      "heading": "The Spinward Sector",
+      "level": 1,
+      "anchor": "The_Spinward_Sector",
+      "text": "This is the main setting of Space Station 13 (on /tg/station, anyway). A sparsely populated frontier region of human space, the Spinward Sector is far from the centralised government of TerraGov. Instead, governance in the region is handled by the smaller [url=gb:Common Core:The SSC]Spinward Stellar Coalition[/url], a nominally independent coalition of planets which is slowly falling under TerraGov's influence. This lack of a strong central government in the region has made it of particular interest to corporations, who are able to operate [i]de facto[/i] independent in the region. The SSC attempts to exert itself but much of its economy is reliant on the whims of the corporations, making them powerless to stop them- they are only able to limit the worst excesses due to the increasing presence of TerraGov in the sector.",
+      "aliases": []
+    }
+  ]
+}

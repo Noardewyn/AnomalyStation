@@ -1,0 +1,90 @@
+{
+  "title": "Job selection and assignment",
+  "foot": "From the /tg/station wiki: \"Job selection and assignment\" (https://wiki.tgstation13.org/Job_selection_and_assignment). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][img width=32 height=32]res://assets/tg-wiki/images/Centcomofficial.png[/img]\n\u00A0[/cell][cell][b]Maximilian Vanderbilt, the CentCom Official says:[/b]\n[i]\"NanoTrasen Central Command has selected your job assignment for this shift. I hope you are happy with what you have been so graciously provided with, 'cause you're gonna be here awhile.\"[/i][/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Preference Ranks",
+      "level": 2,
+      "anchor": "Preference_Ranks",
+      "text": "In the job selection window of your character setup you can select how much you would like to play as a job.\nThere are six levels of priority:\n[ul][lb]High]\n[lb]Medium]\n[lb]Low]\n[lb]Never]\nBanned\nYoung[/ul]\nYou can only select one job as [b]high[/b], the other ranks do not have limits. Banned is shown to players who were banned from playing the job (received a job ban). Players who are job banned cannot spawn as that job, they can however appeal the job ban on the forums. Jobs a player is banned from will show as [lb]BANNED] no matter if it's a temporary job ban of a permanent one. Jobs the player is too young to play are jobs, which require a player to have played a certain number of days as other roles, before they are unlocked. Security jobs, head positions and silicon positions are usually the jobs that have this enabled. A [lb]IN x DAYS] message will appear if you are too young to play a certain job, indicating how many more days need to pass before you can spawn as that job. You can still get the job by visiting the [url=gb:Head of Personnel]Head of Personnel[/url] though, or by being [url=gb:Cyborg]borged[/url] or stuffed into an [url=gb:AI]AI[/url]. Finally, [lb]NON-HUMAN] will appear by some jobs if your character is a [url=gb:Lizardperson]lizardperson[/url], as lizards are prohibited from taking Head of Staff roles.",
+      "aliases": []
+    },
+    {
+      "heading": "How Jobs are Assigned",
+      "level": 2,
+      "anchor": "How_Jobs_are_Assigned",
+      "text": "Once the game is about to start, jobs are assigned to players.",
+      "aliases": []
+    },
+    {
+      "heading": "Pre-emptive Assignment",
+      "level": 3,
+      "anchor": "Pre-emptive_Assignment",
+      "text": "[ul]Before jobs are assigned, the game will decide who the round antagonists are. A player who would normally have spawned as Security will spawn as a different job instead if they are selected as antagonist.\n[ul]This means you can have security jobs on HIGH without having to worry about never getting antagonist roles.[/ul]\nPlayers with assistant set to yes are assigned to the overflow role (usually assistant).\nOne random command job is selected, then a player with high-low settings for that job is randomly assigned to it (setting doesn't matter).\nThe AI role is assigned ahead of all other roles, looping through high, medium, then low before any other jobs are chosen.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Assignment",
+      "level": 3,
+      "anchor": "Assignment",
+      "text": "[ul]Randomizes order jobs will be assigned in.\nLoops through the jobs, looping through a list of all players (randomized) for each, if the player has a job set to high, and it has open slots, they receive it.\n[ul]If a player was assigned to be an antagonist but the role is restricted for antagonists, they will not be chosen for that role.\nRepeats the loop, lowers the level to players who have the job set to medium and then low.[/ul][/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Post Selection",
+      "level": 3,
+      "anchor": "Post_Selection",
+      "text": "[ul]Players are either assigned to the overflow role (assistant), assigned to a random job, or returned to the lobby, depending on their preferences.\nPlayers assigned to random job will never be assigned to the overflow job or a command job.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Tips for Job Selection",
+      "level": 2,
+      "anchor": "Tips_for_Job_Selection",
+      "text": "As you can see, people who have a job set to high are far, far more likely to get the job, since if there is only one slot available for a job - like [url=gb:Head of Security]HoS[/url] - and there is one person who sets that job to high and 20 people who set it to medium, the one person who set it to high will always get the job.\n[ul]Have your most favorite job set to high.\nHave the jobs you like set to medium, you have a high chance of getting these instead of your high job.\nHave the jobs you don't mind set to low, you will rarely ever get these unless you only set 1 or 2 jobs above.\nBe careful setting AI and command jobs to medium or low. Since the AI and a random command job are chosen before all other jobs, you may get them before your high job is even considered.[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Trait Jobs",
+      "level": 2,
+      "anchor": "Trait_Jobs",
+      "text": "Trait Jobs or Job Traits are Jobs that can only be joined if station gets a trait for them.\nWhen there is a Job trait available, it will show a button in the pre-round lobby screen. Hovering the button will tell what job it is. If you click it you will enter the poll for this job (similar to setting a job to [lb]High])",
+      "aliases": []
+    },
+    {
+      "heading": "Trait Jobs List:",
+      "level": 3,
+      "anchor": "Trait_Jobs_List:",
+      "text": "[ul][url=gb:Cargorilla]Cargorilla[/url]: 1\n[url=gb:Bridge Assistant]Bridge Assistant[/url]: 1\n[url=gb:Veteran Security Advisor]Veteran Security Advisor[/url]: 1[/ul]",
+      "aliases": []
+    },
+    {
+      "heading": "Late Join",
+      "level": 2,
+      "anchor": "Late_Join",
+      "text": "After the game has started and selected roles, players who did not ready up or connected after the server has started are able to late-join to a job that has enough available slots. Late-join crew get transported to the station via the Arrival Shuttle, while the [url=gb:AI]AI[/url] gets downloaded.",
+      "aliases": []
+    },
+    {
+      "heading": "Overflow Role",
+      "level": 3,
+      "anchor": "Overflow_Role",
+      "text": "The overflow role is unlimited if no other jobs are available, anyone who sets their role to Assistant in preferences is guaranteed the role if the round is just starting. Note: occasionally [url=gb:Station traits]shenanigans[/url] can change this from assistant to another role.",
+      "aliases": []
+    },
+    {
+      "heading": "Available Slots",
+      "level": 2,
+      "anchor": "Available_Slots",
+      "text": "There are a certain number of slots assigned to each role. After the game has started, the [url=gb:Head of Personnel]Head of Personnel[/url] can change this, affecting late-join players. The HOP can also mark a job as high-priority, which does nothing but signal to late joiners that they should pick that job.\nThis is a rough list of the number of slots available on station; it may not be accurate since the server config, in-game actions, and random events can change this. Additionally, the amount of [url=gb:Security Officer]Security Officer[/url] slots scales with server population. Spawn is the amount of people who can start as that role, while total is the amount of people allowed in the role until it is closed for latejoin. If a role has 0 total slots, that means latejoin is disabled. Roles can also be set to infinite in the config, but this is not seen in the default configuration.\n[ul][url=gb:Assistant]Assistant[/url]: 5 spawn, 5 total (Overflow role)\n[url=gb:Bartender]Bartender[/url]: 1 spawn, 1 total\n[url=gb:Cook]Cook[/url]: 1 spawn, 2 total\n[url=gb:Botanist]Botanist[/url]: 2 spawn, 3 total\n[url=gb:Quartermaster]Quartermaster[/url]: 1 spawn, 1 total\n[url=gb:Cargo Technician]Cargo Technician[/url]: 3 spawn, 5 total\n[url=gb:Shaft Miner]Shaft Miner[/url]: 3 spawn, 3 total\n[url=gb:Bitrunner]Bitrunner[/url]: 3 spawn, 3 total\n[url=gb:Clown]Clown[/url]: 1 spawn, 1 total\n[url=gb:Mime]Mime[/url]: 1 spawn, 1 total\n[url=gb:Janitor]Janitor[/url]: 1 spawn, 2 total\n[url=gb:Curator]Curator[/url]: 1 spawn, 1 total\n[url=gb:Lawyer]Lawyer[/url]: 2 spawn, 2 total\n[url=gb:Chaplain]Chaplain[/url]: 1 spawn, 1 total\n[url=gb:Psychologist]Psychologist[/url]: 1 spawn, 1 total\n[url=gb:Station Engineer]Station Engineer[/url]: 5 spawn, 5 total\n[url=gb:Atmospheric Technician]Atmospheric Technician[/url]: 2 spawn, 3 total\n[url=gb:Roboticist]Roboticist[/url]: 2 spawn, 2 total\n[url=gb:Medical Doctor]Medical Doctor[/url]: 3 spawn, 5 total\n[url=gb:Chemist]Chemist[/url]: 2 spawn, 2 total\n[url=gb:Geneticist]Geneticist[/url]: 2 spawn, 2 total\n[url=gb:Coroner]Coroner[/url]: 1 spawn, 1 total\n[url=gb:Scientist]Scientist[/url]: 3 spawn, 5 total\n[url=gb:Warden]Warden[/url]: 1 spawn, 1 total\n[url=gb:Detective]Detective[/url]: 1 spawn, 1 total\n[url=gb:Security Officer]Security Officer[/url]: 5 spawn, 5 total (Scales with population up to 12)\n[url=gb:Prisoner]Prisoner[/url]: 2 spawn, 0 total (No latejoin)\n[url=gb:Chief Medical Officer]Chief Medical Officer[/url]: 1 spawn, 1 total\n[url=gb:Chief Engineer]Chief Engineer[/url]: 1 spawn, 1 total\n[url=gb:Research Director]Research Director[/url]: 1 spawn, 1 total\n[url=gb:Head of Personnel]Head of Personnel[/url]: 1 spawn, 1 total\n[url=gb:Head of Security]Head of Security[/url]: 1 spawn, 1 total\n[url=gb:Captain]Captain[/url]: 1 spawn, 1 total\n[url=gb:Cyborg]Cyborg[/url]: 3 spawn, 0 total (No latejoin)\n[url=gb:AI]AI[/url]: 1 spawn, 1 total[/ul]",
+      "aliases": []
+    }
+  ]
+}

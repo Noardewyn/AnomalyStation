@@ -1,0 +1,76 @@
+{
+  "title": "Guide to Niche Medical Procedures",
+  "foot": "From the /tg/station wiki: \"Guide to Niche Medical Procedures\" (https://wiki.tgstation13.org/Guide_to_Niche_Medical_Procedures). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "So you have a guy and he's got a problem and you don't want to deal with that problem but also it's a very weird niche problem? I've got you the solution! Probably. See below for a list of problems. Select whichever Q&A section seems most relevant to you.",
+      "aliases": []
+    },
+    {
+      "heading": "Help! I got lobotomized and now I'm blind for life!",
+      "level": 2,
+      "anchor": "Help!_I_got_lobotomized_and_now_I'm_blind_for_life!",
+      "text": "Permanent traumas are nigh-unfixable by most mundane methods. But brain traumas, being in the brain, are physically tied to the brain. We can use this to remove such traumas, though we will also remove any other positive or negative effects tied to the brain. Please note this method is likely to cause a lot of unforseen side effects including but not necessarily limited to: Loss of quirk effects, Ego death, Ability transferance wackiness. you will need, in addition to typical medical tools:\n[ol type=1]1 Humonkey\n1 Empty AI core\n5 Reinforced Glass sheets\n1 Screwdriver\n1 Pair of wirecutters\n1 Crowbar\n1 Man-Machine Interface\n1 Intelicard[/ol]\nSteps are as follows:\n[ol type=1]Remove the Patient's brain and put it in the MMI.\nPlace the MMI into the empty AI core.\nFinish the core with the glass.\nScrewdriver the core.\nUse the intelicard on the core.\nDeconstruct the core back to empty.\nTake the MMI out.\nRemove the brain from the MMI.\nDebrain the Humonkey.\nPlace the humonkey's brain into the MMI.\nPlace the MMI into the AI core.\nReconstruct the core.\nUse the intelicard on the AI core.\nCrowbar the AI core.\nWirecut the AI core.\nWirecut the AI core.\nCrowbar the AI core.\nRemove the MMI from the AI core.\nRemove the brain from the MMI\nPlace the brain from the MMI into the patient's corpse.\nRevive the patient's corpse.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Help! I got used as a Capri-Sun® by a dollar-store imitation of a John Carpenter monster!",
+      "level": 2,
+      "anchor": "Help!_I_got_used_as_a_Capri-Sun®_by_a_dollar-store_imitation_of_a_John_Carpenter_monster!",
+      "text": "Normal husks can be treated with synthflesh or rezadone. But Changeling husks are notably more difficult to fix. The health scanner reccomends a brain transplant into a new body, but this is typically overkill, and we can substitute a new body for the slightly dehydrated old one. This method works perfectly well on all husk sources, but burn husks can be easily repaired and so this is of little use in that case. Extra materials required are as follows:\n[ol type=1]1u Nooartrium. Run it through the HPLC first, to ensure that it doesn't react with epi or atro in the blood.[/ol]\nSteps are as follows:\n[ol type=1]Reduce patient BURN, BRUTE, TOX, and OXY to 0.\nEnsure that the patient has a functional set of vital organs. The Heart, Liver, and Brain are mandatory, the others can be fixed later, but it's easiest to fix now.\nEnsure the patient has at least 1u of Formaldehyde in their blood to prevent any unwanted organ rot.\nPlace patient on stasis bed.\nInject syringe of 1 unit nooartrium into patient.\nRemove patient from stasis bed.\nBring patient to defibrilator.\nAs soon as patient suddenly collapses, defibrilate patient to fix the inevitable heart attack. (Why does the revival cause a heart attack, you ask? It's because dying stops your heart from beating, and while nooartrium makes you not need a beating heart to stay conscious and stable, it doesn't RESTART your heart. Thereby, once the nooartrium runs out, your heart is still not beating and so you go into cardiac arrest as normal.)\nPatient is now hopefully alive, conscious, stable, and a husk.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Help! I got within glowing distance of a funny green rock and now my eyes are orange, my flesh is purple, and my hair is three different shades of green!",
+      "level": 2,
+      "anchor": "Help!_I_got_within_glowing_distance_of_a_funny_green_rock_and_now_my_eyes_are_orange,_my_flesh_is_purple,_and_my_hair_is_three_different_shades_of_green!",
+      "text": "This is typically a Unique Enzyme/Feature misconfiguration issue. Hair color and gradient can be fixed with the cheaply purchasable hair dye spray, and hair style can be fixed with a medical razor. Features such as lizard tails and cat ears are slightly harder to fix but flesh shaping shears, which genetics starts with and medical can print with research, can be used to fix those. Eye color, skin color, and mutant-color are more difficult, and will require UE/UF modification.\nSee attached guide here: Guide To UE Modification\nAdditional materials required:\n[ol type=1]1 DNA scanner\n1 DNA scanner console\n1 Guide, provided above\n1 Hair Dye bottle, purchasable from the Good Clean Fun vendor\n1 Razor\n1 Flesh Reshaper[/ol]\nProcedure:\n[ol type=1]Fix head hair and facial hair with razor and hair dye spray.\nFix external physical features with flesh shaping shears.\nFind the UE/UF Blocks, listed in the attached guide, corresponding to the bodily features at fault, such as mutant-color and eye color.\nModify those blocks as detailed in the guide such that they match their original values.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Help! I got shot with an enchanted Ancient-Egyptian matchlock pistol and now my blood is spontaneously transforming into magically cursed liquid gold!",
+      "level": 2,
+      "anchor": "Help!_I_got_shot_with_an_enchanted_Ancient-Egyptian_matchlock_pistol_and_now_my_blood_is_spontaneously_transforming_into_magically_cursed_liquid_gold!",
+      "text": "This saddeningly common condition, known as Midas Blight, is often misconceived to be a lethal effect. Though it is extremely debilitating, it takes a truly unreasonable duration of Midas Blight to drain enough BLOOD to induce hypovolemia, and the effect does not last very long. Midas Blight victims should be given iron pills. Procedure:\n[ol type=1]Administer Iron pills and/or saline glucose.\nKeep an eye on the patient's BLOOD volume.\nAdmire the shiny golden veins under their skin as they slowly transform into a living manifestation of Man's hubris.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Help! I got all this other healing done and was about to defibrilate a guy but he suddenly woke up and ripped my arms off!",
+      "level": 2,
+      "anchor": "Help!_I_got_all_this_other_healing_done_and_was_about_to_defibrilate_a_guy_but_he_suddenly_woke_up_and_ripped_my_arms_off!",
+      "text": "This typically occurs because you are an idiot and attempted to defibrillate a [url=gb:Changeling]shapeshifting mass of self-aware biochemical protoplasm[/url] while it was reviving itself [i]perfectly well, thank you very much[/i]. I will provide both prevention and cure steps for this scenario.",
+      "aliases": []
+    },
+    {
+      "heading": "Preventing this scenario",
+      "level": 3,
+      "anchor": "Preventing_this_scenario",
+      "text": "[ol type=1]Use a health analyzer on dead bodies if you have one. If punching the body causes its OXY to reduce proportionally, it's not actually dead. If it [i]is[/i] actually dead while reviving, this won't work.\nBeing affected by the Ligament Reinforcement bioware surgery will make you immune to the limb loss, though the stun, eye blur, and instant changeling revive will still go through.\nUsing revival methods other than Defibrilation on corpses, if you know there to be a changeling. You can't get Copper'd if you just don't use a defib.\nCable-cuff the patient to a bed or chair before defibrilating them, if you know there might be a changeling. This will not prevent arm loss, and, in fact, is unlikely to hold down the errant Carpenter copycat for long, but may give you the crucial few seconds needed to yell at someone nearby to grab the tri-acid syringes.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Rectifying this scenario",
+      "level": 3,
+      "anchor": "Rectifying_this_scenario",
+      "text": "Unfortunately, your arms are gone. Sorry. Straight up qdel()'d. Assuming you were in the vicinity of the idiot who lost his arms, consider a combination of these strategies:\n[ol type=1]Set the patient on fire, as quickly and with as much fuel as possible.\nInject patient with high volume tri-acid mixes.\nSubject patient to penth-atro syringe.\nDrill patient with mining mech.\nGas operating room with BZ.\nAlert security.\nLock and/or block all the doors. Even if you die, you're usually revivable. The shapeshifter getting away is much worse.\nUse Devastation-range possessing explosives.\nHonestly, just run away.\nHope to whichever deific figures you believe in that the TEMU-brand Thing is chill and leaves you alone.[/ol]",
+      "aliases": []
+    },
+    {
+      "heading": "Help! I got shot with some kind of funny blue juice and now I'm going on a wacky waving inflatable arm-flailing joyride throughout time and space and also my clothes keep teleporting when they touch my skin and it's really embarrassing!",
+      "level": 2,
+      "anchor": "Help!_I_got_shot_with_some_kind_of_funny_blue_juice_and_now_I'm_going_on_a_wacky_waving_inflatable_arm-flailing_joyride_throughout_time_and_space_and_also_my_clothes_keep_teleporting_when_they_touch_my_skin_and_it's_really_embarrassing!",
+      "text": "This is an Eigenstasium overdose. Either wait for a few minutes and allow the erroneously connected timelines to resynchronize, which will effectively mulligan your character's Quirks, or take regular doses of stabilizing agent (best option), Bluespace dust (if you dont have a chem dispenser), or Eigenstasium (terrible option, do not use).",
+      "aliases": []
+    },
+    {
+      "heading": "Help! I got turned into a species that wasn't my orignal!",
+      "level": 2,
+      "anchor": "Help!_I_got_turned_into_a_species_that_wasn't_my_orignal!",
+      "text": "This is gonna require some xenobiology. Materials required:\n[ol type=1](If you were a human or lizard, and you turned into a species capable of metabolizing chemicals) Green slime extracts\n(If you don't meet both of those conditions) Charged black crossbreed extracts[/ol]\nProcedure:\n[ol type=1]If you were a human or lizard and you can process chems, inject 5u of blood (for human) or 5u of radium (for lizard) into a green slime extract.\nInject the resultant fluid from the slime extract into yourself.\nWait.\nIf you weren't and/or can't:\nFill a charged black extract with plasma.\nUse in hand.\nRepeat until species is what you want.[/ol]",
+      "aliases": []
+    }
+  ]
+}

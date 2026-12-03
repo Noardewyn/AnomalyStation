@@ -1,0 +1,107 @@
+{
+  "title": "Guide to cytology",
+  "foot": "From the /tg/station wiki: \"Guide to cytology\" (https://wiki.tgstation13.org/Guide_to_cytology). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[table=2][cell][img width=64 height=64]res://assets/tg-wiki/images/Gelatinous_cube_living_64px.png[/img]\n\u00A0[/cell][cell][b]Gelatinous Cube says:[/b]\n[i]\"Why are they welding the vents, father? I didn't even eat that many of them.\"[/i][/cell][/table]\nThis is the guide to cytology, science of living cells. Understanding cytology will help you grow a whole ass animal from as little as a single cell.",
+      "aliases": [
+        "Cytology",
+        "Guide to Cytology"
+      ]
+    },
+    {
+      "heading": "Getting started",
+      "level": 2,
+      "anchor": "Getting_started",
+      "text": "In order to grow a creature we need a sample of cells, a reagent mixture to grow the creature in and a special growing vat.",
+      "aliases": []
+    },
+    {
+      "heading": "Hunting for cells",
+      "level": 3,
+      "anchor": "Hunting_for_cells",
+      "text": "The first and most straightforward way of doing this is using your biopsy tool on a creature, if it is able to be cultivated, a green light on the tool will indicate you have collected a viable cell sample. The drawback of this is of course you have to obtain a living or dead specimen of the creature you want to create.\nThe second and perhaps more exciting method is using your sterile swabs to swab objects for cell samples. A successful swab will often yield a mixture of cell lines from different organisms.\nThanks to the excellent janitorial staff aboard the station, most objects are quite clean and thus unfit for this purpose. Fortunately enough, the grimy, cold and dank maintenance shafts provide the perfect environment to hunt for biological samples.\nTry swabbing anything that looks gross. There is a good chance such objects are covered in precious biofilm, a thin coat of microorganisms as well as cells from various earth and space creatures.\nWhen you swab a piece of maintenance filth and a splotch of biofilm collects on the swab, you know you have done it right, because this means you have a mixed cell sample, ready for cultivation in the lab.\nWhat follows is a list of the broader categories of sample-rich filth and garbage you can find. Most of these spawn at the start of the round, so collect your samples early, lest the janitor scrub them clean!\n[table=2][cell][b]Sludge[/b][/cell][cell]Decomposing Garbage, Old Vomit, Old Rotting Gibs, Trash Carts[/cell][cell][b]Moisture[/b][/cell][cell]Moisture Traps[/cell][cell][b]Mold[/b][/cell][cell]Dirty Matresses, Moldy Bread, Moldy Pizza, Moldy Messes[/cell][cell][b]Algae[/b][/cell][cell]Neglected fern (Rare chance to find in maintenance)[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Devising a culture medium",
+      "level": 3,
+      "anchor": "Devising_a_culture_medium",
+      "text": "Once you have collected a sample, deposit it into a petri-dish.\nNow we need to figure out what kind of cells we have, and how to grow them. To do just this our lab is equipped with a microscope.\nWhen a dish is inserted into the microscope, it tells us what kind of cells we have and three lists of reagents for each cell type.\n[ul]Required reagents; we need all these reagents for the specimen to grow at all, it takes at least 10u of these to grow the specimen to completion, more if other cells compete for the same reagent.\nComplementary reagents; each of these helps the cell line grow, but are not strictly necessary, but you might want to add some of these if you have mixture of cells to ensure other cell lines does not outgrow your target cell lines.\nSuppressive reagents; these chemicals inhibit growth, or even kill off, this type of cells. You want to avoid contaminating your growing broth with reagents that suppress your target cell line, but they are very useful for suppressing undesired cell lines when growing a creature from a mixed sample.[/ul]\nOnce you collect the reagents needed to grow your specimen we can move on to the next stage.",
+      "aliases": []
+    },
+    {
+      "heading": "Growing your specimen",
+      "level": 3,
+      "anchor": "Growing_your_specimen",
+      "text": "Use your research plumbing constructor to create (and wrench) a growing vat. This is a [url=gb:Guide to plumbing]plumbing[/url] connectable machine which you can fill with your cultivation broth. To fill a growing vat with reagents you must connect it to a wrenched down input gate, and then fill the input gate with your mix of reagents. See the [url=gb:Guide to plumbing]Guide to plumbing[/url] for details about how to use a plumbing constructor. Once you have filled the vat with your medium, simply take your petri-dish and pour in some of your cell sample into the vat. If the nutritional requirements of any of the cell lines are met, the cultivation medium should start to bubble.\nAfter some time, if you got your cultivation medium right, your target organism should emerge from the growing vat. If you screwed up, you might receive the wrong type of creature, a bloody mess or nothing at all!\n[img width=32 height=32]res://assets/tg-wiki/images/Plunger.png[/img] To empty a growing vat use a plunger on it.",
+      "aliases": []
+    },
+    {
+      "heading": "How do I get chemicals I need?",
+      "level": 2,
+      "anchor": "How_do_I_get_chemicals_I_need?",
+      "text": "It is worth noting that many of the reagents you need have to be liberated from the item that contains them by grinding. Since our vat is a plumbing machine, we can easily use the grinder, filter and tank plumbing machines to process and store our reagents.",
+      "aliases": []
+    },
+    {
+      "heading": "Protein",
+      "level": 3,
+      "anchor": "Protein",
+      "text": "Protein, a class of biopolymers made up of amino acids, is a vital component of most known forms of life. This reagent is needed to grow most mobs, and having a way to obtain it is important.\nThe main source of this reagent is meat, and if you just want to grow a few specimens, picking the kitchen counter clean might be enough. However if you undertake a larger scale research project, you may need to obtain a more reliable source.\nButchering animals and grinding the resultant meat slabs will yield some protein: 6u per slab. Butchering animals also provides you with liquid gibs and occasionally other useful products. Some good ways of obtaining animals include:\n[ul]Breeding mobs such as chickens, mice, cats or corgis.\nMonkey cubes (inject grey slime extracts with blood to get a lot of these)[/ul]\nIf you have access to a [url=gb:Guide to hydroponics#Biogenerator_and_irrigation]biogenerator[/url] you can mass-produce [url=gb:Guide to food#Tofu]tofu[/url], which contains 2u of protein apiece. Grinding tofu results in pure protein, meaning that you don't have to separate the protein out with a [url=gb:Medical items#ChemMaster_3000]ChemMaster[/url] like you would have to with meat, and you don't have to go through the chore of butchering and sifting through piles of protein-free organs. It can be useful to request access to [url=gb:Hydroponics]hydroponics[/url] for this very reason.",
+      "aliases": []
+    },
+    {
+      "heading": "Other reagents",
+      "level": 3,
+      "anchor": "Other_reagents",
+      "text": "This is the tricky part, the other reagents are produced from a variety of sources around the station.\nMany products of the [url=gb:Guide to hydroponics#Plant_reference_chart]hydroponics[/url] lab contain reagents you want, so for things to go smoothly you might want to some connections with the [url=gb:Botanist]botanists[/url] or relocate a plant tray to your lab.",
+      "aliases": []
+    },
+    {
+      "heading": "What is the point of all this?",
+      "level": 2,
+      "anchor": "What_is_the_point_of_all_this?",
+      "text": "Currently, this mechanic serves as a way to create powerful creatures to treat with a sentience potion as well as a source of exotic meats. The feature is still in development and in the future, this technology could be used to create feed animals for other creatures, chimaeras or useful items.",
+      "aliases": []
+    },
+    {
+      "heading": "Cell Line Tables",
+      "level": 2,
+      "anchor": "Cell_Line_Tables",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "Animals/Vertebrates",
+      "level": 3,
+      "anchor": "Animals/Vertebrates",
+      "text": "[table=8][cell][b]Cell Line[/b][/cell][cell][b]Creates[/b][/cell][cell][b]Growth Rate[/b][/cell][cell][b]Viral Susceptibility[/b][/cell][cell][b]Required Chemical[/b][/cell][cell][b]Supplementary Reagents[/b][/cell][cell][b]Suppressive Reagents[/b][/cell][cell][b]Source[/b][/cell][cell][b]Murine Cells[/b][/cell][cell]Mouse (x2)[/cell][cell]4[/cell][cell]2[/cell][cell]Protein[/cell][cell]Growth Serum (+2)\nLiquid Gibs (+2)\nCorn Oil (+2)\nNutriment (+1)\nVitamin (+1)\nSugar (+1)\nCooking Oil (+1)\nRice (+1)\nEgg Yolk (+1)[/cell][cell]Heparin (-6)\nAstrotame (-4)\nRubberneck (-3)\nGrey Bull (-1)[/cell][cell]Mice,\nDead Mice,\nSludge,\nMold[/cell][cell][b]Galliform skin cells[/b][/cell][cell]Chicken[/cell][cell]4[/cell][cell]1[/cell][cell]Protein[/cell][cell]Rice (+4)\nGrowth Serum (+3)\nVitamin (+2)\nEgg Yolk (+1)[/cell][cell]Oil (-4)\nToxin (-2)[/cell][cell]Chickens,\nChicken Meat,\nSludge[/cell][cell][b]Bovine Stem Cells[/b][/cell][cell]Cow[/cell][cell]4[/cell][cell]1[/cell][cell]Protein,\nNutriment,\nCellulose[/cell][cell]Growth Serum (+4)\nVitamin (+2)\nRice (+2)\nFlour (+1)[/cell][cell]Carpotoxin (-5)\nToxin (-2)[/cell][cell]Cows,\nBeef,\nSludge[/cell][cell][b]Fairyland Bovine Stem Cells[/b][/cell][cell]Moonicorn[/cell][cell]4[/cell][cell]1[/cell][cell]Protein,\nNutriment,\nMushroom Hallucinogen[/cell][cell]Growth Serum (+4)\nTinea Luxor (+2)\nVitfro (+2)\nAstrotame (+1)[/cell][cell]Toxin (-2)\nCarpotoxin (-5)\nCoffee (-3)\nTriple Citrus (-5)[/cell][cell]Moon Rock[/cell][cell][b]Feliform Cells[/b][/cell][cell]Cat[/cell][cell]4[/cell][cell]1.5[/cell][cell]Protein,\nLiquid Gibs[/cell][cell]Growth Serum (+3)\nVitamin (+2)\nOculine (+2)\nMilk (+1)[/cell][cell]Coco Powder (-4)\nHot Coco (-2)\nChocolate Pudding (-2)\nChocolate Milk (-1)[/cell][cell]Cats,\nMold[/cell][cell][b]Canid Cells[/b][/cell][cell]Corgi[/cell][cell]4[/cell][cell]1[/cell][cell]Protein,\nLiquid Gibs[/cell][cell]Growth Serum (+3)\nBarbers Aid (+3)\nVitamin (+2)[/cell][cell]Tear Juice (-3)\nGarlic (-2)\nCoco Powder (-2)[/cell][cell]Corgis,\nCorgi Meat,\nMold[/cell][cell][b]Squat Canid Cells[/b][/cell][cell]Pug[/cell][cell]4[/cell][cell]3[/cell][cell]Protein,\nLiquid Gibs[/cell][cell]Vitamin (+3)\nGrowth Serum (+2)[/cell][cell]Tear Juice (-3)\nGarlic (-2)\nCoco Powder (-2)[/cell][cell]Pugs,\nPug Meat[/cell][cell][b]Ursine Cells[/b][/cell][cell]Bear[/cell][cell]4[/cell][cell]2[/cell][cell]Protein,\nLiquid Gibs,\nSynthflesh[/cell][cell]Honey (+8)\nGrowth Serum (+5)\nMorphine (+4)\nVitamin (+3)[/cell][cell]Condensed Capsaicin (-4)\nCarpotoxin (-2)\nInsulin (-2)[/cell][cell]Space Bears,\nBear Meat,\nMold[/cell][cell][b]Cyprinid Cells[/b][/cell][cell][url=gb:Critters#Hostile]Space Carp[/url][/cell][cell]4[/cell][cell]2[/cell][cell]Protein,\nNutriment[/cell][cell]Corn Oil (+4)\nCarpotoxin (+3)\nCooking Oil (+2)\nVitamin (+2)[/cell][cell]Bungotoxin (-6)\nMercury (-4)\nOxygen (-3)[/cell][cell]Space Carp,\nCarp Fillets,\nCarp Sashimi,\nMoisture[/cell][cell][b]Cartilaginous Cyprinid Cells[/b][/cell][cell]Mega Space Carp\n(Space Shark)[/cell][cell]4[/cell][cell]1[/cell][cell]Protein,\nNutriment,\nSynthflesh[/cell][cell]Corn Oil (+4)\nGrowth Serum (+3)\nCarpotoxin (+2)\nCooking Oil (+2)\nVitamin (+2)[/cell][cell]Bungotoxin (-6)\nOxygen (-3)[/cell][cell]Mega Space Carp,\nMoisture[/cell][cell][b]Ophidic Cells[/b][/cell][cell]Snake[/cell][cell]4[/cell][cell]?[/cell][cell]Protein,\nLiquid Gibs[/cell][cell]Growth Serum (+3)\nPeptides (+3)\nEgg Yolk (+2)\nVitamin (+2)[/cell][cell]Corn Syrup (-6)\nSulfur (-3)[/cell][cell]Snakes,\nMoisture,\nAlgae[/cell][cell][b]Blattodeoid Anthropod [i](sic)[/i] Cells[/b][/cell][cell]Cockroach (x5)[/cell][cell]4[/cell][cell]0[/cell][cell]Protein[/cell][cell]Organic Slurry (+4)\nGrowth Serum (+2)\nSlime Jelly (+2)\nVitamin (+1)[/cell][cell]Bug Spray (-4)\nPoisonberry Juice (-4)\nPest Killer (-2)[/cell][cell]Cockroaches,\nSludge,\nMoisture,\nMold[/cell][cell][b]Anura Amphibian Cells[/b][/cell][cell]Frog[/cell][cell]4[/cell][cell]0.5[/cell][cell]Protein[/cell][cell]Ants (+3)\nEgg White (+2)\nVitamin (+1)[/cell][cell]Carpotoxin (-3)\nBungotoxin (-3)\nSpore Toxin (-3)\nPlant-B-Gone (-2)\nDrying Agent (-2)\nMold (-2)\nToxin (-1)[/cell][cell]Frog,\nAlgae[/cell][cell][b]Caudata Amphibian Cells[/b][/cell][cell]Axolotl[/cell][cell]4[/cell][cell]0.5[/cell][cell]Protein[/cell][cell]Ants (+3)\nLiquid Gibs (+2)\nEgg White (+2)\nSalt (+1)\nVitamin (+1)[/cell][cell]Drying Agent (-4)\nAmmonia (-3)\nBungotoxin (-3)\nSpore Toxin (-3)\nPlant-B-Gone (-2)\nMold (-2)\nToxin (-1)[/cell][cell]Axolotl,\nAlgae[/cell][cell][b]Atypical Amphibian Cells[/b][/cell][cell]Leaper[/cell][cell]4[/cell][cell]?[/cell][cell]Protein,\nAnts,\nEgg Yolk,\nSynthflesh[/cell][cell]Growth Serum (+4)\nbLaSToFF (+3)\nSpace Drugs (+2)\nEggnog (+2)\nVanilla Powder (2)\nBanana Juice (+1)\nVitamin (+1)[/cell][cell]Cyanide (-5)\nMold (-2)\nSpore Toxin (-1)[/cell][cell]Leaper,\nLeaper Sludge,\nLeaper Bubble,\nAlgae[/cell][cell][b]Aphid Cells[/b][/cell][cell]Queen Bee[/cell][cell]4[/cell][cell]0[/cell][cell]Protein,\nCorn Syrup[/cell][cell]Honey (+4)\nKorta Nectar (+3)\nRed Queen (+3)\nChampagne (+2)\nSugar Rush (+2)\nSugar (+1)\nLemonade (+1)\nVitamin (+1)[/cell][cell]Carpotoxin (-3)\nPest Killer (-2)\nPotato Juice (-2)\nNicotine (-1)[/cell][cell]Bee,\nQueen Bee,\nAlgae[/cell][cell][b]Pseudoarachnoid Cells[/b][/cell][cell]Mega Arachnid[/cell][cell]4[/cell][cell]?[/cell][cell]Protein,\nAnts\nOmnizine[/cell][cell]Venom (+6)\nKronkaine (+4)\nPeptides (+3)\nSquirt Cider (+2)\nNutraslop (+2)\nVitamin (+1)\nPlasma (+1)\nOrgan Tissue (+1)\nLiquid Gibs (+1)\nUniversal Enzyme (+1)[/cell][cell]Bug Spray (-3)\nNicotine (-1)\nPest Killer (-1)[/cell][cell]Mega Arachnid,\nAlgae[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Slimes, Oozes & Blobs",
+      "level": 3,
+      "anchor": "Slimes,_Oozes_&_Blobs",
+      "text": "[table=8][cell][b]Cell Line[/b][/cell][cell][b]Creates[/b][/cell][cell][b]Growth Rate[/b][/cell][cell][b]Viral Susceptibility[/b][/cell][cell][b]Required Chemical[/b][/cell][cell][b]Supplementary Reagents[/b][/cell][cell][b]Suppressive Reagents[/b][/cell][cell][b]Source[/b][/cell][cell][b]Slime Particles[/b][/cell][cell]Slime[/cell][cell]4[/cell][cell]0[/cell][cell]Protein[/cell][cell]Slime Jelly (+2)\nLiquid Gibs (+2)\nUniversal Enzyme (+1)[/cell][cell]Frost Oil (-4)\nCryostylane (-4)\nMorphine (-2)\nIce (-2)[/cell][cell]Slimes,\nSludge,\nMold,\nMoisture[/cell][cell][b]Immature Blob Spores[/b][/cell][cell]Blob Spore (x2)[/cell][cell]4[/cell][cell]0[/cell][cell]Protein[/cell][cell]Vitamin (+3)\nLiquid Gibs (+2)\nSulfur (+2)[/cell][cell]Tinea Luxor (-6)\nNapalm (-4)[/cell][cell]Blob Spores,\nFormer Blob-Infested Tiles,\nMold[/cell][cell][b]Blobular Myocytes[/b][/cell][cell]Blobbernaut[/cell][cell]4[/cell][cell]0[/cell][cell]Protein,\nSynthflesh,\nSulfur[/cell][cell]Growth Serum (+3)\nVitamin (+2)\nLiquid Gibs (+2)\nEgg Yolk (+2)\nShambler's Juice (+1)[/cell][cell]Tinea Luxor (-6)[/cell][cell]Blobbernauts,\nFormer Blob-Infested Tiles,\nSludge[/cell][cell][b]Cubic Ooze Particles[/b][/cell][cell]Gelatinous Cube[/cell][cell]4[/cell][cell]0[/cell][cell]Protein,\nSlime Jelly,\nOrganic Slurry,\nUniversal Enzyme[/cell][cell]Hollow Water (+4)\nCorn Syrup (+3)\nGold (+2)\nPeptides (+2)\nPotato Juice (+1)\nLiquid Gibs (+1)\nVitamin (+1)[/cell][cell]Mint Toxin (-3)\nFrost Oil (-2)\nIce (-1)[/cell][cell]Gelatinous Cubes,\nMoisture[/cell][cell][b]Globular Ooze Particles[/b][/cell][cell]Sholean Grapes[/cell][cell]4[/cell][cell]0[/cell][cell]Protein,\nSlime Jelly,\nOrganic Slurry,\nVitrium Froth[/cell][cell]Omnizine (+4)\nPeptides (+3)\nCorn Syrup (+2)\nSquirt Cider (+2)\nDoctor's Delight (+1)\nSaline-Glucose Solution (+1)\nLiquid Gibs (+1)\nVitamin (+1)[/cell][cell]Carpotoxin (-3)\nCoffee Grounds (-2)\nFrost Oil (-2)\nIce (-1)[/cell][cell]Sholean Grapes,\nSludge[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Experimental Clowns",
+      "level": 3,
+      "anchor": "Experimental_Clowns",
+      "text": "[table=8][cell][b]Cell Line[/b][/cell][cell][b]Creates[/b][/cell][cell][b]Growth Rate[/b][/cell][cell][b]Viral Susceptibility[/b][/cell][cell][b]Required Chemical[/b][/cell][cell][b]Supplementary Reagents[/b][/cell][cell][b]Suppressive Reagents[/b][/cell][cell][b]Source[/b][/cell][cell][b]Clown Bits with Banana Chunks[/b][/cell][cell]Clownana[/cell][cell]4[/cell][cell]0?[/cell][cell]Protein,\nBanana Juice[/cell][cell]Saltpetre (+4)\nAmmonia (+3)\nCarbon Dioxide (+3)\nPulped Banana Peel (+2)\nRobust Harvest (+1)[/cell][cell]Clown's Tears (-8)\nPlant-B-Gone (-4)\nSilencer (-3)\nNothing (-2)\nOil (-1)[/cell][cell]Clown Masks,\nClown Shoes,\nClown Suits[/cell][cell][b]Hyperadipogenic Clown Stem Cells[/b][/cell][cell]Banana Glutton[/cell][cell]4[/cell][cell]0?[/cell][cell]Protein,\nBanana Juice,\nSynthflesh[/cell][cell]Vanilla Pudding (+8)\nGrowth Serum (+6)\nPeptides (+4)\nCorn Oil (+3)\nCooking Oil (+1)\nSpace Cola (+1)[/cell][cell]Clown's Tears(-8)\nMint Toxin (-6)\nSilencer (-3)\nFernet (-3)\nLipolicide (-3)\nNothing (-2)\nBad Food (-1)[/cell][cell]Clown Masks,\nClown Shoes,\nClown Suits,\nBanana Glutton[/cell][cell][b]Long Clown Bits[/b][/cell][cell]Longface[/cell][cell]4[/cell][cell]0?[/cell][cell]Protein,\nBanana Juice[/cell][cell]Happiness (+5)\nMime's Bane (+4)\nLaughter (+3)\nNitrous Oxide (+2)[/cell][cell]Clown's Tears (-8)\nBeepsky Smash (-3)\nSilencer (-3)\nMute Toxin (-3)\nNothing (-2)\nSulfur (-1[/cell][cell]Clown Masks,\nClown Shoes,\nClown Suits[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Miscellaneous",
+      "level": 3,
+      "anchor": "Miscellaneous",
+      "text": "[table=8][cell][b]Cell Line[/b][/cell][cell][b]Creates[/b][/cell][cell][b]Growth Rate[/b][/cell][cell][b]Viral Susceptibility[/b][/cell][cell][b]Required Chemical[/b][/cell][cell][b]Supplementary Reagents[/b][/cell][cell][b]Suppressive Reagents[/b][/cell][cell][b]Source[/b][/cell][cell][b]Coniferous Plant Cells[/b][/cell][cell]Pine Tree[/cell][cell]4[/cell][cell]1[/cell][cell]Ammonia,\nAsh,\nRobust Harvest[/cell][cell]Saltpetre (+5)\nCarbon Dioxide (+2)\nNutriment (+2)\nSpace Cola (+2)\nHoly Water (+2)\nWater (+1)\nCellulose (+1)[/cell][cell]Plant-B-Gone (-8)[/cell][cell]Living Pine Trees[/cell][cell][b]Hypergenic Xenocytes[/b][/cell][cell]Vat Beast[/cell][cell]4[/cell][cell]0.5[/cell][cell]Protein,\nVitamin,\nPeptides,\nLiquid Electricity,\nGrowth Serum,\nOrganic Slurry[/cell][cell]Rezadone (+3)\nEntropic Polpnium (+3)\nRed Queen (+2)\nPeach Juice (+2)\nUranium (+1)\nLiquid Gibs (+1)[/cell][cell]Salt (-3)\nSyriniver (-2)[/cell][cell]Vat Beasts,\nMold[/cell][cell][b]Aberrant Residue[/b][/cell][cell]Random Netherworld Mob[/cell][cell]4[/cell][cell]0[/cell][cell]Hollow Water,\nWizz Fizz,\nOrganic Slurry[/cell][cell]Wittel (+10)\nProtozine (+5)\nPlasma Oxide (+3)\nChlorine Trifluoride (+1)[/cell][cell]Peptides (-6)\nProtein (-4)\nNutriment (-3)\nLiquid Gibs (-2)[/cell][cell]Netherworld Creatures,\nLavaland Geysers[/cell][cell][b]Motile Fungal Hyphae[/b][/cell][cell]Walking Mushroom[/cell][cell]4[/cell][cell]0[/cell][cell]Protein[/cell][cell]Polonium (+6)\nCorn Syrup (+3)\nMushroom Tea (+3)\nCoffee Grounds (+2)\nNuka Cola (+2)\nMold (+2)\nSugar (+1)\nCellulose (+1)[/cell][cell]Lead (-4)\nGarlic (-3)\nPlasma (-2)\nFlash Powder (-2)\nPax (-2)\nCopper (-1)[/cell][cell]Huge Mushroom Slice,\nAlgae[/cell][/table]",
+      "aliases": []
+    }
+  ]
+}

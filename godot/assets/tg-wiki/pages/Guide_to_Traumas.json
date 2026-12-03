@@ -1,0 +1,92 @@
+{
+  "title": "Guide to Traumas",
+  "foot": "From the /tg/station wiki: \"Guide to Traumas\" (https://wiki.tgstation13.org/Guide_to_Traumas). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "Brain Traumas are afflictions caused by unchecked brain damage, usually caused when a [url=gb:Clown]poor, innocent crewmember[/url] gets bashed in the head with a blunt object. They can severely debilitate players, or very rarely imbue them with supernatural powers if they're lucky.\nIf you are planning on working as a [url=gb:Medical Doctor]Medical Doctor[/url] or the [url=gb:Chief Medical Officer]Chief Medical Officer[/url], then you will need to know what traumas there are and how to deal with them.\nTraumas are visible to Health Analyzers, and will give a short indicator telling the user which trauma is affecting the patient.\nA player gaining a trauma will generally see a warning message unique to the trauma, so you usually will be fully aware when you get one.",
+      "aliases": [
+        "Brain Trauma"
+      ]
+    },
+    {
+      "heading": "Trauma List",
+      "level": 1,
+      "anchor": "Trauma_List",
+      "text": "The big bad list of all the potential traumas any aspiring brains surgeons could come across during their career working for [url=gb:Common Core:Nanotrasen]NanoTrasen[/url]. Some are mild and may just take a swig of chemicals to get a person going, others are more serious and take prepped surgery. Some even are... supernatural in nature, and defy logic or reason.\n[b]Note:[/b] You can only naturally gain one Mild Trauma and one Severe/Special Trauma at the same time from brain damage. However, other sources of traumas ignore this restriction.",
+      "aliases": []
+    },
+    {
+      "heading": "Mild",
+      "level": 2,
+      "anchor": "Mild",
+      "text": "Mild traumas are relatively easy to get: they require a minimum of 20 brain damage. They can cause minor annoyance in several ways, like stuttering, hallucinations, phobias, or poor balance.\nThey are usually [url=gb:Guide to Traumas#Basic_Traumas_Without_Prefix]basic traumas[/url] which can fairly easily be cured with [url=gb:Guide to chemistry#Neurine]Neurine[/url]. Go ask a [url=gb:Chemist]Chemist[/url] when they are in the lab and working.\n[table=4][cell][b]Name[/b][/cell][cell][b]Effect[/b][/cell][cell][b]Warning Message[/b][/cell][cell][b]Scan Message[/b][/cell][cell]Schizophrenia[/cell][cell]The patient suffers from non-stop hallucinations.[/cell][cell][i]You feel your grip on reality slipping...[/i][/cell][cell]schizophrenia[/cell][cell]Stuttering[/cell][cell]The patient can't speak properly, and will constantly stutter when talking.[/cell][cell][i]Speaking clearly is getting harder.[/i][/cell][cell]reduced mouth coordination[/cell][cell]Dumbness[/cell][cell]The patient becomes dumb, causing them to speak oddly, randomly spout random nonsense, and making them clumsy when using some items.[/cell][cell][i]You feel dumber.[/i][/cell][cell]reduced brain activity[/cell][cell]Speech Impediment[/cell][cell]The patient can't speak properly, and their sentences will have mixed or missing words.[/cell][cell][i]You can't seem to form any coherent thoughts![/i][/cell][cell]communication disorder[/cell][cell]Concussion[/cell][cell]Causes several symptoms, like vomit, dizziness, confusion, slurring, forgetfulness, or fainting.[/cell][cell][i]Your head hurts![/i][/cell][cell]a concussion[/cell][cell]Anosognosia[/cell][cell]The patient will feel healthy regardless of their status.[/cell][cell]You feel great![/cell][cell]self-awareness deficit[/cell][cell]Mind Echo[/cell][cell]Records what the patient hears and says, and occasionally replaces heard or spoken messages with one of the recorded ones.[/cell][cell][i]You feel a faint echo of your thoughts...[/i][/cell][cell]looping neural pattern[/cell][cell]Muscle Weakness[/cell][cell]The patient will sometimes lose control of their muscles, dropping items or tripping.[/cell][cell][i]Your muscles feel oddly faint.[/i][/cell][cell]weak motor nerve signal[/cell][cell]Muscle Spasms[/cell][cell]The patient's body will sometimes act on its own, hitting things, throwing objects, or activating them.[/cell][cell][i]Your muscles feel oddly faint.[/i][/cell][cell]nervous fits[/cell][cell]Nervous Cough[/cell][cell]The patient feels a constant need to cough. [url=gb:Guide to drinks#Menthol]Menthol[/url] can help alleviate the symptoms.[/cell][cell][i]Your throat itches incessantly...[/i][/cell][cell]nervous cough[/cell][cell]Phobia[/cell][cell]The patient will be unnerved or panicked by seeing or hearing about a certain topic. Possible phobias include: spiders, space, security, clowns, greytide, lizards, skeletons, snakes, robots, doctors, authority, and the supernatural[/cell][cell][i]You start finding [lb]subject] very unnerving...[/i][/cell][cell]phobia of [lb]subject][/cell][cell]Expressive Aphasia[/cell][cell]The patient is affected by partial loss of speech leading to a reduced vocabulary. A list of usable words can be found here.[/cell][cell][i]You lose your grasp on complex words.[/i][/cell][cell]inability to form complex sentences[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Severe",
+      "level": 2,
+      "anchor": "Severe",
+      "text": "Severe Traumas require at least 100 brain damage before appearing, making them hard to get randomly. They are [i]severely[/i] debilitating, and can range from mutism to complete paralysis.\nThey usually have the [url=gb:Guide to Traumas#Severe_Prefix]Severe Prefix[/url] which means they can be cured with [url=gb:Surgery#Brain_Surgery]brain surgery[/url]. Some have the meaner [url=gb:Guide to Traumas#Deep-rooted_Prefix]Deep-rooted Prefix[/url], which requires [url=gb:Surgery#Lobotomy]lobotomy[/url]. Some can be cured with a virus with the [url=gb:Infections#Symptoms_Table]mind restoration symptom[/url], with a high enough Resistance stat of course.\n[table=4][cell][b]Name[/b][/cell][cell][b]Effect[/b][/cell][cell][b]Warning Message[/b][/cell][cell][b]Scan Message[/b][/cell][cell]Mutism[/cell][cell]The patient no longer knows how to speak.[/cell][cell][i]You forget how to speak![/i][/cell][cell]extensive damage to the brain's language center[/cell][cell]Cerebral Blindness[/cell][cell]The patient's brain is no longer connected to their eyes, making them blind.[/cell][cell][i]You can't see![/i][/cell][cell]extensive damage to the brain's occipital lobe[/cell][cell]Paralysis[/cell][cell]The patient suffers from paralysis in one or multiple limbs, making them unusable until cured.[/cell][cell][i]You can't feel your [lb]limb] anymore![/i][/cell][cell]cerebral paralysis[/cell][cell]Narcolepsy[/cell][cell]The patient often feels drowsy, and will randomly fall asleep.[/cell][cell][i]You have a constant feeling of drowsiness...[/i][/cell][cell]traumatic narcolepsy[/cell][cell]Monophobia[/cell][cell]The patient will become increasingly stressed when not in company of others, triggering panic reactions ranging from sickness to heart attacks.[/cell][cell][i]You feel really lonely...[/i][/cell][cell]monophobia[/cell][cell]Discoordination[/cell][cell]The patient is unable to use complex tools or machinery.[/cell][cell][i]You can barely control your hands![/i][/cell][cell]extreme discoordination[/cell][cell][url=gb:Split Personality]Split Personality[/url][/cell][cell]The patient gains a second personality, which will randomly take over their body.[/cell][cell][i]You feel like your mind was split in two.[/i][/cell][cell]complete lobe separation[/cell][cell]Traumatic Non-Violence[/cell][cell]The patient gains a compulsion not to hurt anybody.[/cell][cell]You feel oddly peaceful.[/cell][cell]pacific syndrome[/cell][cell]Aphasia[/cell][cell]The patient is unable to speak or understand any language.[/cell][cell][i]You have trouble forming words in your head...[/i][/cell][cell]extensive damage to the brain's language center[/cell][cell]Hypnotic Stupor[/cell][cell]The patient is prone to episodes of extreme stupor that leaves them extremely suggestible.[/cell][cell][i]You feel somewhat dazed.[/i][/cell][cell]oneiric feedback loop[/cell][cell]Hypnosis[/cell][cell]The patient's unconscious is completely enthralled by a word or sentence, focusing their thoughts and actions on it. Note: this trauma cannot be randomly gained, and is a result of a hypnotic influence.[/cell][cell][i]You feel a part of your mind repeating this over and over. You need to follow these words.[/i][/cell][cell]looping thought pattern[/cell][cell]Dyslexia[/cell][cell]Patient is unable to read or write or use electronic devices. (includes computers and tablets)[/cell][cell][i]You have trouble reading and writing...[/i][/cell][cell]dyslexia[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Special",
+      "level": 2,
+      "anchor": "Special",
+      "text": "Severe Traumas have a 20% chance of being Special Trauma instead, though many special traumas can't be acquired this way. Special Traumas grant the player special abilities, although generally with little to no control over them.\nUnlike Severe Traumas, Special Traumas are usually [url=gb:Guide to Traumas#Basic_Traumas_Without_Prefix]basic traumas[/url] which are easily healed with [url=gb:Guide to chemistry#Neurine]Neurine[/url]. Since the player will usually also have at least one [url=gb:Guide to Traumas#Mild]mild[/url] trauma as well, it means it's usually only possible to have both or none.\n[table=4][cell][b]Name[/b][/cell][cell][b]Effect[/b][/cell][cell][b]Warning Message[/b][/cell][cell][b]Scan Message[/b][/cell][cell]Bluespace Prophecy[/cell][cell]Patient can sense the bluespace around them, showing them passageways no one else can see.[/cell][cell]You feel the bluespace pulsing around you...[/cell][cell]bluespace attunement[/cell][cell]Criminal[/cell][cell]Patient seems to be a criminal. Imaginary securitrons will chase the patient and deal stamina damage. Only from drinking [url=gb:Guide to drinks#Beepsky_Smash]Beepsky Smash[/url].[/cell][cell][i]Justice is coming for you.[/i][/cell][cell]criminal mind[/cell][cell]Existential Crisis[/cell][cell]Patient's hold on reality becomes faint, causing occasional bouts of non-existence.[/cell][cell]You feel less real.[/cell][cell]existential crisis[/cell][cell]Functional Cerebral Necrosis[/cell][cell]Patient's brain is stuck in a functional near-death state, causing occasional moments of lucid hallucinations, which are often interpreted as the voices of the dead. Can happen temporarily when nearly dead.[/cell][cell]You feel dead inside.[/cell][cell]chronic functional necrosis[/cell][cell]Godwoken Syndrome[/cell][cell]The patient occasionally and uncontrollably channels an eldritch god, sending a [url=gb:Voice of God]Voice of God[/url] message.[/cell][cell]You feel a higher power inside your mind...[/cell][cell]god delusion[/cell][cell][url=gb:Imaginary Friend]Imaginary Friend[/url][/cell][cell]The patient sees an imaginary person, who only they can hear. The friend has no limitation on movement, but cannot interact with the world and cannot go too far from its source.[/cell][cell]You feel in good company, for some reason.[/cell][cell]partial schizophrenia[/cell][cell]Quantum Alignment[/cell][cell]Causes the patient to occasionally quantum entangle themselves with nearby mobs and objects; after a random amount of time they \"snap back\" to them, teleporting after a 10 second chargeup.[/cell][cell]You feel faintly connected to everything around you...[/cell][cell]quantum alignment[/cell][cell]Violent Psychosis[/cell][cell]Patient fights in unpredictable ways, ranging from helping his target to hitting them with unnatural strength.[/cell][cell][i]You feel unhinged...[/i][/cell][cell]violent psychosis[/cell][cell]Tenacity[/cell][cell]Patient is psychologically unaffected by pain and injuries, and can remain standing far longer than a normal person.[/cell][cell][i]You suddenly stop feeling pain.[/i][/cell][cell]traumatic neuropathy[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Magic",
+      "level": 2,
+      "anchor": "Magic",
+      "text": "Well, it can only get weirder from here, can't it?\nMagic traumas blur the lines between what's in the mind and reality. They can affect both the victim's body and their surroundings, and usually inflict some of the wildest effects. They are usually [url=gb:Guide to Traumas#Deep-rooted_Prefix]deep-rooted[/url], which means the only way to rid a patient of them is to perform a [url=gb:Surgery#Lobotomy]lobotomy[/url].\nThese traumas only appear when Wizards cast the [b]Curse of Madness[/b] ritual before heading to the station. There is a [b]20%[/b] chance that a person will have a Magical Trauma rather than a [url=gb:Guide to Traumas#Mild]mild/[/url][url=gb:Guide to Traumas#Severe]severe/[/url][url=gb:Guide to Traumas#Special]special trauma[/url].\n[table=4][cell][b]Name[/b][/cell][cell][b]Effect[/b][/cell][cell][b]Warning Message[/b][/cell][cell][b]Scan Message[/b][/cell][cell]Athaumasia[/cell][cell]Gives the victim an immunity to magical effects and projectiles. Mind over magic, baby.[/cell][cell]You realize that magic cannot be real.[/cell][cell]Thaumic Blank[/cell][cell]Lumiphobia[/cell][cell]Makes the victim hyper-sensitive to light, causing them to burn when exposed to anything more than a dim glow.[/cell][cell][i]You feel a craving for darkness.[/i]\n[i]The light burns you![/i][/cell][cell]Light Hypersensitivity[/cell][cell]Poltergeist[/cell][cell]The victim is haunted by a poltergeist that will aggressively throw objects in the area towards him/her.[/cell][cell][i]You feel a hateful presence close to you.[/i][/cell][cell]Paranormal Activity[/cell][cell]Stalking Phantom[/cell][cell]An dark presence that only the victim can see stalks and ruthlessly mutilates the victim with ghostly claws once it has caught up to him/her. Unrelated side effects include intense paranoia and a feeling of being stalked.[/cell][cell][i]You feel like something wants to kill you...[/i]\n[b][i]It's coming closer...[/i][/b][/cell][cell]Extra-sensory Paranoia[/cell][/table]",
+      "aliases": []
+    },
+    {
+      "heading": "Brain Trauma Prefixes",
+      "level": 2,
+      "anchor": "Brain_Trauma_Prefixes",
+      "text": "You can identify the level of cure needed to fix a brain trauma by scanning the patient with a health analyzer. Different level traumas have different prefixes. These prefixes can easily be confused with the different trauma categories on this page, but they are separate systems, which normally overlap since [url=gb:Guide to Traumas#Severe]severe[/url] traumas usually have the severe prefix, and so on.",
+      "aliases": []
+    },
+    {
+      "heading": "Basic Traumas Without Prefix",
+      "level": 3,
+      "anchor": "Basic_Traumas_Without_Prefix",
+      "text": "These traumas have no prefix on health analyzer. [url=gb:Guide to chemistry#Neurine]Neurine[/url] will cure [b]basic[/b] brain traumas.",
+      "aliases": []
+    },
+    {
+      "heading": "Severe Prefix",
+      "level": 3,
+      "anchor": "Severe_Prefix",
+      "text": "You can identify severe brain traumas by the prefix \"severe\" on health analyzer. [url=gb:Surgery#Brain_Surgery]Brain Surgery[/url] will cure [b]severe[/b] traumas.",
+      "aliases": []
+    },
+    {
+      "heading": "Deep-rooted Prefix",
+      "level": 3,
+      "anchor": "Deep-rooted_Prefix",
+      "text": "You can identify deep-rooted brain traumas by the prefix \"deep-rooted\" on health analyzer. [url=gb:Surgery#Lobotomy]Lobotomy[/url] will cure [b]deep-rooted[/b] brain traumas. Some [url=gb:Infections#Symptoms_Table]viruses[/url] can cure these and lower level traumas.",
+      "aliases": []
+    },
+    {
+      "heading": "Fracture-Derived Prefix",
+      "level": 3,
+      "anchor": "Fracture-Derived_Prefix",
+      "text": "You can identify fracture-derived brain traumas by the prefix \"fracture-derived\" on the health analyzer. These brain traumas are side effects of either a [url=gb:Guide to Wounds#Severe:_Hairline_Fracture]hairline fracture[/url] or a [url=gb:Guide to Wounds#Critical:_Compound_Fracture]compound fracture[/url] dealt to the head. Repairing the fracture via the respective [url=gb:Surgery#Repair_Bone_Fracture]surgery procedure[/url] will also cure the trauma.",
+      "aliases": []
+    },
+    {
+      "heading": "Permanent Prefix",
+      "level": 3,
+      "anchor": "Permanent_Prefix",
+      "text": "You can identify permanent brain traumas by the prefix \"permanent\" on health analyzer. [b]Permanent[/b] brain traumas are either permanent or curable with magic, which is typically unavailable. Failing a lobotomy can cause these traumas. If you get one of these then assume \"this is life now\".",
+      "aliases": []
+    }
+  ]
+}

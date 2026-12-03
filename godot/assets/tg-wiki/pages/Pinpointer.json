@@ -1,0 +1,48 @@
+{
+  "title": "Pinpointer",
+  "foot": "From the /tg/station wiki: \"Pinpointer\" (https://wiki.tgstation13.org/Pinpointer). Licensed under CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/); wording unchanged, formatted for the game.",
+  "sections": [
+    {
+      "heading": "",
+      "level": 0,
+      "anchor": "",
+      "text": "[img width=32 height=32]res://assets/tg-wiki/images/Pinpointer-black.png[/img]The nuclear pinpointer is a single-function PDA with one task: Pointing to the [b][url=gb:High-risk items#Nuclear_Authentication_Disk]Nuclear Authentication Disk[/url][/b]. It makes zero sense for the [url=gb:Captain]captain[/url] to keep this on their person since they already have the disk, so it's best to hand it off to someone on the security team. This will come in handy when you inevitably get [url=gb:Traitor]murdered[/url] and someone needs to find your corpse.\nYou can also find grey pinpointers in the pockets of new players and in certain pinpointer dispener machines, that can be made to point to any room in the station.",
+      "aliases": []
+    },
+    {
+      "heading": "Finer points of the pinpointer",
+      "level": 2,
+      "anchor": "Finer_points_of_the_pinpointer",
+      "text": "The pinpointer will display four different icons based on the distance between itself and whatever it's pointing at.\nA black dot in the center will indicate that the target is in the same tile as the pointer. Between 1 and 8 tiles away, you'll see a green arrow. 9 to 16 is a blue arrow and anything b[s]e[/s]yond 16 is a red arrow.",
+      "aliases": []
+    },
+    {
+      "heading": "Alternate Functions",
+      "level": 3,
+      "anchor": "Alternate_Functions",
+      "text": "",
+      "aliases": []
+    },
+    {
+      "heading": "The Bomb Dot Com",
+      "level": 4,
+      "anchor": "The_Bomb_Dot_Com",
+      "text": "Your [url=gb:Nuclear Operative]friends in the Syndicate[/url] have reverse-engineered pinpointer technology! In addition to tracking down [url=gb:High-risk items#Nuclear_Authentication_Disk]the disk[/url], the Syndicate pinpointer will also locate the Syndicate shuttle once a nuclear device on the station proper has been activated. It will also show you how much time is left until annihilation if you inspect it.",
+      "aliases": []
+    },
+    {
+      "heading": "OH CRAP WHERE'S THE TEAM!?",
+      "level": 4,
+      "anchor": "OH_CRAP_WHERE'S_THE_TEAM!?",
+      "text": "Syndicate Cyborg pinpointers will point towards the nearest nuclear operative instead of the disk.",
+      "aliases": []
+    },
+    {
+      "heading": "OH CRAP WHERE'S THE AI?!",
+      "level": 4,
+      "anchor": "OH_CRAP_WHERE'S_THE_AI?!",
+      "text": "The AI is malf and you've breached the core, ready to deliver some much-needed justice. But the AI is nowhere to be found! Luckily for you and the crew though, your rogue silicon friend is emitting the same radio signal as the disk, which means your pinpointer can be used to track down whichever [url=gb:Engineering items#APC]APC[/url] the AI has moved into.",
+      "aliases": []
+    }
+  ]
+}

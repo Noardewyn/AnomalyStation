@@ -31,6 +31,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Shutters closed over a window cover every face of the window block, not just the two faces of their own plane.
 - MetaStation Tall: shutters in the upper windows stand on both faces of the glass again, not inside the window block.
 - MetaStation Tall: open shutters in two-level windows no longer hang a hazard stripe halfway up; only the upper one shows under the roof.
 - The violin, sax and other MIDI instruments are really heard now: their notes are re-encoded, and the client no longer logs 531 errors at start.

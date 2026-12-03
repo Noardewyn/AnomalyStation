@@ -2250,7 +2250,10 @@ branch, laid out for a window 720 lines high.
   100 % by default, saved as `radial_scale`; one slider sizes the wheels (world, inventory, emote, a grid cell's) and
   the "Things here" grid together. The Tab inventory's Nearby panel keeps the inventory's own size. As built, the
   size is also capped so a full wheel's margins fit the screen: on a 16:9 screen the wheel reaches at most about
-  167 %, so 170 % to 200 % look the same there.
+  167 %, so 170 % to 200 % look the same there. A wheel whose labels still cannot all stand on the screen at that
+  size (very long labels at a large size on a small screen) draws the whole wheel smaller, in steps of 5 %, down to
+  half the reference size, rather than letting a label leave the screen or cover the ring; a label wider than its
+  room goes onto two lines, with an ellipsis only past two lines (`RadialWheel.Fit`, `Place`).
   `CentreNear` keeps a wheel opened at the pointer (the inventory's) on the screen with its labels.
 - tg's own radial menus (`show_radial_menu`, `DrawServer`) keep tg's pictures and are not changed.
 

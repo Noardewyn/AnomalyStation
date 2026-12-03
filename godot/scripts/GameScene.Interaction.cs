@@ -1213,7 +1213,7 @@ public partial class GameScene
         _radialSticky = true;
         ContextHintsMessage hints = HintsFor(_radialTarget);
         _radialModel.OpenSticky(world ? RadialModel.Build(hints, 0, true) : InventoryRules.MenuEntries(hints, _inventoryMenuHand, _feed.Replica?.Actions, _feed.Replica?.Screen));
-        _radial.Centre = _radial.CentreNear(at);
+        _radial.Centre = at; // drawn moved in from the screen's edges as far as its labels need (Radial.Centre)
         _radial.MoveToFront(); // over the docked chat column, which the wheel may reach into
         _radial.Title = title ?? KeyChips.ServerName(hints) ?? string.Empty;
         _session.Rehover(); // fresh hints for what is possible now

@@ -40,8 +40,40 @@
     "scale": 0.41,
     "y": 0.067
   },
+  "/obj/structure/flora/bush/ferny/style_random": {
+    "scale": 0.86,
+    "y": -0.241
+  },
+  "/obj/structure/flora/bush/flowers_pp/style_random": {
+    "scale": 0.73,
+    "y": -0.291
+  },
+  "/obj/structure/flora/bush/flowers_yw/style_random": {
+    "scale": 0.74
+  },
+  "/obj/structure/flora/bush/jungle/b/style_random": {
+    "scale": 0.88,
+    "y": -0.567
+  },
   "/obj/structure/flora/bush/large/style_random": {
-    "scale": 0.75,
-    "y": -0.926
+    "scale": 0.64,
+    "y": -0.912
+  },
+  "/obj/structure/flora/bush/lavendergrass/style_random": {
+    "mode": "floor"
+  },
+  "/obj/structure/flora/bush/sparsegrass/style_random": {
+    "mode": "floor"
+  },
+  "/obj/structure/flora/bush/sunny/style_random": {
+    "scale": 0.83,
+    "y": -0.227
+  },
+  "/obj/structure/flora/rock/pile/jungle/style_random": {
+    "mode": "floor"
+  },
+  "/obj/structure/flora/tree/pine/xmas": {
+    "scale": 0.66,
+    "y": -0.511
   }
 }

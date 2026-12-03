@@ -2201,3 +2201,107 @@ Supersedes the points above where they differ.
   1080-line screen.
 - The Tab character panel is 1.5 times the bar's size (`UiTokens.TabPanelGrowth`), on the storage panels'
   see-through backing. The strip view's target keeps the opaque one.
+
+## 18. The interaction wheel reworked (asked for by the designer, 2026-12-03)
+
+Branch `wheel-rework` from `origin/main` `096d4aa2` (protocol 101). Client only: no protocol change, no server change.
+The designer chose every point below from live mockups. The mockups' drawing code is the reference for the look:
+`wheel-mockups/template.html` beside the repository (outside it, not committed), its `wheelAt` and `drawPile` grid
+branch, laid out for a window 720 lines high.
+
+### What was wrong
+
+- With many entries (up to `Limits.MaxContextHints` = 24 from the server, plus the fixed ones) the wheel's boxed
+  labels crowd and overlap, even staggered and shrunk past twelve.
+- "Things here" shows the pile as a second wheel of up to ten items, which overlaps the same way, and an item in it can
+  only be left-clicked.
+
+### The wheel (the world wheel, the item wheel of the Tab inventory, and the emote wheel, which share `Hud/Radial.cs`)
+
+- **A ring of sectors.** Every entry is one sector of one ring, evenly spread clockwise from the top in today's order
+  (`RadialModel.Build` and `InventoryRules.MenuEntries` keep their order), a small gap between sectors, its icon (the
+  Font Awesome glyph `RadialEntry.IconName`, or the entry's picture as today) in the sector's middle, sized to the
+  sector. The aimed sector lifts outward a little (eased over a few frames) and fills with the accent colour, its icon
+  in the ink colour on the accent. Unaimed sectors are the panel background, slightly see-through, with a thin border.
+- **Who the click belongs to.** A sector of one of tg's clicks on the target (`RadialKind.Hint`) has a teal rim on its
+  outer edge; Cancel a rim of the theme's danger colour; the rest none.
+- **The centre.** A disc inside the ring. With nothing aimed it shows the target's name (today's title, wrapped to two
+  lines at most) and "release to cancel" under it; with an entry aimed, the target's name small and upper-case on top,
+  the entry's label large, and its chord ("Shift-LMB") in a small chip under it, teal-edged for tg's clicks. A small
+  pointer triangle on the disc's edge shows the aim's direction. Releasing in the centre cancels, as today. The title
+  over the ring and the aim line from the centre are gone.
+- **Labels: every label, always** (option A). Each entry's label and chord sit in a small backed box outside the ring,
+  tied to the sector's outer edge by a thin line. With eight entries or fewer the labels sit beside their sectors (the
+  top and bottom ones centred above and below); with more they form two columns, the first half of the entries on the
+  right, the rest on the left, each column pushed apart so the boxes never overlap and kept centred on the ring's
+  height. The aimed entry's box fills with the accent colour. No entry ever shrinks or is hidden.
+- **Aiming is unchanged.** `RadialModel.IndexAt` still picks by direction alone, so `radial=LABEL`, the number keys of
+  tg's server menus, the inventory wheel's pointer aim and every test step keep working. `DeadZone` and `MaxReach` stay.
+- **Colours follow Settings > Interface > Interface theme** (DV740's `InterfaceColors`): panel background, border,
+  control, text, dim text, accent and danger from the theme's roles; the ink on the accent dark where the accent is
+  light (luminance above 0.55), white otherwise. Classic, which has no theme colours, uses the wheel's own: background
+  `#10151c`, border `#5b6b80`, control `#1b2430`, text `#eef2f6`, dim `#9aa7b5`, accent `#f2d94d` (today's amber),
+  danger `#d9534f`. The teal rim is `#58c7a6` in every theme. The "Radial menu opacity" option still scales the
+  backgrounds; text and icons stay solid.
+- **Size.** It keeps its share of the screen at every resolution and follows the UI scale, as today; at 720 lines and
+  100 %: centre disc radius 70, ring 80 to 146, lift 10, labels 20 px outside the ring, label text 14 px, chord 11 px.
+  `CentreNear` keeps a wheel opened at the pointer (the inventory's) on the screen with its labels.
+- tg's own radial menus (`show_radial_menu`, `DrawServer`) keep tg's pictures and are not changed.
+
+### "Things here": a grid instead of a second wheel
+
+- **Opening.** The world wheel still offers "Things here" when the tile has more than one thing. Choosing it closes
+  the wheel and opens the grid panel beside the crosshair (its left edge 62 px right of the centre at 720 lines,
+  centred on the crosshair's height, kept on the screen), and **frees the mouse pointer** over the first cell so the
+  player picks with the pointer, as in the Tab inventory; the view does not turn while it is open. Closing it puts the
+  mouse back as it was.
+- **What it lists.** Everything `PileAt` lists (the tile's things but mobs, the own mob left out), in that order, up to
+  64 (`UiTokens.StorageMaxCells`; today 10). The list follows the world while it is open: an item that leaves the tile
+  leaves the grid.
+- **The panel.** A header (the boxes icon, "Things here", the count on the right); five columns of cells in the bar's
+  cell look, each with the item's own sprite; four rows visible, more scrolled by the mouse wheel with a thin scroll
+  bar; the first nine visible cells numbered 1 to 9 in their corner; a footer with the aimed item's name and the key
+  chips "LMB click it", "RMB its wheel", "Esc close". Theme colours as the wheel's.
+- **Pointer over a cell** aims it (the cell's frame and fill in the accent colour) and hovers that item, so the
+  prompt and the hints are the item's.
+- **Left click on a cell** is tg's left click on that item with the held item (`SendClick` as today): an empty hand
+  picks it up, a held tool is used on it. A plain left click closes the grid. A click with Shift, Ctrl or Alt is tg's
+  click with those modifiers on the item (Shift examines, Ctrl pulls, Alt is the alt click) and leaves the grid open.
+- **Right click on a cell** opens that item's wheel at the cell: the same entries as holding right click on that item
+  in the world (`RadialModel.Build` from its hints, without "Things here"), in the new look, aimed by the pointer and
+  picked by a left click as the inventory's wheel is. A pick runs on that item and closes everything; Cancel, a click
+  in the centre or Esc goes back to the grid.
+- **Keys.** 1 to 9 left-click the numbered cells; the mouse wheel scrolls the rows; Esc closes (from the item's wheel,
+  back to the grid). While the grid is open, these keys do not reach the hotbar.
+- **It closes by itself** when the pile is empty, when the player is no longer next to or on the pile's tile, or when
+  the cursor-mode key is pressed, a window opens or another wheel opens. Freeing the pointer for the grid is not
+  cursor mode: the Tab inventory does not open with it.
+
+### The Tab inventory's Nearby strip becomes the same grid (asked for by the designer, 2026-12-03)
+
+- The one-row "Nearby" strip at the bottom of the right column (slice 4C) is replaced by the "Things here" grid's
+  panel, still titled "Nearby", listing what the strip lists today (the items on the player's tile and the eight
+  around it, nearest first, up to 64, wall-mounted items left out; `NearbyItems`).
+- Its cells are the column's storage panels' cells (same size, as many across as the column holds them), so it lines
+  up with the panels above it; the header shows the title and the count, the footer the aimed item's name. No number
+  keys and no key chips in the inventory.
+- **It grows to fit.** It stays at the column's bottom and grows upward a row at a time while there is room. The own
+  storages and the pinned other container above it keep their place: once another row would overlap them, it stops
+  growing and scrolls its rows with the mouse wheel (thin scroll bar). It is always at least one row high.
+- Everything the strip does stays: a click on a cell is tg's click on that item, Shift+click examines, a drag from a
+  cell onto a hand box picks it up, a drag from the inventory onto the panel drops the item, and with nothing nearby
+  it shows its title and one empty cell (the drop target). New: a right click on a cell opens that item's wheel, as
+  in the "Things here" grid and on the inventory's own cells.
+
+### Build and proof
+
+- The geometry (sector angles, the label columns and their push-apart, the panel's cells, hit test, scroll and key
+  mapping) lives in engine-free code in `godot/scripts/Shared/Play/` with unit tests: labels never overlap and stay on a
+  1280 x 720 and a 1920 x 1080 screen for 1 to 30 entries; every theme gives readable ink on the accent; the grid's hit
+  test, scroll clamp and keys. The existing wheel tests (`Client/Interaction/ModelTests`, `InventoryRulesTests`,
+  `EmoteWheelTests`) keep passing; the pile cap's change updates its test, if any.
+- Screenshot scenarios in `ANOMALY_SHOT` / `godot/tools/interaction-shots.sh`: the wheel with 3, 8 and 20 entries, the
+  inventory wheel, the grid with 12 things, the grid's item wheel, and the Tab inventory's Nearby panel with a few
+  items and with enough to scroll.
+- The manager writes the deviation row (the next free DV number) and the `CHANGELOG.md` line; builders leave both.
+- Built in two rounds: W1 the wheel's look; W2 the "Things here" grid and the Nearby panel.

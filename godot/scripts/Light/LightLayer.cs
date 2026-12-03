@@ -139,6 +139,8 @@ public partial class LightLayer : Node3D
     // D325: the camera's multi-z stack (its lowest and highest level): the textures hold every level of it, a block of rows each
     private int _stackLow, _stackHigh;
     private byte[] _stackTexels, _cellStackTexels, _exteriorStackTexels;
+    private byte[] _tallMask; // TallRoomLight: the stack's cells whose open space continues the room below
+    private bool _tallMaskStale = true;
     private ImageTexture _texture;
     private int _textureWidth, _textureHeight;
     private bool _globalsDirty = true;
@@ -424,6 +426,7 @@ public partial class LightLayer : Node3D
             level.Grid.CellOpacityChanged(x, y);
         _cellsDirty = true;
         _exteriorDirty = _exteriorFull = true;
+        _tallMaskStale = true;
         _skyByZ.Clear();
     }
 
@@ -510,6 +513,7 @@ public partial class LightLayer : Node3D
             if (newStack)
             {
                 _exteriorFull = true;
+                _tallMaskStale = true;
                 for (int s = low; s <= high; s++)
                     LevelFor(s).Grid.MarkAllDirty();     // a full texture upload
             }
@@ -612,6 +616,14 @@ public partial class LightLayer : Node3D
     }
 
     private int StackCount => Math.Max(1, _stackHigh - _stackLow + 1);
+
+    // One cell of the tall rooms' mask, kept current while the mask is (a stale one is filled whole at the next upload).
+    private void TallMaskCell(int x, int y, int z)
+    {
+        if (_tallMaskStale || _tallMask == null || z <= _stackLow || z > _stackHigh)
+            return;
+        _tallMask[((z - _stackLow) * (_cells.MaxY + 1) + y) * (_cells.MaxX + 1) + x] = _cells.OpensBelow(x, y, z) ? (byte)1 : (byte)0;
+    }
 
     private bool InStack(int z) => z >= _stackLow && z <= _stackHigh;
 
@@ -751,6 +763,8 @@ public partial class LightLayer : Node3D
                 _cellsDirty = true;
             }
             level.Grid.CellBaseLightChanged(x, y);
+            TallMaskCell(x, y, z);
+            TallMaskCell(x, y, z + 1); // (its ceiling is the cell above's floor)
             // a door, a wall or a ceiling changed what is open to the sky (D288); D325: on a stack it changes its column on every level under it
             // too, refilled at once (the whole stack is refilled only when it is entered)
             if (z >= _stackLow && z <= _stackHigh)
@@ -806,6 +820,19 @@ public partial class LightLayer : Node3D
         // and only the floor of the vision (mesons, night vision) and the ambient stay.
         bool dark = _dynamic && _fillShare <= 0f;
         byte[] texels = Stacked(ref _stackTexels, grid.Texels, s => LevelFor(s).Grid.Texels);
+        if (StackCount > 1)
+        {
+            // a room two levels high: its lower level's light runs up through its open space (the copy is the stack's, the levels' grids stay tg's)
+            int cellsPerStack = grid.Width * grid.Height * StackCount;
+            if (_tallMaskStale || _tallMask == null || _tallMask.Length != cellsPerStack)
+            {
+                if (_tallMask == null || _tallMask.Length != cellsPerStack)
+                    _tallMask = new byte[cellsPerStack];
+                TallRoomLight.FillMask(_tallMask, _cells, _stackLow, StackCount);
+                _tallMaskStale = false;
+            }
+            TallRoomLight.CarryUp(texels, _tallMask, grid.Width, grid.Height, StackCount);
+        }
         int height = grid.Height * StackCount;
         if (dark && (_zeroTexels == null || _zeroTexels.Length != texels.Length))
             _zeroTexels = new byte[texels.Length];
@@ -1805,6 +1832,7 @@ public partial class LightLayer : Node3D
         _lamps.Clear();
         _instant.Clear();
         _exteriorDirty = _exteriorFull = true;
+        _tallMaskStale = true;
         _skyByZ.Clear();
         foreach (MultiMeshInstance3D node in _doorBlocks.Values)
             node.Multimesh.InstanceCount = 0;

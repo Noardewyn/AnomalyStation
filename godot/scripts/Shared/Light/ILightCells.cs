@@ -26,6 +26,9 @@ public interface ILightCells
     /// <summary>D288: whether nothing is over the cell (no opaque turf, no metal ceiling): the light of space reaches it (<see cref="SkyLight"/>). Without ceilings, an open space turf.</summary>
     bool IsOpenToSky(int x, int y, int z) => !IsOpaque(x, y, z) && IsSpaceTurf(x, y, z);
 
+    /// <summary>D325: whether the cell is open space over the level below with nothing between (a room two levels high): its air is that room's.</summary>
+    bool OpensBelow(int x, int y, int z) => false;
+
     /// <summary>
     /// <see cref="SkyLight.Fill"/> for the levels <paramref name="low"/> up of a multi-z stack at once, <c>levels[i]</c> being level <c>low + i</c>
     /// (the top one the stack's top), in the tiles (<paramref name="x0"/>, <paramref name="y0"/>) to (<paramref name="x1"/>, <paramref name="y1"/>)

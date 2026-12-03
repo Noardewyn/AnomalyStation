@@ -50,6 +50,9 @@ public sealed class ReplicaLightCells : ILightCells
         return true;
     }
 
+    public bool OpensBelow(int x, int y, int z)
+        => _world.IsLinkedBelow(z) && !_world.IsOpaque(x, y, z) && IsVoid(_world.TurfTypeAt(x, y, z)) && !_world.CeilingAt(x, y, z - 1).Sealed;
+
     /// <summary>
     /// <see cref="IsOpenToSky"/> of every level of the stack in one pass down each column (the owner, 2026-11-15: filled level by level, each cell
     /// looking up the whole stack, a 13-level stack froze the game for half a second at every change of level).

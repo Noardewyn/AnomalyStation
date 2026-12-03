@@ -167,6 +167,9 @@ internal sealed class RawClient
                 case MessageId.Runechat:
                     Assert.True(Codec.TryDecode(message, out RunechatMessage _, out _));
                     break;
+                case MessageId.PlayerInfo: // version 102: tg's chat panel "player/set", at the join and on a new job
+                    Assert.True(Codec.TryDecode(message, out PlayerInfoMessage _, out _));
+                    break;
                 default:
                     Assert.True(Replica.TryApply(message, out _, out ProtocolError error), error.ToString());
                     break;

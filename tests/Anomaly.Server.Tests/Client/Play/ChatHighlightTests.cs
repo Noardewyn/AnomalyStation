@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Speech;
 using Anomaly.Protocol;
@@ -31,6 +32,65 @@ public class ChatHighlightTests
         string plain = HtmlText.ToPlain(html, new List<ChatLink>(), new List<ChatSpan>());
         return (plain, h.Match(plain, html));
     }
+
+    // The processor time this thread has used, in milliseconds. The budgets bound the matching's work; a wall clock also counts the time a busy
+    // machine (the whole suite in parallel) keeps the thread waiting, which no budget can stop, so the tight bounds are checked on this clock.
+    private static long CpuMs()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            GetThreadTimes(GetCurrentThread(), out _, out _, out long kernel, out long user);
+            return (kernel + user) / TimeSpan.TicksPerMillisecond; // 100 ns units
+        }
+        if (!_noThreadClock)
+        {
+            try
+            {
+                if (clock_gettime(OperatingSystem.IsMacOS() ? 16 : 3, out TimeSpec t) == 0) // CLOCK_THREAD_CPUTIME_ID
+                    return t.Seconds * 1000 + t.Nanoseconds / 1_000_000;
+                _noThreadClock = true; // the call failed: its zeroed time would pass any bound
+            }
+            catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException)
+            {
+                _noThreadClock = true;
+            }
+        }
+        return Fallback.ElapsedMilliseconds; // no thread clock in this libc: the wall clock, which is never less than the processor time
+    }
+
+    private static bool _noThreadClock;
+    private static readonly System.Diagnostics.Stopwatch Fallback = System.Diagnostics.Stopwatch.StartNew();
+
+    // Wall time at least ten times the processor time bound, and 2 s: a loaded run's stall (1.5 s seen with the whole suite in parallel) passes,
+    // a matcher that never stops (a runaway expression without its timeout runs for minutes) does not.
+    private static long WallBound(long cpuMs) => Math.Max(10 * cpuMs, 2000);
+
+    // Runs the matching and checks both bounds: its own work (processor time) and how long the chat waits for it (wall time).
+    private static T Bounded<T>(Func<T> run, long cpuMs, long wallMs, string what)
+    {
+        long cpu = CpuMs();
+        var wall = System.Diagnostics.Stopwatch.StartNew();
+        T result = run();
+        long used = CpuMs() - cpu, waited = wall.ElapsedMilliseconds;
+        Assert.True(used < cpuMs, what + ": " + used + " ms of processor time, over " + cpuMs);
+        Assert.True(waited < wallMs, what + ": " + waited + " ms of wall time, over " + wallMs);
+        return result;
+    }
+
+    private struct TimeSpec
+    {
+        public long Seconds, Nanoseconds;
+    }
+
+    [DllImport("kernel32.dll")]
+    private static extern IntPtr GetCurrentThread();
+
+    [DllImport("kernel32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static extern bool GetThreadTimes(IntPtr thread, out long creation, out long exit, out long kernel, out long user);
+
+    [DllImport("libc")]
+    private static extern int clock_gettime(int clock, out TimeSpec time);
 
     [Fact]
     public void WordsAreCommaSeparatedTrimmedAndCaseInsensitiveByDefault()
@@ -207,10 +267,13 @@ public class ChatHighlightTests
         Assert.Equal(100, flood.Match(new string('a', 100), "x").Marks.Count);
         // the "x" at the end would match, but the expression backtracks without end on the a's first: the timeout stops it, not the chat
         ChatHighlighter runaway = Highlighter(null, false, new HighlightSetting { Text = "/x|(a+)+b/" });
-        var clock = System.Diagnostics.Stopwatch.StartNew();
-        Assert.Null(runaway.Match(new string('a', 5000) + "c x", "x"));
-        Assert.True(clock.Elapsed < TimeSpan.FromSeconds(5), clock.Elapsed.ToString());
+        Assert.Null(Bounded(() => runaway.Match(new string('a', 5000) + "c x", "x"), 5000, 5000, "runaway")); // the wall bound as it always was
         Assert.NotNull(runaway.Match("c x", "x"));
+        // a setting cut off (here by a search's timeout on the x's) keeps none of the z's it found first: it never reached tg's count check, so a
+        // flood that a busy machine cuts off early is not half highlighted either
+        ChatHighlighter cut = Highlighter(null, false, new HighlightSetting { Text = "/z|(x+x+)+y/", WholeMessage = false });
+        Assert.Null(cut.Match("z z z " + new string('x', 40) + " z", "x"));
+        Assert.Equal(3, cut.Match("z z z", "x").Marks.Count);
     }
 
     [Fact]
@@ -330,9 +393,7 @@ public class ChatHighlightTests
         {
             ChatHighlighter h = Highlighter(null, false, settings);
             h.Match("warm up", "warm up");
-            var clock = System.Diagnostics.Stopwatch.StartNew();
-            h.Match(line, line);
-            Assert.True(clock.ElapsedMilliseconds < bound, settings.Length + " x " + settings[0].Text + ": " + clock.ElapsedMilliseconds + " ms");
+            Bounded(() => h.Match(line, line), bound, WallBound(bound), settings.Length + " x " + settings[0].Text);
         }
         // what was found before the budget ran out is kept
         ChatHighlighter mixed = Highlighter(null, false, new HighlightSetting { Text = "hello", WholeMessage = false }, new HighlightSetting { Text = "/(a+)+$/" });
@@ -354,7 +415,8 @@ public class ChatHighlightTests
             System.Threading.Thread.Sleep(10); // a slow line
             return marked;
         }, TimeSpan.FromMilliseconds(100));
-        Assert.True(clock.ElapsedMilliseconds < 1000, clock.ElapsedMilliseconds + " ms");
+        // wall time only (the slow line sleeps, which uses no processor time); done below proves it stopped after a few lines' budget
+        Assert.True(clock.ElapsedMilliseconds < WallBound(100), clock.ElapsedMilliseconds + " ms");
         Assert.InRange(done, 1, 50);
         Assert.Same(marked, log.Visible[^1].Highlight); // the newest first
         Assert.Null(log.Visible[0].Highlight); // the oldest keep what they had
@@ -377,9 +439,7 @@ public class ChatHighlightTests
             string html = Say("Bob", words);
             lines.Add(html);
             string plain = HtmlText.ToPlain(html, new List<ChatLink>(), new List<ChatSpan>());
-            var clock = System.Diagnostics.Stopwatch.StartNew();
-            Assert.Null(h.Match(plain, html));
-            Assert.True(clock.ElapsedMilliseconds < bound, "x" + n + ": " + clock.ElapsedMilliseconds + " ms, over " + bound);
+            Assert.Null(Bounded(() => h.Match(plain, html), bound, WallBound(bound), "x" + n));
         }
 
         // tg's "Apply now" over 50 such lines stays near its budget: it ends at most one line's bound past it
@@ -387,15 +447,12 @@ public class ChatHighlightTests
         for (int i = 0; i < 50; i++)
             log.Add(ChatLog.TypeLocalChat, lines[i % 3], i * 10);
         TimeSpan budget = TimeSpan.FromMilliseconds(100);
-        var apply = System.Diagnostics.Stopwatch.StartNew();
-        log.Rehighlight(entry => h.Match(entry.Plain, entry.Html, quiet: true), budget);
-        Assert.True(apply.ElapsedMilliseconds < budget.TotalMilliseconds + bound, "apply now: " + apply.ElapsedMilliseconds + " ms");
+        long applyBound = (long)budget.TotalMilliseconds + bound;
+        Bounded(() => log.Rehighlight(entry => h.Match(entry.Plain, entry.Html, quiet: true), budget), applyBound, WallBound(applyBound), "apply now");
 
         // a pattern that matches everywhere, all empty, ends at the match cap
         ChatHighlighter empty = Highlighter(null, false, new HighlightSetting { Text = "/x*?/" });
         string spaces = new string(' ', 8000);
-        var cap = System.Diagnostics.Stopwatch.StartNew();
-        Assert.Null(empty.Match(spaces, spaces));
-        Assert.True(cap.ElapsedMilliseconds < bound, "empty matches: " + cap.ElapsedMilliseconds + " ms");
+        Assert.Null(Bounded(() => empty.Match(spaces, spaces), bound, WallBound(bound), "empty matches"));
     }
 }

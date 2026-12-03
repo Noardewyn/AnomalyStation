@@ -55,6 +55,10 @@ public partial class LoopbackHostTests
                         Assert.Equal(Channel.Control, channel);
                         Assert.True(Codec.TryDecode(message, out RunechatMessage _, out _));
                         break;
+                    case MessageId.PlayerInfo: // version 102: tg's chat panel "player/set", at the join and on a new job
+                        Assert.Equal(Channel.State, channel);
+                        Assert.True(Codec.TryDecode(message, out PlayerInfoMessage _, out _));
+                        break;
                     case MessageId.Motion: // version 42: the capsule mobs' positions, unreliable
                         Assert.Equal(Channel.Input, channel);
                         Assert.True(Replica.TryApply(message, out _, out ProtocolError motionError), motionError.ToString());

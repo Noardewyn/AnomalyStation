@@ -527,6 +527,11 @@ public sealed partial class Bot : IDisposable
                 if (!Codec.TryDecode(message, out RunechatMessage _, out _)) Stats.DecodeErrors++;
                 break;
 
+            case MessageId.PlayerInfo:
+                // version 102: tg's chat panel "player/set" (a bot highlights nothing, but one it cannot read is a decode error)
+                if (!Codec.TryDecode(message, out PlayerInfoMessage _, out _)) Stats.DecodeErrors++;
+                break;
+
             default:
                 // An id that is not the server's: nothing to apply, nothing broken.
                 Stats.DecodeErrors++;

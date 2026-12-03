@@ -112,6 +112,24 @@ public static class ChatPlace
         return Math.Max(0, tops.Count - 1);
     }
 
+    /// <summary>
+    /// chat.md 7.2: whether the say bar's chat lines already show the page's newest messages, <paramref name="visible"/> from <paramref name="from"/>:
+    /// never when nothing was drawn since they were last shown (<paramref name="drawnSinceShown"/>: the page may have changed or emptied while they were
+    /// hidden), else when the same messages are drawn with the same text, count and highlights.
+    /// </summary>
+    public static bool MiniUpToDate(bool drawnSinceShown, IReadOnlyList<(ChatEntry Entry, string Plain, int Times, ChatHighlight Highlight)> drawn, IReadOnlyList<ChatEntry> visible, int from)
+    {
+        if (!drawnSinceShown || drawn.Count != visible.Count - from)
+            return false;
+        for (int i = 0; i < drawn.Count; i++)
+        {
+            ChatEntry entry = visible[from + i];
+            if (drawn[i].Entry != entry || !ReferenceEquals(drawn[i].Plain, entry.Plain) || drawn[i].Times != entry.Times || drawn[i].Highlight != entry.Highlight)
+                return false;
+        }
+        return true;
+    }
+
     /// <summary>The chat lines' left edge, screen pixels, at their scale <paramref name="scale"/> (the HUD's text scale times their own share).</summary>
     public static float LinesLeft(float scale) => 16f * scale;
 

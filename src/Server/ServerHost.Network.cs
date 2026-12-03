@@ -792,6 +792,7 @@ public sealed partial class ServerHost
             SendStorages(s); // version 100 also (DV696)
             SendActions(s); // version 100 also (DV698)
             SendWeather(s); // version 84
+            SendPlayerInfo(s); // version 102 (chat.md 7.3)
         }
     }
 
@@ -986,6 +987,7 @@ public sealed partial class ServerHost
         SendHotbar(s); // version 100 (DV693): the hotbar at the join, its pictures in the Snapshot's tables
         SendStorages(s); // version 100 also (DV696): the carried storages at the join, their pictures in the Snapshot's tables
         SendActions(s); // version 100 also (DV698): the action buttons at the join, after the Snapshot that has their screen entries
+        SendPlayerInfo(s); // version 102 (chat.md 7.3): tg sends it when the panel is ready (tgui_panel.dm:89); the join's Login recorded it
         s.MinimapLevels.Clear(); // version 67: a join's client has no minimap yet
         s.BuildPreview = BuildPreviewMessage.None; // version 70: nor a build preview
         s.GunSight = GunSightMessage.None; // version 92: nor a gun sight

@@ -284,6 +284,7 @@ public partial class OptionsPanel : PanelContainer
         FillRecognitionLanguages(options);
 
         BuildInterfaceTab(Tab(tabs, "Interface"), options); // OptionsPanel.Interface.cs: its sections and each feature's rows
+        BuildChatTab(Tab(tabs, "Chat"), options); // OptionsPanel.Highlights.cs: tg's chat panel settings (chat.md 7.3)
 
         VBoxContainer access = Tab(tabs, "Accessibility");
         var palette = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -388,6 +389,8 @@ public partial class OptionsPanel : PanelContainer
     {
         // ui-overhaul.md section 5: a capture's modifier no longer down (its release went elsewhere, the window lost the focus) is dropped, so the next tap binds
         _modifierCapture.Frame(0, _modifierCapture.Waiting is string waiting && Enum.TryParse(waiting, out Key held) && Input.IsPhysicalKeyPressed(held));
+        if (Visible)
+            RefreshAutoWords(); // chat.md 7.3: the server's player info may come while the window is open
         if (!Visible || _ttsStatus == null)
             return;
         _ttsStatus.Text = SpeechDownloads.Status(SpeechModel.Tts);

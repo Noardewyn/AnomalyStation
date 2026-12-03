@@ -750,6 +750,17 @@ public static class Limits
 
     /// <summary>Version 101: the largest <see cref="UiActPart"/> message (the id, the window, the action, the total, the offset and the part's length, and the part).</summary>
     public const int MaxUiActPartMessageBytes = 1 + 5 + 1 + MaxUiActionBytes + 3 * 5 + MaxUiActPartBytes;
+
+    // ---- protocol version 102 (MessagesV102.cs) ----
+
+    /// <summary>Version 102: the most UTF-8 bytes of a name in a <see cref="PlayerInfoMessage"/> (a job title, a character's name; tg's MAX_NAME_LEN is 42 characters).</summary>
+    public const int MaxPlayerInfoNameBytes = 128;
+
+    /// <summary>Version 102: the most saved characters a <see cref="PlayerInfoMessage"/> names (tg's save slots: 3, more for a BYOND member).</summary>
+    public const int MaxPlayerInfoCharacters = 16;
+
+    /// <summary>Version 102: a <see cref="PlayerInfoMessage"/>: the id, the job, the character, the count and the saved names.</summary>
+    public const int MaxPlayerInfoBytes = 1 + (2 + MaxPlayerInfoNameBytes) * 2 + 1 + MaxPlayerInfoCharacters * (2 + MaxPlayerInfoNameBytes);
 }
 
 /// <summary>A token bucket: <see cref="PerSecond"/> tokens refill per second of game time (20 ticks), at most <see cref="Burst"/> are kept.</summary>

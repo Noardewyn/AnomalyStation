@@ -3656,3 +3656,15 @@ poster blends as tg does. A table's decoder still reads a string at a time again
 let a message make a client allocate more than its own length.
 
 Tests: `Protocol/ProtocolV104ResourceTests`, `Integration/WantedPosterGameplayTests` (server); `Gaps/RecordsSC2Tests` (core).
+## 109. Version 105 (chat.md 7.3: the player info for the chat's highlights)
+
+`PlayerInfo` (server to client, State channel, id 38): `[string job 1..128 bytes, or none] [string character 1..128 bytes, or none] [varuint
+count 0..16] count x [string saved character 1..128 bytes]`. tg's chat panel message `player/set` (`tgui_panel.dm:215` `send_player_info`): the own
+mob's job title (`mind.assigned_role.title`), the character's name (the `real_name` preference) and the saved characters' names
+(`create_character_profiles`), on which the client's text highlights filter (tg's `jobFilter` and `characterFilter`) and from which the automatic
+name and job entry takes its words. The world records it on the client where tg sends it (a mob's `Login`, `login.dm:132`; a mind's new role,
+`_mind.dm:500`) as `client.dm_player_info`; the host sends the last record after the tick, or at the join for a client that took its mob in that tick
+(tg sends it again when the panel is ready, `tgui_panel.dm:89`: the join). The server cuts each name to 128 bytes and leaves out empty save slots
+and repeats, 16 names at most; a present string is never empty and a saved name never missing, or the message is refused.
+
+Tests: `Protocol/ProtocolV102PlayerInfoTests`, `Integration/PlayerInfoGameplayTests`, `Client/Play/ChatHighlightTests`.

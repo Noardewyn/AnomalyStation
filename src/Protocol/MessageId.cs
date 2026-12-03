@@ -132,4 +132,7 @@ public enum MessageId : byte
 
     /// <summary>Version 101: <see cref="Anomaly.Protocol.UiActPart"/>: client to server, State channel (a part of a window action too long for an Action).</summary>
     UiActPart = 37,
+
+    /// <summary>Version 102: <see cref="Anomaly.Protocol.PlayerInfoMessage"/>: server to client, State channel (tg's chat panel "player/set": the job, the character and the saved characters, at the join and when they change).</summary>
+    PlayerInfo = 38,
 }

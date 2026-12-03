@@ -196,8 +196,8 @@ public partial class datum_mind : datum
         {
             if (Dm.truthy(current._listen_lookup?[COMSIG_MOB_MIND_SET_ROLE]))
                 current._SendSignal(COMSIG_MOB_MIND_SET_ROLE, Dm.list(current, new_role));
-            // tg: :500  current.client?.tgui_panel?.send_player_info()
-            Dm.Deferred("code/datums/mind/_mind.dm:500", "set_assigned_role: current.client?.tgui_panel?.send_player_info(), the chat panel's job info (the tgui chat panel, M10+)");
+            // tg: :500  current.client?.tgui_panel?.send_player_info() (the panel's proc is the client's, modules/tgui_panel/tgui_panel.cs)
+            current.client?.send_player_info();
         }
         return dot;
     }

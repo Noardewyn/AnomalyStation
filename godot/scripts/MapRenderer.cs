@@ -1039,6 +1039,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             {
                 if (other.Placed.Kind == PlacedKind.Piece && other.Placed.Shape == RenderKind.Grille)
                     BuildInstances(other);
+                // a door in a window block's cell stands on both faces of the glass (SplitAcrossGlass): one that came before its window moves out to them
+                else if (other.Placed.Kind == PlacedKind.Piece && IsDoorShape(other.Placed.Shape))
+                    Replace(other, rebuildAlways: true);
             }
         }
         foreach ((int dx, int dy) in Neighbours)

@@ -1,9 +1,10 @@
 // DV900: the psyker's echolocation in first person (Render/EcholocationPass.cs, Shared/Play/EchoView.cs). tg turns the game planes black
 // with white outlines over its echo fullscreen; here a quad over the whole view, drawn last, paints the fullscreen's dark picture with
 // its drifting echo particles, and over it the edges of the surfaces whose tile the echo reaches (a tile's echo, 0 to 1, from the
-// echo window: tg's image times), found as outline.gdshader finds them (the depth's second difference and the normals). The door and
-// danger marks (tg's echolocate.dmi) are drawn on their tiles: the door's on the tile's surfaces, the danger's flat at the level's floor
-// height (a hole has no floor to draw on).
+// echo window: tg's image times), found as outline.gdshader finds them (the depth's second difference and the normals). A flat run of
+// floor or wall has no edge of its own, so the seams between its tiles are drawn too, paler: a wall reads as its tiles between its top
+// and its foot, and an open floor shows each tile's echo fading in and out. The door and danger marks (tg's echolocate.dmi) are drawn on
+// their tiles: the door's on the tile's surfaces, the danger's flat at the level's floor height (a hole has no floor to draw on).
 shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, depth_test_disabled, blend_mix, fog_disabled, shadows_disabled;
 
@@ -18,6 +19,8 @@ uniform float floor_y = 0.0;
 uniform float level_height = 3.0;
 uniform float width = 1.0;
 uniform vec4 line_colour : source_color = vec4(1.0);
+// how bright the seams between the tiles of a flat surface are, against the edges' 1
+uniform float seam_strength = 0.45;
 // the echo fullscreen's picture (tg's "echo" or "echopsyker"), stretched over the view
 uniform sampler2D backdrop : source_color, hint_default_black, filter_linear, repeat_disable;
 uniform vec4 backdrop_tint : source_color = vec4(0.0, 0.0, 0.0, 1.0);
@@ -44,6 +47,16 @@ vec3 view_at(vec2 uv, mat4 inv_projection) {
 
 vec3 normal_at(vec2 uv) {
     return texture(normal_tex, uv).xyz * 2.0 - 1.0;
+}
+
+// the screen textures wrap at the view's borders: a neighbour past them is not looked at (it would be the other side's surface)
+bool on_screen(vec2 uv) {
+    return uv.x >= 0.0 && uv.y >= 0.0 && uv.x <= 1.0 && uv.y <= 1.0;
+}
+
+// the tile a world point is on, as a pair of world tile indices (x east, y north)
+vec2 tile_of(vec3 world) {
+    return vec2(floor(world.x / tile_size), floor(-world.z / tile_size));
 }
 
 // the window's texel of the tile under a world point (TileSpace: tile x spans world x from (x - 1) to x tiles, tile y world z from -y to -(y - 1))
@@ -91,22 +104,50 @@ void fragment() {
     vec3 view = view_at(uv, INV_PROJECTION_MATRIX);
     vec3 world = (INV_VIEW_MATRIX * vec4(view, 1.0)).xyz;
     float c = -view.z;
-    vec4 echo = is_far ? vec4(0.0) : echo_of(world);
+    vec3 n = normal_at(uv);
+    vec3 wn = (INV_VIEW_MATRIX * vec4(n, 0.0)).xyz;
+    // the point a little into its own surface: a wall's face takes the wall's tile, not the floor's it borders
+    vec4 echo = is_far ? vec4(0.0) : echo_of(world - wn * 0.02);
     if (echo.r > 0.0) {
         vec2 px = width * max(1.0, VIEWPORT_SIZE.y / 1080.0) / VIEWPORT_SIZE;
-        float l = -view_at(uv - vec2(px.x, 0.0), INV_PROJECTION_MATRIX).z;
-        float r = -view_at(uv + vec2(px.x, 0.0), INV_PROJECTION_MATRIX).z;
-        float dn = -view_at(uv - vec2(0.0, px.y), INV_PROJECTION_MATRIX).z;
-        float up = -view_at(uv + vec2(0.0, px.y), INV_PROJECTION_MATRIX).z;
-        float crease = (abs(l + r - 2.0 * c) + abs(up + dn - 2.0 * c)) / max(c, 0.001);
-        float edge = smoothstep(0.03, 0.09, crease);
-        vec3 n = normal_at(uv);
-        float bend = 1.0 - min(min(dot(n, normal_at(uv - vec2(px.x, 0.0))), dot(n, normal_at(uv + vec2(px.x, 0.0)))),
-            min(dot(n, normal_at(uv - vec2(0.0, px.y))), dot(n, normal_at(uv + vec2(0.0, px.y)))));
-        edge = max(edge, smoothstep(0.25, 0.6, bend));
+        vec2 ox = vec2(px.x, 0.0), oy = vec2(0.0, px.y);
+        // creases and silhouettes: the depth's second difference across the pixel, along each axis whose both neighbours are in view
+        float crease = 0.0;
+        if (on_screen(uv - ox) && on_screen(uv + ox)) {
+            crease += abs(-view_at(uv - ox, INV_PROJECTION_MATRIX).z - view_at(uv + ox, INV_PROJECTION_MATRIX).z - 2.0 * c);
+        }
+        if (on_screen(uv - oy) && on_screen(uv + oy)) {
+            crease += abs(-view_at(uv - oy, INV_PROJECTION_MATRIX).z - view_at(uv + oy, INV_PROJECTION_MATRIX).z - 2.0 * c);
+        }
+        float edge = smoothstep(0.03, 0.09, crease / max(c, 0.001));
+        // corners: the normals' bend to the neighbours in view
+        float least = 1.0;
+        if (on_screen(uv - ox)) { least = min(least, dot(n, normal_at(uv - ox))); }
+        if (on_screen(uv + ox)) { least = min(least, dot(n, normal_at(uv + ox))); }
+        if (on_screen(uv - oy)) { least = min(least, dot(n, normal_at(uv - oy))); }
+        if (on_screen(uv + oy)) { least = min(least, dot(n, normal_at(uv + oy))); }
+        edge = max(edge, smoothstep(0.25, 0.6, 1.0 - least));
+        // the seams between the tiles of a floor (both ways) or of a wall's face (along it; none across its height), drawn on each pixel
+        // whose neighbour is on another tile of the same surface, by its own tile's echo: the last echoed tile's outer seam shows too
+        if (wn.y > 0.7 || abs(wn.y) < 0.3) {
+            vec2 along = wn.y > 0.7 ? vec2(1.0) : (abs(wn.x) > abs(wn.z) ? vec2(0.0, 1.0) : vec2(1.0, 0.0));
+            vec2 here = tile_of(world - wn * 0.02);
+            float seam = 0.0;
+            for (int k = 0; k < 4; k++) {
+                vec2 next = uv + (k == 0 ? ox : (k == 1 ? -ox : (k == 2 ? oy : -oy)));
+                if (!on_screen(next) || texture(depth_tex, next).r <= 0.000001) {
+                    continue;
+                }
+                vec3 other = (INV_VIEW_MATRIX * vec4(view_at(next, INV_PROJECTION_MATRIX), 1.0)).xyz;
+                vec2 differs = step(0.5, abs(tile_of(other - wn * 0.02) - here)) * along;
+                if (dot(normal_at(next), n) > 0.9 && differs.x + differs.y > 0.0) {
+                    seam = 1.0;
+                }
+            }
+            edge = max(edge, seam * seam_strength);
+        }
         // the door's mark on the door tile's surfaces: across a wall face by its height, on a floor by the tile
         if (echo.b > 0.0) {
-            vec3 wn = (INV_VIEW_MATRIX * vec4(n, 0.0)).xyz;
             vec2 across = abs(wn.y) > 0.7 ? vec2(fract(world.x / tile_size), fract(world.z / tile_size))
                 : vec2(abs(wn.x) > abs(wn.z) ? fract(-world.z / tile_size) : fract(world.x / tile_size),
                     1.0 - clamp((world.y - floor_y) / level_height, 0.0, 1.0));

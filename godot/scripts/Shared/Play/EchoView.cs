@@ -7,7 +7,8 @@ namespace Anomaly.Client.Shared.Play;
 // (hud_created's colour matrix and outline filters) over the echo fullscreen, and shows each fast-process pulse's echo images of the
 // doors, dangers, tables and focused things within five tiles, fading in over 0.2 s and out 0.7 s after the last pulse that saw them.
 // First person has no planes to filter: while the echo fullscreen is on the own screen, the view is black but for the surfaces within
-// the echo's range, drawn as pale outlines by an edge shader over the 3D world (Render/EcholocationPass.cs). Each tile within the
+// the echo's range, drawn as pale outlines by an edge shader over the 3D world (Render/EcholocationPass.cs; paler, the seams between
+// the tiles of a floor or a wall's face, which have no edge of their own). Each tile within the
 // range is echoed at every pulse and fades with tg's image times, so the outlines refresh at each pulse and linger behind as tg's
 // images do; the door and danger images (tg's echolocate.dmi marks) are drawn on their tiles' surfaces, and the fullscreen's own
 // picture and drifting particles are the black behind it all.

@@ -115,6 +115,7 @@ public partial class GameScene : Node3D
     private Render.OutlinePass _outline; // D298: the edge outlines, under the camera
     private Render.EcholocationPass _echoPass; // DV900: the echolocation's view, under the camera
     private readonly Shared.Play.EchoView _echoView = new();
+    private bool _echoWasActive;
     private Render.MirrorPass _mirrors; // the live mirror's reflection
     private DevConsolePanel _console;
     private MinimapPanel _minimap;
@@ -859,6 +860,9 @@ public partial class GameScene : Node3D
             _echoView.Update(_feed.Replica, (int)MathF.Round(pose.X), (int)MathF.Round(pose.Y), (int)MathF.Round(pose.Z), now);
         _echoPass.Update(_echoView, _feed.Replica, _entities.Textures, now);
         _entities.HideImages = _echoView.Active;
+        if (_echoView.Active != _echoWasActive && App.Instance.Args.Automated)
+            GD.Print($"[anomaly] echo: view {(_echoView.Active ? "on" : "off")} on level {_echoView.Level}"); // for the shot scripts' logs
+        _echoWasActive = _echoView.Active;
         // protocol version 31 (DV81): tg's lighting cutoff lifts the dark (the light grid's floor, light_grid.gdshaderinc)
         (float R, float G, float B) floor = EditorOn ? EditorLightFloor : vision.LightFloor; // (the map editor's own: its dark areas shown lit)
         if (floor != _lightFloor)

@@ -1636,6 +1636,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         return new Transform3D(fall * upright, origin + new Vector3(0f, halfWide, 0f) - fall * middle + new Vector3(middle.X, 0f, middle.Z));
     }
 
+    // A wall model laid on a table top: its back (the model's -Z, the side against the wall) on the top, its face up and its top to the north,
+    // its middle on the spot the map put it.
+    private Transform3D DeskTransform(Vector3 origin, float yaw, int bodyMesh)
+    {
+        var basis = new Basis(Vector3.Up, yaw) * new Basis(Vector3.Right, -Mathf.Pi / 2f); // the model's +Z (its face) to +Y
+        Aabb box = ModelMeshAt(bodyMesh)?.GetAabb() ?? new Aabb(Vector3.Zero, Vector3.One);
+        Vector3 middle = basis * box.GetCenter();
+        return new Transform3D(basis, origin + new Vector3(-middle.X, 0.002f - box.Position.Z, -middle.Z));
+    }
+
     private Material ModelMaterialAt(int index) => _models.MaterialAt(index);
 
     /// <summary>
@@ -1735,8 +1745,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         // A wall decal is drawn by a wall model only (ModelRule.Wall).
         if (record.Placed.Kind == PlacedKind.WallDecal && model.Rule != ModelRule.Wall)
             return false;
-        // A wall model's offset reaches for a wall: off any wall (a button on the warden's desk) it would hang in the air, so tg's picture stands where the map put it.
-        if (model.Rule == ModelRule.Wall && record.Placed.Kind is PlacedKind.Billboard or PlacedKind.Resting or PlacedKind.FloorDecal)
+        // A wall model's offset reaches for a wall: off any wall it would hang in the air, so tg's picture stands where the map put it. On a table (a button
+        // on the warden's desk) it lies on the top instead, its face up (DeskTransform); one with moving parts keeps the picture.
+        bool onDesk = model.Rule == ModelRule.Wall && record.Placed.Kind == PlacedKind.Resting && record.Placed.Height > 0f && !model.Parts.Values.Any(p => p.Pivot);
+        if (model.Rule == ModelRule.Wall && record.Placed.Kind is PlacedKind.Billboard or PlacedKind.Resting or PlacedKind.FloorDecal && !onDesk)
             return false;
         // drawn by another thing's model (ModelEntry.Hidden: a gravity generator's outer parts)
         if (model.Hidden)
@@ -1852,7 +1864,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                       + (wp.Face is ByondDirConst.North or ByondDirConst.South ? new Vector3(wp.OffsetX, 0f, 0f) : new Vector3(0f, 0f, -wp.OffsetX));
         }
         // The catalog's offset, in the model's own frame (a firelock beside its tile's airlock, a windoor on the tile's edge, a lamp on the wall's face).
-        origin += new Basis(Vector3.Up, parts[0].Yaw) * new Vector3(model.Offset.X, model.Offset.Y, model.Offset.Z);
+        if (!onDesk)
+            origin += new Basis(Vector3.Up, parts[0].Yaw) * new Vector3(model.Offset.X, model.Offset.Y, model.Offset.Z);
         // A door that is not one of the door animation's (a firelock) slides by its own state (SlideByState).
         bool byState = model.Rule == ModelRule.Airlock && !record.IsDoor;
         if (byState)
@@ -1880,7 +1893,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             var instance = new PropInstance
             {
-                Transform = lying != 0f ? LyingTransform(origin, yaw, parts[0].Mesh, lying) : new Transform3D(new Basis(Vector3.Up, yaw), origin),
+                Transform = onDesk ? DeskTransform(origin, yaw, parts[0].Mesh)
+                    : lying != 0f ? LyingTransform(origin, yaw, parts[0].Mesh, lying) : new Transform3D(new Basis(Vector3.Up, yaw), origin),
                 Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : 0f,
                     record.IsDoor ? record.Door.Open : byState ? record.ClosetOpen : 0f),
                 // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader)

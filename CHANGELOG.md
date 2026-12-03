@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.20.0-pre-alpha] - 2026-12-03
+
+### Protocol
+
+- Network protocol 104: clients and servers older than 1.20.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - Library uploads last across rounds, wanted posters show the person's photo, and the violin, sax and other MIDI instruments are heard.

@@ -56,7 +56,7 @@ public partial class MapRenderer
                 continue;
             if (!_propParticles.TryGetValue(record.Entity.Id, out ParticleGroup group))
                 _propParticles[record.Entity.Id] = group = new ParticleGroup();
-            group.Sync(_particleRoot, sources, PropMiddle(record), _textures, record.Entity.Id);
+            group.Sync(_particleRoot, sources, PropMiddle(record), _textures, record.Entity.Id, CeilingOver);
         }
         _particleGone.Clear();
         foreach ((long id, ParticleGroup group) in _propParticles)
@@ -84,10 +84,27 @@ public partial class MapRenderer
             if (!_turfParticles.TryGetValue(cell, out ParticleGroup group))
                 _turfParticles[cell] = group = new ParticleGroup();
             var floor = new Vector3(TileSpace.WorldX(cell.x), TileSpace.WorldY(cell.z) + TurfParticleLift, TileSpace.WorldZ(cell.y));
-            group.Sync(_particleRoot, sources, floor, _textures, -(((long)cell.z << 40) | ((long)cell.y << 20) | (long)cell.x));
+            group.Sync(_particleRoot, sources, floor, _textures, -(((long)cell.z << 40) | ((long)cell.y << 20) | (long)cell.x), CeilingOver);
         }
         foreach (var cell in _turfParticles.Keys.Where(c => !_particleCells.Contains(c) && !_turfParticles[c].Live).ToList())
             _turfParticles.Remove(cell);
+    }
+
+    /// <summary>
+    /// The height particles rising from a world point stop at: the first sealed ceiling or floor of a linked level above (a room open
+    /// through several levels lets them climb), or infinity where nothing covers the point.
+    /// </summary>
+    public float CeilingOver(Vector3 at)
+    {
+        int x = Mathf.FloorToInt(at.X / TileSpace.TileSize) + 1, y = Mathf.FloorToInt(-at.Z / TileSpace.TileSize) + 1;
+        for (int z = 1 + Mathf.FloorToInt(at.Y / TileSpace.LevelHeight); _replica != null && InMap(x, y, z); z++)
+        {
+            if (_replica.CeilingAt(x, y, z).Sealed || Roofed(x, y, z))
+                return TileSpace.WorldY(z) + WorldScale.WallHeight;
+            if (z >= _levels || !_replica.IsLinkedBelow(z + 1))
+                break; // nothing above: open to the sky
+        }
+        return float.PositiveInfinity;
     }
 
     private Node3D AddParticleRoot()

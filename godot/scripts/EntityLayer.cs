@@ -990,7 +990,8 @@ public partial class EntityLayer : Node3D
         IReadOnlyList<ParticleSource> sources = _particleSources.Find(tables, appearance);
         if (sources.Count == 0 && e.Particles == null)
             return;
-        (e.Particles ??= new ParticleGroup()).Sync(e.Node, sources, middle, Textures, e.Entity.Id);
+        (e.Particles ??= new ParticleGroup()).Sync(e.Node, sources, middle, Textures, e.Entity.Id,
+            (_map ??= GetParent()?.GetNodeOrNull<MapRenderer>("Map")) is { } map ? map.CeilingOver : null);
     }
 
     // DV122: a standing picture taller than the walls (tg's 32 x 64 cryo cell) is drawn at the scale that ends its drawn pixels under the ceiling;

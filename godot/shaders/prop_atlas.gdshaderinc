@@ -80,6 +80,10 @@ void vertex() {
 		bool glass = UV2.y < -8.0;
 		float steps = glass ? floor((-UV2.y + 8.0) / 16.0) : 0.0;
 		vec2 slide = vec2(UV2.x, UV2.y + 16.0 * steps);
+		// Shutters with their twin straight above (MapRenderer.PodDoorStacked, the flag in z) rise by the whole wall: no lip hangs halfway up a two-level window.
+		if (INSTANCE_CUSTOM.z > 0.5 && slide.x == 0.0 && slide.y > 0.0) {
+			slide.y = wall_height;
+		}
 		v_glass = glass ? max(1.0 - (steps - 1.0) / 100.0, 0.001) : 0.0;
 		// A model's vertices on the floor's plane stand 2 mm above it: a frame's floor track between its sill rails (the external airlock's, the firelocks')
 		// lay on the floor tile and fought with it (the owner's play tests, 2026-10-16); 2 mm is under the floor decals' lowest layer (4 mm). The plane is the

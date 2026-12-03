@@ -1862,6 +1862,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         // a lamp's light layer carries its glow plus 2, so the shader gives lamps their own strength (anomaly_lamp_glow)
         float lampMark = record.Placed.Shape == RenderKind.LightFixture ? 2f : 0f;
         float lying = QuarterTurn(entry);
+        // shutters with their twin straight above roll all the way up, as the pieces do (the flag in z, prop_atlas.gdshaderinc)
+        float rollsUp = record.Placed.Kind == PlacedKind.Piece && record.Placed.Shape == RenderKind.PodDoor && PodDoorStacked(record.Placed.X, record.Placed.Y, record.Placed.Z) ? PodDoorRollsUp : 0f;
         foreach ((int mesh, int picture, float yaw, bool live, float glow, ModelPart spec, bool shaded, Vector3 pivot, AtlasAnimation animation) in parts)
         {
             var instance = new PropInstance
@@ -1870,7 +1872,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : 0f,
                     record.IsDoor ? record.Door.Open : byState ? record.ClosetOpen : 0f),
                 // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader)
-                Custom = new Color(picture % 2048, picture / 2048, 0, shaded ? 2 : 1),
+                Custom = new Color(picture % 2048, picture / 2048, rollsUp, shaded ? 2 : 1),
                 Mesh = mesh,
                 Wall = PieceParts.BlocksLight(record.Placed.Shape, record.Entity.TypePath),
             };

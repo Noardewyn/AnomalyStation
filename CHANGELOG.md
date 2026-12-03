@@ -31,6 +31,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- MetaStation Tall: open shutters in two-level windows no longer hang a hazard stripe halfway up; only the upper one shows under the roof.
 - The violin, sax and other MIDI instruments are really heard now: their notes are re-encoded, and the client no longer logs 531 errors at start.
 
 ## [1.20.0-pre-alpha] - 2026-12-03

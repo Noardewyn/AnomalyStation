@@ -327,8 +327,10 @@ public sealed class ChatHighlighter
     public const int MaxMatches = 9999;
 
     /// <summary>
-    /// How long all the settings together may match one line (<see cref="Match"/>): past it the rest of the line's matching is skipped and what was
-    /// found is kept, so a runaway expression (a player's own, run over a line any other player can write) never stalls the chat for long.
+    /// How long all the settings together may match one line (<see cref="Match"/>): past it the rest of the line's matching is skipped and what the
+    /// settings that finished found is kept, so a runaway expression (a player's own, run over a line any other player can write) never stalls the
+    /// chat for long. The setting it cuts off highlights nothing: it never reached tg's <see cref="MaxMatches"/> check, and tg highlights all of a
+    /// setting's matches or none, so a flood of matches stays unhighlighted however busy the machine is.
     /// </summary>
     public static readonly TimeSpan LineBudget = TimeSpan.FromMilliseconds(50);
 
@@ -474,15 +476,17 @@ public sealed class ChatHighlighter
                         marks.Add(new HighlightMark(m.Index, m.Length, parser.Rgba));
                     if (clock.Elapsed >= LineBudget)
                     {
-                        outOfTime = true; // what was found is kept
+                        outOfTime = true;
                         break;
                     }
                 }
             }
             catch (RegexMatchTimeoutException)
             {
-                outOfTime = true; // a search ran out of its time: the line's matching ends, what was found is kept
+                outOfTime = true; // a search ran out of its time: the line's matching ends
             }
+            if (outOfTime)
+                marks.RemoveRange(before, marks.Count - before); // cut off before tg's count was known: this setting highlights nothing (LineBudget)
             if (marks.Count == before)
                 continue;
             if (parser.Whole)

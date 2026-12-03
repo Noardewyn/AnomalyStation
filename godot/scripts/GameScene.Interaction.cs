@@ -1921,7 +1921,7 @@ public partial class GameScene
             _dragIcon.Visible = false;
     }
 
-    // ---- the scripted shot scenarios (ANOMALY_SHOT=hover|radial|hud|container|throw|livehud|gun|pointer, with --fake-server; see godot/tools/README) ----
+    // ---- the scripted shot scenarios (ANOMALY_SHOT=hover|radial|radial3|radial8|radial20|invwheel|hud|container|throw|livehud|gun|pointer, with --fake-server; see godot/tools/README) ----
 
     private FakeServer FakeServerOrNull => (_feed as FakeFeed)?.Server;
 
@@ -1948,6 +1948,36 @@ public partial class GameScene
                 At(0.8, () => AimAtEntity(server.ToolboxId));
                 At(1.8, () => { _rightTarget = _target; _rightModifiers = ClickModifiers.None; _radialModel.Press(App.NowSeconds); });
                 At(2.7, () => _radialModel.Motion(78, -45));
+                break;
+            case "radial3":
+            case "radial8":
+            case "radial20":
+                // the wheel with a set number of entries (ui-overhaul.md 18): opened on the toolbox, then given the shot's entries, held as a sticky
+                // list's so the server's fresh hints for the toolbox do not replace them (OnHints)
+                At(0.8, () => AimAtEntity(server.ToolboxId));
+                At(1.8, () => { _rightTarget = _target; _rightModifiers = ClickModifiers.None; _radialModel.Press(App.NowSeconds); });
+                At(2.9, () =>
+                {
+                    _radialSticky = true;
+                    _radialModel.SetEntries(ShotEntries(scenario));
+                });
+                At(3.0, () => _radialModel.Motion(78, -45));
+                break;
+            case "invwheel":
+                // the inventory's wheel: the toolbox picked up, the cursor freed, a right click on its hand box, the pointer aimed up and right
+                Pick(server.ToolboxId, 0.8);
+                At(2.0, () => SetCursorMode(true));
+                At(2.4, () =>
+                {
+                    if (ShotFindItem(server.ToolboxId) is Vector2 at)
+                        Input.WarpMouse(at);
+                });
+                At(2.6, () => OpenInventoryMenu(GetViewport().GetMousePosition(), ClickModifiers.None));
+                At(3.0, () =>
+                {
+                    if (_radial.Centre is Vector2 wheel)
+                        Input.WarpMouse(wheel + new Vector2(70f, -40f));
+                });
                 break;
             case "hud":
                 Pick(server.ToolboxId, 0.8);
@@ -1997,8 +2027,49 @@ public partial class GameScene
                 At(3.0, () => ClickAtCrosshair(ClickButton.Left, ClickModifiers.None));
                 break;
         }
+        // ANOMALY_SHOT_THEME=<id> (the options file's word, "graphite-ember"): the interface theme for the shot
+        string themeId = System.Environment.GetEnvironmentVariable("ANOMALY_SHOT_THEME");
+        foreach (UiTheme theme in Enum.GetValues<UiTheme>())
+            if (InterfaceColors.IdOf(theme) == themeId)
+                At(0.1, () => InterfaceThemes.Current = theme);
         _shotSteps.Sort((a, b) => a.At.CompareTo(b.At));
         GD.Print($"[anomaly] shot scenario: {scenario} ({_shotSteps.Count} steps)");
+    }
+
+    // The radialN shots' entries: tg's clicks, the server's extras and the fixed entries of a thing, a full mob and an item in hand.
+    private static List<RadialEntry> ShotEntries(string scenario)
+    {
+        RadialEntry Hint(string label, ClickButton button, ClickModifiers modifiers = ClickModifiers.None) => new(RadialKind.Hint, label, button, modifiers);
+        var examine = new RadialEntry(RadialKind.Examine, "Examine", ClickButton.Left, ClickModifiers.Shift);
+        return scenario switch
+        {
+            "radial3" => new() { new(RadialKind.Extra, "Toggle internals"), new(RadialKind.UseInHand, "Use in hand"), examine },
+            "radial8" => new()
+            {
+                Hint("Open", ClickButton.Right), Hint("Pick up", ClickButton.Left), Hint("Pull", ClickButton.Left, ClickModifiers.Ctrl), examine,
+                new(RadialKind.ThrowAt, "Throw at"), new(RadialKind.SwapHand, "Swap hand"), new(RadialKind.ThingsHere, "Things here"), new(RadialKind.Cancel, "Cancel"),
+            },
+            _ => new()
+            {
+                Hint("Help up", ClickButton.Left), Hint("Shove", ClickButton.Right), Hint("Pull", ClickButton.Left, ClickModifiers.Ctrl),
+                Hint("Point at", ClickButton.Middle, ClickModifiers.Shift), Hint("Grab limb", ClickButton.Right, ClickModifiers.Ctrl),
+                Hint("Look closer", ClickButton.Left, ClickModifiers.Ctrl | ClickModifiers.Shift), Hint("Alt use", ClickButton.Left, ClickModifiers.Alt),
+                new(RadialKind.DropOntoSelf, "Strip"), new(RadialKind.Extra, "Offer item"), new(RadialKind.Extra, "Turn over"), new(RadialKind.Extra, "Turn around"),
+                new(RadialKind.DropSelf, "Buckle"), new(RadialKind.Extra, "Climb in"), new(RadialKind.Extra, "Adjust"), new(RadialKind.Extra, "Activate"),
+                new(RadialKind.UseInHand, "Use in hand"), examine, new(RadialKind.ThrowAt, "Throw at"), new(RadialKind.SwapHand, "Swap hand"), new(RadialKind.Cancel, "Cancel"),
+            },
+        };
+    }
+
+    // Where on the screen the HUD shows an item the inventory's wheel opens on (a hand box, a cell); null when it is not shown.
+    private Vector2? ShotFindItem(long item)
+    {
+        Vector2 size = GetViewport().GetVisibleRect().Size;
+        for (float y = size.Y - 2f; y > size.Y / 3f; y -= 4f)
+            for (float x = 2f; x < size.X; x += 4f)
+                if (InventoryRules.MenuItem(_hudLayer.PlaceOf(ClickTarget.Of(_hudPicker.PickScreen(x, y))), ClickModifiers.None) == item)
+                    return new Vector2(x, y);
+        return null;
     }
 
     private void RunShotScript(double now)

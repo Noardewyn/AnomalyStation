@@ -2,7 +2,9 @@
 # M4a P7: the interaction shots (docs/ai/specs/apps.md 2.12): the hover highlight with its screentip, the radial open, the HUD hands and the
 # slots in cursor mode, an open container, a thrown item in flight, the doll with each damage level and a wound, and combat mode on
 # (livehud, with an item in each hand: the hand boxes, the bottom slots in the hotbar's gap and the hint strip over them; three alerts as chips by
-# the bare vitals at the right edge; tg's combat toggle in the corner).
+# the bare vitals at the right edge; tg's combat toggle in the corner); the wheel with 3, 8 and 20 entries (radial3, radial8, radial20: the shot's own
+# entries, the second aimed) and the inventory's wheel on the held toolbox (invwheel). ANOMALY_SHOT_THEME=<id> (graphite-ember) takes them in that
+# interface theme.
 # Each opens a window for a few seconds.
 #
 #   godot/tools/interaction-shots.sh OUTDIR
@@ -26,6 +28,10 @@ shot() {
 }
 shot hover 2.6
 shot radial 3.2
+shot radial3 3.4
+shot radial8 3.4
+shot radial20 3.4
+shot invwheel 3.5
 shot hud 3.4
 shot container 3.8
 THROW_TICKS=6 shot throw 4.1

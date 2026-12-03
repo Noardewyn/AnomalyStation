@@ -25,6 +25,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Changed
 
+- The interaction wheel is redrawn: icon sectors, every label outside the ring, the aimed action in the centre, coloured by the interface theme.
 - Settings: rows are grouped for easier navigation and a less overwhelming first look; the window remembers which groups were open.
 
 ### Fixed

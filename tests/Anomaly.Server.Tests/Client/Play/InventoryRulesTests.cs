@@ -500,6 +500,16 @@ public class InventoryRulesTests
             second, Of(StorageColumn.StripId), first })
             Assert.Equal(InvSend.Nothing, InventoryRules.Drop(first, over, Active));
         Assert.Equal(InvSend.Nothing, InventoryRules.Drop(Of(StorageColumn.StripCellId(2)), HandActive, Active)); // the empty cell is no source
+        // ui-overhaul.md 18: a right click (no modifier) on an item's cell opens that item's world wheel, never the inventory wheel; with a modifier, on
+        // the empty cell or the title nothing; and no other place opens a world wheel
+        Assert.Equal((501L, 502L), (InventoryRules.WorldMenuItem(first, ClickModifiers.None), InventoryRules.WorldMenuItem(second, ClickModifiers.None)));
+        Assert.Equal(0, InventoryRules.MenuItem(first, ClickModifiers.None));
+        foreach (ClickModifiers m in new[] { ClickModifiers.Shift, ClickModifiers.Ctrl, ClickModifiers.Alt })
+            Assert.Equal(0, InventoryRules.WorldMenuItem(first, m));
+        Assert.Equal(0, InventoryRules.WorldMenuItem(Of(StorageColumn.StripCellId(2)), ClickModifiers.None));
+        Assert.Equal(0, InventoryRules.WorldMenuItem(Of(StorageColumn.StripId), ClickModifiers.None));
+        foreach (InvPlace other in new[] { HandActive, HandOther, BeltCell, Pocket, Worn, PanelCell, new InvPlace(InvKind.Thing, 77), new InvPlace(InvKind.Floor) })
+            Assert.Equal(0, InventoryRules.WorldMenuItem(other, ClickModifiers.None));
         // a drag from the inventory (a hand, the belt, a pocket, a worn slot, a panel's cell, the other container's cell) onto the strip (an item's cell,
         // the empty cell, the title): the move to the floor
         foreach (InvPlace from in new[] { HandActive, HandOther, BeltCell, Pocket, Worn, PanelCell, new InvPlace(InvKind.Cell, 902, 1, 900, 2) })

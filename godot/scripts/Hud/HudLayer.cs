@@ -190,6 +190,9 @@ void fragment() {
     /// <summary>Slice 4C-2: the items the Nearby strip lists this frame (empty while it is not shown).</summary>
     public IReadOnlyList<StorageItem> Nearby => _nearby;
 
+    /// <summary>ui-overhaul.md 18: the item of the Nearby panel's cell the pointer is over (0: none), named in its footer. Set by the scene each frame.</summary>
+    public long NearbyAimed { get; set; }
+
     /// <summary>
     /// Slice 4B-2: the item a place of ours shows (a panel's cell, a belt cell of the bar; slice 4C-2: a cell of the Nearby strip): its picture and its
     /// name; none for anything else.
@@ -236,7 +239,7 @@ void fragment() {
                 _otherScroll = StorageColumn.Scrolled(_column.PinnedScroll, steps, _hands.Unit, _column.PinnedMax);
                 return true;
             case ColumnArea.Nearby:
-                _stripScroll = StorageColumn.Scrolled(_column.Strip.Scroll, steps, _hands.Unit, _column.Strip.MaxScroll);
+                _stripScroll = _column.Strip.Scrolled(steps); // ui-overhaul.md 18: a row a step
                 return true;
             default:
                 return false;
@@ -886,19 +889,22 @@ void fragment() {
         view.Show(_column.Column, _panelsShown, _column.Thumb, unit);
         ShowOne(_view.Pinned, _column.Pinned >= 0 ? _column.Panels[_column.Pinned].Backing : default, _pinnedBack, unit);
         ShowOne(_view.PinnedCells, _column.Pinned >= 0 ? _column.PinnedClip : default, _pinnedCells, unit);
-        // the Nearby strip: its title, and a cell for each item lying near (one empty cell, the drop target, when none)
+        // the Nearby panel (ui-overhaul.md 18): its title and count, a cell for each item lying near (one empty cell, the drop target, when none), and
+        // the name of the item the pointer is over in its footer
         NearbyStripRects strip = _column.Strip;
         if (strip != null)
         {
             _stripBack.Rects = new StoragePanelRects(strip.Backing, strip.Title, default, Array.Empty<HudRect>());
-            (_stripBack.Title, _stripBack.Room, _stripBack.Locked, _stripBack.Header) = (StorageColumn.NearbyTitle, null, false, null);
+            (_stripBack.Title, _stripBack.Room, _stripBack.Locked, _stripBack.Header) = (StorageColumn.NearbyTitle, _nearby.Count.ToString(System.Globalization.CultureInfo.InvariantCulture), false, null);
+            _stripBack.FooterRect = strip.Footer;
+            _stripBack.Footer = NearbyAimed != 0 ? _nearby.FirstOrDefault(i => i.Entity == NearbyAimed).Name : null;
             _stripBack.Cells.Clear();
             _stripCells.Rects = new StoragePanelRects(default, default, default, strip.Cells);
             (_stripCells.Title, _stripCells.Room, _stripCells.Header) = (null, null, null);
             StorageItem[] items = _nearby.Count > 0 ? _nearby.ToArray() : new StorageItem[1];
             FillCells(_stripCells, items, 0, InvKind.Nearby, strip.Clip, _view.StripCells, _stripTexts, blank, unit);
         }
-        ShowOne(_view.Strip, strip?.Backing ?? default, _stripBack, unit);
+        ShowOne(_view.Strip, strip?.Backing ?? default, _stripBack, unit, strip?.Thumb ?? default);
         ShowOne(_view.StripCells, strip?.Clip ?? default, _stripCells, unit);
         HudRect line = _column.Line;
         _view.Line.Visible = line.Width > 0f && line.Height > 0f;
@@ -908,13 +914,13 @@ void fragment() {
             c.End();
     }
 
-    // one scene in a view cut at `clip` (an empty clip hides the view)
-    private void ShowOne(LiveHudView.ColumnView view, HudRect clip, LiveHudView.PanelScene scene, float unit)
+    // one scene in a view cut at `clip` (an empty clip hides the view), with a scroll bar's thumb (empty: none)
+    private void ShowOne(LiveHudView.ColumnView view, HudRect clip, LiveHudView.PanelScene scene, float unit, HudRect thumb = default)
     {
         _shownScratch.Clear();
         if (clip.Width > 0f && clip.Height > 0f)
             _shownScratch.Add(scene);
-        view.Show(clip, _shownScratch, default, unit);
+        view.Show(clip, _shownScratch, thumb, unit);
     }
 
     // Slice 4B-2: a panel's cells (the scene's rects) drawn as the bar's: tg's blank slot picture, the item, its stack's count (a maptext node, a child of

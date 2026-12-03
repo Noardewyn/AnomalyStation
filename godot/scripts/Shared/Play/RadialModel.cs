@@ -119,12 +119,12 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
         RadialKind.Succumb => "skull",
         RadialKind.Emote => "smile",
         RadialKind.EmotePanel => "ellipsis-h",
-        RadialKind.Extra => ClimbsIn(Label) ? "sign-in-alt" : "undo",
+        RadialKind.Extra => ClimbsIn(Label) ? "sign-in-alt" : ExtraIcon(Label),
         RadialKind.UseInHand => "hand-holding",
         _ => null,
     };
 
-    private static readonly (string Word, string Icon)[] HintIcons =
+    internal static readonly (string Word, string Icon)[] HintIcons =
     {
         ("pick", "hand-holding"), ("take", "hand-holding"), ("remove", "hand-holding"), ("open", "door-open"), ("close", "door-open"),
         ("attack", "fist-raised"), ("hit", "fist-raised"), ("harm", "fist-raised"), ("pull", "hand-rock"), ("grab", "hand-rock"),
@@ -142,12 +142,29 @@ public readonly record struct RadialEntry(RadialKind Kind, string Label, ClickBu
     // DV639: the server's Climb in and Climb on (into a machine, a bin, a vehicle, a closet, onto a photocopier or a tray)
     private static bool ClimbsIn(string label) => label is "Climb in" or "Climb on";
 
-    private static string HintIcon(string label)
+    private static string HintIcon(string label) => Guess(label, HintIcons) ?? "hand-pointer";
+
+    // ui-overhaul.md 18: the server's entries that are no click (the table's Flip, an item's action buttons, Turn around): the specific phrases
+    // first ("turn over" before "turn"), then the hints' words, then a neutral mark
+    internal static readonly (string Word, string Icon)[] ExtraIcons =
     {
-        foreach ((string word, string icon) in HintIcons)
-            if (label.Contains(word, StringComparison.OrdinalIgnoreCase))
+        ("turn over", "undo"), ("flip", "undo"), ("turn around", "sync-alt"), ("rotate", "sync-alt"), ("offer", "gift"), ("give", "gift"),
+        ("adjust", "sliders-h"), ("internals", "lungs"), ("use in hand", "hand-holding"), ("strip", "tshirt"), ("unbuckle", "sign-out-alt"),
+        ("buckle", "chair"), ("eject", "eject"), ("unlock", "unlock"), ("lock", "lock"),
+    };
+
+    /// <summary>The Font Awesome icon of an extra (<see cref="RadialKind.Extra"/>) entry labelled <paramref name="label"/>.</summary>
+    public static string ExtraIcon(string label) => Guess(label, ExtraIcons) ?? Guess(label, HintIcons) ?? NeutralIcon;
+
+    /// <summary>The icon of an extra whose label names nothing known.</summary>
+    public const string NeutralIcon = "dot-circle";
+
+    private static string Guess(string label, (string Word, string Icon)[] table)
+    {
+        foreach ((string word, string icon) in table)
+            if ((label ?? string.Empty).Contains(word, StringComparison.OrdinalIgnoreCase))
                 return icon;
-        return "hand-pointer";
+        return null;
     }
 }
 

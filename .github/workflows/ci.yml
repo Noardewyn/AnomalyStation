@@ -22,9 +22,10 @@ on:
 permissions:
   contents: read
 
+# A new push to a pull request cancels its older run; on main every push keeps its run, so each commit gets a verdict.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   TG_COMMIT: 1d99bd7f599fcd687fd563cbe01370d0b020e46f
@@ -33,7 +34,7 @@ env:
 
 jobs:
   build:
-    name: Build, client, analyzers and map tools
+    name: build
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -56,26 +57,38 @@ jobs:
           dotnet test tools/Anomaly.Tools.Maps/Tests --no-build --filter "Category!=Meta"
 
   test:
-    name: Test ${{ matrix.name }}
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
+        # gameplay 1-3: the real-server tests (Integration) by the first letter of their class (A-G, H-M, the rest). tg engine and tg systems:
+        # the translated tg code's tests (Tg; the engine is Wave3 and Wave4: atoms, timers, the MC, mobs, movables, turfs). mechanics: Gaps.
+        # network: the Server tests' client, network, protocol and replication. kernel: what the others leave of the Core tests. Each shard's filter is ANDed with Category!=Meta, so it is in parentheses.
         include:
-          - name: server (gameplay)
+          - name: gameplay 1
             project: tests/Anomaly.Server.Tests
-            filter: FullyQualifiedName~Anomaly.Server.Tests.Integration.
-          - name: server (the rest)
+            filter: (FullyQualifiedName~Anomaly.Server.Tests.Integration.A|FullyQualifiedName~Anomaly.Server.Tests.Integration.B|FullyQualifiedName~Anomaly.Server.Tests.Integration.C|FullyQualifiedName~Anomaly.Server.Tests.Integration.D|FullyQualifiedName~Anomaly.Server.Tests.Integration.E|FullyQualifiedName~Anomaly.Server.Tests.Integration.F|FullyQualifiedName~Anomaly.Server.Tests.Integration.G)
+          - name: gameplay 2
+            project: tests/Anomaly.Server.Tests
+            filter: (FullyQualifiedName~Anomaly.Server.Tests.Integration.H|FullyQualifiedName~Anomaly.Server.Tests.Integration.I|FullyQualifiedName~Anomaly.Server.Tests.Integration.J|FullyQualifiedName~Anomaly.Server.Tests.Integration.K|FullyQualifiedName~Anomaly.Server.Tests.Integration.L|FullyQualifiedName~Anomaly.Server.Tests.Integration.M)
+          - name: gameplay 3
+            project: tests/Anomaly.Server.Tests
+            filter: (FullyQualifiedName~Anomaly.Server.Tests.Integration.&FullyQualifiedName!~Anomaly.Server.Tests.Integration.A&FullyQualifiedName!~Anomaly.Server.Tests.Integration.B&FullyQualifiedName!~Anomaly.Server.Tests.Integration.C&FullyQualifiedName!~Anomaly.Server.Tests.Integration.D&FullyQualifiedName!~Anomaly.Server.Tests.Integration.E&FullyQualifiedName!~Anomaly.Server.Tests.Integration.F&FullyQualifiedName!~Anomaly.Server.Tests.Integration.G&FullyQualifiedName!~Anomaly.Server.Tests.Integration.H&FullyQualifiedName!~Anomaly.Server.Tests.Integration.I&FullyQualifiedName!~Anomaly.Server.Tests.Integration.J&FullyQualifiedName!~Anomaly.Server.Tests.Integration.K&FullyQualifiedName!~Anomaly.Server.Tests.Integration.L&FullyQualifiedName!~Anomaly.Server.Tests.Integration.M)
+          - name: network
             project: tests/Anomaly.Server.Tests
             filter: FullyQualifiedName!~Anomaly.Server.Tests.Integration.
-          - name: core (tg)
+          - name: tg engine
             project: tests/Anomaly.Core.Tests
-            filter: FullyQualifiedName~Anomaly.Core.Tests.Tg.
-          - name: core (gaps)
+            filter: FullyQualifiedName~Anomaly.Core.Tests.Tg.Wave
+          - name: tg systems
+            project: tests/Anomaly.Core.Tests
+            filter: (FullyQualifiedName~Anomaly.Core.Tests.Tg.&FullyQualifiedName!~Anomaly.Core.Tests.Tg.Wave)
+          - name: mechanics
             project: tests/Anomaly.Core.Tests
             filter: FullyQualifiedName~Anomaly.Core.Tests.Gaps.
-          - name: core (the rest)
+          - name: kernel
             project: tests/Anomaly.Core.Tests
             filter: FullyQualifiedName!~Anomaly.Core.Tests.Tg.&FullyQualifiedName!~Anomaly.Core.Tests.Gaps.
     steps:
@@ -97,6 +110,10 @@ jobs:
       - name: Test
         working-directory: AnomalyStation
         env:
-          # A hosted runner has far less memory than the 32 GB the full parallel quick run wants (docs/testing.md#memory).
-          DOTNET_GCHeapHardLimit: "0x180000000"
-        run: dotnet test ${{ matrix.project }} --no-build --filter "Category!=Meta&${{ matrix.filter }}"
+          # A hosted runner has 16 GB, far less than the 32 GB the full parallel quick run wants (docs/testing.md#memory): 10 GB for the
+          # test process.
+          DOTNET_GCHeapHardLimit: "0x280000000"
+        # the compiler servers the builds left running would hold their memory through the tests
+        run: |
+          dotnet build-server shutdown
+          dotnet test ${{ matrix.project }} --no-build --filter "Category!=Meta&${{ matrix.filter }}"

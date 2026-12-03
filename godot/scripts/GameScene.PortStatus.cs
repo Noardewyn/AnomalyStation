@@ -12,7 +12,8 @@ using NVector4 = System.Numerics.Vector4;
 namespace Anomaly.Client;
 
 // The port status overlay (the owner, 2026-10-28; the Settings window's Developer tab): the balls over the things (PortStatusOverlay)
-// and, for the thing or the turf under the crosshair, a window listing its tg procs, what is ported and what is not. It reads the
+// and, for the thing or the turf under the crosshair, a window naming its type and the icon and state it shows (what an artist needs to find its
+// sprite; shown in a release build too) and listing its tg procs, what is ported and what is not. The proc list reads the
 // translation tracker from the checkout.
 public partial class GameScene
 {
@@ -74,14 +75,15 @@ public partial class GameScene
 
     private void DrawPortReport()
     {
-        if (_portIndex == null)
-        {
-            ImGui.TextWrapped(_portIndexError ?? "Loading the translation tracker...");
-            return;
-        }
-        string name, path;
+        string name, path, sprite = null;
         if (_targetUnderCrosshair != 0 && _feed.Replica.TryGet(_targetUnderCrosshair, out ReplicaEntity e))
+        {
             (name, path) = (e.State.Name, e.TypePath);
+            // the sprite it shows now, to find its sheet in assets/tg (a GAGS icon has no file: its key is shown)
+            if (_feed.Replica.TryGetAppearance(e.State.Appearance, out AppearanceEntry look))
+                sprite = "icon " + (_feed.Replica.ResolveResource(look.Icon) ?? _feed.Replica.ResolveString(look.Icon) ?? "-")
+                    + "  state \"" + _feed.Replica.ResolveString(look.IconState) + "\"";
+        }
         else if (_hit.IsHit && _hit.Kind is TargetKind.Turf)
             (name, path) = ("turf", _feed.Replica.TurfTypeAt(_hit.X, _hit.Y, _hit.Z));
         else
@@ -89,8 +91,17 @@ public partial class GameScene
             ImGui.TextDisabled("Aim at a thing or a turf");
             return;
         }
+        // the name, type and sprite need no tracker: a release build (no docs/ beside it) shows them too
+        ImGui.TextUnformatted(name + "  " + (path ?? "-"));
+        if (sprite != null)
+            ImGui.TextUnformatted(sprite);
+        if (_portIndex == null)
+        {
+            if (_portIndexError == null)
+                ImGui.TextDisabled("Loading the translation tracker...");
+            return;
+        }
         PortReport report = _portIndex.Of(path);
-        ImGui.TextUnformatted(name + "  " + report.Path);
         ImGui.TextColored(LevelColour(report.Level), report.Level switch
         {
             PortLevel.Green => "Ported: every proc of its own is translated",

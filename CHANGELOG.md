@@ -33,6 +33,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Water wets you, deep water makes you swim, tire and drown; hot springs; tools fall on heads; a click on its wall works a light switch.
 - Settings > Interface: themes recolour the HUD, windows and chat, and draw /tg/ sprites across 9 HUD styles, unchanged. Classic is as before.
 - HUD options: show backpack, belt, suit storage and worn slots without opening the inventory, a hands together/apart toggle, and nine action slots.
+- Settings > Developer: the Port status window names the icon and state of what you aim at, in release builds too.
 - New map: the North Star, tg's four-deck station, with its own arrivals, cargo, mining and emergency shuttles (`--map northstar`).
 - New map: MetaStation Tall (`--map metastation_tall`), MetaStation with two-block-high rooms; windows, blast doors and shutters run floor to ceiling.
 - A bindable Point key (on middle click it replaces swap hands; X still swaps), a Classic TG key preset, and hold Tab for a free cursor.

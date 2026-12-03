@@ -26,7 +26,7 @@ Other ways to run it:
 |---|---|
 | `dotnet run -c Release --project src/Server -- --realtime` | the small host-built test room instead of Meta |
 | `dotnet run -c Release --project src/Server -- --realtime --map metastation --no-lobby` | no lobby: the round starts at once and every join comes in as an assistant (`config/server.txt` turns the lobby on; `--no-lobby` overrides it for this run) |
-| `dotnet run -c Release --project src/Server -- --realtime --map showroom --no-interest --no-lobby` | the showroom: every MetaStation object type in rows, for checking the art (see [showroom.md](showroom.md)) |
+| `dotnet run -c Release --project src/Server -- --realtime --map showroom --no-interest --no-lobby` | the showroom: every MetaStation object type in rows, for checking the art (see [showroom.md](guides/showroom.md)) |
 | `dotnet run -c Release --project src/Server -- --realtime --map armory --no-interest --no-lobby --client-console` | the armory: every working weapon by kind with its ammo, armor, mechs and a shooting range (a stripe every 10 m) |
 | `godot-mono --path godot -- --fake-server --fake-map --fake-bots=10` | the client alone: its own scripted world on the converted MetaStation (no server) |
 | `dotnet run -c Release --project src/Server -- --realtime --map metastation --client-console` | players may also type the server console's commands (spawn of any type, teleport, list, kick, status, quit) in their dev console |

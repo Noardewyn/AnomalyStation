@@ -313,6 +313,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// </summary>
     public void SetSight(FovMask mask, int level = 0, int hideAbove = 0)
     {
+        (_particleLevel, _particleHideAbove) = (mask?.Z ?? level, hideAbove); // the particles follow the same sight (ScanParticles)
         if (mask == null)
         {
             _sightVersion = -1;

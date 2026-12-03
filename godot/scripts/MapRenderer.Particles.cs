@@ -25,6 +25,12 @@ public partial class MapRenderer
     private readonly List<long> _particleGone = new();
     private Node3D _particleRoot;
     private bool _particleCellsFound;
+    private int _particleLevel, _particleHideAbove; // SetSight's: 0 shows every level
+
+    // D325 (SetSight): a level outside the own stack is another world, and the levels over the third-person view's own are not drawn; their
+    // particles neither (a space ruin's steam on the level stacked over the station rose over its roof).
+    private bool ParticlesShown(int z)
+        => _particleLevel == 0 || _replica.SameStack(z, _particleLevel) && (_particleHideAbove == 0 || z <= _particleHideAbove);
 
     /// <summary>The particle emitters the map renderer keeps now, the things' and the turfs' (a test's count).</summary>
     public int ParticleGroupCount => _propParticles.Count + _turfParticles.Count;
@@ -39,6 +45,12 @@ public partial class MapRenderer
             FindParticleCells();
         foreach (StaticRecord record in _records.Values)
         {
+            if (!ParticlesShown(record.Cell.Item3))
+            {
+                if (_propParticles.TryGetValue(record.Entity.Id, out ParticleGroup hidden))
+                    hidden.RetireAll();
+                continue;
+            }
             IReadOnlyList<ParticleSource> sources = _particleSources.Find(_tables, record.Entity.State.Appearance);
             if (sources.Count == 0 && !_propParticles.ContainsKey(record.Entity.Id))
                 continue;
@@ -62,6 +74,12 @@ public partial class MapRenderer
 
         foreach ((int x, int y, int z) cell in _particleCells)
         {
+            if (!ParticlesShown(cell.z))
+            {
+                if (_turfParticles.TryGetValue(cell, out ParticleGroup hidden))
+                    hidden.RetireAll();
+                continue;
+            }
             IReadOnlyList<ParticleSource> sources = _particleSources.Find(_tables, _replica.TurfAppearance(cell.x, cell.y, cell.z));
             if (!_turfParticles.TryGetValue(cell, out ParticleGroup group))
                 _turfParticles[cell] = group = new ParticleGroup();

@@ -298,6 +298,33 @@ public class CryoGameplayTests(ITestOutputHelper output)
         w.Run(5);
         Assert.False(In(w, () => Dm.truthy(cell.on)));
 
+        // 9. DV920: awake, the doctor drags herself onto the opened cell: the 2.5 s shove, then she is inside and the cell on
+        Do(w, () => aliceMob.next_click = -1);
+        Assert.True(alice.Session.Click(On(cell), ClickButton.Left, ClickModifiers.Alt));
+        w.Run(5);
+        Assert.True(In(w, () => Dm.truthy(cell.state_open)));
+        Do(w, () => Waiting.NoSleep(aliceMob.forceMove(locate(81, 110, 1))));
+        w.Run(5);
+        Assert.False(In(w, () => Dm.truthy(aliceMob.incapacitated)));
+        Assert.True(alice.Session.Drop(new DragRelease(On(aliceMob), On(cell), ClickButton.Left, ClickModifiers.None, 4)));
+        w.Run(Second);
+        Assert.NotSame(cell, In(w, () => aliceMob.loc)); // still shoving
+        w.Run(2 * Second);
+        Assert.Same(cell, In(w, () => aliceMob.loc));
+        Assert.True(In(w, () => Dm.truthy(cell.on)));
+
+        // 10. Bob opens the cell by an alt-click (she steps out onto its tile) and shuts it again: it takes the one standing in it (close_machine)
+        Do(w, () => Waiting.NoSleep(bobMob.forceMove(locate(81, 110, 1))));
+        Do(w, () => bobMob.next_click = -1);
+        Assert.True(bob.Session.Click(On(cell), ClickButton.Left, ClickModifiers.Alt));
+        w.Run(5);
+        Assert.Same(In(w, () => cell.loc), In(w, () => aliceMob.loc));
+        w.Run(Second);
+        Do(w, () => bobMob.next_click = -1);
+        Assert.True(bob.Session.Click(On(cell), ClickButton.Left, ClickModifiers.Alt));
+        w.Run(5);
+        Assert.Same(cell, In(w, () => aliceMob.loc));
+
         Assert.Equal(bootRuntimes, w.World.RuntimeErrorCount);
     }
 }

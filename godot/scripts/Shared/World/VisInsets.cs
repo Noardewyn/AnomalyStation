@@ -55,6 +55,7 @@ public sealed class VisInsets : IAppearanceSource
         if (_entries.Count >= MaxCopies)
         {
             _made.Clear(); // a copy is never reused once forgotten: the next one has a new reference, so no cache holds a stale picture
+            _bare.Clear();
             _entries.Clear();
         }
         AppearanceEntry moved = visual.WithOverlays(_ => true);
@@ -78,6 +79,32 @@ public sealed class VisInsets : IAppearanceSource
         _entries[look] = copy;
         return _made[(host, inset, x, y, w, z, a, turn)] = look;
     }
+
+    /// <summary>
+    /// <paramref name="look"/> without its own icon, its overlays and filters kept (DV921: the cryo occupant's <c>mask_bg</c>, the edges of the sprite's
+    /// tube, drawn beside the patient in a cell's model); <paramref name="look"/> itself while it is unknown.
+    /// </summary>
+    public TableRef WithoutIcon(TableRef look)
+    {
+        if (_bare.TryGetValue(look, out TableRef known))
+            return known;
+        if (!TryGetAppearance(look, out AppearanceEntry entry))
+            return look;
+        if (_entries.Count >= MaxCopies)
+        {
+            _made.Clear();
+            _bare.Clear();
+            _entries.Clear();
+        }
+        AppearanceEntry copy = entry.WithOverlays(_ => true);
+        copy.Icon = TableRef.None;
+        copy.IconState = TableRef.None;
+        var bare = new TableRef(unchecked(Base + (uint)Interlocked.Increment(ref _count)), true);
+        _entries[bare] = copy;
+        return _bare[look] = bare;
+    }
+
+    private readonly Dictionary<TableRef, TableRef> _bare = new();
 
     public bool TryGetAppearance(TableRef reference, out AppearanceEntry entry)
         => _entries.TryGetValue(reference, out entry) || _inner.TryGetAppearance(reference, out entry);

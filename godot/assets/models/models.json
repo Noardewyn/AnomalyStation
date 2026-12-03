@@ -11716,6 +11716,7 @@
       "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "tile", "height": 2.0},
       "open": {"states": ["pod-open"], "seconds": 0.75},
+      "attachPoints": [{"name": "occupant", "at": [0.0, 0.33, 0.0], "normal": [0.0, 1.0, 0.0]}],
       "parts": {
         "model": {"file": "machines/medical_wave/cryo_cell.glb", "node": "Cryo_Crown"},
         "Cryo_Equipment_Base": {"file": "machines/medical_wave/cryo_cell.glb", "node": "Cryo_Equipment_Base"},

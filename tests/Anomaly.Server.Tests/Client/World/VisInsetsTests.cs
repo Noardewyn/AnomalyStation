@@ -47,6 +47,28 @@ public class VisInsetsTests
     }
 
     [Fact]
+    public void Without_its_icon_a_helper_keeps_its_overlays_and_the_tables_stay_as_they_were()
+    {
+        var source = new Source();
+        TableRef visual = new(1, false), patient = new(2, false);
+        var entry = new AppearanceEntry { Icon = new TableRef(5, false), IconState = new TableRef(6, false), PixelY = 22 };
+        entry.Overlays.Add(patient);
+        source.Entries[visual] = entry;
+        source.Entries[patient] = new AppearanceEntry();
+        var insets = new VisInsets(source);
+
+        TableRef bare = insets.WithoutIcon(visual);
+        Assert.NotEqual(visual, bare);
+        Assert.Equal(bare, insets.WithoutIcon(visual));
+        Assert.True(insets.TryGetAppearance(bare, out AppearanceEntry copy));
+        Assert.True(copy.IconState.IsNone);
+        Assert.Equal(new[] { patient }, copy.Overlays);
+        Assert.Equal(22, copy.PixelY);
+        Assert.Equal(new TableRef(6, false), source.Entries[visual].IconState); // the run's entry is not changed
+        Assert.Equal(new TableRef(9, false), insets.WithoutIcon(new TableRef(9, false))); // unknown: as it is
+    }
+
+    [Fact]
     public void A_fading_helper_is_drawn_at_the_alpha_its_chain_gives_it_now()
     {
         var source = new Source();

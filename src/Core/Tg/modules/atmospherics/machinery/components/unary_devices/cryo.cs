@@ -868,11 +868,11 @@ public partial class obj_machinery_cryo_cell : obj_machinery
         if (!iscarbon(target))
             return null;
 
-        if (isliving(target))
+        // DEVIATION(DV920): tg returns here for every living target (a carbon always is one), so the shove below never runs and no one
+        // awake gets in by a drag; only an incapacitated one skips the shove's delay, as before the check was rewritten
+        if (target is mob_living living_mob && Dm.truthy(living_mob.incapacitated))
         {
-            mob_living living_mob = target as mob_living;
-            if (Dm.truthy(living_mob.incapacitated))
-                await close_machine(target);
+            await close_machine(target);
             return null;
         }
 

@@ -129,6 +129,11 @@ public partial class MapRenderer
         => z >= 1 && z < _levels && InMap(x, y, z) && _replica.IsLinkedBelow(z + 1) && _plan.Index.Windows.Contains((x, y, z)) && _plan.Index.Windows.Contains((x, y, z + 1))
             && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) == TurfKind.Void;
 
+    // A directional window on the face edge of (x, y, z) joined to the pane on the same edge straight above it, by WindowStacked's rule.
+    private bool PaneStacked(int x, int y, int z, byte face)
+        => z >= 1 && z < _levels && InMap(x, y, z + 1) && _replica.IsLinkedBelow(z + 1) && _plan.Index.BorderWindows.Contains((x, y, z, face))
+            && _plan.Index.BorderWindows.Contains((x, y, z + 1, face)) && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) == TurfKind.Void;
+
     // The flag a pod door's instance carries in its joints channel (a pod door has no arms) when it rolls up into the level above: prop_atlas.gdshaderinc.
     private const int PodDoorRollsUp = 1;
 
@@ -167,7 +172,7 @@ public partial class MapRenderer
         return stack;
     }
 
-    // The full-tile windows whose stacking a change at (x, y, z) may change, with their neighbours along the row (the corners): those on the levels from z + fromDz to z + toDz.
+    // The full-tile and directional windows whose stacking a change at (x, y, z) may change, with their neighbours along the row (the corners): those on the levels from z + fromDz to z + toDz.
     private void RestackWindows(int x, int y, int z, int fromDz = -1, int toDz = 0)
     {
         if (!WorldScale.BlockPieces || _byCell == null)
@@ -182,7 +187,7 @@ public partial class MapRenderer
                 foreach (StaticRecord other in there.ToArray())
                 {
                     // (and a pod door under or over one: it rolls up into the level above or hangs its lip, PodDoorStacked, and its shutters close the glass between, WrapBlock)
-                    if (other.Placed.Kind == PlacedKind.Piece && (other.Placed.Shape == RenderKind.FullWindow || dz != 0 && other.Placed.Shape == RenderKind.PodDoor))
+                    if (other.Placed.Kind == PlacedKind.Piece && (other.Placed.Shape is RenderKind.FullWindow or RenderKind.DirectionalWindow || dz != 0 && other.Placed.Shape == RenderKind.PodDoor))
                         Replace(other, rebuildAlways: true);
                 }
             }
@@ -318,6 +323,8 @@ public partial class MapRenderer
         if (!_borderPictures.TryGetValue((p.Shape, record.Entity.TypePath, string.Empty), out (string Icon, string State)? picture) || picture == null)
             return straightId;
         int junction = BlockFaces.BorderWindowJunction(p.X, p.Y, p.Z, p.Face, (x, y, z, face) => _plan.Index.BorderWindows.Contains((x, y, z, face)));
+        // a pane joins the pane straight above or below it as a full-tile window does (WindowStacked): no frame across the joint
+        junction = BlockFaces.Stacked(junction, p.Face, BlockFaces.BorderWindowStack(p.X, p.Y, p.Z, p.Face, PaneStacked));
         string straight = picture.Value.State;
         int dash = straight.LastIndexOf('-');
         string state = dash > 0 && WindowJunction.TryParse(straight, out _) ? Smoothing.StateOf(straight.Substring(0, dash), junction) : null;
@@ -329,11 +336,13 @@ public partial class MapRenderer
     {
         if (!WorldScale.BlockPieces)
             return;
+        // and the levels over and under it: a pane there joins it, or no longer does (PaneStacked)
+        for (int dz = -1; dz <= 1; dz++)
         for (int dx = -1; dx <= 1; dx++)
         {
             for (int dy = -1; dy <= 1; dy++)
             {
-                if (!_byCell.TryGetValue((x + dx, y + dy, z), out List<StaticRecord> there))
+                if (!_byCell.TryGetValue((x + dx, y + dy, z + dz), out List<StaticRecord> there))
                     continue;
                 foreach (StaticRecord other in there.ToArray())
                 {

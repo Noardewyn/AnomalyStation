@@ -217,4 +217,21 @@ public static class BlockFaces
         bool highJoined = pane(x + ax, y + ay, z, face);
         return (lowJoined ? Smoothing.West : 0) | (highJoined ? Smoothing.East : 0);
     }
+
+    /// <summary>
+    /// A directional window's stack bits for <see cref="Stacked"/>, as a full-tile window's side face has them: <paramref name="stacked"/> (x, y, z, face) says the pane on
+    /// that edge joins the pane straight above it; the corners take the panes at its low (left) and high (right) ends.
+    /// </summary>
+    public static int BorderWindowStack(int x, int y, int z, byte face, Func<int, int, int, byte, bool> stacked)
+    {
+        ((int X, int Y) low, (int X, int Y) high) = BorderCorners.Ends(x, y, face);
+        int ax = (high.X - low.X) / 2, ay = (high.Y - low.Y) / 2;
+        bool up = stacked(x, y, z, face), down = stacked(x, y, z - 1, face);
+        int stack = (up ? Smoothing.Above : 0) | (down ? Smoothing.Below : 0);
+        if (up && stacked(x - ax, y - ay, z, face)) stack |= UpLeft;
+        if (up && stacked(x + ax, y + ay, z, face)) stack |= UpRight;
+        if (down && stacked(x - ax, y - ay, z - 1, face)) stack |= DownLeft;
+        if (down && stacked(x + ax, y + ay, z - 1, face)) stack |= DownRight;
+        return stack;
+    }
 }

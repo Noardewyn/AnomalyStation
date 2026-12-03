@@ -1155,6 +1155,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         Classify = ClassifyAt,
         Connects = (x, y, z) => IsClosedAt(x, y, z) || _plan.Index.Windows.Contains((x, y, z)) || _plan.Index.Grilles.Contains((x, y, z)) || _plan.Index.FrameDoors.Contains((x, y, z)),
         DoorFace = (x, y, z) => _plan.Index.DoorFaces.TryGetValue((x, y, z), out byte face) ? face : (byte)0,
+        OverOpenSpace = (x, y, z) => z > 1 && InMap(x, y, z) && _replica.IsLinkedBelow(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Void,
         Corners = _plan.Index.Corners,
         IsFullWindow = (x, y, z) => _plan.Index.Windows.Contains((x, y, z)),
     };
@@ -1222,6 +1223,15 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             {
                 if (under.Placed.Kind == PlacedKind.Piece && under.Placed.Shape == RenderKind.PodDoor)
                     Replace(under, rebuildAlways: true);
+            }
+        }
+        // a door over open space above this one turns as it stands (ChunkPlanner.TryPlace), whichever came first
+        if (placed.Kind == PlacedKind.Piece && IsDoorShape(placed.Shape) && _byCell.TryGetValue((placed.X, placed.Y, placed.Z + 1), out List<StaticRecord> above))
+        {
+            foreach (StaticRecord over in above.ToArray())
+            {
+                if (over.Placed.Kind == PlacedKind.Piece && IsDoorShape(over.Placed.Shape))
+                    Reface(over);
             }
         }
     }

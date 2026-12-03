@@ -345,6 +345,9 @@ public sealed class PlanProbe
     /// <summary>The face of the plane of the door already placed in a cell (0 for none): a door beside it shares its axis when its own cells do not decide.</summary>
     public Func<int, int, int, byte> DoorFace { get; init; }
 
+    /// <summary>Whether the cell's turf is open space over the level below (a two-level station's upper half of a tall room); null: never.</summary>
+    public Func<int, int, int, bool> OverOpenSpace { get; init; }
+
     /// <summary>
     /// M5 slice 5: a full-tile window in the cell (null: none known). Between two full-tile windows tg's own smoothing junction decides the arm (<see cref="WindowJunction"/>):
     /// an unanchored window is not smoothed with by its neighbours (icon_smoothing.dm:201), so it shows as loose.
@@ -442,6 +445,13 @@ public static class ChunkPlanner
             => IsClosedTurf(x, y, z) || index.Windows.Contains((x, y, z)) || index.Grilles.Contains((x, y, z)) || index.FrameDoors.Contains((x, y, z));
         foreach (KeyValuePair<(int X, int Y, int Z), byte> face in DoorAxis.ResolveAll(index.Doors.Where(d => InMap(d.X, d.Y, d.Z)), Classify))
             index.DoorFaces[face.Key] = face.Value;
+        bool OverOpenSpace(int x, int y, int z) => z > 1 && InMap(x, y, z) && KindAt(x, y, z) == TurfKind.Void;
+        // (the same rule as TryPlace's for a door straight above another, level by level upward so a stack of them follows the lowest)
+        foreach ((int X, int Y, int Z) cell in index.DoorFaces.Keys.Where(c => OverOpenSpace(c.X, c.Y, c.Z)).OrderBy(c => c.Z).ToList())
+        {
+            if (index.DoorFaces.TryGetValue((cell.X, cell.Y, cell.Z - 1), out byte under))
+                index.DoorFaces[cell] = under;
+        }
 
         var ceilings = map.Ceilings.ToDictionary(c => (c.X, c.Y, c.Z));
         int cellIndex = 0;
@@ -492,6 +502,7 @@ public static class ChunkPlanner
             Classify = Classify,
             Connects = Connects,
             DoorFace = (x, y, z) => index.DoorFaces.TryGetValue((x, y, z), out byte face) ? face : (byte)0,
+            OverOpenSpace = OverOpenSpace,
             Corners = index.Corners,
             IsFullWindow = (x, y, z) => index.Windows.Contains((x, y, z)),
         };
@@ -640,7 +651,11 @@ public static class ChunkPlanner
             case RenderKind.DoorAssembly:
             case RenderKind.Curtain:
                 // Across the passage it closes (D121): its own cell's face when the plan already decided it, else the rule (and the doors beside it).
-                pieceFace = probe.DoorFace?.Invoke(e.X, e.Y, e.Z) ?? 0;
+                // A door over open space straight above another (a two-level station's tall doorway or window) stands as the one under it: no floors
+                // on its own level say which way the passage runs.
+                pieceFace = probe.OverOpenSpace?.Invoke(e.X, e.Y, e.Z) == true ? probe.DoorFace?.Invoke(e.X, e.Y, e.Z - 1) ?? 0 : (byte)0;
+                if (pieceFace == 0)
+                    pieceFace = probe.DoorFace?.Invoke(e.X, e.Y, e.Z) ?? 0;
                 if (pieceFace == 0)
                     pieceFace = DoorAxis.Choose(e.X, e.Y, e.Z, probe.Class, probe.DoorFace, e.Dir);
                 offsetX = offsetY = 0f;

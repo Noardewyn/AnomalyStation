@@ -12,6 +12,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - Guidebook: Ctrl+F finds text in a page; Forward, text size, bookmarks, reopening where you left off, bigger pictures; tidier wiki tables.
 - A new playable species, the Dwarf: short and broad, tough against blows and poison, quick with tools, slower on foot.
 - The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
+- The blob can be played: a ghost becomes its overmind, flies its eye over the station, places the core and grows it with clicks and tg's blob HUD.
+- The blob overmind's powers have their own rebindable keys (1 to 6, Q, E, R, H) in Settings, shown on its HUD buttons.
 
 ### Fixed
 

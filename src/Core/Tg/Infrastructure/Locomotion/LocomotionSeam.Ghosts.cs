@@ -9,6 +9,10 @@ namespace Anomaly.Core.Tg;
 
 // Owner: the ghost's free flight (the owner, 2026-10-19). The capsules of ghosts (tg's observers): continuous, through walls,
 // their crossings tg's own client/Move gate for a mob that is not living and the observer's Move.
+// DEVIATION(DV917): the blob's overmind (/mob/eye/blob) flies the same capsule at the ghost's speed, its crossings the same gate and the
+// overmind's own Move (overmind.dm:382: anywhere off shuttles and groundless turfs before its core is placed, then within a tile of a
+// blob). tg steps it a tile at a time by the same gate. Unlike a ghost it is not predicted: the server flies it from the player's frames
+// (ServerFlown), as the AI's eye is flown (DV423), so a crossing its Move refuses never moves the client's view first.
 
 public static partial class LocomotionSeam
 {
@@ -21,10 +25,10 @@ public static partial class LocomotionSeam
     /// </summary>
     public static float GhostTilesPerTick => MotionMath.TickDeciseconds / client.GhostMoveDelay * GhostSpeedShare;
 
-    // One ghost's capsule: as a living mob's, but it collides with nothing but the map's edge and touches no one.
+    // One ghost's capsule (or an overmind's, DV917): as a living mob's, but it collides with nothing but the map's edge and touches no one.
     internal sealed class GhostCapsule
     {
-        internal mob_dead_observer Mob;
+        internal mob Mob; // a /mob/dead/observer or a /mob/eye/blob
         internal long Id;
         internal MotionState State;
         internal MotionInput Frame;
@@ -32,7 +36,7 @@ public static partial class LocomotionSeam
         internal MotionParams NextParams;
         internal bool Busy;
 
-        internal static GhostCapsule Create(mob_dead_observer ghost)
+        internal static GhostCapsule Create(mob ghost)
         {
             var g = new GhostCapsule { Mob = ghost, Id = ghost.dm_id };
             ushort yaw = MotionFacing.YawOf((byte)Dm.num(ghost.dir));
@@ -69,20 +73,35 @@ public static partial class LocomotionSeam
     }
 
     /// <summary>From now on the bridge flies <paramref name="ghost"/> (inside the world: the player became it, or joined back into it).</summary>
-    public static void RegisterGhost(mob_dead_observer ghost)
+    public static void RegisterGhost(mob_dead_observer ghost) => RegisterFlyer(ghost, nameof(RegisterGhost));
+
+    /// <summary>DV917: from now on the bridge flies the blob's overmind <paramref name="eye"/> (inside the world: the player became it, or joined back into it).</summary>
+    public static void RegisterBlobEye(mob_eye_blob eye) => RegisterFlyer(eye, nameof(RegisterBlobEye));
+
+    private static void RegisterFlyer(mob flyer, string caller)
     {
-        ArgumentNullException.ThrowIfNull(ghost);
+        ArgumentNullException.ThrowIfNull(flyer);
         Seam seam = Seam.Of(World.Current);
         if (!seam.Installed)
-            throw new InvalidOperationException("LocomotionSeam.RegisterGhost: install the locomotion phase first (LocomotionSeam.Install).");
-        if (QDELETED(ghost) || seam.Ghosts.ContainsKey(ghost.dm_id))
+            throw new InvalidOperationException("LocomotionSeam." + caller + ": install the locomotion phase first (LocomotionSeam.Install).");
+        if (QDELETED(flyer) || seam.Ghosts.ContainsKey(flyer.dm_id))
             return;
-        seam.Ghosts.Add(ghost.dm_id, GhostCapsule.Create(ghost));
+        seam.Ghosts.Add(flyer.dm_id, GhostCapsule.Create(flyer));
+    }
+
+    /// <summary>
+    /// DV917: whether the mob <paramref name="mobId"/> is a capsule the server flies without the client predicting it (the blob's overmind):
+    /// its session's private block carries no capsule, so the client draws it where the server says. Read-only, outside the world after the step.
+    /// </summary>
+    public static bool ServerFlown(World world, long mobId)
+    {
+        ArgumentNullException.ThrowIfNull(world);
+        return Seam.Of(world).Ghosts.TryGetValue(mobId, out GhostCapsule g) && g.Mob is mob_eye_blob;
     }
 
     // The parameters of a ghost's capsule: client/Move's own checks for a mob that is not living (mob_movement.dm:55-61) that
     // can be read without sending its signal; the gate's signal is asked at each crossing.
-    private static MotionParams ParamsOf(mob_dead_observer ghost)
+    private static MotionParams ParamsOf(mob ghost)
     {
         bool canMove = ghost.client != null && ghost.loc != null && !HAS_TRAIT(ghost, TRAIT_NO_TRANSFORM);
         return new MotionParams(GhostTilesPerTick, MotionMath.DefaultRadius, canMove, 1, NoClip: true);
@@ -140,7 +159,7 @@ public static partial class LocomotionSeam
         g.Busy = true;
         try
         {
-            mob_dead_observer ghost = g.Mob;
+            mob ghost = g.Mob;
             FollowGhost(g); // tg moved it: an orbit, a teleport, a jump
             MotionParams parameters = ParamsOf(ghost);
             var events = new MotionEvents();
@@ -153,13 +172,31 @@ public static partial class LocomotionSeam
                 MotionEvent e = events[i];
                 if (e.Kind != MotionEventKind.Crossed)
                     continue;
-                turf from = ghost.loc as turf;
-                if (from == null || (int)from.x != e.FromX || (int)from.y != e.FromY || (int)from.z != z)
+                Crossing crossed = await GhostCross(ghost, e.FromX, e.FromY, e.ToX, e.ToY, z, e.Dir);
+                if (crossed == Crossing.Elsewhere)
                     break; // tg put it elsewhere: it follows
-                turf to = locate(e.ToX, e.ToY, z);
-                if (to == null || !await GhostMove(ghost, to, e.Dir))
+                if (crossed == Crossing.Refused)
                 {
-                    MotionStep.ClampToTile(ref g.State, e.FromX, e.FromY, MotionMath.DefaultRadius);
+                    // DV917: held at the border its Move refused (no step back: the capsule has no body), its way along the border goes
+                    // on, as a ghost slides along nothing; at the ghost's speed (under a tile a tick) that is one crossing at most
+                    MotionState stepped = g.State;
+                    bool northSouth = e.ToY != e.FromY;
+                    HoldAtBorder(ref g.State, e.FromX, e.FromY, northSouth);
+                    int alongX = northSouth ? MotionMath.TileOf(g.State.X) : e.FromX, alongY = northSouth ? e.FromY : MotionMath.TileOf(g.State.Y);
+                    if ((alongX != e.FromX || alongY != e.FromY) && !QDELETED(ghost))
+                    {
+                        byte along = northSouth ? (alongX > e.FromX ? MotionDir.East : MotionDir.West) : (alongY > e.FromY ? MotionDir.North : MotionDir.South);
+                        if (await GhostCross(ghost, e.FromX, e.FromY, alongX, alongY, z, along) == Crossing.Refused)
+                        {
+                            HoldAtBorder(ref g.State, e.FromX, e.FromY, !northSouth);
+                            // both sides of the corner refused: tg's client/Move takes a diagonal key as one Move to the corner tile
+                            // (mob_movement.dm, get_step(mob, direct)), which the overmind's Move checks alone (a pinch between two blobs)
+                            int cornerX = MotionMath.TileOf(stepped.X), cornerY = MotionMath.TileOf(stepped.Y);
+                            if (cornerX != e.FromX && cornerY != e.FromY && !QDELETED(ghost)
+                                && await GhostCross(ghost, e.FromX, e.FromY, cornerX, cornerY, z, (byte)(e.Dir | along)) == Crossing.Crossed)
+                                g.State = stepped;
+                        }
+                    }
                     break;
                 }
             }
@@ -175,9 +212,33 @@ public static partial class LocomotionSeam
         }
     }
 
+    private enum Crossing { Crossed, Refused, Elsewhere }
+
+    // One crossing of the capsule's tiles: tg's gate and Move from the tile (fromX, fromY) the ghost is on; Elsewhere when tg put it on another.
+    private static async DmTask<Crossing> GhostCross(mob ghost, int fromX, int fromY, int toX, int toY, int z, byte dir)
+    {
+        if (ghost.loc is not turf from || (int)from.x != fromX || (int)from.y != fromY || (int)from.z != z)
+            return Crossing.Elsewhere;
+        turf to = locate(toX, toY, z);
+        return to != null && await GhostMove(ghost, to, dir) ? Crossing.Crossed : Crossing.Refused;
+    }
+
+    // DV917: the centre back inside the tile (x, y) along one axis only, onto the border it crossed: the rest of its way stays.
+    private static void HoldAtBorder(ref MotionState state, int x, int y, bool northSouth)
+    {
+        MotionState held = state;
+        MotionStep.ClampToTile(ref held, x, y, 0f);
+        if (northSouth)
+            state.Y = held.Y;
+        else
+            state.X = held.X;
+        state.Slide = default;
+        state.Stop();
+    }
+
     // tg's client/Move for a mob that is not living (mob_movement.dm:55-61): its pre-move signal may refuse, then the observer's
-    // Move (observer.dm:328: abstract_move, its dir and glide). True when the ghost is on that turf after it.
-    private static async DmTask<bool> GhostMove(mob_dead_observer ghost, turf to, byte dir)
+    // Move (observer.dm:328: abstract_move, its dir and glide; the overmind's, overmind.dm:382). True when the ghost is on that turf after it.
+    private static async DmTask<bool> GhostMove(mob ghost, turf to, byte dir)
     {
         if (HAS_TRAIT(ghost, TRAIT_NO_TRANSFORM))
             return false;

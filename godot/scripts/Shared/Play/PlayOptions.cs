@@ -287,6 +287,26 @@ public enum PlayAction : byte
     /// keeps <see cref="SwapHand"/>).
     /// </summary>
     Point, // DEVIATION(DV722): tg points with Shift+middle-click only
+
+    /// <summary>
+    /// DEVIATION(DV918): the blob overmind's keys (tg has none): each presses one of the overmind's HUD buttons, as a click on it does
+    /// (<see cref="LiveHud.ButtonEntry"/>) [1 to 6, Q, E, R, H]. Live only while the own mob is the overmind, where they come before the body's keys
+    /// on the same key; for any other mob they do nothing (<see cref="KeyBindings.ActionOf"/>, <see cref="KeyBindings.SharesKeys"/>).
+    /// </summary>
+    BlobBlobbernaut,
+    BlobResource,
+    BlobFactory,
+    BlobNode,
+    BlobReadaptStrain,
+    BlobRelocateCore,
+    BlobJumpToCore,
+    BlobJumpToNode,
+
+    /// <summary>DV918: tg's Place Blob Core button, which is the jump-to-core button before the core is placed (<c>screen_objects/blob.dm:30</c>).</summary>
+    BlobPlaceCore,
+
+    /// <summary>DV918: the overmind's "Open Blob Information" action button (tg's <c>/datum/action/antag_info</c>): the blob's help window.</summary>
+    BlobHelp,
 }
 
 /// <summary>DV720: a named key layout the player can load in Settings. Default is the port's own, SS14-style keys (<see cref="KeyBindings.Defaults"/>).</summary>
@@ -412,6 +432,18 @@ public sealed class KeyBindings
         b.Set(PlayAction.ActionsMenu, "K");
         b.Set(PlayAction.Fullscreen, "F12");
         b.Set(PlayAction.QuickTransfer, "Ctrl_MouseLeft"); // slice 4B-2: on an inventory item under Tab; Pull keeps the same press elsewhere
+        // DEVIATION(DV918): the overmind's keys, on the body's keys it has no use for (SharesKeys); 1 to 6 go along the HUD's bottom row from
+        // the left (tg's screen_locs CENTER-3 to CENTER+2; the factory is on the left hand's box, CENTER-1 under DV212, the node on the right's)
+        b.Set(PlayAction.BlobBlobbernaut, "Key1");
+        b.Set(PlayAction.BlobResource, "Key2");
+        b.Set(PlayAction.BlobFactory, "Key3");
+        b.Set(PlayAction.BlobNode, "Key4");
+        b.Set(PlayAction.BlobReadaptStrain, "Key5");
+        b.Set(PlayAction.BlobRelocateCore, "Key6");
+        b.Set(PlayAction.BlobJumpToCore, "Q");
+        b.Set(PlayAction.BlobJumpToNode, "E");
+        b.Set(PlayAction.BlobPlaceCore, "R");
+        b.Set(PlayAction.BlobHelp, "H");
         return b;
     }
 
@@ -468,7 +500,8 @@ public sealed class KeyBindings
     /// slot key, of which only the server's mode is live (<see cref="SlotKeysLive"/>). Every other key serves one action.
     /// </summary>
     public static bool SharesKeys(PlayAction a, PlayAction b) => (a, b) is (PlayAction.Pull, PlayAction.QuickTransfer) or (PlayAction.QuickTransfer, PlayAction.Pull)
-        || IsHotbarKey(a) && SlotKeys.CellOf(b) > 0 || SlotKeys.CellOf(a) > 0 && IsHotbarKey(b);
+        || IsHotbarKey(a) && SlotKeys.CellOf(b) > 0 || SlotKeys.CellOf(a) > 0 && IsHotbarKey(b)
+        || IsBlob(a) && IsBodyOnly(b) || IsBlob(b) && IsBodyOnly(a); // DV918: the overmind's keys and the body's never act for the same mob
 
     // one of the belt hotbar's ten keys
     private static bool IsHotbarKey(PlayAction action) => action is >= PlayAction.Hotbar1 and <= PlayAction.Hotbar10;
@@ -483,15 +516,23 @@ public sealed class KeyBindings
     // an action a press may find now: not the other mode's inventory keys
     private bool Live(PlayAction action) => SlotKeysLive ? !IsHotbarKey(action) : SlotKeys.CellOf(action) == 0;
 
-    /// <summary>The first live action (<see cref="SlotKeysLive"/>) <paramref name="key"/> is bound to, or null.</summary>
-    public PlayAction? LiveActionOf(string key)
+    /// <summary>
+    /// The first live action (<see cref="SlotKeysLive"/>) <paramref name="key"/> is bound to, or null. DV918: the blob keys (<see cref="IsBlob"/>) only
+    /// for the <paramref name="overmind"/>, and then before any other action on the same key; for any other mob they are not there.
+    /// </summary>
+    public PlayAction? LiveActionOf(string key, bool overmind = false)
     {
+        PlayAction? other = null;
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
         {
-            if (Live(action) && _keys[action].Contains(key))
+            if (!Live(action) || !_keys[action].Contains(key))
+                continue;
+            if (IsBlob(action) == overmind)
                 return action;
+            if (!IsBlob(action))
+                other ??= action;
         }
-        return null;
+        return other;
     }
 
     /// <summary>Whether <paramref name="key"/> is free for <paramref name="action"/>: no action holds it but those that share keys with it (<see cref="SharesKeys"/>).</summary>
@@ -504,6 +545,22 @@ public sealed class KeyBindings
         }
         return true;
     }
+
+    /// <summary>DEVIATION(DV918): the blob overmind's keys, live only while the own mob is the overmind (<see cref="ActionOf"/>).</summary>
+    public static bool IsBlob(PlayAction action) => action is >= PlayAction.BlobBlobbernaut and <= PlayAction.BlobHelp;
+
+    /// <summary>
+    /// DV918: the keys that act only through a body (its hands, items, slots, the belt bar, pulling, lying down, resisting, combat mode, walking): tg's
+    /// overmind (<c>/mob/eye/blob</c>) has none of it, so a blob key may share their keys. Every other key stays live for the overmind (moving, the
+    /// clicks, Ctrl and Alt clicks, cursor mode, speech, the windows, the camera and function keys, the action buttons), so a blob key on it clashes.
+    /// </summary>
+    public static bool IsBodyOnly(PlayAction action) => action is PlayAction.Rest or PlayAction.ToggleMoveIntent or PlayAction.ToggleCombatMode
+        or PlayAction.DropItem or PlayAction.ThrowMode or PlayAction.SwapHand or PlayAction.ActivateInHand or PlayAction.QuickEquip or PlayAction.HoldThrow
+        or PlayAction.StopPulling or PlayAction.Resist or PlayAction.CraftingMenu or PlayAction.ViewPetCommands or PlayAction.Inventory
+        or (>= PlayAction.Hotbar1 and <= PlayAction.Hotbar10) or PlayAction.QuickTransfer or PlayAction.WorldInteract or PlayAction.AltUseInHand
+        or PlayAction.QuickEquipBag or PlayAction.QuickEquipBelt or PlayAction.QuickEquipLeftPocket or PlayAction.QuickEquipRightPocket
+        or PlayAction.QuickEquipSuitStorage or PlayAction.OpenBackpack or PlayAction.OpenBelt or PlayAction.MovePulled
+        or (>= PlayAction.SlotSuitStorage and <= PlayAction.SlotRightPocket); // section 10: the bottom slot keys click a body's slots
 
     /// <summary>Sets the keys of <paramref name="action"/> and takes each of them from any other action that had it (a key serves one action).</summary>
     public void Claim(PlayAction action, params string[] keys)
@@ -521,31 +578,49 @@ public sealed class KeyBindings
 
     /// <summary>
     /// Makes <paramref name="key"/> the only key of <paramref name="action"/>, and takes it from any other action that had it.
-    /// Returns the action that lost it, or null.
+    /// Returns every action that lost it, in the list's order (DV918: a key a blob key shares with a body key can unbind both), or none.
     /// </summary>
-    public PlayAction? Bind(PlayAction action, string key)
+    public IReadOnlyList<PlayAction> Bind(PlayAction action, string key)
     {
         if (!IsValidKeyName(key))
             throw new ArgumentException("not a key name: " + key, nameof(key));
-        PlayAction? displaced = null;
+        var displaced = new List<PlayAction>();
         foreach (PlayAction other in Enum.GetValues<PlayAction>())
         {
             if (other != action && !SharesKeys(action, other) && _keys[other].Remove(key))
-                displaced = other;
+                displaced.Add(other);
         }
         _keys[action] = new List<string> { key };
         return displaced;
     }
 
-    /// <summary>The first action <paramref name="key"/> is bound to, or null.</summary>
-    public PlayAction? ActionOf(string key)
+    /// <summary>What the Keybindings page says after <see cref="Bind"/> put <paramref name="key"/> on <paramref name="action"/>: each action it unbound by name.</summary>
+    public static string BoundMessage(string key, PlayAction action, IReadOnlyList<PlayAction> displaced)
     {
+        if (displaced == null || displaced.Count == 0)
+            return $"{key} bound.";
+        List<string> names = displaced.Select(a => $"'{TitleOf(a)}'").ToList();
+        string list = names.Count == 1 ? names[0] : string.Join(", ", names.Take(names.Count - 1)) + " and " + names[^1];
+        return $"{key} now does '{TitleOf(action)}'; {list} {(names.Count == 1 ? "is" : "are")} unbound.";
+    }
+
+    /// <summary>
+    /// The first action <paramref name="key"/> is bound to, or null. DV918: the blob keys (<see cref="IsBlob"/>) only for the
+    /// <paramref name="overmind"/>, and then before any other action on the same key; for any other mob they are not there.
+    /// </summary>
+    public PlayAction? ActionOf(string key, bool overmind = false)
+    {
+        PlayAction? other = null;
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
         {
-            if (_keys[action].Contains(key))
+            if (!_keys[action].Contains(key))
+                continue;
+            if (IsBlob(action) == overmind)
                 return action;
+            if (!IsBlob(action))
+                other ??= action;
         }
-        return null;
+        return other;
     }
 
     /// <summary>
@@ -557,22 +632,23 @@ public sealed class KeyBindings
     /// <summary>
     /// <see cref="ActionOfPress"/> with the modifiers that are part of the binding it matched (<c>Shift_MouseLeft</c>: Shift); a modifier held and
     /// not among them is one held on top of the binding (ui-overhaul.md section 5, <see cref="ModifiedClick"/>). Slice 4E: with Alt held a binding
-    /// with Alt is looked for first (<c>Alt_E</c>, with Shift and Ctrl as held, then alone), then the press as without Alt.
+    /// with Alt is looked for first (<c>Alt_E</c>, with Shift and Ctrl as held, then alone), then the press as without Alt. DV918: the blob keys only
+    /// for the <paramref name="overmind"/> (<see cref="ActionOf"/>).
     /// </summary>
-    public (PlayAction? Action, bool Shift, bool Ctrl) MatchPress(string key, bool shift, bool ctrl = false, bool alt = false)
+    public (PlayAction? Action, bool Shift, bool Ctrl) MatchPress(string key, bool shift, bool ctrl = false, bool alt = false, bool overmind = false)
     {
         (bool Shift, bool Ctrl)[] tries = shift && ctrl ? new[] { (true, true), (false, true), (true, false), (false, false) } : new[] { (shift, ctrl), (false, false) };
         if (alt && key != "Alt")
         {
             foreach ((bool s, bool c) in tries)
             {
-                if (LiveActionOf(NameOf(key, s, c, alt: true)) is PlayAction action)
+                if (LiveActionOf(NameOf(key, s, c, alt: true), overmind) is PlayAction action)
                     return (action, s && key != "Shift", c && key != "Ctrl");
             }
         }
         foreach ((bool s, bool c) in tries)
         {
-            if (LiveActionOf(NameOf(key, s, c)) is PlayAction action)
+            if (LiveActionOf(NameOf(key, s, c), overmind) is PlayAction action)
                 return (action, s && key != "Shift", c && key != "Ctrl");
         }
         return (null, false, false);
@@ -771,6 +847,16 @@ public sealed class KeyBindings
         PlayAction.Whisper => "Whisper",
         PlayAction.MovePulled => "Move what you pull onto the tile at the crosshair",
         PlayAction.ActionsMenu => "Actions menu",
+        PlayAction.BlobNode => "Node blob",
+        PlayAction.BlobFactory => "Factory blob",
+        PlayAction.BlobResource => "Resource blob",
+        PlayAction.BlobBlobbernaut => "Blobbernaut",
+        PlayAction.BlobReadaptStrain => "Readapt strain",
+        PlayAction.BlobRelocateCore => "Relocate core",
+        PlayAction.BlobJumpToCore => "Jump to core",
+        PlayAction.BlobJumpToNode => "Jump to node",
+        PlayAction.BlobPlaceCore => "Place blob core",
+        PlayAction.BlobHelp => "Blob help (the blob's information window)",
         _ => action.ToString(),
     };
 
@@ -1313,13 +1399,13 @@ public sealed class PlayOptions
     public const float MaxFov = 110f;
 
     /// <summary>
-    /// The options file's version (<c>options_version</c>): 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
+    /// The options file's version (<c>options_version</c>): 9 since DV918's blob keys, 8 since the bottom slots' keys, 7 since the actions menu's keys (6 since slice 4E's keys, 5 since DV422, 4 since D315's
     /// minimap size, 3 since D157, 2 since D137). A file without it (or older) that still has a default that was changed since gets the new one: the
     /// eye height of D120 (1.2 m) or D137 (1.5 m) becomes D157's 1.3 m, the dev menu on F8 moves to the | key, the minimap's first size (100 per cent)
     /// becomes 200, quick equip on E moves to R and the action buttons on the plain digits to Shift and the digits (<see cref="UpgradeTo6"/>), the
-    /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>).
+    /// scoreboard on K moves to Caps Lock and K opens the actions menu, and V and Shift+V no longer open the backpack and the belt (<see cref="UpgradeTo7"/>), and the slot keys take the belt hotbar's keys (<see cref="UpgradeTo8"/>), and the blob keys get their defaults where nothing they clash with holds them (<see cref="UpgradeTo9"/>).
     /// </summary>
-    public const int FileVersion = 8;
+    public const int FileVersion = 9;
 
     /// <summary>The version the file was read with (<see cref="FileVersion"/> when new).</summary>
     public int ReadVersion { get; private set; } = FileVersion;
@@ -1383,7 +1469,20 @@ public sealed class PlayOptions
             UpgradeTo7();
         if (ReadVersion < 8)
             UpgradeTo8();
+        if (ReadVersion < 9)
+            UpgradeTo9();
         ReadVersion = FileVersion;
+    }
+
+    // DV918: a file from before the blob keys names none of them, and its lines took from them the keys of the actions they do not share keys with
+    // (a file before version 6 has the action buttons on the digits, which UpgradeTo6 moves away again): each blob key gets back those of its default
+    // keys that no action it clashes with holds now (pull on H keeps H).
+    private void UpgradeTo9()
+    {
+        KeyBindings defaults = KeyBindings.Defaults();
+        PlayAction[] all = Enum.GetValues<PlayAction>();
+        foreach (PlayAction blob in all.Where(KeyBindings.IsBlob))
+            Bindings.Set(blob, defaults.KeysOf(blob).Where(key => !all.Any(other => other != blob && !KeyBindings.SharesKeys(blob, other) && Bindings.Has(other, key))).ToArray());
     }
 
     // ui-overhaul.md section 15: the scoreboard moves from K to Caps Lock when the file kept the old default and Caps Lock is free, and K then opens

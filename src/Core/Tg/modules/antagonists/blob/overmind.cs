@@ -9,10 +9,10 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file but the overmind's speech (say and blob_talk, the blob telepathy: rows of docs/ai/specs/live-partial.txt): the
-// blob's global lists, the overmind's start (its strain, the shuttle held by the hostile environment, the processing), its
-// placement timers, the biohazard alert with the status displays and the Tombstone, critical mass, victory and defeat, its points
-// and core health, examine, the status tab, and its eye's movement rule. The var blocks are generated (D111).
+// The whole file but create_spore (the blob's minions, B5: a row of docs/ai/specs/live-partial.txt): the blob's global lists, the
+// overmind's start (its strain, the shuttle held by the hostile environment, the processing), its placement timers, the biohazard
+// alert with the status displays and the Tombstone, critical mass, victory and defeat, its points and core health, its speech (the
+// blob telepathy, the blob B3), examine, the status tab, and its eye's movement rule. The var blocks are generated (D111).
 
 //Few global vars to track the blob
 public partial class datum_controller_global_vars
@@ -450,6 +450,43 @@ public partial class mob_eye_blob : mob_eye
         // DEVIATION(DV927): an overmind with no player has no HUD, so the power readout is skipped instead of raising.
         if (hud_used?.screen_objects?[HUD_BLOB_POWER_DISPLAY] is atom_movable_screen power_screen)
             power_screen.maptext = MAPTEXT(Dm.text("<div align='center' valign='middle' style='position:relative; top:0px; left:6px'><font color='#e36600'>[]</font></div>", round(blob_points)));
+    }
+
+    // tg: code/modules/antagonists/blob/overmind.dm:324
+    public override async DmTask<object> say(object message = null, object bubble_type = null, DmList spans = null, float? sanitize = null, object language = null, float? ignore_spam = null, object forced = null, float? filterproof = null, float? message_range = null, datum_saymode saymode = null, DmList message_mods = null)
+    {
+        if (!Dm.truthy(message))
+            return null;
+
+        if (client != null)
+        {
+            // tg: :340-342  if(client.prefs.muted & MUTE_IC): the admin mutes are M10's admin tools; nobody is muted
+            if (!(Dm.truthy(ignore_spam) || Dm.truthy(forced)) && Dm.truthy(client.handle_spam_prevention(message, MUTE_IC)))
+                return null;
+        }
+
+        if (Dm.truthy(stat))
+            return null;
+
+        await blob_talk(message);
+        return null;
+    }
+
+    // tg: code/modules/antagonists/blob/overmind.dm:352
+    public virtual async DmTask blob_talk(object message = null)
+    {
+        message = trim(copytext_char(GlobalProcs.sanitize(message), 1, MAX_MESSAGE_LEN));
+
+        if (!Dm.truthy(message))
+            return;
+
+        DmList message_mods = Dm.list();
+        object adjusted_message = check_for_custom_say_emote(message, message_mods);
+        log_sayverb_talk(message, message_mods, tag: "blob hivemind telepathy");
+        object messagepart = generate_messagepart(adjusted_message, message_mods: message_mods);
+        string rendered = span_big(span_blob(I18n.T("<b>\\[Blob Telepathy\\] [](<font color=\"[]\">[]</font>)</b> []", name, blobstrain.color, blobstrain.name, messagepart)));
+        relay_to_list_and_observers(rendered, GLOB.blob_telepathy_mobs, this, MESSAGE_TYPE_RADIO);
+        await DmTask.CompletedTask;
     }
 
     // tg: code/modules/antagonists/blob/overmind.dm:366

@@ -85,6 +85,7 @@ public partial class GameScene : Node3D
     private bool _cameraEye; // DV382: the mob the camera looked from last frame was a camera eye (seen from a ghost's orbit)
     private CameraMode _modeBeforeObserving;
     private bool _freeLookBeforeObserving;
+    private RenderPose _ownPose; // DV917: the own mob's drawn pose this frame (the overmind's eye is not predicted: it aims from here)
     private bool _wasGhost; // DV68: the own mob was a ghost last frame (its camera starts in the orbit, and goes back to the eye in the body)
 
     // The third-person camera stops short of a wall or a closed airlock (the replica's opaque cells, from the floor to the wall's top) on the own level.
@@ -654,7 +655,7 @@ public partial class GameScene : Node3D
         // D160 (the owner, 2026-10-19): a ghost is seen in the third person's free look by default (the camera turns around the ghost, the
         // ghost flies the way the keys point from the camera), the view key switching it to the first person and back; back in the body the
         // view is the eye again. A ghost's orbit looks down through the station, its ceilings off.
-        bool ghost = _session.Ghosting;
+        bool ghost = _session.Ghosting || _session.Overmind; // DV917: the overmind's eye is seen as a ghost is
         if (ghost != _wasGhost)
         {
             _wasGhost = ghost;
@@ -709,6 +710,7 @@ public partial class GameScene : Node3D
         {
             hasOwn = true;
             _ownSeen = true;
+            _ownPose = pose;
             // D239: on a table or a crate he climbed the eye rises with the body (EntityLayer's StandOn), standing only, and stays under the
             // ceiling by the margin the highest eye setting keeps (DV154)
             // DEVIATION(DV370): on the stairs the eye rises with the flight, to the level above at its far edge
@@ -1073,7 +1075,7 @@ public partial class GameScene : Node3D
         // ui-overhaul.md section 5, a press does one thing: Ctrl+Q throws and does not also drop (the pair's action first, else the key's), and
         // Ctrl alone (down a level) waits for its release with nothing else pressed, and does nothing while a text field has the keyboard (ModifierTap)
         string name = key.PhysicalKeycode.ToString();
-        (PlayAction? pressed, bool ownShift, bool ownCtrl) = _options.Bindings.MatchPress(name, key.ShiftPressed, key.CtrlPressed, key.AltPressed);
+        (PlayAction? pressed, bool ownShift, bool ownCtrl) = _options.Bindings.MatchPress(name, key.ShiftPressed, key.CtrlPressed, key.AltPressed, _session?.Overmind == true); // DV918: the blob keys for the overmind
         PlayAction? action = pressed;
         // a key bound to Pull or Examine: only a modifier held on top of its binding goes with tg's click (KeyBindings.ModifiedClick)
         (_pressExtraShift, _pressExtraCtrl) = (key.ShiftPressed && !ownShift, key.CtrlPressed && !ownCtrl);

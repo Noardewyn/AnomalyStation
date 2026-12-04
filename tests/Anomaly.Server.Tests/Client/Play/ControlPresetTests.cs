@@ -68,10 +68,10 @@ public class ControlPresetTests
         Assert.Equal(new[] { "Alt_E" }, classic.KeysOf(PlayAction.AltInteract));
         Assert.Equal(new[] { "Shift_E" }, classic.KeysOf(PlayAction.QuickEquipBelt));
         Assert.Equal(new[] { "Ctrl_MouseLeft" }, classic.KeysOf(PlayAction.QuickTransfer));
-        var seen = new HashSet<string>();
+        var seen = new Dictionary<string, PlayAction>();
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
             foreach (string key in classic.KeysOf(action))
-                Assert.True(seen.Add(key) || KeyBindings.SharesKeys(action, classic.ActionOf(key).Value), key + " is bound twice");
+                Assert.True(seen.TryAdd(key, action) || KeyBindings.SharesKeys(seen[key], action), key + " is bound twice"); // DV918: a blob key may share a body key
         Assert.Equal(PlayAction.Examine, classic.ActionOfPress("V", shift: false));
         Assert.Equal(PlayAction.PrimaryClick, classic.ActionOfPress("MouseLeft", shift: true)); // Shift held to run still clicks
     }
@@ -83,7 +83,7 @@ public class ControlPresetTests
         KeyBindings keys = KeyBindings.Defaults();
         Assert.Empty(keys.KeysOf(PlayAction.Point));
         Assert.Equal(PlayAction.MiddleClick, keys.ActionOf("MouseMiddle"));
-        Assert.Equal(PlayAction.MiddleClick, keys.Bind(PlayAction.Point, "MouseMiddle"));
+        Assert.Equal(new[] { PlayAction.MiddleClick }, keys.Bind(PlayAction.Point, "MouseMiddle"));
         Assert.Equal(PlayAction.Point, keys.ActionOf("MouseMiddle"));
         Assert.Equal(new[] { "X" }, keys.KeysOf(PlayAction.SwapHand));
         Assert.Equal("point", KeyBindings.IdOf(PlayAction.Point));

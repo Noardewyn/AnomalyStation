@@ -118,6 +118,16 @@ public sealed class PlaySession
     public bool Ghosting => _feed.Phase == FeedPhase.Playing && Prediction.Active
         && _replica.TryGet(_feed.OwnEntity, out ReplicaEntity own) && own.TypePath != null && own.TypePath.StartsWith(GhostType, StringComparison.Ordinal);
 
+    /// <summary>
+    /// DV917: the own mob is the blob's overmind, whose eye the server flies (it is not predicted): seen as a ghost is (<see cref="ObserverVision.IsOvermind"/>),
+    /// it aims and clicks from where the replica draws it.
+    /// </summary>
+    public bool Overmind => _feed.Phase == FeedPhase.Playing && Prediction.Active
+        && _replica.TryGet(_feed.OwnEntity, out ReplicaEntity own) && ObserverVision.IsOvermind(own.TypePath);
+
+    /// <summary>Whether the player aims and clicks from the own mob: its capsule is predicted, or it is the overmind's eye the server flies (DV917).</summary>
+    public bool Aiming => Predicting || Overmind;
+
     /// <summary>tg's observer, the ghost (D151).</summary>
     public const string GhostType = "/mob/dead/observer";
 

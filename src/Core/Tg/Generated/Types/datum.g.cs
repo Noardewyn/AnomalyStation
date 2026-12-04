@@ -2517,9 +2517,9 @@ public partial class datum_hud_larva
     }
 }
 
-// tg: code/_onclick/hud/blob_overmind.dm:1
-[DmPath("/datum/hud/blob_overmind"), DmGeneratedOnly, DmInert]
-public partial class datum_hud_blob_overmind : datum_hud { }
+// tg: code/_onclick/hud/blob_overmind.dm:1 (the var block of a hand-written class)
+[DmPath("/datum/hud/blob_overmind")]
+public partial class datum_hud_blob_overmind { }
 
 // tg: code/_onclick/hud/generic_dextrous.dm:3 (the var block of a hand-written class)
 [DmPath("/datum/hud/dextrous")]
@@ -3599,9 +3599,9 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_nukies_clown
     }
 }
 
-// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:397
-[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/blob"), DmGeneratedOnly, DmInert]
-public partial class datum_dynamic_ruleset_midround_from_ghosts_blob : datum_dynamic_ruleset_midround_from_ghosts
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:397 (the var block of a hand-written class)
+[DmPath("/datum/dynamic_ruleset/midround/from_ghosts/blob")]
+public partial class datum_dynamic_ruleset_midround_from_ghosts_blob
 {
     public float starting_points = 60; // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:415
 

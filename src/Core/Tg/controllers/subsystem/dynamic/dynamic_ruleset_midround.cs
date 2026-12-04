@@ -11,8 +11,8 @@ namespace Anomaly.Core.Tg;
 
 // PARTIAL (syndicate package A3, D316): the midround base, the from-ghosts and from-living bases, the midround traitor and mass traitors;
 // syndicate N1c: the from-ghosts base's poll of the ghosts (SSpolling, since X2) and the nuclear operatives; N3: the clown operatives;
-// gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation. Inert (DV346, never
-// picked): spiders, pirates, the wizard, the blob, the blood worms, the nightmare, the space dragon, the abductors, the space
+// gaps K1: the space changelings and the mass space changelings; gaps X5: the xenomorphs' alien infestation; the blob B3: the blob.
+// Inert (DV346, never picked): spiders, pirates, the wizard, the blood worms, the nightmare, the space dragon, the abductors, the space
 // ninja, the revenant, the paradox clone, the voidwalker, the fugitives, the morph, the slaughter demon, the
 // malfunctioning AI, the blob infection and the obsessed.
 
@@ -60,7 +60,7 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts : datum_dynamic_
     // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:236
     public override async DmTask prepare_for_role(datum_mind candidate = null)
     {
-        mob_living body = create_ruleset_body() as mob_living;
+        mob body = create_ruleset_body() as mob; // tg types it /mob/living, but DM does not check: the blob's body is its overmind, a /mob/eye
         if (body == null)
             return;
         await candidate.transfer_to(body, force_key_move: TRUE); // yoinks the candidate's client
@@ -324,6 +324,43 @@ public partial class datum_dynamic_ruleset_midround_from_ghosts_space_changeling
     public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
     {
         await generate_changeling_meteor(candidate);
+    }
+}
+
+// tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:396  (the blob B3)
+public partial class datum_dynamic_ruleset_midround_from_ghosts_blob : datum_dynamic_ruleset_midround_from_ghosts
+{
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:417
+    public override object create_ruleset_body()
+    {
+        return Dm.@new<mob_eye_blob>(get_blobspawn(), starting_points);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:420
+    public override async DmTask assign_role(datum_mind candidate = null, params object[] __extra)
+    {
+        return; // everything is handled by blob new()
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:423
+    public virtual object get_blobspawn()
+    {
+        if (!Dm.truthy(length(GLOB.blobstart)))
+        {
+            obj_effect_landmark_observer_start @default = Dm.locate<obj_effect_landmark_observer_start>(GLOB.landmarks_list);
+            return get_turf(@default);
+        }
+
+        return pick(GLOB.blobstart);
+    }
+
+    // tg: code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:430
+    public override async DmTask false_alarm()
+    {
+        priority_announce(I18n.T("Confirmed outbreak of level 5 biohazard aboard []. All personnel must contain the outbreak.", station_name()), I18n.T("Biohazard Alert"), ANNOUNCER_OUTBREAK5);
+
+        // Set status displays to biohazard alert even for false alarm
+        send_status_display_biohazard_alert();
     }
 }
 

@@ -1269,7 +1269,7 @@ proc	/	reject_bad_chattext	code/__HELPERS/text.dm:1166	text,max_length	yes	full	
 proc	/	reject_bad_name	code/__HELPERS/text.dm:161	t_in,allow_numbers,max_length,ascii_only,strict,cap_after_symbols,cap_at_start	yes	full	global
 proc	/	reject_bad_text	code/__HELPERS/text.dm:91	text,max_length,ascii_only	yes	full	global
 proc	/	relay_msg_admins	code/modules/admin/admin.dm:9	msg	yes	full	global
-proc	/	relay_to_list_and_observers	code/__HELPERS/chat.dm:96	message,mob_list,source,message_type	no	-	global
+proc	/	relay_to_list_and_observers	code/__HELPERS/chat.dm:96	message,mob_list,source,message_type	yes	full	global
 proc	/	relay_visual_emote_to_ai_runechat	code/datums/emotes.dm:497	user,msg	yes	full	global
 proc	/	remove_clunky_diagonals	code/__HELPERS/paths/path.dm:154	path,pass_info,simulated_only,avoid	yes	full	global
 proc	/	remove_diagonals	code/__HELPERS/paths/path.dm:182	path,pass_info,simulated_only,avoid	yes	full	global
@@ -1375,7 +1375,7 @@ proc	/	send_status_display_lockdown_alert	code/game/machinery/status_display.dm:
 proc	/	send_status_display_radiation_alert	code/game/machinery/status_display.dm:1238		yes	full	global
 proc	/	send_supply_pod_to_area	code/modules/cargo/packs/_packs.dm:107	contents,area_type,pod_type	yes	full	global
 proc	/	send_tip_of_the_round	code/__HELPERS/game.dm:328	target,selected_tip,source	yes	full	global
-proc	/	send_to_observers	code/__HELPERS/chat.dm:86	message,source,message_type	no	-	global
+proc	/	send_to_observers	code/__HELPERS/chat.dm:86	message,source,message_type	yes	full	global
 proc	/	send_to_playing_players	code/__HELPERS/game.dm:191	thing	yes	full	global
 proc	/	serialize_antag_name	code/modules/client/preferences/middleware/antags.dm:193	antag_name	yes	full	global
 proc	/	server_timestamp	code/__HELPERS/time.dm:2	format,show_ds,ic_time,twelve_hour_clock	yes	full	global
@@ -8625,8 +8625,8 @@ type	/datum/hud/alien	/datum/hud	code/_onclick/hud/alien.dm:2	live	datum_hud_ali
 proc	/datum/hud/alien	initialize_screen_objects	code/_onclick/hud/alien.dm:4		yes	full	proc
 type	/datum/hud/larva	/datum/hud	code/_onclick/hud/alien_larva.dm:2	live	datum_hud_larva	1	0
 proc	/datum/hud/larva	initialize_screen_objects	code/_onclick/hud/alien_larva.dm:4		yes	full	proc
-type	/datum/hud/blob_overmind	/datum/hud	code/_onclick/hud/blob_overmind.dm:1	inert	datum_hud_blob_overmind	0	0
-proc	/datum/hud/blob_overmind	initialize_screen_objects	code/_onclick/hud/blob_overmind.dm:1		no	-	proc
+type	/datum/hud/blob_overmind	/datum/hud	code/_onclick/hud/blob_overmind.dm:1	live	datum_hud_blob_overmind	1	0
+proc	/datum/hud/blob_overmind	initialize_screen_objects	code/_onclick/hud/blob_overmind.dm:1		yes	full	proc
 type	/datum/hud/dextrous	/datum/hud	code/_onclick/hud/generic_dextrous.dm:3	live	datum_hud_dextrous	1	0
 proc	/datum/hud/dextrous	initialize_screen_objects	code/_onclick/hud/generic_dextrous.dm:8		yes	full	proc
 type	/datum/hud/dextrous/drone	/datum/hud/dextrous	code/_onclick/hud/drones.dm:2	live	datum_hud_dextrous_drone	0	0
@@ -9579,11 +9579,11 @@ proc	/datum/dynamic_ruleset/midround/from_ghosts/nukies	assign_role	code/control
 proc	/datum/dynamic_ruleset/midround/from_ghosts/nukies	round_result	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:344		yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/nukies/clown	/datum/dynamic_ruleset/midround/from_ghosts/nukies	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:381	live	datum_dynamic_ruleset_midround_from_ghosts_nukies_clown	1	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/nukies/clown	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:390	candidate,nuke_team,most_experienced	yes	full	proc
-type	/datum/dynamic_ruleset/midround/from_ghosts/blob	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:397	inert	datum_dynamic_ruleset_midround_from_ghosts_blob	0	0
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blob	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:417		no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blob	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:420	candidate	no	-	proc
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blob	get_blobspawn	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:423		no	-	proc root
-proc	/datum/dynamic_ruleset/midround/from_ghosts/blob	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:430		no	-	proc
+type	/datum/dynamic_ruleset/midround/from_ghosts/blob	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:397	live	datum_dynamic_ruleset_midround_from_ghosts_blob	1	0
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blob	create_ruleset_body	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:417		yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blob	assign_role	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:420	candidate	yes	full	proc
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blob	get_blobspawn	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:423		yes	full	proc root
+proc	/datum/dynamic_ruleset/midround/from_ghosts/blob	false_alarm	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:430		yes	full	proc
 type	/datum/dynamic_ruleset/midround/from_ghosts/xenomorph	/datum/dynamic_ruleset/midround/from_ghosts	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:437	live	datum_dynamic_ruleset_midround_from_ghosts_xenomorph	1	0
 proc	/datum/dynamic_ruleset/midround/from_ghosts/xenomorph	New	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:456	dynamic_config	yes	full	proc
 proc	/datum/dynamic_ruleset/midround/from_ghosts/xenomorph	can_be_selected	code/controllers/subsystem/dynamic/dynamic_ruleset_midround.dm:460		yes	full	proc
@@ -50435,33 +50435,33 @@ type	/atom/movable/screen/alien/leap	/atom/movable/screen/alien	code/_onclick/hu
 proc	/atom/movable/screen/alien/leap	Click	code/_onclick/hud/screen_objects/alien.dm:9		yes	full	proc
 type	/atom/movable/screen/alien/plasma_display	/atom/movable/screen/alien	code/_onclick/hud/screen_objects/alien.dm:16	live	atom_movable_screen_alien_plasma_display	0	0
 type	/atom/movable/screen/alien/alien_queen_finder	/atom/movable/screen/alien	code/_onclick/hud/screen_objects/alien.dm:21	live	atom_movable_screen_alien_alien_queen_finder	0	0
-type	/atom/movable/screen/blob	/atom/movable/screen	code/_onclick/hud/screen_objects/blob.dm:2	inert	atom_movable_screen_blob	0	0
-proc	/atom/movable/screen/blob	MouseEntered	code/_onclick/hud/screen_objects/blob.dm:5	location,control,params	no	-	proc
-proc	/atom/movable/screen/blob	MouseExited	code/_onclick/hud/screen_objects/blob.dm:9		no	-	proc
-type	/atom/movable/screen/blob/jump_to_node	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:13	inert	atom_movable_screen_blob_jump_to_node	0	0
-proc	/atom/movable/screen/blob/jump_to_node	Click	code/_onclick/hud/screen_objects/blob.dm:18		no	-	proc
-type	/atom/movable/screen/blob/jump_to_core	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:25	inert	atom_movable_screen_blob_jump_to_core	0	0
-proc	/atom/movable/screen/blob/jump_to_core	MouseEntered	code/_onclick/hud/screen_objects/blob.dm:30	location,control,params	no	-	proc
-proc	/atom/movable/screen/blob/jump_to_core	Click	code/_onclick/hud/screen_objects/blob.dm:41		no	-	proc
-type	/atom/movable/screen/blob/blobbernaut	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:51	inert	atom_movable_screen_blob_blobbernaut	0	0
-proc	/atom/movable/screen/blob/blobbernaut	Initialize	code/_onclick/hud/screen_objects/blob.dm:56	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/blob/blobbernaut	Click	code/_onclick/hud/screen_objects/blob.dm:61		no	-	proc
-type	/atom/movable/screen/blob/resource_blob	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:69	inert	atom_movable_screen_blob_resource_blob	0	0
-proc	/atom/movable/screen/blob/resource_blob	Initialize	code/_onclick/hud/screen_objects/blob.dm:74	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/blob/resource_blob	Click	code/_onclick/hud/screen_objects/blob.dm:79		no	-	proc
-type	/atom/movable/screen/blob/node_blob	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:87	inert	atom_movable_screen_blob_node_blob	0	0
-proc	/atom/movable/screen/blob/node_blob	Initialize	code/_onclick/hud/screen_objects/blob.dm:91	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/blob/node_blob	Click	code/_onclick/hud/screen_objects/blob.dm:96		no	-	proc
-type	/atom/movable/screen/blob/factory_blob	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:104	inert	atom_movable_screen_blob_factory_blob	0	0
-proc	/atom/movable/screen/blob/factory_blob	Initialize	code/_onclick/hud/screen_objects/blob.dm:108	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/blob/factory_blob	Click	code/_onclick/hud/screen_objects/blob.dm:113		no	-	proc
-type	/atom/movable/screen/blob/readapt_strain	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:121	inert	atom_movable_screen_blob_readapt_strain	0	0
-proc	/atom/movable/screen/blob/readapt_strain	MouseEntered	code/_onclick/hud/screen_objects/blob.dm:126	location,control,params	no	-	proc
-proc	/atom/movable/screen/blob/readapt_strain	Click	code/_onclick/hud/screen_objects/blob.dm:137		no	-	proc
-type	/atom/movable/screen/blob/relocate_core	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:144	inert	atom_movable_screen_blob_relocate_core	0	0
-proc	/atom/movable/screen/blob/relocate_core	Initialize	code/_onclick/hud/screen_objects/blob.dm:149	mapload,hud_owner	no	-	proc
-proc	/atom/movable/screen/blob/relocate_core	Click	code/_onclick/hud/screen_objects/blob.dm:154		no	-	proc
-type	/atom/movable/screen/blob/blob_power	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:160	inert	atom_movable_screen_blob_blob_power	0	0
+type	/atom/movable/screen/blob	/atom/movable/screen	code/_onclick/hud/screen_objects/blob.dm:2	live	atom_movable_screen_blob	1	0
+proc	/atom/movable/screen/blob	MouseEntered	code/_onclick/hud/screen_objects/blob.dm:5	location,control,params	yes	full	proc
+proc	/atom/movable/screen/blob	MouseExited	code/_onclick/hud/screen_objects/blob.dm:9		yes	full	proc
+type	/atom/movable/screen/blob/jump_to_node	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:13	live	atom_movable_screen_blob_jump_to_node	1	0
+proc	/atom/movable/screen/blob/jump_to_node	Click	code/_onclick/hud/screen_objects/blob.dm:18		yes	full	proc
+type	/atom/movable/screen/blob/jump_to_core	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:25	live	atom_movable_screen_blob_jump_to_core	1	0
+proc	/atom/movable/screen/blob/jump_to_core	MouseEntered	code/_onclick/hud/screen_objects/blob.dm:30	location,control,params	yes	full	proc
+proc	/atom/movable/screen/blob/jump_to_core	Click	code/_onclick/hud/screen_objects/blob.dm:41		yes	full	proc
+type	/atom/movable/screen/blob/blobbernaut	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:51	live	atom_movable_screen_blob_blobbernaut	1	0
+proc	/atom/movable/screen/blob/blobbernaut	Initialize	code/_onclick/hud/screen_objects/blob.dm:56	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/blob/blobbernaut	Click	code/_onclick/hud/screen_objects/blob.dm:61		yes	full	proc
+type	/atom/movable/screen/blob/resource_blob	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:69	live	atom_movable_screen_blob_resource_blob	1	0
+proc	/atom/movable/screen/blob/resource_blob	Initialize	code/_onclick/hud/screen_objects/blob.dm:74	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/blob/resource_blob	Click	code/_onclick/hud/screen_objects/blob.dm:79		yes	full	proc
+type	/atom/movable/screen/blob/node_blob	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:87	live	atom_movable_screen_blob_node_blob	1	0
+proc	/atom/movable/screen/blob/node_blob	Initialize	code/_onclick/hud/screen_objects/blob.dm:91	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/blob/node_blob	Click	code/_onclick/hud/screen_objects/blob.dm:96		yes	full	proc
+type	/atom/movable/screen/blob/factory_blob	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:104	live	atom_movable_screen_blob_factory_blob	1	0
+proc	/atom/movable/screen/blob/factory_blob	Initialize	code/_onclick/hud/screen_objects/blob.dm:108	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/blob/factory_blob	Click	code/_onclick/hud/screen_objects/blob.dm:113		yes	full	proc
+type	/atom/movable/screen/blob/readapt_strain	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:121	live	atom_movable_screen_blob_readapt_strain	1	0
+proc	/atom/movable/screen/blob/readapt_strain	MouseEntered	code/_onclick/hud/screen_objects/blob.dm:126	location,control,params	yes	full	proc
+proc	/atom/movable/screen/blob/readapt_strain	Click	code/_onclick/hud/screen_objects/blob.dm:137		yes	full	proc
+type	/atom/movable/screen/blob/relocate_core	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:144	live	atom_movable_screen_blob_relocate_core	1	0
+proc	/atom/movable/screen/blob/relocate_core	Initialize	code/_onclick/hud/screen_objects/blob.dm:149	mapload,hud_owner	yes	full	proc
+proc	/atom/movable/screen/blob/relocate_core	Click	code/_onclick/hud/screen_objects/blob.dm:154		yes	full	proc
+type	/atom/movable/screen/blob/blob_power	/atom/movable/screen/blob	code/_onclick/hud/screen_objects/blob.dm:160	live	atom_movable_screen_blob_blob_power	0	0
 type	/atom/movable/screen/credit	/atom/movable/screen	code/_onclick/hud/screen_objects/credits.dm:33	live	atom_movable_screen_credit	1	0
 proc	/atom/movable/screen/credit	Initialize	code/_onclick/hud/screen_objects/credits.dm:39	mapload,hud_owner,credited,P,I	yes	full	proc
 proc	/atom/movable/screen/credit	Destroy	code/_onclick/hud/screen_objects/credits.dm:57		yes	full	proc
@@ -56412,10 +56412,10 @@ proc	/mob/eye	can_z_move	code/modules/mob/eye/eye.dm:37	direction,start,destinat
 proc	/mob/eye	emote	code/modules/mob/eye/eye.dm:41	act,type_override,message,intentional,force_silence,forced	yes	full	proc
 proc	/mob/eye	update_sight	code/modules/mob/eye/eye.dm:46		yes	full	proc
 type	/mob/eye/blob	/mob/eye	code/modules/antagonists/blob/overmind.dm:17	live	mob_eye_blob	1	0
-proc	/mob/eye/blob	ClickOn	code/_onclick/overmind.dm:4	clicked_on,params	stub	not_translated	proc
-proc	/mob/eye/blob	MiddleClickOn	code/_onclick/overmind.dm:22	clicked_on	stub	not_translated	proc
-proc	/mob/eye/blob	CtrlClickOn	code/_onclick/overmind.dm:28	clicked_on	stub	not_translated	proc
-proc	/mob/eye/blob	blob_click_alt	code/_onclick/overmind.dm:33	clicked_on	stub	not_translated	proc root
+proc	/mob/eye/blob	ClickOn	code/_onclick/overmind.dm:4	clicked_on,params	yes	full	proc
+proc	/mob/eye/blob	MiddleClickOn	code/_onclick/overmind.dm:22	clicked_on	yes	full	proc
+proc	/mob/eye/blob	CtrlClickOn	code/_onclick/overmind.dm:28	clicked_on	yes	full	proc
+proc	/mob/eye/blob	blob_click_alt	code/_onclick/overmind.dm:33	clicked_on	yes	full	proc root
 proc	/mob/eye/blob	Initialize	code/modules/antagonists/blob/overmind.dm:67	mapload,starting_points	yes	full	proc
 proc	/mob/eye/blob	validate_location	code/modules/antagonists/blob/overmind.dm:88		yes	full	proc root
 proc	/mob/eye/blob	set_strain	code/modules/antagonists/blob/overmind.dm:110	new_strain	yes	full	proc root
@@ -56433,8 +56433,8 @@ proc	/mob/eye/blob	Login	code/modules/antagonists/blob/overmind.dm:293		yes	full
 proc	/mob/eye/blob	examine	code/modules/antagonists/blob/overmind.dm:304	user	yes	full	proc
 proc	/mob/eye/blob	update_health_hud	code/modules/antagonists/blob/overmind.dm:309	healthpercent	yes	full	proc
 proc	/mob/eye/blob	add_points	code/modules/antagonists/blob/overmind.dm:320	points	yes	full	proc root
-proc	/mob/eye/blob	say	code/modules/antagonists/blob/overmind.dm:324	message,bubble_type,spans,sanitize,language,ignore_spam,forced,filterproof,message_range,saymode,message_mods	stub	not_translated	proc
-proc	/mob/eye/blob	blob_talk	code/modules/antagonists/blob/overmind.dm:352	message	stub	not_translated	proc root
+proc	/mob/eye/blob	say	code/modules/antagonists/blob/overmind.dm:324	message,bubble_type,spans,sanitize,language,ignore_spam,forced,filterproof,message_range,saymode,message_mods	yes	full	proc
+proc	/mob/eye/blob	blob_talk	code/modules/antagonists/blob/overmind.dm:352	message	yes	full	proc root
 proc	/mob/eye/blob	blob_act	code/modules/antagonists/blob/overmind.dm:366	B	yes	full	proc
 proc	/mob/eye/blob	get_status_tab_items	code/modules/antagonists/blob/overmind.dm:369		yes	full	proc
 proc	/mob/eye/blob	Move	code/modules/antagonists/blob/overmind.dm:382	NewLoc,Dir	yes	full	proc

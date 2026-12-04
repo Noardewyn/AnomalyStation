@@ -1,4 +1,7 @@
 {
+  "/mob/eye/blob": {
+    "mode": "floor"
+  },
   "/obj/effect/decal/cleanable/ash": {
     "mode": "billboard",
     "scale": 0.9,

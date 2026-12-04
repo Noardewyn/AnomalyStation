@@ -945,7 +945,8 @@ public sealed partial class ServerHost
     {
         MotionState motion = default;
         MotionParams parameters = default;
-        bool has = s.OwnEntity != 0 && _locomotion.TryGetState(World, s.OwnEntity, out motion, out parameters);
+        // DV917: a capsule the server flies without the client's prediction (the blob's overmind) is no capsule of the private block
+        bool has = s.OwnEntity != 0 && _locomotion.TryGetState(World, s.OwnEntity, out motion, out parameters) && !_locomotion.ServerFlown(World, s.OwnEntity);
         long clientId = s.Client != null ? s.Client.dm_id : 0;
         return new PrivateInputs(s.Ordinal, clientId, s.OwnEntity, s.LastAppliedInputSeq, has, motion, parameters, (byte)Math.Min(s.Jitter.Depth, byte.MaxValue))
         {

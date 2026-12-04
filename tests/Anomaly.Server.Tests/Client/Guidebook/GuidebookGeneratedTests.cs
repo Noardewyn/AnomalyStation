@@ -42,11 +42,11 @@ public class GuidebookGeneratedTests
     {
         KeyBindings keys = KeyBindings.Defaults();
         string restStock = string.Join(" / ", keys.KeysOf(PlayAction.Rest));
-        PlayAction? lost = keys.Bind(PlayAction.Rest, "U"); // U leaves the action that had it
+        IReadOnlyList<PlayAction> lost = keys.Bind(PlayAction.Rest, "U"); // U leaves the actions that had it
         GuidebookPage page = GuidebookGenerated.Controls(keys, ControlPreset.Default);
         string text = page.Sections.Single().Text;
         Assert.Contains("[b]Preset:[/b] SS14-style", text);
-        int expectedChanged = lost.HasValue ? 2 : 1;
+        int expectedChanged = 1 + lost.Count;
         Assert.Contains("[b]Changed from the preset:[/b] " + expectedChanged, text);
 
         List<(string Action, string Keys, string Preset)> rows = ControlRows(page);
@@ -54,8 +54,8 @@ public class GuidebookGeneratedTests
         Assert.Equal("[b]U[/b] (changed)", restKeys);
         Assert.Equal(restStock, restPreset);
         Assert.Equal(expectedChanged, rows.Count(r => r.Keys.EndsWith("(changed)", StringComparison.Ordinal)));
-        if (lost.HasValue)
-            Assert.Equal("[b](unbound)[/b] (changed)", rows.Single(r => r.Action == GuidebookData.Escape(KeyBindings.TitleOf(lost.Value))).Keys);
+        foreach (PlayAction unbound in lost)
+            Assert.Equal("[b](unbound)[/b] (changed)", rows.Single(r => r.Action == GuidebookData.Escape(KeyBindings.TitleOf(unbound))).Keys);
     }
 
     [Fact]

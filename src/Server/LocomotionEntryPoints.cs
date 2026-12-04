@@ -28,6 +28,14 @@ public interface ILocomotionEntryPoints
     /// <summary>DV68: from now on the bridge flies the ghost (<see cref="LocomotionSeam.RegisterGhost"/>); inside the world.</summary>
     void RegisterGhost(mob_dead_observer ghost);
 
+    /// <summary>DV917: from now on the bridge flies the blob's overmind (<see cref="LocomotionSeam.RegisterBlobEye"/>); inside the world. A stand-in ignores it.</summary>
+    void RegisterBlobEye(mob_eye_blob eye)
+    {
+    }
+
+    /// <summary>DV917: whether the server flies the mob without its client predicting it (<see cref="LocomotionSeam.ServerFlown"/>); read outside the world after the step.</summary>
+    bool ServerFlown(World world, long mobId) => false;
+
     /// <summary>The bridge stops driving the mob (<see cref="LocomotionSeam.Unregister"/>).</summary>
     void Unregister(mob mob);
 
@@ -63,6 +71,10 @@ public sealed class TgLocomotionEntryPoints : ILocomotionEntryPoints
     public void Register(mob_living mob) => LocomotionSeam.Register(mob);
 
     public void RegisterGhost(mob_dead_observer ghost) => LocomotionSeam.RegisterGhost(ghost);
+
+    public void RegisterBlobEye(mob_eye_blob eye) => LocomotionSeam.RegisterBlobEye(eye);
+
+    public bool ServerFlown(World world, long mobId) => LocomotionSeam.ServerFlown(world, mobId);
 
     public void Unregister(mob mob) => LocomotionSeam.Unregister(mob);
 

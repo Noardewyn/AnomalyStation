@@ -631,7 +631,7 @@ public class InventoryRulesTests
         Assert.True(KeyBindings.SharesKeys(PlayAction.Pull, PlayAction.QuickTransfer));
         Assert.False(KeyBindings.SharesKeys(PlayAction.Pull, PlayAction.Examine));
         // binding either leaves the other its key; another action takes it from both
-        Assert.Null(keys.Bind(PlayAction.Pull, "Ctrl_MouseLeft"));
+        Assert.Empty(keys.Bind(PlayAction.Pull, "Ctrl_MouseLeft"));
         Assert.Equal(new[] { "Ctrl_MouseLeft" }, keys.KeysOf(PlayAction.QuickTransfer));
         Assert.Equal("Ctrl_Shift_MouseLeft", KeyBindings.MouseBindingName(PlayAction.QuickTransfer, "MouseLeft", true, true));
         keys.Bind(PlayAction.QuickTransfer, "Ctrl_Shift_MouseLeft");

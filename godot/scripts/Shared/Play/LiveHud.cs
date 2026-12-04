@@ -401,11 +401,13 @@ public static class LiveHud
     };
 
     /// <summary>
-    /// The screen entry the key <paramref name="action"/> clicks (<see cref="ButtonOf"/>): the first of the player's entries in that role, by
+    /// The screen entry the key <paramref name="action"/> clicks (<see cref="ButtonOf"/>; DV918: <see cref="BlobButtonOf"/>): the first of the player's entries in that role, by
     /// <see cref="RoleOf"/>, whether drawn or not; 0 when the HUD has none (another mob's) or the action clicks no button.
     /// </summary>
     public static long ButtonEntry(ReplicaWorld replica, PlayAction action)
     {
+        if (BlobButtonOf(action) is (string icon, string state))
+            return EntryOf(replica, icon, state);
         if (ButtonOf(action) is not LiveHudRole role)
             return 0;
         long found = 0;
@@ -415,6 +417,69 @@ public static class LiveHud
                 found = entry.Id;
         }
         return found;
+    }
+
+    /// <summary>
+    /// DEVIATION(DV918): the button of the overmind's HUD a blob key presses, by tg's icon and icon state for it (<c>screen_objects/blob.dm</c>; the
+    /// client knows a screen object by its picture, not its type): node, factory and resource blob, blobbernaut, readapt strain, relocate core, jump to
+    /// core and to node; Place Blob Core is the jump-to-core button (tg names it so before the core is placed, and its click places the core); the
+    /// help is the "Open Blob Information" action button (<c>antag_datum.dm:151</c>). Null for any other action.
+    /// </summary>
+    public static (string Icon, string State)? BlobButtonOf(PlayAction action) => action switch
+    {
+        PlayAction.BlobNode => (BlobIcon, "ui_node"),
+        PlayAction.BlobFactory => (BlobIcon, "ui_factory"),
+        PlayAction.BlobResource => (BlobIcon, "ui_resource"),
+        PlayAction.BlobBlobbernaut => (BlobIcon, "ui_blobbernaut"),
+        PlayAction.BlobReadaptStrain => (BlobIcon, "ui_chemswap"),
+        PlayAction.BlobRelocateCore => (BlobIcon, "ui_swap"),
+        PlayAction.BlobJumpToCore or PlayAction.BlobPlaceCore => (BlobIcon, "ui_tocore"),
+        PlayAction.BlobJumpToNode => (BlobIcon, "ui_tonode"),
+        PlayAction.BlobHelp => ("icons/hud/actions.dmi", "round_end"),
+        _ => null,
+    };
+
+    private const string BlobIcon = "icons/hud/blob.dmi";
+
+    // The player's first screen entry (the lowest id) with tg's icon and icon state, 0 for none
+    private static long EntryOf(ReplicaWorld replica, string icon, string state)
+    {
+        long found = 0;
+        foreach (ScreenEntry entry in replica.Screen.Values)
+        {
+            if ((found == 0 || entry.Id < found) && replica.TryGetAppearance(entry.Appearance, out AppearanceEntry app)
+                && replica.ResolveString(app.IconState) == state && (replica.ResolveResource(app.Icon) ?? replica.ResolveString(app.Icon)) == icon)
+                found = entry.Id;
+        }
+        return found;
+    }
+
+    /// <summary>
+    /// DV918: the key cap of an overmind's HUD button (as the action slots and the belt bar show theirs): the label of the first bound blob key that
+    /// presses <paramref name="entry"/>; null for an entry no blob key presses, one whose keys are unbound, or any entry when the own mob is not the
+    /// <paramref name="overmind"/> (every antagonist has the information button the help key presses, and only the overmind has that key).
+    /// </summary>
+    public static string BlobCap(ReplicaWorld replica, ScreenEntry entry, KeyBindings bindings, bool overmind)
+    {
+        if (!overmind || !replica.TryGetAppearance(entry.Appearance, out AppearanceEntry app))
+            return null;
+        (string, string) button = (replica.ResolveResource(app.Icon) ?? replica.ResolveString(app.Icon), replica.ResolveString(app.IconState));
+        for (PlayAction action = PlayAction.BlobBlobbernaut; action <= PlayAction.BlobHelp; action++)
+        {
+            if (BlobButtonOf(action) == button && KeyChips.KeyOf(bindings, action) is string key)
+                return key;
+        }
+        return null;
+    }
+
+    /// <summary>
+    /// DV918: a blob key's cap on a tg action button (the help key's on the information button): <see cref="CellCap"/> in the top right corner, since
+    /// the action slot's own key is in the top left one.
+    /// </summary>
+    public static HudRect RightCap(HudRect cell, float unit, float width)
+    {
+        HudRect left = CellCap(cell, unit, width);
+        return left.Width <= 0f ? left : new HudRect(cell.Right - (left.Left - cell.Left) - left.Width, left.Top, left.Width, left.Height);
     }
 
     // tg's places of its right-column indicators (__DEFINES/hud.dm)

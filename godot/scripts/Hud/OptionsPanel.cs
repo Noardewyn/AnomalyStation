@@ -131,6 +131,8 @@ public partial class OptionsPanel : PanelContainer
         controls.AddChild(Heading("Keys: click an action, then press a key or a mouse button"));
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
         {
+            if (action == PlayAction.BlobBlobbernaut) // DV918: the blob keys, a group of their own
+                controls.AddChild(Tip(Heading("Blob"), "Only while you are the blob's overmind, where they come before the keys above; they may share a key with what only a body does (drop, interact, quick equip, stop pulling, the belt bar)."));
             var row = new HBoxContainer();
             row.AddChild(new Label { Text = KeyBindings.TitleOf(action), CustomMinimumSize = new Vector2(240, 0), SizeFlagsHorizontal = SizeFlags.ExpandFill, AutowrapMode = TextServer.AutowrapMode.WordSmart });
             var button = new Button { CustomMinimumSize = new Vector2(200, 0), Text = KeysText(action) };
@@ -475,8 +477,7 @@ public partial class OptionsPanel : PanelContainer
         if (name == null || !KeyBindings.IsValidKeyName(name))
             return;
         PlayAction action = _capturing.Value;
-        PlayAction? displaced = _options.Bindings.Bind(action, name);
-        EndCapture(displaced.HasValue ? $"{name} now does '{KeyBindings.TitleOf(action)}'; '{KeyBindings.TitleOf(displaced.Value)}' is unbound." : $"{name} bound.");
+        EndCapture(KeyBindings.BoundMessage(name, action, _options.Bindings.Bind(action, name)));
         RefreshBindings();
         Changed?.Invoke();
         GetViewport().SetInputAsHandled();

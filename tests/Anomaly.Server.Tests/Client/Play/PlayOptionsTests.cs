@@ -74,7 +74,7 @@ public class PlayOptionsTests
     public void EveryActionHasAKeyAndNoKeyServesTwoActions()
     {
         KeyBindings keys = KeyBindings.Defaults();
-        var seen = new HashSet<string>();
+        var seen = new Dictionary<string, PlayAction>();
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
         {
             // DV422: the server takes Space as hold throw mode for a mob that cannot change level; section 15: the open-backpack and open-belt keys have
@@ -86,12 +86,8 @@ public class PlayOptionsTests
             {
                 Assert.True(KeyBindings.IsValidKeyName(key), key);
                 // slice 4B-2: the quick transfer shares Pull's Ctrl+left click, acting only on an item of the Tab inventory (KeyBindings.SharesKeys);
-                // ui-overhaul.md section 10: a slot key shares its hotbar cell's key, one of the two modes live
-                if (action == PlayAction.QuickTransfer && keys.Has(PlayAction.Pull, key))
-                    continue;
-                if (SlotKeys.CellOf(action) is int slot and > 0 && keys.Has((PlayAction)((int)PlayAction.Hotbar1 + slot - 1), key))
-                    continue;
-                Assert.True(seen.Add(key), key + " is bound twice");
+                // section 10: a slot key shares its hotbar cell's key, one of the two modes live; DV918: a blob key shares a key with what only a body does
+                Assert.True(seen.TryAdd(key, action) || KeyBindings.SharesKeys(seen[key], action), key + " is bound twice");
             }
         }
     }
@@ -119,12 +115,12 @@ public class PlayOptionsTests
     public void BindingAKeyTakesItFromTheActionThatHadIt()
     {
         KeyBindings keys = KeyBindings.Defaults();
-        PlayAction? displaced = keys.Bind(PlayAction.Rest, "F");
-        Assert.Equal(PlayAction.ToggleCombatMode, displaced);
+        IReadOnlyList<PlayAction> displaced = keys.Bind(PlayAction.Rest, "F");
+        Assert.Equal(new[] { PlayAction.ToggleCombatMode }, displaced);
         Assert.Equal(new[] { "F" }, keys.KeysOf(PlayAction.Rest));
         Assert.Empty(keys.KeysOf(PlayAction.ToggleCombatMode));
         Assert.Equal(PlayAction.Rest, keys.ActionOf("F"));
-        Assert.Null(keys.Bind(PlayAction.Rest, "Bracketright")); // M4a: Z is the default of ActivateInHand now; M9: J the emote wheel; DV585: K the scoreboard; ui-overhaul.md: ; the radio
+        Assert.Empty(keys.Bind(PlayAction.Rest, "Bracketright")); // M4a: Z is the default of ActivateInHand now; M9: J the emote wheel; DV585: K the scoreboard; ui-overhaul.md: ; the radio
         Assert.Throws<ArgumentException>(() => keys.Bind(PlayAction.Rest, "not a key"));
     }
 
@@ -631,6 +627,17 @@ public class PlayOptionsTests
         [PlayAction.ChatWindow] = new[] { "Shift_T" },
         [PlayAction.PushToTalkTyping] = new[] { "Alt" },
         [PlayAction.HoldThrow] = Array.Empty<string>(), // DV422: Space is it for a mob that cannot change level
+        // DV918: the blob overmind's keys, on the body's keys it has no use for
+        [PlayAction.BlobBlobbernaut] = new[] { "Key1" },
+        [PlayAction.BlobResource] = new[] { "Key2" },
+        [PlayAction.BlobFactory] = new[] { "Key3" },
+        [PlayAction.BlobNode] = new[] { "Key4" },
+        [PlayAction.BlobReadaptStrain] = new[] { "Key5" },
+        [PlayAction.BlobRelocateCore] = new[] { "Key6" },
+        [PlayAction.BlobJumpToCore] = new[] { "Q" },
+        [PlayAction.BlobJumpToNode] = new[] { "E" },
+        [PlayAction.BlobPlaceCore] = new[] { "R" },
+        [PlayAction.BlobHelp] = new[] { "H" },
     };
 
     public static IEnumerable<object[]> KeysTableRows() => KeysTable.Select(row => new object[] { row.Key, string.Join(",", row.Value) });
@@ -786,8 +793,9 @@ public class PlayOptionsTests
             Assert.True(string.Join(",", options.Bindings.KeysOf(action)) == pair[1], $"{pair[0]}: {string.Join(",", options.Bindings.KeysOf(action))}, saved {pair[1]}");
         }
         // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
-        // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key and DV722's point key, and the give and analyzer keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 + 2, lines);
+        // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key, DV722's point key and DV918's ten blob keys, and the
+        // give and analyzer keys
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 - 10 + 2, lines);
         // slice 4E: quick equip stays on E there, as R is that file's throw key; the world interact key then has none
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.WorldInteract));
@@ -807,6 +815,12 @@ public class PlayOptionsTests
         Assert.False(KeyBindings.TakesModifiedMouse(PlayAction.QuickTransfer));
         Assert.Equal(PlayAction.Examine, options.Bindings.ActionOf("V"));
         Assert.Equal(PlayAction.ViewPetCommands, options.Bindings.ActionOfPress("Shift", shift: true));
+        // DV918 (options version 9): the file names no blob key, and its action buttons on the digits took 1 to 6 from them; once the upgrade moved
+        // the buttons to Shift, those come back, and H stays the file's pull key
+        for (int n = 1; n <= 6; n++)
+            Assert.Equal(new[] { "Key" + n }, options.Bindings.KeysOf(PlayAction.BlobBlobbernaut + (byte)(n - 1)));
+        Assert.Empty(options.Bindings.KeysOf(PlayAction.BlobHelp));
+        Assert.Equal(new[] { "H" }, options.Bindings.KeysOf(PlayAction.Pull));
     }
 
     [Fact]

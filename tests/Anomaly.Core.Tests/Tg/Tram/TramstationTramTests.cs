@@ -47,6 +47,52 @@ public class TramstationTramTests
     }
 
     [MetaFact]
+    public void TheMiningShuttlesAreLoadedWithAir()
+    {
+        string folder = Folder();
+        if (folder == null)
+            return;
+        World world = Boot(folder, out TgTestWorld.Log log);
+        using (world.Enter())
+        {
+            AssertAir(Dm.each<turf_open>(Dm.world).Where(t => t.loc is area_shuttle_mining).ToList(), "at the station");
+        }
+        // flown down: the station's docks face east and Lavaland's west, so each shuttle turns round on the way
+        foreach ((string shuttle, string dock) in new[] { ("mining", "mining_away"), ("mining_common", "lavaland_common_away") })
+        {
+            obj_docking_port_mobile port;
+            using (world.Enter())
+            {
+                port = (obj_docking_port_mobile)SSshuttle.getShuttle(shuttle);
+                port.request((obj_docking_port_stationary)SSshuttle.getDock(dock));
+            }
+            for (int i = 0; i < 1200; i++)
+            {
+                world.Step();
+                using (world.Enter())
+                {
+                    if (port.get_docked() is obj_docking_port_stationary d && Dm.eq(d.shuttle_id, dock))
+                        break;
+                }
+            }
+            world.Step(20);
+            using (world.Enter())
+            {
+                Assert.Equal(dock, Dm.str(((obj_docking_port_stationary)port.get_docked()).shuttle_id));
+                AssertAir(Dm.each<turf_open>(port.return_turfs()).Where(t => t.loc is area_shuttle).ToList(), shuttle + " on Lavaland");
+            }
+        }
+    }
+
+    private static void AssertAir(List<turf_open> floors, string where)
+    {
+        floors = floors.Where(t => t is not turf_open_floor_plating_airless).ToList();
+        Assert.NotEmpty(floors);
+        var empty = floors.Where(t => t.air == null || Dm.num(t.air.total_moles()) < 50).ToList();
+        Assert.True(empty.Count == 0, where + ": " + string.Join("; ", empty.Take(10).Select(t => $"{t.GetType().Name} {t.x},{t.y},{t.z} {t.loc.GetType().Name} moles {(t.air == null ? -1 : Dm.num(t.air.total_moles()))}")));
+    }
+
+    [MetaFact]
     public void ACallButtonSendsTheTramToItsPlatformCarryingWhatStandsOnIt()
     {
         string folder = Folder();

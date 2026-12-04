@@ -9,7 +9,7 @@ namespace Anomaly.Client;
 // M9 slice C (D247, D252, D259): the big chat window (Hud/ChatWindow over Shared/Play/ChatLog and ChatInputModel). Shift+T opens and
 // closes it; it and the say window close each other; the fading feed is hidden while it is open; the pointer is free while it is open,
 // and the game keeps its keys unless the window's input has them. Its place and size are kept in the options, the lobby's apart from
-// the round's; it opens on entering either (the owner, 2026-10-28).
+// the round's; it opens on entering the lobby and starts closed in the round.
 public partial class GameScene
 {
     private const string ChatRoundName = "chat_round", ChatLobbyName = "chat_lobby";
@@ -119,7 +119,8 @@ public partial class GameScene
             _chatWindow.FocusInput();
     }
 
-    // Entering the lobby or the round: the chat window opens at that one's place and size.
+    // Entering the lobby or the round: the chat window takes that one's place and size, open in the lobby and closed in the round (a line
+    // being typed keeps it open).
     private void PlaceChat(string place)
     {
         if (place == _chatPlace || place == null || _chatWindow == null)
@@ -142,7 +143,10 @@ public partial class GameScene
             };
         Vector2? size = _options.WindowSizes.TryGetValue(place, out (int Width, int Height) s) ? new Vector2(s.Width, s.Height) : null;
         _chatWindow.SetGeometry(SavedShare(place), size);
-        _chatWindow.Open();
+        if (place == ChatLobbyName || ChatTyping)
+            _chatWindow.Open();
+        else
+            _chatWindow.Close();
     }
 
     /// <summary>A window's saved top left (the options' <c>window.NAME</c>) as its share of the screen, or null.</summary>

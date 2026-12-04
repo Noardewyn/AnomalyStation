@@ -28165,8 +28165,8 @@ proc	/datum/preference/numeric/multiz_performance	apply_to_client	code/modules/c
 type	/datum/preference/numeric/pixel_size	/datum/preference/numeric	code/modules/client/preferences/pixel_size.dm:2	inert	datum_preference_numeric_pixel_size	0	0
 proc	/datum/preference/numeric/pixel_size	create_default_value	code/modules/client/preferences/pixel_size.dm:11		no	-	proc
 proc	/datum/preference/numeric/pixel_size	apply_to_client	code/modules/client/preferences/pixel_size.dm:14	client,value	no	-	proc
-type	/datum/preference/numeric/max_chat_length	/datum/preference/numeric	code/modules/client/preferences/runechat.dm:22	inert	datum_preference_numeric_max_chat_length	0	0
-proc	/datum/preference/numeric/max_chat_length	create_default_value	code/modules/client/preferences/runechat.dm:29		no	-	proc
+type	/datum/preference/numeric/max_chat_length	/datum/preference/numeric	code/modules/client/preferences/runechat.dm:22	live	datum_preference_numeric_max_chat_length	1	0
+proc	/datum/preference/numeric/max_chat_length	create_default_value	code/modules/client/preferences/runechat.dm:29		yes	full	proc
 type	/datum/preference/numeric/volume	/datum/preference/numeric	code/modules/client/preferences/sounds.dm:2	live	datum_preference_numeric_volume	1	0
 proc	/datum/preference/numeric/volume	create_default_value	code/modules/client/preferences/sounds.dm:6		yes	full	proc
 type	/datum/preference/numeric/volume/sound_ambience_volume	/datum/preference/numeric/volume	code/modules/client/preferences/sounds.dm:11	live	datum_preference_numeric_volume_sound_ambience_volume	1	0
@@ -28249,10 +28249,10 @@ proc	/datum/preference/toggle/random_hardcore	is_accessible	code/modules/client/
 type	/datum/preference/toggle/rds_limit	/datum/preference/toggle	code/modules/client/preferences/rds_limit.dm:2	inert	datum_preference_toggle_rds_limit	0	0
 proc	/datum/preference/toggle/rds_limit	apply_to_human	code/modules/client/preferences/rds_limit.dm:8	target,value,preferences	no	-	proc
 proc	/datum/preference/toggle/rds_limit	is_accessible	code/modules/client/preferences/rds_limit.dm:11	preferences	no	-	proc
-type	/datum/preference/toggle/enable_runechat	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:2	live	datum_preference_toggle_enable_runechat	0	0
-type	/datum/preference/toggle/enable_runechat_non_mobs	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:7	live	datum_preference_toggle_enable_runechat_non_mobs	0	0
-type	/datum/preference/toggle/enable_runechat_ghosts	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:12	live	datum_preference_toggle_enable_runechat_ghosts	0	0
-type	/datum/preference/toggle/see_rc_emotes	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:17	live	datum_preference_toggle_see_rc_emotes	0	0
+type	/datum/preference/toggle/enable_runechat	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:2	live	datum_preference_toggle_enable_runechat	1	0
+type	/datum/preference/toggle/enable_runechat_non_mobs	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:7	live	datum_preference_toggle_enable_runechat_non_mobs	1	0
+type	/datum/preference/toggle/enable_runechat_ghosts	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:12	live	datum_preference_toggle_enable_runechat_ghosts	1	0
+type	/datum/preference/toggle/see_rc_emotes	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:17	live	datum_preference_toggle_see_rc_emotes	1	0
 type	/datum/preference/toggle/widescreen	/datum/preference/toggle	code/modules/client/preferences/screen.dm:2	inert	datum_preference_toggle_widescreen	0	0
 proc	/datum/preference/toggle/widescreen	apply_to_client	code/modules/client/preferences/screen.dm:6	client,value	no	-	proc
 type	/datum/preference/toggle/fullscreen_mode	/datum/preference/toggle	code/modules/client/preferences/screen.dm:10	inert	datum_preference_toggle_fullscreen_mode	0	0

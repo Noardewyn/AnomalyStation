@@ -41,6 +41,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - A vitals display hung on the upper level of a tall room connects to the operating table or bed below it and shows the patient.
 - Species feature icons in the character menu show their tooltips on hover again.
+- Floor tiles drawn by their dir: a dark side or corner tile's edge faces the way the map says, so the edges of a room line up.
 - A cryo cell takes a patient dragged onto it, awake or not, and you can climb into an open one by dragging yourself onto it.
 - Researched surgeries reach the operating computers, and researched upgrades the medbots, again.
 - A closer look at a ghost shows its details instead of an error.

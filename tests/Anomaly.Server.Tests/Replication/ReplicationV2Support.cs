@@ -372,7 +372,7 @@ internal static class V2Views
                 bool solid = DenseSolidity.IsSolid(world, x, y, 1);
                 if (replica.IsSolid(x, y, 1) != solid) differences.Add($"cell {x},{y} solid: replica {replica.IsSolid(x, y, 1)}, world {solid}");
                 turf t = MapView.TurfAt(world, x, y, 1);
-                string expected = AppearanceText.Of(t, true);
+                string expected = AppearanceText.Of(t, true, keepDir: true); // (a turf keeps its dir: it has no Dir field of its own)
                 string have = AppearanceText.Of(replica, replica.TurfAppearance(x, y, 1));
                 if (expected != have) differences.Add($"cell {x},{y} appearance: replica {have}, world {expected}");
                 // Version 3: the faces, the opacity and the starlight against the raw predicates (the same ones the replicator reads).

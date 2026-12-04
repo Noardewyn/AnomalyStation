@@ -1453,7 +1453,7 @@ public sealed partial class Replicator : IReplicator
                 {
                     if (_locomotion.IsSolid(_world, x, y, z)) _cellSolid[i >> 3] |= (byte)(1 << (i & 7));
                     turf cell = MapView.TurfAt(_world, x, y, z);
-                    _cellAppearance[i] = cell == null ? 0 : _public.InternTop(cell, false);
+                    _cellAppearance[i] = cell == null ? 0 : _public.InternTop(cell, true); // (a turf has no Dir field of its own: its appearance keeps it)
                     _cellFlags[i] = FlagsOf(x, y, z);
                     _cellBase[i] = (ushort)BaseLightIndexOf(CellState.BaseLightOf(_world, x, y, z));
                     _cellTurfType[i] = TurfTypeIndexOf(cell?.GetType() ?? typeof(turf));
@@ -1621,7 +1621,7 @@ public sealed partial class Replicator : IReplicator
                 changes++;
             }
             turf cell = MapView.TurfAt(_world, x, y, z);
-            uint appearance = cell == null ? 0 : _public.InternTop(cell, false);
+            uint appearance = cell == null ? 0 : _public.InternTop(cell, true);
             if (appearance != _cellAppearance[i])
             {
                 _cellAppearance[i] = appearance;

@@ -276,18 +276,20 @@ public sealed class TileKit
     {
         images = null;
         timeline = null;
-        if (!_textures.TryGet(source, appearance, ByondDir.South, 0, out ComposedRaster raster, out _))
+        // the turf's own dir: a floor's side or corner (iron/dark/side, its dark edge on that side) draws that direction of its icon state
+        byte dir = source.TryGetAppearance(appearance, out AppearanceEntry entry) && entry.Dir != 0 ? entry.Dir : ByondDir.South;
+        if (!_textures.TryGet(source, appearance, dir, 0, out ComposedRaster raster, out _))
             return false;
         images = new List<Image> { SquareImage(raster) };
         if (!raster.IsAnimated)
             return true;
-        AnimationTimeline animated = AnimationTimeline.Of(_textures.Compositor.AnimatedStates(source, appearance, ByondDir.South), once: false);
+        AnimationTimeline animated = AnimationTimeline.Of(_textures.Compositor.AnimatedStates(source, appearance, dir), once: false);
         if (animated == null || animated.Count <= 1)
             return true;
         var frames = new List<Image>(animated.Count);
         for (int i = 0; i < animated.Count; i++)
         {
-            if (!_textures.TryGet(source, appearance, ByondDir.South, animated.SampleAt(i), out ComposedRaster frame, out _))
+            if (!_textures.TryGet(source, appearance, dir, animated.SampleAt(i), out ComposedRaster frame, out _))
                 return true; // the still picture, as before
             frames.Add(SquareImage(frame));
         }

@@ -9,7 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
-- Fixed a server error that could stop heat from spreading after a fire melted a wall.
+- Fixed heat spreading after a wall melts and invisible bodies and equipment on Syndicate operatives and other humanoid NPCs.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

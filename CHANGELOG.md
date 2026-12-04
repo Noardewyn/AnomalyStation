@@ -38,6 +38,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Species feature icons in the character menu show their tooltips on hover again.
 - A cryo cell takes a patient dragged onto it, awake or not, and you can climb into an open one by dragging yourself onto it.
 - Researched surgeries reach the operating computers, and researched upgrades the medbots, again.
 - A closer look at a ghost shows its details instead of an error.

@@ -356,6 +356,10 @@ public static class TguiRender
     {
         Control anchor = Container(node.Children, env, false);
         anchor.MouseFilter = Control.MouseFilterEnum.Stop;
+        // a child that stops the mouse (a coloured box, a button) would end Godot's mouse_entered chain before the anchor: pass it on
+        foreach (Node child in anchor.FindChildren("*", "Control", true, false))
+            if (child is Control { MouseFilter: Control.MouseFilterEnum.Stop } stops)
+                stops.MouseFilter = Control.MouseFilterEnum.Pass;
         var popup = new PopupPanel { Exclusive = false, Unfocusable = true };
         StyleBoxFlat style = Flat(new Color(0.15f, 0.15f, 0.15f, 0.97f), 4);
         style.ContentMarginLeft = style.ContentMarginRight = style.ContentMarginTop = style.ContentMarginBottom = 6;

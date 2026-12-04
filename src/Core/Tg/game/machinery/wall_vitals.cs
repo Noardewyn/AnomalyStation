@@ -190,7 +190,7 @@ public partial class obj_machinery_vitals_reader : obj_machinery
     // tg: code/game/machinery/wall_vitals.dm:183
     public virtual obj find_machine(bool prioritize_by_id = false)
     {
-        foreach (obj nearby_thing in Dm.each<obj>(view(connection_range, this)))
+        foreach (obj nearby_thing in Dm.each<obj>(LinkedLevels.Through(this, c => view(connection_range, c)))) // DEVIATION(DV925)
         {
             if (prioritize_by_id && !Dm.eq(nearby_thing.id_tag, id_tag))
                 continue;

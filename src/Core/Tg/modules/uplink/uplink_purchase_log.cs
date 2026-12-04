@@ -114,7 +114,7 @@ public partial class datum_uplink_purchase_log : datum
         if (purchase_entry == null)
         {
             purchase_entry = Dm.@new<datum_uplink_purchase_entry>();
-            purchase_entry.set_item(spawned_item as obj_item);
+            purchase_entry.set_item(spawned_item);
             purchase_entry.name = uplink_item.name;
             purchase_entry.desc = uplink_item.desc;
             purchase_entry.base_cost = Dm.initial(uplink_item, (datum_uplink_item p) => p.cost);
@@ -145,7 +145,7 @@ public partial class datum_uplink_purchase_log : datum
 public partial class datum_uplink_purchase_entry : datum
 {
     // tg: code/modules/uplink/uplink_purchase_log.dm:86
-    public virtual void set_item(obj_item to_set = null)
+    public virtual void set_item(atom to_set = null) // tg types it /obj/item, but DM does not hold it to that: the surplus crate is logged here
     {
         path = to_set.type;
         // icon_b64 = "[icon2base64html(to_set)]": the item's picture rendered to a base64 image (__HELPERS/icons.dm, not declared); the

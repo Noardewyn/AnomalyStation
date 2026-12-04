@@ -317,7 +317,7 @@ public partial class datum_controller_subsystem_sounds : datum_controller_subsys
             {
                 dot = 0;
                 missing = true;
-                throw Dm.CRASH(Dm.text("rustg_sound_length error: []", ret), "code/controllers/subsystem/sounds.dm", 255);
+                throw Dm.CRASH(Dm.text("rustg_sound_length error: [] ([])", ret, file_path), "code/controllers/subsystem/sounds.dm", 255); // the path added: the host has no length for it
             }
 
             sound_lengths[file_path] = as_num;

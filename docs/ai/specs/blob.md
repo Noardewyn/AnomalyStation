@@ -4,7 +4,7 @@ tg snapshot `1d99bd7f`, reference-first (D86), with its visuals and sounds (D142
 
 ## 0. Decisions
 
-The owner left the blob's design decisions to the contributor (2026-12-03, on the plan's pull request). Settled:
+The owner left the blob's design decisions to the contributor (2026-12-03, on the plan's pull request). The contributor's answers below are **proposed** until the owner records them in `DECISIONS.md`; section 3 gives the reasons and the alternatives:
 
 - The blob is the first antagonist of group 4.
 - **Q1:** the overmind sees through the ghost's orbit camera around its eye, ceilings off, with F5 for first person. The server sends only what tg's eye would see.
@@ -15,7 +15,7 @@ The owner left the blob's design decisions to the contributor (2026-12-03, on th
 - **Q6:** the crew see the blob as tg shows it. There is no grow tween.
 - **Q7:** the stat-panel numbers (blobs to win, the placement timers, rerolls) wait for group 2's stat panel. They are a gap row with the blob, as D142 allows.
 - **Q8:** the victory's area recolour is a gap row.
-- **Protocol:** a slice that changes the wire raises the protocol without a release commit. The owner makes the release after the merge, as with the chat's protocol 105.
+- **Protocol:** a slice that changes the wire raises the protocol without a release commit, and the owner makes the release with the merge (warning ANOMVER01), as with the chat's protocol 105. Open until the owner agrees.
 
 ## 1. Scope (tg's numbers)
 
@@ -47,7 +47,7 @@ The owner left the blob's design decisions to the contributor (2026-12-03, on th
 - **Window:** `AntagInfoBlob.tsx`.
 - **Sprites:** `blob.dmi` (32 states, 4-direction tiles animated over 12 frames, tinted by the strain colour), `icons/hud/blob.dmi`, and the `marker` state of `eyemob.dmi`.
 - **Sounds:** splat, attackblob, blobattack, blob_spore_burst, blobbernaut_death, blobalert, announcer outbreak5, nuke_alarm, welder, tap, genhit1, ping.
-- **Left out, with reasons (D29: nothing dropped silently):**
+- **Proposed to leave out, with reasons (D29: nothing dropped silently; the owner confirms each):**
   - Multiplex needs group 2's View Variables.
   - The stat-panel numbers need group 2's stat panel (Q7).
   - The wizard's "blobies" event comes with the wizard.
@@ -77,8 +77,8 @@ Mockups (schematic: shapes and places, not final art): the overmind's orbit view
 ![Blob mockups](blob/mockups.png)
 
 
-- **Q1. How the overmind sees.** Recommended: the ghost's third-person orbit around the eye, ceilings off, with free-look and zoom, and F5 for first person (D160, D326). Pitched down, the orbit looks nearly top-down. The server keeps tg's line-of-sight interest, so the high camera reveals nothing tg hides (D40). Alternatives: a new top-down RTS camera; a first-person floating eye. *Contributor mockup; owner signs off the DV.*
-- **Q2. How the eye moves.** Recommended: a server-flown capsule like the AI eye (DV423) at the ghost's 7 tiles/s, with each crossing tg's `Move`. Before placement it can go anywhere on station ground; after placement it must stay within one tile of a blob. Not predicted, so no protocol change. *The owner decides the speed.*
+- **Q1. How the overmind sees.** Recommended: the ghost's third-person orbit around the eye, ceilings off, with free-look and zoom, and F5 for first person (D160, D326). Pitched down, the orbit looks nearly top-down. The server keeps tg's line-of-sight interest, so the high camera reveals nothing tg hides (D40). Alternatives: a new top-down RTS camera; a first-person floating eye. *Proposed in section 0; the owner signs off the DV.*
+- **Q2. How the eye moves.** Recommended: a server-flown capsule like the AI eye (DV423) at the ghost's 7 tiles/s, with each crossing tg's `Move`. Before placement it can go anywhere on station ground; after placement it must stay within one tile of a blob. Not predicted, so no protocol change. *Proposed in section 0; the owner confirms the speed.*
 - **Q3. How it clicks.** Left click at the crosshair (orbit) or with the pointer (Tab). Ctrl for a strong or reflective blob, Alt to remove, middle click to rally. The radial lists tg's screentip labels (D125). No new keys and no protocol change.
 - **Q4. Where special structures go.** tg builds node, factory and resource blobs on the eye's own tile. Recommended: keep that, and mark the eye's tile with tg's `marker` sprite lying flat. Alternatives (button then click; the hovered tile) are deviations for the owner.
 - **Q5. How blob tiles look.** Movement stays exactly as in tg (`_blob.dm:7` `density = TRUE`, `opacity = FALSE`, `pass_flags_self = PASSBLOB`, `layer = BELOW_MOB_LAYER`):
@@ -101,8 +101,8 @@ Mockups (schematic: shapes and places, not final art): the overmind's orbit view
   - the analyzer readout and the medical HUD examine.
 
   An optional grow tween on new tiles is a port addition, for the owner.
-- **Q7. The stat-panel numbers.** Either wait for group 2's stat panel, or a DV that puts "blobs to win" and the placement timer into the HUD's maptext. *Owner.*
-- **Q8. The victory's area recolour.** A gap row (allowed by D142), or a protocol change for area appearance. *Owner.*
+- **Q7. The stat-panel numbers.** Either wait for group 2's stat panel, or a DV that puts "blobs to win" and the placement timer into the HUD's maptext. *Proposed in section 0: wait; the owner confirms (D29).*
+- **Q8. The victory's area recolour.** A gap row (allowed by D142), or a protocol change for area appearance. *Proposed in section 0: a gap row; the owner confirms (D29).*
 
 ## 4. Slices (one feature per PR)
 

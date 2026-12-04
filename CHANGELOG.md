@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed a server error that could stop heat from spreading after a fire melted a wall.
+
 ## [1.22.0-pre-alpha] - 2026-12-04
 
 ### Added

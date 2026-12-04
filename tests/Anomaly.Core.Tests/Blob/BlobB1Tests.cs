@@ -624,7 +624,7 @@ public class BlobB1Tests
     {
         var (r, _) = Room(9121);
         mob_eye_blob om = Placed(r, 10, 7, typeof(datum_blobstrain_reagent_reactive_spines));
-        // tg offers BLOB_POWER_REROLL_CHOICES (6) strains; with the five live ones (DV913) the menu holds the four besides the current
+        // tg offers BLOB_POWER_REROLL_CHOICES (6) strains; with the five live ones (DV926) the menu holds the four besides the current
         // one. The menu is built before the radial waits for the player's pick.
         r.In(() => Waiting.Detach(om.open_reroll_menu()));
         var offered = r.In(() => Dm.each(om.strain_choices).Select(Dm.str).ToHashSet());

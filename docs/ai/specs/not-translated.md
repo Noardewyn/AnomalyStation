@@ -4814,7 +4814,7 @@ cooking (`food_and_drinks/machinery/`), the anomaly cores' signalers (`research/
 
 ## 282. The blob left for later (the blob B1, docs/ai/specs/blob.md)
 
-The blob B1 made the blob's structures, its five live strains (DV913), the overmind's server half, the antagonist datum and the
+The blob B1 made the blob's structures, its five live strains (DV926), the overmind's server half, the antagonist datum and the
 `blob_act` sweep live: the blob core's point of interest, the chemical spray's, decals', walls', floors', rocks' and the other
 `blob_act` overrides, a turret's blob branch, a blob's `zap_act`, the field generator's `blob_act` and the Tombstone's blob unlock
 left the rows above. The overmind's player half (its eye, clicks, HUD and the "Blob" ruleset) is B3, with the rows of

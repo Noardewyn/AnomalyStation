@@ -430,7 +430,7 @@ public partial class mob_eye_blob : mob_eye
             return FALSE;
         float current_health = round(Dm.num(Dm.div(blob_core.get_integrity(), blob_core.max_integrity)) * 100);
         string new_maptext = MAPTEXT(Dm.text("<div align='center' valign='middle' style='position:relative; top:0px; left:6px'><font color='#82ed00'>[]%</font></div>", current_health));
-        // DEVIATION(DV914): an overmind with no player has no HUD (tg's overmind always has one by the time it processes), so the
+        // DEVIATION(DV927): an overmind with no player has no HUD (tg's overmind always has one by the time it processes), so the
         // health readout is skipped instead of raising.
         if (hud_used?.screen_objects?[HUD_MOB_HEALTH] is atom_movable_screen health_screen)
             health_screen.maptext = new_maptext;
@@ -447,7 +447,7 @@ public partial class mob_eye_blob : mob_eye
     public virtual void add_points(object points = null)
     {
         blob_points = clamp(blob_points + Dm.num(points), 0, max_blob_points);
-        // DEVIATION(DV914): an overmind with no player has no HUD, so the power readout is skipped instead of raising.
+        // DEVIATION(DV927): an overmind with no player has no HUD, so the power readout is skipped instead of raising.
         if (hud_used?.screen_objects?[HUD_BLOB_POWER_DISPLAY] is atom_movable_screen power_screen)
             power_screen.maptext = MAPTEXT(Dm.text("<div align='center' valign='middle' style='position:relative; top:0px; left:6px'><font color='#e36600'>[]</font></div>", round(blob_points)));
     }

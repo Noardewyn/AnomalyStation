@@ -7,15 +7,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
-## [1.21.0-pre-alpha] - 2026-12-04
-
-### Protocol
-
-- Network protocol 105: clients and servers older than 1.21.0-pre-alpha cannot connect to this version.
-
 ### Added
 
-- The blob grows: its core spreads tg's strain-tinted tiles, the crew break and burn them, and the Biohazard Alert sounds; its controls come later.
 - Map editor: a Floor decals palette category; clicking a floor again selects its decals one by one, to turn or delete them.
 - Map editor: a Transform box in Properties shows the selected thing's tile, level, pixel offset, dir and world position, and edits them.
 - A bedsheet on a bed lies flat on its mattress, sized to the bed; on the floor it is a 2D item like everything else.
@@ -24,22 +17,13 @@ client's top-right corner, in its window title and in the first line of the serv
 - New 3D models: the stove, the coffee maker, the griddle stand, the reagent grinder and the food cart's tent, each showing its tg states.
 - The smart fridge's display lights when powered; the dehydrator shows what it dries and its open panel.
 - Hydroponics trays are new 3D models with water and soil in the basin; the plant stands in it as a solid sprite that grows, ripens and dies.
-- Admins: View Variables shows any object's variables in its own window and edits, marks, tags and deletes it, as in tg.
-- Admins: View Variables edits update the object as in tg (lights, position, health limits), and Mass Edit changes every object of a type.
-- Admins: View Variables' header links rename, rotate, hurt and tweak; View Tags lists tagged objects in its own window.
-- Admins: ASay, DSay, DeAdmin and `readmin`, Set Admin Notice, Stop All Playing Sounds and Reload Admins, as in tg.
-- Admins: tg's Admin Verb Panel lists the ported admin verbs by category and runs them; `admin-verb` runs any of them from the console.
-- Settings > Chat: tg's text highlighting, plus your name and job highlighted automatically.
 
 ### Changed
 
-- Settings > Interface: the chat has its own background opacity, down to none; typing in the say bar shows the chat in its window's place.
 - The big chat window starts closed when the round begins; it still opens in the lobby.
 - MetaStation Tall: the one-level rooms (mostly maintenance) have a flat plating roof on level 2 instead of solid wall blocks.
 - Cobwebs in rooms two or more levels high hang under the ceiling instead of halfway up the wall.
 - Buttons on tables lie on the table top as their 3D model instead of standing as a flat picture.
-- Speech to text uses NVIDIA Parakeet for 24 languages: far more accurate and faster; Whisper stays for the other seven.
-- The chat translator uses Tencent's Hy-MT3, made for translation: lines go straight between 31 languages and SS13 slang is understood.
 
 ### Fixed
 
@@ -65,6 +49,31 @@ client's top-right corner, in its window title and in the first line of the serv
 - MetaStation Tall: thin windows go up to the roof, and glass doors have the same thin window above them.
 - MetaStation Tall: doors and shutters on the second level face the same way as the ones under them.
 - MetaStation Tall: shutters in the upper windows stand on both faces of the glass again, not inside the window block.
+
+## [1.21.0-pre-alpha] - 2026-12-04
+
+### Protocol
+
+- Network protocol 105: clients and servers older than 1.21.0-pre-alpha cannot connect to this version.
+
+### Added
+
+- The blob grows: its core spreads tg's strain-tinted tiles, the crew break and burn them, and the Biohazard Alert sounds; its controls come later.
+- Admins: View Variables shows any object's variables in its own window and edits, marks, tags and deletes it, as in tg.
+- Admins: View Variables edits update the object as in tg (lights, position, health limits), and Mass Edit changes every object of a type.
+- Admins: View Variables' header links rename, rotate, hurt and tweak; View Tags lists tagged objects in its own window.
+- Admins: ASay, DSay, DeAdmin and `readmin`, Set Admin Notice, Stop All Playing Sounds and Reload Admins, as in tg.
+- Admins: tg's Admin Verb Panel lists the ported admin verbs by category and runs them; `admin-verb` runs any of them from the console.
+- Settings > Chat: tg's text highlighting, plus your name and job highlighted automatically.
+
+### Changed
+
+- Settings > Interface: the chat has its own background opacity, down to none; typing in the say bar shows the chat in its window's place.
+- Speech to text uses NVIDIA Parakeet for 24 languages: far more accurate and faster; Whisper stays for the other seven.
+- The chat translator uses Tencent's Hy-MT3, made for translation: lines go straight between 31 languages and SS13 slang is understood.
+
+### Fixed
+
 - The violin, sax and other MIDI instruments are really heard now: their notes are re-encoded, and the client no longer logs 531 errors at start.
 
 ## [1.20.0-pre-alpha] - 2026-12-03

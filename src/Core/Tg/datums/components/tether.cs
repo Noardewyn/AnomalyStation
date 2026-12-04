@@ -338,7 +338,9 @@ public partial class datum_component_tether : datum_component
     [SignalHandler]
     public virtual void snap()
     {
-        atom atom_target = parent as atom;
+        // DEVIATION(DV923): a tether a nested move already snapped (try_adjust_position moving the other end) does not snap twice
+        if (QDELETED(this) || parent is not atom atom_target)
+            return;
         atom_target.visible_message(span_warning(I18n.T("[]'s [] snaps!", atom_target, tether_name)), span_userdanger(I18n.T("Your [] snaps!", tether_name)), span_hear(I18n.T("You hear a cable snapping.")));
         playsound(atom_target, Dm.resource("sound/effects/snap.ogg"), 50, TRUE);
         qdel(this);

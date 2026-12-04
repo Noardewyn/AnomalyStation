@@ -154,6 +154,9 @@ public partial class datum_gas_machine_connector : datum
     // tg: code/modules/atmospherics/machinery/components/unary_devices/machine_connector.dm:107
     public virtual void disconnect_connector()
     {
+        // DEVIATION(DV923): connector_deleted drops the connector before it deletes the machine, whose deletion comes back here
+        if (gas_connector == null)
+            return;
         obj_machinery_atmospherics node = gas_connector.nodes[1] as obj_machinery_atmospherics;
         if (node != null)
         {

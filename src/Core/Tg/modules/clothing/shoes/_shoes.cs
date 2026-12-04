@@ -23,6 +23,13 @@ namespace Anomaly.Core.Tg;
 [DmPath("/obj/item/clothing/shoes")]
 public partial class obj_item_clothing_shoes : obj_item_clothing
 {
+    // tg: code/modules/mob/living/carbon/human/human_update_icons.dm:529
+    // DEVIATION(DV924): tg reads the left foot's pixel off the sprite; the item's own colour stands in
+    public override object get_general_color(icon base_icon = null)
+    {
+        return FirstColor() ?? "#1d1d1d";
+    }
+
     // tg: code/modules/clothing/shoes/_shoes.dm:34
     public override object Initialize(object mapload = null, params object[] __extra)
     {

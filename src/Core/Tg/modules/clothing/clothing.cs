@@ -23,6 +23,24 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/clothing/clothing.dm:1
 public partial class obj_item_clothing : obj_item
 {
+    // tg: code/modules/mob/living/carbon/human/human_update_icons.dm:507
+    // DEVIATION(DV924): tg samples the pants' colour off the worn sprite (base_icon.GetPixel on the left leg), a picture the server never
+    // draws (D104): the item's first greyscale colour or its colour stands in, then tg's own fallback
+    public override object get_general_color(icon base_icon = null)
+    {
+        if (Dm.truthy(Dm.bitand(slot_flags, ITEM_SLOT_ICLOTHING | ITEM_SLOT_OCLOTHING)))
+            return FirstColor() ?? "#1d1d1d"; // black pants always look good
+        return base.get_general_color(base_icon);
+    }
+
+    // The item's own colour without a picture: its first greyscale colour, else its color
+    protected object FirstColor()
+    {
+        if (Dm.truthy(greyscale_colors) && SSgreyscale.ParseColorString(greyscale_colors) is DmList colors && colors.len > 0 && Dm.truthy(colors[1]))
+            return colors[1];
+        return istext(color) && Dm.truthy(color) ? color : null;
+    }
+
     // tg: code/modules/clothing/clothing.dm:2-6
     public obj_item_clothing()
     {

@@ -43,6 +43,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- Edge outlines no longer flicker through the haze of a storm or other weather.
 - A vitals display hung on the upper level of a tall room connects to the operating table or bed below it and shows the patient.
 - Species feature icons in the character menu show their tooltips on hover again.
 - Floor tiles drawn by their dir: a dark side or corner tile's edge faces the way the map says, so the edges of a room line up.

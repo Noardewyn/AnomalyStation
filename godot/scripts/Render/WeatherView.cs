@@ -70,7 +70,8 @@ public partial class WeatherView : Node3D
                 CastShadow = GeometryInstance3D.ShadowCastingSetting.Off,
                 GIMode = GeometryInstance3D.GIModeEnum.Disabled,
             };
-            var material = new ShaderMaterial { Shader = _haze ??= GD.Load<Shader>("res://shaders/weather.gdshader"), RenderPriority = (int)Material.RenderPriorityMin };
+            var material = new ShaderMaterial { Shader = _haze ??= GD.Load<Shader>("res://shaders/weather.gdshader"),
+                RenderPriority = (int)Material.RenderPriorityMin + 1 }; // after the edge outlines and AO (both at Min): on a tie their order flips with the camera
             material.SetShaderParameter("cells", cells);
             material.SetShaderParameter("box", box);
             material.SetShaderParameter("tile_size", TileSpace.TileSize);

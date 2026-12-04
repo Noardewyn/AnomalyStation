@@ -123,6 +123,7 @@ public partial class GameScene : Node3D
     private Tween _cameraHintTween;
     private OptionsPanel _optionsPanel;
     private EscMenu _escMenu; // D282
+    private GuidebookWindow _guidebook; // docs/ai/specs/guidebook.md: opened from the Esc menu
     private int _escapeSerial = -1;
     private Label _cursorHint; // D282: cursor mode is told on the screen
     private Crosshair _crosshair;
@@ -430,11 +431,15 @@ public partial class GameScene : Node3D
         AddChild(layer);
         _optionsPanel.Reparent(layer); // the Settings window opens over the lobby and the tgui windows, under the menu
         _console.Reparent(layer); // the owner (2026-11-02): the dev console over every window, the chat too
+        _guidebook = new GuidebookWindow(); // over the game and Settings, under the Esc menu
+        layer.AddChild(_guidebook);
+        _guidebook.Bind(_options, new WindowChrome(_guidebook, "guidebook", _options, SaveOptions), () => _optionsPanel.DescribedSettings());
         _escMenu = new EscMenu();
         layer.AddChild(_escMenu);
         _escMenu.Build((path, loop) => _sound?.Library?.Get(path, loop));
         _escMenu.Act = (action, parameters) => _session?.UiAct(Limits.EscapeMenuUiWindow, action, parameters);
         _escMenu.Settings = () => _optionsPanel.Visible = true;
+        _escMenu.Guidebook = () => _guidebook.Open();
         _escMenu.QuitText = App.Instance.Playing ? "Back to the editor" : null;
         _escMenu.Quit = () =>
         {
@@ -473,7 +478,9 @@ public partial class GameScene : Node3D
     }
 
     /// <summary>D282: a panel over the game holds the keys and the pointer (the menu, the options, the dev console).</summary>
-    private bool PanelsOpen => _escMenu.IsOpen || _optionsPanel.IsOpen || _console.IsOpen;
+    private bool PanelsOpen => _escMenu.IsOpen || _optionsPanel.IsOpen || _console.IsOpen || GuidebookOpen;
+
+    private bool GuidebookOpen => _guidebook?.IsOpen == true;
 
     // D282: the one place the pointer is freed and captured (MouseOwner); a scripted run leaves the mouse alone.
     private void SyncMouse()
@@ -1038,8 +1045,8 @@ public partial class GameScene : Node3D
                 ToggleEscMenu();
             return;
         }
-        if (_escMenu.IsOpen)
-            return; // the game behind the menu gets no keys
+        if (_escMenu.IsOpen || GuidebookOpen)
+            return; // the game behind the menu or the guidebook gets no keys
         if (key.PhysicalKeycode is Key.Enter or Key.KpEnter && !_console.IsOpen && _tguiHost?.Typing != true && _tguiWindows?.Enter() == true)
             return; // version 16: Enter submits the top input modal
         if (key.PhysicalKeycode is Key.Up or Key.Down && !_console.IsOpen && _tguiWindows?.Arrow(key.PhysicalKeycode == Key.Up ? -1 : 1) == true)

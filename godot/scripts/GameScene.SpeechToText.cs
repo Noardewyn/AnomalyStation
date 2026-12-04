@@ -38,7 +38,7 @@ public partial class GameScene
             return true;
         }
         bool chat = SayOpen || ChatTyping && TextFieldTyping;
-        if (!key.Pressed || key.Echo || (chat ? !typing : !game || TextFieldTyping) || _console.IsOpen || _optionsPanel.IsOpen || _escMenu.IsOpen)
+        if (!key.Pressed || key.Echo || (chat ? !typing : !game || TextFieldTyping) || _console.IsOpen || _optionsPanel.IsOpen || _escMenu.IsOpen || GuidebookOpen)
             return false;
         GetViewport().SetInputAsHandled();
         StartPushToTalk(chat);

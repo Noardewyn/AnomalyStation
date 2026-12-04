@@ -20,6 +20,8 @@ public partial class EscMenu : Control
     /// <summary>An action of tg's page (<c>sendAction</c>) to the server's escape menu window.</summary>
     public Action<string, UiValue> Act;
     public Action Settings;
+    /// <summary>The guidebook window (docs/ai/specs/guidebook.md): the port's own row, after Settings; tg's escape menu has none.</summary>
+    public Action Guidebook;
     public Action Quit;
     /// <summary>What the Quit row and its page say in place of "Quit" (the map editor's Play: the row goes back to the editor); null: "Quit".</summary>
     public string QuitText;
@@ -209,6 +211,11 @@ public partial class EscMenu : Control
                 {
                     Close();
                     Settings?.Invoke();
+                }));
+                _page.AddChild(MenuButton("Guidebook", () =>
+                {
+                    Close();
+                    Guidebook?.Invoke();
                 }));
                 _page.AddChild(MenuButton("Players", () => ShowPage("players"), !server));
                 _page.AddChild(MenuButton("Vote", () =>

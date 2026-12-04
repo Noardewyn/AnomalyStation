@@ -20,8 +20,9 @@ public partial class OptionsPanel
     }
 
     // a heading and the rows under it; the heading hides when there are none
-    private static void Section(VBoxContainer ui, string title, Action rows)
+    private void Section(VBoxContainer ui, string title, Action rows)
     {
+        _describeGroup = title; // the guidebook's Settings page (OptionsPanel.Guidebook.cs)
         Label heading = Heading(title);
         ui.AddChild(heading);
         int before = ui.GetChildCount();

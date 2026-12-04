@@ -414,6 +414,20 @@ public class SurgeryTests
     }
 
     [Fact]
+    public void A_surgery_researched_on_the_techweb_reaches_the_operating_computer()
+    {
+        var (r, feed, bob, pat, table) = Room(9107, computer: true);
+        obj_machinery_computer_operating pc = r.In(() => table.computer as obj_machinery_computer_operating);
+        Assert.True(pc != null && r.In(() => pc.linked_techweb) != null, Diag(r, feed));
+        r.In(() => pc.linked_techweb.add_design(typeof(datum_design_surgery_lobotomy)));
+        r.Step(2);
+        var surgery = r.In(() => ((datum_design_surgery)SSresearch.techweb_designs[typeof(datum_design_surgery_lobotomy)]).surgery);
+        Assert.Contains(surgery, r.In(() => Dm.each(pc.advanced_surgeries).ToList()));
+        r.In(() => pc.linked_techweb.remove_design(typeof(datum_design_surgery_lobotomy)));
+        Assert.DoesNotContain(surgery, r.In(() => Dm.each(pc.advanced_surgeries).ToList()));
+    }
+
+    [Fact]
     public void The_operating_computer_lists_its_patient_and_loads_a_disk()
     {
         var (r, feed, bob, pat, table) = Room(9106, computer: true);

@@ -73,6 +73,17 @@ public class MiningShuttleMetaTests : IClassFixture<MetaWorldFixture>
         }
     }
 
+    // the pods the smaller and bigger pods station traits swap in at the docks (port_types.dm:16-20) are mounted templates
+    [MetaFact]
+    public void The_station_traits_escape_pods_are_mounted()
+    {
+        using (_meta.World.Enter())
+        {
+            foreach (string id in new[] { "escape_pod_default", "escape_pod_cramped", "escape_pod_luxury", "escape_pod_large" })
+                Assert.True(SSmapping.shuttle_templates[id] is datum_map_template_shuttle_escape_pod, id);
+        }
+    }
+
     [MetaFact]
     public void The_mining_shuttles_are_loaded_with_air()
     {

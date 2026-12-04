@@ -1,0 +1,16 @@
+anomaly-map 1
+source _maps/shuttles/escape_pod/escape_pod_luxury.dmm tg 1d99bd7f
+size 3 5 1
+chunk 32
+default /turf/closed/wall/mineral/titanium | /area/shuttle/pod_1
+
+[chunk 1 1 1]
+2,5: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/pod_1
+2,4: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/machinery/computer/shuttle/pod{pixel_x = -32} | /obj/machinery/status_display/evac/directional/east | /turf/open/floor/carpet/executive | /area/shuttle/pod_1
+1,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/pod_1
+2,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/carpet/executive | /area/shuttle/pod_1
+3,3: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/pod_1
+2,2: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/item/radio/intercom/directional/east | /obj/item/storage/pod/directional/west | /obj/machinery/light/small/directional/west | /turf/open/floor/carpet/executive | /area/shuttle/pod_1
+1,1: /obj/machinery/power/shuttle_engine/propulsion/burst | /turf/closed/wall/mineral/titanium | /area/shuttle/pod_1
+2,1: /obj/docking_port/mobile/pod{port_direction = 2} | /obj/machinery/door/airlock/titanium/glass{name = "Escape Pod Airlock"} | /turf/open/floor/carpet/executive | /area/shuttle/pod_1
+3,1: /obj/machinery/power/shuttle_engine/propulsion/burst | /turf/closed/wall/mineral/titanium | /area/shuttle/pod_1

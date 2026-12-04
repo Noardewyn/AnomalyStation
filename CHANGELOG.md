@@ -41,6 +41,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A closer look at a ghost shows its details instead of an error.
 - Speech in a holopad call reaches the person who placed it again.
 - Digitigrade legs in a jumpsuit or a suit are drawn in its colour instead of failing to draw.
+- Escape pods load when a station trait makes them cramped or luxurious, instead of leaving their docks empty.
 - The patient in a cryo cell is seen standing inside its 3D model, bobbing while the cell runs.
 - Walking into a closed door at an angle no longer slides you along it: you wait at the doorway and walk in as it opens.
 - Thin windows stacked on two levels join into one pane, with no frame across the line between the levels, as the full-tile windows do.

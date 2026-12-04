@@ -110,14 +110,15 @@ public class InducerGameplayTests(ITestOutputHelper output)
         Assert.True(early < start.PerSecond / 10, "no transfer yet (only the grid's own charging): " + early);
         heard.Clear();
 
-        // the first second's transfer: the cell's rating (the APC's own charging from the grid adds a little), the inducer's cell
-        // falling by what the inducer gave, sparks heard
+        // the first second's transfer: the cell's rating, give or take the APC's own work (charging from the grid adds a little,
+        // its load drawn from the cell when the grid falls short takes a little), the inducer's cell falling by what the inducer
+        // gave, sparks heard
         w.Run(Second + Second / 4);
         float gained = In(w, () => apc.cell.charge) - before;
         float spent = start.Own - In(w, () => inducer.powerdevice_value.charge);
         output.WriteLine($"gained {gained}, the inducer spent {spent}");
         Assert.Equal(start.PerSecond, spent, 0);
-        Assert.InRange(gained, start.PerSecond - 1, start.PerSecond + 100000f);
+        Assert.InRange(gained, start.PerSecond - 10000f, start.PerSecond + 100000f);
         Assert.Contains(heard, e => e.File != null && e.File.StartsWith("sound/effects/sparks/", StringComparison.Ordinal));
 
         // 1 MJ of a 2.5 MJ cell is over 30 %: the lights and the equipment are back, and the client draws them on. The APC

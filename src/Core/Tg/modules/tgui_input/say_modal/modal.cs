@@ -95,7 +95,9 @@ public partial class datum_tgui_say : datum
         saved_text = "";
         if (!Dm.eq(payload["channel"], OOC_CHANNEL) && !Dm.eq(payload["channel"], ADMIN_CHANNEL) && !Dm.eq(payload["channel"], PRAY_CHANNEL))
             start_thinking();
-        // tg: :99-100  log_speech_indicators when the indicators are off: the speech indicator log (the admin logs, M10)
+        // tg: :98-99
+        if (!Dm.truthy(client.typing_indicators))
+            log_speech_indicators(Dm.text("[] started typing at [], indicators DISABLED.", key_name(client), loc_name(client.mob)));
         return TRUE;
     }
 
@@ -108,7 +110,9 @@ public partial class datum_tgui_say : datum
     {
         window_open = FALSE;
         stop_thinking();
-        // tg: :110-111  log_speech_indicators when the indicators are off (the admin logs, M10)
+        // tg: :109-110
+        if (!Dm.truthy(client.typing_indicators))
+            log_speech_indicators(Dm.text("[] stopped typing at [], indicators DISABLED.", key_name(client), loc_name(client.mob)));
     }
 
     /**

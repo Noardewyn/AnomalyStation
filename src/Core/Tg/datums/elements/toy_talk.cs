@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M9 slice A: the whole file (a held severed head speaks for its holder with .l or .r). The say log (log_talk) is the admin logs (M10).
-
+// M9 slice A: the whole file (a held severed head speaks for its holder with .l or .r).
 /**
  * Allows people to talk via the item with .l or .r
  *
@@ -46,7 +45,8 @@ public partial class datum_element_toy_talk : datum_element
             return NONE;
 
         message_mods[MODE_RELAY] = TRUE; // Redundant (given NOPASS) but covers our bases
-        // tg: :26  speaker.log_talk(message, LOG_SAY, tag = "toy talk ([source])"): the say log (the admin logs, M10)
+        // tg: :26
+        speaker.log_talk(message, LOG_SAY, tag: Dm.text("toy talk ([])", source));
         Waiting.NoSleep(source.say(message, language: language, sanitize: FALSE, message_mods: Dm.list(Dm.kv(MODE_RELAY, TRUE))));
         return NOPASS;
     }

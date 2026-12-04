@@ -368,6 +368,9 @@ public partial class datum_language : datum
             Dm.append(ref translated_index, Dm.num(!Dm.eq(scrambled_word, base_word)));
         }
 
+        // BYOND's splittext of "" gives list(""), the shim's (OpenDream's) an empty list: a sentence the paragraph's trim emptied stays empty
+        if (scrambled_words.len == 0)
+            return "";
         // start building the new sentence. first word is capitalized and otherwise untouched
         string sentence = capitalize(scrambled_words[1] as string) as string;
         for (int i = 2; i <= scrambled_words.len; i++)

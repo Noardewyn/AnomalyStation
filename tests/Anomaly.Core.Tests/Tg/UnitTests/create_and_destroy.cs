@@ -145,6 +145,9 @@ public sealed class datum_unit_test_create_and_destroy : TgUnitTest
             Dm.@new<datum_controller_subsystem_research>();
             Waiting.NoSleep(SSresearch.Initialize());
         }
+        // blob B1: tg's station map beside the test room (a station area and the emergency shuttle, for the overmind), off the
+        // spawn turf and made before the contents below are cached
+        TgToyRoom.AddStationStandIns(new[] { locate(5, 1, 1), locate(5, 2, 1), locate(5, 3, 1) }, locate(1, 1, 1));
         //We'll spawn everything here
         turf spawn_at = run_loc_floor_bottom_left as turf;
 

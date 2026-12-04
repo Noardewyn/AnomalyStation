@@ -327,4 +327,25 @@ internal sealed class TgToyRoom
 
     /// <summary>Steps the world <paramref name="ticks"/> ticks.</summary>
     public void Step(int ticks = 1) => World.Step(ticks);
+
+    /// <summary>
+    /// What tg's loaded station map gives a world beside the unit test room, whose level is an away level (unit_test.dm:70-71,
+    /// load_new_z): a station area listed in <c>GLOB.the_station_areas</c> (generate_station_area_list, mapping.dm:512-517), so
+    /// <c>get_safe_random_station_turf</c> has turfs to pick (the overmind's validate_location, overmind.dm:99-104), and SSshuttle
+    /// with its emergency shuttle, which the overmind holds (overmind.dm:83; checkHostileEnvironment reads emergency.mode,
+    /// shuttle.dm:597). The room's level stays no station level. Inside the world's scope; for the sweeps' hand-built worlds,
+    /// which run no Master (a booted room's Master makes SSshuttle).
+    /// </summary>
+    internal static void AddStationStandIns(IEnumerable<turf> stationTurfs, turf shuttleAt)
+    {
+        var station = Dm.@new<area_station_hallway_primary_central>();
+        foreach (turf t in stationTurfs)
+            t.change_area((area)t.loc, station);
+        station.requires_power = Dm.FALSE;
+        station.reg_in_areas_in_z();
+        GLOB.the_station_areas = Dm.list(station.type);
+        if (SSshuttle == null)
+            Dm.@new<datum_controller_subsystem_shuttle>();
+        SSshuttle.emergency = Dm.@new<obj_docking_port_mobile_emergency>(shuttleAt); // idle; made before a sweep caches its cells' contents, so its cleanup leaves it
+    }
 }

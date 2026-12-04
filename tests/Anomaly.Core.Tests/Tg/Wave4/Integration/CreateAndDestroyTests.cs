@@ -162,6 +162,8 @@ public class CreateAndDestroyTests
             GLOB.InitGloballizard_names_female();
             GLOB.InitGlobalmoth_first();
             GLOB.InitGlobalmoth_last();
+            // blob B1: tg's station map beside the test room (a station area and the emergency shuttle, for the overmind), off the spawn turf
+            TgToyRoom.AddStationStandIns(new[] { TgToyRoom.T(6, 2), TgToyRoom.T(6, 3), TgToyRoom.T(6, 4) }, ToyRoom.FloorTopRight());
             turf spawn_at = ToyRoom.FloorBottomLeft();
             DmList cached_contents = spawn_at.contents.Copy();
             // The ghosts (D151): a ghost made on a turf goes to the arrivals shuttle or the station's centre (observer.dm:127-131);

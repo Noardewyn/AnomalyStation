@@ -639,6 +639,9 @@ public class MobLifecycleTests
                 Dm.@new<datum_controller_subsystem_research>();
                 Waiting.NoSleep(SSresearch.Initialize());
             }
+            // blob B1: tg's station map beside the test room (a station area and the emergency shuttle, for the overmind), in the
+            // column and corner the sweep's cleanup (3 cells around (3, 3)) never reaches
+            TgToyRoom.AddStationStandIns(new[] { MobRoom.T(7, 1), MobRoom.T(7, 2), MobRoom.T(7, 3) }, MobRoom.T(MobRoom.Size, MobRoom.Size));
         });
         room.In(() =>
         {

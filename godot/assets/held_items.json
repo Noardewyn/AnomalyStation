@@ -43,6 +43,90 @@
   "icons/obj/art/camera.dmi:photo": {
     "scale": 0.34
   },
+  "icons/obj/card.dmi:budgetcard": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:car_budget": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_black": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_carp": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_centcom": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_donk": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_donkboss": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_flame": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_gold": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_grey": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_platinum": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_prisoner": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_rainbow": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_roro": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_roroboss": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_rpg": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:card_silver": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:civ_budget": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:ctf_blue": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:ctf_green": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:ctf_red": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:ctf_yellow": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:eng_budget": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:med_budget": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:retro": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:sci_budget": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:sec_budget": {
+    "scale": 0.6
+  },
+  "icons/obj/card.dmi:srv_budget": {
+    "scale": 0.6
+  },
   "icons/obj/chronos.dmi:chronogun": {
     "yaw": 15,
     "pitch": 36,

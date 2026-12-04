@@ -235,6 +235,7 @@
     },
     {
       "id": "box_cardboard",
+      "scale": 0.658,
       "icons": [ "icons/obj/storage/closet.dmi" ],
       "states": [ "cardboard", "agentbox", "cardboard_roroco" ],
       "rule": "closet",
@@ -2140,7 +2141,7 @@
       "texture": "model",
       "source": { "width": 0.9, "height": 0.95 },
       "fit": { "width": "uniform", "height": "table" },
-      "scale": 1.5,
+      "scale": 1.167,
       "parts": {
         "model": "furniture/chair_family/bar_stool.glb"
       }
@@ -3808,6 +3809,7 @@
       // tg's reagent grinder (the blender): its beaker stands in it while the juicer-beaker overlay is there, its green lamp shows with juicer-on
       // (anchored, panel shut, operational). One file holds every part; the other three files are the same model with some parts left out.
       "id": "reagent_grinder",
+      "scale": 0.609,
       "icons": [ "icons/obj/machines/kitchen.dmi" ],
       "states": [ "juicer" ],
       "rule": "single",
@@ -13627,6 +13629,7 @@
       // oven.dm's range with stove_component.dm: the burners' flame (range_on_flame, its frames played on the first flame mesh) and the green
       // pilot (range_on_overlay) while they are on
       "id": "kitchen_range",
+      "scale": 0.808,
       "dir": {"awayFromWall": true},
       "icons": ["icons/obj/machines/kitchen.dmi"],
       "states": ["range_off", "range_on"],

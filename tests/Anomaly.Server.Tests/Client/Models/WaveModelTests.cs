@@ -269,12 +269,13 @@ public sealed class WaveModelTests
     }
 
     [Fact]
-    public void OnlyABedsheetAndTheCodexAreItemsDrawnByTheirModels()
+    public void OnlyTheCodexIsAnItemDrawnByItsModel()
     {
-        // D323: the sheet's colours are all drawn by the one mesh, with the thing's own picture
-        Assert.True(Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/bedsheet/red") && Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/book/codex_gigas"));
-        Assert.False(Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/book/manual") || Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/wrench"));
-        Assert.Null(Repository().Entries.Single(e => e.Id == "bedsheet").Parts["model"].LiveFrame(new ModelFrame("sheetwhite", 2, 0, 0, 32, 32)).State);
+        // D323: a bedsheet is an item's picture on the floor, laid flat on a bed by the map renderer
+        Assert.True(Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/book/codex_gigas"));
+        Assert.False(Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/bedsheet/red") || Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/wrench"));
+        Assert.True(Anomaly.Client.Shared.World.PropKinds.IsBedsheet("/obj/item/bedsheet/red"));
+        Assert.DoesNotContain(Repository().Entries, e => e.Id == "bedsheet");
     }
 
     [Fact]

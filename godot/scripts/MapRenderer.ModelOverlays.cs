@@ -157,6 +157,7 @@ public partial class MapRenderer
 
     private void ClearStandingOverlays(StaticRecord record)
     {
+        _sheetBoxes.Remove(record);
         if (!_standing.Remove(record, out var nodes))
             return;
         foreach (MeshInstance3D node in nodes)
@@ -198,5 +199,109 @@ public partial class MapRenderer
         material.SetShaderParameter("picture", ImageTexture.CreateFromImage(AppearanceTextures.ToImage(solid.Texture)));
         mesh.SurfaceSetMaterial(0, material);
         return mesh;
+    }
+
+    // The pick box of a bedsheet laid on a bed (world metres), clicked over the bed (CollectStatic).
+    private readonly Dictionary<StaticRecord, Aabb> _sheetBoxes = new();
+
+    // A moving bedsheet (EntityLayer's) laid on a bed: its tile, its picture, the bed under it, its node and its pick box.
+    private readonly Dictionary<long, (Vector3I Cell, TableRef Look, StaticRecord Bed, MeshInstance3D Node, Aabb Box)> _laidSheets = new();
+
+    // A static bedsheet on a bed's tile: laid on the mattress (LaySheet), tracked with the record's standing overlays.
+    private bool TryAddSheetOnBed(StaticRecord record)
+    {
+        Placed p = record.Placed;
+        StaticRecord bed = BedAt(p.X, p.Y, p.Z);
+        if (bed == null || LaySheet(bed, Look(record), out Aabb box) is not MeshInstance3D node)
+            return false;
+        if (!_standing.TryGetValue(record, out var nodes))
+            _standing[record] = nodes = new();
+        nodes.Add(node);
+        _sheetBoxes[record] = box;
+        return true;
+    }
+
+    /// <summary>
+    /// A moving bedsheet at rest on (<paramref name="x"/>, <paramref name="y"/>, <paramref name="z"/>) (EntityLayer: one put on a bed, tucked over a sleeper):
+    /// true when a bed model is there, the sheet then laid on its mattress (its billboard hidden); false, and any sheet it laid before taken up, otherwise.
+    /// </summary>
+    public bool TrySheetOnBed(long id, int x, int y, int z, TableRef look)
+    {
+        StaticRecord bed = BedAt(x, y, z);
+        var cell = new Vector3I(x, y, z);
+        if (_laidSheets.TryGetValue(id, out var laid))
+        {
+            if (laid.Bed == bed && laid.Cell == cell && laid.Look.Equals(look) && GodotObject.IsInstanceValid(laid.Node))
+                return true;
+            TakeSheet(id);
+        }
+        if (bed == null || LaySheet(bed, look, out Aabb box) is not MeshInstance3D node)
+            return false;
+        _laidSheets[id] = (cell, look, bed, node, box);
+        return true;
+    }
+
+    /// <summary>Takes up the sheet <see cref="TrySheetOnBed"/> laid for a moving bedsheet (it left the bed, or it is gone).</summary>
+    public void TakeSheet(long id)
+    {
+        if (_laidSheets.Remove(id, out var laid) && GodotObject.IsInstanceValid(laid.Node))
+            laid.Node.QueueFree();
+    }
+
+    // The bed model built on the tile (a RestOnTop model: a bed, a stretcher), or null.
+    private StaticRecord BedAt(int x, int y, int z) =>
+        _models != null && _byCell.TryGetValue((x, y, z), out List<StaticRecord> here)
+            ? here.Find(r => r.Model is { RestOnTop: true } && r.Instances.Count > 0 && _models.TopOf(r.Model) > 0f)
+            : null;
+
+    /// <summary>
+    /// A bedsheet on a bed (bedsheet_bin.dm: tg draws its picture over the bed's): its south picture laid flat on the mattress in the bed model's frame,
+    /// across the share of the bed's width tg's sheet covers of the bed's picture (to the pillow) and over the bed's depth; its world pick box with it.
+    /// Null when the picture or the bed's measures are not there yet.
+    /// </summary>
+    private MeshInstance3D LaySheet(StaticRecord bed, TableRef look, out Aabb box)
+    {
+        box = default;
+        if (_textures == null || !_models.TryFaceOf(bed.Model, out var face) || _models.FrontOf(bed.Model) <= 0f
+            || !_textures.TryGet(_tables, look, ByondDir.South, 0, out ComposedRaster sheet, out _))
+            return null;
+        Raster image = sheet.Image;
+        AtlasBuilder.TrimBounds(image, out int left, out int top, out int width, out int height);
+        if (width <= 0 || height <= 0)
+            return null;
+        // the bed's drawn columns in icon pixels (its whole icon when unknown): the white sheet covers 22 of the bed's 30
+        float bedLeft = 0f, bedWidth = image.Width;
+        if (_textures.TryGet(_tables, Look(bed), ByondDir.South, 0, out ComposedRaster bedPicture, out _))
+        {
+            AtlasBuilder.TrimBounds(bedPicture.Image, out int bx, out _, out int bw, out _);
+            if (bw > 0)
+                (bedLeft, bedWidth) = (bx - bedPicture.OriginX, bw);
+        }
+        float from = Mathf.Clamp((left - sheet.OriginX - bedLeft) / bedWidth, 0f, 1f), to = Mathf.Clamp((left + width - sheet.OriginX - bedLeft) / bedWidth, 0f, 1f);
+        float x0 = face.MinX + from * (face.MaxX - face.MinX), x1 = face.MinX + to * (face.MaxX - face.MinX);
+        // shortcut: the bed's depth is taken as symmetric about its origin (FrontOf both ways); measure its back when a bed model is not centred
+        float depth = _models.FrontOf(bed.Model), y = _models.LieTopOf(bed.Model) + 0.005f;
+        if (x1 - x0 <= 0f)
+            return null;
+        // the picture's top row lies at the bed's back (-z), as tg's top-down picture of a south-facing bed
+        float u0 = (float)left / image.Width, u1 = (float)(left + width) / image.Width, v0 = (float)top / image.Height, v1 = (float)(top + height) / image.Height;
+        var arrays = new Godot.Collections.Array();
+        arrays.Resize((int)Mesh.ArrayType.Max);
+        arrays[(int)Mesh.ArrayType.Vertex] = new[] { new Vector3(x0, y, -depth), new Vector3(x1, y, -depth), new Vector3(x1, y, depth), new Vector3(x0, y, depth) };
+        arrays[(int)Mesh.ArrayType.Normal] = new[] { Vector3.Up, Vector3.Up, Vector3.Up, Vector3.Up };
+        arrays[(int)Mesh.ArrayType.TexUV] = new[] { new Vector2(u0, v0), new Vector2(u1, v0), new Vector2(u1, v1), new Vector2(u0, v1) };
+        arrays[(int)Mesh.ArrayType.Index] = new[] { 0, 1, 2, 0, 2, 3 };
+        var mesh = new ArrayMesh();
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
+        _standingShader ??= GD.Load<Shader>("res://shaders/extruded_picture.gdshader");
+        var material = new ShaderMaterial { Shader = _standingShader };
+        material.SetShaderParameter("picture", ImageTexture.CreateFromImage(AppearanceTextures.ToImage(image)));
+        mesh.SurfaceSetMaterial(0, material);
+        // IgnoreOcclusionCulling: the wall occluders' coarse depth test culled the flat sheet's zero-height bounds from some sides
+        var node = new MeshInstance3D { Name = "SheetOnBed", Mesh = mesh, Transform = new Transform3D(new Basis(Vector3.Up, bed.ModelYaw), bed.ModelOrigin + bed.CarryOffset),
+            CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, IgnoreOcclusionCulling = true };
+        AddChild(node);
+        box = node.Transform * new Aabb(new Vector3(x0, y - 0.01f, -depth), new Vector3(x1 - x0, 0.03f, 2f * depth));
+        return node;
     }
 }

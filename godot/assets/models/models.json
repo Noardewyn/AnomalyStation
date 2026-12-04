@@ -15833,18 +15833,6 @@
       }
     },
     {
-      "id": "bedsheet",
-      "icons": ["icons/obj/bedsheets.dmi"],
-      "states": ["sheetwhite", "sheetgrey", "sheetred", "sheetorange", "sheetyellow", "sheetgreen", "sheetblue", "sheetpurple", "sheetbrown", "sheetblack", "sheetrainbow", "sheetclown", "sheetmime", "sheetchap", "sheetmedical", "sheetrd", "sheetcmo", "sheethos", "sheetce", "sheethop", "sheetcaptain", "sheetian", "sheetNT", "sheetcentcom", "sheetrev", "sheetsyndie", "sheetcult", "sheetwiz", "sheetqm", "sheetUSA", "sheetcosmos", "sheetruntime", "sheetpirate", "sheetgondola"],
-      "rule": "single",
-      "texture": "model",
-      "source": {"width": 2.0, "height": 2.0},
-      "fit": {"width": "tile", "height": 2.0},
-      "parts": {
-        "model": {"file": "station_props/station_equipment/bedsheets.glb", "node": "Folded linen", "picture": "appearance"}
-      }
-    },
-    {
       "id": "codex_gigas",
       "rotate": false,
       "icons": ["icons/obj/service/library.dmi"],

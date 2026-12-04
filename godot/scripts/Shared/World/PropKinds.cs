@@ -165,8 +165,11 @@ public static class PropKinds
     /// </summary>
     public static bool IsItem(string path) => Is(path, "/obj/item");
 
-    /// <summary>D323: the items drawn on the floor by their 3D models; every other item lying about is a billboard (D104).</summary>
-    public static bool ItemHasModel(string path) => Is(path, "/obj/item/bedsheet") || Is(path, "/obj/item/book/codex_gigas");
+    /// <summary>D323: the item drawn on the floor by its 3D model (the codex gigas); every other item lying about is a billboard (D104).</summary>
+    public static bool ItemHasModel(string path) => Is(path, "/obj/item/book/codex_gigas");
+
+    /// <summary>A bedsheet: an item's picture on the floor, laid flat on a bed's mattress and sized to it when on a bed's tile.</summary>
+    public static bool IsBedsheet(string path) => Is(path, "/obj/item/bedsheet");
 
     /// <summary>
     /// tg's floor-mounted atmospherics ends that show above the floor (D121, the owner: "the hatches lie on the floor"): the air vents (<c>vent_pump</c>), the scrubbers

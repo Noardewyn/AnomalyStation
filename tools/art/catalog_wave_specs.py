@@ -913,8 +913,6 @@ CHEM_TANKS = 'icons/obj/medical/chemical_tanks.dmi'
 PANDEMIC_STATES = ['pandemic0', 'pandemic1', 'pandemic0_nopower', 'pandemic1_nopower', 'pandemic0_b', 'pandemic1_b']
 MESSAGE_SERVER_STATES = ['message_server', 'message_server_off', 'message_server_o', 'message_server_o_off']
 PUDDLE_STATES = ['puddle', 'puddle-splash', 'puddle-oil']
-BEDSHEET_STATES = ['sheet' + c for c in ('white grey red orange yellow green blue purple brown black rainbow clown mime chap medical rd cmo hos ce hop captain ian NT '
-                                         'centcom rev syndie cult wiz qm USA cosmos runtime pirate gondola').split()]
 
 
 def conveyor_switch(state, clip):
@@ -933,9 +931,7 @@ SPECS += [
     conveyor_switch('switch-fwd', 'forward'),
     conveyor_switch('switch-rev', 'reverse'),
     # The station's equipment; 'numbered': a state's animation is exported as <state>_N and its frame 0 plays it as a live picture.
-    # Two items drawn by their models on the floor (D323). bedsheet_bin.dm: the sheet's colours are its own states; the model's one mesh shows the thing's picture
-    # (picture 'appearance': its live frame follows every state, whichever the sheet's colour)
-    equipment('bedsheet', 'bedsheets.glb', 'icons/obj/bedsheets.dmi', BEDSHEET_STATES, part={'picture': 'appearance'}),
+    # An item drawn by its model on the floor (D323); a bedsheet is an item's picture, laid flat on a bed (the map renderer's TryAddSheetOnBed)
     # lib_codex_gigas.dm
     equipment('codex_gigas', 'codex_gigas.glb', 'icons/obj/service/library.dmi', ['demonomicon'], rotate=False, numbered=True, clips={'demonomicon': 's:demonomicon'}),
     # pipe_scrubber.dm: _active while on

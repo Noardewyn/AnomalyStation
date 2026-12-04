@@ -1265,6 +1265,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (_byCell.TryGetValue(record.Cell, out List<StaticRecord> here))
             here.Remove(record);
         RebuildDeckLinks(record, deckModel);
+        if (deckModel is { RestOnTop: true })
+            RebuildRestingOn(record); // a bedsheet laid on the bed goes back to the floor
         if (record.IsDoor)
             _doors.Remove(record);
         _closets.Remove(record);
@@ -1347,6 +1349,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 AddPipeUnderlays(record, center);
             return;
         }
+        // a bedsheet on a bed lies on its mattress, sized to it; on the floor it is an item's picture
+        if (p.Kind == PlacedKind.Item && PropKinds.IsBedsheet(record.Entity.TypePath) && TryAddSheetOnBed(record))
+            return;
         if (p.Kind == PlacedKind.Item && PropKinds.ItemHasModel(record.Entity.TypePath) && TryBuildModel(record, ItemModelOrigin(record, center), -1))
             return;
         // Wall furniture a wall model replaces (an alarm, a camera): the model on the face its decal would be on. One in the wall cell itself stands on the open
@@ -2943,6 +2948,17 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     {
         if (_replica == null || !_byCell.TryGetValue((x, y, z), out List<StaticRecord> here))
             return;
+        // a moving bedsheet laid on a bed here (TrySheetOnBed): over the bed, as tg's sheet layer is over it
+        foreach ((long id, var laid) in _laidSheets)
+        {
+            if (laid.Cell != new Vector3I(x, y, z))
+                continue;
+            double floor = TileSpace.WorldY(z);
+            PickShape sheet = PickShape.BoxOf(id, PickSurface.StaticProp, x, y, z, laid.Box.Position.X, -laid.Box.End.Z, laid.Box.Position.Y - floor,
+                laid.Box.End.X, -laid.Box.Position.Z, laid.Box.End.Y - floor, WorldScale.WallHeight);
+            sheet.OnTop = true;
+            into.Add(sheet);
+        }
         foreach (StaticRecord record in here)
         {
             if (EffectsClickThrough && ClickThrough.IsType(record.Entity?.TypePath))
@@ -2955,6 +2971,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             // its open state and its glass. Its picture is no guide: a model's PictureId is the whole tg sheet it samples.
             if (p.Kind != PlacedKind.Piece && (record.Model != null || record.ModelOverride != null) && AddModelBoxes(record, wall, into))
                 continue;
+            // a bedsheet laid on a bed: over the bed, as tg's sheet layer is over it
+            if (_sheetBoxes.TryGetValue(record, out Aabb sheetBox))
+            {
+                double floor = TileSpace.WorldY(p.Z);
+                PickShape sheet = PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, sheetBox.Position.X, -sheetBox.End.Z, sheetBox.Position.Y - floor,
+                    sheetBox.End.X, -sheetBox.Position.Z, sheetBox.End.Y - floor, wall);
+                sheet.OnTop = true;
+                into.Add(sheet);
+                continue;
+            }
             switch (p.Kind)
             {
                 case PlacedKind.Piece when p.Shape == RenderKind.LightFixture:

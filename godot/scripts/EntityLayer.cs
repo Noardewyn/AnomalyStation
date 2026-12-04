@@ -763,6 +763,16 @@ public partial class EntityLayer : Node3D
             e.Billboard.Visible = false;
             return false;
         }
+        // a bedsheet at rest on a bed lies on its mattress, sized to it (MapRenderer.TrySheetOnBed); anywhere else it is an item's picture
+        if (PropKinds.IsBedsheet(e.Entity.TypePath) && MapHost is MapRenderer beds)
+        {
+            if (AtRest(pose, out int sx, out int sy) && beds.TrySheetOnBed(e.Entity.Id, sx, sy, (int)MathF.Round(pose.Z), own))
+            {
+                e.Billboard.Visible = false;
+                return true;
+            }
+            beds.TakeSheet(e.Entity.Id);
+        }
         // M4v slice 2 (D142): the entity's last flick (NetField.Flick) plays its states once from the tick it started in, then its own picture is back
         // The own picture's icon states play from when its icon or icon state last changed (BYOND restarts an animation with a new icon
         // state; a turn, which changes the appearance's dir, or a new overlay does not)
@@ -2443,6 +2453,8 @@ public partial class EntityLayer : Node3D
         _list.RemoveAt(_list.Count - 1);
         if (entity.IsMob())
             MobCount--;
+        if (PropKinds.IsBedsheet(entity.TypePath))
+            MapHost?.TakeSheet(entity.Id);
         entry.Node.QueueFree();
     }
 
@@ -2539,6 +2551,9 @@ public partial class EntityLayer : Node3D
         Anomaly.Core.Motion.FlightArc arc = entity.State.Flight;
         return !arc.IsNone && !arc.IsMoving && arc.Lift0 > 1f;
     }
+
+    // The map renderer: the host, or the scene's map beside this layer.
+    private MapRenderer MapHost => _host as MapRenderer ?? (_map ??= GetParent()?.GetNodeOrNull<MapRenderer>("Map"));
 
     private static bool AtRest(RenderPose pose, out int x, out int y)
     {

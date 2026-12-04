@@ -326,6 +326,12 @@ public sealed class ModelEntry
     public AttachPoint[] AttachPoints = Array.Empty<AttachPoint>();
 
     /// <summary>
+    /// Icon path prefixes (the catalog's <c>standingOverlays</c>) of overlays that stand in the model as tg's pictures instead of being painted on its faces: the
+    /// plant in a hydroponics tray (seeds.dm get_tray_overlay, <c>icons/obj/service/hydroponics/growing</c>), at the model's <c>overlay</c> point, else on its top.
+    /// </summary>
+    public string[] StandingOverlays = Array.Empty<string>();
+
+    /// <summary>
     /// The pieces whose material name starts with this glow on <see cref="FlashFrames"/> of the picture's animation (the catalog's
     /// <c>"flash": { "material", "frames" }</c>; DV64: a planted C-4's timer window lights on tg's bright frame); null for none.
     /// </summary>
@@ -594,6 +600,7 @@ public sealed class ModelCatalog
                 Overlays = Strings(e, "overlays"),
                 AllOverlays = Strings(e, "allOverlays"),
                 AttachPoints = ReadAttachPoints(e),
+                StandingOverlays = Strings(e, "standingOverlays"),
                 Rule = Enum.Parse<ModelRule>(e.GetProperty("rule").GetString() ?? string.Empty, ignoreCase: true),
                 Texture = Enum.Parse<ModelTexture>(e.GetProperty("texture").GetString() ?? string.Empty, ignoreCase: true),
             };

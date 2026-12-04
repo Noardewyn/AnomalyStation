@@ -28,6 +28,9 @@ public static class AttachPoints
     /// <summary>The point where a machine shows the one inside it (the cryo cell's patient): not a place to stick things.</summary>
     public const string Occupant = "occupant";
 
+    /// <summary>The point where a model's standing overlays stand (the plant in a hydroponics tray's basin, ModelEntry.StandingOverlays): not a place to stick things.</summary>
+    public const string Overlay = "overlay";
+
     /// <summary>A thing lower than this (metres) has its top as its one point: a table, a crate.</summary>
     public const float LowThing = 1.0f;
 

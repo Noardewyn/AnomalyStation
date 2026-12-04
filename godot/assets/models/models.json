@@ -3967,15 +3967,17 @@
       }
     },
     {
-      // tg's hydroponics tray and soil (the plant on it is an overlay drawn as tg's picture).
+      // tg's hydroponics tray and soil. Their faces show tg's composed picture (the soil, the status lights, the gaia blessing); the plant
+      // (seeds.dm get_tray_overlay) stands in the basin as tg's picture (standingOverlays).
       "id": "hydroponics_tray",
       "icons": [ "icons/obj/service/hydroponics/equipment.dmi" ],
       "states": [ "hydrotray3", "hydrotray3-alt" ],
+      "standingOverlays": [ "icons/obj/service/hydroponics/growing" ],
       "rule": "single",
       "dir": { "awayFromWall": true, "keepOnPush": true },
       "texture": "model",
-      "source": { "width": 1.0, "height": 1.0 },
-      "fit": { "width": "tile", "height": 1.1 },
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
       "parts": {
         "model": "station_props/hydroponics/hydroponics_tray.glb"
       }
@@ -3983,7 +3985,8 @@
     {
       "id": "soil_bed",
       "icons": [ "icons/obj/service/hydroponics/equipment.dmi" ],
-      "states": [ "soil" ],
+      "states": [ "soil", "soil_verm", "soil_gel", "soil_coir", "soil_worm", "rich_soil" ],
+      "standingOverlays": [ "icons/obj/service/hydroponics/growing" ],
       "rule": "single",
       "texture": "model",
       "source": { "width": 1.0, "height": 1.0 },

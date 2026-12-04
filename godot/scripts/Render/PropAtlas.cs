@@ -23,6 +23,7 @@ public sealed class PropAtlas
     private readonly Dictionary<(uint Index, bool Private, int Width, int Height), int> _frames = new();
     private readonly Dictionary<(uint Index, bool Private, int Facing, bool Trim, bool Once), AtlasAnimation> _animations = new();
     private readonly Dictionary<(uint Index, bool Private, byte Dir, int Width, int Height), AtlasAnimation> _modelAnimations = new();
+    private readonly Dictionary<(uint Index, bool Private, byte Dir, int Width, int Height), int> _liftedFrames = new();
     private Texture2DArray _atlasTexture;
     // With Vulkan (Forward+ or Mobile) and the render thread on the main one, the atlas is the RenderingDevice's own texture array: an added
     // picture uploads its rectangle alone, copied into its page on the GPU (Godot's Texture2DArray updates whole 16 MB layers only)
@@ -215,7 +216,8 @@ public sealed class PropAtlas
     public bool TryModelAnimation(IAppearanceSource tables, TableRef appearance, byte dir, int width, int height, out AtlasAnimation animation)
     {
         animation = null;
-        if (width == AppearanceCompositor.DefaultIconSize && height == AppearanceCompositor.DefaultIconSize)
+        (int liftX, int liftY) = RootLift(tables, appearance);
+        if (width == AppearanceCompositor.DefaultIconSize && height == AppearanceCompositor.DefaultIconSize && liftX == 0 && liftY == 0)
             return TryAnimation(tables, appearance, dir, trim: false, once: false, out animation);
         var key = (appearance.Index, appearance.Private, dir, width, height);
         if (_modelAnimations.TryGetValue(key, out animation))
@@ -234,7 +236,7 @@ public sealed class PropAtlas
         {
             if (!compositor.TryCompose(tables, appearance, dir, timeline.SampleAt(i), out ComposedRaster raster))
                 return false;
-            Raster image = raster.Image.Crop(raster.OriginX, raster.Image.Height - raster.OriginY - height, width, height);
+            Raster image = raster.Image.Crop(raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height);
             ids[i] = _builder.Add(image, 0, 0, trim: false);
         }
         _modelAnimations[key] = animation = new AtlasAnimation(timeline, ids, 1);
@@ -440,6 +442,33 @@ public sealed class PropAtlas
             return false;
         id = _builder.Add(image.Crop(raster.OriginX, top, width, height), 0, 0, trim: false);
         _frames[(appearance.Index, appearance.Private, width, height)] = id;
+        return true;
+    }
+
+    /// <summary>
+    /// tg's pixel_w and pixel_z of an appearance's root (a hydroponics tray's pixel_z 8): the composed picture is lifted by them, while a 3D model's frame of the
+    /// sheet (a live frame, <see cref="ModelFrame"/>) is the unlifted sprite, the model standing at its own height.
+    /// </summary>
+    public static (int X, int Y) RootLift(IAppearanceSource tables, TableRef appearance)
+        => !appearance.IsNone && tables.TryGetAppearance(appearance, out AppearanceEntry root) ? (root.PixelW, root.PixelZ) : (0, 0);
+
+    /// <summary>
+    /// A model's live frame of an appearance whose root is lifted (<see cref="RootLift"/>): composed facing <paramref name="dir"/> and cut to the icon's
+    /// <paramref name="width"/> by <paramref name="height"/> frame where the sprite is before the lift, so that it lies on the model's uv as the sheet's frame does.
+    /// </summary>
+    public bool TryLiftedModelFrame(IAppearanceSource tables, TableRef appearance, byte dir, int width, int height, out int id)
+    {
+        id = -1;
+        if (appearance.IsNone)
+            return false;
+        var key = (appearance.Index, appearance.Private, dir, width, height);
+        if (_liftedFrames.TryGetValue(key, out id))
+            return id >= 0;
+        if (!_textures.TryGet(tables, appearance, dir, 0, out ComposedRaster raster, out _))
+            return false;
+        (int liftX, int liftY) = RootLift(tables, appearance);
+        id = _builder.Add(raster.Image.Crop(raster.OriginX + liftX, raster.Image.Height - raster.OriginY - liftY - height, width, height), 0, 0, trim: false);
+        _liftedFrames[key] = id;
         return true;
     }
 

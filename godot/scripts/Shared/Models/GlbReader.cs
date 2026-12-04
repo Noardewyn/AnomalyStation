@@ -174,6 +174,8 @@ public sealed class GlbFile
                 Walk(nodes, root, Matrix4x4.Identity, 0);
         }
 
+        private string _overlayMount;
+
         private void Walk(JsonElement nodes, int index, Matrix4x4 parent, int depth)
         {
             if (depth > 64)
@@ -183,6 +185,12 @@ public sealed class GlbFile
             string name = node.TryGetProperty("name", out JsonElement named) ? named.GetString() ?? string.Empty : string.Empty;
             if (name.StartsWith(AttachPoints.NodePrefix, StringComparison.Ordinal))
                 _file.AttachNodes.Add((name.Substring(AttachPoints.NodePrefix.Length), world));
+            // the node a parent's extras name as its overlay_mount (the hydroponics tray's basin) is where its standing overlays stand (AttachPoints.Overlay)
+            if (name.Length > 0 && name == _overlayMount)
+                _file.AttachNodes.Add((AttachPoints.Overlay, world));
+            if (node.TryGetProperty("extras", out JsonElement extras) && extras.ValueKind == JsonValueKind.Object
+                && extras.TryGetProperty("overlay_mount", out JsonElement mount) && mount.ValueKind == JsonValueKind.String)
+                _overlayMount = mount.GetString();
             if (node.TryGetProperty("mesh", out JsonElement mesh))
             {
                 var meshNode = new GlbMeshNode { Name = node.TryGetProperty("name", out JsonElement n) ? n.GetString() ?? string.Empty : string.Empty, World = world, Scale = NodeScale(node) };

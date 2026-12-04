@@ -1418,6 +1418,82 @@ public static class DevCommands
     }
 
     /// <summary>
+    /// <c>hydro X Y [Z] STEP...</c>: sets up the hydroponics tray (or soil) at <paramref name="spot"/> for a look at its states, by tg's own procs where it has
+    /// them: <c>seed TYPE</c> plants a new seed as planting one does (set_seed, age 1, health its endurance, the plant growing), <c>age N</c> sets its age in
+    /// cycles (its growth stage, seeds.dm get_tray_overlay), <c>harvest</c> makes it harvestable, <c>dead</c> kills it (plantdies), <c>water N</c>,
+    /// <c>weeds N</c>, <c>pests N</c> and <c>toxic N</c> set those levels, <c>nutri N</c> holds N units of EZ nutrient, <c>soil SACK</c> fills it from a new
+    /// soil sack of that type as using the sack does (hydroponics.dm:1124), <c>gaia</c> blesses it (set_self_sustaining) and <c>clear</c> takes the plant out.
+    /// </summary>
+    public static string Hydro(turf spot, string steps)
+    {
+        obj_machinery_hydroponics tray = null;
+        foreach (object thing in Dm.each(spot.contents))
+            if (thing is obj_machinery_hydroponics found)
+                tray = found;
+        if (tray == null)
+            return Inv($"hydro: no hydroponics tray at ({Dm.str(spot.x)},{Dm.str(spot.y)},{Dm.str(spot.z)})");
+        string[] w = steps.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        for (int i = 0; i < w.Length; i++)
+        {
+            string step = w[i].ToLowerInvariant();
+            bool numbered = step is "age" or "water" or "nutri" or "weeds" or "pests" or "toxic";
+            float n = 0f;
+            if (numbered && (i + 1 >= w.Length || !float.TryParse(w[++i], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out n)))
+                return Inv($"hydro: {step} needs a number");
+            switch (step)
+            {
+                case "seed":
+                {
+                    Type type = i + 1 < w.Length ? DmTypes.FromPath(w[++i]) : null;
+                    if (type == null || !typeof(obj_item_seeds).IsAssignableFrom(type))
+                        return "hydro: seed needs an /obj/item/seeds type";
+                    // hydroponics.dm's seed planting (item_interaction): the seed moves in, the plant starts at age 1 with its endurance as health
+                    Waiting.NoSleep(tray.set_seed((obj_item_seeds)Dm.@new(type, tray)));
+                    tray.age = 1;
+                    tray.set_plant_health(tray.myseed.endurance, update_icon: 0);
+                    tray.lastcycle = Dm.world.time;
+                    break;
+                }
+                case "age": tray.age = n; break;
+                case "harvest": tray.set_plant_status(HYDROTRAY_PLANT_HARVESTABLE); break;
+                case "dead": tray.plantdies(update_icon: 0); break;
+                case "clear": Waiting.NoSleep(tray.set_seed(null)); break;
+                case "water": tray.set_waterlevel(n, update_icon: 0); break;
+                case "weeds": tray.set_weedlevel(n, update_icon: 0); break;
+                case "pests": tray.set_pestlevel(n, update_icon: 0); break;
+                case "toxic": tray.set_toxic(n, update_icon: 0); break;
+                case "nutri":
+                {
+                    var reagents = (datum_reagents)tray.reagents;
+                    Waiting.NoSleep(reagents.clear_reagents());
+                    if (n > 0)
+                        Waiting.NoSleep(reagents.add_reagent(typeof(datum_reagent_plantnutriment_eznutriment), n));
+                    break;
+                }
+                case "soil":
+                {
+                    Type type = i + 1 < w.Length ? DmTypes.FromPath(w[++i]) : null;
+                    if (type == null || !typeof(obj_item_soil_sack).IsAssignableFrom(type))
+                        return "hydro: soil needs an /obj/item/soil_sack type";
+                    if (tray.current_soil != null || tray is obj_machinery_hydroponics_soil)
+                        return "hydro: it has soil already";
+                    var sack = (obj_item_soil_sack)Dm.@new(type, spot);
+                    tray.current_soil = Waiting.NoSleep(sack.transfer_soil(tray, inside_tray: 1)) as obj_machinery_hydroponics_soil;
+                    Waiting.NoSleep(tray.RefreshParts());
+                    tray.tray_flags = tray.current_soil.tray_flags;
+                    qdel(sack);
+                    break;
+                }
+                case "gaia": tray.set_self_sustaining(1); break;
+                default: return Inv($"hydro: unknown step {step}");
+            }
+        }
+        tray.update_appearance();
+        string plant = tray.myseed == null ? "no plant" : Inv($"{Dm.str(tray.myseed.plantname)} age {Dm.str(tray.age)} ({tray.plant_status})");
+        return Inv($"hydro: {Dm.str(tray.name)} #{tray.dm_id}: {plant}, water {Dm.str(tray.waterlevel)}, nutrients {Dm.str(((datum_reagents)tray.reagents).total_volume)}");
+    }
+
+    /// <summary>
     /// M7 slice 2 (D162): <c>recharge X Y [Z]</c> / <c>recharge all</c> fills the charge of the power storage units (the SMES) at a
     /// turf, or of every one, for long playtests: tg's own <c>adjust_charge</c> of the unit's total capacity (smes.dm:177), which
     /// fills each megacell in turn, and the unit's overlays (smes.dm:140) follow. <paramref name="spot"/> null is every unit.

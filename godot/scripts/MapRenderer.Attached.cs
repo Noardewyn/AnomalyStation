@@ -272,7 +272,7 @@ public partial class MapRenderer
     // bounds.
     private AttachPoint[] AttachPointsOf(StaticRecord record)
     {
-        if (record.Model != null && _models.AttachPointsOf(record.Model).Where(p => p.Name != AttachPoints.Occupant).ToArray() is { Length: > 0 } own)
+        if (record.Model != null && _models.AttachPointsOf(record.Model).Where(p => p.Name is not (AttachPoints.Occupant or AttachPoints.Overlay)).ToArray() is { Length: > 0 } own)
         {
             var origin = new System.Numerics.Vector3(record.ModelOrigin.X, record.ModelOrigin.Y, record.ModelOrigin.Z);
             return own.Select(p => AttachPoints.Placed(p, origin, record.ModelYaw)).ToArray();

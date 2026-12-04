@@ -158,8 +158,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _replica = replica;
         _textures = replica == null ? null : textures;
         _tables = replica == null ? null : textures?.TablesOf(replica);
-        // The overlays drawn as models on what they are stuck to (a C-4 charge) are left out of the pictures of things drawn in 3D (Look).
-        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o));
+        // The overlays drawn as models on what they are stuck to (a C-4 charge) and those that stand in a model (a tray's plant) are left out of the pictures of
+        // things drawn in 3D (Look).
+        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o));
         _tables = _stripper ?? _tables;
         bool pictures = _tables != null && IconPaths.Exists;
         _pictures = pictures;
@@ -1282,6 +1283,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         ClearMaptext(record);
         DetachFromRecord(record);
         ClearModelLights(record);
+        ClearStandingOverlays(record);
         if (record.Instances.Count == 0)
             return;
         record.Batch.RemoveAll(new HashSet<PropInstance>(record.Instances));
@@ -1974,6 +1976,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             if (part.Spec?.Light != null)
                 AddModelLight(record, part.Spec, part.Pivot);
         TrackModelFilters(record, entry);
+        AddStandingOverlays(record, entry, model);
         record.Batch.Dirty = true;
         _dirty.Add(record.Batch);
         if (model.Rule == ModelRule.Smooth4 || model.RestOnTop)
@@ -1993,6 +1996,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private bool TryLivePictureNow(StaticRecord record, ModelFrame frame, out int id)
     {
+        // a lifted thing (tg's pixel_z: a hydroponics tray's 8) is cut where its sprite is before the lift: the model stands at its own height
+        if (PropAtlas.RootLift(_tables, Look(record)) != (0, 0))
+            return _atlas.TryLiftedModelFrame(_tables, Look(record), frame.Dir, frame.Width, frame.Height, out id);
         if (IsSquareFrame(frame))
             return _atlas.TryPictureFacing(_tables, Look(record), frame.Dir, trim: false, out id);
         id = -1;

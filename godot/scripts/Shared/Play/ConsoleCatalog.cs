@@ -72,6 +72,7 @@ public static class ConsoleCatalog
         new("breath", ConsoleRoute.Dev, "breath WHO N", "N breaths held (tg's losebreath)"),
         new("hallucinate", ConsoleRoute.Dev, "hallucinate WHO HALLUCINATION [SECONDS]", "a /datum/hallucination type once (tg's Give Hallucination); a number instead of HALLUCINATION gives the hallucination status effect for that many seconds"),
         new("spawn", ConsoleRoute.Dev, "spawn TYPE [X Y [Z [N [DIR]]]]", "N (1 to 100) of any /obj, /mob or /turf at your feet or X Y Z, facing DIR (tg's spawn panel)"),
+        new("hydro", ConsoleRoute.Dev, "hydro X Y [Z] STEP...", "set up the hydroponics tray at X Y Z: seed TYPE, age N, harvest, dead, water N, nutri N, weeds N, pests N, toxic N, soil SACK, gaia, clear"),
         new("speedscale", ConsoleRoute.Dev, "speedscale F", "everyone's movement speed times F (up to 4)"),
         new("footstride", ConsoleRoute.Dev, "footstride run|walk TILES", "the tiles walked per footstep stride, a step every two (up to 4)"),
         new("movefeel", ConsoleRoute.Dev, "movefeel ACCEL DECEL BACK STRAFE", "ticks to full speed and to a stop (0 to 40), the speed lost going back and sideways (0 to 0.9); 0 0 0 0 is tg's"),

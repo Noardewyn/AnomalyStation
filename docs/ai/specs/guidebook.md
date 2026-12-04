@@ -143,3 +143,133 @@ search palette).
   (the Esc menu's Guidebook row, GameScene holding the keys while the window is open, drawing, the pictures' Godot
   decoding) is named in its summary.
 - Screenshots of the panel before, during and after a real download go in the pull request's description.
+
+## Reading aids and the formatting check (a follow-up pull request, stacked on the download one)
+
+Asked for after a playtest of the downloaded guidebook: "an in-page search, for the drinks it would be useful", "some
+tables are formatted poorly like the chemistry medicine table", "make sure there are no other formatting errors too",
+and a few comforts for reading. Everything below is new; the sections above are unchanged by it.
+
+### Find in the page (Ctrl+F)
+
+- Ctrl+F while the guidebook window has focus opens a find bar at the top of the page pane: a text box, "N of M",
+  previous and next buttons and a close button. Esc closes the bar first, then (as before) the window. Ctrl+K stays the
+  search of the whole guidebook. The bar stays open when another page opens and searches that page again, its current
+  match the first one at or after the section the page opened at.
+- Matching (`GuidebookFind`, engine-free): plain text, case-insensitive, over the page as it is drawn (each section's
+  heading, then its text after the table tidying), text in tables and lists included, tags and pictures not; a match
+  never runs from one line or table cell into the next. Every match is marked (pale yellow), the current one stronger
+  (orange), and the page scrolls to put it a third of the way down: its paragraph's place in the label, and inside a
+  paragraph of many lines (a whole table is one paragraph of the label) as far into it as the match is into its text.
+  At most 2,000 matches are kept ("2000+"); a query is at most 200 characters.
+- Keys in the box: Enter or Down next, Shift+Enter or Up previous; both wrap. Enter right after typing shows the
+  query's current match first.
+- Speed: each page's plain text is made once when it opens (20 to 40 ms on the largest page, Guide to food, 422,000
+  characters of BBCode); a query is one scan of it (under 1 to 2 ms there; `GuidebookAuditBench.Find_on_the_largest_page`,
+  Release). Marking needs the label to lay the page out
+  again, which is Godot's cost (measured on this PC: about 0.45 to 0.6 s for Guide to drinks, 0.9 to 1.7 s for Guide to
+  food, about what opening those pages costs), so it never happens per key: the count updates at once, the page is
+  marked when typing pauses for 150 ms, and steps through the matches are drawn when they pause for 60 ms.
+  shortcut: the whole page is laid out again for each mark; drawing only the sections that changed would need a label
+  per section.
+
+### Tables
+
+- A list inside a table cell is written as lines with a bullet ("•", "1.", a list inside it indented with "◦"), the
+  bullet joined to its text by a no-break space. Godot measured a list in a cell at its full unwrapped width, so one
+  long list item made its column as wide as the item and squeezed every other column to a letter or less (the
+  chemistry tables, the location pages' navigation boxes). Drawn tables are tidied so on every page, a download made
+  before this included.
+- A short table (at most 3 rows after tidying, such as a navigation box of eight lists) whose columns cannot fit their
+  longest words or pictures in the page at the window's default size (766 px, an average character 8 px) is cut into
+  groups of columns that do, drawn one under the other, each column with its heading; each group is tidied by the same
+  rules (a row empty in its columns goes), so tidying the result again changes nothing. A longer table is left whole:
+  cutting it would part a row's cells.
+- The wiki's tooltips (`<span class="tooltip">` with a `tooltiptext` div, which the wiki shows only while the pointer
+  is over it) are left out by the converter. The chemistry pages put each ingredient's own recipe there, nested, so a
+  formula was buried under the recipes of its ingredients. This needs a new download ("Download again").
+- The caps on tables (rows, columns, cells, cells per page) and the linear conversion are unchanged.
+
+### Links to a table row
+
+A wiki link to an anchor that is no section (a reagent's row, `Chemistry/Medicines#Libital`) opened the page's top.
+The window now looks for the anchor's words in the page (`GuidebookFind.FindAnchor`: best where they start a line or
+a table cell as a whole word, then at a line's start, then as a whole word, then anywhere) and scrolls there. 8,881
+such links in the downloaded pages; 411 are left whose words their page does not have (the wiki's own dead anchors:
+renamed sections, links to other pages' sections), which open the page's top as before.
+
+### Formatting check (`GuidebookAudit`)
+
+- Every page as the window draws it, checked for: wiki or HTML markup left in the text (`{{`, `}}`, `[[`, `]]`, the
+  tags of the elements a wiki page uses, undecoded entities, magic words such as `__TOC__`; not in code blocks, which
+  show markup on purpose), empty headings, headings with nothing under them, tables wider than the page at the default
+  size, drawn tables with an empty column or row, pictures not in the download, links to pages the guidebook does not
+  have, links to anchors neither a section nor the page's words, lists nested less deeply than in the HTML, and two or
+  more blank lines in a row.
+- A unit test runs it on the fixture download (no defect but its left-out station map's empty Map section) and on a
+  made-up page with each defect. A measurement (`GuidebookAuditBench`, `ANOMALY_BENCH=1`) runs it on a real download
+  on disk, and on the same pages converted again from a local copy of their HTML (no network).
+- Measured on the download of 2026-12-04 (324 pages; before, then after this change), the window's drawn form of the
+  cached pages (`GuidebookAuditBench.Formatting_of_the_download_on_disk`; the same pages converted again from their
+  HTML give the same before counts and 22 wide tables and 398 anchors after):
+
+  | Defect | Before | After |
+  |---|---|---|
+  | Markup left | 18 | 18 |
+  | Empty heading | 0 | 0 |
+  | Heading with nothing under it | 8 | 8 |
+  | Table wider than the page | 582 | 23 |
+  | Empty table column or row | 0 | 0 |
+  | Missing picture | 0 | 0 |
+  | Link to a page not in the guidebook | 0 | 0 |
+  | Link to an anchor that leads nowhere | 8,881 | 411 |
+  | Lists flattened | 0 | 0 |
+  | Doubled blank lines | 0 | 0 |
+
+  Also left out now: 2,890 tooltips on 49 pages (the chemistry, food and drinks pages most), after a new download.
+  What is left is the wiki's own: the markup is the pages' words ("Paper Markdown" teaches `<center>` outside its code
+  blocks, a broken `[[File:...]]` on Bitrunning Den shows on the wiki too, placeholders such as `<station name>` are
+  not counted), the eight headings are empty on the wiki, the 23 wide tables are data tables of 7 to 19 columns whose
+  longest words need up to 10 % more than the default width (a word is cut where it does not fit; a wider window fits
+  most), and the 411 anchors are named above.
+
+### Reading comfort
+
+- **History:** Forward beside Back. Alt+Left and Alt+Right, and the mouse's back and forward side buttons while the
+  pointer is over the window, go back and forward. Opening another page clears Forward. Both lists keep 100 pages.
+- **Text size:** Ctrl with the mouse wheel over the page, Ctrl+= and Ctrl+- (and the keypad's + and -) change the page
+  text's size in steps of 10 % from 70 % to 200 %; Ctrl+0 sets it back to 100 %. Headings scale with it. The page is
+  laid out again once the keys pause for 120 ms, keeping the line at the top of the view.
+- **Where you were:** the window reopens at the page and line it was left at, also after a restart: the place is saved
+  when the window closes and when the game is left with it open.
+- **Bookmarks:** a star beside the page's title bookmarks it or takes the bookmark away; a "Bookmarks" group atop the
+  contents lists the bookmarked pages and is hidden when there are none.
+- **Bigger pictures:** a click on a picture that is not inside a link shows it over the window as large as fits nine
+  tenths of the window (less the caption's line), its shape kept (`GuidebookImages.ViewSize`): pixel art (a PNG of at
+  most 256 px on its long side) grows by a whole number and is drawn without smoothing, so its pixels stay sharp; a
+  photo or screenshot (kept as WebP) or a larger picture is scaled smoothly; a picture larger than the window is made
+  smaller. It fits again when the window is resized. A click or Esc closes it.
+- The guidebook still has no key of its own: the Esc menu's Guidebook button is the only way in.
+- Kept in the options file as `guidebook.text_size`, `guidebook.last_page`, `guidebook.last_line` and
+  `guidebook.bookmarks` (titles joined by "|", which no wiki title has; at most 200, each at most 255 characters with
+  no line breaks); a default writes no line, so `options_version` stays 7. A wrong value is refused and named like
+  any other option's.
+
+### Shots
+
+`ANOMALY_SHOT_GUIDEBOOK=Title[#Anchor]` opens the window at that page once it has loaded (with `--fake-server` and
+`--screenshot-after`); `ANOMALY_SHOT_GUIDEBOOK_ROOT=DIR` reads the downloaded wiki from `DIR/wiki` instead of the user
+data folder (a converted copy to compare); `ANOMALY_SHOT_GUIDEBOOK_FIND=TEXT` opens the find bar with that text and
+`ANOMALY_SHOT_GUIDEBOOK_FIND_NEXT=N` steps N matches on; `ANOMALY_SHOT_GUIDEBOOK_PICTURE=N` shows the page's Nth
+clickable picture. Bookmarks and the text size come from `--option=guidebook.NAME=VALUE`. A shot prints the page's
+build and layout times and never downloads anything.
+
+### Proof
+
+- Unit tests: `GuidebookFindTests` (matching, wrapping, marks nested in tags, places, the cap, loose anchors),
+  `GuidebookFormattingTests` (tooltips left out, lists in cells as bullets, short wide tables cut into column groups,
+  each defect found, the fixture download clean), `GuidebookReadingTests` (Forward, loose anchors, text size steps
+  and keys, bookmarks, the options file, clickable pictures). The fixture's Chemist page has a reagent table with a
+  tooltip, a list in a cell and a row anchor.
+- Screenshots of the real client on the real download, before and after (the medicine and drinks tables, a navigation
+  box), the find bar, the bookmarks group and a picture shown larger, go in the pull request's description.

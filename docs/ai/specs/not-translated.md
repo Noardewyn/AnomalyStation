@@ -674,7 +674,7 @@ bioscrambler and dimensional anomalies (`anomalies_vortex.dm`, `anomalies_bioscr
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
 | `code/modules/security_levels/keycard_authentication.dm:178` | the blackbox tally of the maintenance access (`SSblackbox.record_feedback`; comments) | the maintenance access toggle | M10 (statistics) | `modules/security_levels/keycard_authentication.cs` |
-| `code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160` | the rift's arrival: the living who walk in land on CentCom's evacuation area, paralysed, bruised and flashed (`Dm.Deferred`: D108 loads no CentCom level, so its area has no turf where tg's do-while would pick forever; the living one stays by the rift; the messages are translated) | a living one walking into the rift | M10 (the CentCom level) | `modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs` |
+| `code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160` | the rift's arrival: the living who walk in land on CentCom's evacuation area, paralysed, bruised and flashed. Live where the CentCom level loads (D299); the `Dm.Deferred` is only the guard of a world without it (the test rooms), where tg's do-while would pick forever | a living one walking into the rift in a world without CentCom | never (a guard) | `modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs` |
 | `code/game/objects/effects/anomalies/anomalies_dimensional_themes.dm:243-508` | the floors, walls, objects and random spawns the themes put in (grass, carpets, fake basalt and pits, bronze, abductor and light floors, wood, bamboo, snow, cult and bronze walls, wooden, bronze and material airlocks, platforms, flora, monkeys, goldgrubs, ...) are tg's types; those whose own code is not translated are made inert (D112: drawn with their sprite, their own behaviour waits for its milestone) | a dimensional anomaly | with each type's milestone (M8 to M10+) | (generated, inert) |
 | `code/modules/mob/living/carbon/carbon_defense.dm:621`, `:631` | `bioscramble`: an inert organ or limb type picked is not put in (DEVIATION(DV89); 238 of 311 organ types, 46 of 140 bodypart types) | the bioscrambler anomaly's pulse | M8 and later (the species, organs and limbs) | `modules/mob/living/carbon/carbon_defense.cs` |
 
@@ -987,7 +987,6 @@ tg has them; the real buckle reaches them since slice A (section 61). Marked lea
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `modules/mining/equipment/survival_pod.dm:203` | `/obj/machinery/stasis/survival_pod` (lavaland) is no longer inert, a generated type over the translated bed; no map places it | none on Meta | not planned | `Generated/Types/obj.machinery.g.cs` |
 
 ## 63. The stasis bed's client side (M8y slice C, D217, D219)
 
@@ -1485,7 +1484,6 @@ ChemReactionChamber, ChemSplitter, ChemSynthesizer and RapidPlumbingDevice windo
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/plumbing/plumbers/pumps.dm`, `code/game/objects/items/plunger.dm` | the liquid pump finds no geyser (the geysers are lavaland's, inert) and beeps; the plunger is inert, so the machines' and the IV's `plunger_act` (translated) is reached by no player | a pump on a station tile; a plunger | lavaland and the plunger (after the core version) | `modules/plumbing/plumbers/pumps.cs` |
 | `code/modules/asset_cache/assets/chemmaster.dm`, `plumbing.dm` | the chemmaster and plumbing sprite sheets: the server sends no assets (DV44); the pill press's `class_name` is tg's `icon_class_name` (`"chemmaster32x32 <id>"`, every container's sprite is 32x32) and the client draws both sheets from its own .dmi files | the ChemPress and RapidPlumbingDevice windows | (DV44) | `modules/plumbing/plumbers/pill_press.cs`, `godot/scripts/Shared/Tgui/TguiSpritesheets.cs` |
 
 ## 97. Object examines: clothing, limbs, mobs, the remaining live types (X3, D291)
@@ -1762,8 +1760,6 @@ Package J2 translates the job datums and outfits that were inert (security offic
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `minerals.dm:392` the random rocks, `:74` spread_vein, `ore_generation.dm` | ore generation on a mining level; Meta has no mining level. The tools work on `/turf/closed/mineral` and the ore rocks | no map uses them | no package yet (Lavaland is not in the plan) | inert types, live-partial row |
-| `vent_mining/ore_vent.dm`, `mineral_scanner.dm:80` | the ore vents' overlays and the radar ping | Lavaland only | not in the plan | `mineral_scanner.cs` leaf |
 | `datums/components/style/style.dm:100` | the style meter, the one source of `TRAIT_MINING_PARRYING`: the bolt's and the blown kiss's parry (`parriable_projectile`) is live, but no miner has the trait | Lavaland's items | not in the plan | leaf |
 | `minerals.dm` gibtonite's overlays on the rock, `flick_overlay_view` | the wall model does not draw a rock's overlays: a struck deposit is heard and read, not seen pulsing | gibtonite in rock | open question in the J6 report | server state is translated |
 | `emissive_appearance` on the beacons and the radio | their glow overlays (DV12) | always | DV12 | leaves |
@@ -3516,7 +3512,7 @@ bedsheets and their bin, the syndicate crate's key and the tram plate stay live-
 | `antagonists/fugitive/hunters/hunter_gear.dm` (all but the bouncy castle); `antagonists/cult/cult_structures.dm:91-` | the fugitive hunters' gear (the bounty locator, the psychic's and the bounty hunters' items); the cult's structures (the altar, forge, archives, pylon and their item dispensers) | the fugitive hunters, the cult | the antagonists (D333) | `modules/antagonists/fugitive/hunters/hunter_gear.cs`, `modules/antagonists/cult/cult_structures.cs` |
 | `billboard.dm:16`, `containers.dm:17` | the see-through fade of the billboards and the shipping containers for a top-down viewer behind them (DV499, `Dm.Deferred`) | a player behind a billboard or a container | never (the first-person view, DV499) | `game/objects/structures/billboard.cs`, `containers.cs` |
 | `staff.dm`, `wand.dm`, `wand_animate.dm`, `wand_rebel.dm` | the wands' and staffs' animation (an item's, a gun's and a bodypart's own `animate_atom_living` came with leftovers LO16; a structure and a petrified statue come alive, `structures.dm:71`, `petrified_statue.dm:92`) | the staff of animation, the wands | the wizard (antagonists) and the magic projectiles | (generated stubs) |
-| `structures/cannons/` (`cannon.dm`, `cannonballs.dm`, `mounted_guns/mounted_gun.dm`), `spawner.dm:253-297` (the cult's eldritch gateway), `lavaland/geyser.dm` (but its plunger, live), `divine.dm`, `hivebot.dm` | the off-station structures: the pirates' cannons and their balls, the mounted guns (the pirates' and the Ice Box's) (the deployable turrets came with gaps JB1), the cult's proteon gateway (the other mob spawners and Ice Box's cave entrances are live since gaps LV5), Lavaland's geysers (the plumbing pump's sources), the religion's sacrificial altar and sect structures, the hivebot beacon | the pirates, the ruins, Lavaland and Ice Box, the chaplain's sects | the antagonists, the ruins, Lavaland, the religions | (inert) |
+| `structures/cannons/` (`cannon.dm`, `cannonballs.dm`, `mounted_guns/mounted_gun.dm`), `spawner.dm:253-297` (the cult's eldritch gateway), `divine.dm`, `hivebot.dm` | the off-station structures: the pirates' cannons and their balls, the mounted guns (the pirates' and the Ice Box's) (the deployable turrets came with gaps JB1), the cult's proteon gateway (the other mob spawners and Ice Box's cave entrances are live since gaps LV5), the religion's sacrificial altar and sect structures, the hivebot beacon | the pirates, the ruins, Lavaland and Ice Box, the chaplain's sects | the antagonists, the ruins, Lavaland, the religions | (inert) |
 
 ## 214. The stacks' leftovers (gaps SK1, D333)
 

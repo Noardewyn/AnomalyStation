@@ -52,3 +52,14 @@ inventory) brought up to date, a commit. Context under about 200k; a WORKLOG han
 ## 4. Results
 
 (one paragraph per package as it lands)
+
+**OS0, the stale rows and Lavaland's small leftovers (2026-12-04).** `structures/lavaland/geyser.dm` is whole: the geysers
+(every subtype; the cave generator's random geyser picks a random reagent and names itself after it) fill to 500 units, wake on
+SSplumbing when drawn from and stop when full; a mining scanner discovers one once, renames it, puts it on the GPS and pays its
+points to the ID's account. The plumbing pump on a geyser's tile now draws from it. `mineral_scan_pulse` is whole: the ore vents
+in range show their minerals and the scanner plays tg's sonar ping (or the radar ping with its balloon, by tg's own test of a
+discovered vent) and shakes. Found already live: the survival pod's stasis unit, ore generation with the random rocks and
+`spread_vein`, the vents' code (no stub left); their rows were stale and are gone. The cascade rift's CentCom arrival is live
+where CentCom loads; its `Dm.Deferred` is a guard for worlds without the level (now class C). Tests: `Offstation/GeyserTests`
+(tg's `unit_tests/geyser.dm` over every type, the pump, the discovery, the ping). No gameplay test: a geyser stands only in
+Lavaland's caves, and the core tests reach every path.

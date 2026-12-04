@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Engineering E15 (plumbing): the whole file. The var block is generated (D111). The geysers (lavaland) are not ported, so the
-// pump finds none on the station and beeps.
+// The whole file: the pump draws from a geyser under it (Lavaland's caves place them). The var block is generated (D111).
 
 ///We pump liquids from activated(plungerated) geysers to a plumbing outlet. We need to be wired.
 // tg: code/modules/plumbing/plumbers/pumps.dm:2

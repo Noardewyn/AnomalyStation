@@ -104881,18 +104881,18 @@ proc	/obj/structure/weightmachine	perform_workout	code/game/objects/structures/g
 proc	/obj/structure/weightmachine	end_workout	code/game/objects/structures/gym/weight_machine.dm:178		yes	full	proc root
 proc	/obj/structure/weightmachine	process	code/game/objects/structures/gym/weight_machine.dm:186	seconds_per_tick	yes	full	proc
 type	/obj/structure/weightmachine/weightlifter	/obj/structure/weightmachine	code/game/objects/structures/gym/weight_machine.dm:228	live	obj_structure_weightmachine_weightlifter	0	1
-type	/obj/structure/geyser	/obj/structure	code/game/objects/structures/lavaland/geyser.dm:6	inert	obj_structure_geyser	0	0
-proc	/obj/structure/geyser	Initialize	code/game/objects/structures/lavaland/geyser.dm:29	mapload	no	-	proc
-proc	/obj/structure/geyser	start_chemming	code/game/objects/structures/lavaland/geyser.dm:47		no	-	proc root
-proc	/obj/structure/geyser	process	code/game/objects/structures/lavaland/geyser.dm:55		no	-	proc
-proc	/obj/structure/geyser	item_interaction	code/game/objects/structures/lavaland/geyser.dm:65	user,tool,modifiers	no	-	proc
-type	/obj/structure/geyser/wittel	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:93	inert	obj_structure_geyser_wittel	0	0
-type	/obj/structure/geyser/plasma_oxide	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:99	inert	obj_structure_geyser_plasma_oxide	0	0
-type	/obj/structure/geyser/protozine	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:103	inert	obj_structure_geyser_protozine	0	0
-type	/obj/structure/geyser/hollowwater	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:107	inert	obj_structure_geyser_hollowwater	0	0
-type	/obj/structure/geyser/chiral_buffer	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:111	inert	obj_structure_geyser_chiral_buffer	0	0
-type	/obj/structure/geyser/random	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:117	inert	obj_structure_geyser_random	0	0
-proc	/obj/structure/geyser/random	Initialize	code/game/objects/structures/lavaland/geyser.dm:119	mapload	no	-	proc
+type	/obj/structure/geyser	/obj/structure	code/game/objects/structures/lavaland/geyser.dm:6	live	obj_structure_geyser	1	0
+proc	/obj/structure/geyser	Initialize	code/game/objects/structures/lavaland/geyser.dm:29	mapload	yes	full	proc
+proc	/obj/structure/geyser	start_chemming	code/game/objects/structures/lavaland/geyser.dm:47		yes	full	proc root
+proc	/obj/structure/geyser	process	code/game/objects/structures/lavaland/geyser.dm:55		yes	full	proc
+proc	/obj/structure/geyser	item_interaction	code/game/objects/structures/lavaland/geyser.dm:65	user,tool,modifiers	yes	full	proc
+type	/obj/structure/geyser/wittel	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:93	live	obj_structure_geyser_wittel	0	0
+type	/obj/structure/geyser/plasma_oxide	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:99	live	obj_structure_geyser_plasma_oxide	0	0
+type	/obj/structure/geyser/protozine	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:103	live	obj_structure_geyser_protozine	0	0
+type	/obj/structure/geyser/hollowwater	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:107	live	obj_structure_geyser_hollowwater	0	0
+type	/obj/structure/geyser/chiral_buffer	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:111	live	obj_structure_geyser_chiral_buffer	0	0
+type	/obj/structure/geyser/random	/obj/structure/geyser	code/game/objects/structures/lavaland/geyser.dm:117	live	obj_structure_geyser_random	1	0
+proc	/obj/structure/geyser/random	Initialize	code/game/objects/structures/lavaland/geyser.dm:119	mapload	yes	full	proc
 type	/obj/structure/ore_vent	/obj/structure	code/game/objects/structures/lavaland/vent_mining/ore_vent.dm:9	live	obj_structure_ore_vent	1	0
 proc	/obj/structure/ore_vent	Initialize	code/game/objects/structures/lavaland/vent_mining/ore_vent.dm:86	mapload	yes	full	proc
 proc	/obj/structure/ore_vent	Destroy	code/game/objects/structures/lavaland/vent_mining/ore_vent.dm:107		yes	full	proc

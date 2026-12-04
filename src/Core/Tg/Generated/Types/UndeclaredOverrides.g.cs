@@ -292,7 +292,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_structure_mounted_gun), "attack_hand"), // /obj/structure/mounted_gun (tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:107)
         (typeof(obj_structure_mounted_gun), "item_interaction"), // /obj/structure/mounted_gun (tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:84)
         (typeof(obj_structure_mounted_gun_ballista), "item_interaction"), // /obj/structure/mounted_gun/ballista (tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:367)
-        (typeof(obj_structure_geyser), "item_interaction"), // /obj/structure/geyser (tg: code/game/objects/structures/lavaland/geyser.dm:65)
         (typeof(obj_structure_carp_rift), "attackby"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:334)
         (typeof(obj_structure_carp_rift), "ex_act"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:180)
         (typeof(obj_structure_carp_rift), "hitby"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:341)

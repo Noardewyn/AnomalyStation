@@ -12,6 +12,26 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-04 — D367: the off-station campaign, plan and OS0
+
+- **Done**: the plan `docs/ai/specs/offstation.md` (OS0-OS6; a survey of CentCom, the space levels, the shuttles, Lavaland's
+  leftovers); OS0: the geysers whole (`structures/lavaland/geyser.cs`), the scanner pulse's vent ping (`mineral_scanner.cs`),
+  the stale rows (survival pod stasis, ore generation, the vents, the cascade rift's CentCom arrival now a guard, class C).
+  Tests `Offstation/GeyserTests` (5).
+- **Next: OS1, the space levels.** Facts found: `mapping.cs` Initialize skips tg's `#ifndef SKIP_SPACE_LEVELS` block
+  (`mapping.dm:134-157`) and the `setup_map_transitions()` call (`:171`); `space_transition.cs` has only `set_linkage`
+  (`set_neigbours` is a Deferred; the transition points, `set_cross_linkages`, `set_grid_linkages` and
+  `setup_map_transitions` are untranslated); the station level is CROSSLINKED (`ZTRAITS_STATION`), so linking makes its edges
+  lead to the ruin levels; the edge crossing itself is live (`_open.cs:315-406`, `destination_x/y/z`); the client draws only
+  the viewer's level stack (`Replica.SameStack`), so unlinked levels do not stack visually; tg's `mirage_border` element
+  (the neighbour's strip drawn past an edge) has no client side yet: decide (draw it, or a DV row). tg's defaults are 7 ruin
+  levels and 1 empty (`maps.dm:185-186`); `map_config.cs:204` parses `space_empty_levels` but nothing uses it. The ruin maps:
+  the Maps tool's ruin list is `LavaRuins` (`tools/Anomaly.Tools.Maps/Program.cs:348`, added at `:247` for Meta); add the 87
+  `RandomRuins/SpaceRuins` maps the same way and translate `datums/ruins/space.dm` (557 lines of templates). Measure the
+  server's memory and boot time with the 8 new 255x255 levels (the protocol allows 80 levels). Census the ruins' inert
+  types for OS3-OS4.
+- **Open**: the away missions and the ice moon are outside D367 (not asked yet).
+
 ## 2026-12-02 — D362: the admin tools campaign, slice AD2c (View Tags, the header links) and AD1's small verbs
 
 - **Done:** the View Variables header links (topic.dm:44-147: rotate, adjust damage, item tweaks; the atom's name link is

@@ -12587,9 +12587,9 @@ public partial class obj_structure_weightmachine_weightlifter : obj_structure_we
     }
 }
 
-// tg: code/game/objects/structures/lavaland/geyser.dm:6
-[DmPath("/obj/structure/geyser"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_geyser : obj_structure
+// tg: code/game/objects/structures/lavaland/geyser.dm:6 (the var block of a hand-written class)
+[DmPath("/obj/structure/geyser")]
+public partial class obj_structure_geyser
 {
     public object erupting_state; // tg: code/game/objects/structures/lavaland/geyser.dm:12
     public Type reagent_id = typeof(datum_reagent_fuel_oil); // tg: code/game/objects/structures/lavaland/geyser.dm:14
@@ -12611,7 +12611,7 @@ public partial class obj_structure_geyser : obj_structure
 }
 
 // tg: code/game/objects/structures/lavaland/geyser.dm:93
-[DmPath("/obj/structure/geyser/wittel"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/geyser/wittel"), DmGeneratedOnly]
 public partial class obj_structure_geyser_wittel : obj_structure_geyser
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:93
@@ -12625,7 +12625,7 @@ public partial class obj_structure_geyser_wittel : obj_structure_geyser
 }
 
 // tg: code/game/objects/structures/lavaland/geyser.dm:99
-[DmPath("/obj/structure/geyser/plasma_oxide"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/geyser/plasma_oxide"), DmGeneratedOnly]
 public partial class obj_structure_geyser_plasma_oxide : obj_structure_geyser
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:99
@@ -12637,7 +12637,7 @@ public partial class obj_structure_geyser_plasma_oxide : obj_structure_geyser
 }
 
 // tg: code/game/objects/structures/lavaland/geyser.dm:103
-[DmPath("/obj/structure/geyser/protozine"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/geyser/protozine"), DmGeneratedOnly]
 public partial class obj_structure_geyser_protozine : obj_structure_geyser
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:103
@@ -12649,7 +12649,7 @@ public partial class obj_structure_geyser_protozine : obj_structure_geyser
 }
 
 // tg: code/game/objects/structures/lavaland/geyser.dm:107
-[DmPath("/obj/structure/geyser/hollowwater"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/geyser/hollowwater"), DmGeneratedOnly]
 public partial class obj_structure_geyser_hollowwater : obj_structure_geyser
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:107
@@ -12661,7 +12661,7 @@ public partial class obj_structure_geyser_hollowwater : obj_structure_geyser
 }
 
 // tg: code/game/objects/structures/lavaland/geyser.dm:111
-[DmPath("/obj/structure/geyser/chiral_buffer"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/geyser/chiral_buffer"), DmGeneratedOnly]
 public partial class obj_structure_geyser_chiral_buffer : obj_structure_geyser
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:111
@@ -12674,9 +12674,9 @@ public partial class obj_structure_geyser_chiral_buffer : obj_structure_geyser
     }
 }
 
-// tg: code/game/objects/structures/lavaland/geyser.dm:117
-[DmPath("/obj/structure/geyser/random"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_geyser_random : obj_structure_geyser
+// tg: code/game/objects/structures/lavaland/geyser.dm:117 (the var block of a hand-written class)
+[DmPath("/obj/structure/geyser/random")]
+public partial class obj_structure_geyser_random
 {
     // tg: code/game/objects/structures/lavaland/geyser.dm:117
     public obj_structure_geyser_random()

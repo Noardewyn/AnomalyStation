@@ -147,7 +147,7 @@ Dm.Deferred	253	code/modules/power/apc/apc_appearance.dm:59	C	DV12: emissives ar
 Dm.Deferred	254	code/modules/power/apc/apc_appearance.dm:61	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the environment light (DEVIATION DV12)	src/Core/Tg/modules/power/apc/apc_appearance.cs:106	
 Dm.Deferred	256	code/modules/power/lighting/light.dm:194	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance(overlay_icon, base_state, src, alpha), the fixture's emissive glow (DEVIATION DV12)	src/Core/Tg/modules/power/lighting/light.cs:205	
 Dm.Deferred	257	code/modules/power/supermatter/supermatter.dm:367	B	2: interface: achievements (SSachievements and its window; allowed by D359)		process_atmos: the theoretical_limits achievement of the engineers who turned a cascade around (achievements, M10+)	src/Core/Tg/modules/power/supermatter/supermatter.cs:274	
-Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160	B	3: offstation: the CentCom level (D108)		consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)	src/Core/Tg/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs:199	
+Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.dm:160	C	a guard: live where CentCom loads (D299); the Deferred fires only in a world without the CentCom level		consume: the rift's arrival at CentCom's evacuation area (the CentCom level is not loaded, D108, DV190; M10+)	src/Core/Tg/modules/power/supermatter/supermatter_delamination/cascade_delam_objects.cs:199	
 Dm.Deferred	259	code/modules/power/singularity/narsie.dm:131	B	2: admin: view variables		vv_get_dropdown: the roundender's entry in the view variables panel (admin tooling, M10+)	src/Core/Tg/modules/power/singularity/narsie.cs:159	
 Dm.Deferred	260	code/modules/power/singularity/narsie.dm:153	B	4: antag: cult constructs		attack_ghost: make_new_construct, a harvester's shell (the cult's constructs)	src/Core/Tg/modules/power/singularity/narsie.cs:188	
 Dm.Deferred	261	code/modules/mapping/reader.dm:526	C	unreachable: the reader gets TGM from the converter		_dmm_load: unreachable, the engine reader gives the TGM shape (DMM syntax is the converter's)	src/Core/Tg/modules/mapping/reader.cs:618	
@@ -211,7 +211,6 @@ Dm.Deferred	353	code/modules/mapfluff/ruins/lavalandruin_elephantgraveyard.dm:15
 Dm.Deferred	356	code/modules/tgui_input/say_modal/speech.dm:46	B	2: admin: asay		delegate_speech: the admin channel (asay; the admin tools, M10+)	src/Core/Tg/modules/tgui_input/say_modal/speech.cs:81	
 Dm.Deferred	357	code/modules/mining/lavaland/ash_flora.dm:219	C	DV12: emissives are the client's lighting (D24)		update_overlays: . += emissive_appearance(icon, \"[icon_state]e\", src, alpha = 120), the glowgrowth's glow on the emissive plane (DEVIATION DV12)	src/Core/Tg/modules/mining/lavaland/ash_flora.cs:182	
 Dm.Deferred	358	code/modules/mining/boulder_processing/boulder.dm:36	B	2: interface: achievements (SSachievements and its window; allowed by D359)		Initialize: the sisyphus_awarder component (the achievements are not ported)	src/Core/Tg/modules/mining/boulder_processing/boulder.cs:28	
-Dm.Deferred	360	code/modules/mining/equipment/mineral_scanner.dm:80	B	3: offstation: Lavaland's ore vents (the scanner ping)		mineral_scan_pulse: the ore vents' overlays and the radar ping (Lavaland's ore vents, not in the plan)	src/Core/Tg/modules/mining/equipment/mineral_scanner.cs:95	
 Dm.Deferred	361	code/modules/mining/equipment/miningradio.dm:13	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the radio (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/miningradio.cs:22	
 Dm.Deferred	362	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:117	
 Dm.Deferred	363	code/modules/mining/equipment/candela_network/candela_beacons.dm	C	DV12: emissives are the client's lighting (D24)		update_overlays: emissive_appearance of the beacon (DEVIATION DV12)	src/Core/Tg/modules/mining/equipment/candela_network/candela_beacons.cs:173	
@@ -889,7 +888,6 @@ not-translated s57		`modules/atmospherics/machinery/components/unary_devices/cry
 not-translated s59		`code/modules/mob/living/ventcrawling.dm:139-171`	SITE	ventcrawling.dm:139 site (pipe vision)				
 not-translated s61		`code/game/objects/structures/beds_chairs/bed.dm:208`, `:211`, `tables_racks.dm:	C	DV12: medical bed brakes and operating table emissives				
 not-translated s61		`code/game/objects/structures/beds_chairs/chair.dm:335`, `:374`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			beds_chairs/chair.dm:335,:374; godot/scripts/EntityLayer.cs	
-not-translated s62		`modules/mining/equipment/survival_pod.dm:203`	B	3: offstation: Lavaland (survival pod stasis unit, no map places it)				
 not-translated s63		BYOND `vis_contents` (several helpers)	C	3D client composition limit (one held visual per holder); no ported holder keeps two				
 not-translated s64		(port) `DragGestures.Applies`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/DragGestures.cs	
 not-translated s64		(port) `RadialExtras.Of`	B	2: interface: the tgui kit and the client's presentation (was LO22; D359)			(port) Infrastructure/RadialExtras.cs	
@@ -975,7 +973,6 @@ not-translated s93		`code/game/objects/items/tools/engineering/painter/paintable
 not-translated s94		`mining_weather_monitor.dm:77`, `:303`	SITE	mining_weather_monitor.dm:77 site (GPS, ghost notice)				
 not-translated s94		`_manufacturing.dm:76`, `fields/gravity.dm:109`, `mining_weather_monitor.dm:24`,	SITE	_manufacturing.dm:76, gravity.dm:109, mining_weather_monitor.dm:24 sites (emissive DV12)				
 not-translated s95		`code/game/turfs/open/_open.dm:143`	SITE	_open.dm:143 site (icon2html)				
-not-translated s96		`code/modules/plumbing/plumbers/pumps.dm`, `code/game/objects/items/plunger.dm`	B	3: offstation: Lavaland geysers (inert); the plunger is live				
 not-translated s96		`code/modules/asset_cache/assets/chemmaster.dm`, `plumbing.dm`	C	DV44: chemmaster and plumbing sprite sheets (no assets sent)				
 not-translated s97		`code/game/objects/items/cards_ids.dm:271`, `:274`	SITE	cards_ids.dm:271, :274 sites (icon2html)				
 not-translated s98		`code/modules/lootpanel/search_object.dm:72`	SITE	search_object.dm:72 site (costly_icon2html)				
@@ -1059,8 +1056,6 @@ not-translated s114		`code/game/objects/items/devices/scanners/sequence_scanner.
 not-translated s114		`code/modules/clothing/masks/bandana.dm:62`	C	3D client billboards: the neckerchief's sprite widening transform				
 not-translated s114		`code/game/objects/items/wiki_manuals.dm:43`	C	no web view in the client (wiki manual display_content)				
 not-translated s114		not translated, not starting items proper	B	3: quirks (family heirloom; the heirloom items are live)				
-not-translated s115		`minerals.dm:392` the random rocks, `:74` spread_vein, `ore_generation.dm`	B	3: offstation: Lavaland/mining levels (ore generation)				
-not-translated s115		`vent_mining/ore_vent.dm`, `mineral_scanner.dm:80`	SITE	mineral_scanner.dm:80 site (ore vent ping)				
 not-translated s115		`parry.dm`, `kinetic_accelerator.dm:217`	SITE	kinetic_accelerator.dm:217 site (mining parry)				
 not-translated s115		`minerals.dm` gibtonite's overlays on the rock, `flick_overlay_view`	SITE	minerals.dm:1263 site (gibtonite overlays not drawn on the rock model)				
 not-translated s115		`emissive_appearance` on the beacons and the radio	C	DV12: beacons' and radio's emissive glow				

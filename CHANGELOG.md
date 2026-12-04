@@ -38,6 +38,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - A cryo cell takes a patient dragged onto it, awake or not, and you can climb into an open one by dragging yourself onto it.
 - Researched surgeries reach the operating computers, and researched upgrades the medbots, again.
+- A closer look at a ghost shows its details instead of an error.
 - The patient in a cryo cell is seen standing inside its 3D model, bobbing while the cell runs.
 - Walking into a closed door at an angle no longer slides you along it: you wait at the doorway and walk in as it opens.
 - Thin windows stacked on two levels join into one pane, with no frame across the line between the levels, as the full-tile windows do.

@@ -56339,7 +56339,7 @@ proc	/mob/dead/observer	AltClickOn	code/modules/mob/dead/observer/observer.dm:92
 proc	/mob/dead/observer	AltClickSecondaryOn	code/modules/mob/dead/observer/observer.dm:929	target	stub	not_translated	proc
 proc	/mob/dead/observer	CtrlShiftClickOn	code/modules/mob/dead/observer/observer.dm:933	target	stub	not_translated	proc
 proc	/mob/dead/observer	examine	code/modules/mob/dead/observer/observer.dm:939	user	yes	full	proc
-proc	/mob/dead/observer	examine_more	code/modules/mob/dead/observer/observer.dm:944	user	stub	not_translated	proc
+proc	/mob/dead/observer	examine_more	code/modules/mob/dead/observer/observer.dm:944	user	yes	full	proc
 proc	/mob/dead/observer	set_invisibility	code/modules/mob/dead/observer/observer.dm:951	value	yes	full	proc root
 proc	/mob/dead/observer	Process_Spacemove	code/modules/mob/dead/observer/observer.dm:957	movement_dir,continuous_move	yes	full	proc
 proc	/mob/dead/observer	open_spawners_menu	code/modules/mob/dead/observer/observer.dm:967		yes	full	proc root

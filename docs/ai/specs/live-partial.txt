@@ -155,7 +155,6 @@
 /mob/dead/observer	CtrlClickOn	M10+	not_translated	an admin observer's control click (the admin spawn hotkeys, admin tooling)
 /mob/dead/observer	CtrlShiftClickOn	M10+	not_translated	an admin observer's control shift click (the admin spawn hotkeys and the admin's ghost interaction, admin tooling)
 /mob/dead/observer	AltClickSecondaryOn	M10+	not_translated	an admin observer's alt right click (admin tooling)
-/mob/dead/observer	examine_more	M10+	not_translated	the admin's closer look at a ghost (admin tooling)
 /mob/dead/observer	mouse_drop_dragged	M10+	not_translated	an admin dragging a ghost into a body (admin tooling)
 
 ## Flashlight (M4a, 2026-10-17: the owner asked for the flashlight)

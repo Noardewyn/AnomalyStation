@@ -128,7 +128,7 @@ of one side of the screen" in SS13 and SS14, which "feels weird in first person 
 - A gameplay test that the server sends the player info on login and on a job change.
 - Screenshots: the chat at 0 %, 50 % and 100 %; the mini chat while typing; highlighted lines.
 
-### 7.5 To tell the owner (the contributor does this; `DECISIONS.md` is not edited by us)
+### 7.5 The owner's decision (D365)
 
 - D290 changes: the chat's backing no longer follows `window_opacity`; it has its own `chat_opacity` (0 to 100 %, in
   Settings > Interface, starting at the player's `window_opacity`), and the windows' slider is now "Windows opacity".

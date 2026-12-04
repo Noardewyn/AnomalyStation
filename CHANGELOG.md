@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.21.0-pre-alpha] - 2026-12-04
+
+### Protocol
+
+- Network protocol 105: clients and servers older than 1.21.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - Admins: View Variables shows any object's variables in its own window and edits, marks, tags and deletes it, as in tg.

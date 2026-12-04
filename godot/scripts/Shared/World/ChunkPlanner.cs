@@ -445,7 +445,7 @@ public static class ChunkPlanner
             => IsClosedTurf(x, y, z) || index.Windows.Contains((x, y, z)) || index.Grilles.Contains((x, y, z)) || index.FrameDoors.Contains((x, y, z));
         foreach (KeyValuePair<(int X, int Y, int Z), byte> face in DoorAxis.ResolveAll(index.Doors.Where(d => InMap(d.X, d.Y, d.Z)), Classify))
             index.DoorFaces[face.Key] = face.Value;
-        bool OverOpenSpace(int x, int y, int z) => z > 1 && InMap(x, y, z) && KindAt(x, y, z) == TurfKind.Void;
+        bool OverOpenSpace(int x, int y, int z) => z > 1 && InMap(x, y, z) && map.LinkedBelowLevels.Contains(z) && KindAt(x, y, z) == TurfKind.Void;
         // (the same rule as TryPlace's for a door straight above another, level by level upward so a stack of them follows the lowest)
         foreach ((int X, int Y, int Z) cell in index.DoorFaces.Keys.Where(c => OverOpenSpace(c.X, c.Y, c.Z)).OrderBy(c => c.Z).ToList())
         {
@@ -545,6 +545,8 @@ public static class ChunkPlanner
             Classify = (x, y, z) => isWallLike(x, y, z) ? CellClass.Blocking : (isOpen ?? ((cx, cy, cz) => !isWall(cx, cy, cz)))(x, y, z) ? CellClass.Open : CellClass.Void,
         }, out placed);
 
+    private const string CobwebType = "/obj/effect/decal/cleanable/cobweb";
+
     /// <summary>The farthest a billboard's pixel offset moves it from its tile's centre (metres): it stays inside its own tile, not in the wall beside it.</summary>
     public const float MaxGroundOffset = 0.9f;
 
@@ -602,6 +604,10 @@ public static class ChunkPlanner
             float lift = probe.IsTable != null && PropKinds.StandsOnTable(e.TypePath) && probe.IsTable(e.X, e.Y, e.Z) ? WorldGeometry.TableTop : 0f;
             bool item = PropKinds.IsItem(e.TypePath);
             PlacedKind standing = item ? PlacedKind.Item : lift > 0f || PropKinds.RestsOnFloor(e.TypePath) ? PlacedKind.Resting : PlacedKind.Billboard;
+            // A cobweb hangs under the ceiling: in a room open to the levels above (open space over its tile) it goes up with the ceiling.
+            if (probe.OverOpenSpace != null && PropKinds.Is(e.TypePath, CobwebType))
+                for (int up = e.Z + 1; probe.OverOpenSpace(e.X, e.Y, up); up++)
+                    lift += TileSpace.LevelHeight;
             placed = new Placed(e.Id, standing, RenderKind.Billboard, e.X, e.Y, e.Z, e.Dir, 0, lift,
                 Math.Clamp(offsetX, -MaxGroundOffset, MaxGroundOffset) + look.X, Math.Clamp(offsetY, -MaxGroundOffset, MaxGroundOffset) + look.Z, e.Appearance, e.Light, e.IconState,
                 Scale: look.Size);

@@ -37,25 +37,26 @@ public partial class obj_machinery_status_display_door_timer : obj_machinery_sta
 
         if (id != null)
         {
-            foreach (obj_machinery_door_window_brigdoor M in Dm.each<obj_machinery_door_window_brigdoor>(urange(20, this)))
+            DmList near = LinkedLevels.Through(this, c => urange(20, c) as DmList); // DEVIATION(DV925)
+            foreach (obj_machinery_door_window_brigdoor M in Dm.each<obj_machinery_door_window_brigdoor>(near))
             {
                 if (Dm.eq(M.id, id))
                     Dm.append(doors, WEAKREF(M));
             }
 
-            foreach (obj_machinery_door_airlock_security M in Dm.each<obj_machinery_door_airlock_security>(urange(20, this)))
+            foreach (obj_machinery_door_airlock_security M in Dm.each<obj_machinery_door_airlock_security>(near))
             {
                 if (Dm.eq(M.id, id))
                     Dm.append(doors, WEAKREF(M));
             }
 
-            foreach (obj_machinery_flasher F in Dm.each<obj_machinery_flasher>(urange(20, this)))
+            foreach (obj_machinery_flasher F in Dm.each<obj_machinery_flasher>(near))
             {
                 if (Dm.eq(F.id, id))
                     Dm.append(flashers, WEAKREF(F));
             }
 
-            foreach (obj_structure_closet_secure_closet_brig C in Dm.each<obj_structure_closet_secure_closet_brig>(urange(20, this)))
+            foreach (obj_structure_closet_secure_closet_brig C in Dm.each<obj_structure_closet_secure_closet_brig>(near))
             {
                 if (Dm.eq(C.id, id))
                     Dm.append(closets, WEAKREF(C));

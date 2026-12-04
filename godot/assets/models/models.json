@@ -14086,6 +14086,26 @@
       }
     },
     {
+      // The wall console tg's pod control, auxiliary base and syndicate drop pod computers share (pod_off, icon_keyboard null): its screen
+      // overlay pod_on (21 frames) or, emagged, emagged_general, its frames played on the first screen mesh. Made from the floor: the offset
+      // takes back half the mount height, so it hangs at the height of the other wall screens, and its back.
+      "id": "pod_control_computer",
+      "icons": ["icons/obj/machines/wallmounts.dmi"],
+      "states": ["pod_off"],
+      "rule": "wall",
+      "texture": "model",
+      "overlayFrames": true,
+      "offset": [0, -0.5, -0.92],
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "model": {"file": "machines/consoles/pod_control_computer.glb", "node": "Pod control housing", "live": false},
+        "Rear wall mount": {"file": "machines/consoles/pod_control_computer.glb", "node": "Rear wall mount", "live": false},
+        "pod_on_01": {"file": "machines/consoles/pod_control_computer.glb", "node": "pod_on_01", "overlays": ["pod_on"]},
+        "emagged_general_01": {"file": "machines/consoles/pod_control_computer.glb", "node": "emagged_general_01", "overlays": ["emagged_general"]}
+      }
+    },
+    {
       "id": "gravity_generator",
       "rotate": false,
       "icons": ["icons/obj/machines/gravity_generator.dmi"],

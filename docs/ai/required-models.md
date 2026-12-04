@@ -383,9 +383,10 @@ sprite, a standing picture turned by its `dir`, until its model exists.
 
 ## The blob
 
-The blob's structures (the blob B1, `modules/antagonists/blob/structures/`, `docs/ai/specs/blob.md`) are drawn as tg's sprites of
-`icons/mob/nonhuman-player/blob.dmi`, tinted by the strain's colour: fixed-frame billboards until slice B2's blob carpet (a render kind
-built from the same sheet, not a model) covers the floor tiles.
+The blob's structures (the blob B1, `modules/antagonists/blob/structures/`, `docs/ai/specs/blob.md`): the normal, strong and
+reflective blobs are drawn by the client's blob carpet (B2, DV916): a joined layer of flesh over the floor with thin tendrils rising
+from it, built from the tiles of `icons/mob/nonhuman-player/blob.dmi` and tinted by the strain's colour, not a model. The special
+blobs stand on it as tg's sprites until they have models.
 
 - **The special blobs standing on the carpet**: the core (`blank_blob` with the `blob` and `blob_core_overlay` overlays, its light),
   the node (`blank_blob` with `blob` and `blob_node_overlay`), the factory (`blob_factory`) and the resource blob (`blob_resource`).

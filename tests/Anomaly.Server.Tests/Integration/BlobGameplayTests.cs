@@ -17,7 +17,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// The blob B1 (docs/ai/specs/blob.md section 4) through the real server on MetaStation. An overmind of replicating foam is made at
 /// one of Meta's blobstart landmarks and its core placed there (tg's forced placement), as the "Blob" ruleset will do once B3 makes it
 /// live. A crewman standing in view sees the blob tiles appear around the core, tinted by the strain's colour; he breaks one with a
-/// crowbar (brute damage, tg's attackblob sound) and burns one with a lit welder (burn damage, the welder sound); and the Biohazard
+/// crowbar (brute damage, tg's attackblob sound) and burns one with a lit welder (burn damage, the welder sound); each hit
+/// reaches the client as a hit sound at the tile's cell, which the blob carpet (B2) makes its strands recoil from; and the Biohazard
 /// Alert reaches him in chat with tg's outbreak5 announcer sound once the blob is big enough.
 /// </summary>
 public class BlobGameplayTests
@@ -100,6 +101,14 @@ public class BlobGameplayTests
         var heard = new List<(long Tick, SoundEvent E)>();
         replica.SoundsReceived += events => heard.AddRange(events.Select(e => (w.Ticks, e)));
         List<SoundEvent> Plays(string file, long from) => heard.Where(h => h.Tick >= from && h.E.Kind == SoundKind.Play && h.E.File != null && h.E.File.Contains(file, StringComparison.Ordinal)).Select(h => h.E).ToList();
+        // B2 (DV916): the client's blob carpet hears a hit as a hit sound played at a cell where it draws a blob tile, and makes the strands
+        // round that cell recoil; the cell is the hit tile's
+        void AssertCarpetHeardTheHit(obj_structure_blob target, long from)
+        {
+            (int X, int Y, int Z) cell = In(w, () => ((int)target.x, (int)target.y, (int)target.z));
+            bool CarpetDraws(int x, int y, int z) => replica.Entities.Any(e => e.State.X == x && e.State.Y == y && e.State.Z == z && BlobCarpet.PartOf(e.TypePath) != CarpetPart.None);
+            Assert.Contains(heard, h => h.Tick >= from && CarpetImpacts.IsHit(h.E, CarpetDraws) && (h.E.X, h.E.Y, h.E.Z) == cell);
+        }
         w.Run(4 * Second);
         // Meta's boot reaches code of later milestones (strict: false); from here on every runtime is kept
         var runtimes = new List<Exception>();
@@ -136,6 +145,13 @@ public class BlobGameplayTests
         Assert.Single(SeenBlobs(replica)); // the core
 
         // The core grows the blob: the client sees new tiles appear, each tinted by the strain's colour (#7B5A57).
+        // B2 (DV916): a blob tile never moves, so the spawn record's LastMoveTick is the tick it was made: each tile grown in view rises.
+        var risen = new List<(long Id, float Born)>();
+        replica.Spawned += e =>
+        {
+            if (BlobCarpet.PartOf(e.TypePath) is CarpetPart.Flat or CarpetPart.Ridge)
+                risen.Add((e.Id, CarpetRise.BornOf(10f, e.State.LastMoveTick, replica.Tick, TileSpace.TickRate, false, CarpetMotion.Default.RiseSeconds)));
+        };
         long growFrom = w.Ticks;
         for (int i = 0; i < 180 && SeenBlobs(replica).Count < 6; i++)
             w.Run(Second);
@@ -148,6 +164,11 @@ public class BlobGameplayTests
         }
         List<ReplicaEntity> grown = seen.Where(e => e.TypePath != "/obj/structure/blob/special/core").ToList();
         Assert.True(grown.Count >= 5, "the client sees the blob spread");
+        // every carpet tile the client holds now came in while the blob grew in view, and every one of them rises
+        List<long> carpet = grown.Where(e => BlobCarpet.PartOf(e.TypePath) is CarpetPart.Flat or CarpetPart.Ridge).Select(e => e.Id).ToList();
+        Assert.True(carpet.Count >= 5, "the blob grew carpet tiles in view");
+        Assert.Subset(risen.Select(r => r.Id).ToHashSet(), carpet.ToHashSet());
+        Assert.All(risen, r => Assert.NotEqual(CarpetCell.Grown, r.Born));
         foreach (ReplicaEntity e in grown)
         {
             Assert.True(replica.TryGetAppearance(e.State.Appearance, out AppearanceEntry look));
@@ -178,6 +199,7 @@ public class BlobGameplayTests
         _output.WriteLine($"crowbar: {before} -> {after}");
         Assert.True(after < before, "the crowbar damaged the blob");
         Assert.NotEmpty(Plays("sound/effects/blob/attackblob.ogg", crowbarFrom));
+        AssertCarpetHeardTheHit(hit, crowbarFrom);
         int swings = 1;
         for (; swings < 40 && !In(w, () => QDELETED(hit)); swings++)
             Click(w, p, hit);
@@ -201,6 +223,7 @@ public class BlobGameplayTests
         _output.WriteLine($"welder: {before} -> {after}");
         Assert.True(after < before, "the welder burnt the blob");
         Assert.NotEmpty(Plays("sound/items/tools/welder.ogg", welderFrom));
+        AssertCarpetHeardTheHit(burnt, welderFrom);
         // the crewman steps back to his watch spot, five tiles from the core, past the 4 tiles its own growth reaches; beside the blob
         // its growth would strike him down before the alert
         In(w, () => Waiting.NoSleep(me.forceMove(watch)));
@@ -214,6 +237,30 @@ public class BlobGameplayTests
         Assert.Contains(chat, t => t.Contains("Confirmed outbreak of level 5 biohazard aboard", StringComparison.Ordinal));
         Assert.NotEmpty(Plays("outbreak5", growFrom));
         Assert.True(In(w, () => Dm.truthy(SSshuttle.shuttle_purchase_requirements_met[SHUTTLE_UNLOCK_TOMBSTONE])));
+
+        // B2 (DV916): a second player joins far off and walks up to the blob; the tiles that were there before come into his
+        // view grown, not rising as if they had just grown (a tile the blob grows meanwhile still rises)
+        RealHeadlessWorld.Player late = w.Join("Late");
+        ReplicaWorld lateSees = late.Session.Replica;
+        w.Run(Second);
+        HashSet<long> oldBlobs = In(w, () => Dm.each<obj_structure_blob>(om.all_blobs).Select(b => b.dm_id).ToHashSet());
+        w.Run(3 * Second); // the old tiles were made well over half a second ago
+        var walkedUp = new List<(long Id, float Born)>();
+        lateSees.Spawned += e =>
+        {
+            if (oldBlobs.Contains(e.Id) && BlobCarpet.PartOf(e.TypePath) is CarpetPart.Flat or CarpetPart.Ridge)
+                walkedUp.Add((e.Id, CarpetRise.BornOf(10f, e.State.LastMoveTick, lateSees.Tick, TileSpace.TickRate, false, CarpetMotion.Default.RiseSeconds)));
+        };
+        HashSet<long> heldBefore = lateSees.Entities.Select(e => e.Id).ToHashSet();
+        In(w, () => Waiting.NoSleep(w.MobOf(late).forceMove(watch)));
+        w.Run(3 * Second);
+        // every old carpet tile he holds now that he did not hold where he joined came in as he walked up, and stands grown
+        List<long> cameIn = lateSees.Entities.Where(e => oldBlobs.Contains(e.Id) && !heldBefore.Contains(e.Id) && BlobCarpet.PartOf(e.TypePath) is CarpetPart.Flat or CarpetPart.Ridge)
+            .Select(e => e.Id).ToList();
+        Assert.True(cameIn.Count >= 5, "the old carpet tiles came into the late player's view");
+        Assert.Subset(walkedUp.Select(r => r.Id).ToHashSet(), cameIn.ToHashSet());
+        Assert.All(walkedUp, r => Assert.Equal(CarpetCell.Grown, r.Born));
+
         // tg's own runtime only: a blob that reaches the crewman exposes him to its reagent, which has no holder, so the base
         // expose_mob raises at holder.chem_temp (reagents.dm:140) and _reagent.cs reports it and goes on, as DM does
         foreach (Exception e in runtimes)

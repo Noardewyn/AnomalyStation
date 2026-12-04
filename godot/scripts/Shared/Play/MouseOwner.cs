@@ -21,11 +21,11 @@ public sealed class MouseOwner
         _byWindow = false;
     }
 
-    /// <summary>Told every frame whether a window of the player's is open; true when that changed cursor mode.</summary>
-    public bool Windows(bool open)
+    /// <summary>Tracks open windows. An explicit reopening can free a pointer the player recaptured while a panel stayed open.</summary>
+    public bool Windows(bool open, bool reopened = false)
     {
         bool was = CursorMode;
-        if (open && !_windowsWere && !CursorMode)
+        if (open && (!_windowsWere || reopened) && !CursorMode)
         {
             CursorMode = true;
             _byWindow = true;

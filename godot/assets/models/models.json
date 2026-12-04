@@ -1534,8 +1534,8 @@
       }
     },
     {
-      // D325: tg's stairs (stairs.dm, stairs.dmi: the merged -l, -m, -r sprites and the wood, stone and material ones; not the frames) as one steel
-      // flight that rises a level over its tile in its dir (tools/models/make_stairs.py); what stands on the tile is lifted along it (DV370).
+      // D325: tg's stairs (stairs.dm, stairs.dmi: the merged -l, -m, -r sprites and the wood, stone and material ones; not the frames) as one
+      // flight textured from tg's stairs sheet that rises a level over its tile in its dir; what stands on the tile is lifted along it (DV370).
       "id": "stairs",
       "icons": [ "icons/obj/stairs.dmi" ],
       "states": [ "stairs", "stairs-l", "stairs-m", "stairs-r", "stairs_wood", "stairs_stone", "stairs_material" ],
@@ -13624,12 +13624,15 @@
       }
     },
     {
+      // oven.dm's range with stove_component.dm: the burners' flame (range_on_flame, its frames played on the first flame mesh) and the green
+      // pilot (range_on_overlay) while they are on
       "id": "kitchen_range",
       "dir": {"awayFromWall": true},
       "icons": ["icons/obj/machines/kitchen.dmi"],
       "states": ["range_off", "range_on"],
       "rule": "single",
       "texture": "model",
+      "overlayFrames": true,
       "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "tile", "height": 2.0},
       "open": {"overlays": ["range_lid_open"], "seconds": 0.53},
@@ -13640,7 +13643,9 @@
         "Heat_Lamp_range_off": {"file": "machines/service_wave/kitchen_range.glb", "node": "Heat_Lamp_range_off", "states": ["range_off"]},
         "Heat_Lamp_range_on": {"file": "machines/service_wave/kitchen_range.glb", "node": "Heat_Lamp_range_on", "states": ["range_on"]},
         "Oven_Door": {"file": "machines/service_wave/kitchen_range.glb", "node": "Oven_Door", "pivot": true, "axis": [1.0, 0.0, 0.0], "degrees": 90.0},
-        "Oven_Tray": {"file": "machines/service_wave/kitchen_range.glb", "node": "Oven_Tray", "pivot": true, "move": [0.0, 0.0, 0.35]}
+        "Oven_Tray": {"file": "machines/service_wave/kitchen_range.glb", "node": "Oven_Tray", "pivot": true, "move": [0.0, 0.0, 0.35]},
+        "Burner_Flame_Frame_1": {"file": "machines/service_wave/kitchen_range.glb", "node": "Burner_Flame_Frame_1", "overlays": ["range_on_flame"]},
+        "Burner_Green_Pilot": {"file": "machines/service_wave/kitchen_range.glb", "node": "Burner_Green_Pilot", "overlays": ["range_on_overlay"]}
       }
     },
     {
@@ -14047,6 +14052,23 @@
         "Laptop_Lid": {"file": "machines/computers_construction/medical_laptop.glb", "node": "Laptop_Lid", "live": false},
         "Medical_Screen": {"file": "machines/computers_construction/medical_laptop.glb", "node": "Medical_Screen", "live": true, "picture": "appearance"},
         "Powered_Keyboard": {"file": "machines/computers_construction/medical_laptop.glb", "node": "Powered_Keyboard", "live": true, "picture": "appearance"}
+      }
+    },
+    {
+      // laptop.dm: an open laptop, powered (its program's screen overlay) or not; a closed one (laptop-closed) stays tg's picture. An item drawn by
+      // its model (PropKinds.ItemHasModel), on the desk it is mapped on.
+      "id": "civilian_laptop",
+      "icons": ["icons/obj/devices/modular_laptop.dmi"],
+      "states": ["laptop", "laptop-off"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "model": {"file": "machines/computers_construction/civilian_modular_laptop.glb", "node": "Keyboard base", "live": false},
+        "Display lid": {"file": "machines/computers_construction/civilian_modular_laptop.glb", "node": "Display lid", "live": false},
+        "Lid hinge barrels": {"file": "machines/computers_construction/civilian_modular_laptop.glb", "node": "Lid hinge barrels", "live": false},
+        "Screen menu": {"file": "machines/computers_construction/civilian_modular_laptop.glb", "node": "Screen menu", "live": true, "picture": "appearance"}
       }
     },
     {

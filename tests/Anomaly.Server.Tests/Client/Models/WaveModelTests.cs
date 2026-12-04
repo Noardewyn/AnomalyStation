@@ -269,10 +269,11 @@ public sealed class WaveModelTests
     }
 
     [Fact]
-    public void OnlyTheCodexIsAnItemDrawnByItsModel()
+    public void OnlyTheCodexAndLaptopsAreItemsDrawnByTheirModels()
     {
-        // D323: a bedsheet is an item's picture on the floor, laid flat on a bed by the map renderer
+        // D323, D365: a bedsheet is an item's picture on the floor, laid flat on a bed by the map renderer
         Assert.True(Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/book/codex_gigas"));
+        Assert.True(Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/modular_computer/laptop/preset/civilian"));
         Assert.False(Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/bedsheet/red") || Anomaly.Client.Shared.World.PropKinds.ItemHasModel("/obj/item/wrench"));
         Assert.True(Anomaly.Client.Shared.World.PropKinds.IsBedsheet("/obj/item/bedsheet/red"));
         Assert.DoesNotContain(Repository().Entries, e => e.Id == "bedsheet");

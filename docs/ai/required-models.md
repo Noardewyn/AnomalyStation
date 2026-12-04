@@ -281,8 +281,7 @@ the client draws meanwhile.
   with the burners on.
 - **Burner flames** (gaps H2, `machinery/stove_component.dm:163`): the range's and the stove's lit burners, tg's `<base>_on_flame`
   overlay (coloured `#006eff`) and the green `<base>_on_overlay` light, drawn while the burners are on. The range's model
-  (`kitchen_range`) has no flame or light node; a flame part shown with those overlays is needed. The stove's model has them (done);
-  the range's burners still look off.
+  (`kitchen_range`) and the stove's model have them. Done.
 - **Coffee maker** (gaps H2, `machinery/coffeemaker.dm`, `icons/obj/machines/coffeemaker.dmi` state `coffeemaker`, mapped on Meta): the
   plain coffee maker with its pot (`pot_empty`, `pot_full`, `pot_bluespace` overlays), its cartridge (`cartridge`) and its stacked cups,
   sugar, sweetener and creamer (`cups_N`, `extras_N`); the impressa's model (`coffeemaker_impressa`) lacks the same cup and extras overlays
@@ -1374,8 +1373,8 @@ the kits' in `supplies.dmi`). Meanwhile tg's sprites, with the fish drawn into t
 
 - **Laptops** (gaps MT2, `modular_computers/computers/item/laptop.dm`, `icons/obj/devices/modular_laptop.dmi`): a laptop open
   (`laptop`, with its screen's program overlay, and `laptop-off` unpowered) and closed (`laptop-closed`), small enough to sit on a
-  desk; MetaStation places two civilian ones. A model was made (`machines/computers_construction/civilian_modular_laptop`), but a laptop is an
-  `/obj/item` and items stay 2D (D323), so it is not in the catalog and the client draws tg's sprite.
+  desk; MetaStation places two civilian ones. Done for the open laptop (`machines/computers_construction/civilian_modular_laptop`, catalog
+  `civilian_laptop`, D365); a closed laptop is still tg's sprite.
 - **Photo booths** (gaps MT3, `machinery/photobooth.dm`, `icons/obj/machines/photobooth.dmi`): a booth one tile big with drapes and a
   camera, open (`booth_open`) and shut on its occupant (`booth_closed`), with its countdown light (the security booth's height chart is
   the same model); MetaStation has two. Meanwhile the client draws tg's sprite in 2D.

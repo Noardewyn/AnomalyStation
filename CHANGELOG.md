@@ -17,6 +17,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - The blob grows: its core spreads tg's strain-tinted tiles, the crew break and burn them, and the Biohazard Alert sounds; its controls come later.
 - A bedsheet on a bed lies flat on its mattress, sized to the bed; on the floor it is a 2D item like everything else.
+- New 3D models for the oven, the range (its burners now light up), the stairs and the open laptop.
 - New 3D models: the stove, the coffee maker, the griddle stand, the reagent grinder and the food cart's tent, each showing its tg states.
 - The smart fridge's display lights when powered; the dehydrator shows what it dries and its open panel.
 - Hydroponics trays are new 3D models with water and soil in the basin; the plant stands in it as a solid sprite that grows, ripens and dies.

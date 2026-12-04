@@ -19,6 +19,19 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/mob/living/carbon/human/human_defense.dm:119
 public partial class mob_living_carbon_human : mob_living_carbon
 {
+    // tg: code/modules/mob/living/carbon/human/human_defense.dm:353
+    [DmParams("B")]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        if (stat == DEAD)
+            return null;
+        show_message(span_userdanger(I18n.T("The blob attacks you!")));
+        object dam_zone = pick(BODY_ZONE_CHEST, BODY_ZONE_L_ARM, BODY_ZONE_R_ARM, BODY_ZONE_L_LEG, BODY_ZONE_R_LEG);
+        obj_item_bodypart affecting = get_bodypart((string)get_random_valid_zone(dam_zone)) as obj_item_bodypart;
+        await apply_damage(5, BRUTE, affecting, Dm.num_or_null(run_armor_check(affecting, MELEE)));
+        return null;
+    }
+
     // tg: code/modules/mob/living/carbon/human/human_defense.dm:100  (M9 slice F)
     public override async DmTask<object> grippedby(mob_living user = null, float? instant = null)
     {

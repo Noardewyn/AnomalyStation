@@ -14,15 +14,6 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/turfs/closed/walls.dm:2
 public partial class turf_closed_wall
 {
-    // tg: code/game/turfs/closed/walls.dm:146
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/walls.dm:146", "blob_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/game/turfs/closed/walls.dm:278
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
     [DmGeneratedStub]
@@ -94,31 +85,9 @@ public partial class turf_closed_wall_r_wall
     }
 }
 
-// tg: code/game/turfs/closed/minerals.dm:7
-public partial class turf_closed_mineral
-{
-    // tg: code/game/turfs/closed/minerals.dm:352
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
-    {
-        Dm.Deferred("code/game/turfs/closed/minerals.dm:352", "blob_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/game/turfs/open/floor.dm:3
 public partial class turf_open_floor
 {
-    // tg: code/game/turfs/open/floor.dm:97
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
-    [DmGeneratedStub]
-    public override DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
-    {
-        Dm.Deferred("code/game/turfs/open/floor.dm:97", "blob_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/game/turfs/open/floor.dm:202
     // STUB(M10+): docs/ai/specs/live-partial.txt, section P4
     [DmGeneratedStub]
@@ -147,19 +116,6 @@ public partial class turf_open_floor_carpet
     public override DmTask<object> narsie_act(params object[] __extra)
     {
         Dm.Deferred("code/game/turfs/open/floor/fancy_floor.dm:518", "narsie_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/turfs/open/misc.dm:5
-public partial class turf_open_misc
-{
-    // tg: code/game/turfs/open/misc.dm:80
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public override DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
-    {
-        Dm.Deferred("code/game/turfs/open/misc.dm:80", "blob_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
         return DmTask<object>.FromResult(default);
     }
 }

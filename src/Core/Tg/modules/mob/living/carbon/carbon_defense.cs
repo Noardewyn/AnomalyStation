@@ -20,6 +20,20 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/mob/living/carbon/carbon_defense.dm:59 (M6 slice 4: the attack message with the wound details)
 public partial class mob_living_carbon : mob_living
 {
+    // tg: code/modules/mob/living/carbon/carbon_defense.dm:210
+    [DmParams("B")]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        if (stat == DEAD)
+            return null;
+        else
+        {
+            show_message(span_userdanger(I18n.T("The blob attacks!")));
+            await adjust_brute_loss(10);
+        }
+        return null;
+    }
+
     // tg: code/modules/mob/living/carbon/carbon_defense.dm:59
     public override object send_item_attack_message(obj_item weapon = null, mob_living user = null, object hit_area = null, object def_zone = null)
     {

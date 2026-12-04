@@ -627,45 +627,6 @@ public partial class obj_machinery_photocopier
     }
 }
 
-// tg: code/game/objects/effects/phased_mob.dm:2
-public partial class obj_effect_dummy_phased_mob
-{
-    // tg: code/modules/antagonists/blob/blob_antag.dm:185
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Gaps
-    [DmGeneratedStub]
-    public virtual object can_blob_attack()
-    {
-        Dm.Deferred("code/modules/antagonists/blob/blob_antag.dm:185", "can_blob_attack: the blob (not ported) (M10+)");
-        return default;
-    }
-}
-
-// tg: code/game/objects/effects/decals/decal.dm:2
-public partial class obj_effect_decal
-{
-    // tg: code/game/objects/effects/decals/decal.dm:24
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section I1
-    [DmGeneratedStub]
-    public override DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
-    {
-        Dm.Deferred("code/game/objects/effects/decals/decal.dm:24", "blob_act: a blob covering the decal deletes it (the blob, M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
-// tg: code/game/objects/effects/decals/chemspray.dm:3
-public partial class obj_effect_decal_chempuff
-{
-    // tg: code/game/objects/effects/decals/chemspray.dm:24
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M8
-    [DmGeneratedStub]
-    public override DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
-    {
-        Dm.Deferred("code/game/objects/effects/decals/chemspray.dm:24", "blob_act: blobs (M10+) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-}
-
 // tg: code/game/objects/structures/noticeboard.dm:4
 public partial class obj_structure_noticeboard
 {
@@ -676,6 +637,27 @@ public partial class obj_structure_noticeboard
     {
         Dm.Deferred("code/game/objects/structures/noticeboard.dm:16", "on_object_saved: the admin map export (the pinned papers written as map text) (M10+)");
         return default;
+    }
+}
+
+// tg: code/modules/antagonists/blob/structures/factory.dm:2
+public partial class obj_structure_blob_special_factory
+{
+    // tg: code/modules/antagonists/blob/structures/factory.dm:55
+    // STUB(B5): docs/ai/specs/live-partial.txt, section The
+    [DmGeneratedStub]
+    public virtual void register_mob(mob_living_basic_blob_minion blob_mob = null)
+    {
+        Dm.NotTranslated("code/modules/antagonists/blob/structures/factory.dm:55", "register_mob: the factory's spores and zombies (the blob's minions) (B5)");
+    }
+
+    // tg: code/modules/antagonists/blob/structures/factory.dm:77
+    // STUB(B5): docs/ai/specs/live-partial.txt, section The
+    [DmGeneratedStub]
+    public virtual DmTask assign_blobbernaut(mob_living new_naut = null)
+    {
+        Dm.NotTranslated("code/modules/antagonists/blob/structures/factory.dm:77", "assign_blobbernaut: the factory's blobbernaut (the blob's minions) (B5)");
+        return DmTask.CompletedTask;
     }
 }
 
@@ -698,19 +680,6 @@ public partial class obj_structure_cable
     {
         Dm.Deferred("code/modules/mod/modules/modules_ninja.dm:435", "ninjadrain_charge: antagonist, engine, mech and other parity-tier interactions (M10+)");
         return DmTask.CompletedTask;
-    }
-}
-
-// tg: code/modules/reagents/reagent_dispenser.dm:256
-public partial class obj_structure_reagent_dispensers_fueltank
-{
-    // tg: code/modules/reagents/reagent_dispenser.dm:270
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section M5x
-    [DmGeneratedStub]
-    public override DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
-    {
-        Dm.Deferred("code/modules/reagents/reagent_dispenser.dm:270", "blob_act: antagonist, engine, mech and other parity-tier interactions (M10+)");
-        return DmTask<object>.FromResult(default);
     }
 }
 

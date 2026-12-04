@@ -10,7 +10,7 @@ namespace Anomaly.Core.Tg;
 
 /// <summary>
 /// The tg definitions of the interaction chain's guarded procs (<see cref="InertSeam.GuardedProcs"/>) at types whose C#
-/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 294 rows over 173 types.
+/// class does not declare them (docs/ai/specs/types-converter.md 10; D132, DV27): 285 rows over 170 types.
 /// <see cref="InertSeam.HasUndeclaredOverride"/> walks a runtime class up to the class whose C# method would run.
 /// </summary>
 internal static partial class UndeclaredOverrides
@@ -294,15 +294,6 @@ internal static partial class UndeclaredOverrides
         (typeof(obj_structure_mounted_gun), "item_interaction"), // /obj/structure/mounted_gun (tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:84)
         (typeof(obj_structure_mounted_gun_ballista), "item_interaction"), // /obj/structure/mounted_gun/ballista (tg: code/game/objects/structures/cannons/mounted_guns/mounted_gun.dm:367)
         (typeof(obj_structure_geyser), "item_interaction"), // /obj/structure/geyser (tg: code/game/objects/structures/lavaland/geyser.dm:65)
-        (typeof(obj_structure_blob), "atom_destruction"), // /obj/structure/blob (tg: code/modules/antagonists/blob/structures/_blob.dm:325)
-        (typeof(obj_structure_blob), "extinguish"), // /obj/structure/blob (tg: code/modules/antagonists/blob/structures/_blob.dm:252)
-        (typeof(obj_structure_blob), "play_attack_sound"), // /obj/structure/blob (tg: code/modules/antagonists/blob/structures/_blob.dm:294)
-        (typeof(obj_structure_blob), "run_atom_armor"), // /obj/structure/blob (tg: code/modules/antagonists/blob/structures/_blob.dm:304)
-        (typeof(obj_structure_blob), "take_damage"), // /obj/structure/blob (tg: code/modules/antagonists/blob/structures/_blob.dm:320)
-        (typeof(obj_structure_blob), "zap_act"), // /obj/structure/blob (tg: code/modules/antagonists/blob/structures/_blob.dm:243)
-        (typeof(obj_structure_blob_special_core), "ex_act"), // /obj/structure/blob/special/core (tg: code/modules/antagonists/blob/structures/core.dm:60)
-        (typeof(obj_structure_blob_special_core), "take_damage"), // /obj/structure/blob/special/core (tg: code/modules/antagonists/blob/structures/core.dm:65)
-        (typeof(obj_structure_blob_shield), "take_damage"), // /obj/structure/blob/shield (tg: code/modules/antagonists/blob/structures/shield.dm:40)
         (typeof(obj_structure_carp_rift), "attackby"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:334)
         (typeof(obj_structure_carp_rift), "ex_act"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:180)
         (typeof(obj_structure_carp_rift), "hitby"), // /obj/structure/carp_rift (tg: code/modules/antagonists/space_dragon/carp_rift.dm:341)

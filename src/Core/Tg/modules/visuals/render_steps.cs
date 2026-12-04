@@ -26,6 +26,13 @@ public partial class atom_movable_render_step_emissive_blocker : atom_movable_re
 // tg: code/modules/visuals/render_steps.dm:29 (interleaved types, rules 1.9; M5x slice 5)
 public partial class atom_movable_render_step : atom_movable
 {
+    // tg: code/modules/visuals/render_steps.dm:35
+    [DmParams()]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        return null;
+    }
+
     // tg: code/modules/visuals/render_steps.dm:29
     public override async DmTask<object> singularity_act()
     {

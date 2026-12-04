@@ -227,6 +227,8 @@ internal sealed partial class Generator
         // The canister's internal cell is the cell its Initialize makes or a hand puts in (canister.dm:63, :432); the name is a
         // typepath elsewhere in tg.
         "/obj/machinery/portable_atmospherics/canister:internal_cell",
+        // A reagent blob strain's reagent is its typepath until the strain's New makes the reagent (_reagent.dm:6, the blob B1).
+        "/datum/blobstrain/reagent:reagent",
     };
 
     /// <summary>Typed vars that hold typepaths read from a list (rules 3.2, "typepaths read from a list": <c>Type</c>), which the V3

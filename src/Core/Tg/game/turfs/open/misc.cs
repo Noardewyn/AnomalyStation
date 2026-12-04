@@ -18,6 +18,13 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/turfs/open/misc.dm:4
 public partial class turf_open_misc : turf_open
 {
+    // tg: code/game/turfs/open/misc.dm:80
+    [DmParams("B")]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        return null;
+    }
+
     // tg: code/game/turfs/open/misc.dm:24
     public override async DmTask<object> item_interaction(mob_living user = null, obj_item tool = null, DmList modifiers = null, params object[] __extra)
     {

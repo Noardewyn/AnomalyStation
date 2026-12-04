@@ -26,6 +26,16 @@ public partial class obj_effect_decal : obj_effect
 // tg: code/game/objects/effects/decals/decal.dm:1
 public partial class obj_effect_decal : obj_effect
 {
+    // tg: code/game/objects/effects/decals/decal.dm:24
+    [DmParams("B")]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        obj_structure_blob B = attacking_blob;
+        if (B != null && B.loc == loc)
+            qdel(this);
+        return null;
+    }
+
     // tg: code/game/objects/effects/decals/decal.dm:8  var/static/list/decal_move_connections (a TgState field, rules 10.6)
     private static ref DmList decal_move_connections => ref TgState.Current.obj_effect_decal__decal_move_connections;
 

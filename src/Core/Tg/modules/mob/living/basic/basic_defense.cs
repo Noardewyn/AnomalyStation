@@ -14,6 +14,16 @@ namespace Anomaly.Core.Tg;
 // tg: code/modules/mob/living/basic/basic_defense.dm:1
 public partial class mob_living_basic : mob_living
 {
+    // tg: code/modules/mob/living/basic/basic_defense.dm:140
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        object dot = await base.blob_act(attacking_blob);
+        if (!Dm.truthy(dot))
+            return dot;
+        await apply_damage(20, damagetype: BRUTE);
+        return dot;
+    }
+
     // tg: code/modules/mob/living/basic/basic_defense.dm:1
     public override async DmTask<object> attack_hand(mob user = null, DmList modifiers = null, params object[] __extra)
     {

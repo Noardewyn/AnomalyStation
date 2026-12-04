@@ -34,11 +34,9 @@
 ## P4 (M3): turfs, structures, smoothing, spawners, decals, undertile
 # The M3 contracts step (phase B) wrote these first rows: the procs of the types that are live in M3 that a later
 # milestone translates. The package translates the rest of each type's procs (or adds rows) to make the type live.
-/turf/closed/wall	blob_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/closed/wall	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/closed/wall	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/closed/wall/r_wall	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/turf/open/floor	blob_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/open/floor	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/open/floor	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 # M3 P4: the hidden infrastructure (pipes, cables, disposal pipes) is live for its undertile lines; the rest of their procs:
@@ -50,7 +48,6 @@
 # I1a: the sign base and the poster structure (signs/_signs.dm, effects/posters/poster.dm), live so that random posters pick a poster at init
 # I1a: the maintenance loot spawners (effects/spawners/random/maintenance.dm)
 # I1a: the decal base and the cleanable decals (effects/decals/decal.dm, cleanable.dm)
-/obj/effect/decal	blob_act	M10+	deferred	a blob covering the decal deletes it (the blob, M10+)
 
 ## R4 (M3): the station's gravity generator (the owner's first walk on the real server)
 # The main generator's gravity path is translated (modules/power/gravitygenerator.cs); these are its later-milestone procs.
@@ -144,7 +141,6 @@
 
 ## M5x slice 3: people and chained objects in blasts
 # The fuel tank made live (modules/reagents/reagent_dispenser.cs): a blast, a fire and a refill with a lit tool set it off.
-/obj/structure/reagent_dispensers/fueltank	blob_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## M5x slice 4: C4, the grenade base, the explosive wires and the list input
 # The grenade base and C4 made live (game/objects/items/grenades/_grenade.cs, plastic.cs); the explosive wires (datums/wires/explosive.cs).
@@ -202,7 +198,6 @@
 
 
 ## M8 slice C (reagent containers, syringes, pills, patches, medipens, sprays, medkits, blood packs, the IV drip, the syringe gun)
-/obj/effect/decal/chempuff	blob_act	M10+	deferred	blobs (M10+)
 
 ## M8x slice A (the cryo cell, its connector, cryoxadone and pyroxadone)
 
@@ -266,8 +261,6 @@
 
 ## Gaps G2 (D291): the floors with their own procs, the mineral rocks, the plastitanium walls
 /turf/open/floor/carpet	narsie_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/turf/closed/mineral	blob_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
-/turf/open/misc	blob_act	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 /turf/closed/wall/mineral/plastitanium	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
 
 ## Gaps G4 (D291): the memories
@@ -302,7 +295,6 @@
 /datum/controller/subsystem/pathfinder	render_path_arrow	M10+	deferred	the path debugger's arrows (admin tooling)
 /datum/controller/subsystem/pathfinder	render_path_images	M10+	deferred	the path debugger's arrows (admin tooling)
 /datum/controller/subsystem/pathfinder	render_path_images_full	M10+	deferred	the path debugger's arrows (admin tooling)
-/mob/living/basic	blob_act	M10+	deferred	the blob antagonist
 /mob/living/basic/mimic/copy	animate_atom_living	M10+	deferred	the staff of animation (magic projectiles)
 
 ## Gaps J3 (D298): smoking and the service tools
@@ -322,7 +314,6 @@
 ## Gaps C4 (D298): vermin, space fauna and farm animals
 
 ## Gaps C5 (the monkeys and Pun Pun, D298)
-/obj/effect/dummy/phased_mob	can_blob_attack	M10+	deferred	the blob (not ported)
 
 ## Gaps J2 (D298): the jobs that could not be taken, their gear, the mime's spells, the bible and null rod, the seed's stats
 /datum/job/bartender	award_service	M10+	deferred	the service awards and the tourist scores (the achievements, D332; SSrestaurant's venues are live since gaps KT1)
@@ -486,3 +477,18 @@
 
 ## The MetaStation leftovers' small mechanics (gaps MT5)
 /turf/closed/wall/concrete/reinforced	rust_turf	M10+	deferred	antagonist, engine, mech and other parity-tier interactions
+
+## The blob B1 (D358): the blob grows; docs/ai/specs/blob.md section 4
+# The overmind's speech and clicks come with its player (B3); the spores, zombies and blobbernauts with the minions (B5).
+/mob/eye/blob	say	B3	not_translated	the blob telepathy (relay_to_list_and_observers)
+/mob/eye/blob	blob_talk	B3	not_translated	the blob telepathy (relay_to_list_and_observers)
+/mob/eye/blob	ClickOn	B3	not_translated	the overmind's clicks
+/mob/eye/blob	MiddleClickOn	B3	not_translated	the overmind's clicks
+/mob/eye/blob	CtrlClickOn	B3	not_translated	the overmind's clicks
+/mob/eye/blob	blob_click_alt	B3	not_translated	the overmind's clicks
+/mob/eye/blob	create_spore	B5	deferred	the blob spores (the blob's minions)
+/mob/eye/blob	create_blobbernaut	B5	not_translated	the blobbernaut (the blob's minions)
+/mob/eye/blob	pick_blobbernaut_candidate	B5	not_translated	the blobbernaut (the blob's minions)
+/mob/eye/blob	on_poll_concluded	B5	not_translated	the blobbernaut (the blob's minions)
+/obj/structure/blob/special/factory	register_mob	B5	not_translated	the factory's spores and zombies (the blob's minions)
+/obj/structure/blob/special/factory	assign_blobbernaut	B5	not_translated	the factory's blobbernaut (the blob's minions)

@@ -57,6 +57,8 @@ internal static class VarBlockLeaves
         [typeof(obj_item_storage_lockbox_bitrunning_decrypted)] = "BAD_INIT_DIDNT_INIT",
         // the slime console's eye, made without its console, does the same through its parent (remote.dm:35)
         [typeof(mob_eye_camera_remote_xenobio)] = "BAD_INIT_DIDNT_INIT",
+        // blob B1: made unplaced and without an overmind, a blob core returns INITIALIZE_HINT_QDEL before its ..() (core.dm:28-29)
+        [typeof(obj_structure_blob_special_core)] = "BAD_INIT_DIDNT_INIT",
     };
 
     /// <summary>The runtimes that are tg's own stack traces of a type, and the text that names them.</summary>

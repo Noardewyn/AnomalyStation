@@ -24,6 +24,14 @@ namespace Anomaly.Core.Tg;
 // The var block (_bodyparts.dm:1-244) is translated in full by the M2 contracts step; the procs are still skeletons.
 public partial class obj_item_bodypart : obj_item
 {
+    // tg: code/modules/surgery/bodyparts/_bodyparts.dm:598
+    [DmParams()]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        await receive_damage(max_damage, wound_bonus: CANT_WOUND);
+        return null;
+    }
+
     // The constant var overrides of the type block (rules 10.2), in DM declaration order.
     public obj_item_bodypart()
     {

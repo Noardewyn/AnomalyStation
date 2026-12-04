@@ -10,8 +10,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // The whole file (syndicate G4d, D316: the toolbox sentry gun with the portable turrets; in_faction and the guns'
-// get_turret_properties were the gaps package C1's). Left out: the blob branch of process (GLOB.blobs: the blob antagonist is not
-// ported, no blob exists), the syndicate turret's shuttle navigation icon (shuttles, M10) and its station map blip (the minimap is
+// get_turret_properties were the gaps package C1's; the blob branch of process came with the blob B1). Left out:
+// the syndicate turret's shuttle navigation icon (shuttles, M10) and its station map blip (the minimap is
 // not ported). The var blocks are generated (D111).
 
 // tg: code/game/machinery/porta_turret/portable_turret.dm:27
@@ -607,8 +607,11 @@ public partial class obj_machinery_porta_turret : obj_machinery
             }
         }
 
-        // if((turret_flags & TURRET_FLAG_SHOOT_ANOMALOUS) && GLOB.blobs.len && (mode == TURRET_LETHAL)) targets += every blob in view:
-        // the blob antagonist is not ported, so GLOB.blobs (overmind.dm:2) is not declared and no blob exists to target
+        if (Dm.truthy(Dm.bitand(turret_flags, TURRET_FLAG_SHOOT_ANOMALOUS)) && GLOB.blobs.len > 0 && (mode == TURRET_LETHAL))
+        {
+            foreach (obj_structure_blob B in Dm.each<obj_structure_blob>(view(scan_range, @base)))
+                Dm.append(targets, B);
+        }
 
         if (targets.len > 0)
             Waiting.NoSleep(tryToShootAt(targets));

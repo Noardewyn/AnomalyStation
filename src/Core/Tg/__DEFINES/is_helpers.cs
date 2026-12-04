@@ -467,6 +467,12 @@ public static partial class GlobalProcs
         return A is mob_living_carbon_alien_larva;
     }
 
+    // tg: code/__DEFINES/is_helpers.dm:237  (the blob B1)
+    public static bool isovermind(object A)
+    {
+        return A is mob_eye_blob;
+    }
+
     // tg: code/__DEFINES/is_helpers.dm:239  (the M7 supermatter slice: a camera eye's touch does nothing)
     public static bool iscameramob(object A)
     {

@@ -22,6 +22,15 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/turfs/closed/minerals.dm:6
 public partial class turf_closed_mineral : turf_closed
 {
+    // tg: code/game/turfs/closed/minerals.dm:352
+    [DmParams("B")]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        if (prob(Dm.div(50 * Dm.initial(typeof(turf_closed_mineral), (turf_closed_mineral p) => p.tool_mine_speed), tool_mine_speed)))
+            await gets_drilled();
+        return null;
+    }
+
     // tg: code/game/turfs/closed/minerals.dm:1  #define MINING_MESSAGE_COOLDOWN 20; :2 #define DEFAULT_BORDER_DISTANCE -1
 
     // tg: code/game/turfs/closed/minerals.dm:53

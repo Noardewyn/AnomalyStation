@@ -239,9 +239,9 @@ public partial class datum_antagonist_battlecruiser_captain : datum_antagonist_b
     }
 }
 
-// tg: code/modules/antagonists/blob/blob_antag.dm:2
-[DmPath("/datum/antagonist/blob"), DmGeneratedOnly, DmInert]
-public partial class datum_antagonist_blob : datum_antagonist
+// tg: code/modules/antagonists/blob/blob_antag.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/antagonist/blob")]
+public partial class datum_antagonist_blob
 {
     public datum_action_innate_blobpop pop_action; // tg: code/modules/antagonists/blob/blob_antag.dm:12
     public float starting_points_human_blob = 60; // tg: code/modules/antagonists/blob/blob_antag.dm:14

@@ -7,6 +7,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.22.0-pre-alpha] - 2026-12-04
+
 ### Added
 
 - Map editor: a Floor decals palette category; clicking a floor again selects its decals one by one, to turn or delete them.

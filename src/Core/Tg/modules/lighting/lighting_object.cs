@@ -25,6 +25,13 @@ public partial class atom_movable_lighting_object : atom_movable
 // tg: code/modules/lighting/lighting_object.dm:125 (interleaved types, rules 1.9; M5x slice 5)
 public partial class atom_movable_lighting_object : atom_movable
 {
+    // tg: code/modules/lighting/lighting_object.dm:131
+    [DmParams()]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        return null;
+    }
+
     // tg: code/modules/lighting/lighting_object.dm:125
     public override async DmTask<object> singularity_act()
     {

@@ -18,6 +18,17 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/turfs/closed/walls.dm:1
 public partial class turf_closed_wall : turf_closed
 {
+    // tg: code/game/turfs/closed/walls.dm:146
+    [DmParams("B")]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        if (prob(50))
+            await dismantle_wall();
+        else
+            add_dent(WALL_DENT_HIT);
+        return null;
+    }
+
     // tg: code/game/turfs/closed/walls.dm:283
     public override object get_dumping_location()
     {

@@ -18,6 +18,13 @@ namespace Anomaly.Core.Tg;
 [DmPath("/obj/effect")]
 public partial class obj_effect : obj
 {
+    // tg: code/game/objects/effects/effects.dm:30
+    [DmParams("B")]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        return null;
+    }
+
     // tg: code/game/objects/effects/effects.dm:24
     public override async DmTask<object> fire_act(object exposed_temperature = null, object exposed_volume = null)
     {

@@ -22,6 +22,16 @@ namespace Anomaly.Core.Tg;
 // The var block (items.dm:2-242) is translated in full by the M2 contracts step.
 public partial class obj_item : obj
 {
+    // tg: code/game/objects/items.dm:370
+    [DmParams("B")]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        obj_structure_blob B = attacking_blob;
+        if (B != null && B.loc == loc && !Dm.truthy(Dm.bitand(resistance_flags, INDESTRUCTIBLE)))
+            await atom_destruction(MELEE);
+        return null;
+    }
+
     // The var overrides of the type block (rules 10.2), in DM declaration order.
     public obj_item()
     {

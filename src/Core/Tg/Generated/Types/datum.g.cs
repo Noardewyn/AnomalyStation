@@ -29630,9 +29630,9 @@ public partial class datum_abductor_gear_posters : datum_abductor_gear
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/_blobstrain.dm:4
-[DmPath("/datum/blobstrain"), DmGeneratedOnly, DmInert]
-public partial class datum_blobstrain : datum
+// tg: code/modules/antagonists/blob/blobstrains/_blobstrain.dm:4 (the var block of a hand-written class)
+[DmPath("/datum/blobstrain")]
+public partial class datum_blobstrain
 {
     public object name; // tg: code/modules/antagonists/blob/blobstrains/_blobstrain.dm:4
     public object description; // tg: code/modules/antagonists/blob/blobstrains/_blobstrain.dm:5
@@ -29664,11 +29664,11 @@ public partial class datum_blobstrain : datum
     public float blobbernaut_reagentatk_bonus = 0; // tg: code/modules/antagonists/blob/blobstrains/_blobstrain.dm:63
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/_reagent.dm:2
-[DmPath("/datum/blobstrain/reagent"), DmGeneratedOnly, DmInert]
-public partial class datum_blobstrain_reagent : datum_blobstrain
+// tg: code/modules/antagonists/blob/blobstrains/_reagent.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/blobstrain/reagent")]
+public partial class datum_blobstrain_reagent
 {
-    public Type reagent; // tg: code/modules/antagonists/blob/blobstrains/_reagent.dm:2
+    public object reagent; // tg: code/modules/antagonists/blob/blobstrains/_reagent.dm:2
 }
 
 // tg: code/modules/antagonists/blob/blobstrains/blazing_oil.dm:4
@@ -29693,7 +29693,7 @@ public partial class datum_blobstrain_reagent_blazing_oil : datum_blobstrain_rea
 }
 
 // tg: code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:3
-[DmPath("/datum/blobstrain/reagent/cryogenic_poison"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/blobstrain/reagent/cryogenic_poison"), DmGeneratedOnly]
 public partial class datum_blobstrain_reagent_cryogenic_poison : datum_blobstrain_reagent
 {
     // tg: code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:3
@@ -29787,9 +29787,9 @@ public partial class datum_blobstrain_reagent_explosive_lattice : datum_blobstra
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/networked_fibers.dm:3
-[DmPath("/datum/blobstrain/reagent/networked_fibers"), DmGeneratedOnly, DmInert]
-public partial class datum_blobstrain_reagent_networked_fibers : datum_blobstrain_reagent
+// tg: code/modules/antagonists/blob/blobstrains/networked_fibers.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/blobstrain/reagent/networked_fibers")]
+public partial class datum_blobstrain_reagent_networked_fibers
 {
     // tg: code/modules/antagonists/blob/blobstrains/networked_fibers.dm:3
     public datum_blobstrain_reagent_networked_fibers()
@@ -29828,9 +29828,9 @@ public partial class datum_blobstrain_reagent_pressurized_slime : datum_blobstra
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/reactive_spines.dm:3
-[DmPath("/datum/blobstrain/reagent/reactive_spines"), DmGeneratedOnly, DmInert]
-public partial class datum_blobstrain_reagent_reactive_spines : datum_blobstrain_reagent
+// tg: code/modules/antagonists/blob/blobstrains/reactive_spines.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/blobstrain/reagent/reactive_spines")]
+public partial class datum_blobstrain_reagent_reactive_spines
 {
     public float retaliate_cooldown = 0; // tg: code/modules/antagonists/blob/blobstrains/reactive_spines.dm:13
 
@@ -29851,7 +29851,7 @@ public partial class datum_blobstrain_reagent_reactive_spines : datum_blobstrain
 }
 
 // tg: code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:3
-[DmPath("/datum/blobstrain/reagent/regenerative_materia"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/blobstrain/reagent/regenerative_materia"), DmGeneratedOnly]
 public partial class datum_blobstrain_reagent_regenerative_materia : datum_blobstrain_reagent
 {
     // tg: code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:3
@@ -29869,9 +29869,9 @@ public partial class datum_blobstrain_reagent_regenerative_materia : datum_blobs
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/replicating_foam.dm:2
-[DmPath("/datum/blobstrain/reagent/replicating_foam"), DmGeneratedOnly, DmInert]
-public partial class datum_blobstrain_reagent_replicating_foam : datum_blobstrain_reagent
+// tg: code/modules/antagonists/blob/blobstrains/replicating_foam.dm:2 (the var block of a hand-written class)
+[DmPath("/datum/blobstrain/reagent/replicating_foam")]
+public partial class datum_blobstrain_reagent_replicating_foam
 {
     // tg: code/modules/antagonists/blob/blobstrains/replicating_foam.dm:2
     public datum_blobstrain_reagent_replicating_foam()
@@ -29888,9 +29888,9 @@ public partial class datum_blobstrain_reagent_replicating_foam : datum_blobstrai
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:3
-[DmPath("/datum/blobstrain/reagent/shifting_fragments"), DmGeneratedOnly, DmInert]
-public partial class datum_blobstrain_reagent_shifting_fragments : datum_blobstrain_reagent
+// tg: code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/blobstrain/reagent/shifting_fragments")]
+public partial class datum_blobstrain_reagent_shifting_fragments
 {
     // tg: code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:3
     public datum_blobstrain_reagent_shifting_fragments()
@@ -29906,9 +29906,9 @@ public partial class datum_blobstrain_reagent_shifting_fragments : datum_blobstr
     }
 }
 
-// tg: code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:3
-[DmPath("/datum/blobstrain/reagent/synchronous_mesh"), DmGeneratedOnly, DmInert]
-public partial class datum_blobstrain_reagent_synchronous_mesh : datum_blobstrain_reagent
+// tg: code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/blobstrain/reagent/synchronous_mesh")]
+public partial class datum_blobstrain_reagent_synchronous_mesh
 {
     // tg: code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:3
     public datum_blobstrain_reagent_synchronous_mesh()

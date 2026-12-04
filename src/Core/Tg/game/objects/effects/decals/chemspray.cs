@@ -16,6 +16,13 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/objects/effects/decals/chemspray.dm:2
 public partial class obj_effect_decal_chempuff : obj_effect_decal
 {
+    // tg: code/game/objects/effects/decals/chemspray.dm:24
+    [DmParams("B")]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        return null;
+    }
+
     // tg: code/game/objects/effects/decals/chemspray.dm:19
     public override object Destroy(float? force = null)
     {

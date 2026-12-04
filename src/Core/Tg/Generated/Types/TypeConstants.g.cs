@@ -2112,6 +2112,36 @@ public static partial class TypeOrder
 27783	f10
 27786	f60
 42619	f5
+#analyzerdescdamage
+12554	sUnknown. Report this bug to a coder, or just adminhelp.
+12556	sDoes medium-high burn damage and sets targets on fire.
+12557	sInjects targets with a freezing poison that will gradually solidify the target's internal organs.
+12558	sDoes medium-low toxin damage and kills unconscious humans.
+12559	sDoes low burn damage and EMPs targets.
+12560	sDoes high stamina damage, medium oxygen damage, and prevents targets from breathing.
+12561	sDoes a medium mix of brute and burn damage in a small explosion around its targets.  Spores explode on death.
+12562	sDoes a high mix of brute and burn damage.
+12563	sDoes low brute and oxygen damage, high stamina damage, and makes tiles under targets very slippery, extinguishing them. Is resistant to brute attacks.
+12564	sDoes high brute damage, ignoring armor and bio resistance.
+12565	sDoes medium initial toxin damage, injecting a poison which does more toxin damage and makes targets believe they are fully healed. Core regenerates much faster.
+12566	sDoes medium brute damage.
+12567	sDoes medium brute damage.
+12568	sDoes low brute damage, increasing for each blob near the target.
+12569	sDoes very low brute damage and may grab onto melee weapons.
+#analyzerdesceffect
+12554	n
+12556	sReleases fire when burnt, but takes damage from water and other extinguishing liquids.
+12558	sProduces spores when killed.  Spores produced by factories are sentient.
+12559	sIs fragile to all types of damage, but takes massive damage from brute. In addition, releases a small EMP when killed.
+12560	sIs immune to electricity and will easily conduct it, but is weak to EMPs.
+12561	sIs highly resistant to explosions, but takes increased damage from fire and other energy sources.
+12562	sIs mobile and generates resources rapidly.
+12563	sWhen attacked or killed, lubricates nearby tiles, extinguishing anything on them.
+12564	sWhen attacked with burn or brute damage it violently lashes out, attacking everything nearby.
+12566	sExpands when attacked with burn damage, will occasionally expand again when expanding, and is fragile to brute damage.
+12567	sWhen attacked, may shift away from the attacker.
+12568	sWhen attacked, spreads damage between all blobs near the attacked blob.
+12569	sDevours loose items left on the station, and releases them when attacking or attacked.
 #anchored
 20896	f1
 21006	f0

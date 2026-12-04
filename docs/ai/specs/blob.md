@@ -20,9 +20,9 @@ The owner left the blob's design decisions to the contributor (2026-12-03, on th
 ## 1. Scope (tg's numbers)
 
 - **Overmind** `/mob/eye/blob` (`overmind.dm`, `powers.dm`, `_onclick/overmind.dm`):
-  - Points: starts with 60, holds at most 100. The core gives 2 points a second; each resource blob gives 1 point every 4 s, plus 0.25 s per resource blob.
+  - Points: starts with 60, holds at most 100. The core gives about 1 point a second: 2 points (`BLOB_BASE_POINT_RATE`) each time SSobj processes it, every 2 s; each resource blob gives 1 point every 4 s, plus 0.25 s per resource blob.
   - Placement: manual from 1 minute; the core is placed automatically at 6 minutes.
-  - Alert: "Biohazard Alert" (outbreak5) at 75 tiles or 10 minutes after placement. It also sets the status displays to the biohazard picture and unlocks the Tombstone shuttle.
+  - Alert: "Biohazard Alert" (outbreak5) at 75 tiles or 10 minutes after placement, checked when SSobj processes the overmind (every 2 s). The core grows the blob by itself 4 tiles out: `pulse_area` lets the blobs within its expand range (3) grow onto their neighbours, a 9x9 square of 81 tiles in open space (a node's reach is 3 tiles: expand range 2). The core also turns the normal blobs beside it into strong blobs (`reinforce_area`, 2.5% a second each), and the new blob that `change_to` makes is not in `blobs_legit`, so a lone core rarely counts 75 tiles; the overmind's expansion and its nodes take it there. The Meta gameplay test lowers the size threshold only so that it runs quickly. It also sets the status displays to the biohazard picture and unlocks the Tombstone shuttle.
   - The shuttle is held by `registerHostileEnvironment`.
   - Critical mass at 400 counted tiles: delta alert, then after 45 s the victory sequence (nuke alarm; every non-blob living mob in station areas killed and turned into spores; the areas recoloured).
   - Defeat: the core is destroyed; the news reports `BLOB_DESTROYED`.
@@ -95,7 +95,7 @@ Mockups (schematic: shapes and places, not final art): the overmind's orbit view
 
   *Mockup for the owner with B0; the owner signs off the look.*
 - **Q6. How the crew see it spread.** As tg shows it:
-  - the tiles appear with the splat sound and the attack lunge;
+  - the tiles appear without an animation: tg's successful expand plays no lunge (`blob_attack_animation` is for blocked expansions and attacks), and tg plays the splat when a blob dies or fails to spread into space, not when a tile appears;
   - the core's and nodes' lights;
   - the announcement and the status displays;
   - the analyzer readout and the medical HUD examine.

@@ -14304,9 +14304,9 @@ public partial class obj_structure_puzzgrid_effect : obj_structure
     }
 }
 
-// tg: code/modules/antagonists/blob/structures/_blob.dm:3
-[DmPath("/obj/structure/blob"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blob : obj_structure
+// tg: code/modules/antagonists/blob/structures/_blob.dm:3 (the var block of a hand-written class)
+[DmPath("/obj/structure/blob")]
+public partial class obj_structure_blob
 {
     public float point_return = 0; // tg: code/modules/antagonists/blob/structures/_blob.dm:15
     public float health_regen = 1; // tg: code/modules/antagonists/blob/structures/_blob.dm:19
@@ -14337,9 +14337,9 @@ public partial class obj_structure_blob : obj_structure
     }
 }
 
-// tg: code/modules/antagonists/blob/structures/_blob.dm:365
-[DmPath("/obj/structure/blob/normal"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blob_normal : obj_structure_blob
+// tg: code/modules/antagonists/blob/structures/_blob.dm:365 (the var block of a hand-written class)
+[DmPath("/obj/structure/blob/normal")]
+public partial class obj_structure_blob_normal
 {
     public float initial_integrity = 21; // tg: code/modules/antagonists/blob/structures/_blob.dm:369
 
@@ -14355,9 +14355,9 @@ public partial class obj_structure_blob_normal : obj_structure_blob
     }
 }
 
-// tg: code/modules/antagonists/blob/structures/_blob.dm:410
-[DmPath("/obj/structure/blob/special"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blob_special : obj_structure_blob
+// tg: code/modules/antagonists/blob/structures/_blob.dm:410 (the var block of a hand-written class)
+[DmPath("/obj/structure/blob/special")]
+public partial class obj_structure_blob_special
 {
     public float claim_range = 0; // tg: code/modules/antagonists/blob/structures/_blob.dm:410
     public float pulse_range = 0; // tg: code/modules/antagonists/blob/structures/_blob.dm:412
@@ -14366,9 +14366,9 @@ public partial class obj_structure_blob_special : obj_structure_blob
     public float reflector_reinforce_range = 0; // tg: code/modules/antagonists/blob/structures/_blob.dm:420
 }
 
-// tg: code/modules/antagonists/blob/structures/core.dm:2
-[DmPath("/obj/structure/blob/special/core"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blob_special_core : obj_structure_blob_special
+// tg: code/modules/antagonists/blob/structures/core.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/blob/special/core")]
+public partial class obj_structure_blob_special_core
 {
     // tg: code/modules/antagonists/blob/structures/core.dm:2
     public obj_structure_blob_special_core()
@@ -14392,9 +14392,9 @@ public partial class obj_structure_blob_special_core : obj_structure_blob_specia
     }
 }
 
-// tg: code/modules/antagonists/blob/structures/factory.dm:2
-[DmPath("/obj/structure/blob/special/factory"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blob_special_factory : obj_structure_blob_special
+// tg: code/modules/antagonists/blob/structures/factory.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/blob/special/factory")]
+public partial class obj_structure_blob_special_factory
 {
     public float max_spores = 3; // tg: code/modules/antagonists/blob/structures/factory.dm:12
     public DmList spores_and_zombies; // tg: code/modules/antagonists/blob/structures/factory.dm:14
@@ -14425,9 +14425,9 @@ public partial class obj_structure_blob_special_factory : obj_structure_blob_spe
     }
 }
 
-// tg: code/modules/antagonists/blob/structures/node.dm:2
-[DmPath("/obj/structure/blob/special/node"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blob_special_node : obj_structure_blob_special
+// tg: code/modules/antagonists/blob/structures/node.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/blob/special/node")]
+public partial class obj_structure_blob_special_node
 {
     // tg: code/modules/antagonists/blob/structures/node.dm:2
     public obj_structure_blob_special_node()
@@ -14448,9 +14448,9 @@ public partial class obj_structure_blob_special_node : obj_structure_blob_specia
     }
 }
 
-// tg: code/modules/antagonists/blob/structures/resource.dm:2
-[DmPath("/obj/structure/blob/special/resource"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blob_special_resource : obj_structure_blob_special
+// tg: code/modules/antagonists/blob/structures/resource.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/blob/special/resource")]
+public partial class obj_structure_blob_special_resource
 {
     public float resource_delay = 0; // tg: code/modules/antagonists/blob/structures/resource.dm:10
 
@@ -14468,9 +14468,9 @@ public partial class obj_structure_blob_special_resource : obj_structure_blob_sp
     }
 }
 
-// tg: code/modules/antagonists/blob/structures/shield.dm:2
-[DmPath("/obj/structure/blob/shield"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_blob_shield : obj_structure_blob
+// tg: code/modules/antagonists/blob/structures/shield.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/blob/shield")]
+public partial class obj_structure_blob_shield
 {
     public string damaged_desc = "A wall of twitching tendrils."; // tg: code/modules/antagonists/blob/structures/shield.dm:6
 
@@ -14492,7 +14492,7 @@ public partial class obj_structure_blob_shield : obj_structure_blob
 }
 
 // tg: code/modules/antagonists/blob/structures/shield.dm:30
-[DmPath("/obj/structure/blob/shield/core"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/blob/shield/core"), DmGeneratedOnly]
 public partial class obj_structure_blob_shield_core : obj_structure_blob_shield
 {
     // tg: code/modules/antagonists/blob/structures/shield.dm:30
@@ -14503,7 +14503,7 @@ public partial class obj_structure_blob_shield_core : obj_structure_blob_shield
 }
 
 // tg: code/modules/antagonists/blob/structures/shield.dm:51
-[DmPath("/obj/structure/blob/shield/reflective"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/blob/shield/reflective"), DmGeneratedOnly]
 public partial class obj_structure_blob_shield_reflective : obj_structure_blob_shield
 {
     // tg: code/modules/antagonists/blob/structures/shield.dm:51
@@ -14522,7 +14522,7 @@ public partial class obj_structure_blob_shield_reflective : obj_structure_blob_s
 }
 
 // tg: code/modules/antagonists/blob/structures/shield.dm:62
-[DmPath("/obj/structure/blob/shield/reflective/core"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/blob/shield/reflective/core"), DmGeneratedOnly]
 public partial class obj_structure_blob_shield_reflective_core : obj_structure_blob_shield_reflective
 {
     // tg: code/modules/antagonists/blob/structures/shield.dm:62

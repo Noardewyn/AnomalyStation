@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- The blob grows: its core spreads tg's strain-tinted tiles, the crew break and burn them, and the Biohazard Alert sounds; its controls come later.
 - Admins: View Variables shows any object's variables in its own window and edits, marks, tags and deletes it, as in tg.
 - Admins: View Variables edits update the object as in tg (lights, position, health limits), and Mass Edit changes every object of a type.
 - Admins: View Variables' header links rename, rotate, hurt and tweak; View Tags lists tagged objects in its own window.

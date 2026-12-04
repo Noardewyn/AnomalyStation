@@ -381,6 +381,17 @@ sprite, a standing picture turned by its `dir`, until its model exists.
   screen) is not drawn (update_pipe_vision's row), so the first-person camera stands at the pipe under the floor. A view through the pipe
   network (a tunnel drawn along the pipes) is needed.
 
+## The blob
+
+The blob's structures (the blob B1, `modules/antagonists/blob/structures/`, `docs/ai/specs/blob.md`) are drawn as tg's sprites of
+`icons/mob/nonhuman-player/blob.dmi`, tinted by the strain's colour: fixed-frame billboards until slice B2's blob carpet (a render kind
+built from the same sheet, not a model) covers the floor tiles.
+
+- **The special blobs standing on the carpet**: the core (`blank_blob` with the `blob` and `blob_core_overlay` overlays, its light),
+  the node (`blank_blob` with `blob` and `blob_node_overlay`), the factory (`blob_factory`) and the resource blob (`blob_resource`).
+  Lumpy organic growths about a person's height, each with the strain's tint on its flesh and its overlay's eye, pod or bulb untinted;
+  the factory's pods open when it makes a spore (B5).
+
 ## Research
 
 - **Experi-scanner** (gaps RD3, `experisci/handheld_scanner.dm`, `icons/obj/devices/scanner.dmi` states `experiscanner` and

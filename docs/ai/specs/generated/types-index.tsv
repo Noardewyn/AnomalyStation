@@ -299,7 +299,7 @@ proc	/	circuit_signal_param	code/modules/wiremod/components/admin/signal_handler
 proc	/	circuit_signal_response	code/modules/wiremod/components/admin/signal_handler/signal_list.dm:1	name,bitflag	yes	full	global
 proc	/	cleanup_expired_reta_grant	code/modules/reta/reta_system.dm:262	target_dept,origin_dept	yes	full	global
 proc	/	cleanup_ghosts	code/game/objects/effects/anomalies/anomalies_ectoplasm.dm:204	delete_list	yes	full	global
-proc	/	cleanup_overmind_blobs	code/modules/antagonists/blob/overmind.dm:8	dead_overmind	no	-	global
+proc	/	cleanup_overmind_blobs	code/modules/antagonists/blob/overmind.dm:8	dead_overmind	yes	full	global
 proc	/	clear_empty_shuttle_turfs	code/__HELPERS/shuttle.dm:502	shuttle	no	-	global
 proc	/	clear_human_dummy	code/modules/mob/living/carbon/human/dummy.dm:211	slotkey	yes	full	global
 proc	/	clear_reagents_to_vomit_pool	code/game/turfs/turf.dm:698	owner,vomit,purge_ratio	yes	full	global
@@ -2618,11 +2618,11 @@ proc	/datum/controller/global_vars	InitGlobalantagonists	code/modules/antagonist
 proc	/datum/controller/global_vars	InitGlobalhas_antagonist_huds	code/modules/antagonists/_common/antag_hud.dm:2		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalantagonist_teams	code/modules/antagonists/_common/antag_team.dm:1		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalabductor_gear	code/modules/antagonists/abductor/equipment/orderable_gear.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalvalid_blobstrains	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:1		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalblobs	code/modules/antagonists/blob/overmind.dm:2		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalblob_cores	code/modules/antagonists/blob/overmind.dm:3		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobaloverminds	code/modules/antagonists/blob/overmind.dm:4		no	-	proc root
-proc	/datum/controller/global_vars	InitGlobalblob_nodes	code/modules/antagonists/blob/overmind.dm:5		no	-	proc root
+proc	/datum/controller/global_vars	InitGlobalvalid_blobstrains	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:1		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalblobs	code/modules/antagonists/blob/overmind.dm:2		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalblob_cores	code/modules/antagonists/blob/overmind.dm:3		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobaloverminds	code/modules/antagonists/blob/overmind.dm:4		yes	full	proc root
+proc	/datum/controller/global_vars	InitGlobalblob_nodes	code/modules/antagonists/blob/overmind.dm:5		yes	full	proc root
 proc	/datum/controller/global_vars	InitGlobalteleport_runes	code/modules/antagonists/cult/runes.dm:3		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalrune_types	code/modules/antagonists/cult/runes.dm:5		no	-	proc root
 proc	/datum/controller/global_vars	InitGlobalnarsie_effect_last_modified	code/modules/antagonists/cult/runes.dm:611		no	-	proc root
@@ -28629,16 +28629,16 @@ proc	/datum/antagonist/battlecruiser	apply_innate_effects	code/modules/antagonis
 proc	/datum/antagonist/battlecruiser	on_gain	code/modules/antagonists/battlecruiser/battlecruiser.dm:54		no	-	proc
 type	/datum/antagonist/battlecruiser/ally	/datum/antagonist/battlecruiser	code/modules/antagonists/battlecruiser/battlecruiser.dm:36	inert	datum_antagonist_battlecruiser_ally	0	0
 type	/datum/antagonist/battlecruiser/captain	/datum/antagonist/battlecruiser	code/modules/antagonists/battlecruiser/battlecruiser.dm:40	inert	datum_antagonist_battlecruiser_captain	0	0
-type	/datum/antagonist/blob	/datum/antagonist	code/modules/antagonists/blob/blob_antag.dm:2	inert	datum_antagonist_blob	0	0
-proc	/datum/antagonist/blob	roundend_report	code/modules/antagonists/blob/blob_antag.dm:18		no	-	proc
-proc	/datum/antagonist/blob	greet	code/modules/antagonists/blob/blob_antag.dm:28		no	-	proc
-proc	/datum/antagonist/blob	on_gain	code/modules/antagonists/blob/blob_antag.dm:36		no	-	proc
-proc	/datum/antagonist/blob	remove_innate_effects	code/modules/antagonists/blob/blob_antag.dm:40		no	-	proc
-proc	/datum/antagonist/blob	get_preview_icon	code/modules/antagonists/blob/blob_antag.dm:44		no	-	proc
-proc	/datum/antagonist/blob	ui_data	code/modules/antagonists/blob/blob_antag.dm:55	user	no	-	proc
-proc	/datum/antagonist/blob	create_objectives	code/modules/antagonists/blob/blob_antag.dm:75		no	-	proc root
-proc	/datum/antagonist/blob	apply_innate_effects	code/modules/antagonists/blob/blob_antag.dm:80	mob_override	no	-	proc
-proc	/datum/antagonist/blob	antag_listing_status	code/modules/antagonists/blob/blob_antag.dm:148		no	-	proc
+type	/datum/antagonist/blob	/datum/antagonist	code/modules/antagonists/blob/blob_antag.dm:2	live	datum_antagonist_blob	1	0
+proc	/datum/antagonist/blob	roundend_report	code/modules/antagonists/blob/blob_antag.dm:18		yes	full	proc
+proc	/datum/antagonist/blob	greet	code/modules/antagonists/blob/blob_antag.dm:28		yes	full	proc
+proc	/datum/antagonist/blob	on_gain	code/modules/antagonists/blob/blob_antag.dm:36		yes	full	proc
+proc	/datum/antagonist/blob	remove_innate_effects	code/modules/antagonists/blob/blob_antag.dm:40		yes	full	proc
+proc	/datum/antagonist/blob	get_preview_icon	code/modules/antagonists/blob/blob_antag.dm:44		yes	full	proc
+proc	/datum/antagonist/blob	ui_data	code/modules/antagonists/blob/blob_antag.dm:55	user	yes	full	proc
+proc	/datum/antagonist/blob	create_objectives	code/modules/antagonists/blob/blob_antag.dm:75		yes	full	proc root
+proc	/datum/antagonist/blob	apply_innate_effects	code/modules/antagonists/blob/blob_antag.dm:80	mob_override	yes	partial	proc
+proc	/datum/antagonist/blob	antag_listing_status	code/modules/antagonists/blob/blob_antag.dm:148		yes	full	proc
 type	/datum/antagonist/blob/infection	/datum/antagonist/blob	code/modules/antagonists/blob/blob_antag.dm:157	inert	datum_antagonist_blob_infection	0	0
 proc	/datum/antagonist/blob/infection	get_preview_icon	code/modules/antagonists/blob/blob_antag.dm:161		no	-	proc
 type	/datum/antagonist/blob_minion	/datum/antagonist	code/modules/antagonists/blob/blob_minion.dm:2	inert	datum_antagonist_blob_minion	0	0
@@ -34015,33 +34015,33 @@ type	/datum/abductor_gear/shrink_ray	/datum/abductor_gear	code/modules/antagonis
 type	/datum/abductor_gear/omnitool	/datum/abductor_gear	code/modules/antagonists/abductor/equipment/orderable_gear.dm:86	live	datum_abductor_gear_omnitool	0	0
 type	/datum/abductor_gear/cow	/datum/abductor_gear	code/modules/antagonists/abductor/equipment/orderable_gear.dm:95	live	datum_abductor_gear_cow	0	0
 type	/datum/abductor_gear/posters	/datum/abductor_gear	code/modules/antagonists/abductor/equipment/orderable_gear.dm:102	live	datum_abductor_gear_posters	0	0
-type	/datum/blobstrain	/datum	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:4	inert	datum_blobstrain	0	0
-proc	/datum/blobstrain	New	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:65	new_overmind	no	-	proc
-proc	/datum/blobstrain	Destroy	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:69		no	-	proc
-proc	/datum/blobstrain	on_gain	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:73		no	-	proc root
-proc	/datum/blobstrain	on_lose	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:104		no	-	proc root
-proc	/datum/blobstrain	on_sporedeath	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:128	dead_minion,death_cloud_size	no	-	proc root
-proc	/datum/blobstrain	send_message	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:131	M	no	-	proc root
-proc	/datum/blobstrain	core_process	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:138		no	-	proc root
-proc	/datum/blobstrain	attack_living	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:144	L,nearby_blobs	no	-	proc root
-proc	/datum/blobstrain	blobbernaut_attack	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:148	blobbernaut,victim	no	-	proc root
-proc	/datum/blobstrain	damage_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:152	B,damage,damage_type,damage_flag,coefficient	no	-	proc root
-proc	/datum/blobstrain	death_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:155	B,damage_flag,coefficient	no	-	proc root
-proc	/datum/blobstrain	expand_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:158	B,newB,T,O,coefficient	no	-	proc root
-proc	/datum/blobstrain	tesla_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:161	B,power,coefficient	no	-	proc root
-proc	/datum/blobstrain	extinguish_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:164	B,coefficient	no	-	proc root
-proc	/datum/blobstrain	emp_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:167	B,severity,coefficient	no	-	proc root
-proc	/datum/blobstrain	examine	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:170	user	no	-	proc root
-proc	/datum/blobstrain	on_blobmob_atom_interacted	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:173	minion,interacted_atom,adjacent,modifiers	no	-	proc root
-type	/datum/blobstrain/reagent	/datum/blobstrain	code/modules/antagonists/blob/blobstrains/_reagent.dm:2	inert	datum_blobstrain_reagent	0	0
-proc	/datum/blobstrain/reagent	New	code/modules/antagonists/blob/blobstrains/_reagent.dm:4	new_overmind	no	-	proc
-proc	/datum/blobstrain/reagent	attack_living	code/modules/antagonists/blob/blobstrains/_reagent.dm:9	L	no	-	proc
-proc	/datum/blobstrain/reagent	blobbernaut_attack	code/modules/antagonists/blob/blobstrains/_reagent.dm:14	blobbernaut,victim	no	-	proc
-proc	/datum/blobstrain/reagent	on_sporedeath	code/modules/antagonists/blob/blobstrains/_reagent.dm:23	dead_minion,death_cloud_size	no	-	proc
+type	/datum/blobstrain	/datum	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:4	live	datum_blobstrain	1	0
+proc	/datum/blobstrain	New	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:65	new_overmind	yes	full	proc
+proc	/datum/blobstrain	Destroy	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:69		yes	full	proc
+proc	/datum/blobstrain	on_gain	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:73		yes	full	proc root
+proc	/datum/blobstrain	on_lose	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:104		yes	full	proc root
+proc	/datum/blobstrain	on_sporedeath	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:128	dead_minion,death_cloud_size	yes	full	proc root
+proc	/datum/blobstrain	send_message	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:131	M	yes	full	proc root
+proc	/datum/blobstrain	core_process	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:138		yes	full	proc root
+proc	/datum/blobstrain	attack_living	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:144	L,nearby_blobs	yes	full	proc root
+proc	/datum/blobstrain	blobbernaut_attack	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:148	blobbernaut,victim	yes	full	proc root
+proc	/datum/blobstrain	damage_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:152	B,damage,damage_type,damage_flag,coefficient	yes	full	proc root
+proc	/datum/blobstrain	death_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:155	B,damage_flag,coefficient	yes	full	proc root
+proc	/datum/blobstrain	expand_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:158	B,newB,T,O,coefficient	yes	full	proc root
+proc	/datum/blobstrain	tesla_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:161	B,power,coefficient	yes	full	proc root
+proc	/datum/blobstrain	extinguish_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:164	B,coefficient	yes	full	proc root
+proc	/datum/blobstrain	emp_reaction	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:167	B,severity,coefficient	yes	full	proc root
+proc	/datum/blobstrain	examine	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:170	user	yes	full	proc root
+proc	/datum/blobstrain	on_blobmob_atom_interacted	code/modules/antagonists/blob/blobstrains/_blobstrain.dm:173	minion,interacted_atom,adjacent,modifiers	yes	full	proc root
+type	/datum/blobstrain/reagent	/datum/blobstrain	code/modules/antagonists/blob/blobstrains/_reagent.dm:2	live	datum_blobstrain_reagent	1	0
+proc	/datum/blobstrain/reagent	New	code/modules/antagonists/blob/blobstrains/_reagent.dm:4	new_overmind	yes	full	proc
+proc	/datum/blobstrain/reagent	attack_living	code/modules/antagonists/blob/blobstrains/_reagent.dm:9	L	yes	full	proc
+proc	/datum/blobstrain/reagent	blobbernaut_attack	code/modules/antagonists/blob/blobstrains/_reagent.dm:14	blobbernaut,victim	yes	full	proc
+proc	/datum/blobstrain/reagent	on_sporedeath	code/modules/antagonists/blob/blobstrains/_reagent.dm:23	dead_minion,death_cloud_size	yes	full	proc
 type	/datum/blobstrain/reagent/blazing_oil	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:4	inert	datum_blobstrain_reagent_blazing_oil	0	0
 proc	/datum/blobstrain/reagent/blazing_oil	extinguish_reaction	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:16	B	no	-	proc
 proc	/datum/blobstrain/reagent/blazing_oil	damage_reaction	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:19	B,damage,damage_type,damage_flag	no	-	proc
-type	/datum/blobstrain/reagent/cryogenic_poison	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:3	inert	datum_blobstrain_reagent_cryogenic_poison	0	0
+type	/datum/blobstrain/reagent/cryogenic_poison	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:3	live	datum_blobstrain_reagent_cryogenic_poison	0	0
 type	/datum/blobstrain/reagent/distributed_neurons	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:3	inert	datum_blobstrain_reagent_distributed_neurons	0	0
 proc	/datum/blobstrain/reagent/distributed_neurons	damage_reaction	code/modules/antagonists/blob/blobstrains/distributed_neurons.dm:14	blob_tile,damage,damage_type,damage_flag	no	-	proc
 type	/datum/blobstrain/reagent/electromagnetic_web	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/electromagnetic_web.dm:3	inert	datum_blobstrain_reagent_electromagnetic_web	0	0
@@ -34054,23 +34054,23 @@ proc	/datum/blobstrain/reagent/energized_jelly	emp_reaction	code/modules/antagon
 type	/datum/blobstrain/reagent/explosive_lattice	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:3	inert	datum_blobstrain_reagent_explosive_lattice	0	0
 proc	/datum/blobstrain/reagent/explosive_lattice	damage_reaction	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:14	B,damage,damage_type,damage_flag	no	-	proc
 proc	/datum/blobstrain/reagent/explosive_lattice	on_sporedeath	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:21	dead_spore,death_cloud_size	no	-	proc
-type	/datum/blobstrain/reagent/networked_fibers	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:3	inert	datum_blobstrain_reagent_networked_fibers	0	0
-proc	/datum/blobstrain/reagent/networked_fibers	expand_reaction	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:14	spawning_blob,new_blob,chosen_turf,overmind	no	-	proc
+type	/datum/blobstrain/reagent/networked_fibers	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:3	live	datum_blobstrain_reagent_networked_fibers	1	0
+proc	/datum/blobstrain/reagent/networked_fibers	expand_reaction	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:14	spawning_blob,new_blob,chosen_turf,overmind	yes	full	proc
 type	/datum/blobstrain/reagent/pressurized_slime	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:3	inert	datum_blobstrain_reagent_pressurized_slime	0	0
 proc	/datum/blobstrain/reagent/pressurized_slime	damage_reaction	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:15	B,damage,damage_type,damage_flag	no	-	proc
 proc	/datum/blobstrain/reagent/pressurized_slime	death_reaction	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:22	B,damage_flag	no	-	proc
 proc	/datum/blobstrain/reagent/pressurized_slime	extinguisharea	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:27	B,probchance	no	-	proc root
-type	/datum/blobstrain/reagent/reactive_spines	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:3	inert	datum_blobstrain_reagent_reactive_spines	0	0
-proc	/datum/blobstrain/reagent/reactive_spines	damage_reaction	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:15	B,damage,damage_type,damage_flag	no	-	proc
-type	/datum/blobstrain/reagent/regenerative_materia	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:3	inert	datum_blobstrain_reagent_regenerative_materia	0	0
-type	/datum/blobstrain/reagent/replicating_foam	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:2	inert	datum_blobstrain_reagent_replicating_foam	0	0
-proc	/datum/blobstrain/reagent/replicating_foam	damage_reaction	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:13	B,damage,damage_type,damage_flag	no	-	proc
-proc	/datum/blobstrain/reagent/replicating_foam	expand_reaction	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:24	B,newB,T,O	no	-	proc
-type	/datum/blobstrain/reagent/shifting_fragments	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:3	inert	datum_blobstrain_reagent_shifting_fragments	0	0
-proc	/datum/blobstrain/reagent/shifting_fragments	expand_reaction	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:12	B,newB,T,O	no	-	proc
-proc	/datum/blobstrain/reagent/shifting_fragments	damage_reaction	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:17	B,damage,damage_type,damage_flag	no	-	proc
-type	/datum/blobstrain/reagent/synchronous_mesh	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:3	inert	datum_blobstrain_reagent_synchronous_mesh	0	0
-proc	/datum/blobstrain/reagent/synchronous_mesh	damage_reaction	code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:14	B,damage,damage_type,damage_flag	no	-	proc
+type	/datum/blobstrain/reagent/reactive_spines	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:3	live	datum_blobstrain_reagent_reactive_spines	1	0
+proc	/datum/blobstrain/reagent/reactive_spines	damage_reaction	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:15	B,damage,damage_type,damage_flag	yes	full	proc
+type	/datum/blobstrain/reagent/regenerative_materia	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:3	live	datum_blobstrain_reagent_regenerative_materia	0	0
+type	/datum/blobstrain/reagent/replicating_foam	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:2	live	datum_blobstrain_reagent_replicating_foam	1	0
+proc	/datum/blobstrain/reagent/replicating_foam	damage_reaction	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:13	B,damage,damage_type,damage_flag	yes	full	proc
+proc	/datum/blobstrain/reagent/replicating_foam	expand_reaction	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:24	B,newB,T,O	yes	full	proc
+type	/datum/blobstrain/reagent/shifting_fragments	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:3	live	datum_blobstrain_reagent_shifting_fragments	1	0
+proc	/datum/blobstrain/reagent/shifting_fragments	expand_reaction	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:12	B,newB,T,O	yes	full	proc
+proc	/datum/blobstrain/reagent/shifting_fragments	damage_reaction	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:17	B,damage,damage_type,damage_flag	yes	full	proc
+type	/datum/blobstrain/reagent/synchronous_mesh	/datum/blobstrain/reagent	code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:3	live	datum_blobstrain_reagent_synchronous_mesh	1	0
+proc	/datum/blobstrain/reagent/synchronous_mesh	damage_reaction	code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:14	B,damage,damage_type,damage_flag	yes	full	proc
 type	/datum/blobstrain/debris_devourer	/datum/blobstrain	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:7	inert	datum_blobstrain_debris_devourer	0	0
 proc	/datum/blobstrain/debris_devourer	attack_living	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:16	L,nearby_blobs	no	-	proc
 proc	/datum/blobstrain/debris_devourer	on_sporedeath	code/modules/antagonists/blob/blobstrains/debris_devourer.dm:21	spore,death_cloud_size	no	-	proc
@@ -34116,10 +34116,10 @@ proc	/datum/reagent	get_taste_description	code/modules/reagents/chemistry/reagen
 proc	/datum/reagent	normalise_creation_purity	code/modules/reagents/chemistry/reagents.dm:305	normalise_num_to,creation_purity	yes	full	proc root
 proc	/datum/reagent	get_inverse_purity	code/modules/reagents/chemistry/reagents.dm:318	purity	yes	full	proc root
 proc	/datum/reagent	used_on_fish	code/modules/reagents/chemistry/reagents.dm:326	fish	yes	full	proc root
-type	/datum/reagent/blob	/datum/reagent	code/modules/antagonists/blob/blobstrains/_reagent.dm:29	inert	datum_reagent_blob	0	0
-proc	/datum/reagent/blob	New	code/modules/antagonists/blob/blobstrains/_reagent.dm:34		no	-	proc
-proc	/datum/reagent/blob	return_mob_expose_reac_volume	code/modules/antagonists/blob/blobstrains/_reagent.dm:43	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc root
-proc	/datum/reagent/blob	expose_mob	code/modules/antagonists/blob/blobstrains/_reagent.dm:49	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
+type	/datum/reagent/blob	/datum/reagent	code/modules/antagonists/blob/blobstrains/_reagent.dm:29	live	datum_reagent_blob	1	0
+proc	/datum/reagent/blob	New	code/modules/antagonists/blob/blobstrains/_reagent.dm:34		yes	full	proc
+proc	/datum/reagent/blob	return_mob_expose_reac_volume	code/modules/antagonists/blob/blobstrains/_reagent.dm:43	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc root
+proc	/datum/reagent/blob	expose_mob	code/modules/antagonists/blob/blobstrains/_reagent.dm:49	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
 type	/datum/reagent/blob/blazing_oil	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:30	inert	datum_reagent_blob_blazing_oil	0	0
 proc	/datum/reagent/blob/blazing_oil	expose_mob	code/modules/antagonists/blob/blobstrains/blazing_oil.dm:34	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
 type	/datum/reagent/blob/cryogenic_poison	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/cryogenic_poison.dm:14	inert	datum_reagent_blob_cryogenic_poison	0	0
@@ -34133,24 +34133,24 @@ type	/datum/reagent/blob/energized_jelly	/datum/reagent/blob	code/modules/antago
 proc	/datum/reagent/blob/energized_jelly	expose_mob	code/modules/antagonists/blob/blobstrains/energized_jelly.dm:29	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
 type	/datum/reagent/blob/explosive_lattice	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:34	inert	datum_reagent_blob_explosive_lattice	0	0
 proc	/datum/reagent/blob/explosive_lattice	expose_mob	code/modules/antagonists/blob/blobstrains/explosive_lattice.dm:38	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-type	/datum/reagent/blob/networked_fibers	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:32	inert	datum_reagent_blob_networked_fibers	0	0
-proc	/datum/reagent/blob/networked_fibers	expose_mob	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:36	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
+type	/datum/reagent/blob/networked_fibers	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:32	live	datum_reagent_blob_networked_fibers	1	0
+proc	/datum/reagent/blob/networked_fibers	expose_mob	code/modules/antagonists/blob/blobstrains/networked_fibers.dm:36	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
 type	/datum/reagent/blob/pressurized_slime	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:38	inert	datum_reagent_blob_pressurized_slime	0	0
 proc	/datum/reagent/blob/pressurized_slime	expose_mob	code/modules/antagonists/blob/blobstrains/pressurized_slime.dm:42	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-type	/datum/reagent/blob/reactive_spines	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:33	inert	datum_reagent_blob_reactive_spines	0	0
-proc	/datum/reagent/blob/reactive_spines	return_mob_expose_reac_volume	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:37	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-proc	/datum/reagent/blob/reactive_spines	expose_mob	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:42	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
+type	/datum/reagent/blob/reactive_spines	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:33	live	datum_reagent_blob_reactive_spines	1	0
+proc	/datum/reagent/blob/reactive_spines	return_mob_expose_reac_volume	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:37	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
+proc	/datum/reagent/blob/reactive_spines	expose_mob	code/modules/antagonists/blob/blobstrains/reactive_spines.dm:42	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
 type	/datum/reagent/blob/regenerative_materia	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:14	inert	datum_reagent_blob_regenerative_materia	0	0
 proc	/datum/reagent/blob/regenerative_materia	expose_mob	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:19	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
 proc	/datum/reagent/blob/regenerative_materia	on_mob_life	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:29	metabolizer,seconds_per_tick,metabolization_ratio	no	-	proc
 proc	/datum/reagent/blob/regenerative_materia	on_mob_metabolize	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:34	metabolizer	no	-	proc
 proc	/datum/reagent/blob/regenerative_materia	on_mob_end_metabolize	code/modules/antagonists/blob/blobstrains/regenerative_materia.dm:38	metabolizer	no	-	proc
-type	/datum/reagent/blob/replicating_foam	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:29	inert	datum_reagent_blob_replicating_foam	0	0
-proc	/datum/reagent/blob/replicating_foam	expose_mob	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:33	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-type	/datum/reagent/blob/shifting_fragments	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:31	inert	datum_reagent_blob_shifting_fragments	0	0
-proc	/datum/reagent/blob/shifting_fragments	expose_mob	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:35	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
-type	/datum/reagent/blob/synchronous_mesh	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:29	inert	datum_reagent_blob_synchronous_mesh	0	0
-proc	/datum/reagent/blob/synchronous_mesh	expose_mob	code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:33	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	no	-	proc
+type	/datum/reagent/blob/replicating_foam	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:29	live	datum_reagent_blob_replicating_foam	1	0
+proc	/datum/reagent/blob/replicating_foam	expose_mob	code/modules/antagonists/blob/blobstrains/replicating_foam.dm:33	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
+type	/datum/reagent/blob/shifting_fragments	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:31	live	datum_reagent_blob_shifting_fragments	1	0
+proc	/datum/reagent/blob/shifting_fragments	expose_mob	code/modules/antagonists/blob/blobstrains/shifting_fragments.dm:35	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
+type	/datum/reagent/blob/synchronous_mesh	/datum/reagent/blob	code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:29	live	datum_reagent_blob_synchronous_mesh	1	0
+proc	/datum/reagent/blob/synchronous_mesh	expose_mob	code/modules/antagonists/blob/blobstrains/synchronous_mesh.dm:33	exposed_mob,methods,reac_volume,show_message,touch_protection,overmind	yes	full	proc
 type	/datum/reagent/toxin	/datum/reagent	code/modules/reagents/chemistry/reagents/toxin_reagents.dm:5	base	datum_reagent_toxin	1	0
 proc	/datum/reagent/toxin	on_hydroponics_apply	code/modules/reagents/chemistry/reagents/toxin_reagents.dm:24	mytray,user	yes	full	proc
 proc	/datum/reagent/toxin	on_mob_life	code/modules/reagents/chemistry/reagents/toxin_reagents.dm:27	affected_mob,seconds_per_tick,metabolization_ratio	yes	full	proc
@@ -49534,7 +49534,7 @@ proc	/atom	investigate_log	code/modules/admin/admin_investigate.dm:1	message,sub
 proc	/atom	debug_lights	code/modules/admin/verbs/light_debug.dm:47		no	-	proc root
 proc	/atom	undebug_lights	code/modules/admin/verbs/light_debug.dm:68		no	-	proc root
 proc	/atom	get_save_vars	code/modules/admin/verbs/map_export.dm:79		yes	full	proc root
-proc	/atom	can_blob_attack	code/modules/antagonists/blob/blob_antag.dm:176		no	-	proc root
+proc	/atom	can_blob_attack	code/modules/antagonists/blob/blob_antag.dm:176		yes	full	proc root
 proc	/atom	temperature_expose	code/modules/atmospherics/environmental/LINDA_fire.dm:10	air,exposed_temperature,exposed_volume	yes	full	proc root
 proc	/atom	can_atmos_pass	code/modules/atmospherics/environmental/LINDA_system.dm:5	target_turf,vertical	yes	full	proc root
 proc	/atom	air_update_turf	code/modules/atmospherics/environmental/LINDA_system.dm:174	update,remove	yes	full	proc root
@@ -51062,7 +51062,7 @@ proc	/atom/movable/lighting_object	update	code/modules/lighting/lighting_object.
 proc	/atom/movable/lighting_object	ex_act	code/modules/lighting/lighting_object.dm:122	severity	no	-	proc
 proc	/atom/movable/lighting_object	singularity_act	code/modules/lighting/lighting_object.dm:125		yes	full	proc
 proc	/atom/movable/lighting_object	singularity_pull	code/modules/lighting/lighting_object.dm:128		yes	full	proc
-proc	/atom/movable/lighting_object	blob_act	code/modules/lighting/lighting_object.dm:131		no	-	proc
+proc	/atom/movable/lighting_object	blob_act	code/modules/lighting/lighting_object.dm:131		yes	full	proc
 proc	/atom/movable/lighting_object	on_changed_z_level	code/modules/lighting/lighting_object.dm:134	old_turf,new_turf,same_z_layer,notify_contents	no	-	proc
 proc	/atom/movable/lighting_object	wash	code/modules/lighting/lighting_object.dm:138	clean_types	no	-	proc
 proc	/atom/movable/lighting_object	forceMove	code/modules/lighting/lighting_object.dm:143	destination,no_tp,harderforce	no	-	proc
@@ -51084,7 +51084,7 @@ proc	/atom/movable/render_step	Initialize	code/modules/visuals/render_steps.dm:1
 proc	/atom/movable/render_step	ex_act	code/modules/visuals/render_steps.dm:26	severity	no	-	proc
 proc	/atom/movable/render_step	singularity_act	code/modules/visuals/render_steps.dm:29		yes	full	proc
 proc	/atom/movable/render_step	singularity_pull	code/modules/visuals/render_steps.dm:32	singularity,current_size	yes	full	proc
-proc	/atom/movable/render_step	blob_act	code/modules/visuals/render_steps.dm:35		no	-	proc
+proc	/atom/movable/render_step	blob_act	code/modules/visuals/render_steps.dm:35		yes	full	proc
 proc	/atom/movable/render_step	forceMove	code/modules/visuals/render_steps.dm:39	destination,no_tp,harderforce	no	-	proc
 proc	/atom/movable/render_step	on_source_deleting	code/modules/visuals/render_steps.dm:43	source	no	-	proc root
 type	/atom/movable/render_step/color	/atom/movable/render_step	code/modules/visuals/render_steps.dm:55	inert	atom_movable_render_step_color	0	0
@@ -51552,7 +51552,7 @@ proc	/mob/living	sec_hud_set_implants	code/game/data_huds.dm:277		yes	full	proc 
 proc	/mob/living	blood_hud_set_status	code/game/data_huds.dm:483		yes	full	proc root
 proc	/mob/living	can_infuse	code/game/machinery/dna_infuser/dna_infusion.dm:8	feedback_target	yes	full	proc
 proc	/mob/living	make_scottish	code/modules/admin/verbs/highlander_datum.dm:93		no	-	proc root
-proc	/mob/living	can_blob_attack	code/modules/antagonists/blob/blob_antag.dm:179		no	-	proc
+proc	/mob/living	can_blob_attack	code/modules/antagonists/blob/blob_antag.dm:179		yes	full	proc
 proc	/mob/living	suicide	code/modules/client/verbs/suicide.dm:4		yes	full	verb root
 proc	/mob/living	__gvb_suicide	code/modules/client/verbs/suicide.dm:4	structured_args	yes	full	proc root
 proc	/mob/living	handle_suicide	code/modules/client/verbs/suicide.dm:9		yes	full	proc root
@@ -52281,7 +52281,7 @@ proc	/mob/living/carbon	attack_hand	code/modules/mob/living/carbon/carbon_defens
 proc	/mob/living/carbon	attack_animal	code/modules/mob/living/carbon/carbon_defense.dm:145	user,modifiers	yes	full	proc
 proc	/mob/living/carbon	attack_paw	code/modules/mob/living/carbon/carbon_defense.dm:153	user,modifiers	yes	full	proc
 proc	/mob/living/carbon	dismembering_strike	code/modules/mob/living/carbon/carbon_defense.dm:189	attacker,dam_zone	yes	full	proc
-proc	/mob/living/carbon	blob_act	code/modules/mob/living/carbon/carbon_defense.dm:210	B	no	-	proc
+proc	/mob/living/carbon	blob_act	code/modules/mob/living/carbon/carbon_defense.dm:210	B	yes	full	proc
 proc	/mob/living/carbon	electrocute_act	code/modules/mob/living/carbon/carbon_defense.dm:218	shock_damage,source,siemens_coeff,flags,jitter_time,stutter_time,stun_duration	yes	full	proc
 proc	/mob/living/carbon	secondary_shock	code/modules/mob/living/carbon/carbon_defense.dm:264	stun,stun_duration	yes	full	proc root
 proc	/mob/living/carbon	share_blood_on_touch	code/modules/mob/living/carbon/carbon_defense.dm:271	who_touched_us	yes	full	proc root
@@ -52629,7 +52629,7 @@ proc	/mob/living/carbon/human	attack_paw	code/modules/mob/living/carbon/human/hu
 proc	/mob/living/carbon/human	attack_alien	code/modules/mob/living/carbon/human/human_defense.dm:190	user,modifiers	yes	full	proc
 proc	/mob/living/carbon/human	attack_larva	code/modules/mob/living/carbon/human/human_defense.dm:242	worm,modifiers	yes	full	proc
 proc	/mob/living/carbon/human	ex_act	code/modules/mob/living/carbon/human/human_defense.dm:257	severity,target,origin	yes	full	proc
-proc	/mob/living/carbon/human	blob_act	code/modules/mob/living/carbon/human/human_defense.dm:353	B	no	-	proc
+proc	/mob/living/carbon/human	blob_act	code/modules/mob/living/carbon/human/human_defense.dm:353	B	yes	full	proc
 proc	/mob/living/carbon/human	electrocute_act	code/modules/mob/living/carbon/human/human_defense.dm:363	shock_damage,source,siemens_coeff,flags,jitter_time,stutter_time,stun_duration	yes	full	proc
 proc	/mob/living/carbon/human	acid_act	code/modules/mob/living/carbon/human/human_defense.dm:396	acidpwr,acid_volume,bodyzone_hit	yes	full	proc
 proc	/mob/living/carbon/human	singularity_act	code/modules/mob/living/carbon/human/human_defense.dm:536		yes	full	proc
@@ -53558,7 +53558,7 @@ proc	/mob/living/basic	attack_drone	code/modules/mob/living/basic/basic_defense.
 proc	/mob/living/basic	attack_drone_secondary	code/modules/mob/living/basic/basic_defense.dm:109	attacking_drone	yes	full	proc
 proc	/mob/living/basic	check_projectile_armor	code/modules/mob/living/basic/basic_defense.dm:114	def_zone,impacting_projectile,is_silent	yes	full	proc
 proc	/mob/living/basic	ex_act	code/modules/mob/living/basic/basic_defense.dm:117	severity,target,origin	yes	full	proc
-proc	/mob/living/basic	blob_act	code/modules/mob/living/basic/basic_defense.dm:140	attacking_blob	stub	deferred	proc
+proc	/mob/living/basic	blob_act	code/modules/mob/living/basic/basic_defense.dm:140	attacking_blob	yes	full	proc
 proc	/mob/living/basic	do_attack_animation	code/modules/mob/living/basic/basic_defense.dm:146	attacked_atom,visual_effect_icon,used_item,no_effect	yes	full	proc
 proc	/mob/living/basic	update_stat	code/modules/mob/living/basic/basic_defense.dm:156		yes	full	proc
 proc	/mob/living/basic	emp_act	code/modules/mob/living/basic/basic_defense.dm:166	severity	yes	full	proc
@@ -56411,53 +56411,53 @@ proc	/mob/eye	down	code/modules/mob/eye/eye.dm:33		yes	full	proc
 proc	/mob/eye	can_z_move	code/modules/mob/eye/eye.dm:37	direction,start,destination,z_move_flags,rider	yes	full	proc
 proc	/mob/eye	emote	code/modules/mob/eye/eye.dm:41	act,type_override,message,intentional,force_silence,forced	yes	full	proc
 proc	/mob/eye	update_sight	code/modules/mob/eye/eye.dm:46		yes	full	proc
-type	/mob/eye/blob	/mob/eye	code/modules/antagonists/blob/overmind.dm:17	inert	mob_eye_blob	0	0
-proc	/mob/eye/blob	ClickOn	code/_onclick/overmind.dm:4	clicked_on,params	no	-	proc
-proc	/mob/eye/blob	MiddleClickOn	code/_onclick/overmind.dm:22	clicked_on	no	-	proc
-proc	/mob/eye/blob	CtrlClickOn	code/_onclick/overmind.dm:28	clicked_on	no	-	proc
-proc	/mob/eye/blob	blob_click_alt	code/_onclick/overmind.dm:33	clicked_on	no	-	proc root
-proc	/mob/eye/blob	Initialize	code/modules/antagonists/blob/overmind.dm:67	mapload,starting_points	no	-	proc
-proc	/mob/eye/blob	validate_location	code/modules/antagonists/blob/overmind.dm:88		no	-	proc root
-proc	/mob/eye/blob	set_strain	code/modules/antagonists/blob/overmind.dm:110	new_strain	no	-	proc root
-proc	/mob/eye/blob	can_z_move	code/modules/antagonists/blob/overmind.dm:130	direction,start,destination,z_move_flags,rider	no	-	proc
-proc	/mob/eye/blob	is_valid_turf	code/modules/antagonists/blob/overmind.dm:142	tile	no	-	proc root
-proc	/mob/eye/blob	process	code/modules/antagonists/blob/overmind.dm:148		no	-	proc
-proc	/mob/eye/blob	create_spore	code/modules/antagonists/blob/overmind.dm:185	spore_turf,spore_type	no	-	proc root
-proc	/mob/eye/blob	register_new_minion	code/modules/antagonists/blob/overmind.dm:191	minion	no	-	proc root
-proc	/mob/eye/blob	clear_biohazard_display	code/modules/antagonists/blob/overmind.dm:195		no	-	proc root
-proc	/mob/eye/blob	begin_victory	code/modules/antagonists/blob/overmind.dm:199		no	-	proc root
-proc	/mob/eye/blob	victory	code/modules/antagonists/blob/overmind.dm:214		no	-	proc root
-proc	/mob/eye/blob	victory_sequence	code/modules/antagonists/blob/overmind.dm:236		no	-	proc root
-proc	/mob/eye/blob	Destroy	code/modules/antagonists/blob/overmind.dm:272		no	-	proc
-proc	/mob/eye/blob	Login	code/modules/antagonists/blob/overmind.dm:293		no	-	proc
-proc	/mob/eye/blob	examine	code/modules/antagonists/blob/overmind.dm:304	user	no	-	proc
-proc	/mob/eye/blob	update_health_hud	code/modules/antagonists/blob/overmind.dm:309	healthpercent	no	-	proc
-proc	/mob/eye/blob	add_points	code/modules/antagonists/blob/overmind.dm:320	points	no	-	proc root
-proc	/mob/eye/blob	say	code/modules/antagonists/blob/overmind.dm:324	message,bubble_type,spans,sanitize,language,ignore_spam,forced,filterproof,message_range,saymode,message_mods	no	-	proc
-proc	/mob/eye/blob	blob_talk	code/modules/antagonists/blob/overmind.dm:352	message	no	-	proc root
-proc	/mob/eye/blob	blob_act	code/modules/antagonists/blob/overmind.dm:366	B	no	-	proc
-proc	/mob/eye/blob	get_status_tab_items	code/modules/antagonists/blob/overmind.dm:369		no	-	proc
-proc	/mob/eye/blob	Move	code/modules/antagonists/blob/overmind.dm:382	NewLoc,Dir	no	-	proc
-proc	/mob/eye/blob	mind_initialize	code/modules/antagonists/blob/overmind.dm:396		no	-	proc
-proc	/mob/eye/blob	can_buy	code/modules/antagonists/blob/powers.dm:4	cost	no	-	proc root
-proc	/mob/eye/blob	place_blob_core	code/modules/antagonists/blob/powers.dm:13	placement_override,pop_override	no	-	proc root
-proc	/mob/eye/blob	check_core_visibility	code/modules/antagonists/blob/powers.dm:51		no	-	proc root
-proc	/mob/eye/blob	check_objects_tile	code/modules/antagonists/blob/powers.dm:70	placement	no	-	proc root
-proc	/mob/eye/blob	transport_core	code/modules/antagonists/blob/powers.dm:86		no	-	proc root
-proc	/mob/eye/blob	jump_to_node	code/modules/antagonists/blob/powers.dm:91		no	-	proc root
-proc	/mob/eye/blob	create_special	code/modules/antagonists/blob/powers.dm:109	price,blobstrain,min_separation,needs_node,tile	no	-	proc root
-proc	/mob/eye/blob	toggle_node_req	code/modules/antagonists/blob/powers.dm:143		no	-	proc root
-proc	/mob/eye/blob	create_shield	code/modules/antagonists/blob/powers.dm:151	tile	no	-	proc root
-proc	/mob/eye/blob	create_blobbernaut	code/modules/antagonists/blob/powers.dm:174		no	-	proc root
-proc	/mob/eye/blob	pick_blobbernaut_candidate	code/modules/antagonists/blob/powers.dm:194	factory	no	-	proc root
-proc	/mob/eye/blob	on_poll_concluded	code/modules/antagonists/blob/powers.dm:213	factory,ghost	no	-	proc root
-proc	/mob/eye/blob	relocate_core	code/modules/antagonists/blob/powers.dm:227		no	-	proc root
-proc	/mob/eye/blob	remove_blob	code/modules/antagonists/blob/powers.dm:255	tile	no	-	proc root
-proc	/mob/eye/blob	expand_blob	code/modules/antagonists/blob/powers.dm:278	tile	no	-	proc root
-proc	/mob/eye/blob	directional_attack	code/modules/antagonists/blob/powers.dm:322	tile,possible_blobs,attack_success	no	-	proc root
-proc	/mob/eye/blob	rally_spores	code/modules/antagonists/blob/powers.dm:348	tile	no	-	proc root
-proc	/mob/eye/blob	strain_reroll	code/modules/antagonists/blob/powers.dm:360		no	-	proc root
-proc	/mob/eye/blob	open_reroll_menu	code/modules/antagonists/blob/powers.dm:368		no	-	proc root
+type	/mob/eye/blob	/mob/eye	code/modules/antagonists/blob/overmind.dm:17	live	mob_eye_blob	1	0
+proc	/mob/eye/blob	ClickOn	code/_onclick/overmind.dm:4	clicked_on,params	stub	not_translated	proc
+proc	/mob/eye/blob	MiddleClickOn	code/_onclick/overmind.dm:22	clicked_on	stub	not_translated	proc
+proc	/mob/eye/blob	CtrlClickOn	code/_onclick/overmind.dm:28	clicked_on	stub	not_translated	proc
+proc	/mob/eye/blob	blob_click_alt	code/_onclick/overmind.dm:33	clicked_on	stub	not_translated	proc root
+proc	/mob/eye/blob	Initialize	code/modules/antagonists/blob/overmind.dm:67	mapload,starting_points	yes	full	proc
+proc	/mob/eye/blob	validate_location	code/modules/antagonists/blob/overmind.dm:88		yes	full	proc root
+proc	/mob/eye/blob	set_strain	code/modules/antagonists/blob/overmind.dm:110	new_strain	yes	full	proc root
+proc	/mob/eye/blob	can_z_move	code/modules/antagonists/blob/overmind.dm:130	direction,start,destination,z_move_flags,rider	yes	full	proc
+proc	/mob/eye/blob	is_valid_turf	code/modules/antagonists/blob/overmind.dm:142	tile	yes	full	proc root
+proc	/mob/eye/blob	process	code/modules/antagonists/blob/overmind.dm:148		yes	full	proc
+proc	/mob/eye/blob	create_spore	code/modules/antagonists/blob/overmind.dm:185	spore_turf,spore_type	stub	deferred	proc root
+proc	/mob/eye/blob	register_new_minion	code/modules/antagonists/blob/overmind.dm:191	minion	yes	full	proc root
+proc	/mob/eye/blob	clear_biohazard_display	code/modules/antagonists/blob/overmind.dm:195		yes	full	proc root
+proc	/mob/eye/blob	begin_victory	code/modules/antagonists/blob/overmind.dm:199		yes	full	proc root
+proc	/mob/eye/blob	victory	code/modules/antagonists/blob/overmind.dm:214		yes	full	proc root
+proc	/mob/eye/blob	victory_sequence	code/modules/antagonists/blob/overmind.dm:236		yes	full	proc root
+proc	/mob/eye/blob	Destroy	code/modules/antagonists/blob/overmind.dm:272		yes	full	proc
+proc	/mob/eye/blob	Login	code/modules/antagonists/blob/overmind.dm:293		yes	full	proc
+proc	/mob/eye/blob	examine	code/modules/antagonists/blob/overmind.dm:304	user	yes	full	proc
+proc	/mob/eye/blob	update_health_hud	code/modules/antagonists/blob/overmind.dm:309	healthpercent	yes	full	proc
+proc	/mob/eye/blob	add_points	code/modules/antagonists/blob/overmind.dm:320	points	yes	full	proc root
+proc	/mob/eye/blob	say	code/modules/antagonists/blob/overmind.dm:324	message,bubble_type,spans,sanitize,language,ignore_spam,forced,filterproof,message_range,saymode,message_mods	stub	not_translated	proc
+proc	/mob/eye/blob	blob_talk	code/modules/antagonists/blob/overmind.dm:352	message	stub	not_translated	proc root
+proc	/mob/eye/blob	blob_act	code/modules/antagonists/blob/overmind.dm:366	B	yes	full	proc
+proc	/mob/eye/blob	get_status_tab_items	code/modules/antagonists/blob/overmind.dm:369		yes	full	proc
+proc	/mob/eye/blob	Move	code/modules/antagonists/blob/overmind.dm:382	NewLoc,Dir	yes	full	proc
+proc	/mob/eye/blob	mind_initialize	code/modules/antagonists/blob/overmind.dm:396		yes	full	proc
+proc	/mob/eye/blob	can_buy	code/modules/antagonists/blob/powers.dm:4	cost	yes	full	proc root
+proc	/mob/eye/blob	place_blob_core	code/modules/antagonists/blob/powers.dm:13	placement_override,pop_override	yes	full	proc root
+proc	/mob/eye/blob	check_core_visibility	code/modules/antagonists/blob/powers.dm:51		yes	full	proc root
+proc	/mob/eye/blob	check_objects_tile	code/modules/antagonists/blob/powers.dm:70	placement	yes	full	proc root
+proc	/mob/eye/blob	transport_core	code/modules/antagonists/blob/powers.dm:86		yes	full	proc root
+proc	/mob/eye/blob	jump_to_node	code/modules/antagonists/blob/powers.dm:91		yes	full	proc root
+proc	/mob/eye/blob	create_special	code/modules/antagonists/blob/powers.dm:109	price,blobstrain,min_separation,needs_node,tile	yes	full	proc root
+proc	/mob/eye/blob	toggle_node_req	code/modules/antagonists/blob/powers.dm:143		yes	full	proc root
+proc	/mob/eye/blob	create_shield	code/modules/antagonists/blob/powers.dm:151	tile	yes	full	proc root
+proc	/mob/eye/blob	create_blobbernaut	code/modules/antagonists/blob/powers.dm:174		stub	not_translated	proc root
+proc	/mob/eye/blob	pick_blobbernaut_candidate	code/modules/antagonists/blob/powers.dm:194	factory	stub	not_translated	proc root
+proc	/mob/eye/blob	on_poll_concluded	code/modules/antagonists/blob/powers.dm:213	factory,ghost	stub	not_translated	proc root
+proc	/mob/eye/blob	relocate_core	code/modules/antagonists/blob/powers.dm:227		yes	full	proc root
+proc	/mob/eye/blob	remove_blob	code/modules/antagonists/blob/powers.dm:255	tile	yes	full	proc root
+proc	/mob/eye/blob	expand_blob	code/modules/antagonists/blob/powers.dm:278	tile	yes	full	proc root
+proc	/mob/eye/blob	directional_attack	code/modules/antagonists/blob/powers.dm:322	tile,possible_blobs,attack_success	yes	full	proc root
+proc	/mob/eye/blob	rally_spores	code/modules/antagonists/blob/powers.dm:348	tile	yes	full	proc root
+proc	/mob/eye/blob	strain_reroll	code/modules/antagonists/blob/powers.dm:360		yes	full	proc root
+proc	/mob/eye/blob	open_reroll_menu	code/modules/antagonists/blob/powers.dm:368		yes	full	proc root
 type	/mob/eye/camera	/mob/eye	code/modules/mob/eye/camera/camera.dm:6	live	mob_eye_camera	1	0
 proc	/mob/eye/camera	Initialize	code/modules/mob/eye/camera/camera.dm:20	mapload	yes	full	proc
 proc	/mob/eye/camera	Destroy	code/modules/mob/eye/camera/camera.dm:24		yes	full	proc
@@ -56683,7 +56683,7 @@ proc	/obj/item	remove_item_action	code/game/objects/items.dm:339	action	yes	full
 proc	/obj/item	add_stealing_item_objective	code/game/objects/items.dm:348		yes	full	proc root
 proc	/obj/item	add_weapon_description	code/game/objects/items.dm:352		yes	full	proc root
 proc	/obj/item	check_allowed_items	code/game/objects/items.dm:363	target,not_inside,target_self	yes	full	proc root
-proc	/obj/item	blob_act	code/game/objects/items.dm:370	B	no	-	proc
+proc	/obj/item	blob_act	code/game/objects/items.dm:370	B	yes	full	proc
 proc	/obj/item	suicide_act	code/game/objects/items.dm:380	user	yes	skeleton	proc root
 proc	/obj/item	set_greyscale	code/game/objects/items.dm:383	colors,new_config,new_worn_config,new_inhand_left,new_inhand_right	yes	full	proc
 proc	/obj/item	update_greyscale	code/game/objects/items.dm:393		yes	full	proc
@@ -66834,7 +66834,7 @@ proc	/obj/item/bodypart	check_for_injuries	code/modules/surgery/bodyparts/_bodyp
 proc	/obj/item/bodypart	get_reported_surgery_state	code/modules/surgery/bodyparts/_bodyparts.dm:496		yes	full	proc root
 proc	/obj/item/bodypart	get_surgery_self_check	code/modules/surgery/bodyparts/_bodyparts.dm:513		yes	full	proc root
 proc	/obj/item/bodypart	get_surgery_examine	code/modules/surgery/bodyparts/_bodyparts.dm:549		yes	full	proc root
-proc	/obj/item/bodypart	blob_act	code/modules/surgery/bodyparts/_bodyparts.dm:598		no	-	proc
+proc	/obj/item/bodypart	blob_act	code/modules/surgery/bodyparts/_bodyparts.dm:598		yes	full	proc
 proc	/obj/item/bodypart	attack	code/modules/surgery/bodyparts/_bodyparts.dm:601	victim,user	yes	full	proc
 proc	/obj/item/bodypart	throw_impact	code/modules/surgery/bodyparts/_bodyparts.dm:624	hit_atom,throwingdatum	yes	full	proc
 proc	/obj/item/bodypart	item_interaction	code/modules/surgery/bodyparts/_bodyparts.dm:633	user,tool,modifiers	yes	full	proc
@@ -94257,7 +94257,7 @@ proc	/obj/effect	attack_generic	code/game/objects/effects/effects.dm:18	user,dam
 proc	/obj/effect	take_damage	code/game/objects/effects/effects.dm:21	damage_amount,damage_type,damage_flag,sound_effect,attack_dir	no	-	proc
 proc	/obj/effect	fire_act	code/game/objects/effects/effects.dm:24	exposed_temperature,exposed_volume	yes	full	proc
 proc	/obj/effect	acid_act	code/game/objects/effects/effects.dm:27		yes	full	proc
-proc	/obj/effect	blob_act	code/game/objects/effects/effects.dm:30	B	no	-	proc
+proc	/obj/effect	blob_act	code/game/objects/effects/effects.dm:30	B	yes	full	proc
 proc	/obj/effect	attack_hulk	code/game/objects/effects/effects.dm:33	user	yes	full	proc
 proc	/obj/effect	experience_pressure_difference	code/game/objects/effects/effects.dm:36		yes	full	proc
 proc	/obj/effect	ex_act	code/game/objects/effects/effects.dm:39	severity,target	yes	full	proc
@@ -95676,7 +95676,7 @@ proc	/obj/effect/dummy/phased_mob	projectile_hit	code/game/objects/effects/phase
 proc	/obj/effect/dummy/phased_mob	relaymove	code/game/objects/effects/phased_mob.dm:88	user,direction	yes	full	proc
 proc	/obj/effect/dummy/phased_mob	phased_check	code/game/objects/effects/phased_mob.dm:98	user,direction	yes	full	proc root
 proc	/obj/effect/dummy/phased_mob	on_stat_change	code/game/objects/effects/phased_mob.dm:123	source,new_stat,old_stat	yes	full	proc root
-proc	/obj/effect/dummy/phased_mob	can_blob_attack	code/modules/antagonists/blob/blob_antag.dm:185		stub	deferred	proc
+proc	/obj/effect/dummy/phased_mob	can_blob_attack	code/modules/antagonists/blob/blob_antag.dm:185		yes	full	proc
 type	/obj/effect/dummy/phased_mob/space_dive	/obj/effect/dummy/phased_mob	code/datums/components/space_dive.dm:115	live	obj_effect_dummy_phased_mob_space_dive	0	0
 type	/obj/effect/dummy/phased_mob/space_dive/voidwalker	/obj/effect/dummy/phased_mob/space_dive	code/datums/components/space_dive.dm:119	live	obj_effect_dummy_phased_mob_space_dive_voidwalker	0	0
 type	/obj/effect/dummy/phased_mob/space_dive/sunwalker	/obj/effect/dummy/phased_mob/space_dive	code/datums/components/space_dive.dm:123	live	obj_effect_dummy_phased_mob_space_dive_sunwalker	0	0
@@ -96348,7 +96348,7 @@ proc	/obj/effect/anomaly/weather	Destroy	code/game/objects/effects/anomalies/ano
 type	/obj/effect/anomaly/weather/thundering	/obj/effect/anomaly/weather	code/game/objects/effects/anomalies/anomalies_weather.dm:94	live	obj_effect_anomaly_weather_thundering	0	0
 type	/obj/effect/decal	/obj/effect	code/game/objects/effects/decals/decal.dm:2	base	obj_effect_decal	1	1
 proc	/obj/effect/decal	Initialize	code/game/objects/effects/decals/decal.dm:12	mapload	yes	full	proc
-proc	/obj/effect/decal	blob_act	code/game/objects/effects/decals/decal.dm:24	B	stub	deferred	proc
+proc	/obj/effect/decal	blob_act	code/game/objects/effects/decals/decal.dm:24	B	yes	full	proc
 proc	/obj/effect/decal	NeverShouldHaveComeHere	code/game/objects/effects/decals/decal.dm:29	here_turf	yes	full	proc root
 proc	/obj/effect/decal	ex_act	code/game/objects/effects/decals/decal.dm:32	severity,target	yes	full	proc
 proc	/obj/effect/decal	fire_act	code/game/objects/effects/decals/decal.dm:36	exposed_temperature,exposed_volume	yes	full	proc
@@ -96356,7 +96356,7 @@ proc	/obj/effect/decal	on_decal_move	code/game/objects/effects/decals/decal.dm:4
 proc	/obj/effect/decal	sanity_check_self	code/game/objects/effects/decals/decal.dm:44	changed	yes	full	proc root
 type	/obj/effect/decal/chempuff	/obj/effect/decal	code/game/objects/effects/decals/chemspray.dm:3	live	obj_effect_decal_chempuff	1	0
 proc	/obj/effect/decal/chempuff	Destroy	code/game/objects/effects/decals/chemspray.dm:19	force	yes	full	proc
-proc	/obj/effect/decal/chempuff	blob_act	code/game/objects/effects/decals/chemspray.dm:24	B	stub	deferred	proc
+proc	/obj/effect/decal/chempuff	blob_act	code/game/objects/effects/decals/chemspray.dm:24	B	yes	full	proc
 proc	/obj/effect/decal/chempuff	end_life	code/game/objects/effects/decals/chemspray.dm:27	delay	yes	full	proc root
 proc	/obj/effect/decal/chempuff	loop_ended	code/game/objects/effects/decals/chemspray.dm:31	source	yes	full	proc root
 proc	/obj/effect/decal/chempuff	check_move	code/game/objects/effects/decals/chemspray.dm:38	source,result	yes	full	proc root
@@ -105235,90 +105235,90 @@ proc	/obj/structure/puzzgrid_effect	add_puzzgrid_component	code/modules/admin/sm
 proc	/obj/structure/puzzgrid_effect	on_victory	code/modules/admin/smites/puzzgrid.dm:74		no	-	proc root
 proc	/obj/structure/puzzgrid_effect	loss_gib	code/modules/admin/smites/puzzgrid.dm:88		no	-	proc root
 proc	/obj/structure/puzzgrid_effect	loss_restart	code/modules/admin/smites/puzzgrid.dm:99		no	-	proc root
-type	/obj/structure/blob	/obj/structure	code/modules/antagonists/blob/structures/_blob.dm:3	inert	obj_structure_blob	0	0
-proc	/obj/structure/blob	Initialize	code/modules/antagonists/blob/structures/_blob.dm:40	mapload,owner_overmind	no	-	proc
-proc	/obj/structure/blob	add_context	code/modules/antagonists/blob/structures/_blob.dm:56	source,context,held_item,user	no	-	proc
-proc	/obj/structure/blob	creation_action	code/modules/antagonists/blob/structures/_blob.dm:72		no	-	proc root
-proc	/obj/structure/blob	Destroy	code/modules/antagonists/blob/structures/_blob.dm:75		no	-	proc
-proc	/obj/structure/blob	blob_act	code/modules/antagonists/blob/structures/_blob.dm:87		no	-	proc
-proc	/obj/structure/blob	Adjacent	code/modules/antagonists/blob/structures/_blob.dm:90	neighbour	no	-	proc
-proc	/obj/structure/blob	block_superconductivity	code/modules/antagonists/blob/structures/_blob.dm:104		no	-	proc
-proc	/obj/structure/blob	can_atmos_pass	code/modules/antagonists/blob/structures/_blob.dm:107	T,vertical	no	-	proc
-proc	/obj/structure/blob	update_icon	code/modules/antagonists/blob/structures/_blob.dm:110		no	-	proc
-proc	/obj/structure/blob	Be_Pulsed	code/modules/antagonists/blob/structures/_blob.dm:120		no	-	proc root
-proc	/obj/structure/blob	ConsumeTile	code/modules/antagonists/blob/structures/_blob.dm:131		no	-	proc root
-proc	/obj/structure/blob	blob_attack_animation	code/modules/antagonists/blob/structures/_blob.dm:142	A,controller	no	-	proc root
-proc	/obj/structure/blob	can_make_blob	code/modules/antagonists/blob/structures/_blob.dm:161	controller	no	-	proc root
-proc	/obj/structure/blob	expand	code/modules/antagonists/blob/structures/_blob.dm:172	T,controller,expand_reaction	no	-	proc root
-proc	/obj/structure/blob	emp_act	code/modules/antagonists/blob/structures/_blob.dm:233	severity	no	-	proc
-proc	/obj/structure/blob	zap_act	code/modules/antagonists/blob/structures/_blob.dm:243	power,zap_flags	no	-	proc
-proc	/obj/structure/blob	extinguish	code/modules/antagonists/blob/structures/_blob.dm:252		no	-	proc
-proc	/obj/structure/blob	hulk_damage	code/modules/antagonists/blob/structures/_blob.dm:257		no	-	proc
-proc	/obj/structure/blob	analyzer_act	code/modules/antagonists/blob/structures/_blob.dm:260	user,tool	no	-	proc
-proc	/obj/structure/blob	chemeffectreport	code/modules/antagonists/blob/structures/_blob.dm:272	user	no	-	proc root
-proc	/obj/structure/blob	typereport	code/modules/antagonists/blob/structures/_blob.dm:282	user	no	-	proc root
-proc	/obj/structure/blob	attack_animal	code/modules/antagonists/blob/structures/_blob.dm:289	user,modifiers	no	-	proc
-proc	/obj/structure/blob	play_attack_sound	code/modules/antagonists/blob/structures/_blob.dm:294	damage_amount,damage_type,damage_flag	no	-	proc
-proc	/obj/structure/blob	run_atom_armor	code/modules/antagonists/blob/structures/_blob.dm:304	damage_amount,damage_type,damage_flag,attack_dir	no	-	proc
-proc	/obj/structure/blob	take_damage	code/modules/antagonists/blob/structures/_blob.dm:320	damage_amount,damage_type,damage_flag,sound_effect,attack_dir	no	-	proc
-proc	/obj/structure/blob	atom_destruction	code/modules/antagonists/blob/structures/_blob.dm:325	damage_flag	no	-	proc
-proc	/obj/structure/blob	change_to	code/modules/antagonists/blob/structures/_blob.dm:330	type,controller	no	-	proc root
-proc	/obj/structure/blob	examine	code/modules/antagonists/blob/structures/_blob.dm:340	user	no	-	proc
-proc	/obj/structure/blob	scannerreport	code/modules/antagonists/blob/structures/_blob.dm:356		no	-	proc root
-proc	/obj/structure/blob	get_chem_name	code/modules/antagonists/blob/structures/_blob.dm:359		no	-	proc root
-type	/obj/structure/blob/normal	/obj/structure/blob	code/modules/antagonists/blob/structures/_blob.dm:365	inert	obj_structure_blob_normal	0	0
-proc	/obj/structure/blob/normal	Initialize	code/modules/antagonists/blob/structures/_blob.dm:373	mapload,owner_overmind	no	-	proc
-proc	/obj/structure/blob/normal	scannerreport	code/modules/antagonists/blob/structures/_blob.dm:377		no	-	proc
-proc	/obj/structure/blob/normal	update_name	code/modules/antagonists/blob/structures/_blob.dm:382		no	-	proc
-proc	/obj/structure/blob/normal	update_desc	code/modules/antagonists/blob/structures/_blob.dm:386		no	-	proc
-proc	/obj/structure/blob/normal	update_icon_state	code/modules/antagonists/blob/structures/_blob.dm:395		no	-	proc
-type	/obj/structure/blob/special	/obj/structure/blob	code/modules/antagonists/blob/structures/_blob.dm:410	inert	obj_structure_blob_special	0	0
-proc	/obj/structure/blob/special	reinforce_area	code/modules/antagonists/blob/structures/_blob.dm:422	seconds_per_tick	no	-	proc root
-proc	/obj/structure/blob/special	pulse_area	code/modules/antagonists/blob/structures/_blob.dm:432	pulsing_overmind,claim_range,pulse_range,expand_range	no	-	proc root
-type	/obj/structure/blob/special/core	/obj/structure/blob/special	code/modules/antagonists/blob/structures/core.dm:2	inert	obj_structure_blob_special_core	0	0
-proc	/obj/structure/blob/special/core	Initialize	code/modules/antagonists/blob/structures/core.dm:23	mapload,new_overmind,placed	no	-	proc
-proc	/obj/structure/blob/special/core	Destroy	code/modules/antagonists/blob/structures/core.dm:37		no	-	proc
-proc	/obj/structure/blob/special/core	scannerreport	code/modules/antagonists/blob/structures/core.dm:45		no	-	proc
-proc	/obj/structure/blob/special/core	update_overlays	code/modules/antagonists/blob/structures/core.dm:48		no	-	proc
-proc	/obj/structure/blob/special/core	update_icon	code/modules/antagonists/blob/structures/core.dm:56		no	-	proc
-proc	/obj/structure/blob/special/core	ex_act	code/modules/antagonists/blob/structures/core.dm:60	severity,target	no	-	proc
-proc	/obj/structure/blob/special/core	take_damage	code/modules/antagonists/blob/structures/core.dm:65	damage_amount,damage_type,damage_flag,sound_effect,attack_dir,overmind_reagent_trigger	no	-	proc
-proc	/obj/structure/blob/special/core	process	code/modules/antagonists/blob/structures/core.dm:71	seconds_per_tick	no	-	proc
-proc	/obj/structure/blob/special/core	on_changed_z_level	code/modules/antagonists/blob/structures/core.dm:83	old_turf,new_turf	no	-	proc
-type	/obj/structure/blob/special/factory	/obj/structure/blob/special	code/modules/antagonists/blob/structures/factory.dm:2	inert	obj_structure_blob_special_factory	0	0
-proc	/obj/structure/blob/special/factory	scannerreport	code/modules/antagonists/blob/structures/factory.dm:25		no	-	proc
-proc	/obj/structure/blob/special/factory	creation_action	code/modules/antagonists/blob/structures/factory.dm:30		no	-	proc
-proc	/obj/structure/blob/special/factory	Destroy	code/modules/antagonists/blob/structures/factory.dm:34		no	-	proc
-proc	/obj/structure/blob/special/factory	Be_Pulsed	code/modules/antagonists/blob/structures/factory.dm:41		no	-	proc
-proc	/obj/structure/blob/special/factory	register_mob	code/modules/antagonists/blob/structures/factory.dm:55	blob_mob	no	-	proc root
-proc	/obj/structure/blob/special/factory	on_spore_died	code/modules/antagonists/blob/structures/factory.dm:62	dead_spore	no	-	proc root
-proc	/obj/structure/blob/special/factory	on_spore_lost	code/modules/antagonists/blob/structures/factory.dm:67	dead_spore	no	-	proc root
-proc	/obj/structure/blob/special/factory	on_zombie_created	code/modules/antagonists/blob/structures/factory.dm:72	spore,zombie	no	-	proc root
-proc	/obj/structure/blob/special/factory	assign_blobbernaut	code/modules/antagonists/blob/structures/factory.dm:77	new_naut	no	-	proc root
-proc	/obj/structure/blob/special/factory	on_blobbernaut_death	code/modules/antagonists/blob/structures/factory.dm:92	death_naut	no	-	proc root
-type	/obj/structure/blob/special/node	/obj/structure/blob/special	code/modules/antagonists/blob/structures/node.dm:2	inert	obj_structure_blob_special_node	0	0
-proc	/obj/structure/blob/special/node	Initialize	code/modules/antagonists/blob/structures/node.dm:22	mapload	no	-	proc
-proc	/obj/structure/blob/special/node	scannerreport	code/modules/antagonists/blob/structures/node.dm:27		no	-	proc
-proc	/obj/structure/blob/special/node	update_icon	code/modules/antagonists/blob/structures/node.dm:30		no	-	proc
-proc	/obj/structure/blob/special/node	update_overlays	code/modules/antagonists/blob/structures/node.dm:34		no	-	proc
-proc	/obj/structure/blob/special/node	creation_action	code/modules/antagonists/blob/structures/node.dm:45		no	-	proc
-proc	/obj/structure/blob/special/node	Destroy	code/modules/antagonists/blob/structures/node.dm:49		no	-	proc
-proc	/obj/structure/blob/special/node	process	code/modules/antagonists/blob/structures/node.dm:56	seconds_per_tick	no	-	proc
-type	/obj/structure/blob/special/resource	/obj/structure/blob/special	code/modules/antagonists/blob/structures/resource.dm:2	inert	obj_structure_blob_special_resource	0	0
-proc	/obj/structure/blob/special/resource	scannerreport	code/modules/antagonists/blob/structures/resource.dm:15		no	-	proc
-proc	/obj/structure/blob/special/resource	creation_action	code/modules/antagonists/blob/structures/resource.dm:18		no	-	proc
-proc	/obj/structure/blob/special/resource	Destroy	code/modules/antagonists/blob/structures/resource.dm:22		no	-	proc
-proc	/obj/structure/blob/special/resource	Be_Pulsed	code/modules/antagonists/blob/structures/resource.dm:27		no	-	proc
-type	/obj/structure/blob/shield	/obj/structure/blob	code/modules/antagonists/blob/structures/shield.dm:2	inert	obj_structure_blob_shield	0	0
-proc	/obj/structure/blob/shield	Initialize	code/modules/antagonists/blob/structures/shield.dm:20	mapload,owner_overmind	no	-	proc
-proc	/obj/structure/blob/shield	scannerreport	code/modules/antagonists/blob/structures/shield.dm:24		no	-	proc
-proc	/obj/structure/blob/shield	update_name	code/modules/antagonists/blob/structures/shield.dm:32	updates	no	-	proc
-proc	/obj/structure/blob/shield	update_desc	code/modules/antagonists/blob/structures/shield.dm:36	updates	no	-	proc
-proc	/obj/structure/blob/shield	take_damage	code/modules/antagonists/blob/structures/shield.dm:40	damage_amount,damage_type,damage_flag,sound_effect,attack_dir	no	-	proc
-proc	/obj/structure/blob/shield	update_icon_state	code/modules/antagonists/blob/structures/shield.dm:46		no	-	proc
-type	/obj/structure/blob/shield/core	/obj/structure/blob/shield	code/modules/antagonists/blob/structures/shield.dm:30	inert	obj_structure_blob_shield_core	0	0
-type	/obj/structure/blob/shield/reflective	/obj/structure/blob/shield	code/modules/antagonists/blob/structures/shield.dm:51	inert	obj_structure_blob_shield_reflective	0	0
-type	/obj/structure/blob/shield/reflective/core	/obj/structure/blob/shield/reflective	code/modules/antagonists/blob/structures/shield.dm:62	inert	obj_structure_blob_shield_reflective_core	0	0
+type	/obj/structure/blob	/obj/structure	code/modules/antagonists/blob/structures/_blob.dm:3	live	obj_structure_blob	1	0
+proc	/obj/structure/blob	Initialize	code/modules/antagonists/blob/structures/_blob.dm:40	mapload,owner_overmind	yes	full	proc
+proc	/obj/structure/blob	add_context	code/modules/antagonists/blob/structures/_blob.dm:56	source,context,held_item,user	yes	full	proc
+proc	/obj/structure/blob	creation_action	code/modules/antagonists/blob/structures/_blob.dm:72		yes	full	proc root
+proc	/obj/structure/blob	Destroy	code/modules/antagonists/blob/structures/_blob.dm:75		yes	full	proc
+proc	/obj/structure/blob	blob_act	code/modules/antagonists/blob/structures/_blob.dm:87		yes	full	proc
+proc	/obj/structure/blob	Adjacent	code/modules/antagonists/blob/structures/_blob.dm:90	neighbour	yes	full	proc
+proc	/obj/structure/blob	block_superconductivity	code/modules/antagonists/blob/structures/_blob.dm:104		yes	full	proc
+proc	/obj/structure/blob	can_atmos_pass	code/modules/antagonists/blob/structures/_blob.dm:107	T,vertical	yes	full	proc
+proc	/obj/structure/blob	update_icon	code/modules/antagonists/blob/structures/_blob.dm:110		yes	full	proc
+proc	/obj/structure/blob	Be_Pulsed	code/modules/antagonists/blob/structures/_blob.dm:120		yes	full	proc root
+proc	/obj/structure/blob	ConsumeTile	code/modules/antagonists/blob/structures/_blob.dm:131		yes	full	proc root
+proc	/obj/structure/blob	blob_attack_animation	code/modules/antagonists/blob/structures/_blob.dm:142	A,controller	yes	full	proc root
+proc	/obj/structure/blob	can_make_blob	code/modules/antagonists/blob/structures/_blob.dm:161	controller	yes	full	proc root
+proc	/obj/structure/blob	expand	code/modules/antagonists/blob/structures/_blob.dm:172	T,controller,expand_reaction	yes	full	proc root
+proc	/obj/structure/blob	emp_act	code/modules/antagonists/blob/structures/_blob.dm:233	severity	yes	full	proc
+proc	/obj/structure/blob	zap_act	code/modules/antagonists/blob/structures/_blob.dm:243	power,zap_flags	yes	full	proc
+proc	/obj/structure/blob	extinguish	code/modules/antagonists/blob/structures/_blob.dm:252		yes	full	proc
+proc	/obj/structure/blob	hulk_damage	code/modules/antagonists/blob/structures/_blob.dm:257		yes	full	proc
+proc	/obj/structure/blob	analyzer_act	code/modules/antagonists/blob/structures/_blob.dm:260	user,tool	yes	full	proc
+proc	/obj/structure/blob	chemeffectreport	code/modules/antagonists/blob/structures/_blob.dm:272	user	yes	full	proc root
+proc	/obj/structure/blob	typereport	code/modules/antagonists/blob/structures/_blob.dm:282	user	yes	full	proc root
+proc	/obj/structure/blob	attack_animal	code/modules/antagonists/blob/structures/_blob.dm:289	user,modifiers	yes	full	proc
+proc	/obj/structure/blob	play_attack_sound	code/modules/antagonists/blob/structures/_blob.dm:294	damage_amount,damage_type,damage_flag	yes	full	proc
+proc	/obj/structure/blob	run_atom_armor	code/modules/antagonists/blob/structures/_blob.dm:304	damage_amount,damage_type,damage_flag,attack_dir	yes	full	proc
+proc	/obj/structure/blob	take_damage	code/modules/antagonists/blob/structures/_blob.dm:320	damage_amount,damage_type,damage_flag,sound_effect,attack_dir	yes	full	proc
+proc	/obj/structure/blob	atom_destruction	code/modules/antagonists/blob/structures/_blob.dm:325	damage_flag	yes	full	proc
+proc	/obj/structure/blob	change_to	code/modules/antagonists/blob/structures/_blob.dm:330	type,controller	yes	full	proc root
+proc	/obj/structure/blob	examine	code/modules/antagonists/blob/structures/_blob.dm:340	user	yes	full	proc
+proc	/obj/structure/blob	scannerreport	code/modules/antagonists/blob/structures/_blob.dm:356		yes	full	proc root
+proc	/obj/structure/blob	get_chem_name	code/modules/antagonists/blob/structures/_blob.dm:359		yes	full	proc root
+type	/obj/structure/blob/normal	/obj/structure/blob	code/modules/antagonists/blob/structures/_blob.dm:365	live	obj_structure_blob_normal	1	0
+proc	/obj/structure/blob/normal	Initialize	code/modules/antagonists/blob/structures/_blob.dm:373	mapload,owner_overmind	yes	full	proc
+proc	/obj/structure/blob/normal	scannerreport	code/modules/antagonists/blob/structures/_blob.dm:377		yes	full	proc
+proc	/obj/structure/blob/normal	update_name	code/modules/antagonists/blob/structures/_blob.dm:382		yes	full	proc
+proc	/obj/structure/blob/normal	update_desc	code/modules/antagonists/blob/structures/_blob.dm:386		yes	full	proc
+proc	/obj/structure/blob/normal	update_icon_state	code/modules/antagonists/blob/structures/_blob.dm:395		yes	full	proc
+type	/obj/structure/blob/special	/obj/structure/blob	code/modules/antagonists/blob/structures/_blob.dm:410	live	obj_structure_blob_special	1	0
+proc	/obj/structure/blob/special	reinforce_area	code/modules/antagonists/blob/structures/_blob.dm:422	seconds_per_tick	yes	full	proc root
+proc	/obj/structure/blob/special	pulse_area	code/modules/antagonists/blob/structures/_blob.dm:432	pulsing_overmind,claim_range,pulse_range,expand_range	yes	full	proc root
+type	/obj/structure/blob/special/core	/obj/structure/blob/special	code/modules/antagonists/blob/structures/core.dm:2	live	obj_structure_blob_special_core	1	0
+proc	/obj/structure/blob/special/core	Initialize	code/modules/antagonists/blob/structures/core.dm:23	mapload,new_overmind,placed	yes	full	proc
+proc	/obj/structure/blob/special/core	Destroy	code/modules/antagonists/blob/structures/core.dm:37		yes	full	proc
+proc	/obj/structure/blob/special/core	scannerreport	code/modules/antagonists/blob/structures/core.dm:45		yes	full	proc
+proc	/obj/structure/blob/special/core	update_overlays	code/modules/antagonists/blob/structures/core.dm:48		yes	full	proc
+proc	/obj/structure/blob/special/core	update_icon	code/modules/antagonists/blob/structures/core.dm:56		yes	full	proc
+proc	/obj/structure/blob/special/core	ex_act	code/modules/antagonists/blob/structures/core.dm:60	severity,target	yes	full	proc
+proc	/obj/structure/blob/special/core	take_damage	code/modules/antagonists/blob/structures/core.dm:65	damage_amount,damage_type,damage_flag,sound_effect,attack_dir,overmind_reagent_trigger	yes	full	proc
+proc	/obj/structure/blob/special/core	process	code/modules/antagonists/blob/structures/core.dm:71	seconds_per_tick	yes	full	proc
+proc	/obj/structure/blob/special/core	on_changed_z_level	code/modules/antagonists/blob/structures/core.dm:83	old_turf,new_turf	yes	full	proc
+type	/obj/structure/blob/special/factory	/obj/structure/blob/special	code/modules/antagonists/blob/structures/factory.dm:2	live	obj_structure_blob_special_factory	1	0
+proc	/obj/structure/blob/special/factory	scannerreport	code/modules/antagonists/blob/structures/factory.dm:25		yes	full	proc
+proc	/obj/structure/blob/special/factory	creation_action	code/modules/antagonists/blob/structures/factory.dm:30		yes	full	proc
+proc	/obj/structure/blob/special/factory	Destroy	code/modules/antagonists/blob/structures/factory.dm:34		yes	full	proc
+proc	/obj/structure/blob/special/factory	Be_Pulsed	code/modules/antagonists/blob/structures/factory.dm:41		yes	full	proc
+proc	/obj/structure/blob/special/factory	register_mob	code/modules/antagonists/blob/structures/factory.dm:55	blob_mob	stub	not_translated	proc root
+proc	/obj/structure/blob/special/factory	on_spore_died	code/modules/antagonists/blob/structures/factory.dm:62	dead_spore	yes	full	proc root
+proc	/obj/structure/blob/special/factory	on_spore_lost	code/modules/antagonists/blob/structures/factory.dm:67	dead_spore	yes	full	proc root
+proc	/obj/structure/blob/special/factory	on_zombie_created	code/modules/antagonists/blob/structures/factory.dm:72	spore,zombie	yes	full	proc root
+proc	/obj/structure/blob/special/factory	assign_blobbernaut	code/modules/antagonists/blob/structures/factory.dm:77	new_naut	stub	not_translated	proc root
+proc	/obj/structure/blob/special/factory	on_blobbernaut_death	code/modules/antagonists/blob/structures/factory.dm:92	death_naut	yes	full	proc root
+type	/obj/structure/blob/special/node	/obj/structure/blob/special	code/modules/antagonists/blob/structures/node.dm:2	live	obj_structure_blob_special_node	1	0
+proc	/obj/structure/blob/special/node	Initialize	code/modules/antagonists/blob/structures/node.dm:22	mapload	yes	full	proc
+proc	/obj/structure/blob/special/node	scannerreport	code/modules/antagonists/blob/structures/node.dm:27		yes	full	proc
+proc	/obj/structure/blob/special/node	update_icon	code/modules/antagonists/blob/structures/node.dm:30		yes	full	proc
+proc	/obj/structure/blob/special/node	update_overlays	code/modules/antagonists/blob/structures/node.dm:34		yes	full	proc
+proc	/obj/structure/blob/special/node	creation_action	code/modules/antagonists/blob/structures/node.dm:45		yes	full	proc
+proc	/obj/structure/blob/special/node	Destroy	code/modules/antagonists/blob/structures/node.dm:49		yes	full	proc
+proc	/obj/structure/blob/special/node	process	code/modules/antagonists/blob/structures/node.dm:56	seconds_per_tick	yes	full	proc
+type	/obj/structure/blob/special/resource	/obj/structure/blob/special	code/modules/antagonists/blob/structures/resource.dm:2	live	obj_structure_blob_special_resource	1	0
+proc	/obj/structure/blob/special/resource	scannerreport	code/modules/antagonists/blob/structures/resource.dm:15		yes	full	proc
+proc	/obj/structure/blob/special/resource	creation_action	code/modules/antagonists/blob/structures/resource.dm:18		yes	full	proc
+proc	/obj/structure/blob/special/resource	Destroy	code/modules/antagonists/blob/structures/resource.dm:22		yes	full	proc
+proc	/obj/structure/blob/special/resource	Be_Pulsed	code/modules/antagonists/blob/structures/resource.dm:27		yes	full	proc
+type	/obj/structure/blob/shield	/obj/structure/blob	code/modules/antagonists/blob/structures/shield.dm:2	live	obj_structure_blob_shield	1	0
+proc	/obj/structure/blob/shield	Initialize	code/modules/antagonists/blob/structures/shield.dm:20	mapload,owner_overmind	yes	full	proc
+proc	/obj/structure/blob/shield	scannerreport	code/modules/antagonists/blob/structures/shield.dm:24		yes	full	proc
+proc	/obj/structure/blob/shield	update_name	code/modules/antagonists/blob/structures/shield.dm:32	updates	yes	full	proc
+proc	/obj/structure/blob/shield	update_desc	code/modules/antagonists/blob/structures/shield.dm:36	updates	yes	full	proc
+proc	/obj/structure/blob/shield	take_damage	code/modules/antagonists/blob/structures/shield.dm:40	damage_amount,damage_type,damage_flag,sound_effect,attack_dir	yes	full	proc
+proc	/obj/structure/blob/shield	update_icon_state	code/modules/antagonists/blob/structures/shield.dm:46		yes	full	proc
+type	/obj/structure/blob/shield/core	/obj/structure/blob/shield	code/modules/antagonists/blob/structures/shield.dm:30	live	obj_structure_blob_shield_core	0	0
+type	/obj/structure/blob/shield/reflective	/obj/structure/blob/shield	code/modules/antagonists/blob/structures/shield.dm:51	live	obj_structure_blob_shield_reflective	0	0
+type	/obj/structure/blob/shield/reflective/core	/obj/structure/blob/shield/reflective	code/modules/antagonists/blob/structures/shield.dm:62	live	obj_structure_blob_shield_reflective_core	0	0
 type	/obj/structure/blood_worm_cocoon	/obj/structure	code/modules/antagonists/blood_worm/actions/cocoon.dm:223	live	obj_structure_blood_worm_cocoon	0	0
 type	/obj/structure/blood_worm_cocoon/hatchling	/obj/structure/blood_worm_cocoon	code/modules/antagonists/blood_worm/actions/cocoon.dm:255	inert	obj_structure_blood_worm_cocoon_hatchling	0	0
 proc	/obj/structure/blood_worm_cocoon/hatchling	examine	code/modules/antagonists/blood_worm/actions/cocoon.dm:263	user	no	-	proc
@@ -106022,7 +106022,7 @@ type	/obj/structure/reagent_dispensers/watertank/high	/obj/structure/reagent_dis
 type	/obj/structure/reagent_dispensers/foamtank	/obj/structure/reagent_dispensers	code/modules/reagents/reagent_dispenser.dm:247	live	obj_structure_reagent_dispensers_foamtank	0	0
 type	/obj/structure/reagent_dispensers/fueltank	/obj/structure/reagent_dispensers	code/modules/reagents/reagent_dispenser.dm:256	live	obj_structure_reagent_dispensers_fueltank	1	1
 proc	/obj/structure/reagent_dispensers/fueltank	Initialize	code/modules/reagents/reagent_dispenser.dm:264	mapload	yes	full	proc
-proc	/obj/structure/reagent_dispensers/fueltank	blob_act	code/modules/reagents/reagent_dispenser.dm:270	B	stub	deferred	proc
+proc	/obj/structure/reagent_dispensers/fueltank	blob_act	code/modules/reagents/reagent_dispenser.dm:270	B	yes	full	proc
 proc	/obj/structure/reagent_dispensers/fueltank	ex_act	code/modules/reagents/reagent_dispenser.dm:273		yes	full	proc
 proc	/obj/structure/reagent_dispensers/fueltank	fire_act	code/modules/reagents/reagent_dispenser.dm:277	exposed_temperature,exposed_volume	yes	full	proc
 proc	/obj/structure/reagent_dispensers/fueltank	zap_act	code/modules/reagents/reagent_dispenser.dm:280	power,zap_flags	yes	full	proc
@@ -108238,7 +108238,7 @@ proc	/turf/closed/wall	dismantle_wall	code/game/turfs/closed/walls.dm:98	devasta
 proc	/turf/closed/wall	break_wall	code/game/turfs/closed/walls.dm:113		yes	full	proc root
 proc	/turf/closed/wall	devastate_wall	code/game/turfs/closed/walls.dm:118		yes	full	proc root
 proc	/turf/closed/wall	ex_act	code/game/turfs/closed/walls.dm:123	severity,target	yes	full	proc
-proc	/turf/closed/wall	blob_act	code/game/turfs/closed/walls.dm:146	B	stub	deferred	proc
+proc	/turf/closed/wall	blob_act	code/game/turfs/closed/walls.dm:146	B	yes	full	proc
 proc	/turf/closed/wall	attack_paw	code/game/turfs/closed/walls.dm:152	user,modifiers	yes	full	proc
 proc	/turf/closed/wall	attack_hulk	code/game/turfs/closed/walls.dm:156	user	yes	full	proc
 proc	/turf/closed/wall	hulk_recoil	code/game/turfs/closed/walls.dm:187	arm,hulkman,damage	yes	full	proc root
@@ -108474,7 +108474,7 @@ proc	/turf/closed/mineral	attack_alien	code/game/turfs/closed/minerals.dm:316	us
 proc	/turf/closed/mineral	attack_hulk	code/game/turfs/closed/minerals.dm:322	H	yes	full	proc
 proc	/turf/closed/mineral	acid_melt	code/game/turfs/closed/minerals.dm:330		yes	full	proc
 proc	/turf/closed/mineral	ex_act	code/game/turfs/closed/minerals.dm:333	severity,target	yes	full	proc
-proc	/turf/closed/mineral	blob_act	code/game/turfs/closed/minerals.dm:352	B	stub	deferred	proc
+proc	/turf/closed/mineral	blob_act	code/game/turfs/closed/minerals.dm:352	B	yes	full	proc
 proc	/turf/closed/mineral	shuttleRotate	code/modules/shuttle/mobile_port/shuttle_rotate_callbacks.dm:44	rotation,params	yes	full	proc
 proc	/turf/closed/mineral	drill_act	code/modules/vehicles/mecha/equipment/tools/mining_tools.dm:178	drill,user	yes	full	proc
 type	/turf/closed/mineral/random	/turf/closed/mineral	code/game/turfs/closed/minerals.dm:392	live	turf_closed_mineral_random	1	0
@@ -108654,7 +108654,7 @@ proc	/turf/open/floor	burnt_states	code/game/turfs/open/floor.dm:40		yes	full	pr
 proc	/turf/open/floor	Destroy	code/game/turfs/open/floor.dm:43		yes	full	proc
 proc	/turf/open/floor	ex_act	code/game/turfs/open/floor.dm:48	severity,target	yes	full	proc
 proc	/turf/open/floor	is_explosion_shielded	code/game/turfs/open/floor.dm:89	severity	yes	full	proc
-proc	/turf/open/floor	blob_act	code/game/turfs/open/floor.dm:97	B	stub	deferred	proc
+proc	/turf/open/floor	blob_act	code/game/turfs/open/floor.dm:97	B	yes	full	proc
 proc	/turf/open/floor	attack_paw	code/game/turfs/open/floor.dm:100	user,modifiers	yes	full	proc
 proc	/turf/open/floor	break_tile_to_plating	code/game/turfs/open/floor.dm:103		yes	full	proc root
 proc	/turf/open/floor	make_plating	code/game/turfs/open/floor.dm:110	force	yes	full	proc root
@@ -109507,7 +109507,7 @@ proc	/turf/open/misc	item_interaction	code/game/turfs/open/misc.dm:24	user,tool,
 proc	/turf/open/misc	attack_paw	code/game/turfs/open/misc.dm:37	user,modifiers	yes	full	proc
 proc	/turf/open/misc	ex_act	code/game/turfs/open/misc.dm:40	severity,target	yes	full	proc
 proc	/turf/open/misc	is_explosion_shielded	code/game/turfs/open/misc.dm:72	severity	yes	full	proc
-proc	/turf/open/misc	blob_act	code/game/turfs/open/misc.dm:80	B	stub	deferred	proc
+proc	/turf/open/misc	blob_act	code/game/turfs/open/misc.dm:80	B	yes	full	proc
 proc	/turf/open/misc	rcd_vals	code/game/turfs/open/misc.dm:83	user,the_rcd	yes	full	proc
 proc	/turf/open/misc	rcd_act	code/game/turfs/open/misc.dm:91	user,the_rcd,rcd_data	yes	full	proc
 type	/turf/open/misc/ashplanet	/turf/open/misc	code/game/turfs/open/ashplanet.dm:2	live	turf_open_misc_ashplanet	1	0

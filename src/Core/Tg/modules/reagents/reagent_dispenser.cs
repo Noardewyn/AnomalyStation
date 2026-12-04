@@ -317,6 +317,14 @@ public partial class obj_structure_reagent_dispensers : obj_structure
 [DmPath("/obj/structure/reagent_dispensers/fueltank")]
 public partial class obj_structure_reagent_dispensers_fueltank : obj_structure_reagent_dispensers
 {
+    // tg: code/modules/reagents/reagent_dispenser.dm:270
+    [DmParams("B")]
+    public override async DmTask<object> blob_act(obj_structure_blob attacking_blob = null)
+    {
+        await boom();
+        return null;
+    }
+
     // tg: code/modules/reagents/reagent_dispenser.dm:265
     public override object Initialize(object mapload = null, params object[] __extra)
     {

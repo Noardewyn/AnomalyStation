@@ -169,9 +169,9 @@ public partial class mob_eye
     }
 }
 
-// tg: code/modules/antagonists/blob/overmind.dm:17
-[DmPath("/mob/eye/blob"), DmGeneratedOnly, DmInert]
-public partial class mob_eye_blob : mob_eye
+// tg: code/modules/antagonists/blob/overmind.dm:17 (the var block of a hand-written class)
+[DmPath("/mob/eye/blob")]
+public partial class mob_eye_blob
 {
     public obj_structure_blob_special_core blob_core; // tg: code/modules/antagonists/blob/overmind.dm:35
     public float blob_points = 0; // tg: code/modules/antagonists/blob/overmind.dm:36

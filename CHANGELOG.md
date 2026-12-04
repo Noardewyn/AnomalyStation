@@ -35,6 +35,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Settings > Interface: the chat has its own background opacity, down to none; typing in the say bar shows the chat in its window's place.
 - The big chat window starts closed when the round begins; it still opens in the lobby.
+- MetaStation Tall: the one-level rooms (mostly maintenance) have a flat plating roof on level 2 instead of solid wall blocks.
 - Cobwebs in rooms two or more levels high hang under the ceiling instead of halfway up the wall.
 - Buttons on tables lie on the table top as their 3D model instead of standing as a flat picture.
 - Speech to text uses NVIDIA Parakeet for 24 languages: far more accurate and faster; Whisper stays for the other seven.

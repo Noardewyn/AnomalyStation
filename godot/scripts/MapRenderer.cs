@@ -3023,7 +3023,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         double height = Math.Max(0.3, _atlas.QuadHeightOf(record.PictureId));
                         double east = at.X, north = -at.Z, up = at.Y - TileSpace.WorldY(p.Z);
                         bool alongX = p.Face is ByondDirConst.North or ByondDirConst.South;
-                        double halfAlong = 0.5, halfThick = 0.08;
+                        // as wide as the picture along the wall: a large painting's 64 pixels cover two walls
+                        double halfAlong = Math.Max(0.5, _atlas.PixelSizeOf(record.PictureId).Width * (TileSpace.TileSize / 32.0) / 2), halfThick = 0.08;
                         into.Add(PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z,
                             east - (alongX ? halfAlong : halfThick), north - (alongX ? halfThick : halfAlong), up - height / 2,
                             east + (alongX ? halfAlong : halfThick), north + (alongX ? halfThick : halfAlong), up + height / 2, wall));

@@ -525,20 +525,66 @@ public static class MapEdits
         return tiles;
     }
 
-    /// <summary>The tiles that change when a thing of a tile moves to another tile: none when it is no thing or does not move.</summary>
-    public static List<(int X, int Y, int Z, MapModel Model)> MoveThing(MapDocument map, (int X, int Y, int Z) from, int member, (int X, int Y, int Z) to)
+    /// <summary>
+    /// The tiles that change when a thing of a tile moves to another tile, hung on the wall at <paramref name="side"/> of it when not 0
+    /// (<see cref="Mounted"/>; it may then stay on its tile and turn to another wall): none when it is no thing or does not move.
+    /// </summary>
+    public static List<(int X, int Y, int Z, MapModel Model)> MoveThing(MapDocument map, (int X, int Y, int Z) from, int member, (int X, int Y, int Z) to, byte side = 0)
     {
         ArgumentNullException.ThrowIfNull(map);
         var tiles = new List<(int, int, int, MapModel)>();
-        if (from == to || !map.Contains(from.X, from.Y, from.Z) || !map.Contains(to.X, to.Y, to.Z))
+        if (from == to && side == 0 || !map.Contains(from.X, from.Y, from.Z) || !map.Contains(to.X, to.Y, to.Z))
             return tiles;
         MapModel tile = map[from.X, from.Y, from.Z];
         if (member < 0 || member >= tile.Members.Count || !IsThing(tile.Members[member].Path))
             return tiles;
-        tiles.Add((from.X, from.Y, from.Z, Remove(map, tile, member)));
-        tiles.Add((to.X, to.Y, to.Z, Place(map, map[to.X, to.Y, to.Z], tile.Members[member])));
+        MapMember moved = Mounted(tile.Members[member], side);
+        MapModel left = Remove(map, tile, member);
+        if (from == to)
+        {
+            MapModel turned = Place(map, left, moved);
+            if (turned.Text != tile.Text)
+                tiles.Add((to.X, to.Y, to.Z, turned));
+            return tiles;
+        }
+        tiles.Add((from.X, from.Y, from.Z, left));
+        tiles.Add((to.X, to.Y, to.Z, Place(map, map[to.X, to.Y, to.Z], moved)));
         return tiles;
     }
+
+    /// <summary>
+    /// The first wall side a ray meets, read from the map's own turfs (pick frame: metres east, north and up, level 1's floor at up 0): the open tile
+    /// in front of it and the way from that tile to the wall. Null when the ray first enters a wall from above or below, or meets none within
+    /// <paramref name="maxMetres"/> on the levels up to <paramref name="topLevel"/>. Ceilings and things do not stop it: a mount dragged in the
+    /// editor goes to the wall the mouse points at, on whatever level.
+    /// </summary>
+    public static (int X, int Y, int Z, byte Side)? WallFaceAlong(MapDocument map, double east, double north, double up, double dirEast, double dirNorth, double dirUp,
+        double levelHeight, double maxMetres, int topLevel)
+    {
+        ArgumentNullException.ThrowIfNull(map);
+        // shortcut: fixed 5 cm steps, not an exact grid walk; a ray that grazes a wall's corner may pass it, which a drag corrects by moving the mouse
+        const double step = 0.05;
+        (int X, int Y, int Z) Cell(double t)
+            => (PickGrid.CellOf(east + dirEast * t), PickGrid.CellOf(north + dirNorth * t), (int)Math.Floor((up + dirUp * t) / levelHeight) + 1);
+        (int X, int Y, int Z) prev = Cell(0);
+        for (double t = step; t <= maxMetres; t += step)
+        {
+            (int X, int Y, int Z) cell = Cell(t);
+            if (cell == prev)
+                continue;
+            if (cell.Z <= topLevel && map.Contains(cell.X, cell.Y, cell.Z) && TurfStyle.Classify(TurfOf(map[cell.X, cell.Y, cell.Z])) == TurfKind.Closed)
+            {
+                int dx = cell.X - prev.X, dy = cell.Y - prev.Y;
+                return cell.Z == prev.Z && Math.Abs(dx) + Math.Abs(dy) == 1 && map.Contains(prev.X, prev.Y, prev.Z)
+                    ? (prev.X, prev.Y, prev.Z, WallMounts.DirOfStep(dx, dy)) : null;
+            }
+            prev = cell;
+        }
+        return null;
+    }
+
+    /// <summary>True for a thing that hangs on a wall: wall furniture, or a family with tg's directional helpers.</summary>
+    public static bool Hangs(string path) => PropKinds.IsWallMountType(path) || Directional(path, 1) != null;
 
     // ---- the pieces that join by the way they are placed ----
 

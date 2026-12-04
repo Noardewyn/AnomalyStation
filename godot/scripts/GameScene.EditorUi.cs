@@ -135,6 +135,10 @@ public partial class GameScene
     private (MapModel Tile, int X, int Y, int Z, int Member, int Thumbs) _tileShown;
     private bool _tilePicturesWaiting; // a member's picture was not made when its row was: the rows are made again once more pictures are
     private (MapModel Tile, int Member, string Filter, bool SetOnly, long Thing) _propsShown;
+    private readonly SpinBox[] _xformTile = new SpinBox[3], _xformPixel = new SpinBox[2]; // the selected thing's tile (x, y, level) and pixel offset
+    private OptionButton _xformDir;
+    private Label _xformDirLabel, _xformWorld;
+    private static readonly (string Name, byte Dir)[] XformDirs = { ("north", 1), ("south", 2), ("east", 4), ("west", 8), ("northeast", 5), ("northwest", 9), ("southeast", 6), ("southwest", 10) };
 
     // the search
     private LineEdit _searchField;
@@ -758,6 +762,7 @@ public partial class GameScene
         _propsThing.AddThemeColorOverride("font_color", new Color(0.62f, 0.63f, 0.66f));
         column.AddChild(_propsTitle);
         column.AddChild(_propsThing);
+        column.AddChild(BuildTransform(s));
         var filter = new HBoxContainer();
         _propsSearch = new LineEdit { PlaceholderText = "Search the vars", ClearButtonEnabled = true, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         _propsSetOnly = new CheckBox { Text = "Only set", TooltipText = "Only the vars this member sets itself", FocusMode = Control.FocusModeEnum.None };
@@ -819,6 +824,118 @@ public partial class GameScene
         add.AddChild(_propsSet);
         column.AddChild(add);
         return column;
+    }
+
+    // The Transform box: where the selected thing is (its tile, its pixel offset, its dir; for a wall mount, the wall it hangs on) and where that is in
+    // the world in metres, typed or stepped to move or turn it.
+    private Control BuildTransform(float s)
+    {
+        var grid = new GridContainer { Columns = 4 };
+        SpinBox Field(string name, double min, double max, string tip)
+        {
+            grid.AddChild(new Label { Text = name });
+            var box = new SpinBox { MinValue = min, MaxValue = max, Step = 1, Rounded = true, AllowGreater = true, Editable = false, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, TooltipText = tip, CustomMinimumSize = new Vector2(80 * s, 0) };
+            grid.AddChild(box);
+            return box;
+        }
+        _xformTile[0] = Field("Tile X", 1, 1000, "The tile's x: the thing moves to that tile");
+        _xformTile[1] = Field("Tile Y", 1, 1000, "The tile's y: the thing moves to that tile");
+        _xformTile[2] = Field("Level", 1, 100, "The level: the thing moves to the tile on that level");
+        _xformPixel[0] = Field("Pixel X", -512, 512, "tg's pixel_x: the offset east from the tile, 32 to a tile");
+        _xformPixel[1] = Field("Pixel Y", -512, 512, "tg's pixel_y: the offset north from the tile, 32 to a tile");
+        grid.AddChild(_xformDirLabel = new Label { Text = "Dir" });
+        _xformDir = new OptionButton { FocusMode = Control.FocusModeEnum.None, Disabled = true, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        foreach ((string name, _) in XformDirs)
+            _xformDir.AddItem(name);
+        grid.AddChild(_xformDir);
+        for (int i = 0; i < 3; i++)
+            _xformTile[i].ValueChanged += _ => XformMove();
+        _xformPixel[0].ValueChanged += value => XformPixel("pixel_x", (int)value);
+        _xformPixel[1].ValueChanged += value => XformPixel("pixel_y", (int)value);
+        _xformDir.ItemSelected += index => XformTurn(XformDirs[index].Dir);
+        _xformWorld = new Label { ClipText = true };
+        _xformWorld.AddThemeColorOverride("font_color", new Color(0.62f, 0.63f, 0.66f));
+        var column = new VBoxContainer();
+        column.AddChild(new Label { Text = "Transform" });
+        column.AddChild(grid);
+        column.AddChild(_xformWorld);
+        return column;
+    }
+
+    private void XformMove()
+    {
+        if (_editorSelected is not { Member: >= 0 } selected)
+            return;
+        (int X, int Y, int Z) to = ((int)_xformTile[0].Value, (int)_xformTile[1].Value, (int)_xformTile[2].Value);
+        if (to != (selected.X, selected.Y, selected.Z))
+            EditorMoveThing(to, 0);
+        _propsShown = default; // (refused: the fields show where it still is)
+    }
+
+    private void XformPixel(string name, int value)
+    {
+        if (_editorSelected is not { Member: >= 0 } selected)
+            return;
+        MapMember member = _editor.Document[selected.X, selected.Y, selected.Z].Members[selected.Member];
+        EditorSetVar(selected, name, value == XformTypeInt(member.Path, name) ? null : value.ToString(CultureInfo.InvariantCulture));
+        _propsShown = default;
+    }
+
+    // A wall mount turns to hang on the wall on that side of its tile (its family's directional type, MapEdits.Mounted); anything else takes the dir.
+    private void XformTurn(byte dir)
+    {
+        if (_editorSelected is not { Member: >= 0 } selected)
+            return;
+        MapMember member = _editor.Document[selected.X, selected.Y, selected.Z].Members[selected.Member];
+        if (MapEdits.Hangs(member.Path) && dir is 1 or 2 or 4 or 8)
+            EditorMoveThing((selected.X, selected.Y, selected.Z), dir);
+        else
+            EditorSetVar(selected, "dir", dir == XformTypeInt(member.Path, "dir") ? null : dir.ToString(CultureInfo.InvariantCulture));
+        _propsShown = default;
+    }
+
+    private static int XformTypeInt(string path, string name)
+        => int.TryParse(TypeVars.Of(path).FirstOrDefault(v => v.Name == name)?.Default, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : 0;
+
+    private static int XformInt(MapMember member, string name)
+        => member.Overrides?.FirstOrDefault(o => o.Var == name) is { } set && int.TryParse(set.Value.Literal, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value) ? value : XformTypeInt(member.Path, name);
+
+    // The Transform box shows the selected member (a turf or an area has no pixel offset or dir to change, and moves with its tile).
+    private void UpdateTransform((int X, int Y, int Z, int Member)? selected)
+    {
+        MapDocument map = _editor.Document;
+        MapMember? member = selected is { Member: >= 0 } at ? map[at.X, at.Y, at.Z].Members[at.Member] : null;
+        bool thing = member is { } m && MapEdits.IsThing(m.Path), turf = member is { } t && MapEdits.IsTurf(t.Path);
+        foreach (SpinBox box in _xformTile.Concat(_xformPixel))
+            box.Editable = thing;
+        _xformDir.Disabled = !thing && !turf; // (a floor's side or corner tile faces by its dir)
+        if (selected is not { } tile)
+        {
+            _xformWorld.Text = string.Empty;
+            return;
+        }
+        _xformTile[0].SetValueNoSignal(tile.X);
+        _xformTile[1].SetValueNoSignal(tile.Y);
+        _xformTile[2].SetValueNoSignal(tile.Z);
+        int px = thing ? XformInt(member.Value, "pixel_x") : 0, py = thing ? XformInt(member.Value, "pixel_y") : 0;
+        _xformPixel[0].SetValueNoSignal(px);
+        _xformPixel[1].SetValueNoSignal(py);
+        // a wall mount shows the wall it hangs on: its directional type's side, else its dir
+        bool hangs = thing && MapEdits.Hangs(member.Value.Path);
+        int dir = thing || turf ? XformInt(member.Value, "dir") : 2;
+        if (hangs)
+        {
+            foreach ((string name, byte side) in XformDirs)
+            {
+                if (member.Value.Path.EndsWith("/directional/" + name, StringComparison.Ordinal))
+                    dir = side;
+            }
+        }
+        _xformDirLabel.Text = hangs ? "Wall" : "Dir";
+        int index = Array.FindIndex(XformDirs, d => d.Dir == dir);
+        _xformDir.Select(index);
+        float metre = TileSpace.TileSize / 32f;
+        _xformWorld.Text = Inv($"World (m): x {TileSpace.WorldX(tile.X) + px * metre:0.00}, y {TileSpace.WorldY(tile.Z):0.00}, z {TileSpace.WorldZ(tile.Y) - py * metre:0.00}");
     }
 
     private bool EditorSetVar((int X, int Y, int Z, int Member) selected, string name, string literal)
@@ -1215,6 +1332,7 @@ public partial class GameScene
         {
             if (_propsShown.Tile != null || _propsTree.GetRoot() != null)
             {
+                UpdateTransform(_editorSelected);
                 _propsShown = default;
                 _propsTree.Clear();
                 _propsTitle.Text = "Select a member of a tile to see its vars.";
@@ -1232,6 +1350,7 @@ public partial class GameScene
             return;
         bool rows = !ReferenceEquals(_propsShown.Tile, tile) || _propsShown.Member != selected.Member || _propsShown.Filter != shown.Item3 || _propsShown.SetOnly != shown.Item4;
         _propsShown = shown;
+        UpdateTransform(selected);
         _propsTitle.Text = member.Path;
         _propsThing.Text = !MapEdits.IsThing(member.Path) ? string.Empty : thing != 0 ? Inv($"shown as thing #{thing}") : "not drawn (the game's init takes it away or hides it)";
         if (!rows)

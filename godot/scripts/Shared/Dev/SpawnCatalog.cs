@@ -79,6 +79,7 @@ public sealed class SpawnCatalog
         new("Furniture", "/obj/structure/table", "/obj/structure/chair", "/obj/structure/bed", "/obj/structure/rack", "/obj/structure/closet", "/obj/structure/dresser",
             "/obj/structure/sink", "/obj/structure/toilet", "/obj/structure/shower", "/obj/structure/mirror", "/obj/structure/displaycase", "/obj/structure/filingcabinet"),
         new("Structures", "/obj/structure"),
+        new("Floor decals", "/obj/effect/turf_decal"),
         new("Effects", "/obj/effect"),
         new("Other objects", "/obj"),
     };

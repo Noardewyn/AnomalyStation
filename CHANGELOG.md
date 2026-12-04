@@ -16,6 +16,8 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Added
 
 - The blob grows: its core spreads tg's strain-tinted tiles, the crew break and burn them, and the Biohazard Alert sounds; its controls come later.
+- Map editor: a Floor decals palette category; clicking a floor again selects its decals one by one, to turn or delete them.
+- Map editor: a Transform box in Properties shows the selected thing's tile, level, pixel offset, dir and world position, and edits them.
 - A bedsheet on a bed lies flat on its mattress, sized to the bed; on the floor it is a 2D item like everything else.
 - The pod control computer, also on the auxiliary base and the syndicate drop pod, is a 3D wall console with its animated screen.
 - New 3D models for the oven, the range (its burners now light up), the stairs and the open laptop.
@@ -43,6 +45,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A vitals display hung on the upper level of a tall room connects to the operating table or bed below it and shows the patient.
 - Species feature icons in the character menu show their tooltips on hover again.
 - Floor tiles drawn by their dir: a dark side or corner tile's edge faces the way the map says, so the edges of a room line up.
+- Map editor: Shift adds to a single selected tile or thing; a wall-mounted thing dragged onto another wall, on any level, hangs there; a large painting is clicked over its whole width.
 - A cryo cell takes a patient dragged onto it, awake or not, and you can climb into an open one by dragging yourself onto it.
 - Researched surgeries reach the operating computers, and researched upgrades the medbots, again.
 - A closer look at a ghost shows its details instead of an error.

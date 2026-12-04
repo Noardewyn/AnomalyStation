@@ -38,6 +38,14 @@ Most of the game's logic is translated from [/tg/station](https://github.com/tgs
   (CC BY-NC-SA 3.0), and Cards Against Spess (`code/modules/cards/deck/cas.dm`, a parody of Cards Against Humanity
   with CC BY-NC-SA 2.0 card texts).
 
+### The /tg/station wiki (the in-game guidebook)
+
+The guidebook can show pages of the [/tg/station 13 wiki](https://wiki.tgstation13.org/), by the wiki's contributors,
+licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). None of that text or its images is
+part of this repository or of a build: the game ships only a list of page titles, and the player's own game downloads
+the pages from the wiki when the player asks and shows them, wording unchanged and formatted for the game, with each
+page's source and licence at its foot. The project does not redistribute them.
+
 ### Fonts (copied from tg's `interface/fonts` and `html/font-awesome`)
 
 | Font | Author | License |

@@ -22,6 +22,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins: ASay, DSay, DeAdmin and `readmin`, Set Admin Notice, Stop All Playing Sounds and Reload Admins, as in tg.
 - Admins: tg's Admin Verb Panel lists the ported admin verbs by category and runs them; `admin-verb` runs any of them from the console.
 - Settings > Chat: tg's text highlighting, plus your name and job highlighted automatically.
+- Esc > Guidebook: your controls, the maps and the settings, searchable with Ctrl+K, and the /tg/station wiki, downloaded only when you ask.
 
 ### Changed
 

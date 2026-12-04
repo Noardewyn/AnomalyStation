@@ -1779,12 +1779,12 @@ public partial class GameScene
                 _mouse.KeptForWindows(); // DV721: kept free for a window, so closing the last one gives the mouse back
         }
         // a lone Ctrl or Shift let go with nothing else pressed: its press's action now (ModifierTap), unless a panel took the keys meanwhile
-        if (_modifierTap.Release(name, KeyboardTaken || _rig.Mode == CameraMode.Free) is PlayAction tapped && !_console.IsOpen && !_optionsPanel.IsOpen && !SayOpen && !_escMenu.IsOpen)
+        if (_modifierTap.Release(name, KeyboardTaken || _rig.Mode == CameraMode.Free) is PlayAction tapped && !_console.IsOpen && !_optionsPanel.IsOpen && !SayOpen && !_escMenu.IsOpen && !GuidebookOpen)
         {
             (_pressExtraShift, _pressExtraCtrl) = (false, false); // the lone modifier is the binding itself
             RunKeyAction(tapped, name);
         }
-        if (_console.IsOpen || _optionsPanel.IsOpen || _rig.Mode == CameraMode.Free)
+        if (_console.IsOpen || _optionsPanel.IsOpen || GuidebookOpen || _rig.Mode == CameraMode.Free)
             return;
         OnEmoteWheelKeyUp(key);
         if (_options.Bindings.Has(PlayAction.HoldThrow, key.PhysicalKeycode.ToString()))

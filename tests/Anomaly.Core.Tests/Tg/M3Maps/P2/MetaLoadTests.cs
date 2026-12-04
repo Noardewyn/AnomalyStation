@@ -32,7 +32,9 @@ public class MetaLoadTests : IClassFixture<MetaWorldFixture>
         World world = _meta.World;
         using (world.Enter())
         {
-            Assert.Equal((255f, 255f, 4f), (Dm.world.maxx, Dm.world.maxy, Dm.world.maxz)); // the station, CentCom (D299, DV239), Lavaland (L1, D304) and tg's first transit level (M10 slice G1)
+            // the station, CentCom (D299, DV239), Lavaland (L1, D304), the seven space ruin levels and the empty one, and tg's first
+            // transit level (M10 slice G1)
+            Assert.Equal((255f, 255f, 12f), (Dm.world.maxx, Dm.world.maxy, Dm.world.maxz));
             Assert.Equal("MetaStation", SSmapping.current_map.map_name);
             var turfs = new HashSet<turf>(ReferenceEqualityComparer.Instance);
             var areas = new HashSet<Type>();

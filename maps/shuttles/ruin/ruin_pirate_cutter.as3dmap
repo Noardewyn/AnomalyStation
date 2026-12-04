@@ -1,0 +1,194 @@
+anomaly-map 1
+source _maps/shuttles/ruin/ruin_pirate_cutter.dmm tg 1d99bd7f
+size 22 13 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+7,13: /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+8,13: /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/effect/mapping_helpers/airlock/locked | /obj/machinery/door/airlock/external/ruin{id_tag = "caravanpirate_bolt_port"} | /obj/docking_port/mobile{callTime = 150; dir = 2; shuttle_id = "caravanpirate"; movement_force = list("KNOCKDOWN"=0,"THROW"=0); name = "Pirate Cutter"; port_direction = 8; preferred_direction = 4} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+9,13: /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+3,12: /obj/machinery/porta_turret/syndicate/pod{dir = 9; faction = list("pirate")} | /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+4,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+5,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+6,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+7,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+8,12: /obj/machinery/light/small/directional/west | /obj/structure/sign/warning/vacuum/directional/west | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+9,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+10,12: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+11,12: /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+2,11: /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+3,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+4,11: /obj/machinery/atmospherics/components/tank/air | /obj/effect/turf_decal/bot | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+5,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+6,11: /obj/machinery/suit_storage_unit/open | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+7,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+8,11: /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/effect/mapping_helpers/airlock/locked | /obj/machinery/door/airlock/external/ruin{id_tag = "caravanpirate_bolt_port"} | /turf/open/floor/iron/white | /area/shuttle/ruin/caravan/pirate
+9,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+10,11: /obj/machinery/suit_storage_unit/open | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+11,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+12,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+13,11: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+14,11: /obj/machinery/porta_turret/syndicate/pod{dir = 5; faction = list("pirate")} | /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+1,10: /obj/machinery/power/shuttle_engine/propulsion/burst/left{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+2,10: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+3,10: /obj/structure/reagent_dispensers/watertank | /obj/item/reagent_containers/cup/bucket | /obj/item/mop | /obj/effect/turf_decal/stripes/line{dir = 5} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+4,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 8} | /obj/machinery/meter | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+5,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/engineering{name = "Engineering"} | /turf/open/floor/iron/white | /area/shuttle/ruin/caravan/pirate
+6,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/iron/white/side{dir = 9} | /area/shuttle/ruin/caravan/pirate
+7,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/iron/white/side{dir = 1} | /area/shuttle/ruin/caravan/pirate
+8,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 1} | /turf/open/floor/iron/white/side{dir = 1} | /area/shuttle/ruin/caravan/pirate
+9,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/button/door/directional/north{id = "caravanpirate_bolt_port"; name = "External Bolt Control"; normaldoorcontrol = 1; specialfunctions = 4} | /turf/open/floor/iron/white/side{dir = 1} | /area/shuttle/ruin/caravan/pirate
+10,10: /obj/machinery/light/small/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 10} | /turf/open/floor/iron/white/side{dir = 1} | /area/shuttle/ruin/caravan/pirate
+11,10: /obj/structure/sign/departments/medbay/alt | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+12,10: /obj/structure/closet{name = "pirate outfits"} | /obj/item/clothing/head/collectable/pirate | /obj/item/clothing/suit/costume/pirate | /obj/item/clothing/under/costume/pirate | /obj/item/clothing/shoes/jackboots | /obj/item/clothing/head/costume/pirate/bandana | /turf/open/floor/iron/dark/side{dir = 5} | /area/shuttle/ruin/caravan/pirate
+13,10: /obj/machinery/light/small/directional/north | /obj/structure/bed | /obj/item/bedsheet/pirate | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+14,10: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+15,10: /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+1,9: /obj/machinery/power/shuttle_engine/propulsion/burst{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+2,9: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+3,9: /obj/structure/reagent_dispensers/fueltank | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+4,9: /obj/machinery/light/small/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+5,9: /obj/structure/sign/departments/engineering | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+6,9: /obj/structure/table | /obj/item/circular_saw | /obj/item/scalpel{pixel_y = 12} | /obj/item/cautery{pixel_x = 4} | /obj/machinery/light/small/directional/west | /turf/open/floor/iron/white/side{dir = 8} | /area/shuttle/ruin/caravan/pirate
+7,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+8,9: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 1} | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+9,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+10,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 5} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+11,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/medical/glass{name = "Medbay"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+12,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/iron/dark/side{dir = 4} | /area/shuttle/ruin/caravan/pirate
+13,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 10} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+14,9: /obj/structure/table | /obj/machinery/microwave{pixel_y = 5} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+15,9: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+16,9: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+17,9: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+18,9: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+19,9: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+20,9: /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+21,9: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+1,8: /obj/machinery/power/shuttle_engine/propulsion/burst/right{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+2,8: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+3,8: /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 4} | /obj/machinery/space_heater | /obj/effect/turf_decal/stripes/line{dir = 6} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+4,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+5,8: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+6,8: /obj/structure/table | /obj/item/retractor | /obj/item/hemostat | /turf/open/floor/iron/white | /area/shuttle/ruin/caravan/pirate
+7,8: /obj/structure/table/optable | /obj/effect/turf_decal/bot | /turf/open/floor/iron/white | /area/shuttle/ruin/caravan/pirate
+8,8: /obj/structure/table | /obj/item/storage/medkit/brute{pixel_x = 3; pixel_y = 3} | /obj/item/storage/medkit/fire | /obj/machinery/firealarm/directional/south | /turf/open/floor/iron/white | /area/shuttle/ruin/caravan/pirate
+9,8: /obj/machinery/sleeper{dir = 1} | /obj/effect/turf_decal/delivery | /obj/machinery/airalarm/directional/south | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/iron/white | /area/shuttle/ruin/caravan/pirate
+10,8: /obj/structure/closet/crate/freezer/surplus_limbs | /obj/effect/turf_decal/bot | /turf/open/floor/iron/white | /area/shuttle/ruin/caravan/pirate
+11,8: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+12,8: /obj/structure/bed{dir = 4} | /obj/item/bedsheet/pirate{dir = 4} | /obj/machinery/firealarm/directional/west | /turf/open/floor/iron/dark/side{dir = 6} | /area/shuttle/ruin/caravan/pirate
+13,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+14,8: /obj/structure/table | /obj/item/storage/fancy/donut_box{pixel_y = 18} | /obj/item/storage/box/donkpockets{pixel_x = -3; pixel_y = 7} | /obj/item/storage/box/donkpockets{pixel_x = -6} | /obj/item/reagent_containers/cup/glass/bottle/rum{pixel_x = 8; pixel_y = 3} | /obj/structure/sign/poster/contraband/red_rum/directional/east | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+15,8: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+16,8: /obj/structure/table | /obj/item/reagent_containers/cup/glass/bottle/rum{pixel_x = 3; pixel_y = 6} | /obj/item/reagent_containers/cup/glass/bottle/rum | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+17,8: /obj/structure/table | /obj/item/coin/gold | /obj/item/coin/silver | /obj/item/coin/silver | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+18,8: /obj/structure/closet/crate/secure/loot | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+19,8: /obj/structure/rack | /obj/item/storage/toolbox/emergency | /obj/item/weldingtool | /obj/effect/turf_decal/tile/red{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+20,8: /obj/machinery/computer/camera_advanced/shuttle_docker/caravan/pirate | /obj/effect/turf_decal/tile/red/half/contrasted{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+21,8: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+22,8: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+2,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+3,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+4,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/all_access | /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/west | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+5,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+6,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+7,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+8,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+9,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+10,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+11,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+12,7: /obj/machinery/light/small/directional/west | /obj/structure/closet/crate/secure/loot | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 4} | /obj/structure/extinguisher_cabinet{pixel_x = -27} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+13,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+14,7: /obj/item/stack/sheet/mineral/gold{amount = 25} | /obj/item/stack/sheet/mineral/bananium{amount = 5} | /obj/item/stack/sheet/mineral/silver{amount = 25} | /obj/item/stack/sheet/mineral/uranium{amount = 10} | /obj/item/stack/sheet/mineral/diamond{amount = 5} | /obj/structure/closet/crate | /obj/item/coin/silver | /obj/item/coin/silver | /obj/item/coin/silver | /obj/item/coin/gold | /obj/item/coin/gold | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+15,7: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+16,7: /obj/structure/table | /obj/machinery/light/small/directional/west | /obj/item/stack/spacecash/c200 | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+17,7: /obj/structure/chair/office{dir = 8} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+18,7: /obj/machinery/atmospherics/components/unary/vent_pump/on | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+19,7: /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+20,7: /obj/structure/chair/office{dir = 4} | /obj/machinery/turretid{lethal = 1; locked = 0; pixel_y = -30; req_access = null} | /mob/living/basic/trooper/pirate/ranged{environment_smash = 0} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+21,7: /obj/machinery/computer/shuttle/caravan/pirate{dir = 8} | /obj/effect/turf_decal/tile/red/half/contrasted{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+22,7: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+1,6: /obj/machinery/power/shuttle_engine/propulsion/burst/left{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+2,6: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+3,6: /obj/machinery/power/smes/super/full | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+4,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+5,6: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+6,6: /obj/structure/table | /obj/item/storage/box/lethalshot | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+7,6: /obj/structure/table | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /obj/item/ammo_box/a40mm | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+8,6: /obj/structure/tank_dispenser/oxygen | /obj/machinery/firealarm/directional/north | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+9,6: /obj/structure/table | /obj/structure/window/reinforced/spawner/directional/west | /obj/machinery/door/window/left/directional/south{name = "Weapon Storage"} | /obj/item/grenade/smokebomb{pixel_x = -4} | /obj/item/grenade/smokebomb{pixel_x = 2} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+10,6: /obj/structure/table | /obj/machinery/door/window/right/directional/south{name = "Weapon Storage"} | /obj/item/gun/energy/laser/soul | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+11,6: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+12,6: /obj/structure/bed{dir = 4} | /obj/item/bedsheet/pirate{dir = 4} | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+13,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 8} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+14,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+15,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/command{name = "Bridge"} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+16,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+17,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+18,6: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 9} | /obj/machinery/firealarm/directional/south | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+19,6: /obj/structure/table/reinforced | /obj/machinery/recharger | /obj/item/melee/baton | /obj/effect/turf_decal/tile/red | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+20,6: /obj/structure/table/reinforced | /obj/machinery/button/door{id = "caravanpirate_bridge"; name = "Bridge Blast Door Control"; pixel_x = -16} | /obj/effect/turf_decal/tile/red/half/contrasted | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+21,6: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+22,6: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+1,5: /obj/machinery/power/shuttle_engine/propulsion/burst{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+2,5: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+3,5: /obj/machinery/power/terminal{dir = 1} | /obj/structure/closet/crate | /obj/item/stack/sheet/iron/twenty | /obj/item/stack/sheet/glass{amount = 10} | /obj/item/storage/toolbox/mechanical | /obj/item/flashlight{pixel_x = 3; pixel_y = 3} | /obj/item/stack/sheet/mineral/plasma{amount = 20} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+4,5: /obj/machinery/light/small/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+5,5: /obj/structure/sign/departments/engineering | /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+6,5: /obj/machinery/light/small/directional/west | /obj/effect/turf_decal/tile/red/half/contrasted{dir = 8} | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+7,5: /obj/effect/decal/cleanable/dirt | /mob/living/basic/trooper/pirate/ranged{environment_smash = 0} | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+8,5: /obj/machinery/atmospherics/components/unary/vent_pump/on | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+9,5: /mob/living/basic/trooper/pirate/melee{environment_smash = 0} | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+10,5: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 6} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+11,5: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/security{name = "Armory"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+12,5: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/tile/red/half/contrasted{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+13,5: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 9} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+14,5: /obj/structure/rack | /obj/item/storage/bag/money/vault | /mob/living/basic/parrot{faction = list("pirate"); name = "Pegwing"} | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+15,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+16,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+17,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+18,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+19,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+20,5: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+21,5: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+1,4: /obj/machinery/power/shuttle_engine/propulsion/burst/right{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+2,4: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/ruin/caravan/pirate
+3,4: /obj/machinery/power/port_gen/pacman{anchored = 1} | /obj/item/wrench | /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+4,4: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 5} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+5,4: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/engineering{name = "Engineering"} | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+6,4: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/tile/red/anticorner/contrasted{dir = 8} | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+7,4: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/tile/red/half/contrasted | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+8,4: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/effect/turf_decal/tile/red/half/contrasted | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+9,4: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/machinery/button/door/directional/south{id = "caravanpirate_bolt_starboard"; name = "External Bolt Control"; normaldoorcontrol = 1; specialfunctions = 4} | /obj/effect/turf_decal/tile/red/half/contrasted | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+10,4: /obj/machinery/light/small/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 9} | /obj/effect/turf_decal/tile/red/half/contrasted | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+11,4: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+12,4: /obj/structure/closet{name = "pirate outfits"} | /obj/item/clothing/head/collectable/pirate | /obj/item/clothing/suit/costume/pirate | /obj/item/clothing/under/costume/pirate | /obj/item/clothing/shoes/jackboots | /obj/item/clothing/head/costume/pirate/bandana | /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+13,4: /obj/machinery/light/small/directional/south | /obj/structure/bed | /obj/item/bedsheet/pirate | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+14,4: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+15,4: /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+2,3: /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+3,3: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+4,3: /obj/structure/table | /obj/machinery/cell_charger | /obj/item/stack/cable_coil | /obj/item/stock_parts/power_store/cell/high | /obj/effect/turf_decal/bot | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+5,3: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+6,3: /obj/machinery/suit_storage_unit/open | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+7,3: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+8,3: /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/effect/mapping_helpers/airlock/locked | /obj/machinery/door/airlock/external/ruin{id_tag = "caravanpirate_bolt_starboard"} | /turf/open/floor/iron | /area/shuttle/ruin/caravan/pirate
+9,3: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+10,3: /obj/machinery/suit_storage_unit/open | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+11,3: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+12,3: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+13,3: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+14,3: /obj/machinery/porta_turret/syndicate/pod{dir = 6; faction = list("pirate")} | /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+3,2: /obj/machinery/porta_turret/syndicate/pod{dir = 10; faction = list("pirate")} | /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+4,2: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+5,2: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+6,2: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+7,2: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+8,2: /obj/machinery/light/small/directional/west | /obj/structure/sign/warning/vacuum/directional/west | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+9,2: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/shuttle/ruin/caravan/pirate
+10,2: /obj/machinery/door/poddoor{id = "caravanpirate_bridge"} | /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/iron/dark | /area/shuttle/ruin/caravan/pirate
+11,2: /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+7,1: /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate
+8,1: /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/effect/mapping_helpers/airlock/locked | /obj/machinery/door/airlock/external/ruin{id_tag = "caravanpirate_bolt_starboard"} | /turf/open/floor/plating | /area/shuttle/ruin/caravan/pirate
+9,1: /turf/closed/wall/mineral/plastitanium | /area/shuttle/ruin/caravan/pirate

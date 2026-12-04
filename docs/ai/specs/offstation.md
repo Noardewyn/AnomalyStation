@@ -63,3 +63,45 @@ discovered vent) and shakes. Found already live: the survival pod's stasis unit,
 where CentCom loads; its `Dm.Deferred` is a guard for worlds without the level (now class C). Tests: `Offstation/GeyserTests`
 (tg's `unit_tests/geyser.dm` over every type, the pump, the discovery, the ping). No gameplay test: a geyser stands only in
 Lavaland's caves, and the core tests reach every path.
+
+**OS1, the space levels (2026-12-04).** SSmapping's Initialize runs tg's `SKIP_SPACE_LEVELS` block: Meta's config takes tg's
+defaults, so the round makes 7 space ruin levels (`ZTRAITS_SPACE`) and 1 empty level, all crosslinked with the station level; the
+wilderness branch is translated (no map loaded here sets it); the round-start away mission is a guard (`createRandomZlevel`, the
+`ROUNDSTART_AWAY` flag is off). `space_transition.dm` is whole: the transition points, `set_neigbours`, the maze of crosslinked
+levels and the grid of gridlinked ones with the wrap-around, and `setup_map_transitions` setting `destination_x/y/z` on each
+level's edge strip (`TRANSITIONEDGE`), which `transfer_occupant` already carried across. The mirage border is not made (DV999). A station smaller than tg's 255 x 255 world (the port's own maps, the test maps: loaded at the
+world's corner) gets neither the space levels nor the transitions (DV932; found by the review: their floors lay in the strips).
+`datums/ruins/space.dm` has no procs: its 86 templates were live and come in through `preloadRuinTemplates` now that their maps are
+converted (the Maps tool's `SpaceRuins` list: the 86 maps and the DJ station's 13 modules, `maps/RandomRuins/SpaceRuins`); DV635
+now covers only the ice moon. With seed 5 the round seeded 15 space ruins. Measured on Meta, seed 5, Release, the same machine,
+with and without the levels: heap at boot 3,540 MB against 1,939 MB, settled after 4 minutes 3,198 MB against 2,046 MB (about
+145 MB a level, about 2.2 KB a turf); SSmapping's init 30.2 s against 24.0 s, SSatoms' 16.9 s against 14.5 s; the scheduler's
+average tick 1.64 ms against 1.42 ms. The memory is the cost to watch (a space turf is a full object here, where BYOND keeps a
+level of plain space nearly free). Found by the gameplay test and fixed: the flight seam kept advancing a thrown body's old arc after the edge moved it to the
+other level (134 tiles in one tick); `Advance` now stops when its body was let go, and the throw launches again from the new
+spot on its next tick, as tg's thrownthing goes on. Tests: `Offstation/SpaceTransitionTests` (the maze, the grid, the edge crossing),
+`SpaceLevelsGameplayTests` (a player thrown off the station's west edge comes out on the neighbouring level and the client
+follows). Census of the space ruin maps for OS3-OS4: 4,097 types, 99 inert (by `types-index.tsv`):
+the ruins' terminals (`computer/terminal` and its subtypes in 11 ruins), the hollow window spawners (`spawner/structure/
+window/hollow/*`, 6 ruins: their windows are missing until they are live) and the rusted reinforced wall (4 ruins), the
+experimental cloner, the old station's ghost roles, MOD installer and R&D server, the haunted trading post's traps and AI core, the
+meat derelict's puzzle and living floor, the cult pieces of the outlet, the dangerous research's heretic set, the spider
+structures of garbage truck 4, the Cybersun ghost roles and vault door, the posters' directional Donk subtypes.
+
+**OS2, the whiteship and its kin (2026-12-05).** `shuttle_consoles/white_ship.dm`, `misc/spaceship_navigation_beacon.dm`,
+`misc/shuttle_remote.dm` and `misc/special.dm` are whole (the energy cannon, the wabbajack statue and altars, the sleeper's dream,
+the bardrone, the escape shuttle's godmode, the luxury gate, the hammer and sickle), with `admin/fun_balloon.dm` (the sentience,
+emergency shuttle and scatter balloons with the SentienceFunBalloon window; the station crash marker) and the Arena's portals
+(`areas/shuttles.dm:271-330`). `map_template/load_new_z` is translated (the Arena's post_load loads `the_arena.dmm` on a new level).
+The Maps tool converts the eleven white ships the whiteshipdock ruin's dock picks from, the five ruin shuttles the space ruins'
+docks load at round start (without them the cyborg mothership's dock CRASHed at boot), and the rest of the emergency catalogue:
+the Scrapheap Challenge with its ten modular pieces, the Arena with its level, the pod and cramped shuttles (DV188 narrowed; the
+emergency catalogue was also missing from this repository and is checked in now). TgStrings mounts `DJstation.toml` (OS1's DJ
+station ruin could not load its rooms) and `emergency_scrapheap.toml`. Fixed on the way: the deployable component read the
+deployed thing's name through an item cast, so a deployable that unfolds into a machine or structure failed its setup. OS1 never
+ran the Meta core tests; four expected four z-levels or only Lavaland's ruin landmarks and are updated (12 levels; station-level
+mass drivers; Lavaland's landmarks). Tests: `Offstation/WhiteshipAndBalloonTests` (5), `Offstation/ShuttleMiscTests` (19),
+`Offstation/OffstationShuttlesMetaTests` (the templates mounted; the Scrapheap filled in; the Arena's level and both portals).
+Inert on the new maps, for later packages: the caravan and cyborg mothership dockers (`spaceruin_code/`, OS3-OS4), the hostile
+juggernaut, the scrawny tarantula, the abductor posters, the Cas card decks.
+

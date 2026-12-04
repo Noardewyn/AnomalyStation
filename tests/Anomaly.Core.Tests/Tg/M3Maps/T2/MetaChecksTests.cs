@@ -69,8 +69,9 @@ public class MetaChecksTests : IClassFixture<MetaWorldFixture>
         int movablesExpected = 0, movablesFound = 0;
         using (world.Enter())
         {
-            // the station, CentCom (DV239), Lavaland (L1, D304) and tg's first transit level (M10 slice G1)
-            Assert.Equal((dmm.MaxX, dmm.MaxY, dmm.MaxZ + 3), ((int)Dm.world.maxx, (int)Dm.world.maxy, (int)Dm.world.maxz));
+            // the station, CentCom (DV239), Lavaland (L1, D304), the seven space ruin levels and the empty one, and tg's first transit
+            // level (M10 slice G1)
+            Assert.Equal((dmm.MaxX, dmm.MaxY, dmm.MaxZ + 11), ((int)Dm.world.maxx, (int)Dm.world.maxy, (int)Dm.world.maxz));
             for (int y = 1; y <= dmm.MaxY; y++)
             {
                 for (int x = 1; x <= dmm.MaxX; x++)

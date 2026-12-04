@@ -1,0 +1,370 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_tombstone.dmm tg 1d99bd7f
+size 31 15 1
+chunk 32
+default /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape/tombstone
+
+[chunk 1 1 1]
+1,15: /turf/template_noop | /area/template_noop
+2,15: /turf/template_noop | /area/template_noop
+3,15: /turf/template_noop | /area/template_noop
+4,15: /turf/template_noop | /area/template_noop
+11,15: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+12,15: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+14,15: /obj/machinery/door/airlock/grunge{name = "Morgue"} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+16,15: /obj/machinery/door/airlock/grunge{name = "Cemetery"} | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+18,15: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+19,15: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+20,15: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+22,15: /obj/docking_port/mobile/emergency{dir = 2; name = "Tombstone shuttle"} | /obj/machinery/door/airlock/grunge{name = "Cemetery"} | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+24,15: /obj/machinery/door/airlock/grunge{name = "Crematorium"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/tombstone
+29,15: /turf/template_noop | /area/template_noop
+30,15: /turf/template_noop | /area/template_noop
+31,15: /turf/template_noop | /area/template_noop
+1,14: /turf/template_noop | /area/template_noop
+2,14: /turf/template_noop | /area/template_noop
+3,14: /turf/template_noop | /area/template_noop
+4,14: /turf/template_noop | /area/template_noop
+6,14: /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/cobweb | /obj/structure/closet/l3closet | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+7,14: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+8,14: /obj/machinery/door/airlock/maintenance_hatch | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+9,14: /obj/effect/turf_decal/siding/thinplating/dark | /obj/structure/sign/departments/maint/directional/north | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+10,14: /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+11,14: /obj/effect/turf_decal/siding/thinplating/dark/corner{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,14: /obj/effect/turf_decal/siding/thinplating/dark/corner | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,14: /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+14,14: /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+16,14: /obj/item/flashlight/flare/torch | /obj/effect/turf_decal/weather/dirt{dir = 9} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,14: /obj/item/kirbyplants/random | /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,14: /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+19,14: /obj/item/clothing/head/helmet/skull | /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+20,14: /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+21,14: /obj/item/kirbyplants/random | /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,14: /obj/item/flashlight/flare/torch | /obj/effect/turf_decal/weather/dirt{dir = 5} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+24,14: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+25,14: /obj/structure/bodycontainer/crematorium{id = "graveyard_shuttle_crematorium"} | /obj/structure/sign/warning/hot_temp/directional/north | /turf/open/floor/iron/dark/smooth_large | /area/shuttle/escape/brig
+26,14: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/machinery/button/crematorium{id = "graveyard_shuttle_crematorium"; dir = 4; pixel_y = 25} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+27,14: /obj/structure/kitchenspike | /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+29,14: /turf/template_noop | /area/template_noop
+30,14: /turf/template_noop | /area/template_noop
+31,14: /turf/template_noop | /area/template_noop
+1,13: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+2,13: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+7,13: /obj/effect/spawner/random/trash/garbage{spawn_scatter_radius = 1; spawn_loot_count = 2; spawn_loot_chance = 50} | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+9,13: /obj/effect/turf_decal/trimline/neutral/warning{dir = 1} | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+10,13: /obj/effect/turf_decal/trimline/neutral/warning{dir = 5} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+11,13: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,13: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,13: /obj/effect/turf_decal/trimline/neutral/warning{dir = 9} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+14,13: /obj/effect/turf_decal/trimline/neutral/warning{dir = 1} | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"; dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+16,13: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,13: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,13: /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+19,13: /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+20,13: /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+21,13: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,13: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+23,13: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+24,13: /obj/effect/turf_decal/stripes/corner{dir = 4} | /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+25,13: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/siding/thinplating/dark/corner{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+26,13: /obj/effect/turf_decal/siding/thinplating/dark/corner | /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+27,13: /obj/structure/kitchenspike | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/siding/thinplating/dark | /obj/machinery/light/small/dim/directional/east | /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+29,13: /turf/template_noop | /area/template_noop
+30,13: /turf/template_noop | /area/template_noop
+31,13: /turf/template_noop | /area/template_noop
+1,12: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+2,12: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+4,12: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+5,12: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+6,12: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+7,12: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+9,12: /obj/machinery/light/small/dim/directional/west | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"} | /obj/structure/sign/clock/directional/west | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+10,12: /obj/effect/turf_decal/trimline/neutral/warning{dir = 4} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+11,12: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,12: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,12: /obj/effect/turf_decal/trimline/neutral/warning{dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+14,12: /obj/machinery/light/small/dim/directional/east | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"; dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+15,12: /obj/structure/extinguisher_cabinet | /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape/tombstone
+16,12: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,12: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,12: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+19,12: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+20,12: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+21,12: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,12: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+23,12: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+24,12: /obj/effect/turf_decal/trimline/dark_red/warning{dir = 5} | /obj/structure/closet/crate/coffin | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/brig
+25,12: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+26,12: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+27,12: /obj/structure/closet/crate/coffin | /obj/effect/turf_decal/trimline/dark_red/warning{dir = 9} | /obj/item/radio/intercom/directional/east | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/brig
+29,12: /turf/template_noop | /area/template_noop
+30,12: /turf/template_noop | /area/template_noop
+31,12: /turf/template_noop | /area/template_noop
+1,11: /turf/template_noop | /area/template_noop
+2,11: /obj/effect/spawner/random/trash/graffiti{spawn_loot_chance = 50} | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+4,11: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+9,11: /obj/effect/turf_decal/trimline/neutral/warning | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+10,11: /obj/effect/turf_decal/trimline/neutral/warning{dir = 6} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+11,11: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,11: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,11: /obj/effect/turf_decal/trimline/neutral/warning{dir = 10} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+14,11: /obj/effect/turf_decal/trimline/neutral/warning | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"; dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+16,11: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,11: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,11: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+19,11: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+20,11: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+21,11: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,11: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+24,11: /obj/effect/turf_decal/trimline/dark_red/warning{dir = 6} | /obj/structure/closet/crate/coffin | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/brig
+25,11: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+26,11: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+27,11: /obj/effect/turf_decal/trimline/dark_red/warning{dir = 10} | /obj/structure/closet/crate/coffin | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/brig
+29,11: /turf/template_noop | /area/template_noop
+30,11: /turf/template_noop | /area/template_noop
+31,11: /turf/template_noop | /area/template_noop
+1,10: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+2,10: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+4,10: /obj/effect/spawner/random/trash/graffiti{spawn_loot_chance = 50} | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+6,10: /obj/machinery/smartfridge/organ | /turf/open/floor/iron/dark/smooth_half | /area/shuttle/escape/tombstone
+7,10: /obj/machinery/vending/wardrobe/coroner_wardrobe | /turf/open/floor/iron/dark/smooth_half | /area/shuttle/escape/tombstone
+9,10: /obj/structure/table | /obj/item/storage/box/gloves | /obj/item/reagent_containers/spray/cleaner | /obj/effect/turf_decal/siding/thinplating/dark | /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+10,10: /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+11,10: /obj/effect/turf_decal/siding/thinplating/dark/corner{dir = 1} | /obj/effect/turf_decal/siding/thinplating/dark/corner{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,10: /obj/effect/turf_decal/siding/thinplating/dark/corner{dir = 4} | /obj/effect/turf_decal/siding/thinplating/dark/corner | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,10: /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+14,10: /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+15,10: /obj/machinery/door/airlock/grunge{name = "Morgue"} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+16,10: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,10: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,10: /obj/effect/turf_decal/weather/dirt{dir = 1} | /obj/effect/turf_decal/weather/dirt | /obj/item/flashlight/flare/torch | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+19,10: /obj/effect/turf_decal/weather/dirt{dir = 1} | /obj/effect/turf_decal/weather/dirt | /obj/item/storage/fancy/candle_box | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+20,10: /obj/effect/turf_decal/weather/dirt{dir = 1} | /obj/effect/turf_decal/weather/dirt | /obj/item/flashlight/flare/torch | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+21,10: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,10: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+24,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+25,10: /obj/machinery/door/airlock/grunge{name = "Crematorium"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/tombstone
+26,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+30,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+31,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+1,9: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+2,9: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+4,9: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+6,9: /obj/effect/turf_decal/tile/dark_green/anticorner{dir = 1} | /obj/structure/sign/poster/official/cleanliness/directional/west | /turf/open/floor/iron/freezer/corner | /area/shuttle/escape/tombstone
+7,9: /obj/effect/turf_decal/tile/dark_green/half{dir = 1} | /turf/open/floor/iron/freezer/edge{dir = 1} | /area/shuttle/escape/tombstone
+8,9: /obj/structure/mirror/directional/north | /obj/structure/sink/directional/south | /obj/effect/turf_decal/tile/dark_green/half{dir = 1} | /turf/open/floor/iron/freezer/edge{dir = 1} | /area/shuttle/escape/tombstone
+9,9: /obj/effect/turf_decal/tile/dark_green/half{dir = 1} | /turf/open/floor/iron/freezer/edge{dir = 1} | /area/shuttle/escape/tombstone
+10,9: /obj/effect/turf_decal/tile/dark_green/anticorner{dir = 4} | /turf/open/floor/iron/freezer/corner{dir = 8} | /area/shuttle/escape/tombstone
+11,9: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,9: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,9: /obj/effect/turf_decal/trimline/neutral/warning{dir = 9} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+14,9: /obj/effect/turf_decal/trimline/neutral/warning{dir = 1} | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"; dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+16,9: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,9: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,9: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+19,9: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+20,9: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+21,9: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,9: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+23,9: /obj/effect/turf_decal/weather/dirt{dir = 1} | /obj/structure/sign/poster/contraband/random/directional/north | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+24,9: /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+25,9: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+26,9: /obj/item/kirbyplants/random | /obj/effect/turf_decal/weather/dirt{dir = 5} | /obj/item/radio/intercom/directional/east | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+28,9: /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+29,9: /obj/effect/turf_decal/siding/dark_blue{dir = 4} | /obj/item/radio/intercom/directional/north | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+30,9: /obj/structure/bodycontainer/morgue/beeper_off{dir = 8} | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+31,9: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+1,8: /turf/template_noop | /area/template_noop
+2,8: /obj/effect/spawner/random/trash/hobo_squat{spawn_loot_chance = 50} | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+4,8: /mob/living/basic/spider/maintenance | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+5,8: /obj/machinery/status_display/evac | /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape/tombstone
+6,8: /obj/effect/turf_decal/tile/dark_green/half{dir = 8} | /obj/machinery/light/small/dim/directional/west | /turf/open/floor/iron/freezer/edge{dir = 8} | /area/shuttle/escape/tombstone
+7,8: /obj/structure/table/reinforced | /obj/effect/spawner/surgery_tray/full/morgue | /turf/open/floor/iron/freezer | /area/shuttle/escape/tombstone
+8,8: /obj/structure/table/optable | /turf/open/floor/iron/freezer | /area/shuttle/escape/tombstone
+9,8: /obj/machinery/computer/operating{dir = 8} | /turf/open/floor/iron/freezer | /area/shuttle/escape/tombstone
+10,8: /obj/effect/turf_decal/tile/dark_green/half{dir = 4} | /turf/open/floor/iron/freezer/edge{dir = 4} | /area/shuttle/escape/tombstone
+11,8: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,8: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /mob/living/basic/mouse | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,8: /obj/effect/turf_decal/trimline/neutral/warning{dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+14,8: /obj/machinery/light/small/dim/directional/east | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"; dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+15,8: /obj/machinery/status_display/evac | /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape/tombstone
+16,8: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,8: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,8: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+19,8: /obj/machinery/status_display/evac | /turf/closed/wall/mineral/titanium | /area/shuttle/escape/tombstone
+20,8: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+21,8: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,8: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+23,8: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+24,8: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+25,8: /obj/item/flashlight/flare/torch | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+26,8: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+27,8: /obj/machinery/door/airlock/grunge{name = "Secure Morgue"} | /obj/effect/mapping_helpers/airlock/access/all/command/general | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+28,8: /obj/effect/spawner/costume/plaguedoctor | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+29,8: /obj/effect/turf_decal/siding/dark_blue{dir = 4} | /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+30,8: /obj/machinery/computer/emergency_shuttle{dir = 8} | /obj/machinery/light/small/dim/directional/east | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+31,8: /obj/machinery/status_display/evac | /turf/closed/wall/mineral/plastitanium | /area/shuttle/escape/tombstone
+1,7: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+2,7: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+4,7: /obj/effect/spawner/random/trash/garbage{spawn_scatter_radius = 1; spawn_loot_count = 2; spawn_loot_chance = 50} | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+6,7: /obj/effect/turf_decal/tile/dark_green/anticorner{dir = 8} | /obj/structure/sign/poster/official/cleanliness/directional/west | /turf/open/floor/iron/freezer/corner{dir = 4} | /area/shuttle/escape/tombstone
+7,7: /obj/effect/turf_decal/tile/dark_green/half | /turf/open/floor/iron/freezer/edge | /area/shuttle/escape/tombstone
+8,7: /obj/item/radio/intercom/directional/south | /obj/effect/turf_decal/tile/dark_green/half | /turf/open/floor/iron/freezer/edge | /area/shuttle/escape/tombstone
+9,7: /obj/effect/turf_decal/tile/dark_green/half | /turf/open/floor/iron/freezer/edge | /area/shuttle/escape/tombstone
+10,7: /obj/effect/turf_decal/tile/dark_green/anticorner | /turf/open/floor/iron/freezer/corner{dir = 1} | /area/shuttle/escape/tombstone
+11,7: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,7: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,7: /obj/effect/turf_decal/trimline/neutral/warning{dir = 10} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+14,7: /obj/effect/turf_decal/trimline/neutral/warning | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"; dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+16,7: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,7: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,7: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+19,7: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+20,7: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+21,7: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,7: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+23,7: /obj/effect/turf_decal/weather/dirt | /obj/structure/sign/poster/contraband/random/directional/south | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+24,7: /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+25,7: /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+26,7: /obj/item/kirbyplants/random | /obj/effect/turf_decal/weather/dirt{dir = 6} | /obj/structure/extinguisher_cabinet/directional/east | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+28,7: /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+29,7: /obj/effect/turf_decal/siding/dark_blue{dir = 4} | /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+30,7: /obj/structure/bodycontainer/morgue/beeper_off{dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+31,7: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+1,6: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+2,6: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+4,6: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+6,6: /obj/machinery/door/airlock/maintenance_hatch | /turf/open/floor/iron/freezer | /area/shuttle/escape/tombstone
+9,6: /obj/structure/rack | /obj/item/storage/box/bodybags{pixel_x = 3; pixel_y = 3} | /obj/item/storage/box/bodybags | /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+10,6: /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+11,6: /obj/effect/turf_decal/siding/thinplating/dark/corner{dir = 1} | /obj/effect/turf_decal/siding/thinplating/dark/corner{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,6: /obj/effect/turf_decal/siding/thinplating/dark/corner{dir = 4} | /obj/effect/turf_decal/siding/thinplating/dark/corner | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,6: /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+14,6: /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /obj/effect/turf_decal/siding/thinplating/dark | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+15,6: /obj/machinery/door/airlock/grunge{name = "Morgue"} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+16,6: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,6: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,6: /obj/effect/turf_decal/weather/dirt | /obj/effect/turf_decal/weather/dirt{dir = 1} | /obj/item/flashlight/flare/torch | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+19,6: /obj/effect/turf_decal/weather/dirt | /obj/effect/turf_decal/weather/dirt{dir = 1} | /obj/item/storage/fancy/candle_box | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+20,6: /obj/effect/turf_decal/weather/dirt | /obj/effect/turf_decal/weather/dirt{dir = 1} | /obj/item/flashlight/flare/torch | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+21,6: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,6: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+30,6: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+31,6: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+1,5: /turf/template_noop | /area/template_noop
+2,5: /obj/effect/spawner/random/trash/garbage{spawn_scatter_radius = 1; spawn_loot_count = 2; spawn_loot_chance = 50} | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+4,5: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+5,5: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+6,5: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+7,5: /obj/effect/spawner/random/trash/garbage{spawn_scatter_radius = 1; spawn_loot_count = 2; spawn_loot_chance = 50} | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+9,5: /obj/effect/turf_decal/trimline/neutral/warning{dir = 1} | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+10,5: /obj/effect/turf_decal/trimline/neutral/warning{dir = 5} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+11,5: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,5: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,5: /obj/effect/turf_decal/trimline/neutral/warning{dir = 9} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+14,5: /obj/effect/turf_decal/trimline/neutral/warning{dir = 1} | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"; dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+16,5: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,5: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,5: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+19,5: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+20,5: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+21,5: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,5: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+24,5: /obj/structure/closet/crate/grave/fresh | /obj/structure/sign/painting/library{pixel_y = 33; dir = 1} | /obj/effect/spawner/random/exotic/grave | /obj/effect/decal/cleanable/cobweb | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+25,5: /obj/structure/closet/crate/grave/fresh | /obj/structure/sign/painting/library{pixel_y = 33; dir = 1} | /obj/effect/spawner/random/exotic/grave | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+26,5: /obj/effect/turf_decal/weather/dirt{dir = 8} | /obj/effect/turf_decal/weather/dirt{dir = 4} | /obj/item/shovel | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+27,5: /obj/structure/closet/crate/grave/filled | /obj/effect/spawner/random/exotic/grave | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+29,5: /turf/template_noop | /area/template_noop
+30,5: /turf/template_noop | /area/template_noop
+31,5: /turf/template_noop | /area/template_noop
+1,4: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+2,4: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+4,4: /obj/machinery/portable_atmospherics/canister/miasma | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/cobweb | /obj/structure/sign/warning/biohazard/directional/south | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+7,4: /obj/machinery/door/airlock/maintenance_hatch | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+9,4: /obj/machinery/light/small/dim/directional/west | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+10,4: /obj/effect/turf_decal/trimline/neutral/warning{dir = 4} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+11,4: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,4: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,4: /obj/effect/turf_decal/trimline/neutral/warning{dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+14,4: /obj/machinery/light/small/dim/directional/east | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"; dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+16,4: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,4: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,4: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+19,4: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+20,4: /obj/structure/closet/crate/coffin | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+21,4: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,4: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+23,4: /obj/structure/mineral_door{name = "Crypt"} | /obj/structure/barricade/wooden/crude | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+24,4: /obj/effect/turf_decal/weather/dirt{dir = 1} | /obj/item/bouquet/sunflower{pixel_y = 44} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+25,4: /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+26,4: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+27,4: /obj/structure/closet/crate/grave/fresh | /obj/structure/sign/painting/library{pixel_x = 32} | /obj/effect/spawner/random/exotic/grave | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+29,4: /turf/template_noop | /area/template_noop
+30,4: /turf/template_noop | /area/template_noop
+31,4: /turf/template_noop | /area/template_noop
+1,3: /obj/machinery/power/shuttle_engine/propulsion{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+2,3: /obj/machinery/power/shuttle_engine/heater{dir = 8} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating/airless | /area/shuttle/escape/tombstone
+6,3: /obj/machinery/suit_storage_unit/standard_unit | /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/cobweb | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+7,3: /turf/open/floor/plating | /area/shuttle/escape/tombstone
+9,3: /obj/effect/turf_decal/trimline/neutral/warning | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+10,3: /obj/effect/turf_decal/trimline/neutral/warning{dir = 6} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+11,3: /obj/effect/turf_decal/siding/thinplating/dark{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,3: /obj/effect/turf_decal/siding/thinplating/dark{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,3: /obj/effect/turf_decal/trimline/neutral/warning{dir = 10} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+14,3: /obj/effect/turf_decal/trimline/neutral/warning | /obj/structure/bodycontainer/morgue/beeper_off{name = "morgue"; dir = 8} | /turf/open/floor/iron/dark/textured_half | /area/shuttle/escape/tombstone
+16,3: /obj/effect/turf_decal/weather/dirt{dir = 8} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,3: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,3: /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+19,3: /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+20,3: /obj/effect/turf_decal/weather/dirt{dir = 1} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+21,3: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,3: /obj/effect/turf_decal/weather/dirt{dir = 4} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+24,3: /obj/structure/table/wood | /obj/item/shovel | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+25,3: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+26,3: /obj/effect/turf_decal/weather/dirt{dir = 4} | /obj/item/flashlight/lantern | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+27,3: /obj/structure/closet/crate/grave/filled | /obj/structure/sign/painting/library{pixel_x = 32} | /obj/effect/spawner/random/exotic/grave | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+29,3: /turf/template_noop | /area/template_noop
+30,3: /turf/template_noop | /area/template_noop
+31,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+3,2: /turf/template_noop | /area/template_noop
+4,2: /turf/template_noop | /area/template_noop
+5,2: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 4} | /turf/open/floor/catwalk_floor | /area/shuttle/escape/tombstone
+6,2: /obj/machinery/light/small/directional/south | /obj/structure/sign/warning/vacuum/directional/south | /turf/open/floor/catwalk_floor | /area/shuttle/escape/tombstone
+7,2: /turf/open/floor/catwalk_floor | /area/shuttle/escape/tombstone
+8,2: /obj/machinery/door/airlock/external | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 8} | /turf/open/floor/catwalk_floor | /area/shuttle/escape/tombstone
+9,2: /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+10,2: /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+11,2: /obj/effect/turf_decal/siding/thinplating/dark/corner{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+12,2: /obj/effect/turf_decal/siding/thinplating/dark/corner{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+13,2: /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+14,2: /obj/effect/turf_decal/siding/thinplating/dark{dir = 1} | /obj/structure/tank_holder/extinguisher | /turf/open/floor/iron/dark | /area/shuttle/escape/tombstone
+16,2: /obj/item/flashlight/flare/torch | /obj/effect/turf_decal/weather/dirt{dir = 10} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+17,2: /obj/item/kirbyplants/random | /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+18,2: /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+19,2: /obj/effect/turf_decal/weather/dirt | /obj/effect/decal/remains/human/smokey/maintenance | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+20,2: /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+21,2: /obj/item/kirbyplants/random | /obj/effect/turf_decal/weather/dirt | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+22,2: /obj/item/flashlight/flare/torch | /obj/effect/turf_decal/weather/dirt{dir = 6} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+24,2: /obj/item/statuebust | /obj/structure/table/wood | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+25,2: /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+26,2: /obj/effect/turf_decal/weather/dirt{dir = 4} | /obj/item/bouquet/poppy{pixel_x = 19} | /turf/open/misc/asteroid/basalt/wasteland/station | /area/shuttle/escape/tombstone
+27,2: /obj/structure/closet/crate/grave/filled | /obj/effect/spawner/random/exotic/grave | /turf/open/misc/dirt/station | /area/shuttle/escape/tombstone
+29,2: /turf/template_noop | /area/template_noop
+30,2: /turf/template_noop | /area/template_noop
+31,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/template_noop | /area/template_noop
+11,1: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+12,1: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+18,1: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+19,1: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+20,1: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+25,1: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+26,1: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/shuttle/escape/tombstone
+29,1: /turf/template_noop | /area/template_noop
+30,1: /turf/template_noop | /area/template_noop
+31,1: /turf/template_noop | /area/template_noop

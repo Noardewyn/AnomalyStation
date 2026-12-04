@@ -3650,9 +3650,9 @@ proc	/datum/controller/subsystem/mapping	_lazy_load_template	code/controllers/su
 proc	/datum/controller/subsystem/mapping	is_planetary	code/controllers/subsystem/mapping.dm:896		yes	full	proc root
 proc	/datum/controller/subsystem/mapping	load_all_away_missions	code/controllers/subsystem/mapping.dm:901	map_directory	yes	skeleton	proc root
 proc	/datum/controller/subsystem/mapping	validate_z_level_loading	code/controllers/subsystem/mapping.dm:958	checkable_levels	yes	skeleton	proc root
-proc	/datum/controller/subsystem/mapping	setup_map_transitions	code/modules/mapping/space_management/space_transition.dm:60		no	-	proc root
-proc	/datum/controller/subsystem/mapping	set_cross_linkages	code/modules/mapping/space_management/space_transition.dm:151	transition_levels	no	-	proc root
-proc	/datum/controller/subsystem/mapping	set_grid_linkages	code/modules/mapping/space_management/space_transition.dm:185	transition_levels	no	-	proc root
+proc	/datum/controller/subsystem/mapping	setup_map_transitions	code/modules/mapping/space_management/space_transition.dm:60		yes	full	proc root
+proc	/datum/controller/subsystem/mapping	set_cross_linkages	code/modules/mapping/space_management/space_transition.dm:151	transition_levels	yes	full	proc root
+proc	/datum/controller/subsystem/mapping	set_grid_linkages	code/modules/mapping/space_management/space_transition.dm:185	transition_levels	yes	full	proc root
 proc	/datum/controller/subsystem/mapping	level_trait	code/modules/mapping/space_management/traits.dm:2	z,trait	yes	full	proc root
 proc	/datum/controller/subsystem/mapping	level_has_any_trait	code/modules/mapping/space_management/traits.dm:19	z,traits	yes	full	proc root
 proc	/datum/controller/subsystem/mapping	level_has_all_traits	code/modules/mapping/space_management/traits.dm:26	z,traits	yes	full	proc root
@@ -11608,7 +11608,7 @@ type	/datum/map_template	/datum	code/modules/mapping/map_template.dm:2	base	datu
 proc	/datum/map_template	New	code/modules/mapping/map_template.dm:31	path,rename,cache	yes	full	proc
 proc	/datum/map_template	preload_size	code/modules/mapping/map_template.dm:42	path,cache	yes	full	proc root
 proc	/datum/map_template	initTemplateBounds	code/modules/mapping/map_template.dm:52	bounds	yes	full	proc root
-proc	/datum/map_template	load_new_z	code/modules/mapping/map_template.dm:109	secret	yes	skeleton	proc root
+proc	/datum/map_template	load_new_z	code/modules/mapping/map_template.dm:109	secret	yes	full	proc root
 proc	/datum/map_template	load	code/modules/mapping/map_template.dm:135	T,centered	yes	full	proc root
 proc	/datum/map_template	generate_ceiling	code/modules/mapping/map_template.dm:191	affected_turfs	yes	full	proc root
 proc	/datum/map_template	post_load	code/modules/mapping/map_template.dm:198		yes	full	proc root
@@ -45681,10 +45681,10 @@ proc	/datum/map_report	Topic	code/modules/mapping/verify.dm:54	href,href_list	no
 type	/datum/space_level	/datum	code/modules/mapping/space_management/space_level.dm:2	live	datum_space_level	1	0
 proc	/datum/space_level	New	code/modules/mapping/space_management/space_level.dm:10	new_z,new_name,new_traits	yes	full	proc
 proc	/datum/space_level	set_linkage	code/modules/mapping/space_management/space_transition.dm:1	new_linkage	yes	full	proc root
-proc	/datum/space_level	set_neigbours	code/modules/mapping/space_management/space_transition.dm:8	L	yes	deferred	proc root
-type	/datum/space_transition_point	/datum	code/modules/mapping/space_management/space_transition.dm:27	inert	datum_space_transition_point	0	0
-proc	/datum/space_transition_point	New	code/modules/mapping/space_management/space_transition.dm:32	nx,ny,grid	no	-	proc
-proc	/datum/space_transition_point	set_neigbours	code/modules/mapping/space_management/space_transition.dm:48	grid,size	no	-	proc root
+proc	/datum/space_level	set_neigbours	code/modules/mapping/space_management/space_transition.dm:8	L	yes	full	proc root
+type	/datum/space_transition_point	/datum	code/modules/mapping/space_management/space_transition.dm:27	live	datum_space_transition_point	1	0
+proc	/datum/space_transition_point	New	code/modules/mapping/space_management/space_transition.dm:32	nx,ny,grid	yes	full	proc
+proc	/datum/space_transition_point	set_neigbours	code/modules/mapping/space_management/space_transition.dm:48	grid,size	yes	full	proc root
 type	/datum/meteor_mode_controller	/datum	code/modules/meteors/meteor_mode_controller.dm:7	live	datum_meteor_mode_controller	1	0
 proc	/datum/meteor_mode_controller	start_meteor	code/modules/meteors/meteor_mode_controller.dm:11		yes	full	proc root
 proc	/datum/meteor_mode_controller	process	code/modules/meteors/meteor_mode_controller.dm:14	seconds_per_tick	yes	full	proc
@@ -53634,8 +53634,8 @@ proc	/mob/living/basic/drone/syndrone	Initialize	code/modules/mob/living/basic/d
 type	/mob/living/basic/drone/syndrone/badass	/mob/living/basic/drone/syndrone	code/modules/mob/living/basic/drone/extra_drone_types.dm:56	live	mob_living_basic_drone_syndrone_badass	1	0
 proc	/mob/living/basic/drone/syndrone/badass	Initialize	code/modules/mob/living/basic/drone/extra_drone_types.dm:60	mapload	yes	full	proc
 type	/mob/living/basic/drone/snowflake	/mob/living/basic/drone	code/modules/mob/living/basic/drone/extra_drone_types.dm:74	live	mob_living_basic_drone_snowflake	0	0
-type	/mob/living/basic/drone/snowflake/bardrone	/mob/living/basic/drone/snowflake	code/modules/shuttle/misc/special.dm:155	inert	mob_living_basic_drone_snowflake_bardrone	0	0
-proc	/mob/living/basic/drone/snowflake/bardrone	Initialize	code/modules/shuttle/misc/special.dm:166	mapload	no	-	proc
+type	/mob/living/basic/drone/snowflake/bardrone	/mob/living/basic/drone/snowflake	code/modules/shuttle/misc/special.dm:155	live	mob_living_basic_drone_snowflake_bardrone	1	0
+proc	/mob/living/basic/drone/snowflake/bardrone	Initialize	code/modules/shuttle/misc/special.dm:166	mapload	yes	full	proc
 type	/mob/living/basic/drone/polymorphed	/mob/living/basic/drone	code/modules/mob/living/basic/drone/extra_drone_types.dm:86	live	mob_living_basic_drone_polymorphed	1	0
 proc	/mob/living/basic/drone/polymorphed	Initialize	code/modules/mob/living/basic/drone/extra_drone_types.dm:91	mapload	yes	full	proc
 type	/mob/living/basic/drone/classic	/mob/living/basic/drone	code/modules/mob/living/basic/drone/extra_drone_types.dm:106	live	mob_living_basic_drone_classic	0	0
@@ -83477,18 +83477,18 @@ type	/obj/item/biopsy_tool/organ	/obj/item/biopsy_tool	code/modules/research/xen
 type	/obj/item/swab	/obj/item	code/modules/research/xenobiology/vatgrowing/swab.dm:3	live	obj_item_swab	1	0
 proc	/obj/item/swab	Initialize	code/modules/research/xenobiology/vatgrowing/swab.dm:11	mapload	yes	full	proc
 proc	/obj/item/swab	update_swab_icon	code/modules/research/xenobiology/vatgrowing/swab.dm:15	overlays,swabbed_items	yes	full	proc root
-type	/obj/item/shuttle_remote	/obj/item	code/modules/shuttle/misc/shuttle_remote.dm:2	inert	obj_item_shuttle_remote	0	0
-proc	/obj/item/shuttle_remote	add_context	code/modules/shuttle/misc/shuttle_remote.dm:19	source,context,held_item,user	no	-	proc
-proc	/obj/item/shuttle_remote	examine	code/modules/shuttle/misc/shuttle_remote.dm:26	user	no	-	proc
-proc	/obj/item/shuttle_remote	Initialize	code/modules/shuttle/misc/shuttle_remote.dm:32	mapload	no	-	proc
-proc	/obj/item/shuttle_remote	interact_with_atom	code/modules/shuttle/misc/shuttle_remote.dm:42	interacting_with,user,modifiers	no	-	proc
-proc	/obj/item/shuttle_remote	attack_self	code/modules/shuttle/misc/shuttle_remote.dm:60	user	no	-	proc
-proc	/obj/item/shuttle_remote	click_alt_secondary	code/modules/shuttle/misc/shuttle_remote.dm:99	user	no	-	proc
-proc	/obj/item/shuttle_remote	can_use	code/modules/shuttle/misc/shuttle_remote.dm:124	user	no	-	proc root
-proc	/obj/item/shuttle_remote	transit_shuttle	code/modules/shuttle/misc/shuttle_remote.dm:148	user,destination	no	-	proc root
-type	/obj/item/folded_navigation_gigabeacon	/obj/item	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:97	inert	obj_item_folded_navigation_gigabeacon	0	0
-proc	/obj/item/folded_navigation_gigabeacon	Initialize	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:103	mapload	no	-	proc
-proc	/obj/item/folded_navigation_gigabeacon	examine	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:107		no	-	proc
+type	/obj/item/shuttle_remote	/obj/item	code/modules/shuttle/misc/shuttle_remote.dm:2	live	obj_item_shuttle_remote	1	0
+proc	/obj/item/shuttle_remote	add_context	code/modules/shuttle/misc/shuttle_remote.dm:19	source,context,held_item,user	yes	full	proc
+proc	/obj/item/shuttle_remote	examine	code/modules/shuttle/misc/shuttle_remote.dm:26	user	yes	full	proc
+proc	/obj/item/shuttle_remote	Initialize	code/modules/shuttle/misc/shuttle_remote.dm:32	mapload	yes	full	proc
+proc	/obj/item/shuttle_remote	interact_with_atom	code/modules/shuttle/misc/shuttle_remote.dm:42	interacting_with,user,modifiers	yes	full	proc
+proc	/obj/item/shuttle_remote	attack_self	code/modules/shuttle/misc/shuttle_remote.dm:60	user	yes	full	proc
+proc	/obj/item/shuttle_remote	click_alt_secondary	code/modules/shuttle/misc/shuttle_remote.dm:99	user	yes	full	proc
+proc	/obj/item/shuttle_remote	can_use	code/modules/shuttle/misc/shuttle_remote.dm:124	user	yes	full	proc root
+proc	/obj/item/shuttle_remote	transit_shuttle	code/modules/shuttle/misc/shuttle_remote.dm:148	user,destination	yes	full	proc root
+type	/obj/item/folded_navigation_gigabeacon	/obj/item	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:97	live	obj_item_folded_navigation_gigabeacon	1	0
+proc	/obj/item/folded_navigation_gigabeacon	Initialize	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:103	mapload	yes	full	proc
+proc	/obj/item/folded_navigation_gigabeacon	examine	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:107		yes	full	proc
 type	/obj/item/shuttle_blueprints	/obj/item	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:123	inert	obj_item_shuttle_blueprints	0	0
 proc	/obj/item/shuttle_blueprints	Initialize	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:148	mapload	no	-	proc
 proc	/obj/item/shuttle_blueprints	Destroy	code/modules/shuttle/mobile_port/variants/custom/blueprints.dm:153	force	no	-	proc
@@ -85175,15 +85175,15 @@ type	/obj/machinery/power/emitter/prototype	/obj/machinery/power/emitter	code/mo
 proc	/obj/machinery/power/emitter/prototype	unbuckle_mob	code/modules/power/singularity/emitter.dm:478	buckled_mob,force,can_fall	yes	full	proc
 proc	/obj/machinery/power/emitter/prototype	user_buckle_mob	code/modules/power/singularity/emitter.dm:492	buckled_mob,user,check_loc	yes	full	proc
 type	/obj/machinery/power/emitter/ctf	/obj/machinery/power/emitter	code/modules/power/singularity/emitter.dm:629	live	obj_machinery_power_emitter_ctf	0	0
-type	/obj/machinery/power/emitter/energycannon	/obj/machinery/power/emitter	code/modules/shuttle/misc/special.dm:7	inert	obj_machinery_power_emitter_energycannon	0	0
-proc	/obj/machinery/power/emitter/energycannon	RefreshParts	code/modules/shuttle/misc/special.dm:22		no	-	proc
-type	/obj/machinery/power/emitter/energycannon/magical	/obj/machinery/power/emitter/energycannon	code/modules/shuttle/misc/special.dm:27	inert	obj_machinery_power_emitter_energycannon_magical	0	0
-proc	/obj/machinery/power/emitter/energycannon/magical	Initialize	code/modules/shuttle/misc/special.dm:39	mapload	no	-	proc
-proc	/obj/machinery/power/emitter/energycannon/magical	update_icon_state	code/modules/shuttle/misc/special.dm:45		no	-	proc
-proc	/obj/machinery/power/emitter/energycannon/magical	process_early	code/modules/shuttle/misc/special.dm:49	seconds_per_tick	no	-	proc
-proc	/obj/machinery/power/emitter/energycannon/magical	item_interaction	code/modules/shuttle/misc/special.dm:63	user,tool,modifiers	no	-	proc
-proc	/obj/machinery/power/emitter/energycannon/magical	ex_act	code/modules/shuttle/misc/special.dm:66	severity	no	-	proc
-proc	/obj/machinery/power/emitter/energycannon/magical	emag_act	code/modules/shuttle/misc/special.dm:69	user,emag_card	no	-	proc
+type	/obj/machinery/power/emitter/energycannon	/obj/machinery/power/emitter	code/modules/shuttle/misc/special.dm:7	live	obj_machinery_power_emitter_energycannon	1	0
+proc	/obj/machinery/power/emitter/energycannon	RefreshParts	code/modules/shuttle/misc/special.dm:22		yes	full	proc
+type	/obj/machinery/power/emitter/energycannon/magical	/obj/machinery/power/emitter/energycannon	code/modules/shuttle/misc/special.dm:27	live	obj_machinery_power_emitter_energycannon_magical	1	0
+proc	/obj/machinery/power/emitter/energycannon/magical	Initialize	code/modules/shuttle/misc/special.dm:39	mapload	yes	full	proc
+proc	/obj/machinery/power/emitter/energycannon/magical	update_icon_state	code/modules/shuttle/misc/special.dm:45		yes	full	proc
+proc	/obj/machinery/power/emitter/energycannon/magical	process_early	code/modules/shuttle/misc/special.dm:49	seconds_per_tick	yes	full	proc
+proc	/obj/machinery/power/emitter/energycannon/magical	item_interaction	code/modules/shuttle/misc/special.dm:63	user,tool,modifiers	yes	full	proc
+proc	/obj/machinery/power/emitter/energycannon/magical	ex_act	code/modules/shuttle/misc/special.dm:66	severity	yes	full	proc
+proc	/obj/machinery/power/emitter/energycannon/magical	emag_act	code/modules/shuttle/misc/special.dm:69	user,emag_card	yes	full	proc
 type	/obj/machinery/power/turbine	/obj/machinery/power	code/modules/power/turbine/turbine.dm:7	live	obj_machinery_power_turbine	1	1
 proc	/obj/machinery/power/turbine	Initialize	code/modules/power/turbine/turbine.dm:23	mapload,gas_theoretical_volume	yes	full	proc
 proc	/obj/machinery/power/turbine	post_machine_initialize	code/modules/power/turbine/turbine.dm:39		yes	full	proc
@@ -86064,10 +86064,10 @@ type	/obj/machinery/computer/camera_advanced/shuttle_docker/caravan/syndicate3	/
 type	/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:49	inert	obj_machinery_computer_camera_advanced_shuttle_docker_cyborg_mothership	0	0
 proc	/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership	Initialize	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:59	mapload	no	-	proc
 proc	/obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership	Destroy	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:63		no	-	proc
-type	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/shuttle/shuttle_consoles/white_ship.dm:20	inert	obj_machinery_computer_camera_advanced_shuttle_docker_whiteship	0	0
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	Initialize	code/modules/shuttle/shuttle_consoles/white_ship.dm:31	mapload	no	-	proc
-proc	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	Destroy	code/modules/shuttle/shuttle_consoles/white_ship.dm:35		no	-	proc
-type	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship/ruin	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	code/modules/mapfluff/ruins/spaceruin_code/whiteshipruin_box.dm:11	inert	obj_machinery_computer_camera_advanced_shuttle_docker_whiteship_ruin	0	0
+type	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/shuttle/shuttle_consoles/white_ship.dm:20	live	obj_machinery_computer_camera_advanced_shuttle_docker_whiteship	1	0
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	Initialize	code/modules/shuttle/shuttle_consoles/white_ship.dm:31	mapload	yes	full	proc
+proc	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	Destroy	code/modules/shuttle/shuttle_consoles/white_ship.dm:35		yes	full	proc
+type	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship/ruin	/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship	code/modules/mapfluff/ruins/spaceruin_code/whiteshipruin_box.dm:11	live	obj_machinery_computer_camera_advanced_shuttle_docker_whiteship_ruin	0	0
 type	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	/obj/machinery/computer/camera_advanced/shuttle_docker	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:44	inert	obj_machinery_computer_camera_advanced_shuttle_docker_custom	0	0
 proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	on_construction	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:51	user	no	-	proc
 proc	/obj/machinery/computer/camera_advanced/shuttle_docker/custom	on_loc_added_to_shuttle	code/modules/shuttle/mobile_port/variants/custom/custom_consoles.dm:56	source,port	no	-	proc root
@@ -86574,8 +86574,8 @@ type	/obj/machinery/computer/shuttle/cyborg_mothership/bridge	/obj/machinery/com
 proc	/obj/machinery/computer/shuttle/cyborg_mothership/bridge	Initialize	code/modules/mapfluff/ruins/spaceruin_code/cyborgmothership.dm:44	mapload,C	no	-	proc
 type	/obj/machinery/computer/shuttle/white_ship	/obj/machinery/computer/shuttle	code/modules/shuttle/shuttle_consoles/white_ship.dm:2	live	obj_machinery_computer_shuttle_white_ship	0	0
 type	/obj/machinery/computer/shuttle/white_ship/ruin	/obj/machinery/computer/shuttle/white_ship	code/modules/mapfluff/ruins/spaceruin_code/whiteshipruin_box.dm:7	live	obj_machinery_computer_shuttle_white_ship_ruin	0	0
-type	/obj/machinery/computer/shuttle/white_ship/bridge	/obj/machinery/computer/shuttle/white_ship	code/modules/shuttle/shuttle_consoles/white_ship.dm:11	inert	obj_machinery_computer_shuttle_white_ship_bridge	0	0
-proc	/obj/machinery/computer/shuttle/white_ship/bridge	Initialize	code/modules/shuttle/shuttle_consoles/white_ship.dm:15	mapload,C	no	-	proc
+type	/obj/machinery/computer/shuttle/white_ship/bridge	/obj/machinery/computer/shuttle/white_ship	code/modules/shuttle/shuttle_consoles/white_ship.dm:11	live	obj_machinery_computer_shuttle_white_ship_bridge	1	0
+proc	/obj/machinery/computer/shuttle/white_ship/bridge	Initialize	code/modules/shuttle/shuttle_consoles/white_ship.dm:15	mapload,C	yes	full	proc
 type	/obj/machinery/computer/shuttle/mining	/obj/machinery/computer/shuttle	code/modules/mining/mine_items.dm:93	live	obj_machinery_computer_shuttle_mining	1	1
 proc	/obj/machinery/computer/shuttle/mining	attack_hand	code/modules/mining/mine_items.dm:101	user,modifiers	yes	full	proc
 type	/obj/machinery/computer/shuttle/mining/common	/obj/machinery/computer/shuttle/mining	code/modules/mining/mine_items.dm:120	live	obj_machinery_computer_shuttle_mining_common	0	1
@@ -87953,12 +87953,12 @@ proc	/obj/machinery/scanner_gate	ui_static_data	code/game/machinery/scanner_gate
 proc	/obj/machinery/scanner_gate	ui_data	code/game/machinery/scanner_gate.dm:319		yes	full	proc
 proc	/obj/machinery/scanner_gate	ui_act	code/game/machinery/scanner_gate.dm:330	action,params,ui,state	yes	full	proc
 type	/obj/machinery/scanner_gate/preset_guns	/obj/machinery/scanner_gate	code/game/machinery/scanner_gate.dm:373	live	obj_machinery_scanner_gate_preset_guns	0	1
-type	/obj/machinery/scanner_gate/luxury_shuttle	/obj/machinery/scanner_gate	code/modules/shuttle/misc/special.dm:215	inert	obj_machinery_scanner_gate_luxury_shuttle	0	0
-proc	/obj/machinery/scanner_gate/luxury_shuttle	CanAllowThrough	code/modules/shuttle/misc/special.dm:226	mover,border_dir	no	-	proc
-proc	/obj/machinery/scanner_gate/luxury_shuttle	auto_scan	code/modules/shuttle/misc/special.dm:249	AM	no	-	proc
-proc	/obj/machinery/scanner_gate/luxury_shuttle	item_interaction	code/modules/shuttle/misc/special.dm:252	user,tool,modifiers	no	-	proc
-proc	/obj/machinery/scanner_gate/luxury_shuttle	emag_act	code/modules/shuttle/misc/special.dm:255	user,emag_card	no	-	proc
-proc	/obj/machinery/scanner_gate/luxury_shuttle	Bumped	code/modules/shuttle/misc/special.dm:259	AM	no	-	proc
+type	/obj/machinery/scanner_gate/luxury_shuttle	/obj/machinery/scanner_gate	code/modules/shuttle/misc/special.dm:215	live	obj_machinery_scanner_gate_luxury_shuttle	1	0
+proc	/obj/machinery/scanner_gate/luxury_shuttle	CanAllowThrough	code/modules/shuttle/misc/special.dm:226	mover,border_dir	yes	full	proc
+proc	/obj/machinery/scanner_gate/luxury_shuttle	auto_scan	code/modules/shuttle/misc/special.dm:249	AM	yes	full	proc
+proc	/obj/machinery/scanner_gate/luxury_shuttle	item_interaction	code/modules/shuttle/misc/special.dm:252	user,tool,modifiers	yes	full	proc
+proc	/obj/machinery/scanner_gate/luxury_shuttle	emag_act	code/modules/shuttle/misc/special.dm:255	user,emag_card	yes	full	proc
+proc	/obj/machinery/scanner_gate/luxury_shuttle	Bumped	code/modules/shuttle/misc/special.dm:259	AM	yes	full	proc
 type	/obj/machinery/sheetifier	/obj/machinery	code/game/machinery/sheetifier.dm:2	inert	obj_machinery_sheetifier	0	0
 proc	/obj/machinery/sheetifier	Initialize	code/game/machinery/sheetifier.dm:12	mapload	no	-	proc
 proc	/obj/machinery/sheetifier	Destroy	code/game/machinery/sheetifier.dm:26		no	-	proc
@@ -94056,15 +94056,15 @@ type	/obj/machinery/keycard_auth/wall_mounted/directional/south	/obj/machinery/k
 type	/obj/machinery/keycard_auth/wall_mounted/directional/east	/obj/machinery/keycard_auth/wall_mounted/directional	code/modules/security_levels/keycard_authentication.dm:165	live	obj_machinery_keycard_auth_wall_mounted_directional_east	0	1
 type	/obj/machinery/keycard_auth/wall_mounted/directional/west	/obj/machinery/keycard_auth/wall_mounted/directional	code/modules/security_levels/keycard_authentication.dm:165	live	obj_machinery_keycard_auth_wall_mounted_directional_west	0	1
 type	/obj/machinery/shuttle_manipulator	/obj/machinery	code/modules/shuttle/misc/manipulator.dm:2	live	obj_machinery_shuttle_manipulator	0	0
-type	/obj/machinery/spaceship_navigation_beacon	/obj/machinery	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:2	inert	obj_machinery_spaceship_navigation_beacon	0	0
-proc	/obj/machinery/spaceship_navigation_beacon	Initialize	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:18	mapload	no	-	proc
-proc	/obj/machinery/spaceship_navigation_beacon	emp_act	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:41	severity	no	-	proc
-proc	/obj/machinery/spaceship_navigation_beacon	Destroy	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:46		no	-	proc
-proc	/obj/machinery/spaceship_navigation_beacon	update_icon_state	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:50		no	-	proc
-proc	/obj/machinery/spaceship_navigation_beacon	multitool_act	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:54	user,tool	no	-	proc
-proc	/obj/machinery/spaceship_navigation_beacon	multitool_act_secondary	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:68	user,tool	no	-	proc
-proc	/obj/machinery/spaceship_navigation_beacon	examine	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:78		no	-	proc
-proc	/obj/machinery/spaceship_navigation_beacon	process	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:86	seconds_per_tick	no	-	proc
+type	/obj/machinery/spaceship_navigation_beacon	/obj/machinery	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:2	live	obj_machinery_spaceship_navigation_beacon	1	0
+proc	/obj/machinery/spaceship_navigation_beacon	Initialize	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:18	mapload	yes	full	proc
+proc	/obj/machinery/spaceship_navigation_beacon	emp_act	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:41	severity	yes	full	proc
+proc	/obj/machinery/spaceship_navigation_beacon	Destroy	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:46		yes	full	proc
+proc	/obj/machinery/spaceship_navigation_beacon	update_icon_state	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:50		yes	full	proc
+proc	/obj/machinery/spaceship_navigation_beacon	multitool_act	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:54	user,tool	yes	full	proc
+proc	/obj/machinery/spaceship_navigation_beacon	multitool_act_secondary	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:68	user,tool	yes	full	proc
+proc	/obj/machinery/spaceship_navigation_beacon	examine	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:78		yes	full	proc
+proc	/obj/machinery/spaceship_navigation_beacon	process	code/modules/shuttle/misc/spaceship_navigation_beacon.dm:86	seconds_per_tick	yes	full	proc
 type	/obj/machinery/mech_bay_recharge_port	/obj/machinery	code/modules/vehicles/mecha/mech_bay.dm:2	live	obj_machinery_mech_bay_recharge_port	1	1
 proc	/obj/machinery/mech_bay_recharge_port	afterShuttleMove	code/modules/shuttle/mobile_port/shuttle_move_callbacks.dm:257	oldT,movement_force,shuttle_dir,shuttle_preferred_direction,move_dir	yes	full	proc
 proc	/obj/machinery/mech_bay_recharge_port	Initialize	code/modules/vehicles/mecha/mech_bay.dm:20	mapload	yes	full	proc
@@ -95730,11 +95730,11 @@ type	/obj/effect/timestop/channelled	/obj/effect/timestop	code/datums/proximity_
 type	/obj/effect/forcefield	/obj/effect	code/game/objects/effects/forcefields.dm:2	live	obj_effect_forcefield	1	0
 proc	/obj/effect/forcefield	Initialize	code/game/objects/effects/forcefields.dm:12	mapload	yes	full	proc
 proc	/obj/effect/forcefield	singularity_pull	code/game/objects/effects/forcefields.dm:17	singularity,current_size	yes	full	proc
-type	/obj/effect/forcefield/arena_shuttle	/obj/effect/forcefield	code/game/area/areas/shuttles.dm:272	inert	obj_effect_forcefield_arena_shuttle	0	0
-proc	/obj/effect/forcefield/arena_shuttle	Initialize	code/game/area/areas/shuttles.dm:276	mapload	no	-	proc
-proc	/obj/effect/forcefield/arena_shuttle	Bumped	code/game/area/areas/shuttles.dm:281	AM	no	-	proc
-type	/obj/effect/forcefield/arena_shuttle_entrance	/obj/effect/forcefield	code/game/area/areas/shuttles.dm:309	inert	obj_effect_forcefield_arena_shuttle_entrance	0	0
-proc	/obj/effect/forcefield/arena_shuttle_entrance	Bumped	code/game/area/areas/shuttles.dm:313	AM	no	-	proc
+type	/obj/effect/forcefield/arena_shuttle	/obj/effect/forcefield	code/game/area/areas/shuttles.dm:272	live	obj_effect_forcefield_arena_shuttle	1	0
+proc	/obj/effect/forcefield/arena_shuttle	Initialize	code/game/area/areas/shuttles.dm:276	mapload	yes	full	proc
+proc	/obj/effect/forcefield/arena_shuttle	Bumped	code/game/area/areas/shuttles.dm:281	AM	yes	full	proc
+type	/obj/effect/forcefield/arena_shuttle_entrance	/obj/effect/forcefield	code/game/area/areas/shuttles.dm:309	live	obj_effect_forcefield_arena_shuttle_entrance	1	0
+proc	/obj/effect/forcefield/arena_shuttle_entrance	Bumped	code/game/area/areas/shuttles.dm:313	AM	yes	full	proc
 type	/obj/effect/forcefield/wizard	/obj/effect/forcefield	code/game/objects/effects/forcefields.dm:23	live	obj_effect_forcefield_wizard	1	0
 proc	/obj/effect/forcefield/wizard	Initialize	code/game/objects/effects/forcefields.dm:27	mapload,caster,flags	yes	full	proc
 proc	/obj/effect/forcefield/wizard	CanAllowThrough	code/game/objects/effects/forcefields.dm:33	mover,border_dir	yes	full	proc
@@ -96641,8 +96641,8 @@ proc	/obj/effect/decal/puzzle_dots	get_save_vars	code/game/objects/items/puzzle_
 proc	/obj/effect/decal/puzzle_dots	Initialize	code/game/objects/items/puzzle_pieces.dm:584	mapload	yes	full	proc
 proc	/obj/effect/decal/puzzle_dots	MatchedLinks	code/game/objects/items/puzzle_pieces.dm:589	id,partners	yes	full	proc
 type	/obj/effect/decal/necropolis_gate_decal	/obj/effect/decal	code/modules/mapfluff/ruins/objects_and_mobs/necropolis_gate.dm:202	live	obj_effect_decal_necropolis_gate_decal	0	0
-type	/obj/effect/decal/hammerandsickle	/obj/effect/decal	code/modules/shuttle/misc/special.dm:393	inert	obj_effect_decal_hammerandsickle	0	0
-proc	/obj/effect/decal/hammerandsickle	shuttleRotate	code/modules/shuttle/misc/special.dm:400	rotation,params	no	-	proc
+type	/obj/effect/decal/hammerandsickle	/obj/effect/decal	code/modules/shuttle/misc/special.dm:393	live	obj_effect_decal_hammerandsickle	1	0
+proc	/obj/effect/decal/hammerandsickle	shuttleRotate	code/modules/shuttle/misc/special.dm:400	rotation,params	yes	full	proc
 type	/obj/effect/turf_decal	/obj/effect	code/game/objects/effects/decals/decal.dm:51	live	obj_effect_turf_decal	1	1
 proc	/obj/effect/turf_decal	Initialize	code/game/objects/effects/decals/decal.dm:64	mapload	yes	full	proc
 proc	/obj/effect/turf_decal	Destroy	code/game/objects/effects/decals/decal.dm:85	force	yes	full	proc
@@ -97489,28 +97489,28 @@ type	/obj/effect/collapsing_demonic_portal	/obj/effect	code/game/objects/structu
 proc	/obj/effect/collapsing_demonic_portal	Initialize	code/game/objects/structures/icemoon/cave_entrance.dm:123	mapload	yes	full	proc
 proc	/obj/effect/collapsing_demonic_portal	collapse	code/game/objects/structures/icemoon/cave_entrance.dm:134		yes	full	proc root
 proc	/obj/effect/collapsing_demonic_portal	drop_loot	code/game/objects/structures/icemoon/cave_entrance.dm:142		yes	full	proc root
-type	/obj/effect/fun_balloon	/obj/effect	code/modules/admin/fun_balloon.dm:2	inert	obj_effect_fun_balloon	0	0
-proc	/obj/effect/fun_balloon	Initialize	code/modules/admin/fun_balloon.dm:10	mapload	no	-	proc
-proc	/obj/effect/fun_balloon	Destroy	code/modules/admin/fun_balloon.dm:14		no	-	proc
-proc	/obj/effect/fun_balloon	process	code/modules/admin/fun_balloon.dm:18		no	-	proc
-proc	/obj/effect/fun_balloon	check	code/modules/admin/fun_balloon.dm:24		no	-	proc root
-proc	/obj/effect/fun_balloon	effect	code/modules/admin/fun_balloon.dm:27		no	-	proc root
-proc	/obj/effect/fun_balloon	pop	code/modules/admin/fun_balloon.dm:30		no	-	proc root
-type	/obj/effect/fun_balloon/sentience	/obj/effect/fun_balloon	code/modules/admin/fun_balloon.dm:37	inert	obj_effect_fun_balloon_sentience	0	0
-proc	/obj/effect/fun_balloon/sentience	ui_interact	code/modules/admin/fun_balloon.dm:44	user,ui	no	-	proc
-proc	/obj/effect/fun_balloon/sentience	ui_data	code/modules/admin/fun_balloon.dm:50	user	no	-	proc
-proc	/obj/effect/fun_balloon/sentience	ui_state	code/modules/admin/fun_balloon.dm:57	user	no	-	proc
-proc	/obj/effect/fun_balloon/sentience	ui_status	code/modules/admin/fun_balloon.dm:60	user,state	no	-	proc
-proc	/obj/effect/fun_balloon/sentience	ui_act	code/modules/admin/fun_balloon.dm:67	action,params,ui,state	no	-	proc
-proc	/obj/effect/fun_balloon/sentience	effect	code/modules/admin/fun_balloon.dm:92		no	-	proc
-type	/obj/effect/fun_balloon/sentience/emergency_shuttle	/obj/effect/fun_balloon/sentience	code/modules/admin/fun_balloon.dm:123	inert	obj_effect_fun_balloon_sentience_emergency_shuttle	0	0
-proc	/obj/effect/fun_balloon/sentience/emergency_shuttle	check	code/modules/admin/fun_balloon.dm:126		no	-	proc
-type	/obj/effect/fun_balloon/scatter	/obj/effect/fun_balloon	code/modules/admin/fun_balloon.dm:133	inert	obj_effect_fun_balloon_scatter	0	0
-proc	/obj/effect/fun_balloon/scatter	effect	code/modules/admin/fun_balloon.dm:137		no	-	proc
-type	/obj/effect/station_crash	/obj/effect	code/modules/admin/fun_balloon.dm:147	inert	obj_effect_station_crash	0	0
-proc	/obj/effect/station_crash	Initialize	code/modules/admin/fun_balloon.dm:155	mapload	no	-	proc
-proc	/obj/effect/station_crash	shuttle_crash	code/modules/admin/fun_balloon.dm:160		no	-	proc root
-type	/obj/effect/station_crash/devastating	/obj/effect/station_crash	code/modules/admin/fun_balloon.dm:170	inert	obj_effect_station_crash_devastating	0	0
+type	/obj/effect/fun_balloon	/obj/effect	code/modules/admin/fun_balloon.dm:2	live	obj_effect_fun_balloon	1	0
+proc	/obj/effect/fun_balloon	Initialize	code/modules/admin/fun_balloon.dm:10	mapload	yes	full	proc
+proc	/obj/effect/fun_balloon	Destroy	code/modules/admin/fun_balloon.dm:14		yes	full	proc
+proc	/obj/effect/fun_balloon	process	code/modules/admin/fun_balloon.dm:18		yes	full	proc
+proc	/obj/effect/fun_balloon	check	code/modules/admin/fun_balloon.dm:24		yes	full	proc root
+proc	/obj/effect/fun_balloon	effect	code/modules/admin/fun_balloon.dm:27		yes	full	proc root
+proc	/obj/effect/fun_balloon	pop	code/modules/admin/fun_balloon.dm:30		yes	full	proc root
+type	/obj/effect/fun_balloon/sentience	/obj/effect/fun_balloon	code/modules/admin/fun_balloon.dm:37	live	obj_effect_fun_balloon_sentience	1	0
+proc	/obj/effect/fun_balloon/sentience	ui_interact	code/modules/admin/fun_balloon.dm:44	user,ui	yes	full	proc
+proc	/obj/effect/fun_balloon/sentience	ui_data	code/modules/admin/fun_balloon.dm:50	user	yes	full	proc
+proc	/obj/effect/fun_balloon/sentience	ui_state	code/modules/admin/fun_balloon.dm:57	user	yes	full	proc
+proc	/obj/effect/fun_balloon/sentience	ui_status	code/modules/admin/fun_balloon.dm:60	user,state	yes	full	proc
+proc	/obj/effect/fun_balloon/sentience	ui_act	code/modules/admin/fun_balloon.dm:67	action,params,ui,state	yes	full	proc
+proc	/obj/effect/fun_balloon/sentience	effect	code/modules/admin/fun_balloon.dm:92		yes	full	proc
+type	/obj/effect/fun_balloon/sentience/emergency_shuttle	/obj/effect/fun_balloon/sentience	code/modules/admin/fun_balloon.dm:123	live	obj_effect_fun_balloon_sentience_emergency_shuttle	1	0
+proc	/obj/effect/fun_balloon/sentience/emergency_shuttle	check	code/modules/admin/fun_balloon.dm:126		yes	full	proc
+type	/obj/effect/fun_balloon/scatter	/obj/effect/fun_balloon	code/modules/admin/fun_balloon.dm:133	live	obj_effect_fun_balloon_scatter	1	0
+proc	/obj/effect/fun_balloon/scatter	effect	code/modules/admin/fun_balloon.dm:137		yes	full	proc
+type	/obj/effect/station_crash	/obj/effect	code/modules/admin/fun_balloon.dm:147	live	obj_effect_station_crash	1	0
+proc	/obj/effect/station_crash	Initialize	code/modules/admin/fun_balloon.dm:155	mapload	yes	full	proc
+proc	/obj/effect/station_crash	shuttle_crash	code/modules/admin/fun_balloon.dm:160		yes	full	proc root
+type	/obj/effect/station_crash/devastating	/obj/effect/station_crash	code/modules/admin/fun_balloon.dm:170	live	obj_effect_station_crash_devastating	0	0
 type	/obj/effect/sound_emitter	/obj/effect	code/modules/admin/sound_emitter.dm:10	inert	obj_effect_sound_emitter	0	0
 proc	/obj/effect/sound_emitter	Destroy	code/modules/admin/sound_emitter.dm:25	force	no	-	proc
 proc	/obj/effect/sound_emitter	singularity_act	code/modules/admin/sound_emitter.dm:30		no	-	proc
@@ -104372,13 +104372,13 @@ proc	/obj/structure/table/optable/abductor	on_entered	code/modules/antagonists/a
 proc	/obj/structure/table/optable/abductor	process	code/modules/antagonists/abductor/abductor_structures.dm:74	seconds_per_tick	no	-	proc
 proc	/obj/structure/table/optable/abductor	Destroy	code/modules/antagonists/abductor/abductor_structures.dm:83		no	-	proc
 type	/obj/structure/table/abductor	/obj/structure/table	code/modules/antagonists/abductor/abductor_structures.dm:27	live	obj_structure_table_abductor	0	0
-type	/obj/structure/table/abductor/wabbajack	/obj/structure/table/abductor	code/modules/shuttle/misc/special.dm:73	inert	obj_structure_table_abductor_wabbajack	0	0
-proc	/obj/structure/table/abductor/wabbajack	Initialize	code/modules/shuttle/misc/special.dm:81	mapload,frame_used,stack_used	no	-	proc
-proc	/obj/structure/table/abductor/wabbajack	Destroy	code/modules/shuttle/misc/special.dm:87		no	-	proc
-proc	/obj/structure/table/abductor/wabbajack	process	code/modules/shuttle/misc/special.dm:91		no	-	proc
-proc	/obj/structure/table/abductor/wabbajack	sleeper_dreams	code/modules/shuttle/misc/special.dm:139	sleeper	no	-	proc root
-type	/obj/structure/table/abductor/wabbajack/left	/obj/structure/table/abductor/wabbajack	code/modules/shuttle/misc/special.dm:145	inert	obj_structure_table_abductor_wabbajack_left	0	0
-type	/obj/structure/table/abductor/wabbajack/right	/obj/structure/table/abductor/wabbajack	code/modules/shuttle/misc/special.dm:148	inert	obj_structure_table_abductor_wabbajack_right	0	0
+type	/obj/structure/table/abductor/wabbajack	/obj/structure/table/abductor	code/modules/shuttle/misc/special.dm:73	live	obj_structure_table_abductor_wabbajack	1	0
+proc	/obj/structure/table/abductor/wabbajack	Initialize	code/modules/shuttle/misc/special.dm:81	mapload,frame_used,stack_used	yes	full	proc
+proc	/obj/structure/table/abductor/wabbajack	Destroy	code/modules/shuttle/misc/special.dm:87		yes	full	proc
+proc	/obj/structure/table/abductor/wabbajack	process	code/modules/shuttle/misc/special.dm:91		yes	full	proc
+proc	/obj/structure/table/abductor/wabbajack	sleeper_dreams	code/modules/shuttle/misc/special.dm:139	sleeper	yes	full	proc root
+type	/obj/structure/table/abductor/wabbajack/left	/obj/structure/table/abductor/wabbajack	code/modules/shuttle/misc/special.dm:145	live	obj_structure_table_abductor_wabbajack_left	0	0
+type	/obj/structure/table/abductor/wabbajack/right	/obj/structure/table/abductor/wabbajack	code/modules/shuttle/misc/special.dm:148	live	obj_structure_table_abductor_wabbajack_right	0	0
 type	/obj/structure/table/survival_pod	/obj/structure/table	code/modules/mining/equipment/survival_pod.dm:183	live	obj_structure_table_survival_pod	0	0
 type	/obj/structure/rack	/obj/structure	code/game/objects/structures/tables_racks.dm:1331	live	obj_structure_rack	1	1
 proc	/obj/structure/rack	Initialize	code/game/objects/structures/tables_racks.dm:1349	mapload	yes	full	proc

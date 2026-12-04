@@ -106,8 +106,10 @@ public class LavalandLevelTests
             MapJoinTests.MapConfig("metastation", MetaServer.Folder(), noInterest: true), strict: false);
         using (w.World.Enter())
         {
-            // Meta's cargo stacker and the labour shuttle's collection unit each have the console of their area
-            var consoles = Dm.each<obj_machinery_mineral_stacking_unit_console>(Dm.world).ToList();
+            // Meta's cargo stacker and the labour shuttle's collection unit each have the console of their area (the space ruins'
+            // cyborg mothership has stackers of its own)
+            var consoles = Dm.each<obj_machinery_mineral_stacking_unit_console>(Dm.world)
+                .Where(c => !Dm.truthy(SSmapping.level_trait(c.z, ZTRAIT_SPACE_RUINS))).ToList();
             Assert.Equal(2, consoles.Count);
             Assert.All(consoles, c => Assert.Same(c, c.machine.console));
             Assert.Single(consoles, c => c.machine is obj_machinery_mineral_stacking_machine_laborstacker);

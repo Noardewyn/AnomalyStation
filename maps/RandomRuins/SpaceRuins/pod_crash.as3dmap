@@ -1,0 +1,167 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/pod_crash.dmm tg 1d99bd7f
+size 20 20 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+17,20: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,20: /turf/closed/mineral/asteroid | /area/ruin/space
+19,20: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,19: /turf/closed/mineral/asteroid | /area/ruin/space
+6,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,19: /turf/closed/mineral/asteroid | /area/ruin/space
+18,19: /turf/closed/mineral/asteroid | /area/ruin/space
+19,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,18: /turf/closed/mineral/asteroid | /area/ruin/space
+5,18: /turf/closed/mineral/asteroid | /area/ruin/space
+6,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,18: /turf/closed/mineral/asteroid | /area/ruin/space
+15,18: /turf/closed/mineral/asteroid | /area/ruin/space
+16,18: /turf/closed/mineral/asteroid | /area/ruin/space
+17,18: /turf/closed/mineral/asteroid | /area/ruin/space
+18,18: /turf/closed/mineral/asteroid | /area/ruin/space
+19,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,17: /turf/closed/mineral/asteroid | /area/ruin/space
+4,17: /turf/closed/mineral/asteroid | /area/ruin/space
+5,17: /turf/closed/mineral/asteroid | /area/ruin/space
+6,17: /turf/closed/mineral/asteroid | /area/ruin/space
+7,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,17: /turf/closed/mineral/asteroid | /area/ruin/space
+14,17: /turf/closed/mineral/asteroid | /area/ruin/space
+15,17: /turf/closed/mineral/asteroid | /area/ruin/space
+16,17: /turf/closed/mineral/asteroid | /area/ruin/space
+17,17: /turf/closed/mineral/asteroid | /area/ruin/space
+18,17: /turf/closed/mineral/asteroid | /area/ruin/space
+19,17: /turf/closed/mineral/asteroid | /area/ruin/space
+20,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,16: /turf/closed/mineral/asteroid | /area/ruin/space
+4,16: /turf/closed/mineral/asteroid | /area/ruin/space
+5,16: /turf/closed/mineral/asteroid | /area/ruin/space
+6,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,16: /turf/closed/mineral/asteroid | /area/ruin/space
+16,16: /turf/closed/mineral/asteroid | /area/ruin/space
+17,16: /turf/closed/mineral/asteroid | /area/ruin/space
+18,16: /turf/closed/mineral/asteroid | /area/ruin/space
+19,16: /turf/closed/mineral/asteroid | /area/ruin/space
+20,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,15: /turf/closed/mineral/asteroid | /area/ruin/space
+5,15: /turf/closed/mineral/asteroid | /area/ruin/space
+6,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,15: /turf/closed/mineral/asteroid | /area/ruin/space
+17,15: /turf/closed/mineral/asteroid | /area/ruin/space
+18,15: /turf/closed/mineral/asteroid | /area/ruin/space
+19,15: /turf/closed/mineral/asteroid | /area/ruin/space
+20,15: /turf/closed/mineral/asteroid | /area/ruin/space
+3,14: /turf/closed/mineral/asteroid | /area/ruin/space
+4,14: /turf/closed/mineral/asteroid | /area/ruin/space
+5,14: /turf/closed/mineral/asteroid | /area/ruin/space
+6,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,14: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,13: /obj/effect/mob_spawn/corpse/human/scientist | /turf/open/misc/asteroid/airless | /area/ruin/space
+6,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,13: /obj/structure/girder/displaced | /turf/template_noop | /area/ruin/space
+16,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,13: /obj/structure/billboard/nanotrasen/defaced | /turf/open/misc/asteroid/airless | /area/ruin/space
+18,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,12: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+4,11: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 8} | /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/ruin/space
+5,11: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+12,11: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/ruin/space
+13,11: /obj/structure/grille/broken | /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+14,11: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 4} | /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space
+8,10: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/ruin/space
+12,10: /obj/structure/window/reinforced/shuttle | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/ruin/space
+13,10: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/mob_spawn/corpse/human/cargo_tech | /obj/effect/decal/cleanable/glass/titanium | /obj/item/modular_computer/pda/crew/cargo | /obj/effect/decal/cleanable/blood/old | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/broken_floor | /obj/effect/mapping_helpers/broken_floor | /obj/machinery/light/small/red/dim/directional/south | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/ruin/space
+14,10: /obj/machinery/door/airlock/shuttle | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/ruin/space
+15,10: /obj/effect/mapping_helpers/broken_floor | /obj/structure/closet/crate | /obj/item/storage/toolbox/mechanical | /obj/item/storage/toolbox/mechanical | /obj/item/storage/toolbox/mechanical | /obj/item/storage/toolbox/electrical | /obj/item/storage/toolbox/electrical | /obj/item/storage/toolbox/electrical | /turf/open/floor/plating/airless | /area/ruin/space
+16,10: /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+8,9: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+9,9: /obj/structure/grille/broken | /turf/template_noop | /area/ruin/space
+10,9: /obj/structure/girder/displaced | /turf/template_noop | /area/ruin/space
+12,9: /obj/structure/girder/displaced | /obj/structure/lattice | /turf/template_noop | /area/ruin/space
+13,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space
+14,9: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 4} | /turf/closed/wall/mineral/titanium | /area/ruin/space
+17,9: /obj/structure/closet/crate/cardboard/tiziran | /turf/open/floor/plating/airless | /area/ruin/space
+8,8: /obj/machinery/door/airlock/shuttle | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/ruin/space
+9,8: /obj/effect/decal/cleanable/blood/old | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/ruin/space
+10,8: /obj/effect/decal/cleanable/glass/titanium | /obj/item/storage/pod/directional/south | /obj/effect/mapping_helpers/broken_floor | /obj/machinery/computer/pod{dir = 8} | /obj/machinery/light/broken/directional/south | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/ruin/space
+11,8: /obj/structure/grille/broken | /obj/effect/decal/cleanable/glass/titanium | /obj/item/shard/titanium | /turf/open/floor/mineral/titanium/tiled/blue/airless | /area/ruin/space
+4,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,7: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 8} | /turf/closed/wall/mineral/titanium/nodiagonal | /area/ruin/space
+9,7: /obj/structure/girder/displaced | /turf/template_noop | /area/ruin/space
+10,7: /turf/closed/wall/mineral/titanium | /area/ruin/space
+11,7: /obj/effect/mapping_helpers/broken_floor | /turf/closed/wall/mineral/titanium | /area/ruin/space
+3,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,6: /turf/closed/mineral/asteroid | /area/ruin/space
+6,6: /turf/closed/mineral/asteroid | /area/ruin/space
+7,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,5: /turf/closed/mineral/asteroid | /area/ruin/space
+4,5: /turf/closed/mineral/asteroid | /area/ruin/space
+5,5: /turf/closed/mineral/asteroid | /area/ruin/space
+6,5: /turf/closed/mineral/asteroid | /area/ruin/space
+7,5: /turf/closed/mineral/asteroid | /area/ruin/space
+8,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,5: /turf/closed/mineral/asteroid | /area/ruin/space
+17,5: /turf/closed/mineral/asteroid | /area/ruin/space
+18,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,4: /turf/closed/mineral/asteroid | /area/ruin/space
+5,4: /turf/closed/mineral/asteroid | /area/ruin/space
+6,4: /turf/closed/mineral/asteroid | /area/ruin/space
+7,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,4: /turf/closed/mineral/asteroid | /area/ruin/space
+17,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,3: /turf/closed/mineral/asteroid | /area/ruin/space
+6,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,3: /turf/closed/mineral/asteroid | /area/ruin/space
+12,3: /turf/closed/mineral/asteroid | /area/ruin/space
+13,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,3: /turf/closed/mineral/asteroid | /area/ruin/space
+15,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,2: /turf/closed/mineral/asteroid | /area/ruin/space
+13,2: /turf/closed/mineral/asteroid | /area/ruin/space
+14,2: /turf/closed/mineral/asteroid | /area/ruin/space
+12,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,1: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,1: /turf/open/misc/asteroid/airless | /area/ruin/space

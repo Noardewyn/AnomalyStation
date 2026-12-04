@@ -158,9 +158,9 @@ public partial class mob_living_basic_drone_snowflake : mob_living_basic_drone
     }
 }
 
-// tg: code/modules/shuttle/misc/special.dm:155
-[DmPath("/mob/living/basic/drone/snowflake/bardrone"), DmGeneratedOnly, DmInert]
-public partial class mob_living_basic_drone_snowflake_bardrone : mob_living_basic_drone_snowflake
+// tg: code/modules/shuttle/misc/special.dm:155 (the var block of a hand-written class)
+[DmPath("/mob/living/basic/drone/snowflake/bardrone")]
+public partial class mob_living_basic_drone_snowflake_bardrone
 {
     // tg: code/modules/shuttle/misc/special.dm:155
     public mob_living_basic_drone_snowflake_bardrone()

@@ -44,8 +44,9 @@ public class OrdnanceMetaTests : IClassFixture<MetaWorldFixture>
         {
             var compressors = Dm.each<obj_machinery_atmospherics_components_binary_tank_compressor>().ToList();
             var dopplers = Dm.each<obj_machinery_doppler_array>().ToList();
-            var drivers = Dm.each<obj_machinery_mass_driver>().ToList();
-            var controls = Dm.each<obj_machinery_computer_pod>().ToList();
+            // the station's: the space ruins have mass drivers and launch controls of their own
+            var drivers = Dm.each<obj_machinery_mass_driver>().Where(d => Dm.truthy(is_station_level(d.z))).ToList();
+            var controls = Dm.each<obj_machinery_computer_pod>().Where(c => Dm.truthy(is_station_level(c.z))).ToList();
             _output.WriteLine($"Meta's ordnance: {compressors.Count} compressors, {dopplers.Count} doppler arrays, {drivers.Count} mass drivers, {controls.Count} launch controls");
             Assert.Single(compressors);
             Assert.Single(dopplers);

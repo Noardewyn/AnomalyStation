@@ -242,9 +242,14 @@ public static class Program
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(Safehouses);
         // The survival capsules' shelters and the fishing capsule's spots (tg's /datum/map_template/shelter mappaths), at maps/templates/<name>.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(Shelters);
+        // The Arena emergency shuttle's arena level (code/datums/shuttles/emergency.dm's /datum/map_template/arena), at maps/templates/the_arena.as3dmap
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.Add("templates/the_arena.dmm");
         // Lavaland's ruins (tg's /datum/map_template/ruin/lavaland prefix and suffix values, and the syndicate base's modules), at
         // maps/RandomRuins/<folder>/<name>.as3dmap, which SSmapping's seedRuins places over the caves
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(LavaRuins);
+        // The space ruins (tg's /datum/map_template/ruin/space), at maps/RandomRuins/SpaceRuins/<name>.as3dmap, which seedRuins places
+        // over the space ruin levels
+        if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(SpaceRuins);
         // The holodeck's programs (tg's /datum/map_template/holodeck mappaths) the holodeck console loads into its area, at
         // maps/templates/<name>.as3dmap
         if (mapNames.Contains("metastation", StringComparer.Ordinal)) templates.AddRange(HolodeckPrograms);
@@ -375,6 +380,52 @@ public static class Program
         "RandomRuins/AnywhereRuins/shoe_factory.dmm"];
 
     /// <summary>
+    /// The space ruins: every map of tg's _maps/RandomRuins/SpaceRuins (code/datums/ruins/space.dm's templates) with the DJ station's
+    /// modules, which its modular map roots load from strings/modular_maps/DJstation.toml.
+    /// </summary>
+    internal static readonly string[] SpaceRuins = [
+        "RandomRuins/SpaceRuins/abandonedteleporter.dmm", "RandomRuins/SpaceRuins/abandonedzoo.dmm",
+        "RandomRuins/SpaceRuins/allamericandiner.dmm", "RandomRuins/SpaceRuins/anomaly_research.dmm",
+        "RandomRuins/SpaceRuins/asteroid1.dmm", "RandomRuins/SpaceRuins/asteroid2.dmm", "RandomRuins/SpaceRuins/asteroid3.dmm",
+        "RandomRuins/SpaceRuins/asteroid4.dmm", "RandomRuins/SpaceRuins/asteroid5.dmm", "RandomRuins/SpaceRuins/asteroid6.dmm",
+        "RandomRuins/SpaceRuins/atmosasteroidruin.dmm", "RandomRuins/SpaceRuins/bigderelict1.dmm",
+        "RandomRuins/SpaceRuins/botanical_haven.dmm", "RandomRuins/SpaceRuins/bus.dmm", "RandomRuins/SpaceRuins/caravanambush.dmm",
+        "RandomRuins/SpaceRuins/clericden.dmm", "RandomRuins/SpaceRuins/cloning_facility.dmm", "RandomRuins/SpaceRuins/clownplanet.dmm",
+        "RandomRuins/SpaceRuins/commsbuoy_lowtech.dmm", "RandomRuins/SpaceRuins/commsbuoy_nt.dmm",
+        "RandomRuins/SpaceRuins/commsbuoy_pirate.dmm", "RandomRuins/SpaceRuins/crashedclownship.dmm",
+        "RandomRuins/SpaceRuins/crashedship.dmm", "RandomRuins/SpaceRuins/cyborg_mothership.dmm",
+        "RandomRuins/SpaceRuins/dangerous_research.dmm", "RandomRuins/SpaceRuins/deepstorage.dmm", "RandomRuins/SpaceRuins/derelict2.dmm",
+        "RandomRuins/SpaceRuins/derelict3.dmm", "RandomRuins/SpaceRuins/derelict4.dmm", "RandomRuins/SpaceRuins/derelict5.dmm",
+        "RandomRuins/SpaceRuins/derelict6.dmm", "RandomRuins/SpaceRuins/derelict7.dmm", "RandomRuins/SpaceRuins/derelict8.dmm",
+        "RandomRuins/SpaceRuins/derelict9.dmm", "RandomRuins/SpaceRuins/derelict_construction.dmm",
+        "RandomRuins/SpaceRuins/derelict_sulaco.dmm", "RandomRuins/SpaceRuins/dj_station.dmm", "RandomRuins/SpaceRuins/dragoontomb.dmm",
+        "RandomRuins/SpaceRuins/emptyshell.dmm", "RandomRuins/SpaceRuins/fasttravel.dmm", "RandomRuins/SpaceRuins/film_studio.dmm",
+        "RandomRuins/SpaceRuins/forgottenship.dmm", "RandomRuins/SpaceRuins/garbagetruck1.dmm", "RandomRuins/SpaceRuins/garbagetruck2.dmm",
+        "RandomRuins/SpaceRuins/garbagetruck3.dmm", "RandomRuins/SpaceRuins/garbagetruck4.dmm",
+        "RandomRuins/SpaceRuins/gondolaasteroid.dmm", "RandomRuins/SpaceRuins/hauntedtradingpost.dmm",
+        "RandomRuins/SpaceRuins/hellfactory.dmm", "RandomRuins/SpaceRuins/hilbertresearchfacility.dmm",
+        "RandomRuins/SpaceRuins/infested_frigate.dmm", "RandomRuins/SpaceRuins/intactemptyship.dmm",
+        "RandomRuins/SpaceRuins/interdyne.dmm", "RandomRuins/SpaceRuins/listeningstation.dmm", "RandomRuins/SpaceRuins/meatderelict.dmm",
+        "RandomRuins/SpaceRuins/meateor.dmm", "RandomRuins/SpaceRuins/mechtransport.dmm", "RandomRuins/SpaceRuins/mimesvsclowns.dmm",
+        "RandomRuins/SpaceRuins/mrow_thats_right.dmm", "RandomRuins/SpaceRuins/oldAIsat.dmm", "RandomRuins/SpaceRuins/old_infiltrator.dmm",
+        "RandomRuins/SpaceRuins/oldstation.dmm", "RandomRuins/SpaceRuins/oldteleporter.dmm", "RandomRuins/SpaceRuins/onehalf.dmm",
+        "RandomRuins/SpaceRuins/originalcontent.dmm", "RandomRuins/SpaceRuins/phonebooth.dmm", "RandomRuins/SpaceRuins/pod_crash.dmm",
+        "RandomRuins/SpaceRuins/prey_pod.dmm", "RandomRuins/SpaceRuins/prison_shuttle.dmm", "RandomRuins/SpaceRuins/russian_derelict.dmm",
+        "RandomRuins/SpaceRuins/shuttlerelic.dmm", "RandomRuins/SpaceRuins/space_billboard.dmm",
+        "RandomRuins/SpaceRuins/space_ghost_restaurant.dmm", "RandomRuins/SpaceRuins/spacehotel.dmm",
+        "RandomRuins/SpaceRuins/spinwardsmoothies.dmm", "RandomRuins/SpaceRuins/the_faceoff.dmm", "RandomRuins/SpaceRuins/the_outlet.dmm",
+        "RandomRuins/SpaceRuins/thelizardsgas.dmm", "RandomRuins/SpaceRuins/transit_booth.dmm",
+        "RandomRuins/SpaceRuins/travelers_rest.dmm", "RandomRuins/SpaceRuins/turretedoutpost.dmm", "RandomRuins/SpaceRuins/vaporwave.dmm",
+        "RandomRuins/SpaceRuins/way_home.dmm", "RandomRuins/SpaceRuins/waystation.dmm", "RandomRuins/SpaceRuins/whiteshipdock.dmm",
+        "RandomRuins/SpaceRuins/whiteshipruin_box.dmm", "RandomRuins/SpaceRuins/DJstation/kitchen_1.dmm",
+        "RandomRuins/SpaceRuins/DJstation/kitchen_2.dmm", "RandomRuins/SpaceRuins/DJstation/kitchen_3.dmm",
+        "RandomRuins/SpaceRuins/DJstation/kitchen_4.dmm", "RandomRuins/SpaceRuins/DJstation/quarters_1.dmm",
+        "RandomRuins/SpaceRuins/DJstation/quarters_2.dmm", "RandomRuins/SpaceRuins/DJstation/quarters_3.dmm",
+        "RandomRuins/SpaceRuins/DJstation/quarters_4.dmm", "RandomRuins/SpaceRuins/DJstation/radioroom_1.dmm",
+        "RandomRuins/SpaceRuins/DJstation/radioroom_2.dmm", "RandomRuins/SpaceRuins/DJstation/radioroom_3.dmm",
+        "RandomRuins/SpaceRuins/DJstation/solars_1.dmm", "RandomRuins/SpaceRuins/DJstation/solars_2.dmm"];
+
+    /// <summary>
     /// The holodeck's programs: every mappath of code/modules/holodeck/holodeck_map_templates.dm.
     /// </summary>
     internal static readonly string[] HolodeckPrograms = ["templates/holodeck_animeschool.dmm", "templates/holodeck_anthophillia.dmm",
@@ -415,10 +466,17 @@ public static class Program
         "infiltrator/infiltrator_basic.dmm", "assault_pod_default.dmm",
         // Syndicate N3 (D316): the clown operatives' infiltrator (their leader loads it)
         "infiltrator/infiltrator_clown.dmm",
+        // the white ship: the templates the white ship dock of the whiteshipdock space ruin picks from (/obj/docking_port/stationary/picked/whiteship)
+        "whiteship/whiteship_meta.dmm", "whiteship/whiteship_pubby.dmm", "whiteship/whiteship_box.dmm", "whiteship/whiteship_cere.dmm", "whiteship/whiteship_kilo.dmm", "whiteship/whiteship_donut.dmm", "whiteship/whiteship_delta.dmm", "whiteship/whiteship_tram.dmm", "whiteship/whiteship_birdshot.dmm", "whiteship/whiteship_personalshuttle.dmm", "whiteship/whiteship_obelisk.dmm",
+        // the Arena emergency shuttle (its level is templates/the_arena.dmm, which its post_load loads), and the unsold pod and cramped ones
+        "emergency/emergency_arena.dmm", "emergency/emergency_pod.dmm", "emergency/emergency_cramped.dmm",
+        // the Scrapheap Challenge emergency shuttle and the pieces its modular map roots load (strings/modular_maps/emergency_scrapheap.toml)
+        "emergency/emergency_scrapheap.dmm", "emergency/emergency_scrapheap/classic1.dmm", "emergency/emergency_scrapheap/classic2.dmm", "emergency/emergency_scrapheap/classic_aft1.dmm", "emergency/emergency_scrapheap/classic_aft2.dmm", "emergency/emergency_scrapheap/classic_aft3.dmm", "emergency/emergency_scrapheap/classic_fore1.dmm", "emergency/emergency_scrapheap/classic_fore2.dmm", "emergency/emergency_scrapheap/classic_fore3.dmm", "emergency/emergency_scrapheap/classic_starboard1.dmm", "emergency/emergency_scrapheap/classic_starboard2.dmm",
+        // the space ruins' own shuttles, which their docks load at the round's start (roundstart_template): code/datums/shuttles/ruin.dm
+        "ruin/ruin_caravan_victim.dmm", "ruin/ruin_cyborg_mothership.dmm", "ruin/ruin_pirate_cutter.dmm", "ruin/ruin_syndicate_dropship.dmm",
+        "ruin/ruin_syndicate_fighter_shiv.dmm",
         // Gaps CM1 (D333): the emergency shuttle catalogue the communications console sells (code/datums/shuttles/emergency.dm's
-        // templates with a price and a purchase access), which the shuttle catastrophe also picks from; not the Scrapheap Challenge
-        // (its modular map roots, /obj/modular_map_root, are not ported) nor the Arena (its arena level, _maps/templates/the_arena.dmm,
-        // is not converted): not-translated.md 200
+        // templates with a price and a purchase access), which the shuttle catastrophe also picks from
         "emergency/emergency_construction.dmm", "emergency/emergency_constructionbig.dmm", "emergency/emergency_asteroid.dmm",
         "emergency/emergency_venture.dmm", "emergency/emergency_humpback.dmm", "emergency/emergency_bar.dmm",
         "emergency/emergency_russiafightpit.dmm", "emergency/emergency_meteor.dmm", "emergency/emergency_monastery.dmm",

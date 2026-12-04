@@ -44998,9 +44998,9 @@ public partial class obj_item_swab
     }
 }
 
-// tg: code/modules/shuttle/misc/shuttle_remote.dm:2
-[DmPath("/obj/item/shuttle_remote"), DmGeneratedOnly, DmInert]
-public partial class obj_item_shuttle_remote : obj_item
+// tg: code/modules/shuttle/misc/shuttle_remote.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/item/shuttle_remote")]
+public partial class obj_item_shuttle_remote
 {
     public float may_change_docks = 1; // tg: code/modules/shuttle/misc/shuttle_remote.dm:9
     public string shuttle_away_id = "whiteship_lavaland"; // tg: code/modules/shuttle/misc/shuttle_remote.dm:11
@@ -45026,9 +45026,9 @@ public partial class obj_item_shuttle_remote : obj_item
     }
 }
 
-// tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:97
-[DmPath("/obj/item/folded_navigation_gigabeacon"), DmGeneratedOnly, DmInert]
-public partial class obj_item_folded_navigation_gigabeacon : obj_item
+// tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:97 (the var block of a hand-written class)
+[DmPath("/obj/item/folded_navigation_gigabeacon")]
+public partial class obj_item_folded_navigation_gigabeacon
 {
     // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:97
     public obj_item_folded_navigation_gigabeacon()

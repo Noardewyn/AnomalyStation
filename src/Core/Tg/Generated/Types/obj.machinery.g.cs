@@ -4150,9 +4150,9 @@ public partial class obj_machinery_scanner_gate_preset_guns : obj_machinery_scan
     }
 }
 
-// tg: code/modules/shuttle/misc/special.dm:215
-[DmPath("/obj/machinery/scanner_gate/luxury_shuttle"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_scanner_gate_luxury_shuttle : obj_machinery_scanner_gate
+// tg: code/modules/shuttle/misc/special.dm:215 (the var block of a hand-written class)
+[DmPath("/obj/machinery/scanner_gate/luxury_shuttle")]
+public partial class obj_machinery_scanner_gate_luxury_shuttle
 {
     public float? threshold = 500; // tg: code/modules/shuttle/misc/special.dm:221
     public DmList payees; // tg: code/modules/shuttle/misc/special.dm:224
@@ -16155,26 +16155,9 @@ public partial class obj_machinery_shuttle_manipulator : obj_machinery
     }
 }
 
-// tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:2
-[DmPath("/obj/machinery/spaceship_navigation_beacon"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_spaceship_navigation_beacon : obj_machinery
-{
-    public float locked = 0; // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:10
-    public float automatic_message_cooldown = 3000; // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:12
-    public object next_automatic_message_time; // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:14
-    public Type radio; // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:16
-
-    // tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:2
-    public obj_machinery_spaceship_navigation_beacon()
-    {
-        name = "radio navigation gigabeacon";
-        desc = "A device that constantly transmits its position over several different commonly used maritime navigation frequencies. Used to create shuttle navigation waypoints in unexplored or undeveloped areas.";
-        icon = Dm.resource("icons/obj/machines/navigation_beacon.dmi");
-        icon_state = "beacon_active";
-        base_icon_state = "beacon";
-        density = 1;
-    }
-}
+// tg: code/modules/shuttle/misc/spaceship_navigation_beacon.dm:2 (the vars the hand-written class does not declare)
+[DmPath("/obj/machinery/spaceship_navigation_beacon")]
+public partial class obj_machinery_spaceship_navigation_beacon { }
 
 // tg: code/modules/vehicles/mecha/mech_bay.dm:2 (the var block of a hand-written class)
 [DmPath("/obj/machinery/mech_bay_recharge_port")]

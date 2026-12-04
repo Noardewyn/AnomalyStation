@@ -1,0 +1,314 @@
+anomaly-map 1
+source _maps/shuttles/ruin/ruin_cyborg_mothership.dmm tg 1d99bd7f
+size 23 23 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+10,23: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+11,23: /obj/machinery/status_display/ai | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+12,23: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/docking_port/mobile/cyborg_mothership | /turf/open/floor/plating | /area/shuttle/ruin/cyborg_mothership
+13,23: /obj/machinery/status_display/ai | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+14,23: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+10,22: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+11,22: /obj/structure/sign/warning/vacuum/external/directional/west | /obj/structure/closet/emcloset/anchored | /obj/machinery/light/small/directional/west | /turf/open/floor/plating | /area/shuttle/ruin/cyborg_mothership
+12,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/ruin/cyborg_mothership
+13,22: /obj/machinery/recharge_station | /obj/structure/sign/warning/vacuum/external/directional/east | /obj/machinery/camera/directional/east | /turf/open/floor/plating | /area/shuttle/ruin/cyborg_mothership
+14,22: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+9,21: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+10,21: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+11,21: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+12,21: /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/machinery/door/airlock/external/ruin{id_tag = "caravanpirate_bolt_port"} | /obj/effect/turf_decal/stripes/asteroid/line | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+13,21: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+14,21: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+15,21: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+8,20: /obj/structure/cable | /obj/machinery/conveyor{id = "mothership_main"; dir = 5} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+9,20: /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/machinery/door/poddoor/shutters/window{id = "mothership_main"} | /obj/structure/cable | /obj/structure/plasticflaps | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+10,20: /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/machinery/button/door/directional/north{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+11,20: /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+12,20: /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+13,20: /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+14,20: /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/machinery/button/door/directional/north{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+15,20: /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/machinery/door/poddoor/shutters/window{id = "mothership_main"} | /obj/structure/cable | /obj/structure/plasticflaps | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+16,20: /obj/machinery/conveyor{id = "mothership_main"; dir = 6} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+4,19: /obj/structure/lattice/catwalk | /obj/structure/spacevine | /obj/machinery/shieldgen{anchored = 1; req_access = null} | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+5,19: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+6,19: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+7,19: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+8,19: /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+9,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+10,19: /obj/structure/table | /obj/effect/turf_decal/bot | /obj/item/clothing/gloves/latex | /obj/item/clothing/mask/surgical | /obj/item/razor | /obj/structure/mirror/directional/west | /turf/open/floor/iron/dark | /area/shuttle/ruin/cyborg_mothership
+11,19: /obj/effect/turf_decal/stripes/asteroid/line{dir = 1} | /obj/machinery/light/floor | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+12,19: /obj/machinery/conveyor_switch/oneway{id = "mothership_main"} | /obj/structure/cable | /obj/effect/turf_decal/stripes/asteroid/line{dir = 1} | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+13,19: /obj/effect/turf_decal/stripes/asteroid/line{dir = 1} | /obj/machinery/light/floor/broken | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+14,19: /obj/structure/table/optable | /obj/effect/turf_decal/bot | /turf/open/floor/iron/dark | /area/shuttle/ruin/cyborg_mothership
+15,19: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+16,19: /obj/structure/cable | /obj/machinery/conveyor{id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+17,19: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+18,19: /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+19,19: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+20,19: /obj/structure/lattice/catwalk | /obj/machinery/shieldgen{anchored = 1; req_access = null} | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+4,18: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+5,18: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/conveyor{id = "mothership_main"; dir = 5} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+6,18: /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+7,18: /obj/structure/spacevine | /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+8,18: /obj/machinery/camera/directional/east | /obj/structure/cable | /obj/machinery/conveyor/inverted{dir = 10; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+9,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+10,18: /obj/structure/table | /obj/effect/spawner/surgery_tray/full | /obj/effect/turf_decal/bot | /obj/structure/sink/directional/east | /obj/item/toy/figure/borg{pixel_x = 7; pixel_y = 12} | /turf/open/floor/iron/dark | /area/shuttle/ruin/cyborg_mothership
+11,18: /mob/living/basic/bot/hygienebot | /obj/machinery/camera/directional/south | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+12,18: /obj/structure/cable | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+13,18: /mob/living/basic/bot/cleanbot | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+14,18: /obj/machinery/computer/operating{dir = 8} | /obj/effect/turf_decal/bot | /turf/open/floor/iron/dark | /area/shuttle/ruin/cyborg_mothership
+15,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+16,18: /obj/machinery/camera/directional/west | /obj/structure/cable | /obj/machinery/conveyor/inverted{dir = 9; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+17,18: /obj/structure/spacevine | /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+18,18: /obj/structure/spacevine | /obj/machinery/conveyor{dir = 4; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+19,18: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/conveyor{id = "mothership_main"; dir = 6} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+20,18: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+4,17: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+5,17: /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+6,17: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+7,17: /obj/structure/lattice | /obj/structure/spacevine | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+9,17: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+10,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+11,17: /obj/machinery/status_display/ai | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+12,17: /obj/machinery/door/airlock/hatch | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /turf/open/floor/iron/showroomfloor | /area/shuttle/ruin/cyborg_mothership
+13,17: /obj/machinery/status_display/ai | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+14,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+15,17: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+17,17: /obj/structure/lattice | /mob/living/basic/hivebot/range | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+18,17: /obj/structure/lattice | /obj/structure/spacevine | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+19,17: /obj/structure/spacevine | /obj/machinery/conveyor{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+20,17: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+4,16: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+5,16: /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+6,16: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+7,16: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+8,16: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+10,16: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+11,16: /obj/machinery/space_heater{anchored = 1} | /obj/machinery/camera/directional/west | /obj/item/pipe_dispenser | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /obj/item/wrench | /turf/open/floor/plating | /area/shuttle/ruin/cyborg_mothership
+12,16: /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/ruin/cyborg_mothership
+13,16: /obj/machinery/light/small/directional/east | /obj/machinery/portable_atmospherics/canister/air | /turf/open/floor/plating | /area/shuttle/ruin/cyborg_mothership
+14,16: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+16,16: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+17,16: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+18,16: /obj/structure/lattice | /obj/structure/spacevine | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+19,16: /obj/structure/spacevine | /obj/machinery/conveyor{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+20,16: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+4,15: /obj/structure/cable | /obj/machinery/conveyor{id = "mothership_main"; dir = 5} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+5,15: /obj/structure/cable | /obj/machinery/conveyor/inverted{dir = 10; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+7,15: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+8,15: /obj/structure/lattice | /mob/living/basic/hivebot/mechanic | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+9,15: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+10,15: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+11,15: /obj/machinery/status_display/ai | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+12,15: /obj/machinery/door/airlock/hatch | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /turf/open/floor/plating | /area/shuttle/ruin/cyborg_mothership
+13,15: /obj/machinery/status_display/ai | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+14,15: /obj/structure/girder | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+15,15: /obj/structure/lattice | /obj/item/stack/sheet/mineral/titanium | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+16,15: /obj/structure/lattice | /obj/item/stack/rods | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+17,15: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+19,15: /obj/structure/cable | /obj/machinery/conveyor/inverted{dir = 9; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+20,15: /obj/structure/cable | /obj/machinery/conveyor{id = "mothership_main"; dir = 6} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+2,14: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+3,14: /obj/effect/decal/cleanable/dirt | /obj/structure/window/reinforced/spawner/directional/north | /obj/effect/turf_decal/stripes/asteroid/line{dir = 4} | /obj/machinery/power/port_gen/pacman | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+4,14: /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+5,14: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+8,14: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+9,14: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+10,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+11,14: /obj/item/stack/sheet/rglass{amount = 2} | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+12,14: /obj/item/organ/brain | /obj/structure/cable | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+13,14: /obj/item/disk/holodisk/ruin/cyborg_mothership | /obj/effect/decal/cleanable/dirt | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+14,14: /obj/item/stack/sheet/mineral/titanium | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+15,14: /obj/item/stack/sheet/mineral/titanium | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+16,14: /obj/structure/lattice | /obj/item/stack/sheet/mineral/titanium | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+19,14: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+20,14: /obj/machinery/conveyor{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+21,14: /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/closet/crate/preopen | /obj/effect/turf_decal/stripes/asteroid/line{dir = 8} | /obj/item/stack/sheet/glass/fifty | /obj/item/stack/sheet/iron/fifty | /obj/item/stack/sheet/iron/fifty | /obj/item/stack/rods/fifty | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+22,14: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+1,13: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+2,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+3,13: /obj/machinery/camera/directional/west | /obj/effect/turf_decal/stripes/asteroid/line{dir = 4} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+4,13: /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+5,13: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+6,13: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+7,13: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+8,13: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+9,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+10,13: /obj/machinery/button/door/directional/west{id = "mothership_left"} | /obj/structure/cable | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+11,13: /mob/living/basic/hivebot | /obj/item/circuitboard/aicore | /obj/structure/cable | /turf/open/floor/circuit/green/airless | /area/shuttle/ruin/cyborg_mothership
+12,13: /obj/machinery/holopad/secure | /obj/structure/cable | /turf/open/floor/circuit/green/airless | /area/shuttle/ruin/cyborg_mothership
+13,13: /obj/item/brain_processor/organic | /turf/open/floor/circuit/green/airless | /area/shuttle/ruin/cyborg_mothership
+14,13: /obj/item/stack/rods | /obj/machinery/button/door/directional/east{id = "mothership_right"} | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+15,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+16,13: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+17,13: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+18,13: /obj/structure/lattice | /obj/structure/spacevine | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+19,13: /obj/structure/lattice | /obj/item/shard | /obj/structure/spacevine | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+20,13: /obj/machinery/conveyor{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+21,13: /obj/machinery/camera/directional/east | /obj/effect/mapping_helpers/broken_floor | /obj/effect/turf_decal/stripes/asteroid/line{dir = 8} | /obj/item/pickaxe | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+22,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+23,13: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+1,12: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+2,12: /obj/machinery/light/small/directional/west | /obj/machinery/power/solar_control{dir = 4; name = "Primary Solar Control"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+3,12: /obj/effect/turf_decal/stripes/asteroid/line{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+4,12: /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+5,12: /obj/machinery/conveyor{dir = 8; id = "mothership_left"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+6,12: /obj/machinery/conveyor{dir = 8; id = "mothership_left"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+7,12: /obj/machinery/conveyor{dir = 8; id = "mothership_left"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+8,12: /obj/machinery/conveyor{dir = 8; id = "mothership_left"} | /obj/machinery/door/poddoor/shutters/window{id = "mothership_left"} | /obj/structure/plasticflaps | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+9,12: /obj/machinery/mecha_part_fabricator/maint{name = "forgotten exosuit fabricator"; drop_direction = 8} | /obj/machinery/conveyor{dir = 8; id = "mothership_left"} | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+10,12: /obj/machinery/conveyor_switch/oneway{id = "mothership_left"} | /obj/structure/cable | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+11,12: /obj/machinery/computer/camera_advanced/shuttle_docker/cyborg_mothership{dir = 1} | /turf/open/floor/circuit/green/airless | /area/shuttle/ruin/cyborg_mothership
+12,12: /obj/item/radio/intercom/directional/south | /obj/structure/ai_core | /turf/open/floor/circuit/green/airless | /area/shuttle/ruin/cyborg_mothership
+13,12: /obj/machinery/computer/shuttle/cyborg_mothership{dir = 1} | /turf/open/floor/circuit/green/airless | /area/shuttle/ruin/cyborg_mothership
+14,12: /obj/machinery/conveyor_switch/oneway{id = "mothership_right"} | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+15,12: /obj/machinery/rnd/production/protolathe/offstation | /obj/machinery/conveyor{dir = 4; id = "mothership_right"} | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+16,12: /obj/machinery/conveyor{dir = 4; id = "mothership_right"} | /obj/machinery/door/poddoor/shutters/window{id = "mothership_right"} | /obj/structure/plasticflaps | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+17,12: /obj/machinery/conveyor{dir = 4; id = "mothership_right"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+18,12: /obj/structure/spacevine | /obj/machinery/conveyor{dir = 4; id = "mothership_right"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+19,12: /obj/structure/spacevine | /obj/machinery/conveyor{dir = 4; id = "mothership_right"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+20,12: /mob/living/basic/hivebot | /obj/structure/spacevine | /obj/machinery/conveyor{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+21,12: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/turf_decal/stripes/asteroid/line{dir = 8} | /obj/item/shovel | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+22,12: /obj/structure/rack | /obj/item/storage/toolbox/electrical{pixel_x = -3; pixel_y = 3} | /obj/item/storage/toolbox/mechanical | /obj/machinery/light/small/directional/east | /obj/item/multitool | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+23,12: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+1,11: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+2,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+3,11: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/turf_decal/stripes/asteroid/line{dir = 4} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+4,11: /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+5,11: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+6,11: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+7,11: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+8,11: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+9,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+10,11: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+11,11: /obj/structure/cable | /obj/structure/table_frame | /obj/item/aicard | /obj/item/ai_module/law/core/full/overlord | /turf/open/floor/circuit/green/airless | /area/shuttle/ruin/cyborg_mothership
+12,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+13,11: /obj/structure/table | /obj/item/toy/talking/ai{pixel_x = 7; pixel_y = 10} | /obj/machinery/cell_charger | /obj/item/stock_parts/power_store/cell/high | /turf/open/floor/circuit/green/airless | /area/shuttle/ruin/cyborg_mothership
+14,11: /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+15,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+16,11: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+17,11: /obj/structure/lattice | /obj/structure/spacevine | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+18,11: /obj/structure/lattice | /obj/structure/spacevine | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+19,11: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+20,11: /obj/structure/spacevine | /obj/machinery/conveyor{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+21,11: /obj/structure/spacevine | /obj/effect/turf_decal/stripes/asteroid/line{dir = 8} | /obj/item/storage/bag/ore | /obj/item/storage/bag/ore | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+22,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+23,11: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+1,10: /obj/machinery/power/shuttle_engine/propulsion | /obj/structure/spacevine | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+2,10: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+3,10: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/closet/crate/solarpanel_small | /obj/effect/turf_decal/stripes/asteroid/line{dir = 4} | /obj/item/stack/sheet/mineral/plasma{amount = 30} | /obj/item/stack/sheet/glass/fifty | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+4,10: /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+5,10: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+9,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+10,10: /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+11,10: /obj/structure/cable | /obj/machinery/power/terminal{dir = 4} | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+12,10: /obj/machinery/power/smes | /obj/structure/cable | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+13,10: /mob/living/basic/hivebot/range | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+14,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+15,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+19,10: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+20,10: /obj/machinery/conveyor{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+21,10: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/ore_box | /obj/effect/turf_decal/stripes/asteroid/line{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+22,10: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+23,10: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+2,9: /obj/machinery/power/shuttle_engine/propulsion | /obj/structure/spacevine | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+3,9: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+4,9: /obj/structure/cable | /obj/machinery/conveyor{id = "mothership_main"; dir = 9} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+5,9: /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+6,9: /obj/structure/cable | /obj/machinery/conveyor/inverted{dir = 6; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+8,9: /obj/structure/lattice | /obj/machinery/camera/directional/east | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+9,9: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+10,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+11,9: /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+12,9: /obj/machinery/camera/directional/south | /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/south{environ = 0; equipment = 0; lighting = 0} | /obj/effect/mapping_helpers/apc/unlocked | /obj/machinery/light/cold/no_nightlight/directional/south | /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+13,9: /turf/open/floor/circuit/airless | /area/shuttle/ruin/cyborg_mothership
+14,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+15,9: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+16,9: /obj/structure/lattice | /obj/machinery/camera/directional/west | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+18,9: /obj/structure/cable | /obj/machinery/conveyor/inverted{dir = 5; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+19,9: /obj/structure/cable | /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+20,9: /obj/structure/cable | /obj/machinery/conveyor{id = "mothership_main"; dir = 10} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+21,9: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+22,9: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+3,8: /obj/machinery/power/shuttle_engine/propulsion | /obj/structure/spacevine | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+5,8: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+6,8: /obj/structure/cable | /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+7,8: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+8,8: /obj/structure/lattice | /obj/structure/ore_box | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+9,8: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+10,8: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+11,8: /obj/machinery/status_display/ai | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+12,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+13,8: /obj/machinery/status_display/ai | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/ruin/cyborg_mothership
+14,8: /turf/closed/wall/mineral/titanium | /area/shuttle/ruin/cyborg_mothership
+15,8: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+16,8: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+17,8: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+18,8: /obj/machinery/conveyor{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+19,8: /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+21,8: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+5,7: /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+6,7: /obj/structure/cable | /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+7,7: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+8,7: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+11,7: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+12,7: /obj/structure/lattice/catwalk | /obj/machinery/camera/directional/north | /obj/machinery/ore_silo | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+13,7: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+16,7: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+17,7: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+18,7: /obj/machinery/conveyor{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+19,7: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+5,6: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+6,6: /obj/structure/cable | /obj/machinery/conveyor{id = "mothership_main"; dir = 9} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+7,6: /obj/structure/cable | /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+8,6: /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+9,6: /obj/machinery/conveyor/inverted{dir = 6; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+11,6: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+12,6: /obj/structure/lattice/catwalk | /obj/machinery/conveyor_switch/oneway{id = "mothership_main"} | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+13,6: /obj/structure/lattice | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+15,6: /obj/machinery/conveyor/inverted{dir = 5; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+16,6: /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+17,6: /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+18,6: /obj/structure/cable | /obj/machinery/conveyor{id = "mothership_main"; dir = 10} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+19,6: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+5,5: /obj/structure/lattice/catwalk | /obj/machinery/shieldgen{anchored = 1; req_access = null} | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+6,5: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+7,5: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+8,5: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+9,5: /obj/structure/spacevine | /obj/machinery/conveyor{dir = 1; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+10,5: /obj/machinery/mineral/stacking_machine{input_dir = 2} | /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/shuttle/ruin/cyborg_mothership
+11,5: /obj/machinery/conveyor/inverted{dir = 5; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+12,5: /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /obj/machinery/recycler{dir = 4} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+13,5: /obj/machinery/conveyor/inverted{dir = 6; id = "mothership_main"} | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+14,5: /obj/machinery/mineral/ore_redemption/offstation{input_dir = 4} | /obj/structure/lattice/catwalk | /turf/open/space/basic | /area/shuttle/ruin/cyborg_mothership
+15,5: /obj/structure/spacevine | /obj/machinery/conveyor{id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+16,5: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+17,5: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+18,5: /obj/structure/spacevine | /obj/structure/cable | /obj/machinery/power/solar | /turf/open/floor/iron/solarpanel/airless | /area/shuttle/ruin/cyborg_mothership
+19,5: /obj/structure/lattice/catwalk | /obj/structure/spacevine | /obj/machinery/shieldgen{anchored = 1; req_access = null} | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+9,4: /obj/machinery/conveyor{id = "mothership_main"; dir = 9} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+10,4: /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+11,4: /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+12,4: /obj/structure/lattice/catwalk | /obj/machinery/conveyor_switch{id = "Recycler"; name = "Recycler"} | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+13,4: /obj/machinery/conveyor{id = "Recycler"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+14,4: /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+15,4: /obj/structure/spacevine | /obj/machinery/conveyor{id = "mothership_main"; dir = 10} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+9,3: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+10,3: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+11,3: /obj/machinery/conveyor{id = "mothership_main"; dir = 9} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+12,3: /obj/machinery/light/small/directional/south | /obj/machinery/conveyor{dir = 8; id = "mothership_main"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+13,3: /obj/machinery/conveyor{id = "mothership_main"; dir = 10} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/shuttle/ruin/cyborg_mothership
+14,3: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+15,3: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+9,2: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+10,2: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+11,2: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+12,2: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/ruin/cyborg_mothership
+13,2: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/west | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+14,2: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+15,2: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+11,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+12,1: /obj/structure/lattice/catwalk | /obj/machinery/power/tracker | /obj/structure/cable | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership
+13,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/template_noop | /area/shuttle/ruin/cyborg_mothership

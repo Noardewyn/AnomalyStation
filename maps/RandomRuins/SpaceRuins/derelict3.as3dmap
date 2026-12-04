@@ -1,0 +1,356 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/derelict3.dmm tg 1d99bd7f
+size 32 30 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+22,30: /turf/open/floor/plating/airless | /area/ruin/space
+23,30: /turf/open/floor/plating/airless | /area/ruin/space
+24,30: /turf/open/floor/plating/airless | /area/ruin/space
+25,30: /turf/open/floor/plating/airless | /area/ruin/space
+21,29: /turf/open/floor/plating/airless | /area/ruin/space
+22,29: /turf/open/floor/plating/airless | /area/ruin/space
+23,29: /turf/open/floor/plating/airless | /area/ruin/space
+24,29: /turf/open/floor/plating/airless | /area/ruin/space
+25,29: /turf/open/floor/plating/airless | /area/ruin/space
+26,29: /turf/open/floor/plating/airless | /area/ruin/space
+27,29: /turf/open/floor/plating/airless | /area/ruin/space
+21,28: /turf/open/floor/plating/airless | /area/ruin/space
+22,28: /turf/open/floor/plating/airless | /area/ruin/space
+23,28: /turf/open/floor/plating/airless | /area/ruin/space
+24,28: /turf/closed/wall | /area/ruin/space
+25,28: /turf/open/floor/plating/airless | /area/ruin/space
+26,28: /turf/open/floor/plating/airless | /area/ruin/space
+27,28: /turf/open/floor/plating/airless | /area/ruin/space
+19,27: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,27: /turf/open/floor/plating/airless | /area/ruin/space
+21,27: /turf/open/floor/plating/airless | /area/ruin/space
+22,27: /turf/open/floor/plating/airless | /area/ruin/space
+23,27: /turf/closed/wall | /area/ruin/space
+24,27: /turf/closed/wall | /area/ruin/space
+25,27: /turf/closed/wall | /area/ruin/space
+26,27: /turf/open/floor/plating/airless | /area/ruin/space
+27,27: /turf/open/floor/plating/airless | /area/ruin/space
+28,27: /turf/open/floor/plating/airless | /area/ruin/space
+29,27: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,26: /turf/open/floor/plating/airless | /area/ruin/space
+21,26: /turf/open/floor/plating/airless | /area/ruin/space
+22,26: /turf/closed/wall | /area/ruin/space
+23,26: /turf/open/floor/plating/airless | /area/ruin/space
+24,26: /turf/closed/wall | /area/ruin/space
+25,26: /turf/open/floor/plating/airless | /area/ruin/space
+26,26: /turf/closed/wall | /area/ruin/space
+27,26: /turf/open/floor/plating/airless | /area/ruin/space
+28,26: /turf/open/floor/plating/airless | /area/ruin/space
+29,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,25: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,25: /turf/open/floor/plating/airless | /area/ruin/space
+21,25: /turf/open/floor/plating/airless | /area/ruin/space
+22,25: /turf/open/floor/plating/airless | /area/ruin/space
+23,25: /turf/open/floor/plating/airless | /area/ruin/space
+24,25: /turf/closed/wall | /area/ruin/space
+25,25: /turf/open/floor/plating/airless | /area/ruin/space
+26,25: /turf/closed/wall | /area/ruin/space
+27,25: /turf/open/floor/plating/airless | /area/ruin/space
+28,25: /turf/open/floor/plating/airless | /area/ruin/space
+29,25: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+30,25: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+18,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,24: /turf/open/floor/plating/airless | /area/ruin/space
+22,24: /turf/open/floor/plating/airless | /area/ruin/space
+23,24: /turf/open/floor/plating/airless | /area/ruin/space
+24,24: /turf/open/floor/plating/airless | /area/ruin/space
+25,24: /turf/open/floor/plating/airless | /area/ruin/space
+26,24: /turf/open/floor/plating/airless | /area/ruin/space
+27,24: /turf/open/floor/plating/airless | /area/ruin/space
+28,24: /turf/open/floor/plating/airless | /area/ruin/space
+29,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+30,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+31,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+18,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,23: /turf/open/floor/plating/airless | /area/ruin/space
+24,23: /turf/open/floor/plating/airless | /area/ruin/space
+25,23: /turf/open/floor/plating/airless | /area/ruin/space
+26,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+27,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+28,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+30,23: /turf/open/floor/plating/airless | /area/ruin/space
+31,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+32,23: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+18,22: /turf/open/floor/plating/airless | /area/ruin/space
+19,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+27,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+28,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+30,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+31,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+32,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+16,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+18,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+27,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+28,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+30,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+31,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+32,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+15,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+16,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,20: /turf/open/floor/plating/airless | /area/ruin/space
+18,20: /turf/open/floor/plating/airless | /area/ruin/space
+19,20: /turf/open/floor/plating/airless | /area/ruin/space
+20,20: /turf/open/floor/plating/airless | /area/ruin/space
+21,20: /turf/open/floor/plating/airless | /area/ruin/space
+22,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,20: /turf/open/floor/plating/airless | /area/ruin/space
+25,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+27,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+28,20: /turf/open/floor/plating/airless | /area/ruin/space
+29,20: /turf/open/floor/plating/airless | /area/ruin/space
+30,20: /turf/open/floor/plating/airless | /area/ruin/space
+31,20: /turf/open/floor/plating/airless | /area/ruin/space
+32,20: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+15,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+16,19: /turf/open/floor/plating/airless | /area/ruin/space
+17,19: /turf/open/floor/plating/airless | /area/ruin/space
+18,19: /turf/closed/wall | /area/ruin/space
+19,19: /turf/closed/wall | /area/ruin/space
+20,19: /turf/open/floor/plating/airless | /area/ruin/space
+21,19: /turf/open/floor/plating/airless | /area/ruin/space
+22,19: /turf/open/floor/plating/airless | /area/ruin/space
+23,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,19: /turf/open/floor/plating/airless | /area/ruin/space
+27,19: /turf/open/floor/plating/airless | /area/ruin/space
+28,19: /turf/open/floor/plating/airless | /area/ruin/space
+29,19: /turf/open/floor/plating/airless | /area/ruin/space
+30,19: /turf/open/floor/plating/airless | /area/ruin/space
+31,19: /turf/open/floor/plating/airless | /area/ruin/space
+32,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+15,18: /turf/open/floor/plating/airless | /area/ruin/space
+16,18: /turf/open/floor/plating/airless | /area/ruin/space
+17,18: /turf/open/floor/plating/airless | /area/ruin/space
+18,18: /turf/closed/wall | /area/ruin/space
+19,18: /turf/open/floor/plating/airless | /area/ruin/space
+20,18: /turf/open/floor/plating/airless | /area/ruin/space
+21,18: /turf/open/floor/plating/airless | /area/ruin/space
+22,18: /turf/open/floor/plating/airless | /area/ruin/space
+23,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,18: /turf/open/floor/plating/airless | /area/ruin/space
+27,18: /turf/open/floor/plating/airless | /area/ruin/space
+28,18: /turf/open/floor/plating/airless | /area/ruin/space
+29,18: /turf/open/floor/plating/airless | /area/ruin/space
+30,18: /turf/closed/wall | /area/ruin/space
+31,18: /turf/open/floor/plating/airless | /area/ruin/space
+32,18: /turf/open/floor/plating/airless | /area/ruin/space
+14,17: /turf/open/floor/plating/airless | /area/ruin/space
+15,17: /turf/open/floor/plating/airless | /area/ruin/space
+16,17: /turf/open/floor/plating/airless | /area/ruin/space
+17,17: /turf/open/floor/plating/airless | /area/ruin/space
+18,17: /turf/closed/wall | /area/ruin/space
+19,17: /turf/open/floor/plating/airless | /area/ruin/space
+20,17: /turf/open/floor/plating/airless | /area/ruin/space
+21,17: /turf/open/floor/plating/airless | /area/ruin/space
+22,17: /turf/open/floor/plating/airless | /area/ruin/space
+23,17: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,17: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,17: /turf/open/floor/plating/airless | /area/ruin/space
+26,17: /turf/open/floor/plating/airless | /area/ruin/space
+27,17: /turf/open/floor/plating/airless | /area/ruin/space
+28,17: /turf/open/floor/plating/airless | /area/ruin/space
+29,17: /turf/open/floor/plating/airless | /area/ruin/space
+30,17: /turf/closed/wall | /area/ruin/space
+31,17: /turf/open/floor/plating/airless | /area/ruin/space
+32,17: /turf/open/floor/plating/airless | /area/ruin/space
+14,16: /turf/open/floor/plating/airless | /area/ruin/space
+15,16: /turf/closed/wall | /area/ruin/space
+16,16: /turf/closed/wall | /area/ruin/space
+17,16: /turf/closed/wall | /area/ruin/space
+18,16: /turf/open/floor/plating/airless | /area/ruin/space
+19,16: /turf/open/floor/plating/airless | /area/ruin/space
+20,16: /turf/open/floor/plating/airless | /area/ruin/space
+21,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,16: /turf/open/floor/plating/airless | /area/ruin/space
+26,16: /turf/open/floor/plating/airless | /area/ruin/space
+27,16: /turf/open/floor/plating/airless | /area/ruin/space
+28,16: /turf/open/floor/plating/airless | /area/ruin/space
+29,16: /turf/closed/wall | /area/ruin/space
+30,16: /turf/open/floor/plating/airless | /area/ruin/space
+31,16: /turf/open/floor/plating/airless | /area/ruin/space
+32,16: /turf/open/floor/plating/airless | /area/ruin/space
+13,15: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,15: /turf/open/floor/plating/airless | /area/ruin/space
+15,15: /turf/open/floor/plating/airless | /area/ruin/space
+16,15: /turf/open/floor/plating/airless | /area/ruin/space
+17,15: /turf/open/floor/plating/airless | /area/ruin/space
+18,15: /turf/closed/wall | /area/ruin/space
+19,15: /turf/open/floor/plating/airless | /area/ruin/space
+20,15: /turf/open/floor/plating/airless | /area/ruin/space
+21,15: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,15: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,15: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,15: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,15: /turf/open/floor/plating/airless | /area/ruin/space
+26,15: /turf/open/floor/plating/airless | /area/ruin/space
+27,15: /turf/open/floor/plating/airless | /area/ruin/space
+28,15: /turf/closed/wall | /area/ruin/space
+29,15: /turf/closed/wall | /area/ruin/space
+30,15: /turf/closed/wall | /area/ruin/space
+31,15: /turf/closed/wall | /area/ruin/space
+32,15: /turf/open/floor/plating/airless | /area/ruin/space
+13,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,14: /turf/open/floor/plating/airless | /area/ruin/space
+15,14: /turf/open/floor/plating/airless | /area/ruin/space
+16,14: /turf/open/floor/plating/airless | /area/ruin/space
+17,14: /turf/open/floor/plating/airless | /area/ruin/space
+18,14: /turf/open/floor/plating/airless | /area/ruin/space
+19,14: /turf/open/floor/plating/airless | /area/ruin/space
+20,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,14: /turf/open/floor/plating/airless | /area/ruin/space
+23,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,14: /turf/open/floor/plating/airless | /area/ruin/space
+26,14: /turf/open/floor/plating/airless | /area/ruin/space
+27,14: /turf/open/floor/plating/airless | /area/ruin/space
+28,14: /turf/open/floor/plating/airless | /area/ruin/space
+29,14: /turf/closed/wall | /area/ruin/space
+30,14: /turf/open/floor/plating/airless | /area/ruin/space
+31,14: /turf/open/floor/plating/airless | /area/ruin/space
+12,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+15,13: /turf/open/floor/plating/airless | /area/ruin/space
+16,13: /turf/open/floor/plating/airless | /area/ruin/space
+17,13: /turf/open/floor/plating/airless | /area/ruin/space
+18,13: /turf/open/floor/plating/airless | /area/ruin/space
+19,13: /turf/open/floor/plating/airless | /area/ruin/space
+20,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+23,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,13: /turf/open/floor/plating/airless | /area/ruin/space
+26,13: /turf/open/floor/plating/airless | /area/ruin/space
+27,13: /turf/open/floor/plating/airless | /area/ruin/space
+28,13: /turf/open/floor/plating/airless | /area/ruin/space
+29,13: /turf/closed/wall | /area/ruin/space
+30,13: /turf/open/floor/plating/airless | /area/ruin/space
+31,13: /turf/open/floor/plating/airless | /area/ruin/space
+12,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+15,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+16,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+18,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+19,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+20,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+24,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,12: /turf/open/floor/plating/airless | /area/ruin/space
+27,12: /turf/open/floor/plating/airless | /area/ruin/space
+28,12: /turf/open/floor/plating/airless | /area/ruin/space
+29,12: /turf/open/floor/plating/airless | /area/ruin/space
+30,12: /turf/open/floor/plating/airless | /area/ruin/space
+12,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+13,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+25,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+28,11: /turf/open/floor/plating/airless | /area/ruin/space
+29,11: /turf/open/floor/plating/airless | /area/ruin/space
+11,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+12,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,8: /turf/open/floor/plating/airless | /area/ruin/space
+3,8: /turf/open/floor/plating/airless | /area/ruin/space
+1,7: /turf/closed/wall | /area/ruin/space
+2,7: /turf/open/floor/plating/airless | /area/ruin/space
+3,7: /turf/open/floor/plating/airless | /area/ruin/space
+4,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+1,6: /turf/closed/wall | /area/ruin/space
+2,6: /turf/open/floor/plating/airless | /area/ruin/space
+3,6: /turf/open/floor/plating/airless | /area/ruin/space
+4,6: /turf/open/floor/plating/airless | /area/ruin/space
+5,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+1,5: /turf/closed/wall | /area/ruin/space
+2,5: /turf/open/floor/plating/airless | /area/ruin/space
+3,5: /turf/open/floor/plating/airless | /area/ruin/space
+4,5: /turf/open/floor/plating/airless | /area/ruin/space
+5,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+1,4: /turf/closed/wall | /area/ruin/space
+2,4: /turf/open/floor/plating/airless | /area/ruin/space
+3,4: /turf/open/floor/plating/airless | /area/ruin/space
+4,4: /turf/open/floor/plating/airless | /area/ruin/space
+5,4: /turf/open/floor/plating/airless | /area/ruin/space
+6,4: /turf/open/floor/plating/airless | /area/ruin/space
+7,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+1,3: /turf/closed/wall | /area/ruin/space
+2,3: /turf/open/floor/plating/airless | /area/ruin/space
+3,3: /turf/open/floor/plating/airless | /area/ruin/space
+4,3: /turf/open/floor/plating/airless | /area/ruin/space
+5,3: /turf/open/floor/plating/airless | /area/ruin/space
+6,3: /turf/open/floor/plating/airless | /area/ruin/space
+7,3: /turf/open/floor/plating/airless | /area/ruin/space
+8,3: /turf/open/floor/plating/airless | /area/ruin/space
+9,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,2: /turf/closed/wall | /area/ruin/space
+3,2: /turf/open/floor/plating/airless | /area/ruin/space
+4,2: /turf/open/floor/plating/airless | /area/ruin/space
+5,2: /turf/open/floor/plating/airless | /area/ruin/space
+6,2: /turf/open/floor/plating/airless | /area/ruin/space
+7,2: /turf/open/floor/plating/airless | /area/ruin/space
+8,2: /turf/open/floor/plating/airless | /area/ruin/space
+9,2: /turf/open/floor/plating/airless | /area/ruin/space
+3,1: /turf/closed/wall | /area/ruin/space
+4,1: /turf/closed/wall | /area/ruin/space
+5,1: /turf/closed/wall | /area/ruin/space
+6,1: /turf/closed/wall | /area/ruin/space
+7,1: /turf/closed/wall | /area/ruin/space

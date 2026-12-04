@@ -1,0 +1,87 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/prey_pod.dmm tg 1d99bd7f
+size 15 15 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+6,13: /turf/closed/mineral/random | /area/ruin/space/has_grav
+10,13: /turf/closed/mineral/random | /area/ruin/space/has_grav
+5,12: /turf/closed/mineral/random | /area/ruin/space/has_grav
+6,12: /turf/closed/mineral/random | /area/ruin/space/has_grav
+7,12: /turf/closed/mineral/random | /area/ruin/space/has_grav
+9,12: /turf/closed/mineral/random | /area/ruin/space/has_grav
+10,12: /turf/closed/mineral/random | /area/ruin/space/has_grav
+11,12: /turf/closed/mineral/random | /area/ruin/space/has_grav
+4,11: /turf/closed/mineral/random | /area/ruin/space/has_grav
+5,11: /turf/closed/mineral/random | /area/ruin/space/has_grav
+6,11: /turf/closed/mineral/random | /area/ruin/space/has_grav
+7,11: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+8,11: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+9,11: /turf/closed/mineral/random | /area/ruin/space/has_grav
+10,11: /turf/closed/mineral/random | /area/ruin/space/has_grav
+11,11: /turf/closed/mineral/random | /area/ruin/space/has_grav
+12,11: /turf/closed/mineral/random | /area/ruin/space/has_grav
+3,10: /turf/closed/mineral/random | /area/ruin/space/has_grav
+4,10: /turf/closed/mineral/random | /area/ruin/space/has_grav
+5,10: /turf/closed/mineral/random | /area/ruin/space/has_grav
+6,10: /turf/closed/mineral/random | /area/ruin/space/has_grav
+7,10: /obj/structure/window/reinforced/shuttle | /obj/structure/grille/broken | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+8,10: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+9,10: /turf/closed/mineral/random | /area/ruin/space/has_grav
+10,10: /turf/closed/mineral/random | /area/ruin/space/has_grav
+11,10: /turf/closed/mineral/random | /area/ruin/space/has_grav
+12,10: /turf/closed/mineral/random | /area/ruin/space/has_grav
+3,9: /turf/closed/mineral/random | /area/ruin/space/has_grav
+4,9: /turf/closed/mineral/random | /area/ruin/space/has_grav
+5,9: /turf/closed/mineral/random | /area/ruin/space/has_grav
+6,9: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+7,9: /obj/structure/chair/comfy/shuttle | /mob/living/basic/mining/hivelord | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+8,9: /obj/machinery/computer/terminal/derelict | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+9,9: /obj/structure/window/reinforced/shuttle{broken = 1} | /obj/structure/grille/broken | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+10,9: /turf/closed/mineral/random | /area/ruin/space/has_grav
+11,9: /turf/closed/mineral/random | /area/ruin/space/has_grav
+12,9: /turf/closed/mineral/random | /area/ruin/space/has_grav
+3,8: /turf/closed/mineral/random | /area/ruin/space/has_grav
+4,8: /turf/closed/mineral/random | /area/ruin/space/has_grav
+5,8: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+6,8: /obj/structure/chair/comfy/shuttle{dir = 4} | /mob/living/basic/mining/hivelord | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+7,8: /obj/effect/mob_spawn/corpse/human/prey_pod | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+8,8: /mob/living/basic/mining/hivelord | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+9,8: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+10,8: /turf/closed/mineral/random | /area/ruin/space/has_grav
+11,8: /turf/closed/mineral/random | /area/ruin/space/has_grav
+12,8: /turf/closed/mineral/random | /area/ruin/space/has_grav
+4,7: /turf/closed/mineral/random | /area/ruin/space/has_grav
+5,7: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+6,7: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+7,7: /mob/living/basic/mining/hivelord | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+8,7: /obj/item/gun/ballistic/shotgun/toy/crossbow{name = "huntress boltcaster"} | /obj/effect/baseturf_helper/asteroid/airless | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+9,7: /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+10,7: /turf/closed/mineral/random | /area/ruin/space/has_grav
+11,7: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+12,7: /turf/closed/mineral/random | /area/ruin/space/has_grav
+4,6: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+5,6: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+6,6: /obj/structure/chair/comfy/shuttle{dir = 4} | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+7,6: /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+8,6: /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+9,6: /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+10,6: /obj/structure/chair/comfy/shuttle{dir = 8} | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+11,6: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+12,6: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+4,5: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+5,5: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+6,5: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+7,5: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+8,5: /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+9,5: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+10,5: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+11,5: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+5,4: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+6,4: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+7,4: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+8,4: /obj/machinery/door/airlock/titanium/glass | /turf/open/floor/mineral/titanium/white/airless | /area/ruin/space/has_grav
+9,4: /turf/closed/wall/mineral/titanium | /area/ruin/space/has_grav
+10,4: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav
+11,4: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav

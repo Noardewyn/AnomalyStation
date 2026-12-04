@@ -1,0 +1,103 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/abandonedteleporter.dmm tg 1d99bd7f
+size 13 12 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+7,12: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+8,12: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+9,12: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+10,12: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+11,12: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+12,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,11: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+7,11: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+8,11: /obj/structure/frame/computer | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+9,11: /obj/machinery/teleport/station | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+10,11: /obj/machinery/teleport/hub | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+11,11: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+12,11: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+2,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,10: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+6,10: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+7,10: /obj/item/shard{icon_state = "medium"} | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+8,10: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+9,10: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+10,10: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+11,10: /obj/structure/rack | /obj/item/clothing/gloves/color/yellow | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+12,10: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+13,10: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+3,9: /obj/effect/spawner/structure/window/hollow/reinforced/end{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+4,9: /obj/effect/spawner/structure/window/hollow/reinforced/end{dir = 4} | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+5,9: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+6,9: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+7,9: /obj/item/stock_parts/power_store/battery | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+8,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+9,9: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+10,9: /obj/effect/decal/cleanable/blood/gibs/robot_debris/old | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+11,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+12,9: /obj/effect/spawner/random/structure/crate_abandoned | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+13,9: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+1,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,8: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 4} | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+4,8: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+5,8: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+6,8: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+7,8: /obj/effect/decal/cleanable/dirt | /obj/item/flashlight | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+8,8: /obj/effect/decal/cleanable/blood/gibs/robot_debris/old | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+9,8: /obj/effect/decal/cleanable/dirt | /obj/item/beacon | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+10,8: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+11,8: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+12,8: /obj/machinery/portable_atmospherics/canister/air | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+13,8: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+3,7: /obj/effect/spawner/structure/window/hollow/reinforced/end{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+4,7: /obj/effect/spawner/structure/window/hollow/reinforced/end{dir = 4} | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+5,7: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+6,7: /obj/machinery/portable_atmospherics/canister/air | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+7,7: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+8,7: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+9,7: /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+10,7: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+11,7: /obj/item/shard | /obj/item/electronics/apc | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+12,7: /obj/structure/closet | /obj/item/gps/spaceruin | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+13,7: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+2,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,6: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+6,6: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+7,6: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+8,6: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+9,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+10,6: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+11,6: /obj/item/storage/toolbox/electrical{pixel_x = 1; pixel_y = -1} | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+12,6: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+13,6: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+4,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,5: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+7,5: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+8,5: /obj/structure/closet/crate | /obj/item/aicard | /obj/item/multitool | /obj/item/weldingtool | /obj/item/wrench | /obj/item/circuitboard/computer/teleporter | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+9,5: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+10,5: /obj/structure/reagent_dispensers/fueltank | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+11,5: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+12,5: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+7,4: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+8,4: /turf/closed/wall/r_wall | /area/ruin/space/abandoned_tele
+9,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+10,4: /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+11,4: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/abandoned_tele
+12,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+8,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+10,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation

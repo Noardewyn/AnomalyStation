@@ -48701,9 +48701,9 @@ public partial class datum_space_level
     }
 }
 
-// tg: code/modules/mapping/space_management/space_transition.dm:27
-[DmPath("/datum/space_transition_point"), DmGeneratedOnly, DmInert]
-public partial class datum_space_transition_point : datum
+// tg: code/modules/mapping/space_management/space_transition.dm:27 (the var block of a hand-written class)
+[DmPath("/datum/space_transition_point")]
+public partial class datum_space_transition_point
 {
     public DmList neigbours; // tg: code/modules/mapping/space_management/space_transition.dm:27
     public object x; // tg: code/modules/mapping/space_management/space_transition.dm:28

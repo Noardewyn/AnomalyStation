@@ -151,7 +151,6 @@ Dm.Deferred	258	code/modules/power/supermatter/supermatter_delamination/cascade_
 Dm.Deferred	259	code/modules/power/singularity/narsie.dm:131	B	2: admin: view variables		vv_get_dropdown: the roundender's entry in the view variables panel (admin tooling, M10+)	src/Core/Tg/modules/power/singularity/narsie.cs:159	
 Dm.Deferred	260	code/modules/power/singularity/narsie.dm:153	B	4: antag: cult constructs		attack_ghost: make_new_construct, a harvester's shell (the cult's constructs)	src/Core/Tg/modules/power/singularity/narsie.cs:188	
 Dm.Deferred	261	code/modules/mapping/reader.dm:526	C	unreachable: the reader gets TGM from the converter		_dmm_load: unreachable, the engine reader gives the TGM shape (DMM syntax is the converter's)	src/Core/Tg/modules/mapping/reader.cs:618	
-Dm.Deferred	262	code/modules/mapping/space_management/space_transition.dm:8	B	3: offstation: the space levels' transition grid		set_neigbours: the space transition grid comes with the space levels (D108: the station level only in M3)	src/Core/Tg/modules/mapping/space_management/space_transition.cs:34	
 Dm.Deferred	263	code/modules/wiremod/core/integrated_circuit.dm:778	C	BYOND's ftp download to the client		attempt_save_to: the circuit's JSON download to the admin's client (BYOND's ftp; the console's load-circuit takes the JSON back)	src/Core/Tg/modules/wiremod/core/integrated_circuit.cs:926	
 Dm.Deferred	264	code/modules/mapping/space_management/traits.dm:5	C	the host-built rooms have no map traits (a test seam)		level_trait: a world without SSmapping's z-levels (the host-built rooms) reads no DEFAULT_MAP_TRAITS: its levels have no trait (the compiled-in CentCom level is not loade	src/Core/Tg/modules/mapping/space_management/traits.cs:40	
 Dm.Deferred	265	code/modules/wiremod/core/admin_panel.dm:58	B	2: admin: follow		ui_act follow_circuit: the admins' follow (admin_follow, D275)	src/Core/Tg/modules/wiremod/core/admin_panel.cs:113	
@@ -676,7 +675,6 @@ not-translated s1	line 98	code/controllers/subsystem/mapping.dm:113	SITE	the reg
 not-translated s1	line 100	code/game/turfs/change_turf.dm:198	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 101	code/game/turfs/change_turf.dm:203	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 102	code/modules/mapping/reader.dm:526	SITE	the register row of a current Dm.Deferred site				
-not-translated s1	line 103	code/modules/mapping/space_management/space_transition.dm:8	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 104	code/modules/mob/living/living.dm:187	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 105	code/modules/client/client_procs.dm:937	SITE	the register row of a current Dm.Deferred site				
 not-translated s1	line 106	code/modules/client/client_procs.dm:939	SITE	the register row of a current Dm.Deferred site				
@@ -817,7 +815,6 @@ not-translated s33		`code/datums/beam.dm:470-527`, `:529-598`	B	4: antag: hereti
 not-translated s33		`code/datums/beam.dm:345`	C	DV12: beam segments' emissive overlay (no emissive plane)				
 not-translated s33		`code/modules/vehicles/ridden.dm:76`, `vehicles/bicycle.dm:13`, `blob/structures	B	4: antag: blob; bicycle inert (ridden vehicles and the nuke are live)				
 not-translated s33		`code/modules/power/singularity/field_generator.dm:179`	B	4: antag: blob (field generator blob_act)				
-not-translated s33		`code/modules/shuttle/misc/special.dm:6-25`	B	3: offstation: special emergency shuttles (energycannon inert, wabbajack statue)				
 not-translated s34		`code/modules/projectiles/projectile.dm:809`	SITE	projectile.dm:809 site (FOV effect)				
 not-translated s35		`code/game/objects/items/devices/lightreplacer.dm:384`	SITE	lightreplacer.dm:384 site (emissive DV12)				
 not-translated s36		`code/modules/power/supermatter/supermatter.dm:367`, `:577`	SITE	supermatter.dm:367 site (achievement, ghost alert)				
@@ -1161,8 +1158,7 @@ not-translated s137		supplypod.dm:385	B	2: admin pod launcher (gondolapod inert)
 not-translated s137		portable_turret.dm:532	B	4: antag: blob				
 not-translated s137		portable_turret.dm:788, :789, :791	B	2: minimap (blip); the nav icon is done (portable_turret.cs:940 adds nav_computer_icon)				
 not-translated s134		emags.dm:227-252, computer/communications.dm:122-135	B	4: antag: nukies' battlecruiser (Starfury map, ghost spawners)				
-not-translated s134		2 emag_act procs of inert machines: the fat sucker (fat_sucker.dm:204) and the luxury shuttle's scanner gate (shuttle/misc/special.dm:255)	A	recounted by LO23: of the 54, every type but five is live now; these two machines are portable whole (their emag acts come with them)	emag acts		fat_sucker.dm, shuttle/misc/special.dm:255; (generated)	
-not-translated s134		the magical energy cannon's emag_act (shuttle/misc/special.dm:69)	B	4: antag: the wizard (the wizard's shuttle cannon)	emag acts	recounted by LO23; the sleeper's emag_act is LO27's (sleepers.dm), the clown car's is the PORT-CHECKLIST/types clown car row	shuttle/misc/special.dm:69; (generated)	
+not-translated s134		the fat sucker's emag_act (fat_sucker.dm:204)	A	recounted by LO23: of the 54, every type but five is live now; the machine is portable whole (its emag act comes with it); the luxury shuttle's scanner gate's came with shuttle/misc/special.cs	emag acts		fat_sucker.dm; (generated)	
 not-translated s134		generic_chameleon_clothing.dm:207-237	C	TTS (paid/external service, not ported)				
 not-translated s134		(client)	B	2: interface: the client's icon compositing (an open client bug, not a tg leftover: a just-picked chameleon look drawn as nothing for a moment under an EMP; needs a real-client repro)	chameleon client		godot/scripts/Shared/Icons/	
 not-translated s138		syndicate_contract.dm:256	SITE					
@@ -1258,7 +1254,6 @@ not-translated s178		events/earthquake.dm /datum/event_admin_setup/set_location/
 not-translated s178		events/earthquake.dm:179	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s178		events/portal_storm.dm:24-31 /datum/round_event/portal_storm/portal_storm_narsie	B	4: antag: cult (constructs)				
 not-translated s179		events/stray_cargo.dm, shuttle_catastrophe.dm, shuttle_loan_event.dm /datum/even	B	2: admin verbs (forced event options)				
-not-translated s179		shuttle_catastrophe.dm:44-48	B	3: offstation: shuttles (Scrapheap modular maps, Arena level; D356 left the Arena for later)				
 not-translated s180		events/carp_migration.dm, heart_attack.dm, mass_hallucination.dm, wisdomcow.dm /	B	2: admin verbs (forced event options)				
 not-translated s180		events/heart_attack.dm:72	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s181		events/space_vines/vine_event.dm /datum/event_admin_setup/*	B	2: admin verbs (forced event options)				
@@ -1314,9 +1309,6 @@ not-translated s198		modules_ninja.dm:222, :232, :246	B	4: antag: ninja
 not-translated s201		antagonists/blood_worm/blood_worm_mob.dm:285	B	4: antag: blood worms				
 not-translated s200		communications.dm:122-135	B	4: antag: nukies' battlecruiser				
 not-translated s200		modules_ninja.dm:389-406	B	4: antag: ninja				
-not-translated s200		_maps/shuttles/emergency/emergency_scrapheap.dmm, emergency.dm:287-301	B	3: offstation: shuttles (the Scrapheap's modular maps; gaps SH1, D359)				
-not-translated s200		_maps/shuttles/emergency/emergency_arena.dmm, emergency.dm:168-193	B	3: offstation: shuttles (the Arena's maps, DV188; allowed by D359)				
-not-translated s200		_maps/shuttles/emergency/emergency_pod.dmm, emergency_cramped.dmm	B	2: admin shuttle manipulator				
 not-translated s200		elements/nullrod_core.dm:39, living.dm:1747, zombie/organs.dm:101, blob/overmind	B	4: antags (wizard's wabbajack, zombies, blob); the chaplain's null rod core				
 not-translated s200		pray.dm:58-60, :82-83	B	2: admin preferences (comms notification sound)				
 not-translated s202		projectile/magic.dm:31-490, :529-623	B	4: antags: wizard, cult (magic bolts)				
@@ -1449,7 +1441,7 @@ not-translated s241		antagonists/abductor/machinery/experiment.dm:26, antagonist
 not-translated s241		species_parts/lizard_bodyparts.dm	C	models: required-models.md (the lizard's 3D body)				
 not-translated s241		modules_supply.dm:192 bump_mine	C	D355 (3): the MOD drill digs as the pickaxe does, no bump dig (DV354)				
 not-translated s236		datums/mapgen/Cavegens/IcemoonCaves.dm, _maps/RandomRuins/IceRuins/ (the lodge, 	B	3: offstation: ice moon (caves and ruins)				
-not-translated s236		_maps/RandomRuins/SpaceRuins/abandonedzoo.dmm, dragoontomb.dmm, shuttles/emergen	B	3: offstation: space ruins and emergency shuttles (gaps SH1, D359)				
+not-translated s236		_maps/RandomRuins/SpaceRuins/abandonedzoo.dmm, dragoontomb.dmm, shuttles/emergen	B	3: offstation: emergency shuttles (gaps SH1, D359)				
 not-translated s236		goldgrub.dm:151	SITE					
 not-translated s236		clever_girl.dm:17	SITE					
 not-translated s236		raptor_dex.dm:32, :43-47, raptordex.dm:23, :34-38	C	DV619: the client draws the pictures from icon states				
@@ -1496,7 +1488,7 @@ not-translated s240		computer/arcade/battle.dm, orion.dm, slotmachine.dm:736, ca
 not-translated s240		spawners/message_in_a_bottle.dm	B	3: round: persistence between rounds (SSpersistence; allowed by D359)				
 not-translated s240		cursed_slot_machine.dm:55, surface.dm:20	C	DV12 and DV499				
 not-translated s240		step_triggers.dm:47-190, :238-	B	3: offstation: ruins' maps (step triggers)				
-not-translated s240		mission_code/Cabin.dm:89-140, shuttle/misc/special.dm but :175-211	B	3: offstation: away missions (cabin), special shuttles (gaps SH1, D359)				
+not-translated s240		mission_code/Cabin.dm:89-140	B	3: offstation: away missions (cabin)				
 not-translated s240		the ruins' 3D models	C	models: required-models.md (ruins)				
 not-translated s246		job_types/cook.dm:56, bartender.dm:38	B	2: interface: achievements (SSachievements and its window; allowed by D359)				
 not-translated s246		the restaurant's 3D models	C	models: required-models.md (restaurant)				

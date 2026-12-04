@@ -1,0 +1,762 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/derelict_sulaco.dmm tg 1d99bd7f
+size 46 33 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+22,31: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /obj/effect/turf_decal/siding/wideplating/dark{dir = 9} | /turf/open/floor/iron/dark/textured_corner/airless | /area/ruin/space
+23,31: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+24,31: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+25,31: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+26,31: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+27,31: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+28,31: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,31: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+30,31: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+31,31: /obj/effect/turf_decal/siding/wideplating/dark{dir = 5} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 8} | /area/ruin/space
+22,30: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 8} | /area/ruin/space
+23,30: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,30: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+25,30: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+26,30: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+27,30: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+28,30: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+29,30: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+30,30: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+31,30: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 4} | /area/ruin/space
+16,29: /obj/effect/turf_decal/siding/wideplating/dark{dir = 9} | /turf/open/floor/iron/dark/textured_corner/airless | /area/ruin/space
+17,29: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+18,29: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+19,29: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+20,29: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+21,29: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+22,29: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 1} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 1} | /area/ruin/space
+23,29: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,29: /obj/item/rack_parts | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+25,29: /obj/effect/mapping_helpers/burnt_floor | /obj/structure/closet/syndicate{desc = null} | /obj/item/clothing/under/rank/centcom/military{desc = "A dark colored uniform worn by TerraGov's marine forces."} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+26,29: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/derelictsulaco
+27,29: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/derelictsulaco
+28,29: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+29,29: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+30,29: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+31,29: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 4} | /area/ruin/space
+16,28: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 4} | /area/ruin/space
+17,28: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+18,28: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+19,28: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+20,28: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+21,28: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 8} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 8} | /area/ruin/space
+22,28: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+23,28: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,28: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+25,28: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/derelictsulaco
+26,28: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/derelictsulaco
+27,28: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/derelictsulaco
+28,28: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+29,28: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+30,28: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+31,28: /obj/effect/turf_decal/siding/wideplating/dark{dir = 4} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 4} | /area/ruin/space
+21,27: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 8} | /area/ruin/space
+22,27: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+23,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,27: /obj/structure/alien/weeds | /obj/structure/rack | /obj/item/storage/medkit/advanced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+25,27: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+26,27: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+27,27: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+28,27: /obj/structure/alien/weeds | /obj/structure/rack | /obj/item/stack/sheet/plasteel/fifty | /obj/item/stack/sheet/iron/fifty | /obj/item/stack/sheet/iron/fifty | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+29,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+30,27: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,27: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 4} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 4} | /area/ruin/space
+32,27: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+21,26: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 8} | /area/ruin/space
+22,26: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+23,26: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,26: /obj/structure/alien/weeds | /obj/machinery/door/poddoor/shutters/preopen | /obj/structure/alien/resin/membrane | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+25,26: /obj/structure/alien/weeds | /obj/machinery/door/poddoor/shutters/preopen | /obj/structure/alien/resin/membrane | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+26,26: /obj/structure/alien/weeds | /obj/machinery/door/poddoor/shutters/preopen | /obj/structure/alien/resin/membrane | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+27,26: /obj/structure/alien/weeds | /obj/machinery/door/poddoor/shutters/preopen | /obj/structure/alien/resin/membrane | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+28,26: /obj/structure/alien/weeds | /obj/machinery/door/poddoor/shutters/preopen | /obj/structure/alien/resin/membrane | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+29,26: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+30,26: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,26: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+32,26: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+4,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 9} | /turf/open/floor/iron/dark/textured_corner/airless | /area/ruin/space
+5,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+6,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+7,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+8,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+9,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+10,25: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+12,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+13,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+14,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+15,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+16,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+17,25: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+18,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+19,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+20,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+21,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+22,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+23,25: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,25: /obj/structure/alien/weeds | /obj/structure/bed/nest | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+25,25: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+26,25: /obj/structure/alien/weeds/node | /obj/effect/decal/remains/xeno | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+27,25: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+28,25: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+29,25: /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/west | /obj/item/circuitboard/machine/telecomms/hub | /obj/structure/frame/machine{anchored = 1} | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+30,25: /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+31,25: /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /obj/item/circuitboard/machine/telecomms/relay | /obj/structure/frame/machine{anchored = 1} | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+32,25: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+4,24: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 4} | /area/ruin/space
+5,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+6,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+7,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+8,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+9,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+10,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+11,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+12,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+13,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+14,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+15,24: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+16,24: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+17,24: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+18,24: /obj/machinery/status_display | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+19,24: /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/frame/computer{anchored = 1} | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+20,24: /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/computer/terminal/sulaco/map | /obj/effect/turf_decal/tile/red/fourcorners | /obj/machinery/light/dim/directional/north | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+21,24: /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/frame/computer{anchored = 1} | /obj/effect/turf_decal/tile/red/anticorner{dir = 1} | /turf/open/floor/iron/smooth_corner | /area/ruin/space/has_grav/derelictsulaco
+22,24: /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/computer/terminal/sulaco/overwatch | /obj/effect/turf_decal/tile/red/half{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+23,24: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,24: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+25,24: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood/gibs/xeno/limb | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+26,24: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+27,24: /obj/structure/alien/weeds | /obj/structure/bed/nest | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+28,24: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+29,24: /obj/structure/window/reinforced/spawner/directional/west | /obj/item/circuitboard/machine/telecomms/bus | /obj/item/rack_parts | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+30,24: /obj/item/gps/spaceruin | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+31,24: /obj/structure/window/reinforced/spawner/directional/east | /obj/item/rack_parts | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+32,24: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+2,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 9} | /turf/open/floor/iron/dark/textured_corner/airless | /area/ruin/space
+3,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+4,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+5,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+6,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+7,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+8,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+9,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+10,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+11,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+12,23: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+13,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+14,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+15,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+16,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+17,23: /obj/structure/table/reinforced | /obj/item/kirbyplants{pixel_y = 10} | /obj/machinery/camera/directional/north{network = list()} | /obj/effect/turf_decal/tile/red/anticorner{dir = 1} | /turf/open/floor/iron/smooth_corner | /area/ruin/space/has_grav/derelictsulaco
+18,23: /obj/effect/turf_decal/tile/red/half{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+19,23: /obj/structure/chair/office{dir = 1} | /obj/effect/turf_decal/tile/red/half{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+20,23: /obj/effect/turf_decal/tile/red/half{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+21,23: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+22,23: /obj/structure/chair/office{dir = 1} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+23,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,23: /obj/structure/alien/weeds | /obj/machinery/camera/directional/west{network = list()} | /obj/effect/decal/remains/xeno/larva | /obj/machinery/light/dim/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+25,23: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+26,23: /obj/structure/alien/weeds | /obj/structure/bed/nest | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+27,23: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood/gibs/xeno | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+28,23: /obj/structure/alien/weeds | /obj/item/chair/plastic | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+29,23: /obj/machinery/door/window/brigdoor/left/directional/west | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+30,23: /obj/item/circuitboard/machine/telecomms/processor | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+31,23: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/frame/machine{anchored = 1} | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+32,23: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+2,22: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 4} | /area/ruin/space
+3,22: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+4,22: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+5,22: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+6,22: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+7,22: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+8,22: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+9,22: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+10,22: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+11,22: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+12,22: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+13,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+14,22: /obj/structure/frame/machine{anchored = 1} | /obj/structure/cable | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+15,22: /obj/structure/frame/machine{anchored = 1} | /obj/machinery/light/broken/directional/north | /obj/structure/cable | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+16,22: /obj/machinery/computer/crew | /obj/structure/cable | /obj/item/radio/intercom/directional/north | /obj/effect/turf_decal/tile/red/anticorner{dir = 1} | /turf/open/floor/iron/smooth_corner | /area/ruin/space/has_grav/derelictsulaco
+17,22: /obj/effect/decal/cleanable/blood/tracks{dir = 9} | /obj/structure/cable | /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+18,22: /obj/effect/mapping_helpers/burnt_floor | /obj/item/stack/sheet/mineral/sandbags{amount = 2} | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+19,22: /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+20,22: /obj/effect/mapping_helpers/broken_floor | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+21,22: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/footprints | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+22,22: /obj/effect/decal/cleanable/dirt | /obj/item/trash/flare | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+23,22: /obj/machinery/door/window/brigdoor/left/directional/east | /obj/machinery/keycard_auth/wall_mounted/directional/north | /obj/structure/barricade/sandbags | /turf/open/floor/iron/stairs{dir = 8} | /area/ruin/space/has_grav/derelictsulaco
+24,22: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+25,22: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood/gibs/xeno/up | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+26,22: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+27,22: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood/gibs/xeno/limb | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+28,22: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+29,22: /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/south | /obj/item/circuitboard/machine/teleporter_hub | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+30,22: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/frame/machine | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+31,22: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/south | /obj/item/circuitboard/machine/telecomms/processor | /obj/item/rack_parts | /turf/open/floor/circuit | /area/ruin/space/has_grav/derelictsulaco
+32,22: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+13,21: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+14,21: /obj/effect/turf_decal/tile/red/anticorner{dir = 1} | /turf/open/floor/iron/smooth_corner | /area/ruin/space/has_grav/derelictsulaco
+15,21: /obj/effect/turf_decal/tile/red/half{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+16,21: /obj/effect/turf_decal/tile/red{dir = 1} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+17,21: /obj/effect/decal/cleanable/blood/tracks | /obj/machinery/atmospherics/components/unary/vent_pump/layer4 | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+18,21: /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+19,21: /obj/structure/frame/computer{dir = 1; anchored = 1} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+20,21: /obj/structure/frame/computer{dir = 1; anchored = 1} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+21,21: /obj/effect/decal/cleanable/blood/footprints | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+22,21: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+23,21: /obj/machinery/door/window/brigdoor/right/directional/east | /obj/structure/barricade/sandbags | /turf/open/floor/iron/stairs{dir = 8} | /area/ruin/space/has_grav/derelictsulaco
+24,21: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+25,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+26,21: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+27,21: /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+28,21: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood/gibs/xeno/larva | /obj/item/stack/sheet/mineral/sandbags{amount = 2} | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+29,21: /obj/structure/alien/weeds | /obj/structure/alien/resin/wall | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+30,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+32,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+4,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 9} | /turf/open/floor/iron/dark/textured_corner/airless | /area/ruin/space
+5,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+6,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+7,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+8,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+9,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+10,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+11,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+12,20: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+13,20: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+14,20: /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/frame/computer{dir = 4; anchored = 1} | /obj/effect/turf_decal/tile/red/half{dir = 8} | /turf/open/floor/iron/smooth_edge{dir = 8} | /area/ruin/space/has_grav/derelictsulaco
+15,20: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/shreds | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+16,20: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+17,20: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/gibs | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+18,20: /obj/machinery/photocopier/prebuilt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+19,20: /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/table/reinforced | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+20,20: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/computer/terminal/sulaco/map | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+21,20: /obj/machinery/door/window/brigdoor/left/directional/north | /obj/effect/mapping_helpers/burnt_floor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+22,20: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/table/reinforced | /obj/item/wallframe/button{pixel_x = -8; pixel_y = 9} | /obj/item/wallframe/button{pixel_x = -8; pixel_y = -3} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+23,20: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+24,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+25,20: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/tgmcemblem{dir = 9} | /area/ruin/space/has_grav/derelictsulaco
+26,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/tgmcemblem{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+27,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/tgmcemblem{dir = 5} | /area/ruin/space/has_grav/derelictsulaco
+28,20: /obj/effect/mapping_helpers/burnt_floor | /obj/item/stack/sheet/mineral/sandbags{amount = 2} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+29,20: /obj/structure/alien/weeds | /obj/structure/alien/resin/wall | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+30,20: /obj/machinery/door/airlock/command/glass{name = "Bridge"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /obj/effect/turf_decal/tile/red/half | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+31,20: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/decal/cleanable/blood/tracks/xeno{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /obj/effect/turf_decal/tile/red/half | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+32,20: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/tracks/xeno{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+4,19: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 8} | /area/ruin/space
+5,19: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+6,19: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+7,19: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+8,19: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+9,19: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+10,19: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+11,19: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+12,19: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+13,19: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+14,19: /obj/structure/window/reinforced/spawner/directional/west | /obj/machinery/computer/terminal/sulaco/helm{dir = 4} | /obj/effect/turf_decal/tile/red/half{dir = 8} | /turf/open/floor/iron/smooth_edge{dir = 8} | /area/ruin/space/has_grav/derelictsulaco
+15,19: /obj/structure/chair/office{dir = 8} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+16,19: /obj/machinery/light/floor | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/gibs/robot_debris/limb | /obj/effect/decal/cleanable/blood | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+17,19: /obj/effect/decal/cleanable/blood/gibs/robot_debris | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+18,19: /obj/structure/table/reinforced | /obj/item/paper_bin | /obj/item/pen/fountain | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+19,19: /obj/structure/window/reinforced/spawner/directional/west | /obj/machinery/computer/terminal/sulaco/overwatch/main{dir = 4} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+20,19: /obj/structure/chair/office{dir = 8} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+21,19: /obj/effect/decal/cleanable/glass | /obj/structure/cable | /obj/machinery/light/floor/broken | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+22,19: /obj/effect/decal/cleanable/glass | /obj/item/shard | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+23,19: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+24,19: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/machinery/atmospherics/components/unary/vent_pump/layer4{dir = 1} | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+25,19: /obj/effect/decal/cleanable/blood/footprints{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/tgmcemblem{dir = 8} | /area/ruin/space/has_grav/derelictsulaco
+26,19: /obj/structure/cable | /turf/open/floor/iron/tgmcemblem/center{dir = 8} | /area/ruin/space/has_grav/derelictsulaco
+27,19: /obj/structure/cable | /turf/open/floor/iron/tgmcemblem{dir = 4} | /area/ruin/space/has_grav/derelictsulaco
+28,19: /obj/effect/mapping_helpers/broken_floor | /obj/structure/barricade/sandbags | /obj/structure/cable | /obj/item/light/tube/broken | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+29,19: /obj/structure/alien/weeds | /obj/structure/alien/resin/wall | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+30,19: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,19: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+32,19: /obj/structure/alien/weeds | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /obj/machinery/light/floor | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+4,18: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 4} | /area/ruin/space
+5,18: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+6,18: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+7,18: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+8,18: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+9,18: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+10,18: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+11,18: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+12,18: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+13,18: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+14,18: /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/frame/computer{dir = 4; anchored = 1} | /obj/effect/turf_decal/tile/red/half{dir = 8} | /turf/open/floor/iron/smooth_edge{dir = 8} | /area/ruin/space/has_grav/derelictsulaco
+15,18: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+16,18: /obj/effect/decal/cleanable/blood/gibs/robot_debris/up | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+17,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+18,18: /obj/machinery/fax | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+19,18: /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+20,18: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/frame/computer{dir = 1} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+21,18: /obj/machinery/door/window/brigdoor/left/directional/south | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+22,18: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/table/reinforced | /obj/item/wallframe/button{pixel_x = -8; pixel_y = 9} | /obj/item/wallframe/button{pixel_x = -8; pixel_y = -3} | /obj/item/wallframe/button{pixel_x = 5; pixel_y = -3} | /obj/item/wallframe/button{pixel_x = 5; pixel_y = 9} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+23,18: /obj/structure/window/reinforced/spawner/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+24,18: /obj/effect/mapping_helpers/burnt_floor | /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2{dir = 4} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+25,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/tgmcemblem{dir = 10} | /area/ruin/space/has_grav/derelictsulaco
+26,18: /turf/open/floor/iron/tgmcemblem | /area/ruin/space/has_grav/derelictsulaco
+27,18: /turf/open/floor/iron/tgmcemblem{dir = 6} | /area/ruin/space/has_grav/derelictsulaco
+28,18: /obj/effect/mapping_helpers/broken_floor | /obj/structure/barricade/sandbags | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+29,18: /obj/structure/alien/weeds | /obj/structure/alien/resin/wall | /obj/effect/decal/cleanable/glass | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+30,18: /obj/structure/alien/resin/wall | /obj/effect/turf_decal/tile/red/half{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+31,18: /obj/effect/decal/cleanable/blood/gibs | /obj/effect/turf_decal/tile/red/half{dir = 1} | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+32,18: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood/tracks/xeno{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+13,17: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+14,17: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/red/anticorner{dir = 8} | /turf/open/floor/iron/smooth_corner{dir = 4} | /area/ruin/space/has_grav/derelictsulaco
+15,17: /obj/structure/chair/office | /obj/effect/turf_decal/tile/red/half | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+16,17: /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+17,17: /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2{dir = 1} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+18,17: /obj/structure/barricade/sandbags | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+19,17: /obj/structure/frame/computer{anchored = 1} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+20,17: /obj/structure/frame/machine{anchored = 1} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+21,17: /obj/effect/decal/cleanable/blood/footprints{dir = 1} | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+22,17: /obj/item/shard | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+23,17: /obj/machinery/door/window/brigdoor/left/directional/east | /obj/item/stack/sheet/mineral/sandbags{amount = 2} | /turf/open/floor/iron/stairs{dir = 8} | /area/ruin/space/has_grav/derelictsulaco
+24,17: /obj/structure/alien/weeds | /obj/item/chair/plastic | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+25,17: /obj/structure/cable | /obj/machinery/power/floodlight{anchored = 1} | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+26,17: /obj/effect/decal/cleanable/blood | /obj/item/clothing/suit/armor/vest/marine/sulaco | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+27,17: /obj/item/trash/flare | /turf/open/floor/mineral/plastitanium/pod/light | /area/ruin/space/has_grav/derelictsulaco
+28,17: /obj/structure/alien/weeds | /obj/structure/barricade/sandbags | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+29,17: /obj/structure/alien/weeds | /obj/structure/alien/resin/wall | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+30,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+32,17: /obj/machinery/door/airlock/command/glass{name = "Bridge Office"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+2,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 9} | /turf/open/floor/iron/dark/textured_corner/airless | /area/ruin/space
+3,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+4,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+5,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+6,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+7,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+8,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+9,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+11,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+12,16: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+13,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+14,16: /obj/structure/table/reinforced | /obj/effect/turf_decal/tile/red/fourcorners | /obj/item/storage/lockbox/dueling | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+15,16: /obj/structure/frame/computer{dir = 1; anchored = 1} | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+16,16: /obj/machinery/computer/station_alert{dir = 1} | /obj/effect/turf_decal/tile/red/anticorner{dir = 8} | /turf/open/floor/iron/smooth_corner{dir = 4} | /area/ruin/space/has_grav/derelictsulaco
+17,16: /obj/structure/barricade/sandbags | /obj/effect/turf_decal/tile/red{dir = 8} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+18,16: /obj/effect/decal/cleanable/dirt | /obj/structure/barricade/sandbags | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+19,16: /obj/effect/decal/cleanable/blood | /obj/effect/decal/remains/human{pixel_y = 6} | /obj/item/paper/crumpled/ruins/derelict_sulaco/captain{pixel_y = -10; pixel_x = 10} | /obj/item/clothing/head/helmet/marine/sulaco{pixel_x = 1; pixel_y = 5} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+20,16: /obj/item/storage/medkit | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+21,16: /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/effect/decal/cleanable/blood/splatter{pixel_y = -10} | /obj/effect/decal/cleanable/glass | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+22,16: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/glass | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+23,16: /obj/machinery/keycard_auth/wall_mounted/directional/south | /obj/item/stack/sheet/mineral/sandbags{amount = 2} | /obj/effect/decal/cleanable/glass | /obj/item/shard | /turf/open/floor/iron/stairs{dir = 8} | /area/ruin/space/has_grav/derelictsulaco
+24,16: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+25,16: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood/tracks{dir = 4} | /obj/item/stack/tile/iron/smooth_corner | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+26,16: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood/tracks{dir = 6} | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+27,16: /obj/effect/decal/cleanable/blood/xeno | /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+28,16: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+29,16: /obj/structure/alien/weeds | /obj/item/chair/plastic | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+30,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,16: /obj/item/radio/intercom/directional/north | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/layer4{dir = 4} | /turf/open/floor/carpet | /area/ruin/space/has_grav/derelictsulaco
+32,16: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/carpet | /area/ruin/space/has_grav/derelictsulaco
+2,15: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 4} | /area/ruin/space
+3,15: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+4,15: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+5,15: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+6,15: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+7,15: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+8,15: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+9,15: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+10,15: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+11,15: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+12,15: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+13,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+14,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+15,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+16,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+17,15: /obj/machinery/camera/directional/south{network = list()} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/gibs/xeno/down | /obj/machinery/computer/monitor{dir = 1} | /obj/effect/turf_decal/tile/red/anticorner{dir = 8} | /turf/open/floor/iron/smooth_corner{dir = 4} | /area/ruin/space/has_grav/derelictsulaco
+18,15: /obj/effect/decal/cleanable/blood/splatter/xeno | /obj/effect/turf_decal/tile/red/half | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+19,15: /obj/structure/chair/office | /obj/effect/turf_decal/tile/red/half | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+20,15: /obj/effect/mapping_helpers/broken_floor | /obj/effect/turf_decal/tile/red/half | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+21,15: /obj/structure/cable | /obj/effect/turf_decal/tile/red/half | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+22,15: /obj/structure/chair/office | /obj/effect/turf_decal/tile/red/half | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+23,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,15: /obj/structure/alien/weeds | /obj/machinery/light/dim/directional/west | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+25,15: /obj/structure/alien/weeds | /obj/structure/bed/nest | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+26,15: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+27,15: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+28,15: /obj/structure/alien/weeds | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+29,15: /obj/structure/alien/weeds | /obj/structure/bed/nest | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+30,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,15: /obj/machinery/camera/directional/west{network = list()} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/carpet | /area/ruin/space/has_grav/derelictsulaco
+32,15: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/light/floor/broken | /obj/structure/cable | /turf/open/floor/carpet | /area/ruin/space/has_grav/derelictsulaco
+4,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 9} | /turf/open/floor/iron/dark/textured_corner/airless | /area/ruin/space
+5,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+6,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+7,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+8,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+9,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+10,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+11,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+12,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+13,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+14,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+15,14: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+16,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+17,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+18,14: /obj/machinery/status_display | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+19,14: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/frame/computer{dir = 1; anchored = 1} | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+20,14: /obj/machinery/light/dim/directional/south | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/frame/computer{dir = 1; anchored = 1} | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+21,14: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/frame/computer{dir = 1; anchored = 1} | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+22,14: /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/frame/computer{dir = 1; anchored = 1} | /obj/effect/turf_decal/tile/red/fourcorners | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+23,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,14: /obj/structure/alien/weeds | /obj/item/radio/intercom/directional/west | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+25,14: /obj/structure/alien/weeds | /obj/structure/barricade/sandbags | /obj/structure/cable | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+26,14: /obj/structure/barricade/sandbags | /obj/structure/alien/weeds | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+27,14: /obj/structure/alien/weeds | /obj/structure/bed/nest | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+28,14: /obj/structure/alien/weeds/node | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+29,14: /obj/structure/alien/weeds | /obj/structure/closet | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+30,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/carpet | /area/ruin/space/has_grav/derelictsulaco
+32,14: /obj/structure/frame/computer{dir = 1; anchored = 1} | /turf/open/floor/carpet | /area/ruin/space/has_grav/derelictsulaco
+4,13: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 4} | /area/ruin/space
+5,13: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+6,13: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+7,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+10,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,13: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+12,13: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+13,13: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+14,13: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+15,13: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+16,13: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+17,13: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+18,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+19,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+20,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+21,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+22,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+23,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+25,13: /obj/machinery/door/airlock/maintenance/external{name = "Bridge Maintenance"} | /obj/structure/barricade/wooden/crude | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/any/command/general | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+26,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+27,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+28,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+29,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+30,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,13: /obj/machinery/door/airlock/command/glass{name = "Captain's Quarters"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+32,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+21,12: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 8} | /area/ruin/space
+22,12: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+23,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,12: /obj/effect/decal/cleanable/cobweb | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/north | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+25,12: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+26,12: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/north{start_charge = 25; equipment = 0; environ = 0; lighting = 0} | /obj/effect/mapping_helpers/apc/unlocked | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+27,12: /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+28,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+29,12: /obj/structure/table/wood | /obj/item/megaphone/command | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+30,12: /obj/structure/table/wood | /obj/item/flashlight/lamp | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+31,12: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+32,12: /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2{dir = 8} | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+21,11: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 8} | /area/ruin/space
+22,11: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+23,11: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+24,11: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+25,11: /obj/machinery/camera/directional/south{network = list()} | /obj/machinery/light/small/broken/directional/south | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+26,11: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+27,11: /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+28,11: /obj/machinery/door/airlock/command/glass{name = "Captain's Quarters"} | /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+29,11: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+30,11: /mob/living/basic/pet/cat{name = "Jonesy"; desc = "Old and grumpy cat- wait, how the hell is he still alive?!"} | /obj/structure/cable | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+31,11: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+32,11: /obj/machinery/atmospherics/components/unary/vent_pump/layer4{dir = 8} | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+16,10: /obj/effect/turf_decal/siding/wideplating/dark{dir = 9} | /turf/open/floor/iron/dark/textured_corner/airless | /area/ruin/space
+17,10: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+18,10: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+19,10: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+20,10: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+21,10: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 1} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 1} | /area/ruin/space
+22,10: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+23,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+24,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+25,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+26,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+27,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+28,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+29,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+30,10: /obj/item/bedsheet/brown | /obj/structure/bed | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+31,10: /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+32,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+16,9: /obj/effect/turf_decal/siding/wideplating/dark{dir = 10} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 4} | /area/ruin/space
+17,9: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+18,9: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+19,9: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+20,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+21,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+22,9: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+23,9: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+24,9: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+25,9: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+26,9: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+27,9: /obj/effect/turf_decal/siding/wideplating/dark | /turf/open/floor/iron/dark/textured_edge/airless | /area/ruin/space
+28,9: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 8} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 8} | /area/ruin/space
+29,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+30,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+32,9: /obj/machinery/door/airlock/command{name = "Captain's Washroom"} | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/derelictsulaco
+28,8: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 8} | /area/ruin/space
+29,8: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+30,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,8: /obj/structure/toilet{dir = 4} | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/derelictsulaco
+32,8: /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/derelictsulaco
+28,7: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 8} | /area/ruin/space
+29,7: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+30,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,7: /obj/structure/curtain | /obj/item/soap/deluxe | /obj/machinery/shower/directional/north | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/derelictsulaco
+32,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/derelictsulaco
+28,6: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 8} | /area/ruin/space
+29,6: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+30,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+31,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+32,6: /obj/machinery/door/airlock/maintenance/external{name = "Bridge Maintenance"} | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/derelictsulaco
+27,5: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+28,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+31,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+32,5: /turf/open/floor/plating/airless | /area/ruin/space
+29,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+31,4: /turf/closed/wall/r_wall | /area/ruin/space
+32,4: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space
+29,3: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+32,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+29,2: /obj/item/stack/tile/iron/smooth_half | /turf/template_noop | /area/space/nearstation
+26,1: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+
+[chunk 33 1 1]
+36,32: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+36,31: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+36,30: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+35,29: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+36,29: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+37,29: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+39,29: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+35,28: /obj/effect/turf_decal/siding/wideplating/dark{dir = 8} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 8} | /area/ruin/space
+36,28: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+37,28: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+42,28: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+33,27: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+34,27: /obj/effect/turf_decal/siding/wideplating/dark{dir = 1} | /turf/open/floor/iron/dark/textured_edge/airless{dir = 1} | /area/ruin/space
+35,27: /obj/effect/turf_decal/siding/wideplating/dark/corner{dir = 1} | /turf/open/floor/iron/dark/textured_corner/airless{dir = 1} | /area/ruin/space
+36,27: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+37,27: /turf/closed/wall/r_wall | /area/ruin/space
+38,27: /turf/closed/wall/r_wall | /area/ruin/space
+39,27: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+40,27: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+41,27: /obj/item/stack/tile/iron/smooth_corner | /turf/template_noop | /area/space/nearstation
+44,27: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+33,26: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+34,26: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+35,26: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+36,26: /turf/closed/wall/r_wall | /area/ruin/space
+37,26: /turf/closed/wall/r_wall | /area/ruin/space
+38,26: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+39,26: /turf/open/floor/plating/airless | /area/ruin/space
+40,26: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+33,25: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+34,25: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+35,25: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+36,25: /turf/closed/wall/r_wall | /area/ruin/space
+37,25: /turf/open/floor/plating/airless | /area/ruin/space
+38,25: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+39,25: /turf/open/floor/plating/airless | /area/ruin/space
+40,25: /turf/open/floor/plating/airless | /area/ruin/space
+41,25: /turf/open/floor/plating/airless | /area/ruin/space
+42,25: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+43,25: /turf/open/floor/plating/airless | /area/ruin/space
+33,24: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+34,24: /turf/closed/wall/r_wall | /area/ruin/space
+35,24: /turf/closed/wall/r_wall | /area/ruin/space
+36,24: /turf/closed/wall/r_wall | /area/ruin/space
+37,24: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+38,24: /turf/closed/wall/r_wall | /area/ruin/space
+39,24: /turf/closed/wall/r_wall | /area/ruin/space
+40,24: /turf/open/floor/plating/airless | /area/ruin/space
+41,24: /turf/closed/wall/r_wall | /area/ruin/space
+42,24: /turf/closed/wall/r_wall | /area/ruin/space
+43,24: /turf/closed/wall/r_wall | /area/ruin/space
+33,23: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+34,23: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space
+35,23: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+36,23: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+37,23: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+38,23: /obj/structure/lattice | /obj/item/stack/tile/iron/smooth_half | /turf/template_noop | /area/space/nearstation
+39,23: /turf/open/floor/plating/airless | /area/ruin/space
+40,23: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+41,23: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+42,23: /turf/open/floor/plating/airless | /area/ruin/space
+43,23: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+44,23: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+33,22: /turf/open/floor/iron/dark/textured_large/airless | /area/ruin/space
+34,22: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating/airless | /area/ruin/space
+35,22: /turf/open/floor/plating/airless | /area/ruin/space
+36,22: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+37,22: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/template_noop | /area/space/nearstation
+38,22: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+39,22: /obj/structure/alien/weeds/node | /turf/open/floor/plating/airless | /area/ruin/space
+41,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+42,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+43,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+44,22: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+33,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+34,21: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,21: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+36,21: /obj/structure/alien/weeds | /obj/machinery/atmospherics/components/unary/vent_pump/layer4{dir = 4} | /turf/open/floor/plating/airless | /area/ruin/space
+37,21: /obj/effect/mapping_helpers/broken_floor | /obj/effect/gibspawner/xeno/bodypartless | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/plating/airless | /area/ruin/space
+38,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+39,21: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+40,21: /obj/structure/lattice | /obj/item/stack/tile/iron/smooth_half | /turf/template_noop | /area/space/nearstation
+33,20: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/decal/cleanable/blood/tracks/xeno{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+34,20: /obj/machinery/door/airlock/command/glass{name = "Bridge"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /obj/effect/turf_decal/tile/red/half | /turf/open/floor/iron/smooth_edge | /area/ruin/space/has_grav/derelictsulaco
+35,20: /obj/effect/mapping_helpers/broken_floor | /obj/effect/decal/cleanable/blood/tracks/xeno{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+36,20: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/tracks/xeno{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+37,20: /obj/effect/mapping_helpers/burnt_floor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/cable | /turf/open/floor/plating/airless | /area/ruin/space
+38,20: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+39,20: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+40,20: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+41,20: /turf/closed/wall/r_wall | /area/ruin/space
+43,20: /obj/item/stack/tile/iron/smooth_large | /obj/structure/door_assembly/door_assembly_com{anchored = 1} | /turf/template_noop | /area/space/nearstation
+44,20: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+33,19: /obj/structure/alien/weeds | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+34,19: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,19: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+36,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+37,19: /obj/item/stack/tile/iron/smooth | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/template_noop | /area/space/nearstation
+38,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+39,19: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+40,19: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+41,19: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+42,19: /turf/open/floor/plating/airless | /area/ruin/space
+43,19: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+33,18: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood | /obj/effect/decal/cleanable/glass | /turf/open/floor/iron/smooth_edge{dir = 1} | /area/ruin/space/has_grav/derelictsulaco
+34,18: /obj/structure/alien/weeds | /obj/structure/alien/resin/wall | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/derelictsulaco
+35,18: /obj/structure/alien/weeds | /obj/effect/decal/cleanable/blood/tracks/xeno{dir = 5} | /obj/item/trash/flare | /turf/open/floor/plating/airless | /area/ruin/space
+36,18: /obj/structure/alien/weeds/node | /turf/open/floor/plating/airless | /area/ruin/space
+37,18: /obj/effect/mapping_helpers/broken_floor | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/plating/airless | /area/ruin/space
+38,18: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+39,18: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+40,18: /turf/open/floor/plating/airless | /area/ruin/space
+41,18: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+42,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+43,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+44,18: /turf/open/floor/plating/airless | /area/ruin/space
+45,18: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+33,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+34,17: /obj/structure/alien/weeds | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,17: /obj/effect/decal/cleanable/blood/tracks/xeno | /turf/open/floor/plating/airless | /area/ruin/space
+36,17: /obj/structure/alien/weeds | /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2{dir = 4} | /turf/open/floor/plating/airless | /area/ruin/space
+37,17: /obj/structure/lattice | /obj/item/stack/tile/iron/smooth_half | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/template_noop | /area/space/nearstation
+38,17: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+39,17: /turf/closed/wall/r_wall | /area/ruin/space
+40,17: /turf/closed/wall/r_wall | /area/ruin/space
+42,17: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+33,16: /obj/structure/table/reinforced | /obj/item/storage/box/ids{pixel_y = 5} | /obj/structure/alien/weeds | /turf/open/floor/carpet | /area/ruin/space/has_grav/derelictsulaco
+34,16: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+35,16: /obj/structure/alien/weeds | /obj/effect/decal/remains/xeno | /obj/effect/decal/cleanable/blood/xeno | /turf/open/floor/plating/airless | /area/ruin/space
+36,16: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+37,16: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+38,16: /obj/structure/alien/weeds/node | /turf/open/floor/plating/airless | /area/ruin/space
+39,16: /turf/open/floor/plating/airless | /area/ruin/space
+40,16: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+41,16: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+42,16: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+33,15: /obj/structure/chair/office{dir = 4} | /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2 | /turf/open/floor/carpet | /area/ruin/space/has_grav/derelictsulaco
+34,15: /obj/structure/table/reinforced | /obj/machinery/door/window/brigdoor/left/directional/west | /obj/machinery/door/window/left/directional/east | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/derelictsulaco
+35,15: /turf/open/floor/plating/airless | /area/ruin/space
+36,15: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+37,15: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+38,15: /obj/structure/lattice | /obj/item/stack/tile/iron/smooth_corner | /turf/template_noop | /area/space/nearstation
+39,15: /turf/open/floor/plating/airless | /area/ruin/space
+40,15: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+45,15: /obj/item/stack/tile/iron/smooth_half | /turf/template_noop | /area/space/nearstation
+33,14: /obj/structure/frame/computer{dir = 1; anchored = 1} | /turf/open/floor/carpet | /area/ruin/space/has_grav/derelictsulaco
+34,14: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/derelictsulaco
+35,14: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+36,14: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+37,14: /obj/structure/alien/weeds | /obj/effect/gibspawner/xeno/bodypartless | /turf/open/floor/plating/airless | /area/ruin/space
+38,14: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+39,14: /obj/structure/alien/weeds | /turf/open/floor/plating/airless | /area/ruin/space
+40,14: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+42,14: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+43,14: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+33,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+34,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,13: /turf/closed/wall/r_wall | /area/ruin/space
+36,13: /turf/closed/wall/r_wall | /area/ruin/space
+37,13: /obj/structure/door_assembly/door_assembly_extmai{anchored = 1} | /turf/open/floor/plating/airless | /area/ruin/space
+38,13: /turf/closed/wall/r_wall | /area/ruin/space
+39,13: /turf/closed/wall/r_wall | /area/ruin/space
+40,13: /turf/closed/wall/r_wall | /area/ruin/space
+41,13: /turf/closed/wall/r_wall | /area/ruin/space
+42,13: /turf/closed/wall/r_wall | /area/ruin/space
+43,13: /turf/closed/wall/r_wall | /area/ruin/space
+33,12: /obj/machinery/pdapainter | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+34,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,12: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+36,12: /turf/open/floor/plating/airless | /area/ruin/space
+37,12: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/plating/airless | /area/ruin/space
+38,12: /turf/open/floor/plating/airless | /area/ruin/space
+39,12: /turf/closed/wall/r_wall | /area/ruin/space
+33,11: /obj/structure/table/wood | /obj/machinery/light/small/broken/directional/east | /obj/item/paper/ruins/derelict_sulaco/birthday | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+34,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,11: /turf/open/floor/plating/airless | /area/ruin/space
+36,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+37,11: /turf/open/floor/plating/airless | /area/ruin/space
+39,11: /turf/closed/wall/r_wall | /area/ruin/space
+33,10: /obj/structure/sign/poster/official/terragov/directional/east | /obj/structure/safe{open = 1} | /obj/item/toy/plush/rouny | /turf/open/floor/wood | /area/ruin/space/has_grav/derelictsulaco
+34,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,10: /turf/open/floor/plating/airless | /area/ruin/space
+36,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+37,10: /turf/open/floor/plating/airless | /area/ruin/space
+38,10: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+39,10: /turf/closed/wall/r_wall | /area/ruin/space
+40,10: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+41,10: /obj/item/stack/tile/iron/smooth_half | /turf/template_noop | /area/space/nearstation
+33,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+34,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,9: /turf/open/floor/plating/airless | /area/ruin/space
+36,9: /turf/open/floor/plating/airless | /area/ruin/space
+37,9: /turf/closed/wall/r_wall | /area/ruin/space
+38,9: /turf/closed/wall/r_wall | /area/ruin/space
+33,8: /obj/machinery/light/dim/directional/east | /obj/structure/mirror/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/derelictsulaco
+34,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,8: /turf/open/floor/plating/airless | /area/ruin/space
+36,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+37,8: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space
+33,7: /obj/structure/sink/greyscale{dir = 8; pixel_x = 12} | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/derelictsulaco
+34,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,7: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+36,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+37,7: /turf/closed/wall/r_wall | /area/ruin/space
+38,7: /turf/open/floor/plating/airless | /area/ruin/space
+33,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+34,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/derelictsulaco
+35,6: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+36,6: /turf/open/floor/plating/airless | /area/ruin/space
+37,6: /turf/closed/wall/r_wall | /area/ruin/space
+40,6: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+33,5: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space
+34,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+35,5: /turf/open/floor/plating/airless | /area/ruin/space
+37,5: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space
+33,4: /turf/closed/wall/r_wall | /area/ruin/space
+34,4: /turf/closed/wall/r_wall | /area/ruin/space
+35,4: /turf/closed/wall/r_wall | /area/ruin/space
+36,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+37,4: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+35,3: /turf/closed/wall/r_wall | /area/ruin/space
+36,3: /turf/closed/wall/r_wall | /area/ruin/space
+37,3: /turf/closed/wall/r_wall | /area/ruin/space
+44,3: /obj/item/stack/tile/iron/smooth_half | /turf/template_noop | /area/space/nearstation
+
+[chunk 33 33 1]
+41,33: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation

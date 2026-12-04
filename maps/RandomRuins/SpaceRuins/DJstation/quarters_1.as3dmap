@@ -1,0 +1,55 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/DJstation/quarters_1.dmm tg 1d99bd7f
+size 7 10 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+4,10: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+5,10: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+6,10: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+7,10: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+5,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,9: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+2,8: /turf/closed/wall | /area/ruin/space/djstation
+3,8: /turf/closed/wall | /area/ruin/space/djstation
+4,8: /turf/closed/wall | /area/ruin/space/djstation
+5,8: /turf/closed/wall | /area/ruin/space/djstation
+6,8: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,8: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+2,7: /obj/structure/bed{dir = 4} | /obj/effect/spawner/random/bedsheet/any{dir = 4} | /turf/open/floor/iron/grimy | /area/ruin/space/djstation
+3,7: /obj/structure/table | /obj/item/flashlight/lamp | /turf/open/floor/iron/grimy | /area/ruin/space/djstation
+4,7: /obj/structure/bed | /obj/effect/spawner/random/bedsheet/any | /turf/open/floor/iron/grimy | /area/ruin/space/djstation
+5,7: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation
+7,7: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+1,6: /obj/machinery/door/airlock/public/glass{name = "Rest Room"} | /turf/template_noop | /area/space/nearstation
+2,6: /turf/open/floor/iron/grimy | /area/ruin/space/djstation
+3,6: /turf/open/floor/iron/grimy | /area/ruin/space/djstation
+4,6: /turf/open/floor/iron/grimy | /area/ruin/space/djstation
+5,6: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation
+7,6: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+1,5: /obj/machinery/door/airlock/public/glass{name = "Rest Room"} | /obj/modular_map_connector | /turf/template_noop | /area/space/nearstation
+2,5: /obj/machinery/duct | /turf/open/floor/iron/grimy | /area/ruin/space/djstation
+3,5: /obj/machinery/duct | /obj/machinery/light/small/directional/south | /turf/open/floor/iron/grimy | /area/ruin/space/djstation
+4,5: /turf/open/floor/iron/grimy | /area/ruin/space/djstation
+5,5: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/djstation
+7,5: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+1,4: /turf/closed/wall | /area/ruin/space/djstation
+2,4: /turf/closed/wall | /area/ruin/space/djstation
+3,4: /obj/machinery/duct | /turf/closed/wall | /area/ruin/space/djstation
+4,4: /obj/machinery/door/airlock/silver{name = "Bathroom"} | /turf/open/floor/iron/freezer | /area/ruin/space/djstation
+5,4: /turf/closed/wall | /area/ruin/space/djstation
+7,4: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+2,3: /obj/structure/curtain | /obj/machinery/shower/directional/south | /turf/open/floor/iron/freezer | /area/ruin/space/djstation
+3,3: /obj/structure/toilet{dir = 1} | /obj/machinery/light/small/directional/south | /turf/open/floor/iron/freezer | /area/ruin/space/djstation
+4,3: /obj/structure/sink/directional/west | /turf/open/floor/iron/freezer | /area/ruin/space/djstation
+5,3: /turf/closed/wall | /area/ruin/space/djstation
+6,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,3: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation
+1,2: /turf/closed/wall | /area/ruin/space/djstation
+2,2: /turf/closed/wall | /area/ruin/space/djstation
+3,2: /turf/closed/wall | /area/ruin/space/djstation
+4,2: /turf/closed/wall | /area/ruin/space/djstation
+5,2: /turf/closed/wall | /area/ruin/space/djstation
+1,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,1: /obj/structure/lattice | /obj/effect/spawner/random/structure/grille | /turf/template_noop | /area/space/nearstation

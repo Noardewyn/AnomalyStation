@@ -3444,9 +3444,9 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_cybor
     }
 }
 
-// tg: code/modules/shuttle/shuttle_consoles/white_ship.dm:20
-[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_camera_advanced_shuttle_docker_whiteship : obj_machinery_computer_camera_advanced_shuttle_docker
+// tg: code/modules/shuttle/shuttle_consoles/white_ship.dm:20 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship")]
+public partial class obj_machinery_computer_camera_advanced_shuttle_docker_whiteship
 {
     // tg: code/modules/shuttle/shuttle_consoles/white_ship.dm:20
     public obj_machinery_computer_camera_advanced_shuttle_docker_whiteship()
@@ -3471,7 +3471,7 @@ public partial class obj_machinery_computer_camera_advanced_shuttle_docker_white
 }
 
 // tg: code/modules/mapfluff/ruins/spaceruin_code/whiteshipruin_box.dm:11
-[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship/ruin"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/machinery/computer/camera_advanced/shuttle_docker/whiteship/ruin"), DmGeneratedOnly]
 public partial class obj_machinery_computer_camera_advanced_shuttle_docker_whiteship_ruin : obj_machinery_computer_camera_advanced_shuttle_docker_whiteship
 {
     // tg: code/modules/mapfluff/ruins/spaceruin_code/whiteshipruin_box.dm:11
@@ -5806,9 +5806,9 @@ public partial class obj_machinery_computer_shuttle_white_ship_ruin : obj_machin
     }
 }
 
-// tg: code/modules/shuttle/shuttle_consoles/white_ship.dm:11
-[DmPath("/obj/machinery/computer/shuttle/white_ship/bridge"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_computer_shuttle_white_ship_bridge : obj_machinery_computer_shuttle_white_ship
+// tg: code/modules/shuttle/shuttle_consoles/white_ship.dm:11 (the var block of a hand-written class)
+[DmPath("/obj/machinery/computer/shuttle/white_ship/bridge")]
+public partial class obj_machinery_computer_shuttle_white_ship_bridge
 {
     // tg: code/modules/shuttle/shuttle_consoles/white_ship.dm:11
     public obj_machinery_computer_shuttle_white_ship_bridge()

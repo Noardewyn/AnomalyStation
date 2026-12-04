@@ -1,0 +1,706 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/mrow_thats_right.dmm tg 1d99bd7f
+size 33 30 1
+chunk 32
+default /turf/closed/mineral/random | /area/ruin/space
+
+[chunk 1 1 1]
+1,30: /turf/template_noop | /area/template_noop
+2,30: /turf/template_noop | /area/template_noop
+3,30: /turf/template_noop | /area/template_noop
+4,30: /turf/template_noop | /area/template_noop
+5,30: /turf/template_noop | /area/template_noop
+6,30: /turf/template_noop | /area/template_noop
+7,30: /turf/template_noop | /area/template_noop
+8,30: /turf/template_noop | /area/template_noop
+9,30: /turf/template_noop | /area/template_noop
+11,30: /turf/template_noop | /area/template_noop
+12,30: /turf/template_noop | /area/template_noop
+13,30: /turf/template_noop | /area/template_noop
+14,30: /turf/template_noop | /area/template_noop
+15,30: /turf/template_noop | /area/template_noop
+16,30: /turf/template_noop | /area/template_noop
+17,30: /turf/template_noop | /area/template_noop
+18,30: /turf/template_noop | /area/template_noop
+19,30: /turf/template_noop | /area/template_noop
+20,30: /turf/template_noop | /area/template_noop
+21,30: /turf/template_noop | /area/template_noop
+22,30: /turf/template_noop | /area/template_noop
+23,30: /turf/template_noop | /area/template_noop
+24,30: /turf/template_noop | /area/template_noop
+25,30: /turf/template_noop | /area/template_noop
+26,30: /turf/template_noop | /area/template_noop
+27,30: /turf/template_noop | /area/template_noop
+28,30: /turf/template_noop | /area/template_noop
+29,30: /turf/template_noop | /area/template_noop
+30,30: /turf/template_noop | /area/template_noop
+31,30: /turf/template_noop | /area/template_noop
+32,30: /turf/template_noop | /area/template_noop
+1,29: /turf/template_noop | /area/template_noop
+2,29: /turf/template_noop | /area/template_noop
+3,29: /turf/template_noop | /area/template_noop
+4,29: /turf/template_noop | /area/template_noop
+5,29: /turf/template_noop | /area/template_noop
+6,29: /turf/template_noop | /area/template_noop
+7,29: /turf/template_noop | /area/template_noop
+8,29: /turf/template_noop | /area/template_noop
+12,29: /turf/template_noop | /area/template_noop
+13,29: /turf/template_noop | /area/template_noop
+23,29: /turf/template_noop | /area/template_noop
+24,29: /turf/template_noop | /area/template_noop
+25,29: /turf/template_noop | /area/template_noop
+26,29: /turf/template_noop | /area/template_noop
+27,29: /turf/template_noop | /area/template_noop
+28,29: /turf/template_noop | /area/template_noop
+29,29: /turf/template_noop | /area/template_noop
+30,29: /turf/template_noop | /area/template_noop
+31,29: /turf/template_noop | /area/template_noop
+32,29: /turf/template_noop | /area/template_noop
+1,28: /turf/template_noop | /area/template_noop
+2,28: /turf/template_noop | /area/template_noop
+3,28: /turf/template_noop | /area/template_noop
+4,28: /turf/template_noop | /area/template_noop
+6,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,28: /turf/template_noop | /area/template_noop
+24,28: /turf/template_noop | /area/template_noop
+25,28: /turf/template_noop | /area/template_noop
+26,28: /turf/template_noop | /area/template_noop
+27,28: /turf/template_noop | /area/template_noop
+28,28: /turf/template_noop | /area/template_noop
+29,28: /turf/template_noop | /area/template_noop
+30,28: /turf/template_noop | /area/template_noop
+31,28: /turf/template_noop | /area/template_noop
+32,28: /turf/template_noop | /area/template_noop
+1,27: /turf/template_noop | /area/template_noop
+2,27: /turf/template_noop | /area/template_noop
+3,27: /turf/template_noop | /area/template_noop
+4,27: /turf/template_noop | /area/template_noop
+6,27: /turf/open/misc/asteroid/airless | /area/ruin/space
+25,27: /turf/template_noop | /area/template_noop
+26,27: /turf/template_noop | /area/template_noop
+27,27: /turf/template_noop | /area/template_noop
+28,27: /turf/template_noop | /area/template_noop
+29,27: /turf/template_noop | /area/template_noop
+30,27: /turf/template_noop | /area/template_noop
+31,27: /turf/template_noop | /area/template_noop
+32,27: /turf/template_noop | /area/template_noop
+1,26: /turf/template_noop | /area/template_noop
+2,26: /turf/template_noop | /area/template_noop
+3,26: /turf/template_noop | /area/template_noop
+6,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,26: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+9,26: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+10,26: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+11,26: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+12,26: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,26: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+14,26: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,26: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+30,26: /turf/template_noop | /area/template_noop
+31,26: /turf/template_noop | /area/template_noop
+32,26: /turf/template_noop | /area/template_noop
+1,25: /turf/template_noop | /area/template_noop
+2,25: /turf/template_noop | /area/template_noop
+3,25: /turf/template_noop | /area/template_noop
+6,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+9,25: /obj/structure/closet/crate | /obj/item/storage/toolbox | /obj/item/storage/toolbox/mechanical | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+10,25: /obj/machinery/space_heater | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+11,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+12,25: /obj/structure/reagent_dispensers/watertank | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+13,25: /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+14,25: /obj/structure/mop_bucket/janitorialcart | /obj/item/mop | /obj/item/reagent_containers/cup/bucket | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+15,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+16,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+17,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+18,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+20,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+21,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+22,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+24,25: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+30,25: /turf/template_noop | /area/template_noop
+31,25: /turf/template_noop | /area/template_noop
+32,25: /turf/template_noop | /area/template_noop
+1,24: /turf/template_noop | /area/template_noop
+2,24: /turf/template_noop | /area/template_noop
+5,24: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,24: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,24: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+9,24: /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+10,24: /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+11,24: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+12,24: /obj/structure/table | /obj/item/reagent_containers/spray/cleaner | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+13,24: /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+14,24: /obj/structure/mop_bucket | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+15,24: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+16,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 6} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/cobweb | /obj/structure/closet/emcloset | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+17,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+18,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+19,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+20,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+21,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+22,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+23,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 10} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,24: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+30,24: /turf/template_noop | /area/template_noop
+31,24: /turf/template_noop | /area/template_noop
+32,24: /turf/template_noop | /area/template_noop
+1,23: /turf/template_noop | /area/template_noop
+5,23: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+7,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+8,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+9,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+10,23: /obj/machinery/door/airlock/maintenance_hatch{name = "Misc Supplies"} | /obj/effect/mapping_helpers/airlock/access/all/away/maintenance | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+11,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+12,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,23: /obj/machinery/door/airlock/maintenance_hatch{name = "Custodial Supplies"} | /obj/effect/mapping_helpers/airlock/access/all/away/maintenance | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+16,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+17,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+18,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+20,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+21,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+22,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,23: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+32,23: /turf/template_noop | /area/template_noop
+1,22: /turf/template_noop | /area/template_noop
+5,22: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,22: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+7,22: /obj/machinery/light/small/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+8,22: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+9,22: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+10,22: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+11,22: /obj/machinery/light/directional/north | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+12,22: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+13,22: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,22: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+16,22: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/old | /obj/machinery/light/small/directional/north | /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+17,22: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/bed/dogbed{name = "kitty bed"} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+18,22: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,22: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+20,22: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+21,22: /obj/structure/bed/dogbed{name = "kitty bed"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+22,22: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,22: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+25,22: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+26,22: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+32,22: /turf/template_noop | /area/template_noop
+1,21: /turf/template_noop | /area/template_noop
+6,21: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+7,21: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+8,21: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+9,21: /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+10,21: /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+11,21: /obj/machinery/firealarm/directional/south | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+12,21: /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+13,21: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,21: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+16,21: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+17,21: /obj/effect/decal/cleanable/dirt | /obj/item/reagent_containers/cup/bowl | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+18,21: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+20,21: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+21,21: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/item/reagent_containers/cup/bowl | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+22,21: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 5} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+25,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 10} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+26,21: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+1,20: /turf/template_noop | /area/template_noop
+3,20: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+9,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+10,20: /obj/machinery/door/airlock{name = "Private Quarters"} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+11,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+12,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,20: /obj/machinery/door/firedoor/border_only{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,20: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+16,20: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+17,20: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /obj/machinery/door/window/left/directional/south{name = "Kitty Door"; req_access = list("away_general")} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+18,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,20: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /obj/machinery/door/window/left/directional/south{name = "Kitty Door"; req_access = list("away_general")} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+20,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+21,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+22,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+24,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+25,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+26,20: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+1,19: /turf/template_noop | /area/template_noop
+2,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,19: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+8,19: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+9,19: /obj/structure/bed/dogbed{name = "kitty bed"} | /mob/living/basic/pet/cat/space | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+10,19: /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+11,19: /obj/structure/dresser | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+12,19: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,19: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,19: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+15,19: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+16,19: /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+17,19: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+18,19: /obj/effect/decal/cleanable/dirt | /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+19,19: /obj/effect/turf_decal/tile/neutral/anticorner/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+20,19: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+21,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+22,19: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/item/reagent_containers/cup/bowl | /obj/item/food/meat/slab/synthmeat{desc = "A slab of cat meat. Tastes like furball."; name = "cat meat"} | /obj/machinery/light/small/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+23,19: /obj/structure/bed/dogbed{name = "kitty bed"} | /obj/effect/decal/cleanable/dirt | /obj/effect/mob_spawn/corpse/human/damaged{outfit_override = list("head"=/obj/item/clothing/head/costume/kitty)} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,19: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+25,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+26,19: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+1,18: /turf/template_noop | /area/template_noop
+2,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,18: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+8,18: /obj/structure/table/wood | /obj/item/flashlight/lamp | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+9,18: /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+10,18: /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+11,18: /obj/structure/closet/cabinet | /obj/item/gps/spaceruin | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+12,18: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,18: /obj/machinery/button/door/directional/west{id = "meow"; name = "Emergency Kitty Lockdown"} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,18: /obj/structure/table/reinforced | /obj/item/hemostat | /obj/item/cautery{pixel_x = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+15,18: /obj/item/organ/tail/cat | /obj/effect/decal/cleanable/blood/old | /turf/open/floor/iron/white/corner | /area/ruin/space/has_grav/powered/cat_man
+16,18: /turf/open/floor/iron/white/side | /area/ruin/space/has_grav/powered/cat_man
+17,18: /turf/open/floor/iron/white/corner{dir = 8} | /area/ruin/space/has_grav/powered/cat_man
+18,18: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+19,18: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+20,18: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /obj/machinery/door/window/left/directional/west{name = "Kitty Door"; req_access = list("away_general")} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+21,18: /obj/effect/decal/cleanable/dirt | /obj/item/toy/cattoy | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+22,18: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+23,18: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/vomit/old | /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+25,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+26,18: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+32,18: /turf/template_noop | /area/template_noop
+1,17: /turf/template_noop | /area/template_noop
+2,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,17: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+8,17: /obj/structure/table/wood | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+9,17: /obj/structure/chair/wood/wings{dir = 8} | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+10,17: /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+11,17: /obj/machinery/light/small/directional/east | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+12,17: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,17: /obj/machinery/light/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,17: /obj/structure/table/reinforced | /obj/item/scalpel{pixel_y = 12} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+15,17: /mob/living/basic/cat_butcherer | /turf/open/floor/iron/white/side{dir = 4} | /area/ruin/space/has_grav/powered/cat_man
+16,17: /obj/structure/table/optable | /obj/effect/mob_spawn/corpse/human/damaged | /obj/item/organ/ears/cat | /obj/effect/decal/cleanable/blood/old | /turf/open/floor/iron/white | /area/ruin/space/has_grav/powered/cat_man
+17,17: /obj/structure/table/reinforced | /obj/item/clothing/gloves/latex | /obj/item/surgical_drapes | /turf/open/floor/iron/white/side{dir = 8} | /area/ruin/space/has_grav/powered/cat_man
+18,17: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+19,17: /obj/machinery/firealarm/directional/east | /obj/machinery/computer/atmos_control/noreconnect{atmos_chambers = list("catstation1"="Chamber 1","catstation2"="Chamber 2","catstation3"="Chamber 3","catstation4"="Chamber 4","catstation5"="Chamber 5","catstation6"="Chamber 6","catstationsupply"="Supply"); dir = 8} | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+20,17: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+21,17: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+22,17: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,17: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+24,17: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+25,17: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+26,17: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+32,17: /turf/template_noop | /area/template_noop
+1,16: /turf/template_noop | /area/template_noop
+2,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+6,16: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,16: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+8,16: /obj/structure/table/wood | /obj/item/paper_bin | /obj/item/pen | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+9,16: /obj/structure/rack | /obj/item/melee/baton/security/cattleprod | /obj/item/melee/baton/security/cattleprod | /obj/item/restraints/handcuffs | /obj/item/restraints/handcuffs | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+10,16: /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+11,16: /obj/structure/bed | /turf/open/floor/carpet | /area/ruin/space/has_grav/powered/cat_man
+12,16: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,16: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,16: /obj/structure/table/reinforced | /obj/item/retractor | /obj/item/razor | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+15,16: /turf/open/floor/iron/white/corner{dir = 4} | /area/ruin/space/has_grav/powered/cat_man
+16,16: /turf/open/floor/iron/white/side{dir = 1} | /area/ruin/space/has_grav/powered/cat_man
+17,16: /turf/open/floor/iron/white/corner{dir = 1} | /area/ruin/space/has_grav/powered/cat_man
+18,16: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+19,16: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+20,16: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /obj/machinery/door/window/left/directional/west{name = "Kitty Door"; req_access = list("away_general")} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+21,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+22,16: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/item/reagent_containers/cup/bowl | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+23,16: /obj/structure/bed/dogbed{name = "kitty bed"} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,16: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+25,16: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+26,16: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+32,16: /turf/template_noop | /area/template_noop
+1,15: /turf/template_noop | /area/template_noop
+2,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,15: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,15: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+8,15: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+9,15: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+10,15: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+11,15: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+12,15: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,15: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,15: /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+15,15: /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+16,15: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+17,15: /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+18,15: /obj/effect/decal/cleanable/dirt | /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+19,15: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/anticorner/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+20,15: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+21,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+22,15: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/old | /obj/machinery/light/small/directional/south | /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+23,15: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+25,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+26,15: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+31,15: /turf/template_noop | /area/template_noop
+32,15: /turf/template_noop | /area/template_noop
+7,14: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+8,14: /obj/structure/closet/crate/bin | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+9,14: /obj/structure/table | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+10,14: /obj/structure/chair | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+11,14: /obj/structure/reagent_dispensers/water_cooler | /obj/effect/turf_decal/tile/neutral/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+12,14: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,14: /obj/machinery/door/firedoor/border_only | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,14: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,14: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+16,14: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+17,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /obj/machinery/door/window/left/directional/north{name = "Kitty Door"; req_access = list("away_general")} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+18,14: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/poddoor/preopen{id = "meow"; name = "Kitty Protection Door"} | /obj/machinery/door/window/left/directional/north{name = "Kitty Door"; req_access = list("away_general")} | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+20,14: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+21,14: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+22,14: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,14: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+24,14: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+25,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+26,14: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+31,14: /turf/template_noop | /area/template_noop
+32,14: /turf/template_noop | /area/template_noop
+7,13: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+8,13: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+9,13: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+10,13: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+11,13: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+12,13: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+13,13: /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,13: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,13: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/old | /obj/machinery/atmospherics/components/unary/outlet_injector/monitored | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+16,13: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/item/toy/cattoy | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+17,13: /obj/effect/decal/cleanable/dirt | /obj/item/reagent_containers/cup/bowl | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+18,13: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,13: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/outlet_injector/monitored | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+20,13: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+21,13: /obj/effect/decal/cleanable/dirt | /obj/item/reagent_containers/cup/bowl | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+22,13: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,13: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 6} | /obj/effect/decal/cleanable/cobweb | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,13: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+25,13: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 9} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+26,13: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+31,13: /turf/template_noop | /area/template_noop
+32,13: /turf/template_noop | /area/template_noop
+7,12: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+8,12: /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+9,12: /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+10,12: /obj/machinery/firealarm/directional/south | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+11,12: /obj/machinery/light/directional/south | /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+12,12: /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+13,12: /obj/effect/turf_decal/tile/neutral/half/contrasted | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,12: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,12: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 6} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+16,12: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+17,12: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/bed/dogbed{name = "kitty bed"} | /obj/effect/mob_spawn/corpse/human/damaged{outfit_override = list("head"=/obj/item/clothing/head/costume/kitty)} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+18,12: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,12: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/item/food/meat/slab/synthmeat{desc = "A slab of cat meat. Tastes like furball."; name = "cat meat"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 6} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+20,12: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+21,12: /obj/structure/bed/dogbed{name = "kitty bed"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+22,12: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,12: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+25,12: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+26,12: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+31,12: /turf/template_noop | /area/template_noop
+32,12: /turf/template_noop | /area/template_noop
+7,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+8,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+9,11: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+10,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+11,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+12,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,11: /obj/machinery/door/airlock/maintenance_hatch | /obj/effect/mapping_helpers/airlock/access/all/away/maintenance | /turf/open/floor/iron | /area/ruin/space/has_grav/powered/cat_man
+14,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+16,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+17,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+18,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+20,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+21,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+22,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,11: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+31,11: /turf/template_noop | /area/template_noop
+32,11: /turf/template_noop | /area/template_noop
+7,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+9,10: /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+10,10: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+11,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,10: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+14,10: /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+15,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 5} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+16,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+17,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+18,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+19,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+20,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+21,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+22,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+23,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 9} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+24,10: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+31,10: /turf/template_noop | /area/template_noop
+32,10: /turf/template_noop | /area/template_noop
+7,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,9: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+9,9: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+10,9: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+11,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,9: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,9: /obj/machinery/light/small/directional/west | /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 4} | /obj/machinery/portable_atmospherics/canister/oxygen | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+14,9: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark/hidden{dir = 10} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+15,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+16,9: /obj/machinery/atmospherics/components/binary/valve{name = "kitty sleep gas"} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+17,9: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+18,9: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,9: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+20,9: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+21,9: /obj/machinery/door/airlock/maintenance_hatch{name = "Portable Atmos Equipment"} | /obj/effect/mapping_helpers/airlock/access/all/away/maintenance | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/cat_man
+22,9: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,9: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+24,9: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+30,9: /turf/template_noop | /area/template_noop
+31,9: /turf/template_noop | /area/template_noop
+32,9: /turf/template_noop | /area/template_noop
+7,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,8: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,8: /obj/machinery/atmospherics/components/unary/thermomachine/freezer{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+14,8: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/dark/hidden{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+15,8: /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+16,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 5} | /obj/structure/table | /obj/item/storage/toolbox/mechanical | /obj/item/wrench | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+17,8: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/atmospherics/pipe/smart/manifold4w/green/hidden{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/powered/cat_man
+18,8: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/cat_man
+19,8: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/cat_man
+20,8: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+21,8: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/cat_man
+22,8: /obj/machinery/portable_atmospherics/pump | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/cat_man
+23,8: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+30,8: /turf/template_noop | /area/template_noop
+31,8: /turf/template_noop | /area/template_noop
+32,8: /turf/template_noop | /area/template_noop
+1,7: /turf/template_noop | /area/template_noop
+2,7: /turf/template_noop | /area/template_noop
+7,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+13,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+14,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/dark/hidden | /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,7: /obj/machinery/door/airlock{name = "Limb Storage"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/powered/cat_man
+16,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+17,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+18,7: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/cat_man
+19,7: /obj/machinery/atmospherics/miner/n2o | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/cat_man
+20,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+21,7: /obj/machinery/portable_atmospherics/scrubber | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/cat_man
+22,7: /obj/machinery/portable_atmospherics/scrubber | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/powered/cat_man
+23,7: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+30,7: /turf/template_noop | /area/template_noop
+31,7: /turf/template_noop | /area/template_noop
+32,7: /turf/template_noop | /area/template_noop
+1,6: /turf/template_noop | /area/template_noop
+2,6: /turf/template_noop | /area/template_noop
+7,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,6: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+14,6: /obj/machinery/atmospherics/components/unary/vent_pump/siphon{dir = 1; id_tag = "o2_out_cat"} | /obj/structure/closet/crate/freezer{name = "cat hide"} | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /obj/item/stack/sheet/animalhide/carbon/human | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/powered/cat_man
+15,6: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/powered/cat_man
+16,6: /obj/structure/closet/crate/freezer{name = "cat ears"} | /obj/item/organ/ears/cat | /obj/item/organ/ears/cat | /obj/item/organ/ears/cat | /obj/item/organ/ears/cat | /obj/item/organ/ears/cat | /obj/item/organ/ears/cat | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/powered/cat_man
+17,6: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+18,6: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+19,6: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+20,6: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+21,6: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+22,6: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+23,6: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+30,6: /turf/template_noop | /area/template_noop
+31,6: /turf/template_noop | /area/template_noop
+32,6: /turf/template_noop | /area/template_noop
+1,5: /turf/template_noop | /area/template_noop
+2,5: /turf/template_noop | /area/template_noop
+3,5: /turf/template_noop | /area/template_noop
+6,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,5: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+14,5: /obj/structure/closet/crate/freezer{name = "cat meat"} | /obj/item/food/meat/slab/synthmeat{desc = "A slab of cat meat. Tastes like furball."; name = "cat meat"} | /obj/item/food/meat/slab/synthmeat{desc = "A slab of cat meat. Tastes like furball."; name = "cat meat"} | /obj/item/food/meat/slab/synthmeat{desc = "A slab of cat meat. Tastes like furball."; name = "cat meat"} | /obj/item/food/meat/slab/synthmeat{desc = "A slab of cat meat. Tastes like furball."; name = "cat meat"} | /obj/item/food/meat/slab/synthmeat{desc = "A slab of cat meat. Tastes like furball."; name = "cat meat"} | /obj/item/food/meat/slab/synthmeat{desc = "A slab of cat meat. Tastes like furball."; name = "cat meat"} | /obj/item/food/meat/slab/synthmeat{desc = "A slab of cat meat. Tastes like furball."; name = "cat meat"} | /obj/item/food/meat/slab/synthmeat{desc = "A slab of cat meat. Tastes like furball."; name = "cat meat"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/powered/cat_man
+15,5: /obj/machinery/light/small/directional/south | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/powered/cat_man
+16,5: /obj/structure/closet/crate/freezer{name = "cat tails"} | /obj/item/organ/tail/cat | /obj/item/organ/tail/cat | /obj/item/organ/tail/cat | /obj/item/organ/tail/cat | /obj/item/organ/tail/cat | /obj/item/organ/tail/cat | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/powered/cat_man
+17,5: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+27,5: /turf/template_noop | /area/template_noop
+28,5: /turf/template_noop | /area/template_noop
+29,5: /turf/template_noop | /area/template_noop
+30,5: /turf/template_noop | /area/template_noop
+31,5: /turf/template_noop | /area/template_noop
+32,5: /turf/template_noop | /area/template_noop
+1,4: /turf/template_noop | /area/template_noop
+2,4: /turf/template_noop | /area/template_noop
+3,4: /turf/template_noop | /area/template_noop
+6,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+13,4: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+14,4: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+15,4: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+16,4: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+17,4: /turf/closed/wall | /area/ruin/space/has_grav/powered/cat_man
+27,4: /turf/template_noop | /area/template_noop
+28,4: /turf/template_noop | /area/template_noop
+29,4: /turf/template_noop | /area/template_noop
+30,4: /turf/template_noop | /area/template_noop
+31,4: /turf/template_noop | /area/template_noop
+32,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /turf/template_noop | /area/template_noop
+3,3: /turf/template_noop | /area/template_noop
+7,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+11,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,3: /turf/template_noop | /area/template_noop
+24,3: /turf/template_noop | /area/template_noop
+25,3: /turf/template_noop | /area/template_noop
+26,3: /turf/template_noop | /area/template_noop
+27,3: /turf/template_noop | /area/template_noop
+28,3: /turf/template_noop | /area/template_noop
+29,3: /turf/template_noop | /area/template_noop
+30,3: /turf/template_noop | /area/template_noop
+31,3: /turf/template_noop | /area/template_noop
+32,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+3,2: /turf/template_noop | /area/template_noop
+4,2: /turf/template_noop | /area/template_noop
+5,2: /turf/template_noop | /area/template_noop
+6,2: /turf/template_noop | /area/template_noop
+7,2: /turf/template_noop | /area/template_noop
+8,2: /turf/template_noop | /area/template_noop
+9,2: /turf/template_noop | /area/template_noop
+10,2: /turf/template_noop | /area/template_noop
+11,2: /turf/template_noop | /area/template_noop
+12,2: /turf/template_noop | /area/template_noop
+13,2: /turf/template_noop | /area/template_noop
+18,2: /turf/template_noop | /area/template_noop
+19,2: /turf/template_noop | /area/template_noop
+20,2: /turf/template_noop | /area/template_noop
+22,2: /turf/template_noop | /area/template_noop
+23,2: /turf/template_noop | /area/template_noop
+24,2: /turf/template_noop | /area/template_noop
+25,2: /turf/template_noop | /area/template_noop
+26,2: /turf/template_noop | /area/template_noop
+27,2: /turf/template_noop | /area/template_noop
+28,2: /turf/template_noop | /area/template_noop
+29,2: /turf/template_noop | /area/template_noop
+30,2: /turf/template_noop | /area/template_noop
+31,2: /turf/template_noop | /area/template_noop
+32,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/template_noop | /area/template_noop
+5,1: /turf/template_noop | /area/template_noop
+6,1: /turf/template_noop | /area/template_noop
+7,1: /turf/template_noop | /area/template_noop
+8,1: /turf/template_noop | /area/template_noop
+9,1: /turf/template_noop | /area/template_noop
+10,1: /turf/template_noop | /area/template_noop
+11,1: /turf/template_noop | /area/template_noop
+12,1: /turf/template_noop | /area/template_noop
+13,1: /turf/template_noop | /area/template_noop
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop
+20,1: /turf/template_noop | /area/template_noop
+22,1: /turf/template_noop | /area/template_noop
+23,1: /turf/template_noop | /area/template_noop
+24,1: /turf/template_noop | /area/template_noop
+25,1: /turf/template_noop | /area/template_noop
+26,1: /turf/template_noop | /area/template_noop
+27,1: /turf/template_noop | /area/template_noop
+28,1: /turf/template_noop | /area/template_noop
+29,1: /turf/template_noop | /area/template_noop
+30,1: /turf/template_noop | /area/template_noop
+31,1: /turf/template_noop | /area/template_noop
+32,1: /turf/template_noop | /area/template_noop
+
+[chunk 33 1 1]
+33,30: /turf/template_noop | /area/template_noop
+33,29: /turf/template_noop | /area/template_noop
+33,28: /turf/template_noop | /area/template_noop
+33,27: /turf/template_noop | /area/template_noop
+33,26: /turf/template_noop | /area/template_noop
+33,25: /turf/template_noop | /area/template_noop
+33,24: /turf/template_noop | /area/template_noop
+33,23: /turf/template_noop | /area/template_noop
+33,22: /turf/template_noop | /area/template_noop
+33,18: /turf/template_noop | /area/template_noop
+33,17: /turf/template_noop | /area/template_noop
+33,16: /turf/template_noop | /area/template_noop
+33,15: /turf/template_noop | /area/template_noop
+33,14: /turf/template_noop | /area/template_noop
+33,13: /turf/template_noop | /area/template_noop
+33,12: /turf/template_noop | /area/template_noop
+33,11: /turf/template_noop | /area/template_noop
+33,10: /turf/template_noop | /area/template_noop
+33,9: /turf/template_noop | /area/template_noop
+33,8: /turf/template_noop | /area/template_noop
+33,7: /turf/template_noop | /area/template_noop
+33,6: /turf/template_noop | /area/template_noop
+33,5: /turf/template_noop | /area/template_noop
+33,4: /turf/template_noop | /area/template_noop
+33,3: /turf/template_noop | /area/template_noop
+33,2: /turf/template_noop | /area/template_noop
+33,1: /turf/template_noop | /area/template_noop

@@ -1395,3 +1395,19 @@ The null rod's forms (leftovers LO11, `jobs/job_types/chaplain/chaplain_nullrod.
   scythe with a pale green edge, conjured from the arm.
 - **The psychic forcefield** (`effects/forcefields.dm:90`, `icons/effects/effects.dmi` `psychic`): a translucent violet wall of
   psychic energy, one tile wide, that fades in ten seconds.
+
+## The off-station shuttles' fittings
+What the whiteship and the emergency catalogue's odd shuttles bring (`shuttle/misc/`), drawn as tg's 2D sprites until their models exist:
+- **Navigation gigabeacon** (`spaceship_navigation_beacon.dm`, `icons/obj/machines/navigation_beacon.dmi` `beacon_active`,
+  `beacon_locked`, folded `beacon_folded`): a waist-high beacon machine with its locked and active lights, and the folded case a
+  player carries and deploys.
+- **Shuttle remote** (`shuttle_remote.dm`, `icons/obj/devices/remote.dmi` `shuttleremote`): the handheld remote that sends a
+  linked shuttle home or away.
+- **Wabbajack statue and altars** (`special.dm:30`, `icons/obj/machines/magic_emitter.dmi` `wabbajack_statue` with its open-eyed
+  state; the altars of the Wabbajack shuttle): the statue that fires bolts of change at the passengers, eyes shut and open.
+- **Energy cannon** (`special.dm:9`, `icons/obj/machines/engine/singularity.dmi`): the emitter-like cannon mounted on its shuttle.
+- **The luxury shuttle's ticket field** (`special.dm`, the luxury gate and its scan line): a doorway-wide field that scans and
+  charges each passenger.
+- **The hammer and sickle** (`special.dm:395`, `icons/effects/96x96.dmi` `communist`): a 3x3-tile floor decal that turns slowly.
+- **The bardrone** (`special.dm`, the Bar shuttle's drone bartender): drawn as tg's drone sprite.
+

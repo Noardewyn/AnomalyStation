@@ -1,0 +1,380 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/onehalf.dmm tg 1d99bd7f
+size 29 20 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+5,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+6,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+7,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+8,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+9,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+10,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+11,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+12,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+13,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+14,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+15,19: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+3,18: /obj/item/stack/cable_coil/cut | /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+4,18: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+5,18: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+6,18: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+7,18: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+8,18: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+9,18: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+10,18: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+11,18: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+12,18: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/dorms_med
+13,18: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+14,18: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+15,18: /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/space/nearstation
+2,17: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+3,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/hallway
+4,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/hallway
+5,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/hallway
+6,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+7,17: /obj/machinery/sleeper/self_control{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/onehalf/dorms_med
+8,17: /turf/open/floor/iron/white | /area/ruin/space/has_grav/onehalf/dorms_med
+9,17: /obj/structure/table | /obj/item/storage/medkit/toxin{pixel_x = 3; pixel_y = 3} | /obj/item/storage/medkit/fire | /turf/open/floor/iron/white | /area/ruin/space/has_grav/onehalf/dorms_med
+10,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+11,17: /obj/structure/bed{dir = 4} | /obj/item/bedsheet/black{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/dorms_med
+12,17: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/dorms_med
+13,17: /obj/structure/bed | /obj/item/bedsheet/black | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/dorms_med
+14,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+15,17: /obj/machinery/door/airlock/external/ruin | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/drone_bay
+16,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+17,17: /obj/machinery/door/poddoor{id = "onehalf_drone1ext"; name = "Mining Drone Bay Blast Door"} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/drone_bay
+18,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+19,17: /obj/machinery/door/poddoor{id = "onehalf_drone2ext"; name = "Mining Drone Bay Blast Door"} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/drone_bay
+20,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+21,17: /obj/machinery/door/poddoor/preopen{id = "onehalf_drone3ext"; name = "Mining Drone Bay Blast Door"} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/drone_bay
+22,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+23,17: /obj/machinery/door/poddoor{id = "onehalf_drone4ext"; name = "Mining Drone Bay Blast Door"} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/drone_bay
+24,17: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+1,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,16: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+3,16: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+4,16: /obj/structure/table_frame | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+5,16: /obj/machinery/washing_machine | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+6,16: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+7,16: /obj/item/emergency_bed | /turf/open/floor/iron/white | /area/ruin/space/has_grav/onehalf/dorms_med
+8,16: /turf/open/floor/iron/white | /area/ruin/space/has_grav/onehalf/dorms_med
+9,16: /obj/machinery/light/directional/east | /obj/structure/table | /obj/item/storage/medkit/brute{pixel_x = 3; pixel_y = 3} | /obj/item/storage/medkit/regular | /turf/open/floor/iron/white | /area/ruin/space/has_grav/onehalf/dorms_med
+10,16: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+11,16: /obj/machinery/light/directional/west | /obj/structure/closet | /obj/effect/spawner/random/exotic/syndie | /obj/effect/spawner/random/exotic/syndie | /obj/effect/spawner/random/exotic/syndie | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/dorms_med
+12,16: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/dorms_med
+13,16: /obj/structure/bed | /obj/item/bedsheet/black | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/dorms_med
+14,16: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+15,16: /obj/machinery/light/small/directional/west | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/drone_bay
+16,16: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+17,16: /obj/structure/disposalpipe/trunk | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/drone_bay
+18,16: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+19,16: /obj/structure/disposalpipe/trunk | /obj/item/stack/ore/diamond | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/drone_bay
+20,16: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+21,16: /obj/structure/disposalpipe/trunk | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/drone_bay
+22,16: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+23,16: /obj/structure/disposalpipe/trunk | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/drone_bay
+24,16: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+25,16: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+26,16: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+27,16: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/drone_bay
+28,16: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+2,15: /obj/item/stack/rods | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+3,15: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+4,15: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+5,15: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+6,15: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+7,15: /obj/machinery/iv_drip | /turf/open/floor/iron/white | /area/ruin/space/has_grav/onehalf/dorms_med
+8,15: /obj/structure/cable | /turf/open/floor/iron/white | /area/ruin/space/has_grav/onehalf/dorms_med
+9,15: /obj/structure/closet/crate/medical | /obj/item/clothing/neck/stethoscope | /obj/item/healthanalyzer | /obj/item/reagent_containers/blood/o_minus | /obj/item/reagent_containers/blood/o_minus | /obj/machinery/power/apc/auto_name/directional/east | /obj/structure/cable | /turf/open/floor/iron/white | /area/ruin/space/has_grav/onehalf/dorms_med
+10,15: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+11,15: /obj/structure/bed{dir = 4} | /obj/item/bedsheet/black{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/dorms_med
+12,15: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/dorms_med
+13,15: /obj/structure/bed | /obj/item/bedsheet/black | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/dorms_med
+14,15: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+15,15: /obj/machinery/door/airlock/external/ruin | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+16,15: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+17,15: /obj/structure/disposalpipe/segment | /obj/machinery/door/poddoor{id = "onehalf_drone1int"; name = "Mining Drone Bay Blast Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+18,15: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+19,15: /obj/structure/disposalpipe/segment | /obj/machinery/door/poddoor{id = "onehalf_drone2int"; name = "Mining Drone Bay Blast Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+20,15: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+21,15: /obj/structure/disposalpipe/segment | /obj/machinery/door/poddoor{id = "onehalf_drone3int"; name = "Mining Drone Bay Blast Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+22,15: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+23,15: /obj/structure/disposalpipe/segment | /obj/machinery/door/poddoor{id = "onehalf_drone4int"; name = "Mining Drone Bay Blast Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+24,15: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+26,15: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+27,15: /obj/structure/disposaloutlet{dir = 1} | /obj/structure/disposalpipe/trunk | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/drone_bay
+28,15: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+1,14: /obj/structure/lattice | /obj/item/storage/toolbox/syndicate | /turf/template_noop | /area/space/nearstation
+2,14: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+3,14: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+4,14: /obj/structure/cable | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+5,14: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+6,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+7,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+8,14: /obj/machinery/door/airlock/medical/glass | /obj/structure/cable | /turf/open/floor/iron/white | /area/ruin/space/has_grav/onehalf/dorms_med
+9,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+10,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+11,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+12,14: /obj/machinery/door/airlock | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/dorms_med
+13,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+14,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/dorms_med
+15,14: /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+16,14: /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+17,14: /obj/structure/disposalpipe/segment | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+18,14: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/button/door/directional/north{id = "onehalf_drone2ext"; name = "Drone 2 External Hatch Override"; pixel_x = 8; pixel_y = 32} | /obj/machinery/button/door/directional/north{id = "onehalf_drone1ext"; name = "Drone 1 External Hatch Override"; pixel_x = -8; pixel_y = 32} | /obj/machinery/button/door/directional/north{custom_acid_overlay = "onehalf_drone2int"; name = "Drone 2 Internal Hatch Override"; pixel_x = 8} | /obj/machinery/button/door/directional/north{custom_acid_overlay = "onehalf_drone1int"; name = "Drone 1 Internal Hatch Override"; pixel_x = -8} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+19,14: /obj/structure/disposalpipe/segment | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+20,14: /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+21,14: /obj/structure/disposalpipe/segment | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+22,14: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/button/door/directional/north{id = "onehalf_drone4ext"; name = "Drone 4 External Hatch Override"; pixel_x = 8; pixel_y = 32} | /obj/machinery/button/door/directional/north{id = "onehalf_drone3ext"; name = "Drone 3 External Hatch Override"; pixel_x = -8; pixel_y = 32} | /obj/machinery/button/door/directional/north{custom_acid_overlay = "onehalf_drone4int"; name = "Drone 4 Internal Hatch Override"; pixel_x = 8} | /obj/machinery/button/door/directional/north{custom_acid_overlay = "onehalf_drone3int"; name = "Drone 3 Internal Hatch Override"; pixel_x = -8} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+23,14: /obj/structure/disposalpipe/segment | /obj/effect/turf_decal/stripes/line{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+24,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+25,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+26,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+27,14: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/drone_bay
+28,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+29,14: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+1,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,13: /obj/item/stack/sheet/iron | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+3,13: /obj/structure/disposalpipe/broken{dir = 4} | /obj/item/stack/cable_coil/cut | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+4,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+5,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+6,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+7,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+8,13: /obj/structure/disposalpipe/junction{dir = 4} | /obj/structure/cable | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+9,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+10,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+11,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+12,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+13,13: /obj/structure/disposalpipe/junction{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+14,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/machinery/door/airlock/public/glass | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+15,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+16,13: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+17,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/disposalpipe/segment | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+18,13: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+19,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/disposalpipe/segment | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+20,13: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+21,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/disposalpipe/segment | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+22,13: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+23,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/structure/disposalpipe/segment | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+24,13: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+25,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/machinery/door/airlock/maintenance_hatch | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+26,13: /obj/structure/disposalpipe/segment{dir = 4} | /obj/machinery/light/small/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+27,13: /obj/structure/disposalpipe/junction/yjunction{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+28,13: /obj/structure/disposalpipe/trunk{dir = 8} | /obj/machinery/disposal/bin | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/drone_bay
+29,13: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/drone_bay
+2,12: /obj/structure/disposalpipe/broken{dir = 4} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+3,12: /obj/structure/disposalpipe/segment{dir = 4} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+4,12: /obj/structure/disposalpipe/segment{dir = 4} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+5,12: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+6,12: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+7,12: /obj/structure/disposalpipe/segment{dir = 4} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+8,12: /obj/structure/disposalpipe/segment | /obj/structure/disposalpipe/segment{dir = 4} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+9,12: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+10,12: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+11,12: /obj/structure/disposalpipe/segment{dir = 4} | /obj/machinery/power/apc/auto_name/directional/south | /obj/structure/cable | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+12,12: /obj/structure/disposalpipe/segment{dir = 4} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+13,12: /obj/structure/disposalpipe/segment | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+14,12: /obj/machinery/door/airlock/public/glass | /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+15,12: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+16,12: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+17,12: /obj/structure/disposalpipe/junction{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+18,12: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+19,12: /obj/structure/disposalpipe/junction{dir = 8} | /obj/machinery/light/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+20,12: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+21,12: /obj/structure/disposalpipe/junction{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+22,12: /obj/structure/disposalpipe/segment{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+23,12: /obj/structure/disposalpipe/segment{dir = 9} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+24,12: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+25,12: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+26,12: /obj/machinery/portable_atmospherics/canister/oxygen | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+27,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+28,12: /obj/structure/chair{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/drone_bay
+29,12: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/drone_bay
+2,11: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+3,11: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+4,11: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/hallway
+5,11: /obj/structure/closet/emcloset | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+6,11: /obj/machinery/vending/coffee | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+7,11: /obj/machinery/vending/snack | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+8,11: /obj/structure/disposalpipe/trunk{dir = 1} | /obj/machinery/disposal/bin | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+9,11: /obj/structure/girder/reinforced | /obj/item/stack/sheet/plasteel | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+10,11: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+11,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/hallway
+12,11: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+13,11: /obj/structure/disposalpipe/segment | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+14,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+15,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+16,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+17,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+18,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+19,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+20,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+21,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+22,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+23,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+24,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+25,11: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+26,11: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+27,11: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/drone_bay
+28,11: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+29,11: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/drone_bay
+3,10: /obj/item/stack/sheet/iron | /turf/template_noop | /area/space/nearstation
+4,10: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+5,10: /obj/structure/girder | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+6,10: /turf/closed/wall | /area/ruin/space/has_grav/onehalf/hallway
+7,10: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+8,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/hallway
+9,10: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+10,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/hallway
+12,10: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+13,10: /obj/structure/disposalpipe/segment | /obj/item/stack/rods | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+14,10: /obj/structure/grille | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+16,10: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+17,10: /obj/structure/table/reinforced | /obj/item/flashlight/lamp | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+18,10: /obj/structure/table/reinforced | /obj/item/paper | /obj/item/pen | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+19,10: /obj/structure/closet/emcloset | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+20,10: /obj/structure/frame/computer | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+21,10: /obj/structure/frame/computer | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+22,10: /obj/machinery/power/apc/auto_name/directional/north | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+23,10: /obj/structure/table/reinforced | /obj/effect/spawner/random/entertainment/money_large | /obj/machinery/light/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+24,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+25,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+7,9: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+10,9: /obj/item/stack/sheet/iron | /turf/template_noop | /area/space/nearstation
+11,9: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+12,9: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+13,9: /obj/structure/disposalpipe/junction{dir = 1} | /obj/item/shard | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+14,9: /obj/structure/lattice | /obj/structure/disposalpipe/broken{dir = 4} | /obj/structure/disposalpipe/broken{dir = 8} | /obj/item/stack/rods | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+15,9: /obj/structure/lattice | /obj/structure/disposalpipe/segment{dir = 4} | /obj/item/shard{icon_state = "small"} | /turf/template_noop | /area/space/nearstation
+16,9: /obj/effect/spawner/structure/window/reinforced | /obj/structure/disposalpipe/segment{dir = 4} | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+17,9: /obj/structure/disposalpipe/segment{dir = 10} | /obj/structure/table/reinforced | /obj/item/paper_bin{total_paper = 12} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+18,9: /obj/structure/chair{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+19,9: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+20,9: /obj/structure/chair{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+21,9: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+22,9: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+23,9: /obj/structure/table/reinforced | /obj/effect/spawner/random/exotic/technology | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+24,9: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+25,9: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+6,8: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+7,8: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+8,8: /obj/item/stack/sheet/plasteel{amount = 10} | /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,8: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+12,8: /obj/structure/lattice | /obj/item/shard{icon_state = "medium"} | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+13,8: /obj/structure/disposalpipe/segment | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+14,8: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/bridge
+15,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+16,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+17,8: /obj/structure/disposalpipe/trunk{dir = 1} | /obj/machinery/disposal/bin | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+18,8: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+19,8: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+20,8: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+21,8: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+22,8: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+23,8: /obj/machinery/power/solar_control | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+24,8: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+25,8: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+8,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,7: /obj/item/stack/tile/wood | /turf/template_noop | /area/space/nearstation
+11,7: /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+12,7: /obj/structure/lattice | /obj/item/stack/cable_coil/cut | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+13,7: /obj/structure/lattice | /obj/structure/disposalpipe/broken{dir = 8} | /obj/structure/disposalpipe/broken{dir = 1} | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+14,7: /obj/machinery/door/airlock/command/glass{name = "Bridge"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+15,7: /obj/machinery/light/small/directional/south | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+16,7: /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/machinery/door/airlock/command/glass{name = "Bridge"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+17,7: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+18,7: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+19,7: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+20,7: /obj/item/stack/tile/iron/base | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+21,7: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+22,7: /obj/structure/chair/comfy/black{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+23,7: /obj/structure/frame/computer | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+24,7: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+25,7: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+9,6: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+10,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,6: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+12,6: /obj/structure/lattice | /obj/item/stack/cable_coil/cut | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+13,6: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+14,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+15,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+16,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+17,6: /obj/machinery/vending/sovietsoda | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+18,6: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+19,6: /obj/item/stack/tile/iron/base | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+20,6: /obj/item/crowbar/red | /obj/item/multitool | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/bridge
+21,6: /obj/structure/safe/floor | /obj/item/tank/internals/oxygen/red | /obj/item/clothing/head/helmet/space/eva | /obj/item/clothing/suit/space/eva | /obj/item/reagent_containers/cup/glass/bottle/rum | /obj/item/reagent_containers/cup/glass/bottle/rum | /obj/item/folder/syndicate/mining | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/bridge
+22,6: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+23,6: /obj/structure/frame/computer | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+24,6: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+25,6: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+9,5: /obj/item/stack/sheet/plasteel | /turf/template_noop | /area/space/nearstation
+10,5: /obj/item/stack/tile/wood | /turf/template_noop | /area/space/nearstation
+11,5: /obj/structure/lattice | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+12,5: /obj/structure/lattice | /obj/item/stack/cable_coil/cut | /turf/template_noop | /area/ruin/space/has_grav/onehalf/hallway
+13,5: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+14,5: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/hallway
+15,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+16,5: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+17,5: /obj/structure/table/reinforced | /obj/machinery/recharger | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+18,5: /obj/structure/chair{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+19,5: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+20,5: /obj/structure/chair/office | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+21,5: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+22,5: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+23,5: /obj/structure/table/reinforced | /obj/machinery/button/door{id = "bridge_onehalf"; name = "Bridge Blast Door"; pixel_y = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+24,5: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+25,5: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+8,4: /obj/item/stack/rods | /turf/template_noop | /area/space/nearstation
+11,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/hallway
+12,4: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+13,4: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/iron/airless | /area/ruin/space/has_grav/onehalf/hallway
+14,4: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/onehalf/hallway
+16,4: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+17,4: /obj/structure/table/reinforced | /obj/item/gps/spaceruin | /obj/item/flashlight | /obj/machinery/light/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+18,4: /obj/structure/table/reinforced | /obj/item/stack/ore/bluespace_crystal | /obj/item/coin/plasma | /obj/item/lighter | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+19,4: /obj/structure/closet/firecloset/full | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+20,4: /obj/structure/frame/computer | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+21,4: /obj/structure/frame/computer | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+22,4: /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+23,4: /obj/structure/table/reinforced | /obj/item/storage/medkit/regular | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+24,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+25,4: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+8,3: /obj/structure/girder/reinforced | /obj/item/stack/sheet/plasteel | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+9,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+10,3: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+11,3: /obj/structure/girder/reinforced | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+12,3: /obj/structure/grille/broken | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+13,3: /obj/structure/grille | /obj/item/shard | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/onehalf/hallway
+14,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+15,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+16,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+17,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+18,3: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+19,3: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+20,3: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+21,3: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+22,3: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/door/poddoor/preopen{id = "bridge_onehalf"; name = "Bridge Blast Door"} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/onehalf/bridge
+23,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+24,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/onehalf/bridge
+25,3: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+10,2: /obj/item/stack/sheet/plasteel | /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+11,2: /obj/item/shard{icon_state = "medium"} | /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+12,2: /obj/item/stack/rods | /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+13,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+14,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+15,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+16,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+17,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+18,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+19,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+20,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+21,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+22,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+23,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+24,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+25,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/space/nearstation
+9,1: /obj/item/stack/cable_coil/cut | /turf/template_noop | /area/space/nearstation

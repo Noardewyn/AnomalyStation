@@ -1942,9 +1942,9 @@ public partial class obj_effect_forcefield
     }
 }
 
-// tg: code/game/area/areas/shuttles.dm:272
-[DmPath("/obj/effect/forcefield/arena_shuttle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_forcefield_arena_shuttle : obj_effect_forcefield
+// tg: code/game/area/areas/shuttles.dm:272 (the var block of a hand-written class)
+[DmPath("/obj/effect/forcefield/arena_shuttle")]
+public partial class obj_effect_forcefield_arena_shuttle
 {
     public DmList warp_points; // tg: code/game/area/areas/shuttles.dm:274
 
@@ -1963,9 +1963,9 @@ public partial class obj_effect_forcefield_arena_shuttle : obj_effect_forcefield
     }
 }
 
-// tg: code/game/area/areas/shuttles.dm:309
-[DmPath("/obj/effect/forcefield/arena_shuttle_entrance"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_forcefield_arena_shuttle_entrance : obj_effect_forcefield
+// tg: code/game/area/areas/shuttles.dm:309 (the var block of a hand-written class)
+[DmPath("/obj/effect/forcefield/arena_shuttle_entrance")]
+public partial class obj_effect_forcefield_arena_shuttle_entrance
 {
     public DmList warp_points; // tg: code/game/area/areas/shuttles.dm:311
 
@@ -4389,9 +4389,9 @@ public partial class obj_effect_collapsing_demonic_portal
     }
 }
 
-// tg: code/modules/admin/fun_balloon.dm:2
-[DmPath("/obj/effect/fun_balloon"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_fun_balloon : obj_effect
+// tg: code/modules/admin/fun_balloon.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/effect/fun_balloon")]
+public partial class obj_effect_fun_balloon
 {
     public float popped = 0; // tg: code/modules/admin/fun_balloon.dm:7
     public object pop_sound_effect = Dm.resource("sound/items/party_horn.ogg"); // tg: code/modules/admin/fun_balloon.dm:8
@@ -4407,9 +4407,9 @@ public partial class obj_effect_fun_balloon : obj_effect
     }
 }
 
-// tg: code/modules/admin/fun_balloon.dm:37
-[DmPath("/obj/effect/fun_balloon/sentience"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_fun_balloon_sentience : obj_effect_fun_balloon
+// tg: code/modules/admin/fun_balloon.dm:37 (the var block of a hand-written class)
+[DmPath("/obj/effect/fun_balloon/sentience")]
+public partial class obj_effect_fun_balloon_sentience
 {
     public string group_name = "a bunch of giant spiders"; // tg: code/modules/admin/fun_balloon.dm:39
     public float effect_range = 3; // tg: code/modules/admin/fun_balloon.dm:40
@@ -4424,9 +4424,9 @@ public partial class obj_effect_fun_balloon_sentience : obj_effect_fun_balloon
     }
 }
 
-// tg: code/modules/admin/fun_balloon.dm:123
-[DmPath("/obj/effect/fun_balloon/sentience/emergency_shuttle"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_fun_balloon_sentience_emergency_shuttle : obj_effect_fun_balloon_sentience
+// tg: code/modules/admin/fun_balloon.dm:123 (the var block of a hand-written class)
+[DmPath("/obj/effect/fun_balloon/sentience/emergency_shuttle")]
+public partial class obj_effect_fun_balloon_sentience_emergency_shuttle
 {
     public float trigger_time = 60; // tg: code/modules/admin/fun_balloon.dm:124
 
@@ -4437,9 +4437,9 @@ public partial class obj_effect_fun_balloon_sentience_emergency_shuttle : obj_ef
     }
 }
 
-// tg: code/modules/admin/fun_balloon.dm:133
-[DmPath("/obj/effect/fun_balloon/scatter"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_fun_balloon_scatter : obj_effect_fun_balloon
+// tg: code/modules/admin/fun_balloon.dm:133 (the var block of a hand-written class)
+[DmPath("/obj/effect/fun_balloon/scatter")]
+public partial class obj_effect_fun_balloon_scatter
 {
     public float effect_range = 5; // tg: code/modules/admin/fun_balloon.dm:135
 
@@ -4451,9 +4451,9 @@ public partial class obj_effect_fun_balloon_scatter : obj_effect_fun_balloon
     }
 }
 
-// tg: code/modules/admin/fun_balloon.dm:147
-[DmPath("/obj/effect/station_crash"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_station_crash : obj_effect
+// tg: code/modules/admin/fun_balloon.dm:147 (the var block of a hand-written class)
+[DmPath("/obj/effect/station_crash")]
+public partial class obj_effect_station_crash
 {
     public float min_crash_strength = 3; // tg: code/modules/admin/fun_balloon.dm:152
     public float max_crash_strength = 15; // tg: code/modules/admin/fun_balloon.dm:153
@@ -4470,7 +4470,7 @@ public partial class obj_effect_station_crash : obj_effect
 }
 
 // tg: code/modules/admin/fun_balloon.dm:170
-[DmPath("/obj/effect/station_crash/devastating"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/station_crash/devastating"), DmGeneratedOnly]
 public partial class obj_effect_station_crash_devastating : obj_effect_station_crash
 {
     // tg: code/modules/admin/fun_balloon.dm:170

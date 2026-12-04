@@ -11171,9 +11171,9 @@ public partial class obj_structure_table_abductor : obj_structure_table
     }
 }
 
-// tg: code/modules/shuttle/misc/special.dm:73
-[DmPath("/obj/structure/table/abductor/wabbajack"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_table_abductor_wabbajack : obj_structure_table_abductor
+// tg: code/modules/shuttle/misc/special.dm:73 (the var block of a hand-written class)
+[DmPath("/obj/structure/table/abductor/wabbajack")]
+public partial class obj_structure_table_abductor_wabbajack
 {
     public obj_machinery_power_emitter_energycannon_magical our_statue; // tg: code/modules/shuttle/misc/special.dm:77
     public DmList sleepers; // tg: code/modules/shuttle/misc/special.dm:78
@@ -11197,7 +11197,7 @@ public partial class obj_structure_table_abductor_wabbajack : obj_structure_tabl
 }
 
 // tg: code/modules/shuttle/misc/special.dm:145
-[DmPath("/obj/structure/table/abductor/wabbajack/left"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/table/abductor/wabbajack/left"), DmGeneratedOnly]
 public partial class obj_structure_table_abductor_wabbajack_left : obj_structure_table_abductor_wabbajack
 {
     // tg: code/modules/shuttle/misc/special.dm:145
@@ -11208,7 +11208,7 @@ public partial class obj_structure_table_abductor_wabbajack_left : obj_structure
 }
 
 // tg: code/modules/shuttle/misc/special.dm:148
-[DmPath("/obj/structure/table/abductor/wabbajack/right"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/structure/table/abductor/wabbajack/right"), DmGeneratedOnly]
 public partial class obj_structure_table_abductor_wabbajack_right : obj_structure_table_abductor_wabbajack
 {
     // tg: code/modules/shuttle/misc/special.dm:148

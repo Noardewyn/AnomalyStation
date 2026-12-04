@@ -58,7 +58,7 @@ public partial class datum_component_deployable : datum_component
         RegisterSignal(parent, COMSIG_ITEM_ATTACK_SELF, nameof(on_attack_hand));
 
         Type typecast = thing_to_be_deployed;
-        deployed_name = Dm.initial(typecast, (obj_item p) => p.name);
+        deployed_name = Dm.initial(typecast, (atom p) => p.name); // tg types it obj/item, but most deployables are structures or machines
         return dot;
     }
 

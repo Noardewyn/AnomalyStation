@@ -1,0 +1,180 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/emptyshell.dmm tg 1d99bd7f
+size 17 15 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+10,15: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+9,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+11,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+14,14: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+6,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+7,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+8,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+9,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+10,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+11,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+12,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+13,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+14,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+16,13: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,12: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+5,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+6,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+7,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+8,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+9,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+10,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+11,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+12,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+13,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+14,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+15,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+2,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+5,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+6,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+7,11: /turf/open/floor/plating | /area/ruin/space/has_grav
+8,11: /obj/effect/spawner/random/structure/crate_abandoned | /turf/open/floor/plating | /area/ruin/space/has_grav
+9,11: /turf/open/floor/plating | /area/ruin/space/has_grav
+10,11: /turf/open/floor/plating | /area/ruin/space/has_grav
+11,11: /obj/item/ammo_box/magazine/sniper_rounds | /turf/open/floor/plating | /area/ruin/space/has_grav
+12,11: /turf/open/floor/plating | /area/ruin/space/has_grav
+13,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+14,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+15,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+16,11: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+5,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+6,10: /turf/open/floor/plating | /area/ruin/space/has_grav
+7,10: /turf/open/floor/plating | /area/ruin/space/has_grav
+8,10: /turf/open/floor/plating | /area/ruin/space/has_grav
+9,10: /turf/open/floor/plating | /area/ruin/space/has_grav
+10,10: /turf/open/floor/plating | /area/ruin/space/has_grav
+11,10: /turf/open/floor/plating | /area/ruin/space/has_grav
+12,10: /obj/effect/spawner/random/maintenance | /turf/open/floor/plating | /area/ruin/space/has_grav
+13,10: /turf/open/floor/plating | /area/ruin/space/has_grav
+14,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+15,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+16,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,10: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+1,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,9: /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+5,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+6,9: /turf/open/floor/plating | /area/ruin/space/has_grav
+7,9: /obj/item/stack/rods | /turf/open/floor/plating | /area/ruin/space/has_grav
+8,9: /turf/open/floor/plating | /area/ruin/space/has_grav
+9,9: /turf/open/floor/plating | /area/ruin/space/has_grav
+10,9: /turf/open/floor/plating | /area/ruin/space/has_grav
+11,9: /turf/open/floor/plating | /area/ruin/space/has_grav
+12,9: /turf/open/floor/plating | /area/ruin/space/has_grav
+13,9: /turf/open/floor/plating | /area/ruin/space/has_grav
+14,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+15,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+16,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,9: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,8: /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+4,8: /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+5,8: /obj/machinery/door/airlock | /turf/open/floor/plating | /area/ruin/space/has_grav
+6,8: /turf/open/floor/plating | /area/ruin/space/has_grav
+7,8: /turf/open/floor/plating | /area/ruin/space/has_grav
+8,8: /obj/item/stack/rods | /turf/open/floor/plating | /area/ruin/space/has_grav
+9,8: /turf/open/floor/plating | /area/ruin/space/has_grav
+10,8: /obj/effect/spawner/random/maintenance | /turf/open/floor/plating | /area/ruin/space/has_grav
+11,8: /turf/open/floor/plating | /area/ruin/space/has_grav
+12,8: /turf/open/floor/plating | /area/ruin/space/has_grav
+13,8: /turf/open/floor/plating | /area/ruin/space/has_grav
+14,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+15,8: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+3,7: /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+4,7: /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+5,7: /obj/machinery/door/airlock | /turf/open/floor/plating | /area/ruin/space/has_grav
+6,7: /turf/open/floor/plating | /area/ruin/space/has_grav
+7,7: /turf/open/floor/plating | /area/ruin/space/has_grav
+8,7: /obj/effect/spawner/random/maintenance/two | /turf/open/floor/plating | /area/ruin/space/has_grav
+9,7: /turf/open/floor/plating | /area/ruin/space/has_grav
+10,7: /turf/open/floor/plating | /area/ruin/space/has_grav
+11,7: /turf/open/floor/plating | /area/ruin/space/has_grav
+12,7: /turf/open/floor/plating | /area/ruin/space/has_grav
+13,7: /turf/open/floor/plating | /area/ruin/space/has_grav
+14,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+15,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+16,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,7: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+2,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,6: /turf/open/floor/plating/airless | /area/ruin/space/has_grav
+5,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+6,6: /turf/open/floor/plating | /area/ruin/space/has_grav
+7,6: /turf/open/floor/plating | /area/ruin/space/has_grav
+8,6: /turf/open/floor/plating | /area/ruin/space/has_grav
+9,6: /turf/open/floor/plating | /area/ruin/space/has_grav
+10,6: /turf/open/floor/plating | /area/ruin/space/has_grav
+11,6: /turf/open/floor/plating | /area/ruin/space/has_grav
+12,6: /obj/item/stack/rods | /turf/open/floor/plating | /area/ruin/space/has_grav
+13,6: /turf/open/floor/plating | /area/ruin/space/has_grav
+14,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+15,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+16,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,6: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+5,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+6,5: /obj/item/stack/cable_coil | /turf/open/floor/plating | /area/ruin/space/has_grav
+7,5: /turf/open/floor/plating | /area/ruin/space/has_grav
+8,5: /obj/effect/spawner/random/structure/crate_abandoned | /turf/open/floor/plating | /area/ruin/space/has_grav
+9,5: /turf/open/floor/plating | /area/ruin/space/has_grav
+10,5: /turf/open/floor/plating | /area/ruin/space/has_grav
+11,5: /obj/effect/spawner/random/maintenance/four | /turf/open/floor/plating | /area/ruin/space/has_grav
+12,5: /turf/open/floor/plating | /area/ruin/space/has_grav
+13,5: /turf/open/floor/plating | /area/ruin/space/has_grav
+14,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+15,5: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+16,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+17,5: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+4,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+5,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+6,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+7,4: /turf/open/floor/plating | /area/ruin/space/has_grav
+8,4: /turf/open/floor/plating | /area/ruin/space/has_grav
+9,4: /turf/open/floor/plating | /area/ruin/space/has_grav
+10,4: /turf/open/floor/plating | /area/ruin/space/has_grav
+11,4: /turf/open/floor/plating | /area/ruin/space/has_grav
+12,4: /obj/effect/spawner/random/structure/crate_abandoned | /turf/open/floor/plating | /area/ruin/space/has_grav
+13,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+14,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+15,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+4,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+5,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+6,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+7,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+8,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+9,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+10,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+11,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+12,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+13,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+14,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+15,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+16,3: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+3,2: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+5,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+6,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+7,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+8,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+9,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+10,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+11,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+12,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+13,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+14,2: /turf/closed/wall/r_wall | /area/ruin/space/has_grav
+5,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation
+6,1: /obj/structure/lattice | /turf/template_noop | /area/space/nearstation

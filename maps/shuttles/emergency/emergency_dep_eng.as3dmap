@@ -1,0 +1,443 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_dep_eng.dmm tg 1d99bd7f
+size 23 23 1
+chunk 32
+default /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+
+[chunk 1 1 1]
+1,23: /turf/template_noop | /area/template_noop
+2,23: /turf/template_noop | /area/template_noop
+5,23: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+6,23: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+7,23: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+8,23: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+9,23: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+12,23: /turf/template_noop | /area/template_noop
+13,23: /turf/template_noop | /area/template_noop
+14,23: /turf/template_noop | /area/template_noop
+15,23: /turf/template_noop | /area/template_noop
+16,23: /turf/template_noop | /area/template_noop
+17,23: /turf/template_noop | /area/template_noop
+18,23: /turf/template_noop | /area/template_noop
+19,23: /turf/template_noop | /area/template_noop
+20,23: /turf/template_noop | /area/template_noop
+21,23: /turf/template_noop | /area/template_noop
+22,23: /turf/template_noop | /area/template_noop
+23,23: /turf/template_noop | /area/template_noop
+1,22: /turf/template_noop | /area/template_noop
+3,22: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+4,22: /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/machinery/computer/station_alert | /obj/machinery/status_display/ai/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,22: /obj/machinery/computer/crew | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,22: /obj/structure/table/reinforced | /obj/item/storage/toolbox/drone{pixel_x = 0; pixel_y = 3} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,22: /obj/machinery/computer/emergency_shuttle | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,22: /obj/structure/table/reinforced | /obj/item/storage/fancy/donut_box{pixel_x = 0; pixel_y = 5} | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,22: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/computer/communications | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,22: /obj/machinery/computer/security | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/machinery/status_display/evac/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,22: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+13,22: /turf/template_noop | /area/template_noop
+14,22: /turf/template_noop | /area/template_noop
+15,22: /turf/template_noop | /area/template_noop
+16,22: /turf/template_noop | /area/template_noop
+17,22: /turf/template_noop | /area/template_noop
+18,22: /turf/template_noop | /area/template_noop
+19,22: /turf/template_noop | /area/template_noop
+20,22: /turf/template_noop | /area/template_noop
+21,22: /turf/template_noop | /area/template_noop
+22,22: /turf/template_noop | /area/template_noop
+23,22: /turf/template_noop | /area/template_noop
+1,21: /turf/template_noop | /area/template_noop
+2,21: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+3,21: /obj/structure/bed | /obj/item/bedsheet/ce | /obj/structure/curtain/cloth | /obj/machinery/light/floor | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+4,21: /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,21: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,21: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,21: /obj/structure/chair/office/light{dir = 1} | /obj/structure/cable | /obj/machinery/light/floor | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,21: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,21: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,21: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,21: /obj/machinery/space_heater | /obj/machinery/light/floor | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+12,21: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+13,21: /turf/template_noop | /area/template_noop
+14,21: /turf/template_noop | /area/template_noop
+15,21: /turf/template_noop | /area/template_noop
+16,21: /turf/template_noop | /area/template_noop
+17,21: /turf/template_noop | /area/template_noop
+18,21: /turf/template_noop | /area/template_noop
+19,21: /turf/template_noop | /area/template_noop
+20,21: /turf/template_noop | /area/template_noop
+21,21: /turf/template_noop | /area/template_noop
+22,21: /turf/template_noop | /area/template_noop
+23,21: /turf/template_noop | /area/template_noop
+1,20: /turf/template_noop | /area/template_noop
+2,20: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+3,20: /obj/structure/filingcabinet/chestdrawer | /obj/structure/cable | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+4,20: /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/structure/cable | /obj/structure/extinguisher_cabinet/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,20: /obj/effect/turf_decal/stripes/line | /obj/structure/cable | /obj/machinery/light/small/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,20: /obj/effect/turf_decal/stripes/line | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,20: /obj/effect/turf_decal/stripes/line | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,20: /obj/effect/turf_decal/stripes/line | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,20: /obj/effect/turf_decal/stripes/line | /obj/structure/cable | /obj/machinery/light/small/directional/south | /obj/machinery/camera/autoname/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,20: /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/structure/cable | /obj/item/radio/intercom/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,20: /obj/machinery/recharge_station | /obj/structure/cable | /turf/open/floor/mineral/titanium/yellow | /area/shuttle/escape
+12,20: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+13,20: /turf/template_noop | /area/template_noop
+14,20: /turf/template_noop | /area/template_noop
+15,20: /turf/template_noop | /area/template_noop
+16,20: /turf/template_noop | /area/template_noop
+17,20: /turf/template_noop | /area/template_noop
+18,20: /turf/template_noop | /area/template_noop
+19,20: /turf/template_noop | /area/template_noop
+20,20: /turf/template_noop | /area/template_noop
+21,20: /turf/template_noop | /area/template_noop
+22,20: /turf/template_noop | /area/template_noop
+23,20: /turf/template_noop | /area/template_noop
+1,19: /turf/template_noop | /area/template_noop
+6,19: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+7,19: /obj/machinery/door/airlock/public/glass{name = "Cockpit"} | /obj/effect/mapping_helpers/airlock/access/any/command/general | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,19: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+13,19: /turf/template_noop | /area/template_noop
+14,19: /turf/template_noop | /area/template_noop
+15,19: /turf/template_noop | /area/template_noop
+16,19: /turf/template_noop | /area/template_noop
+17,19: /turf/template_noop | /area/template_noop
+18,19: /turf/template_noop | /area/template_noop
+19,19: /turf/template_noop | /area/template_noop
+20,19: /turf/template_noop | /area/template_noop
+21,19: /turf/template_noop | /area/template_noop
+22,19: /turf/template_noop | /area/template_noop
+23,19: /turf/template_noop | /area/template_noop
+1,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+2,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+3,18: /obj/structure/table | /obj/item/book/manual/wiki/security_space_law{pixel_x = 14; pixel_y = 9} | /obj/machinery/recharger{pixel_x = 0; pixel_y = 4} | /turf/open/floor/mineral/plastitanium/pod/redlight | /area/shuttle/escape/brig
+4,18: /obj/structure/table | /obj/item/storage/box/handcuffs{pixel_x = -1; pixel_y = 8} | /turf/open/floor/mineral/plastitanium/pod/redlight | /area/shuttle/escape/brig
+6,18: /obj/structure/closet/radiation | /obj/item/clothing/glasses/meson/engine | /obj/effect/turf_decal/delivery | /obj/structure/sign/warning/secure_area/directional/west | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,18: /obj/effect/turf_decal/bot | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,18: /obj/effect/turf_decal/delivery | /obj/structure/closet/secure_closet/engineering_electrical | /obj/structure/sign/warning/secure_area/directional/east | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,18: /obj/structure/table | /obj/item/storage/medkit/fire{pixel_x = 5; pixel_y = 3} | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+11,18: /obj/structure/table | /obj/item/storage/medkit/brute{pixel_x = -6; pixel_y = 3} | /obj/item/storage/medkit/toxin{pixel_x = -16; pixel_y = 9} | /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/mineral/titanium/blue | /area/shuttle/escape
+12,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+13,18: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+14,18: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 6} | /turf/template_noop | /area/shuttle/escape
+15,18: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+16,18: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+17,18: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+18,18: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+19,18: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+20,18: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+21,18: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+22,18: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+23,18: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 10} | /turf/template_noop | /area/shuttle/escape
+2,17: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/effect/turf_decal/stripes/red/line{dir = 6} | /obj/structure/extinguisher_cabinet/directional/west | /obj/item/radio/intercom/directional/north | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+3,17: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/red/line{dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+4,17: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/decal/remains/human | /obj/effect/decal/cleanable/blood/old | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/effect/turf_decal/stripes/red/line{dir = 10} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+6,17: /obj/machinery/shower/directional/east | /obj/effect/turf_decal/stripes/end{dir = 8} | /obj/item/radio/intercom/directional/west | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,17: /obj/machinery/duct | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/line | /obj/structure/cable | /obj/machinery/light/floor | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,17: /obj/structure/reagent_dispensers/plumbed{dir = 8} | /obj/effect/turf_decal/stripes/end{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,17: /obj/machinery/stasis{dir = 4} | /obj/machinery/vitals_reader/directional/west | /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/effect/turf_decal/stripes/white/line{color = "#69ffff"; dir = 6} | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+11,17: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/turf_decal/stripes/white/line{color = "#69ffff"; dir = 1} | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+12,17: /obj/structure/table | /obj/item/scalpel{pixel_y = 12} | /obj/item/circular_saw | /obj/item/retractor{pixel_x = 4} | /obj/item/hemostat{pixel_x = -4} | /obj/item/clothing/gloves/latex | /obj/item/clothing/mask/surgical | /obj/item/surgicaldrill | /obj/item/cautery | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/effect/turf_decal/stripes/white/line{color = "#69ffff"; dir = 10} | /obj/machinery/defibrillator_mount/loaded{pixel_x = 28; pixel_y = 0} | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+14,17: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+15,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+16,17: /obj/machinery/door/poddoor/incinerator_atmos_main{id = "shuttle_mainvent"} | /turf/open/floor/engine | /area/shuttle/escape
+22,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+23,17: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+2,16: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/turf_decal/stripes/red/line{dir = 8} | /obj/machinery/flasher/directional/west{id = "shuttle_flasher"} | /obj/machinery/light/directional/west | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+3,16: /obj/item/gun/ballistic/revolver/russian | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+4,16: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/red/line{dir = 4} | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+5,16: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+6,16: /obj/structure/closet/firecloset | /obj/item/clothing/glasses/meson/engine | /obj/effect/turf_decal/delivery | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,16: /obj/effect/turf_decal/bot | /obj/machinery/duct | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,16: /obj/structure/closet/toolcloset | /obj/effect/turf_decal/delivery | /obj/item/clothing/glasses/meson/engine | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,16: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+10,16: /obj/structure/table | /obj/item/storage/medkit/regular{pixel_x = 0; pixel_y = 6} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/item/stack/medical/ointment{pixel_x = -4; pixel_y = -3} | /obj/item/reagent_containers/spray/hercuri{pixel_x = 5; pixel_y = 4} | /obj/effect/turf_decal/stripes/white/line{color = "#69ffff"; dir = 8} | /obj/structure/cable | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+11,16: /obj/structure/cable | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+12,16: /obj/structure/table/optable | /obj/item/bedsheet/yellow{pixel_x = 2; pixel_y = 5} | /obj/machinery/vitals_reader/directional/east | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/white/line{color = "#69ffff"; dir = 4} | /obj/machinery/light/directional/east | /obj/machinery/camera/autoname/directional/east | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+14,16: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+16,16: /obj/machinery/power/turbine/turbine_outlet{dir = 1} | /turf/open/floor/engine | /area/shuttle/escape
+17,16: /obj/structure/window/reinforced/plasma/spawner/directional/west | /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/machinery/atmospherics/components/unary/portables_connector/visible/layer2 | /obj/machinery/portable_atmospherics/canister | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+18,16: /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible{dir = 6} | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/light/directional/north | /obj/item/radio/intercom/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+19,16: /obj/machinery/atmospherics/components/binary/pump{dir = 8; name = "Air to Pure"} | /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/machinery/camera/autoname/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+20,16: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible{dir = 4} | /turf/open/floor/plating | /area/shuttle/escape
+21,16: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/on{dir = 8} | /turf/open/floor/engine/air | /area/shuttle/escape
+23,16: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+1,15: /obj/effect/mapping_helpers/airlock/access/all/security/general | /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Brig"} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+2,15: /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/effect/turf_decal/stripes/red/line{dir = 5} | /obj/machinery/button/flasher{id = "shuttle_flasher"; pixel_x = 0; pixel_y = -25} | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+3,15: /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/stripes/red/line | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+4,15: /obj/structure/chair/comfy/shuttle{dir = 8} | /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/effect/turf_decal/stripes/red/line{dir = 9} | /obj/machinery/camera/autoname/directional/east | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+7,15: /obj/machinery/door/airlock/public/glass{name = "Cockpit"} | /obj/machinery/duct | /obj/effect/mapping_helpers/airlock/access/any/command/general | /obj/effect/mapping_helpers/airlock/access/any/engineering/general | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,15: /obj/machinery/stasis{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/effect/turf_decal/stripes/white/line{color = "#69ffff"; dir = 5} | /obj/machinery/vitals_reader/directional/west | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+11,15: /obj/effect/turf_decal/stripes/line | /obj/effect/turf_decal/stripes/white/line{color = "#69ffff"} | /obj/machinery/duct | /obj/structure/cable | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+12,15: /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/effect/turf_decal/stripes/white/line{color = "#69ffff"; dir = 9} | /obj/machinery/shower/directional/west | /obj/item/radio/intercom/directional/south | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+14,15: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+15,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+16,15: /obj/machinery/power/turbine/core_rotor{mapping_id = "shuttle_turbine"; dir = 1} | /obj/structure/cable | /turf/open/floor/engine | /area/shuttle/escape
+17,15: /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+18,15: /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible | /obj/structure/cable | /obj/effect/turf_decal/stripes/corner{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+19,15: /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+20,15: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+21,15: /obj/machinery/portable_atmospherics/canister/air | /turf/open/floor/engine/air | /area/shuttle/escape
+23,15: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+3,14: /obj/machinery/door/airlock/public/glass{name = "Emergency Shuttle Brig"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/shuttle/escape/brig
+5,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+6,14: /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/structure/closet/radiation | /obj/item/clothing/glasses/meson/engine | /obj/structure/extinguisher_cabinet/directional/north | /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,14: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/duct | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,14: /obj/effect/turf_decal/stripes/line{dir = 5} | /obj/structure/closet/radiation | /obj/item/clothing/glasses/meson/engine | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/engine_access | /obj/effect/mapping_helpers/airalarm/tlv_no_checks | /obj/effect/mapping_helpers/airalarm/link{chamber_id = "shuttlesm"} | /obj/machinery/light/small/directional/east | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,14: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+11,14: /obj/machinery/door/airlock/public/glass{name = "Emergency Shuttle Infirmary"} | /obj/machinery/duct | /obj/structure/cable | /turf/open/floor/mineral/titanium/white | /area/shuttle/escape
+14,14: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+16,14: /obj/machinery/power/turbine/inlet_compressor{dir = 1} | /turf/open/floor/engine | /area/shuttle/escape
+17,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+18,14: /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/link{chamber_id = "shuttle_mixcham"} | /obj/effect/mapping_helpers/airalarm/all_access | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/mapping_helpers/airalarm/tlv_no_checks | /obj/machinery/computer/turbine_computer{mapping_id = "shuttle_turbine"; dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+19,14: /obj/machinery/button/door/incinerator_vent_atmos_aux{pixel_x = 26; pixel_y = -5; id = "shuttle_auxvent"} | /obj/machinery/button/door/incinerator_vent_atmos_main{pixel_x = 26; pixel_y = 5; id = "shuttle_mainvent"} | /obj/structure/cable | /obj/machinery/button/ignition/incinerator/atmos{pixel_x = 37; pixel_y = 0; id = "shuttle_incinerator_igniter"} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/machinery/light/directional/east | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+21,14: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+23,14: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+1,13: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /obj/docking_port/mobile/emergency{name = "Engineering emergency shuttle"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,13: /obj/effect/turf_decal/stripes/line{dir = 9} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,13: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{dir = 6} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,13: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/button/flasher{id = "shuttle_flasher"; pixel_x = 0; pixel_y = 25} | /obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,13: /obj/machinery/atmospherics/pipe/smart/manifold/cyan/visible{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/sign/warning/radiation/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,13: /obj/machinery/atmospherics/pipe/smart/manifold/cyan/visible{dir = 1} | /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,13: /obj/machinery/atmospherics/components/binary/pump/on{name = "Engine Coolant Bypass"; dir = 4} | /obj/machinery/duct | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,13: /obj/machinery/atmospherics/pipe/smart/manifold/green/visible{dir = 1} | /obj/effect/turf_decal/stripes/corner{dir = 4} | /obj/machinery/duct | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,13: /obj/machinery/atmospherics/pipe/smart/manifold/green/visible{dir = 1} | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/duct | /obj/structure/sign/warning/radiation/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,13: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/duct | /obj/machinery/atmospherics/pipe/smart/simple/green/visible{dir = 4} | /obj/machinery/wall_healer/free/directional/north{use_power = 0} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,13: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/machinery/duct | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/green/visible{dir = 10} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,13: /obj/machinery/portable_atmospherics/canister/oxygen | /obj/effect/turf_decal/stripes/line{dir = 5} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+14,13: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+15,13: /obj/machinery/door/poddoor/incinerator_atmos_aux{id = "shuttle_auxvent"} | /turf/open/floor/engine/vacuum | /area/shuttle/escape
+16,13: /obj/machinery/igniter/incinerator_atmos{id = "shuttle_incinerator_igniter"} | /turf/open/floor/engine/vacuum | /area/shuttle/escape
+17,13: /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2{dir = 1} | /turf/open/floor/engine/vacuum | /area/shuttle/escape
+18,13: /obj/machinery/atmospherics/pipe/smart/manifold/yellow/visible{dir = 8} | /obj/structure/window/reinforced/plasma/spawner/directional/south | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/machinery/computer/atmos_control/noreconnect{atmos_chambers = list("shuttle_turbine" = "Incinerator Chamber"); dir = 4} | /obj/structure/window/reinforced/plasma/spawner/directional/west | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+19,13: /obj/machinery/atmospherics/components/binary/pump{dir = 8; name = "O2 To Pure"} | /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/corner{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+20,13: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible{dir = 4} | /turf/open/floor/plating | /area/shuttle/escape
+21,13: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/on{dir = 8} | /turf/open/floor/engine/o2 | /area/shuttle/escape
+23,13: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+2,12: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/rack | /obj/item/storage/belt/utility | /obj/item/storage/toolbox/drone | /obj/item/clothing/shoes/magboots{pixel_x = 0; pixel_y = -4} | /obj/item/clothing/gloves/color/yellow{pixel_x = 0; pixel_y = 5} | /obj/structure/extinguisher_cabinet/directional/west | /obj/machinery/light/directional/west | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,12: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/cyan/visible | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,12: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,12: /obj/machinery/atmospherics/components/binary/pump{name = "Gas to Chamber"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,12: /obj/structure/window/reinforced/plasma/spawner/directional/east | /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 1} | /obj/machinery/portable_atmospherics/canister/nitrogen | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,12: /obj/item/holosign_creator/atmos | /obj/machinery/door/window/brigdoor/left/directional/north{name = "Shuttle Supermatter Chamber"; req_access = list("engineering")} | /turf/open/floor/engine | /area/shuttle/escape
+8,12: /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 1} | /obj/structure/window/reinforced/plasma/spawner/directional/west | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,12: /obj/machinery/atmospherics/components/binary/pump{dir = 1; name = "Gas to Filter"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,12: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,12: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/green/visible | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,12: /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/closet/crate/eva | /obj/item/radio/intercom/directional/east | /obj/machinery/light/directional/east | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+14,12: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+16,12: /obj/machinery/air_sensor{chamber_id = "shuttle_turbine"} | /turf/open/floor/engine/vacuum | /area/shuttle/escape
+17,12: /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{dir = 4} | /turf/open/floor/engine/vacuum | /area/shuttle/escape
+18,12: /obj/machinery/atmospherics/components/binary/pump{dir = 8; name = "Pure to Mix Chamber"} | /obj/machinery/atmospherics/pipe/bridge_pipe/yellow/visible | /obj/machinery/door/window/brigdoor/right/directional/west{name = "Turbine Chamber"; req_access = list("atmospherics")} | /obj/machinery/door/window/brigdoor/right/directional/east{name = "Turbine Chamber"; req_access = list("atmospherics")} | /turf/open/floor/engine | /area/shuttle/escape
+19,12: /obj/machinery/atmospherics/pipe/smart/simple/purple/visible{dir = 10} | /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+20,12: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+21,12: /obj/machinery/portable_atmospherics/canister/oxygen | /turf/open/floor/engine/o2 | /area/shuttle/escape
+23,12: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+1,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+2,11: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,11: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/cyan/visible | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,11: /obj/machinery/power/energy_accumulator/tesla_coil/anchored | /obj/structure/window/reinforced/plasma/spawner/directional/north | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold/cyan/visible{dir = 8} | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+6,11: /obj/structure/window/reinforced/plasma/spawner/directional/west | /obj/structure/window/reinforced/plasma/spawner/directional/north | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /turf/open/floor/engine | /area/shuttle/escape/engine
+7,11: /obj/machinery/air_sensor{chamber_id = "shuttlesm"} | /obj/machinery/door/window/brigdoor/left/directional/north{name = "Shuttle Supermatter Chamber"; req_access = list("engineering")} | /turf/open/floor/engine | /area/shuttle/escape/engine
+8,11: /obj/structure/window/reinforced/plasma/spawner/directional/east | /obj/structure/window/reinforced/plasma/spawner/directional/north | /obj/machinery/atmospherics/components/unary/vent_scrubber/on{dir = 4} | /turf/open/floor/engine | /area/shuttle/escape/engine
+9,11: /obj/machinery/power/energy_accumulator/tesla_coil/anchored | /obj/structure/window/reinforced/plasma/spawner/directional/north | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold/green/visible{dir = 4} | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+10,11: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,11: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold/green/visible{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,11: /obj/machinery/atmospherics/components/binary/pump/on{name = "Gas to Cold Loop"; dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+13,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/atmospherics/pipe/heat_exchanging/junction{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+14,11: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 9} | /turf/template_noop | /area/shuttle/escape
+15,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+18,11: /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible | /turf/closed/wall/mineral/titanium | /area/shuttle/escape
+19,11: /obj/machinery/atmospherics/pipe/smart/simple/purple/visible | /obj/structure/cable | /obj/machinery/button/ignition/incinerator/atmos{pixel_x = 26; pixel_y = -5; id = "shuttle_mixcham_igniter"; name = "mixing chamber gnition switch"} | /obj/machinery/button/door/directional/east{pixel_x = 26; pixel_y = 5; id = "shuttle_mixcham_shutters"; name = "mixing chamber vent control"} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/machinery/light/small/directional/east | /obj/machinery/camera/autoname/directional/east | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+21,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+23,11: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+1,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+2,10: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/cyan/visible | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,10: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,10: /obj/machinery/power/energy_accumulator/grounding_rod/anchored | /obj/structure/window/reinforced/plasma/spawner/directional/south | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{dir = 5} | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+6,10: /obj/structure/window/reinforced/plasma/spawner/directional/west | /obj/structure/window/reinforced/plasma/spawner/directional/south | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /turf/open/floor/engine | /area/shuttle/escape/engine
+7,10: /obj/machinery/power/supermatter_crystal/shard | /obj/structure/closet/crate/engineering{name = "supermatter crate"} | /obj/structure/window/reinforced/plasma/spawner/directional/south | /obj/machinery/light/floor | /turf/open/floor/engine | /area/shuttle/escape/engine
+8,10: /obj/structure/window/reinforced/plasma/spawner/directional/east | /obj/structure/window/reinforced/plasma/spawner/directional/south | /obj/machinery/atmospherics/components/unary/vent_scrubber/on{dir = 4} | /turf/open/floor/engine | /area/shuttle/escape/engine
+9,10: /obj/machinery/power/energy_accumulator/grounding_rod/anchored | /obj/structure/window/reinforced/plasma/spawner/directional/south | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/green/visible{dir = 9} | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+10,10: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,10: /obj/machinery/atmospherics/components/binary/pump{name = "Cooling Loop Bypass"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,10: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+13,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/plating | /area/shuttle/escape
+14,10: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/components/unary/passive_vent{dir = 8} | /turf/template_noop | /area/shuttle/escape
+15,10: /obj/machinery/door/poddoor{name = "Mixing Chamber Vent"; id = "shuttle_mixcham_shutters"} | /turf/open/floor/engine/vacuum | /area/shuttle/escape
+16,10: /obj/machinery/igniter/incinerator_atmos{id = "shuttle_mixcham_igniter"} | /turf/open/floor/engine/vacuum | /area/shuttle/escape
+17,10: /obj/machinery/air_sensor{chamber_id = "shuttle_mixcham"} | /turf/open/floor/engine/vacuum | /area/shuttle/escape
+18,10: /obj/structure/window/reinforced/plasma/spawner/directional/south | /obj/machinery/atmospherics/pipe/smart/manifold/yellow/visible{dir = 8} | /obj/machinery/computer/atmos_control/noreconnect{atmos_chambers = list("shuttle_mixcham" = "Mix Chamber"); dir = 4} | /obj/structure/window/reinforced/plasma/spawner/directional/west | /obj/effect/turf_decal/stripes/end{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+19,10: /obj/machinery/atmospherics/components/binary/pump{dir = 8; name = "N2 to Pure"} | /obj/machinery/atmospherics/pipe/bridge_pipe/purple/visible | /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/effect/turf_decal/stripes/corner{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+20,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible{dir = 4} | /turf/open/floor/plating | /area/shuttle/escape
+21,10: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/on{dir = 8} | /turf/open/floor/engine/n2 | /area/shuttle/escape
+23,10: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+1,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+2,9: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,9: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{dir = 5} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,9: /obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,9: /obj/structure/cable | /obj/machinery/atmospherics/components/binary/pump{name = "Gas to Chamber"; dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,9: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold/cyan/visible{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,9: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,9: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/cyan/visible{dir = 10} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,9: /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,9: /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,9: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold/orange/visible{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,9: /obj/machinery/atmospherics/components/binary/pump/on{dir = 8; name = "Cold Loop to Gas"} | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+13,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/atmospherics/pipe/heat_exchanging/junction{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/escape
+14,9: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 10} | /turf/template_noop | /area/shuttle/escape
+15,9: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/shuttle/escape
+16,9: /obj/machinery/atmospherics/components/unary/vent_scrubber/layer2 | /turf/open/floor/engine/vacuum | /area/shuttle/escape
+17,9: /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{dir = 4} | /turf/open/floor/engine/vacuum | /area/shuttle/escape
+18,9: /obj/structure/window/reinforced/plasma/spawner/directional/east | /obj/machinery/atmospherics/pipe/bridge_pipe/yellow/visible | /obj/machinery/atmospherics/components/binary/pump{dir = 8; name = "Pure to Fuel Pipe"} | /obj/machinery/door/window/brigdoor/right/directional/west{name = "Mix Chamber"; req_access = list("atmospherics")} | /turf/open/floor/engine | /area/shuttle/escape
+19,9: /obj/machinery/atmospherics/pipe/smart/manifold/purple/visible{dir = 4} | /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+20,9: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+21,9: /obj/machinery/portable_atmospherics/canister/nitrogen | /turf/open/floor/engine/n2 | /area/shuttle/escape
+23,9: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+2,8: /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/clothing/suit/hazardvest{desc = "A high-visibility lifejacket complete with whistle and slot for oxygen tanks."; name = "emergency lifejacket"} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/tank/internals/emergency_oxygen{pixel_x = 3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/mask/breath{pixel_x = -3; pixel_y = -3} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/item/clothing/head/utility/hardhat/orange{name = "protective hat"; pixel_y = 9} | /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/structure/closet/crate/internals | /obj/item/radio/intercom/directional/west | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,8: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,8: /obj/effect/turf_decal/stripes/corner | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,8: /obj/effect/turf_decal/stripes/line | /obj/structure/sign/warning/radiation/directional/south | /obj/machinery/light/directional/south | /obj/machinery/camera/autoname/directional/south | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,8: /obj/effect/turf_decal/stripes/line | /obj/machinery/atmospherics/components/trinary/filter/critical{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,8: /obj/effect/turf_decal/stripes/line | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,8: /obj/effect/turf_decal/stripes/line | /obj/machinery/atmospherics/components/trinary/filter/critical{filter_type = list(/datum/gas/nitrogen); dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,8: /obj/effect/turf_decal/stripes/line | /obj/structure/sign/warning/radiation/directional/south | /obj/machinery/light/directional/south | /obj/machinery/atmospherics/pipe/smart/simple/orange/visible{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,8: /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/machinery/atmospherics/pipe/smart/simple/orange/visible{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,8: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/simple/orange/visible{dir = 9} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,8: /obj/machinery/computer/monitor{dir = 8} | /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/extinguisher_cabinet/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+14,8: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+16,8: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible/layer2 | /obj/effect/turf_decal/stripes/line{dir = 9} | /obj/item/radio/intercom/directional/west | /obj/structure/window/reinforced/plasma/spawner/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+17,8: /obj/machinery/atmospherics/components/unary/portables_connector/visible/layer2{dir = 8} | /obj/machinery/portable_atmospherics/canister | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/structure/window/reinforced/plasma/spawner/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+18,8: /obj/machinery/door/window/brigdoor/left/directional/north{req_access = list("atmospherics"); name = "Mix Chamber"} | /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible | /obj/effect/turf_decal/stripes/line{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+19,8: /obj/machinery/atmospherics/pipe/smart/simple/purple/visible | /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/link{chamber_id = "shuttle_mixcham"} | /obj/effect/mapping_helpers/airalarm/all_access | /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/machinery/light/directional/east | /obj/effect/mapping_helpers/airalarm/tlv_no_checks | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+21,8: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+23,8: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+1,7: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,7: /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/machinery/wall_healer/free/directional/south{use_power = 0} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,7: /obj/effect/turf_decal/stripes/line | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,7: /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/machinery/vending/engivend | /obj/machinery/light/small/directional/east | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,7: /obj/structure/cable | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/escape
+6,7: /obj/machinery/status_display/ai/directional/south | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/shuttle/escape
+7,7: /obj/structure/cable | /obj/machinery/power/emitter/welded{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/shuttle/escape
+8,7: /obj/machinery/status_display/evac/directional/south | /turf/open/floor/mineral/plastitanium | /area/shuttle/escape
+10,7: /obj/machinery/vending/tool | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,7: /obj/structure/cable | /obj/effect/turf_decal/stripes/line | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,7: /obj/effect/turf_decal/stripes/line{dir = 6} | /obj/machinery/portable_atmospherics/scrubber/huge/movable | /obj/machinery/camera/autoname/directional/south | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+14,7: /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/shuttle/escape
+15,7: /obj/machinery/door/airlock/external/ruin{name = "Atmos Shuttle"} | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/engineering/atmos | /obj/machinery/atmos_shield_gen/active{use_power = 0} | /obj/machinery/atmos_shield_gen/active{dir = 1; use_power = 0} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+16,7: /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 8} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+17,7: /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+18,7: /obj/machinery/atmospherics/components/trinary/mixer/flipped{dir = 1} | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+19,7: /obj/machinery/atmospherics/components/binary/pump{dir = 8; name = "Plasma to Pure"} | /obj/machinery/atmospherics/pipe/bridge_pipe/purple/visible | /obj/structure/cable | /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+20,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/atmospherics/pipe/smart/simple/yellow/visible{dir = 4} | /turf/open/floor/plating | /area/shuttle/escape
+21,7: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/on{dir = 8} | /turf/open/floor/engine/plasma | /area/shuttle/escape
+23,7: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+3,6: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Technical Room"} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,6: /obj/structure/cable | /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Technical Room"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+14,6: /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /obj/structure/lattice/catwalk | /obj/structure/cable | /turf/template_noop | /area/shuttle/escape
+16,6: /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 4} | /obj/effect/turf_decal/stripes/line{dir = 10} | /obj/structure/sign/warning/vacuum/external/directional/west | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+17,6: /obj/machinery/atmospherics/pipe/smart/simple/purple/visible{dir = 4} | /obj/effect/turf_decal/stripes/line | /obj/machinery/light/directional/south | /obj/machinery/camera/autoname/directional/south | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+18,6: /obj/machinery/atmospherics/pipe/smart/manifold/purple/visible | /obj/effect/turf_decal/stripes/line | /obj/structure/table | /obj/item/holosign_creator/atmos{pixel_x = 9; pixel_y = 8} | /obj/item/clothing/suit/utility/fire/atmos{pixel_x = -7; pixel_y = 0} | /obj/item/clothing/head/utility/hardhat/welding/atmos{pixel_x = -6; pixel_y = 6} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+19,6: /obj/machinery/atmospherics/pipe/smart/simple/purple/visible{dir = 9} | /obj/item/stack/sheet/glass/fifty{pixel_x = -3; pixel_y = 3} | /obj/item/stack/sheet/iron/fifty{pixel_x = 4; pixel_y = 6} | /obj/structure/table | /obj/effect/turf_decal/stripes/line{dir = 6} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+20,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /turf/open/floor/plating | /area/shuttle/escape
+21,6: /obj/machinery/portable_atmospherics/canister/plasma | /turf/open/floor/engine/plasma | /area/shuttle/escape
+23,6: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+1,5: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Technical Room"} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+2,5: /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,5: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+4,5: /obj/item/radio/intercom/directional/north | /obj/structure/rack | /obj/item/storage/toolbox/electrical{pixel_x = -1; pixel_y = 4} | /obj/item/storage/toolbox/emergency{pixel_x = 1; pixel_y = 2} | /obj/item/storage/toolbox/drone{pixel_x = 4; pixel_y = -1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,5: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+7,5: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,5: /obj/structure/chair/comfy/shuttle | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,5: /obj/structure/cable | /obj/machinery/power/smes | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,5: /obj/structure/cable | /obj/machinery/power/terminal{dir = 8} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+12,5: /obj/structure/cable | /obj/structure/sign/warning/vacuum/external/directional/north | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+13,5: /obj/machinery/door/airlock/external/ruin | /obj/structure/cable | /obj/machinery/atmos_shield_gen/active{dir = 1; use_power = 0} | /obj/machinery/atmos_shield_gen/active{use_power = 0} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+14,5: /obj/structure/lattice/catwalk | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /obj/structure/cable | /turf/template_noop | /area/shuttle/escape
+16,5: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/plasma/spawner/directional/north | /turf/open/floor/plating/airless | /area/shuttle/escape
+18,5: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/plasma/spawner/directional/north | /turf/open/floor/plating/airless | /area/shuttle/escape
+19,5: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/plasma/spawner/directional/north | /turf/open/floor/plating/airless | /area/shuttle/escape
+21,5: /obj/machinery/power/shuttle_engine/heater | /obj/structure/window/reinforced/plasma/spawner/directional/north | /turf/open/floor/plating/airless | /area/shuttle/escape
+23,5: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+2,4: /obj/machinery/light/small/directional/west | /obj/machinery/camera/autoname/directional/west | /obj/structure/cable | /obj/machinery/microwave/engineering/cell_included{pixel_x = 0; pixel_y = 8} | /obj/structure/table/reinforced | /obj/effect/spawner/random/food_or_drink/donkpockets | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,4: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+4,4: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+5,4: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+6,4: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+7,4: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /obj/machinery/light/directional/south | /obj/structure/fireaxecabinet/directional/south | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+8,4: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+9,4: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+10,4: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+11,4: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden | /turf/open/floor/catwalk_floor/titanium | /area/shuttle/escape
+12,4: /obj/machinery/light/small/directional/east | /obj/structure/closet/crate/engineering{name = "engineering modsuits crate"} | /obj/item/mod/control/pre_equipped/engineering{pixel_x = -6; pixel_y = 0} | /obj/item/mod/control/pre_equipped/engineering | /obj/item/mod/control/pre_equipped/atmospheric{pixel_x = 6; pixel_y = 0} | /obj/item/radio/intercom/directional/east | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+14,4: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+15,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+16,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+17,4: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape
+18,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+19,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+20,4: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape
+21,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+22,4: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+23,4: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /turf/template_noop | /area/shuttle/escape
+2,3: /obj/machinery/power/port_gen/pacman/pre_loaded | /obj/item/wrench | /obj/structure/cable | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+3,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+4,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+5,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+6,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/machinery/light/small/directional/east | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+8,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /obj/machinery/light/small/directional/west | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+9,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+10,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+11,3: /obj/structure/chair/comfy/shuttle{dir = 1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+12,3: /obj/structure/tank_dispenser{pixel_x = -1} | /turf/open/floor/mineral/titanium | /area/shuttle/escape
+14,3: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 5} | /turf/template_noop | /area/shuttle/escape
+15,3: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+16,3: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+17,3: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+18,3: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+19,3: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+20,3: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+21,3: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+22,3: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/template_noop | /area/shuttle/escape
+23,3: /obj/structure/lattice | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 9} | /turf/template_noop | /area/shuttle/escape
+3,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+5,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+6,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+8,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+9,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+10,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+11,2: /obj/structure/window/reinforced/spawner/directional/north | /obj/machinery/power/shuttle_engine/heater | /turf/open/floor/plating/airless | /area/shuttle/escape
+14,2: /turf/template_noop | /area/template_noop
+15,2: /turf/template_noop | /area/template_noop
+16,2: /turf/template_noop | /area/template_noop
+17,2: /turf/template_noop | /area/template_noop
+18,2: /turf/template_noop | /area/template_noop
+19,2: /turf/template_noop | /area/template_noop
+20,2: /turf/template_noop | /area/template_noop
+21,2: /turf/template_noop | /area/template_noop
+22,2: /turf/template_noop | /area/template_noop
+23,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape
+3,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+4,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+5,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+6,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+7,1: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape
+8,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+9,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+10,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+11,1: /obj/machinery/power/shuttle_engine/propulsion | /turf/open/floor/plating/airless | /area/shuttle/escape
+12,1: /turf/closed/wall/r_wall/plastitanium | /area/shuttle/escape
+13,1: /turf/template_noop | /area/template_noop
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop
+20,1: /turf/template_noop | /area/template_noop
+21,1: /turf/template_noop | /area/template_noop
+22,1: /turf/template_noop | /area/template_noop
+23,1: /turf/template_noop | /area/template_noop

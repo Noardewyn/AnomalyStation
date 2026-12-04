@@ -14,7 +14,10 @@ client's top-right corner, in its window title and in the first line of the serv
 - The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
 - Floor spills mix and change phase. Scoop powders, watch cleanbots scrub spills, and detect chlorine and fluorine with an analyzer.
 - Lavaland's geysers bubble in the caves: the plumbing pump draws their chemicals, and a mining scanner discovers them for points.
+- Space around the station is no longer empty: seven levels of space ruins and an empty one, and drifting off an edge carries you to the next.
 - The mining scanner pings near an unclaimed ore vent and lights up its minerals.
+- An abandoned white ship waits at a dock in space, with its navigation computer, beacons and remote, ready for a crew to take it.
+- The emergency shuttle catalogue is complete: the Scrapheap Challenge, the Arena with its deadly arena, and the pod and cramped shuttles.
 
 ### Fixed
 
@@ -26,6 +29,9 @@ client's top-right corner, in its window title and in the first line of the serv
 - Server option `inventory_keys=slot_keys`: 1 to 6 are tg's bottom slots (hold a storage's key and scroll to draw) instead of the belt hotbar.
 - In the inventory the zone selector moves down into the bottom-right buttons, so the storage column is taller.
 - The pull button moves above the resist button, in line with the other bottom-right buttons.
+- A thrown thing that something teleports mid-flight no longer keeps flying its old path from the new spot.
+- The space ruins' own shuttles load at the round's start, and the DJ station ruin loads its rooms.
+- Deployable items that unfold into a machine or a structure no longer fail to set up.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

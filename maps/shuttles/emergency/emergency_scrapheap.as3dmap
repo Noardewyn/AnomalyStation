@@ -1,0 +1,11 @@
+anomaly-map 1
+source _maps/shuttles/emergency/emergency_scrapheap.dmm tg 1d99bd7f
+size 11 22 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+1,15: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/security/general | /turf/open/floor/plating | /area/shuttle/escape/brig
+1,13: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /obj/docking_port/mobile/emergency{name = "Scrapheap Challenge"} | /obj/modular_map_root/scrapheapchallenge{key = "shuttle"} | /turf/open/floor/plating | /area/shuttle/escape
+1,7: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/plating | /area/shuttle/escape
+1,5: /obj/machinery/door/airlock/titanium{name = "Emergency Shuttle Airlock"} | /turf/open/floor/plating | /area/shuttle/escape

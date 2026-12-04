@@ -1,0 +1,894 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/interdyne.dmm tg 1d99bd7f
+size 33 33 1
+chunk 32
+default /turf/closed/mineral/random | /area/ruin/space/has_grav/interdyne
+
+[chunk 1 1 1]
+1,32: /turf/template_noop | /area/template_noop
+2,32: /turf/template_noop | /area/template_noop
+3,32: /turf/template_noop | /area/template_noop
+4,32: /turf/template_noop | /area/template_noop
+5,32: /turf/template_noop | /area/template_noop
+6,32: /turf/template_noop | /area/template_noop
+7,32: /turf/template_noop | /area/template_noop
+8,32: /turf/template_noop | /area/template_noop
+9,32: /turf/template_noop | /area/template_noop
+10,32: /turf/template_noop | /area/template_noop
+11,32: /turf/template_noop | /area/template_noop
+12,32: /turf/template_noop | /area/template_noop
+13,32: /turf/template_noop | /area/template_noop
+15,32: /turf/template_noop | /area/template_noop
+16,32: /turf/template_noop | /area/template_noop
+17,32: /turf/template_noop | /area/template_noop
+18,32: /turf/template_noop | /area/template_noop
+19,32: /turf/template_noop | /area/template_noop
+20,32: /turf/template_noop | /area/template_noop
+23,32: /turf/template_noop | /area/template_noop
+24,32: /turf/template_noop | /area/template_noop
+25,32: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+26,32: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+27,32: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+28,32: /turf/template_noop | /area/template_noop
+29,32: /turf/template_noop | /area/template_noop
+30,32: /turf/template_noop | /area/template_noop
+31,32: /turf/template_noop | /area/template_noop
+32,32: /turf/template_noop | /area/template_noop
+1,31: /turf/template_noop | /area/template_noop
+2,31: /turf/template_noop | /area/template_noop
+3,31: /turf/template_noop | /area/template_noop
+4,31: /turf/template_noop | /area/template_noop
+5,31: /turf/template_noop | /area/template_noop
+6,31: /turf/template_noop | /area/template_noop
+7,31: /turf/template_noop | /area/template_noop
+8,31: /turf/template_noop | /area/template_noop
+9,31: /turf/template_noop | /area/template_noop
+10,31: /turf/template_noop | /area/template_noop
+11,31: /turf/template_noop | /area/template_noop
+12,31: /turf/template_noop | /area/template_noop
+13,31: /turf/template_noop | /area/template_noop
+16,31: /turf/template_noop | /area/template_noop
+17,31: /turf/template_noop | /area/template_noop
+18,31: /turf/template_noop | /area/template_noop
+19,31: /turf/template_noop | /area/template_noop
+20,31: /turf/template_noop | /area/template_noop
+23,31: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+24,31: /turf/open/misc/asteroid/airless{icon_state = "asteroid8"} | /area/ruin/space/has_grav/interdyne
+25,31: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+27,31: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+28,31: /turf/open/misc/asteroid/airless{icon_state = "asteroid1"} | /area/ruin/space/has_grav/interdyne
+29,31: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+30,31: /turf/template_noop | /area/template_noop
+31,31: /turf/template_noop | /area/template_noop
+32,31: /turf/template_noop | /area/template_noop
+1,30: /turf/template_noop | /area/template_noop
+2,30: /turf/template_noop | /area/template_noop
+3,30: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+4,30: /turf/template_noop | /area/template_noop
+5,30: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+6,30: /turf/template_noop | /area/template_noop
+7,30: /turf/template_noop | /area/template_noop
+8,30: /obj/structure/flora/rock/icy/style_3 | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+9,30: /turf/open/misc/asteroid/airless{icon_state = "asteroid1"} | /area/ruin/space/has_grav/interdyne
+11,30: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+12,30: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/ruin/space/has_grav/interdyne
+13,30: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+17,30: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+18,30: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+20,30: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+23,30: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+29,30: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+30,30: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+31,30: /turf/template_noop | /area/template_noop
+32,30: /turf/template_noop | /area/template_noop
+1,29: /turf/template_noop | /area/template_noop
+2,29: /turf/template_noop | /area/template_noop
+3,29: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/ruin/space/has_grav/interdyne
+4,29: /obj/structure/flora/rock/icy/style_3 | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+5,29: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+6,29: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/ruin/space/has_grav/interdyne
+7,29: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+30,29: /turf/open/misc/asteroid/airless{icon_state = "asteroid8"} | /area/ruin/space/has_grav/interdyne
+31,29: /turf/template_noop | /area/template_noop
+32,29: /turf/template_noop | /area/template_noop
+1,28: /turf/template_noop | /area/template_noop
+2,28: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+5,28: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+30,28: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+31,28: /turf/template_noop | /area/template_noop
+32,28: /turf/template_noop | /area/template_noop
+1,27: /turf/template_noop | /area/template_noop
+2,27: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+4,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+5,27: /obj/machinery/door/airlock/hatch | /obj/effect/mapping_helpers/airlock/abandoned | /obj/structure/fans/tiny | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+6,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+11,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+12,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,27: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,27: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+32,27: /turf/template_noop | /area/template_noop
+1,26: /turf/template_noop | /area/template_noop
+2,26: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+4,26: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,26: /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+6,26: /obj/effect/mapping_helpers/broken_floor | /obj/structure/cable | /obj/structure/sign/poster/contraband/interdyne_gene_clinics/directional/north | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+7,26: /obj/structure/table/reinforced/plastitaniumglass | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+8,26: /obj/machinery/computer/terminal | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+9,26: /obj/effect/mapping_helpers/broken_floor | /obj/machinery/light/blacklight/directional/north | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+10,26: /obj/structure/filingcabinet | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+11,26: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,26: /obj/structure/closet/crate/mail | /obj/item/mail/junkmail | /obj/item/mail/junkmail | /obj/item/paper/fluff/junkmail_generic | /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,26: /obj/machinery/light/cold/no_nightlight/directional/north | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,26: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,26: /obj/structure/cable | /obj/machinery/airalarm/directional/north | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,26: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,26: /obj/machinery/light/cold/no_nightlight/directional/north | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,26: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,26: /obj/item/toy/plush/beeplushie{desc = "How did this get here?"; name = "Secret bee plushie"} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,26: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,26: /obj/structure/closet/wardrobe/chemistry_white | /obj/item/storage/bag/chemistry | /obj/item/storage/bag/chemistry | /obj/item/clothing/suit/toggle/labcoat/interdyne | /obj/item/clothing/suit/toggle/labcoat/interdyne | /obj/item/clothing/under/syndicate/scrubs | /obj/item/clothing/under/syndicate/scrubs | /obj/item/clothing/head/beret/medical | /obj/item/clothing/head/beret/medical | /obj/item/clothing/shoes/jackboots | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,26: /obj/machinery/light/blacklight/directional/north | /obj/machinery/chem_heater/withbuffer | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,26: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,26: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,26: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+31,26: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,26: /turf/template_noop | /area/template_noop
+1,25: /turf/template_noop | /area/template_noop
+2,25: /turf/open/misc/asteroid/airless{icon_state = "asteroid8"} | /area/ruin/space/has_grav/interdyne
+4,25: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,25: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+6,25: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+7,25: /obj/structure/table/reinforced/plastitaniumglass | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+8,25: /obj/structure/chair/office/tactical | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+9,25: /obj/effect/mob_spawn/corpse/human/doctor | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+10,25: /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+11,25: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,25: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,25: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,25: /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,25: /obj/effect/decal/cleanable/glass/plastitanium | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,25: /obj/structure/cable | /obj/effect/mob_spawn/corpse/human/cargo_tech | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,25: /obj/structure/shipping_container/interdyne | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,25: /obj/effect/decal/cleanable/glass/plastitanium | /obj/structure/shipping_container/interdyne | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,25: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,25: /mob/living/basic/zombie | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,25: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,25: /obj/machinery/chem_master | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,25: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+31,25: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,25: /turf/template_noop | /area/template_noop
+1,24: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+2,24: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+4,24: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,24: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+6,24: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+7,24: /obj/structure/table/reinforced/plastitaniumglass | /obj/structure/desk_bell | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+8,24: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/paper/fluff/ruins/interdyne/reception | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+9,24: /obj/structure/table/reinforced/plastitaniumglass | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+10,24: /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+11,24: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,24: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,24: /obj/item/mail/junkmail | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,24: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,24: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,24: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,24: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,24: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,24: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,24: /obj/item/paper/fluff/junkmail_generic | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,24: /obj/effect/gibspawner/human | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,24: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,24: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,24: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,24: /obj/effect/mob_spawn/corpse/human/doctor | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,24: /obj/structure/chair/office/tactical | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,24: /obj/machinery/chem_dispenser/fullupgrade | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,24: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,23: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,23: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+6,23: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+7,23: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+8,23: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+9,23: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+10,23: /obj/item/kirbyplants/random | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+11,23: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,23: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,23: /obj/effect/gibspawner/human | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,23: /obj/effect/decal/cleanable/glass/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,23: /obj/effect/mapping_helpers/burnt_floor | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,23: /obj/item/paper/fluff/ruins/interdyne/note_1 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,23: /obj/effect/mapping_helpers/broken_floor | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,23: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,23: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,23: /obj/effect/decal/cleanable/glass/plastitanium | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,23: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,23: /mob/living/basic/zombie | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,23: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,23: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,23: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,23: /obj/structure/cable | /obj/effect/decal/cleanable/glass/plastitanium | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,23: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/storage/box/beakers | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,23: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/storage/box/syringes | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,23: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+1,22: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+4,22: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,22: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+6,22: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+7,22: /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+8,22: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+9,22: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+10,22: /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+11,22: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,22: /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,22: /mob/living/basic/zombie | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,22: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,22: /obj/effect/mapping_helpers/burnt_floor | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,22: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,22: /obj/effect/decal/cleanable/blood/oil/slippery | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,22: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,22: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,22: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,22: /obj/effect/mapping_helpers/broken_floor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,22: /obj/item/mail/junkmail | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,22: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,22: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,22: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,22: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/storage/box/beakers | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,22: /obj/structure/table/reinforced/plastitaniumglass | /obj/item/storage/box/syringes | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,22: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,21: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,21: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+6,21: /obj/effect/mapping_helpers/broken_floor | /obj/item/kirbyplants/random | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+7,21: /obj/effect/mapping_helpers/broken_floor | /obj/structure/chair{dir = 1} | /obj/machinery/light/cold/no_nightlight/directional/south | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+8,21: /obj/structure/chair{dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+9,21: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+10,21: /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+11,21: /obj/machinery/door/airlock/hatch | /obj/structure/barricade/wooden/crude | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,21: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,21: /obj/effect/mob_spawn/corpse/human/cargo_tech | /obj/item/storage/bag/mail | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,21: /obj/effect/mapping_helpers/burnt_floor | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,21: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/item/paper/fluff/junkmail_redpill | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,21: /obj/effect/decal/cleanable/glass/plastitanium | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,21: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/cold/no_nightlight/directional/south | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,21: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,21: /obj/effect/mapping_helpers/burnt_floor | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,21: /obj/effect/gibspawner/human | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,21: /obj/effect/decal/cleanable/glass/plastitanium | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,21: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,21: /obj/structure/sign/departments/chemistry | /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,21: /obj/effect/decal/cleanable/dirt | /obj/effect/gibspawner/generic | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,21: /obj/structure/chair/office/tactical | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,21: /obj/machinery/chem_dispenser/fullupgrade | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,21: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+31,21: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,21: /turf/template_noop | /area/template_noop
+2,20: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+3,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+11,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,20: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+20,20: /obj/machinery/door/airlock/hatch | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,20: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,20: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,20: /obj/effect/decal/cleanable/dirt | /mob/living/basic/zombie | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,20: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,20: /obj/machinery/chem_master | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,20: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+32,20: /turf/template_noop | /area/template_noop
+2,19: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+3,19: /obj/structure/bed{dir = 1} | /obj/item/bedsheet/black{dir = 1} | /obj/item/toy/plush/narplush | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,19: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,19: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,19: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,19: /obj/structure/fluff/shower_drain | /obj/machinery/shower/directional/east | /obj/item/soap/syndie | /obj/machinery/light/blacklight/directional/north | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/interdyne
+8,19: /obj/structure/sink/directional/south | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/interdyne
+9,19: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+11,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+12,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+13,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+14,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+15,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+16,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+17,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+18,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+19,19: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,19: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,19: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,19: /obj/machinery/door/airlock/medical | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/structure/barricade/wooden/crude | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,19: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,19: /obj/structure/cable | /obj/item/paper/fluff/ruins/interdyne/note_2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,19: /obj/effect/mob_spawn/corpse/human/zombie | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,19: /obj/machinery/chem_heater/withbuffer | /obj/machinery/light/blacklight/directional/south | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,19: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,19: /obj/structure/closet/secure_closet/chemical | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,19: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+31,19: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/ruin/space/has_grav/interdyne
+32,19: /turf/template_noop | /area/template_noop
+2,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+3,18: /obj/structure/dresser | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,18: /obj/structure/table/wood | /obj/machinery/light/blacklight/directional/south | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,18: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,18: /obj/structure/toilet{dir = 4} | /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/interdyne
+8,18: /turf/open/floor/iron/showroomfloor | /area/ruin/space/has_grav/interdyne
+9,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+11,18: /obj/structure/rack | /obj/effect/spawner/random/exotic/tool | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+12,18: /obj/structure/rack | /obj/item/clothing/mask/chameleon/broken | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+13,18: /obj/structure/rack | /obj/item/clothing/shoes/chameleon | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+14,18: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/mapping_helpers/apc/cell_10k | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+15,18: /obj/item/reagent_containers/cup/bottle | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+16,18: /obj/effect/mob_spawn/corpse/human/syndicatecommando/lessenedgear | /obj/machinery/light/blacklight/directional/north | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+17,18: /obj/structure/safe | /obj/item/documents/syndicate | /obj/item/stack/spacecash/c1000 | /obj/item/stack/spacecash/c1000 | /obj/item/stack/spacecash/c1000 | /obj/item/gps/spaceruin | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+18,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+19,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,18: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,18: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+24,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,18: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+31,18: /turf/open/misc/asteroid/airless{icon_state = "asteroid1"} | /area/ruin/space/has_grav/interdyne
+32,18: /turf/template_noop | /area/template_noop
+2,17: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+3,17: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,17: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,17: /obj/machinery/door/airlock/hatch | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,17: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,17: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,17: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/airlock/maintenance{name = "Restroom"} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,17: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,17: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+11,17: /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+12,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+13,17: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+14,17: /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+15,17: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+16,17: /obj/item/paper/fluff/ruins/interdyne/note_5 | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+17,17: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+18,17: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+19,17: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,17: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,17: /obj/structure/cable | /obj/machinery/airalarm/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,17: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,17: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,17: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,17: /obj/effect/mob_spawn/corpse/human/monkey | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,17: /obj/machinery/light/blacklight/directional/north | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,17: /obj/machinery/dna_infuser | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,17: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+32,17: /turf/template_noop | /area/template_noop
+3,16: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,16: /obj/machinery/light/blacklight/directional/west | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,16: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,16: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,16: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,16: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,16: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,16: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+11,16: /obj/structure/rack | /obj/item/storage/medkit/fire | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+12,16: /obj/structure/rack | /obj/item/storage/medkit/brute | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+13,16: /obj/effect/decal/cleanable/dirt | /obj/structure/rack | /obj/structure/rack | /obj/item/storage/medkit/regular | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+14,16: /obj/structure/cable | /obj/effect/mapping_helpers/burnt_floor | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+15,16: /obj/machinery/power/smes/engineering{input_available = 100000; output_level = 40000} | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+16,16: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/ruin/space/has_grav/interdyne
+17,16: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/ruin/space/has_grav/interdyne
+18,16: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+19,16: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,16: /obj/machinery/light/blacklight/directional/west | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,16: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,16: /obj/machinery/door/airlock/science/glass | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,16: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,16: /obj/structure/cable | /obj/effect/mob_spawn/corpse/human/monkey | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,16: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,16: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/gibspawner/generic | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,16: /obj/item/tgui_book/manual/infuser | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,16: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,16: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+31,16: /obj/structure/flora/rock/icy/style_3 | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,16: /turf/template_noop | /area/template_noop
+1,15: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+3,15: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,15: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,15: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,15: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,15: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,15: /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,15: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,15: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+11,15: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+12,15: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+13,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+14,15: /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+15,15: /obj/structure/cable | /obj/machinery/power/terminal{dir = 1} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+16,15: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/interdyne
+17,15: /obj/machinery/power/rtg/advanced | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+18,15: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+19,15: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,15: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,15: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,15: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,15: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,15: /mob/living/basic/zombie | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,15: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,15: /obj/machinery/computer/dna_console{dir = 8} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,15: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+31,15: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,15: /turf/template_noop | /area/template_noop
+1,14: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+3,14: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,14: /obj/structure/bed{dir = 4} | /obj/item/bedsheet/black{dir = 1} | /obj/item/pizzabox | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,14: /obj/item/paper/fluff/ruins/interdyne/pizza_note | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,14: /obj/item/pizzabox | /obj/machinery/light/blacklight/directional/north | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,14: /obj/machinery/door/airlock/hatch | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,14: /obj/structure/cable | /obj/machinery/airalarm/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,14: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,14: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+11,14: /obj/structure/rack | /obj/item/stack/sheet/mineral/gold{amount = 25} | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+12,14: /obj/structure/rack | /obj/item/stack/sheet/mineral/silver{amount = 25} | /obj/machinery/light/blacklight/directional/south | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+13,14: /obj/structure/rack | /obj/item/storage/toolbox/mechanical/old | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+14,14: /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+15,14: /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+16,14: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/ruin/space/has_grav/interdyne
+17,14: /obj/structure/cable | /obj/machinery/power/rtg/advanced | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+18,14: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+19,14: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,14: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,14: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,14: /obj/machinery/dna_scannernew | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,14: /obj/machinery/computer/dna_console{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,14: /obj/effect/mob_spawn/corpse/human/geneticist | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,14: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,14: /obj/machinery/dna_scannernew | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,14: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+31,14: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,14: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/ruin/space/has_grav/interdyne
+1,13: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+3,13: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,13: /obj/structure/table/wood | /obj/item/pizzabox/margherita | /obj/item/food/pizzaslice/arnold | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,13: /obj/effect/decal/cleanable/dirt | /obj/item/pizzabox | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,13: /obj/structure/dresser | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,13: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,13: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/light/blacklight/directional/east | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,13: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+11,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+12,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+13,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+14,13: /obj/machinery/door/poddoor{id = "interdyne_vault"} | /obj/structure/cable | /turf/open/floor/iron/smooth | /area/ruin/space/has_grav/interdyne
+15,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+16,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+17,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+18,13: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/interdyne
+19,13: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,13: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,13: /obj/machinery/door/airlock/hatch | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+22,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+23,13: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,13: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,13: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,13: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,13: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+28,13: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+32,13: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+1,12: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+3,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,12: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+11,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,12: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,12: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,12: /obj/structure/cable | /obj/machinery/jukebox | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+21,12: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+22,12: /obj/machinery/light/blacklight/directional/north | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+23,12: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/sofa/corp/right | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+24,12: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/sofa/corp | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+25,12: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/sofa/corp/left | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+26,12: /obj/machinery/vending/cigarette/syndicate | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+27,12: /obj/machinery/vending/sovietsoda | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+28,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+29,12: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+1,11: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+3,11: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,11: /obj/structure/dresser | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,11: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,11: /obj/machinery/light/blacklight/directional/north | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,11: /obj/machinery/door/airlock/hatch | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,11: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,11: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,11: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+11,11: /obj/machinery/airalarm/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,11: /obj/effect/gibspawner/generic | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,11: /obj/effect/mob_spawn/corpse/human/doctor | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,11: /mob/living/basic/zombie | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,11: /obj/effect/gibspawner/generic | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,11: /obj/machinery/light/blacklight/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,11: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,11: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+21,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+22,11: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+23,11: /obj/structure/table/reinforced/rglass | /obj/item/paper/fluff/ruins/interdyne/note_3 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+24,11: /obj/structure/table/reinforced/rglass | /obj/item/pizzabox/pineapple | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+25,11: /obj/structure/table/reinforced/rglass | /obj/item/reagent_containers/cup/glass/bottle/molotov | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+26,11: /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+27,11: /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+28,11: /obj/machinery/oven | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+29,11: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+1,10: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+3,10: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,10: /obj/structure/bed{dir = 1} | /obj/item/bedsheet/black{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,10: /obj/structure/chair/office/tactical{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,10: /obj/effect/decal/cleanable/dirt | /obj/structure/table/wood | /obj/item/book/granter/sign_language | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,10: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,10: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,10: /obj/structure/cable | /obj/machinery/light/blacklight/directional/south | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,10: /obj/machinery/door/airlock/hatch | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+11,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,10: /obj/machinery/light/blacklight/directional/south | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,10: /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,10: /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,10: /obj/machinery/door/airlock/hatch | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+20,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+21,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+22,10: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/glass/plastitanium | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+23,10: /obj/effect/gibspawner/generic | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+24,10: /mob/living/basic/zombie | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+25,10: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+26,10: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+27,10: /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+28,10: /obj/machinery/griddle | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+29,10: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+1,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+3,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,9: /obj/machinery/door/airlock/hatch{name = "Chief Researcher's Room"} | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+11,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,9: /obj/machinery/door/airlock/hatch | /obj/structure/cable | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,9: /obj/effect/spawner/random/entertainment/arcade{dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+21,9: /obj/effect/spawner/random/entertainment/arcade{dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+22,9: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+23,9: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+24,9: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+25,9: /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+26,9: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+27,9: /obj/structure/cable | /obj/machinery/airalarm/directional/south | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+28,9: /obj/structure/table/reinforced/ctf | /obj/machinery/microwave | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+29,9: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+31,9: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,9: /turf/template_noop | /area/template_noop
+3,8: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,8: /obj/item/bedsheet/syndie/double{dir = 4} | /obj/structure/bed/double{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,8: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,8: /obj/machinery/light/blacklight/directional/north | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,8: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,8: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,8: /obj/structure/table/wood/fancy/black | /obj/item/toy/plush/whiny_plushie | /obj/machinery/button/door{id = "interdyne_vault"; name = "secret button"} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,8: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+11,8: /obj/effect/decal/cleanable/dirt | /obj/machinery/sleeper/syndie{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,8: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/blacklight/directional/north | /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,8: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,8: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,8: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,8: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,8: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,8: /obj/machinery/computer/operating | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,8: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,8: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,8: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,8: /obj/machinery/door/airlock/hatch | /obj/effect/mapping_helpers/airlock/access/all/medical/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+23,8: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+24,8: /obj/structure/cable | /obj/structure/closet/secure_closet/freezer/fridge/open | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+25,8: /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+26,8: /obj/machinery/chem_dispenser/drinks/beer/fullupgrade{dir = 8} | /obj/structure/cable | /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+27,8: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+28,8: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+29,8: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+31,8: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,8: /turf/template_noop | /area/template_noop
+1,7: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+3,7: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,7: /obj/structure/mirror/directional/west | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,7: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,7: /obj/structure/chair/comfy/black{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,7: /obj/structure/table/wood/fancy/black | /obj/item/paper/fluff/ruins/interdyne/note_4 | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,7: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+11,7: /obj/machinery/vending/medical/syndicate | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,7: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,7: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,7: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,7: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,7: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,7: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,7: /obj/structure/table/optable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,7: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,7: /obj/machinery/computer/atmos_control/noreconnect{atmos_chambers = list("interdyne_atmos"="Air Supply"); dir = 4} | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+21,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /obj/machinery/airalarm/directional/north | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+22,7: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+23,7: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+24,7: /obj/machinery/vending/boozeomat | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+25,7: /obj/machinery/light/blacklight/directional/south | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+26,7: /obj/machinery/chem_dispenser/drinks/fullupgrade{dir = 8} | /obj/structure/table/reinforced | /turf/open/floor/mineral/plastitanium/red | /area/ruin/space/has_grav/interdyne
+27,7: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+31,7: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,7: /turf/template_noop | /area/template_noop
+1,6: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+3,6: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+4,6: /obj/structure/dresser | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,6: /obj/structure/bookcase/random | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,6: /obj/structure/bookcase/random | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,6: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,6: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,6: /obj/structure/table/wood/fancy/black | /obj/item/reagent_containers/cup/glass/flask | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,6: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+11,6: /obj/machinery/sleeper/syndie{dir = 4} | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,6: /obj/structure/cable | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,6: /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,6: /obj/structure/closet/wardrobe/white/medical | /obj/item/clothing/suit/toggle/labcoat/interdyne | /obj/item/clothing/under/syndicate/scrubs | /obj/item/clothing/head/beret/medical | /obj/item/clothing/shoes/jackboots | /obj/item/clothing/neck/stethoscope | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,6: /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/south | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,6: /obj/structure/closet/wardrobe/white/medical | /obj/item/clothing/suit/toggle/labcoat/interdyne | /obj/item/clothing/under/syndicate/scrubs | /obj/item/clothing/head/beret/medical | /obj/item/clothing/shoes/jackboots | /obj/item/clothing/neck/stethoscope | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,6: /obj/machinery/light/blacklight/directional/south | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,6: /obj/effect/spawner/surgery_tray/full | /obj/structure/table/reinforced/rglass | /turf/open/floor/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,6: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+20,6: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/ruin/space/has_grav/interdyne
+21,6: /obj/machinery/atmospherics/pipe/layer_manifold/supply/visible{dir = 1} | /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/ruin/space/has_grav/interdyne
+22,6: /obj/effect/spawner/structure/window/reinforced/plasma/plastitanium | /turf/open/floor/plating | /area/ruin/space/has_grav/interdyne
+23,6: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+24,6: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+25,6: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+26,6: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+27,6: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+31,6: /turf/open/misc/asteroid/airless{icon_state = "asteroid8"} | /area/ruin/space/has_grav/interdyne
+32,6: /turf/template_noop | /area/template_noop
+1,5: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+3,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+4,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+5,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+6,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+7,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+8,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+9,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+10,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+11,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+12,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+13,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+14,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+15,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+16,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+17,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+18,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+19,5: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+20,5: /obj/machinery/air_sensor{chamber_id = "interdyne_atmos"} | /turf/open/floor/engine/air | /area/ruin/space/has_grav/interdyne
+21,5: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored{dir = 1; pipe_color = "#0000FF"} | /obj/machinery/light/blacklight/directional/south | /turf/open/floor/engine/air | /area/ruin/space/has_grav/interdyne
+22,5: /turf/open/floor/engine/air | /area/ruin/space/has_grav/interdyne
+23,5: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+31,5: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,5: /turf/template_noop | /area/template_noop
+1,4: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+12,4: /obj/machinery/atmospherics/components/unary/passive_vent/layer2{dir = 1} | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+19,4: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+20,4: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+21,4: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+22,4: /turf/closed/wall/mineral/plastitanium | /area/ruin/space/has_grav/interdyne
+23,4: /turf/closed/wall/mineral/plastitanium/nodiagonal | /area/ruin/space/has_grav/interdyne
+31,4: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+32,4: /turf/template_noop | /area/template_noop
+1,3: /turf/template_noop | /area/template_noop
+2,3: /turf/template_noop | /area/template_noop
+3,3: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/ruin/space/has_grav/interdyne
+11,3: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+12,3: /turf/template_noop | /area/template_noop
+13,3: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+28,3: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+29,3: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+30,3: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+31,3: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/ruin/space/has_grav/interdyne
+32,3: /turf/template_noop | /area/template_noop
+1,2: /turf/template_noop | /area/template_noop
+2,2: /turf/template_noop | /area/template_noop
+3,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+4,2: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/ruin/space/has_grav/interdyne
+9,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+10,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+11,2: /turf/template_noop | /area/template_noop
+12,2: /turf/template_noop | /area/template_noop
+13,2: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/ruin/space/has_grav/interdyne
+14,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+15,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+16,2: /obj/structure/flora/rock/icy/style_3 | /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+17,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+18,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+21,2: /turf/open/misc/asteroid/airless{icon_state = "asteroid8"} | /area/ruin/space/has_grav/interdyne
+25,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+26,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+27,2: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+28,2: /turf/template_noop | /area/template_noop
+29,2: /turf/template_noop | /area/template_noop
+30,2: /turf/template_noop | /area/template_noop
+31,2: /turf/template_noop | /area/template_noop
+32,2: /turf/template_noop | /area/template_noop
+1,1: /turf/template_noop | /area/template_noop
+2,1: /turf/template_noop | /area/template_noop
+3,1: /turf/template_noop | /area/template_noop
+4,1: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+5,1: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+6,1: /turf/open/misc/asteroid/airless{icon_state = "asteroid12"} | /area/ruin/space/has_grav/interdyne
+7,1: /turf/open/misc/asteroid/airless | /area/ruin/space/has_grav/interdyne
+8,1: /turf/open/misc/asteroid/airless{icon_state = "asteroid1"} | /area/ruin/space/has_grav/interdyne
+9,1: /turf/template_noop | /area/template_noop
+10,1: /turf/template_noop | /area/template_noop
+11,1: /turf/template_noop | /area/template_noop
+12,1: /turf/template_noop | /area/template_noop
+13,1: /turf/template_noop | /area/template_noop
+14,1: /turf/template_noop | /area/template_noop
+15,1: /turf/template_noop | /area/template_noop
+16,1: /turf/template_noop | /area/template_noop
+17,1: /turf/template_noop | /area/template_noop
+18,1: /turf/template_noop | /area/template_noop
+19,1: /turf/template_noop | /area/template_noop
+20,1: /turf/template_noop | /area/template_noop
+21,1: /turf/template_noop | /area/template_noop
+22,1: /turf/template_noop | /area/template_noop
+23,1: /turf/template_noop | /area/template_noop
+24,1: /turf/template_noop | /area/template_noop
+25,1: /turf/template_noop | /area/template_noop
+26,1: /turf/template_noop | /area/template_noop
+27,1: /turf/template_noop | /area/template_noop
+28,1: /turf/template_noop | /area/template_noop
+29,1: /turf/template_noop | /area/template_noop
+30,1: /turf/template_noop | /area/template_noop
+31,1: /turf/template_noop | /area/template_noop
+32,1: /turf/template_noop | /area/template_noop
+
+[chunk 33 1 1]
+33,32: /turf/template_noop | /area/template_noop
+33,31: /turf/template_noop | /area/template_noop
+33,30: /turf/template_noop | /area/template_noop
+33,29: /turf/template_noop | /area/template_noop
+33,28: /turf/template_noop | /area/template_noop
+33,27: /turf/template_noop | /area/template_noop
+33,26: /turf/template_noop | /area/template_noop
+33,25: /turf/template_noop | /area/template_noop
+33,24: /turf/template_noop | /area/template_noop
+33,21: /turf/template_noop | /area/template_noop
+33,20: /turf/template_noop | /area/template_noop
+33,19: /turf/template_noop | /area/template_noop
+33,18: /turf/template_noop | /area/template_noop
+33,17: /turf/template_noop | /area/template_noop
+33,16: /turf/template_noop | /area/template_noop
+33,15: /turf/template_noop | /area/template_noop
+33,14: /turf/template_noop | /area/template_noop
+33,13: /turf/template_noop | /area/template_noop
+33,12: /turf/template_noop | /area/template_noop
+33,11: /turf/template_noop | /area/template_noop
+33,10: /turf/template_noop | /area/template_noop
+33,9: /turf/template_noop | /area/template_noop
+33,8: /turf/template_noop | /area/template_noop
+33,7: /turf/template_noop | /area/template_noop
+33,6: /turf/template_noop | /area/template_noop
+33,5: /turf/template_noop | /area/template_noop
+33,4: /turf/template_noop | /area/template_noop
+33,3: /turf/template_noop | /area/template_noop
+33,2: /turf/template_noop | /area/template_noop
+33,1: /turf/template_noop | /area/template_noop
+
+[chunk 1 33 1]
+1,33: /turf/template_noop | /area/template_noop
+2,33: /turf/template_noop | /area/template_noop
+3,33: /turf/template_noop | /area/template_noop
+4,33: /turf/template_noop | /area/template_noop
+5,33: /turf/template_noop | /area/template_noop
+6,33: /turf/template_noop | /area/template_noop
+7,33: /turf/template_noop | /area/template_noop
+8,33: /turf/template_noop | /area/template_noop
+9,33: /turf/template_noop | /area/template_noop
+10,33: /turf/template_noop | /area/template_noop
+11,33: /turf/template_noop | /area/template_noop
+12,33: /turf/template_noop | /area/template_noop
+13,33: /turf/template_noop | /area/template_noop
+14,33: /turf/template_noop | /area/template_noop
+15,33: /turf/template_noop | /area/template_noop
+16,33: /turf/template_noop | /area/template_noop
+17,33: /turf/template_noop | /area/template_noop
+18,33: /turf/template_noop | /area/template_noop
+19,33: /turf/template_noop | /area/template_noop
+20,33: /turf/template_noop | /area/template_noop
+22,33: /turf/template_noop | /area/template_noop
+23,33: /turf/template_noop | /area/template_noop
+24,33: /turf/template_noop | /area/template_noop
+25,33: /turf/template_noop | /area/template_noop
+26,33: /turf/template_noop | /area/template_noop
+27,33: /turf/template_noop | /area/template_noop
+28,33: /turf/template_noop | /area/template_noop
+29,33: /turf/template_noop | /area/template_noop
+30,33: /turf/template_noop | /area/template_noop
+31,33: /turf/template_noop | /area/template_noop
+32,33: /turf/template_noop | /area/template_noop
+
+[chunk 33 33 1]
+33,33: /turf/template_noop | /area/template_noop

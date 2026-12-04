@@ -1,0 +1,449 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/hellfactory.dmm tg 1d99bd7f
+size 25 25 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+3,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+4,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+5,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+6,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+7,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+8,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+9,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+10,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+11,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+12,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+13,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+14,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+15,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+16,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+17,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+18,23: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+19,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+20,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+21,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+22,23: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+23,23: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+3,22: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,22: /obj/machinery/atmospherics/components/unary/thermomachine/freezer/on{dir = 4} | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+5,22: /obj/machinery/atmospherics/pipe/layer_manifold/visible{dir = 4} | /obj/structure/closet/secure_closet/freezer/meat | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+6,22: /obj/machinery/atmospherics/pipe/heat_exchanging/junction{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/junction/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/junction/layer2{dir = 4} | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+7,22: /obj/machinery/atmospherics/pipe/heat_exchanging/manifold{dir = 1} | /obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{dir = 1} | /obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer4{dir = 1} | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+8,22: /obj/machinery/atmospherics/pipe/heat_exchanging/junction{dir = 8} | /obj/machinery/atmospherics/pipe/heat_exchanging/junction/layer2{dir = 8} | /obj/machinery/atmospherics/pipe/heat_exchanging/junction/layer4{dir = 8} | /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+9,22: /obj/machinery/atmospherics/pipe/layer_manifold/visible{dir = 4} | /obj/structure/hedge/opaque | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+10,22: /obj/machinery/atmospherics/components/tank/water_vapor{dir = 8} | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+11,22: /obj/structure/table/reinforced | /obj/item/storage/cans/sixbeer | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+12,22: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+13,22: /obj/effect/decal/remains/human | /obj/effect/decal/cleanable/blood/old | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+14,22: /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/mapping_helpers/apc/cell_10k | /obj/structure/cable | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+15,22: /obj/structure/table/reinforced | /obj/machinery/computer/security/wooden_tv | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+16,22: /obj/item/pressure_plate/hologrid{name = "bossman's hologrid"; reward = /obj/item/stack/spacecash/c10000} | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+17,22: /obj/structure/hedge/opaque | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+18,22: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+19,22: /obj/structure/closet/crate | /obj/item/stack/sheet/iron/five | /obj/item/grenade/firecracker | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+20,22: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+21,22: /obj/structure/holobox | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+22,22: /obj/structure/closet/crate/preopen | /obj/item/reagent_containers/cup/beaker/large | /obj/item/reagent_containers/cup/beaker/large | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+23,22: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+3,21: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+4,21: /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 6} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{dir = 6} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer4{dir = 6} | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+5,21: /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{dir = 4} | /obj/structure/holobox | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+6,21: /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+7,21: /obj/machinery/atmospherics/pipe/heat_exchanging/manifold{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/manifold/layer4{dir = 4} | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+8,21: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+9,21: /obj/item/trash/raisins | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+10,21: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+11,21: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+12,21: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+13,21: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+14,21: /obj/structure/cable | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+15,21: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+16,21: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+17,21: /obj/machinery/photocopier/prebuilt | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+18,21: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+19,21: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+20,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+21,21: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+22,21: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+23,21: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+3,20: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+4,20: /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2 | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer4 | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+5,20: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+6,20: /obj/structure/holobox | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+7,20: /obj/machinery/atmospherics/pipe/heat_exchanging/simple | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2 | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer4 | /obj/machinery/light/directional/east | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+8,20: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+9,20: /obj/item/trash/can | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+10,20: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+11,20: /obj/structure/table/reinforced | /obj/item/storage/cans/sixsoda | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+12,20: /obj/structure/table/reinforced | /obj/item/trash/popcorn | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+13,20: /obj/structure/table/reinforced | /obj/item/gps/spaceruin | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+14,20: /obj/structure/table/reinforced | /obj/item/trash/candle | /obj/structure/cable | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+15,20: /obj/structure/table/reinforced | /obj/item/rsf | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+16,20: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+17,20: /obj/structure/filingcabinet | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+18,20: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+19,20: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+20,20: /obj/structure/sign/poster/random/directional/east | /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+21,20: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+22,20: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+23,20: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+3,19: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,19: /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 5} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{dir = 5} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer4{dir = 5} | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+5,19: /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer4{dir = 4} | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+6,19: /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer4{dir = 4} | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+7,19: /obj/machinery/atmospherics/pipe/heat_exchanging/simple{dir = 9} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer2{dir = 9} | /obj/machinery/atmospherics/pipe/heat_exchanging/simple/layer4{dir = 9} | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+8,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+9,19: /obj/item/trash/can | /obj/item/trash/can | /obj/structure/closet/crate/bin | /obj/item/trash/chips | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+10,19: /obj/item/trash/can | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+11,19: /obj/machinery/light/small/directional/south | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+12,19: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+13,19: /obj/item/ammo_casing/spent | /obj/item/ammo_casing/spent{pixel_x = 3; pixel_y = 5} | /obj/item/ammo_casing/spent{pixel_x = 4; pixel_y = -10} | /obj/structure/cable | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+14,19: /obj/item/ammo_casing/spent{pixel_x = -10; pixel_y = -4} | /obj/item/ammo_casing/spent | /obj/structure/cable | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+15,19: /obj/machinery/light/small/directional/south | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+16,19: /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+17,19: /obj/structure/filingcabinet | /turf/open/floor/iron/grimy | /area/ruin/space/has_grav/hellfactoryoffice
+18,19: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+19,19: /obj/structure/closet/crate | /obj/item/stack/package_wrap | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+20,19: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+21,19: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+22,19: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+23,19: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+3,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,18: /obj/effect/mine/gas/water_vapor | /obj/machinery/door/window/left/directional/south | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+5,18: /obj/effect/decal/cleanable/blood/old | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+6,18: /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+7,18: /obj/effect/mine/gas/water_vapor | /turf/open/floor/plastic | /area/ruin/space/has_grav/hellfactory
+8,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+9,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+10,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+11,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+12,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+13,18: /obj/machinery/door/puzzle/keycard/office | /obj/structure/cable | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactoryoffice
+14,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+15,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+16,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+17,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+18,18: /turf/closed/indestructible/reinforced | /area/ruin/space/has_grav/hellfactoryoffice
+19,18: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+20,18: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+21,18: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+22,18: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+23,18: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+3,17: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+4,17: /obj/structure/plasticflaps | /obj/machinery/conveyor/auto | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+5,17: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+6,17: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+7,17: /obj/structure/plasticflaps | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+8,17: /obj/structure/sign/warning/cold_temp{name = "\improper BLAST FREEZER"} | /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+9,17: /obj/structure/table | /obj/item/paper_bin/carbon | /obj/effect/decal/cleanable/cobweb | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+10,17: /obj/item/chair/plastic{pixel_y = 4} | /obj/item/chair/plastic{pixel_y = 8} | /obj/item/chair/plastic{pixel_y = 12} | /obj/structure/rack | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+11,17: /obj/machinery/modular_computer/preset/civilian | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+12,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+13,17: /obj/item/pressure_plate/hologrid{reward = /obj/item/keycard/office} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,17: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+15,17: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+16,17: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+17,17: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+18,17: /obj/structure/grille | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+19,17: /obj/structure/tank_dispenser/oxygen | /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+20,17: /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+21,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+22,17: /obj/machinery/light/directional/east | /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+23,17: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+3,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,16: /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/conveyor/auto | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+5,16: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+6,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+7,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+8,16: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+9,16: /obj/structure/table | /obj/item/stamp/denied | /obj/item/stamp/granted{pixel_x = 6; pixel_y = 6} | /obj/structure/window/spawner/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+10,16: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+11,16: /obj/machinery/light/small/directional/east | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+12,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+13,16: /obj/item/pressure_plate/hologrid{reward = /obj/item/skub} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,16: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+15,16: /obj/structure/closet/crate/trashcart | /obj/item/soap/nanotrasen | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+16,16: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+17,16: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+18,16: /obj/structure/grille/broken | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+19,16: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+20,16: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+21,16: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+22,16: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+23,16: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+3,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,15: /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/conveyor/auto | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+5,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+6,15: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+7,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+8,15: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+9,15: /obj/structure/table | /obj/structure/window/spawner/directional/west | /obj/item/pen/fourcolor | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+10,15: /obj/structure/chair/plastic | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+11,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+12,15: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+13,15: /obj/item/pressure_plate/hologrid | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+15,15: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+16,15: /obj/machinery/door/puzzle/keycard/stockroom | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+17,15: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+18,15: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+19,15: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+20,15: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+21,15: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+22,15: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+23,15: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+3,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,14: /obj/machinery/conveyor/auto | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+5,14: /obj/structure/holobox | /obj/machinery/conveyor/auto{dir = 8} | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+6,14: /obj/structure/fermenting_barrel | /obj/machinery/conveyor/auto{dir = 8} | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+7,14: /obj/machinery/conveyor/auto{dir = 8} | /obj/structure/window/reinforced/spawner/directional/north | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+8,14: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+9,14: /obj/structure/table | /obj/item/storage/toolbox/mechanical | /obj/structure/window/spawner/directional/west | /obj/structure/window/spawner/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+10,14: /obj/structure/table | /obj/item/stack/ducts/fifty | /obj/structure/window/spawner/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+11,14: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+12,14: /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+13,14: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,14: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+15,14: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+16,14: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+17,14: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+18,14: /obj/structure/closet/crate | /obj/effect/decal/cleanable/cobweb | /obj/effect/spawner/random/entertainment/money_large | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+19,14: /obj/structure/closet/crate | /obj/effect/spawner/random/exotic/languagebook | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+20,14: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+21,14: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+22,14: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+23,14: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+3,13: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+4,13: /obj/structure/fermenting_barrel | /obj/machinery/conveyor/auto | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+5,13: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+6,13: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+7,13: /obj/structure/ore_box | /obj/machinery/conveyor/auto{dir = 1} | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+8,13: /obj/effect/turf_decal/arrows | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+9,13: /obj/effect/turf_decal/box/white/corners{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+10,13: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+11,13: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+12,13: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+13,13: /obj/effect/turf_decal/box/white/corners{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,13: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+15,13: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+16,13: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+17,13: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+18,13: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+19,13: /obj/structure/sign/poster/random/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+20,13: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+21,13: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/west | /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+22,13: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+23,13: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+3,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,12: /obj/structure/closet/crate | /obj/machinery/conveyor/auto | /obj/structure/window/reinforced/spawner/directional/west | /obj/item/reagent_containers/cup/glass/flask | /obj/item/stack/sheet/glass | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+5,12: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+6,12: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+7,12: /obj/structure/fermenting_barrel | /obj/machinery/conveyor/auto{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+8,12: /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+9,12: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+10,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+11,12: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+12,12: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+13,12: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,12: /obj/machinery/light/directional/south | /obj/structure/rack | /obj/item/book/manual/random | /obj/item/poster/random_contraband | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+15,12: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/machinery/microwave | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+16,12: /obj/structure/rack | /obj/item/stack/wrapping_paper | /obj/item/stack/package_wrap | /obj/effect/spawner/random/food_or_drink/donkpockets | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+17,12: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+18,12: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+19,12: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+20,12: /obj/structure/grille/broken | /obj/item/pressure_plate/hologrid{reward = /obj/item/stack/spacecash/c500} | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+21,12: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+22,12: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+23,12: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+3,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,11: /obj/structure/ore_box | /obj/machinery/conveyor/auto | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+5,11: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+6,11: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+7,11: /obj/structure/closet/crate | /obj/machinery/conveyor/auto{dir = 1} | /obj/structure/window/reinforced/spawner/directional/east | /obj/effect/spawner/random/exotic/languagebook | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+8,11: /obj/effect/turf_decal/arrows{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+9,11: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+10,11: /obj/machinery/light/floor | /obj/effect/turf_decal/bot_white/left | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+11,11: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+12,11: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+13,11: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,11: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+15,11: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+16,11: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+17,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+18,11: /obj/item/pressure_plate/hologrid{reward = /obj/item/keycard/stockroom} | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+19,11: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+20,11: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+21,11: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+22,11: /obj/item/pressure_plate/hologrid{reward = /obj/item/stack/arcadeticket/thirty} | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+23,11: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+3,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,10: /obj/machinery/conveyor/auto{dir = 4} | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+5,10: /obj/structure/closet/crate/large | /obj/machinery/conveyor/auto{dir = 4} | /obj/structure/window/reinforced/spawner/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+6,10: /obj/structure/closet/crate | /obj/machinery/conveyor/auto{dir = 4} | /obj/structure/window/reinforced/spawner/directional/south | /obj/item/reagent_containers/cup/glass/shaker | /obj/item/stack/sheet/cardboard | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+7,10: /obj/machinery/conveyor/auto{dir = 1} | /obj/structure/window/reinforced/spawner/directional/south | /obj/structure/window/reinforced/spawner/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+8,10: /obj/structure/sign/warning/chem_diamond | /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+9,10: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+10,10: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+11,10: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+12,10: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+13,10: /obj/effect/turf_decal/bot_white | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,10: /obj/machinery/door/airlock | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+15,10: /obj/machinery/light/small/directional/south | /obj/structure/curtain | /obj/structure/mirror/directional/north | /turf/open/floor/holofloor/wood | /area/ruin/space/has_grav/hellfactory
+16,10: /obj/structure/bed | /obj/effect/spawner/random/bedsheet | /turf/open/floor/holofloor/wood | /area/ruin/space/has_grav/hellfactory
+17,10: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+18,10: /obj/machinery/light/small/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+19,10: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+20,10: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+21,10: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+22,10: /turf/open/floor/iron/checker | /area/ruin/space/has_grav/hellfactory
+23,10: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+3,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,9: /obj/machinery/plumbing/synthesizer{desc = "Produces a single chemical at a given volume. This one appears to have been hotwired to generate universal enzyme."; dispensable_reagents = list(/datum/reagent/consumable/enzyme); reagent_id = /datum/reagent/consumable/enzyme} | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+5,9: /obj/machinery/plumbing/synthesizer{desc = "Produces a single chemical at a given volume. This one appears to have been hotwired to generate honey."; dispensable_reagents = list(/datum/reagent/consumable/honey); reagent_id = /datum/reagent/consumable/honey} | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+6,9: /obj/machinery/plumbing/synthesizer{desc = "Produces a single chemical at a given volume. This one seems to have been hotwired to produce... blood?"; dispensable_reagents = list(/datum/reagent/blood); reagent_id = /datum/reagent/blood} | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+7,9: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+8,9: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+9,9: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+10,9: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+11,9: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+12,9: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+13,9: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,9: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+15,9: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+16,9: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+17,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+18,9: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+19,9: /obj/structure/closet/crate | /obj/effect/spawner/random/engineering/material_rare | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+20,9: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+21,9: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/random/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+22,9: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+23,9: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+3,8: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+4,8: /obj/machinery/light/directional/west | /obj/machinery/plumbing/tank | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+5,8: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+6,8: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+7,8: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+8,8: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+9,8: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+10,8: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot_white/left | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+11,8: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+12,8: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/floor | /obj/effect/turf_decal/bot_white/right | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/hellfactory
+13,8: /obj/effect/turf_decal/bot_white | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,8: /obj/machinery/door/airlock | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+15,8: /obj/machinery/light/small/directional/south | /obj/effect/decal/remains/human | /obj/structure/curtain | /obj/structure/mirror/directional/north | /turf/open/floor/holofloor/wood | /area/ruin/space/has_grav/hellfactory
+16,8: /obj/structure/bed | /obj/effect/spawner/random/bedsheet | /obj/effect/decal/cleanable/cobweb/cobweb2 | /turf/open/floor/holofloor/wood | /area/ruin/space/has_grav/hellfactory
+17,8: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+18,8: /obj/structure/holobox | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+19,8: /obj/structure/closet/crate | /obj/effect/spawner/random/engineering/material_rare | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+20,8: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+21,8: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+22,8: /obj/structure/holobox | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+23,8: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+3,7: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+4,7: /obj/machinery/plumbing/tank | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+5,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+6,7: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+7,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+8,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+9,7: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+10,7: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+11,7: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+12,7: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+13,7: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+15,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+16,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+17,7: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+18,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+19,7: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+20,7: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+21,7: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+22,7: /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+23,7: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+3,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+4,6: /obj/machinery/plumbing/tank | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+5,6: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+6,6: /obj/effect/decal/cleanable/blood/splatter/oil | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+7,6: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+8,6: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+9,6: /obj/effect/turf_decal/box/white/corners{dir = 8} | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+10,6: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+11,6: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+12,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+13,6: /obj/effect/turf_decal/box/white/corners | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,6: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+15,6: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/mapping_helpers/apc/cell_10k | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+16,6: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+17,6: /obj/structure/closet/crate/trashcart | /obj/item/stack/sheet/mineral/plasma | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+18,6: /obj/structure/closet/crate/trashcart | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+19,6: /obj/effect/decal/cleanable/blood/oil | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+20,6: /obj/effect/decal/cleanable/dirt | /obj/structure/sign/poster/random/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+21,6: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+22,6: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+23,6: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+3,5: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+4,5: /obj/structure/fermenting_barrel | /obj/effect/turf_decal/box/white | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+5,5: /obj/machinery/plumbing/output{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+6,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+7,5: /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+8,5: /obj/machinery/light/floor/broken | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+9,5: /obj/effect/turf_decal{dir = 9} | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+10,5: /obj/effect/turf_decal{dir = 1} | /obj/effect/turf_decal/caution/stand_clear/white | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+11,5: /obj/effect/turf_decal{dir = 1} | /obj/item/stack/tile/iron/base | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+12,5: /obj/effect/turf_decal{dir = 1} | /obj/effect/turf_decal/caution/stand_clear/white | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+13,5: /obj/effect/turf_decal{dir = 5} | /obj/structure/broken_flooring/corner/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,5: /obj/structure/cable | /obj/machinery/light/floor/broken | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+15,5: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+16,5: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+17,5: /obj/item/trash/raisins | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+18,5: /obj/item/stack/tile/iron/base | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+19,5: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+20,5: /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+21,5: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+22,5: /obj/machinery/light/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+23,5: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+3,4: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+4,4: /obj/structure/ore_box | /obj/effect/turf_decal/delivery/white | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+5,4: /obj/structure/fermenting_barrel | /obj/effect/turf_decal/box/white | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+6,4: /obj/structure/fermenting_barrel | /obj/effect/turf_decal/box/white | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+7,4: /obj/structure/fermenting_barrel | /obj/effect/turf_decal/box/white | /turf/open/floor/iron | /area/ruin/space/has_grav/hellfactory
+8,4: /obj/structure/sign/warning/docking | /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+9,4: /obj/effect/turf_decal/delivery/white | /obj/machinery/door/poddoor | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+10,4: /obj/effect/turf_decal/delivery/white | /obj/effect/turf_decal/delivery/red | /obj/item/stack/tile/iron/base | /obj/machinery/door/poddoor | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+11,4: /obj/effect/turf_decal/delivery/white | /obj/structure/grille/broken | /obj/machinery/door/poddoor | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+12,4: /obj/effect/turf_decal/delivery/white | /obj/effect/turf_decal/delivery/red | /obj/machinery/door/poddoor | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+13,4: /obj/effect/turf_decal/delivery/white | /obj/item/stack/tile/iron/base | /obj/machinery/door/poddoor | /obj/effect/mapping_helpers/broken_floor | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+14,4: /obj/structure/sign/warning/docking | /turf/closed/wall/rust | /area/ruin/space/has_grav/hellfactory
+15,4: /obj/machinery/power/port_gen/pacman | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+16,4: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+17,4: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+18,4: /obj/item/bedsheet/brown{dir = 4} | /obj/structure/bed{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+19,4: /obj/item/storage/toolbox/emergency/old | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+20,4: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+21,4: /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+22,4: /obj/structure/holobox | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+23,4: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+3,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+4,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+5,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+6,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+7,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+8,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+14,3: /turf/closed/wall/r_wall | /area/ruin/space/has_grav/hellfactory
+15,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+16,3: /turf/closed/wall/r_wall/rust | /area/ruin/space/has_grav/hellfactory
+17,3: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+18,3: /obj/structure/sign/warning/vacuum | /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+19,3: /obj/machinery/door/puzzle/keycard/entry | /obj/machinery/door/airlock/public | /turf/open/floor/plating | /area/ruin/space/has_grav/hellfactory
+20,3: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+21,3: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+22,3: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+23,3: /turf/closed/wall | /area/ruin/space/has_grav/hellfactory
+7,2: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/hellfactory
+8,2: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/ruin/space/has_grav/hellfactory
+14,2: /obj/structure/lattice/catwalk | /obj/structure/marker_beacon/burgundy | /turf/template_noop | /area/ruin/space/has_grav/hellfactory
+15,2: /obj/structure/lattice/catwalk | /obj/item/keycard/entry | /turf/template_noop | /area/ruin/space/has_grav/hellfactory
+8,1: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/hellfactory
+14,1: /obj/structure/lattice/catwalk | /turf/template_noop | /area/ruin/space/has_grav/hellfactory

@@ -1,0 +1,1610 @@
+anomaly-map 1
+source _maps/RandomRuins/SpaceRuins/deepstorage.dmm tg 1d99bd7f
+size 49 50 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+1,32: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,32: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,32: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,32: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,32: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,32: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,32: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,32: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+12,32: /obj/effect/turf_decal/delivery | /obj/item/food/canned/beans{pixel_x = -5; pixel_y = 3} | /obj/item/food/canned/beans{pixel_x = 2; pixel_y = 3} | /obj/item/food/canned/beans{pixel_x = -2} | /obj/item/food/canned/beans{pixel_x = 5} | /obj/item/food/canned/beans{pixel_x = 1; pixel_y = -3} | /obj/item/food/canned/beans{pixel_x = 8; pixel_y = -3} | /obj/structure/closet/crate{name = "food crate"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+13,32: /obj/effect/turf_decal/delivery | /obj/item/food/canned/beans{pixel_x = -5; pixel_y = 3} | /obj/item/food/canned/beans{pixel_x = 2; pixel_y = 3} | /obj/item/food/canned/beans{pixel_x = -2} | /obj/item/food/canned/beans{pixel_x = 5} | /obj/item/food/canned/beans{pixel_x = 1; pixel_y = -3} | /obj/item/food/canned/beans{pixel_x = 8; pixel_y = -3} | /obj/structure/closet/crate{name = "food crate"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,32: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+17,32: /obj/machinery/door/airlock/highsecurity{name = "General Storage"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+18,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+19,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+20,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+21,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+22,32: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/public/glass{name = "Kitchen"} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+23,32: /obj/machinery/smartfridge | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/kitchen
+24,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+25,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+26,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+27,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+28,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+29,32: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /obj/machinery/light/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,32: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,32: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+32,32: /obj/structure/table | /obj/effect/spawner/random/food_or_drink/seed_rare | /obj/effect/spawner/random/food_or_drink/seed_rare | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+2,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,31: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+12,31: /obj/effect/turf_decal/delivery | /obj/item/food/canned/beans{pixel_x = -5; pixel_y = 3} | /obj/item/food/canned/beans{pixel_x = 2; pixel_y = 3} | /obj/item/food/canned/beans{pixel_x = -2} | /obj/item/food/canned/beans{pixel_x = 5} | /obj/item/food/canned/beans{pixel_x = 1; pixel_y = -3} | /obj/item/food/canned/beans{pixel_x = 8; pixel_y = -3} | /obj/structure/closet/crate{name = "food crate"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+13,31: /obj/effect/turf_decal/delivery | /obj/item/food/canned/beans{pixel_x = -5; pixel_y = 3} | /obj/item/food/canned/beans{pixel_x = 2; pixel_y = 3} | /obj/item/food/canned/beans{pixel_x = -2} | /obj/item/food/canned/beans{pixel_x = 5} | /obj/item/food/canned/beans{pixel_x = 1; pixel_y = -3} | /obj/item/food/canned/beans{pixel_x = 8; pixel_y = -3} | /obj/structure/closet/crate{name = "food crate"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/airalarm/directional/east | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/airalarm/away_general_access | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,31: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,31: /obj/effect/decal/cleanable/dirt | /obj/effect/baseturf_helper/asteroid/airless | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+17,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+18,31: /obj/structure/noticeboard/directional/north | /obj/item/paper/fluff/ruins/deepstorage/water_concern | /obj/item/paper/fluff/ruins/deepstorage/hydro_notice | /obj/item/paper/fluff/ruins/deepstorage/recycling_notice | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+19,31: /obj/structure/chair{dir = 4} | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /obj/machinery/barsign/all_access/directional/north | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+20,31: /obj/structure/table | /obj/item/storage/box/donkpockets | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+21,31: /obj/structure/table | /obj/machinery/airalarm/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/mapping_helpers/airalarm/away_general_access | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+22,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+23,31: /obj/structure/closet/crate/bin | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+24,31: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+25,31: /obj/machinery/shower/directional/east | /obj/item/soap | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage
+26,31: /obj/machinery/light/directional/north | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage
+27,31: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4 | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/away_general_access | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage
+28,31: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+29,31: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,31: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,31: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+32,31: /obj/structure/table | /obj/item/reagent_containers/cup/bucket{pixel_x = 4; pixel_y = 4} | /obj/item/reagent_containers/cup/bucket | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+2,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+5,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+12,30: /obj/effect/turf_decal/delivery | /obj/structure/closet/crate{name = "food crate"} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -5; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 2; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -2} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 5} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 1; pixel_y = -3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 8; pixel_y = -3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+13,30: /obj/effect/turf_decal/delivery | /obj/structure/closet/crate{name = "food crate"} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -5; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 2; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -2} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 5} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 1; pixel_y = -3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 8; pixel_y = -3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,30: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 5} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,30: /obj/machinery/door/airlock/highsecurity{name = "Provisions Storage"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,30: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+17,30: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+18,30: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 10} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+19,30: /obj/structure/chair{dir = 4} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+20,30: /obj/structure/table | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+21,30: /obj/structure/table | /obj/item/kitchen/fork | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+22,30: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+23,30: /obj/machinery/vending/coffee | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+24,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+25,30: /obj/machinery/shower/directional/east | /obj/structure/window/reinforced/plasma/spawner/directional/south | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage
+26,30: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage
+27,30: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/sink/directional/west | /obj/structure/mirror/directional/east | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage
+28,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+29,30: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,30: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+32,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+7,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,29: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+12,29: /obj/effect/turf_decal/delivery | /obj/structure/closet/crate{name = "food crate"} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -5; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 2; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -2} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 5} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 1; pixel_y = -3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 8; pixel_y = -3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+13,29: /obj/effect/turf_decal/delivery | /obj/structure/closet/crate{name = "food crate"} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -5; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 2; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -2} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 5} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 1; pixel_y = -3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 8; pixel_y = -3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,29: /obj/machinery/power/apc/auto_name/directional/east | /obj/effect/mapping_helpers/apc/cell_5k | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/mapping_helpers/apc/away_general_access | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,29: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,29: /obj/effect/spawner/random/entertainment/arcade{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+17,29: /obj/structure/chair/stool/directional/west | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+18,29: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+19,29: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+20,29: /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+21,29: /obj/structure/chair{dir = 1} | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+22,29: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/structure/cable | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+23,29: /obj/machinery/vending/cigarette | /obj/structure/extinguisher_cabinet/directional/east | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+24,29: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+25,29: /obj/structure/toilet{dir = 4} | /obj/structure/curtain | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage
+26,29: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage
+27,29: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage
+28,29: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+29,29: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,29: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,29: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /obj/effect/baseturf_helper/asteroid/airless | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+32,29: /obj/structure/table | /obj/item/healthanalyzer | /obj/item/healthanalyzer | /obj/item/stack/medical/wrap/gauze | /obj/item/stack/medical/wrap/gauze | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+2,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,28: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+12,28: /obj/effect/turf_decal/delivery | /obj/structure/closet/crate{name = "food crate"} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -5; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 2; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -2} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 5} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 1; pixel_y = -3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 8; pixel_y = -3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+13,28: /obj/effect/turf_decal/delivery | /obj/structure/closet/crate{name = "food crate"} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -5; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 2; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -2} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 5} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 1; pixel_y = -3} | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 8; pixel_y = -3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 6} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,28: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,28: /obj/effect/spawner/random/entertainment/arcade{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+17,28: /obj/structure/chair/stool/directional/west | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+18,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+19,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+20,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+21,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+22,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+23,28: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+24,28: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+25,28: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+26,28: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+27,28: /obj/machinery/door/airlock{name = "Showers"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage
+28,28: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+29,28: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,28: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,28: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+32,28: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+5,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,27: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+12,27: /obj/effect/turf_decal/delivery | /obj/structure/closet/crate{name = "food crate"} | /obj/item/storage/box/donkpockets{pixel_x = -5; pixel_y = 3} | /obj/item/storage/box/donkpockets{pixel_x = 2; pixel_y = 3} | /obj/item/storage/box/donkpockets{pixel_x = -2} | /obj/item/storage/box/donkpockets{pixel_x = 5} | /obj/item/storage/box/donkpockets{pixel_x = 1; pixel_y = -3} | /obj/item/storage/box/donkpockets{pixel_x = 8; pixel_y = -3} | /obj/item/vending_refill/cigarette{pixel_x = -3; pixel_y = 3} | /obj/item/vending_refill/cigarette | /obj/item/vending_refill/coffee{pixel_x = 3; pixel_y = -3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+13,27: /obj/effect/turf_decal/delivery | /obj/structure/closet/crate{name = "food crate"} | /obj/item/storage/box/donkpockets{pixel_x = -5; pixel_y = 3} | /obj/item/storage/box/donkpockets{pixel_x = 2; pixel_y = 3} | /obj/item/storage/box/donkpockets{pixel_x = -2} | /obj/item/storage/box/donkpockets{pixel_x = 5} | /obj/item/storage/box/donkpockets{pixel_x = 1; pixel_y = -3} | /obj/item/storage/box/donkpockets{pixel_x = 8; pixel_y = -3} | /obj/item/vending_refill/cigarette{pixel_x = -3; pixel_y = 3} | /obj/item/vending_refill/cigarette | /obj/item/vending_refill/coffee{pixel_x = 3; pixel_y = -3} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,27: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,27: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,27: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,27: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+18,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+19,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+20,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+21,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+22,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+23,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+24,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+25,27: /obj/machinery/firealarm/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+26,27: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+27,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+28,27: /obj/machinery/door/firedoor | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+29,27: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,27: /obj/machinery/door/airlock/highsecurity{name = "Secure Storage"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/structure/cable | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+32,27: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+3,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,26: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+12,26: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+13,26: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+14,26: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+15,26: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+16,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 6} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/public/glass{name = "Dorms"} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+18,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+19,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+20,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/power/apc/auto_name/directional/south | /obj/effect/mapping_helpers/apc/away_general_access | /obj/effect/turf_decal/stripes/corner | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/mapping_helpers/apc/cell_5k | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+21,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 1} | /obj/effect/turf_decal/stripes/line | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+22,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/stripes/line | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+23,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+24,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /obj/machinery/light/directional/south | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+25,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+26,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+27,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+28,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/door/firedoor | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+29,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,26: /obj/machinery/door/airlock/highsecurity{name = "Secure Storage"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+32,26: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 10} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+2,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,25: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+12,25: /obj/structure/dresser | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+13,25: /obj/structure/table/wood | /obj/item/flashlight/lamp | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+14,25: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /obj/structure/bed/double | /obj/effect/spawner/random/bedsheet/double | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+15,25: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+16,25: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,25: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+18,25: /obj/machinery/door/airlock/highsecurity{name = "Canister Storage"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+19,25: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+20,25: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+21,25: /obj/machinery/door/poddoor{id = "bunkerinterior"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /obj/effect/baseturf_helper/asteroid/airless | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+22,25: /obj/machinery/door/poddoor{id = "bunkerinterior"} | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+23,25: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,25: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+25,25: /obj/machinery/door/airlock/highsecurity{name = "Airlock Control"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+26,25: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+27,25: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+28,25: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+29,25: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,25: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,25: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+32,25: /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+2,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,24: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+12,24: /obj/structure/closet/cabinet | /obj/item/card/id/away/deep_storage | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+13,24: /obj/structure/chair/stool/directional/south | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+14,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+15,24: /obj/machinery/door/airlock{name = "Personal Dorm"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+16,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/firealarm/directional/east | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,24: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+18,24: /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage
+19,24: /obj/machinery/portable_atmospherics/canister/oxygen | /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage
+20,24: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+21,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/small/directional/west | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+22,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden{dir = 6} | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+23,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden{dir = 4} | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,24: /obj/structure/table | /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/machinery/button/door/directional/west{id = "bunkerexterior"; name = "exterior blast door access"; pixel_y = -8; req_access = list("away_general")} | /obj/machinery/button/door/directional/west{id = "bunkerinterior"; name = "interior blast door access"; req_access = list("away_general")} | /obj/machinery/button/door/directional/west{id = "bunkershutter"; name = "hallway shutter toggle"; pixel_y = 8; req_access = list("away_general")} | /obj/machinery/computer/security/telescreen/deep_storage/bunker/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+25,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+26,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden{dir = 4} | /obj/machinery/firealarm/directional/north | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+27,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden{dir = 10} | /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/mapping_helpers/apc/away_general_access | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/mapping_helpers/apc/cell_5k | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+28,24: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+29,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,24: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,24: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+32,24: /obj/structure/table | /obj/item/storage/medkit/toxin{pixel_x = 4; pixel_y = 4} | /obj/item/storage/medkit/toxin | /obj/item/storage/pill_bottle/multiver | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+2,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,23: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+12,23: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+13,23: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+14,23: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+15,23: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+16,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/light/directional/east | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,23: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+18,23: /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage
+19,23: /obj/machinery/portable_atmospherics/canister/air | /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage
+20,23: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+21,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+22,23: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_scrubber/on{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+23,23: /obj/machinery/door/poddoor/shutters/preopen{id = "bunkershutter"} | /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,23: /obj/structure/chair{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+25,23: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+26,23: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+27,23: /obj/machinery/atmospherics/components/binary/valve{name = "Hall Siphon to Port"} | /obj/structure/extinguisher_cabinet/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+28,23: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+29,23: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/layer_manifold/scrubbers/visible | /obj/machinery/door/airlock/highsecurity{name = "Atmospherics and Power Storage"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/effect/baseturf_helper/asteroid/airless | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+30,23: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/layer_manifold/supply/visible | /obj/machinery/door/airlock/highsecurity{name = "Atmospherics and Power Storage"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible{dir = 6} | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+32,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible{dir = 4} | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+2,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,22: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+12,22: /obj/structure/dresser | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+13,22: /obj/structure/table/wood | /obj/item/flashlight/lamp | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+14,22: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /obj/structure/bed/double | /obj/effect/spawner/random/bedsheet/double | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+15,22: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+16,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/extinguisher_cabinet/directional/east | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,22: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+18,22: /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage
+19,22: /obj/machinery/portable_atmospherics/canister/nitrous_oxide | /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage
+20,22: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+21,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+22,22: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+23,22: /obj/machinery/door/poddoor/shutters/preopen{id = "bunkershutter"} | /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,22: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+25,22: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+26,22: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+27,22: /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+28,22: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+29,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+30,22: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/visible | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,22: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /obj/machinery/airalarm/directional/north | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/airalarm/away_general_access | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+32,22: /obj/machinery/suit_storage_unit/standard_unit | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+8,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,21: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+12,21: /obj/structure/closet/cabinet | /obj/item/card/id/away/deep_storage | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+13,21: /obj/structure/chair/stool/directional/south | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+14,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+15,21: /obj/machinery/door/airlock{name = "Personal Dorm"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+16,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,21: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+18,21: /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage
+19,21: /obj/machinery/portable_atmospherics/canister/nitrous_oxide | /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/delivery | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage
+20,21: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+21,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/stripes/line | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+22,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/hidden{dir = 5} | /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/stripes/line | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+23,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/hidden{dir = 4} | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/hidden{dir = 4} | /obj/machinery/airalarm/directional/west | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/airalarm/away_general_access | /obj/machinery/light/directional/west | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+25,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/yellow/hidden{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+26,21: /obj/machinery/atmospherics/components/binary/valve{dir = 4; name = "Port To Hall"} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+27,21: /obj/machinery/portable_atmospherics/canister/nitrous_oxide | /obj/machinery/atmospherics/components/unary/portables_connector/visible{dir = 8} | /obj/item/wrench | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+28,21: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+29,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible | /obj/machinery/power/apc/auto_name/directional/west | /obj/effect/mapping_helpers/apc/away_general_access | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/mapping_helpers/apc/cell_5k | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+30,21: /obj/machinery/atmospherics/components/trinary/mixer/airmix/inverse{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/bridge_pipe/green/visible | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+32,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+8,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+12,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+13,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+14,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+15,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+16,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/power/apc/auto_name/directional/east | /obj/effect/mapping_helpers/apc/cell_5k | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/mapping_helpers/apc/away_general_access | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+18,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+19,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+20,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage
+21,20: /obj/machinery/door/poddoor{id = "bunkerexterior"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+22,20: /obj/machinery/door/poddoor{id = "bunkerexterior"} | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+23,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+25,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+26,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+27,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+28,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+29,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible | /obj/machinery/firealarm/directional/west | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+30,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,20: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+32,20: /obj/effect/decal/cleanable/dirt | /obj/machinery/computer/atmos_control/noreconnect{atmos_chambers = list("deepo2"="Oxygen Supply"); dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+5,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,19: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+12,19: /obj/structure/dresser | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+13,19: /obj/structure/table/wood | /obj/item/flashlight/lamp | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+14,19: /obj/structure/bed/double | /obj/effect/spawner/random/bedsheet/double | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+15,19: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+16,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,19: /obj/structure/closet/wardrobe/pjs | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+18,19: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+19,19: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+20,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/light/small/directional/north | /obj/structure/sign/warning/secure_area/directional/north | /obj/effect/turf_decal/stripes/corner{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+21,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 9} | /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+22,19: /obj/effect/turf_decal/stripes/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+23,19: /obj/machinery/camera/directional/north{c_tag = "Bunker entrance"; network = list("bunker1")} | /obj/structure/sign/warning/secure_area/directional/north | /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,19: /obj/structure/closet/emcloset | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+25,19: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+26,19: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+27,19: /obj/structure/sign/warning/electric_shock/directional/north | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+28,19: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+29,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+30,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,19: /obj/machinery/atmospherics/components/trinary/filter/atmos/o2{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+32,19: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+3,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,18: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+12,18: /obj/structure/closet/cabinet | /obj/item/card/id/away/deep_storage | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+13,18: /obj/structure/chair/stool/directional/south | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+14,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+15,18: /obj/machinery/door/airlock{name = "Personal Dorm"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/wood | /area/ruin/space/has_grav/deepstorage/dorm
+16,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,18: /obj/machinery/airalarm/directional/east | /obj/effect/decal/cleanable/dirt | /obj/machinery/washing_machine | /obj/effect/mapping_helpers/airalarm/away_general_access | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+18,18: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+19,18: /obj/structure/closet/emcloset | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+20,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+21,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+22,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+23,18: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,18: /obj/structure/closet/emcloset | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+25,18: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+26,18: /obj/machinery/power/smes/engineering | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+27,18: /obj/machinery/power/smes/engineering | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+28,18: /obj/effect/turf_decal/stripes/line{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+29,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+30,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,18: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+32,18: /obj/machinery/light/directional/east | /obj/structure/extinguisher_cabinet/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+3,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,17: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+12,17: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+13,17: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+14,17: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+15,17: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+16,17: /obj/effect/turf_decal/stripes/line | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+17,17: /obj/effect/turf_decal/stripes/line | /obj/structure/closet/crate/bin{name = "laundry bin"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/east | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/dorm
+18,17: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+19,17: /obj/structure/closet/emcloset | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+20,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+21,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+22,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+23,17: /obj/machinery/light/small/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,17: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+25,17: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+26,17: /obj/machinery/power/terminal{dir = 1} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+27,17: /obj/machinery/power/terminal{dir = 1} | /obj/structure/sign/warning/electric_shock/directional/south | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+28,17: /obj/effect/turf_decal/stripes/line{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+29,17: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+30,17: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible{dir = 5} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,17: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/bridge_pipe/green/visible | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+32,17: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+4,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+15,16: /obj/machinery/sleeper{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/deepstorage/dorm
+16,16: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/white | /area/ruin/space/has_grav/deepstorage/dorm
+17,16: /obj/structure/closet/crate/freezer | /obj/item/reagent_containers/blood/o_minus | /obj/item/reagent_containers/blood/o_minus | /obj/item/reagent_containers/blood/o_minus | /obj/item/reagent_containers/blood/o_minus | /obj/item/reagent_containers/blood/o_minus | /obj/item/reagent_containers/blood/random | /obj/item/reagent_containers/blood/random | /obj/item/reagent_containers/blood/random | /obj/item/reagent_containers/blood/random | /obj/item/reagent_containers/blood/random | /obj/item/reagent_containers/blood/random | /turf/open/floor/iron/white | /area/ruin/space/has_grav/deepstorage/dorm
+18,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+19,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+20,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+21,16: /obj/machinery/door/airlock/highsecurity{desc = "Nothing to see here, folks, just an inconspicuous airlock. Now go away!"; name = "Inconspicuous Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+22,16: /obj/machinery/door/airlock/highsecurity{desc = "Nothing to see here, folks, just an inconspicuous airlock. Now go away!"; name = "Inconspicuous Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/airlock
+23,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+25,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+26,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+27,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+28,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+29,16: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+30,16: /obj/machinery/atmospherics/components/unary/vent_scrubber/on{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,16: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+32,16: /obj/effect/decal/cleanable/dirt | /obj/machinery/computer/atmos_control/noreconnect{atmos_chambers = list("deepn2"="Nitrogen Supply"); dir = 8} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+4,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,15: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+15,15: /obj/machinery/sleeper{dir = 4} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/deepstorage/dorm
+16,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/white | /area/ruin/space/has_grav/deepstorage/dorm
+17,15: /obj/machinery/iv_drip | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /turf/open/floor/iron/white | /area/ruin/space/has_grav/deepstorage/dorm
+18,15: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/dorm
+19,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,15: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+21,15: /obj/machinery/light/small/directional/west | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/airlock
+22,15: /obj/machinery/light/small/directional/east | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/airlock
+23,15: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,15: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+26,15: /obj/machinery/light/small/directional/west | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+27,15: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+28,15: /obj/machinery/door/airlock/highsecurity{name = "RTG Observation"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+29,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+30,15: /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,15: /obj/machinery/atmospherics/components/trinary/filter/atmos/n2{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+32,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+9,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,14: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+13,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+14,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+15,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+16,14: /obj/machinery/door/airlock/medical/glass{name = "Pharmacy"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/structure/cable | /obj/machinery/door/firedoor | /turf/open/floor/iron/white | /area/ruin/space/has_grav/deepstorage/pharmacy
+17,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+18,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+19,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+21,14: /obj/machinery/door/airlock/highsecurity{desc = "Nothing to see here, folks, just an inconspicuous airlock. Now go away!"; name = "Inconspicuous Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/structure/fans/tiny | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/airlock
+22,14: /obj/machinery/door/airlock/highsecurity{desc = "Nothing to see here, folks, just an inconspicuous airlock. Now go away!"; name = "Inconspicuous Airlock"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/structure/fans/tiny | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/airlock
+23,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/airlock
+24,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+26,14: /obj/effect/spawner/structure/electrified_grille | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+27,14: /obj/effect/spawner/structure/electrified_grille | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+28,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+29,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible{dir = 5} | /obj/machinery/autolathe | /obj/structure/sign/warning/radiation/directional/west | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+30,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,14: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/visible{dir = 9} | /obj/structure/table | /obj/item/storage/toolbox/electrical{pixel_x = 4; pixel_y = 4} | /obj/item/storage/toolbox/electrical | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+32,14: /obj/structure/table | /obj/item/storage/toolbox/mechanical{pixel_x = 4; pixel_y = 4} | /obj/item/storage/toolbox/mechanical | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+3,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,13: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+13,13: /obj/machinery/chem_dispenser | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+14,13: /obj/machinery/chem_heater/withbuffer | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+15,13: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/secure_closet/chemical | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+16,13: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/structure/cable | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+17,13: /obj/machinery/firealarm/directional/north | /obj/effect/decal/cleanable/dirt | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+18,13: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+19,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,13: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+26,13: /obj/machinery/power/rtg/advanced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+27,13: /obj/machinery/power/rtg/advanced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+28,13: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+29,13: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+30,13: /obj/machinery/door/airlock/highsecurity{name = "Telecomms"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/power
+31,13: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+32,13: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+10,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,12: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+13,12: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/office/light | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+14,12: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+15,12: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+16,12: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/structure/cable | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+17,12: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/east | /obj/effect/mapping_helpers/apc/cell_10k | /obj/effect/mapping_helpers/apc/away_general_access | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+18,12: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+19,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,12: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+26,12: /obj/machinery/power/rtg/advanced | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+27,12: /obj/machinery/power/rtg/advanced | /obj/machinery/light/small/directional/south | /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+28,12: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+29,12: /obj/machinery/blackbox_recorder | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+30,12: /obj/machinery/light/small/directional/south | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+31,12: /obj/machinery/telecomms/relay/preset/telecomms | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+32,12: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+2,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,11: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+13,11: /obj/machinery/chem_master | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+14,11: /obj/structure/table/reinforced | /obj/item/reagent_containers/dropper{pixel_y = 4} | /obj/item/reagent_containers/dropper{pixel_y = 7} | /obj/item/reagent_containers/cup/beaker/large{pixel_y = -1} | /obj/item/reagent_containers/cup/beaker/large{pixel_x = -4; pixel_y = -1} | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+15,11: /obj/structure/table/reinforced | /obj/machinery/reagentgrinder | /obj/machinery/light/directional/south | /obj/item/reagent_containers/cup/beaker/large{pixel_x = -15; pixel_y = -1} | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+16,11: /obj/machinery/airalarm/directional/south | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/airalarm/away_general_access | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+17,11: /obj/item/reagent_containers/cup/beaker/large | /turf/open/floor/engine | /area/ruin/space/has_grav/deepstorage/pharmacy
+18,11: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+19,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,11: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,11: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+26,11: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+27,11: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+28,11: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+29,11: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+30,11: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+31,11: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+32,11: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+11,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,10: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+13,10: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+14,10: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+15,10: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+16,10: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+17,10: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+18,10: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/pharmacy
+19,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,10: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+23,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+25,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+26,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+27,9: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+25,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+26,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+27,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+28,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+30,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+32,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+1,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+4,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+1,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+12,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+32,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+1,4: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,4: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,4: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,4: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,4: /turf/closed/mineral/random/low_chance | /area/ruin/space
+1,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,3: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,2: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,2: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,2: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,2: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,2: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,2: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,1: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,1: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,1: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,1: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,1: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,1: /turf/closed/mineral/random/low_chance | /area/ruin/space
+
+[chunk 33 1 1]
+33,32: /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+34,32: /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+35,32: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+36,32: /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+37,32: /obj/machinery/power/apc/auto_name/directional/east | /obj/effect/mapping_helpers/apc/cell_5k | /obj/structure/cable | /obj/effect/mapping_helpers/apc/away_general_access | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+38,32: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+39,32: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,32: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,32: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,32: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,32: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,32: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,31: /obj/machinery/seed_extractor | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+34,31: /obj/machinery/biogenerator | /obj/item/reagent_containers/cup/beaker/large | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+35,31: /obj/machinery/hydroponics/constructable | /turf/open/floor/light | /area/ruin/space/has_grav/deepstorage/hydroponics
+36,31: /obj/machinery/hydroponics/constructable | /turf/open/floor/light | /area/ruin/space/has_grav/deepstorage/hydroponics
+37,31: /obj/machinery/hydroponics/constructable | /turf/open/floor/light | /area/ruin/space/has_grav/deepstorage/hydroponics
+38,31: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+39,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,31: /turf/open/misc/asteroid/airless | /area/ruin/space
+47,31: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+34,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+35,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+36,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+37,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+38,30: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+39,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,30: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+47,30: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,29: /obj/structure/table | /obj/item/storage/medkit/regular{pixel_x = 4; pixel_y = 4} | /obj/item/storage/medkit/regular | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+34,29: /obj/structure/table | /obj/item/storage/medkit/brute{pixel_x = 4; pixel_y = 4} | /obj/item/storage/medkit/brute | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+35,29: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+36,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,29: /turf/open/misc/asteroid/airless | /area/ruin/space
+46,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+47,29: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,28: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+34,28: /obj/structure/table | /obj/item/stack/sheet/iron/fifty{pixel_x = 2; pixel_y = 2} | /obj/item/stack/rods/fifty | /obj/item/stack/cable_coil | /obj/item/stack/cable_coil | /obj/machinery/firealarm/directional/east | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+35,28: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+36,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+41,28: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+47,28: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,27: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 9} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+34,27: /obj/structure/table | /obj/item/radio{pixel_x = -4} | /obj/item/radio | /obj/item/radio{pixel_x = 4} | /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/away_general_access | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+35,27: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+36,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,27: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+45,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,27: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,26: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+34,26: /obj/structure/table | /obj/item/storage/backpack/duffelbag/sec/surgery{pixel_y = 5} | /obj/machinery/power/apc/auto_name/directional/east | /obj/effect/mapping_helpers/apc/cell_5k | /obj/structure/cable | /obj/effect/mapping_helpers/apc/away_general_access | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+35,26: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+36,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,26: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,26: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,25: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 1} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+34,25: /obj/structure/table | /obj/structure/reagent_dispensers/wall/peppertank/directional/east | /obj/effect/spawner/random/exotic/tool | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+35,25: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+36,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+39,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+40,25: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,25: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,24: /obj/structure/table | /obj/item/clothing/gloves/combat{pixel_x = -3; pixel_y = 4} | /obj/item/clothing/gloves/combat{pixel_x = 3; pixel_y = -2} | /obj/item/clothing/mask/gas | /obj/item/clothing/mask/gas | /obj/item/clothing/mask/gas | /obj/machinery/light/directional/south | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+34,24: /obj/structure/table | /obj/item/storage/toolbox/drone | /obj/item/flashlight | /obj/item/flashlight | /obj/item/flashlight/flare | /obj/item/flashlight/flare | /obj/item/flashlight/flare | /obj/item/flashlight/flare{pixel_y = 6} | /obj/item/flashlight/flare{pixel_y = 6} | /obj/item/flashlight/flare{pixel_y = 6} | /turf/open/floor/iron/dark | /area/ruin/space/has_grav/deepstorage/armory
+35,24: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+36,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,24: /turf/open/misc/asteroid/airless | /area/ruin/space
+38,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,24: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,24: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,24: /turf/open/misc/asteroid/airless | /area/ruin/space
+47,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,24: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible{dir = 4} | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+34,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible{dir = 4} | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+35,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible{dir = 4} | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/armory
+36,23: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible{dir = 4} | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+37,23: /obj/machinery/atmospherics/components/unary/outlet_injector/on{dir = 8} | /obj/effect/turf_decal/sand/plating | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+38,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,23: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,23: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,23: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,23: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,23: /turf/open/misc/asteroid/airless | /area/ruin/space
+47,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,23: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,22: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+34,22: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+35,22: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+36,22: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+37,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,22: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,22: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,22: /turf/open/misc/asteroid/airless | /area/ruin/space
+47,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,22: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,21: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible{dir = 4} | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+34,21: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+35,21: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+36,21: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+37,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,21: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,21: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,21: /turf/open/misc/asteroid/airless | /area/ruin/space
+47,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,21: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,20: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+34,20: /obj/machinery/air_sensor{chamber_id = "deepo2"} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+35,20: /obj/machinery/atmospherics/miner/oxygen | /obj/machinery/light/small/directional/east | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+36,20: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+37,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,20: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,20: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,20: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,20: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,19: /obj/effect/spawner/structure/window/reinforced | /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible{dir = 4} | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+34,19: /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+35,19: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+36,19: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+37,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,19: /turf/open/misc/asteroid/airless | /area/ruin/space
+49,19: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,18: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+34,18: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+35,18: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+36,18: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+37,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,18: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,18: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,17: /obj/machinery/atmospherics/pipe/smart/manifold4w/pink/visible{dir = 4} | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+34,17: /obj/machinery/atmospherics/components/unary/vent_pump/siphon/monitored{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+35,17: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+36,17: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+37,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,17: /turf/closed/mineral/random/low_chance | /area/ruin/space
+45,17: /turf/open/misc/asteroid/airless | /area/ruin/space
+33,16: /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+34,16: /obj/machinery/air_sensor{chamber_id = "deepn2"} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+35,16: /obj/machinery/atmospherics/miner/nitrogen | /obj/machinery/light/small/directional/east | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+36,16: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+37,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,16: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,15: /obj/machinery/atmospherics/pipe/smart/manifold4w/green/visible{dir = 4} | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/power
+34,15: /obj/machinery/atmospherics/components/unary/outlet_injector/monitored{dir = 8} | /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+35,15: /turf/open/floor/plating/airless | /area/ruin/space/has_grav/deepstorage/power
+36,15: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+37,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,15: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+34,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+35,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+36,14: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+37,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,14: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,13: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/power
+34,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,13: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,13: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,12: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,12: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,11: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,10: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,9: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,8: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,8: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+34,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+35,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+36,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,7: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,7: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+34,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+35,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+36,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,6: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,6: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+36,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,5: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,5: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,4: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,4: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,4: /turf/closed/mineral/random/low_chance | /area/ruin/space
+45,4: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+45,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,3: /turf/closed/mineral/random/low_chance | /area/ruin/space
+
+[chunk 1 33 1]
+17,50: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,50: /turf/closed/mineral/random/low_chance | /area/ruin/space
+2,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,49: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,48: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,48: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,48: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,48: /turf/open/misc/asteroid/airless | /area/ruin/space
+30,48: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+1,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,47: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,47: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,47: /turf/open/misc/asteroid/airless | /area/ruin/space
+29,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,47: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,47: /turf/open/misc/asteroid/airless | /area/ruin/space
+32,47: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,46: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,46: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,46: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,46: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,46: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,46: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,46: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,46: /turf/open/misc/asteroid/airless | /area/ruin/space
+31,46: /turf/open/misc/asteroid/airless | /area/ruin/space
+32,46: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,45: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,45: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,45: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,45: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,45: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,45: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,45: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,45: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,44: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,44: /turf/open/misc/asteroid/airless | /area/ruin/space
+24,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,43: /turf/open/misc/asteroid/airless | /area/ruin/space
+14,43: /turf/open/misc/asteroid/airless | /area/ruin/space
+15,43: /turf/open/misc/asteroid/airless | /area/ruin/space
+16,43: /turf/open/misc/asteroid/airless | /area/ruin/space
+17,43: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,43: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,43: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,43: /turf/open/misc/asteroid/airless | /area/ruin/space
+21,43: /turf/open/misc/asteroid/airless | /area/ruin/space
+22,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,42: /turf/open/misc/asteroid/airless | /area/ruin/space
+18,42: /turf/open/misc/asteroid/airless | /area/ruin/space
+19,42: /turf/open/misc/asteroid/airless | /area/ruin/space
+20,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+8,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+9,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+23,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+24,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+25,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+26,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+27,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+28,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+29,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+30,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+31,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+32,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,40: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,40: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,40: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+23,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+24,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+25,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+26,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+27,40: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+28,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+29,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+30,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+31,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+32,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+6,39: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,39: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,39: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,39: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+23,39: /obj/structure/kitchenspike | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+24,39: /obj/structure/closet/secure_closet/freezer/meat/open | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+25,39: /obj/structure/closet/secure_closet/freezer/meat/open | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+26,39: /obj/structure/kitchenspike | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+27,39: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+28,39: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+29,39: /obj/machinery/conveyor{dir = 4; id = "bunkerrecycle"} | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+30,39: /obj/machinery/conveyor{dir = 4; id = "bunkerrecycle"} | /obj/machinery/light/small/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+31,39: /obj/machinery/recycler/deathtrap{dir = 8} | /obj/machinery/conveyor{dir = 4; id = "bunkerrecycle"} | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+32,39: /obj/machinery/conveyor{dir = 6; id = "bunkerrecycle"} | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+2,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,38: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,38: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,38: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,38: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+14,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+15,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+16,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+17,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+18,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+19,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+20,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+21,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,38: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+23,38: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /obj/machinery/light/directional/west | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+24,38: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 10} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+25,38: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 6} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+26,38: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 8} | /obj/effect/spawner/random/food_or_drink/keg | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+27,38: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+28,38: /obj/structure/table | /obj/item/storage/toolbox/emergency | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+29,38: /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+30,38: /obj/machinery/conveyor_switch{id = "bunkerrecycle"} | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+31,38: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/window/reinforced/spawner/directional/north | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+32,38: /obj/machinery/conveyor{id = "bunkerrecycle"} | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+7,37: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,37: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,37: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,37: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,37: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,37: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+17,37: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+18,37: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+19,37: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+20,37: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+21,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+22,37: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+23,37: /obj/machinery/processor{name = "processor"} | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+24,37: /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+25,37: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+26,37: /obj/machinery/gibber | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+27,37: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+28,37: /obj/structure/table | /obj/item/gps/spaceruin | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+29,37: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+30,37: /obj/structure/cable | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+31,37: /obj/machinery/power/apc/auto_name/directional/south | /obj/effect/mapping_helpers/apc/away_general_access | /obj/structure/cable | /obj/effect/mapping_helpers/apc/cell_5k | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+32,37: /obj/machinery/conveyor{dir = 10; id = "bunkerrecycle"} | /turf/open/floor/plating | /area/ruin/space/has_grav/deepstorage/crusher
+2,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,36: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,36: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,36: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+10,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,36: /obj/structure/closet/cardboard | /obj/item/stack/sheet/mineral/silver | /obj/item/stack/sheet/mineral/gold | /obj/item/stack/sheet/mineral/silver | /obj/item/stack/sheet/mineral/silver | /obj/item/stack/sheet/mineral/gold | /obj/item/stack/sheet/mineral/gold | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,36: /obj/structure/closet/cardboard | /obj/item/storage/box/monkeycubes | /obj/item/storage/box/monkeycubes | /obj/item/storage/box/monkeycubes | /obj/item/storage/toolbox/drone | /obj/item/storage/toolbox/drone | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,36: /obj/structure/closet/cardboard | /obj/item/stack/sheet/cardboard | /obj/item/stack/cable_coil | /obj/item/stack/sheet/mineral/wood | /obj/item/stack/sheet/mineral/wood | /obj/item/stack/package_wrap | /obj/effect/turf_decal/delivery | /obj/machinery/airalarm/directional/north | /obj/effect/decal/cleanable/dirt | /obj/effect/mapping_helpers/airalarm/away_general_access | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+17,36: /obj/structure/closet/cardboard | /obj/item/storage/box/mousetraps | /obj/item/storage/box/mousetraps | /obj/item/storage/box/drinkingglasses | /obj/item/storage/box/zipties | /obj/item/switchblade | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+18,36: /obj/structure/closet/cardboard | /obj/item/stack/sheet/iron/fifty{pixel_x = 2; pixel_y = 2} | /obj/item/stack/sheet/iron/fifty{pixel_x = 2; pixel_y = 2} | /obj/item/stack/sheet/iron/fifty{pixel_x = 2; pixel_y = 2} | /obj/item/stack/sheet/iron/fifty{pixel_x = 2; pixel_y = 2} | /obj/item/stack/rods/fifty | /obj/item/stack/rods/fifty | /obj/item/stack/rods/fifty | /obj/item/stack/rods/fifty | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+19,36: /obj/structure/closet/cardboard | /obj/item/stack/sheet/glass/fifty | /obj/item/stack/sheet/glass/fifty | /obj/item/stack/sheet/glass/fifty | /obj/item/stack/sheet/glass/fifty | /obj/item/stack/sheet/plasteel{amount = 10} | /obj/item/stack/sheet/plasteel{amount = 10} | /obj/item/stack/sheet/plasteel{amount = 10} | /obj/item/stack/sheet/plasteel{amount = 10} | /obj/item/clothing/shoes/combat | /obj/item/clothing/shoes/combat | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+20,36: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+21,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+22,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+23,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+24,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+25,36: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/door/airlock{name = "Freezer"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/freezer | /area/ruin/space/has_grav/deepstorage/kitchen
+26,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+27,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+28,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+29,36: /obj/machinery/door/airlock/highsecurity{name = "Recycling Room"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/crusher
+30,36: /obj/machinery/door/airlock/highsecurity{name = "Recycling Room"} | /obj/effect/mapping_helpers/airlock/access/all/away/general | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/crusher
+31,36: /obj/effect/baseturf_helper/asteroid/airless | /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+32,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+2,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+3,35: /turf/closed/mineral/random/low_chance | /area/ruin/space
+6,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+7,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,35: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,35: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,35: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,35: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,35: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,35: /obj/structure/closet/cardboard | /obj/item/flashlight/flare | /obj/item/flashlight/flare | /obj/item/flashlight/flare | /obj/item/flashlight/flare | /obj/item/flashlight/flare | /obj/item/flashlight/flare | /obj/item/flashlight | /obj/item/flashlight | /obj/item/flashlight | /obj/item/shovel | /obj/item/pickaxe/drill | /obj/item/pickaxe/drill | /obj/item/pickaxe/drill | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,35: /obj/structure/closet/cardboard | /obj/item/flashlight/lantern | /obj/item/flashlight/lantern | /obj/item/flashlight/lantern | /obj/item/tape/random | /obj/item/tape/random | /obj/item/tape/random | /obj/item/storage/box/rxglasses | /obj/item/extinguisher | /obj/item/extinguisher | /obj/item/clothing/glasses/night | /obj/item/clothing/glasses/night | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,35: /obj/structure/closet/cardboard | /obj/item/storage/box/syringes | /obj/item/storage/box/syringes | /obj/item/storage/box/beakers | /obj/item/storage/box/beakers | /obj/item/storage/box/matches | /obj/item/storage/box/bodybags | /obj/item/clothing/glasses/meson/engine | /obj/item/clothing/glasses/meson/engine | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+17,35: /obj/structure/closet/cardboard | /obj/item/knife/kitchen | /obj/item/knife/kitchen | /obj/item/cultivator | /obj/item/hatchet | /obj/item/kitchen/rollingpin | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+18,35: /obj/structure/closet/cardboard | /obj/item/defibrillator | /obj/item/storage/box/medipens | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+19,35: /obj/structure/closet/cardboard | /obj/effect/turf_decal/delivery | /obj/effect/decal/cleanable/dirt | /obj/effect/spawner/random/exotic/languagebook | /obj/effect/spawner/random/exotic/languagebook | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+20,35: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+21,35: /obj/structure/table | /obj/item/storage/box/cups | /obj/item/reagent_containers/cup/beaker | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+22,35: /obj/structure/table | /obj/item/reagent_containers/condiment/enzyme | /obj/item/reagent_containers/condiment/soysauce{pixel_x = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 6} | /obj/machinery/firealarm/directional/north | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+23,35: /obj/structure/table | /obj/machinery/reagentgrinder | /obj/machinery/airalarm/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/effect/mapping_helpers/airalarm/away_general_access | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+24,35: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 9} | /obj/machinery/oven/range | /obj/machinery/light/directional/north | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+25,35: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+26,35: /obj/structure/sink/kitchen/directional/south | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+27,35: /obj/structure/table | /obj/machinery/microwave | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+28,35: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+29,35: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,35: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,35: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+32,35: /obj/structure/table | /obj/item/storage/bag/plants/portaseeder | /obj/item/storage/bag/plants | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+2,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,34: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,34: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,34: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+12,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+13,34: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,34: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,34: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,34: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 10} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+17,34: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 6} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+18,34: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+19,34: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+20,34: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+21,34: /obj/structure/closet/secure_closet/freezer/kitchen/all_access | /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /obj/item/storage/box/drinkingglasses | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+22,34: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4{dir = 4} | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+23,34: /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+24,34: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+25,34: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+26,34: /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+27,34: /obj/structure/table | /obj/machinery/microwave | /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+28,34: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+29,34: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,34: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,34: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+32,34: /obj/structure/table | /obj/item/cultivator | /obj/item/hatchet | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+2,33: /turf/closed/mineral/random/low_chance | /area/ruin/space
+3,33: /turf/closed/mineral/random/low_chance | /area/ruin/space
+4,33: /turf/closed/mineral/random/low_chance | /area/ruin/space
+5,33: /turf/closed/mineral/random/low_chance | /area/ruin/space
+7,33: /turf/open/misc/asteroid/airless | /area/ruin/space
+8,33: /turf/open/misc/asteroid/airless | /area/ruin/space
+9,33: /turf/open/misc/asteroid/airless | /area/ruin/space
+10,33: /turf/closed/mineral/random/low_chance | /area/ruin/space
+11,33: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+12,33: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+13,33: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+14,33: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+15,33: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/storage
+16,33: /obj/structure/tank_dispenser/oxygen | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+17,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+18,33: /obj/structure/reagent_dispensers/fueltank | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+19,33: /obj/structure/reagent_dispensers/watertank/high | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/storage
+20,33: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+21,33: /obj/structure/closet/secure_closet/freezer/fridge/open | /obj/item/storage/box/ingredients/wildcard | /obj/item/storage/box/ingredients/wildcard | /obj/item/storage/box/ingredients/wildcard | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+22,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 5} | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+23,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 6} | /obj/structure/cable | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+24,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/structure/cable | /obj/machinery/vending/dinnerware | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+25,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 9} | /obj/structure/cable | /obj/structure/table | /obj/item/reagent_containers/condiment/saltshaker{pixel_x = 4; pixel_y = 4} | /obj/item/reagent_containers/condiment/peppermill | /obj/item/knife/kitchen | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+26,33: /obj/machinery/power/apc/auto_name/directional/south | /obj/effect/mapping_helpers/apc/away_general_access | /obj/structure/cable | /obj/effect/mapping_helpers/apc/cell_5k | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+27,33: /obj/machinery/griddle | /turf/open/floor/iron/cafeteria | /area/ruin/space/has_grav/deepstorage/kitchen
+28,33: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/kitchen
+29,33: /obj/machinery/firealarm/directional/west | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+30,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage
+31,33: /obj/machinery/door/airlock/public/glass{name = "Hydroponics"} | /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+32,33: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+
+[chunk 33 33 1]
+43,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,49: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+45,48: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,47: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,47: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,47: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+45,47: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,46: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,46: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,46: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,46: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,46: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,46: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,46: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,46: /turf/open/misc/asteroid/airless | /area/ruin/space
+46,46: /turf/open/misc/asteroid/airless | /area/ruin/space
+42,45: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,45: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,45: /turf/open/misc/asteroid/airless | /area/ruin/space
+45,45: /turf/open/misc/asteroid/airless | /area/ruin/space
+46,45: /turf/open/misc/asteroid/airless | /area/ruin/space
+35,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,44: /turf/open/misc/asteroid/airless | /area/ruin/space
+43,44: /turf/open/misc/asteroid/airless | /area/ruin/space
+44,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+45,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,44: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,43: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+49,42: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+34,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+45,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,41: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,40: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+34,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+45,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+47,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,40: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,39: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+34,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+47,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,39: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,38: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+34,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+46,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+47,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+48,38: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,37: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/crusher
+34,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+35,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+36,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+37,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+38,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+39,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+47,37: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+34,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+35,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+36,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+37,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+38,36: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+39,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,36: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,35: /obj/machinery/vending/hydronutrients | /obj/machinery/firealarm/directional/north | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+34,35: /obj/machinery/vending/hydroseeds{slogan_delay = 700} | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+35,35: /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/away_general_access | /obj/machinery/hydroponics/constructable | /turf/open/floor/light | /area/ruin/space/has_grav/deepstorage/hydroponics
+36,35: /obj/machinery/hydroponics/constructable | /turf/open/floor/light | /area/ruin/space/has_grav/deepstorage/hydroponics
+37,35: /obj/machinery/hydroponics/constructable | /turf/open/floor/light | /area/ruin/space/has_grav/deepstorage/hydroponics
+38,35: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+39,35: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,35: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,35: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,35: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,34: /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+34,34: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2 | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+35,34: /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+36,34: /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+37,34: /obj/structure/extinguisher_cabinet/directional/east | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+38,34: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+39,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,34: /turf/closed/mineral/random/low_chance | /area/ruin/space
+33,33: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+34,33: /obj/structure/sink/directional/west | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2{dir = 4} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+35,33: /obj/machinery/hydroponics/constructable | /turf/open/floor/light | /area/ruin/space/has_grav/deepstorage/hydroponics
+36,33: /obj/machinery/hydroponics/constructable | /turf/open/floor/light | /area/ruin/space/has_grav/deepstorage/hydroponics
+37,33: /obj/machinery/hydroponics/constructable | /turf/open/floor/light | /area/ruin/space/has_grav/deepstorage/hydroponics
+38,33: /turf/closed/wall/mineral/iron | /area/ruin/space/has_grav/deepstorage/hydroponics
+39,33: /turf/closed/mineral/random/low_chance | /area/ruin/space
+40,33: /turf/closed/mineral/random/low_chance | /area/ruin/space
+41,33: /turf/closed/mineral/random/low_chance | /area/ruin/space
+42,33: /turf/closed/mineral/random/low_chance | /area/ruin/space
+43,33: /turf/closed/mineral/random/low_chance | /area/ruin/space
+44,33: /turf/closed/mineral/random/low_chance | /area/ruin/space

@@ -12,6 +12,43 @@ The running record of the work: what was done in which wave, choices made by the
 
 None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md` section 4).
 
+## 2026-12-05 — D367: the off-station campaign, OS2 (the whiteship and its kin)
+
+- **Done**: `white_ship.dm`, `spaceship_navigation_beacon.dm`, `shuttle_remote.dm`, `special.dm` whole, `admin/fun_balloon.dm`
+  whole with the SentienceFunBalloon window, the Arena's portals, `load_new_z`. Maps converted (scratch folder, new files copied
+  only): the 11 white ships, the 5 ruin shuttles, the Scrapheap with its modules, the Arena with `templates/the_arena`, pod and
+  cramped; the emergency catalogue checked in (it was missing here). `DJstation.toml` and `emergency_scrapheap.toml` mounted.
+  Results in `offstation.md` section 4. The opus review found a slime crash in the luxury gate and the remote's dropped `.`
+  (fixed).
+- **Found**: OS1 broke four Meta core tests (z-level counts, ruin landmarks, mass drivers), and the cyborg mothership's dock
+  CRASHed at boot (its ruin shuttle was not converted); both fixed here. Run the Meta tests after any change to the level list.
+- **Tests**: the build is clean; the quick run passes; the Meta core tests named above and `OffstationShuttlesMetaTests` pass.
+  The Server Meta suite is NOT verified: its one full run had 50 failures, 26 of them OutOfMemory under a 16 GB cap with up
+  to 5 Meta worlds at once (a 12-level world is over 3 GB). One was real (`LavalandLevelTests` counted the cyborg mothership's
+  stackers, fixed). The rest is unchecked: `ShuttleDockCommandTests` (no emergency shuttle at line 21) and
+  `OutpostRoundTests` (the shuttle never docked) may be OOM fallout or real. The rerun was stopped; the owner set it aside.
+- **Test memory**: two uncapped runs froze the owner's machine. Every run is now capped at 12 GB, one test project at a time,
+  16 xUnit threads (`tools/test-quick.sh`, `docs/testing.md`); `MetaWorldGate` counts 5 GB a world (two at once under the cap).
+- **Branch**: the campaign's work is on the local branch `offstation-port` (OS0, OS1 and this package), not main.
+- **Paused** after this package at the owner's word. **Next: OS3** (the space ruins' code, first half per `offstation.md` section 3): start with the hollow window spawners and
+  the rusted reinforced wall (holes in 6 ruins), then `spaceruin_code/` by ruin; the caravan and cyborg mothership dockers are
+  inert on the new ruin shuttles.
+
+## 2026-12-04 — D367: the off-station campaign, OS1 (the space levels)
+
+- **Done**: tg's `SKIP_SPACE_LEVELS` block in SSmapping's Initialize (7 ruin levels, 1 empty, the wilderness branch; the
+  round-start away mission a guard), `space_transition.dm` whole (`setup_map_transitions` is called), the 86 space ruin maps
+  and the DJ station's modules converted (`maps/RandomRuins/SpaceRuins`, the Maps tool's `SpaceRuins` list; converted into a
+  scratch folder with `--allow-bad-paths` because `virtual_domains/meta_central.dmm` has an unknown path, then only the new
+  folder copied, so Meta's edited files stay). DV999 (no mirage border); DV635 is the ice moon's only. Results and the
+  measurement in `offstation.md` section 4: +1.15 GB of settled heap and +6 s of SSmapping's init for the 8 levels.
+- **Fixed on the way**: `FlightSeam.Advance` went on with a dropped body (a thrown player crossing a level edge flew on from the
+  new spot along the old arc, 134 tiles in a tick).
+- **Watch**: the memory. A space turf costs about 2.2 KB; the play server had OOM kills before. A diet for plain space turfs
+  is a separate task if the owner wants it; a map's json can also set `space_ruin_levels` lower (tg's runtimestation does).
+- **Next: OS2** (the whiteship and its kin). The census of the space ruins' inert types (99) is in `offstation.md`; the hollow
+  window spawners and the rusted reinforced wall leave holes in 6 ruins and are the first thing for OS3-OS4.
+
 ## 2026-12-04 — D367: the off-station campaign, plan and OS0
 
 - **Done**: the plan `docs/ai/specs/offstation.md` (OS0-OS6; a survey of CentCom, the space levels, the shuttles, Lavaland's

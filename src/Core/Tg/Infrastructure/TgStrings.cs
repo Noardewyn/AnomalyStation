@@ -135,6 +135,8 @@ public static class TgStrings
         "strings/modular_maps/safehouse.toml",
         // Lavaland's syndicate base's rooms (its modular map roots, lavalandruin_code/syndicate_base.dm:3)
         "strings/modular_maps/syndicatebase.toml",
+        // the DJ station space ruin's rooms and the Scrapheap Challenge emergency shuttle's pieces (their modular map roots)
+        "strings/modular_maps/DJstation.toml", "strings/modular_maps/emergency_scrapheap.toml",
         // the restaurant's robot customers: their kinds' name prefixes (food_and_drinks/restaurant/customers/_customer.dm:49, read at
         // SSrestaurant's init) and their voices (space_fauna/robot_customer.dm:47, through strings() from the config folder)
         "strings/names/american_prefix.txt", "strings/names/italian_prefix.txt", "strings/names/french_prefix.txt",

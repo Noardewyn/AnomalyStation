@@ -300,6 +300,10 @@ public sealed class FlightSeam
         for (int guard = 0; guard < 256 && body.Clock < until - Epsilon; guard++)
         {
             atom_movable am = body.Thing;
+            // the last event let the body go (tg put the thing elsewhere: a space level's edge, a teleport): its arc is no longer where
+            // the thing is; a throw still going on launches again from there on its next tick
+            if (!_bodies.TryGetValue(am.dm_id, out Body live) || !ReferenceEquals(live, body))
+                return;
             if (QDELETED(am) || am.loc is not turf here)
             {
                 Drop(body);

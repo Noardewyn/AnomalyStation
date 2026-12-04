@@ -1,0 +1,395 @@
+anomaly-map 1
+source _maps/shuttles/whiteship/whiteship_delta.dmm tg 1d99bd7f
+size 27 17 1
+chunk 32
+default /turf/template_noop | /area/template_noop
+
+[chunk 1 1 1]
+7,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+8,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+9,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+10,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+11,17: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/wood | /area/shuttle/abandoned/crew
+12,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+13,17: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/wood | /area/shuttle/abandoned/crew
+14,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+15,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+16,17: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/docking_port/mobile{callTime = 250; dir = 2; shuttle_id = "whiteship"; launch_status = 0; movement_force = list("KNOCKDOWN" = 0, "THROW" = 0); name = "NT Frigate"; port_direction = 8; preferred_direction = 4} | /turf/open/floor/plating | /area/shuttle/abandoned/crew
+17,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+18,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+19,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+20,17: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+21,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+22,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+23,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+24,17: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+25,17: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+26,17: /obj/machinery/porta_turret/centcom_shuttle/weak{dir = 4} | /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/bar
+2,16: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/engine
+3,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+4,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+5,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+6,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+7,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+8,16: /obj/machinery/shower/directional/south | /obj/item/soap | /obj/structure/curtain | /obj/machinery/light/small/empty/directional/south | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/freezer | /area/shuttle/abandoned/crew
+9,16: /obj/structure/toilet{pixel_y = 16} | /obj/structure/sink/directional/west | /obj/structure/mirror/directional/east | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/freezer | /area/shuttle/abandoned/crew
+10,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+11,16: /obj/machinery/light/small/empty/directional/north | /obj/effect/decal/cleanable/dirt | /obj/structure/bed{dir = 4} | /obj/item/bedsheet/centcom{dir = 4} | /obj/machinery/atmospherics/components/unary/vent_pump/on | /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/wood | /area/shuttle/abandoned/crew
+12,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+13,16: /obj/effect/decal/cleanable/dirt | /obj/structure/bed | /obj/item/bedsheet/centcom | /obj/machinery/light/small/directional/north | /obj/machinery/atmospherics/components/unary/vent_pump/on | /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/wood | /area/shuttle/abandoned/crew
+14,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+15,16: /obj/structure/closet/emcloset/anchored | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/abandoned/crew
+16,16: /obj/structure/sign/warning/vacuum/external/directional/east | /obj/machinery/light/small/empty/directional/east | /turf/open/floor/plating | /area/shuttle/abandoned/crew
+17,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+18,16: /obj/machinery/vending/boozeomat | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+19,16: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/stool/bar/directional/west | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+20,16: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/toy/cards/deck{pixel_x = 4; pixel_y = 12} | /obj/item/toy/cards/cardhand{initial_cards = list("2 of Diamonds","3 of Clubs"); pixel_x = -5} | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_x = 7; pixel_y = 4} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+21,16: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/stool/bar/directional/west | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+22,16: /obj/effect/decal/cleanable/dirt | /obj/machinery/firealarm/directional/north | /obj/structure/closet/crate/bin | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+23,16: /obj/effect/turf_decal/stripes/white/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+24,16: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot_white | /obj/structure/closet/crate | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = -3; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle/large | /obj/item/reagent_containers/cup/glass/waterbottle/large{pixel_x = 3; pixel_y = -3} | /obj/item/reagent_containers/cup/glass/waterbottle{pixel_x = -3; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/waterbottle | /obj/item/reagent_containers/cup/glass/waterbottle{pixel_x = 3; pixel_y = -3} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+25,16: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/cobweb/cobweb2 | /obj/effect/turf_decal/bot_white | /obj/structure/closet/crate | /obj/item/food/candy{pixel_x = -3; pixel_y = 1} | /obj/item/food/candy | /obj/item/food/candy{pixel_x = 3; pixel_y = -1} | /obj/item/food/cookie{pixel_x = -2; pixel_y = -2} | /obj/item/food/cookie{pixel_x = -5; pixel_y = -5} | /obj/item/food/chocolatebar | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+26,16: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+27,16: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/bar
+2,15: /obj/machinery/power/shuttle_engine/propulsion/left{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+3,15: /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/power/shuttle_engine/heater{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+4,15: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/reagent_dispensers/watertank | /obj/item/reagent_containers/cup/bucket | /obj/item/mop | /obj/item/storage/bag/trash{pixel_x = 6} | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,15: /obj/effect/decal/cleanable/dirt | /obj/structure/reagent_dispensers/fueltank | /obj/item/weldingtool/largetank | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+6,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+7,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+8,15: /obj/structure/sign/departments/restroom | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+9,15: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/airlock{name = "Restroom"} | /turf/open/floor/iron/freezer | /area/shuttle/abandoned/crew
+10,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+11,15: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/airlock{name = "Cabin 2"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /turf/open/floor/wood | /area/shuttle/abandoned/crew
+12,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+13,15: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/airlock{name = "Cabin 1"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /turf/open/floor/wood | /area/shuttle/abandoned/crew
+14,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+15,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+16,15: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+17,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+18,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+19,15: /obj/machinery/light/small/empty/directional/west | /obj/effect/decal/cleanable/dirt | /obj/machinery/power/apc/auto_name/directional/west | /obj/structure/spider/stickyweb | /obj/structure/cable | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+20,15: /obj/effect/decal/cleanable/dirt | /obj/structure/chair/stool/bar/directional/south | /obj/effect/decal/cleanable/blood/old | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+21,15: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/remains/human{desc = "They look like human remains, and have clearly been gnawed at."} | /obj/effect/decal/cleanable/blood/gibs/old | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+22,15: /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+23,15: /obj/machinery/light/small/empty/directional/east | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/white/line{dir = 5} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+24,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+25,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+26,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+27,15: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+2,14: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+3,14: /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/power/shuttle_engine/heater{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+4,14: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 6} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+6,14: /obj/machinery/door/airlock/engineering{name = "Engineering"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/engine
+7,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 1} | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+8,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 1} | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+9,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+10,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/south | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/firealarm/directional/south | /obj/structure/spider/stickyweb | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+11,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+12,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/power/apc/auto_name/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 1} | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+13,14: /obj/machinery/light/small/empty/directional/south | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/effect/turf_decal/tile/neutral{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+14,14: /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/machinery/door/airlock/external/glass/ruin{name = "E.V.A Access"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+15,14: /obj/effect/turf_decal/stripes/white/line{dir = 6} | /obj/machinery/light/small/empty/directional/north | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/dark{dir = 8} | /area/shuttle/abandoned/crew
+16,14: /obj/effect/turf_decal/stripes/white/line{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+17,14: /obj/effect/turf_decal/stripes/white/line{dir = 10} | /obj/machinery/light/small/empty/directional/north | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 1} | /obj/structure/cable | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+18,14: /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/door/airlock/external/glass/ruin{name = "E.V.A Access"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+19,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+20,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+21,14: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /obj/effect/decal/cleanable/blood/old | /mob/living/basic/spider/giant/hunter/scrawny | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+22,14: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+23,14: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/turf_decal/bot_white | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+24,14: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/frame/computer{anchored = 1; dir = 8} | /obj/item/shard | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+25,14: /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/girder/displaced | /obj/item/stack/sheet/mineral/titanium | /obj/item/stack/rods | /obj/item/stack/cable_coil/cut | /turf/open/floor/plating/airless | /area/shuttle/abandoned/bar
+26,14: /obj/structure/grille | /obj/item/stack/rods | /obj/item/shard | /turf/open/floor/plating/airless | /area/shuttle/abandoned/bar
+27,14: /obj/structure/girder | /obj/item/stack/sheet/iron | /turf/open/floor/plating/airless | /area/shuttle/abandoned/bar
+1,13: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/engine
+2,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+3,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+4,13: /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 8} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,13: /obj/machinery/light/small/empty/directional/east | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /obj/effect/decal/cleanable/blood/oil | /obj/structure/spider/stickyweb | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+6,13: /obj/structure/sign/departments/engineering | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+7,13: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/empty/directional/west | /obj/structure/spider/stickyweb | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/effect/turf_decal/tile/blue/half/contrasted | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+8,13: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/wardrobe/mixed | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 1} | /obj/item/storage/wallet/random | /obj/item/clothing/under/rank/centcom/official | /obj/item/clothing/under/rank/centcom/commander | /obj/effect/turf_decal/tile/blue/half/contrasted | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+9,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+10,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+11,13: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/public/glass{name = "Crew Quarters"} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+12,13: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/firedoor | /obj/machinery/door/airlock/public/glass{name = "Crew Quarters"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+13,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+14,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+15,13: /obj/effect/turf_decal/bot_white | /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/stack/sheet/glass/fifty{pixel_x = -2; pixel_y = 2} | /obj/item/stack/rods/fifty | /obj/item/wrench | /obj/structure/spider/stickyweb | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+16,13: /obj/effect/turf_decal/delivery/white | /obj/effect/decal/cleanable/dirt | /obj/machinery/suit_storage_unit/standard_unit | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+17,13: /obj/effect/turf_decal/bot_white | /obj/effect/decal/cleanable/dirt | /obj/structure/rack | /obj/item/storage/toolbox/mechanical | /obj/item/clothing/head/utility/welding{pixel_x = -3; pixel_y = 5} | /obj/machinery/airalarm/directional/south | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+18,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+19,13: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/west | /obj/structure/chair | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+20,13: /obj/effect/decal/cleanable/dirt | /obj/structure/chair | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+21,13: /obj/effect/decal/cleanable/dirt | /obj/structure/chair | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+22,13: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+23,13: /obj/machinery/light/small/empty/directional/east | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/white/line{dir = 6} | /obj/structure/spider/stickyweb | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+24,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+25,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+26,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+27,13: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+1,12: /obj/machinery/power/shuttle_engine/propulsion/left{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+2,12: /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/power/shuttle_engine/heater{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+3,12: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/portables_connector/visible | /obj/machinery/portable_atmospherics/canister/oxygen | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+4,12: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,12: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/storage/toolbox/mechanical{pixel_y = 4} | /obj/item/flashlight{pixel_x = 3; pixel_y = 3} | /obj/item/clothing/head/utility/welding{pixel_x = -2; pixel_y = 1} | /obj/machinery/firealarm/directional/east | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+6,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+7,12: /obj/machinery/door/airlock/command{name = "Bridge"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+8,12: /obj/structure/sign/poster/official/nanotrasen_logo | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+9,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+10,12: /obj/machinery/vending/cigarette | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+11,12: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue{dir = 8} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+12,12: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+13,12: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/firecloset{anchored = 1} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+14,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+15,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+16,12: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+17,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+18,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+19,12: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/machinery/microwave | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+20,12: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/plate{pixel_x = 12} | /obj/item/kitchen/fork{pixel_x = 12; pixel_y = 3} | /obj/item/storage/box/donkpockets{pixel_x = -8; pixel_y = 4} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+21,12: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/storage/fancy/donut_box | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+22,12: /obj/machinery/airalarm/directional/south | /obj/effect/mapping_helpers/airalarm/all_access | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/secure_closet/freezer{locked = 0; name = "fridge"} | /obj/item/food/sausage | /obj/item/reagent_containers/cup/glass/bottle/beer{pixel_x = -3; pixel_y = 3} | /obj/item/reagent_containers/cup/glass/bottle/beer | /obj/item/food/sandwich | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+23,12: /obj/effect/turf_decal/stripes/white/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+24,12: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot_white | /obj/machinery/space_heater | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+25,12: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot_white | /obj/structure/rack | /obj/item/crowbar | /obj/item/wrench | /obj/item/multitool | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+26,12: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+27,12: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/bar
+1,11: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+2,11: /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/power/shuttle_engine/heater{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+3,11: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/meter | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 8} | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+4,11: /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+6,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+7,11: /obj/machinery/turretid{lethal = 1; locked = 0; pixel_x = -28; req_access = null} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+8,11: /obj/structure/table | /obj/item/folder/blue{pixel_x = 6; pixel_y = 5} | /obj/item/pen{pixel_x = 5; pixel_y = 3} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/recharger | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+9,11: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_bridge"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+10,11: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_bridge"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+11,11: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue{dir = 8} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+12,11: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/light/small/empty/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+13,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+14,11: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/crew
+18,11: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/bar
+19,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+20,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron | /area/shuttle/abandoned/bar
+21,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+22,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+23,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+24,11: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bar
+25,11: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bar
+26,11: /obj/machinery/porta_turret/centcom_shuttle/weak{dir = 4} | /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/bar
+1,10: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/engine
+2,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+3,10: /obj/machinery/light/small/empty/directional/south | /obj/effect/turf_decal/stripes/corner{dir = 1} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/tank/air{dir = 1} | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+4,10: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,10: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+6,10: /obj/structure/table | /obj/item/paper_bin{pixel_x = -4} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/cobweb | /obj/machinery/firealarm/directional/west | /obj/item/stack/spacecash/c200{pixel_x = 7; pixel_y = 4} | /obj/item/pen{pixel_x = -4} | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+7,10: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+8,10: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+9,10: /obj/structure/frame/computer{anchored = 1; dir = 8} | /obj/item/shard | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 1} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+10,10: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_bridge"} | /turf/open/floor/iron | /area/shuttle/abandoned/bridge
+11,10: /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/blue{dir = 8} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+12,10: /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+13,10: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+2,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+3,9: /obj/structure/sign/warning/electric_shock | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+4,9: /obj/machinery/door/airlock/engineering{name = "Engineering"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+6,9: /obj/structure/table | /obj/item/storage/photo_album{pixel_y = 12} | /obj/item/camera | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/west | /obj/machinery/power/apc/auto_name/directional/west | /obj/structure/cable | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+7,9: /obj/effect/decal/cleanable/dirt | /obj/item/gun/energy/laser/retro | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 8} | /obj/structure/cable | /mob/living/basic/spider/giant/tarantula/scrawny | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+8,9: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/old | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+9,9: /obj/machinery/computer/shuttle/white_ship/bridge{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+10,9: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_bridge"} | /turf/open/floor/iron | /area/shuttle/abandoned/bridge
+11,9: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 4} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+12,9: /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+13,9: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+1,8: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/engine
+2,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+3,8: /obj/machinery/light/small/empty/directional/north | /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/power/smes/ship | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+4,8: /obj/effect/decal/cleanable/dirt | /obj/machinery/power/apc/auto_name/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,8: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+6,8: /obj/structure/table | /obj/item/radio/off{pixel_x = 6; pixel_y = 14} | /obj/item/megaphone | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+7,8: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/remains/human{desc = "They look like human remains, and have clearly been gnawed at."} | /obj/effect/decal/cleanable/blood/gibs/old | /obj/item/clothing/head/hats/centhat{desc = "There's a gouge through the top where something has clawed clean through it. Whoever was wearing it probably doesn't need a hat any more."; name = "\improper damaged CentCom hat"; pixel_x = 2; pixel_y = 2} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+8,8: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/old | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/blue | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+9,8: /obj/machinery/computer/camera_advanced/shuttle_docker/whiteship{dir = 8; x_offset = -2; y_offset = -8} | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue/anticorner/contrasted{dir = 8} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+10,8: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_bridge"} | /turf/open/floor/iron | /area/shuttle/abandoned/bridge
+11,8: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+12,8: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+13,8: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+1,7: /obj/machinery/power/shuttle_engine/propulsion/left{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+2,7: /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/power/shuttle_engine/heater{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+3,7: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/power/terminal{dir = 1} | /obj/machinery/power/port_gen/pacman{anchored = 1} | /obj/item/wrench | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+4,7: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+6,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+7,7: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/machinery/button/door/directional/west{id = "whiteship_windows"; name = "Windows Blast Door Control"; pixel_y = -6} | /obj/machinery/button/door/directional/west{id = "whiteship_bridge"; name = "Bridge Blast Door Control"; pixel_y = 6} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+8,7: /obj/structure/table | /obj/item/phone{pixel_x = -3; pixel_y = 3} | /obj/item/cigbutt/cigarbutt{pixel_x = 5; pixel_y = -1} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 4} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+9,7: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_bridge"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+10,7: /obj/machinery/door/firedoor | /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_bridge"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+11,7: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+12,7: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/firealarm/directional/east | /obj/structure/spider/stickyweb | /obj/machinery/light/small/empty/directional/east | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+13,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+14,7: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/crew
+18,7: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/cargo
+19,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+20,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+21,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+22,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+23,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+24,7: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+25,7: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+26,7: /obj/machinery/porta_turret/centcom_shuttle/weak{dir = 4} | /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/cargo
+1,6: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+2,6: /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/power/shuttle_engine/heater{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+3,6: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/space_heater | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+4,6: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/blood/oil | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,6: /obj/effect/decal/cleanable/dirt | /obj/machinery/firealarm/directional/east | /obj/structure/table | /obj/machinery/cell_charger | /obj/item/stack/cable_coil | /obj/item/stock_parts/power_store/cell/high | /obj/item/multitool{pixel_y = -13} | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+6,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+7,6: /obj/machinery/door/airlock/command{name = "Bridge"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron/dark | /area/shuttle/abandoned/bridge
+8,6: /obj/structure/sign/poster/official/nanotrasen_logo | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+9,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/bridge
+10,6: /obj/machinery/vending/coffee | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+11,6: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/blue{dir = 1} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+12,6: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/effect/turf_decal/tile/blue{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/crew
+13,6: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/emcloset/anchored | /turf/open/floor/iron/dark | /area/shuttle/abandoned/crew
+14,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/crew
+15,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+16,6: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/medbay
+17,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+18,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+19,6: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/screwdriver{pixel_y = 15} | /obj/machinery/cell_charger | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/abandoned/cargo
+20,6: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/box/white/corners{dir = 1} | /obj/structure/closet/crate | /obj/item/grenade/chem_grenade/metalfoam | /obj/item/assembly/relic | /obj/item/t_scanner | /obj/effect/spawner/random/maintenance/three | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+21,6: /obj/effect/decal/cleanable/dirt | /obj/structure/closet | /obj/item/storage/toolbox/emergency | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+22,6: /obj/item/storage/toolbox/emergency | /obj/item/storage/toolbox/emergency | /obj/item/flashlight/flare{pixel_x = 3; pixel_y = 3} | /obj/item/flashlight/flare{pixel_x = -6; pixel_y = -2} | /obj/item/crowbar | /obj/item/wrench | /obj/effect/spawner/random/maintenance | /obj/item/extinguisher | /obj/item/extinguisher | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /obj/effect/turf_decal/box/white/corners{dir = 4} | /obj/structure/closet/crate/internals | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+23,6: /obj/effect/turf_decal/stripes/white/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+24,6: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot_white | /obj/structure/spider/stickyweb | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+25,6: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot_white | /obj/structure/closet/crate/secure/weapon | /obj/item/gun/energy/laser/retro | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+26,6: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+27,6: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/cargo
+1,5: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/engine
+2,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+3,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+4,5: /obj/effect/turf_decal/stripes/corner{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/west | /obj/effect/mapping_helpers/airalarm/all_access | /obj/structure/spider/stickyweb | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 8} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,5: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+6,5: /obj/structure/sign/departments/engineering | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+7,5: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/empty/directional/west | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/shuttle/abandoned/medbay
+8,5: /obj/effect/decal/cleanable/dirt | /obj/structure/rack | /obj/item/defibrillator | /obj/machinery/atmospherics/components/unary/vent_pump/on | /obj/effect/turf_decal/tile/blue/half/contrasted{dir = 1} | /turf/open/floor/iron | /area/shuttle/abandoned/medbay
+9,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+10,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+11,5: /obj/machinery/door/airlock/medical/glass{name = "Medbay"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/door/firedoor | /turf/open/floor/iron | /area/shuttle/abandoned/medbay
+12,5: /obj/machinery/door/airlock/medical/glass{name = "Medbay"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/door/firedoor | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/medbay
+13,5: /obj/structure/sign/departments/medbay/alt | /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+14,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+15,5: /obj/effect/turf_decal/bot_white | /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/stack/sheet/iron/fifty | /obj/item/storage/toolbox/electrical{pixel_x = -3; pixel_y = 8} | /obj/item/stock_parts/power_store/cell/high{pixel_x = 3; pixel_y = -1} | /obj/effect/decal/cleanable/cobweb | /turf/open/floor/iron/dark | /area/shuttle/abandoned/medbay
+16,5: /obj/effect/turf_decal/delivery/white | /obj/effect/decal/cleanable/dirt | /obj/machinery/suit_storage_unit/standard_unit | /turf/open/floor/iron/dark | /area/shuttle/abandoned/medbay
+17,5: /obj/effect/turf_decal/bot_white | /obj/effect/decal/cleanable/dirt | /obj/structure/rack | /obj/item/storage/belt/utility | /obj/item/radio/off{pixel_x = -3; pixel_y = 3} | /obj/item/radio/off | /obj/machinery/airalarm/directional/north | /obj/effect/mapping_helpers/airalarm/all_access | /obj/machinery/atmospherics/components/unary/vent_pump/on | /turf/open/floor/iron/dark | /area/shuttle/abandoned/medbay
+18,5: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/cargo
+19,5: /obj/machinery/light/small/empty/directional/west | /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/structure/sign/departments/cargo/directional/west | /turf/open/floor/iron | /area/shuttle/abandoned/cargo
+20,5: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/box/white/corners{dir = 8} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+21,5: /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+22,5: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/box/white/corners | /obj/structure/closet/crate/preopen | /obj/effect/spawner/random/maintenance/three | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+23,5: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/stripes/white/line{dir = 5} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+24,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+25,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+26,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+27,5: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+2,4: /obj/machinery/power/shuttle_engine/propulsion/left{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+3,4: /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/power/shuttle_engine/heater{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+4,4: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 5} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,4: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+6,4: /obj/machinery/door/airlock/engineering{name = "Engineering"} | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/engine
+7,4: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/medbay
+8,4: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/medbay
+9,4: /obj/effect/decal/cleanable/dirt | /obj/machinery/door/airlock/medical{name = "Medbay Storage"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/medbay
+10,4: /obj/machinery/light/small/empty/directional/north | /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/machinery/firealarm/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/white/side{dir = 9} | /area/shuttle/abandoned/medbay
+11,4: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 1} | /obj/structure/cable | /turf/open/floor/iron/white/side{dir = 1} | /area/shuttle/abandoned/medbay
+12,4: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron/white/side{dir = 1} | /area/shuttle/abandoned/medbay
+13,4: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/north | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/white/side{dir = 5} | /area/shuttle/abandoned/medbay
+14,4: /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 4} | /obj/machinery/door/airlock/external/glass/ruin{name = "E.V.A Access"} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/medbay
+15,4: /obj/effect/turf_decal/stripes/white/line{dir = 5} | /obj/machinery/light/small/empty/directional/south | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/dark | /area/shuttle/abandoned/medbay
+16,4: /obj/effect/turf_decal/stripes/white/line | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron/dark | /area/shuttle/abandoned/medbay
+17,4: /obj/effect/turf_decal/stripes/white/line{dir = 9} | /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/directional/south | /obj/structure/spider/stickyweb | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden | /obj/structure/cable | /turf/open/floor/iron/dark | /area/shuttle/abandoned/medbay
+18,4: /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/machinery/door/airlock/external/glass/ruin{name = "E.V.A Access"} | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/cargo
+19,4: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/cargo
+20,4: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden{dir = 4} | /turf/open/floor/iron | /area/shuttle/abandoned/cargo
+21,4: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 8} | /obj/effect/decal/cleanable/dirt | /mob/living/basic/spider/giant/nurse/scrawny | /turf/open/floor/iron | /area/shuttle/abandoned/cargo
+22,4: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/abandoned/cargo
+23,4: /obj/structure/chair/comfy/shuttle{dir = 4} | /obj/effect/turf_decal/bot_white | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+24,4: /obj/structure/window/reinforced/spawner/directional/east | /obj/structure/frame/computer{anchored = 1; dir = 8} | /obj/item/shard | /obj/effect/turf_decal/bot_white | /obj/item/stack/rods | /obj/item/stack/cable_coil/cut | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+25,4: /obj/structure/window/reinforced/spawner/directional/west | /obj/structure/girder/reinforced | /obj/item/stack/sheet/iron | /turf/open/floor/plating/airless | /area/shuttle/abandoned/cargo
+26,4: /obj/structure/grille | /obj/item/stack/sheet/mineral/titanium | /turf/open/floor/plating/airless | /area/shuttle/abandoned/cargo
+27,4: /obj/structure/grille/broken | /obj/item/stack/rods{amount = 3} | /obj/item/shard | /obj/item/stack/cable_coil/cut | /turf/open/floor/plating/airless | /area/shuttle/abandoned/cargo
+2,3: /obj/machinery/power/shuttle_engine/propulsion/right{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+3,3: /obj/structure/window/reinforced/spawner/directional/east | /obj/machinery/power/shuttle_engine/heater{dir = 8} | /turf/open/floor/plating/airless | /area/shuttle/abandoned/engine
+4,3: /obj/effect/turf_decal/stripes/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate | /obj/item/stack/sheet/iron/twenty | /obj/item/stack/sheet/glass{amount = 10} | /obj/item/storage/box/lights/bulbs | /obj/item/stack/sheet/mineral/plasma{amount = 10} | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+5,3: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate | /obj/item/shovel | /obj/item/pickaxe | /obj/item/storage/box/lights/mixed | /obj/item/mining_scanner | /turf/open/floor/plating | /area/shuttle/abandoned/engine
+6,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+7,3: /obj/effect/decal/cleanable/dirt | /obj/machinery/vending/medical{req_access = null} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white/side | /area/shuttle/abandoned/medbay
+8,3: /obj/effect/decal/cleanable/dirt | /obj/machinery/light/small/empty/directional/east | /obj/machinery/airalarm/directional/east | /obj/effect/mapping_helpers/airalarm/all_access | /obj/structure/spider/stickyweb | /turf/open/floor/iron/white/side | /area/shuttle/abandoned/medbay
+9,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+10,3: /obj/structure/table/optable | /obj/item/storage/medkit/regular | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /turf/open/floor/iron/white/side{dir = 8} | /area/shuttle/abandoned/medbay
+11,3: /obj/effect/decal/cleanable/dirt | /obj/machinery/atmospherics/components/unary/vent_pump/on{dir = 1} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/abandoned/medbay
+12,3: /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /mob/living/basic/spider/giant/hunter/scrawny | /turf/open/floor/iron | /area/shuttle/abandoned/medbay
+13,3: /obj/machinery/sleeper{dir = 8} | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white/side{dir = 4} | /area/shuttle/abandoned/medbay
+14,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+15,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+16,3: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/dark | /area/shuttle/abandoned/medbay
+17,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+18,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+19,3: /obj/machinery/light/small/empty/directional/west | /obj/effect/decal/cleanable/dirt | /obj/machinery/power/apc/auto_name/directional/west | /obj/structure/cable | /turf/open/floor/iron | /area/shuttle/abandoned/cargo
+20,3: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/box/white/corners{dir = 1} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+21,3: /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+22,3: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/box/white/corners{dir = 4} | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+23,3: /obj/machinery/light/small/empty/directional/east | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/stripes/white/line{dir = 6} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+24,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+25,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+26,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+27,3: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+2,2: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/engine
+3,2: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+4,2: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+5,2: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+6,2: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/engine
+7,2: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+8,2: /obj/effect/decal/cleanable/dirt | /obj/structure/table | /obj/item/reagent_containers/cup/bottle/epinephrine{pixel_x = 6} | /obj/item/reagent_containers/cup/bottle/multiver{pixel_x = -3} | /obj/item/reagent_containers/syringe | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/shuttle/abandoned/medbay
+9,2: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+10,2: /obj/structure/table | /obj/effect/spawner/surgery_tray/full{pixel_y = 4} | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/machinery/airalarm/directional/south | /obj/effect/mapping_helpers/airalarm/all_access | /turf/open/floor/iron/white | /area/shuttle/abandoned/medbay
+11,2: /obj/structure/table | /obj/item/clothing/gloves/latex | /obj/item/clothing/mask/surgical | /obj/item/clothing/suit/apron/surgical | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/shuttle/abandoned/medbay
+12,2: /obj/machinery/iv_drip | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot | /obj/machinery/power/apc/auto_name/directional/south | /obj/structure/spider/stickyweb | /obj/structure/cable | /turf/open/floor/iron/white | /area/shuttle/abandoned/medbay
+13,2: /obj/structure/closet/crate/freezer | /obj/item/reagent_containers/blood{pixel_x = -3; pixel_y = -3} | /obj/item/reagent_containers/blood/o_minus | /obj/item/reagent_containers/blood/random | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron/white | /area/shuttle/abandoned/medbay
+14,2: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+15,2: /obj/structure/closet/emcloset/anchored | /turf/open/floor/plating | /area/shuttle/abandoned/medbay
+16,2: /obj/structure/sign/warning/vacuum/external/directional/east | /obj/machinery/light/small/empty/directional/east | /obj/effect/decal/cleanable/dirt | /turf/open/floor/plating | /area/shuttle/abandoned/medbay
+17,2: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+18,2: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/structure/frame/computer{anchored = 1; dir = 4} | /obj/item/shard | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+19,2: /obj/effect/decal/cleanable/dirt | /obj/structure/chair{dir = 8} | /obj/structure/spider/stickyweb | /obj/effect/decal/cleanable/dirt | /turf/open/floor/iron | /area/shuttle/abandoned/cargo
+20,2: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/box/white/corners{dir = 8} | /obj/structure/spider/stickyweb | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+21,2: /obj/effect/decal/cleanable/dirt | /obj/structure/closet/crate/preopen | /obj/effect/spawner/random/maintenance/three | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+22,2: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/box/white/corners | /obj/structure/closet/crate/medical | /obj/item/emergency_bed{pixel_y = 4} | /obj/item/healthanalyzer | /obj/machinery/firealarm/directional/south | /obj/effect/turf_decal/tile/neutral/fourcorners | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+23,2: /obj/effect/turf_decal/stripes/white/line{dir = 8} | /obj/effect/decal/cleanable/dirt | /obj/structure/spider/stickyweb | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+24,2: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot_white | /obj/structure/reagent_dispensers/watertank | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+25,2: /obj/effect/decal/cleanable/dirt | /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/bot_white | /obj/structure/reagent_dispensers/fueltank | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+26,2: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+27,2: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/cargo
+7,1: /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/medbay
+8,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+9,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+10,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+11,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron/white | /area/shuttle/abandoned/medbay
+12,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+13,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron/white | /area/shuttle/abandoned/medbay
+14,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+15,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+16,1: /obj/machinery/door/airlock/external/ruin | /obj/effect/mapping_helpers/airlock/cyclelink_helper{dir = 1} | /turf/open/floor/plating | /area/shuttle/abandoned/medbay
+17,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/medbay
+18,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+19,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+20,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+21,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+22,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+23,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+24,1: /obj/effect/spawner/structure/window/reinforced/shuttle | /obj/machinery/door/poddoor/shutters{id = "whiteship_windows"} | /turf/open/floor/iron/dark | /area/shuttle/abandoned/cargo
+25,1: /turf/closed/wall/mineral/titanium/nodiagonal | /area/shuttle/abandoned/cargo
+26,1: /obj/machinery/porta_turret/centcom_shuttle/weak{dir = 4} | /turf/closed/wall/mineral/titanium | /area/shuttle/abandoned/cargo

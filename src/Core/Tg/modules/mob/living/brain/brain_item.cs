@@ -864,7 +864,7 @@ public partial class obj_item_organ_brain : obj_item_organ
         {
             obj_item_organ_eyes eyes = owner.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
             if (Dm.truthy(eyes?.blink_animation))
-                eyes.animate_eyelids(owner as mob_living_carbon_human);
+                eyes.animate_eyelids(owner);
         }
         if (Dm.num(damage) >= 60 && prev_damage < 60)
             await owner.add_mood_event("brain_damage", typeof(datum_mood_event_brain_damage));

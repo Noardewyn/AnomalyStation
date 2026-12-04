@@ -163,8 +163,8 @@ public partial class mob : atom_movable
             Dm.Deferred("code/modules/mob/login.dm:129", "Login: client.set_stat_panel() (the stat panel, M10+)");
 
             //Update the chat panel's job/character info for conditional highlights.
-            // tg: :132  client.tgui_panel?.send_player_info()
-            Dm.Deferred("code/modules/mob/login.dm:132", "Login: client.tgui_panel?.send_player_info() (the tgui chat panel, M10+)");
+            // tg: :132  client.tgui_panel?.send_player_info() (the panel's proc is the client's, modules/tgui_panel/tgui_panel.cs)
+            client.send_player_info();
         }
 
         log_message(Dm.text("Client [] has taken ownership of mob []([])", key_name(this), this, this.type), LOG_OWNERSHIP);

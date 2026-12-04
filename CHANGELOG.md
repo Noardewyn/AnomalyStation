@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.21.0-pre-alpha] - 2026-12-04
+
+### Protocol
+
+- Network protocol 105: clients and servers older than 1.21.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - Admins: View Variables shows any object's variables in its own window and edits, marks, tags and deletes it, as in tg.
@@ -14,9 +20,11 @@ client's top-right corner, in its window title and in the first line of the serv
 - Admins: View Variables' header links rename, rotate, hurt and tweak; View Tags lists tagged objects in its own window.
 - Admins: ASay, DSay, DeAdmin and `readmin`, Set Admin Notice, Stop All Playing Sounds and Reload Admins, as in tg.
 - Admins: tg's Admin Verb Panel lists the ported admin verbs by category and runs them; `admin-verb` runs any of them from the console.
+- Settings > Chat: tg's text highlighting, plus your name and job highlighted automatically.
 
 ### Changed
 
+- Settings > Interface: the chat has its own background opacity, down to none; typing in the say bar shows the chat in its window's place.
 - Speech to text uses NVIDIA Parakeet for 24 languages: far more accurate and faster; Whisper stays for the other seven.
 - The chat translator uses Tencent's Hy-MT3, made for translation: lines go straight between 31 languages and SS13 slang is understood.
 

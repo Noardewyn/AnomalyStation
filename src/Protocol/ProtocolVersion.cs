@@ -237,7 +237,9 @@ public static class ProtocolVersion
     /// Version 104 (DV498; docs/ai/specs/protocol.md section 108): a resource holds up to 8192 bytes (<see cref="Limits.MaxResourceBytes"/>,
     /// 512 before), so an icon recipe as long as a hung wanted poster's (its paper, the record's photo and the header's letters blended
     /// into one icon, as tg does) travels whole.
-    public const ushort Current = 104;
+    /// Version 105 (chat.md section 7.3; docs/ai/specs/protocol.md section 109; MessagesV105.cs): the PlayerInfo message (id 38), tg's chat panel
+    /// "player/set": the own job title, the character's name and the saved characters' names, for the client's text highlights.
+    public const ushort Current = 105;
 
     /// <summary>The length of <see cref="Magic"/>.</summary>
     public const int MagicLength = 4;

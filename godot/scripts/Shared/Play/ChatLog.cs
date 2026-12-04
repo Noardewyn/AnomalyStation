@@ -52,6 +52,9 @@ public sealed class ChatEntry
     /// <summary>How many times the line came (tg's <c>times</c>: the badge "xN" from 2 on).</summary>
     public int Times { get; set; } = 1;
 
+    /// <summary>chat.md 7.3: what the text highlights found in the line (tg's highlight pass), or null.</summary>
+    public ChatHighlight Highlight { get; set; }
+
     /// <summary>When it came, in seconds.</summary>
     public double CreatedAt { get; init; }
 }
@@ -219,6 +222,20 @@ public sealed class ChatLog
         entry.Spans = spans is { Count: > 0 } ? spans : null;
         entry.Links = links is { Count: > 0 } ? links : null;
         MarkDirty(_visible.IndexOf(entry));
+    }
+
+    /// <summary>
+    /// chat.md 7.3, tg's "Apply now" (rebuildChat): the kept lines are highlighted again by <paramref name="highlight"/>, newest first, for at most
+    /// <paramref name="budget"/> (the older ones keep what they had, so the chat never freezes), and the window draws them afresh. Returns how many were.
+    /// </summary>
+    public int Rehighlight(Func<ChatEntry, ChatHighlight> highlight, TimeSpan budget)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        int done = 0;
+        for (int i = _messages.Count - 1; i >= 0 && clock.Elapsed < budget; i--, done++)
+            _messages[i].Highlight = highlight(_messages[i]);
+        Changed();
+        return done;
     }
 
     // tg: chat/renderer.tsx getCombinableMessage

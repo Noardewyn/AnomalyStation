@@ -157,6 +157,9 @@ public interface IWorldFeed
     /// <summary>Protocol version 84 (gaps E2a): the weather of the own mob's level the server last sent, null before the first.</summary>
     WeatherMessage Weather => null;
 
+    /// <summary>Protocol version 105 (chat.md 7.3): tg's chat panel "player/set" the server last sent (the job, the character, the saved characters), null before the first.</summary>
+    PlayerInfoMessage PlayerInfo => null;
+
     /// <summary>Protocol version 70 (D320): what the held tool would build (the ghost on the aimed tile), <see cref="BuildPreviewMessage.None"/> for nothing.</summary>
     BuildPreviewMessage BuildPreview => BuildPreviewMessage.None;
 

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Anomaly.Client.Shared;
 using Anomaly.Protocol;
 
@@ -129,6 +131,55 @@ public class ChatPlaceTests
 
     [Fact]
     public void TheRestShareIsAboutAThird() => Assert.InRange(UiTokens.ChatRestAlpha, 0.3f, 0.4f);
+
+    [Theory]
+    [InlineData(0.5f, UiTokens.ChatRestAlpha, true)] // at rest: outlined, as before
+    [InlineData(0.5f, 1f, false)] // typing over a backing: plain, as before
+    [InlineData(1f, 1f, false)]
+    [InlineData(0f, 1f, true)] // chat.md 7.1: no backing at all, so the text keeps its outline even while typing
+    [InlineData(0f, UiTokens.ChatRestAlpha, true)]
+    public void TheTextKeepsItsOutlineWhenThereIsNoBacking(float opacity, float backing, bool outlined)
+        => Assert.Equal(outlined, ChatPlace.TextOutlined(opacity, backing));
+
+    [Theory]
+    [MemberData(nameof(Screens))]
+    public void TheLinesWhileTypingStandWhereTheRoundsWindowDoesWithNothingSaved(int width, int height, float scale)
+    {
+        // chat.md 7.2: the window's default place and size, at the window's scale
+        var metrics = new HudMetrics(width, height, scale);
+        Assert.Equal(ChatPlace.RoundDefault(metrics, WindowScale(height)), ChatPlace.Mini(metrics, WindowScale(height), null, null));
+    }
+
+    [Fact]
+    public void TheLinesWhileTypingTakeTheRoundsSavedPlaceAndSize()
+    {
+        var metrics = new HudMetrics(1920, 1080, 1f);
+        // the player's own place and size (the size at scale 1, drawn at the window's scale)
+        Assert.Equal(new HudRect(960, 540, 800, 480), ChatPlace.Mini(metrics, 1.6f, (0.5f, 0.5f), (500f, 300f)));
+        // a place alone keeps the default size, a size alone the default place
+        HudRect fallback = ChatPlace.RoundDefault(metrics, 1.6f);
+        Assert.Equal(new HudRect(192, 108, fallback.Width, fallback.Height), ChatPlace.Mini(metrics, 1.6f, (0.1f, 0.1f), null));
+        Assert.Equal(new HudRect(fallback.Left, Math.Clamp(fallback.Top, 0, 1080 - 400), 640, 400), ChatPlace.Mini(metrics, 1.6f, null, (400f, 250f)));
+        // a saved size under the window's least size is the least size, as the window takes it
+        Assert.Equal(new HudRect(0, 0, ChatPlace.MinWidth, ChatPlace.MinHeight), ChatPlace.Mini(metrics, 1f, (0f, 0f), (100f, 50f)));
+        // kept on the screen
+        Assert.Equal(new HudRect(1120, 600, 800, 480), ChatPlace.Mini(metrics, 1.6f, (0.9f, 0.9f), (500f, 300f)));
+    }
+
+    [Fact]
+    public void AsManyWholeMessagesAsFitAreShownNewestLast()
+    {
+        // messages at tops 0, 20, 60 and 80 in a text 100 high
+        float[] tops = { 0, 20, 60, 80 };
+        Assert.Equal(0, ChatPlace.FirstFitting(tops, 100, 100)); // all fit exactly
+        Assert.Equal(0, ChatPlace.FirstFitting(tops, 100, 500));
+        Assert.Equal(1, ChatPlace.FirstFitting(tops, 100, 99)); // the oldest is a pixel too tall: it goes whole, not cut
+        Assert.Equal(1, ChatPlace.FirstFitting(tops, 100, 80));
+        Assert.Equal(2, ChatPlace.FirstFitting(tops, 100, 79)); // the 40-high second message does not fit any more
+        Assert.Equal(3, ChatPlace.FirstFitting(tops, 100, 20));
+        Assert.Equal(3, ChatPlace.FirstFitting(tops, 100, 5)); // the newest alone, even when it is taller than the room
+        Assert.Equal(0, ChatPlace.FirstFitting(Array.Empty<float>(), 0, 100));
+    }
 
     [Fact]
     public void TheRoundsRowsAreHiddenAtRestAndShownByAChatKeyUntilSentCancelledOrLeft()
@@ -266,5 +317,31 @@ public class ChatPlaceTests
             Assert.Equal(before, bottom);
         // the lobby has no bottom row: the lines stay where they were
         Assert.Equal(before, ChatPlace.LinesBottom(metrics, lines, bottomRow: false));
+    }
+
+    // chat.md 7.2: the say bar's lines are drawn afresh each time they show, so a page emptied or changed while they were hidden shows as it is now
+    [Fact]
+    public void TheSayBarsLinesNeverKeepWhatAnEmptiedPageNoLongerHas()
+    {
+        var log = new ChatLog();
+        log.Add(ChatLog.TypeLocalChat, "<span class='game say'>Bob says, \"hi\"</span>", 1);
+        log.Add(ChatLog.TypeLocalChat, "<span class='game say'>Bob says, \"bye\"</span>", 2);
+        var drawn = log.Visible.Select(e => (e, e.Plain, e.Times, e.Highlight)).ToList();
+        Assert.True(ChatPlace.MiniUpToDate(true, drawn, log.Visible, 0)); // shown and unchanged: no redraw
+        Assert.False(ChatPlace.MiniUpToDate(false, drawn, log.Visible, 0)); // shown again after being hidden: drawn afresh
+
+        // hidden, then the window switched to an empty tab: the next showing draws the empty page, not the old lines
+        var none = new List<(ChatEntry, string, int, ChatHighlight)>();
+        log.ChangePage(log.Pages.First(p => p.Name == "Dead"));
+        Assert.Empty(log.Visible);
+        Assert.False(ChatPlace.MiniUpToDate(false, none, log.Visible, 0));
+        Assert.True(ChatPlace.MiniUpToDate(true, none, log.Visible, 0)); // once drawn (empty), nothing more to do
+
+        // a line highlighted again ("Apply now") is drawn again
+        log.ChangePage(log.Pages[0]);
+        drawn = log.Visible.Select(e => (e, e.Plain, e.Times, e.Highlight)).ToList();
+        log.Visible[1].Highlight = new ChatHighlight { Marks = new[] { new HighlightMark(0, 3, 0xFFDD44FF) } };
+        Assert.False(ChatPlace.MiniUpToDate(true, drawn, log.Visible, 0));
+        Assert.False(ChatPlace.MiniUpToDate(true, drawn.Take(1).ToList(), log.Visible, 0)); // a new line came
     }
 }

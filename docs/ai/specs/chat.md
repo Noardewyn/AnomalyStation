@@ -67,3 +67,72 @@ In tg, players message each other in character with the PDA's messenger (NtOS, `
 ## 6. Voice and text-to-speech
 
 Not in M9 (D254): added later.
+
+## 7. Chat options for first person (asked for by the contributor, 2026-12-03)
+
+One pull request, apart from the interaction wheel's. The contributor's words: the chat "normally takes up the entire
+of one side of the screen" in SS13 and SS14, which "feels weird in first person if it blocks out part of the vision".
+
+### 7.1 Chat background opacity
+
+- A slider of its own in Settings > Interface, "Chat background opacity", 0 to 100 % in steps of 5, saved as
+  `chat_opacity`. Today the chat takes "Windows and chat opacity" (`window_opacity`, D290), shared with tgui windows;
+  from now on that slider is "Windows opacity" and sets the tgui windows alone.
+- With no `chat_opacity` line in the options file it takes the file's `window_opacity`, so nobody's chat changes until
+  the slider is moved.
+- It sets the chat window's backing where `window_opacity` set it before (the frame, the log's backing, the title bar,
+  the buttons); the resting and typing strengths keep their ratio (`ChatPlace.BackingAlpha`: a third at rest, whole
+  while typing or hovered under Tab). At 0 % the window has no backing at all; its text keeps the dark outline.
+- The window keeps the place and size the player drags it to (already so: `window.chat_round`,
+  `window_size.chat_round`); the default place and size do not change.
+
+### 7.2 The chat lines while typing in the say bar
+
+(Settled after screenshots of today's behaviour; see 7.4.)
+
+- While the say bar (T, tg's tgui-say) is open, the chat's recent lines are shown in the chat window's own place and
+  size (its saved geometry, or its default), as many lines as fit, newest at the bottom, in the window's log font and
+  size, with the window's backing at the chat background opacity, and without the window's title bar, tabs, buttons,
+  scroll bar or input. Lines do not fade while the say bar is open.
+- When the say bar closes, the lines go back to what they do today.
+
+### 7.3 Text highlighting (tg's, with an automatic name and job entry)
+
+- tg's chat panel's Text Highlighting is ported (`tgui/packages/tgui-panel/settings/TextHighlight.tsx`,
+  `types.ts`, `use-highlights.ts`, `chat/renderer`): any number of highlight settings, each with its words
+  (comma-separated; `/.../` is a regular expression), its colour, and tg's options: enabled, highlight the whole
+  message, match whole words, match case, play a sound (tg's highlight sounds, its volume), limited to jobs (tg's
+  `jobFilter`) and to characters (tg's `characterFilter`). The renderer's rules come with it: radio channel labels are
+  not highlighted; the player's own action ("You put on your helmet.") is highlighted but plays no sound, as tg's
+  `isSelfActionMessage` does (corrected after the build: tg silences these, it does not skip them); tg's warning after
+  many settings.
+- The settings live where tg puts them, the chat panel's settings; the chat window has no settings view, so they are
+  Settings > Chat ("Text highlights", then "Name and job"), and are saved in the client's options (`highlight.*`
+  lines, at most 32 settings).
+- The server sends tg's `player/set` (`code/modules/tgui_panel/tgui_panel.dm:215` `send_player_info`: the job title,
+  the character name, the saved character names) where tg does (`mob/login.dm:132`, `mind/_mind.dm:500`,
+  `tgui_panel.dm:89`), as a new message of the protocol (a protocol change: the protocol and game versions are raised
+  with `tools/release.sh`, docs/versioning.md).
+- Beyond tg (Starlight's "Name & Job"): an automatic entry, on by default and turned off by its own checkbox, holding
+  the character's name and its parts (split on spaces, a single comma or hyphens; parts under 2 letters, digits and
+  stopwords left out) and words for the job (a table of tg's jobs, e.g. Captain: Captain, "Cap", Bridge, Command),
+  matched only inside what is said, not the speaker's own name at the line's start; its colour is a setting
+  (default `#17FFC1`). The entry is shown read-only under the settings so the player sees what it holds.
+- Highlights apply to the chat window's log and to the chat lines over the view.
+
+### 7.4 Proof
+
+- Unit tests for the matching (words, regex, whole word, case, whole message, job and character filters, the
+  automatic entry's name splitting and job words, markup safety: a highlight never breaks the message's markup), the
+  options' save and load (with the `window_opacity` fallback), and the mini chat's placement.
+- A gameplay test that the server sends the player info on login and on a job change.
+- Screenshots: the chat at 0 %, 50 % and 100 %; the mini chat while typing; highlighted lines.
+
+### 7.5 The owner's decision (D365)
+
+- D290 changes: the chat's backing no longer follows `window_opacity`; it has its own `chat_opacity` (0 to 100 %, in
+  Settings > Interface, starting at the player's `window_opacity`), and the windows' slider is now "Windows opacity".
+- D252 changes: while the say bar is open, the chat window's log stands in the window's place and does not fade; the
+  fading lines are unchanged otherwise.
+- A protocol change: version 105's PlayerInfo (protocol.md section 109), tg's `send_player_info`; a release follows.
+- The automatic "Name and job" highlight is beyond tg (Starlight's), on by default (DV914).

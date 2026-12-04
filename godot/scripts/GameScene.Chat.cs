@@ -51,6 +51,31 @@ public partial class GameScene
         _chatWindow.LinkClicked += href => _session?.Topic(href);
         _chatWindow.CloseRequested += () => _chatWindow.Close();
         _chatWindow.MicHeld += MicButton; // D309
+        _miniChat = new MiniChat();
+        ui.AddChild(_miniChat);
+        if (_sayWindow != null)
+            ui.MoveChild(_miniChat, _sayWindow.GetIndex()); // under the say bar, should the player have moved one over the other
+    }
+
+    // chat.md 7.2: while the say bar is open (the chat window is closed then), the chat's recent lines stand in the round's chat window's place and size
+    private MiniChat _miniChat;
+
+    private bool MiniChatShown => SayOpen && !ChatWindowOpen;
+
+    private void UpdateMiniChat(float scale)
+    {
+        if (_miniChat == null)
+            return;
+        if (!MiniChatShown)
+        {
+            if (_miniChat.Visible)
+                _miniChat.Close();
+            return;
+        }
+        Vector2 screen = GetViewport().GetVisibleRect().Size;
+        (float, float)? share = SavedShare(ChatRoundName) is Vector2 at ? (at.X, at.Y) : null;
+        (float, float)? size = _options.WindowSizes.TryGetValue(ChatRoundName, out (int Width, int Height) s) ? (s.Width, s.Height) : null;
+        _miniChat.Show(_chatLog, ChatPlace.Mini(_options.HudMetricsAt(screen.X, screen.Y), Math.Max(0.5f, scale), share, size), scale, _options.ChatOpacity);
     }
 
     // M10x slice A (D281): in tg's lobby the chat is on screen as in the round (tg's chat panel): the chat lines, the say window and the
@@ -75,7 +100,7 @@ public partial class GameScene
         bool typing = ChatTyping;
         if (lobby)
         {
-            foreach (Control node in new Control[] { _chatLines, _sayWindow, _chatWindow })
+            foreach (Control node in new Control[] { _chatLines, _miniChat, _sayWindow, _chatWindow })
             {
                 if (node != null)
                     _chatOverLobby[node] = node.GetIndex(); // all before any moves: Release puts them back in this order

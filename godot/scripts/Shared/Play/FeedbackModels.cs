@@ -6,8 +6,8 @@ namespace Anomaly.Client.Shared;
 // Owner: M4a P7 (client interaction). Engine-free: no Godot API here (it is compiled into tests/Anomaly.Server.Tests too).
 // docs/ai/specs/interaction.md 9, D128: the feedback until M9: tg's chat lines, balloon alerts, the progress bar.
 
-/// <summary>One line of chat as drawn: the plain text, how opaque it is now, (protocol version 24, D154) its links, or null, and (M9) its runs in tg's chat styles, or null for the plain chat colour.</summary>
-public readonly record struct ChatLine(string Text, float Alpha, IReadOnlyList<ChatLink> Links = null, IReadOnlyList<ChatSpan> Spans = null, ChatBox? Box = null)
+/// <summary>One line of chat as drawn: the plain text, how opaque it is now, (protocol version 24, D154) its links, or null, (M9) its runs in tg's chat styles, or null for the plain chat colour, and (chat.md 7.3) its whole-line highlight's colour, 0 for none.</summary>
+public readonly record struct ChatLine(string Text, float Alpha, IReadOnlyList<ChatLink> Links = null, IReadOnlyList<ChatSpan> Spans = null, ChatBox? Box = null, uint Highlight = 0)
 {
     /// <summary>The style of the character at <paramref name="index"/> (tg's chat colour where no span says otherwise).</summary>
     public ChatStyle StyleAt(int index)
@@ -50,18 +50,19 @@ public sealed class ChatFeed
         internal IReadOnlyList<ChatLink> Links;
         internal IReadOnlyList<ChatSpan> Spans;
         internal ChatBox? Box;
+        internal uint Highlight; // chat.md 7.3: the whole-line highlight's colour, 0 for none
     }
 
     private readonly List<Line> _lines = new();
 
     /// <summary>Adds a line (the HTML made plain; an empty one is dropped) with its links and styles (<see cref="HtmlText.ToPlain(string, List{ChatLink}, List{ChatSpan})"/>), if any;
-    /// D184: tg's boxed message (<paramref name="box"/>) is kept whole and drawn in its box.</summary>
-    public Line Add(string plain, double now, IReadOnlyList<ChatLink> links = null, IReadOnlyList<ChatSpan> spans = null, ChatBox? box = null)
+    /// D184: tg's boxed message (<paramref name="box"/>) is kept whole and drawn in its box; chat.md 7.3: <paramref name="highlight"/>'s marks are drawn over its styles.</summary>
+    public Line Add(string plain, double now, IReadOnlyList<ChatLink> links = null, IReadOnlyList<ChatSpan> spans = null, ChatBox? box = null, ChatHighlight highlight = null)
     {
         if (string.IsNullOrWhiteSpace(plain))
             return null;
         var line = new Line { At = now, Box = box };
-        Fill(line, plain, links, spans);
+        Fill(line, plain, links, spans, highlight);
         _lines.Add(line);
         while (_lines.Count > Capacity)
             _lines.RemoveAt(0);
@@ -69,14 +70,17 @@ public sealed class ChatFeed
     }
 
     /// <summary>D319: a line's text changes (its translation came), its time kept; nothing when it is gone.</summary>
-    public void Retext(Line line, string plain, IReadOnlyList<ChatLink> links, IReadOnlyList<ChatSpan> spans)
+    public void Retext(Line line, string plain, IReadOnlyList<ChatLink> links, IReadOnlyList<ChatSpan> spans, ChatHighlight highlight = null)
     {
         if (line != null && _lines.Contains(line))
-            Fill(line, plain, links, spans);
+            Fill(line, plain, links, spans, highlight);
     }
 
-    private static void Fill(Line line, string plain, IReadOnlyList<ChatLink> links, IReadOnlyList<ChatSpan> spans)
+    private static void Fill(Line line, string plain, IReadOnlyList<ChatLink> links, IReadOnlyList<ChatSpan> spans, ChatHighlight highlight)
     {
+        line.Highlight = highlight?.Whole ?? 0;
+        if (highlight != null)
+            spans = ChatHighlighter.Apply(spans, plain.Length, highlight);
         int keep = line.Box != null ? int.MaxValue : MaxChars;
         if (line.Box == null && links != null && links.Count > 0)
             keep = Math.Min(MaxLinkedChars, Math.Max(MaxChars, links.Max(l => l.Start + l.Length)));
@@ -97,7 +101,7 @@ public sealed class ChatFeed
             double age = now - line.At;
             if (age >= StaySeconds + FadeSeconds)
                 continue;
-            shown.Add(new ChatLine(line.Text, age <= StaySeconds ? 1f : (float)(1.0 - (age - StaySeconds) / FadeSeconds), line.Links, line.Spans, line.Box));
+            shown.Add(new ChatLine(line.Text, age <= StaySeconds ? 1f : (float)(1.0 - (age - StaySeconds) / FadeSeconds), line.Links, line.Spans, line.Box, line.Highlight));
         }
         return shown;
     }

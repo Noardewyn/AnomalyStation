@@ -73,10 +73,12 @@ public partial class GuidebookWindow : PanelContainer
     }
 
     /// <param name="settings">The Settings window's rows, for the Settings page (read when the guidebook loads and when that page opens).</param>
-    public void Bind(PlayOptions options, WindowChrome chrome, Func<List<GuidebookSetting>> settings)
+    /// <param name="save">Saves the options file (the text size, the place the window was left at and the bookmarks are kept there).</param>
+    public void Bind(PlayOptions options, WindowChrome chrome, Func<List<GuidebookSetting>> settings, Action save)
     {
         _options = options;
         _settings = settings;
+        _save = save;
         Name = "Guidebook";
         Visible = false;
         chrome.MinSize = new Vector2(640, 400);
@@ -93,6 +95,8 @@ public partial class GuidebookWindow : PanelContainer
         barRow.AddChild(_crumbs);
         _back = SmallButton("← Back", GoBack);
         barRow.AddChild(_back);
+        _forward = SmallButton("Forward →", GoForward);
+        barRow.AddChild(_forward);
         _searchButton = SmallButton("Search  Ctrl K", () => OpenPalette(""));
         barRow.AddChild(_searchButton);
         column.AddChild(_bar);
@@ -119,20 +123,24 @@ public partial class GuidebookWindow : PanelContainer
             middle.AddThemeConstantOverride(side, px);
         var page = new VBoxContainer();
         middle.AddChild(page);
-        _pageTitle = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        page.AddChild(BuildFindBar());
+        var header = new HBoxContainer();
+        _pageTitle = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = SizeFlags.ExpandFill };
         _pageTitle.AddThemeFontOverride("font", MenuStyle.TitleFont);
         _pageTitle.AddThemeFontSizeOverride("font_size", 30);
-        page.AddChild(_pageTitle);
+        header.AddChild(_pageTitle);
+        header.AddChild(BuildStar());
+        page.AddChild(header);
         _meta = new Label();
         _meta.AddThemeFontOverride("font", ThemeDB.FallbackFont);
         _meta.AddThemeFontSizeOverride("font_size", 13);
         page.AddChild(_meta);
         _body = new RichTextLabel
         {
-            BbcodeEnabled = true, ScrollActive = true, SizeFlagsVertical = SizeFlags.ExpandFill, SelectionEnabled = true, FocusMode = FocusModeEnum.None,
+            BbcodeEnabled = true, ScrollActive = true, SizeFlagsVertical = SizeFlags.ExpandFill, SelectionEnabled = true, FocusMode = FocusModeEnum.None, MetaUnderlined = false,
             TextureFilter = TextureFilterEnum.Nearest, // the wiki's pixel art stays sharp; every picture is drawn at its own size (LoadImages)
         };
-        _body.MetaClicked += meta => Follow(meta.AsString());
+        _body.MetaClicked += meta => OnMeta(meta.AsString());
         page.AddChild(_body);
         main.AddChild(middle);
 
@@ -154,10 +162,12 @@ public partial class GuidebookWindow : PanelContainer
         column.AddChild(_footPanel);
 
         BuildPalette();
+        BuildPictureView();
         ApplyTheme();
         Vector2 screen = GetViewportRect().Size;
         var size = new Vector2(Mathf.Min(1280, screen.X * 0.9f), Mathf.Min(820, screen.Y * 0.88f));
         chrome.Place(((screen - size) / 2f).Floor(), size);
+        ShotSetup();
     }
 
     public void Open()
@@ -172,7 +182,9 @@ public partial class GuidebookWindow : PanelContainer
     public void Close()
     {
         ClosePalette();
+        ClosePicture();
         _requests.Cancel();
+        SaveLastPlace();
         Visible = false;
     }
 
@@ -194,6 +206,7 @@ public partial class GuidebookWindow : PanelContainer
     public override void _Process(double delta)
     {
         StepSearch();
+        StepReading();
         StepDownload();
         if (_wiki.Loading is not { IsCompleted: true })
             return;
@@ -225,8 +238,12 @@ public partial class GuidebookWindow : PanelContainer
         (_controlsPage, _settingsPage) = (Own(GuidebookGenerated.ControlsTitle), Own(GuidebookGenerated.SettingsTitle));
         BuildTree();
         UpdateWikiPanel();
-        int again = open == null ? -1 : _nav.FindPage(open);
+        // a reload keeps the page; the first load opens the page the window was last left at, at the line it was left at
+        int again = _nav.FindPage(open ?? _options.Guidebook.LastPage);
+        if (open == null && again >= 0)
+            _restoreLine = _options.Guidebook.LastLine;
         Navigate(() => _nav.Open(again >= 0 ? again : FirstPage()));
+        ShotLoaded();
         if (_overlay.Visible)
             RequestSearch(true); // a search typed while the index was being built
     }
@@ -245,6 +262,7 @@ public partial class GuidebookWindow : PanelContainer
         _tree.Clear();
         _treeItems.Clear();
         TreeItem root = _tree.CreateItem();
+        AddBookmarks(root);
         foreach (string group in _data.Index.Groups)
         {
             var pages = Enumerable.Range(0, _data.Pages.Count).Where(i => _data.Index.Pages[i].Group == group).ToList();
@@ -308,6 +326,8 @@ public partial class GuidebookWindow : PanelContainer
 
     private void GoBack() => Navigate(() => _nav.Back());
 
+    private void GoForward() => Navigate(() => _nav.Forward());
+
     private void Follow(string meta) => Navigate(() => _nav.Follow(meta));
 
     private GuidebookPage PageAt(int page) => page == _controlsPage ? GuidebookGenerated.Controls(_options.Bindings, _options.ControlPreset)
@@ -325,13 +345,12 @@ public partial class GuidebookWindow : PanelContainer
         _crumbs.Text = info.Group + "  ›  " + info.Title;
         _foot.Text = page.Foot ?? "";
         _back.Disabled = !_nav.CanGoBack;
+        _forward.Disabled = !_nav.CanGoForward;
+        UpdateStar();
         HighlightInTree();
 
         string accent = _look.Accent.ToHtml(false);
         LoadImages(page);
-        _body.Clear();
-        _body.ScrollToLine(0);
-        _sectionParagraphs.Clear();
         foreach (Node child in _toc.GetChildren())
         {
             _toc.RemoveChild(child);
@@ -343,6 +362,65 @@ public partial class GuidebookWindow : PanelContainer
         tocTitle.AddThemeColorOverride("font_color", _look.Dim);
         _toc.AddChild(tocTitle);
         bool any = false;
+        // the page as blocks: each section's heading, then its text, each made once here (the find bar marks them, RenderBody draws them)
+        _shown = page;
+        _blocks.Clear();
+        for (int s = 0; s < page.Sections.Count; s++)
+        {
+            GuidebookSection section = page.Sections[s];
+            _blocks.Add(GuidebookData.Escape(section.Heading ?? ""));
+            _blocks.Add(GuidebookImages.Clickable(Colorize(FitImages(GuidebookTables.Compact(section.Text)), accent)));
+            if (string.IsNullOrEmpty(section.Heading))
+                continue;
+            any = true;
+            int at = s;
+            var entry = new Button { Text = section.Heading, Flat = true, Alignment = HorizontalAlignment.Left, FocusMode = FocusModeEnum.None, ClipText = true, TooltipText = section.Heading };
+            entry.AddThemeFontOverride("font", ThemeDB.FallbackFont);
+            entry.AddThemeFontSizeOverride("font_size", 13);
+            entry.AddThemeColorOverride("font_color", _look.Dim);
+            entry.AddThemeColorOverride("font_hover_color", _look.Ink);
+            entry.AddThemeConstantOverride("h_separation", 0);
+            foreach (string state in new[] { "normal", "hover", "pressed", "focus" })
+                entry.AddThemeStyleboxOverride(state, new StyleBoxFlat { BgColor = Colors.Transparent, ContentMarginLeft = Math.Max(0, section.Level - 2) * 12, ContentMarginTop = 2, ContentMarginBottom = 2 });
+            entry.Pressed += () => ScrollToSection(at);
+            _toc.AddChild(entry);
+        }
+        _tocPanel.Visible = any;
+        int target = _nav.Section;
+        _find = new GuidebookFind(_blocks);
+        if (FindOpen)
+            _find.Search(_findBox.Text, 2 * target); // the bar stays open: the query again, from the section shown
+        (_queryChanged, _findDue) = (false, 0);
+        UpdateFindCount();
+        RenderBody();
+        _body.ScrollToLine(0);
+        string loose = _nav.LooseAnchor;
+        int restore = _restoreLine;
+        _restoreLine = -1;
+        Callable.From(() => // once the text is laid out
+        {
+            if (restore >= 0)
+                _body.ScrollToParagraph(Math.Min(restore, Math.Max(0, _body.GetParagraphCount() - 1)));
+            else if (_find.Current >= 0)
+                ScrollToMatch(_find.Matches[_find.Current]);
+            else if (loose != null && _find.FindAnchor(loose) is GuidebookFindMatch row)
+                ScrollToMatch(row); // a link to a table row's or a list item's anchor: where its words are
+            else
+                ScrollToSection(target);
+        }).CallDeferred();
+    }
+
+    // The page's blocks into the label: a blank line above each heading (not right under a heading with no text of its own), the heading in
+    // the title font, then the text; the find bar's matches marked. Records where each section and block starts.
+    private void RenderBody()
+    {
+        GuidebookPage page = _shown;
+        _body.Clear();
+        _sectionParagraphs.Clear();
+        _blockParagraphs.Clear();
+        const string background = "ffe58a", current = "ff9632", ink = "101010"; // pale yellow, the current one orange: dark text reads on both in every theme
+        _marked = _find != null && _find.Matches.Count > 0;
+        string Block(int b) => _marked ? _find.Marked(b, background, current, ink) : _blocks[b];
         for (int s = 0; s < page.Sections.Count; s++)
         {
             GuidebookSection section = page.Sections[s];
@@ -350,37 +428,25 @@ public partial class GuidebookWindow : PanelContainer
                 _body.Newline();
             bool heading = !string.IsNullOrEmpty(section.Heading);
             if (heading && s > 0 && !string.IsNullOrWhiteSpace(page.Sections[s - 1].Text))
-                _body.Newline(); // a blank line above a heading (not right under a heading with no text of its own)
-            _sectionParagraphs.Add(Math.Max(0, _body.GetParagraphCount() - 1));
+                _body.Newline();
+            int at = Math.Max(0, _body.GetParagraphCount() - 1);
+            _sectionParagraphs.Add(at);
+            _blockParagraphs.Add(at);
             if (heading)
             {
                 int size = section.Level <= 2 ? 24 : section.Level == 3 ? 20 : 17;
-                _body.PushFont(MenuStyle.TitleFont, size);
+                _body.PushFont(MenuStyle.TitleFont, _options.Guidebook.Scaled(size));
                 _body.PushColor(section.Level <= 2 ? _look.Ink : _look.Ink.Lerp(_look.Dim, 0.25f));
-                _body.AddText(section.Heading);
+                _body.AppendText(Block(2 * s));
                 _body.Pop();
                 _body.Pop();
                 _body.Newline();
-                any = true;
-                int at = s;
-                var entry = new Button { Text = section.Heading, Flat = true, Alignment = HorizontalAlignment.Left, FocusMode = FocusModeEnum.None, ClipText = true, TooltipText = section.Heading };
-                entry.AddThemeFontOverride("font", ThemeDB.FallbackFont);
-                entry.AddThemeFontSizeOverride("font_size", 13);
-                entry.AddThemeColorOverride("font_color", _look.Dim);
-                entry.AddThemeColorOverride("font_hover_color", _look.Ink);
-                entry.AddThemeConstantOverride("h_separation", 0);
-                foreach (string state in new[] { "normal", "hover", "pressed", "focus" })
-                    entry.AddThemeStyleboxOverride(state, new StyleBoxFlat { BgColor = Colors.Transparent, ContentMarginLeft = Math.Max(0, section.Level - 2) * 12, ContentMarginTop = 2, ContentMarginBottom = 2 });
-                entry.Pressed += () => ScrollToSection(at);
-                _toc.AddChild(entry);
             }
-            _body.AppendText(Colorize(FitImages(GuidebookTables.Compact(section.Text)), accent));
+            _blockParagraphs.Add(Math.Max(0, _body.GetParagraphCount() - 1));
+            _body.AppendText(Block(2 * s + 1));
         }
         if (page.Sections.Count == 0)
             _body.AddText("This page is empty on the wiki.");
-        _tocPanel.Visible = any;
-        int target = _nav.Section;
-        Callable.From(() => ScrollToSection(target)).CallDeferred(); // once the text is laid out
     }
 
     private void ScrollToSection(int section)
@@ -413,8 +479,8 @@ public partial class GuidebookWindow : PanelContainer
         return $"[img width={w} height={h}]{m.Groups[3].Value}[/img]";
     });
 
-    // links in the theme's accent
-    private static string Colorize(string bbcode, string accent) => bbcode.Replace("[url=", "[color=#" + accent + "][url=").Replace("[/url]", "[/url][/color]");
+    // links in the theme's accent, underlined (the label underlines no link itself: a picture made clickable, GuidebookImages.Clickable, is not)
+    private static string Colorize(string bbcode, string accent) => bbcode.Replace("[url=", "[color=#" + accent + "][u][url=").Replace("[/url]", "[/url][/u][/color]");
 
     /// <summary>
     /// The page's pictures from the files (Godot does not import the folder): each is read once, made the largest size the page draws it at when
@@ -710,22 +776,41 @@ public partial class GuidebookWindow : PanelContainer
         _query.AcceptEvent();
     }
 
-    // Ctrl+K opens the search, Esc closes it, else the window (before the game's Esc, which would open the menu)
+    // Ctrl+K opens the search and Ctrl+F the find bar; Esc closes the search, the picture or the find bar, else the window (before the game's
+    // Esc, which would open the menu); the text size, history and mouse keys are ReadingInput's
     public override void _Input(InputEvent e)
     {
-        if (!Visible || e is not InputEventKey { Pressed: true, Echo: false } key)
+        if (!Visible)
+            return;
+        if (ReadingInput(e))
+        {
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if (e is not InputEventKey { Pressed: true, Echo: false } key)
             return;
         if (key.PhysicalKeycode == Key.Escape && !key.ShiftPressed)
         {
             if (_overlay.Visible)
                 ClosePalette();
+            else if (PictureOpen)
+                ClosePicture();
+            else if (FindOpen)
+                CloseFind();
             else
                 Close();
             GetViewport().SetInputAsHandled();
         }
         else if (key.PhysicalKeycode == Key.K && (key.CtrlPressed || key.MetaPressed) && !_overlay.Visible)
         {
+            ClosePicture();
             OpenPalette("");
+            GetViewport().SetInputAsHandled();
+        }
+        else if (key.PhysicalKeycode == Key.F && (key.CtrlPressed || key.MetaPressed) && !_overlay.Visible)
+        {
+            ClosePicture();
+            OpenFind(null);
             GetViewport().SetInputAsHandled();
         }
     }
@@ -776,8 +861,11 @@ public partial class GuidebookWindow : PanelContainer
         foreach (TreeItem header in _tree.GetRoot()?.GetChildren() ?? new Godot.Collections.Array<TreeItem>())
             header.SetCustomColor(0, _look.Ink);
 
-        foreach (string name in new[] { "normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size", "mono_font_size" })
-            _body.AddThemeFontSizeOverride(name, 15);
+        ApplyTextSize();
+        _findBar.AddThemeStyleboxOverride("panel", Box(_look.Input, _look.Accent with { A = 0.6f }, 1, 6, radius: 4));
+        _findCount.AddThemeColorOverride("font_color", _look.Dim);
+        _findBox.AddThemeColorOverride("font_color", _look.Ink);
+        _findBox.AddThemeColorOverride("font_placeholder_color", _look.Dim);
         Font body = ThemeDB.FallbackFont;
         var slant = new Transform2D(new Vector2(1, 0), new Vector2(0.2f, 1), Vector2.Zero);
         _body.AddThemeFontOverride("normal_font", body);
@@ -817,6 +905,8 @@ public partial class GuidebookWindow : PanelContainer
     {
         InterfaceThemes.Changed -= ApplyTheme;
         _wiki?.Cancel(); // leaving the game stops a download; the earlier one stays
+        if (Visible)
+            SaveLastPlace(); // leaving the game with the window open: it opens there next time
     }
 
     private StyleBoxFlat RowBox(bool chosen)

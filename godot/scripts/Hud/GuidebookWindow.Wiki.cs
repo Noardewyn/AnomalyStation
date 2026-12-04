@@ -20,7 +20,7 @@ public partial class GuidebookWindow
 
     private Control BuildWikiPanel()
     {
-        _wiki = new GuidebookWiki(ProjectSettings.GlobalizePath(GuidebookWiki.CacheFolder), ToPicture);
+        _wiki = new GuidebookWiki(ShotRoot() ?? ProjectSettings.GlobalizePath(GuidebookWiki.CacheFolder), ToPicture);
         _wikiPanel = new PanelContainer();
         var column = new VBoxContainer();
         column.AddThemeConstantOverride("separation", 6);

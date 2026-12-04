@@ -1164,6 +1164,9 @@ public sealed class PlayOptions
     /// <summary>chat.md 7.3: the chat's text highlights, tg's settings and the automatic name and job entry (<c>highlight.NAME</c> lines, none at their defaults).</summary>
     public ChatHighlightOptions Highlights { get; set; } = new();
 
+    /// <summary>The guidebook window's text size, the place it was left at and its bookmarks (<c>guidebook.NAME</c> lines, none at their defaults).</summary>
+    public Anomaly.Client.Shared.Guidebook.GuidebookOptions Guidebook { get; set; } = new();
+
     /// <summary>
     /// M5 slice 3 (D148): where the player dragged each kind of tgui window (tg's interface name to its top left in screen pixels),
     /// saved as <c>window.NAME=x,y</c>; a window of that kind opens there next time.
@@ -1451,6 +1454,7 @@ public sealed class PlayOptions
         Dev.AppendTo(sb);
         Hud.AppendTo(sb);
         Highlights.AppendTo(sb);
+        Guidebook.AppendTo(sb);
         if (WindowScreen.Width > 0 && WindowScreen.Height > 0)
             sb.Append("window_screen=").Append(WindowScreen.Width.ToString(c)).Append(',').Append(WindowScreen.Height.ToString(c)).Append('\n');
         foreach (KeyValuePair<string, (int X, int Y)> window in WindowPositions.OrderBy(w => w.Key, StringComparer.Ordinal))
@@ -1951,6 +1955,8 @@ public sealed class PlayOptions
             return Dev.TrySet(name.Substring(4), value, out problem);
         if (name.StartsWith("hud.", StringComparison.Ordinal))
             return Hud.TrySet(name.Substring(4), value, out problem);
+        if (name.StartsWith("guidebook.", StringComparison.Ordinal))
+            return Guidebook.TrySet(name.Substring(10), value, out problem);
         if (name.StartsWith("highlight.", StringComparison.Ordinal))
             return Highlights.TrySet(name.Substring(10), value, out problem);
         if (name.StartsWith("window.", StringComparison.Ordinal))

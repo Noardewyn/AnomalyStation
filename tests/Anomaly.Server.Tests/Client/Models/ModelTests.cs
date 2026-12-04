@@ -936,11 +936,13 @@ public sealed class ModelTests
     }
 
     [Fact]
-    public void TheReagentGrinderKeepsItsSprite()
+    public void TheReagentGrinderShowsItsBeakerAndLampByTgsOverlays()
     {
-        // the blender's models are set aside for now: it draws tg's juicer sprite, with or without a beaker
-        Assert.Null(Catalog.Find("icons/obj/machines/kitchen.dmi", "juicer"));
-        Assert.Null(Catalog.Find("icons/obj/machines/kitchen.dmi", "juicer", new[] { "juicer-beaker", "juicer-on" }));
+        // one model in every state: the beaker stands in it with juicer-beaker, the green lamp lights with juicer-on
+        ModelEntry grinder = Catalog.Find("icons/obj/machines/kitchen.dmi", "juicer");
+        Assert.Equal("reagent_grinder", grinder?.Id);
+        Assert.Equal(new[] { "juicer-beaker" }, grinder.Parts["Removable_Open_Beaker"].Overlays);
+        Assert.Equal(new[] { "juicer-on" }, grinder.Parts["Ready_Overlay"].Overlays);
     }
 
     [Theory]

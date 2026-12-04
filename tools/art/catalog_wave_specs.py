@@ -281,11 +281,14 @@ SPECS += [
     # (smartfridge-icon is the map's picture: the port's fridge has no procs yet, so it keeps it)
     medical('smartfridge', 'smart_fridge.glb', SMARTFRIDGE, ['smartfridge', 'smartfridge-broken', 'smartfridge-icon'], awayFromWall=True,
             clips=dict({s: 'o:' + s for s in FRIDGE_CONTENTS}, empty=None, open=None, close=None, broken=None, intact=None,
-                       maintenance_open='open o:smartfridge-panel', maintenance_close=None),
+                       maintenance_open='open o:smartfridge-panel', maintenance_close=None,
+                       **{'smartfridge-powered': 'o:smartfridge-powered', 'smartfridge-unpowered': None}),
             parts={'Glass_Door': {'exceptOverlays': ['smartfridge-glass-broken']}}),
-    # smartfridge.dm (drying): dehydrator-on / -off overlays, its glass as the fridge's
+    # smartfridge.dm (drying): dehydrator-on / -off overlays, its glass as the fridge's, its one contents overlay (-contents-1) and -panel open
     medical('dehydrator', 'dehydrator.glb', SMARTFRIDGE, ['dehydrator', 'dehydrator-broken', 'dehydrator-icon'], awayFromWall=True,
-            clips={'dehydrator-off': 'o:dehydrator-off', 'dehydrator-on': 'o:dehydrator-on', 'open': None, 'close': None, 'broken': None, 'intact': None},
+            clips={'dehydrator-off': 'o:dehydrator-off', 'dehydrator-on': 'o:dehydrator-on', 'open': None, 'close': None, 'broken': None, 'intact': None,
+                   'dehydrator-empty': None, 'dehydrator-contents-1': 'o:dehydrator-contents-1', 'dehydrator-panel-closed': None,
+                   'dehydrator-panel': 'o:dehydrator-panel'},
             parts={'Glass_Door': {'exceptOverlays': ['dehydrator-glass-broken']}}),
     *body_container('morgue', 'morgue_section.glb', 'icons/obj/structures.dmi', ['morgue0', 'morgue1', 'morgue2', 'morgue3', 'morgue4'], 'morgue0',
                     'morgue_tray', 'icons/obj/structures.dmi', 'morguet',

@@ -277,20 +277,23 @@ the client draws meanwhile.
   (the sizzle component's overlay). Done (`machines/required_models/barbeque_grill`): the coals burn in grill_on and the lid shuts over
   what grills; the grill marks are still the item's own picture.
 - **Stove** (gaps H2, `machinery/stove.dm`, `icons/obj/machines/kitchen_stove.dmi` state `stove`, a 32x48 sprite): a freestanding
-  stove top with burners and a pot on it. Not mapped on Meta; meanwhile the client draws tg's sprite in 2D.
+  stove top with burners and a pot on it. Done (`machines/required_models/freestanding_stove`, catalog `stove`): its flame and green lamp show
+  with the burners on.
 - **Burner flames** (gaps H2, `machinery/stove_component.dm:163`): the range's and the stove's lit burners, tg's `<base>_on_flame`
   overlay (coloured `#006eff`) and the green `<base>_on_overlay` light, drawn while the burners are on. The range's model
-  (`kitchen_range`) has no flame or light node; a flame part shown with those overlays is needed. Meanwhile the burners look off.
+  (`kitchen_range`) has no flame or light node; a flame part shown with those overlays is needed. The stove's model has them (done);
+  the range's burners still look off.
 - **Coffee maker** (gaps H2, `machinery/coffeemaker.dm`, `icons/obj/machines/coffeemaker.dmi` state `coffeemaker`, mapped on Meta): the
   plain coffee maker with its pot (`pot_empty`, `pot_full`, `pot_bluespace` overlays), its cartridge (`cartridge`) and its stacked cups,
   sugar, sweetener and creamer (`cups_N`, `extras_N`); the impressa's model (`coffeemaker_impressa`) lacks the same cup and extras overlays
-  and its grinder's beans (`grinder_half`, `grinder_full`). Meanwhile the client draws tg's sprite in 2D (the impressa its model without them).
+  and its grinder's beans (`grinder_half`, `grinder_full`). The plain one is done (`machines/required_models/standard_coffeemaker`, catalog
+  `coffeemaker`: its pot empty, full or bluespace and its cartridge); the impressa's cups, extras and beans are still missing.
 - **Food cart stand** (gaps H2, `machinery/food_cart.dm`, `/obj/effect/food_cart_stand`, `icons/obj/fluff/3x3.dmi` state `stand`): the
-  three by three tent the food cart unpacks into. Meanwhile the client draws tg's sprite in 2D.
+  three by three tent the food cart unpacks into. Done (`structures/required_models/food_cart_stand`).
 - **Griddle stand** (gaps H2, `machinery/griddle.dm:229`, `kitchen.dmi` states `griddlestand_off`, `griddlestand_on` and the
-  `front_bar` overlay): the commercial griddle on its stand. Not mapped on Meta; meanwhile the client draws tg's sprite in 2D.
+  `front_bar` overlay): the commercial griddle on its stand. Done (`machines/service_wave/griddle_stand`).
 - **Dehydrator parts** (gaps H2, `machinery/smartfridge.dm:450`, `icons/obj/machines/smartfridge.dmi` states `dehydrator-contents-1`
-  and `dehydrator-panel`): the `dehydrator` model has no nodes for its contents or its open panel; meanwhile neither shows.
+  and `dehydrator-panel`): done, the `dehydrator` model's contents and open panel show with those overlays.
 - **Drying rack** (gaps H2, `machinery/smartfridge.dm:557`, `/obj/machinery/smartfridge/drying/rack`, `icons/obj/machines/smartfridge.dmi`
   states `drying-rack`, `drying-rack-filled`, `drying-rack-drying`): a wooden rack with what dries on it. Done
   (`machines/required_models/drying_rack`): its shelves fill and its heater plays the drying frames.
@@ -1371,7 +1374,8 @@ the kits' in `supplies.dmi`). Meanwhile tg's sprites, with the fish drawn into t
 
 - **Laptops** (gaps MT2, `modular_computers/computers/item/laptop.dm`, `icons/obj/devices/modular_laptop.dmi`): a laptop open
   (`laptop`, with its screen's program overlay, and `laptop-off` unpowered) and closed (`laptop-closed`), small enough to sit on a
-  desk; MetaStation places two civilian ones. Meanwhile the client draws tg's sprite in 2D.
+  desk; MetaStation places two civilian ones. A model was made (`machines/computers_construction/civilian_modular_laptop`), but a laptop is an
+  `/obj/item` and items stay 2D (D323), so it is not in the catalog and the client draws tg's sprite.
 - **Photo booths** (gaps MT3, `machinery/photobooth.dm`, `icons/obj/machines/photobooth.dmi`): a booth one tile big with drapes and a
   camera, open (`booth_open`) and shut on its occupant (`booth_closed`), with its countdown light (the security booth's height chart is
   the same model); MetaStation has two. Meanwhile the client draws tg's sprite in 2D.

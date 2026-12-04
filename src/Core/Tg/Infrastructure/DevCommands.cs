@@ -1424,6 +1424,23 @@ public static class DevCommands
     /// <c>weeds N</c>, <c>pests N</c> and <c>toxic N</c> set those levels, <c>nutri N</c> holds N units of EZ nutrient, <c>soil SACK</c> fills it from a new
     /// soil sack of that type as using the sack does (hydroponics.dm:1124), <c>gaia</c> blesses it (set_self_sustaining) and <c>clear</c> takes the plant out.
     /// </summary>
+    /// <summary>tg's admin var edit (datumvars.dm vv_edit_var) of <paramref name="var"/> on the topmost thing on <paramref name="spot"/> that has it, then
+    /// update_appearance: a machine's on or panel_open, for a look at its states.</summary>
+    public static string SetVar(turf spot, string var, string text)
+    {
+        atom target = null;
+        foreach (object thing in Dm.each(spot.contents))
+            if (thing is atom a && Dm.has_var(a, var))
+                target = a;
+        if (target == null)
+            return Inv($"setvar: nothing at ({Dm.str(spot.x)},{Dm.str(spot.y)},{Dm.str(spot.z)}) has {var}");
+        object value = text == "null" ? null
+            : float.TryParse(text, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out float n) ? n : text;
+        Waiting.NoSleep(target.vv_edit_var(var, value));
+        target.update_appearance();
+        return Inv($"setvar: {target.GetType().Name}.{var} = {Dm.str(value)}");
+    }
+
     public static string Hydro(turf spot, string steps)
     {
         obj_machinery_hydroponics tray = null;

@@ -167,4 +167,18 @@ public class ThingsGridTests
         Assert.Equal(1, ThingsGrid.NearbyRows(64, 11, 10f, 48f, 0f)); // no room: still one
         Assert.Equal(1, ThingsGrid.NearbyRows(64, 11, -50f, 48f, 0f));
     }
+
+    [Fact]
+    public void LayingTheGridOutEachFrameAllocatesNothing()
+    {
+        // GameScene.ThingsHere lays the panel out every frame it is open (ThingsGrid.Layout, WheelSizes.For, RadialWheel.Margins)
+        ThingsGrid.Layout(12, 0, 1920f, 1080f, 1f); // warm-up: the wheel's margins worked out once, the code compiled
+        long before = GC.GetAllocatedBytesForCurrentThread();
+        float panels = 0f;
+        for (int i = 0; i < 1000; i++)
+            panels += ThingsGrid.Layout(1 + i % ThingsGrid.MaxItems, i % 7, 1280f + i, 720f + i % 400, 0.5f + i % 31 * 0.05f).Panel.Width;
+        long allocated = GC.GetAllocatedBytesForCurrentThread() - before;
+        Assert.True(panels > 0f);
+        Assert.Equal(0L, allocated);
+    }
 }

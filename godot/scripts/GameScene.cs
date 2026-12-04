@@ -481,7 +481,7 @@ public partial class GameScene : Node3D
         if (App.Instance.Args.Automated || DisplayServer.GetName() == "headless" || !GetWindow().HasFocus())
             return;
         // the map editor: the pointer is free but while the right mouse button turns the view
-        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PanelsOpen || DevMenuHasMouse || _pileOpen)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PanelsOpen || DevMenuHasMouse || _things.IsOpen)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
         if (Input.MouseMode != want)
             Input.MouseMode = want;
     }

@@ -52806,7 +52806,7 @@ proc	/mob/living/carbon/human/dummy	has_equipped	code/modules/mob/living/carbon/
 proc	/mob/living/carbon/human/dummy	wipe_state	code/modules/mob/living/carbon/human/dummy.dm:87		yes	full	proc root
 proc	/mob/living/carbon/human/dummy	setup_human_dna	code/modules/mob/living/carbon/human/dummy.dm:93		yes	full	proc
 proc	/mob/living/carbon/human/dummy	log_mob_tag	code/modules/mob/living/carbon/human/dummy.dm:96	text	yes	full	proc
-proc	/mob/living/carbon/human/dummy	apply_height	code/modules/mob/living/carbon/human/dummy.dm:102	appearance,body_area	no	-	proc
+proc	/mob/living/carbon/human/dummy	apply_height	code/modules/mob/living/carbon/human/dummy.dm:102	appearance,body_area	yes	full	proc
 proc	/mob/living/carbon/human/dummy	get_unconscious_appearance	code/modules/mob/living/carbon/human/human.dm:46		no	-	proc
 proc	/mob/living/carbon/human/dummy	setup_mood	code/modules/mob/living/carbon/human/human.dm:49		yes	full	proc
 type	/mob/living/carbon/human/dummy/consistent	/mob/living/carbon/human/dummy	code/modules/mob/living/carbon/human/dummy.dm:132	base	mob_living_carbon_human_dummy_consistent	1	0

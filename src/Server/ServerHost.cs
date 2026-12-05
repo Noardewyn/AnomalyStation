@@ -482,7 +482,7 @@ public sealed partial class ServerHost : IClientHost, IDisposable
     private static readonly string[] TgRoundstartRaces = ["human", "felinid", "lizard", "moth", "plasmaman", "ethereal", "cerulean"];
 
     /// <summary>The roundstart species of the port's own, after tg's: the dwarf (DV931).</summary>
-    private static readonly string[] PortRoundstartRaces = [Defines.SPECIES_DWARF];
+    private static readonly string[] PortRoundstartRaces = [DwarfDefines.SPECIES_DWARF];
 
     /// <summary>
     /// D349: <c>ROUNDSTART_RACES</c> of tg's roundstart species that are live, or with <see cref="ServerConfig.AllSpeciesRoundstart"/> of

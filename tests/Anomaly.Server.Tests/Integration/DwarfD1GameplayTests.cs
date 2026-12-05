@@ -8,6 +8,7 @@ using Anomaly.Net;
 using Anomaly.Protocol;
 using Xunit.Abstractions;
 using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.DwarfDefines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Server.Tests.Integration;

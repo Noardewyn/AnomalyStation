@@ -1,11 +1,13 @@
 // The port's own code (DV931; docs/ai/specs/dwarf.md): the dwarf, a playable species that tg does not have (GitHub issue #25). Not a
 // translation; it stands on tg's species (code/modules/mob/living/carbon/human/_species.dm), tg's dwarf traits (TRAIT_DWARF's height
 // and passtable, TRAIT_STUBBY_BODY's slow climbing, TRAIT_STRONG_STOMACH), tg's physiology keys and tg's movespeed modifiers.
+using System.Collections.Immutable;
 using Anomaly.Core.DmShim;
 using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.DwarfDefines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 [assembly: DmPortType(typeof(Anomaly.Core.Tg.datum_species_dwarf))]
@@ -36,7 +38,7 @@ public partial class datum_species_dwarf : datum_species
     /// (<c>_bodyparts.dm:720-746</c>), so a dwarf's brute is cut after his armour; tg's species <c>damage_modifier</c> is not used, as it
     /// adds to armour. The stamina multiplier is the sober one. The tool speed is the port's own key, read by <c>use_tool</c>.
     /// </summary>
-    public static readonly (string Key, float Multiplier)[] Physiology =
+    public static readonly ImmutableArray<(string Key, float Multiplier)> Physiology =
     [
         (BRUTE, 0.9f),
         (BURN, 0.9f),
@@ -232,10 +234,16 @@ public partial class mob_living_carbon_human_species_dwarf : mob_living_carbon_h
     }
 }
 
-public static partial class Defines
+/// <summary>
+/// The dwarf's constants (DV931): the port's own, so not in tg's generated <see cref="Defines"/> (its manifest lists tg's defines only).
+/// </summary>
+public static class DwarfDefines
 {
     /// <summary>DEVIATION(DV931): the dwarf's species id (tg has no dwarf species; its dwarfism is a mutation).</summary>
     public const string SPECIES_DWARF = "dwarf";
+
+    /// <summary>DEVIATION(DV931): the port's own physiology key, a multiplier of a tool's delay in <c>use_tool</c> (the dwarf's 1/1.15).</summary>
+    public const string PHYS_COEFF_TOOL_SPEED = "tool_speed";
 
     /// <summary>
     /// DEVIATION(DV931): the height of a dwarf who also has tg's dwarfism (TRAIT_DWARF from his species and from the mutation): the dwarf's

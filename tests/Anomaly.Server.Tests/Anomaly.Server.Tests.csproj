@@ -14,6 +14,19 @@
     (P4) and the bots (P5), in folders Protocol/, Net/, Server/, Replication/, Bots/. The translated client layer (P1) is
     tested in tests/Anomaly.Core.Tests/Tg/M1Client/. Same packages and settings as tests/Anomaly.Core.Tests.
   -->
+  <!--
+    Every run of these tests fits itself to the machine (docs/testing.md, Memory): one test process at a time, a heap cap
+    sized to the free memory with a reserve left to other programs, below normal priority, and as many tests at once as the cap holds, at most one per
+    two cores (tests/Shared/TestHostLimits.cs, xunit.runner.json).
+  -->
+  <ItemGroup>
+    <Compile Include="..\Shared\TestHostLimits.cs" Link="Shared\TestHostLimits.cs" />
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+    <AssemblyAttribute Include="Xunit.TestFrameworkAttribute">
+      <_Parameter1>Anomaly.Tests.Shared.FittedTestFramework</_Parameter1>
+      <_Parameter2>$(AssemblyName)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="xunit" Version="2.9.3" />

@@ -111,9 +111,10 @@ jobs:
         working-directory: AnomalyStation
         env:
           # A hosted runner has 16 GB, far less than the 32 GB the full parallel quick run wants (docs/testing.md#memory): 10 GB for the
-          # test process.
+          # test process (it replaces the cap the tests size from the free memory).
           DOTNET_GCHeapHardLimit: "0x280000000"
         # the compiler servers the builds left running would hold their memory through the tests
         run: |
           dotnet build-server shutdown
-          dotnet test ${{ matrix.project }} --no-build --filter "Category!=Meta&${{ matrix.filter }}"
+          # a test per core: the runner runs nothing else (the projects' default is one per two cores)
+          dotnet test ${{ matrix.project }} --no-build --filter "Category!=Meta&${{ matrix.filter }}" -- xUnit.MaxParallelThreads=0

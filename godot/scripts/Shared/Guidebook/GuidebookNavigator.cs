@@ -1,7 +1,10 @@
+using System.Linq;
+
 namespace Anomaly.Client.Shared.Guidebook;
 
 /// <summary>
-/// Where the guidebook window is: the open page and the section to show, the pages opened before it (Back), and the links between pages
+/// Where the guidebook window is: the open page and the section to show, the pages opened before it (Back) and the ones gone back from
+/// (Forward, cleared when another page is opened), and the links between pages
 /// (<c>[url=gb:Title#Anchor]</c>, <see cref="GuidebookData.TryParseLink"/>). Engine-free.
 /// </summary>
 public sealed class GuidebookNavigator
@@ -13,6 +16,7 @@ public sealed class GuidebookNavigator
     private readonly Dictionary<string, int> _byTitle = new(StringComparer.Ordinal);
     private readonly Dictionary<string, int> _byTitleIgnoringCase = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<int> _history = new();
+    private readonly List<int> _forward = new();
 
     public GuidebookNavigator(GuidebookData data)
     {
@@ -32,6 +36,14 @@ public sealed class GuidebookNavigator
 
     public bool CanGoBack => _history.Count > 0;
 
+    public bool CanGoForward => _forward.Count > 0;
+
+    /// <summary>
+    /// The anchor the last link named when no section of its page has it (a table row's or a list item's id on the wiki, such as a
+    /// reagent's row): the window looks for its words in the page (<see cref="GuidebookFind.FindAnchor"/>). Null otherwise.
+    /// </summary>
+    public string LooseAnchor { get; private set; }
+
     /// <summary>Opens a page at a section; the page open before it goes on the Back list. False for a page that does not exist.</summary>
     public bool Open(int page, int section = 0)
     {
@@ -39,11 +51,11 @@ public sealed class GuidebookNavigator
             return false;
         if (Page >= 0 && Page != page)
         {
-            _history.Add(Page);
-            if (_history.Count > MaxHistory)
-                _history.RemoveAt(0);
+            Push(_history, Page);
+            _forward.Clear();
         }
         Page = page;
+        LooseAnchor = null;
         Section = section >= 0 && section < _data.Pages[page].Sections.Count ? section : 0;
         return true;
     }
@@ -54,7 +66,12 @@ public sealed class GuidebookNavigator
         if (!GuidebookData.TryParseLink(meta, out string title, out string anchor))
             return false;
         int page = FindPage(title);
-        return page >= 0 && Open(page, FindSection(page, anchor));
+        int section = FindSection(page, anchor);
+        if (page < 0 || !Open(page, section))
+            return false;
+        if (section == 0 && !string.IsNullOrEmpty(anchor) && !string.Equals(_data.Pages[page].Sections.FirstOrDefault()?.Anchor, anchor, StringComparison.OrdinalIgnoreCase))
+            LooseAnchor = anchor;
+        return true;
     }
 
     /// <summary>Goes back to the page open before; false when there is none.</summary>
@@ -62,10 +79,32 @@ public sealed class GuidebookNavigator
     {
         if (_history.Count == 0)
             return false;
+        Push(_forward, Page);
         Page = _history[^1];
         _history.RemoveAt(_history.Count - 1);
         Section = 0;
+        LooseAnchor = null;
         return true;
+    }
+
+    /// <summary>Goes forward to the page gone back from; false when there is none.</summary>
+    public bool Forward()
+    {
+        if (_forward.Count == 0)
+            return false;
+        Push(_history, Page);
+        Page = _forward[^1];
+        _forward.RemoveAt(_forward.Count - 1);
+        Section = 0;
+        LooseAnchor = null;
+        return true;
+    }
+
+    private static void Push(List<int> list, int page)
+    {
+        list.Add(page);
+        if (list.Count > MaxHistory)
+            list.RemoveAt(0);
     }
 
     /// <summary>A page by its title (exactly, else ignoring case); -1 when none has it.</summary>

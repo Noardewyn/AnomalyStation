@@ -158,8 +158,9 @@ public class BlobCarpetTests
     private static List<(Vector3 Position, Vector3 Normal)> CarpetOf(CarpetMesh mesh) => mesh.Positions.Zip(mesh.Normals).ToList();
 
     private const float Level = 2f;
-    private static readonly int FlatStrands = BlobCarpet.ShapeOf(CarpetPart.Flat).Tendrils + BlobCarpet.ShapeOf(CarpetPart.Flat).Stubs;
-    private static readonly int RidgeStrands = BlobCarpet.ShapeOf(CarpetPart.Ridge).Tendrils + BlobCarpet.ShapeOf(CarpetPart.Ridge).Stubs;
+
+    // the strands of tile (x, y) of a kind
+    private static int StrandsOf(CarpetPart part, int x, int y) => BlobCarpet.TendrilsOf(part, x, y, Level).Count;
 
     [Fact]
     public void TheMeshOfAFieldHasNoGapBetweenTilesOrChunks()
@@ -174,8 +175,8 @@ public class BlobCarpetTests
         Assert.Equal(6 * (S + 1) * (S + 1), west.VertexCount);
         Assert.Equal(6 * (S + 1) * (S + 1), east.VertexCount);
         // each chunk draws the tendrils of its own tiles only
-        Assert.Equal(6 * FlatStrands, BlobCarpet.Strands(cells, 1, 1, 16, 16, 0f, Level).Count);
-        Assert.Equal(5 * FlatStrands + RidgeStrands, BlobCarpet.Strands(cells, 17, 1, 32, 16, 0f, Level).Count);
+        Assert.Equal(field.Where(c => c.Item1 <= 16).Sum(c => StrandsOf(c.Item3, c.Item1, c.Item2)), BlobCarpet.Strands(cells, 1, 1, 16, 16, 0f, Level).Count);
+        Assert.Equal(field.Where(c => c.Item1 > 16).Sum(c => StrandsOf(c.Item3, c.Item1, c.Item2)), BlobCarpet.Strands(cells, 17, 1, 32, 16, 0f, Level).Count);
         // every place two tiles share (in either chunk) has the same height and normal in both, so the surface is closed across tiles and
         // chunks and shades with no seam
         var all = CarpetOf(west).Concat(CarpetOf(east)).ToList();
@@ -267,116 +268,152 @@ public class BlobCarpetTests
     public void TendrilsRiseFromEveryTileButTheSpecialsAndTheStrongBlobsHaveMoreAndThicker()
     {
         CarpetShape flat = BlobCarpet.ShapeOf(CarpetPart.Flat), ridge = BlobCarpet.ShapeOf(CarpetPart.Ridge), under = BlobCarpet.ShapeOf(CarpetPart.Under);
-        Assert.True(flat.Tendrils > 0 && flat.Stubs > 0);
-        Assert.True(ridge.Tendrils > flat.Tendrils && ridge.Stubs > flat.Stubs);
-        Assert.True(ridge.TendrilRadius > flat.TendrilRadius && ridge.StubRadius > flat.StubRadius);
-        // the stubs are the lower mass: thicker and shorter than the tall strands
-        Assert.True(flat.StubRadius > flat.TendrilRadius && flat.StubReach < flat.TendrilReach);
+        // a normal tile 3 or 4 clumps of 3 to 6 strands, about 16 (a quarter to under a third of the 56 the tile had before the clumps); a
+        // strong or reflective blob about 1.4 times that, thicker
+        Assert.Equal((3, 4, 3, 6), (flat.ClumpsMin, flat.ClumpsMax, flat.PerClumpMin, flat.PerClumpMax));
+        Assert.InRange(flat.MeanStrands / 56f, 0.25f, 0.3f);
+        Assert.InRange(ridge.MeanStrands / flat.MeanStrands, 1.3f, 1.5f);
+        Assert.True(ridge.Radius > flat.Radius);
         // the core, a node, a factory and a resource blob raise none, so their sprite shows through the strands round them
-        Assert.Equal(0, under.Tendrils + under.Stubs);
+        Assert.Equal(0f, under.MeanStrands);
         Assert.Empty(BlobCarpet.TendrilsOf(CarpetPart.Under, 5, 5, Level));
         Assert.Empty(BlobCarpet.TendrilsOf(CarpetPart.None, 5, 5, Level));
         Assert.Empty(BlobCarpet.Strands(Cells((3, 3, CarpetPart.Under)), 1, 1, 16, 16, 0f, Level));
-        // a click on a tile is the tile's up to its tendrils' tops; on a special only on its carpet (its sprite is picked as its own)
-        Assert.Equal(flat.TendrilReach * Level, BlobCarpet.PickHeight(CarpetPart.Flat, Level), 4);
+        // a click on a tile is the tile's up to its tallest strands' tops; on a special only on its carpet (its sprite is picked as its own)
+        Assert.Equal(BlobCarpet.TallMax, BlobCarpet.PickHeight(CarpetPart.Flat, Level), 4);
         Assert.Equal(under.Height, BlobCarpet.PickHeight(CarpetPart.Under, Level), 4);
         Assert.Equal(0f, BlobCarpet.PickHeight(CarpetPart.None, Level));
     }
 
+    // every tile of a 40 x 40 field of a kind
+    private static List<List<Tendril>> TilesOf(CarpetPart part, float level = Level)
+        => Enumerable.Range(1, 40).SelectMany(x => Enumerable.Range(1, 40).Select(y => BlobCarpet.TendrilsOf(part, x, y, level))).ToList();
+
     [Fact]
-    public void TendrilsReachNearlyToTheCeilingAndStayInTheirTile()
+    public void ATileIsAFewClumpsOfMostlyShortStrandsWithBareFleshBetween()
+    {
+        foreach (CarpetPart part in new[] { CarpetPart.Flat, CarpetPart.Ridge })
+        {
+            CarpetShape shape = BlobCarpet.ShapeOf(part);
+            List<List<Tendril>> tiles = TilesOf(part);
+            List<Tendril> all = tiles.SelectMany(t => t).ToList();
+            // the counts the table sets, on average what it says
+            Assert.InRange(all.Count / (float)tiles.Count, shape.MeanStrands - 0.6f, shape.MeanStrands + 0.6f);
+            float bare = 0f;
+            foreach (List<Tendril> tile in tiles)
+            {
+                var clumps = tile.GroupBy(t => t.Clump).ToList();
+                Assert.InRange(clumps.Count, shape.ClumpsMin, shape.ClumpsMax);
+                Assert.All(clumps, c => Assert.InRange(c.Count(), shape.PerClumpMin, shape.PerClumpMax));
+                // a clump stands round its middle strand (the first), within about ClumpRadius of it, and its strands lean out from it
+                foreach (var clump in clumps)
+                {
+                    Tendril middle = clump.First();
+                    foreach (Tendril t in clump.Skip(1))
+                    {
+                        var from = new Vector2(t.East - middle.East, t.North - middle.North);
+                        Assert.True(from.Length() <= BlobCarpet.ClumpRadius * 1.3f, $"{from.Length()} m from its clump's middle");
+                        // x grows east and z south
+                        var lean = new Vector2(MathF.Cos(t.BendAngle), -MathF.Sin(t.BendAngle));
+                        Assert.True(from.Length() < 0.02f || Vector2.Dot(lean, from) > 0f, "leans out from its clump");
+                    }
+                }
+                // the share of the tile more than 0.35 m from every root of it: bare flesh between the clumps
+                int open = 0;
+                for (int i = 0; i < 10; i++)
+                    for (int j = 0; j < 10; j++)
+                        open += tile.All(t => Vector2.Distance(new Vector2(t.East, t.North), new Vector2((i + 0.5f) * 0.2f, (j + 0.5f) * 0.2f)) > 0.35f) ? 1 : 0;
+                bare += open / 100f;
+            }
+            Assert.True(bare / tiles.Count > 0.3f, $"{part}: {bare / tiles.Count} of a tile is bare");
+            // the clumps' middles keep ClumpSpacing apart, nearly always (a crowded tile takes the roomiest place it finds)
+            var gaps = tiles.SelectMany(tile => tile.GroupBy(t => t.Clump).Select(c => c.First()).ToList() is var m
+                ? m.SelectMany((a, i) => m.Skip(i + 1).Select(b => Vector2.Distance(new Vector2(a.East, a.North), new Vector2(b.East, b.North)))) : null).ToList();
+            Assert.True(gaps.Count(g => g >= BlobCarpet.ClumpSpacing) > 0.9f * gaps.Count, $"{part}: {gaps.Count(g => g >= BlobCarpet.ClumpSpacing)} of {gaps.Count}");
+            // most strands short (ankle to thigh), a few tall, none over TallMax or near the ceiling
+            Assert.True(all.Count(t => t.Top >= BlobCarpet.ShortMin - 1e-4f && t.Top <= BlobCarpet.ShortMax + 1e-4f) > 0.8f * all.Count);
+            Assert.InRange(all.Count(t => t.Top >= BlobCarpet.TallMin) / (float)all.Count, 0.05f, 0.2f);
+            Assert.All(all, t => Assert.InRange(t.Top, BlobCarpet.ShortMin - 1e-4f, BlobCarpet.TallMax + 1e-4f));
+            Assert.True(all.Max(t => t.Top) > 1.25f);
+            // thickness follows height: the tall ones well thicker than the shortest
+            Assert.True(all.Where(t => t.Top >= BlobCarpet.TallMin).Average(t => t.Radius) > 1.5f * all.Where(t => t.Top < 0.4f).Average(t => t.Radius));
+        }
+        // under a low ceiling the tall ones stay under TallCap of it
+        Assert.All(TilesOf(CarpetPart.Ridge, 1.5f).SelectMany(t => t), t => Assert.True(t.Top <= BlobCarpet.TallCap * 1.5f + 1e-4f));
+    }
+
+    [Fact]
+    public void FromTheBlobsEdgeTheRoomShowsAcrossAFewTiles()
+    {
+        // lines of sight north across four tiles of blob, one every centimetre over 40 tile columns, at eye height and at chest height: a
+        // line is blocked where a strand of a tile it crosses is wider than its distance from the root there (the strands upright, as at rest)
+        foreach ((CarpetPart part, float eyeShare, float chestShare) in new[] { (CarpetPart.Flat, 0.9f, 0.6f), (CarpetPart.Ridge, 0.85f, 0.45f) })
+        {
+            foreach ((float height, float share) in new[] { (WorldScale.DefaultEyeHeight, eyeShare), (1f, chestShare) })
+            {
+                int clear = 0, lines = 0;
+                for (int column = 1; column <= 40; column++)
+                {
+                    var crossed = Enumerable.Range(1, 4).SelectMany(y => BlobCarpet.TendrilsOf(part, column, y, Level)).Where(t => t.RadiusAt(height) > 0f).ToList();
+                    for (int cm = 0; cm < 200; cm++, lines++)
+                        clear += crossed.All(t => MathF.Abs(t.East - cm / 100f) > t.RadiusAt(height)) ? 1 : 0;
+                }
+                Assert.True(clear > share * lines, $"{part} at {height} m: {clear} of {lines} lines clear");
+            }
+        }
+    }
+
+    [Fact]
+    public void TendrilsStayInTheirTile()
     {
         foreach (CarpetPart part in new[] { CarpetPart.Flat, CarpetPart.Ridge })
         {
             foreach (float level in new[] { 2f, 3f })
             {
                 List<StrandInstance> strands = BlobCarpet.Strands(Cells((3, 3, part)), 1, 1, 16, 16, 4f, level);
+                Assert.NotEmpty(strands);
                 Assert.All(strands, s => Assert.Equal(4f, s.Root.Y));
-                Assert.True(strands.Max(s => s.Top) < level, "under the ceiling");
-                Assert.True(strands.Max(s => s.Top) > 0.75f * level, "nearly up to it");
+                Assert.True(strands.Max(s => s.Top) < TileSpace.LevelHeight - 0.1f, "under the ceiling");
+                // the root and its widest stay inside the tile (x 4..6 m, z -4..-6 m)
                 foreach (StrandInstance s in strands)
                 {
-                    // the root and its widest stay inside the tile (x 4..6 m, z -4..-6 m), and the tip leans inward, so no strand stands over a free neighbour
                     Assert.InRange(s.Root.X - s.Radius, 4f, 6f);
                     Assert.InRange(s.Root.X + s.Radius, 4f, 6f);
                     Assert.InRange(s.Root.Z - s.Radius, -6f, -4f);
                     Assert.InRange(s.Root.Z + s.Radius, -6f, -4f);
-                    var lean = new Vector2(MathF.Cos(s.BendAngle), MathF.Sin(s.BendAngle));
-                    var inward = new Vector2(5f - s.Root.X, -5f - s.Root.Z);
-                    Assert.True(Vector2.Dot(lean, inward) >= 0f, "leans toward the tile's middle");
                 }
             }
         }
     }
 
     [Fact]
-    public void FarAwayATileDrawsAThirdOfItsStrandsThreeTimesAsWideAndCoversAsMuch()
+    public void FarAwayAClumpDrawsAThirdToAHalfOfItsStrandsWiderAndKeepsItsOutline()
     {
         Assert.Equal(3, BlobCarpet.FarKeep);
         foreach (CarpetPart part in new[] { CarpetPart.Flat, CarpetPart.Ridge })
         {
-            Func<int, int, CarpetCell> cells = Cells((3, 3, part));
-            List<StrandInstance> near = BlobCarpet.Strands(cells, 1, 1, 16, 16, 0f, Level), far = BlobCarpet.Strands(cells, 1, 1, 16, 16, 0f, Level, BlobCarpet.FarKeep);
-            Assert.Equal((near.Count + 2) / 3, far.Count);
-            // every far strand is a near one (the same root, height, lean and phase), three times as wide
-            Assert.All(far, f => Assert.Contains(near, n => n.Root == f.Root && n.Top == f.Top && n.BendAngle == f.BendAngle && n.Phase == f.Phase
-                && MathF.Abs(n.Radius * 3 - f.Radius) < 1e-5f));
-            // the tall strands and the stubs each cover as much of the view as near the eye, within a tenth
-            foreach (bool tall in new[] { true, false })
+            for (int x = 1; x <= 16; x++)
             {
-                float Width(List<StrandInstance> s) => s.Where(x => x.Top > 0.65f * Level == tall).Sum(x => x.Radius);
-                Assert.InRange(Width(far) / Width(near), 0.9f, 1.1f);
-            }
-        }
-    }
-
-    // the strands' widths added at a height above the floor (overlaps count twice)
-    private static float Covered(List<Tendril> strands, float up) => strands.Sum(t => 2 * t.RadiusAt(up));
-
-    // how much of the tile's width the strands hide seen from the south (along east) or the west, at a height: their widths' union
-    private static float Hidden(List<Tendril> strands, float up, bool alongEast)
-    {
-        var spans = strands.Select(t => (Mid: alongEast ? t.East : t.North, Half: t.RadiusAt(up))).Where(s => s.Half > 0f)
-            .Select(s => (From: s.Mid - s.Half, To: s.Mid + s.Half)).OrderBy(s => s.From).ToList();
-        float hidden = 0f, reach = float.MinValue;
-        foreach ((float from, float to) in spans)
-        {
-            float start = Math.Max(from, reach);
-            if (to > start)
-                hidden += to - start;
-            reach = Math.Max(reach, to);
-        }
-        return hidden;
-    }
-
-    [Fact]
-    public void ATileReadsAsAWallOfFleshWithGlimpsesThrough()
-    {
-        const float tile = TileSpace.TileSize;
-        float eye = WorldScale.DefaultEyeHeight, knee = 0.5f;
-        for (int x = 1; x <= 12; x++)
-        {
-            for (int y = 1; y <= 12; y++)
-            {
-                List<Tendril> flat = BlobCarpet.TendrilsOf(CarpetPart.Flat, x, y, Level), ridge = BlobCarpet.TendrilsOf(CarpetPart.Ridge, x, y, Level);
-                foreach (bool alongEast in new[] { true, false })
+                for (int y = 1; y <= 16; y++)
                 {
-                    // looked at straight, a normal tile is mostly hidden at eye height, with glimpses through
-                    float flatEye = Hidden(flat, eye, alongEast), ridgeEye = Hidden(ridge, eye, alongEast);
-                    Assert.InRange(flatEye, 0.4f * tile, 0.85f * tile);
-                    // the lower half is a heavier mass of flesh than the top
-                    Assert.True(Hidden(flat, knee, alongEast) > flatEye, $"({x},{y}) knee {Hidden(flat, knee, alongEast)} eye {flatEye}");
-                    Assert.True(Covered(flat, knee) > 1.5f * Covered(flat, eye), $"({x},{y}) knee {Covered(flat, knee)} eye {Covered(flat, eye)}");
-                    // a strong or reflective blob is denser again, close to solid
-                    Assert.True(ridgeEye > flatEye, $"({x},{y}) ridge {ridgeEye} flat {flatEye}");
-                    Assert.True(Hidden(ridge, knee, alongEast) > 0.75f * tile);
-                    foreach (List<Tendril> strands in new[] { flat, ridge })
+                    Func<int, int, CarpetCell> cells = Cells((x, y, part));
+                    List<StrandInstance> near = BlobCarpet.Strands(cells, 1, 1, 16, 16, 0f, Level), far = BlobCarpet.Strands(cells, 1, 1, 16, 16, 0f, Level, BlobCarpet.FarKeep);
+                    List<Tendril> tendrils = BlobCarpet.TendrilsOf(part, x, y, Level);
+                    // a clump of n keeps ceil(n / 3): its middle, and its fourth strand when it has four or five
+                    Assert.Equal(tendrils.GroupBy(t => t.Clump).Sum(c => (c.Count() + 2) / 3), far.Count);
+                    foreach (var clump in tendrils.GroupBy(t => t.Clump))
                     {
-                        // no gap between the roots is wide enough to read as a way through, and the strands spread over the whole tile
-                        var spans = strands.Select(t => alongEast ? t.East : t.North).OrderBy(v => v).ToList();
-                        float widest = spans.Zip(spans.Skip(1), (a, b) => b - a).Max();
-                        Assert.True(widest < 0.3f, $"({x},{y}) has a {widest} m gap");
-                        Assert.True(spans[^1] - spans[0] > 0.6f * tile);
+                        Tendril middle = clump.First();
+                        Assert.Contains(far, f => MathF.Abs(f.Top - middle.Top) < 1e-6f && MathF.Abs(f.Phase - middle.Phase) < 1e-6f);
+                    }
+                    // every far strand is a near one (the same root, height, lean and phase, so the same motion), at least as wide
+                    Assert.All(far, f => Assert.Contains(near, n => n.Root == f.Root && n.Top == f.Top && n.BendAngle == f.BendAngle && n.Bend == f.Bend
+                        && n.Phase == f.Phase && f.Radius >= n.Radius - 1e-6f));
+                    // and a clump's ribbons keep its outline (its strands' widths by their heights)
+                    foreach (var clump in tendrils.GroupBy(t => t.Clump))
+                    {
+                        var roots = clump.Select(t => new Vector3((x - 1) * TileSpace.TileSize + t.East, 0f, -((y - 1) * TileSpace.TileSize + t.North))).ToHashSet();
+                        Assert.Equal(near.Where(n => roots.Contains(n.Root)).Sum(n => n.Radius * n.Top), far.Where(f => roots.Contains(f.Root)).Sum(f => f.Radius * f.Top), 4);
                     }
                 }
             }

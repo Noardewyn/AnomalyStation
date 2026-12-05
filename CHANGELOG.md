@@ -9,7 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
-- The blob covers the floor as a carpet of flesh in its strain's colour, with writhing see-through tendrils that show where it stops you and your shots.
+- The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

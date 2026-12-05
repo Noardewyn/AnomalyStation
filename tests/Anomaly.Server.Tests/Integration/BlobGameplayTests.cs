@@ -267,4 +267,127 @@ public class BlobGameplayTests
             _output.WriteLine("runtime: " + e);
         Assert.All(runtimes, e => Assert.True(e is NullReferenceException && e.StackTrace.Contains("datum_reagent.expose_mob", StringComparison.Ordinal), e.ToString()));
     }
+
+    /// <summary>
+    /// B2 (DV916): every way the crew damage a blob tile reaches the client's carpet as a hit at that tile, which makes its strands whip
+    /// away. A melee weapon (brute: tg's attackblob), a lit welder (burn: tg's welder sound) and a thrown item (attackblob, tg's
+    /// <c>/obj/hitby</c>) are heard at the tile. A laser and a bullet play no hit sound there (tg's <c>/obj/bullet_act</c> takes the damage
+    /// with sound_effect FALSE; the laser's sear is played beside the tile, where the shot stopped, and the bullet's pierce reaches the
+    /// client with no place): the carpet sees the impact effect tg makes on the tile's turf. A bare hand does nothing to a blob in tg
+    /// (<c>attack_hand</c> only interacts), so a punch is no hit.
+    /// </summary>
+    [MetaServerFact]
+    public void Every_way_the_crew_damage_a_blob_tile_reaches_the_carpet_as_a_hit_at_that_tile()
+    {
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 916, TimeoutSteps = 60000 },
+            MapJoinTests.MapConfig("metastation", MetaServer.Folder()), strict: false);
+        RealHeadlessWorld.Player p = w.Join("Crew");
+        var me = (mob_living_carbon_human)w.MobOf(p);
+        ReplicaWorld replica = p.Session.Replica;
+        var heard = new List<(long Tick, SoundEvent E)>();
+        replica.SoundsReceived += events => heard.AddRange(events.Select(e => (w.Ticks, e)));
+        var spawned = new List<(long Tick, string Type, int X, int Y, int Z)>();
+        replica.Spawned += e => spawned.Add((w.Ticks, e.TypePath, e.State.X, e.State.Y, e.State.Z));
+        bool CarpetDraws(int x, int y, int z) => replica.Entities.Any(e => e.State.X == x && e.State.Y == y && e.State.Z == z && BlobCarpet.PartOf(e.TypePath) != CarpetPart.None);
+        w.Run(4 * Second);
+        (turf start, turf watch) = In(w, () =>
+        {
+            foreach (turf s in Dm.each<turf>(GLOB.blobstart))
+            {
+                foreach (turf t in Dm.each<turf>(range(5, s)))
+                {
+                    if (get_dist(s, t) == 5 && Clear(t) && Dm.@in(s, view(7, t)))
+                        return (s, t);
+                }
+            }
+            return ((turf)null, (turf)null);
+        });
+        Assert.NotNull(start);
+        In(w, () => Waiting.NoSleep(me.forceMove(watch)));
+        // the blob strikes a crewman beside it; he stays up through all six tries
+        In(w, () =>
+        {
+            me.add_traits(Dm.list(TRAIT_GODMODE), "test");
+            return 0;
+        });
+        mob_eye_blob om = In(w, () =>
+        {
+            var eye = Dm.@new<mob_eye_blob>(start);
+            Waiting.NoSleep(eye.set_strain(typeof(datum_blobstrain_reagent_replicating_foam)));
+            Waiting.NoSleep(eye.place_blob_core(BLOB_FORCE_PLACEMENT, Dm.TRUE));
+            return eye;
+        });
+        for (int i = 0; i < 180 && SeenBlobs(replica).Count < 8; i++)
+            w.Run(Second);
+        p.Session.ToggleCombatMode();
+        w.Run(Second);
+
+        obj_structure_blob last = null;
+        // the crewman stands beside a blob tile the client sees and does `act` to it: true when it lost integrity; `hit` is whether the
+        // carpet would make that tile's strands whip (BlobCarpetLayer: a hit sound at its cell, or a shot's impact effect appearing there)
+        (bool Damaged, bool Hit) Try(string what, Action<obj_structure_blob, turf> act)
+        {
+            (obj_structure_blob b, turf spot) = Reachable(w, replica, om, me, last);
+            Assert.NotNull(b);
+            last = b;
+            In(w, () => Waiting.NoSleep(me.forceMove(spot)));
+            w.Run(Second);
+            float before = In(w, () => Dm.num(b.get_integrity()));
+            (int X, int Y, int Z) cell = In(w, () => ((int)b.x, (int)b.y, (int)b.z));
+            long from = w.Ticks;
+            act(b, spot);
+            w.Run(Second);
+            float after = In(w, () => QDELETED(b) ? 0 : Dm.num(b.get_integrity()));
+            bool hit = heard.Any(h => h.Tick >= from && CarpetImpacts.IsHit(h.E, CarpetDraws) && (h.E.X, h.E.Y, h.E.Z) == cell)
+                || spawned.Any(s => s.Tick >= from && CarpetImpacts.IsShot(s.Type, s.X, s.Y, s.Z, CarpetDraws) && (s.X, s.Y, s.Z) == cell);
+            _output.WriteLine($"{what}: the blob at {cell}, integrity {before} -> {after}, the carpet sees a hit: {hit}");
+            return (after < before, hit);
+        }
+        async DmTask Shoot(obj_projectile shot, turf from, atom target)
+        {
+            await shot.aim_projectile(target, from);
+            shot.firer = me;
+            shot.fired_from = me;
+            await shot.fire();
+        }
+        void Fire(obj_projectile shot, turf spot, obj_structure_blob b) => In(w, () =>
+        {
+            Waiting.NoSleep(Shoot(shot, spot, b));
+            return 0;
+        });
+
+        Assert.Equal((true, true), Try("crowbar", (b, _) =>
+        {
+            Hand(w, me, "/obj/item/crowbar");
+            Click(w, p, b);
+        }));
+        Assert.Equal((true, true), Try("lit welder", (b, _) =>
+        {
+            var welder = (obj_item_weldingtool)Hand(w, me, "/obj/item/weldingtool");
+            In(w, () => Waiting.NoSleep(welder.attack_self(me)));
+            w.Run(Second);
+            Click(w, p, b);
+        }));
+        Assert.Equal((true, true), Try("thrown crowbar", (b, spot) => In(w, () =>
+        {
+            Waiting.Detach(Dm.@new<obj_item_crowbar>(spot).throw_at(b, 5, 2, me));
+            return 0;
+        })));
+        Assert.Equal((true, true), Try("laser", (b, spot) => Fire(In(w, () => (obj_projectile)Dm.@new<obj_projectile_beam_laser>(spot)), spot, b)));
+        Assert.Equal((true, true), Try("bullet", (b, spot) => Fire(In(w, () => (obj_projectile)Dm.@new<obj_projectile_bullet_c9mm>(spot)), spot, b)));
+        // a bare hand: no damage in tg, and nothing for the strands to whip from
+        Assert.Equal((false, false), Try("punch", (b, _) =>
+        {
+            In(w, () =>
+            {
+                foreach (object held in Dm.each(me.held_items.Copy()))
+                {
+                    if (held is obj_item item)
+                        qdel(item);
+                }
+                return 0;
+            });
+            Click(w, p, b);
+        }));
+    }
 }

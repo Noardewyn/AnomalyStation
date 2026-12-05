@@ -7,12 +7,17 @@ render_mode cull_back, diffuse_burley, specular_disabled;
 
 #include "res://shaders/blob_carpet.gdshaderinc"
 
+varying vec3 v_light;
+
 void vertex() {
 	v_layer = floor(UV2.x + 0.5) + blob_frame();
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	VERTEX.y += ripple * sin(world.x * 1.7 + now * 1.3) * cos(world.z * 1.9 - now * 1.1) * clamp(VERTEX.y / 0.1, 0.0, 1.0);
 	VERTEX.y *= blob_rise(CUSTOM0.x);
 	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	// the light grid and the sky per vertex (eight a tile side): the grid is a smooth blend over a tile
+	vec3 wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	v_light = anomaly_grid_light(v_world + wn * 0.01) + anomaly_sky_light(v_world + wn * 0.01, wn);
 }
 
 void fragment() {
@@ -21,6 +26,6 @@ void fragment() {
 	ROUGHNESS = 0.7;
 	vec3 wn = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	vec3 p = v_world + wn * 0.01;
-	EMISSION = albedo * (anomaly_grid_light(p) + anomaly_sky_light(p, wn));
+	EMISSION = albedo * v_light;
 	anomaly_sun_share = anomaly_sun_share_at(p, wn, length(VERTEX));
 }

@@ -21,11 +21,16 @@ public enum CarpetPart : byte
 }
 
 /// <summary>
-/// How one kind of blob tile is drawn: the carpet's mean height above the floor (metres); how many tall tendrils rise from the tile, their
-/// radius at the root (metres) and how high they reach as a share of the level's height (the ceiling); and the short, thick stubs that fill
-/// the lower half, their number, root radius and reach.
+/// How one kind of blob tile is drawn: the carpet's mean height above the floor (metres); how many clumps of tendrils rise from the tile
+/// (<paramref name="ClumpsMin"/> to <paramref name="ClumpsMax"/>, picked per tile) and how many strands each clump has
+/// (<paramref name="PerClumpMin"/> to <paramref name="PerClumpMax"/>, picked per clump); the root radius of its tallest strands (metres;
+/// shorter ones are thinner, <see cref="BlobCarpet.RadiusFor"/>); and the share of its clumps whose middle strand is a tall one.
 /// </summary>
-public readonly record struct CarpetShape(float Height, int Tendrils, float TendrilRadius, float TendrilReach, int Stubs = 0, float StubRadius = 0f, float StubReach = 0f);
+public readonly record struct CarpetShape(float Height, int ClumpsMin = 0, int ClumpsMax = 0, int PerClumpMin = 0, int PerClumpMax = 0, float Radius = 0f, float TallShare = 0f)
+{
+    /// <summary>The mean number of strands a tile of this kind has.</summary>
+    public float MeanStrands => (ClumpsMin + ClumpsMax) / 2f * (PerClumpMin + PerClumpMax) / 2f;
+}
 
 /// <summary>
 /// One tile of the carpet: what it is, its picture's first layer in the carpet's texture array (<see cref="BlobCarpet.Layer"/>), its tint
@@ -66,8 +71,11 @@ public sealed class CarpetMesh
     public int VertexCount => Positions.Count;
 }
 
-/// <summary>A tendril's root on its tile and its look, from <see cref="BlobCarpet.TendrilsOf"/>: a tall strand, or a short thick stub of the lower mass.</summary>
-public readonly record struct Tendril(float East, float North, float Radius, float Top, float BendAngle, float Bend, int Phase, bool Stub = false)
+/// <summary>
+/// A tendril's root on its tile and its look, from <see cref="BlobCarpet.TendrilsOf"/>: its lean (<paramref name="Bend"/> metres at its tip,
+/// the way <paramref name="BendAngle"/>), its phase in the motion and the clump of its tile it belongs to (<paramref name="Clump"/>, 0 up).
+/// </summary>
+public readonly record struct Tendril(float East, float North, float Radius, float Top, float BendAngle, float Bend, int Phase, int Clump = 0)
 {
     /// <summary>
     /// The strand's radius <paramref name="up"/> metres above its root: it keeps most of its width up to its last third, so it fills the view
@@ -89,9 +97,9 @@ public readonly record struct StrandInstance(Vector3 Root, float Radius, float T
 
 /// <summary>
 /// The blob carpet's shape rules (DV916): every blob tile is a low, lumpy layer of flesh over the floor, one continuous surface across
-/// neighbouring blob tiles, rounded down below the floor where it meets a tile with no blob (bare floor or a wall), with thin tendrils
-/// rising from it nearly to the ceiling over a mass of short thick stubs, close enough to read as a wall of flesh and with gaps to glimpse
-/// through (tg's blob is dense but not opaque, <c>_blob.dm</c>: "a thick wall of writhing tendrils"). The surface
+/// neighbouring blob tiles, rounded down below the floor where it meets a tile with no blob (bare floor or a wall), with clumps of
+/// tendrils rising from it, most of them short and a few tall, with bare flesh between the clumps, so the room shows across a few tiles of
+/// blob (tg's blob is dense but not opaque, <c>_blob.dm</c>: "a thick wall of writhing tendrils"). The surface
 /// is one height function of the map's lattice (<see cref="Subdivisions"/> points a tile), so the vertices two tiles or two chunks share
 /// are the same point and the carpet has no gap from any side; a tile's tendrils are a function of the tile alone. Movement is not
 /// touched: the tile stays tg's dense blob on the server, which stops crew and shots at its edge.
@@ -102,9 +110,9 @@ public static class BlobCarpet
     public const int Subdivisions = 8;
 
     /// <summary>
-    /// The look of each kind of tile, by <see cref="CarpetPart"/>: a normal blob is ankle deep with 32 tall strands over 24 stubs; a strong or
-    /// reflective blob is a shin-high ridge with 44 thicker ones over 32 stubs, close to solid; a special has the flat layer and none, so its
-    /// sprite shows through its neighbours.
+    /// The look of each kind of tile, by <see cref="CarpetPart"/>, and the one place the tendrils' density is set: a normal blob is ankle
+    /// deep with 3 or 4 clumps of 3 to 6 strands (about 16 a tile), a strong or reflective blob a shin-high ridge with 4 to 6 clumps of
+    /// thicker ones (about 22); a special has the flat layer and none, so its sprite shows through its neighbours.
     /// </summary>
     // What the table costs to draw, measured by showing and hiding the carpet in turns of 2 s within one client (so the scene is the
     // same), taking the median of the shown-less-hidden differences over 13 turns a run, 3 runs a view, and the median of the runs
@@ -115,14 +123,27 @@ public static class BlobCarpet
     // time moves by less than its noise (run medians -3.2 to +2.5 ms). No draw calls to speak of (a block of 16 tiles is at most three).
     // With every far strand drawn (before BlobCarpet.FarKeep) the orbit cost +2.85 to +3.55 ms GPU in four of five runs: thin far
     // strands a few pixels wide cost the GPU far more than wide ones covering as much; the near tubes cost about in proportion to the
-    // share of the view they fill.
+    // share of the view they fill. Those numbers are the first table's (32 tall strands over 24 stubs a tile). The clump table, measured
+    // the same way against it (136 to 340 tiles, the PC heavily loaded, five runs a view each, the two taking turns in two of them):
+    // first person +1.44 ms GPU (runs +0.90 to +3.16) against +1.63 (+1.01 to +2.25), orbit +0.82 (+0.22 to +1.33) against +1.34
+    // (+1.10 to +1.66), zoomed out +0.34 (-0.95 to +0.88) against +0.59 (-0.41 to +1.14); first-person primitives +9k to +54k against
+    // +115k to +240k. Most of what is left is the carpet itself.
     private static readonly CarpetShape[] Shapes =
     {
-        new(0f, 0, 0f, 0f),
-        new(0.2f, 32, 0.06f, 0.92f, 24, 0.1f, 0.5f),
-        new(0.32f, 44, 0.07f, 0.95f, 32, 0.12f, 0.55f),
-        new(0.2f, 0, 0f, 0f),
+        new(0f),
+        new(0.2f, ClumpsMin: 3, ClumpsMax: 4, PerClumpMin: 3, PerClumpMax: 6, Radius: 0.075f, TallShare: 0.45f),
+        new(0.32f, ClumpsMin: 4, ClumpsMax: 6, PerClumpMin: 3, PerClumpMax: 6, Radius: 0.085f, TallShare: 0.5f),
+        new(0.2f),
     };
+
+    /// <summary>How tall (metres) the short strands most of a tile's are: from ankle to thigh.</summary>
+    public const float ShortMin = 0.25f, ShortMax = 0.8f;
+
+    /// <summary>How tall (metres) a clump's tall middle strand is, kept under <see cref="TallCap"/> of the level's height.</summary>
+    public const float TallMin = 0.95f, TallMax = 1.35f, TallCap = 0.7f;
+
+    /// <summary>How far (metres) a clump's strands stand from its middle, and the least distance between two clumps' middles on a tile.</summary>
+    public const float ClumpRadius = 0.2f, ClumpSpacing = 0.72f;
 
     /// <summary>How far the lumps move the surface up and down, as a share of the tile's height.</summary>
     public const float LumpShare = 0.25f;
@@ -137,8 +158,9 @@ public static class BlobCarpet
     public const int TendrilRings = 5, TendrilSides = 5, RibbonRows = 3;
 
     /// <summary>
-    /// Far away a tile draws every <c>FarKeep</c>-th strand as a ribbon that many times as wide (<see cref="Strands"/>): the same share of
-    /// the view in a third of the instances, as thin strands a few pixels wide cost the GPU far more per pixel than wide ones.
+    /// Far away a clump draws every <c>FarKeep</c>-th of its strands (its middle first) as ribbons wide enough to keep its outline
+    /// (<see cref="Strands"/>): the same share of the view in a third to a half of the instances, as thin strands a few pixels wide cost the
+    /// GPU far more per pixel than wide ones.
     /// </summary>
     public const int FarKeep = 3;
 
@@ -188,7 +210,7 @@ public static class BlobCarpet
     public static float PickHeight(CarpetPart part, float levelHeight)
     {
         CarpetShape shape = ShapeOf(part);
-        return shape.Tendrils > 0 ? shape.TendrilReach * levelHeight : shape.Height;
+        return shape.ClumpsMax > 0 ? MathF.Min(TallMax, TallCap * levelHeight) : shape.Height;
     }
 
     /// <summary>
@@ -209,40 +231,65 @@ public static class BlobCarpet
     public static int LayerCount => States.Length * Dirs * Frames;
 
     /// <summary>
-    /// The tendrils of tile (<paramref name="x"/>, <paramref name="y"/>), the tall ones first and then the stubs: each set spread over the
-    /// tile by a low-discrepancy sequence started at a place of the tile's own, so they are the same whichever chunk builds them, never in a
-    /// row and never in a clump. East and north are metres from the tile's south-west corner; the top is metres above the floor.
+    /// The tendrils of tile (<paramref name="x"/>, <paramref name="y"/>), clump by clump, each clump's middle strand first. The clumps'
+    /// middles stand at places hashed from the tile, at least <see cref="ClumpSpacing"/> apart where the tile has room, so bare flesh shows
+    /// between them; a clump's strands stand round its middle on a sunflower spiral within about <see cref="ClumpRadius"/> and lean out
+    /// from it like a sheaf. Most strands are short (<see cref="ShortMin"/> to <see cref="ShortMax"/>, shorter toward the clump's edge); a
+    /// share of the clumps (<see cref="CarpetShape.TallShare"/>) has a tall middle strand (<see cref="TallMin"/> to <see cref="TallMax"/>,
+    /// under <see cref="TallCap"/> of the level's height); thickness follows height (<see cref="RadiusFor"/>). A function of the tile alone,
+    /// so it is the same whichever block builds it and whichever client draws it. East and north are metres from the tile's south-west
+    /// corner; the top is metres above the floor.
     /// </summary>
     public static List<Tendril> TendrilsOf(CarpetPart part, int x, int y, float levelHeight)
     {
         CarpetShape shape = ShapeOf(part);
-        var tendrils = new List<Tendril>(shape.Tendrils + shape.Stubs);
-        Spread(tendrils, x, y, shape.Tendrils, shape.TendrilRadius, levelHeight * shape.TendrilReach, 0.06f, 0.1f, false);
-        Spread(tendrils, x, y, shape.Stubs, shape.StubRadius, levelHeight * shape.StubReach, 0.02f, 0.05f, true);
+        var tendrils = new List<Tendril>();
+        if (shape.ClumpsMax <= 0)
+            return tendrils;
+        const float tile = TileSpace.TileSize;
+        // the roots keep off the tile's sides by the widest a strand gets and its waver
+        float margin = shape.Radius * 1.2f + Waver + 0.005f, span = tile - 2 * margin;
+        int clumps = shape.ClumpsMin + (int)(Unit(Hash(x * 3 + 1, y * 5 + 2)) * (shape.ClumpsMax - shape.ClumpsMin + 1));
+        var middles = new List<Vector2>(clumps);
+        for (int c = 0; c < clumps; c++)
+        {
+            // the first of a few hashed places that keeps ClumpSpacing from the clumps before, else the one farthest from them
+            Vector2 middle = default;
+            float roomiest = -1f;
+            for (int attempt = 0; attempt < 16 && roomiest < ClumpSpacing; attempt++)
+            {
+                int n = c * 16 + attempt;
+                var at = new Vector2(margin + (float)Unit(Hash(x * 7 + n, y * 11 - n * 3)) * span, margin + (float)Unit(Hash(x * 13 - n * 5, y * 17 + n)) * span);
+                float room = float.MaxValue;
+                foreach (Vector2 other in middles)
+                    room = MathF.Min(room, Vector2.Distance(other, at));
+                if (room > roomiest)
+                    (middle, roomiest) = (at, room);
+            }
+            middles.Add(middle);
+            int count = shape.PerClumpMin + (int)(Unit(Hash(x * 29 - c, y * 31 + c * 5)) * (shape.PerClumpMax - shape.PerClumpMin + 1));
+            bool tall = Unit(Hash(x * 19 + c * 7, y * 23 - c * 11)) < shape.TallShare;
+            float spin = (float)(Unit(Hash(x + c * 37, y - c * 41)) * Math.Tau);
+            for (int k = 0; k < count; k++)
+            {
+                int n = c * 8 + k;
+                double h1 = Unit(Hash(x * 43 + n, y * 47 - n)), h2 = Unit(Hash(x * 53 - n, y * 59 + n * 3)), h3 = Unit(Hash(x + n * 61, y - n * 67));
+                // the middle strand at the middle, the others evenly round it, the outermost at about ClumpRadius
+                float r = ClumpRadius * MathF.Sqrt(k / (float)Math.Max(1, count - 1)) * (float)(0.75 + 0.5 * h3), a = spin + k * 2.39996f;
+                float east = Math.Clamp(middle.X + MathF.Cos(a) * r, margin, tile - margin), north = Math.Clamp(middle.Y + MathF.Sin(a) * r, margin, tile - margin);
+                float top = k == 0 && tall ? TallMin + (TallMax - TallMin) * (float)h1 : ShortMin + (ShortMax - ShortMin) * (float)h1 * (1f - 0.4f * r / ClumpRadius);
+                top = MathF.Min(top, TallCap * levelHeight);
+                // x grows east and z south: out from the clump's middle (the middle strand its own way), give or take a sixteenth of a turn
+                float outward = (k == 0 ? a : MathF.Atan2(-(north - middle.Y), east - middle.X)) + (float)((h2 - 0.5) * Math.PI / 4);
+                tendrils.Add(new Tendril(east, north, RadiusFor(shape.Radius, top) * (float)(0.85 + 0.3 * h2), top, outward,
+                    top * (float)(0.06 + 0.1 * h3), (int)(h2 * 63.999), c));
+            }
+        }
         return tendrils;
     }
 
-    private static void Spread(List<Tendril> into, int x, int y, int count, float radius, float reach, float bend, float bendSpread, bool stub)
-    {
-        int salt = stub ? 101 : 0;
-        double s1 = Unit(Hash(x * 3 + 1 + salt, y * 5 + 2)), s2 = Unit(Hash(x * 7 + 3, y * 11 + 4 + salt));
-        const double a1 = 0.7548776662466927, a2 = 0.5698402909980532; // the plastic number's R2 sequence
-        const float tile = TileSpace.TileSize, centre = tile / 2;
-        // the roots keep off the tile's sides by the widest the strand gets and its waver; its bend leans
-        // inward, so the strands of a field leave no clear lane between tiles and none stands over a free neighbour
-        float margin = radius * 1.2f + Waver + 0.005f, span = tile - 2 * margin;
-        for (int k = 0; k < count; k++)
-        {
-            int n = k + salt;
-            double fx = (s1 + (k + 1) * a1) % 1.0, fy = (s2 + (k + 1) * a2) % 1.0;
-            double h1 = Unit(Hash(x * 13 + n, y * 17 - n)), h2 = Unit(Hash(x * 19 - n, y * 23 + n * 3)), h3 = Unit(Hash(x + n * 29, y - n * 31));
-            float east = margin + (float)fx * span, north = margin + (float)fy * span;
-            // x grows east and z south: the way to the tile's middle, give or take an eighth of a turn
-            float inward = MathF.Atan2(-(centre - north), centre - east) + (float)((h3 - 0.5) * Math.PI / 2);
-            into.Add(new Tendril(east, north, radius * (float)(0.8 + 0.4 * h1), reach * (float)(0.82 + 0.18 * h2), inward,
-                bend + bendSpread * (float)h1, (int)(h2 * 63.999), stub));
-        }
-    }
+    /// <summary>The root radius of a strand <paramref name="top"/> metres tall on a tile whose tallest strands are <paramref name="radius"/> thick: the shorter, the thinner.</summary>
+    public static float RadiusFor(float radius, float top) => radius * (0.45f + 0.55f * MathF.Min(top / TallMax, 1f));
 
     /// <summary>
     /// The surface's height above the floor (metres) at lattice point (<paramref name="i"/>, <paramref name="j"/>): the point is <c>i / Subdivisions</c>
@@ -256,7 +303,7 @@ public static class BlobCarpet
         for (int y = 0; y < 5; y++)
             for (int x = 0; x < 5; x++)
                 grid.Set(cx - 2 + x, cy - 2 + y, Height(partAt(cx - 2 + x, cy - 2 + y)));
-        return Surface(i, j, grid);
+        return Surface(i, j, grid, null, EdgeRound, LumpShare);
     }
 
     /// <summary>
@@ -265,6 +312,14 @@ public static class BlobCarpet
     /// answers for any cell, also outside the range (the neighbours shape the edge), and for cells off the map (no blob).
     /// </summary>
     public static CarpetMesh Build(Func<int, int, CarpetCell> cellAt, int minX, int minY, int maxX, int maxY, float floorY)
+        => BuildSurface(cellAt, minX, minY, maxX, maxY, floorY, Height, null, EdgeRound, LumpShare);
+
+    /// <summary>
+    /// <see cref="Build"/> with its own heights per kind of tile, edge rounding and lumps; a neighbour <paramref name="wallAt"/> calls a wall
+    /// does not round the edge down, so the surface meets the wall at its full height (the jelly's shell and lining, BlobJelly.cs).
+    /// </summary>
+    internal static CarpetMesh BuildSurface(Func<int, int, CarpetCell> cellAt, int minX, int minY, int maxX, int maxY, float floorY,
+        Func<CarpetPart, float> heightOf, Func<int, int, bool> wallAt, float edgeRound, float lumpShare)
     {
         var mesh = new CarpetMesh();
         // the tiles' heights with two cells round them: the edge rule reads a point's cell and its neighbours, the bilinear base the four nearest centres
@@ -275,7 +330,7 @@ public static class BlobCarpet
             for (int x = minX - 2; x <= maxX + 2; x++)
             {
                 CarpetCell c = cellAt(x, y);
-                grid.Set(x, y, Height(c.Part));
+                grid.Set(x, y, heightOf(c.Part));
                 any |= c.IsBlob && x >= minX && x <= maxX && y >= minY && y <= maxY;
             }
         }
@@ -301,7 +356,7 @@ public static class BlobCarpet
         for (int jj = 0; jj < h; jj++)
             for (int ii = 0; ii < w; ii++)
                 if (needed[jj * w + ii])
-                    heights[jj * w + ii] = Surface(i0 + ii, j0 + jj, grid);
+                    heights[jj * w + ii] = Surface(i0 + ii, j0 + jj, grid, wallAt, edgeRound, lumpShare);
         float H(int i, int j) => heights[(j - j0) * w + (i - i0)];
         const float tile = TileSpace.TileSize, step = tile / s;
         for (int y = minY; y <= maxY; y++)
@@ -344,11 +399,14 @@ public static class BlobCarpet
     /// The tendrils of the blob tiles among cells <paramref name="minX"/>..<paramref name="maxX"/>, <paramref name="minY"/>..<paramref name="maxY"/>
     /// as instances of the strand mesh: every strand for the tubes near the eye (<see cref="StrandMesh"/>, <paramref name="keep"/> 1), or for the
     /// ribbons far away (<see cref="RibbonMesh"/>, <paramref name="keep"/> <see cref="FarKeep"/>) every <paramref name="keep"/>-th strand of a
-    /// tile, that many times as wide, so a far tile covers as much of the view with fewer, wider strands. Roots are world metres on the
-    /// level's floor (<paramref name="floorY"/>).
+    /// clump from its middle, wider by as much as the clump's outline lost, so a far tile covers as much of the view with fewer, wider
+    /// strands that move exactly as the near ones they stand for. Roots are world metres on the
+    /// level's floor (<paramref name="floorY"/>). <paramref name="keepAt"/>, when given, overrides <paramref name="keep"/> per tile.
     /// </summary>
-    public static List<StrandInstance> Strands(Func<int, int, CarpetCell> cellAt, int minX, int minY, int maxX, int maxY, float floorY, float levelHeight, int keep = 1)
+    public static List<StrandInstance> Strands(Func<int, int, CarpetCell> cellAt, int minX, int minY, int maxX, int maxY, float floorY, float levelHeight, int keep = 1,
+        Func<int, int, int> keepAt = null)
     {
+        int every = keep;
         var strands = new List<StrandInstance>();
         const float tile = TileSpace.TileSize;
         for (int y = minY; y <= maxY; y++)
@@ -359,10 +417,24 @@ public static class BlobCarpet
                 if (!cell.IsBlob)
                     continue;
                 List<Tendril> tendrils = TendrilsOf(cell.Part, x, y, levelHeight);
-                for (int k = 0; k < tendrils.Count; k += keep)
+                keep = keepAt?.Invoke(x, y) ?? every;
+                for (int start = 0, end; start < tendrils.Count; start = end)
                 {
-                    Tendril t = tendrils[k];
-                    strands.Add(new StrandInstance(new Vector3((x - 1) * tile + t.East, floorY, -((y - 1) * tile + t.North)), t.Radius * keep, t.Top, t.Bend, t.BendAngle, t.Phase, cell.Layer, cell.Rgba, cell.Born));
+                    // a clump at a time: every keep-th strand from its middle, all as much wider as keeps the clump's outline (its strands'
+                    // widths by their heights) as big
+                    float all = 0f, kept = 0f;
+                    for (end = start; end < tendrils.Count && tendrils[end].Clump == tendrils[start].Clump; end++)
+                    {
+                        float outline = tendrils[end].Radius * tendrils[end].Top;
+                        all += outline;
+                        kept += (end - start) % keep == 0 ? outline : 0f;
+                    }
+                    float widen = all / kept;
+                    for (int k = start; k < end; k += keep)
+                    {
+                        Tendril t = tendrils[k];
+                        strands.Add(new StrandInstance(new Vector3((x - 1) * tile + t.East, floorY, -((y - 1) * tile + t.North)), t.Radius * widen, t.Top, t.Bend, t.BendAngle, t.Phase, cell.Layer, cell.Rgba, cell.Born));
+                    }
                 }
             }
         }
@@ -438,7 +510,7 @@ public static class BlobCarpet
         return Around[sides] = ring;
     }
 
-    private static void Add(CarpetMesh mesh, Vector3 position, Vector3 normal, Vector2 uv, CarpetCell cell, float sway)
+    internal static void Add(CarpetMesh mesh, Vector3 position, Vector3 normal, Vector2 uv, CarpetCell cell, float sway)
     {
         mesh.Positions.Add(position);
         mesh.Normals.Add(normal);
@@ -449,7 +521,7 @@ public static class BlobCarpet
         mesh.Borns.Add(cell.Born);
     }
 
-    private static void Triangle(CarpetMesh mesh, int a, int b, int c)
+    internal static void Triangle(CarpetMesh mesh, int a, int b, int c)
     {
         mesh.Indices.Add(a);
         mesh.Indices.Add(b);
@@ -478,7 +550,7 @@ public static class BlobCarpet
         }
     }
 
-    private static float Surface(int i, int j, HeightGrid grid)
+    private static float Surface(int i, int j, HeightGrid grid, Func<int, int, bool> wallAt, float edgeRound, float lumpShare)
     {
         const int s = Subdivisions;
         double u = (double)i / s, v = (double)j / s;
@@ -510,17 +582,17 @@ public static class BlobCarpet
             for (int dx = -1; dx <= 1; dx++)
             {
                 int x = cx + dx, y = cy + dy;
-                if (grid.Get(x, y) > 0f)
+                if (grid.Get(x, y) > 0f || wallAt != null && wallAt(x, y))
                     continue;
                 double gx = Math.Max(0, Math.Max(x - 1 - u, u - x)), gy = Math.Max(0, Math.Max(y - 1 - v, v - y));
                 double d = Math.Sqrt(gx * gx + gy * gy);
-                if (d < EdgeRound)
-                    edge *= Profile(d / EdgeRound);
+                if (d < edgeRound)
+                    edge *= Profile(d / edgeRound);
             }
         }
         if (edge <= 0)
             return -Sink;
-        return (float)(sum / weights * (1 + LumpShare * Lumps(i, j)) * edge - Sink);
+        return (float)(sum / weights * (1 + lumpShare * Lumps(i, j)) * edge - Sink);
     }
 
     /// <summary>A quarter ellipse: steep at the floor, level at the top.</summary>
@@ -546,9 +618,9 @@ public static class BlobCarpet
 
     private static double Signed(int x, int y) => Unit(Hash(x, y)) * 2 - 1;
 
-    private static double Unit(uint h) => (h & 0xFFFFFF) / (double)0x1000000;
+    internal static double Unit(uint h) => (h & 0xFFFFFF) / (double)0x1000000;
 
-    private static uint Hash(int x, int y)
+    internal static uint Hash(int x, int y)
     {
         unchecked
         {

@@ -192,7 +192,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         // The 3D models that replace tg's pictures (docs/ai/specs/models.md); their meshes and textures are made on first use.
         _models = _atlas != null ? new ModelLibrary(_atlas) : null;
         if (_atlas != null)
-            AddChild(_carpet = new BlobCarpetLayer(replica, textures.Library));
+        {
+            // DV916: the jelly's shell meets a wall, a closed door or a standing window at its full height and its lining covers them; an open
+            // door or a broken window (its cell no longer solid on the server: a client's guess that a door opens is not taken) is bare floor to it. The wall is read from the replica's turf as it is now, not
+            // from the drawn walls (_wall), which follow a turf change only when its chunk is built again, frames later.
+            AddChild(_carpet = new BlobCarpetLayer(replica, textures.Library)
+            {
+                WallTest = (x, y, z) => InMap(x, y, z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Closed
+                    || _plan != null && (_plan.Index.Windows.Contains((x, y, z)) || _plan.Index.Doors.Contains((x, y, z))) && _replica.IsSolidServer(x, y, z),
+            });
+        }
 
         // Which cells are walls, for the pick ray; the pictures of the tiles.
         _wall = new bool[map.CellCount];
@@ -830,7 +839,11 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     private IEnumerable<string> ModelOverlayStates(StaticRecord record, AppearanceEntry entry)
         => record.VisualOverlays.Count == 0 ? OverlayStates(entry) : OverlayStates(entry).Concat(record.VisualOverlays.Values).ToList();
 
-    public void SetCeilingVisible(bool visible) => _tileKit?.SetParameter("ceilings", visible);
+    public void SetCeilingVisible(bool visible)
+    {
+        _tileKit?.SetParameter("ceilings", visible);
+        _carpet?.SetCeilingVisible(visible); // DV916: the jelly blob's ceiling lining goes with the ceiling
+    }
 
     // ---- the static-versus-moving rule ----
 

@@ -89,6 +89,7 @@ public partial class datum_controller_global_vars
         human_heights_to_offsets = Dm.alist(
             Dm.kv(MONKEY_HEIGHT_DWARF, Dm.list(Dm.kv(UPPER_BODY, -9), Dm.kv(LOWER_BODY, -3))),
             Dm.kv(MONKEY_HEIGHT_MEDIUM, Dm.list(Dm.kv(UPPER_BODY, -7), Dm.kv(LOWER_BODY, -4))),
+            Dm.kv(HUMAN_HEIGHT_DWARF_DWARFISM, Dm.list(Dm.kv(UPPER_BODY, -10), Dm.kv(LOWER_BODY, -8))), // DEVIATION(DV931): the dwarf's offsets twice
             Dm.kv(HUMAN_HEIGHT_DWARF, Dm.list(Dm.kv(UPPER_BODY, -5), Dm.kv(LOWER_BODY, -4))),
             Dm.kv(HUMAN_HEIGHT_SHORTEST, Dm.list(Dm.kv(UPPER_BODY, -2), Dm.kv(LOWER_BODY, -1))),
             Dm.kv(HUMAN_HEIGHT_SHORT, Dm.list(Dm.kv(UPPER_BODY, -1), Dm.kv(LOWER_BODY, -1))),

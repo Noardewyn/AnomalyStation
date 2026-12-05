@@ -91,6 +91,8 @@ public partial class datum_species_dwarf : datum_species
     public override async DmTask on_species_loss(mob_living_carbon_human human = null, datum_species new_species = null, object pref_load = null, params object[] __extra)
     {
         await base.on_species_loss(human, new_species, pref_load, __extra);
+        // a dwarf who keeps tg's dwarfism keeps TRAIT_DWARF from the mutation, so no trait signal tells on_dwarf_trait: back to dwarfism's height
+        await human.update_mob_height();
         foreach ((string key, float multiplier) in Physiology)
             MODIFY_PHYSIOLOGY(human, key, 1 / multiplier);
         if (is_widened(human)) // a transform reset since (the polymorph belt's matrix(), an admin's) already dropped the 1.08
@@ -234,4 +236,11 @@ public static partial class Defines
 {
     /// <summary>DEVIATION(DV931): the dwarf's species id (tg has no dwarf species; its dwarfism is a mutation).</summary>
     public const string SPECIES_DWARF = "dwarf";
+
+    /// <summary>
+    /// DEVIATION(DV931): the height of a dwarf who also has tg's dwarfism (TRAIT_DWARF from his species and from the mutation): the dwarf's
+    /// Gnome cut once more, 10 of the human's 29 rows (tg has no stacking). Between tg's monkey heights (4) and the dwarf's (6), a value
+    /// none of tg's height switches uses for anything else.
+    /// </summary>
+    public const int HUMAN_HEIGHT_DWARF_DWARFISM = 5;
 }

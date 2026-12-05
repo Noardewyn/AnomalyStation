@@ -139,6 +139,73 @@ public class DwarfD1Tests
     }
 
     [Fact]
+    public void A_dwarf_with_dwarfism_is_shorter_still_and_each_loss_steps_back()
+    {
+        var (r, bob) = Room(25111);
+        float Height() => r.In(() => bob.mob_height);
+        void Dwarfism(bool on) => r.In(() =>
+        {
+            if (on)
+                Waiting.NoSleep(bob.dna.add_mutation(typeof(datum_mutation_dwarfism), MUTATION_SOURCE_ACTIVATED));
+            else
+                Waiting.NoSleep(bob.dna.remove_mutation(typeof(datum_mutation_dwarfism), MUTATION_SOURCE_ACTIVATED));
+        });
+        // the height filters a limb gets at this height: the sizes of tg's Gnome cuts
+        List<float> Cuts() => r.In(() =>
+        {
+            var chest = (obj_item_bodypart)bob.get_bodypart(BODY_ZONE_CHEST);
+            var limb = Dm.each(Waiting.NoSleep(chest.get_limb_icon(FALSE)) as DmList).OfType<image>().First();
+            return Dm.each_cast<DmList>(limb.filter_data ?? Dm.list()).Where(d => Dm.str(d["type"]) == "displace").Select(d => Dm.num(d["size"])).OrderBy(x => x).ToList();
+        });
+
+        // a human with tg's dwarfism: tg's dwarf height, unchanged
+        Dwarfism(true);
+        Assert.Equal(HUMAN_HEIGHT_DWARF, Height());
+        Assert.Equal(new List<float> { 2, 3 }, Cuts());
+        Dwarfism(false);
+        Assert.Equal(HUMAN_HEIGHT_MEDIUM, Height());
+
+        // a dwarf; with dwarfism the Gnome cut once more (4 and 6: 10 of 29 rows), its offsets twice the dwarf's
+        Become(r, bob, typeof(datum_species_dwarf));
+        Assert.Equal(HUMAN_HEIGHT_DWARF, Height());
+        Dwarfism(true);
+        Assert.Equal(HUMAN_HEIGHT_DWARF_DWARFISM, Height());
+        Assert.Equal(new List<float> { 4, 6 }, Cuts());
+        Assert.Equal(-10f, r.In(() => Dm.num(((DmList)GLOB.human_heights_to_offsets[bob.mob_height])[UPPER_BODY])));
+        Assert.True(r.In(() => HAS_TRAIT(bob, TRAIT_PASSTABLE)));
+        // the mutation goes: back to dwarf height
+        Dwarfism(false);
+        Assert.Equal(HUMAN_HEIGHT_DWARF, Height());
+        Assert.Equal(new List<float> { 2, 3 }, Cuts());
+
+        // the species goes with the mutation still on: tg's dwarfism height on the new species; then the mutation goes too: a human again
+        Dwarfism(true);
+        Assert.Equal(HUMAN_HEIGHT_DWARF_DWARFISM, Height());
+        Become(r, bob, typeof(datum_species_human));
+        Assert.Equal(HUMAN_HEIGHT_DWARF, Height());
+        Assert.True(r.In(() => HAS_TRAIT(bob, TRAIT_PASSTABLE)), "tg's dwarfism keeps passtable");
+        // and a dwarf who gains the species while he has the mutation is shorter still at once
+        Become(r, bob, typeof(datum_species_dwarf));
+        Assert.Equal(HUMAN_HEIGHT_DWARF_DWARFISM, Height());
+        Become(r, bob, typeof(datum_species_human));
+        Dwarfism(false);
+        Assert.Equal(HUMAN_HEIGHT_MEDIUM, Height());
+        Assert.False(r.In(() => HAS_TRAIT(bob, TRAIT_PASSTABLE)));
+
+        // the character preview's whole-mannequin filter (preferences_setup.dm:129) follows the same height
+        var dummy = r.In(() => Dm.@new<mob_living_carbon_human_dummy>(locate(6, 4, 1)));
+        r.In(() =>
+        {
+            dummy.set_species(typeof(datum_species_dwarf));
+            Waiting.NoSleep(dummy.dna.add_mutation(typeof(datum_mutation_dwarfism), MUTATION_SOURCE_ACTIVATED));
+            dummy.apply_height_filter_to_self();
+            Assert.Equal(HUMAN_HEIGHT_DWARF_DWARFISM, dummy.mob_height);
+            Assert.Equal(new List<float> { 4, 6 }, Dm.each_cast<DmList>(dummy.filter_data).Where(d => Dm.str(d["type"]) == "displace").Select(d => Dm.num(d["size"])).OrderBy(x => x).ToList());
+        });
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void A_transform_reset_while_a_dwarf_leaves_no_narrow_human_and_a_dwarf_made_as_one_walks_under_tables()
     {
         var (r, bob) = Room(25110);

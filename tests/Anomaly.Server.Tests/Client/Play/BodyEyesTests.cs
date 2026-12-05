@@ -36,6 +36,9 @@ public class BodyEyesTests
         Assert.Equal(CameraLayer.StandingEye * 27 / 29, BodyEyes.For("/mob/living/carbon/human", 1.4f, heightCut: 2).Value, 4);
         Assert.Null(BodyEyes.For("/mob/living/carbon/human", 1.2f));
         Assert.Null(BodyEyes.For("/mob/living/carbon/human", 1.75f));
+        // a dwarf with tg's dwarfism (DV931: 10 rows cut), bald, 19 rows tall: 19/29 of the standing eye
+        Assert.Equal(CameraLayer.StandingEye * 19 / 29, BodyEyes.For("/mob/living/carbon/human", 0.95f, heightCut: 10).Value, 4);
+        Assert.Equal(CameraLayer.StandingEye * 19 / 29, BodyEyes.For("/mob/living/carbon/human", 1.3f, heightCut: 10).Value, 4);
         // a monkey's own height filters do not make it a short human: it keeps the small body's rule
         Assert.Equal(0.9f * BodyEyes.EyeShare, BodyEyes.For("/mob/living/carbon/human/species/monkey", 0.9f, heightCut: 6).Value, 4);
     }

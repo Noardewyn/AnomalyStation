@@ -202,6 +202,22 @@ public class DwarfD1GameplayTests(ITestOutputHelper output)
             Assert.Equal(humanRows - 5, dwarfRows);
             Assert.Equal(humanSide - 5, dwarfSide); // and from the side
 
+            // tg's dwarfism on a dwarf (DV931): the Gnome cut once more, 10 rows; the other client sees the doubled filters, and the eye drops
+            // to 19/29 of the standing eye
+            using (w.World.Enter())
+                Waiting.NoSleep(bobMob.dna.add_mutation(typeof(datum_mutation_dwarfism), MUTATION_SOURCE_ACTIVATED));
+            w.Run(10);
+            Assert.Equal(new HashSet<float> { 4f, 6f }, Seen(alice.Session.Replica, bobMob.dm_id).Displace);
+            int doubleRows = DrawnRows(compositor, tables, BobSeen());
+            output.WriteLine($"a dwarf with dwarfism: {doubleRows} rows");
+            Assert.Equal(humanRows - 10, doubleRows);
+            Assert.Equal(10, BodyEyes.HeightCut(alice.Session.Replica, BobSeen()));
+            Assert.Equal(CameraLayer.StandingEye * 19 / 29, BodyEyes.For("/mob/living/carbon/human", doubleRows * 0.05f, heightCut: 10).Value, 4);
+            using (w.World.Enter())
+                Waiting.NoSleep(bobMob.dna.remove_mutation(typeof(datum_mutation_dwarfism), MUTATION_SOURCE_ACTIVATED));
+            w.Run(10);
+            Assert.Equal(dwarfRows, DrawnRows(compositor, tables, BobSeen()));
+
             // Q17: the client's first-person eye reads the body's height from its filters, not from the picture's top: with a huge afro the
             // picture is taller, the eye is the same 24/29 of the standing eye
             Assert.Equal(5, BodyEyes.HeightCut(alice.Session.Replica, BobSeen()));

@@ -160,7 +160,8 @@ public partial class obj_item_bodypart_chest : obj_item_bodypart
     public virtual object update_mob_heights(mob_living_carbon holder = null)
     {
         if (HAS_TRAIT(holder, TRAIT_DWARF))
-            return HUMAN_HEIGHT_DWARF;
+            // DEVIATION(DV931): a dwarf (TRAIT_DWARF from his species) who also has tg's dwarfism is shorter still
+            return HAS_TRAIT_FROM(holder, TRAIT_DWARF, SPECIES_TRAIT) && HAS_TRAIT_FROM(holder, TRAIT_DWARF, GENETIC_MUTATION) ? HUMAN_HEIGHT_DWARF_DWARFISM : HUMAN_HEIGHT_DWARF;
 
         if (HAS_TRAIT(holder, TRAIT_TOO_TALL))
             return HUMAN_HEIGHT_TALLEST;

@@ -773,6 +773,10 @@ public partial class mob_living_carbon_human : mob_living_carbon
             return Dm.list(
                 Filter("Monkey_Torso", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 2)),
                 Filter("Monkey_Legs", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 4)));
+        if (Dm.eq(sw__1, HUMAN_HEIGHT_DWARF_DWARFISM)) // DEVIATION(DV931): a dwarf with tg's dwarfism: the Gnome cut twice over
+            return Dm.list(
+                Filter("Gnome_Cut_Torso", displacement_map_filter(cut_torso_mask, x: 0, y: 0, size: 4)),
+                Filter("Gnome_Cut_Legs", displacement_map_filter(cut_legs_mask, x: 0, y: 0, size: 6)));
         if (Dm.eq(sw__1, HUMAN_HEIGHT_DWARF)) // tall monkeys and dwarves use the same value
         {
             if (ismonkey(this))

@@ -28,6 +28,9 @@ public static class BodyEyes
     /// <summary>The rows of a normal human's body, feet to the top of the head (tg's human sprites).</summary>
     public const int HumanRows = 29;
 
+    /// <summary>A row of a mob's picture, metres (the tile's 2 m over 32 pixels, at WorldScale.MobScale 0.8).</summary>
+    public const float MetresPerRow = 0.05f;
+
     /// <summary>The highest eye under open sky, metres: a guard against a picture made tall by an effect over it (tg's largest mobs are 64 to 96 pixels, 3 to 5 m).</summary>
     public const float MaxEye = 6f;
 
@@ -48,7 +51,9 @@ public static class BodyEyes
             return null;
         // Q17 (docs/ai/specs/dwarf.md): a human shortened by tg's height filters (a dwarf, tg's dwarfism: 24 of 29 rows) scales the standing
         // eye by its body's share of a normal human's, about 1.08 m for a dwarf, whatever its hair or hat
-        if (typePath.StartsWith("/mob/living/carbon/human", StringComparison.Ordinal) && pictureTop >= HumanTop)
+        // (hair or a hat only add to the picture: a picture at least the cut body's height, two rows spared, is a human's; a monkey's, with its own
+        // height filters, is shorter than that)
+        if (typePath.StartsWith("/mob/living/carbon/human", StringComparison.Ordinal) && pictureTop >= Math.Min(HumanTop, (HumanRows - heightCut - 2) * MetresPerRow))
             return heightCut > 0 ? CameraLayer.StandingEye * Math.Max(HumanRows - heightCut, 1) / HumanRows : null;
         return Math.Clamp(pictureTop * EyeShare, MinEye, covered ? WorldScale.WallHeight - UnderCeiling : MaxEye);
     }

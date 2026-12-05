@@ -66,6 +66,7 @@ R = reuse tg or the port as is; H = a small hook in translated tg code (`DEVIATI
 | Issue | How |
 |---|---|
 | Scale 0.82 Y | R `TRAIT_DWARF` in `inherent_traits`: tg's dwarf height and "Gnome" displacement filters (`human_update_icons.dm:860-880`); the client draws displacement |
+| Dwarfism on a dwarf | N the port's own (tg has no stacking): a dwarf who also has tg's dwarfism (`TRAIT_DWARF` from his species and from the mutation) gets a height of the port's own, `HUMAN_HEIGHT_DWARF_DWARFISM` (5): the Gnome cut once more (sizes 4 and 6, 10 of the human's 29 rows; offsets -10 and -8), in the world and the preview; losing either source steps back (the dwarf height, or tg's dwarfism height on the new species); a human with dwarfism keeps tg's dwarf height; the first-person eye drops to 19/29 |
 | Scale 1.08 X | N `on_species_gain` multiplies `transform` by `Scale(1.08, 1)`, `on_species_loss` divides; the client applies an appearance's affine |
 | Walk under flipped tables | R `TRAIT_DWARF` gives `TRAIT_PASSTABLE` (`tables_racks.dm:236`); capsule: D6 |
 | Table climb 1.5x | R `TRAIT_STUBBY_BODY` (`climbable.dm:87`) |

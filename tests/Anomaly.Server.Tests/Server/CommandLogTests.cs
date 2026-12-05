@@ -70,6 +70,25 @@ public class CommandLogTests
     }
 
     [Fact]
+    public void Replay_restores_the_round_logging_flags_without_the_hosts_folder()
+    {
+        var live = new ServerConfig { LogsFolder = "round-output" };
+        string text = CommandLog.For(live).ToText();
+        Assert.DoesNotContain(live.LogsFolder, text);
+        var replay = CommandLog.Parse(text, out string error).ReplayConfig(live);
+        Assert.Null(error);
+        Assert.Null(replay.LogsFolder);
+        Assert.Equal(ServerHost.TgConfigText(live), ServerHost.TgConfigText(replay));
+        Assert.Contains(ServerHost.TgLoggingText, ServerHost.TgConfigText(replay));
+
+        string legacy = CommandLog.For(new ServerConfig()).ToText();
+        Assert.DoesNotContain("roundlogs", legacy);
+        var off = CommandLog.Parse(legacy, out error).ReplayConfig(live);
+        Assert.Null(error);
+        Assert.DoesNotContain("LOG_SAY", ServerHost.TgConfigText(off));
+    }
+
+    [Fact]
     public void TheSoundLengthDigestRoundTripsAndAReplayWithAnotherTableIsRefused()
     {
         var log = CommandLog.For(new ServerConfig { Seed = 7 });

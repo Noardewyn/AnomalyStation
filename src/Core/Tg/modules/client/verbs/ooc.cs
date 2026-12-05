@@ -116,7 +116,8 @@ public partial class client : datum
             return;
         }
 
-        // tg: :75  mob.log_talk(raw_msg, LOG_OOC): the OOC log (the admin logs, M10)
+        // tg: :76
+        mob.log_talk(raw_msg, LOG_OOC);
 
         object keyname = key;
         // tg: :77-93  the key's tags (prefs.hearted's heart, gaps R5, and the BYOND member badge of prefs.unlock_content with

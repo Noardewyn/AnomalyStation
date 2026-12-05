@@ -110,4 +110,33 @@ public class TgConfigTests
         ServerConfig defaults = ServerConfig.Parse(new[] { "--ticks", "10" }, _ => null, out _);
         Assert.Equal((ServerConfig.DefaultRunDelay, ServerConfig.DefaultWalkDelay), (defaults.RunDelay, defaults.WalkDelay));
     }
+
+    [Fact]
+    public void TheSpeechLoggingFlagsComeWithTheLogsFolder()
+    {
+        ServerConfig fromFile = ServerConfig.Parse(new[] { "--ticks", "10" }, path => path == "config/server.txt" ? "LOGS data/logs\n" : null, out string error);
+        Assert.Null(error);
+        Assert.Equal("data/logs", fromFile.LogsFolder);
+        ServerConfig cli = ServerConfig.Parse(new[] { "--ticks", "10", "--logs", "logs-here", "--lobby", "--record", "round.replay" }, _ => null, out error);
+        Assert.Null(error);
+        Assert.Equal("logs-here", cli.LogsFolder);
+        Assert.True(cli.Lobby);
+        Assert.Equal("round.replay", cli.RecordPath);
+        Assert.Equal("--lobby", ServerConfig.Parse(new[] { "--ticks", "10", "--logs=--lobby" }, _ => null, out _).LogsFolder);
+        foreach (string[] args in new[]
+        {
+            new[] { "--ticks", "10", "--logs" },
+            new[] { "--ticks", "10", "--logs", "--lobby" },
+            new[] { "--ticks", "10", "--logs", "--record", "--lobby" },
+        })
+        {
+            Assert.Null(ServerConfig.Parse(args, _ => null, out error));
+            Assert.Equal("--logs needs a directory", error);
+        }
+        Assert.EndsWith(ServerHost.TgLoggingText, ServerHost.TgConfigText(fromFile));
+        Assert.Equal("LOG_EMOTE\nLOG_GAME\nLOG_OOC\nLOG_SAY\nLOG_SPEECH_INDICATORS\nLOG_WHISPER\n", ServerHost.TgLoggingText); // logging.txt:33-106
+        ServerConfig none = ServerConfig.Parse(new[] { "--ticks", "10" }, _ => null, out _);
+        Assert.Null(none.LogsFolder);
+        Assert.DoesNotContain("LOG_", ServerHost.TgConfigText(none));
+    }
 }

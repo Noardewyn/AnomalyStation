@@ -65,7 +65,8 @@ public partial class datum_communciations_controller : datum
                 priority_announce(html_decode(message_data["message"]), null, Dm.resource("sound/announcer/announcement/announce.ogg"), ANNOUNCEMENT_TYPE_CAPTAIN, has_important_message: TRUE, players: players);
             nonsilicon_message_cooldown = Dm.world.time + COMMUNICATION_COOLDOWN;
         }
-        // tg: :54  user.log_talk(input, LOG_SAY, tag="priority announcement"): the say log (the admin logs, M10+)
+        // tg: :55
+        user.log_talk(input, LOG_SAY, tag: "priority announcement");
         message_admins(Dm.text("[] has made a priority announcement.", key_name_admin(user))); // tg: ADMIN_LOOKUPFLW(user): the admin links (M10+)
         return null;
     }

@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// M9 slice A (docs/ai/specs/social.md); text to speech since D307, its radio and filters since D308. Left out with a comment: the lag switch's slowmode and runechat switch (the admin tools, M10: never on), the say log (log_sayverb_talk, the admin
-// logs, M10). The say modes of SSradio (hiveminds, binary) are the antagonists' and the silicons' (not-translated.md 73). D253: a shouted line (one
+// M9 slice A (docs/ai/specs/social.md); text to speech since D307, its radio and filters since D308. Left out with a comment: the lag switch's slowmode and runechat switch (the admin tools, M10: never on).
+// The say modes of SSradio (hiveminds, binary) are the antagonists' and the silicons' (not-translated.md 73). D253: a shouted line (one
 // ending in "!!", tg's yell) carries farther than a said one (SHOUT_RANGE, DV162), because the 3D world is seen and heard farther.
 
 public partial class datum_controller_global_vars
@@ -251,7 +251,8 @@ public partial class mob_living : mob
                 message_range = Dm.max(message_range.Value, SHOUT_RANGE);
         }
 
-        // tg: :184  log_sayverb_talk(message, message_mods, forced_by = forced): the say log (the admin logs, M10)
+        // tg: :186
+        log_sayverb_talk(message, message_mods, forced_by: forced);
 
         // Make sure the arglist is passed exactly - don't pass a copy of it. Say signal handlers will modify some of the parameters.
         DmList args = Dm.list(message, bubble_type, spans, sanitize, language, ignore_spam, forced, filterproof, message_range, saymode, message_mods);

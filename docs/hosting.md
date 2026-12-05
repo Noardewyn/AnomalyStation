@@ -93,6 +93,14 @@ long as it exists, switched off or not. Deleting it deletes `data/` too; copy it
 - `BUG_REPORT_WEBHOOK_URL`: the Esc menu's bug reports, with their screenshots, posted to a Discord channel (they are also saved in
   `data/bug_reports/`).
 - `ADMINHELP_WEBHOOK_URL`: admin helps posted to Discord when no admin is online.
+- `LOGS data/logs`: tg's round logs, off by default. Each round gets a folder with every log tg writes, each as a readable file and a JSON
+  twin: `game.log` keeps everything players say, whisper, emote and write in OOC, with their keys, for moderation, beside tg's other
+  logs (runtime, debug, dynamic, paper, config and the rest; the sample `config/server.txt` lists them). Nothing rotates the logs or
+  caps their size: each round's folder stays until you delete it. Without the key nothing is written to disk, the speech logs are off,
+  and each round starts with a warning in the server's log. Player text in the files is html-encoded as tg writes it; anything that
+  shows it as HTML must still escape it. The JSON twin is the exact record: the readable file shows control characters as `\uXXXX`,
+  which a player can imitate by typing those six characters. With an in-memory database, round IDs start over on every
+  server start. Each start gets its own `run-<id>/` folder containing the usual date and round folders.
 - `RECORD_PATH data/commands.log`: the run's commands, to replay a bug (`--replay`). Keep it in `data/`: an update replaces every other
   folder.
 

@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Fixed
+
+- Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
+
 ## [1.22.0-pre-alpha] - 2026-12-04
 
 ### Added

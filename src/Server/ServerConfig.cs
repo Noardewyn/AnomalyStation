@@ -307,6 +307,16 @@ public sealed class ServerConfig
     /// </summary>
     public string PersistenceSavesFolder { get; init; }
 
+    /// <summary>
+    /// The host folder for tg's round logs, selected by <c>--logs DIR</c> or <c>LOGS</c>.
+    /// A live server with no folder keeps disk and speech logging disabled.
+    /// </summary>
+    public string LogsFolder { get; init; }
+
+    // A replay restores the logging flags that tg saw during the round without opening the host's log folder.
+    internal bool ReplayRoundLogs { get; init; }
+    internal bool RoundLogsEnabled => LogsFolder != null || ReplayRoundLogs;
+
     /// <summary>M10x slice G5: a Discord webhook URL each bug report is posted to with its screenshot (<c>--bug-report-webhook URL</c>, <c>BUG_REPORT_WEBHOOK_URL</c>); null: none.</summary>
     public string BugReportWebhook { get; init; }
 
@@ -384,6 +394,7 @@ public sealed class ServerConfig
         + "  --player-saves DIR    the folder of the players' characters and preferences (default: in memory)\n"
         + "  --npc-saves DIR       the folder of the pets' memories between rounds (default: in memory)\n"
         + "  --persistence-saves DIR  the folder of the round counters, the shifts since the last delamination (default: in memory)\n"
+        + "  --logs DIR            the folder of tg's round logs, chat with each speaker's key included (default: not written to disk)\n"
         + "  --bug-reports DIR     the folder the Esc menu's bug reports are saved in (default: not saved)\n"
         + "  --bug-report-webhook URL  a Discord webhook each bug report is posted to (default: none)\n"
         + "  --adminhelp-webhook URL   a Discord webhook an admin help goes to when no admin is on (default: none)\n"
@@ -473,6 +484,7 @@ public sealed class ServerConfig
         ["player_saves"] = ("player_saves", Kind.Text),
         ["npc_saves"] = ("npc_saves", Kind.Text),
         ["persistence_saves"] = ("persistence_saves", Kind.Text),
+        ["logs"] = ("logs", Kind.Text),
         ["bug_report_webhook_url"] = ("bug_report_webhook_url", Kind.Text),
         ["bug_report_webhook"] = ("bug_report_webhook_url", Kind.Text),
         ["adminhelp_webhook_url"] = ("adminhelp_webhook_url", Kind.Text),
@@ -533,6 +545,12 @@ public sealed class ServerConfig
             }
             if (inline == null)
             {
+                if (entry.Key == "logs" && (i + 1 >= args.Count || string.IsNullOrWhiteSpace(args[i + 1])
+                    || args[i + 1].StartsWith("--", StringComparison.Ordinal) || args[i + 1] == "-h"))
+                {
+                    error = $"{shown} needs a directory";
+                    return null;
+                }
                 if (i + 1 >= args.Count) { error = $"{shown} needs a value"; return null; }
                 inline = args[++i];
             }
@@ -785,6 +803,7 @@ public sealed class ServerConfig
             PlayerSavesFolder = Text(values, "player_saves"),
             NpcSavesFolder = Text(values, "npc_saves"),
             PersistenceSavesFolder = Text(values, "persistence_saves"),
+            LogsFolder = Text(values, "logs"),
             BugReportWebhook = Text(values, "bug_report_webhook_url"),
             AdminhelpWebhook = Text(values, "adminhelp_webhook_url"),
             ServerName = Text(values, "server_name") ?? d.ServerName,

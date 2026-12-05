@@ -39,7 +39,7 @@ public static partial class GlobalProcs
     // tg: code/__HELPERS/dynamic_human_icon_gen.dm:58
     public static async DmTask set_dynamic_human_appearance(atom target = null, Type outfit_path = null, Type species_path = null, Type mob_spawn_path = null, object r_hand = null, object l_hand = null, float? bloody_slots = null)
     {
-        atom dynamic_appearance = await get_dynamic_human_appearance(outfit_path, species_path, mob_spawn_path, r_hand, l_hand, bloody_slots) as atom;
+        IDmAppearance dynamic_appearance = await get_dynamic_human_appearance(outfit_path, species_path, mob_spawn_path, r_hand, l_hand, bloody_slots) as IDmAppearance;
         target.icon = Dm.resource("icons/mob/human/human.dmi");
         target.icon_state = "";
         target.appearance_flags = Dm.bitor(target.appearance_flags, KEEP_TOGETHER);

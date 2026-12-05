@@ -915,7 +915,7 @@ public partial class GameScene : Node3D
             _escapeSerial = escape.Serial;
             _escMenu.Show(escape.Data);
         }
-        if (_mouse.Windows(WindowsOpen))
+        if (_mouse.Windows(WindowsOpen || _hudLayer?.CompactStorage > 0))
             CursorModeChanged();
         SyncMouse();
         _cursorHint.Visible = _mouse.CursorMode && !PanelsOpen && !InLobby;

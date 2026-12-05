@@ -173,6 +173,9 @@ public class PlayOptionsTests
             HighlightThing = true,
             PortStatus = true,
             AimFacingSeconds = 2.5f,
+            OrbitOffset = (0.25f, -0.5f, 1f),
+            OrbitMinDistance = 1.5f,
+            OrbitMaxDistance = 8f,
         };
         options.Bindings.Bind(PlayAction.Rest, "Z");
         options.Bindings.Set(PlayAction.MoveForward, "Bracketright"); // a key no other action has (Semicolon is the radio's since ui-overhaul.md)
@@ -192,6 +195,9 @@ public class PlayOptionsTests
         Assert.True(back.HighlightThing);
         Assert.True(back.PortStatus);
         Assert.Equal(2.5f, back.AimFacingSeconds);
+        Assert.Equal((0.25f, -0.5f, 1f), back.OrbitOffset);
+        Assert.Equal(1.5f, back.OrbitMinDistance);
+        Assert.Equal(8f, back.OrbitMaxDistance);
         Assert.False(back.HighlightTile);
         Assert.Equal(new[] { "Z" }, back.Bindings.KeysOf(PlayAction.Rest));
         Assert.Equal(new[] { "Bracketright" }, back.Bindings.KeysOf(PlayAction.MoveForward));

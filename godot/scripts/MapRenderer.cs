@@ -2947,6 +2947,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// <summary>True when a 3D model draws the static thing (its way to face is the model's turn; a picture's is one of its sides).</summary>
     public bool DrawnByModel(long entityId) => _records.TryGetValue(entityId, out StaticRecord record) && (record.Model != null || record.ModelOverride != null);
 
+    /// <summary>The third-person camera stops short of the cell: a wall, a full-tile window, a closed opaque door; outside the map too.</summary>
+    public bool StopsCamera(int x, int y, int z) => IsClosedAt(x, y, z) || _plan != null && _plan.Index.Windows.Contains((x, y, z)) || _replica == null || _replica.IsOpaque(x, y, z);
+
     /// <summary>D325: true when a level stands on level <paramref name="z"/>.</summary>
     public bool LevelAbove(int z) => _replica != null && z >= 1 && z < _levels && _replica.IsLinkedBelow(z + 1);
 

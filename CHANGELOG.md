@@ -9,6 +9,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Dev Player tab: a per-player Far camera switch lets the third-person view rise over the walls and ceilings again.
 - Guidebook: Ctrl+F finds text in a page; Forward, text size, bookmarks, reopening where you left off, bigger pictures; tidier wiki tables.
 - A new playable species, the Dwarf: short and broad, tough against blows and poison, quick with tools, slower on foot.
 - The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
@@ -30,12 +31,17 @@ client's top-right corner, in its window title and in the first line of the serv
 - Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
 
 ### Changed
+- F5 switches between first person and the third person, which is always the free look; the plain third person is gone.
+- Third person: the camera stays inside the room, easing in at walls and ceilings, and shows tall rooms whole; debug panel sets its offset and zoom range.
 - Guidebook: pictures in the guides (icons, characters, items, screenshots) are drawn twice as large.
 
 - Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
 
 ### Fixed
 
+- Third person: the camera keeps its side offset when looking down and no longer creeps in when you walk into a wall.
+- Map editor: selecting a thing no longer floods the log with errors from the Transform box.
+- Third person: the side offset holds until you look nearly straight down; the camera no longer creeps in at a wall you walk into.
 - The inventory always shows your whole character: a sprite set high in its icon, like a monkey's, no longer loses its head and hair.
 - The action wheel no longer lists one action twice (a crate's Close on both buttons); an unnamed click shows as "Use" with its button, not "Alt-click".
 - The action wheel no longer lists one action twice (a crate's Close on both buttons) or bare "Left click" and "Alt-click" entries.

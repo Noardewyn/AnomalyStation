@@ -57,6 +57,9 @@ public enum DevVerb : byte
     /// <summary>The owner (2026-11-20): <c>invisimin WHO</c>, tg's Invisimin: WHO is seen only by ghosts and esp, drawn see-through.</summary>
     Invisimin,
 
+    /// <summary><c>farcam WHO</c>: WHO's third-person camera rises over the walls and ceilings instead of staying inside the room.</summary>
+    FarCamera,
+
     /// <summary>The owner's play test (2026-10-09): <c>god WHO</c> turns fly, noclip and godmode on together, or off when all three are on.</summary>
     God,
 
@@ -431,6 +434,7 @@ public static class DevCommandLine
         + "  invuln WHO                               toggles invulnerability: godmode's immunities, no push, and no one else can click or drag WHO (no shove, grab, strip, cuffs)\n"
         + "  esp WHO                                  toggles tg's Admin ESP: WHO sees the ghosts\n"
         + "  invisimin WHO                            toggles tg's Invisimin: only ghosts and esp see WHO\n"
+        + "  farcam WHO                               toggles WHO's far third-person camera: over the walls and ceilings, not inside the room\n"
         + "  god WHO                                  fly, noclip and godmode on together (off when all three are on)\n"
         + "  up WHO | down WHO                        tg's Move Upwards / Downwards [PageUp, PageDown]: flying, a level up or down (with noclip through the floor)\n"
         + "  startnow                                 tg's admin Start Now: the round starts at once (again before then: cancels, 3 minutes)\n"
@@ -651,6 +655,7 @@ public static class DevCommandLine
             case DevVerb.Invulnerable:
             case DevVerb.Esp:
             case DevVerb.Invisimin:
+            case DevVerb.FarCamera:
             case DevVerb.God:
             case DevVerb.Up:
             case DevVerb.Down:
@@ -1358,6 +1363,7 @@ public static class DevCommandLine
             case "invuln": verb = DevVerb.Invulnerable; return true;
             case "esp": verb = DevVerb.Esp; return true;
             case "invisimin": verb = DevVerb.Invisimin; return true;
+            case "farcam": verb = DevVerb.FarCamera; return true;
             case "god": verb = DevVerb.God; return true;
             case "up": verb = DevVerb.Up; return true;
             case "down": verb = DevVerb.Down; return true;

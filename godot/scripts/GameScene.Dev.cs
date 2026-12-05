@@ -582,6 +582,35 @@ public partial class GameScene
             _options.ThirdPersonFov = fov;
             OnOptionsChanged();
         }
+        DrawOrbitCameraSettings();
+    }
+
+    // The third-person camera's look offset and zoom range, kept in the options file for the next rounds (saved when a slider is let go).
+    private void DrawOrbitCameraSettings()
+    {
+        ImGui.SeparatorText("Third-person camera");
+        var offset = new NVector3(_options.OrbitOffset.X, _options.OrbitOffset.Y, _options.OrbitOffset.Z);
+        float min = _options.OrbitMinDistance, max = _options.OrbitMaxDistance;
+        bool save = false;
+        if (ImGui.DragFloat3("Offset: right, up, forward (m)", ref offset, 0.01f, -PlayOptions.MaxOrbitOffset, PlayOptions.MaxOrbitOffset, "%.2f"))
+            _options.OrbitOffset = (offset.X, offset.Y, offset.Z);
+        save |= ImGui.IsItemDeactivatedAfterEdit();
+        if (ImGui.SliderFloat("Nearest zoom (m)", ref min, PlayOptions.MinOrbitDistanceLimit, PlayOptions.MaxOrbitDistanceLimit, "%.2f"))
+            (_options.OrbitMinDistance, _options.OrbitMaxDistance) = (min, Math.Max(min, max));
+        save |= ImGui.IsItemDeactivatedAfterEdit();
+        if (ImGui.SliderFloat("Farthest zoom (m)", ref max, PlayOptions.MinOrbitDistanceLimit, PlayOptions.MaxOrbitDistanceLimit, "%.2f"))
+            (_options.OrbitMinDistance, _options.OrbitMaxDistance) = (Math.Min(min, max), max);
+        save |= ImGui.IsItemDeactivatedAfterEdit();
+        if (ImGui.Button("Defaults"))
+        {
+            var defaults = new PlayOptions();
+            (_options.OrbitOffset, _options.OrbitMinDistance, _options.OrbitMaxDistance) = (defaults.OrbitOffset, defaults.OrbitMinDistance, defaults.OrbitMaxDistance);
+            save = true;
+        }
+        ImGui.SameLine();
+        ImGui.TextDisabled(string.Create(CultureInfo.InvariantCulture, $"now {_rig.OrbitDistance:0.00} m (the wheel zooms)"));
+        if (save)
+            SaveOptions();
     }
 
     private void DrawCommandsTab()

@@ -1179,6 +1179,25 @@ public static class DevCommands
         return Inv($"{Label(target)}: invisimin on (only ghosts and esp see you)");
     }
 
+    /// <summary>The far third-person camera's trait (no tg trait: the port's own; the client reads it as <c>SightFlags.FarCamera</c>).</summary>
+    public const string TRAIT_DEV_FAR_CAMERA = "anomaly_dev_far_camera";
+
+    /// <summary>
+    /// <c>farcam</c>: the mob's third-person camera is not kept inside the room; it rises over the walls and ceilings and the levels above
+    /// are not drawn, as the camera was before it stopped at ceilings. Again: off.
+    /// </summary>
+    public static string FarCamera(mob_living target)
+    {
+        ArgumentNullException.ThrowIfNull(target);
+        if (HAS_TRAIT(target, TRAIT_DEV_FAR_CAMERA))
+        {
+            REMOVE_TRAIT(target, TRAIT_DEV_FAR_CAMERA, ADMIN_TRAIT);
+            return Inv($"{Label(target)}: far camera off (the third person stays inside the room)");
+        }
+        ADD_TRAIT(target, TRAIT_DEV_FAR_CAMERA, ADMIN_TRAIT);
+        return Inv($"{Label(target)}: far camera on (the third person rises over the ceilings)");
+    }
+
     /// <summary>The dev invulnerability's trait (no tg trait: the port's own).</summary>
     public const string TRAIT_DEV_INVULNERABLE = "anomaly_dev_invulnerable";
 
@@ -1962,6 +1981,7 @@ public static class DevCommands
         Row("Dev", "esp", () => HAS_TRAIT(target, TRAIT_ADMIN_ESP) ? "on" : "off");
         Row("Dev", "invuln", () => HAS_TRAIT(target, TRAIT_DEV_INVULNERABLE) ? "on" : "off");
         Row("Dev", "invisimin", () => HAS_TRAIT(target, TRAIT_INVISIMIN) ? "on" : "off");
+        Row("Dev", "farcam", () => HAS_TRAIT(target, TRAIT_DEV_FAR_CAMERA) ? "on" : "off");
 
         Row("Damage", "brute", () => N(target.get_brute_loss()));
         Row("Damage", "burn", () => N(target.get_fire_loss()));

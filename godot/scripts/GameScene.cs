@@ -60,12 +60,11 @@ public partial class GameScene : Node3D
     /// <summary>
     /// The keys and the facing the prediction is given: the camera's yaw and the keys as they are, or in the third person's free look
     /// (<see cref="CameraRig.OrbitFreeLook"/>) the mob turned to the way the keys point from the camera, walking forward that way; standing,
-    /// it keeps its last facing. For a while after a shot (<see cref="AimedAtWorld"/>) the free look's mob faces the crosshair as in the plain
-    /// third person, the keys strafing.
+    /// it keeps its last facing. For a while after a shot (<see cref="AimedAtWorld"/>) the free look's mob faces the crosshair, the keys strafing.
     /// </summary>
     private (MoveKeys Keys, double Yaw) FreeLookMove(MoveKeys keys, double now)
     {
-        if (!(_rig.Mode == CameraMode.Orbit && _rig.OrbitFreeLook) || now <= _aimFacingUntil)
+        if (!_rig.OrbitFreeLook || now <= _aimFacingUntil)
         {
             _bodyYaw = _rig.Yaw;
             return (keys, _rig.Yaw);
@@ -84,19 +83,46 @@ public partial class GameScene : Node3D
     private RenderPose _eyePose; // the drawn pose of the mob the camera looks from, when another (ViewerPosition)
     private bool _cameraEye; // DV382: the mob the camera looked from last frame was a camera eye (seen from a ghost's orbit)
     private CameraMode _modeBeforeObserving;
-    private bool _freeLookBeforeObserving;
     private bool _wasGhost; // DV68: the own mob was a ghost last frame (its camera starts in the orbit, and goes back to the eye in the body)
 
-    // The third-person camera stops short of a wall or a closed airlock (the replica's opaque cells, from the floor to the wall's top) on the own level.
+    // DV68: a ghost's orbit (and a noclip one) passes through walls as the ghost does; any other stays inside the own mob's room.
+    private bool OrbitCollides => !_wasGhost && _session?.Prediction.Params.NoClip != true;
+
+    // The dev switch farcam (SightFlags.FarCamera): the camera rises over the walls and ceilings, the levels above not drawn, as it did before
+    // it was kept inside the room.
+    private bool OrbitFar => _feed?.Replica != null && (_feed.Replica.OwnVision.Sight & SightFlags.FarCamera) != 0;
+
+    private bool OrbitInRoom => OrbitCollides && !OrbitFar;
+
+    // The third-person camera stays inside the own mob's room: a wall, a full-tile window or a closed opaque door of whatever level of the
+    // own stack the point is on stops it, and so do a floor between levels (open space lets it through), a ceiling and the floor under the mob.
     private bool OrbitBlocked(Vector3 p)
     {
-        if (_wasGhost || _session?.Prediction.Params.NoClip == true)
-            return false; // DV68: a ghost's orbit passes through walls as the ghost does
-        float floor = TileSpace.WorldY(_ownZ);
-        if (p.Y < floor || p.Y > floor + WorldScale.WallHeight + 0.15f)
+        if (!OrbitCollides)
             return false;
-        int x = FovMask.Cell(p.X / TileSpace.TileSize + 0.5f), y = FovMask.Cell(-p.Z / TileSpace.TileSize + 0.5f);
-        return _feed.Replica.IsOpaque(x, y, _ownZ);
+        int x = FovMask.Cell(p.X / TileSpace.TileSize + 0.5f), y = FovMask.Cell(-p.Z / TileSpace.TileSize + 0.5f), z = _ownZ;
+        float floor = TileSpace.WorldY(z);
+        if (OrbitFar) // the far camera: the own level's walls alone stop it, from the floor to the wall's top
+            return p.Y >= floor && p.Y <= floor + WorldScale.WallHeight + 0.15f && _feed.Replica.IsOpaque(x, y, z);
+        while (p.Y >= floor + TileSpace.LevelHeight)
+        {
+            if (_map.HasCeilingAt(x, y, z))
+                return true;
+            if (!_map.LevelAbove(z))
+                return false; // the open sky over the top level
+            if (!_map.OpenBelow(x, y, z + 1))
+                return true;
+            z++;
+            floor += TileSpace.LevelHeight;
+        }
+        while (p.Y < floor)
+        {
+            if (!_map.OpenBelow(x, y, z))
+                return true;
+            z--;
+            floor -= TileSpace.LevelHeight;
+        }
+        return _map.StopsCamera(x, y, z);
     }
     private CameraRig _rig;
     private Anomaly.Client.Render.PhotoCamera _photoCamera;
@@ -285,7 +311,6 @@ public partial class GameScene : Node3D
             _rig.SetMode(args.Camera.Value);
         else if (app.Editing)
             _rig.SetMode(CameraMode.Free); // the map editor has no player to look through
-        _rig.OrbitFreeLook = args.CameraFreeLook;
         _rig.OrbitBlocked = OrbitBlocked;
         if (args.YawDegrees.HasValue && !played)
             _rig.Yaw = Mathf.DegToRad((float)args.YawDegrees.Value);
@@ -660,7 +685,6 @@ public partial class GameScene : Node3D
             _wasGhost = ghost;
             if (_rig.Mode != CameraMode.Free)
             {
-                _rig.OrbitFreeLook = ghost;
                 _bodyYaw = _rig.Yaw;
                 _rig.SetMode(ghost ? CameraMode.Orbit : CameraMode.FirstPerson);
             }
@@ -669,7 +693,8 @@ public partial class GameScene : Node3D
         // ceilings as the first person does (last frame's camera: this frame's is placed below).
         // DV382: a camera eye is seen as a ghost is, from its orbit through the station, its ceilings off
         bool ghostView = ghost || _cameraEye;
-        bool orbitUnder = _rig.Mode == CameraMode.Orbit && !ghostView && _rig.GlobalPosition.Y < TileSpace.WorldY(_ownZ) + WorldScale.WallHeight - 0.02f;
+        // a camera that stays inside the room (OrbitBlocked) sees the ceilings as the first person does, also over a tall room's upper level
+        bool orbitUnder = _rig.Mode == CameraMode.Orbit && !ghostView && (OrbitInRoom || _rig.GlobalPosition.Y < TileSpace.WorldY(_ownZ) + WorldScale.WallHeight - 0.02f);
         // (the map editor's camera, flown under the walls into a room, sees the room as a player does: with its ceiling)
         _map.SetCeilingVisible(_ceiling && (_rig.Mode == CameraMode.FirstPerson || orbitUnder || EditorOn && EditorUnder || App.Instance.Args.ShowCeiling));
         _map.RenderTick = _session.RenderTick; // M4v: the static props' animate() chains play at the entities' render tick
@@ -745,25 +770,18 @@ public partial class GameScene : Node3D
         if (observing != _observing || cameraEye != _cameraEye)
         {
             if (observing && !_observing)
-            {
                 _modeBeforeObserving = _rig.Mode;
-                _freeLookBeforeObserving = _rig.OrbitFreeLook;
-            }
             _observing = observing;
             _cameraEye = cameraEye;
             if (cameraEye)
             {
-                _rig.OrbitFreeLook = true;
                 _bodyYaw = _rig.Yaw;
                 _rig.SetMode(CameraMode.Orbit);
             }
             else if (observing)
                 _rig.SetMode(CameraMode.FirstPerson);
             else
-            {
-                _rig.OrbitFreeLook = _freeLookBeforeObserving;
                 _rig.SetMode(_modeBeforeObserving);
-            }
         }
         _eyePose = eyePose;
         if (observing)
@@ -793,9 +811,10 @@ public partial class GameScene : Node3D
         if (_fovOn)
             _fov.Update(_feed.Replica.IsOpaque, pose.X, pose.Y, pose.Z);
         _fovShadow.Apply(_fovOn ? _fov : null, 1f);
-        // the owner (2026-11-13): in the third person the levels above the own one are not drawn, so they do not cover it (its ceilings are already off)
+        // in a ghost's third person the levels above the own one are not drawn, so they do not cover it (its ceilings are already off); a camera
+        // that stays inside the room draws them all, a tall room's upper level too
         // (the map editor: the levels above the edited one, unless it shows them, and the levels that are no part of its stack)
-        _hideAbove = EditorOn ? EditorHideAbove : _rig.Mode == CameraMode.Orbit && hasOwn && !cameraEye ? (int)pose.Z : 0;
+        _hideAbove = EditorOn ? EditorHideAbove : _rig.Mode == CameraMode.Orbit && hasOwn && !cameraEye && !(OrbitInRoom && !ghost) ? (int)pose.Z : 0;
         _map.SetSight(_fovOn ? _fov : null, EditorOn ? _editorLevel : hasOwn ? pose.Z : 0, _hideAbove);
         if (_light != null)
             _light.LevelsAboveHidden = _hideAbove != 0;
@@ -823,6 +842,8 @@ public partial class GameScene : Node3D
         _scopeZoom = ScopeZoom.Approach(_scopeZoom, _rig.Mode == CameraMode.FirstPerson ? ScopeZoom.Of(_feed.Replica) : 1f, (float)delta);
         _rig.FovDegrees = ScopeZoom.FovDegrees(_options.FovDegrees, _scopeZoom);
         _rig.MouseSensitivity = _options.MouseSensitivity / _scopeZoom;
+        _rig.OrbitOffset = new Vector3(_options.OrbitOffset.X, _options.OrbitOffset.Y, _options.OrbitOffset.Z);
+        (_rig.OrbitMinDistance, _rig.OrbitMaxDistance) = (_options.OrbitMinDistance, _options.OrbitMaxDistance);
         // D361: and every zoom (a scope, binoculars, farsight) draws the dark distance fog back by as much, easing with it
         float fogReach = ScopeZoom.Reach(_scopeZoom);
         if (fogReach != _fogReach && !EditorOn)
@@ -1122,39 +1143,17 @@ public partial class GameScene : Node3D
                 AnnounceCamera();
                 break;
             case PlayAction.ThirdPersonView:
-                // F5: first person, the third person behind the mob, the free look, and back to the first person; a ghost's free look
-                // and first person (D160); a camera eye is seen from its orbit only (DV382)
+                // F5: the first person and the third person's free look, for a ghost too (D160); a camera eye is seen from its orbit only (DV382)
                 if (_cameraEye)
                     break;
-                if (_wasGhost)
+                if (_rig.Mode == CameraMode.Orbit)
                 {
-                    if (_rig.Mode == CameraMode.Orbit)
-                    {
-                        _rig.OrbitFreeLook = false;
-                        _rig.Yaw = (float)_bodyYaw; // the first person looks where the ghost faces
-                        _rig.SetMode(CameraMode.FirstPerson);
-                    }
-                    else
-                    {
-                        _rig.OrbitFreeLook = true;
-                        _bodyYaw = _rig.Yaw;
-                        _rig.SetMode(CameraMode.Orbit);
-                    }
-                }
-                else if (_rig.Mode == CameraMode.Orbit && !_rig.OrbitFreeLook)
-                {
-                    _rig.OrbitFreeLook = true;
-                    _bodyYaw = _rig.Yaw; // the mob keeps facing where it faced
-                }
-                else if (_rig.Mode == CameraMode.Orbit)
-                {
-                    _rig.OrbitFreeLook = false;
                     _rig.Yaw = (float)_bodyYaw; // the first person looks where the mob faces
                     _rig.SetMode(CameraMode.FirstPerson);
                 }
                 else
                 {
-                    _rig.OrbitFreeLook = false;
+                    _bodyYaw = _rig.Yaw; // the mob keeps facing where it faced
                     _rig.SetMode(CameraMode.Orbit);
                 }
                 AnnounceCamera();
@@ -1630,7 +1629,7 @@ public partial class GameScene : Node3D
         _cameraHint.Text = _rig.Mode switch
         {
             CameraMode.Free => "Free camera",
-            CameraMode.Orbit => _rig.OrbitFreeLook ? "Third person, free look" : "Third person",
+            CameraMode.Orbit => "Third person",
             _ => "First person",
         };
         // the owner (2026-11-01): sized with the HUD's text, and never small on a small screen

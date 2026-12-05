@@ -481,6 +481,7 @@ public sealed partial class ServerHost
             case DevVerb.Invulnerable: return DevCommands.Invulnerable(target);
             case DevVerb.Esp: return DevCommands.Esp(target);
             case DevVerb.Invisimin: return DevCommands.Invisimin(target);
+            case DevVerb.FarCamera: return DevCommands.FarCamera(target);
             case DevVerb.God: return DevCommands.God(target);
             case DevVerb.Up: return DevCommands.Level(target, up: true);
             case DevVerb.Down: return DevCommands.Level(target, up: false);

@@ -54,7 +54,7 @@ public enum PlayAction : byte
     /// <summary>F1: first person, free fly, orbit.</summary>
     CameraMode,
 
-    /// <summary>F5 (the owner, 2026-10-16): first person, the third person behind the mob, the third person's free look (the mob walks apart from the camera).</summary>
+    /// <summary>F5: the first person and the third person's free look (the mob walks apart from the camera).</summary>
     ThirdPersonView,
 
     /// <summary>F2: the ceiling.</summary>
@@ -742,7 +742,7 @@ public sealed class KeyBindings
         PlayAction.Console => "Dev console",
         PlayAction.Options => "Settings",
         PlayAction.CameraMode => "Camera mode",
-        PlayAction.ThirdPersonView => "View: first person, third person, free look",
+        PlayAction.ThirdPersonView => "View: first person, third person",
         PlayAction.Ceiling => "Ceiling",
         PlayAction.Names => "Names overlay",
         PlayAction.DevMenu => "Dev menu",
@@ -832,6 +832,19 @@ public sealed class PlayOptions
     public float AimFacingSeconds { get; set; } = 1f;
 
     public const float MaxAimFacingSeconds = 5f;
+
+    /// <summary>
+    /// The third-person camera's look point offset from where it would be, metres along the view's yaw: X to the right (the shoulder,
+    /// at every pitch), Y up, Z forward. The debug panel's Camera sliders set it and the next round keeps it.
+    /// </summary>
+    public (float X, float Y, float Z) OrbitOffset { get; set; } = (0.6f, -0.1f, 0f);
+
+    /// <summary>The third-person mouse wheel's nearest and farthest camera distance, metres.</summary>
+    public float OrbitMinDistance { get; set; } = 2.6f;
+
+    public float OrbitMaxDistance { get; set; } = 3.6f;
+
+    public const float MaxOrbitOffset = 3f, MinOrbitDistanceLimit = 0.5f, MaxOrbitDistanceLimit = 30f;
 
     /// <summary>The camera shakes when shoved, knocked down or hurt (D70: off switch).</summary>
     public bool CameraShake { get; set; } = true;
@@ -1462,6 +1475,10 @@ public sealed class PlayOptions
         sb.Append("port_status=").Append(PortStatus ? "true" : "false").Append('\n');
         sb.Append("third_person_fov=").Append(ThirdPersonFov ? "true" : "false").Append('\n');
         sb.Append("aim_facing=").Append(AimFacingSeconds.ToString("0.##", c)).Append('\n');
+        sb.Append("orbit_offset=").Append(OrbitOffset.X.ToString("0.###", c)).Append(',').Append(OrbitOffset.Y.ToString("0.###", c)).Append(',')
+            .Append(OrbitOffset.Z.ToString("0.###", c)).Append('\n');
+        sb.Append("orbit_min_distance=").Append(OrbitMinDistance.ToString("0.###", c)).Append('\n');
+        sb.Append("orbit_max_distance=").Append(OrbitMaxDistance.ToString("0.###", c)).Append('\n');
         sb.Append("camera_shake=").Append(CameraShake ? "true" : "false").Append('\n');
         sb.Append("zero_g_bob=").Append(ZeroGLevelId(ZeroGBob)).Append('\n');
         sb.Append("zero_g_roll=").Append(ZeroGLevelId(ZeroGRoll)).Append('\n');
@@ -1653,6 +1670,22 @@ public sealed class PlayOptions
                 }
                 problem = "expected seconds from 0 to 5";
                 return false;
+            case "orbit_offset":
+            {
+                string[] parts = value.Split(',');
+                var xyz = new float[3];
+                if (parts.Length == 3 && Enumerable.Range(0, 3).All(i => float.TryParse(parts[i].Trim(), NumberStyles.Float, c, out xyz[i]) && Math.Abs(xyz[i]) <= MaxOrbitOffset))
+                {
+                    OrbitOffset = (xyz[0], xyz[1], xyz[2]);
+                    return true;
+                }
+                problem = "expected x,y,z metres from -3 to 3";
+                return false;
+            }
+            case "orbit_min_distance":
+                return TryMetres(value, v => OrbitMinDistance = v, out problem);
+            case "orbit_max_distance":
+                return TryMetres(value, v => OrbitMaxDistance = v, out problem);
             case "camera_shake":
                 return TryBool(value, v => CameraShake = v, out problem);
             case "zero_g_bob":
@@ -2201,6 +2234,18 @@ public sealed class PlayOptions
                 problem = "expected off, reduced or on";
                 return false;
         }
+    }
+
+    private static bool TryMetres(string value, Action<float> set, out string problem)
+    {
+        problem = null;
+        if (float.TryParse(value, NumberStyles.Float, CultureInfo.InvariantCulture, out float m) && m >= MinOrbitDistanceLimit && m <= MaxOrbitDistanceLimit)
+        {
+            set(m);
+            return true;
+        }
+        problem = "expected metres from 0.5 to 30";
+        return false;
     }
 
     private static bool TryPercent(string value, Action<int> set, out string problem) => TryRange(value, 0, 100, set, out problem);

@@ -42,9 +42,15 @@ public class HotbarGameplayTests
     }
 
     // Alice in a jumpsuit with nothing else worn or held, then dressed by `dress` (inside the world).
+    internal static readonly ServerConfig SlotKeysConfig = new()
+    {
+        Seed = 7, RoomWidth = 24, RoomHeight = 24, Console = false, StatusEveryTicks = 100000, MoveSpeedScale = 1f, InventoryKeys = InventoryKeyMode.SlotKeys,
+    };
+
     private static Rig Make(ulong seed, Action<mob_living_carbon_human> dress = null)
     {
-        var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 9000 });
+        // the slot keys' server (inventory_keys=slot_keys; the belt hotbar's are BeltHotbarGameplayTests)
+        var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 9000 }, SlotKeysConfig);
         RealHeadlessWorld.Player alice = w.Join("Alice");
         var body = (mob_living_carbon_human)w.MobOf(alice);
         In(w, () =>
@@ -59,6 +65,28 @@ public class HotbarGameplayTests
         });
         w.Run(Second);
         return new Rig(w, alice, body);
+    }
+
+    // ui-overhaul.md section 10: the slot keys' server tells its client so (protocol 106's flag), sends no cells, and does nothing with a hotbar press
+    [Fact]
+    public void TheSlotKeysServerTellsTheClientItsModeAndAHotbarPressDoesNothing()
+    {
+        using Rig g = Make(6101, body => Wear<obj_item_storage_belt_utility_full>(body, ITEM_SLOT_BELT));
+        Assert.Equal(InventoryKeyMode.SlotKeys, In(g.W, () => InventoryKeys.Of(g.W.World).Mode));
+        HotbarModel bar = g.Session.Hotbar;
+        Assert.True(bar.Bar && bar.SlotKeys && !bar.BeltWorn);
+        Assert.All(bar.Cells, c => Assert.Equal(HotbarCellState.Empty, c.State));
+        var keys = KeyBindings.Defaults();
+        keys.SlotKeysLive = bar.SlotKeys; // as the game sets it each frame: 1 is the suit storage slot's key, 7 nothing
+        Assert.Equal(PlayAction.SlotSuitStorage, keys.ActionOfPress("Key1", shift: false));
+        Assert.Null(keys.ActionOfPress("Key7", shift: false));
+        Assert.False(g.Session.HotbarPress(3)); // the client sends none
+        int tools = In(g.W, () => Dm.each<obj_item>(g.Body.belt.atom_storage.real_location.contents).Count());
+        In(g.W, () => BeltHotbar.Press(g.Body.client, 1)); // one sent anyway (a client of the belt hotbar's mode) is ignored
+        g.W.Run(Second);
+        Assert.Null(In(g.W, () => g.Body.get_active_held_item() as obj_item));
+        Assert.Equal(tools, In(g.W, () => Dm.each<obj_item>(g.Body.belt.atom_storage.real_location.contents).Count()));
+        Assert.Null(In(g.W, () => g.Body.dm_hotbar)); // no cells are kept
     }
 
     private static T Wear<T>(mob_living_carbon_human body, int slot) where T : obj_item

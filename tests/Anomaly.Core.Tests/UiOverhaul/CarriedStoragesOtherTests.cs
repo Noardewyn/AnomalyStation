@@ -464,7 +464,7 @@ public class CarriedStoragesOtherTests
     {
         foreach (string source in new[] { "hand", "slot", "back", "belt", "pocketbox", "heldbox" })
             yield return new object[] { source, "other" };
-        foreach (string target in new[] { "hand", "inactive hand", "slot", "back", "belt place 3", "pocketbox", "heldbox", "floor" })
+        foreach (string target in new[] { "hand", "inactive hand", "slot", "back", "belt cell 3", "belt place 3", "pocketbox", "heldbox", "floor" })
             yield return new object[] { "other", target };
     }
 
@@ -477,7 +477,7 @@ public class CarriedStoragesOtherTests
         obj_item tool = Make<obj_item_screwdriver>(g);
         obj_item StorageOf(string kind) => kind switch
         {
-            "back" => g.Backpack, "belt" or "belt place 3" => g.Belt, "pocketbox" => g.PocketBox, "heldbox" => g.HeldBox, "other" => g.Box, _ => null,
+            "back" => g.Backpack, "belt" or "belt cell 3" or "belt place 3" => g.Belt, "pocketbox" => g.PocketBox, "heldbox" => g.HeldBox, "other" => g.Box, _ => null,
         };
         g.R.In(() =>
         {
@@ -510,7 +510,13 @@ public class CarriedStoragesOtherTests
                 Move(g, tool, MoveTarget.Floor);
                 expected = "floor";
                 break;
-            case "belt place 3":
+            case "belt cell 3": // the belt hotbar's mode (the default): the wish is the bar's cell
+                Move(g, tool, MoveTarget.Storage, g.Belt, index: 3);
+                expected = In(g.Belt);
+                Assert.Same(tool, g.R.In(() => BeltHotbar.Peek(g.Alice).ItemOf(3)));
+                break;
+            case "belt place 3": // the slot keys' mode: a place in tg's contents
+                g.R.In(() => InventoryKeys.Of(g.R.World).Mode = InventoryKeyMode.SlotKeys);
                 Move(g, tool, MoveTarget.Storage, g.Belt, index: 3);
                 expected = In(g.Belt);
                 break;

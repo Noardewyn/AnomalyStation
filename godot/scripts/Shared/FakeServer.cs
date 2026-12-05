@@ -66,6 +66,12 @@ public sealed class FakeServerOptions
     /// </summary>
     public bool Inventory { get; init; }
 
+    /// <summary>
+    /// ui-overhaul.md section 10, beside <see cref="Inventory"/>: the fake runs the slot keys, as a real server with <c>inventory_keys=slot_keys</c>: its Hotbar
+    /// message says so and carries only the held items' names, and a hotbar press does nothing. Off: the belt hotbar's cells and presses.
+    /// </summary>
+    public bool SlotKeys { get; init; }
+
     /// <summary>M4a (P7, beside <see cref="Inventory"/>): ticks a thrown item takes per tile (1: a tile every tick, 20 a second; a larger number makes the flight slow enough to see, for the shots).</summary>
     public int ThrowTicksPerTile { get; init; } = 1;
 
@@ -254,7 +260,7 @@ public sealed partial class FakeServer
         if (_options.Inventory)
         {
             InitInventory();
-            InitHotbar(); // the toolbelt kit's types
+            InitHotbar(); // ui-overhaul.md section 10 (DV693)
             BuildInventoryHud();
         }
     }
@@ -463,7 +469,7 @@ public sealed partial class FakeServer
         if (InventoryOn)
         {
             BuildInventoryHud();
-            BuildHotbar(); // the held items' names, after this Delta
+            BuildHotbar(); // DV693: its pictures' rows go out in this Delta, the message after it
         }
         emit(Channel.State, Codec.Encode(BuildDelta()));
         foreach (string text in replies)
@@ -563,6 +569,9 @@ public sealed partial class FakeServer
                 case ActionKind.Hover when InventoryOn:
                     InventoryHover(a);
                     break;
+                case ActionKind.HotbarPress when InventoryOn && !_options.SlotKeys:
+                    HotbarPress(a.HotbarCell); // DV693 (FakeServer.Hotbar.cs)
+                    break;
             }
         }
     }
@@ -644,12 +653,12 @@ public sealed partial class FakeServer
         string verb = words[0].ToLowerInvariant();
         if (verb == "help")
         {
-            replies.Add("Commands (the real server's syntax, WHO is me, your name or #1): damage WHO brute|burn|tox|oxy N [ZONE], wound WHO ZONE [TYPE SEVERITY], heal WHO, fullheal WHO, kill WHO, revive WHO, knockdown WHO S, stun WHO S, analyze WHO, speedscale F; the fake's own: alert me " + string.Join('|', AlertNames) + ", toolbelt (a toolbelt, a pen and an ID card, with --fake-inventory).");
+            replies.Add("Commands (the real server's syntax, WHO is me, your name or #1): damage WHO brute|burn|tox|oxy N [ZONE], wound WHO ZONE [TYPE SEVERITY], heal WHO, fullheal WHO, kill WHO, revive WHO, knockdown WHO S, stun WHO S, analyze WHO, speedscale F; the fake's own: alert me " + string.Join('|', AlertNames) + ", toolbelt (the hotbar's kit, with --fake-inventory).");
             return;
         }
         if (verb == "toolbelt")
         {
-            GiveToolbelt(replies); // the bottom slots' kit (FakeServer.Hotbar.cs)
+            GiveToolbelt(replies); // DV693: the hotbar's kit (FakeServer.Hotbar.cs)
             return;
         }
         if (verb == "speedscale")

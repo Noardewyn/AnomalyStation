@@ -99,7 +99,7 @@ public class TabInventoryTests
         }
         // ui-overhaul.md section 10: the back, suit storage and the belt are also the bar's cells 4, 1 and 3 (shown in both places; a strip
         // target's panel places them by the same arrangement); the others are no bar cell
-        Assert.Equal(new[] { 0, 0, 0, 0, 0, 0, 0, 0, 4, 1, 3, 0 }, order.Select(LiveHud.BarCellOfSlot));
+        Assert.Equal(new[] { 0, 0, 0, 0, 0, 0, 0, 0, 4, 1, 3, 0 }, order.Select(s => LiveHud.BarCellOfSlot(s)));
         Assert.Equal(TabInventory.CellCount, order.Length);
         // the pockets and the ID slot are the bar's cells 5, 6 and 2, never in the panel
         foreach ((uint slot, int cell) in new[] { (1u << 15, 5), (1u << 16, 6), (1u << 8, 2) })

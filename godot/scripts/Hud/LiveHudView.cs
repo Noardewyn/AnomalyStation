@@ -7,7 +7,8 @@ namespace Anomaly.Client.Hud;
 
 /// <summary>
 /// The live HUD's own boxes (ui-overhaul.md section 6, wireframes Mockup 1): slice C's two hand boxes with the held items' pictures, the active
-/// one larger, the swap-hands key on the inactive one, a red border on a cuffed or missing hand; tg's six bottom-bar slots round them
+/// one larger, the swap-hands key on the inactive one, a red border on a cuffed or missing hand; the belt hotbar's ten cells between them or tg's six
+/// bottom-bar slots round them
 /// (ui-overhaul.md section 10); section 16: the boxes and cells drawn with tg's own slot pictures of the player's HUD style; slice D's alert chips by
 /// the vitals and the held-item hint strip over the hands; slice 4A's character panel under Tab (its cells and the own sprite). It only draws: <see cref="HudLayer"/> places it first in its root, so tg's pictures (the
 /// alerts in their chips) stand over it and it hides with the interface, and reports the hand boxes' rectangles to the HUD pick under their
@@ -40,7 +41,7 @@ public partial class LiveHudView : Control
         public bool HintTextOnly; // DV760: no fill, no chips
         public readonly List<Picture> HintPictures = new();
         public string HintName; // package 3: the held item's name at the strip's head, cut to fit (null: none)
-        public readonly CellScene[] Cells = Enumerable.Range(0, LiveHud.BarCells).Select(_ => new CellScene()).ToArray(); // ui-overhaul.md section 10: the bar's slots
+        public readonly CellScene[] Cells = Enumerable.Range(0, HotbarMessage.CellCount).Select(_ => new CellScene()).ToArray(); // ui-overhaul.md section 10: the bar's ten belt hotbar cells or six slots (the rest empty)
     }
 
     /// <summary>
@@ -178,7 +179,10 @@ public partial class LiveHudView : Control
                 DrawCap(this, font, cap, h.Swap, capSize, k, 1f);
         }
         foreach (CellScene cell in h.Cells)
-            DrawCell(font, cell, k);
+        {
+            if (cell.Rect.Width > 0f) // the slot keys' bar leaves the last four empty
+                DrawCell(font, cell, k);
+        }
         if (!h.HintShown)
             return;
         // slice D: the hint strip over the row: a dark fill and rounded ends, the held item's picture, then each key cap and its verb

@@ -104,6 +104,9 @@ public interface IClientEntryPoints
     /// <summary>Version 100 also (DV697): the world interact key on <paramref name="target"/> (<see cref="WorldInteract.Use"/>: tg's empty-hand click, also with an item held).</summary>
     void Interact(client player, atom target) => WorldInteract.Use(player, target);
 
+    /// <summary>Version 100 also (DV693): a press of hotbar cell <paramref name="cell"/> (<see cref="BeltHotbar.Press"/>: the own human's cells, by tg's procs).</summary>
+    void HotbarPress(client player, int cell) => BeltHotbar.Press(player, cell);
+
     /// <summary>Version 100 also (DV696): an inventory move (<see cref="CarriedStorages.Move"/>: the own item to a carried storage, a worn slot, a hand or the floor, by tg's procs).</summary>
     void InventoryMove(client player, long item, MoveTarget to, long storage, int index) => CarriedStorages.Move(player, item, to, storage, index);
 

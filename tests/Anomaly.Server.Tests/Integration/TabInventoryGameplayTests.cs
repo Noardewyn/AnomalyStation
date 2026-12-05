@@ -175,7 +175,7 @@ public class TabInventoryGameplayTests
     [Fact]
     public void A_drop_onto_a_belt_panel_cell_puts_the_item_at_that_place_and_the_belt_keys_strip_follows_tgs_order()
     {
-        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7403, TimeoutSteps = 9000 });
+        using var w = new RealHeadlessWorld(new LoopbackOptions { Seed = 7403, TimeoutSteps = 9000 }, HotbarGameplayTests.SlotKeysConfig); // the slot keys' server
         RealHeadlessWorld.Player alice = w.Join("Alice");
         var body = (mob_living_carbon_human)w.MobOf(alice);
         obj_item backpack = null, belt = null, screwdriver = null;

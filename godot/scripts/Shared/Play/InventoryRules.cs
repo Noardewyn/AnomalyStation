@@ -16,6 +16,9 @@ public enum InvKind : byte
     /// <summary>A hand box (<see cref="InvPlace.Index"/>: tg's held index).</summary>
     Hand,
 
+    /// <summary>The belt hotbar's belt cell of the bar (<see cref="InvPlace.Index"/>: 1 to 7; <see cref="InvPlace.Storage"/>: the worn belt, 0 for none).</summary>
+    Belt,
+
     /// <summary>A slot cell of the bottom bar or a worn slot's cell of the character panel (<see cref="InvPlace.Index"/>: tg's slot id).</summary>
     Slot,
 
@@ -124,7 +127,7 @@ public static class InventoryRules
     /// the strip panel, against the strip window shown (<paramref name="strip"/>; null: no strip view, so none of its ids is a place).
     /// </summary>
     public static InvPlace Resolve(in ClickTarget target, IReadOnlyDictionary<long, ScreenEntry> screen, IReadOnlyList<StoragePanel> panels,
-        bool humanHud = true, IReadOnlyList<StorageItem> nearby = null, StripModel strip = null)
+        bool humanHud = true, IReadOnlyList<StorageItem> nearby = null, StripModel strip = null, long belt = 0, IReadOnlyList<long> beltItems = null)
     {
         // the Tab inventory is the human HUD's (the server takes a move from a human only): on any other HUD nothing is an inventory place, so its
         // drags, clicks and Ctrl+clicks keep exactly the paths they had (tg's drop, tg's clicks)
@@ -142,6 +145,12 @@ public static class InventoryRules
         long id = target.Id;
         if (id == TabInventory.SpriteId)
             return new InvPlace(InvKind.Sprite);
+        if (beltItems != null && LiveHud.BeltCellOf(target) is int cell and > 0)
+        {
+            long item = cell <= beltItems.Count ? beltItems[cell - 1] : 0;
+            // DV693, DV696: into the worn belt the wish is the bar's cell (the server gives the item that cell)
+            return new InvPlace(InvKind.Belt, item, cell, belt, belt == 0 ? 0 : cell);
+        }
         if (StorageColumn.Decode(id, out int panel, out int at))
         {
             if (panels == null || panel >= panels.Count)
@@ -175,17 +184,18 @@ public static class InventoryRules
         if (id < 0 || screen == null)
             return new InvPlace(InvKind.None);
         if (screen.TryGetValue(id, out ScreenEntry entry))
-            return OfEntry(entry, ItemIn(entry), panels);
+            return OfEntry(entry, ItemIn(entry), beltItems == null ? panels : null);
         foreach (ScreenEntry holder in screen.Values)
         {
             if (holder.VisChildren != null && holder.VisChildren.Contains(id))
-                return OfEntry(holder, id, panels);
+                return OfEntry(holder, id, beltItems == null ? panels : null);
         }
         return new InvPlace(InvKind.None);
     }
 
     // a hand box or a worn slot of the inventory (tg's six bottom slots are bar cells, the other worn slots the character panel's), any other
     // entry of tg's not one of them; a slot holding a listed storage (the worn belt or backpack) names it as its storage, which a drag onto it goes into
+    // (with the slot keys: the belt hotbar's Resolve gives no panels here, so its slots stay slots)
     private static InvPlace OfEntry(in ScreenEntry entry, long item, IReadOnlyList<StoragePanel> panels)
     {
         if (entry.Group == HudGroup.Storage)
@@ -234,24 +244,26 @@ public static class InventoryRules
     {
         if (from.Kind == InvKind.Strip)
             return from.Item != 0 && strip is { Interactive: true } && strip.At(from.Index) is { Full: true, Usable: true }
-                && over.Kind is InvKind.Hand or InvKind.Slot or InvKind.Cell or InvKind.Panel or InvKind.Nearby or InvKind.Floor
+                && over.Kind is InvKind.Hand or InvKind.Belt or InvKind.Slot or InvKind.Cell or InvKind.Panel or InvKind.Nearby or InvKind.Floor
                 ? InvSend.StripUse(from.Index) : InvSend.Nothing;
         if (over.Kind is InvKind.Strip or InvKind.StripSprite or InvKind.StripClose)
             return over.Kind == InvKind.Strip && from.Kind == InvKind.Hand && from.Item != 0 && from.Index == activeHand && strip is { Interactive: true }
                 && strip.At(over.Index) is { Full: false, Usable: true }
                 ? InvSend.StripUse(over.Index) : InvSend.Nothing;
-        if (from.Item == 0 || from.Kind is not (InvKind.Hand or InvKind.Slot or InvKind.Cell or InvKind.Nearby) || from.SamePlace(over))
+        if (from.Item == 0 || from.Kind is not (InvKind.Hand or InvKind.Belt or InvKind.Slot or InvKind.Cell or InvKind.Nearby) || from.SamePlace(over))
             return InvSend.Nothing;
         if (from.Kind == InvKind.Nearby)
             return over.Kind == InvKind.Hand ? new InvSend(InvSendKind.WorldClick, from.Item) : InvSend.Nothing;
         // a storage onto its own panel, header or cell (the other container lying in the own backpack): tg
         // never puts a storage into itself, so nothing is sent and nothing blinks
-        if (over.Kind is InvKind.Cell or InvKind.Panel && over.Storage == from.Item)
+        if (over.Kind is InvKind.Belt or InvKind.Cell or InvKind.Panel && over.Storage == from.Item)
             return InvSend.Nothing;
         switch (over.Kind)
         {
             case InvKind.Hand:
                 return InvSend.Move(from.Item, InventoryTarget.Hand, 0, over.Index);
+            case InvKind.Belt:
+                return over.Storage == 0 ? InvSend.Nothing : InvSend.Move(from.Item, InventoryTarget.Storage, over.Storage, over.Wish);
             case InvKind.Slot:
                 // ui-overhaul.md section 10: onto the bar's belt or back cell with its storage worn: into that storage, as onto its panel
                 return over.Storage != 0 && over.Storage != from.Item ? InvSend.Move(from.Item, InventoryTarget.Storage, over.Storage, 0)
@@ -363,7 +375,7 @@ public static class InventoryRules
     {
         switch (at.Kind)
         {
-            case InvKind.Cell or InvKind.Slot when at.Item != 0:
+            case InvKind.Cell or InvKind.Belt or InvKind.Slot when at.Item != 0:
                 return activeHand > 0 ? InvSend.Move(at.Item, InventoryTarget.Hand, 0, activeHand) : InvSend.Nothing;
             case InvKind.Hand when at.Item != 0:
                 long into = other != 0 ? other : back;
@@ -382,7 +394,7 @@ public static class InventoryRules
     /// empty cell or header), a modifier held, and anything else (another HUD entry, the Nearby strip, the strip view, another HUD).
     /// </summary>
     public static long MenuItem(in InvPlace at, ClickModifiers modifiers)
-        => modifiers == ClickModifiers.None && at.Kind is InvKind.Hand or InvKind.Slot or InvKind.Cell ? at.Item : 0;
+        => modifiers == ClickModifiers.None && at.Kind is InvKind.Hand or InvKind.Belt or InvKind.Slot or InvKind.Cell ? at.Item : 0;
 
     /// <summary>
     /// ui-overhaul.md 18: the item lying in the world a right click (a tap) with no modifier held at <paramref name="at"/> opens its world wheel for (the
@@ -475,7 +487,7 @@ public static class InventoryRules
     /// </summary>
     public static uint Rim(long item, in InvPlace place, long blinking, in InvPlace over)
         => item != 0 && item == blinking ? UiTokens.HotbarRefusedRim
-            : over.Kind is InvKind.Hand or InvKind.Slot or InvKind.Cell or InvKind.Nearby or InvKind.Strip && over.SamePlace(place) ? UiTokens.InventoryDragRim : 0u;
+            : over.Kind is InvKind.Hand or InvKind.Belt or InvKind.Slot or InvKind.Cell or InvKind.Nearby or InvKind.Strip && over.SamePlace(place) ? UiTokens.InventoryDragRim : 0u;
 
     /// <summary>
     /// How long after the player clicked a thing or used the held one, seconds, an empty storage window that opens counts as opened by it

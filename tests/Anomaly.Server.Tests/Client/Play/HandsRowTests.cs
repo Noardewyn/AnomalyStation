@@ -151,7 +151,9 @@ public class HandsRowTests
         PlayOptions options = PlayOptions.Parse("hud.hands=together\nhud.storage_slots=on\n", errors);
         Assert.Empty(errors);
         Assert.Equal(HandsArrangement.Together, options.Hud.Hands);
-        Assert.DoesNotContain("storage_slots", options.ToText()); // retired: the slots are always on the bar
+        Assert.True(options.Hud.StorageSlots); // the belt hotbar's row ends (the slot keys' bar always shows them)
+        Assert.Contains("hud.storage_slots=on\n", options.ToText());
+        Assert.DoesNotContain("storage_slots", PlayOptions.Parse("hud.hands=together\n", errors).ToText()); // off by default: no line
         PlayOptions back = PlayOptions.Parse(options.ToText(), errors);
         Assert.Empty(errors);
         Assert.Equal(options.ToText(), back.ToText());

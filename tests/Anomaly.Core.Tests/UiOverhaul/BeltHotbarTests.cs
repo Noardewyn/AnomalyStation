@@ -24,6 +24,7 @@ public class BeltHotbarTests
     private static Rig Build(ulong seed)
     {
         var r = new AudioRoom(9, 7, seed: seed);
+        InventoryKeys.Of(r.World).Mode = InventoryKeyMode.SlotKeys; // the slot keys' server (ServerConfig.InventoryKeys)
         mob_living_carbon_human alice = r.Join(4, 3, "Alice");
         r.Step(Second);
         r.In(() =>

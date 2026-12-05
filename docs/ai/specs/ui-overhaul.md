@@ -1370,10 +1370,29 @@ Known, for later:
 
 ## 10. Package 3: the bottom slots' keys (the designer's change after player feedback, 2026-12-04)
 
-This replaces the belt hotbar of 2026-11-26 (ten cells, 1 to 7 the belt's contents on the number keys), which players found too
+The slot keys' mode replaces the belt hotbar of 2026-11-26 (ten cells, 1 to 7 the belt's contents on the number keys), which players found too
 strong for antagonists: a wizard drew a belt wand instantly by number. The designer wants inventory access without the cursor
 that still takes some skill, as clicking does in SS13, the number keys on the slots tg shows along the bottom of the screen, and
 the belt shown in the inventory like the backpack.
+
+### Two modes, a server option (the owner's review of the pull request, 2026-12-05)
+
+The owner asked for the change to be optional, for a playtest of both with players. The server chooses (`ServerConfig.InventoryKeys`,
+the key `inventory_keys` or `--inventory-keys`):
+
+- `belt_hotbar` (**the default**, the behaviour before this change): the number keys 1 to 9 and 0 are the belt hotbar's ten cells (1 to 7
+  the worn belt's contents, 8 and 9 the pockets, 0 the ID slot) with the five press rules and the quick swap (`BeltHotbar`); the bottom row is
+  the ten cells between the hands (DV780's together arrangement and the backpack, belt and suit storage slots at the row's ends,
+  `hud.storage_slots`, as before); the belt's inventory panel holds only its slots beyond the seven cells.
+- `slot_keys`: everything below in this section: tg's six bottom slots on 1 to 6, the scroll strip, the belt's full panel.
+
+The server tells the client in the Hotbar message (protocol 106, flag bit 2: protocol.md section 110). Both key sets exist in the keybindings
+and are rebindable; they share their keys (a slot key and hotbar cell N on the same digit) and only the server's mode is live
+(`KeyBindings.SlotKeysLive`). An options file older than version 8 gives slot key N the keys of hotbar cell N (`PlayOptions.CopyHotbarKeys`).
+The layout changes of section 12 (the zone selector in the group, tg's pull button over the resist button, the taller storage column) are
+the same in both modes. Tests: `Integration/BeltHotbarGameplayTests` (the belt hotbar), `Integration/HotbarGameplayTests` (the slot keys),
+Core `UiOverhaul/BeltHotbarPressTests` and `BeltHotbarTests`, `M3Contracts/ServerOptionsContractTests`,
+`Protocol/ProtocolV100HotbarTests`.
 
 ### Design
 

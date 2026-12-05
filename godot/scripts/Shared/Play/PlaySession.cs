@@ -135,7 +135,7 @@ public sealed class PlaySession
         _feed.Poll(now);
         if (_feed.Phase != FeedPhase.Playing)
             return;
-        Hotbar.Apply(_feed.Hotbar); // version 100 also: the names of the held items
+        Hotbar.Apply(_feed.Hotbar, _feed.HotbarRefusals, _feed.HotbarRefusedCell, now); // version 100 also (DV693)
         Storages.Apply(_feed.Storages, _feed.StoragesRefusals, _feed.StoragesRefusedItem, now); // version 100 also (DV696)
         long newest = Math.Max(_feed.Tick, _replica.MotionTick); // version 42: a Motion runs ahead of a Delta the reliable channel holds back
         if (newest != _lastTick)
@@ -288,10 +288,18 @@ public sealed class PlaySession
     /// <summary>
     /// M4a (interaction.md 2): a click on <paramref name="target"/> (an entity, a turf by its cell or a screen entry) with tg's pixel inside the clicked icon.
     /// Version 34: <paramref name="aim"/> is the camera's ray (<see cref="AimOf"/>) of a click on the world, so a shot flies along the crosshair (DV94).
-    /// False, and nothing sent, when there is no target or no button, or the target is one of ours (<see cref="LiveHud.IsOurs"/>).
+    /// False, and nothing sent, when there is no target or no button. Package 3 (ui-overhaul.md section 10): a belt cell of the bar
+    /// (<see cref="LiveHud.BeltCellOf"/>) is ours, not a tg entry: a plain left click on it is that cell's <see cref="HotbarPress"/>, as its key
+    /// is, and no click goes out (false).
     /// </summary>
     public bool Click(in ClickTarget target, ClickButton button, ClickModifiers modifiers, ShotAim? aim = null)
     {
+        if (LiveHud.BeltCellOf(target) is int cell and > 0)
+        {
+            if (button == ClickButton.Left && modifiers == ClickModifiers.None)
+                HotbarPress(cell);
+            return false;
+        }
         if (!target.IsSet || button == ClickButton.None || LiveHud.IsOurs(target)) // slice 4A: any other of ours (the own sprite) is never sent
             return false;
         Send(MakeTargeted(ActionKind.Click, target, button, modifiers, aim));
@@ -595,11 +603,11 @@ public sealed class PlaySession
     /// under it clears the hints at once and, when the server was told of a thing, sends an <see cref="ActionKind.Unhover"/> (BYOND's
     /// <c>MouseExited</c>), on the same interval. Version 100 also (slice T4b): the hover carries the target's <see cref="ClickTarget.Aim"/>, the zone looked
     /// at, and goes out again when only that zone changed, at most once per <see cref="ZoneHoverInterval"/>. Returns true when a hover or an unhover was sent.
-    /// The Tab inventory's own sprite (slice 4A) or a storage panel's cell is no tg entry: over it the pointer hovers nothing.
+    /// A belt cell of the bar (package 3) or the Tab inventory's own sprite (slice 4A) is no tg entry: over it the pointer hovers nothing.
     /// </summary>
     public bool Hover(in ClickTarget target, double now)
     {
-        if (LiveHud.IsOurs(target)) // the own sprite (slice 4A), a panel's cell
+        if (LiveHud.IsOurs(target)) // a belt cell, the own sprite (slice 4A)
             return Hover(ClickTarget.None, now);
         if (!target.SameThing(_hintsLook))
             (_hintsLook, Hints) = (target, null); // DV691: a new look, or none: the answer in hand was for an earlier one
@@ -751,8 +759,20 @@ public sealed class PlaySession
     /// <summary>Version 16: tgui window closes sent.</summary>
     public int UiClosesSent { get; private set; }
 
-    /// <summary>Version 100 also: the Hotbar message as the server last sent it (the names of the held items).</summary>
+    /// <summary>Version 100 also (DV693): the own hotbar as the server last sent it (the cells, the held names, the last refused press).</summary>
     public HotbarModel Hotbar { get; } = new();
+
+    /// <summary>
+    /// Version 100 also (DV693, ui-overhaul.md section 10): a press of hotbar cell <paramref name="cell"/> (1 to 10), sent as it is; the server decides
+    /// what it does (nothing is predicted). False, and nothing sent, for a cell out of range or with the slot keys' server (version 106).
+    /// </summary>
+    public bool HotbarPress(int cell)
+    {
+        if (cell is < 1 or > HotbarMessage.CellCount || Hotbar.SlotKeys)
+            return false; // version 106: a server running the slot keys has no cells to press
+        Send(new ActionMessage(Prediction.NewestSeq, ActionKind.HotbarPress, 0, ClickButton.None, ClickModifiers.None, null) { HotbarCell = cell });
+        return true;
+    }
 
     /// <summary>Version 100 also (DV696): the own carried storages as the server last sent them (their items, the last refused move).</summary>
     public StoragesModel Storages { get; } = new();
@@ -814,7 +834,7 @@ public sealed class PlaySession
     /// </summary>
     public bool Drop(in DragRelease drop)
     {
-        // slice 4A: the own sprite is no tg entry the server knows; dragging to or from it does nothing yet
+        // package 3: a belt cell of the bar (slice 4A: or the own sprite) is no tg entry the server knows; dragging to or from it does nothing yet
         if (!drop.Source.IsSet || !drop.Over.IsSet || drop.Button == ClickButton.None || LiveHud.IsOurs(drop.Source) || LiveHud.IsOurs(drop.Over))
             return false;
         bool sourceCell = drop.Source.Kind is TargetKind.Turf or TargetKind.Ceiling, overCell = drop.Over.Kind is TargetKind.Turf or TargetKind.Ceiling;

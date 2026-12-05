@@ -107,7 +107,17 @@ public class ProtocolV100HotbarTests
         byte[] bytes = Codec.Encode(good);
         Assert.True(Codec.TryDecode(bytes, out HotbarMessage _, out _));
         byte[] bad = (byte[])bytes.Clone();
-        bad[1] = 4; // an unknown flag bit
+        bad[1] = 8; // an unknown flag bit
+        Assert.False(Codec.TryDecode(bad, out HotbarMessage _, out _));
+        // version 106: the slot keys' flag with a pocket cell (8) holding an item, which the bar alone allows: refused for the flag
+        HotbarCell[] pocketOnly = good.Cells.Select((c, i) => i == 7 ? c : HotbarCell.Empty).ToArray();
+        byte[] pocket = Codec.Encode(new HotbarMessage { Bar = true, Cells = pocketOnly });
+        Assert.Equal(1, pocket[1]);
+        Assert.True(Codec.TryDecode(pocket, out HotbarMessage _, out _)); // the belt hotbar's: fine
+        pocket[1] = 5;
+        Assert.False(Codec.TryDecode(pocket, out HotbarMessage _, out ProtocolError slotCell));
+        Assert.Equal(ProtocolError.BadValue, slotCell);
+        bad[1] = 7; // a belt with the slot keys
         Assert.False(Codec.TryDecode(bad, out HotbarMessage _, out _));
         bad = (byte[])bytes.Clone();
         bad[1] = 1; // the bar without a belt, yet cell 1 holds an item
@@ -169,5 +179,32 @@ public class ProtocolV100HotbarTests
         Assert.Equal(ProtocolError.Truncated, cut);
         Assert.False(Codec.TryDecode(bytes.Append((byte)1).ToArray(), out ActionMessage _, out ProtocolError trailing));
         Assert.Equal(ProtocolError.TrailingBytes, trailing);
+    }
+
+    // Version 106 (protocol.md section 110): the slot keys' server says so in flag bit 2, with the held names only; no belt, cell or refusal with it
+    [Fact]
+    public void TheSlotKeysFlagRoundTripsAndForbidsCellsABeltAndARefusal()
+    {
+        var slot = new HotbarMessage { Bar = true, SlotKeys = true, LeftHand = "wrench", RightHand = "crowbar" };
+        byte[] bytes = Codec.Encode(slot);
+        Assert.Equal(1 | 4, bytes[1]);
+        Assert.True(Codec.TryDecode(bytes, out HotbarMessage back, out _));
+        Assert.Equal(slot, back);
+        Assert.True(back.SlotKeys && back.Bar && !back.BeltWorn && back.RefusedCell == 0);
+        Assert.Equal(bytes, Codec.Encode(back));
+        // a mob without the bar on that server: the flag alone
+        Assert.True(Codec.TryDecode(Codec.Encode(new HotbarMessage { SlotKeys = true }), out HotbarMessage bare, out _));
+        Assert.True(bare.SlotKeys && !bare.Bar);
+        Assert.NotEqual(HotbarMessage.None, bare); // the mode is part of the state, so a change of it is sent
+        // the belt hotbar's message has no flag: what a version 105 server sent
+        Assert.Equal(1 | 2, Codec.Encode(Sample())[1]);
+        Assert.False(Sample().SlotKeys);
+        HotbarCell[] cells = Sample().Cells.ToArray();
+        Assert.Throws<ProtocolException>(() => Codec.Encode(new HotbarMessage { Bar = true, SlotKeys = true, BeltWorn = true }));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(new HotbarMessage { Bar = true, SlotKeys = true, Cells = cells.Select((c, i) => i < 7 ? HotbarCell.Empty : c).ToArray() }));
+        Assert.Throws<ProtocolException>(() => Codec.Encode(new HotbarMessage { Bar = true, SlotKeys = true, RefusedCell = 3 }));
+        byte[] refused = (byte[])bytes.Clone();
+        refused[^1] = 3; // a refusal with the slot keys
+        Assert.False(Codec.TryDecode(refused, out HotbarMessage _, out _));
     }
 }

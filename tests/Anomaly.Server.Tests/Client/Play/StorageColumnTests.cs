@@ -97,7 +97,7 @@ public class StorageColumnTests
         StorageColumnLayout l = Reference(panels);
         // the column: from 64 % of 1920 (1229) and the gap of 8 to the vitals' gap left of the doll (1812, the doll at 1824; the chips stand above it), from
         // the chat column's top (141, under tg's action buttons) to 8 over the bottom row's top line (992; the Tab row stands in the group's first row
-        // and tg's rest and resist buttons draw only their lower rows, from 989, ui-overhaul.md section 12, 2026-12-05)
+        // and tg's rest and resist buttons draw only their lower rows, from 989, ui-overhaul.md section 12)
         Assert.Equal(R(1237, 141, 575, 843), l.Column);
         // the backpack: a backing as wide as the column, its header 4 inside it as tall as an item's picture in a cell (36) with the bag's picture at
         // its left, under it 21 cells of the bar's 48 side by side, eleven to a row

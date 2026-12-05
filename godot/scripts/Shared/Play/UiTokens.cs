@@ -305,6 +305,20 @@ public static class UiTokens
     /// <summary>How long a refused cell's rim is red, seconds.</summary>
     public const double HotbarRefusedSeconds = 0.33;
 
+    // ---- the belt hotbar's ten cells between the hands (the belt hotbar's mode, ui-overhaul.md section 10) ----
+
+    /// <summary>The belt hotbar's cells (1 to 7 the belt, 8 and 9 the pockets, 0 the ID slot) ...</summary>
+    public const int HotbarSlots = 10;
+
+    /// <summary>... and their whole width: ten cells, eight gaps within the groups and one (<see cref="HotbarGroupGap"/>) between them.</summary>
+    public const float HotbarWidth = HotbarSlots * HotbarSlot + (HotbarSlots - 2) * HotbarSlotGap + HotbarGroupGap;
+
+    /// <summary>An out item's picture (in one of the player's hands, taken from the cell): its opacity.</summary>
+    public const float HotbarOutAlpha = 1f / 3f;
+
+    /// <summary>The belt's cells with no belt worn: their opacity.</summary>
+    public const float HotbarNoBeltAlpha = 0.5f;
+
     /// <summary>An empty cell's key cap: its opacity.</summary>
     public const float HotbarEmptyCapAlpha = 0.45f;
 

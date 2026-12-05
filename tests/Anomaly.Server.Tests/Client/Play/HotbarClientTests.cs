@@ -97,7 +97,9 @@ public class HotbarClientTests
     [Fact]
     public void TheDefaultsAreOneToSixOnTgsSlotsInTgsOrderWithSevenToZeroFreeAndTheActionButtonsOnShift()
     {
+        // with the slot keys' server (KeyBindings.SlotKeysLive) only the slot keys are live; they share the belt hotbar's keys 1 to 6
         KeyBindings keys = KeyBindings.Defaults();
+        keys.SlotKeysLive = true;
         PlayAction[] order = { PlayAction.SlotSuitStorage, PlayAction.SlotId, PlayAction.SlotBelt, PlayAction.SlotBack, PlayAction.SlotLeftPocket, PlayAction.SlotRightPocket };
         for (int n = 1; n <= SlotKeys.Count; n++)
         {
@@ -110,7 +112,14 @@ public class HotbarClientTests
             Assert.Equal(order[n - 1], KeyBindings.ActionOfId(SlotIds[n - 1]));
         }
         foreach (string free in new[] { "Key7", "Key8", "Key9", "Key0", "Kp7", "Kp8", "Kp9", "Kp0" })
-            Assert.Null(keys.ActionOf(free));
+        {
+            Assert.Null(keys.LiveActionOf(free)); // free with the slot keys ...
+            Assert.Equal(PlayAction.Hotbar1 + (byte)(free[^1] == '0' ? 9 : free[^1] - '1'), keys.ActionOf(free)); // ... the belt hotbar's 7 to 0
+        }
+        keys.SlotKeysLive = false;
+        for (int n = 1; n <= 10; n++)
+            Assert.Equal(PlayAction.Hotbar1 + (byte)(n - 1), keys.ActionOfPress("Key" + n % 10, shift: false)); // the belt hotbar's server: its ten cells
+        keys.SlotKeysLive = true;
         for (int n = 1; n <= 9; n++)
         {
             PlayAction button = PlayAction.ActionButton1 + (byte)(n - 1);
@@ -120,7 +129,7 @@ public class HotbarClientTests
         var seen = new HashSet<string>();
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
             foreach (string key in keys.KeysOf(action))
-                Assert.True(seen.Add(key) || (action == PlayAction.QuickTransfer && keys.Has(PlayAction.Pull, key)), key + " is bound twice");
+                Assert.True(seen.Add(key) || (action == PlayAction.QuickTransfer && keys.Has(PlayAction.Pull, key)) || KeyBindings.SharesKeys(action, keys.ActionOf(key).Value), key + " is bound twice");
         Assert.Equal("Slot: suit storage", KeyBindings.TitleOf(PlayAction.SlotSuitStorage));
         Assert.Equal("Slot: belt (hold and scroll to draw)", KeyBindings.TitleOf(PlayAction.SlotBelt));
         Assert.Equal("Slot: right pocket", KeyBindings.TitleOf(PlayAction.SlotRightPocket));
@@ -156,23 +165,30 @@ public class HotbarClientTests
         Assert.Empty(errors);
         for (int n = 1; n <= SlotKeys.Count; n++)
             Assert.Equal(new[] { "Key" + n, "Kp" + n }, options.Bindings.KeysOf(SlotKeys.ActionOf(n)));
+        // the hotbar keeps its keys (the belt hotbar's server); 7 to 0 have no slot key, so the slot keys' server leaves them free
+        options.Bindings.SlotKeysLive = true;
         foreach (string free in new[] { "Key7", "Key8", "Key9", "Key0", "Kp7", "Kp8", "Kp9", "Kp0" })
-            Assert.Null(options.Bindings.ActionOf(free));
+        {
+            Assert.Null(options.Bindings.LiveActionOf(free));
+            Assert.True(options.Bindings.ActionOf(free) is >= PlayAction.Hotbar7 and <= PlayAction.Hotbar10, free);
+        }
         string saved = options.ToText();
         Assert.Contains("options_version=" + PlayOptions.FileVersion + "\n", saved);
         Assert.Contains("bind.slot_belt=Key3,Kp3\n", saved);
-        Assert.DoesNotContain("hotbar", saved);
-        // a rebound cell keeps the player's key on its slot; a key another action has stays that action's
+        Assert.Contains("bind.hotbar3=Key3,Kp3\n", saved);
+        // a rebound cell keeps the player's key, and its slot takes it too; a key another action has stays that action's
         PlayOptions own = PlayOptions.Parse("options_version=7\nbind.hotbar3=F7\nbind.hotbar4=Key4,Kp4\nbind.flashlight=Kp4\n", errors);
         Assert.Empty(errors);
         Assert.Equal(new[] { "F7" }, own.Bindings.KeysOf(PlayAction.SlotBelt));
+        Assert.Equal(new[] { "F7" }, own.Bindings.KeysOf(PlayAction.Hotbar3));
         Assert.Null(own.Bindings.ActionOf("Key3"));
         Assert.Equal(new[] { "Key4" }, own.Bindings.KeysOf(PlayAction.SlotBack));
         Assert.Equal(new[] { "Kp4" }, own.Bindings.KeysOf(PlayAction.Flashlight));
-        // a file of today is read as it is: the retired ids are no longer written, and a stray one is read and ignored
+        // a file of today is read as it is: the slot key and the hotbar cell each keep their own line
         PlayOptions now = PlayOptions.Parse("options_version=8\nbind.slot_belt=G\nbind.hotbar3=Key3\n", errors);
         Assert.Empty(errors);
         Assert.Equal(new[] { "G" }, now.Bindings.KeysOf(PlayAction.SlotBelt));
+        Assert.Equal(new[] { "Key3" }, now.Bindings.KeysOf(PlayAction.Hotbar3));
     }
 
     [Fact]
@@ -187,7 +203,10 @@ public class HotbarClientTests
             Assert.Equal(new[] { "Shift_Key" + n }, options.Bindings.KeysOf(PlayAction.ActionButton1 + (byte)(n - 1)));
         for (int n = 1; n <= SlotKeys.Count; n++)
             Assert.Equal(new[] { "Key" + n, "Kp" + n }, options.Bindings.KeysOf(SlotKeys.ActionOf(n)));
-        Assert.Null(options.Bindings.ActionOf("Key7"));
+        Assert.Equal(PlayAction.Hotbar7, options.Bindings.ActionOf("Key7")); // the belt hotbar's digits back too
+        Assert.Equal(PlayAction.Hotbar1, options.Bindings.ActionOfPress("Key1", shift: false));
+        options.Bindings.SlotKeysLive = true;
+        Assert.Null(options.Bindings.LiveActionOf("Key7"));
         Assert.Equal(PlayAction.SlotSuitStorage, options.Bindings.ActionOfPress("Key1", shift: false));
         Assert.Equal(PlayAction.ActionButton1, options.Bindings.ActionOfPress("Key1", shift: true));
         // a saved file round trips with the new keys
@@ -392,25 +411,27 @@ public class HotbarClientTests
         Assert.Equal(new[] { "Kp3" }, swapped.Bindings.KeysOf(PlayAction.SlotBelt));
         Assert.Null(swapped.Bindings.ActionOf("Key3"));
         Assert.Equal(new[] { "Key4", "Kp4" }, swapped.Bindings.KeysOf(PlayAction.SlotBack)); // no line: its defaults
-        // Classic TG's layout (DV720): its hotbar keys, given by the player, go to its slot keys; the digits stay its action buttons
+        // Classic TG's layout (DV720): its hotbar keys, given by the player, stay its hotbar's and go to its slot keys too; the digits stay its action
+        // buttons
         string classic = "options_version=7\ncontrol_preset=classic_tg\nclassic_tg_bind.hotbar3=F7\nclassic_tg_bind.hotbar5=U\nclassic_tg_bind.hotbar8=F9\n";
         PlayOptions options = PlayOptions.Parse(classic, errors);
         Assert.Empty(errors);
         Assert.Equal(ControlPreset.ClassicTg, options.ControlPreset);
         Assert.Equal(new[] { "F7" }, options.Bindings.KeysOf(PlayAction.SlotBelt));
-        Assert.Empty(options.Bindings.KeysOf(PlayAction.SlotLeftPocket)); // U is Classic TG's rest key still
-        Assert.Equal(PlayAction.Rest, options.Bindings.ActionOf("U"));
-        Assert.Null(options.Bindings.ActionOf("F9")); // cell 8: freed
+        Assert.Equal(new[] { "U" }, options.Bindings.KeysOf(PlayAction.SlotLeftPocket)); // the file gave U to cell 5, as a saved file's line does
+        Assert.Equal(PlayAction.Hotbar5, options.Bindings.ActionOf("U"));
+        Assert.Empty(options.Bindings.KeysOf(PlayAction.Rest));
+        Assert.Equal(PlayAction.Hotbar8, options.Bindings.ActionOf("F9")); // cell 8 has no slot: the hotbar's alone
         Assert.Equal(PlayAction.ActionButton1, options.Bindings.ActionOf("Key1"));
         Assert.Contains("classic_tg_bind.slot_belt=F7\n", options.ToText());
-        Assert.DoesNotContain("hotbar", options.ToText());
+        Assert.Contains("classic_tg_bind.hotbar3=F7\n", options.ToText());
     }
 
     [Fact]
     public void AFileOlderThanVersionSixWithHotbarLinesKeepsTheNumberRowAndTheKeypadOnTheSlots()
     {
         // before section 10's version 6 the action buttons had the digits and the hotbar only the keypad: version 6 gives the digits back to the
-        // slots and version 8 moves the hotbar's keypad keys there too, neither dropping the other's
+        // hotbar and version 8 gives the slot keys the hotbar's keys, neither dropping the other's
         string lines = string.Concat(Enumerable.Range(1, 9).Select(n => $"bind.action_button{n}=Key{n}\n"))
             + string.Concat(Enumerable.Range(1, 10).Select(n => $"bind.hotbar{n}=Kp{n % 10}\n"));
         foreach (string text in new[] { "options_version=5\n" + lines, lines }) // the second has no version line: read as version 1
@@ -422,22 +443,29 @@ public class HotbarClientTests
                 Assert.Equal(new[] { "Key" + n, "Kp" + n }, options.Bindings.KeysOf(SlotKeys.ActionOf(n)));
             for (int n = 1; n <= 9; n++)
                 Assert.Equal(new[] { "Shift_Key" + n }, options.Bindings.KeysOf(PlayAction.ActionButton1 + (byte)(n - 1)));
+            for (int n = 1; n <= 10; n++)
+                Assert.Equal(new[] { "Key" + n % 10, "Kp" + n % 10 }, options.Bindings.KeysOf(PlayAction.Hotbar1 + (byte)(n - 1)));
+            options.Bindings.SlotKeysLive = true;
             foreach (string free in new[] { "Key7", "Key8", "Key9", "Key0", "Kp7", "Kp8", "Kp9", "Kp0" })
-                Assert.Null(options.Bindings.ActionOf(free));
+                Assert.Null(options.Bindings.LiveActionOf(free));
         }
     }
 
     [Fact]
     public void TheHotbarMessageNowGivesTheClientTheHeldNamesOnly()
     {
+        // the slot keys' server (protocol 106's flag): the held names and the mode, no cells; a message without the flag is the belt hotbar's
         var model = new HotbarModel();
         Assert.False(model.Bar);
-        model.Apply(new HotbarMessage { Bar = true, LeftHand = "wrench" });
-        Assert.True(model.Bar);
+        Assert.False(model.SlotKeys);
+        model.Apply(new HotbarMessage { Bar = true, SlotKeys = true, LeftHand = "wrench" }, 0, 0, 0);
+        Assert.True(model.Bar && model.SlotKeys);
         Assert.Equal("wrench", model.LeftHand);
         Assert.Null(model.RightHand);
-        model.Apply(null);
+        Assert.All(model.Cells, c => Assert.Equal(HotbarCellState.Empty, c.State));
+        model.Apply(null, 0, 0, 0);
         Assert.False(model.Bar);
+        Assert.False(model.SlotKeys);
         Assert.Null(model.LeftHand);
     }
 }

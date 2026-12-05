@@ -499,8 +499,9 @@ public enum ActionKind : byte
     /// </summary>
     Loaded = 27,
     /// <summary>
-    /// Version 100 (ui-overhaul.md section 10): a press of hotbar cell <see cref="ActionMessage.HotbarCell"/> (1 to 10), untargeted. Versions 100 to 105
-    /// ran the belt hotbar's press with it; since version 106 the server checks it and does nothing (protocol.md section 110).
+    /// Version 100 (DV693, ui-overhaul.md section 10): a press of hotbar cell <see cref="ActionMessage.HotbarCell"/> (1 to 10: 1 to 7 the belt,
+    /// 8 and 9 the pockets, 10 the ID slot), untargeted. The server does what the cell's rules say with tg's procs, or tells the client it refused.
+    /// Version 106: only with the belt hotbar's mode; a server running the slot keys does nothing with it (protocol.md section 110).
     /// </summary>
     HotbarPress = 28,
     /// <summary>

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Anomaly.Client.Shared;
+using Anomaly.Protocol;
 
 namespace Anomaly.Server.Tests.Client.Play;
 
@@ -219,7 +220,7 @@ public class HudScaleTests
         Assert.Equal(2f * Tip(plain), Tip(plain with { TipScale = 2f }), 0.01f);
     }
 
-    // ui-overhaul.md section 12 (2026-12-05): tg's pull button stands over the resist button, drawn right on it, the full vitals on it, and under
+    // ui-overhaul.md section 12: tg's pull button stands over the resist button, drawn right on it, the full vitals on it, and under
     // Tab the zone selector and its four small buttons stand a gap left of the rest and run/walk buttons' column, on the group's bottom line, wherever that keeps clear of the bottom bar (the right pocket), the hands, the group's
     // buttons, the vitals and the chips' places; else over the hands' row as before. On the three common screens at every HUD scale and every
     // element's own scale it never stands over any of them, and where it stands in the group the storage column reaches down to the gap over the
@@ -303,5 +304,54 @@ public class HudScaleTests
             }
         }
         Assert.True(inGroup > 0 && seen1600 > 0, $"{inGroup} {seen1600}");
+    }
+
+    // ui-overhaul.md section 10: with the belt hotbar's server (HudMetrics.BeltHotbar) the bottom row is its ten cells between the hands, split or
+    // together, with or without tg's storage slots at its ends (DV780); on the three common screens at every HUD scale and every element's own scale
+    // its cells, boxes and end slots stand on the screen, clear of each other, of the bottom-right group's buttons, the vitals, the chips' places
+    // and the Tab row, which keeps clear of the row's right end
+    [Fact]
+    public void TheBeltHotbarsRowStandsClearOfTheGroupTheVitalsAndTheTabRowAtEveryScale()
+    {
+        int checkedRows = 0;
+        foreach ((int w, int h) in new[] { (1280, 720), (1600, 900), (1920, 1080) })
+        foreach (float element in new[] { 0.5f, 1f, 1.5f, 2f })
+        for (int percent = PlayOptions.MinUiScale; percent <= PlayOptions.MaxUiScale; percent += 5)
+        {
+            foreach (HudMetrics plain in new[]
+            {
+                new HudMetrics(w, h, percent / 100f) { BarScale = element }, new HudMetrics(w, h, percent / 100f) { VitalsScale = element },
+                new HudMetrics(w, h, percent / 100f) { CornerScale = element }, new HudMetrics(w, h, percent / 100f) { AlertsScale = element },
+            })
+            {
+                HudMetrics metrics = plain with { BeltHotbar = true };
+                string at = $"{metrics}";
+                LiveHudLayout vitals = LiveHud.Layout(metrics, human: true);
+                var others = new List<(string Name, HudRect Rect)> { ("doll", vitals.Doll), ("health", vitals.Health), ("mood", vitals.Mood), ("stamina", vitals.Stamina) };
+                others.AddRange(FirstRow.Concat(TabRow).Select(r => (r.ToString(), LiveHud.DrawnPart(r, LiveHud.CornerSquare(r, metrics, vitals).Value))));
+                others.AddRange(LiveHud.AlertStack(metrics, LiveHud.MaxChips, vitals).Select((c, i) => ($"chip {i}", c)));
+                foreach ((bool l, bool r) in new[] { (true, false), (false, true), (true, true) })
+                foreach (HandsArrangement arrangement in new[] { HandsArrangement.Split, HandsArrangement.Together })
+                foreach (bool ends in new[] { false, true })
+                {
+                    HandsLayout row = LiveHud.Hands(metrics, l, r, vitals, tab: true, arrangement: arrangement, storageEnds: ends);
+                    Assert.True(row.Belt && row.StorageEnds == ends, at);
+                    var parts = new List<(string Name, HudRect Rect)> { ("left hand", row.Left), ("right hand", row.Right) };
+                    parts.AddRange(Enumerable.Range(1, HotbarMessage.CellCount).Select(c => ($"cell {c}", LiveHud.BarCell(row, c))));
+                    parts.AddRange(LiveHud.StorageLeft.Concat(LiveHud.StorageRight).Select(s => ($"end slot {s}", LiveHud.RowStorageCell(row, s))).Where(p => p.Item2.Width > 0));
+                    Assert.Equal(ends ? 15 : 12, parts.Count); // two boxes, ten cells and the backpack, belt and suit storage
+                    checkedRows++;
+                    for (int i = 0; i < parts.Count; i++)
+                    {
+                        Assert.True(Inside(parts[i].Rect, new HudRect(0, 0, w, h)), $"{at}, {arrangement}, ends {ends}: {parts[i].Name} {parts[i].Rect} off the screen");
+                        for (int j = i + 1; j < parts.Count; j++)
+                            Assert.False(Overlaps(parts[i].Rect, parts[j].Rect), $"{at}, {arrangement}, ends {ends}: {parts[i].Name} {parts[i].Rect} over {parts[j].Name} {parts[j].Rect}");
+                        foreach ((string other, HudRect rect) in others)
+                            Assert.False(Overlaps(parts[i].Rect, rect), $"{at}, {arrangement}, ends {ends}: {parts[i].Name} {parts[i].Rect} over {other} {rect}");
+                    }
+                }
+            }
+        }
+        Assert.True(checkedRows > 0);
     }
 }

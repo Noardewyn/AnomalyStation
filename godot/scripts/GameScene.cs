@@ -942,7 +942,11 @@ public partial class GameScene : Node3D
         _hudLayer.InventoryOpen = InventoryShown; // DV694: the inventory overlay (the inventory key), never for cursor mode alone
         _hudLayer.SelfDrag = _selfDrag.Holding; // DV695: the hint strip reads "Yourself" while the own body is dragged
         _hudLayer.SelfDragPicture = _selfDrag.HintPicture(_feed.Replica); // with the own body's picture, as the drag mark shows it
-        _hudLayer.Hotbar = _session.Hotbar; // the held items' names
+        // ui-overhaul.md section 10: the server's inventory key mode (protocol 106): only its keys are live, and the HUD's bottom row follows it
+        _options.Bindings.SlotKeysLive = _session.Hotbar.SlotKeys;
+        if (!_session.Hotbar.SlotKeys)
+            _slotKeys.Cancel();
+        _hudLayer.Hotbar = _session.Hotbar; // ui-overhaul.md section 10: the belt hotbar's cells, the held items' names, the mode
         _hudLayer.Storages = _session.Storages; // slice 4B-2: the right column's panels
         _hudLayer.SlotKeys = _slotKeys; // ui-overhaul.md section 10: the held slot key's scroll strip
         UpdateActionSlots(); // section 15: the slots follow the server's action buttons; the row draws the slotted ones

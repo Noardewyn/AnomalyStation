@@ -294,7 +294,7 @@ public partial class GameScene
         }
         else if (LiveHud.IsOurs(_hudHover))
         {
-            // slice 4B-2: an item in a storage panel's cell is named from the server's Storages message; ui-overhaul.md 18:
+            // slice 4B-2: an item in a storage panel's cell or a belt cell of the bar is named from the server's Storages message; ui-overhaul.md 18:
             // the Nearby panel names its item in its footer, no tooltip over it
             InvPlace place = _hudLayer.PlaceOf(_hudHover);
             if (server != null || place.Kind == InvKind.Nearby || _hudLayer.ItemOf(place).Name is not string item)
@@ -963,7 +963,7 @@ public partial class GameScene
                 bool wallMount = source.Kind == TargetKind.Entity && _feed.Replica?.TryGet(source.Id, out ReplicaEntity pressed) == true && pressed.TypePath != null && Shared.World.PropKinds.IsWallMountType(pressed.TypePath);
                 // slice 4B-2: a press on an item of the Tab inventory (its drag follows InventoryRules.Drop), and whether it is the quick transfer's
                 InvPlace pressedPlace = source.Kind == TargetKind.Screen ? _hudLayer.PlaceOf(source) : default;
-                _dragFrom = pressedPlace.Kind is InvKind.Hand or InvKind.Slot or InvKind.Cell or InvKind.Nearby or InvKind.Strip && pressedPlace.Item != 0 ? pressedPlace : default;
+                _dragFrom = pressedPlace.Kind is InvKind.Hand or InvKind.Belt or InvKind.Slot or InvKind.Cell or InvKind.Nearby or InvKind.Strip && pressedPlace.Item != 0 ? pressedPlace : default;
                 _pressQuick = InventoryRules.IsQuickTransfer(_options.Bindings, KeyBindings.NameOf(name, button.ShiftPressed, button.CtrlPressed), button.AltPressed);
                 if (!_drag.Press(source, ClickButton.Left, modifiers, button.Position.X, button.Position.Y, App.NowSeconds, !wallMount))
                     ClickAtCrosshair(ClickButton.Left, modifiers); // nothing under the pointer: as before
@@ -1345,7 +1345,7 @@ public partial class GameScene
         }
         TableRef icon = DragModel.IconOf(_feed.Replica, self ? _selfDrag.Pressed : _drag.Source);
         if (icon.IsNone && !self && LiveHud.IsOurs(_drag.Source))
-            icon = _hudLayer.ItemOf(_hudLayer.PlaceOf(_drag.Source)).Picture; // slice 4B-2: a storage panel's item
+            icon = _hudLayer.ItemOf(_hudLayer.PlaceOf(_drag.Source)).Picture; // slice 4B-2: a storage panel's or belt cell's item
         if (icon.IsNone || _dragTextures == null || !_dragTextures.TryCompose(_feed.Replica, icon, 2, now, out ComposedAppearance composed) || composed.Texture == null)
         {
             _dragIcon.Visible = false;
@@ -1681,6 +1681,9 @@ public partial class GameScene
                 break;
             case PlayAction.Scoreboard:
                 _session.Keybinding(KeybindingCode.Scoreboard); // version 93 (DV585): the deathmatch scoreboard, while held
+                break;
+            case >= PlayAction.Hotbar1 and <= PlayAction.Hotbar10:
+                _session.HotbarPress(HotbarModel.CellOf(action.Value)); // ui-overhaul.md section 10 (DV693): the belt hotbar's server decides; nothing predicted
                 break;
             case >= PlayAction.SlotSuitStorage and <= PlayAction.SlotRightPocket:
                 OnSlotKey(SlotKeys.CellOf(action.Value)); // ui-overhaul.md section 10 (DV693): tg's click on the slot, or the scroll strip

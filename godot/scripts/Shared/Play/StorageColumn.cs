@@ -136,13 +136,34 @@ public static class StorageColumn
     public const string NearbyTitle = "Nearby";
 
     /// <summary>
+    /// The belt hotbar's mode: which item each of the bar's seven belt cells holds (0: none), as the Hotbar message names it: the item in the belt, or
+    /// the one out from the cell in a hand; none for an empty cell, without a worn belt, or with the slot keys (null then: <see cref="Panels"/> shows
+    /// the belt in full).
+    /// </summary>
+    public static long[] BeltOnBar(HotbarModel bar)
+    {
+        if (bar == null || bar.SlotKeys)
+            return null;
+        var shown = new long[HotbarMessage.BeltCells];
+        if (!bar.BeltWorn)
+            return shown;
+        for (int cell = 0; cell < HotbarMessage.BeltCells; cell++)
+        {
+            if (bar.Cells[cell].State != HotbarCellState.Empty)
+                shown[cell] = bar.Cells[cell].Entity;
+        }
+        return shown;
+    }
+
+    /// <summary>
     /// The panels of the carried storages (in the message's order): one cell for every slot tg gives the storage (at most
     /// <see cref="UiTokens.StorageMaxCells"/>), its items in tg's order from the first; the room as tg counts it ("14 / 21"). A locked storage is a
-    /// header reading "Locked" with no cells; a storage whose contents tg hides has no panel. The belt has a full panel, as the backpack has
-    /// (ui-overhaul.md section 10).
+    /// header reading "Locked" with no cells; a storage whose contents tg hides has no panel. With the slot keys (<paramref name="onBar"/> null) the belt has
+    /// a full panel, as the backpack has (ui-overhaul.md section 10); with the belt hotbar a panel only for its slots beyond the bar's seven cells,
+    /// holding the items no bar cell shows (<paramref name="onBar"/>, <see cref="BeltOnBar"/>), titled with the belt's name.
     /// Slice 4C-2: the other container's panel (<see cref="StoragePlace.Other"/>) is always the last, the one <see cref="Layout"/> pins.
     /// </summary>
-    public static List<StoragePanel> Panels(IReadOnlyList<CarriedStorage> storages)
+    public static List<StoragePanel> Panels(IReadOnlyList<CarriedStorage> storages, IReadOnlyList<long> onBar = null)
     {
         var panels = new List<StoragePanel>();
         StoragePanel other = null;
@@ -159,11 +180,22 @@ public static class StorageColumn
                     panels.Add(locked);
                 continue;
             }
-            int count = Math.Min(UiTokens.StorageMaxCells, Math.Max(s.Slots, s.Items.Count));
+            bool barBelt = s.Place == StoragePlace.Belt && onBar != null; // the belt hotbar's belt: its first seven slots are bar cells
+            var items = new List<(StorageItem Item, int Wish)>();
+            for (int i = 0; i < s.Items.Count; i++)
+            {
+                if (!barBelt || !System.Linq.Enumerable.Contains(onBar, s.Items[i].Entity))
+                    // the belt hotbar's belt wish is a bar cell (DV693, DV696): its panel's cells, which are off the bar, wish for none
+                    items.Add((s.Items[i], barBelt ? 0 : i + 1));
+            }
+            int slots = barBelt ? s.Slots - HotbarMessage.BeltCells : s.Slots;
+            int count = Math.Min(UiTokens.StorageMaxCells, Math.Max(slots, items.Count));
+            if (barBelt && count <= 0)
+                continue;
             var cells = new StorageItem[Math.Max(0, count)];
             var wishes = new int[cells.Length];
-            for (int i = 0; i < s.Items.Count && i < cells.Length; i++)
-                (cells[i], wishes[i]) = (s.Items[i], i + 1);
+            for (int i = 0; i < items.Count && i < cells.Length; i++)
+                (cells[i], wishes[i]) = items[i];
             var panel = new StoragePanel(s.Entity, s.Place, s.Name, Room(s), false, cells, wishes);
             if (s.Place == StoragePlace.Other)
                 other = panel;
@@ -381,7 +413,8 @@ public static class StorageColumn
 
     /// <summary>
     /// Slice 4E (the open-backpack and open-belt keys): the scroll place of the own storages that brings the first panel of <paramref name="place"/> to
-    /// the column's top (as far as the scroll goes), or null when no own panel is of that place (no such storage worn, or one whose contents tg hides).
+    /// the column's top (as far as the scroll goes), or null when no own panel is of that place (no such storage worn, one whose contents tg hides, or
+    /// the belt hotbar's belt of seven items or fewer).
     /// </summary>
     public static float? ScrollTo(StorageColumnLayout layout, IReadOnlyList<StoragePanel> panels, StoragePlace place)
     {

@@ -24,6 +24,9 @@ public sealed class HudOptions
     /// <summary>DV780: how the hand boxes are sized (<c>hud.hands</c>), split by default.</summary>
     public HandsArrangement Hands { get; set; } = HandsArrangement.Split;
 
+    /// <summary>DV780: tg's worn backpack, belt and suit storage slots at the hands' row's ends (<c>hud.storage_slots</c>), off by default; with the belt hotbar only (the slot keys' bar has them).</summary>
+    public bool StorageSlots { get; set; }
+
     /// <summary>DV789: tg's inventory button at the bottom left, opening the worn clothing slots above it (<c>hud.worn_tab</c>), off by default.</summary>
     public bool WornTab { get; set; }
 
@@ -37,6 +40,8 @@ public sealed class HudOptions
     {
         if (Hands == HandsArrangement.Together)
             sb.Append("hud.hands=together\n");
+        if (StorageSlots)
+            sb.Append("hud.storage_slots=on\n");
         if (WornTab)
             sb.Append("hud.worn_tab=on\n");
         if (WornTab && WornOpen) // the block's state means nothing without the tab, so the tab off writes no line
@@ -58,7 +63,8 @@ public sealed class HudOptions
                 problem = "expected split or together";
                 return false;
             case "storage_slots" when value is "on" or "off":
-                return true; // retired: the backpack, belt and suit storage are always on the bottom bar now (ui-overhaul.md section 10); read and ignored
+                StorageSlots = value == "on";
+                return true;
             case "storage_slots":
                 problem = "expected on or off";
                 return false;

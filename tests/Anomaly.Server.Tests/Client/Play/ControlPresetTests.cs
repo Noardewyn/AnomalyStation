@@ -59,17 +59,19 @@ public class ControlPresetTests
         foreach (string[] pair in EarlierKeys.Split(';').Select(pair => pair.Split('=')))
             Assert.True(pair[1] == keys[pair[0]], $"{pair[0]}: expected '{pair[1]}', got '{keys[pair[0]]}'");
         // the newer actions whose default key an earlier action takes back are left unbound
-        foreach (PlayAction freed in new[] { PlayAction.WorldInteract, PlayAction.LanguageMenu, PlayAction.Navigate, PlayAction.ActionsMenu, PlayAction.SlotSuitStorage, PlayAction.SlotRightPocket })
+        foreach (PlayAction freed in new[] { PlayAction.WorldInteract, PlayAction.LanguageMenu, PlayAction.Navigate, PlayAction.ActionsMenu, PlayAction.Hotbar1, PlayAction.Hotbar9, PlayAction.SlotSuitStorage, PlayAction.SlotRightPocket })
             Assert.Empty(classic.KeysOf(freed));
-        // the others keep the default; 7 to 0 are free in both presets
-        Assert.Null(classic.ActionOf("Key0"));
+        // the others keep the default: the belt hotbar's cell 0 keeps its key (the slot keys have none on 7 to 0)
+        Assert.Equal(new[] { "Key0", "Kp0" }, classic.KeysOf(PlayAction.Hotbar10));
+        classic.SlotKeysLive = true;
+        Assert.Null(classic.LiveActionOf("Key0"));
         Assert.Equal(new[] { "Alt_E" }, classic.KeysOf(PlayAction.AltInteract));
         Assert.Equal(new[] { "Shift_E" }, classic.KeysOf(PlayAction.QuickEquipBelt));
         Assert.Equal(new[] { "Ctrl_MouseLeft" }, classic.KeysOf(PlayAction.QuickTransfer));
         var seen = new HashSet<string>();
         foreach (PlayAction action in Enum.GetValues<PlayAction>())
             foreach (string key in classic.KeysOf(action))
-                Assert.True(seen.Add(key), key + " is bound twice");
+                Assert.True(seen.Add(key) || KeyBindings.SharesKeys(action, classic.ActionOf(key).Value), key + " is bound twice");
         Assert.Equal(PlayAction.Examine, classic.ActionOfPress("V", shift: false));
         Assert.Equal(PlayAction.PrimaryClick, classic.ActionOfPress("MouseLeft", shift: true)); // Shift held to run still clicks
     }

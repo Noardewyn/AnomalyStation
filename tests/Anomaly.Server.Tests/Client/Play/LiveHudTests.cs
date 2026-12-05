@@ -376,6 +376,31 @@ public class LiveHudTests
     private static readonly long[] BarSlotIds = { SuitStorageId, IdSlotId, BeltSlotId, BackSlotId, LeftPocketId, RightPocketId };
     private static readonly long[] WornSlotIds = { 2010, GlovesSlotId };
 
+    // ui-overhaul.md section 10: with the belt hotbar's server only the pockets and the ID slot are bar cells, its 8, 9 and 10 (HudLayer files them by
+    // cell - 1 in either mode); suit storage, the belt and the back are worn slots, the character panel's (or the row's ends, DV780)
+    [Fact]
+    public void WithTheBeltHotbarThePocketsAndTheIdAreCellsEightToTenAndTheOtherBottomSlotsAreWornSlots()
+    {
+        (_, ReplicaWorld world) = Start();
+        long[] barred = { LeftPocketId, RightPocketId, IdSlotId };
+        Assert.Equal(new[] { 8, 9, 10 }, barred.Select(id => LiveHud.BarCellOfSlot(world.Screen[id].SlotId, belt: true)));
+        Assert.Equal(new[] { 5, 6, 2 }, barred.Select(id => LiveHud.BarCellOfSlot(world.Screen[id].SlotId, belt: false)));
+        foreach (long id in barred)
+            Assert.Equal(LiveHudRole.BarSlot, LiveHud.RoleOf(world, world.Screen[id], belt: true));
+        foreach (long id in new[] { SuitStorageId, BeltSlotId, BackSlotId })
+        {
+            Assert.Equal(0, LiveHud.BarCellOfSlot(world.Screen[id].SlotId, belt: true));
+            Assert.Equal(LiveHudRole.WornSlot, LiveHud.RoleOf(world, world.Screen[id], belt: true));
+            Assert.Equal(LiveHudRole.BarSlot, LiveHud.RoleOf(world, world.Screen[id], belt: false));
+            Assert.True(TabInventory.CellOf(world.Screen[id].SlotId) >= 0); // a cell of the character panel
+        }
+        // the cells the belt hotbar's row draws them in stand right of the seven belt cells, never over them
+        HandsLayout row = LiveHud.Hands(new HudMetrics(1920, 1080, 1f) { BeltHotbar = true }, true, false);
+        HudRect lastBelt = LiveHud.BarCell(row, HotbarMessage.BeltCells);
+        foreach (long id in barred)
+            Assert.True(LiveHud.BarCell(row, LiveHud.BarCellOfSlot(world.Screen[id].SlotId, belt: true)).Left >= lastBelt.Right);
+    }
+
     [Fact]
     public void TheHandsAreKnownByHandIndexAndTheBottomSlotsBySlotIdNeverByPlace()
     {
@@ -1366,7 +1391,7 @@ public class LiveHudTests
         Assert.True(layout.Vitals);
         Assert.Equal((3, 2), (layout.DollScale, layout.CellScale));
         // tg's combat toggle in the corner (ui_zonesel on the corner's screen: a tile of 56, tg's 5 pixels at 1.75 each), its top at 1015.25 here,
-        // the resist button over it (959.25), tg's pull button over that (ui-overhaul.md section 12, 2026-12-05), its square at 933 so that its drawn rows
+        // the resist button over it (959.25), tg's pull button over that (ui-overhaul.md section 12), its square at 933 so that its drawn rows
         // (17 to 31) stand right on the resist button's: their top at 962.75, the stamina indicator's bottom 8 over the whole pixel above that (954)
         Assert.Equal(1015.25f, LiveHud.CornerSquare(LiveHudRole.CombatToggle, metrics, layout).Value.Top);
         Assert.Equal(959.25f, LiveHud.CornerSquare(LiveHudRole.Resist, metrics, layout).Value.Top);
@@ -1560,7 +1585,7 @@ public class LiveHudTests
             Assert.False(LiveHud.InCorner(role));
         }
         // one row, left to right, none over another; the resist button right over the combat toggle, the rest button over the run/walk toggle, tg's
-        // pull button over the resist button (ui-overhaul.md section 12, 2026-12-05; tg's own place, EAST-3:24, is left for the Tab row)
+        // pull button over the resist button (ui-overhaul.md section 12; tg's own place, EAST-3:24, is left for the Tab row)
         HudRect[] row = new[] { LiveHudRole.MoveIntent, LiveHudRole.CombatToggle }.Select(r => LiveHud.CornerSquare(r, metrics, vitals).Value).ToArray();
         for (int i = 1; i < row.Length; i++)
         {
@@ -1574,7 +1599,7 @@ public class LiveHudTests
         Assert.Equal((upper.Left, upper.Width, upper.Height), (pullSquare.Left, pullSquare.Width, pullSquare.Height));
         Assert.Equal(upper.Top - upper.Height * 15f / 32f, pullSquare.Top, 3);
         Assert.Equal(LiveHud.DrawnPart(LiveHudRole.Resist, upper).Top, LiveHud.DrawnPart(LiveHudRole.Pull, LiveHud.CornerSquare(LiveHudRole.Pull, metrics, vitals).Value).Bottom, 3);
-        // the Tab row (ui-overhaul.md section 12, 2026-12-05): in the first row, right to left from a gap left of the rest and run/walk buttons'
+        // the Tab row (ui-overhaul.md section 12): in the first row, right to left from a gap left of the rest and run/walk buttons'
         // column and on the group's bottom line: the zone selector, the memories button, the area creator, the same size as the first row's tiles, clear of the bar's right end
         HandsLayout hands = LiveHud.Hands(metrics, true, true);
         HudRect Part(LiveHudRole r) => LiveHud.DrawnPart(r, LiveHud.CornerSquare(r, metrics, vitals).Value);

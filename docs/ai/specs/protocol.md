@@ -3340,7 +3340,7 @@ to the player, never on himself; the pick takes the click bucket as every Contex
 Tests: `Protocol/ProtocolV100TurnOverTests`, `Protocol/CodecV2Tests`, `Client/Render/TurnOverLyingDirTests` (server), `Integration/TurnOverGameplayTests`,
 `Integration/BodyZoneRegionTests`.
 
-## 99. Version 100, also (ui-overhaul.md section 10, slice 3A, DV693: the belt hotbar; its meaning changed in version 106, section 110)
+## 99. Version 100, also (ui-overhaul.md section 10, slice 3A, DV693: the belt hotbar; version 106 adds the slot keys' mode beside it, section 110)
 
 **Hotbar** (server to client, State channel, id 34, after the tick's Delta or a join's Snapshot, when it changed; `MessagesV100Hotbar.cs`,
 `Codec.V100Hotbar.cs`). The bytes:
@@ -3356,16 +3356,14 @@ names or refusal; without a belt cells 1 to 7 are empty; an empty cell has no pi
 ends); a name is never empty. Anything else is refused at both ends (`BadValue`). Every mob that is no human gets `HotbarMessage.None`, 15 bytes:
 the id 34, the flags byte 0, ten state bytes 0, two none names (a 0 byte each) and the refused byte 0.
 
-From version 106 (section 110) a human's message has the bar bit and the names of the items in its own hands (tg's held index 1 and 2, plain
-text, at most 128 bytes) and nothing else: no belt bit, ten empty cells, refused cell 0 (`Replicator.Hotbar.cs`); it is sent when the names
-change and in a join. The client keeps the names for the hint strip (`HotbarModel`). Versions 100 to 105 also carried the belt hotbar's ten
-cells (1 to 7 the worn belt's contents, 8 and 9 the pockets, 10 the ID slot), each holding or out with its item's picture and entity, and a
-refused press's cell, from the port's state on the mob (`dm_hotbar`), which is gone.
+The cells are the belt hotbar's (1 to 7 the worn belt's contents, 8 and 9 the pockets, 10 the ID slot), each holding or out with its item's
+picture and entity, and a refused press's cell, from the port's state on the mob (`dm_hotbar`). From version 106 a server running the slot keys
+sends flag bit 2 with only the bar bit and the held names (section 110); the client keeps the names for the hint strip either way (`HotbarModel`).
 
 **HotbarPress** (client to server, an Action of kind 28, `ActionKind.HotbarPress`): `[u8 cell 1..10]` after the kind, no target and no other
 field (`ActionMessage.HotbarCell`; a cell on another kind, or 0, 11 and up, is refused). The server still checks it (`ValidAction`) and takes it
-from the overall action bucket and the keybinding bucket, and from version 106 does nothing with it (`ServerHost.World`): the bottom slots' keys
-send tg's click on the slot's screen object or an InventoryMove (section 110). Versions 100 to 105 ran the belt hotbar's press with it.
+from the overall action bucket and the keybinding bucket, and runs the belt hotbar's press with it (`BeltHotbar.Press`); from version 106 a server
+running the slot keys does nothing with it (section 110).
 Examples: `0A 07 1C 03` a press of cell 3 in frame 7, `0A 07 1C 00` and `0A 07 1C 0B` refused.
 
 Tests: `Protocol/ProtocolV100HotbarTests`, `Protocol/WireTests` (server), `Integration/HotbarGameplayTests`, `Client/Play/HotbarClientTests`.
@@ -3422,7 +3420,7 @@ items open: the print's state read 0.02 ms a tick for all of them, no rebuild (`
 open box do nothing while the player stands still.
 
 **InventoryMove** (client to server, an Action of kind 29, `ActionKind.InventoryMove`): `[varuint item >= 1] [u8 target]` after the kind, then by the
-target: `1` a storage `[varuint storage >= 1] [u8 cell 0..64, 0 for none]` (since version 106 into the worn belt as into any storage, a place in tg's contents, section 110; version 100 to 105 took it as a bar cell, 1 to 7); `2` a worn slot `[varuint tg slot id]`, one of
+target: `1` a storage `[varuint storage >= 1] [u8 cell 0..64, 0 for none]` (the belt hotbar's worn belt takes it as a bar cell, 1 to 7; since version 106 a slot keys' server takes it as into any storage, a place in tg's contents, section 110); `2` a worn slot `[varuint tg slot id]`, one of
 `InventorySlots.Worn` (the suit, the uniform, the gloves, the eyes, the ears, the mask, the head, the feet, the ID, the belt, the back, the neck, suit
 storage, the two pockets: one bit each); `3` a hand `[u8 held index 1..8]`; `4` the floor, nothing. No target and no other field
 (`ActionMessage.MoveItem`, `MoveTo`, `MoveStorage`, `MoveIndex`; the fields on another kind are refused). The server checks the fields again
@@ -3659,16 +3657,30 @@ and repeats, 16 names at most; a present string is never empty and a saved name 
 
 Tests: `Protocol/ProtocolV105PlayerInfoTests`, `Integration/PlayerInfoGameplayTests`, `Client/Play/ChatHighlightTests`.
 
-## 110. Version 106 (ui-overhaul.md section 10, DV693: the bottom slots' keys)
+## 110. Version 106 (ui-overhaul.md section 10, DV693: the inventory key mode)
 
-No byte changes; the version marks new meanings, so a client of 105 or earlier is refused instead of misreading them:
-- **Hotbar** (id 34, section 99): a human's message carries only the bar bit and the held items' names; the belt bit, the ten cells and the
-  refused cell are always empty or 0. The belt hotbar is gone.
-- **HotbarPress** (Action kind 28, section 99): still decoded and validated, never acted on.
-- **InventoryMove** (Action kind 29, section 100): a move into the worn belt with a cell (1 to 64) wishes for that place in tg's contents, as a
-  move into any other storage does (tg's `mousedrop_receive`); it was a bar cell (1 to 7) before.
+The server runs one of two inventory key modes (`ServerConfig.InventoryKeys`, the key `inventory_keys`): the belt hotbar (`belt_hotbar`, the
+default) or tg's bottom-bar slot keys (`slot_keys`). The **Hotbar** message (id 34, section 99) tells the client which: its flags byte gains
+**bit 2, the slot keys** (`HotbarMessage.SlotKeys`); bits 3-7 stay zero.
 
-The bottom slots' keys send what already exists: a plain left Click on the own slot's screen entry (tg's slot `Click` with the active hand), and
-an InventoryMove of a stored item to the active hand (the scroll strip's draw).
+```
+[u8 flags: bit 0 the bar (a human), bit 1 a belt worn, bit 2 the slot keys; bits 3-7 zero]   (the rest as in section 99)
+```
 
-Tests: `Integration/HotbarGameplayTests`, Core `UiOverhaul/BeltHotbarTests`, `UiOverhaul/CarriedStoragesTests`.
+- **The belt hotbar** (no bit 2): everything is as in version 105: the ten cells, the belt bit, the refused cell, **HotbarPress** runs the
+  press (`BeltHotbar.Press`), and an **InventoryMove** into the worn belt with a cell 1 to 7 wishes for that bar cell.
+- **The slot keys** (bit 2): a human's message carries only the bar bit, bit 2 and the held items' names; the belt bit is never set with bit 2,
+  the ten cells are empty and the refused cell is 0 (any of these with bit 2 is refused at both ends, `BadValue`). A mob without the bar gets the
+  flag alone (bytes `22 04`, then the ten empty cells, two none names and the refused byte 0). **HotbarPress** is still decoded and validated, never
+  acted on (the client sends none). An **InventoryMove** into the worn belt with a cell (1 to 64) wishes for that place in tg's contents, as a
+  move into any other storage does (tg's `mousedrop_receive`). The slot keys send what already exists: a plain left Click on the own slot's
+  screen entry (tg's slot `Click` with the active hand), and an InventoryMove of a stored item to the active hand (the scroll strip's draw).
+
+A client of 105 or earlier is refused, so no client misreads bit 2 or a slot keys' server. The client takes the mode from the last Hotbar
+message (`HotbarModel.SlotKeys`, false before the first: the default mode): only that mode's keys are live (`KeyBindings.SlotKeysLive`), and the
+HUD's bottom row is the ten cells or the six slots (`HudMetrics.BeltHotbar`). The command log records the slot keys as `inventorykeys slot_keys`
+(none for the belt hotbar, as every earlier log ran) and a replay keeps the mode.
+
+Tests: `Protocol/ProtocolV100HotbarTests.TheSlotKeysFlagRoundTripsAndForbidsCellsABeltAndARefusal`, `M3Contracts/ServerOptionsContractTests`,
+`Integration/HotbarGameplayTests` (the slot keys), `Integration/BeltHotbarGameplayTests` (the belt hotbar), Core `UiOverhaul/BeltHotbarTests`,
+`UiOverhaul/BeltHotbarPressTests`, `UiOverhaul/CarriedStoragesTests`.

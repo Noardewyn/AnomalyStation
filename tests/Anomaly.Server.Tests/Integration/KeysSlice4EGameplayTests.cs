@@ -31,10 +31,10 @@ public class KeysSlice4EGameplayTests
             a();
     }
 
-    // Alice in a jumpsuit with nothing else worn and empty hands.
-    private static (RealHeadlessWorld W, RealHeadlessWorld.Player Alice, mob_living_carbon_human Body) Bare(ulong seed)
+    // Alice in a jumpsuit with nothing else worn and empty hands (on the slot keys' server with slotKeys, ui-overhaul.md section 10).
+    private static (RealHeadlessWorld W, RealHeadlessWorld.Player Alice, mob_living_carbon_human Body) Bare(ulong seed, bool slotKeys = false)
     {
-        var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 9000 });
+        var w = new RealHeadlessWorld(new LoopbackOptions { Seed = seed, TimeoutSteps = 9000 }, slotKeys ? HotbarGameplayTests.SlotKeysConfig : null);
         RealHeadlessWorld.Player alice = w.Join("Alice");
         var body = (mob_living_carbon_human)w.MobOf(alice);
         In(w, () =>
@@ -54,7 +54,7 @@ public class KeysSlice4EGameplayTests
     [Fact]
     public void A_toolbelt_put_on_after_joining_by_the_inventory_drag_is_listed_and_the_belt_key_held_and_let_go_takes_its_first_tool()
     {
-        var (w, alice, body) = Bare(4401);
+        var (w, alice, body) = Bare(4401, slotKeys: true);
         using (w)
         {
             int runtimes = w.World.RuntimeErrorCount;
@@ -77,6 +77,8 @@ public class KeysSlice4EGameplayTests
 
             // the number key of an options file from before section 10 (its digits were the action buttons'): the upgrades give 3 to the belt's slot
             PlayOptions old = PlayOptions.Parse("options_version=5\n" + string.Concat(Enumerable.Range(1, 9).Select(n => $"bind.action_button{n}=Key{n},Kp{n}\n")));
+            old.Bindings.SlotKeysLive = alice.Session.Hotbar.SlotKeys; // as the game sets it from the server's Hotbar message (the slot keys' server)
+            Assert.True(old.Bindings.SlotKeysLive);
             PlayAction? pressed = old.Bindings.ActionOfPress("Key3", shift: false);
             Assert.Equal(PlayAction.SlotBelt, pressed);
             (int hand, long held) = SlotKeys.ActiveHand(alice.Session.Replica);

@@ -32,6 +32,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A thrown thing that something teleports mid-flight no longer keeps flying its old path from the new spot.
 - The space ruins' own shuttles load at the round's start, and the DJ station ruin loads its rooms.
 - Deployable items that unfold into a machine or a structure no longer fail to set up.
+- Without gravity, a key held through a drift moves you on as soon as you stop at a wall, without a jerk back.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

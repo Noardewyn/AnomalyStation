@@ -233,4 +233,52 @@ public class SpaceDriftControlTests(ITestOutputHelper output)
             Report(w, p, before);
         }
     }
+
+    // The owner's play test (2026-12-05): with the station's gravity off, pushing off from one wall to the other mispredicted. A key held
+    // through the drift is refused until the drift halts at the far wall and tg's input block ends; then the key moves on at once, as tg's
+    // client/Move tries a refused step again the next tick (the server kept the refusal a whole move delay, past the block the client predicts).
+    [Theory]
+    [InlineData(0, true)]
+    [InlineData(2, true)]
+    [InlineData(4, true)]
+    [InlineData(2, false)]
+    public void CrossingAWeightlessRoomFromWallToWallIsPredicted(int latency, bool held)
+    {
+        var (w, p, me) = Prepare(latency, false);
+        using (w)
+        {
+            using (w.World.Enter())
+            {
+                for (int y = 2; y <= 22; y++)
+                    for (int x = 4; x <= 16; x++)
+                        if (x == 4 || x == 16)
+                            Waiting.NoSleep(locate(x, y, 1).ChangeTurf(typeof(turf_closed_wall), flags: CHANGETURF_NO_AREA_CHANGE));
+                        else
+                            ((turf_open)Waiting.NoSleep(locate(x, y, 1).ChangeTurf(typeof(turf_open_indestructible), flags: CHANGETURF_NO_AREA_CHANGE))).force_no_gravity = TRUE;
+                Waiting.NoSleep(me.forceMove(locate(5, 10, 1)));
+            }
+            w.Run(2 * latency + 10);
+            var before = p.Counters;
+            foreach (MoveKeys key in new[] { MoveKeys.Right, MoveKeys.Left, MoveKeys.Right })
+            {
+                int goal = key == MoveKeys.Right ? 15 : 5;
+                p.Keys = key;
+                for (int t = 0; t < 200 && w.ServerState(p).TileX != goal; t++)
+                {
+                    if (!held && t == 6)
+                        p.Keys = MoveKeys.None;
+                    w.Run(1);
+                }
+                w.Run(40); // a held key stays down past the halt and the input block
+                p.Keys = MoveKeys.None;
+                w.Run(2 * latency + 20);
+                Assert.Equal(goal, w.ServerState(p).TileX);
+                Assert.Null(In(w, () => me.drift_handler));
+            }
+            Assert.Equal(before.Mismatches, p.Counters.Mismatches);
+            Assert.Equal(before.Corrections, p.Counters.Corrections);
+            Assert.Equal(before.Carried, p.Counters.Carried);
+            Report(w, p, before);
+        }
+    }
 }

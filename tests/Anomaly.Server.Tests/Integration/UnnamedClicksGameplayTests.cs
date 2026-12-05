@@ -13,8 +13,8 @@ namespace Anomaly.Server.Tests.Integration;
 /// <summary>
 /// DV760, through a real server and a headless client: a click upstream's screentip names nothing for, which DV694's entry labels by the click
 /// ("Left click", "Alt-click"), is hidden in Basic and shown as "Use" on its own key in All, never under the radial's key; Classic is upstream's
-/// answer (no Pick up). Each "Use", pressed, does that click. The subjects have no written name for those clicks (DV764's rows name the revolver's,
-/// a powered vending machine's and a detachable-magazine gun's).
+/// answer (no Pick up). Each "Use", pressed, does that click. The subjects have no written name for those clicks in their state (DV764's rows name the
+/// revolver's, a powered vending machine's, a detachable-magazine gun's and a flamethrower's with a tank).
 /// </summary>
 public class UnnamedClicksGameplayTests
 {
@@ -38,7 +38,7 @@ public class UnnamedClicksGameplayTests
     private static string[] Lines(ContextHintsMessage hints, HintMode mode)
         => KeyChips.Prompts(As(hints, mode), KeyBindings.Defaults(), mode).Select(l => $"{l.Key} {l.Text}").ToArray();
 
-    private static string[] Wheel(ContextHintsMessage hints, HintMode mode) => RadialModel.Build(As(hints, mode), 1, targetIsEntity: true).Select(e => e.Label).ToArray();
+    private static string[] Wheel(ContextHintsMessage hints, HintMode mode) => RadialModel.Build(As(hints, mode), 1, targetIsEntity: true).Select(e => $"{e.Label} {e.Chord}".TrimEnd()).ToArray();
 
     private static ContextHintsMessage Upstream(ContextHintsMessage hints) => As(hints, HintMode.Classic);
 
@@ -52,7 +52,7 @@ public class UnnamedClicksGameplayTests
         var body = (mob_living_carbon_human)w.MobOf(alice);
         int z = (int)In(w, () => Dm.num(body.z));
         const int X = 10, Y = 10;
-        (obj_item_clothing_glasses_eyepatch patch, obj_machinery_vending vendor) = In(w, () =>
+        (obj_item_flamethrower patch, obj_machinery_vending vendor) = In(w, () =>
         {
             for (int x = X - 1; x <= X + 1; x++)
             {
@@ -71,7 +71,7 @@ public class UnnamedClicksGameplayTests
             Waiting.NoSleep(body.forceMove(locate(X, Y, z)));
             var machine = Dm.@new<obj_machinery_vending_cigarette>(locate(X - 1, Y, z));
             machine.machine_stat = NOPOWER; // unpowered: no written "Browse"
-            return (Dm.@new<obj_item_clothing_glasses_eyepatch>(locate(X + 1, Y, z)), (obj_machinery_vending)machine);
+            return (Dm.@new<obj_item_flamethrower>(locate(X + 1, Y, z)), (obj_machinery_vending)machine); // no tank: no written "Remove tank"
         });
         w.Run(Second);
         int runtimes = w.World.RuntimeErrorCount;
@@ -97,7 +97,7 @@ public class UnnamedClicksGameplayTests
         }
 
 
-        // the eyepatch on the floor: Pick up on the left click, its Alt click as Use in All
+        // the empty flamethrower on the floor: Pick up on the left click, its Alt click as Use in All
         ContextHintsMessage floor = Look(On(patch));
         NoClickNames(floor);
         Assert.Equal(new[] { "LMB Pick up", "Ctrl+LMB Pull" }, Lines(floor, HintMode.Basic));
@@ -106,24 +106,25 @@ public class UnnamedClicksGameplayTests
         Assert.DoesNotContain(Lines(floor, HintMode.Classic), l => l.EndsWith(" Pick up"));
         ContextHintsMessage floorUpstream = Upstream(floor);
         Assert.True(Entry(floorUpstream, "Alt-click"), string.Join(" | ", floorUpstream.Hints));
-        // the wheel: Basic and All offer Pick up beside the Alt click's entry; Classic offers no Pick up
+        // the wheel: the Alt click as Use (its chord beside it) in every mode; Basic and All offer Pick up, Classic does not
         foreach (HintMode mode in new[] { HintMode.Basic, HintMode.All })
         {
             string[] wheel = Wheel(floor, mode);
-            Assert.True(wheel.Contains("Pick up") && wheel.Contains("Alt-click"), $"{mode}: {string.Join(" | ", wheel)}");
+            Assert.True(wheel.Contains("Pick up LMB") && wheel.Contains("Use Alt-LMB") && !wheel.Contains("Alt-click Alt-LMB"), $"{mode}: {string.Join(" | ", wheel)}");
         }
         string[] classicWheel = Wheel(floor, HintMode.Classic);
-        Assert.True(classicWheel.Contains("Alt-click") && !classicWheel.Contains("Pick up"), string.Join(" | ", classicWheel));
+        Assert.True(classicWheel.Contains("Use Alt-LMB") && !classicWheel.Contains("Pick up LMB"), string.Join(" | ", classicWheel));
         Assert.True(alice.Session.Click(On(patch), ClickButton.Left, ClickModifiers.Alt));
         w.Run(Second);
-        Assert.True(In(w, () => Dm.truthy(patch.flipped)), "the Alt click All names Use flipped the eyepatch");
+        // tg's click_alt with no tank returns NONE, so the click goes on to the default Alt click: it takes nothing and breaks nothing
+        Assert.Null(In(w, () => patch.ptank));
 
         // the unpowered vending machine: the empty hand's click is Use in All, nothing in Basic; tg's interact refuses offline, so no vend window
         ContextHintsMessage shop = Look(On(vendor));
         NoClickNames(shop);
         Assert.DoesNotContain(Lines(shop, HintMode.Basic), l => l.StartsWith("LMB "));
         Assert.Contains("LMB Use", Lines(shop, HintMode.All));
-        Assert.True(Entry(Upstream(shop), "Left click"), "Classic's wheel keeps upstream's Left click");
+        Assert.True(Entry(Upstream(shop), "Left click"), "Classic's answer keeps upstream's Left click");
         Assert.True(alice.Session.Click(On(vendor), ClickButton.Left, ClickModifiers.None));
         w.Run(Second);
         Assert.DoesNotContain(alice.Session.Replica.UiWindows.Values, v => v.Interface == "Vending");

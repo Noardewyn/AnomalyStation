@@ -18,11 +18,24 @@ client's top-right corner, in its window title and in the first line of the serv
 - The mining scanner pings near an unclaimed ore vent and lights up its minerals.
 - An abandoned white ship waits at a dock in space, with its navigation computer, beacons and remote, ready for a crew to take it.
 - The emergency shuttle catalogue is complete: the Scrapheap Challenge, the Arena with its deadly arena, and the pod and cramped shuttles.
+- Hydroponics harvests pay out one item at a time, each flying from the tray to your feet or into your plant bag; tray actions show a burst and a sound.
+
+### Changed
+- Every Alt-click now says what it does (Flip, Zip, Remove tank, Open / Close) on the wheel and in the hints; one that only refuses is not shown.
+- MetaStation_Tall: wall fixtures in the bar, theatre and lounge (cameras, signs, intercoms, an air alarm, an APC) moved along their walls.
+- F5 switches between first person and the third person, which is always the free look; the plain third person is gone.
+- Third person: the camera stays inside the room, easing in at walls and ceilings, and shows tall rooms whole; debug panel sets its offset and zoom range.
+- Guidebook: pictures in the guides (icons, characters, items, screenshots) are drawn twice as large.
+
+- Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
 
 ### Fixed
 
 - The inventory always shows your whole character: a sprite set high in its icon, like a monkey's, no longer loses its head and hair.
 - The action wheel no longer lists one action twice (a crate's Close on both buttons); an unnamed click shows as "Use" with its button, not "Alt-click".
+- The action wheel no longer lists one action twice (a crate's Close on both buttons) or bare "Left click" and "Alt-click" entries.
+- The action wheel no longer lists one action twice (a crate's Close on both buttons); an unnamed click shows as "Use" with its button, not "Alt-click".
+- Ripe mushrooms in a hydroponics tray show their grown picture instead of a red ERROR sign.
 - The thing behind an open window is no longer outlined or named in a tooltip while the mouse is over the window.
 - Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
 - Doomsday announces detonation station-wide, and Enhanced Surveillance relays nearby crew speech to the AI.

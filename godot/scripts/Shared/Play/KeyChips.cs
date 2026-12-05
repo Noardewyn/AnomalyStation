@@ -238,6 +238,9 @@ public static class KeyChips
         return null;
     }
 
+    /// <summary>An entry DV694 labels only by its click ("Left click", "Alt-click") as that click labelled "Use"; null for any other.</summary>
+    public static ContextHint? AsUse(ContextHint hint) => Unnamed(hint);
+
     // DV760: an entry DV694 labels by its click, as that click with the label "Use"; null for any other
     private static ContextHint? Unnamed(ContextHint hint)
     {

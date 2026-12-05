@@ -14,7 +14,7 @@ namespace Anomaly.Core.Tg;
 /// state check fails names nothing; where no row names the click and one that applies says its proc then does nothing or only refuses, the
 /// click is no action at all (<see cref="DoesNothing"/>). Add rows one at a time, the more derived type first.
 /// </summary>
-public static class HintNames
+public static partial class HintNames
 {
     /// <summary>The Alt click, the chord the held item's strip names besides its in-hand use (<see cref="HintExtras.Held"/>).</summary>
     public static readonly ScreentipHint AltClick = Chord(LEFT_CLICK, alt: true);
@@ -56,6 +56,7 @@ public static class HintNames
         // tg's own context names "Right machine")
         (typeof(obj_machinery_vending), "ui_interact", Chord(LEFT_CLICK), (user, target) => target is obj_machinery_vending vendor && user.get_active_held_item() == null
             && !Dm.truthy(vendor.tilted) && !Dm.truthy(Dm.bitand(vendor.machine_stat, NOPOWER | BROKEN)) ? I18n.T("Browse") : null, false),
+        .. AltClicks(),
     ];
 
     private static ScreentipHint Chord(string button, bool alt = false) => new(button, false, false, alt, null);

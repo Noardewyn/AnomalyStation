@@ -434,26 +434,45 @@ public sealed class RadialModel
     }
 
     /// <summary>
+    /// The server's entries a wheel shows: of clicks with the same label (tg's closet: Close on both buttons) only the first; an entry labelled
+    /// only by its click ("Left click", "Alt-click", no name for it yet) as that click named "Use", the wheel drawing its chord beside it,
+    /// unless a named click has that chord.
+    /// </summary>
+    public static IEnumerable<ContextHint> WheelHints(ContextHintsMessage hints)
+    {
+        if (hints == null)
+            yield break;
+        var labels = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (ContextHint hint in hints.Hints)
+        {
+            if (KeyChips.AsUse(hint) is ContextHint use)
+            {
+                if (!hints.Hints.Exists(h => h.Action == ContextHintAction.Click && h.Button == use.Button && h.Modifiers == use.Modifiers && KeyChips.AsUse(h) == null))
+                    yield return use;
+            }
+            else if (hint.Action != ContextHintAction.Click || labels.Add(hint.Label ?? string.Empty))
+                yield return hint;
+        }
+    }
+
+    /// <summary>
     /// The entries for a target (interaction.md 6.3): tg's context entries first, as the server sent them, then the fixed ones: Examine, Throw at,
     /// Swap hand, Sleep and Succumb (over a turf, D240), Things here (when a pile has more than one thing) and Cancel.
     /// </summary>
     public static List<RadialEntry> Build(ContextHintsMessage hints, int pileCount, bool targetIsEntity)
     {
         var entries = new List<RadialEntry>();
-        if (hints != null)
+        foreach (ContextHint hint in WheelHints(hints))
         {
-            foreach (ContextHint hint in hints.Hints)
+            RadialKind kind = hint.Action switch
             {
-                RadialKind kind = hint.Action switch
-                {
-                    ContextHintAction.DropSelf => RadialKind.DropSelf,
-                    ContextHintAction.StopPulling => RadialKind.StopPulling,
-                    ContextHintAction.DropOntoSelf => RadialKind.DropOntoSelf,
-                    ContextHintAction.Extra => RadialKind.Extra,
-                    _ => RadialKind.Hint,
-                };
-                entries.Add(new RadialEntry(kind, hint.Label, hint.Button, hint.Modifiers));
-            }
+                ContextHintAction.DropSelf => RadialKind.DropSelf,
+                ContextHintAction.StopPulling => RadialKind.StopPulling,
+                ContextHintAction.DropOntoSelf => RadialKind.DropOntoSelf,
+                ContextHintAction.Extra => RadialKind.Extra,
+                _ => RadialKind.Hint,
+            };
+            entries.Add(new RadialEntry(kind, hint.Label, hint.Button, hint.Modifiers));
         }
         if (targetIsEntity)
             entries.Add(new RadialEntry(RadialKind.Examine, "Examine", ClickButton.Left, ClickModifiers.Shift));

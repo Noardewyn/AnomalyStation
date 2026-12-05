@@ -134,6 +134,14 @@ NPC_SAVES data/npc_saves
 ## they live in memory and every round starts at 0 shifts.
 PERSISTENCE_SAVES data/persistence
 
+## tg's round logs, in tg's layout: a folder per round (DATE/round-N/) with each log as a readable file and a JSON twin. game.log holds
+## every say, whisper, emote and OOC line with the speaker's key, and speech-indiciator.log (tg's spelling) the typing indicators; tg's
+## logs that have no switch are written too (runtime, debug, dynamic, transport, config, signal, qdel, paper, href, internal-error,
+## filter, cave-generation, silo, and the world's reta, perf and initialize logs). Nothing rotates them or caps their size: each round's
+## folder stays until you delete it. Off by default: without it nothing is written to disk, the speech logs are off, and each round
+## starts with a warning. With an in-memory database the date and round folders are grouped under a separate run folder per server start.
+#LOGS data/logs
+
 ## M10x slice G5: the Esc menu's bug reports, saved as DATE/ROUND-N/ (report.txt and screenshot.webp) in this folder, and posted with
 ## the screenshot to a Discord webhook when one is set (Server Settings > Integrations > Webhooks).
 BUG_REPORTS data/bug_reports

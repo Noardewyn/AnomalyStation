@@ -156,6 +156,21 @@ void fragment() {
 
     private List<StoragePanel> _panels = new(); // slice 4B-2: the right column's panels this frame
     private StorageColumnLayout _column = StorageColumnLayout.None;
+
+    /// <summary>
+    /// DEVIATION(DV809): the carried storage (its entity) the compact container view keeps open (drawn while the inventory is closed), 0 for none. The
+    /// view's panel is the column's own (<see cref="CompactContainer"/>), picked and dragged as the column's.
+    /// </summary>
+    public long CompactStorage { get; set; }
+
+    /// <summary>DV809: how far right of the screen's middle the crosshair drawn now reaches (<c>Crosshair.Extent</c>); the compact view stays under it.</summary>
+    public float CrosshairReach { get; set; }
+
+    /// <summary>DV809: whether the screen has room for the compact view this frame (<see cref="StorageColumn.CompactRoom"/>) on the human HUD.</summary>
+    public bool CompactRoom { get; private set; }
+
+    private StoragePanel _compact;
+    private long _compactSeen;
     private float _scroll; // kept while Tab stays on, back to the top on each opening
 
     /// <summary>Slice 4E: the storage whose panel the next laid-out frame of the open inventory scrolls into view (the V and Shift+V keys), then null.</summary>
@@ -759,7 +774,7 @@ void fragment() {
         _worn = _options.Hud.WornTab && human && !InventoryOpen && _root.Visible ? WornBlock.Places(metrics, _options.Hud.WornOpen) : default; // DV789
         _view.WornTab = WornTabPicture();
         UpdatePanel(metrics, human);
-        UpdateColumn(human);
+        UpdateColumn(metrics, human);
         UpdateStrip();
         PanelLeftEdge = doll ? LiveHud.LeftOfVitals(_layout, metrics) : float.PositiveInfinity;
         if (_chips.Count > 0) // slice D: the prompts end before alert chips left of the vitals too
@@ -821,6 +836,14 @@ void fragment() {
         _beltItems = StorageColumn.BeltOnBar(Hotbar); // the belt hotbar's mode: which belt items the bar shows (null with the slot keys)
         _belt = _beltItems == null ? 0 : Storages?.At(StoragePlace.Belt)?.Entity ?? 0;
         _panels = StorageColumn.Panels(storages, _beltItems);
+        // DV809: the compact view's panel alone is this frame's column, so a pick's panel index names it
+        CompactStorage = CompactContainer.Kept(CompactStorage, _panels, _humanHud);
+        _compact = CompactContainer.Shown(CompactStorage, InventoryOpen) ? _panels.Find(p => p.Storage == CompactStorage) : null;
+        if (_compact != null)
+        {
+            _panels.Clear();
+            _panels.Add(_compact);
+        }
         _nearby = _humanHud && InventoryOpen ? NearbyItems.Of(_replica) : _nearby.Count == 0 ? _nearby : new List<StorageItem>();
         _blink = InventoryRules.Blinking(Storages, _lastNow);
         _over = DragOver.IsSet ? PlaceOf(DragOver) : default;
@@ -839,14 +862,21 @@ void fragment() {
     // at the top on each opening.
     // Slice 4C-2: the other container's panel pinned under them (its rows in a view of their own under its header), the Nearby strip at the bottom
     // (its cells in a view of their own), the line over what is pinned.
-    private void UpdateColumn(bool human)
+    private void UpdateColumn(in HudMetrics metrics, bool human)
     {
         LiveHudView.ColumnView view = _view.Column;
-        if (!human || !InventoryOpen)
+        // DV809: the compact view's place, measured each frame from the crosshair and the chips drawn now
+        HudRect compactBounds = human && _options.Hud.Containers == ContainerView.Compact ? CompactContainer.Bounds(metrics, _hands, CrosshairReach, _chips) : default;
+        CompactRoom = compactBounds.Width > 0f && StorageColumn.CompactRoom(compactBounds, LiveHud.BarCell(_hands, 1).Width, _hands.Unit);
+        bool compact = human && _compact != null;
+        if (!human || !InventoryOpen && (!compact || _compact.Storage != _compactSeen)) // DV809: each compact opening starts at the top too
             (_scroll, _otherScroll, _stripScroll, ScrollToPlace) = (0f, 0f, 0f, null);
+        if (InventoryOpen && _compactSeen != 0)
+            _scroll = 0f; // DV809: the inventory opened over the compact view starts at the top, as on any opening
+        _compactSeen = compact ? _compact.Storage : 0;
         if (OtherStorage != _otherSeen) // another container's rows start at the top
             (_otherSeen, _otherScroll) = (OtherStorage, 0f);
-        if (!human || !InventoryOpen || !_root.Visible || _panel.Column.Width <= 0f)
+        if (!human || !compact && (!InventoryOpen || _panel.Column.Width <= 0f) || !_root.Visible)
         {
             _column = StorageColumnLayout.None;
             _shownScratch.Clear();
@@ -861,7 +891,8 @@ void fragment() {
             return;
         }
         float unit = _hands.Unit;
-        _column = StorageColumn.Layout(_panel.Column, LiveHud.BarCell(_hands, 1).Width, unit, _panels, _scroll, _nearby.Count, _otherScroll, _stripScroll);
+        _column = compact ? StorageColumn.Compact(compactBounds, LiveHud.BarCell(_hands, 1).Width, unit, _compact, _scroll)
+            : StorageColumn.Layout(_panel.Column, LiveHud.BarCell(_hands, 1).Width, unit, _panels, _scroll, _nearby.Count, _otherScroll, _stripScroll);
         // slice 4E: the open-backpack or open-belt key's panel brought into view on its first frame (none when that storage has no panel)
         if (ScrollToPlace is StoragePlace wanted && StorageColumn.ScrollTo(_column, _panels, wanted) is float to && to != _column.Scroll)
             _column = StorageColumn.Layout(_panel.Column, LiveHud.BarCell(_hands, 1).Width, unit, _panels, to, _nearby.Count, _otherScroll, _stripScroll);
@@ -888,8 +919,8 @@ void fragment() {
                 _panelScenesCol.Add(new LiveHudView.PanelScene());
             bool pinned = p == _column.Pinned;
             StoragePanel panel = _panels[p];
-            if (panel.Place == StoragePlace.Other && !pinned)
-                continue; // the other container with no room left to pin it: not drawn
+            if (panel.Place == StoragePlace.Other && !pinned && !compact)
+                continue; // the other container with no room left to pin it: not drawn (DV809: the compact view never pins it)
             LiveHudView.PanelScene scene = pinned ? _pinnedBack : _panelScenesCol[p];
             StoragePanelRects rects = _column.Panels[p];
             (scene.Rects, scene.Title, scene.Room, scene.Locked, scene.Header) = (rects, panel.Title, panel.Room, panel.Locked, null);

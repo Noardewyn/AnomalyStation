@@ -61,6 +61,17 @@ public class StorageColumnTests
         return storages;
     }
 
+    // the same with the belt hotbar's bar (its mode): the belt's first seven items on its cells
+    internal static (List<CarriedStorage> Storages, HotbarModel Bar) CarriedWithBar(int beltSlots = 7, int beltItems = 3, bool slotKeys = false)
+    {
+        var cells = new HotbarCell[HotbarMessage.CellCount];
+        for (int c = 0; c < cells.Length; c++)
+            cells[c] = !slotKeys && c < Math.Min(beltItems, HotbarMessage.BeltCells) ? new HotbarCell(HotbarCellState.Holding, new TableRef((uint)(201 + c), true), 201 + c) : HotbarCell.Empty;
+        var bar = new HotbarModel();
+        bar.Apply(new HotbarMessage { Bar = true, BeltWorn = !slotKeys, SlotKeys = slotKeys, Cells = cells }, 0, 0, 0);
+        return (Carried(beltSlots, beltItems), bar);
+    }
+
     private static StorageColumnLayout Reference(List<StoragePanel> panels, float scroll = 0f)
     {
         var metrics = new HudMetrics(1920, 1080, 1f);

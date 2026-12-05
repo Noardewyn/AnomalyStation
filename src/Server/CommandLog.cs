@@ -105,6 +105,9 @@ public sealed class CommandLog
     /// </summary>
     public double RealtimeStart { get; set; }
 
+    /// <summary>Whether tg's speech logging flags were enabled in the recorded world.</summary>
+    public bool RoundLogs { get; init; }
+
     /// <inheritdoc cref="ServerConfig.RunDelay"/>
     public float RunDelay { get; init; } = ServerConfig.DefaultRunDelay;
 
@@ -169,6 +172,7 @@ public sealed class CommandLog
         RunDelay = config.RunDelay,
         WalkDelay = config.WalkDelay,
         Map = config.Map,
+        RoundLogs = config.RoundLogsEnabled,
     };
 
     /// <summary>The config a replay of this log runs with (fast-forward, no network, no console).</summary>
@@ -190,6 +194,7 @@ public sealed class CommandLog
         WalkDelay = WalkDelay,
         Map = Map,
         RealtimeStart = RealtimeStart,
+        ReplayRoundLogs = RoundLogs,
         MapsFolder = basis?.MapsFolder ?? ServerConfig.DefaultMapsFolder,
         Ticks = EndTick,
         Console = false,
@@ -227,6 +232,8 @@ public sealed class CommandLog
             _writer.WriteLine("map " + Map);
         if (RealtimeStart != 0d)
             _writer.WriteLine(Inv($"realtime {RealtimeStart:R}"));
+        if (RoundLogs)
+            _writer.WriteLine("roundlogs 1");
         foreach (QueuedCommand c in _commands)
             _writer.WriteLine(Line(c));
         foreach (string answer in _archive)
@@ -268,7 +275,7 @@ public sealed class CommandLog
         {
             Seed = Seed, Empty = Empty, RoomWidth = RoomWidth, RoomHeight = RoomHeight, SmokeActors = SmokeActors,
             RoomLayout = RoomLayout, RoomSpace = RoomSpace, MoveSpeedScale = MoveSpeedScale, WallHeight = WallHeight, SpreadScale = SpreadScale, InventoryKeys = InventoryKeys, MoveFeel = MoveFeel, RunDelay = RunDelay, WalkDelay = WalkDelay,
-            Protocol = Protocol, Map = Map, RoundId = RoundId, RealtimeStart = RealtimeStart,
+            Protocol = Protocol, Map = Map, RoundId = RoundId, RealtimeStart = RealtimeStart, RoundLogs = RoundLogs,
         };
         copy._commands.AddRange(_commands);
         copy._archive.AddRange(_archive);
@@ -291,6 +298,7 @@ public sealed class CommandLog
         error = null;
         ulong seed = 1;
         bool empty = false;
+        bool roundLogs = false;
         int width = Anomaly.Core.Tg.TestRoom.DefaultSize, height = Anomaly.Core.Tg.TestRoom.DefaultSize, smoke = 0, space = 0;
         int protocol = ProtocolVersion.Current, format = 0;
         var layout = Anomaly.Core.Tg.TestRoomLayout.Rooms;
@@ -359,6 +367,7 @@ public sealed class CommandLog
                         map = f[1];
                         break;
                     case "realtime": realtime = double.Parse(f[1], NumberStyles.Float, CultureInfo.InvariantCulture); break;
+                    case "roundlogs": roundLogs = f[1] == "1"; break;
                     case "end": end = long.Parse(f[1], CultureInfo.InvariantCulture); break;
                     case "sounds": sounds = ulong.Parse(f[1], NumberStyles.HexNumber, CultureInfo.InvariantCulture); break;
                     case "round": round = f[1]; break;
@@ -385,7 +394,7 @@ public sealed class CommandLog
         {
             Seed = seed, Empty = empty, RoomWidth = width, RoomHeight = height, SmokeActors = smoke, RoomLayout = layout, RoomSpace = space,
             MoveSpeedScale = speedScale, WallHeight = wallHeight, SpreadScale = spreadScale, InventoryKeys = inventoryKeys, MoveFeel = feel, RunDelay = runDelay, WalkDelay = walkDelay, Protocol = protocol, EndTick = end, FinalHash = hash,
-            Map = map, SoundsDigest = sounds, RoundId = round, RealtimeStart = realtime,
+            Map = map, SoundsDigest = sounds, RoundId = round, RealtimeStart = realtime, RoundLogs = roundLogs,
         };
         log._commands.AddRange(commands);
         log._archive.AddRange(archive);

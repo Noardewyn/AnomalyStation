@@ -64,6 +64,27 @@ public class MouseOwnerTests
         Assert.False(mouse.CursorMode);
     }
 
+    [Fact]
+    public void ACompactPanelOnlyReturnsTheCursorItFreed()
+    {
+        var mouse = new MouseOwner();
+        Assert.True(mouse.Windows(true, reopened: true));
+        Assert.True(MouseOwner.HoldReleaseCaptures(mouse.CursorMode, interfaceOpen: false, pressHeld: false));
+        mouse.Set(false);
+        Assert.False(mouse.Windows(true)); // The panel stays open while the player looks around.
+        Assert.False(mouse.CursorMode);
+        Assert.True(mouse.Windows(true, reopened: true));
+        Assert.False(mouse.Windows(true)); // The panel closes while another window still needs the pointer.
+        Assert.True(mouse.CursorMode);
+        Assert.True(mouse.Windows(false));
+        Assert.False(mouse.CursorMode);
+
+        mouse.Set(true); // The player had already freed the cursor before opening the panel.
+        Assert.False(mouse.Windows(true, reopened: true));
+        Assert.False(mouse.Windows(false));
+        Assert.True(mouse.CursorMode);
+    }
+
     // DV721: Tab held frees the pointer, a machine's window opens, Tab is let go (kept free for the window), the window closes: the view has the
     // mouse again with no key held
     [Fact]

@@ -46,6 +46,7 @@ public readonly record struct RunResult(long Tick, float Time, ulong FinalHash, 
 public sealed partial class ServerHost : IClientHost, IDisposable
 {
     private readonly ServerConfig _config;
+    private readonly string _logsFolder;
     private readonly IServerTransport _transport;
     private IReplicator _replicator; // M10 slice H: a new round's world gets a fresh one (RestartWorld)
 
@@ -127,6 +128,12 @@ public sealed partial class ServerHost : IClientHost, IDisposable
         _newToken = newToken ?? RandomToken;
         _replay = replay != null;
         _replayLog = replay;
+        if (!_replay && config.LogsFolder != null)
+        {
+            // An in-memory database starts its round IDs over each time the host starts.
+            _logsFolder = config.DatabasePath is null or ":memory:"
+                ? Path.Combine(config.LogsFolder, $"run-{Guid.NewGuid():N}") : config.LogsFolder;
+        }
         if (transport != null && replicator != null && !config.Empty && config.AirflowRadius > 0)
             _airflow = new AirflowFeed(config.AirflowRadius);
         if (transport != null && !config.Empty)
@@ -318,6 +325,12 @@ public sealed partial class ServerHost : IClientHost, IDisposable
                 state.Files = new DmMountedFiles(state.Files, "data/npc_saves/", new DmDirectoryFiles(_config.NpcSavesFolder));
             if (_config.PersistenceSavesFolder != null)
                 state.Files = new DmMountedFiles(state.Files, "data/persistence/", new DmDirectoryFiles(_config.PersistenceSavesFolder));
+            // tg's round logs (world/SetupLogs names data/logs/DATE/round-N); TgConfigText turns tg's logging flags on with it
+            if (_logsFolder != null)
+                state.Files = new DmMountedFiles(state.Files, "data/logs/", new RoundLogFiles(new DmDirectoryFiles(_logsFolder),
+                    e => _out.WriteLine(LogsFailedWarning + e.Message)));
+            else
+                _out.WriteLine(NoLogsWarning); // every round: none of its logs reach the disk
             // tg's configuration: world/New loads config/config.txt from the world's file seam (configuration.dm:88-100); the
             // host writes the game options the port reads into it (tg's game_options.txt keys), so tg's walk and run
             // movespeed modifiers read RUN_DELAY and WALK_DELAY through tg's own loader.
@@ -505,7 +518,20 @@ public sealed partial class ServerHost : IClientHost, IDisposable
             + (config.Lobby && !config.OpenJobs ? $"OVERFLOW_JOB {LobbyJob}\n" : "") // D278: open jobs keep tg's overflow role, the assistant
             + (config.Lobby ? "LOAD_JOBS_FROM_TXT\n" : "")
             + (config.Lobby || config.LocalAdmin ? "ENABLE_LOCALHOST_RANK\n" : "") // the host client holds tg's !localhost! rank (config.txt:55): the lobby's Start Now needs R_SERVER; the map editor's Play (LocalAdmin)
-            + (config.AdminhelpWebhook != null ? $"REGULAR_ADMINHELP_WEBHOOK_URL {config.AdminhelpWebhook}\n" : ""); // M10x slice G6: tg's admin help relay
+            + (config.AdminhelpWebhook != null ? $"REGULAR_ADMINHELP_WEBHOOK_URL {config.AdminhelpWebhook}\n" : "") // M10x slice G6: tg's admin help relay
+            + (config.RoundLogsEnabled ? TgLoggingText : "");
+
+    /// <summary>The line each round starts with when <see cref="ServerConfig.LogsFolder"/> is not set.</summary>
+    public const string NoLogsWarning = "warning: chat and game logs are not kept on disk; set LOGS in config/server.txt (or --logs DIR) to keep them";
+
+    /// <summary>The start of the line a round writes the first time its logs folder refuses a write or a read (<see cref="RoundLogFiles"/>): that one and later refused ones are dropped.</summary>
+    public const string LogsFailedWarning = "warning: the LOGS folder refused a round log, so its writes and reads that fail this round are dropped: ";
+
+    /// <summary>
+    /// tg's logging flags for speech, as tgstation ships them (logging.txt:33, :39, :51, :66, :75, :106): the game log and its say,
+    /// whisper, emote and OOC lines, and the speech indicator log. tg's other logging.txt flags are not set.
+    /// </summary>
+    public const string TgLoggingText = "LOG_EMOTE\nLOG_GAME\nLOG_OOC\nLOG_SAY\nLOG_SPEECH_INDICATORS\nLOG_WHISPER\n";
 
     /// <summary>M10 slice F (D270): the one joinable job of the lobby's rounds, tg's overflow role then (<c>OVERFLOW_JOB</c>).</summary>
     public const string LobbyJob = Defines.JOB_STATION_ENGINEER;

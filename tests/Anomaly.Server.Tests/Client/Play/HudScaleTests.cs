@@ -42,11 +42,11 @@ public class HudScaleTests
             string at = $"{width}x{height} at {percent} %, {(tab ? "Tab" : "first person")}";
             HandsLayout hands = LiveHud.Hands(metrics, true, false, vitals, hint: 300f * u, tab: tab);
             HandsLayout both = LiveHud.Hands(metrics, true, true);
-            // centred: the bar's left and right margins equal within a pixel, and the row's with both boxes at the active size
-            Assert.InRange(hands.Hotbar.Left - (width - hands.Hotbar.Right), -1f, 1f);
+            // centred: the hands facing each other on the screen's middle within a pixel, and the boxes with both at the active size
+            Assert.InRange((hands.Left.Right + hands.Right.Left) / 2f - width / 2f, -1f, 1f);
             Assert.InRange(both.Left.Left - (width - both.Right.Right), -1f, 1f);
             var parts = new List<(string Name, HudRect Rect)> { ("left hand", hands.Left), ("right hand", hands.Right), ("doll", vitals.Doll), ("health", vitals.Health), ("mood", vitals.Mood) };
-            parts.AddRange(Enumerable.Range(1, 10).Select(c => ($"cell {c}", LiveHud.BarCell(hands, c))));
+            parts.AddRange(Enumerable.Range(1, LiveHud.BarCells).Select(c => ($"cell {c}", LiveHud.BarCell(hands, c))));
             if (hands.Hint.Width > 0)
                 parts.Add(("hint strip", hands.Hint));
             List<(string Name, HudRect Rect)> corner = FirstRow.Concat(tab ? TabRow : Enumerable.Empty<LiveHudRole>())
@@ -85,14 +85,14 @@ public class HudScaleTests
                 last = k;
                 Assert.True(k <= UiTokens.Unit(metrics) + 0.0001f);
                 HandsLayout hands = LiveHud.Hands(metrics, true, false);
-                Assert.InRange(hands.Hotbar.Left - (w - hands.Hotbar.Right), -1f, 1f);
+                Assert.InRange((hands.Left.Right + hands.Right.Left) / 2f - w / 2f, -1f, 1f);
                 // the group's tile beside the bar's cell, shrunk with it, and in proportion to the screen's height (above 1080 lines it grows, the
                 // bar does not)
                 HudRect combat = LiveHud.CornerSquare(LiveHudRole.CombatToggle, metrics, LiveHud.Layout(metrics, human: true)).Value;
                 Assert.Equal(1f, combat.Width / (UiTokens.CornerTile * k * UiTokens.HeightUnit(metrics) / UiTokens.Unit(metrics)), 3);
-                // the row and the group stand apart
-                HudRect pull = LiveHud.CornerSquare(LiveHudRole.Pull, metrics, LiveHud.Layout(metrics, human: true)).Value;
-                Assert.True(LiveHud.Hands(metrics, true, true).Right.Right < pull.Left, $"{w}x{h} at {percent} %");
+                // the row and the group (its left column, the rest and run/walk buttons; ui-overhaul.md section 12) stand apart
+                HudRect left = LiveHud.CornerSquare(LiveHudRole.MoveIntent, metrics, LiveHud.Layout(metrics, human: true)).Value;
+                Assert.True(LiveHud.Hands(metrics, true, true).Right.Right < left.Left, $"{w}x{h} at {percent} %");
             }
         }
     }
@@ -104,7 +104,7 @@ public class HudScaleTests
         // menu's place; tg's own tile there is 192, the group's 112 (58 %) at the reference height, grown with the screen's height to 149 (78 %)
         var metrics = new HudMetrics(2560, 1440, 2f);
         HandsLayout hands = LiveHud.Hands(metrics, true, false);
-        Assert.InRange(hands.Hotbar.Left + hands.Hotbar.Width / 2f, 1279f, 1281f);
+        Assert.InRange((hands.Left.Right + hands.Right.Left) / 2f, 1279f, 1281f);
         HudRect combat = LiveHud.CornerSquare(LiveHudRole.CombatToggle, metrics, LiveHud.Layout(metrics, human: true)).Value;
         Assert.InRange(combat.Width / metrics.Tile, 0.73f, 0.83f);
     }
@@ -144,11 +144,13 @@ public class HudScaleTests
     public void TheBarsGroupsAreCloseInsideAndApartBetween()
     {
         HandsLayout hands = LiveHud.Hands(new HudMetrics(1920, 1080, 1f), true, false);
-        // the belt's seven side by side, then 16 to the pockets' and the ID slot's three side by side; 16 from each hand
-        for (int c = 2; c <= 10; c++)
-            Assert.Equal(c == 8 ? 16f : 0f, LiveHud.BarCell(hands, c).Left - LiveHud.BarCell(hands, c - 1).Right);
-        Assert.Equal(16f, hands.Hotbar.Left - hands.Left.Right);
-        Assert.Equal(16f, hands.Right.Left - hands.Hotbar.Right);
+        // ui-overhaul.md section 10: tg's four slots side by side left of the hands, the pockets side by side right of them, 16 from the boxes'
+        // places at the active size (72), the boxes 16 apart
+        foreach (int c in new[] { 2, 3, 4, 6 })
+            Assert.Equal(0f, LiveHud.BarCell(hands, c).Left - LiveHud.BarCell(hands, c - 1).Right);
+        Assert.Equal(16f, hands.Left.Left - LiveHud.BarCell(hands, 4).Right); // the left hand is active
+        Assert.Equal(16f, hands.Right.Left - hands.Left.Right);
+        Assert.Equal(16f, LiveHud.BarCell(hands, 5).Left - (hands.Right.Left + 72f));
     }
 
     [Fact]
@@ -215,5 +217,91 @@ public class HudScaleTests
         Assert.True(tab.Column.Width >= 7 * UiTokens.TabCellMinPixels + 16f, $"{tab.Column}");
         float Tip(HudMetrics at) => KeyChips.PromptBlock(at, 3, 100f, 1280f, 720f, 10f).Height;
         Assert.Equal(2f * Tip(plain), Tip(plain with { TipScale = 2f }), 0.01f);
+    }
+
+    // ui-overhaul.md section 12 (2026-12-05): tg's pull button stands over the resist button, drawn right on it, the full vitals on it, and under
+    // Tab the zone selector and its four small buttons stand a gap left of the rest and run/walk buttons' column, on the group's bottom line, wherever that keeps clear of the bottom bar (the right pocket), the hands, the group's
+    // buttons, the vitals and the chips' places; else over the hands' row as before. On the three common screens at every HUD scale and every
+    // element's own scale it never stands over any of them, and where it stands in the group the storage column reaches down to the gap over the
+    // rest and resist buttons or the bottom row's top line, never cut above the zone selector
+    [Fact]
+    public void UnderTabTheZoneSelectorStandsInTheGroupClearOfTheBarTheButtonsAndTheVitals()
+    {
+        int inGroup = 0, seen1600 = 0;
+        foreach ((int w, int h) in new[] { (1280, 720), (1600, 900), (1920, 1080) })
+        foreach (float element in new[] { 0.5f, 1f, 1.5f, 2f })
+        for (int percent = PlayOptions.MinUiScale; percent <= PlayOptions.MaxUiScale; percent += 5)
+        {
+            foreach (HudMetrics metrics in new[]
+            {
+                new HudMetrics(w, h, percent / 100f) { BarScale = element }, new HudMetrics(w, h, percent / 100f) { VitalsScale = element },
+                new HudMetrics(w, h, percent / 100f) { CornerScale = element }, new HudMetrics(w, h, percent / 100f) { AlertsScale = element },
+            })
+            {
+                string at = $"{metrics}";
+                LiveHudLayout vitals = LiveHud.Layout(metrics, human: true);
+                List<(string Name, HudRect Rect)> row = TabRow.Select(r => (r.ToString(), LiveHud.DrawnPart(r, LiveHud.CornerSquare(r, metrics, vitals).Value))).ToList();
+                var others = new List<(string Name, HudRect Rect)> { ("doll", vitals.Doll), ("health", vitals.Health), ("mood", vitals.Mood), ("stamina", vitals.Stamina) };
+                foreach ((bool l, bool r) in new[] { (true, false), (false, true), (true, true) })
+                foreach (HandsArrangement arrangement in new[] { HandsArrangement.Split, HandsArrangement.Together })
+                {
+                    HandsLayout hands = LiveHud.Hands(metrics, l, r, vitals, tab: true, arrangement: arrangement);
+                    others.Add(("left hand", hands.Left));
+                    others.Add(("right hand", hands.Right));
+                    others.AddRange(Enumerable.Range(1, LiveHud.BarCells).Select(c => ($"cell {c}", LiveHud.BarCell(hands, c))));
+                }
+                others.AddRange(FirstRow.Select(r => (r.ToString(), LiveHud.CornerSquare(r, metrics, vitals).Value)));
+                others.AddRange(LiveHud.AlertStack(metrics, LiveHud.MaxChips, vitals).Select((c, i) => ($"chip {i}", c)));
+                foreach ((string name, HudRect part) in row)
+                {
+                    Assert.True(Inside(part, new HudRect(0, 0, w, h)), $"{at}: {name} {part} off the screen");
+                    foreach ((string other, HudRect rect) in others)
+                        Assert.False(Overlaps(part, rect), $"{at}: {name} {part} over {other} {rect}");
+                }
+                HudRect zone = row[0].Rect, combat = LiveHud.CornerSquare(LiveHudRole.CombatToggle, metrics, vitals).Value;
+                HudRect pull = LiveHud.CornerSquare(LiveHudRole.Pull, metrics, vitals).Value, resist = LiveHud.CornerSquare(LiveHudRole.Resist, metrics, vitals).Value;
+                HudRect rest = LiveHud.CornerSquare(LiveHudRole.Rest, metrics, vitals).Value;
+                // the pull button in the resist button's column, its drawn rows right on the resist button's (as those stand on the combat toggle), clear of
+                // the vitals, the chips and the screen's edges; the pick is per opaque pixel, so its empty top takes no clicks
+                HudRect pullArt = LiveHud.DrawnPart(LiveHudRole.Pull, pull), resistArt = LiveHud.DrawnPart(LiveHudRole.Resist, resist);
+                Assert.True(pull.Left == resist.Left && pull.Width == resist.Width && MathF.Abs(pullArt.Bottom - resistArt.Top) < 0.01f && MathF.Abs(resistArt.Bottom - resist.Bottom) < 0.01f, $"{at}: pull {pullArt} not on resist {resistArt}");
+                Assert.True(MathF.Abs(resistArt.Bottom - combat.Top) < 0.01f && pullArt.Height == resistArt.Height && pullArt.Height < pull.Height, $"{at}: {pullArt} {resistArt} {combat}");
+                Assert.True(Inside(pullArt, new HudRect(0, 0, w, h)), $"{at}: pull {pullArt} off the screen");
+                foreach ((string other, HudRect rect) in others.Where(o => o.Name is "doll" or "health" or "mood" or "stamina" || o.Name.StartsWith("chip") || o.Name.StartsWith("cell") || o.Name.EndsWith("hand")))
+                    Assert.False(Overlaps(pullArt, rect), $"{at}: pull {pullArt} over {other} {rect}");
+                if (vitals.Vitals)
+                {
+                    // the full vitals as before, standing the gap over the pull button's drawn top instead of the resist button's square: tg leaves the top 17
+                    // of the resist button's 32 rows empty and the pull button's 15 drawn rows fill 15 of them, so the stack stands 2 of the group's tg pixels lower
+                    float vgap = MathF.Round(UiTokens.VitalsMargin * UiTokens.VitalsUnit(metrics));
+                    float offset = vitals.Stamina.Bottom - MathF.Floor(resist.Top - vgap), expected = resist.Height * 2f / 32f;
+                    Assert.True(vitals.Stamina.Bottom == MathF.Floor(pullArt.Top - vgap) && offset >= MathF.Floor(expected) && offset <= MathF.Ceiling(expected), $"{at}: the vitals {vitals.Stack} moved by {offset}, not {expected}");
+                    Assert.False(Overlaps(vitals.Stamina, pullArt) || Overlaps(vitals.Stamina, resistArt), $"{at}: {vitals.Stamina} over the buttons");
+                    Assert.True(vitals.Doll.Right == w && vitals.Health.Top == vitals.Doll.Bottom + vgap && vitals.Mood.Top == vitals.Health.Bottom + vgap && vitals.Stamina.Top == vitals.Mood.Bottom + vgap, $"{at}: {vitals}");
+                }
+                if (zone.Bottom != MathF.Floor(combat.Bottom))
+                    continue; // over the hands' row, where the group's first row has no room left of the rest and run/walk buttons
+                inGroup++;
+                // snug: a gap left of the rest and run/walk buttons' column
+                float groupGap = MathF.Round(UiTokens.VitalsMargin * UiTokens.CornerUnit(metrics) * LiveHud.BandUnit(metrics) / UiTokens.BarUnit(metrics));
+                Assert.True(zone.Right <= rest.Left && zone.Right >= rest.Left - groupGap - 1f && row.All(p => p.Rect.Bottom <= zone.Bottom && p.Rect.Top >= zone.Top), $"{at}: the Tab row {zone} not snug left of the rest button {rest}");
+                List<HudRect> drawn = FirstRow.Concat(TabRow).Select(r => LiveHud.DrawnPart(r, LiveHud.CornerSquare(r, metrics, vitals).Value)).ToList();
+                TabInventoryLayout inventory = TabInventory.Layout(metrics, LiveHud.Hands(metrics, true, false, vitals, tab: true), vitals, drawn);
+                if (inventory.Column.Height <= 0)
+                    continue;
+                foreach ((string name, HudRect part) in row)
+                    Assert.False(Overlaps(inventory.Column, part), $"{at}: the storage column {inventory.Column} over {name} {part}");
+                if (w == 1600 && element == 1f && percent == 100)
+                {
+                    // the reference screen: the column reaches the gap over the group's second row or the bottom row's top line, whichever is higher
+                    seen1600++;
+                    HandsLayout hands = LiveHud.Hands(metrics, true, false, vitals, tab: true);
+                    float gap = MathF.Round(UiTokens.ChatRowGap * UiTokens.Unit(metrics));
+                    float rowTop = MathF.Floor(hands.Hotbar.Bottom - MathF.Round(UiTokens.HandActive * hands.Unit));
+                    Assert.True(inventory.Column.Bottom >= MathF.Floor(Math.Min(rowTop, rest.Top) - gap), $"{at}: the storage column {inventory.Column} cut short");
+                }
+            }
+        }
+        Assert.True(inGroup > 0 && seen1600 > 0, $"{inGroup} {seen1600}");
     }
 }

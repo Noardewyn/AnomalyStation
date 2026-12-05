@@ -7,7 +7,7 @@ namespace Anomaly.Client.Hud;
 
 /// <summary>
 /// The live HUD's own boxes (ui-overhaul.md section 6, wireframes Mockup 1): slice C's two hand boxes with the held items' pictures, the active
-/// one larger, the swap-hands key on the inactive one, a red border on a cuffed or missing hand; package 3's ten hotbar cells between them
+/// one larger, the swap-hands key on the inactive one, a red border on a cuffed or missing hand; tg's six bottom-bar slots round them
 /// (ui-overhaul.md section 10); section 16: the boxes and cells drawn with tg's own slot pictures of the player's HUD style; slice D's alert chips by
 /// the vitals and the held-item hint strip over the hands; slice 4A's character panel under Tab (its cells and the own sprite). It only draws: <see cref="HudLayer"/> places it first in its root, so tg's pictures (the
 /// alerts in their chips) stand over it and it hides with the interface, and reports the hand boxes' rectangles to the HUD pick under their
@@ -40,7 +40,7 @@ public partial class LiveHudView : Control
         public bool HintTextOnly; // DV760: no fill, no chips
         public readonly List<Picture> HintPictures = new();
         public string HintName; // package 3: the held item's name at the strip's head, cut to fit (null: none)
-        public readonly CellScene[] Cells = Enumerable.Range(0, HotbarMessage.CellCount).Select(_ => new CellScene()).ToArray(); // package 3: the bar
+        public readonly CellScene[] Cells = Enumerable.Range(0, LiveHud.BarCells).Select(_ => new CellScene()).ToArray(); // ui-overhaul.md section 10: the bar's slots
     }
 
     /// <summary>
@@ -221,13 +221,13 @@ public partial class LiveHudView : Control
         }
     }
 
-    // Package 3: a cell of the bar: section 16's tg slot picture filling it, the item's picture as a hand box draws it (fainter while the item is
-    // out in a hand), tg's marks over it (a worn slot's), a red rim while a refused press blinks, its key cap in the top left corner (dim on an
-    // empty cell); the whole cell fainter for a belt cell with no belt worn.
+    // A cell of the bar or a panel: section 16's tg slot picture filling it, the item's picture as a hand box draws it (fainter at a look's lower
+    // picture opacity), tg's marks over it (a worn slot's), a red rim while a refused move blinks, its key cap in the top left corner (dim on an
+    // empty cell); the whole cell at its look's opacity.
     private void DrawCell(Font font, CellScene cell, float k) => DrawCellOn(this, font, cell, k, _frameStyle);
 
-    // the same on any canvas (slice 4B-2: the storage panels' clipped view), with its own frame style
-    private static void DrawCellOn(CanvasItem canvas, Font font, CellScene cell, float k, StyleBoxFlat frame)
+    // the same on any canvas (slice 4B-2: the storage panels' clipped view; ui-overhaul.md section 10: the slot keys' strip), with its own frame style
+    public static void DrawCellOn(CanvasItem canvas, Font font, CellScene cell, float k, StyleBoxFlat frame)
     {
         HotbarCellLook look = cell.Look;
         var whole = new Color(1f, 1f, 1f, look.Alpha);

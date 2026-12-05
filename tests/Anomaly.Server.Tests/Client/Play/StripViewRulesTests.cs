@@ -19,7 +19,7 @@ public class StripViewRulesTests
     private static ClickTarget Screen(long id) => new(TargetKind.Screen, id, 0, 0, 0, 16, 16);
 
     private static InvPlace Resolve(long id, StripModel strip, bool humanHud = true)
-        => InventoryRules.Resolve(Screen(id), new Dictionary<long, ScreenEntry>(), new List<StoragePanel>(), 0, new long[7], humanHud, null, strip);
+        => InventoryRules.Resolve(Screen(id), new Dictionary<long, ScreenEntry>(), new List<StoragePanel>(), humanHud, null, strip);
 
     private static InvPlace Slot(string key, StripModel strip) => Resolve(StripView.SlotId(K(key)), strip);
 
@@ -125,7 +125,7 @@ public class StripViewRulesTests
         Assert.Equal(InvSend.Nothing, InventoryRules.Drop(OtherHand, Slot("head", m), Active, m));
         foreach (InvPlace from in new[]
         {
-            new InvPlace(InvKind.Cell, 9, 0, 100, 1), new InvPlace(InvKind.Belt, 9, 1, 101, 1), new InvPlace(InvKind.Slot, 9, 1 << 11),
+            new InvPlace(InvKind.Cell, 9, 0, 100, 1), new InvPlace(InvKind.Cell, 9, 1, 101, 2), new InvPlace(InvKind.Slot, 9, 1 << 11),
             new InvPlace(InvKind.Nearby, 9, 0), new InvPlace(InvKind.Hand, 0, Active),
         })
             Assert.Equal(InvSend.Nothing, InventoryRules.Drop(from, Slot("head", m), Active, m));
@@ -144,7 +144,7 @@ public class StripViewRulesTests
         InvPlace shoes = Slot("shoes", m);
         foreach (InvPlace over in new[]
         {
-            new InvPlace(InvKind.Hand, 0, 1), new InvPlace(InvKind.Hand, Held, Active), new InvPlace(InvKind.Belt, 0, 3, 101, 3), new InvPlace(InvKind.Belt, 0, 3),
+            new InvPlace(InvKind.Hand, 0, 1), new InvPlace(InvKind.Hand, Held, Active), new InvPlace(InvKind.Cell, 0, 3, 101, 0),
             new InvPlace(InvKind.Slot, 0, 1 << 11), new InvPlace(InvKind.Cell, 0, 4, 100), new InvPlace(InvKind.Panel, Storage: 100),
             new InvPlace(InvKind.Nearby, 0, -1), new InvPlace(InvKind.Nearby, 44, 0), new InvPlace(InvKind.Floor),
         })

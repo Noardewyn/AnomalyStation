@@ -28,10 +28,10 @@ public class StorageColumnPinnedTests
     // the carried storages of StorageColumnTests.Carried (a backpack of 21, a pocket box of 7, a locked box) and the other container
     private static List<StoragePanel> With(CarriedStorage other, List<StoragePanel> own = null)
     {
-        (List<CarriedStorage> s, HotbarModel bar) = StorageColumnTests.Carried(7, 3);
-        List<StoragePanel> panels = own != null ? new List<StoragePanel>(own) : StorageColumn.Panels(s, StorageColumn.BeltOnBar(bar));
+        List<CarriedStorage> s = StorageColumnTests.Carried(7, 3).Where(c => c.Place != StoragePlace.Belt).ToList();
+        List<StoragePanel> panels = own != null ? new List<StoragePanel>(own) : StorageColumn.Panels(s);
         if (other != null)
-            panels.Add(StorageColumn.Panels(new List<CarriedStorage> { other }, null)[0]);
+            panels.Add(StorageColumn.Panels(new List<CarriedStorage> { other })[0]);
         return panels;
     }
 

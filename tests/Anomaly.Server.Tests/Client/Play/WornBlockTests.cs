@@ -33,13 +33,9 @@ public class WornBlockTests
             var row = new List<HudRect>();
             foreach (HandsArrangement arrangement in Enum.GetValues<HandsArrangement>())
             {
-                foreach (bool storage in new[] { false, true })
-                {
-                    HandsLayout hands = LiveHud.Hands(metrics, true, false, arrangement: arrangement, storageEnds: storage);
-                    row.AddRange(new[] { hands.Left, hands.Right, LiveHud.BarCell(hands, 1) });
-                    foreach (uint slot in LiveHud.StorageLeft)
-                        row.Add(LiveHud.RowStorageCell(hands, slot));
-                }
+                HandsLayout hands = LiveHud.Hands(metrics, true, false, arrangement: arrangement);
+                row.AddRange(new[] { hands.Left, hands.Right });
+                row.AddRange(Enumerable.Range(1, LiveHud.BarCells).Select(c => LiveHud.BarCell(hands, c)));
             }
             float u = UiTokens.ActionsUnit(metrics), actionCell = MathF.Round(UiTokens.HotbarSlot * u);
             row.AddRange(ActionsMenu.Row(actionCell, u));

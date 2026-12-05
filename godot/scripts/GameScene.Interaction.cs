@@ -255,6 +255,7 @@ public partial class GameScene
     {
         _modifierTap.Drop();
         _selfDrag.Cancel();
+        _slotKeys.Cancel(); // ui-overhaul.md section 10: a held slot key's release would never come either: the strip ends, nothing taken
     }
 
     // DV695: something other than the view takes the mouse: the emote wheel, a radial (the context one or the server's), the dev menu, a text field
@@ -293,7 +294,7 @@ public partial class GameScene
         }
         else if (LiveHud.IsOurs(_hudHover))
         {
-            // slice 4B-2: an item in a storage panel's cell or a belt cell of the bar is named from the server's Storages message; ui-overhaul.md 18:
+            // slice 4B-2: an item in a storage panel's cell is named from the server's Storages message; ui-overhaul.md 18:
             // the Nearby panel names its item in its footer, no tooltip over it
             InvPlace place = _hudLayer.PlaceOf(_hudHover);
             if (server != null || place.Kind == InvKind.Nearby || _hudLayer.ItemOf(place).Name is not string item)
@@ -835,6 +836,15 @@ public partial class GameScene
     {
         bool automated = App.Instance.Args.Automated;
         bool wheel = button.Pressed && button.ButtonIndex is MouseButton.WheelUp or MouseButton.WheelDown;
+        if (_slotKeys.Holding && button.Pressed && (wheel || button.ButtonIndex == MouseButton.Right))
+        {
+            // ui-overhaul.md section 10: while a slot key is held the wheel moves the strip's highlight and the right button cancels it
+            if (wheel)
+                _slotKeys.Scroll(button.ButtonIndex == MouseButton.WheelDown ? 1 : -1, SlotKeys.StorageOf(_session.Storages.Storages, _slotKeys.HeldCell));
+            else
+                _slotKeys.Cancel();
+            return;
+        }
         if (OnThingsHereMouse(button))
             return; // ui-overhaul.md 18: the "Things here" grid's own
         if (wheel && OrbitZoomable(button.ShiftPressed))
@@ -953,7 +963,7 @@ public partial class GameScene
                 bool wallMount = source.Kind == TargetKind.Entity && _feed.Replica?.TryGet(source.Id, out ReplicaEntity pressed) == true && pressed.TypePath != null && Shared.World.PropKinds.IsWallMountType(pressed.TypePath);
                 // slice 4B-2: a press on an item of the Tab inventory (its drag follows InventoryRules.Drop), and whether it is the quick transfer's
                 InvPlace pressedPlace = source.Kind == TargetKind.Screen ? _hudLayer.PlaceOf(source) : default;
-                _dragFrom = pressedPlace.Kind is InvKind.Hand or InvKind.Belt or InvKind.Slot or InvKind.Cell or InvKind.Nearby or InvKind.Strip && pressedPlace.Item != 0 ? pressedPlace : default;
+                _dragFrom = pressedPlace.Kind is InvKind.Hand or InvKind.Slot or InvKind.Cell or InvKind.Nearby or InvKind.Strip && pressedPlace.Item != 0 ? pressedPlace : default;
                 _pressQuick = InventoryRules.IsQuickTransfer(_options.Bindings, KeyBindings.NameOf(name, button.ShiftPressed, button.CtrlPressed), button.AltPressed);
                 if (!_drag.Press(source, ClickButton.Left, modifiers, button.Position.X, button.Position.Y, App.NowSeconds, !wallMount))
                     ClickAtCrosshair(ClickButton.Left, modifiers); // nothing under the pointer: as before
@@ -1335,7 +1345,7 @@ public partial class GameScene
         }
         TableRef icon = DragModel.IconOf(_feed.Replica, self ? _selfDrag.Pressed : _drag.Source);
         if (icon.IsNone && !self && LiveHud.IsOurs(_drag.Source))
-            icon = _hudLayer.ItemOf(_hudLayer.PlaceOf(_drag.Source)).Picture; // slice 4B-2: a storage panel's or belt cell's item
+            icon = _hudLayer.ItemOf(_hudLayer.PlaceOf(_drag.Source)).Picture; // slice 4B-2: a storage panel's item
         if (icon.IsNone || _dragTextures == null || !_dragTextures.TryCompose(_feed.Replica, icon, 2, now, out ComposedAppearance composed) || composed.Texture == null)
         {
             _dragIcon.Visible = false;
@@ -1544,10 +1554,11 @@ public partial class GameScene
 
     // ---- keys ----
 
-    private void OnInteractionKey(PlayAction? action)
+    private void OnInteractionKey(PlayAction? action, StoragePlace? openOn = null)
     {
-        // slice 4E: V and Shift+V are the inventory key with the backpack's or the belt's panel scrolled into view when it opens
-        StoragePlace? panel = action switch { PlayAction.OpenBackpack => StoragePlace.Back, PlayAction.OpenBelt => StoragePlace.Belt, _ => null };
+        // slice 4E: V and Shift+V are the inventory key with the backpack's or the belt's panel scrolled into view when it opens; ui-overhaul.md
+        // section 10: a slot key's tap, with its storage's panel (openOn)
+        StoragePlace? panel = openOn ?? action switch { PlayAction.OpenBackpack => StoragePlace.Back, PlayAction.OpenBelt => StoragePlace.Belt, _ => null };
         if (panel != null)
             action = PlayAction.Inventory;
         if (action is PlayAction.Inventory && _hudLayer?.HumanHud != true)
@@ -1671,8 +1682,8 @@ public partial class GameScene
             case PlayAction.Scoreboard:
                 _session.Keybinding(KeybindingCode.Scoreboard); // version 93 (DV585): the deathmatch scoreboard, while held
                 break;
-            case >= PlayAction.Hotbar1 and <= PlayAction.Hotbar10:
-                _session.HotbarPress(HotbarModel.CellOf(action.Value)); // ui-overhaul.md section 10 (DV693): the server decides; nothing predicted
+            case >= PlayAction.SlotSuitStorage and <= PlayAction.SlotRightPocket:
+                OnSlotKey(SlotKeys.CellOf(action.Value)); // ui-overhaul.md section 10 (DV693): tg's click on the slot, or the scroll strip
                 break;
             case >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9:
                 // section 15: tg's click on the action button in that slot, with the actions menu open or closed
@@ -1690,6 +1701,38 @@ public partial class GameScene
                 ClickAtCrosshair(ClickButton.Middle, ClickModifiers.Shift);
                 break;
         }
+    }
+
+    // ---- ui-overhaul.md section 10 (DV693): the bottom slots' keys and their scroll strip (SlotKeys) ----
+
+    private readonly SlotKeys _slotKeys = new();
+    private string _pressKey; // the physical key of the press RunKeyAction runs now (its bare name)
+
+    // A slot key's press: tg's click on the slot with the active hand, or with an empty hand on a storage the hold for the strip; the human HUD only
+    // (another HUD has no bottom slots of tg's human HUD)
+    private void OnSlotKey(int cell)
+    {
+        if (_hudLayer?.HumanHud != true || cell == 0)
+            return;
+        RunSlotAct(_slotKeys.Press(cell, _hudLayer.HeldItem, SlotKeys.StorageOf(_session.Storages.Storages, cell), App.NowSeconds, _pressKey));
+    }
+
+    // A key let go: the release of the physical key that started the hold (whatever modifiers are held, Shift+3 or a lone Shift alike) draws the
+    // highlighted item, or a tap opens the inventory on its panel
+    private void OnSlotKeyUp(string key)
+    {
+        if (_slotKeys.Holding)
+            RunSlotAct(_slotKeys.ReleaseKey(key, SlotKeys.StorageOf(_session.Storages.Storages, _slotKeys.HeldCell), App.NowSeconds));
+    }
+
+    private void RunSlotAct(in SlotKeyAct act)
+    {
+        if (act.Kind == SlotKeyActKind.OpenInventory)
+            OnInteractionKey(PlayAction.Inventory, act.Place);
+        else
+            SlotKeys.Send(_session, act, SlotKeys.SlotEntry(_feed.Replica, act.Cell), _hudLayer.ActiveHand);
+        if (App.Instance.Args.Automated && act.Kind != SlotKeyActKind.None)
+            GD.Print($"[anomaly] slot key {act.Cell}: {act.Kind}{(act.Item != 0 ? " #" + act.Item : "")}");
     }
 
     // Slice 4E: tg's way of moving the pulled thing, its empty-hand click on a turf next to the player (turf/attack_hand: Move_Pulled, one step
@@ -1767,6 +1810,7 @@ public partial class GameScene
     private void OnKeyUp(InputEventKey key)
     {
         string name = key.PhysicalKeycode.ToString();
+        OnSlotKeyUp(name); // ui-overhaul.md section 10: the held slot key's release, before anything that ends this early
         if (_options.FreeCursorHold && _options.Bindings.Has(PlayAction.CursorMode, name))
         {
             if (MouseOwner.HoldReleaseCaptures(_mouse.CursorMode, InventoryShown || WindowsOpen, _drag.Pressed))
@@ -1783,6 +1827,7 @@ public partial class GameScene
         {
             (_pressExtraShift, _pressExtraCtrl) = (false, false); // the lone modifier is the binding itself
             RunKeyAction(tapped, name);
+            OnSlotKeyUp(name); // ui-overhaul.md section 10: a slot key on a lone modifier fires on its release, which is the hold's release too: a tap
         }
         if (_console.IsOpen || _optionsPanel.IsOpen || GuidebookOpen || _rig.Mode == CameraMode.Free)
             return;

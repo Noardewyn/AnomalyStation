@@ -288,22 +288,16 @@ public static class UiTokens
     /// <summary>An alert chip's corner radius.</summary>
     public const float DollPanelRadius = 6f;
 
-    // ---- the hands either side of the hotbar at the bottom centre (LiveHud.Hands; wireframes Mockup 1; ui-overhaul.md section 10) ----
+    // ---- the hands and the bottom bar's slots at the bottom centre (LiveHud.Hands; wireframes Mockup 1; ui-overhaul.md section 10) ----
 
-    /// <summary>The hotbar's cells (1 to 7 the belt, 8 and 9 the pockets, 0 the ID slot): how many ...</summary>
-    public const int HotbarSlots = 10;
-
-    /// <summary>... their side ...</summary>
+    /// <summary>The bar's slot cells (tg's suit storage, ID, belt and back left of the hands, the pockets right of them): their side ...</summary>
     public const float HotbarSlot = 48f;
 
-    /// <summary>... the gap between two in one group: none, tg's slot pictures carry their own margin ...</summary>
+    /// <summary>... the gap between two on one side of the hands: none, tg's slot pictures carry their own margin ...</summary>
     public const float HotbarSlotGap = 0f;
 
-    /// <summary>... and between the two groups (the belt's 1 to 7; the pockets' and the ID slot's 8, 9 and 0), and between the bar and each hand.</summary>
+    /// <summary>... and the gap between the cells and the hands (<see cref="HandGap"/>), and between tg's other groups of cells.</summary>
     public const float HotbarGroupGap = 16f;
-
-    /// <summary>The hotbar's whole width: ten cells, eight gaps within the groups and one between them.</summary>
-    public const float HotbarWidth = HotbarSlots * HotbarSlot + (HotbarSlots - 2) * HotbarSlotGap + HotbarGroupGap;
 
     /// <summary>A cell's rim, drawn over tg's slot picture only for <see cref="HotbarRefusedSeconds"/> after a press that did nothing: red.</summary>
     public const uint HotbarRefusedRim = Security;
@@ -311,14 +305,22 @@ public static class UiTokens
     /// <summary>How long a refused cell's rim is red, seconds.</summary>
     public const double HotbarRefusedSeconds = 0.33;
 
-    /// <summary>An out item's picture (in one of the player's hands, taken from the cell): its opacity.</summary>
-    public const float HotbarOutAlpha = 1f / 3f;
-
     /// <summary>An empty cell's key cap: its opacity.</summary>
     public const float HotbarEmptyCapAlpha = 0.45f;
 
-    /// <summary>The belt's cells with no belt worn: their opacity.</summary>
-    public const float HotbarNoBeltAlpha = 0.5f;
+    // ---- the slot keys' scroll strip under the crosshair (SlotKeys.StripCells; ui-overhaul.md section 10) ----
+
+    /// <summary>The strip's cells: the bottom bar's own cells, their side ...</summary>
+    public const float SlotStripCell = HotbarSlot;
+
+    /// <summary>... the gap between two, the bar's ...</summary>
+    public const float SlotStripGap = HotbarSlotGap;
+
+    /// <summary>... how far under the crosshair the row's top stands ...</summary>
+    public const float SlotStripDrop = 56f;
+
+    /// <summary>... and the most cells shown at once (a longer storage scrolls with the highlight).</summary>
+    public const int SlotStripMax = 9;
 
     /// <summary>The room under the hotbar and the hands, to the screen's bottom edge.</summary>
     public const float HotbarMargin = 16f;

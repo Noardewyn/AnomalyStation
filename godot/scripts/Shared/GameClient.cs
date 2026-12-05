@@ -182,12 +182,6 @@ public sealed class GameClient : IWorldFeed, IDisposable
     public HotbarMessage Hotbar => _replica.Hotbar;
 
     /// <inheritdoc/>
-    public int HotbarRefusals => _replica.HotbarRefusals;
-
-    /// <inheritdoc/>
-    public int HotbarRefusedCell => _replica.HotbarRefusedCell;
-
-    /// <inheritdoc/>
     public StoragesMessage Storages => _replica.Storages; // version 100 also (DV696): the replica takes the message (ReplicaWorld.V100Storages.cs)
 
     /// <inheritdoc/>

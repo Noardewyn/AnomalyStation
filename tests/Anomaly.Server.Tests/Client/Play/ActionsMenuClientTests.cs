@@ -127,7 +127,7 @@ public class ActionsMenuClientTests
         PlayAction? pressed = keys.ActionOfPress("Key2", shift: true);
         Assert.Equal(PlayAction.ActionButton2, pressed);
         Assert.Equal(10, slots.ButtonIn(pressed.Value - PlayAction.ActionButton1 + 1));
-        Assert.Equal(PlayAction.Hotbar2, keys.ActionOfPress("Key2", shift: false));
+        Assert.Equal(PlayAction.SlotId, keys.ActionOfPress("Key2", shift: false));
         var mouse = new ActionsMenuInput();
         mouse.Press(20, 0, 0);
         mouse.Move(30, 30); // a drag in the open menu does not change what a slot's key uses until it lands

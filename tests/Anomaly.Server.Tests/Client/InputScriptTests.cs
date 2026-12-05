@@ -43,14 +43,14 @@ public class InputScriptTests
     }
 
     [Fact]
-    public void TheHotbarsNumberKeysCanBeScripted()
+    public void TheSlotsNumberKeysCanBeScripted()
     {
-        // ui-overhaul.md section 10: 1 to 9 and 0 press the hotbar's cells; the engine's names (Key1 to Key0) are what the bindings name
+        // ui-overhaul.md section 10: 1 to 6 press the bottom slots' keys, 7 to 0 are free; the engine's names (Key1 to Key0) are what the bindings name
         string script = string.Join(",", Enumerable.Range(0, 10).Select(n => $"{n + 1}:KEY{n}+,{n + 1}.1:KEY{n}-"));
         Assert.True(InputScript.TryParse(script, out List<ScriptedInput> steps, out string error), error);
         Assert.Equal(10, steps.Count(s => s.Action == ScriptAction.Press));
         for (int n = 0; n <= 9; n++)
-            Assert.Equal(PlayAction.Hotbar1 + (byte)((n + 9) % 10), KeyBindings.Defaults().ActionOfPress("Key" + n, shift: false));
+            Assert.Equal(n is >= 1 and <= SlotKeys.Count ? SlotKeys.ActionOf(n) : null, KeyBindings.Defaults().ActionOfPress("Key" + n, shift: false));
     }
 
     [Fact]

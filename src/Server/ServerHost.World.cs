@@ -61,7 +61,6 @@ public sealed partial class ServerHost
         }
 
         FindSubsystems();
-        TrackHotbars(); // version 100 also (DV693): before the presses, after everything the last tick moved
         _due.Clear();
         _queue.TakeDue(world.Tick, _due);
         foreach (QueuedCommand command in _due)
@@ -361,17 +360,6 @@ public sealed partial class ServerHost
         }
     }
 
-    // DV693: each player's human brings its hotbar cells up to date in the command phase (a replay's too), so the items that came into the belt
-    // last tick take their cells in the order they came, as the replicator showed them (BeltHotbar.Peek after that tick).
-    private void TrackHotbars()
-    {
-        foreach (Session s in _sessions)
-        {
-            if (s.Client != null && MobOf(s) is mob_living_carbon_human human)
-                BeltHotbar.Track(human);
-        }
-    }
-
     private mob MobOf(Session s)
     {
         if (s.OwnEntity == 0 || !World.Objects.TryGet(s.OwnEntity, out object o)) return null;
@@ -539,8 +527,8 @@ public sealed partial class ServerHost
                 _clients.ClosePopup(s.Client, command.Text);
                 break;
             case ActionKind.HotbarPress:
-                // version 100 also (DV693): a hotbar cell's press, the cell in the command's target field (QueuedCommand)
-                _clients.HotbarPress(s.Client, (int)command.Target);
+                // version 100 also: the retired belt hotbar's press (ui-overhaul.md section 10) stays on the wire and does nothing; the slot keys are
+                // tg's clicks on the bottom slots and the inventory moves
                 break;
             case ActionKind.InventoryMove:
                 // version 100 also (DV696): the item in the target field, the storage in the radial menu field, the target kind and the index in the turf

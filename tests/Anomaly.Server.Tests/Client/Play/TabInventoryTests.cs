@@ -96,11 +96,13 @@ public class TabInventoryTests
         for (int i = 0; i < order.Length; i++)
         {
             Assert.Equal(i, TabInventory.CellOf(order[i]));
-            Assert.Equal(0, LiveHud.BarCellOfSlot(order[i]));
         }
+        // ui-overhaul.md section 10: the back, suit storage and the belt are also the bar's cells 4, 1 and 3 (shown in both places; a strip
+        // target's panel places them by the same arrangement); the others are no bar cell
+        Assert.Equal(new[] { 0, 0, 0, 0, 0, 0, 0, 0, 4, 1, 3, 0 }, order.Select(LiveHud.BarCellOfSlot));
         Assert.Equal(TabInventory.CellCount, order.Length);
-        // the pockets and the ID slot are the bar's cells 8, 9 and 10, never repeated in the panel
-        foreach ((uint slot, int cell) in new[] { (1u << 15, 8), (1u << 16, 9), (1u << 8, 10) })
+        // the pockets and the ID slot are the bar's cells 5, 6 and 2, never in the panel
+        foreach ((uint slot, int cell) in new[] { (1u << 15, 5), (1u << 16, 6), (1u << 8, 2) })
         {
             Assert.Equal(-1, TabInventory.CellOf(slot));
             Assert.Equal(cell, LiveHud.BarCellOfSlot(slot));
@@ -170,7 +172,7 @@ public class TabInventoryTests
                 ours.AddRange(new[] { ("left hand", hands.Left), ("right hand", hands.Right), ("hotbar", hands.Hotbar), ("doll", vitals.Doll) });
                 if (vitals.Vitals)
                     ours.AddRange(new[] { ("health", vitals.Health), ("mood", vitals.Mood), ("stamina", vitals.Stamina) });
-                ours.AddRange(Enumerable.Range(1, HotbarMessage.CellCount).Select(c => ($"bar cell {c}", LiveHud.BarCell(hands, c))));
+                ours.AddRange(Enumerable.Range(1, LiveHud.BarCells).Select(c => ($"bar cell {c}", LiveHud.BarCell(hands, c))));
                 foreach ((string name, HudRect rect) in ours.Take(2 + TabInventory.CellCount))
                 {
                     Assert.True(Inside(rect, screen) && Whole(rect), $"{at}: {name} {rect} off the screen or not at whole pixels");

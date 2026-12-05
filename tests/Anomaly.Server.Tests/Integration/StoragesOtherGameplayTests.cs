@@ -130,9 +130,9 @@ public class StoragesOtherGameplayTests
         Move(g, g.Alice, crayon, InventoryTarget.Storage, g.Backpack); // box to backpack
         Assert.True(In(w, () => crayon.loc == g.Backpack));
         Assert.Contains(crayon.dm_id, g.Model.At(StoragePlace.Back).Items.Select(i => i.Entity));
-        Move(g, g.Alice, screwdriver, InventoryTarget.Storage, g.Belt, 3); // box to belt cell 3
+        Move(g, g.Alice, screwdriver, InventoryTarget.Storage, g.Belt, 1); // box to the belt's first place in tg's contents
         Assert.True(In(w, () => screwdriver.loc == g.Belt));
-        Assert.Equal(screwdriver.dm_id, g.Alice.Session.Hotbar.Cells[2].Entity);
+        Assert.Equal(screwdriver.dm_id, g.Model.At(StoragePlace.Belt).Items[0].Entity);
         obj_item wrench = Find<obj_item_wrench>(g, g.Backpack);
         Move(g, g.Alice, wrench, InventoryTarget.Storage, g.Box); // backpack to box
         Assert.True(In(w, () => wrench.loc == g.Box));

@@ -798,61 +798,48 @@ public class CarriedStoragesTests
         g.R.AssertNoRuntimes();
     }
 
-    // ---- the hotbar and the moves agree ----
-
-    private static void TrackHotbar(Rig g) => g.R.World.AddPhase("hotbar tracking", _ => BeltHotbar.Track(g.Alice));
-
-    private static void Press(Rig g, int cell)
-    {
-        g.R.Command(() => BeltHotbar.Press(g.Alice.client, cell));
-        g.R.Step(4);
-    }
+    // ---- the worn belt is a storage like any other (ui-overhaul.md section 10: the belt hotbar is retired) ----
 
     [Fact]
-    public void ABeltItemMovedToAHandKeepsItsCellOutAndAnywhereElseFreesIt()
+    public void AWishedCellOrdersTheWornBeltAsAnyStorageAndAnEighthPlaceIsAWishToo()
     {
         var g = Build(9736);
-        TrackHotbar(g);
-        obj_item a = Make<obj_item_screwdriver>(g), b = Make<obj_item_wrench>(g);
+        obj_item a = Make<obj_item_screwdriver>(g), b = Make<obj_item_wrench>(g), c = Make<obj_item_crowbar>(g);
         Store(g, g.Belt, a);
         Store(g, g.Belt, b);
-        g.R.Step(2);
-        Assert.Same(a, g.R.In(() => BeltHotbar.Peek(g.Alice).ItemOf(1)));
+        g.R.In(() => Waiting.NoSleep(g.Alice.put_in_hand(c, Active(g.Alice))));
+        List<obj_item> Order() => g.R.In(() => Dm.each<obj_item>(g.Belt.atom_storage.real_location.contents).ToList());
+        Move(g, c, MoveTarget.Storage, g.Belt, index: 1); // a place in tg's contents, not a bar cell: before the first
+        Assert.Equal(new[] { c, a, b }, Order());
         Move(g, a, MoveTarget.Hand, index: Active(g.Alice));
-        Assert.Equal(HotbarState.Out, g.R.In(() => BeltHotbar.Peek(g.Alice).StateOf(g.Alice, 1)));
-        Press(g, 1); // the same key puts it back
-        Assert.True(g.R.In(() => a.loc == g.Belt));
-        Assert.Equal(HotbarState.Holding, g.R.In(() => BeltHotbar.Peek(g.Alice).StateOf(g.Alice, 1)));
-        Move(g, b, MoveTarget.Storage, g.Backpack); // elsewhere: its cell is free
-        Assert.Null(g.R.In(() => BeltHotbar.Peek(g.Alice).ItemOf(2)));
+        Assert.True(g.R.In(() => Dm.truthy(g.Alice.is_holding(a))));
+        Move(g, a, MoveTarget.Storage, g.Belt, index: 9); // past the seven bar cells the wish is still taken: last
+        Assert.Equal(new[] { c, b, a }, Order());
+        Assert.Equal(0, Refusals(g));
         g.R.AssertNoRuntimes();
     }
 
     [Fact]
-    public void TheKeysCheckWhatTgsQuickEquipChecksAndAPressCannotRaceAMoveOfTheSameItem()
+    public void BlockedHandsRefuseATakeOutFromTheBeltAndAMoveCannotRaceAnotherMoveOfTheSameItem()
     {
         var g = Build(9737);
-        TrackHotbar(g);
-        // blocked hands: tg's smart_equip_targeted checks only incapacitated, and the press goes on into tg's procs, which refuse by themselves:
-        // the trait takes MOBILITY_PICKUP away (init_signals.dm:176-179), so attempt_pickup does not take the tool from the belt
+        // blocked hands: the trait takes MOBILITY_PICKUP away (init_signals.dm:176-179) and a stored item's click checks them (click.dm:126)
         obj_item tool = Make<obj_item_screwdriver>(g);
         Store(g, g.Belt, tool);
         g.R.In(() => ADD_TRAIT(g.Alice, TRAIT_HANDS_BLOCKED, "test"));
         g.R.Step(2);
-        Assert.False(g.R.In(() => Dm.truthy(Dm.bitand(g.Alice.mobility_flags, MOBILITY_PICKUP))));
-        Press(g, 1);
+        Move(g, tool, MoveTarget.Hand, index: Active(g.Alice));
         Assert.True(g.R.In(() => tool.loc == g.Belt));
-        Assert.Equal(1, g.R.In(() => g.Alice.dm_hotbar.Refusals));
+        Assert.Equal(1, Refusals(g));
         g.R.In(() => REMOVE_TRAIT(g.Alice, TRAIT_HANDS_BLOCKED, "test"));
-        // gauntlets in the active hand going on with tg's 3 s delay; a press meanwhile that would store them in an empty belt cell is refused
+        // gauntlets in the active hand going on with tg's 3 s delay; a second move of them meanwhile, into the backpack (which takes them), is refused
         obj_item gauntlets = Make<obj_item_clothing_gloves_cargo_gauntlet>(g);
         g.R.In(() => Assert.True(Dm.truthy(Waiting.NoSleep(g.Alice.put_in_hand(gauntlets, Active(g.Alice))))));
         Move(g, gauntlets, MoveTarget.Slot, index: ITEM_SLOT_GLOVES, ticks: 2);
-        Press(g, 2);
-        Assert.Equal(2, g.R.In(() => g.Alice.dm_hotbar.Refusals));
+        Move(g, gauntlets, MoveTarget.Storage, g.Backpack, ticks: 2);
+        Assert.Equal(2, Refusals(g));
         g.R.Step(4 * Second);
         Assert.True(g.R.In(() => g.Alice.gloves == gauntlets));
-        Assert.Equal(0, Refusals(g));
         g.R.AssertNoRuntimes();
     }
 

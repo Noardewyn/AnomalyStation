@@ -254,7 +254,7 @@ public sealed partial class FakeServer
         if (_options.Inventory)
         {
             InitInventory();
-            InitHotbar(); // ui-overhaul.md section 10 (DV693)
+            InitHotbar(); // the toolbelt kit's types
             BuildInventoryHud();
         }
     }
@@ -463,7 +463,7 @@ public sealed partial class FakeServer
         if (InventoryOn)
         {
             BuildInventoryHud();
-            BuildHotbar(); // DV693: its pictures' rows go out in this Delta, the message after it
+            BuildHotbar(); // the held items' names, after this Delta
         }
         emit(Channel.State, Codec.Encode(BuildDelta()));
         foreach (string text in replies)
@@ -563,9 +563,6 @@ public sealed partial class FakeServer
                 case ActionKind.Hover when InventoryOn:
                     InventoryHover(a);
                     break;
-                case ActionKind.HotbarPress when InventoryOn:
-                    HotbarPress(a.HotbarCell); // DV693 (FakeServer.Hotbar.cs)
-                    break;
             }
         }
     }
@@ -647,12 +644,12 @@ public sealed partial class FakeServer
         string verb = words[0].ToLowerInvariant();
         if (verb == "help")
         {
-            replies.Add("Commands (the real server's syntax, WHO is me, your name or #1): damage WHO brute|burn|tox|oxy N [ZONE], wound WHO ZONE [TYPE SEVERITY], heal WHO, fullheal WHO, kill WHO, revive WHO, knockdown WHO S, stun WHO S, analyze WHO, speedscale F; the fake's own: alert me " + string.Join('|', AlertNames) + ", toolbelt (the hotbar's kit, with --fake-inventory).");
+            replies.Add("Commands (the real server's syntax, WHO is me, your name or #1): damage WHO brute|burn|tox|oxy N [ZONE], wound WHO ZONE [TYPE SEVERITY], heal WHO, fullheal WHO, kill WHO, revive WHO, knockdown WHO S, stun WHO S, analyze WHO, speedscale F; the fake's own: alert me " + string.Join('|', AlertNames) + ", toolbelt (a toolbelt, a pen and an ID card, with --fake-inventory).");
             return;
         }
         if (verb == "toolbelt")
         {
-            GiveToolbelt(replies); // DV693: the hotbar's kit (FakeServer.Hotbar.cs)
+            GiveToolbelt(replies); // the bottom slots' kit (FakeServer.Hotbar.cs)
             return;
         }
         if (verb == "speedscale")

@@ -110,8 +110,8 @@ void fragment() {
     private readonly List<Item> _wornSlots = new(); // slice 4A: tg's worn slots, in the character panel under Tab
     private TabInventoryLayout _panel; // slice 4A: the chat column and the character panel under Tab on the human HUD
     private readonly List<HudRect> _tgDrawn = new(); // tg's entries still drawn under Tab, which the Tab inventory keeps clear of
-    private ComposedRaster _spriteRaster; // slice 4A: the own sprite's last picture, and its icon square as the HUD pick gets it (TabInventory.SpritePick)
-    private Anomaly.Client.Shared.Icons.Raster _spritePick, _spriteShown; // the pick's square of that picture; the one this frame (null: no sprite drawn)
+    private ComposedRaster _spriteShown; // slice 4A: the own sprite's picture this frame, as the HUD pick gets it (null: no sprite drawn)
+    private HudRect _spriteAt; // where that whole picture is drawn (TabInventory.FitWhole)
     private TableRef _spriteLook; // the appearance it was composed from, and its zone map (made once per appearance)
     private BodyZoneMap _spriteMap;
     private TableRef _spriteMapLook;
@@ -449,10 +449,10 @@ void fragment() {
             StorageColumn.Drawn(_column, bottomToTop);
         if (_root.Visible) // slice 4D-1: the strip panel's backing, sprite, slots and X, ours, cut at the panel
             StripView.Drawn(_strip, bottomToTop);
-        // slice 4A: the own sprite under the slots' cells, on the pixels drawn of it: its icon square alone (TabInventory.SpritePick; a transparent
-        // pixel, or a part of a larger picture cut off at the square, is no click on it)
+        // slice 4A: the own sprite under the slots' cells, on the pixels drawn of it (a transparent pixel is no click on it); FitWhole keeps every
+        // opaque pixel inside the sprite's square
         if (_root.Visible && _panel.Shown && _spriteShown != null)
-            bottomToTop.Add(new HudDrawn(TabInventory.SpriteId, _panel.Sprite, _spriteShown, 0, 0));
+            bottomToTop.Add(new HudDrawn(TabInventory.SpriteId, _spriteAt, _spriteShown.Image, _spriteShown.OriginX, _spriteShown.OriginY));
         foreach (Item item in _order)
         {
             if (!item.Container.Visible || !item.HasSpec && ActionSlotOf(item) == 0 || item.Hidden || !LiveHud.Shown(RoleNow(item), CursorMode) && RoleNow(item) != LiveHudRole.WornSlot)
@@ -1007,7 +1007,7 @@ void fragment() {
                 cell.Art.Add(new LiveHudView.Picture(blank, new Rect2(art.Left, art.Top, art.Width, art.Height), LiveHud.SlotTint(_replica, null)));
             cell.Pictures.Clear();
             cell.Overlays.Clear();
-            if (item.Entity == 0 || item.Appearance.IsNone || !_textures.TryCompose(_replica, item.Appearance, 2, _lastNow, out ComposedAppearance composed))
+            if (item.Entity == 0 || item.Appearance.IsNone || !_textures.TryCompose(_replica, item.Appearance, 2, _lastNow, out ComposedAppearance composed, rootOffset: kind != InvKind.Nearby))
                 continue;
             HudRect pic = LiveHud.ChildPicture(square, composed.PixelWidth, composed.PixelHeight, composed.OriginX, composed.OriginY);
             cell.Pictures.Add(new LiveHudView.Picture(composed.Texture, new Rect2(pic.Left, pic.Top, pic.Width, pic.Height)));
@@ -1047,7 +1047,7 @@ void fragment() {
     }
 
     // Slice 4A: under Tab on the human HUD the chat column and the character panel (TabInventory.Layout), clear of tg's entries still drawn there;
-    // the panel's cells for tg's worn slots on the screen, and the own sprite facing the viewer as the game draws the body, clipped to its square.
+    // the panel's cells for tg's worn slots on the screen, and the own sprite facing the viewer as the game draws the body, fitted whole inside its square.
     private void UpdatePanel(in HudMetrics metrics, bool human)
     {
         _panel = default;
@@ -1105,27 +1105,23 @@ void fragment() {
             _view.ShowPanel(_panelCells, _panelCells.Count > 0 ? _hands.Unit : 0f, null, default, default, default);
             return;
         }
-        if (SquarePicture(_replica.OwnEntity, _panel.Sprite, out TableRef look, out ComposedRaster raster, out Texture2D sprite, out Rect2 shown, out Rect2 source))
-        {
-            _spriteLook = look;
-            if (!ReferenceEquals(_spriteRaster?.Image, raster.Image)) // the pick's square, made once per picture (the compositor keeps its pictures)
-                (_spriteRaster, _spritePick) = (raster, TabInventory.SpritePick(raster.Image, raster.OriginX, raster.OriginY));
-            _spriteShown = _spritePick;
-        }
+        if (SquarePicture(_replica.OwnEntity, _panel.Sprite, out TableRef look, out ComposedRaster raster, out Texture2D sprite, out Rect2 shown, out Rect2 source, out HudRect spriteAt))
+            (_spriteLook, _spriteShown, _spriteAt) = (look, raster, spriteAt);
         _view.ShowPanel(_panelCells, _panel.CellUnit, sprite, shown, source, _panel.Backing);
     }
 
-    // Slice 4A: an entity's picture facing south, as the game draws the body, fitted to `square` as its icon square and cut at it (a picture larger than
-    // the square, a big hat or a lying body's turned corners, never covers a cell): the texture (null where nothing of it is inside) and the part of it
-    // drawn where; false without a picture. Slice 4D-1: the strip target's sprite too.
-    private bool SquarePicture(long entity, HudRect square, out TableRef look, out ComposedRaster raster, out Texture2D texture, out Rect2 shown, out Rect2 source)
+    // Slice 4A: an entity's picture facing south, as the game draws the body, fitted whole inside `square` (TabInventory.FitWhole: a picture set
+    // high in its icon, a big hat or a lying body's turned corners, is moved or made smaller, never cut, and never covers a cell): the texture (null
+    // where nothing of it is inside), the part of it drawn where, and where the whole picture stands (`fittedAt`); false without a picture. Slice
+    // 4D-1: the strip target's sprite too.
+    private bool SquarePicture(long entity, HudRect square, out TableRef look, out ComposedRaster raster, out Texture2D texture, out Rect2 shown, out Rect2 source, out HudRect fittedAt)
     {
-        (look, raster, texture, shown, source) = (TableRef.None, null, null, default, default);
+        (look, raster, texture, shown, source, fittedAt) = (TableRef.None, null, null, default, default, default);
         if (_textures is not AppearanceTextures real || entity == 0 || !_replica.TryGet(entity, out ReplicaEntity e) || e.State.Appearance.IsNone
             || !real.TryGet(real.TablesOf(_replica), e.State.Appearance, ByondDir.South, _lastNow, out raster, out GodotPicture picture) || raster.Image == null)
             return false;
         look = e.State.Appearance;
-        HudRect fitted = ScreenLoc.FitIcon(square, raster.Image.Width, raster.Image.Height, raster.OriginX, raster.OriginY);
+        HudRect fitted = fittedAt = TabInventory.FitWhole(square, raster.Image, raster.OriginX, raster.OriginY);
         var whole = new Rect2(fitted.Left, fitted.Top, fitted.Width, fitted.Height);
         shown = whole.Intersection(new Rect2(square.Left, square.Top, square.Width, square.Height));
         float k = fitted.Width / raster.Image.Width;
@@ -1151,7 +1147,7 @@ void fragment() {
         LiveHudView.StripScene scene = _stripScene;
         float unit = _hands.Unit;
         (scene.Panel, scene.Title, scene.Close, scene.TitleText, scene.Unit) = (_strip.Panel, _strip.Title, _strip.Close, _stripShown.Title, unit);
-        SquarePicture(StripTarget, _strip.Sprite, out _, out _, out scene.Sprite, out scene.SpriteAt, out scene.SpriteFrom);
+        SquarePicture(StripTarget, _strip.Sprite, out _, out _, out scene.Sprite, out scene.SpriteAt, out scene.SpriteFrom, out _);
         _styled.Clear();
         foreach (Item slot in _barSlots)
         {

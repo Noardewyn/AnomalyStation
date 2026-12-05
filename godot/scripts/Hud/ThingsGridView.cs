@@ -155,7 +155,7 @@ public partial class ThingsGridView : Control
     // an item's own sprite, its icon square centred on the point at `scale` screen pixels per sprite pixel (32 at 720 lines in a cell of 46)
     private void DrawPicture(TableRef appearance, Vector2 at, float scale, double seconds)
     {
-        if (appearance.IsNone || _replica == null || _textures == null || !_textures.TryCompose(_replica, appearance, 2, seconds, out ComposedAppearance composed) || composed.Texture == null)
+        if (appearance.IsNone || _replica == null || _textures == null || !_textures.TryCompose(_replica, appearance, 2, seconds, out ComposedAppearance composed, rootOffset: false) || composed.Texture == null)
             return;
         float left = at.X - 16f * scale - composed.OriginX * scale;
         float bottom = at.Y + 16f * scale + composed.OriginY * scale;

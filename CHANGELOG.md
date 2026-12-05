@@ -21,6 +21,8 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The inventory always shows your whole character: a sprite set high in its icon, like a monkey's, no longer loses its head and hair.
+- The action wheel no longer lists one action twice (a crate's Close on both buttons); an unnamed click shows as "Use" with its button, not "Alt-click".
 - The thing behind an open window is no longer outlined or named in a tooltip while the mouse is over the window.
 - Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
 - Doomsday announces detonation station-wide, and Enhanced Surveillance relays nearby crew speech to the AI.
@@ -34,6 +36,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - The space ruins' own shuttles load at the round's start, and the DJ station ruin loads its rooms.
 - Deployable items that unfold into a machine or a structure no longer fail to set up.
 - Without gravity, a key held through a drift moves you on as soon as you stop at a wall, without a jerk back.
+- Wall-mounted things such as air alarms sit centred in the "Things here" grid and the Nearby panel instead of hanging below their cell.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

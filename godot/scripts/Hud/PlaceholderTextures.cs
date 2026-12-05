@@ -22,7 +22,7 @@ public sealed class PlaceholderTextures : IAppearanceTextures
         new(0.95f, 0.60f, 0.15f), new(0.90f, 0.30f, 0.15f), new(0.70f, 0.05f, 0.10f),
     };
 
-    public bool TryCompose(ReplicaWorld replica, TableRef appearance, byte dir, double seconds, out ComposedAppearance composed)
+    public bool TryCompose(ReplicaWorld replica, TableRef appearance, byte dir, double seconds, out ComposedAppearance composed, bool rootOffset = true)
     {
         composed = default;
         if (!replica.TryGetAppearance(appearance, out AppearanceEntry entry))

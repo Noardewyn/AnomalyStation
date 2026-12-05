@@ -398,53 +398,59 @@ public class TabInventoryTests
     }
 
     [Fact]
-    public void APictureLargerThanTheSquareIsPickedOnlyWhereItIsDrawnAtTheIconPixelShownThere()
+    public void TheWholeSpriteIsDrawnInsideItsSquareMovedOrMadeSmallerNeverCut()
     {
-        // a 64 x 64 picture (a long held item, a big hat) with its icon square at (16, 16) from its lower left: the body in the square, and opaque
-        // pixels all round it outside the square, which the panel cuts off when it draws the sprite
-        AimZone[] body = Body();
-        BodyZoneMap map = BodyZoneMap.Build(body, ByondDir.South);
-        const int origin = 16, size = 64;
-        var picture = new Raster(size, size);
-        for (int fromBottom = 0; fromBottom < size; fromBottom++)
-            for (int col = 0; col < size; col++)
-            {
-                int x = col - origin + 1, y = fromBottom - origin + 1; // tg's icon pixel
-                bool inSquare = x is >= 1 and <= 32 && y is >= 1 and <= 32;
-                bool opaque = inSquare ? body[x - 1 + (y - 1) * 32] != AimZone.None : true;
-                picture.Pixels[((size - 1 - fromBottom) * size + col) * 4 + 3] = opaque ? (byte)255 : (byte)0;
-            }
-        Raster pick = TabInventory.SpritePick(picture, origin, origin);
-        Assert.Equal((32, 32), (pick.Width, pick.Height));
         TabInventoryLayout tab = Reference();
-        // reported as HudLayer reports it: the square alone, over the sprite's square
-        var picker = new HudPicker(new Surface(new List<HudDrawn> { new(TabInventory.SpriteId, tab.Sprite, pick, 0, 0) }));
-        float k = tab.SpriteScale;
-        // the whole picture as drawn before the cut would stand at FitIcon's place, reaching 16 tg pixels past the square on each side
-        HudRect whole = ScreenLoc.FitIcon(tab.Sprite, size, size, origin, origin);
-        Assert.True(whole.Left < tab.Sprite.Left && whole.Right > tab.Sprite.Right);
-        PickHit At(float x, float y) => picker.PickScreen(tab.Sprite.Left + (x - 0.5f) * k, tab.Sprite.Top + (32 - y + 0.5f) * k);
-        // outside the square, on the picture's opaque pixels that are not drawn: no click on the sprite (left, right, above, below, a corner)
-        foreach ((float x, float y) in new[] { (-3f, 15f), (36f, 15f), (16f, 35f), (16f, -2f), (-5f, -5f) })
-            Assert.False(At(x, y).IsHit, $"{x},{y}");
-        // inside it: the icon pixel drawn there and its zone, never one clamped to the square's edge
-        foreach ((int x, int y, AimZone zone) in new[] { (16, 26, AimZone.Eyes), (16, 18, AimZone.Chest), (9, 15, AimZone.RightArm), (23, 15, AimZone.LeftArm), (18, 5, AimZone.LeftLeg) })
+        HudRect sq = tab.Sprite;
+        int k = tab.SpriteScale;
+        // a picture of `w` x `h` tg pixels, its icon square's lower left at (ox, oy), opaque where `opaque` says (tg's icon pixel x, y from 1)
+        Raster Picture(int w, int h, int ox, int oy, Func<int, int, bool> opaque)
         {
-            PickHit hit = At(x, y);
-            Assert.Equal(TabInventory.SpriteId, hit.Id);
-            Assert.Equal(((byte)x, (byte)y), (hit.IconX, hit.IconY));
-            // (the pointer's prompt is named from this same hit's icon pixel: GameScene.HudTooltip reads the hover the picker gives)
-            Assert.Equal(zone, map.At(hit.IconX, hit.IconY));
+            var picture = new Raster(w, h);
+            for (int fromBottom = 0; fromBottom < h; fromBottom++)
+                for (int col = 0; col < w; col++)
+                    picture.Pixels[((h - 1 - fromBottom) * w + col) * 4 + 3] = opaque(col - ox + 1, fromBottom - oy + 1) ? (byte)255 : (byte)0;
+            return picture;
         }
-        // a transparent pixel in the square stays no click, though the picture is opaque just outside it
-        Assert.False(At(2, 30).IsHit);
-        // a picture smaller than the square, or set off in it: the square's uncovered pixels are transparent
-        var small = new Raster(8, 8);
-        Array.Fill(small.Pixels, (byte)255);
-        Raster smallPick = TabInventory.SpritePick(small, 0, 0);
-        Assert.Equal(255, smallPick.Pixels[((32 - 1) * 32 + 0) * 4 + 3]); // icon pixel (1, 1)
-        Assert.Equal(0, smallPick.Pixels[((32 - 9) * 32 + 0) * 4 + 3]); // icon pixel (1, 9): above the picture
-        Assert.Null(TabInventory.SpritePick(null, 0, 0));
+        void AllInside(Raster picture, HudRect at)
+        {
+            float px = at.Width / picture.Width;
+            for (int row = 0; row < picture.Height; row++)
+                for (int col = 0; col < picture.Width; col++)
+                    if (picture.Pixels[(row * picture.Width + col) * 4 + 3] != 0)
+                        Assert.True(at.Left + col * px >= sq.Left - 0.01f && at.Left + (col + 1) * px <= sq.Right + 0.01f
+                            && at.Top + row * px >= sq.Top - 0.01f && at.Top + (row + 1) * px <= sq.Bottom + 0.01f, $"{col},{row}");
+        }
+
+        // a body inside its icon square stands where it always did
+        AimZone[] body = Body();
+        Raster normal = Picture(32, 32, 0, 0, (x, y) => x is >= 1 and <= 32 && y is >= 1 and <= 32 && body[x - 1 + (y - 1) * 32] != AimZone.None);
+        Assert.Equal(ScreenLoc.FitIcon(sq, 32, 32, 0, 0), TabInventory.FitWhole(sq, normal, 0, 0));
+        var picker = new HudPicker(new Surface(new List<HudDrawn> { new(TabInventory.SpriteId, TabInventory.FitWhole(sq, normal, 0, 0), normal, 0, 0) }));
+        PickHit eyes = picker.PickScreen(sq.Left + 15.5f * k, sq.Top + (32 - 26 + 0.5f) * k);
+        Assert.Equal((TabInventory.SpriteId, (byte)16, (byte)26), (eyes.Id, eyes.IconX, eyes.IconY));
+
+        // a species set 7 tg pixels higher in its icon (its head past the square's top): moved down whole tg pixels, at the same scale
+        Raster high = Picture(32, 48, 0, 0, (x, y) => y is >= 8 and <= 38 && x is >= 9 and <= 24);
+        HudRect at = TabInventory.FitWhole(sq, high, 0, 0);
+        Assert.Equal(32f * k, at.Width);
+        Assert.Equal(sq.Top, at.Top + (48 - 38) * k); // the head's top row on the square's top line
+        AllInside(high, at);
+        // its head takes the click (tg's row 38, reported clamped to the icon square as every screen entry's is)
+        picker = new HudPicker(new Surface(new List<HudDrawn> { new(TabInventory.SpriteId, at, high, 0, 0) }));
+        PickHit head = picker.PickScreen(sq.Left + 15.5f * k, sq.Top + 0.5f * k);
+        Assert.Equal((TabInventory.SpriteId, (byte)16), (head.Id, head.IconX));
+        Assert.Equal(32, head.IconY);
+
+        // a picture opaque all over 64 x 64 (a long held item, a big hat): made smaller, a whole number of screen pixels per tg pixel, all inside
+        Raster big = Picture(64, 64, 16, 16, (_, _) => true);
+        HudRect small = TabInventory.FitWhole(sq, big, 16, 16);
+        Assert.True(small.Width <= sq.Width && small.Width / 64f == MathF.Floor(small.Width / 64f));
+        AllInside(big, small);
+
+        // nothing opaque: FitIcon's place
+        Raster empty = new Raster(40, 40);
+        Assert.Equal(ScreenLoc.FitIcon(sq, 40, 40, 4, 4), TabInventory.FitWhole(sq, empty, 4, 4));
     }
 
     [Fact]

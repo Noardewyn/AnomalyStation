@@ -9,16 +9,73 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
-- The blob grows: its core spreads tg's strain-tinted tiles, the crew break and burn them, and the Biohazard Alert sounds; its controls come later.
 - The blob covers the floor as a carpet of flesh in its strain's colour, with writhing see-through tendrils that show where it stops you and your shots.
+
+## [1.22.0-pre-alpha] - 2026-12-04
+
+### Added
+
+- Map editor: a Floor decals palette category; clicking a floor again selects its decals one by one, to turn or delete them.
+- Map editor: a Transform box in Properties shows the selected thing's tile, level, pixel offset, dir and world position, and edits them.
+- A bedsheet on a bed lies flat on its mattress, sized to the bed; on the floor it is a 2D item like everything else.
+- The pod control computer, also on the auxiliary base and the syndicate drop pod, is a 3D wall console with its animated screen.
+- New 3D models for the oven, the range (its burners now light up), the stairs and the open laptop.
+- New 3D models: the stove, the coffee maker, the griddle stand, the reagent grinder and the food cart's tent, each showing its tg states.
+- The smart fridge's display lights when powered; the dehydrator shows what it dries and its open panel.
+- Hydroponics trays are new 3D models with water and soil in the basin; the plant stands in it as a solid sprite that grows, ripens and dies.
+
+### Changed
+
+- The big chat window starts closed when the round begins; it still opens in the lobby.
+- MetaStation Tall: the one-level rooms (mostly maintenance) have a flat plating roof on level 2 instead of solid wall blocks.
+- Cobwebs in rooms two or more levels high hang under the ceiling instead of halfway up the wall.
+- Buttons on tables lie on the table top as their 3D model instead of standing as a flat picture.
+
+### Fixed
+
+- Edge outlines no longer flicker through the haze of a storm or other weather.
+- Vitals displays and brig timers on the upper level of a tall room link to the table, bed or cell below them; surgery reads such a display.
+- Species feature icons in the character menu show their tooltips on hover again.
+- Floor tiles drawn by their dir: a dark side or corner tile's edge faces the way the map says, so the edges of a room line up.
+- Map editor: Shift adds to a single selected tile or thing; a wall-mounted thing dragged onto another wall, on any level, hangs there; a large painting is clicked over its whole width.
+- A cryo cell takes a patient dragged onto it, awake or not, and you can climb into an open one by dragging yourself onto it.
+- Researched surgeries reach the operating computers, and researched upgrades the medbots, again.
+- A closer look at a ghost shows its details instead of an error.
+- Speech in a holopad call reaches the person who placed it again.
+- Digitigrade legs in a jumpsuit or a suit are drawn in its colour instead of failing to draw.
+- Escape pods load when a station trait makes them cramped or luxurious, instead of leaving their docks empty.
+- The patient in a cryo cell is seen standing inside its 3D model, bobbing while the cell runs.
+- Walking into a closed door at an angle no longer slides you along it: you wait at the doorway and walk in as it opens.
+- Thin windows stacked on two levels join into one pane, with no frame across the line between the levels, as the full-tile windows do.
+- Smoke and steam stay under the ceiling of their room instead of rising through it as a cloud over the roof.
+- Rooms two levels high are lit evenly: the bounced lamp light no longer steps darker at the line between the levels.
+- Burning air is brighter: its flames glow and fill more of the tile, so a fire reads clearly from outside and inside.
+- Shutters closed over a window cover every face of the window block, not just the two faces of their own plane.
+- A space ruin's steam or smoke no longer floats as a cloud in the sky over MetaStation Tall's roof.
+- MetaStation Tall: thin windows go up to the roof, and glass doors have the same thin window above them.
+- MetaStation Tall: doors and shutters on the second level face the same way as the ones under them.
+- MetaStation Tall: shutters in the upper windows stand on both faces of the glass again, not inside the window block.
+
+## [1.21.0-pre-alpha] - 2026-12-04
+
+### Protocol
+
+- Network protocol 105: clients and servers older than 1.21.0-pre-alpha cannot connect to this version.
+
+### Added
+
+- The blob grows: its core spreads tg's strain-tinted tiles, the crew break and burn them, and the Biohazard Alert sounds; its controls come later.
 - Admins: View Variables shows any object's variables in its own window and edits, marks, tags and deletes it, as in tg.
 - Admins: View Variables edits update the object as in tg (lights, position, health limits), and Mass Edit changes every object of a type.
 - Admins: View Variables' header links rename, rotate, hurt and tweak; View Tags lists tagged objects in its own window.
 - Admins: ASay, DSay, DeAdmin and `readmin`, Set Admin Notice, Stop All Playing Sounds and Reload Admins, as in tg.
 - Admins: tg's Admin Verb Panel lists the ported admin verbs by category and runs them; `admin-verb` runs any of them from the console.
+- Settings > Chat: tg's text highlighting, plus your name and job highlighted automatically.
+- Esc > Guidebook: your controls, the maps and the settings, searchable with Ctrl+K, and the /tg/station wiki, downloaded only when you ask.
 
 ### Changed
 
+- Settings > Interface: the chat has its own background opacity, down to none; typing in the say bar shows the chat in its window's place.
 - Speech to text uses NVIDIA Parakeet for 24 languages: far more accurate and faster; Whisper stays for the other seven.
 - The chat translator uses Tencent's Hy-MT3, made for translation: lines go straight between 31 languages and SS13 slang is understood.
 

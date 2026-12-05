@@ -42,6 +42,7 @@ public partial class GameScene
     private const float EditorSpeedStep = 1.25f;
     private const float EditorMinSpeed = 0.1f, EditorMaxSpeed = 20f;
     private const double EditorPickMetres = 2000; // a map is clicked from far above
+    private const double EditorWallReach = 300; // how far a dragged wall mount looks for a wall
     private const float EditorWheelShare = 0.85f; // a notch of the wheel leaves this share of the way to the point under the mouse
     private const float EditorNearest = 2f, EditorHighest = 650f; // how near the wheel brings the camera to that point, and how high above the floor it goes
     private const float EditorTopLowest = 3f; // the top view's least height: over the walls
@@ -158,6 +159,7 @@ public partial class GameScene
     private (int X, int Y, int Z)? _editorDragFrom; // a shape is dragged from this tile: the release makes it
     private (int X, int Y, int Z)? _editorBandFrom; // the select tool's rectangle is dragged from this tile
     private (int X, int Y, int Z)? _editorMoveFrom; // the selected rectangle, or the selected thing, is dragged by this tile
+    private (int X, int Y, int Z, byte Side)? _editorMoveWall; // a dragged wall-mounted thing goes on the tile in front of the wall face under the mouse, hung on it
     private (int X, int Y, int Z, int Member)? _editorPressed; // what the select tool was pressed on, inside the selected rectangle
     private (int X, int Y, int Z) _editorDragTo; // the tile a drag has reached
     private (int X0, int Y0, int X1, int Y1, int Z)? _editorRegionLast;
@@ -1017,7 +1019,9 @@ public partial class GameScene
             foreach (int level in EditorLevels(z))
                 parts.Add((Inv($"zone {_editorCell} {map.Revision} {level}"), () => MapShapes.Zone(map, x, y, z) ?? new List<(int, int)>(), level, erasing ? MarkErased : MarkPlaced));
         }
-        if (_editorMoveFrom is { } move && (to.X - move.X, to.Y - move.Y) != (0, 0))
+        if (_editorMoveFrom != null && _editorRegion == null && _editorMoveWall is { } wall)
+            parts.Add((Inv($"move thing {wall}"), () => new[] { (wall.X, wall.Y) }, wall.Z, MarkTarget));
+        else if (_editorMoveFrom is { } move && (to.X - move.X, to.Y - move.Y) != (0, 0))
         {
             if (_editorRegion != null)
             {
@@ -1393,6 +1397,12 @@ public partial class GameScene
         _editorMountSide = 0;
         _editorCell = hit;
         int? dragZ = EditorDragZ;
+        // a wall-mounted thing dragged: the wall side the mouse points at, of any level, found on the map's turfs (the pick stops at a ceiling, and the
+        // drag's own level would take the tile under the mouse on the level it began on)
+        _editorMoveWall = _editorMoveFrom != null && _editorRegion == null && _editorSelected is { Member: >= 0 } moving
+            && MapEdits.Hangs(map[moving.X, moving.Y, moving.Z].Members[moving.Member].Path)
+            ? MapEdits.WallFaceAlong(map, origin.X, -origin.Z, origin.Y, normal.X, -normal.Z, normal.Y, TileSpace.LevelHeight, EditorWallReach, EditorHideAbove == 0 ? map.Levels : EditorHideAbove)
+            : null;
         if (_editorTool == EditorTool.Place && !_editorPasting && EditorBrush() is { } brush)
         {
             bool face = _editorHit.Surface == PickSurface.Wall, side = face && _editorHit.HitUp < WorldScale.WallHeight - 1e-3, thing = MapEdits.IsThing(brush.Path);
@@ -1534,7 +1544,7 @@ public partial class GameScene
         switch (tool)
         {
             case EditorTool.Select:
-                (int X, int Y, int Z, int Member)? under = EditorMemberUnderMouse();
+                (int X, int Y, int Z, int Member)? under = EditorMemberUnderMouse(cycle: true);
                 if (!shift && EditorInRegions(x, y, z))
                 {
                     _editorMoveFrom = _editorCell; // the selected rectangles are dragged
@@ -1547,7 +1557,9 @@ public partial class GameScene
                 }
                 else
                 {
-                    // Shift with rectangles selected on this level: the drag (a click: its one tile) is one more of them
+                    // Shift with rectangles selected on this level: the drag (a click: its one tile) is one more of them (a selected tile or thing: its tile is the first)
+                    if (shift && _editorRegion == null && _editorSelected is { } one && one.Z == z)
+                        _editorRegion = (one.X, one.Y, one.X, one.Y, z);
                     _editorBandAdds = shift && _editorRegion is { } had && had.Z == z;
                     if (!_editorBandAdds)
                         (_editorSelected, _editorRegion) = (shift ? (x, y, z, -1) : under ?? (x, y, z, -1), null);
@@ -1643,9 +1655,12 @@ public partial class GameScene
         if (_editorMoveFrom is { } move)
         {
             _editorMoveFrom = null;
+            _editorMoveWall = null;
             // a click inside the selected rectangle that drags it nowhere selects what was clicked
             if (_editorRegion != null && (to.X, to.Y) == (move.X, move.Y))
                 (_editorSelected, _editorRegion) = (_editorPressed, null);
+            else if (_editorRegion == null && _editorMoveWall is { } wall)
+                EditorMoveThing((wall.X, wall.Y, wall.Z), wall.Side);
             else
                 EditorMove(to.X - move.X, to.Y - move.Y);
         }
@@ -1722,19 +1737,25 @@ public partial class GameScene
             if (map.Edit("Move tiles", MapEdits.Move(map, EditorRegionCells(), region.Z, dx, dy)))
                 EditorMapRegions(r => (r.X0 + dx, r.Y0 + dy, r.X1 + dx, r.Y1 + dy, r.Z));
         }
-        else if (_editorSelected is { Member: >= 0 } thing && (dx, dy) != (0, 0) && map.Contains(thing.X + dx, thing.Y + dy, thing.Z))
-        {
-            MapMember member = map[thing.X, thing.Y, thing.Z].Members[thing.Member];
-            (int X, int Y, int Z) target = (thing.X + dx, thing.Y + dy, thing.Z);
-            if (!map.Edit("Move " + (_catalog?.Find(member.Path)?.Name ?? member.Path), MapEdits.MoveThing(map, (thing.X, thing.Y, thing.Z), thing.Member, target)))
-                return;
-            string text = MapDocument.TextOf(new[] { member });
-            IReadOnlyList<MapMember> members = map[target.X, target.Y, target.Z].Members;
-            int at = members.Count - 1;
-            while (at >= 0 && MapDocument.TextOf(new[] { members[at] }) != text)
-                at--;
-            _editorSelected = (target.X, target.Y, target.Z, at);
-        }
+        else if (_editorSelected is { Member: >= 0 } thing && (dx, dy) != (0, 0))
+            EditorMoveThing((thing.X + dx, thing.Y + dy, thing.Z), 0);
+    }
+
+    // The selected thing goes to another tile (side: hung on the wall on that side of it), and stays selected there.
+    private void EditorMoveThing((int X, int Y, int Z) target, byte side)
+    {
+        MapDocument map = _editor.Document;
+        if (_editorSelected is not { Member: >= 0 } thing || !map.Contains(target.X, target.Y, target.Z))
+            return;
+        MapMember member = map[thing.X, thing.Y, thing.Z].Members[thing.Member];
+        if (!map.Edit("Move " + (_catalog?.Find(member.Path)?.Name ?? member.Path), MapEdits.MoveThing(map, (thing.X, thing.Y, thing.Z), thing.Member, target, side)))
+            return;
+        string text = MapDocument.TextOf(new[] { MapEdits.Mounted(member, side) });
+        IReadOnlyList<MapMember> members = map[target.X, target.Y, target.Z].Members;
+        int at = members.Count - 1;
+        while (at >= 0 && MapDocument.TextOf(new[] { members[at] }) != text)
+            at--;
+        _editorSelected = (target.X, target.Y, target.Z, at);
     }
 
     // What is selected is copied (cut: and taken away): the tiles of the selected rectangle, the selected thing, or the selected tile.
@@ -1941,7 +1962,8 @@ public partial class GameScene
     }
 
     // The tile and the member of what is under the mouse: a thing's own member, else the tile's turf.
-    private (int X, int Y, int Z, int Member)? EditorMemberUnderMouse()
+    // (cycle: a click again on a floor whose decal or turf is selected selects the next of them, as the decals are drawn into the floor and are not hit)
+    private (int X, int Y, int Z, int Member)? EditorMemberUnderMouse(bool cycle = false)
     {
         MapDocument map = _editor.Document;
         if (_editorHit.Kind == TargetKind.Entity)
@@ -1959,12 +1981,24 @@ public partial class GameScene
         if (_editorSlab && map.Contains(_editorRoom.X, _editorRoom.Y, _editorRoom.Z) && MapEdits.LaidCeiling(map[_editorRoom.X, _editorRoom.Y, _editorRoom.Z]) != null)
             return (_editorRoom.X, _editorRoom.Y, _editorRoom.Z, EditorCeilingMember);
         IReadOnlyList<MapMember> members = map[cx, cy, cz].Members;
+        var choices = new List<int>();
+        for (int i = 0; i < members.Count; i++)
+        {
+            if (members[i].Path.StartsWith("/obj/effect/turf_decal", StringComparison.Ordinal))
+                choices.Add(i);
+        }
         for (int i = 0; i < members.Count; i++)
         {
             if (MapEdits.IsTurf(members[i].Path))
-                return (cx, cy, cz, i);
+                choices.Add(i);
         }
-        return (cx, cy, cz, -1);
+        if (choices.Count == 0)
+            return (cx, cy, cz, -1);
+        // the turf first, the decals on it at the next clicks
+        choices.Insert(0, choices[^1]);
+        choices.RemoveAt(choices.Count - 1);
+        int at = cycle && _editorSelected is { } now && (now.X, now.Y, now.Z) == (cx, cy, cz) ? choices.IndexOf(now.Member) : -1;
+        return (cx, cy, cz, choices[(at + 1) % choices.Count]);
     }
 
     private string EditorBrushName() => EditorBrush() is { } brush ? (_catalog?.Find(brush.Path)?.Name ?? brush.Path) : string.Empty;

@@ -375,6 +375,8 @@ internal sealed class SelfExcludingView : ICollisionView
 
     public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
 
+    public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
+
     public uint SteppingFrame { set => _inner.SteppingFrame = value; } // DV403: the tram ride is read at the frame's tick
 
     public (int Dx, int Dy) TramCarry(int x, int y, int z) => _inner.TramCarry(x, y, z);

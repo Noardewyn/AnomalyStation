@@ -605,12 +605,12 @@ public partial class MapRenderer
             return;
         foreach (StaticRecord record in here.ToArray())
         {
-            if (record != closet && record.Placed.Kind is PlacedKind.Item or PlacedKind.Resting && record.Instances.Count > 0)
+            if (record != closet && record.Placed.Kind is PlacedKind.Item or PlacedKind.Resting && (record.Instances.Count > 0 || _standing.ContainsKey(record)))
                 BuildInstances(record);
         }
     }
 
-    // An item its model draws (PropKinds.ItemHasModel) lies where its picture would, and on the bed under it: a bedsheet is a few centimetres thick.
+    // An item its model draws (PropKinds.ItemHasModel) lies where its picture would, and on a bed's top.
     private Vector3 ItemModelOrigin(StaticRecord record, Vector3 center)
     {
         Placed p = record.Placed;

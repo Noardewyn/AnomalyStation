@@ -73,8 +73,9 @@ public partial class GameScene
         if (!WillTranslate(words) || await Translated(words) is not string translated)
             return;
         var (plain, spans, links) = ChatTranslation.Compose(entry.Plain, entry.Spans, entry.Links, start, length, translated);
+        entry.Highlight = Highlighter.Match(plain, entry.Html, quiet: true); // chat.md 7.3: the new text's highlights (its sound played with the original)
         _chatLog.Retext(entry, plain, spans, links);
-        _chat.Retext(feedLine, plain, links, spans);
+        _chat.Retext(feedLine, plain, links, spans, entry.Highlight);
     }
 
     // the text over another speaker's head waits for its translation (a fraction of a second) and shows it alone

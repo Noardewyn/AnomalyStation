@@ -556,4 +556,17 @@ default /turf/open/space/basic | /area/space
         Assert.False(FloorLayers.TryLift(Gp, 3.3f, "/obj/effect/decal/cleanable/blood/hitsplatter", out _)); // ABOVE_WINDOW_LAYER
         Assert.False(FloorLayers.TryLift(Gp, FloorLayers.LowObj, "/obj/structure/bed", out _), "a plain thing of that layer still stands");
     }
+
+    [Fact]
+    public void ACobwebHangsUnderTheCeilingOfATallRoom()
+    {
+        var web = new PlanEntity(1, "/obj/effect/decal/cleanable/cobweb", 5, 5, 1, 2, TableRef.Public(1), 0, 0, LightState.None, "cobweb1", Plane: Gp, Layer: 3.2f);
+        var low = new PlanProbe { IsWall = (_, _, _) => false, OverOpenSpace = (_, _, z) => false };
+        var tall = new PlanProbe { IsWall = (_, _, _) => false, OverOpenSpace = (_, _, z) => z == 2 };
+        Assert.True(ChunkPlanner.TryPlace(web, low, out Placed inLow));
+        Assert.True(ChunkPlanner.TryPlace(web, tall, out Placed inTall));
+        Assert.Equal(0f, inLow.Height);
+        Assert.Equal(TileSpace.LevelHeight, inTall.Height);
+        Assert.Equal(PlacedKind.Billboard, inTall.Kind);
+    }
 }

@@ -407,6 +407,8 @@ public static class Program
     {
         "arrival/arrival_box.dmm", "cargo/cargo_box.dmm", "emergency/emergency_meta.dmm", "ferry/ferry_fancy.dmm",
         "emergency/emergency_backup.dmm", "mining/mining_delta.dmm", "mining/mining_common_meta.dmm", "labour/labour_delta.dmm", "escape_pod/escape_pod_default.dmm",
+        // the pods the station traits swap in at the round's start (SMALLER_PODS, BIGGER_PODS; stationary_port.dm's escape pod dock)
+        "escape_pod/escape_pod_cramped.dmm", "escape_pod/escape_pod_luxury.dmm", "escape_pod/escape_pod_large.dmm",
         "aux_base/aux_base_default.dmm",
         // Syndicate N1b (D316): the nuclear operatives' infiltrator (its leader loads it at the round's start) and the syndicate base's
         // assault pod (its dock's roundstart_template)

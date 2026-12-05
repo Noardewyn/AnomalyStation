@@ -249,11 +249,30 @@ public partial class MapRenderer
         }
     }
 
+    /// <summary>Where the model of the static thing <paramref name="entityId"/> shows the one inside it (its <see cref="AttachPoints.Occupant"/> point, the
+    /// cryo cell's patient's feet) in the world; false when it has no model or the model no such point.</summary>
+    public bool TryOccupantPoint(long entityId, out Vector3 feet)
+    {
+        feet = default;
+        if (_models == null || !_records.TryGetValue(entityId, out StaticRecord record) || record.Model == null)
+            return false;
+        foreach (AttachPoint p in _models.AttachPointsOf(record.Model))
+        {
+            if (p.Name != AttachPoints.Occupant)
+                continue;
+            Vector3 origin = record.ModelOrigin + record.CarryOffset;
+            System.Numerics.Vector3 at = AttachPoints.Placed(p, new System.Numerics.Vector3(origin.X, origin.Y, origin.Z), record.ModelYaw).Position;
+            feet = new Vector3(at.X, at.Y, at.Z);
+            return true;
+        }
+        return false;
+    }
+
     // A thing's attach points in the world: its model's own (the catalog's, its file's Attach_* nodes) where the model stands, else the faces and top of its
     // bounds.
     private AttachPoint[] AttachPointsOf(StaticRecord record)
     {
-        if (record.Model != null && _models.AttachPointsOf(record.Model) is { Length: > 0 } own)
+        if (record.Model != null && _models.AttachPointsOf(record.Model).Where(p => p.Name is not (AttachPoints.Occupant or AttachPoints.Overlay)).ToArray() is { Length: > 0 } own)
         {
             var origin = new System.Numerics.Vector3(record.ModelOrigin.X, record.ModelOrigin.Y, record.ModelOrigin.Z);
             return own.Select(p => AttachPoints.Placed(p, origin, record.ModelYaw)).ToArray();

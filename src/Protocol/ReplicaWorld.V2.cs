@@ -582,6 +582,8 @@ public sealed partial class ReplicaWorld
 
         public bool LadderAt(int x, int y, int z) { (x, y) = At(x, y, z); return _world.LadderAt(x, y, z); }
 
+        public bool DoorAt(int x, int y, int z) { (x, y) = At(x, y, z); return _world.DoorAt(x, y, z); }
+
         public (int Dx, int Dy) TramCarry(int x, int y, int z) => _frameTick == long.MinValue ? (0, 0) : _world.TramCarry(x, y, z, _frameTick);
 
         public (float Dx, float Dy) TramDrawShift(int x, int y, int z, float phase)

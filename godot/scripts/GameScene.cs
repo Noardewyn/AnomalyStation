@@ -123,6 +123,7 @@ public partial class GameScene : Node3D
     private Tween _cameraHintTween;
     private OptionsPanel _optionsPanel;
     private EscMenu _escMenu; // D282
+    private GuidebookWindow _guidebook; // docs/ai/specs/guidebook.md: opened from the Esc menu
     private int _escapeSerial = -1;
     private Label _cursorHint; // D282: cursor mode is told on the screen
     private Crosshair _crosshair;
@@ -410,6 +411,8 @@ public partial class GameScene : Node3D
         ui.AddChild(_optionsPanel);
         _optionsPanel.Bind(_options, new WindowChrome(_optionsPanel, "settings", _options, SaveOptions));
         _optionsPanel.Changed += OnOptionsChanged;
+        _optionsPanel.PlayerInfo = () => _feed?.PlayerInfo; // chat.md 7.3: the character filter's names and the automatic entry's words
+        _optionsPanel.HighlightsApplied += RehighlightChat;
         InterfaceThemes.Current = _options.Theme; // DV740: the saved theme, for every surface that follows it
         ApplyDevUiScale();
         BuildInteractionUi(ui, textures);
@@ -428,11 +431,15 @@ public partial class GameScene : Node3D
         AddChild(layer);
         _optionsPanel.Reparent(layer); // the Settings window opens over the lobby and the tgui windows, under the menu
         _console.Reparent(layer); // the owner (2026-11-02): the dev console over every window, the chat too
+        _guidebook = new GuidebookWindow(); // over the game and Settings, under the Esc menu
+        layer.AddChild(_guidebook);
+        _guidebook.Bind(_options, new WindowChrome(_guidebook, "guidebook", _options, SaveOptions), () => _optionsPanel.DescribedSettings());
         _escMenu = new EscMenu();
         layer.AddChild(_escMenu);
         _escMenu.Build((path, loop) => _sound?.Library?.Get(path, loop));
         _escMenu.Act = (action, parameters) => _session?.UiAct(Limits.EscapeMenuUiWindow, action, parameters);
         _escMenu.Settings = () => _optionsPanel.Visible = true;
+        _escMenu.Guidebook = () => _guidebook.Open();
         _escMenu.QuitText = App.Instance.Playing ? "Back to the editor" : null;
         _escMenu.Quit = () =>
         {
@@ -471,7 +478,9 @@ public partial class GameScene : Node3D
     }
 
     /// <summary>D282: a panel over the game holds the keys and the pointer (the menu, the options, the dev console).</summary>
-    private bool PanelsOpen => _escMenu.IsOpen || _optionsPanel.IsOpen || _console.IsOpen;
+    private bool PanelsOpen => _escMenu.IsOpen || _optionsPanel.IsOpen || _console.IsOpen || GuidebookOpen;
+
+    private bool GuidebookOpen => _guidebook?.IsOpen == true;
 
     // D282: the one place the pointer is freed and captured (MouseOwner); a scripted run leaves the mouse alone.
     private void SyncMouse()
@@ -479,7 +488,7 @@ public partial class GameScene : Node3D
         if (App.Instance.Args.Automated || DisplayServer.GetName() == "headless" || !GetWindow().HasFocus())
             return;
         // the map editor: the pointer is free but while the right mouse button turns the view
-        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PanelsOpen || DevMenuHasMouse || _pileOpen)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
+        Input.MouseModeEnum want = (EditorOn ? !_editorLooking : _mouse.Free(PanelsOpen || DevMenuHasMouse || _things.IsOpen)) ? Input.MouseModeEnum.Visible : Input.MouseModeEnum.Captured;
         if (Input.MouseMode != want)
             Input.MouseMode = want;
     }
@@ -886,7 +895,7 @@ public partial class GameScene : Node3D
             _tguiHost.Opacity = _options.WindowOpacity;
         if (_chatWindow != null)
         {
-            _chatWindow.Opacity = _options.WindowOpacity;
+            _chatWindow.Opacity = _options.ChatOpacity; // chat.md 7.1: the chat's own opacity, apart from the tgui windows'
             _chatWindow.CursorMode = _mouse.CursorMode;
             _chatWindow.Docked = InLobby ? null : _hudLayer.ChatDock; // slice 4A: the left column of the Tab inventory
         }
@@ -896,6 +905,7 @@ public partial class GameScene : Node3D
         UpdateMic();
         UpdateTextToSpeech();
         _chatWindow?.Update(chatScale);
+        UpdateMiniChat(chatScale);
         UpdateEmoteWheel(now);
         // Protocol version 19: the tooltip under the pointer, while the pointer is free (cursor mode hovers the HUD).
         _tooltipView?.Show(HudTooltip(_feed.Replica?.Tooltip), GetViewport().GetMousePosition(), GetViewport().GetVisibleRect().Size, windowScale, _mouse.CursorMode || WindowsOpen);
@@ -1035,8 +1045,8 @@ public partial class GameScene : Node3D
                 ToggleEscMenu();
             return;
         }
-        if (_escMenu.IsOpen)
-            return; // the game behind the menu gets no keys
+        if (_escMenu.IsOpen || GuidebookOpen)
+            return; // the game behind the menu or the guidebook gets no keys
         if (key.PhysicalKeycode is Key.Enter or Key.KpEnter && !_console.IsOpen && _tguiHost?.Typing != true && _tguiWindows?.Enter() == true)
             return; // version 16: Enter submits the top input modal
         if (key.PhysicalKeycode is Key.Up or Key.Down && !_console.IsOpen && _tguiWindows?.Arrow(key.PhysicalKeycode == Key.Up ? -1 : 1) == true)
@@ -1263,6 +1273,7 @@ public partial class GameScene : Node3D
         _crosshair.SetScale(_options.CrosshairScalePercent / 100f);
         _session.Options.HeadBob = _options.HeadBob;
         ApplyPlayAudio();
+        ForgetHighlighter(); // chat.md 7.3: new lines take the new highlight settings
         SaveOptions();
     }
 
@@ -1645,7 +1656,10 @@ public partial class GameScene : Node3D
         string styled = HtmlText.ToPlain(text.Html, links, spans);
         // D184: tg's boxed message (a scan) whole in its box, as is the dev command analyze's reply
         ChatBox? box = where == TextDestination.Analyzer ? ChatBox.Plain : ChatBox.Of(text.Html, text.Type);
-        ChatFeed.Line feedLine = _chat.Add(styled, App.NowSeconds, links, spans, box);
+        ChatHighlight highlight = HighlightNew(styled, text.Html, quiet: entry == null); // chat.md 7.3
+        if (entry != null)
+            entry.Highlight = highlight;
+        ChatFeed.Line feedLine = _chat.Add(styled, App.NowSeconds, links, spans, box, highlight);
         TranslateChat(entry, feedLine); // D319
         PingOoc(entry);
         _lastServerText = ServerTextLog.OneLine(plain);

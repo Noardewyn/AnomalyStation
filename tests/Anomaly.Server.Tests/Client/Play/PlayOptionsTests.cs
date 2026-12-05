@@ -309,12 +309,56 @@ public class PlayOptionsTests
     [Fact]
     public void TheWindowOpacityIsHalfByDefaultAndSaved()
     {
-        // the owner (2026-10-29): the windows' and the chat's backgrounds, 50 % by default
+        // the tgui windows' backgrounds, 50 % by default
         var options = new PlayOptions();
         Assert.Equal(0.5f, options.WindowOpacity);
         options.WindowOpacityPercent = 80;
         Assert.Equal(80, PlayOptions.Parse(options.ToText(), null).WindowOpacityPercent);
         Assert.False(options.TrySet("window_opacity", "5", out _));
+    }
+
+    [Fact]
+    public void TheChatOpacityIsItsOwnAndSaved()
+    {
+        // chat.md 7.1: 0 to 100 %, apart from the windows'
+        var options = new PlayOptions();
+        Assert.Equal(50, options.ChatOpacityPercent); // the windows' default
+        Assert.Equal(0.5f, options.ChatOpacity);
+        options.WindowOpacityPercent = 80;
+        options.ChatOpacityPercent = 0;
+        PlayOptions read = PlayOptions.Parse(options.ToText(), null);
+        Assert.Equal(0, read.ChatOpacityPercent);
+        Assert.Equal(0f, read.ChatOpacity); // 0 is no backing, not the windows' least 10 %
+        Assert.Equal(80, read.WindowOpacityPercent);
+        Assert.True(options.TrySet("chat_opacity", "100", out _));
+        Assert.Equal(1f, options.ChatOpacity);
+        Assert.False(options.TrySet("chat_opacity", "101", out _));
+        Assert.False(options.TrySet("chat_opacity", "-5", out _));
+        Assert.Equal(100, options.ChatOpacityPercent);
+    }
+
+    [Fact]
+    public void AFileWithoutAChatOpacityTakesItsWindowOpacity()
+    {
+        // chat.md 7.1: nobody's chat changes until its own slider is moved
+        var errors = new List<string>();
+        PlayOptions read = PlayOptions.Parse("window_opacity=30\n", errors);
+        Assert.Empty(errors);
+        Assert.Equal(30, read.ChatOpacityPercent);
+        Assert.Equal(30, read.WindowOpacityPercent);
+        // in either order of the lines, a chat_opacity line wins
+        Assert.Equal(70, PlayOptions.Parse("chat_opacity=70\nwindow_opacity=30\n", null).ChatOpacityPercent);
+        Assert.Equal(0, PlayOptions.Parse("window_opacity=30\nchat_opacity=0\n", null).ChatOpacityPercent);
+        // a bad chat_opacity line is reported and the file's window_opacity is taken
+        PlayOptions bad = PlayOptions.Parse("window_opacity=40\nchat_opacity=150\n", errors);
+        Assert.Single(errors);
+        Assert.Equal(40, bad.ChatOpacityPercent);
+        // neither line: the windows' default
+        Assert.Equal(50, PlayOptions.Parse("ui_scale=100\n", null).ChatOpacityPercent);
+        // once read, the windows' slider no longer moves the chat
+        read.WindowOpacityPercent = 90;
+        Assert.Equal(30, read.ChatOpacityPercent);
+        Assert.Equal(30, PlayOptions.Parse(read.ToText(), null).ChatOpacityPercent);
     }
 
     [Fact]

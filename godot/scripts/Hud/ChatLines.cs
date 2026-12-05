@@ -115,8 +115,17 @@ public partial class ChatLines : Control
                     DrawRect(new Rect2(frame.Position, new Vector2(thick, frame.Size.Y)), border);
                 }
             }
+            if (line.Highlight != 0)
+            {
+                // chat.md 7.3: tg's ChatMessage--highlighted, a faint background of the colour and a bar of it at the left
+                var block = new Rect2(ChatPlace.LinesLeft(kc) - 6f * kc, top - padY, inkWidth + 2 * padX + 8f * kc, height + 2 * padY);
+                DrawRect(block, ToColor(ChatHighlighter.WholeBack(line.Highlight), line.Alpha));
+                DrawRect(new Rect2(block.Position, new Vector2(Math.Max(2f, 2f * kc), block.Size.Y)), ToColor(line.Highlight | 0xFF, line.Alpha));
+            }
             foreach (Run run in runs)
             {
+                if (ChatHighlighter.IsMarkBack(run.Style.Bg)) // chat.md 7.3: a highlighted word's faint background (an announcement's box draws its own)
+                    DrawRect(new Rect2(origin + run.At, new Vector2(FaceOf(font, run.Style).GetStringSize(run.Text.TrimEnd(), HorizontalAlignment.Left, -1, SizeOf(chatSize, run.Style)).X, lineHeight * Math.Max(1f, run.Style.Scale))), ToColor(run.Style.Bg, line.Alpha));
                 Vector2 at = origin + new Vector2(run.At.X, run.Baseline);
                 Font face = FaceOf(font, run.Style);
                 Color colour = ToColor(run.Style.Rgba, line.Alpha); // M9: tg's chat colours (Shared/Play/ChatStyles)

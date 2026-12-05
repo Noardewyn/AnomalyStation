@@ -109,6 +109,15 @@ public sealed partial class ReplicaWorld
         return _ladders.Contains((x, y, z));
     }
 
+    /// <summary>DV915: whether an airlock or a windoor stands on the tile, as the server's <c>LocomotionSeam.DoorAt</c> (asked only for a pressed tile).</summary>
+    public bool DoorAt(int x, int y, int z)
+    {
+        foreach (ReplicaEntity e in Entities)
+            if (e.State.X == x && e.State.Y == y && e.State.Z == z && (IsOrUnder(e.TypePath, "/obj/machinery/door/airlock") || IsOrUnder(e.TypePath, "/obj/machinery/door/window")))
+                return true;
+        return false;
+    }
+
     private static bool IsOrUnder(string path, string root)
         => path != null && path.StartsWith(root, StringComparison.Ordinal) && (path.Length == root.Length || path[root.Length] == '/');
 

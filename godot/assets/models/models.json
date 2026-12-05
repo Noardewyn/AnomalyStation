@@ -235,6 +235,7 @@
     },
     {
       "id": "box_cardboard",
+      "scale": 0.658,
       "icons": [ "icons/obj/storage/closet.dmi" ],
       "states": [ "cardboard", "agentbox", "cardboard_roroco" ],
       "rule": "closet",
@@ -1534,8 +1535,8 @@
       }
     },
     {
-      // D325: tg's stairs (stairs.dm, stairs.dmi: the merged -l, -m, -r sprites and the wood, stone and material ones; not the frames) as one steel
-      // flight that rises a level over its tile in its dir (tools/models/make_stairs.py); what stands on the tile is lifted along it (DV370).
+      // D325: tg's stairs (stairs.dm, stairs.dmi: the merged -l, -m, -r sprites and the wood, stone and material ones; not the frames) as one
+      // flight textured from tg's stairs sheet that rises a level over its tile in its dir; what stands on the tile is lifted along it (DV370).
       "id": "stairs",
       "icons": [ "icons/obj/stairs.dmi" ],
       "states": [ "stairs", "stairs-l", "stairs-m", "stairs-r", "stairs_wood", "stairs_stone", "stairs_material" ],
@@ -1940,6 +1941,105 @@
       }
     },
     {
+      // stove.dm and stove_component.dm: the burners' flame (stove_on_flame, its frames played on the first flame mesh) and the green lamp
+      // (stove_on_overlay) while they are on
+      "id": "stove",
+      "dir": {"awayFromWall": true},
+      "icons": ["icons/obj/machines/kitchen_stove.dmi"],
+      "states": ["stove"],
+      "rule": "single",
+      "texture": "model",
+      "overlayFrames": true,
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "model": {"file": "machines/required_models/freestanding_stove.glb", "node": "Enamel cabinet"},
+        "Cooktop": {"file": "machines/required_models/freestanding_stove.glb", "node": "Cooktop"},
+        "Recessed plinth": {"file": "machines/required_models/freestanding_stove.glb", "node": "Recessed plinth"},
+        "Burner 1": {"file": "machines/required_models/freestanding_stove.glb", "node": "Burner 1"},
+        "Burner 2": {"file": "machines/required_models/freestanding_stove.glb", "node": "Burner 2"},
+        "Burner 3": {"file": "machines/required_models/freestanding_stove.glb", "node": "Burner 3"},
+        "Burner 4": {"file": "machines/required_models/freestanding_stove.glb", "node": "Burner 4"},
+        "Left seam0": {"file": "machines/required_models/freestanding_stove.glb", "node": "Left seam0"},
+        "Left seam1": {"file": "machines/required_models/freestanding_stove.glb", "node": "Left seam1"},
+        "Left seam2": {"file": "machines/required_models/freestanding_stove.glb", "node": "Left seam2"},
+        "Left seam3": {"file": "machines/required_models/freestanding_stove.glb", "node": "Left seam3"},
+        "Left seam4": {"file": "machines/required_models/freestanding_stove.glb", "node": "Left seam4"},
+        "Left seam5": {"file": "machines/required_models/freestanding_stove.glb", "node": "Left seam5"},
+        "Right seam0": {"file": "machines/required_models/freestanding_stove.glb", "node": "Right seam0"},
+        "Right seam1": {"file": "machines/required_models/freestanding_stove.glb", "node": "Right seam1"},
+        "Right seam2": {"file": "machines/required_models/freestanding_stove.glb", "node": "Right seam2"},
+        "Right seam3": {"file": "machines/required_models/freestanding_stove.glb", "node": "Right seam3"},
+        "Right seam4": {"file": "machines/required_models/freestanding_stove.glb", "node": "Right seam4"},
+        "Right seam5": {"file": "machines/required_models/freestanding_stove.glb", "node": "Right seam5"},
+        "Rear service seam0": {"file": "machines/required_models/freestanding_stove.glb", "node": "Rear service seam0"},
+        "Rear service seam1": {"file": "machines/required_models/freestanding_stove.glb", "node": "Rear service seam1"},
+        "Rear service seam2": {"file": "machines/required_models/freestanding_stove.glb", "node": "Rear service seam2"},
+        "Rear service seam3": {"file": "machines/required_models/freestanding_stove.glb", "node": "Rear service seam3"},
+        "Rear service seam4": {"file": "machines/required_models/freestanding_stove.glb", "node": "Rear service seam4"},
+        "Rear service seam5": {"file": "machines/required_models/freestanding_stove.glb", "node": "Rear service seam5"},
+        "Flame frame 1": {"file": "machines/required_models/freestanding_stove.glb", "node": "Flame frame 1", "overlays": ["stove_on_flame"]},
+        "Ready lamp": {"file": "machines/required_models/freestanding_stove.glb", "node": "Ready lamp", "overlays": ["stove_on_overlay"]}
+      }
+    },
+    {
+      // coffeemaker.dm: the pot by its overlay (empty, full, bluespace; none when taken out) and the cartridge (coffeemaker_cartidge, tg's spelling);
+      // the cups and extras are the impressa's alone
+      "id": "coffeemaker",
+      "dir": {"awayFromWall": true},
+      "icons": ["icons/obj/machines/coffeemaker.dmi"],
+      "states": ["coffeemaker_nopot_nocart"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "model": {"file": "machines/required_models/standard_coffeemaker.glb", "node": "Housing with open pot bay"},
+        "Left service panel seams": {"file": "machines/required_models/standard_coffeemaker.glb", "node": "Left service panel seams"},
+        "Right service panel seams": {"file": "machines/required_models/standard_coffeemaker.glb", "node": "Right service panel seams"},
+        "Rear service panel seams": {"file": "machines/required_models/standard_coffeemaker.glb", "node": "Rear service panel seams"},
+        "Removable glass carafe": {"file": "machines/required_models/standard_coffeemaker.glb", "node": "Removable glass carafe", "overlays": ["coffeemaker_pot_empty", "coffeemaker_pot_full", "coffeemaker_pot_bluespace"]},
+        "Carafe lid": {"file": "machines/required_models/standard_coffeemaker.glb", "node": "Carafe lid", "overlays": ["coffeemaker_pot_empty", "coffeemaker_pot_full", "coffeemaker_pot_bluespace"]},
+        "Carafe front grip": {"file": "machines/required_models/standard_coffeemaker.glb", "node": "Carafe front grip", "overlays": ["coffeemaker_pot_empty", "coffeemaker_pot_full", "coffeemaker_pot_bluespace"]},
+        "Brewed coffee": {"file": "machines/required_models/standard_coffeemaker.glb", "node": "Brewed coffee", "overlays": ["coffeemaker_pot_full"]},
+        "Bluespace reservoir": {"file": "machines/required_models/standard_coffeemaker.glb", "node": "Bluespace reservoir", "overlays": ["coffeemaker_pot_bluespace"]},
+        "Removable cartridge": {"file": "machines/required_models/standard_coffeemaker.glb", "node": "Removable cartridge", "overlays": ["coffeemaker_cartidge"]}
+      }
+    },
+    {
+      // griddle.dm /obj/machinery/griddle/stand: griddlestand_off and _on, with the front_bar overlay always
+      "id": "griddle_stand",
+      "dir": {"awayFromWall": true},
+      "icons": ["icons/obj/machines/kitchen.dmi"],
+      "states": ["griddlestand_off", "griddlestand_on"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "model": {"file": "machines/service_wave/griddle_stand.glb", "node": "Griddle stand"}
+      }
+    },
+    {
+      // food_cart.dm /obj/effect/food_cart_stand: the 96 x 96 tent stands on the food cart's west tile of the unpacked row and covers that row's
+      // three tiles, so its middle is one tile east
+      "id": "food_cart_stand",
+      "rotate": false,
+      "icons": ["icons/obj/fluff/3x3.dmi"],
+      "states": ["stand"],
+      "rule": "single",
+      "texture": "model",
+      "offset": [2.0, 0, 0],
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "model": {"file": "structures/required_models/food_cart_stand.glb", "node": "Three-bay canopy and posts"},
+        "Woven front valance": {"file": "structures/required_models/food_cart_stand.glb", "node": "Woven front valance"},
+        "Woven front valance.001": {"file": "structures/required_models/food_cart_stand.glb", "node": "Woven front valance.001"},
+        "Woven front valance.002": {"file": "structures/required_models/food_cart_stand.glb", "node": "Woven front valance.002"}
+      }
+    },
+    {
       "id": "jukebox",
       "dir": {"awayFromWall": true},
       "icons": ["icons/obj/machines/music.dmi"],
@@ -2041,7 +2141,7 @@
       "texture": "model",
       "source": { "width": 0.9, "height": 0.95 },
       "fit": { "width": "uniform", "height": "table" },
-      "scale": 1.5,
+      "scale": 1.167,
       "parts": {
         "model": "furniture/chair_family/bar_stool.glb"
       }
@@ -3705,8 +3805,27 @@
         "model": "machines/microwave/microwave_engineering_service.glb"
       }
     },
-    // tg's reagent grinder (the blender) draws its sprite for now: its models (machines/reagent_grinder/*.glb: beaker_ready, beaker_off,
-    // empty_ready, empty_off, picked by the juicer-beaker and juicer-on overlays) are kept but not used.
+    {
+      // tg's reagent grinder (the blender): its beaker stands in it while the juicer-beaker overlay is there, its green lamp shows with juicer-on
+      // (anchored, panel shut, operational). One file holds every part; the other three files are the same model with some parts left out.
+      "id": "reagent_grinder",
+      "scale": 0.609,
+      "icons": [ "icons/obj/machines/kitchen.dmi" ],
+      "states": [ "juicer" ],
+      "rule": "single",
+      "texture": "model",
+      "source": { "width": 0.9, "height": 0.9 },
+      "fit": { "width": "uniform", "height": 1.2 },
+      "parts": {
+        "model": {"file": "machines/reagent_grinder/reagent_grinder_beaker_ready.glb", "node": "Continuous_Base_Column_And_Hopper"},
+        "Rear upright": {"file": "machines/reagent_grinder/reagent_grinder_beaker_ready.glb", "node": "Rear upright"},
+        "Feed hopper": {"file": "machines/reagent_grinder/reagent_grinder_beaker_ready.glb", "node": "Feed hopper"},
+        "Dispensing head": {"file": "machines/reagent_grinder/reagent_grinder_beaker_ready.glb", "node": "Dispensing head"},
+        "Separate_Hopper_Cap": {"file": "machines/reagent_grinder/reagent_grinder_beaker_ready.glb", "node": "Separate_Hopper_Cap"},
+        "Removable_Open_Beaker": {"file": "machines/reagent_grinder/reagent_grinder_beaker_ready.glb", "node": "Removable_Open_Beaker", "overlays": ["juicer-beaker"]},
+        "Ready_Overlay": {"file": "machines/reagent_grinder/reagent_grinder_beaker_ready.glb", "node": "Ready_Overlay", "overlays": ["juicer-on"]}
+      }
+    },
     {
       // tg's disposal bin.
       "id": "disposal_unit",
@@ -3967,15 +4086,17 @@
       }
     },
     {
-      // tg's hydroponics tray and soil (the plant on it is an overlay drawn as tg's picture).
+      // tg's hydroponics tray and soil. Their faces show tg's composed picture (the soil, the status lights, the gaia blessing); the plant
+      // (seeds.dm get_tray_overlay) stands in the basin as tg's picture (standingOverlays).
       "id": "hydroponics_tray",
       "icons": [ "icons/obj/service/hydroponics/equipment.dmi" ],
       "states": [ "hydrotray3", "hydrotray3-alt" ],
+      "standingOverlays": [ "icons/obj/service/hydroponics/growing" ],
       "rule": "single",
       "dir": { "awayFromWall": true, "keepOnPush": true },
       "texture": "model",
-      "source": { "width": 1.0, "height": 1.0 },
-      "fit": { "width": "tile", "height": 1.1 },
+      "source": { "width": 2.0, "height": 2.0 },
+      "fit": { "width": "tile", "height": 2.0 },
       "parts": {
         "model": "station_props/hydroponics/hydroponics_tray.glb"
       }
@@ -3983,7 +4104,8 @@
     {
       "id": "soil_bed",
       "icons": [ "icons/obj/service/hydroponics/equipment.dmi" ],
-      "states": [ "soil" ],
+      "states": [ "soil", "soil_verm", "soil_gel", "soil_coir", "soil_worm", "rich_soil" ],
+      "standingOverlays": [ "icons/obj/service/hydroponics/growing" ],
       "rule": "single",
       "texture": "model",
       "source": { "width": 1.0, "height": 1.0 },
@@ -11716,6 +11838,7 @@
       "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "tile", "height": 2.0},
       "open": {"states": ["pod-open"], "seconds": 0.75},
+      "attachPoints": [{"name": "occupant", "at": [0.0, 0.33, 0.0], "normal": [0.0, 1.0, 0.0]}],
       "parts": {
         "model": {"file": "machines/medical_wave/cryo_cell.glb", "node": "Cryo_Crown"},
         "Cryo_Equipment_Base": {"file": "machines/medical_wave/cryo_cell.glb", "node": "Cryo_Equipment_Base"},
@@ -12148,7 +12271,8 @@
         "Contents_smartfridge-viro-2_Frame_0": {"file": "machines/medical_wave/smart_fridge.glb", "node": "Contents_smartfridge-viro-2_Frame_0", "overlays": ["smartfridge-viro-2"]},
         "Contents_smartfridge-viro-3_Frame_0": {"file": "machines/medical_wave/smart_fridge.glb", "node": "Contents_smartfridge-viro-3_Frame_0", "overlays": ["smartfridge-viro-3"]},
         "Glass_Door": {"file": "machines/medical_wave/smart_fridge.glb", "node": "Glass_Door", "exceptOverlays": ["smartfridge-glass-broken"]},
-        "Service_Hatch": {"file": "machines/medical_wave/smart_fridge.glb", "node": "Service_Hatch", "pivot": true, "axis": [-1.0, 0.0, 0.0], "degrees": 90.0}
+        "Service_Hatch": {"file": "machines/medical_wave/smart_fridge.glb", "node": "Service_Hatch", "pivot": true, "axis": [-1.0, 0.0, 0.0], "degrees": 90.0},
+        "Smartfridge_Powered_Display": {"file": "machines/medical_wave/smart_fridge.glb", "node": "Smartfridge_Powered_Display", "overlays": ["smartfridge-powered"]}
       }
     },
     {
@@ -12168,7 +12292,9 @@
         "Right_Pixel_Panel": {"file": "machines/medical_wave/dehydrator.glb", "node": "Right_Pixel_Panel"},
         "Dryer_Status_dehydrator-off": {"file": "machines/medical_wave/dehydrator.glb", "node": "Dryer_Status_dehydrator-off", "overlays": ["dehydrator-off"]},
         "Dryer_Status_dehydrator-on": {"file": "machines/medical_wave/dehydrator.glb", "node": "Dryer_Status_dehydrator-on", "overlays": ["dehydrator-on"]},
-        "Glass_Door": {"file": "machines/medical_wave/dehydrator.glb", "node": "Glass_Door", "exceptOverlays": ["dehydrator-glass-broken"]}
+        "Glass_Door": {"file": "machines/medical_wave/dehydrator.glb", "node": "Glass_Door", "exceptOverlays": ["dehydrator-glass-broken"]},
+        "Dehydrator_Contents_1": {"file": "machines/medical_wave/dehydrator.glb", "node": "Dehydrator_Contents_1", "overlays": ["dehydrator-contents-1"]},
+        "Dehydrator_Service_Panel_Open": {"file": "machines/medical_wave/dehydrator.glb", "node": "Dehydrator_Service_Panel_Open", "overlays": ["dehydrator-panel"]}
       }
     },
     {
@@ -13500,12 +13626,16 @@
       }
     },
     {
+      // oven.dm's range with stove_component.dm: the burners' flame (range_on_flame, its frames played on the first flame mesh) and the green
+      // pilot (range_on_overlay) while they are on
       "id": "kitchen_range",
+      "scale": 0.808,
       "dir": {"awayFromWall": true},
       "icons": ["icons/obj/machines/kitchen.dmi"],
       "states": ["range_off", "range_on"],
       "rule": "single",
       "texture": "model",
+      "overlayFrames": true,
       "source": {"width": 2.0, "height": 2.0},
       "fit": {"width": "tile", "height": 2.0},
       "open": {"overlays": ["range_lid_open"], "seconds": 0.53},
@@ -13516,7 +13646,9 @@
         "Heat_Lamp_range_off": {"file": "machines/service_wave/kitchen_range.glb", "node": "Heat_Lamp_range_off", "states": ["range_off"]},
         "Heat_Lamp_range_on": {"file": "machines/service_wave/kitchen_range.glb", "node": "Heat_Lamp_range_on", "states": ["range_on"]},
         "Oven_Door": {"file": "machines/service_wave/kitchen_range.glb", "node": "Oven_Door", "pivot": true, "axis": [1.0, 0.0, 0.0], "degrees": 90.0},
-        "Oven_Tray": {"file": "machines/service_wave/kitchen_range.glb", "node": "Oven_Tray", "pivot": true, "move": [0.0, 0.0, 0.35]}
+        "Oven_Tray": {"file": "machines/service_wave/kitchen_range.glb", "node": "Oven_Tray", "pivot": true, "move": [0.0, 0.0, 0.35]},
+        "Burner_Flame_Frame_1": {"file": "machines/service_wave/kitchen_range.glb", "node": "Burner_Flame_Frame_1", "overlays": ["range_on_flame"]},
+        "Burner_Green_Pilot": {"file": "machines/service_wave/kitchen_range.glb", "node": "Burner_Green_Pilot", "overlays": ["range_on_overlay"]}
       }
     },
     {
@@ -13926,6 +14058,23 @@
       }
     },
     {
+      // laptop.dm: an open laptop, powered (its program's screen overlay) or not; a closed one (laptop-closed) stays tg's picture. An item drawn by
+      // its model (PropKinds.ItemHasModel), on the desk it is mapped on.
+      "id": "civilian_laptop",
+      "icons": ["icons/obj/devices/modular_laptop.dmi"],
+      "states": ["laptop", "laptop-off"],
+      "rule": "single",
+      "texture": "model",
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "model": {"file": "machines/computers_construction/civilian_modular_laptop.glb", "node": "Keyboard base", "live": false},
+        "Display lid": {"file": "machines/computers_construction/civilian_modular_laptop.glb", "node": "Display lid", "live": false},
+        "Lid hinge barrels": {"file": "machines/computers_construction/civilian_modular_laptop.glb", "node": "Lid hinge barrels", "live": false},
+        "Screen menu": {"file": "machines/computers_construction/civilian_modular_laptop.glb", "node": "Screen menu", "live": true, "picture": "appearance"}
+      }
+    },
+    {
       "id": "modular_console",
       "icons": ["icons/obj/machines/modular_console.dmi"],
       "states": ["console", "console-off"],
@@ -13937,6 +14086,26 @@
         "model": {"file": "machines/computers_construction/modular_computer.glb", "node": "Console_Housing", "live": false},
         "Powered_Keyboard": {"file": "machines/computers_construction/modular_computer.glb", "node": "Powered_Keyboard", "live": true, "picture": "appearance"},
         "Program_Screen": {"file": "machines/computers_construction/modular_computer.glb", "node": "Program_Screen", "live": true, "picture": "appearance"}
+      }
+    },
+    {
+      // The wall console tg's pod control, auxiliary base and syndicate drop pod computers share (pod_off, icon_keyboard null): its screen
+      // overlay pod_on (21 frames) or, emagged, emagged_general, its frames played on the first screen mesh. Made from the floor: the offset
+      // takes back half the mount height, so it hangs at the height of the other wall screens, and its back.
+      "id": "pod_control_computer",
+      "icons": ["icons/obj/machines/wallmounts.dmi"],
+      "states": ["pod_off"],
+      "rule": "wall",
+      "texture": "model",
+      "overlayFrames": true,
+      "offset": [0, -0.5, -0.92],
+      "source": {"width": 2.0, "height": 2.0},
+      "fit": {"width": "tile", "height": 2.0},
+      "parts": {
+        "model": {"file": "machines/consoles/pod_control_computer.glb", "node": "Pod control housing", "live": false},
+        "Rear wall mount": {"file": "machines/consoles/pod_control_computer.glb", "node": "Rear wall mount", "live": false},
+        "pod_on_01": {"file": "machines/consoles/pod_control_computer.glb", "node": "pod_on_01", "overlays": ["pod_on"]},
+        "emagged_general_01": {"file": "machines/consoles/pod_control_computer.glb", "node": "emagged_general_01", "overlays": ["emagged_general"]}
       }
     },
     {
@@ -15706,18 +15875,6 @@
       "parts": {
         "model": {"file": "machines/wall_wave/conveyor_switch.glb", "node": "Switch_Mount"},
         "Lever": {"file": "machines/wall_wave/conveyor_switch.glb", "node": "Lever", "pivot": true, "axis": [0.0, 0.0, -1.0], "degrees": 45.0}
-      }
-    },
-    {
-      "id": "bedsheet",
-      "icons": ["icons/obj/bedsheets.dmi"],
-      "states": ["sheetwhite", "sheetgrey", "sheetred", "sheetorange", "sheetyellow", "sheetgreen", "sheetblue", "sheetpurple", "sheetbrown", "sheetblack", "sheetrainbow", "sheetclown", "sheetmime", "sheetchap", "sheetmedical", "sheetrd", "sheetcmo", "sheethos", "sheetce", "sheethop", "sheetcaptain", "sheetian", "sheetNT", "sheetcentcom", "sheetrev", "sheetsyndie", "sheetcult", "sheetwiz", "sheetqm", "sheetUSA", "sheetcosmos", "sheetruntime", "sheetpirate", "sheetgondola"],
-      "rule": "single",
-      "texture": "model",
-      "source": {"width": 2.0, "height": 2.0},
-      "fit": {"width": "tile", "height": 2.0},
-      "parts": {
-        "model": {"file": "station_props/station_equipment/bedsheets.glb", "node": "Folded linen", "picture": "appearance"}
       }
     },
     {

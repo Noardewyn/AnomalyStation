@@ -90,6 +90,6 @@ public partial class datum_reagent_blob : datum_reagent
         // DM: a blob's reagent has no holder, so tg's base proc raises at holder.chem_temp (reagents.dm:140) when the vapour would
         // soak into a mob with reagents; that runtime ends only the base proc, and the strain's damage after this call still lands.
         try { await base.expose_mob(exposed_mob, methods, reac_volume, show_message, touch_protection, Dm.forward(__extra, overmind)); }
-        catch (Exception e) { World.Current.ReportRuntime(e); } // DEVIATION(DV915): DM ends only the failing proc
+        catch (Exception e) { World.Current.ReportRuntime(e); } // DEVIATION(DV928): DM ends only the failing proc
     }
 }

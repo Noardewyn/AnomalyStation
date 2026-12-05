@@ -554,7 +554,7 @@ public partial class obj_item_organ_eyes : obj_item_organ
     /// Animates one eyelid at a time, thanks BYOND and thanks animation chains
     // M9 slice B (the blink emotes): animate_eyelid, blink and animate_eyelids translated; M10x: the eyelid effects they animate.
     // tg: code/modules/surgery/organs/internal/eyes/_eyes.dm:498
-    public virtual object animate_eyelid(obj_effect_abstract_eyelid_effect eyelid = null, mob_living_carbon_human parent = null, float? sync_blinking = null, DmList anim_times = null)
+    public virtual object animate_eyelid(obj_effect_abstract_eyelid_effect eyelid = null, mob_living parent = null, float? sync_blinking = null, DmList anim_times = null)
     {
         sync_blinking ??= TRUE;
         DmList dot = Dm.list();
@@ -634,7 +634,7 @@ public partial class obj_item_organ_eyes : obj_item_organ
     }
 
     // tg: code/modules/surgery/organs/internal/eyes/_eyes.dm:558
-    public virtual void animate_eyelids(mob_living_carbon_human parent = null)
+    public virtual void animate_eyelids(mob_living parent = null)
     {
         bool sync_blinking = Dm.truthy(synchronized_blinking) && (Dm.num(parent.get_organ_loss(ORGAN_SLOT_BRAIN)) < BRAIN_DAMAGE_ASYNC_BLINKING);
         // Randomize order for unsynched animations

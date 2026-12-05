@@ -84,6 +84,21 @@ public class CryoCellTests
     }
 
     [Fact]
+    public void ClosingTheOpenCellTakesTheOneStandingInIt()
+    {
+        var g = Build(8803);
+        g.R.In(() => Waiting.NoSleep(g.Cell.open_machine()));
+        mob_living_carbon_human pat = g.R.Dummy(CellX, CellY);
+        g.R.In(() =>
+        {
+            Waiting.NoSleep(g.Cell.close_machine()); // tg's alt-click and the window's door button
+            Assert.Same(g.Cell, pat.loc);
+            Assert.Equal(1f, g.Cell.on);
+        });
+        g.R.AssertNoRuntimes();
+    }
+
+    [Fact]
     public void ClosingOnAPatientTurnsItOnAndOpeningTurnsItOff()
     {
         var g = Build(8802);

@@ -28165,8 +28165,8 @@ proc	/datum/preference/numeric/multiz_performance	apply_to_client	code/modules/c
 type	/datum/preference/numeric/pixel_size	/datum/preference/numeric	code/modules/client/preferences/pixel_size.dm:2	inert	datum_preference_numeric_pixel_size	0	0
 proc	/datum/preference/numeric/pixel_size	create_default_value	code/modules/client/preferences/pixel_size.dm:11		no	-	proc
 proc	/datum/preference/numeric/pixel_size	apply_to_client	code/modules/client/preferences/pixel_size.dm:14	client,value	no	-	proc
-type	/datum/preference/numeric/max_chat_length	/datum/preference/numeric	code/modules/client/preferences/runechat.dm:22	inert	datum_preference_numeric_max_chat_length	0	0
-proc	/datum/preference/numeric/max_chat_length	create_default_value	code/modules/client/preferences/runechat.dm:29		no	-	proc
+type	/datum/preference/numeric/max_chat_length	/datum/preference/numeric	code/modules/client/preferences/runechat.dm:22	live	datum_preference_numeric_max_chat_length	1	0
+proc	/datum/preference/numeric/max_chat_length	create_default_value	code/modules/client/preferences/runechat.dm:29		yes	full	proc
 type	/datum/preference/numeric/volume	/datum/preference/numeric	code/modules/client/preferences/sounds.dm:2	live	datum_preference_numeric_volume	1	0
 proc	/datum/preference/numeric/volume	create_default_value	code/modules/client/preferences/sounds.dm:6		yes	full	proc
 type	/datum/preference/numeric/volume/sound_ambience_volume	/datum/preference/numeric/volume	code/modules/client/preferences/sounds.dm:11	live	datum_preference_numeric_volume_sound_ambience_volume	1	0
@@ -28249,10 +28249,10 @@ proc	/datum/preference/toggle/random_hardcore	is_accessible	code/modules/client/
 type	/datum/preference/toggle/rds_limit	/datum/preference/toggle	code/modules/client/preferences/rds_limit.dm:2	inert	datum_preference_toggle_rds_limit	0	0
 proc	/datum/preference/toggle/rds_limit	apply_to_human	code/modules/client/preferences/rds_limit.dm:8	target,value,preferences	no	-	proc
 proc	/datum/preference/toggle/rds_limit	is_accessible	code/modules/client/preferences/rds_limit.dm:11	preferences	no	-	proc
-type	/datum/preference/toggle/enable_runechat	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:2	live	datum_preference_toggle_enable_runechat	0	0
-type	/datum/preference/toggle/enable_runechat_non_mobs	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:7	live	datum_preference_toggle_enable_runechat_non_mobs	0	0
-type	/datum/preference/toggle/enable_runechat_ghosts	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:12	live	datum_preference_toggle_enable_runechat_ghosts	0	0
-type	/datum/preference/toggle/see_rc_emotes	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:17	live	datum_preference_toggle_see_rc_emotes	0	0
+type	/datum/preference/toggle/enable_runechat	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:2	live	datum_preference_toggle_enable_runechat	1	0
+type	/datum/preference/toggle/enable_runechat_non_mobs	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:7	live	datum_preference_toggle_enable_runechat_non_mobs	1	0
+type	/datum/preference/toggle/enable_runechat_ghosts	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:12	live	datum_preference_toggle_enable_runechat_ghosts	1	0
+type	/datum/preference/toggle/see_rc_emotes	/datum/preference/toggle	code/modules/client/preferences/runechat.dm:17	live	datum_preference_toggle_see_rc_emotes	1	0
 type	/datum/preference/toggle/widescreen	/datum/preference/toggle	code/modules/client/preferences/screen.dm:2	inert	datum_preference_toggle_widescreen	0	0
 proc	/datum/preference/toggle/widescreen	apply_to_client	code/modules/client/preferences/screen.dm:6	client,value	no	-	proc
 type	/datum/preference/toggle/fullscreen_mode	/datum/preference/toggle	code/modules/client/preferences/screen.dm:10	inert	datum_preference_toggle_fullscreen_mode	0	0
@@ -56339,7 +56339,7 @@ proc	/mob/dead/observer	AltClickOn	code/modules/mob/dead/observer/observer.dm:92
 proc	/mob/dead/observer	AltClickSecondaryOn	code/modules/mob/dead/observer/observer.dm:929	target	stub	not_translated	proc
 proc	/mob/dead/observer	CtrlShiftClickOn	code/modules/mob/dead/observer/observer.dm:933	target	stub	not_translated	proc
 proc	/mob/dead/observer	examine	code/modules/mob/dead/observer/observer.dm:939	user	yes	full	proc
-proc	/mob/dead/observer	examine_more	code/modules/mob/dead/observer/observer.dm:944	user	stub	not_translated	proc
+proc	/mob/dead/observer	examine_more	code/modules/mob/dead/observer/observer.dm:944	user	yes	full	proc
 proc	/mob/dead/observer	set_invisibility	code/modules/mob/dead/observer/observer.dm:951	value	yes	full	proc root
 proc	/mob/dead/observer	Process_Spacemove	code/modules/mob/dead/observer/observer.dm:957	movement_dir,continuous_move	yes	full	proc
 proc	/mob/dead/observer	open_spawners_menu	code/modules/mob/dead/observer/observer.dm:967		yes	full	proc root
@@ -56881,7 +56881,7 @@ proc	/obj/item/clothing	bristle	code/modules/clothing/clothing.dm:639	L	yes	full
 proc	/obj/item/clothing	apply_fantasy_bonuses	code/modules/clothing/clothing.dm:647	bonus	yes	full	proc
 proc	/obj/item/clothing	remove_fantasy_bonuses	code/modules/clothing/clothing.dm:651	bonus	yes	full	proc
 proc	/obj/item/clothing	get_blood_overlay	code/modules/clothing/clothing.dm:656	blood_state,bodyshape	yes	full	proc root
-proc	/obj/item/clothing	get_general_color	code/modules/mob/living/carbon/human/human_update_icons.dm:507	base_icon	no	-	proc
+proc	/obj/item/clothing	get_general_color	code/modules/mob/living/carbon/human/human_update_icons.dm:507	base_icon	yes	full	proc
 type	/obj/item/clothing/gloves	/obj/item/clothing	code/modules/clothing/gloves/_gloves.dm:2	live	obj_item_clothing_gloves	1	1
 proc	/obj/item/clothing/gloves	apply_fantasy_bonuses	code/modules/clothing/gloves/_gloves.dm:30	bonus	yes	full	proc
 proc	/obj/item/clothing/gloves	remove_fantasy_bonuses	code/modules/clothing/gloves/_gloves.dm:34	bonus	yes	full	proc
@@ -57810,7 +57810,7 @@ proc	/obj/item/clothing/shoes	fastening_verb	code/modules/clothing/shoes/_shoes.
 proc	/obj/item/clothing/shoes	attach_clothing_traits	code/modules/clothing/shoes/_shoes.dm:350	traits	yes	full	proc
 proc	/obj/item/clothing/shoes	worn_overlays	code/modules/clothing/shoes/_shoes.dm:356	standing,isinhands,icon_file,bodyshape	yes	full	proc
 proc	/obj/item/clothing/shoes	oh_what_a_neat_hat	code/modules/clothing/shoes/_shoes.dm:368	user,up_or_down	yes	full	proc root
-proc	/obj/item/clothing/shoes	get_general_color	code/modules/mob/living/carbon/human/human_update_icons.dm:529	base_icon	no	-	proc
+proc	/obj/item/clothing/shoes	get_general_color	code/modules/mob/living/carbon/human/human_update_icons.dm:529	base_icon	yes	full	proc
 type	/obj/item/clothing/shoes/clown_shoes	/obj/item/clothing/shoes	code/modules/clothing/shoes/clown.dm:2	live	obj_item_clothing_shoes_clown_shoes	1	0
 proc	/obj/item/clothing/shoes/clown_shoes	add_stealing_item_objective	code/game/gamemodes/objective_items.dm:206		yes	full	proc
 proc	/obj/item/clothing/shoes/clown_shoes	Initialize	code/modules/clothing/shoes/clown.dm:12	mapload	yes	full	proc

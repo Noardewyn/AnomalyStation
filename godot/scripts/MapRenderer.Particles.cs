@@ -25,6 +25,12 @@ public partial class MapRenderer
     private readonly List<long> _particleGone = new();
     private Node3D _particleRoot;
     private bool _particleCellsFound;
+    private int _particleLevel, _particleHideAbove; // SetSight's: 0 shows every level
+
+    // D325 (SetSight): a level outside the own stack is another world, and the levels over the third-person view's own are not drawn; their
+    // particles neither (a space ruin's steam on the level stacked over the station rose over its roof).
+    private bool ParticlesShown(int z)
+        => _particleLevel == 0 || _replica.SameStack(z, _particleLevel) && (_particleHideAbove == 0 || z <= _particleHideAbove);
 
     /// <summary>The particle emitters the map renderer keeps now, the things' and the turfs' (a test's count).</summary>
     public int ParticleGroupCount => _propParticles.Count + _turfParticles.Count;
@@ -39,12 +45,18 @@ public partial class MapRenderer
             FindParticleCells();
         foreach (StaticRecord record in _records.Values)
         {
+            if (!ParticlesShown(record.Cell.Item3))
+            {
+                if (_propParticles.TryGetValue(record.Entity.Id, out ParticleGroup hidden))
+                    hidden.RetireAll();
+                continue;
+            }
             IReadOnlyList<ParticleSource> sources = _particleSources.Find(_tables, record.Entity.State.Appearance);
             if (sources.Count == 0 && !_propParticles.ContainsKey(record.Entity.Id))
                 continue;
             if (!_propParticles.TryGetValue(record.Entity.Id, out ParticleGroup group))
                 _propParticles[record.Entity.Id] = group = new ParticleGroup();
-            group.Sync(_particleRoot, sources, PropMiddle(record), _textures, record.Entity.Id);
+            group.Sync(_particleRoot, sources, PropMiddle(record), _textures, record.Entity.Id, CeilingOver);
         }
         _particleGone.Clear();
         foreach ((long id, ParticleGroup group) in _propParticles)
@@ -62,14 +74,37 @@ public partial class MapRenderer
 
         foreach ((int x, int y, int z) cell in _particleCells)
         {
+            if (!ParticlesShown(cell.z))
+            {
+                if (_turfParticles.TryGetValue(cell, out ParticleGroup hidden))
+                    hidden.RetireAll();
+                continue;
+            }
             IReadOnlyList<ParticleSource> sources = _particleSources.Find(_tables, _replica.TurfAppearance(cell.x, cell.y, cell.z));
             if (!_turfParticles.TryGetValue(cell, out ParticleGroup group))
                 _turfParticles[cell] = group = new ParticleGroup();
             var floor = new Vector3(TileSpace.WorldX(cell.x), TileSpace.WorldY(cell.z) + TurfParticleLift, TileSpace.WorldZ(cell.y));
-            group.Sync(_particleRoot, sources, floor, _textures, -(((long)cell.z << 40) | ((long)cell.y << 20) | (long)cell.x));
+            group.Sync(_particleRoot, sources, floor, _textures, -(((long)cell.z << 40) | ((long)cell.y << 20) | (long)cell.x), CeilingOver);
         }
         foreach (var cell in _turfParticles.Keys.Where(c => !_particleCells.Contains(c) && !_turfParticles[c].Live).ToList())
             _turfParticles.Remove(cell);
+    }
+
+    /// <summary>
+    /// The height particles rising from a world point stop at: the first sealed ceiling or floor of a linked level above (a room open
+    /// through several levels lets them climb), or infinity where nothing covers the point.
+    /// </summary>
+    public float CeilingOver(Vector3 at)
+    {
+        int x = Mathf.FloorToInt(at.X / TileSpace.TileSize) + 1, y = Mathf.FloorToInt(-at.Z / TileSpace.TileSize) + 1;
+        for (int z = 1 + Mathf.FloorToInt(at.Y / TileSpace.LevelHeight); _replica != null && InMap(x, y, z); z++)
+        {
+            if (_replica.CeilingAt(x, y, z).Sealed || Roofed(x, y, z))
+                return TileSpace.WorldY(z) + WorldScale.WallHeight;
+            if (z >= _levels || !_replica.IsLinkedBelow(z + 1))
+                break; // nothing above: open to the sky
+        }
+        return float.PositiveInfinity;
     }
 
     private Node3D AddParticleRoot()

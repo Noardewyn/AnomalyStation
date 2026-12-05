@@ -73,6 +73,54 @@ public class MiningShuttleMetaTests : IClassFixture<MetaWorldFixture>
         }
     }
 
+    // the pods the smaller and bigger pods station traits swap in at the docks (port_types.dm:16-20) are mounted templates
+    [MetaFact]
+    public void The_station_traits_escape_pods_are_mounted()
+    {
+        using (_meta.World.Enter())
+        {
+            foreach (string id in new[] { "escape_pod_default", "escape_pod_cramped", "escape_pod_luxury", "escape_pod_large" })
+                Assert.True(SSmapping.shuttle_templates[id] is datum_map_template_shuttle_escape_pod, id);
+        }
+    }
+
+    [MetaFact]
+    public void The_mining_shuttles_are_loaded_with_air()
+    {
+        using (_meta.World.Enter())
+        {
+            var floors = Dm.each<turf_open>(Dm.world).Where(t => t.loc is area_shuttle_mining && t is not turf_open_floor_plating_airless).ToList();
+            Assert.NotEmpty(floors);
+            foreach (turf_open t in floors)
+            {
+                float moles = t.air == null ? -1 : Dm.num(t.air.total_moles());
+                if (moles < 50)
+                    _output.WriteLine($"{t.GetType().Name} at {t.x},{t.y},{t.z} ({t.loc.GetType().Name}): {moles} moles, initial {t.initial_gas_mix}");
+            }
+            Assert.All(floors, t => Assert.True(t.air != null && Dm.num(t.air.total_moles()) > 50, $"{t.x},{t.y},{t.z}"));
+        }
+    }
+
+    [MetaFact]
+    public void The_mining_shuttles_keep_their_air_on_Lavaland()
+    {
+        var m = MetaRound.Boot(13031);
+        foreach ((string shuttle, string dock) in new[] { ("mining", "mining_away"), ("mining_common", "lavaland_common_away") })
+        {
+            var port = m.In(() => (obj_docking_port_mobile)SSshuttle.getShuttle(shuttle));
+            m.In(() => port.request((obj_docking_port_stationary)SSshuttle.getDock(dock)));
+            m.FlyTo(port, dock);
+            m.Step(20);
+            m.In(() =>
+            {
+                var floors = Dm.each<turf_open>(port.return_turfs()).Where(t => t is not turf_open_floor_plating_airless && t.loc is area_shuttle).ToList();
+                Assert.NotEmpty(floors);
+                var empty = floors.Where(t => t.air == null || Dm.num(t.air.total_moles()) < 50).ToList();
+                Assert.True(empty.Count == 0, shuttle + ": " + string.Join("; ", empty.Take(10).Select(t => $"{t.GetType().Name} {t.x},{t.y},{t.z} moles {(t.air == null ? -1 : Dm.num(t.air.total_moles()))}")));
+            });
+        }
+    }
+
     /// The first Lavaland surface turf whose footprint for <paramref name="port"/> (turned to <paramref name="dir"/>) fits <paramref name="fits"/>.
     private static turf FindSpot(obj_docking_port_mobile port, float z, float dir, Func<turf, bool> fits, int fromX = 20, int toX = 235, int fromY = 20, int toY = 235)
     {

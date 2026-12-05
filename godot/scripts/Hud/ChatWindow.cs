@@ -20,7 +20,7 @@ public sealed partial class ChatWindow : Control
 {
     public static readonly Vector2 MinSize = new(ChatPlace.MinWidth, ChatPlace.MinHeight);
     private const float Edge = 6f;
-    private const int LogFontSize = 13; // tg's chat font size (settings/atoms.ts)
+    internal const int LogFontSize = 13; // tg's chat font size (settings/atoms.ts)
 
     private static readonly string[] ActionChannels = { SayChannels.Say, ChatInputModel.Whisper, ChatInputModel.Shout, SayChannels.Radio, SayChannels.Me, EmotesButton, SayChannels.Ooc, MessageButton };
     private const string EmotesButton = "Emotes";
@@ -52,7 +52,7 @@ public sealed partial class ChatWindow : Control
     /// <summary>Whether the pointer is free (cursor mode, Tab): a click in the window types, the pointer over it shows it whole. Set by the scene each frame.</summary>
     public bool CursorMode { get; set; }
 
-    /// <summary>The owner (2026-10-29): how opaque the window's backgrounds are (PlayOptions.WindowOpacity); the text stays solid.</summary>
+    /// <summary>chat.md 7.1: how opaque the window's backgrounds are (PlayOptions.ChatOpacity, 0: none); the text stays solid.</summary>
     public float Opacity { get; set; } = 1f;
     private HBoxContainer _tabs;
     private RichTextLabel _text;
@@ -461,16 +461,16 @@ public sealed partial class ChatWindow : Control
         _frame.SelfModulate = _logBox.SelfModulate = new Color(1, 1, 1, Opacity * backing);
         _bar.SelfModulate = new Color(1, 1, 1, Opacity);
         _bar.Modulate = _tabs.Modulate = new Color(1, 1, 1, backing);
-        if (_outlined != backing < 1f)
+        if (_outlined != ChatPlace.TextOutlined(Opacity, backing))
         {
-            _outlined = backing < 1f;
+            _outlined = ChatPlace.TextOutlined(Opacity, backing);
             _text.AddThemeConstantOverride("outline_size", _outlined ? UiTokens.ChatLogOutline : 0);
         }
         ApplyRows();
         if (s_buttonOpacity != Opacity)
         {
-            FadeButtons(_frame, Opacity / s_buttonOpacity);
             s_buttonOpacity = Opacity;
+            FadeButtons(_frame);
         }
         Place();
         SyncTabs();
@@ -560,50 +560,82 @@ public sealed partial class ChatWindow : Control
             DrawEntry(visible[i]);
     }
 
-    // One line: its text in its styles and links, then tg's badge when it was repeated.
     private void DrawEntry(ChatEntry entry)
     {
         if (_drawnParagraphs > 0)
             _text.Newline();
         _paragraphs.Add(_drawnParagraphs);
+        AppendEntry(_text, entry);
+        _drawnParagraphs = _text.GetParagraphCount(); // a boxed line's table counts as the paragraphs the label made of it
+    }
+
+    /// <summary>One line of the log into <paramref name="label"/> (the window's log, or the chat lines over the view while the say bar is open, chat.md
+    /// 7.2): its text in its styles and links, then tg's badge when it was repeated; chat.md 7.3: its highlights over its styles, and a highlighted
+    /// whole line in tg's ChatMessage--highlighted (a bar of the colour at its left on a faint background of it).</summary>
+    internal static void AppendEntry(RichTextLabel label, ChatEntry entry)
+    {
         string text = entry.Plain;
+        IReadOnlyList<ChatSpan> spans = entry.Highlight != null ? ChatHighlighter.Apply(entry.Spans, text.Length, entry.Highlight) : entry.Spans;
+        uint whole = entry.Highlight?.Whole ?? 0;
+        if (whole != 0)
+        {
+            label.PushTable(2);
+            label.SetTableColumnExpand(0, false);
+            label.SetTableColumnExpand(1, true, 1, false);
+            label.PushCell();
+            label.SetCellRowBackgroundColor(ToColor(whole | 0xFF), ToColor(whole | 0xFF));
+            label.SetCellPadding(new Rect2(1, 0, 1, 0));
+            label.Pop();
+            label.PushCell();
+            label.SetCellRowBackgroundColor(ToColor(ChatHighlighter.WholeBack(whole)), ToColor(ChatHighlighter.WholeBack(whole)));
+            label.SetCellPadding(new Rect2(LogFontSize * 0.5f, 0, 0, 0));
+        }
+        AppendBody(label, entry, text, spans);
+        if (whole != 0)
+        {
+            label.Pop();
+            label.Pop();
+        }
+    }
+
+    private static void AppendBody(RichTextLabel label, ChatEntry entry, string text, IReadOnlyList<ChatSpan> spans)
+    {
         if (entry.Box is ChatBox box)
         {
             // D184: a boxed message, a framed block of the log's width in its box's colours: a cell in the border's colour whose padding
             // is the border (thin with a thick left edge; an announcement's thick all round), around a cell in the box's colour
             const float Thin = 1, Thick = 3;
             float left = Thick, edge = box.Alert ? Thick : Thin;
-            _text.PushTable(1);
-            _text.SetTableColumnExpand(0, true, 1, false); // not shrunk to the text: tg's box is the log's width
-            _text.PushCell();
-            _text.SetCellRowBackgroundColor(ToColor(box.Border), ToColor(box.Border));
-            _text.SetCellPadding(new Rect2(left, edge, edge, edge));
-            _text.PushTable(1);
-            _text.SetTableColumnExpand(0, true, 1, false);
-            _text.PushCell();
-            _text.SetCellRowBackgroundColor(ToColor(box.Bg), ToColor(box.Bg));
-            _text.SetCellPadding(new Rect2(LogFontSize * 0.75f, LogFontSize * 0.5f, LogFontSize * 0.75f, LogFontSize * 0.5f));
-            ChatText.Append(_text, text, entry.Spans, entry.Links, LogFontSize);
-            _text.Pop();
-            _text.Pop();
-            _text.Pop();
-            _text.Pop();
+            label.PushTable(1);
+            label.SetTableColumnExpand(0, true, 1, false); // not shrunk to the text: tg's box is the log's width
+            label.PushCell();
+            label.SetCellRowBackgroundColor(ToColor(box.Border), ToColor(box.Border));
+            label.SetCellPadding(new Rect2(left, edge, edge, edge));
+            label.PushTable(1);
+            label.SetTableColumnExpand(0, true, 1, false);
+            label.PushCell();
+            label.SetCellRowBackgroundColor(ToColor(box.Bg), ToColor(box.Bg));
+            label.SetCellPadding(new Rect2(LogFontSize * 0.75f, LogFontSize * 0.5f, LogFontSize * 0.75f, LogFontSize * 0.5f));
+            ChatText.Append(label, text, spans, entry.Links, LogFontSize);
+            label.Pop();
+            label.Pop();
+            label.Pop();
+            label.Pop();
         }
         else
-            ChatText.Append(_text, text, entry.Spans, entry.Links, LogFontSize);
+            ChatText.Append(label, text, spans, entry.Links, LogFontSize);
         if (entry.Times > 1)
         {
             // tg's Chat__badge: "x" and the count, white on red
-            _text.AddText(" ");
-            _text.PushBgcolor(ToColor(ChatStyles.Hsl(348, 83, 47)));
-            _text.PushColor(Colors.White);
-            _text.PushFontSize((int)MathF.Round(LogFontSize * 0.7f));
-            _text.AddText(" x" + entry.Times + " ");
-            _text.Pop();
-            _text.Pop();
-            _text.Pop();
+            label.AddText(" ");
+            label.PushBgcolor(ToColor(ChatStyles.Hsl(348, 83, 47)));
+            label.PushColor(Colors.White);
+            label.PushFontSize((int)MathF.Round(LogFontSize * 0.7f));
+            label.AddText(" x" + entry.Times + " ");
+            label.Pop();
+            label.Pop();
+            label.Pop();
         }
-        _drawnParagraphs = _text.GetParagraphCount(); // a boxed line's table counts as the paragraphs the label made of it
     }
 
     // tg's SCROLL_TRACKING_TOLERANCE: within 24 px of the end counts as at the end.
@@ -813,8 +845,10 @@ public sealed partial class ChatWindow : Control
     }
 
     private static float s_buttonOpacity = 1f; // what the buttons' backgrounds are faded to (Opacity), for the ones built later too
+    private static readonly StringName BaseAlpha = "chat_base_alpha"; // a button background's own alpha, so a fade to 0 can be undone
 
-    private static void FadeButtons(Node node, float by)
+    // the buttons' backgrounds at their own alpha times s_buttonOpacity
+    private static void FadeButtons(Node node)
     {
         foreach (Node child in node.GetChildren())
         {
@@ -823,11 +857,19 @@ public sealed partial class ChatWindow : Control
                 foreach (string state in new[] { "normal", "hover", "pressed" })
                 {
                     if (button.GetThemeStylebox(state) is StyleBoxFlat flat && button.HasThemeStyleboxOverride(state))
-                        flat.BgColor = flat.BgColor with { A = flat.BgColor.A * by };
+                        Fade(flat);
                 }
             }
-            FadeButtons(child, by);
+            FadeButtons(child);
         }
+    }
+
+    // a background never faded yet is at its own alpha (MakeButton notes it for the ones it fades as it builds them)
+    private static void Fade(StyleBoxFlat flat)
+    {
+        if (!flat.HasMeta(BaseAlpha))
+            flat.SetMeta(BaseAlpha, flat.BgColor.A);
+        flat.BgColor = flat.BgColor with { A = (float)flat.GetMeta(BaseAlpha) * s_buttonOpacity };
     }
 
     // tgui's Button: blue, green when selected; a tab is transparent until selected.
@@ -843,7 +885,7 @@ public sealed partial class ChatWindow : Control
         StyleBoxFlat pressed = (StyleBoxFlat)normal.Duplicate();
         pressed.BgColor = transparent ? new Color(1, 1, 1, 0.12f) : bg.Darkened(0.1f);
         foreach (StyleBoxFlat style in new[] { normal, hover, pressed })
-            style.BgColor = style.BgColor with { A = style.BgColor.A * s_buttonOpacity };
+            Fade(style);
         button.AddThemeStyleboxOverride("normal", normal);
         button.AddThemeStyleboxOverride("hover", hover);
         button.AddThemeStyleboxOverride("pressed", pressed);

@@ -66,7 +66,7 @@ public partial class FireVolume : MeshInstance3D
         {
             _stage = stage;
             // the heat the air needs to burn: tg's heavy sheet fills its tile, light is a few thin tongues
-            SetInstanceShaderParameter("cut", stage switch { Stage.Heavy => 0.3f, Stage.Medium => 0.42f, _ => 0.52f });
+            SetInstanceShaderParameter("cut", stage switch { Stage.Heavy => 0.26f, Stage.Medium => 0.37f, _ => 0.46f });
         }
         if (!tint.IsEqualApprox(_tint))
         {

@@ -1473,7 +1473,8 @@ public partial class obj_machinery : obj
         else if (Dm.truthy(Dm.bitand(zap_flags, ZAP_OBJ_DAMAGE)))
         {
             await take_damage(Dm.mul(power, 2.5e-4f), BURN, ENERGY);
-            if (prob(40))
+            // DEVIATION(DV923): not on a machine the zap's damage destroyed (a turret's EMP would set a restart timer on the deleted turret)
+            if (prob(40) && !QDELETED(this))
                 await emp_act(EMP_LIGHT);
             power = Dm.sub(power, Dm.mul(power, 5e-4f));
         }

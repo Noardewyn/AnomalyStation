@@ -363,9 +363,16 @@ public static class RadialWheel
     /// <summary>
     /// How far from the screen's edges a wheel's centre stays to keep the ring and its labels on it (<see cref="CentreNear"/>): beside the ring a
     /// label of <see cref="WheelSizes.LabelBudget"/>; above and below, the farthest any box of a wheel of 1 to <see cref="MaxEntries"/> entries
-    /// reaches from the centre as <see cref="Place"/> lays the columns out (their push apart included), and the edge's gap.
+    /// reaches from the centre as <see cref="Place"/> lays the columns out (their push apart included), and the edge's gap. Every term grows
+    /// linearly with the scale, so they are worked out once at scale 1 (<see cref="MarginsAt"/>) and scaled: the "Things here" grid asks for them
+    /// every frame (<see cref="WheelSizes.For"/>).
     /// </summary>
-    public static (float X, float Y) Margins(WheelSizes s)
+    public static (float X, float Y) Margins(WheelSizes s) => (UnitMargins.X * s.Scale, UnitMargins.Y * s.Scale);
+
+    private static readonly (float X, float Y) UnitMargins = MarginsAt(new WheelSizes(1f));
+
+    /// <summary><see cref="Margins"/> worked out in full at <paramref name="s"/>'s scale (30 column layouts).</summary>
+    internal static (float X, float Y) MarginsAt(WheelSizes s)
     {
         float reach = 0f;
         var rows = new float[MaxEntries];

@@ -281,11 +281,14 @@ SPECS += [
     # (smartfridge-icon is the map's picture: the port's fridge has no procs yet, so it keeps it)
     medical('smartfridge', 'smart_fridge.glb', SMARTFRIDGE, ['smartfridge', 'smartfridge-broken', 'smartfridge-icon'], awayFromWall=True,
             clips=dict({s: 'o:' + s for s in FRIDGE_CONTENTS}, empty=None, open=None, close=None, broken=None, intact=None,
-                       maintenance_open='open o:smartfridge-panel', maintenance_close=None),
+                       maintenance_open='open o:smartfridge-panel', maintenance_close=None,
+                       **{'smartfridge-powered': 'o:smartfridge-powered', 'smartfridge-unpowered': None}),
             parts={'Glass_Door': {'exceptOverlays': ['smartfridge-glass-broken']}}),
-    # smartfridge.dm (drying): dehydrator-on / -off overlays, its glass as the fridge's
+    # smartfridge.dm (drying): dehydrator-on / -off overlays, its glass as the fridge's, its one contents overlay (-contents-1) and -panel open
     medical('dehydrator', 'dehydrator.glb', SMARTFRIDGE, ['dehydrator', 'dehydrator-broken', 'dehydrator-icon'], awayFromWall=True,
-            clips={'dehydrator-off': 'o:dehydrator-off', 'dehydrator-on': 'o:dehydrator-on', 'open': None, 'close': None, 'broken': None, 'intact': None},
+            clips={'dehydrator-off': 'o:dehydrator-off', 'dehydrator-on': 'o:dehydrator-on', 'open': None, 'close': None, 'broken': None, 'intact': None,
+                   'dehydrator-empty': None, 'dehydrator-contents-1': 'o:dehydrator-contents-1', 'dehydrator-panel-closed': None,
+                   'dehydrator-panel': 'o:dehydrator-panel'},
             parts={'Glass_Door': {'exceptOverlays': ['dehydrator-glass-broken']}}),
     *body_container('morgue', 'morgue_section.glb', 'icons/obj/structures.dmi', ['morgue0', 'morgue1', 'morgue2', 'morgue3', 'morgue4'], 'morgue0',
                     'morgue_tray', 'icons/obj/structures.dmi', 'morguet',
@@ -910,8 +913,6 @@ CHEM_TANKS = 'icons/obj/medical/chemical_tanks.dmi'
 PANDEMIC_STATES = ['pandemic0', 'pandemic1', 'pandemic0_nopower', 'pandemic1_nopower', 'pandemic0_b', 'pandemic1_b']
 MESSAGE_SERVER_STATES = ['message_server', 'message_server_off', 'message_server_o', 'message_server_o_off']
 PUDDLE_STATES = ['puddle', 'puddle-splash', 'puddle-oil']
-BEDSHEET_STATES = ['sheet' + c for c in ('white grey red orange yellow green blue purple brown black rainbow clown mime chap medical rd cmo hos ce hop captain ian NT '
-                                         'centcom rev syndie cult wiz qm USA cosmos runtime pirate gondola').split()]
 
 
 def conveyor_switch(state, clip):
@@ -930,9 +931,7 @@ SPECS += [
     conveyor_switch('switch-fwd', 'forward'),
     conveyor_switch('switch-rev', 'reverse'),
     # The station's equipment; 'numbered': a state's animation is exported as <state>_N and its frame 0 plays it as a live picture.
-    # Two items drawn by their models on the floor (D323). bedsheet_bin.dm: the sheet's colours are its own states; the model's one mesh shows the thing's picture
-    # (picture 'appearance': its live frame follows every state, whichever the sheet's colour)
-    equipment('bedsheet', 'bedsheets.glb', 'icons/obj/bedsheets.dmi', BEDSHEET_STATES, part={'picture': 'appearance'}),
+    # An item drawn by its model on the floor (D323); a bedsheet is an item's picture, laid flat on a bed (the map renderer's TryAddSheetOnBed)
     # lib_codex_gigas.dm
     equipment('codex_gigas', 'codex_gigas.glb', 'icons/obj/service/library.dmi', ['demonomicon'], rotate=False, numbered=True, clips={'demonomicon': 's:demonomicon'}),
     # pipe_scrubber.dm: _active while on

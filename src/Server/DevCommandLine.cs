@@ -286,6 +286,15 @@ public enum DevVerb : byte
     /// tg's colour string, <c>#rrggbb</c> once per colour of the thing's config.</summary>
     Greyscale,
 
+    /// <summary><c>hydro X Y [Z] STEP...</c> sets up the hydroponics tray (or soil) at X Y Z for a look at its states: <c>seed TYPE</c> plants a new
+    /// seed of that type, <c>age N</c> its age in cycles, <c>harvest</c> and <c>dead</c> its status, <c>water N</c>, <c>nutri N</c> (EZ nutrient units),
+    /// <c>weeds N</c>, <c>pests N</c>, <c>toxic N</c>, <c>soil SACK</c> fills it with a soil sack's soil, <c>gaia</c> blesses it, <c>clear</c> takes the plant out.</summary>
+    Hydro,
+
+    /// <summary><c>setvar X Y [Z] VAR VALUE</c> sets VAR on the topmost thing on the tile that has it, through tg's admin var edit (<c>vv_edit_var</c>), and
+    /// updates its appearance: a machine's <c>on</c> or <c>panel_open</c>, for a look at its states. VALUE is a number, <c>null</c> or a text.</summary>
+    SetVar,
+
     /// <summary><c>fantasy WHO|ID QUALITY [AFFIX]</c> or <c>fantasy X Y Z QUALITY [AFFIX]</c> adds tg's fantasy component to an item, as
     /// tg's admin "Add Fantasy Affix" (items.dm:494) does: the thing with that id, the item in WHO's active hand, or the item on top of
     /// the tile. AFFIX names a /datum/fantasy_affix subtype (curse_of_hunger, cosmetic_suffixes, ...); without one the component rolls
@@ -453,6 +462,8 @@ public static class DevCommandLine
         + "  delete WHO|ID | delete X Y [Z]           tg's admin Delete: qdel of a thing (not a player's mob), ScrapeAway of a turf\n"
         + "  rotate WHO|ID [cw|ccw|north|south|east|west]  turns a thing a quarter (cw) or to a way (setDir), for the round\n"
         + "  greyscale WHO|ID COLOURS                 tg's set_greyscale on a GAGS thing (or WHO's held item): COLOURS is #rrggbb once per colour\n"
+        + "  hydro X Y [Z] STEP...                    set up the tray at X Y Z: seed TYPE, age N, harvest, dead, water N, nutri N, weeds N, pests N, toxic N, soil SACK, gaia, clear\n"
+        + "  setvar X Y [Z] VAR VALUE                 tg's var edit on the topmost thing at X Y Z that has VAR (a number, null or a text), then its appearance is updated\n"
         + "  mount WHO|ID X Y [Z] north|south|east|west  hangs a wall mount on that side of the wall at X Y, for the round\n"
         + "  mobinfo [WHO]                            WHO's health, damage, blood, organs, status effects, traits and dev switches\n"
         + "  effects [WHO]                            WHO's status effects with their time left\n"
@@ -983,6 +994,25 @@ public static class DevCommandLine
                 command = new DevCommand(verb, w[1], X: mx, Y: my, Z: level, Mode: side);
                 return true;
             }
+            case DevVerb.Hydro:
+            {
+                // X Y [Z] then the steps (a Z is a number right after Y; no step is a number)
+                usage = "usage: hydro X Y [Z] STEP... (seed TYPE, age N, harvest, dead, water N, nutri N, weeds N, pests N, toxic N, soil SACK, gaia, clear)";
+                bool withZ = w.Length > 3 && int.TryParse(w[3], NumberStyles.None, CultureInfo.InvariantCulture, out _);
+                int first = withZ ? 4 : 3;
+                if (w.Length <= first || !TryCoordinates(w[..first], 1, out int? hx, out int? hy, out int? hz, out error)) return w.Length <= first ? Fail(usage, out error) : false;
+                command = new DevCommand(verb, X: hx, Y: hy, Z: hz, Mode: string.Join(' ', w[first..]));
+                return true;
+            }
+            case DevVerb.SetVar:
+            {
+                usage = "usage: setvar X Y [Z] VAR VALUE";
+                int first = w.Length > 5 ? 4 : 3;
+                if (w.Length != first + 2) return Fail(usage, out error);
+                if (!TryCoordinates(w[..first], 1, out int? sx, out int? sy, out int? sz, out error)) return false;
+                command = new DevCommand(verb, X: sx, Y: sy, Z: sz, Mode: w[first] + " " + w[first + 1]);
+                return true;
+            }
             case DevVerb.Greyscale:
             {
                 usage = "usage: greyscale WHO|ID COLOURS (#rrggbb once per colour)";
@@ -1323,6 +1353,8 @@ public static class DevCommandLine
             case "ceiling": verb = DevVerb.Ceiling; return true;
             case "rotate": case "rot": verb = DevVerb.Rotate; return true;
             case "greyscale": case "recolor": verb = DevVerb.Greyscale; return true;
+            case "hydro": verb = DevVerb.Hydro; return true;
+            case "setvar": verb = DevVerb.SetVar; return true;
             case "fantasy": case "enchant": verb = DevVerb.Fantasy; return true;
             case "mount": verb = DevVerb.Mount; return true;
             case "mobinfo": verb = DevVerb.MobInfo; return true;

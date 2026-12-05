@@ -322,6 +322,21 @@ public static partial class LocomotionSeam
         return false;
     }
 
+    /// <summary>DV915: whether an airlock or a windoor stands on the tile (x, y, z) (<see cref="ICollisionView.DoorAt"/>). Outside the map: false.</summary>
+    public static bool DoorAt(World world, int x, int y, int z)
+    {
+        ArgumentNullException.ThrowIfNull(world);
+        turf cell = MapView.TurfAt(world, x, y, z);
+        if (cell == null)
+            return false;
+        foreach (atom thing in cell.dm_held)
+        {
+            if (thing is obj_machinery_door_airlock or obj_machinery_door_window)
+                return true;
+        }
+        return false;
+    }
+
     /// <summary>DV397: whether a ladder stands on the tile (x, y, z): its rails block capsules (<see cref="LadderBody"/>); one linked to nothing lies flat and blocks nothing. Outside the map: false.</summary>
     public static bool LadderAt(World world, int x, int y, int z)
     {

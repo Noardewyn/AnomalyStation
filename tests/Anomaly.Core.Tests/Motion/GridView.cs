@@ -66,6 +66,25 @@ internal sealed class GridView : ICollisionView
 
     public bool LadderAt(int x, int y, int z) => z == 1 && _ladders.Contains((x, y));
 
+    private readonly HashSet<(int X, int Y)> _doors = new();
+
+    /// <summary>DV915: a closed door on a tile (solid until <see cref="Open"/>).</summary>
+    public GridView Door(int x, int y)
+    {
+        _doors.Add((x, y));
+        _solid.Add((x, y));
+        return this;
+    }
+
+    /// <summary>The tile is no longer solid (a door opened).</summary>
+    public GridView Open(int x, int y)
+    {
+        _solid.Remove((x, y));
+        return this;
+    }
+
+    public bool DoorAt(int x, int y, int z) => z == 1 && _doors.Contains((x, y));
+
     public GridView Edge(int x, int y, TileEdges edges)
     {
         _edges[(x, y)] = edges;

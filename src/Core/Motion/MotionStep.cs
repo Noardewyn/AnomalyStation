@@ -116,6 +116,14 @@ public interface ICollisionView
     /// (<see cref="LadderBody"/>), the rest of the tile stays open. A view that cannot tell answers false.
     /// </summary>
     bool LadderAt(int x, int y, int z) => false;
+
+    /// <summary>
+    /// DEVIATION(DV915): whether an airlock or a windoor (tg's /obj/machinery/door/airlock, /obj/machinery/door/window) stands on the tile:
+    /// a press into it opens it (door.dm Bumped), so the controller draws the pressing capsule to the doorway's middle instead of letting it
+    /// slide off along the closed door. The server's <c>LocomotionSeam.DoorAt</c> and the replica's <c>ReplicaWorld.DoorAt</c>. A view that
+    /// cannot tell answers false.
+    /// </summary>
+    bool DoorAt(int x, int y, int z) => false;
 }
 
 /// <summary>
@@ -382,16 +390,18 @@ public static class MotionStep
         // DV347: not a rider a belt pins to a wall: stopped each tick, its own speed would never grow past the belt's and it could not walk off.
         if (ramped && !belted && x == x0 && y == y0 && (wishX != 0 || wishY != 0))
             state.Stop();
-        state.X = x;
-        state.Y = y;
 
-        if (events != null)
-            AddCrossings(x0, y0, x, y, z, view, events);
         // A face found blocked during the sweeps is pressed only if it still blocks the tile the centre ends in: the north
         // sweep runs first, so a capsule that slides along a wall corner into the next tile found the old tile's face
         // blocked while the face of the tile it now stands in is open (tg's Move there would succeed: the mob would jump
         // ahead of its capsule). M2 integration.
         pressed = StillPressed(view, x, y, z, pressed, radius);
+        CentreOnDoor(view, x0, y0, ref x, ref y, z, radius, pressed, Math.Max(Math.Abs(wishX), Math.Abs(wishY)));
+        state.X = x;
+        state.Y = y;
+
+        if (events != null)
+            AddCrossings(x0, y0, x, y, z, view, events);
         AddPresses(ref state, pressed, parameters.MoveDelayTicks, events);
         if (contacts != null)
         {
@@ -881,6 +891,34 @@ public static class MotionStep
         state.PressTimer = Math.Max((short)1, moveDelayTicks);
     }
 
+    // DEVIATION(DV915): a capsule pressing one face whose tile across holds a door (ICollisionView.DoorAt) does not slide along it while
+    // it opens: across the face it moves from where it started toward the middle of its tile, at most `speed` a tick, never out of
+    // the tile (so no crossing changes). tg's mob stands on the tile before the door, so it walks straight in once the door opens.
+    private static void CentreOnDoor(ICollisionView view, int x0, int y0, ref int x, ref int y, int z, int r, byte pressed, int speed)
+    {
+        if (pressed is not (MotionDir.North or MotionDir.South or MotionDir.East or MotionDir.West))
+            return; // none, or a corner's two faces
+        int tx = MotionMath.TileOf(x);
+        int ty = MotionMath.TileOf(y);
+        (int nx, int ny) = Neighbour(tx, ty, pressed);
+        if (!view.DoorAt(nx, ny, z))
+            return;
+        if (pressed is MotionDir.North or MotionDir.South)
+        {
+            int c = tx * MotionMath.SubunitsPerTile;
+            int to = Math.Clamp(x0 + Math.Clamp(c - x0, -speed, speed), c - Half, c + Half - 1);
+            if (to != x)
+                x = SweepX(x, y, z, r, to - x, view, out _);
+        }
+        else
+        {
+            int c = ty * MotionMath.SubunitsPerTile;
+            int to = Math.Clamp(y0 + Math.Clamp(c - y0, -speed, speed), c - Half, c + Half - 1);
+            if (to != y)
+                y = SweepY(x, y, z, r, to - y, view, out _);
+        }
+    }
+
     private static ReadOnlySpan<byte> PressOrder => new byte[] { MotionDir.North, MotionDir.South, MotionDir.East, MotionDir.West };
 
     private static (int X, int Y) Neighbour(int x, int y, byte dir) => dir switch
@@ -1150,6 +1188,8 @@ internal sealed class ClimberView : ICollisionView
 
     public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
 
+    public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
+
     public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into) => _inner.GatherCapsules(x, y, z, range, exclude, into);
 }
 
@@ -1174,6 +1214,8 @@ internal sealed class FlapsView : ICollisionView
     public TileEdges EdgesOf(int x, int y, int z) => _inner.EdgesOf(x, y, z);
 
     public bool LadderAt(int x, int y, int z) => _inner.LadderAt(x, y, z);
+
+    public bool DoorAt(int x, int y, int z) => _inner.DoorAt(x, y, z);
 
     public void GatherCapsules(int x, int y, int z, int range, long exclude, List<CapsuleObstacle> into) => _inner.GatherCapsules(x, y, z, range, exclude, into);
 }

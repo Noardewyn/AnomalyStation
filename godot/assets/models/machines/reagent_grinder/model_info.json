@@ -5,10 +5,55 @@
     "parts": [
       {
         "name": "Continuous_Base_Column_And_Hopper",
-        "triangles": 700,
-        "shared_mesh": "Continuous_Base_Column_And_Hopper.004",
+        "triangles": 92,
+        "shared_mesh": "Continuous_Base_Column_And_Hopper",
         "materials": [
-          "Grinder_Original_Atlas.001"
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Rear upright",
+        "triangles": 28,
+        "shared_mesh": "Rear upright",
+        "materials": [
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Feed hopper",
+        "triangles": 92,
+        "shared_mesh": "Feed hopper",
+        "materials": [
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Dispensing head",
+        "triangles": 44,
+        "shared_mesh": "Dispensing head",
+        "materials": [
+          "Grinder_Original_Atlas"
         ],
         "parent": null,
         "pivot_blender_m": [
@@ -20,21 +65,21 @@
       },
       {
         "name": "Separate_Hopper_Cap",
-        "triangles": 92,
-        "shared_mesh": "Separate_Hopper_Cap.004",
+        "triangles": 56,
+        "shared_mesh": "Separate_Hopper_Cap",
         "materials": [
-          "Grinder_Original_Atlas.001"
+          "Grinder_Original_Atlas"
         ],
         "parent": null,
         "pivot_blender_m": [
           0.0,
           0.0,
-          0.675000011920929
+          0.0
         ],
         "source_state": null
       }
     ],
-    "triangles": 792
+    "triangles": 312
   },
   "reagent_grinder_empty_ready": {
     "base_state": "juicer",
@@ -44,10 +89,55 @@
     "parts": [
       {
         "name": "Continuous_Base_Column_And_Hopper",
-        "triangles": 700,
-        "shared_mesh": "Continuous_Base_Column_And_Hopper.004",
+        "triangles": 92,
+        "shared_mesh": "Continuous_Base_Column_And_Hopper",
         "materials": [
-          "Grinder_Original_Atlas.001"
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Rear upright",
+        "triangles": 28,
+        "shared_mesh": "Rear upright",
+        "materials": [
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Feed hopper",
+        "triangles": 92,
+        "shared_mesh": "Feed hopper",
+        "materials": [
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Dispensing head",
+        "triangles": 44,
+        "shared_mesh": "Dispensing head",
+        "materials": [
+          "Grinder_Original_Atlas"
         ],
         "parent": null,
         "pivot_blender_m": [
@@ -59,25 +149,25 @@
       },
       {
         "name": "Separate_Hopper_Cap",
-        "triangles": 92,
-        "shared_mesh": "Separate_Hopper_Cap.004",
+        "triangles": 56,
+        "shared_mesh": "Separate_Hopper_Cap",
         "materials": [
-          "Grinder_Original_Atlas.001"
+          "Grinder_Original_Atlas"
         ],
         "parent": null,
         "pivot_blender_m": [
           0.0,
           0.0,
-          0.675000011920929
+          0.0
         ],
         "source_state": null
       },
       {
         "name": "Ready_Overlay",
         "triangles": 2,
-        "shared_mesh": "Ready_Overlay.002",
+        "shared_mesh": "Ready_Overlay",
         "materials": [
-          "Grinder_Ready_Overlay.001"
+          "Grinder_Ready_Overlay"
         ],
         "parent": null,
         "pivot_blender_m": [
@@ -88,7 +178,7 @@
         "source_state": null
       }
     ],
-    "triangles": 794
+    "triangles": 314
   },
   "reagent_grinder_beaker_off": {
     "base_state": "juicer",
@@ -98,10 +188,55 @@
     "parts": [
       {
         "name": "Continuous_Base_Column_And_Hopper",
-        "triangles": 700,
-        "shared_mesh": "Continuous_Base_Column_And_Hopper.004",
+        "triangles": 92,
+        "shared_mesh": "Continuous_Base_Column_And_Hopper",
         "materials": [
-          "Grinder_Original_Atlas.001"
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Rear upright",
+        "triangles": 28,
+        "shared_mesh": "Rear upright",
+        "materials": [
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Feed hopper",
+        "triangles": 92,
+        "shared_mesh": "Feed hopper",
+        "materials": [
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Dispensing head",
+        "triangles": 44,
+        "shared_mesh": "Dispensing head",
+        "materials": [
+          "Grinder_Original_Atlas"
         ],
         "parent": null,
         "pivot_blender_m": [
@@ -113,25 +248,25 @@
       },
       {
         "name": "Separate_Hopper_Cap",
-        "triangles": 92,
-        "shared_mesh": "Separate_Hopper_Cap.004",
+        "triangles": 56,
+        "shared_mesh": "Separate_Hopper_Cap",
         "materials": [
-          "Grinder_Original_Atlas.001"
+          "Grinder_Original_Atlas"
         ],
         "parent": null,
         "pivot_blender_m": [
           0.0,
           0.0,
-          0.675000011920929
+          0.0
         ],
         "source_state": null
       },
       {
         "name": "Removable_Open_Beaker",
-        "triangles": 94,
-        "shared_mesh": "Removable_Open_Beaker.002",
+        "triangles": 96,
+        "shared_mesh": "Removable_Open_Beaker",
         "materials": [
-          "Grinder_Beaker_Glass.001"
+          "Grinder_Beaker_Glass"
         ],
         "parent": null,
         "pivot_blender_m": [
@@ -142,7 +277,7 @@
         "source_state": null
       }
     ],
-    "triangles": 886
+    "triangles": 408
   },
   "reagent_grinder_beaker_ready": {
     "base_state": "juicer",
@@ -153,10 +288,55 @@
     "parts": [
       {
         "name": "Continuous_Base_Column_And_Hopper",
-        "triangles": 700,
-        "shared_mesh": "Continuous_Base_Column_And_Hopper.004",
+        "triangles": 92,
+        "shared_mesh": "Continuous_Base_Column_And_Hopper",
         "materials": [
-          "Grinder_Original_Atlas.001"
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Rear upright",
+        "triangles": 28,
+        "shared_mesh": "Rear upright",
+        "materials": [
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Feed hopper",
+        "triangles": 92,
+        "shared_mesh": "Feed hopper",
+        "materials": [
+          "Grinder_Original_Atlas"
+        ],
+        "parent": null,
+        "pivot_blender_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "source_state": null
+      },
+      {
+        "name": "Dispensing head",
+        "triangles": 44,
+        "shared_mesh": "Dispensing head",
+        "materials": [
+          "Grinder_Original_Atlas"
         ],
         "parent": null,
         "pivot_blender_m": [
@@ -168,25 +348,25 @@
       },
       {
         "name": "Separate_Hopper_Cap",
-        "triangles": 92,
-        "shared_mesh": "Separate_Hopper_Cap.004",
+        "triangles": 56,
+        "shared_mesh": "Separate_Hopper_Cap",
         "materials": [
-          "Grinder_Original_Atlas.001"
+          "Grinder_Original_Atlas"
         ],
         "parent": null,
         "pivot_blender_m": [
           0.0,
           0.0,
-          0.675000011920929
+          0.0
         ],
         "source_state": null
       },
       {
         "name": "Removable_Open_Beaker",
-        "triangles": 94,
-        "shared_mesh": "Removable_Open_Beaker.002",
+        "triangles": 96,
+        "shared_mesh": "Removable_Open_Beaker",
         "materials": [
-          "Grinder_Beaker_Glass.001"
+          "Grinder_Beaker_Glass"
         ],
         "parent": null,
         "pivot_blender_m": [
@@ -199,9 +379,9 @@
       {
         "name": "Ready_Overlay",
         "triangles": 2,
-        "shared_mesh": "Ready_Overlay.002",
+        "shared_mesh": "Ready_Overlay",
         "materials": [
-          "Grinder_Ready_Overlay.001"
+          "Grinder_Ready_Overlay"
         ],
         "parent": null,
         "pivot_blender_m": [
@@ -212,6 +392,6 @@
         "source_state": null
       }
     ],
-    "triangles": 888
+    "triangles": 410
   }
 }

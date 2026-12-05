@@ -1,5 +1,6 @@
 using System.Linq;
 using Godot;
+using Anomaly.Client.Shared;
 using Anomaly.Client.Shared.Icons;
 using Anomaly.Client.Shared.Play;
 
@@ -79,6 +80,9 @@ public partial class ParticleEmitter : MultiMeshInstance3D
     /// <summary>Where new particles spawn from, in the parent's space: the thing's middle (BYOND centres a particle set on its atom).</summary>
     public Vector3 LocalAnchor { get; set; }
 
+    /// <summary>The ceiling over a world point (infinity where open): particles pool under it rather than rise through the roof.</summary>
+    public Func<Vector3, float> CeilingOver { get; set; }
+
     /// <summary>True once it was told its set is gone: it spawns no more and frees itself when its last particle dies.</summary>
     public bool Retired => !_sim.Emitting;
 
@@ -129,13 +133,21 @@ public partial class ParticleEmitter : MultiMeshInstance3D
         }
         IReadOnlyList<ParticleSim.Particle> particles = _sim.Particles;
         int n = Math.Min(particles.Count, _sim.Cap);
+        // DEVIATION(DV913): tg's particles are flat on a top-down map; here a rising one stays under the ceiling over its emitter (MapRenderer.CeilingOver)
+        float ceiling = CeilingOver?.Invoke(origin) ?? float.PositiveInfinity;
+        float floor = Mathf.Floor(origin.Y / TileSpace.LevelHeight) * TileSpace.LevelHeight;
         Vector3 low = origin, high = origin;
         float reach = 0f;
         for (int i = 0; i < n; i++)
         {
             ParticleSim.Particle p = particles[i];
             float sx = (float)Math.Max(0, p.ScaleX) * _cellMetresX, sy = (float)Math.Max(0, p.ScaleY) * _cellMetresY;
-            var at = new Vector3((float)p.X, (float)p.Y, (float)p.Z);
+            if (sy > ceiling - floor)
+            {
+                sx *= (ceiling - floor) / sy; // a puff taller than the room shrinks to it, keeping its shape
+                sy = ceiling - floor;
+            }
+            var at = new Vector3((float)p.X, Math.Min((float)p.Y, ceiling - sy / 2f), (float)p.Z);
             low = new Vector3(Math.Min(low.X, at.X), Math.Min(low.Y, at.Y), Math.Min(low.Z, at.Z));
             high = new Vector3(Math.Max(high.X, at.X), Math.Max(high.Y, at.Y), Math.Max(high.Z, at.Z));
             reach = Math.Max(reach, Math.Max(sx, sy));
@@ -203,7 +215,7 @@ public sealed class ParticleGroup
     private IReadOnlyList<ParticleSource> _seen = Array.Empty<ParticleSource>();
 
     /// <summary>Brings the emitters under <paramref name="parent"/> to <paramref name="sources"/>, spawning at <paramref name="anchor"/> (the parent's space).</summary>
-    public void Sync(Node3D parent, IReadOnlyList<ParticleSource> sources, Vector3 anchor, AppearanceTextures textures, long id)
+    public void Sync(Node3D parent, IReadOnlyList<ParticleSource> sources, Vector3 anchor, AppearanceTextures textures, long id, Func<Vector3, float> ceilingOver = null)
     {
         _emitters.RemoveAll(e => !GodotObject.IsInstanceValid(e) || e.IsQueuedForDeletion());
         if (!ReferenceEquals(sources, _seen))
@@ -225,7 +237,10 @@ public sealed class ParticleGroup
             }
         }
         foreach (ParticleEmitter e in _emitters)
+        {
             e.LocalAnchor = anchor;
+            e.CeilingOver = ceilingOver;
+        }
     }
 
     /// <summary>Every set is gone (the thing left the view): the emitters retire.</summary>

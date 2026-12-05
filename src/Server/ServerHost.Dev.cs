@@ -254,6 +254,19 @@ public sealed partial class ServerHost
                 if (spot == null) return "irradiate: invalid coordinates";
                 return DevCommands.Irradiate(spot, dev.Ranges[0], dev.Ranges[1]);
             }
+            case DevVerb.Hydro:
+            {
+                turf spot = locate(dev.X.Value, dev.Y.Value, dev.Z ?? 1);
+                if (spot == null) return "hydro: invalid coordinates";
+                return DevCommands.Hydro(spot, dev.Mode);
+            }
+            case DevVerb.SetVar:
+            {
+                turf spot = locate(dev.X.Value, dev.Y.Value, dev.Z ?? 1);
+                if (spot == null) return "setvar: invalid coordinates";
+                string[] pair = dev.Mode.Split(' ', 2);
+                return DevCommands.SetVar(spot, pair[0], pair[1]);
+            }
             case DevVerb.Recharge:
             {
                 if (dev.Mode == "all")

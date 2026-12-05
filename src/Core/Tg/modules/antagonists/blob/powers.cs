@@ -483,7 +483,7 @@ public partial class mob_eye_blob : mob_eye
             DmList new_strains = Dm.sub(GLOB.valid_blobstrains.Copy(), blobstrain.type) as DmList;
             for (float unused = 1, unused__end = BLOB_POWER_REROLL_CHOICES; unused <= unused__end; unused++)
             {
-                if (!Dm.truthy(length(new_strains))) // DEVIATION(DV913): fewer live strains than BLOB_POWER_REROLL_CHOICES; offer what is left
+                if (!Dm.truthy(length(new_strains))) // DEVIATION(DV926): fewer live strains than BLOB_POWER_REROLL_CHOICES; offer what is left
                     break;
                 Type strain = pick_n_take(new_strains) as Type;
 

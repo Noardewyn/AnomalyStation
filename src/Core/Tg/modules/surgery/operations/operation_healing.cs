@@ -197,7 +197,7 @@ public partial class datum_surgery_operation_basic_tend_wounds : datum_surgery_o
     {
         if (Dm.truthy(surgeon.is_holding_item_of_type(typeof(obj_item_healthanalyzer))))
             return TRUE;
-        foreach (obj_machinery_vitals_reader vitals in Dm.each<obj_machinery_vitals_reader>(view(4, patient)))
+        foreach (obj_machinery_vitals_reader vitals in Dm.each<obj_machinery_vitals_reader>(LinkedLevels.Through(patient, c => view(4, c)))) // DEVIATION(DV925)
         {
             if (vitals.patient == patient)
                 return TRUE;

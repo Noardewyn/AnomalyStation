@@ -38,16 +38,17 @@ public partial class mob_living_basic : mob_living
             return TRUE;
         }
 
-        if (!Dm.truthy(human_user.combat_mode))
+        // any living user: a raptor's help-intent nuzzle of its young comes through here (raptor.dm melee_attack)
+        if (!Dm.truthy((user as mob_living)?.combat_mode))
         {
             if (stat != DEAD)
             {
                 visible_message(
-                    span_notice(I18n.T("[] [] [].", human_user, response_help_continuous, this)),
-                    span_notice(I18n.T("[] [] you.", human_user, response_help_continuous)),
-                    ignored_mobs: human_user
+                    span_notice(I18n.T("[] [] [].", user, response_help_continuous, this)),
+                    span_notice(I18n.T("[] [] you.", user, response_help_continuous)),
+                    ignored_mobs: user
                 );
-                to_chat(human_user, span_notice(I18n.T("You [] [].", response_help_simple, this)));
+                to_chat(user, span_notice(I18n.T("You [] [].", response_help_simple, this)));
                 playsound(loc, Dm.resource("sound/items/weapons/thudswoosh.ogg"), 50, TRUE, -1);
             }
             return TRUE;

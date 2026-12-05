@@ -171,6 +171,26 @@ public sealed class MapShapesTests
         Assert.Equal(alarm, MapEdits.Mounted(alarm, 0));
         var table = new MapMember("/obj/structure/table", null);
         Assert.Equal(table, MapEdits.Mounted(table, 4));
+        Assert.True(MapEdits.Hangs("/obj/machinery/firealarm/directional/east"));
+        Assert.False(MapEdits.Hangs("/obj/structure/table"));
+
+        // a mount dragged onto another wall: hung on that side of the tile it goes to, or turned on its own tile
+        MapDocument map = Room();
+        Assert.True(map.Edit("hang", new[] { (2, 2, 1, MapEdits.Place(map, map[2, 2, 1], new MapMember("/obj/machinery/firealarm/directional/east", null))) }));
+        int at = map[2, 2, 1].Members.ToList().FindIndex(m => m.Path.StartsWith("/obj/machinery/firealarm", StringComparison.Ordinal));
+        Assert.True(map.Edit("move", MapEdits.MoveThing(map, (2, 2, 1), at, (3, 2, 1), 1)));
+        Assert.Contains(map[3, 2, 1].Members, m => m.Path == "/obj/machinery/firealarm/directional/north");
+        Assert.DoesNotContain(map[2, 2, 1].Members, m => m.Path.StartsWith("/obj/machinery/firealarm", StringComparison.Ordinal));
+        at = map[3, 2, 1].Members.ToList().FindIndex(m => m.Path.StartsWith("/obj/machinery/firealarm", StringComparison.Ordinal));
+        List<(int X, int Y, int Z, MapModel Model)> turned = MapEdits.MoveThing(map, (3, 2, 1), at, (3, 2, 1), 8);
+        Assert.Contains(Assert.Single(turned).Model.Members, m => m.Path == "/obj/machinery/firealarm/directional/west");
+        Assert.Empty(MapEdits.MoveThing(map, (3, 2, 1), at, (3, 2, 1), 1)); // already on that wall
+
+        // the wall a ray points at: from the middle of tile (3, 3) at eye height; looking north, the wall row y = 5 is on the north side of (3, 4)
+        Assert.Equal((3, 4, 1, (byte)1), MapEdits.WallFaceAlong(map, 5, 5, 1.5, 0, 1, 0, 2, 50, 1));
+        Assert.Equal((2, 3, 1, (byte)8), MapEdits.WallFaceAlong(map, 5, 5, 1.5, -1, 0, 0, 2, 50, 1));
+        Assert.Null(MapEdits.WallFaceAlong(map, 5, 5, 1.5, 0, 0, -1, 2, 50, 1)); // down into the floor: no wall side
+        Assert.Null(MapEdits.WallFaceAlong(map, 5, 5, 1.5, 0, 1, 0, 2, 1, 1)); // too far
     }
 
     [Fact]

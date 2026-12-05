@@ -21,7 +21,9 @@ place with the new level's chunks appended. The rules, cell by cell
 - an airlock's chamber (one or two cells between two doors on a line) stays low too, as a doorway does, so
   it cycles and vents as fast as before;
 - open space left touching space on level 2 becomes a wall, so no room vents through it;
-- the holodeck stays low, and its level 2 belongs to the area around it: tg's holodeck works on every turf of its area.
+- the holodeck stays low, and its level 2 belongs to the area around it: tg's holodeck works on every turf of its area;
+- over open space, level 1's thin (directional) windows again, and over a windoor a thin window on its edge like the thin windows beside
+  it on that edge (reinforced when there are none), so the glass walls and the air between rooms run up to the roof.
 """
 import argparse
 import os
@@ -40,6 +42,11 @@ MOVED_UP = ("/obj/machinery/status_display/ai", "/obj/machinery/status_display/e
 DOORS = ("/obj/machinery/door/airlock", "/obj/machinery/door/firedoor", "/obj/machinery/door/poddoor", "/obj/machinery/door/morgue")
 # Blast doors and shutters close the whole height: the same one again on level 2 (its id ties it to the same button).
 POD_DOORS = ("/obj/machinery/door/poddoor",)
+# A thin window and a windoor: a border object on the edge its dir names.
+THIN_WINDOW = re.compile(r"/obj/structure/window[\w/]*/spawner/directional/(north|south|east|west)$")
+WINDOOR = re.compile(r"/obj/machinery/door/window[\w/]*/directional/(north|south|east|west)$")
+# How far along its edge a windoor looks for a thin window to copy (a pair of windoors stands between the windows).
+WINDOOR_REACH = 3
 # Doors with a wall over them: a blast door in the same cell as one of these stays under that wall, or the air would pass round them up there.
 HARD_DOORS = ("/obj/machinery/door/airlock", "/obj/machinery/door/firedoor", "/obj/machinery/door/morgue")
 
@@ -206,6 +213,31 @@ def main():
     def pod_doors(ms):
         return [m for m in ms if any(is_a(path_of(m), d) for d in POD_DOORS)]
 
+    def thin_windows(x, y):
+        """The cell's thin windows by the edge they stand on."""
+        out = {}
+        for m in members(x, y):
+            found = THIN_WINDOW.match(path_of(m))
+            if found:
+                out[found.group(1)] = m
+        return out
+
+    def upper_thin(x, y):
+        """Level 2's thin windows over the cell: its own, and one on each windoor's edge like the nearest thin window along that edge."""
+        found = thin_windows(x, y)
+        out = list(found.values())
+        for m in members(x, y):
+            door_edge = WINDOOR.match(path_of(m))
+            if not door_edge or door_edge.group(1) in found:
+                continue
+            edge = door_edge.group(1)
+            dx, dy = (1, 0) if edge in ("north", "south") else (0, 1)
+            like = next((path_of(thin_windows(x + k * sign * dx, y + k * sign * dy)[edge]) for k in range(1, WINDOOR_REACH + 1) for sign in (1, -1)
+                         if edge in thin_windows(x + k * sign * dx, y + k * sign * dy)), "/obj/structure/window/reinforced/spawner/directional/" + edge)
+            found[edge] = like
+            out.append(like)
+        return out
+
     def wall_like_neighbours(x, y):
         found = Counter(turf(nx, ny) for nx in range(x - 1, x + 2) for ny in range(y - 1, y + 2)
                         if 1 <= nx <= w and 1 <= ny <= h and is_a(turf(nx, ny), "/turf/closed/wall"))
@@ -253,6 +285,13 @@ def main():
             tiles[(x, y)] = [m for m in tiles[(x, y)] if m not in up]
             moved.update(path_of(m).split("/directional")[0] for m in up)
 
+    thin = Counter()
+    for (x, y) in [c for c, k in kind.items() if k in ("open", "door")]:
+        up = upper_thin(x, y)
+        if up:
+            upper[(x, y)] = up + upper[(x, y)]
+            thin.update(path_of(m).split("/spawner")[0] for m in up)
+
     def chunks(cells, z):
         out = []
         for cy in range(1, h + 1, CHUNK):
@@ -268,7 +307,7 @@ def main():
     with open(args.map, "w", encoding="utf-8", newline="\n") as f:
         f.write(head + "\n\n" + "\n\n".join(chunks(tiles, 1) + chunks(upper, 2)) + "\n")
 
-    print(f"level 2: {dict(Counter(kind.values()))}, sealed beside space {sealed}, special-air cells kept low {len(special)}, moved up {dict(moved)}")
+    print(f"level 2: {dict(Counter(kind.values()))}, sealed beside space {sealed}, special-air cells kept low {len(special)}, moved up {dict(moved)}, thin windows {sum(thin.values())}")
 
 
 if __name__ == "__main__":

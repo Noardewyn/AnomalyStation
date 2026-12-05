@@ -111,15 +111,6 @@ public partial class mob_dead_observer
         return DmTask.CompletedTask;
     }
 
-    // tg: code/modules/mob/dead/observer/observer.dm:944
-    // STUB(M10+): docs/ai/specs/live-partial.txt, section Ghosts
-    [DmGeneratedStub]
-    public override DmTask<object> examine_more(mob user = null)
-    {
-        Dm.NotTranslated("code/modules/mob/dead/observer/observer.dm:944", "examine_more: the admin's closer look at a ghost (admin tooling) (M10+)");
-        return DmTask<object>.FromResult(default);
-    }
-
     // tg: code/modules/mob/dead/observer/observer.dm:760
     // STUB(M10+): docs/ai/specs/live-partial.txt, section Ghosts
     [DmGeneratedStub]

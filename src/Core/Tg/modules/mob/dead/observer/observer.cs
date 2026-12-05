@@ -1199,4 +1199,15 @@ public partial class mob_dead_observer : mob_dead
         }
         return dot;
     }
+
+    // tg: code/modules/mob/dead/observer/observer.dm:944
+    public override async DmTask<object> examine_more(mob user = null)
+    {
+        if (!Dm.truthy(isAdminObserver(user)))
+            return await base.examine_more(user);
+        DmList dot = Dm.list(span_notice(I18n.T("<i>You examine [] closer, and note the following...</i>", this)));
+        // ADMIN_FULLMONTY's player panel, subtle message, traitor panel and log links have no admin topic handlers yet
+        Dm.Deferred("code/modules/mob/dead/observer/observer.dm:948", "examine_more: ADMIN_FULLMONTY, the admin links on a ghost (admin tooling)");
+        return dot;
+    }
 }

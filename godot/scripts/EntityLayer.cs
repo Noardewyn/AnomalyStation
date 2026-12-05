@@ -763,6 +763,16 @@ public partial class EntityLayer : Node3D
             e.Billboard.Visible = false;
             return false;
         }
+        // a bedsheet at rest on a bed lies on its mattress, sized to it (MapRenderer.TrySheetOnBed); anywhere else it is an item's picture
+        if (PropKinds.IsBedsheet(e.Entity.TypePath) && MapHost is MapRenderer beds)
+        {
+            if (AtRest(pose, out int sx, out int sy) && beds.TrySheetOnBed(e.Entity.Id, sx, sy, (int)MathF.Round(pose.Z), own))
+            {
+                e.Billboard.Visible = false;
+                return true;
+            }
+            beds.TakeSheet(e.Entity.Id);
+        }
         // M4v slice 2 (D142): the entity's last flick (NetField.Flick) plays its states once from the tick it started in, then its own picture is back
         // The own picture's icon states play from when its icon or icon state last changed (BYOND restarts an animation with a new icon
         // state; a turn, which changes the appearance's dir, or a new overlay does not)
@@ -789,6 +799,11 @@ public partial class EntityLayer : Node3D
                     tables = _insetLooks;
                 }
             }
+        }
+        if (e.InModel)
+        {
+            appearance = _insetLooks.WithoutIcon(appearance);
+            tables = _insetLooks;
         }
         bool lying = PostureBits.IsLying(pose.Posture);
         // The type's own look (WorldLooks, the dev menu's world things): standing or flat, its size, its move. A thing of the floor's layers lies flat
@@ -990,7 +1005,8 @@ public partial class EntityLayer : Node3D
         IReadOnlyList<ParticleSource> sources = _particleSources.Find(tables, appearance);
         if (sources.Count == 0 && e.Particles == null)
             return;
-        (e.Particles ??= new ParticleGroup()).Sync(e.Node, sources, middle, Textures, e.Entity.Id);
+        (e.Particles ??= new ParticleGroup()).Sync(e.Node, sources, middle, Textures, e.Entity.Id,
+            (_map ??= GetParent()?.GetNodeOrNull<MapRenderer>("Map")) is { } map ? map.CeilingOver : null);
     }
 
     // DV122: a standing picture taller than the walls (tg's 32 x 64 cryo cell) is drawn at the scale that ends its drawn pixels under the ceiling;
@@ -1150,6 +1166,31 @@ public partial class EntityLayer : Node3D
         }
     }
 
+    /// <summary>How near the eye (metres, across the floor) the patient in a cell's model is not drawn: the patient's own first-person eye in the tube.</summary>
+    private const float OccupantEyeClearance = 0.5f;
+
+    // DV921: the cryo occupant visual of a cell drawn as a model is a billboard of its own at the model's occupant point, at the mob scale: tg's
+    // 22-pixel lift onto the sprite's floor is the point's height, and its chain's bob (22 <-> 24 while the cell is on) lifts it from there.
+    private bool UpdateOccupant(Entry e, Vector3 feet, Vector3 eye, double now)
+    {
+        if (_hideOwn && new Vector2(eye.X - feet.X, eye.Z - feet.Z).Length() < OccupantEyeClearance)
+            return false;
+        EntityState state = e.Entity.State;
+        e.Node.Position = feet;
+        e.Node.Rotation = Vector3.Zero;
+        e.VisualFlat = false;
+        e.VisualScale = WorldScale.MobScale;
+        e.InModel = true;
+        if (!UpdateVisual(e, new RenderPose(state.X, state.Y, state.Z, state.Dir, 0, 0), feet, now, false, 0, 0))
+            return false;
+        double bob = 0;
+        if (e.Entity.Animation != null && _tables.TryGetAppearance(state.Appearance, out AppearanceEntry root)
+            && AnimationPlayback.TryEvaluate(e.Entity.Animation, _renderTick, Anomaly.Core.Motion.MotionMath.TicksPerSecond, AnimatedBase.Of(root), out AnimatedLook moved, 255))
+            bob = moved.PixelY;
+        e.Billboard.Position = new Vector3(0f, (float)bob * TileSpace.TileSize / 32f * WorldScale.MobScale, 0f);
+        return true;
+    }
+
     // The holder's picture with the helper in it: the helper's own pixel offsets plus its chain's now, in whole pixels (as BYOND draws them
     // at the map's scale), and its chain's alpha now (M8y: the stasis bed's mattress fades over 5 s); false while its appearance is unknown.
     private bool Inset(Entry inset, TableRef host, out TableRef composed)
@@ -1221,7 +1262,9 @@ public partial class EntityLayer : Node3D
             long host = v.VisHost;
             if (IsVisualHelper(v.TypePath))
             {
-                e.Node.Visible = false; // drawn into its host's picture (FindInsets)
+                // drawn into its host's picture (FindInsets); a host drawn as a model has no picture: the cryo cell's patient stands at its model's point
+                e.Node.Visible = host != 0 && map != null && !_entries.ContainsKey(host) && map.TryOccupantPoint(host, out Vector3 feet)
+                    && UpdateOccupant(e, feet, eye, now);
                 continue;
             }
             // DV900: in the echolocation's view tg's colour matrix turns every private image on the game planes black (the view draws
@@ -2410,6 +2453,8 @@ public partial class EntityLayer : Node3D
         _list.RemoveAt(_list.Count - 1);
         if (entity.IsMob())
             MobCount--;
+        if (PropKinds.IsBedsheet(entity.TypePath))
+            MapHost?.TakeSheet(entity.Id);
         entry.Node.QueueFree();
     }
 
@@ -2507,6 +2552,9 @@ public partial class EntityLayer : Node3D
         return !arc.IsNone && !arc.IsMoving && arc.Lift0 > 1f;
     }
 
+    // The map renderer: the host, or the scene's map beside this layer.
+    private MapRenderer MapHost => _host as MapRenderer ?? (_map ??= GetParent()?.GetNodeOrNull<MapRenderer>("Map"));
+
     private static bool AtRest(RenderPose pose, out int x, out int y)
     {
         x = (int)MathF.Round(pose.X);
@@ -2602,6 +2650,7 @@ public partial class EntityLayer : Node3D
         public ComposedRaster FlatRaster; // the picture the flat quad shows now
         public float VisualScale = 1f; // its host's scale (VisualAnchor)
         public int? HostTrim; // a data HUD image: its mob's dropped rows (Billboard.BottomTrim), so it keeps its rows in the mob's cell
+        public bool InModel; // a visual helper drawn on its own in its host's model (UpdateOccupant), without its own icon
         public long AbsorbedBy; // the static thing whose model draws this visual as its overlay (MapRenderer.TryAbsorbVisual), else 0
         public bool VisualFlat; // on a wall decal's face, not turned to the viewer
         public float EyeFade = 1f; // DV46: a particle effect's alpha near the own eye (NearEyeFade)

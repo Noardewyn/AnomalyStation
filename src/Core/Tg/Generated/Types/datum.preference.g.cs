@@ -1495,9 +1495,8 @@ public partial class datum_preference_numeric_pixel_size : datum_preference_nume
     }
 }
 
-// tg: code/modules/client/preferences/runechat.dm:22
-[DmPath("/datum/preference/numeric/max_chat_length"), DmGeneratedOnly, DmInert]
-public partial class datum_preference_numeric_max_chat_length : datum_preference_numeric
+// tg: code/modules/client/preferences/runechat.dm:22 (the var block of a hand-written class)
+public partial class datum_preference_numeric_max_chat_length
 {
     // tg: code/modules/client/preferences/runechat.dm:22
     public datum_preference_numeric_max_chat_length()
@@ -2056,9 +2055,8 @@ public partial class datum_preference_toggle_rds_limit : datum_preference_toggle
     }
 }
 
-// tg: code/modules/client/preferences/runechat.dm:2
-[DmPath("/datum/preference/toggle/enable_runechat"), DmGeneratedOnly]
-public partial class datum_preference_toggle_enable_runechat : datum_preference_toggle
+// tg: code/modules/client/preferences/runechat.dm:2 (the var block of a hand-written class)
+public partial class datum_preference_toggle_enable_runechat
 {
     // tg: code/modules/client/preferences/runechat.dm:2
     public datum_preference_toggle_enable_runechat()
@@ -2069,9 +2067,8 @@ public partial class datum_preference_toggle_enable_runechat : datum_preference_
     }
 }
 
-// tg: code/modules/client/preferences/runechat.dm:7
-[DmPath("/datum/preference/toggle/enable_runechat_non_mobs"), DmGeneratedOnly]
-public partial class datum_preference_toggle_enable_runechat_non_mobs : datum_preference_toggle
+// tg: code/modules/client/preferences/runechat.dm:7 (the var block of a hand-written class)
+public partial class datum_preference_toggle_enable_runechat_non_mobs
 {
     // tg: code/modules/client/preferences/runechat.dm:7
     public datum_preference_toggle_enable_runechat_non_mobs()
@@ -2082,9 +2079,8 @@ public partial class datum_preference_toggle_enable_runechat_non_mobs : datum_pr
     }
 }
 
-// tg: code/modules/client/preferences/runechat.dm:12
-[DmPath("/datum/preference/toggle/enable_runechat_ghosts"), DmGeneratedOnly]
-public partial class datum_preference_toggle_enable_runechat_ghosts : datum_preference_toggle
+// tg: code/modules/client/preferences/runechat.dm:12 (the var block of a hand-written class)
+public partial class datum_preference_toggle_enable_runechat_ghosts
 {
     // tg: code/modules/client/preferences/runechat.dm:12
     public datum_preference_toggle_enable_runechat_ghosts()
@@ -2095,9 +2091,8 @@ public partial class datum_preference_toggle_enable_runechat_ghosts : datum_pref
     }
 }
 
-// tg: code/modules/client/preferences/runechat.dm:17
-[DmPath("/datum/preference/toggle/see_rc_emotes"), DmGeneratedOnly]
-public partial class datum_preference_toggle_see_rc_emotes : datum_preference_toggle
+// tg: code/modules/client/preferences/runechat.dm:17 (the var block of a hand-written class)
+public partial class datum_preference_toggle_see_rc_emotes
 {
     // tg: code/modules/client/preferences/runechat.dm:17
     public datum_preference_toggle_see_rc_emotes()

@@ -14,8 +14,7 @@ namespace Anomaly.Core.Tg;
 // icon rendering (female and bodyshape variants, icon dimensions, height filters) or types M2 does not declare (clothing,
 // sprite accessories) is NotTranslated or Deferred at the statement, with its milestone.
 //
-// Not translated here: /obj/item/clothing/get_general_color (:507) and /obj/item/clothing/shoes/get_general_color (:529)
-// (the clothing types are not declared; clothing, M4a). The HUD offsets and cached size (:943-954) are at the end (M8 slice F).
+// /obj/item/clothing/get_general_color (:507) and /obj/item/clothing/shoes/get_general_color (:529) are in clothing.cs and _shoes.cs. The HUD offsets and cached size (:943-954) are at the end (M8 slice F).
 
 // tg: code/modules/mob/living/carbon/human/human_update_icons.dm:50
 public partial class mob_living_carbon_human : mob_living_carbon

@@ -91,7 +91,7 @@ public partial class datum_emote_living_carbon_human_blink_r : datum_emote_livin
         var eyes = user.get_organ_slot(ORGAN_SLOT_EYES) as obj_item_organ_eyes;
         for (int i = 1; i <= 3; i++)
             _addtimer(Dm.@new<datum_callback>(eyes, nameof(obj_item_organ_eyes.blink), 0.1f * SECONDS, FALSE), i * 0.2f * SECONDS, file: "code/modules/mob/living/carbon/human/emote.dm", line: 273);
-        eyes.animate_eyelids(user as mob_living_carbon_human);
+        eyes.animate_eyelids(user as mob_living);
         return dot;
     }
 }

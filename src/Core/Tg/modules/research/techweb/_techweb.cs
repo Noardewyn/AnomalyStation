@@ -147,7 +147,7 @@ public partial class datum_techweb : datum
             Dm.remove(ref hidden_nodes, unlocked_by);
 
         if (Dm.truthy(_listen_lookup?[COMSIG_TECHWEB_ADD_DESIGN]))
-            _SendSignal(COMSIG_TECHWEB_ADD_DESIGN, Dm.list(added, custom));
+            _SendSignal(COMSIG_TECHWEB_ADD_DESIGN, Dm.list(this, added, custom));
         return true;
     }
 
@@ -173,7 +173,7 @@ public partial class datum_techweb : datum
         Dm.remove(ref researched_designs, removed.type);
 
         if (Dm.truthy(_listen_lookup?[COMSIG_TECHWEB_REMOVE_DESIGN]))
-            _SendSignal(COMSIG_TECHWEB_REMOVE_DESIGN, Dm.list(removed, custom));
+            _SendSignal(COMSIG_TECHWEB_REMOVE_DESIGN, Dm.list(this, removed, custom));
         return true;
     }
 
@@ -291,7 +291,7 @@ public partial class datum_techweb : datum
         result_text += "!";
 
         if (Dm.truthy(_listen_lookup?[COMSIG_TECHWEB_EXPERIMENT_COMPLETED]))
-            _SendSignal(COMSIG_TECHWEB_EXPERIMENT_COMPLETED, Dm.list(completed_experiment));
+            _SendSignal(COMSIG_TECHWEB_EXPERIMENT_COMPLETED, Dm.list(this, completed_experiment));
         log_research(Dm.text("[] ([]) has been completed on techweb []/[][][].", completed_experiment.name, completed_experiment.type, id, organization, Dm.truthy(refund) ? Dm.text(", refunding [] points", refund) : "", points_rewarded));
         return result_text;
     }

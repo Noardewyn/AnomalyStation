@@ -165,6 +165,9 @@ public sealed class GameClient : IWorldFeed, IDisposable
     public WeatherMessage Weather { get; private set; }
 
     /// <inheritdoc/>
+    public PlayerInfoMessage PlayerInfo { get; private set; }
+
+    /// <inheritdoc/>
     public BuildPreviewMessage BuildPreview { get; private set; } = BuildPreviewMessage.None;
 
     /// <inheritdoc/>
@@ -478,6 +481,13 @@ public sealed class GameClient : IWorldFeed, IDisposable
                     Weather = weather;
                 else
                     Fail($"protocol error: bad Weather ({error})");
+                break;
+
+            case MessageId.PlayerInfo: // version 105 (chat.md 7.3): tg's "player/set", kept until the next (a new round's join sends its own)
+                if (Codec.TryDecode(message, out PlayerInfoMessage info, out error))
+                    PlayerInfo = info;
+                else
+                    Fail($"protocol error: bad PlayerInfo ({error})");
                 break;
 
             case MessageId.MinimapMobs:

@@ -169,7 +169,7 @@ public partial class obj_item_mod_control : obj_item_mod
             return null;
         if (!Dm.truthy(get_charge()) && Dm.truthy(active) && !Dm.truthy(activating))
         {
-            Waiting.NoSleep(power_off());
+            Waiting.Detach(power_off()); // tg sleeps here (the deactivation delay): the subsystem goes on, as BYOND does
             return null;
         }
         float malfunctioning_charge_drain = 0;

@@ -491,7 +491,7 @@ public partial class GameScene
         bool menu = _inventoryMenu && _radialModel.Phase == RadialPhase.Open;
         if (menu)
             hover = _radialTarget;
-        else if (_pileOpen)
+        else if (_things.IsOpen)
             hover = PileAimedTarget(); // ui-overhaul.md 18: the "Things here" grid's aimed item, so the server's hints are its (its wheel)
         // ui-overhaul.md 18: the item of the Tab inventory's Nearby cell under the pointer, named in the panel's footer
         InvPlace hovered = _hudLayer.InventoryOpen && hover.Kind == TargetKind.Screen ? _hudLayer.PlaceOf(hover) : default;
@@ -501,7 +501,7 @@ public partial class GameScene
         // DV695: the drag mark replaces it; ui-overhaul.md 18: the wheel of an item of the "Things here" grid hides it (its disc is elsewhere), and
         // the client's own wheels (world, inventory, emote) hide it too, so it never shows through their see-through centre disc
         bool wheelOpen = (_radialModel.Phase == RadialPhase.Open && _radialModel.ServerMenu == 0) || _emoteWheel.IsOpen;
-        _crosshair.Visible = (firstPerson || thirdPerson) && !PanelsOpen && !_mouse.CursorMode && !_selfDrag.Holding && !(_pileOpen && menu) && !wheelOpen;
+        _crosshair.Visible = (firstPerson || thirdPerson) && !PanelsOpen && !_mouse.CursorMode && !_selfDrag.Holding && !(_things.IsOpen && menu) && !wheelOpen;
         _crosshair.Set(_hit.Kind == TargetKind.Entity, reach);
         GunSightMessage sight = _shotGunSight ?? _feed.GunSight; // DV96: the shooter's crosshair while a gun is held (a shot scenario's own, below)
         _crosshair.SetGun(sight.Gun, sight.ConeDegrees, _rig.FovDegrees);
@@ -572,7 +572,7 @@ public partial class GameScene
             OpenRadial();
         // DV694: the inventory wheel is aimed by the free pointer from its centre; it ends when the wheel closes (a pick, a cancel, cursor mode off)
         // (ui-overhaul.md 18: the "Things here" grid's item wheel, with the pointer freed for the grid and no cursor mode, stays)
-        if (_inventoryMenu && (!_radialSticky || _radialModel.Phase != RadialPhase.Open || _radialModel.ServerMenu != 0 || !_mouse.CursorMode && !_pileOpen))
+        if (_inventoryMenu && (!_radialSticky || _radialModel.Phase != RadialPhase.Open || _radialModel.ServerMenu != 0 || !_mouse.CursorMode && !_things.IsOpen))
             EndInventoryMenu();
         else if (_inventoryMenu && _radial.Centre is Vector2 wheel)
         {
@@ -637,7 +637,7 @@ public partial class GameScene
         _chatLines.TextScale = metrics.TextScale; // scales with the HUD
         _chatLines.ChatScale = _options.ChatLinesScale; // and its chat lines by their own share (the owner, 2026-11-19)
         _chatLines.BottomRow = !InLobby; // ui-overhaul.md section 13: in the round the lines keep clear of the hands' row and the hint strip
-        _chatLines.Lines = ChatWindowOpen ? new List<ChatLine>() : _chat.Visible(now); // D252: the feed is hidden while the chat window is open
+        _chatLines.Lines = ChatWindowOpen || MiniChatShown ? new List<ChatLine>() : _chat.Visible(now); // D252: the feed is hidden while the chat window is open; chat.md 7.2: and while the say bar shows the recent lines in its place
         _chatLines.Balloon = _balloon.Current(now, out float alpha);
         _chatLines.BalloonAlpha = alpha;
         string name = null;
@@ -646,7 +646,7 @@ public partial class GameScene
             // DV695: while dragging oneself, only the name of a thing in reach under the crosshair (DV691), no action lines
             name = SelfDrag.PromptName(_target, aiming ? KeyChips.PromptName(HintsFor(_target), _feed is not FakeFeed, TargetName(_target)) : null);
         // ui-overhaul.md 18: no prompts while the "Things here" grid is open (its footer names the aimed item), nor under an open wheel
-        else if (!_pileOpen && aiming && _options.CrosshairHints && _target.IsSet && _target.Kind != TargetKind.Screen && _radialModel.Phase != RadialPhase.Open && !_emoteWheel.IsOpen)
+        else if (!_things.IsOpen && aiming && _options.CrosshairHints && _target.IsSet && _target.Kind != TargetKind.Screen && _radialModel.Phase != RadialPhase.Open && !_emoteWheel.IsOpen)
         {
             ContextHintsMessage answer = HintsFor(_target);
             string targetName = KeyChips.PromptName(answer, _feed is not FakeFeed, TargetName(_target)) ?? "";
@@ -872,7 +872,7 @@ public partial class GameScene
             GetViewport().SetInputAsHandled(); // the dev menu's map tool took it (GameScene.DevTools.cs)
             return;
         }
-        if (Input.MouseMode != Input.MouseModeEnum.Captured && !automated && !_mouse.CursorMode && !_pileOpen)
+        if (Input.MouseMode != Input.MouseModeEnum.Captured && !automated && !_mouse.CursorMode && !_things.IsOpen)
             return; // D282: a panel has the pointer (SyncMouse captures it again when the panel closes); ui-overhaul.md 18: not the grid's item wheel
         if (_selfDrag.Holding && button.ButtonIndex == MouseButton.Right)
         {
@@ -926,7 +926,7 @@ public partial class GameScene
             if (sticky == RadialOutcome.Choice)
                 ExecuteChoice(picked, _radialTarget);
             // ui-overhaul.md 18: a pick on the "Things here" grid's item closes everything; Cancel, the centre or another button go back to the grid
-            if (_pileOpen && sticky == RadialOutcome.Choice && picked.Kind != RadialKind.Cancel)
+            if (_things.IsOpen && ThingsHereState.WheelEndCloses(sticky, picked))
                 CloseThingsHere("picked on its item's wheel");
             return;
         }
@@ -1460,7 +1460,7 @@ public partial class GameScene
     {
         var pile = new List<ReplicaEntity>();
         if (TileOfTarget(target, out (int X, int Y, int Z) tile))
-            PileOn(tile, pile);
+            ThingsHereState.PileOn(_feed.Replica, _feed.OwnEntity, tile, pile);
         return pile;
     }
 
@@ -1779,12 +1779,12 @@ public partial class GameScene
                 _mouse.KeptForWindows(); // DV721: kept free for a window, so closing the last one gives the mouse back
         }
         // a lone Ctrl or Shift let go with nothing else pressed: its press's action now (ModifierTap), unless a panel took the keys meanwhile
-        if (_modifierTap.Release(name, KeyboardTaken || _rig.Mode == CameraMode.Free) is PlayAction tapped && !_console.IsOpen && !_optionsPanel.IsOpen && !SayOpen && !_escMenu.IsOpen)
+        if (_modifierTap.Release(name, KeyboardTaken || _rig.Mode == CameraMode.Free) is PlayAction tapped && !_console.IsOpen && !_optionsPanel.IsOpen && !SayOpen && !_escMenu.IsOpen && !GuidebookOpen)
         {
             (_pressExtraShift, _pressExtraCtrl) = (false, false); // the lone modifier is the binding itself
             RunKeyAction(tapped, name);
         }
-        if (_console.IsOpen || _optionsPanel.IsOpen || _rig.Mode == CameraMode.Free)
+        if (_console.IsOpen || _optionsPanel.IsOpen || GuidebookOpen || _rig.Mode == CameraMode.Free)
             return;
         OnEmoteWheelKeyUp(key);
         if (_options.Bindings.Has(PlayAction.HoldThrow, key.PhysicalKeycode.ToString()))
@@ -1861,7 +1861,12 @@ public partial class GameScene
 
     // D292: Esc closes the top window, a machine's first, then the open storage (tg's close button); false when none is open
     // (ui-overhaul.md 18: the "Things here" grid's item wheel back to the grid, then the grid)
-    private bool CloseTopWindow() => CloseInventoryMenu() || CloseThingsHere("Esc") || CloseActionsMenu() || _tguiWindows?.CloseTop() == true || CloseStorage();
+    private bool CloseTopWindow() => _things.Escape(_inventoryMenu && _radialModel.Phase == RadialPhase.Open) switch
+    {
+        ThingsEsc.ItemWheel => CloseInventoryMenu(),
+        ThingsEsc.Grid => CloseThingsHere("Esc"),
+        _ => CloseActionsMenu() || _tguiWindows?.CloseTop() == true || CloseStorage(),
+    };
 
     // D292: the close-windows key (Shift+Esc)
     private void CloseAllWindows()
@@ -2140,7 +2145,7 @@ public partial class GameScene
     // ui-overhaul.md 18: the middle of the "Things here" grid's visible cell `visible`, and the pointer moved there
     private Vector2 ShotCell(int visible)
     {
-        HudRect cell = _pileLayout.CellAt(visible);
+        HudRect cell = _things.Layout.CellAt(visible);
         return new Vector2(cell.Left + cell.Width / 2f, cell.Top + cell.Height / 2f);
     }
 

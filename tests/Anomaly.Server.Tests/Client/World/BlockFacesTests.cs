@@ -85,6 +85,20 @@ public class BlockFacesTests
     }
 
     [Fact]
+    public void APaneJoinsThePanesAboveAndBelowItAsABlockWindowsSideDoes()
+    {
+        // a north-edge run at x 4..6 on level 1 joined to the same run on level 2; x 7 only on level 1
+        static bool Stacked(int x, int y, int z, byte face) => face == ByondDirConst.North && y == 5 && z == 1 && x is >= 4 and <= 6;
+        int lowEnd = BlockFaces.BorderWindowStack(4, 5, 1, ByondDirConst.North, Stacked);
+        Assert.Equal(Smoothing.Above | BlockFaces.UpRight, lowEnd); // its low (west) end has no stacked pane beside it
+        Assert.Equal(Smoothing.Below | BlockFaces.DownLeft | BlockFaces.DownRight, BlockFaces.BorderWindowStack(5, 5, 2, ByondDirConst.North, Stacked));
+        Assert.Equal(0, BlockFaces.BorderWindowStack(7, 5, 1, ByondDirConst.North, Stacked));
+        // the middle pane of the lower run: framed nowhere but its foot
+        int middle = BlockFaces.Stacked(Smoothing.EastWest, ByondDirConst.North, BlockFaces.BorderWindowStack(5, 5, 1, ByondDirConst.North, Stacked));
+        Assert.Equal(Smoothing.EastWest | Smoothing.North | Smoothing.NorthEast | Smoothing.NorthWest, middle);
+    }
+
+    [Fact]
     public void AFaceIsHiddenOnlyAgainstAWallOrAJoinedBlockOfItsKind()
     {
         static bool Wall(int x, int y, int z) => x == 4 && y == 5;

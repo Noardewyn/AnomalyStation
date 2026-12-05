@@ -268,6 +268,7 @@ public partial class OptionsPanel : PanelContainer
         VBoxContainer voiced = Group(speech, "speech.languages", I18n.T("Languages"), false);
         voiced.AddChild(new Label { Text = "Languages to voice and recognize (a line in another language is not voiced)", AutowrapMode = TextServer.AutowrapMode.WordSmart });
         var languages = new GridContainer { Columns = 3 };
+        Describe(languages, "Languages to voice and recognize", () => "any of " + string.Join(", ", SpeechLanguages.All.Select(l => l.Name)));
         foreach ((string code, string name) in SpeechLanguages.All)
         {
             var pick = new CheckBox { Text = name, ButtonPressed = options.SpeechLanguageCodes.Contains(code) };
@@ -284,6 +285,7 @@ public partial class OptionsPanel : PanelContainer
         FillRecognitionLanguages(options);
 
         BuildInterfaceTab(Tab(tabs, "Interface"), options); // OptionsPanel.Interface.cs: its sections and each feature's rows
+        BuildChatTab(Tab(tabs, "Chat"), options); // OptionsPanel.Highlights.cs: tg's chat panel settings (chat.md 7.3)
 
         VBoxContainer access = Tab(tabs, "Accessibility");
         var palette = new OptionButton { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -311,8 +313,9 @@ public partial class OptionsPanel : PanelContainer
     }
 
     // A tab of the window: its page scrolls when the window is smaller than it.
-    private static VBoxContainer Tab(TabContainer tabs, string title)
+    private VBoxContainer Tab(TabContainer tabs, string title)
     {
+        (_describeTab, _describeGroup) = (title, ""); // the guidebook's Settings page (OptionsPanel.Guidebook.cs)
         var scroll = new WheelScrollContainer { Name = title.Replace('/', ' '), HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }; // a node name has no '/'
         var margin = new MarginContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         foreach (string side in new[] { "margin_left", "margin_top", "margin_right", "margin_bottom" })
@@ -332,6 +335,7 @@ public partial class OptionsPanel : PanelContainer
     private VBoxContainer Group(VBoxContainer page, string id, string title, bool startsOpen)
     {
         bool open = _options.GroupsOpen.GetValueOrDefault(id, startsOpen);
+        _describeGroup = title;
         if (page.GetChildCount() > 0)
             page.AddChild(new Control()); // one more separation: 12 above a header that follows rows
         var header = new HBoxContainer { MouseFilter = MouseFilterEnum.Stop, MouseDefaultCursorShape = CursorShape.PointingHand };
@@ -388,6 +392,8 @@ public partial class OptionsPanel : PanelContainer
     {
         // ui-overhaul.md section 5: a capture's modifier no longer down (its release went elsewhere, the window lost the focus) is dropped, so the next tap binds
         _modifierCapture.Frame(0, _modifierCapture.Waiting is string waiting && Enum.TryParse(waiting, out Key held) && Input.IsPhysicalKeyPressed(held));
+        if (Visible)
+            RefreshAutoWords(); // chat.md 7.3: the server's player info may come while the window is open
         if (!Visible || _ttsStatus == null)
             return;
         _ttsStatus.Text = SpeechDownloads.Status(SpeechModel.Tts);
@@ -536,6 +542,7 @@ public partial class OptionsPanel : PanelContainer
     {
         var box = new CheckButton { Text = text, ButtonPressed = value };
         box.Toggled += pressed => Apply(() => set(pressed));
+        Describe(box, text, () => "on or off");
         return box;
     }
 
@@ -563,11 +570,12 @@ public partial class OptionsPanel : PanelContainer
 
     private static Label RowLabel(string text) => new() { Text = text, CustomMinimumSize = new Vector2(LabelWidth, 0), AutowrapMode = TextServer.AutowrapMode.WordSmart };
 
-    private static Control Row(string text, Control control)
+    private Control Row(string text, Control control)
     {
         var row = new HBoxContainer();
         row.AddChild(RowLabel(text));
         row.AddChild(control);
+        Describe(row, text, Choices(control));
         return row;
     }
 
@@ -616,6 +624,7 @@ public partial class OptionsPanel : PanelContainer
         pick.Selected = (int)value;
         pick.ItemSelected += index => Apply(() => set((ZeroGLevel)(int)index));
         row.AddChild(pick);
+        Describe(row, text, Choices(pick));
         return row;
     }
 
@@ -633,6 +642,7 @@ public partial class OptionsPanel : PanelContainer
         };
         row.AddChild(label);
         row.AddChild(slider);
+        Describe(row, text, SliderRange(min, max, step, unit));
         return row;
     }
 }

@@ -159,8 +159,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         _replica = replica;
         _textures = replica == null ? null : textures;
         _tables = replica == null ? null : textures?.TablesOf(replica);
-        // The overlays drawn as models on what they are stuck to (a C-4 charge) are left out of the pictures of things drawn in 3D (Look).
-        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o));
+        // The overlays drawn as models on what they are stuck to (a C-4 charge) and those that stand in a model (a tray's plant) are left out of the pictures of
+        // things drawn in 3D (Look).
+        _stripper = _tables == null ? null : new OverlayStripper(_tables, o => IsAttachedOverlay(o) || IsWallDent(o) || IsLadderRim(o) || IsGasOverlay(o) || IsStandingOverlay(o));
         _tables = _stripper ?? _tables;
         bool pictures = _tables != null && IconPaths.Exists;
         _pictures = pictures;
@@ -316,6 +317,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
     /// </summary>
     public void SetSight(FovMask mask, int level = 0, int hideAbove = 0)
     {
+        (_particleLevel, _particleHideAbove) = (mask?.Z ?? level, hideAbove); // the particles follow the same sight (ScanParticles)
         if (mask == null)
         {
             _sightVersion = -1;
@@ -1047,6 +1049,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             {
                 if (other.Placed.Kind == PlacedKind.Piece && other.Placed.Shape == RenderKind.Grille)
                     BuildInstances(other);
+                // a door in a window block's cell stands on both faces of the glass (SplitAcrossGlass): one that came before its window moves out to them
+                else if (other.Placed.Kind == PlacedKind.Piece && IsDoorShape(other.Placed.Shape))
+                    Replace(other, rebuildAlways: true);
             }
         }
         foreach ((int dx, int dy) in Neighbours)
@@ -1160,6 +1165,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         Classify = ClassifyAt,
         Connects = (x, y, z) => IsClosedAt(x, y, z) || _plan.Index.Windows.Contains((x, y, z)) || _plan.Index.Grilles.Contains((x, y, z)) || _plan.Index.FrameDoors.Contains((x, y, z)),
         DoorFace = (x, y, z) => _plan.Index.DoorFaces.TryGetValue((x, y, z), out byte face) ? face : (byte)0,
+        OverOpenSpace = (x, y, z) => z > 1 && InMap(x, y, z) && _replica.IsLinkedBelow(z) && KindOf(_replica.TurfTypeIndexAt(x, y, z)) == TurfKind.Void,
         Corners = _plan.Index.Corners,
         IsFullWindow = (x, y, z) => _plan.Index.Windows.Contains((x, y, z)),
     };
@@ -1229,6 +1235,15 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                     Replace(under, rebuildAlways: true);
             }
         }
+        // a door over open space above this one turns as it stands (ChunkPlanner.TryPlace), whichever came first
+        if (placed.Kind == PlacedKind.Piece && IsDoorShape(placed.Shape) && _byCell.TryGetValue((placed.X, placed.Y, placed.Z + 1), out List<StaticRecord> above))
+        {
+            foreach (StaticRecord over in above.ToArray())
+            {
+                if (over.Placed.Kind == PlacedKind.Piece && IsDoorShape(over.Placed.Shape))
+                    Reface(over);
+            }
+        }
     }
 
     // DEVIATION(DV402): a multi-deck hub's parts depend on the hubs of its model over and under it (ModelPart.Deck): the one that appears or goes redraws them.
@@ -1258,6 +1273,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         if (_byCell.TryGetValue(record.Cell, out List<StaticRecord> here))
             here.Remove(record);
         RebuildDeckLinks(record, deckModel);
+        if (deckModel is { RestOnTop: true })
+            RebuildRestingOn(record); // a bedsheet laid on the bed goes back to the floor
         if (record.IsDoor)
             _doors.Remove(record);
         _closets.Remove(record);
@@ -1276,6 +1293,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         ClearMaptext(record);
         DetachFromRecord(record);
         ClearModelLights(record);
+        ClearStandingOverlays(record);
         if (record.Instances.Count == 0)
             return;
         record.Batch.RemoveAll(new HashSet<PropInstance>(record.Instances));
@@ -1339,6 +1357,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                 AddPipeUnderlays(record, center);
             return;
         }
+        // a bedsheet on a bed lies on its mattress, sized to it; on the floor it is an item's picture
+        if (p.Kind == PlacedKind.Item && PropKinds.IsBedsheet(record.Entity.TypePath) && TryAddSheetOnBed(record))
+            return;
         if (p.Kind == PlacedKind.Item && PropKinds.ItemHasModel(record.Entity.TypePath) && TryBuildModel(record, ItemModelOrigin(record, center), -1))
             return;
         // Wall furniture a wall model replaces (an alarm, a camera): the model on the face its decal would be on. One in the wall cell itself stands on the open
@@ -1630,6 +1651,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         return new Transform3D(fall * upright, origin + new Vector3(0f, halfWide, 0f) - fall * middle + new Vector3(middle.X, 0f, middle.Z));
     }
 
+    // A wall model laid on a table top: its back (the model's -Z, the side against the wall) on the top, its face up and its top to the north,
+    // its middle on the spot the map put it.
+    private Transform3D DeskTransform(Vector3 origin, float yaw, int bodyMesh)
+    {
+        var basis = new Basis(Vector3.Up, yaw) * new Basis(Vector3.Right, -Mathf.Pi / 2f); // the model's +Z (its face) to +Y
+        Aabb box = ModelMeshAt(bodyMesh)?.GetAabb() ?? new Aabb(Vector3.Zero, Vector3.One);
+        Vector3 middle = basis * box.GetCenter();
+        return new Transform3D(basis, origin + new Vector3(-middle.X, 0.002f - box.Position.Z, -middle.Z));
+    }
+
     private Material ModelMaterialAt(int index) => _models.MaterialAt(index);
 
     /// <summary>
@@ -1729,8 +1760,10 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         // A wall decal is drawn by a wall model only (ModelRule.Wall).
         if (record.Placed.Kind == PlacedKind.WallDecal && model.Rule != ModelRule.Wall)
             return false;
-        // A wall model's offset reaches for a wall: off any wall (a button on the warden's desk) it would hang in the air, so tg's picture stands where the map put it.
-        if (model.Rule == ModelRule.Wall && record.Placed.Kind is PlacedKind.Billboard or PlacedKind.Resting or PlacedKind.FloorDecal)
+        // A wall model's offset reaches for a wall: off any wall it would hang in the air, so tg's picture stands where the map put it. On a table (a button
+        // on the warden's desk) it lies on the top instead, its face up (DeskTransform); one with moving parts keeps the picture.
+        bool onDesk = model.Rule == ModelRule.Wall && record.Placed.Kind == PlacedKind.Resting && record.Placed.Height > 0f && !model.Parts.Values.Any(p => p.Pivot);
+        if (model.Rule == ModelRule.Wall && record.Placed.Kind is PlacedKind.Billboard or PlacedKind.Resting or PlacedKind.FloorDecal && !onDesk)
             return false;
         // drawn by another thing's model (ModelEntry.Hidden: a gravity generator's outer parts)
         if (model.Hidden)
@@ -1846,7 +1879,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                       + (wp.Face is ByondDirConst.North or ByondDirConst.South ? new Vector3(wp.OffsetX, 0f, 0f) : new Vector3(0f, 0f, -wp.OffsetX));
         }
         // The catalog's offset, in the model's own frame (a firelock beside its tile's airlock, a windoor on the tile's edge, a lamp on the wall's face).
-        origin += new Basis(Vector3.Up, parts[0].Yaw) * new Vector3(model.Offset.X, model.Offset.Y, model.Offset.Z);
+        if (!onDesk)
+            origin += new Basis(Vector3.Up, parts[0].Yaw) * new Vector3(model.Offset.X, model.Offset.Y, model.Offset.Z);
         // A door that is not one of the door animation's (a firelock) slides by its own state (SlideByState).
         bool byState = model.Rule == ModelRule.Airlock && !record.IsDoor;
         if (byState)
@@ -1874,7 +1908,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
         {
             var instance = new PropInstance
             {
-                Transform = lying != 0f ? LyingTransform(origin, yaw, parts[0].Mesh, lying) : new Transform3D(new Basis(Vector3.Up, yaw), origin),
+                Transform = onDesk ? DeskTransform(origin, yaw, parts[0].Mesh)
+                    : lying != 0f ? LyingTransform(origin, yaw, parts[0].Mesh, lying) : new Transform3D(new Basis(Vector3.Up, yaw), origin),
                 Color = new Color(PieceParts.ModeModel / 8f, glow > 0f ? PieceParts.Light / 32f : 0f, glow > 0f ? glow + lampMark : 0f,
                     record.IsDoor ? record.Door.Open : byState ? record.ClosetOpen : 0f),
                 // w 2: a flat-colour piece the shader shades by its normals (prop_atlas.gdshader)
@@ -1954,6 +1989,7 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             if (part.Spec?.Light != null)
                 AddModelLight(record, part.Spec, part.Pivot);
         TrackModelFilters(record, entry);
+        AddStandingOverlays(record, entry, model);
         record.Batch.Dirty = true;
         _dirty.Add(record.Batch);
         if (model.Rule == ModelRule.Smooth4 || model.RestOnTop)
@@ -1973,6 +2009,9 @@ public partial class MapRenderer : Node3D, IStaticPropHost
 
     private bool TryLivePictureNow(StaticRecord record, ModelFrame frame, out int id)
     {
+        // a lifted thing (tg's pixel_z: a hydroponics tray's 8) is cut where its sprite is before the lift: the model stands at its own height
+        if (PropAtlas.RootLift(_tables, Look(record)) != (0, 0))
+            return _atlas.TryLiftedModelFrame(_tables, Look(record), frame.Dir, frame.Width, frame.Height, out id);
         if (IsSquareFrame(frame))
             return _atlas.TryPictureFacing(_tables, Look(record), frame.Dir, trim: false, out id);
         id = -1;
@@ -2922,6 +2961,17 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             _carpet?.CollectPick(x, y, z, into);
         if (_replica == null || !_byCell.TryGetValue((x, y, z), out List<StaticRecord> here))
             return;
+        // a moving bedsheet laid on a bed here (TrySheetOnBed): over the bed, as tg's sheet layer is over it
+        foreach ((long id, var laid) in _laidSheets)
+        {
+            if (laid.Cell != new Vector3I(x, y, z))
+                continue;
+            double floor = TileSpace.WorldY(z);
+            PickShape sheet = PickShape.BoxOf(id, PickSurface.StaticProp, x, y, z, laid.Box.Position.X, -laid.Box.End.Z, laid.Box.Position.Y - floor,
+                laid.Box.End.X, -laid.Box.Position.Z, laid.Box.End.Y - floor, WorldScale.WallHeight);
+            sheet.OnTop = true;
+            into.Add(sheet);
+        }
         foreach (StaticRecord record in here)
         {
             if (EffectsClickThrough && ClickThrough.IsType(record.Entity?.TypePath))
@@ -2934,6 +2984,16 @@ public partial class MapRenderer : Node3D, IStaticPropHost
             // its open state and its glass. Its picture is no guide: a model's PictureId is the whole tg sheet it samples.
             if (p.Kind != PlacedKind.Piece && (record.Model != null || record.ModelOverride != null) && AddModelBoxes(record, wall, into))
                 continue;
+            // a bedsheet laid on a bed: over the bed, as tg's sheet layer is over it
+            if (_sheetBoxes.TryGetValue(record, out Aabb sheetBox))
+            {
+                double floor = TileSpace.WorldY(p.Z);
+                PickShape sheet = PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z, sheetBox.Position.X, -sheetBox.End.Z, sheetBox.Position.Y - floor,
+                    sheetBox.End.X, -sheetBox.Position.Z, sheetBox.End.Y - floor, wall);
+                sheet.OnTop = true;
+                into.Add(sheet);
+                continue;
+            }
             switch (p.Kind)
             {
                 case PlacedKind.Piece when p.Shape == RenderKind.LightFixture:
@@ -2976,7 +3036,8 @@ public partial class MapRenderer : Node3D, IStaticPropHost
                         double height = Math.Max(0.3, _atlas.QuadHeightOf(record.PictureId));
                         double east = at.X, north = -at.Z, up = at.Y - TileSpace.WorldY(p.Z);
                         bool alongX = p.Face is ByondDirConst.North or ByondDirConst.South;
-                        double halfAlong = 0.5, halfThick = 0.08;
+                        // as wide as the picture along the wall: a large painting's 64 pixels cover two walls
+                        double halfAlong = Math.Max(0.5, _atlas.PixelSizeOf(record.PictureId).Width * (TileSpace.TileSize / 32.0) / 2), halfThick = 0.08;
                         into.Add(PickShape.BoxOf(p.EntityId, PickSurface.StaticProp, p.X, p.Y, p.Z,
                             east - (alongX ? halfAlong : halfThick), north - (alongX ? halfThick : halfAlong), up - height / 2,
                             east + (alongX ? halfAlong : halfThick), north + (alongX ? halfThick : halfAlong), up + height / 2, wall));

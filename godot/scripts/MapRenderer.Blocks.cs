@@ -129,6 +129,11 @@ public partial class MapRenderer
         => z >= 1 && z < _levels && InMap(x, y, z) && _replica.IsLinkedBelow(z + 1) && _plan.Index.Windows.Contains((x, y, z)) && _plan.Index.Windows.Contains((x, y, z + 1))
             && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) == TurfKind.Void;
 
+    // A directional window on the face edge of (x, y, z) joined to the pane on the same edge straight above it, by WindowStacked's rule.
+    private bool PaneStacked(int x, int y, int z, byte face)
+        => z >= 1 && z < _levels && InMap(x, y, z + 1) && _replica.IsLinkedBelow(z + 1) && _plan.Index.BorderWindows.Contains((x, y, z, face))
+            && _plan.Index.BorderWindows.Contains((x, y, z + 1, face)) && KindOf(_replica.TurfTypeIndexAt(x, y, z + 1)) == TurfKind.Void;
+
     // The flag a pod door's instance carries in its joints channel (a pod door has no arms) when it rolls up into the level above: prop_atlas.gdshaderinc.
     private const int PodDoorRollsUp = 1;
 
@@ -167,7 +172,7 @@ public partial class MapRenderer
         return stack;
     }
 
-    // The full-tile windows whose stacking a change at (x, y, z) may change, with their neighbours along the row (the corners): those on the levels from z + fromDz to z + toDz.
+    // The full-tile and directional windows whose stacking a change at (x, y, z) may change, with their neighbours along the row (the corners): those on the levels from z + fromDz to z + toDz.
     private void RestackWindows(int x, int y, int z, int fromDz = -1, int toDz = 0)
     {
         if (!WorldScale.BlockPieces || _byCell == null)
@@ -181,8 +186,8 @@ public partial class MapRenderer
                     continue;
                 foreach (StaticRecord other in there.ToArray())
                 {
-                    // (and a pod door under one: it rolls up into the level above or hangs its lip, PodDoorStacked)
-                    if (other.Placed.Kind == PlacedKind.Piece && (other.Placed.Shape == RenderKind.FullWindow || dz < 0 && other.Placed.Shape == RenderKind.PodDoor))
+                    // (and a pod door under or over one: it rolls up into the level above or hangs its lip, PodDoorStacked, and its shutters close the glass between, WrapBlock)
+                    if (other.Placed.Kind == PlacedKind.Piece && (other.Placed.Shape is RenderKind.FullWindow or RenderKind.DirectionalWindow || dz != 0 && other.Placed.Shape == RenderKind.PodDoor))
                         Replace(other, rebuildAlways: true);
                 }
             }
@@ -222,6 +227,8 @@ public partial class MapRenderer
         if (!AcrossGlass(p))
             return;
         Vector3 cell = TileCenter(p.X, p.Y, p.Z);
+        // shutters (a model whose sheets only rise) close the whole block, not just the two faces of their plane
+        bool wraps = record.Model != null && record.Model.Parts.Values.All(part => part.Slide.X == 0f && part.Slide.Y > 0f);
         foreach (PropInstance instance in record.Instances.ToArray())
         {
             Basis basis = instance.Transform.Basis;
@@ -247,9 +254,48 @@ public partial class MapRenderer
                 record.Batch.AddModel(copy);
             else
                 record.Batch.Pieces.Add(copy);
+            if (wraps && instance.Mesh >= 0)
+                WrapBlock(record, instance, p, cell, half);
         }
         record.Batch.Dirty = true;
         _dirty.Add(record.Batch);
+    }
+
+    // The rest of a shuttered window block's faces: a sheet on each side face that is not against a wall, and one just under its top (over its
+    // bottom) where the glass goes on to the level above (below). They roll all the way up as the shutters open (the z flag, prop_atlas.gdshaderinc),
+    // so an open row leaves no lip at each joint; the horizontal ones lie with the sheet's height across the tile and slide out sideways.
+    // shortcut: a wall built or taken down beside the block later does not add or drop its side sheet; upgrade if that shows in play.
+    private void WrapBlock(StaticRecord record, PropInstance instance, in Placed p, Vector3 cell, float half)
+    {
+        var custom = new Color(instance.Custom.R, instance.Custom.G, PodDoorRollsUp, instance.Custom.A);
+        Vector3 normal = (instance.Transform.Basis * Vector3.Back).Normalized();
+        var middle = new Vector3(cell.X, instance.Transform.Origin.Y, cell.Z);
+        float reach = TileSpace.TileSize / 2f + half + DoorGap;
+        foreach ((int dx, int dy) in Neighbours)
+        {
+            Vector3 toward = (TileCenter(p.X + dx, p.Y + dy, p.Z) - cell).Normalized();
+            if (Mathf.Abs(toward.Dot(normal)) > 0.5f || IsClosedAt(p.X + dx, p.Y + dy, p.Z))
+                continue; // the faces of the door's own plane have their sheets already
+            AddWrapSheet(record, instance, new Transform3D(new Basis(Vector3.Up, Mathf.Atan2(toward.X, toward.Z)), middle + toward * reach), custom);
+        }
+        float wall = WorldScale.WallHeight, inset = half + DoorGap;
+        Vector3 across = (instance.Transform.Basis * Vector3.Right).Normalized();
+        foreach ((bool top, bool stacked) in new[] { (true, WindowStacked(p.X, p.Y, p.Z)), (false, WindowStacked(p.X, p.Y, p.Z - 1)) })
+        {
+            if (!stacked)
+                continue;
+            Vector3 up = top ? Vector3.Up : Vector3.Down;
+            Vector3 height = up.Cross(across) * (TileSpace.TileSize / wall); // the sheet's height laid across the tile
+            var centre = new Vector3(cell.X, cell.Y + (top ? wall - inset : inset), cell.Z);
+            AddWrapSheet(record, instance, new Transform3D(new Basis(across, height, up), centre - height.Normalized() * (TileSpace.TileSize / 2f)), custom);
+        }
+    }
+
+    private void AddWrapSheet(StaticRecord record, PropInstance like, Transform3D at, Color custom)
+    {
+        var sheet = new PropInstance { Transform = at, Color = like.Color, Custom = custom, Mesh = like.Mesh, Wall = like.Wall };
+        record.Instances.Add(sheet);
+        record.Batch.AddModel(sheet);
     }
 
     // An undirected sign in a window block's cell (tg's electric-shock signs on the hull windows) shows on both faces of the glass, as tg's sprite over the window tile is seen
@@ -277,6 +323,8 @@ public partial class MapRenderer
         if (!_borderPictures.TryGetValue((p.Shape, record.Entity.TypePath, string.Empty), out (string Icon, string State)? picture) || picture == null)
             return straightId;
         int junction = BlockFaces.BorderWindowJunction(p.X, p.Y, p.Z, p.Face, (x, y, z, face) => _plan.Index.BorderWindows.Contains((x, y, z, face)));
+        // a pane joins the pane straight above or below it as a full-tile window does (WindowStacked): no frame across the joint
+        junction = BlockFaces.Stacked(junction, p.Face, BlockFaces.BorderWindowStack(p.X, p.Y, p.Z, p.Face, PaneStacked));
         string straight = picture.Value.State;
         int dash = straight.LastIndexOf('-');
         string state = dash > 0 && WindowJunction.TryParse(straight, out _) ? Smoothing.StateOf(straight.Substring(0, dash), junction) : null;
@@ -288,11 +336,13 @@ public partial class MapRenderer
     {
         if (!WorldScale.BlockPieces)
             return;
+        // and the levels over and under it: a pane there joins it, or no longer does (PaneStacked)
+        for (int dz = -1; dz <= 1; dz++)
         for (int dx = -1; dx <= 1; dx++)
         {
             for (int dy = -1; dy <= 1; dy++)
             {
-                if (!_byCell.TryGetValue((x + dx, y + dy, z), out List<StaticRecord> there))
+                if (!_byCell.TryGetValue((x + dx, y + dy, z + dz), out List<StaticRecord> there))
                     continue;
                 foreach (StaticRecord other in there.ToArray())
                 {

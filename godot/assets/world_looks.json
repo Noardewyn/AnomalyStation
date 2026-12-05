@@ -22,8 +22,20 @@
   "/obj/item/bodypart/leg/right": {
     "scale": 1.2
   },
+  "/obj/item/card/id": {
+    "scale": 0.7
+  },
   "/obj/item/card/id/advanced": {
-    "scale": 0.72
+    "scale": 0.7
+  },
+  "/obj/item/card/id/advanced/black/deathsquad": {
+    "scale": 0.7
+  },
+  "/obj/item/card/id/advanced/bountyhunter/ert": {
+    "scale": 0.7
+  },
+  "/obj/item/card/id/advanced/debug": {
+    "scale": 0.7
   },
   "/obj/item/modular_computer/pda/crew/assistant": {
     "scale": 0.7
@@ -36,12 +48,60 @@
     "mode": "billboard",
     "scale": 0.69
   },
+  "/obj/item/reagent_containers/cup/beaker": {
+    "scale": 0.6
+  },
+  "/obj/item/reagent_containers/cup/beaker/large": {
+    "scale": 0.6
+  },
   "/obj/machinery/reagentgrinder": {
     "scale": 0.41,
     "y": 0.067
   },
+  "/obj/structure/flora/bush/ferny/style_random": {
+    "scale": 0.86,
+    "y": -0.241
+  },
+  "/obj/structure/flora/bush/flowers_pp/style_random": {
+    "scale": 0.73,
+    "y": -0.291
+  },
+  "/obj/structure/flora/bush/flowers_yw/style_random": {
+    "scale": 0.74
+  },
+  "/obj/structure/flora/bush/jungle/b/style_random": {
+    "scale": 0.88,
+    "y": -0.567
+  },
   "/obj/structure/flora/bush/large/style_random": {
-    "scale": 0.75,
-    "y": -0.926
+    "scale": 0.64,
+    "y": -0.912
+  },
+  "/obj/structure/flora/bush/lavendergrass/style_random": {
+    "mode": "floor"
+  },
+  "/obj/structure/flora/bush/sparsegrass/style_random": {
+    "mode": "floor"
+  },
+  "/obj/structure/flora/bush/sunny/style_random": {
+    "scale": 0.83,
+    "y": -0.227
+  },
+  "/obj/structure/flora/rock/pile/jungle/style_random": {
+    "mode": "floor"
+  },
+  "/obj/structure/flora/rock/pile/style_random": {
+    "scale": 0.86,
+    "y": -0.426
+  },
+  "/obj/structure/flora/rock/volcano": {
+    "y": -0.468
+  },
+  "/obj/structure/flora/tree/pine/xmas": {
+    "scale": 0.66,
+    "y": -0.511
+  },
+  "/obj/structure/geyser/protozine": {
+    "y": -0.34
   }
 }

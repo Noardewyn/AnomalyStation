@@ -38,6 +38,14 @@ Most of the game's logic is translated from [/tg/station](https://github.com/tgs
   (CC BY-NC-SA 3.0), and Cards Against Spess (`code/modules/cards/deck/cas.dm`, a parody of Cards Against Humanity
   with CC BY-NC-SA 2.0 card texts).
 
+### The /tg/station wiki (the in-game guidebook)
+
+The guidebook can show pages of the [/tg/station 13 wiki](https://wiki.tgstation13.org/), by the wiki's contributors,
+licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). None of that text or its images is
+part of this repository or of a build: the game ships only a list of page titles, and the player's own game downloads
+the pages from the wiki when the player asks and shows them, wording unchanged and formatted for the game, with each
+page's source and licence at its foot. The project does not redistribute them.
+
 ### Fonts (copied from tg's `interface/fonts` and `html/font-awesome`)
 
 | Font | Author | License |
@@ -48,6 +56,20 @@ Most of the game's logic is translated from [/tg/station](https://github.com/tgs
 | VCR OSD Mono | Riciery Leal (mrmanet) | free for all use (author) |
 | Spess Font | MTandi | made for /tg/station |
 | Font Awesome Free 6.7.2 | Fonticons, Inc. | fonts SIL OFL 1.1, icons CC BY 4.0, code MIT ([license](https://fontawesome.com/license/free)) |
+
+## Space Station 14 and Starlight
+
+The chat's automatic "Name and job" highlight (`godot/scripts/Shared/Play/ChatHighlights.cs`, `AutoHighlight`) is
+translated from Space Station 14's text highlighting as the [Starlight](https://github.com/ss14Starlight/space-station-14)
+fork carries it (`Content.Client/UserInterface/Systems/Chat/ChatUIController.Highlighting.cs`, the way a character's
+name is split into parts) and from its job word lists (`Resources/Locale/en-US/chat/highlights.ftl`), keyed here by tg's
+job titles.
+
+- Space Station 14, Copyright (c) 2017-2026 Space Wizards Federation; Starlight, Copyright (c) 2024-2026 Starlight:
+  MIT license.
+- Part of it (the single-comma name rule and a few job words) comes from Starlight contributions made between
+  2024-11-04 and 2026-02-28, which are under the Starlight License, a modified MIT license that asks any use to
+  attribute the Starlight project as its source: https://github.com/ss14Starlight/space-station-14.
 
 ## Engine and libraries
 

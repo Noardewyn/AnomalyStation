@@ -7,6 +7,10 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Added
+
+- The blob covers the floor as a carpet of flesh in its strain's colour, with writhing see-through tendrils that show where it stops you and your shots.
+
 ## [1.22.0-pre-alpha] - 2026-12-04
 
 ### Added

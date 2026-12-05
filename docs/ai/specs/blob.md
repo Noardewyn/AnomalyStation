@@ -11,11 +11,11 @@ The owner left the blob's design decisions to the contributor (2026-12-03, on th
 - **Q2:** the eye is a capsule flown by the server, like the AI eye, at the ghost's 7 tiles a second. tg's `Move` rules apply: before placement it goes anywhere on station ground; after placement it must stay next to a blob.
 - **Q3:** clicks are as in section 3. The radial lists tg's screentip labels.
 - **Q4:** node, factory and resource blobs are built on the eye's own tile, as in tg, marked by tg's `marker` sprite lying flat.
-- **Q5:** movement is exactly tg's: a blob tile is dense, never blocks sight, and blob creatures pass it. The look is the blob carpet (slice B2). Until then, slice B1 shows tg's sprites as fixed-frame billboards.
-- **Q6:** the crew see the blob as tg shows it. There is no grow tween.
+- **Q5:** movement is exactly tg's: a blob tile is dense, never blocks sight, and blob creatures pass it. The look is the blob carpet with see-through tendrils (slice B2), which shows that the first tile stops crew and shots.
+- **Q6:** the crew see the blob as tg shows it. The one addition is the carpet's: a new tile's carpet and tendrils rise out of the floor over half a second (B2, DV916). The user approved the rise on 2026-12-04 (the owner left the blob's design decisions to the user), on the condition that only tiles that really just grew rise: a blob tile never moves, so the LastMoveTick of its spawn record is the tick it was made, and tiles a client only now sees stand grown. No protocol change.
 - **Q7:** the stat-panel numbers (blobs to win, the placement timers, rerolls) wait for group 2's stat panel. They are a gap row with the blob, as D142 allows.
 - **Q8:** the victory's area recolour is a gap row.
-- **Protocol:** a slice that changes the wire raises the protocol without a release commit. The owner makes the release after the merge, as with the chat's protocol 105.
+- **Protocol:** a slice that changes the wire raises the protocol without a release commit. The owner makes the release after the merge.
 
 ## 1. Scope (tg's numbers)
 
@@ -86,12 +86,23 @@ Mockups (schematic: shapes and places, not final art): the overmind's orbit view
   - blob creatures pass through it;
   - it never blocks sight.
 
-  **Proposed: a carpet of blob flesh.**
-  - Each blob tile is a low, lumpy layer of flesh covering the floor, about ankle to shin deep. It uses tg's animated `blob.dmi` texture, tinted by the strain colour, on an uneven top that joins its blob neighbours, with rounded edges where it meets bare floor.
-  - Blob creatures walk through it looking as if they wade in it. Their height and the camera do not change.
+  **Proposed by the contributor: the blob carpet with see-through tendrils** (built in B2, DV916).
+  - Each blob tile is a low, lumpy layer of flesh covering the floor, about ankle deep (0.2 m). It uses tg's animated `blob.dmi` texture, tinted by the strain colour, on an uneven top that joins its blob neighbours, with rounded edges where it meets bare floor or a wall.
+  - Tendrils rise from it nearly to the ceiling over a mass of short, thick stubs filling the lower half (32 tall and 24 short a tile), spread over the tile, leaning inward, with the same texture and tint. Looked at straight, a tile is mostly filled with only glimpses through, so you can tell the core is behind it (tg's `opacity = FALSE`) and a single tile reads as a barrier from any side: tg's "thick wall of writhing tendrils".
+  - The tendrils are alive. All their motion is in the vertex shader, from a clock and two small uniform lists, with no per-strand work on the CPU (`BlobCarpetMotion.cs`):
+    - each strand writhes with waves running up it at its own phase and speed, and a slow field over the world moves neighbours together, so the strands slide over each other like a worm swarm;
+    - a hit on a tile (tg's `play_attack_sound` heard at the tile: `attackblob`, `tap` or `welder`, so no wire change) makes the strands within 1.25 tiles recoil away and ripple back over a second; the shader keeps the last 8 hits;
+    - the strands within 2 tiles of a living mob lean toward it; the shader gets 4 mobs, the own mob first, then those nearest the eye. The client keeps its own list of living mobs as they come and go, so a tick looks at a few mobs, not at every entity;
+    - a new tile's strands and carpet rise out of the floor over half a second (Q6);
+    - the carpet itself ripples slowly.
+
+    The hit and mob terms are reckoned only within 20 m of the eye. However the motion adds up, a strand's surface stays within 0.25 m of its tile's sides (the shader keeps the strand's axis that far in less its radius), so a tile's strands stay over it and never reach far over a free neighbour.
+  - Performance: near the eye (blocks within 12 m) each strand is a round tube; farther, every third strand of a tile is a flat ribbon three times as wide, turned to face the eye and shaded round, so a far tile covers as much of the view with a third of the instances, each a fifth of a tube's triangles. A block of 4x4 tiles is at most three draws (its carpet, and its tubes or its ribbons by Godot's visibility ranges), whatever the number of strands. The strands cast no shadows and are opaque (no blending, no alpha test). Measured with the carpet shown and hidden in turns of 2 s within one client (an A/B in one scene), the median of 13 turns a run, 3 runs a view, the median of the runs given; 439 to 467 tiles during the runs, a laptop NVIDIA T550, 1600x900, the server on the same PC: first person at the edge +1.78 ms GPU (runs 1.61 to 1.81), +139k to +176k primitives; orbit over the whole blob +1.74 ms GPU (1.28 to 2.01), +8k to +98k primitives; zoomed out +1.34 ms GPU (1.13 to 1.45), +62k to +104k primitives; no extra draw calls to speak of. Those frames are bound by the client's own work (about 30 ms), so the frame time changes by less than its noise (run medians -3.2 to +2.5 ms). Thin far strands cost the GPU far more than wide ones covering as much: with every far strand drawn the orbit cost +2.85 to +3.55 ms GPU in four of five runs. The numbers are kept beside the table in `BlobCarpet.cs`.
+  - Why the tendrils: a shot stops at the first blob tile it meets, as in tg (the tile is dense; the projectile's step into it bumps it, whatever the shot's height). Over a low carpet alone, a shot aimed at the core looked as if it should fly over and stopped for no visible reason.
+  - Blob creatures walk through it looking as if they wade in it: they stand on the floor as everyone does, so the carpet hides their feet. Their height and the camera do not change.
   - The crew stop at its edge as at any dense thing.
-  - Strong and reflective blobs are thicker, raised ridges of the same carpet. The core, node, factory and resource blobs are tg's sprites standing on the carpet.
-  - Until the carpet look lands (B2), B1 shows tg's sprites as fixed-frame billboards.
+  - Strong and reflective blobs are thicker, raised ridges of the same carpet (0.32 m) with 44 thicker tendrils over 32 stubs, close to solid. The core, node, factory and resource blobs are tg's sprites standing on the carpet, with no tendrils of their own, so they show through their neighbours' tendrils.
+  - The heights and the tendrils of each kind of tile are one table (`BlobCarpet.cs`).
 
   *Mockup for the owner with B0; the owner signs off the look.*
 - **Q6. How the crew see it spread.** As tg shows it:
@@ -100,7 +111,9 @@ Mockups (schematic: shapes and places, not final art): the overmind's orbit view
   - the announcement and the status displays;
   - the analyzer readout and the medical HUD examine.
 
-  An optional grow tween on new tiles is a port addition, for the owner.
+  The one port addition: a new tile's carpet and tendrils rise out of the floor over half a second (B2, DV916; approved by the user on 2026-12-04, as the owner left the blob's design decisions to the user). Only a tile that really just grew rises. The server already tells, with no protocol change: every spawn record carries `LastMoveTick`, the tick in which the entity's X, Y or Z last changed or it appeared (replication.md), and a blob tile never moves, so it is the tick the tile was made. The replicator makes a new entity's shadow in the tick it is made (it reads every new id that tick, with no budget), and a record sent later (the interest's spawn budget, a door, the join) carries the same tick. The client rises a tile made less than half a second before the tick it is at, from the moment it was made. These stand grown:
+  - tiles the eye finds already there: the join, the interest range reaching them, a door opening on them, the interest's spawn budget holding them back;
+  - a tile replaced by another kind (tg's `change_to`: a normal blob made strong makes the new tile and deletes the old one in one tick, so the client gets the despawn and the spawn in one Delta, the despawn first): a new tile made in the server tick a blob tile left its cell or the tick after keeps the grown look, as does one that arrives while the old one is still drawn. A tile that grows again later where one was destroyed rises.
 - **Q7. The stat-panel numbers.** Either wait for group 2's stat panel, or a DV that puts "blobs to win" and the placement timer into the HUD's maptext. *Owner.*
 - **Q8. The victory's area recolour.** A gap row (allowed by D142), or a protocol change for area appearance. *Owner.*
 
@@ -129,7 +142,7 @@ Each PR includes:
   - Tests:
     - core: the numbers, strain reactions, autoplacement, the 75-tile alert, critical mass with a small win count, and tg's `combat_welder` test;
     - Meta gameplay: a crew client sees the blob spread, breaks a tile and welds one.
-- **B2. The blob carpet** (client; about 2.5 days). A blob render kind: a low flesh layer joined between neighbouring blob tiles, with tg's animated texture tinted by the strain, ridges for strong and reflective blobs, and the specials standing on it. Blob creatures sink into it visually. Also `required-models.md` entries. No protocol change.
+- **B2. The blob carpet** (client; about 2.5 days). A blob render kind: a low flesh layer joined between neighbouring blob tiles with see-through tendrils rising from it, alive in the vertex shader (they writhe like a worm swarm, recoil and ripple from hits, lean toward living mobs nearby and rise in on a new tile), with tg's animated texture tinted by the strain, ridges with denser tendrils for strong and reflective blobs, and the specials standing on it without tendrils. The carpet (0.2 m) covers the feet of the mobs on it (blob creatures, which pass through blob tiles); their height and the camera do not change. Budget: at most about 1-2 ms of frame time at about 400 tiles in first person, orbit and a zoomed-out orbit, by round tubes near the eye and eye-facing ribbons beyond (section 3 Q5). Also `required-models.md` entries. No protocol change: a new tile is told by its spawn record's LastMoveTick (section 3 Q6).
 - **B3. The overmind plays** (4 days after a half-day spike).
   - The eye capsule (Q2) and the camera rule (Q1).
   - Clicks (Q3) and the marker (Q4).

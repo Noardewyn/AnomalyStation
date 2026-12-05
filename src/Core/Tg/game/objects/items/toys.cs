@@ -15,8 +15,7 @@ namespace Anomaly.Core.Tg;
 // the snap pops (and the phoenix's ash that makes another), the talking toys and their pull-string lines (the owl's and griffin's
 // chatter), the toy nuke, the mini-meteor, the big red button, the snowball, the steampunk watch, the xenomorph figure, the action
 // figures, the ventriloquist dummy, the seashells, the broken radio, the squeaky brain, the toy Codex Cicatrix, the foam finger, the
-// Intento, the extendo-hand and the banhammer. The var blocks are generated (D111). Inline chat icons (icon2html) are not drawn: the
-// port's chat is text (as ion.cs). The Intento's award is an achievement (D332).
+// Intento, the extendo-hand and the banhammer. The var blocks are generated (D111). The Intento's award is an achievement (D332).
 
 // tg: code/game/objects/items/toys.dm:32
 public partial class obj_item_toy : obj_item
@@ -1177,8 +1176,7 @@ public partial class obj_item_toy_toy_xeno : obj_item_toy
             user.visible_message(span_notice(I18n.T("[] pulls back the string on [].", user, this)));
             icon_state = Dm.text("[]_used", Dm.initial(this, (obj_item_toy_toy_xeno p) => p.icon_state));
             await sleep(0.5f * SECONDS);
-            // tg: "[icon2html(src, viewers(src))] Hiss!": the figure's picture in the chat line (the port's chat shows no inline icons)
-            audible_message(span_danger(I18n.T("Hiss!")));
+            audible_message(span_danger(Dm.text("[] []", icon2html(this, viewers(this)), I18n.T("Hiss!"))));
             DmList possible_sounds = Dm.list(Dm.resource("sound/mobs/non-humanoids/hiss/hiss1.ogg"), Dm.resource("sound/mobs/non-humanoids/hiss/hiss2.ogg"), Dm.resource("sound/mobs/non-humanoids/hiss/hiss3.ogg"), Dm.resource("sound/mobs/non-humanoids/hiss/hiss4.ogg"));
             object chosen_sound = pick(possible_sounds);
             playsound(get_turf(this), chosen_sound, 50, TRUE);

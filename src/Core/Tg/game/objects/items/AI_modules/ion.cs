@@ -73,8 +73,7 @@ public partial class obj_item_ai_module_law_toy_ai : obj_item_ai_module_law // -
         laws[generate_ion_law()] = TRUE;
         to_chat(user, span_notice(I18n.T("You press the button on [].", this)));
         playsound(user, Dm.resource("sound/machines/click.ogg"), 20, TRUE);
-        // tg: "[icon2html(src, viewers(loc))] [laws[1]]": the toy's picture in the chat line (the port's chat shows no inline icons) and the law
-        this.loc.visible_message(span_warning(Dm.text("[]", laws[1])));
+        this.loc.visible_message(span_warning(Dm.text("[] []", icon2html(this, viewers(loc)), laws[1])));
         return dot;
     }
 }

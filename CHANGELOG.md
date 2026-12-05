@@ -20,6 +20,9 @@ client's top-right corner, in its window title and in the first line of the serv
 - An abandoned white ship waits at a dock in space, with its navigation computer, beacons and remote, ready for a crew to take it.
 - The emergency shuttle catalogue is complete: the Scrapheap Challenge, the Arena with its deadly arena, and the pod and cramped shuttles.
 - Hydroponics harvests pay out one item at a time, each flying from the tray to your feet or into your plant bag; tray actions show a burst and a sound.
+- Chat shows tg's little pictures: the item before an examine line, a scanner, a bomb or a beeping assembly before its message.
+- Chat text takes tg's sizes, fonts, glows and animations: huge danger lines, the clown's Comic Sans, a glowing Mansus, a pulsing hypnophrase.
+- Speech emphasis works as in tg: |italic|, +bold+, _underline_ and ^small^ in what you say.
 
 ### Changed
 - Z eats and drinks held food with the Classic TG keys too; the switch stays in Settings, Controls.
@@ -31,24 +34,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
 
-### Changed
-- MetaStation_Tall: wall fixtures in the bar, theatre and lounge (cameras, signs, intercoms, an air alarm, an APC) moved along their walls.
-- F5 switches between first person and the third person, which is always the free look; the plain third person is gone.
-- Third person: the camera stays inside the room, easing in at walls and ceilings, and shows tall rooms whole; debug panel sets its offset and zoom range.
-- Guidebook: pictures in the guides (icons, characters, items, screenshots) are drawn twice as large.
-
-- Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
-
 ### Fixed
 
 - Table frames are 3D: wooden and alien frames got models, and a frame thrown out of a broken table no longer turns flat.
 - Map editor: selecting a thing no longer floods the log with errors from the Transform box.
-- Third person: the camera keeps its side offset when looking down and no longer creeps in when you walk into a wall.
-- Map editor: selecting a thing no longer floods the log with errors from the Transform box.
 - Third person: the side offset holds until you look nearly straight down; the camera no longer creeps in at a wall you walk into.
 - The inventory always shows your whole character: a sprite set high in its icon, like a monkey's, no longer loses its head and hair.
-- The action wheel no longer lists one action twice (a crate's Close on both buttons); an unnamed click shows as "Use" with its button, not "Alt-click".
-- The action wheel no longer lists one action twice (a crate's Close on both buttons) or bare "Left click" and "Alt-click" entries.
 - The action wheel no longer lists one action twice (a crate's Close on both buttons); an unnamed click shows as "Use" with its button, not "Alt-click".
 - The thing behind an open window is no longer outlined or named in a tooltip while the mouse is over the window.
 - Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.

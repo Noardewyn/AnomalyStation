@@ -207,7 +207,7 @@ public partial class mob_living_basic_mouse : mob_living_basic
     public virtual void on_entered(datum source = null, atom_movable entered = null)
     {
         if (ishuman(entered) && !IS_UNCONSCIOUS_OR_CRIT(this))
-            to_chat(entered, span_notice("Squeak!")); // the chat icon (icon2html) is the chat icons row (not-translated.md, M9)
+            to_chat(entered, span_notice(Dm.text("[] Squeak!", icon2html(this, entered))));
     }
 
     /// Called when a mouse is hand-fed some cheese, it will stop being afraid of humans

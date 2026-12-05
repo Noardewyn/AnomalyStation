@@ -15,8 +15,6 @@ namespace Anomaly.Core.Tg;
 // tg: code/game/objects/items/devices/scanners/autopsy_scanner.dm:1
 public partial class obj_item_autopsy_scanner : obj_item
 {
-    // (the chat's icon2html prefix: no inline icons in the client's chat, as the health analyzer)
-
     // tg: code/game/objects/items/devices/scanners/autopsy_scanner.dm:20
     public override async DmTask<object> interact_with_atom(atom interacting_with = null, mob_living user = null, DmList modifiers = null)
     {
@@ -29,7 +27,7 @@ public partial class obj_item_autopsy_scanner : obj_item
 
         if (!Dm.truthy(IS_DEAD_OR_FAKING(scanned))) // good job, you found a loophole
         {
-            to_chat(user, span_deadsay(I18n.T("ERROR! CANNOT SCAN LIVE CADAVERS. PROCURE HEALTH ANALYZER OR TERMINATE PATIENT.")));
+            to_chat(user, span_deadsay(Dm.text("[] []", icon2html(this, user), I18n.T("ERROR! CANNOT SCAN LIVE CADAVERS. PROCURE HEALTH ANALYZER OR TERMINATE PATIENT."))));
             return ITEM_INTERACT_BLOCKING;
         }
 
@@ -47,7 +45,7 @@ public partial class obj_item_autopsy_scanner : obj_item
         }
 
         user.visible_message(span_notice(I18n.T("[] scans []'s cadaver.", user, scanned)));
-        to_chat(user, span_deadsay(I18n.T("ANALYZING CADAVER.")));
+        to_chat(user, span_deadsay(Dm.text("[] []", icon2html(this, user), I18n.T("ANALYZING CADAVER."))));
 
         healthscan(user, scanned, scanpower: SCANPOWER_ADVANCED);
 

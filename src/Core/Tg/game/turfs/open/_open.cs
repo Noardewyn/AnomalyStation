@@ -241,9 +241,7 @@ public partial class turf_open : turf
                 object article = Dm.initial(sole, (obj_item_clothing_shoes p) => p.article);
                 if (!Dm.truthy(article))
                     article = Dm.eq(Dm.initial(sole, (obj_item_clothing_shoes p) => p.gender), PLURAL) ? "Some" : "A";
-                // [icon2html(initial(sole.icon), user, initial(sole.icon_state))]: the shoe's picture in the chat line (chat icons)
-                Dm.Deferred("code/game/turfs/open/_open.dm:143", "examine: icon2html of the shoe, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)");
-                Dm.append(ref dot, Dm.text("[] [] <b>[]</b>.", "", article, Dm.initial(sole, (obj_item_clothing_shoes p) => p.name)));
+                Dm.append(ref dot, Dm.text("[] [] <b>[]</b>.", icon2html(Dm.initial(sole, (obj_item_clothing_shoes p) => p.icon), user, Dm.initial(sole, (obj_item_clothing_shoes p) => p.icon_state)), article, Dm.initial(sole, (obj_item_clothing_shoes p) => p.name)));
             }
 
             foreach (object species in Dm.each(footprint_species_types))

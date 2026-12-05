@@ -83,8 +83,7 @@ public partial class obj_item_melee_powerfist : obj_item_melee
         }
         if (tank != null)
         {
-            // [icon2html(tank, user)]: the tank's picture in the chat line (chat icons, not-translated section 76)
-            dot.Add(span_notice(I18n.T("It has \\a [] mounted onto it.", tank)));
+            dot.Add(span_notice(Dm.text("[] []", icon2html(tank, user), I18n.T("It has \\a [] mounted onto it.", tank))));
             dot.Add(span_notice(I18n.T("Can be removed with a <b>screwdriver</b>.")));
         }
 

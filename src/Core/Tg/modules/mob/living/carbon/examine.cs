@@ -10,9 +10,6 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The chat icons (icon2html, __HELPERS/icons.dm) are not declared: the client's chat is text, so an examine line names the item
-// without its picture (the leaf atom_examine.cs's get_examine_icon defers).
-
 // tg: code/modules/mob/living/carbon/examine.dm:4
 public partial class mob_living_carbon_human : mob_living_carbon
 {
@@ -100,7 +97,7 @@ public partial class mob_living_carbon : mob_living
                 string embed_line = I18n.T("\\a []", embedded);
                 if (treatment_distance)
                     embed_line = I18n.T("<a href='byond://?src=[];embedded_object=[];embedded_limb=[]'>\\a []</a>", REF(this), REF(embedded), REF(body_part), embedded);
-                string embed_text = I18n.T("[] [] [] [] [] []!", t_He, t_has, embed_line, stuck_wordage, t_his, body_part.plaintext_zone);
+                string embed_text = I18n.T("[] [] [] [] [] [] []!", t_He, t_has, icon2html(embedded, user), embed_line, stuck_wordage, t_his, body_part.plaintext_zone);
                 if (harmless)
                     Dm.append(ref dot, span_italics(span_notice(embed_text)));
                 else
@@ -113,7 +110,7 @@ public partial class mob_living_carbon : mob_living
                 string tourniquet_href = I18n.T("\\a []", current_tourniquet);
                 if (treatment_distance)
                     tourniquet_href = I18n.T("<a href='byond://?src=[];remove_tourniquet=[]'>[]</a>", REF(this), REF(body_part), tourniquet_href);
-                string tourniquet_msg = I18n.T("[] [] [] tightly secured around [] [].", t_He, t_has, tourniquet_href, t_his, Dm.eq(body_part.body_zone, BODY_ZONE_HEAD) ? "neck" : body_part.plaintext_zone);
+                string tourniquet_msg = I18n.T("[] [] [] [] tightly secured around [] [].", t_He, t_has, icon2html(current_tourniquet, user), tourniquet_href, t_his, Dm.eq(body_part.body_zone, BODY_ZONE_HEAD) ? "neck" : body_part.plaintext_zone);
                 if (Dm.eq(body_part.body_zone, BODY_ZONE_HEAD))
                     Dm.append(ref dot, span_boldwarning(tourniquet_msg));
                 else
@@ -126,7 +123,7 @@ public partial class mob_living_carbon : mob_living
                 string gauze_href = Dm.str(current_gauze.name);
                 if (treatment_distance) // only shows the href if we're adjacent
                     gauze_href = I18n.T("<a href='byond://?src=[];gauze_limb=[]'>[]</a>", REF(this), REF(body_part), gauze_href);
-                Dm.append(ref dot, span_notice(I18n.T("There is some [] wrapped around [] [].", gauze_href, t_his, body_part.plaintext_zone)));
+                Dm.append(ref dot, span_notice(I18n.T("There is some [] [] wrapped around [] [].", icon2html(current_gauze, user), gauze_href, t_his, body_part.plaintext_zone)));
             }
 
             foreach (datum_wound iter_wound in Dm.each_cast<datum_wound>(body_part.wounds))
@@ -521,7 +518,7 @@ public partial class mob_living_carbon : mob_living
         if (Dm.truthy(handcuffed))
         {
             string cables_or_cuffs = handcuffed is obj_item_restraints_handcuffs_cable ? "restrained with cable" : "handcuffed";
-            Dm.append(ref dot, span_warning(I18n.T("[] [] []!", t_He, t_is, cables_or_cuffs)));
+            Dm.append(ref dot, span_warning(I18n.T("[] [] [] []!", t_He, t_is, icon2html(handcuffed, user), cables_or_cuffs)));
         }
         //eyes
         if (!Dm.truthy(Dm.bitand(obscured_slots, HIDEEYES)))
@@ -640,7 +637,7 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (Dm.truthy(handcuffed))
         {
             string cables_or_cuffs = handcuffed is obj_item_restraints_handcuffs_cable ? "restrained with cable" : "handcuffed";
-            Dm.append(ref dot, span_warning(I18n.T("[] [] []!", t_He, t_is, cables_or_cuffs)));
+            Dm.append(ref dot, span_warning(I18n.T("[] [] [] []!", t_He, t_is, icon2html(handcuffed, user), cables_or_cuffs)));
         }
         //belt
         if (Dm.truthy(belt) && !Dm.truthy(Dm.bitand(obscured_slots, HIDEBELT)) && !HAS_TRAIT(belt, TRAIT_EXAMINE_SKIP))

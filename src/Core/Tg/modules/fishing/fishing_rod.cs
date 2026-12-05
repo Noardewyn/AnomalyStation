@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file: the fishing rods with their line, hook and bait slots and their window, the cast (a hook projectile, or
 // straight onto an adjacent spot), the fishing line's beam, reeling in a hooked thing, and the telescopic, master, tech,
-// bone, rescue and material rods, with their screentips; the slots' pictures in the
-// examine line are tg's chat icons (icon2html), which the text chat leaves out. The var blocks are generated (D111).
+// bone, rescue and material rods, with their screentips. The var blocks are generated (D111).
 //
 // GAP(types): tg's `var/obj/item/bait`, `var/obj/item/fishing_line/line = /obj/item/fishing_line` and
 // `var/obj/item/fishing_hook/hook = /obj/item/fishing_hook` (:27-29) are generated as Types (rules 3.2 V3: two of them default
@@ -86,14 +85,13 @@ public partial class obj_item_fishing_rod : obj_item
     public override async DmTask<object> examine(mob user = null, params object[] __extra)
     {
         object dot = await base.examine(user, __extra);
-        // tg draws each part's picture before its name (icon2html, chat icons); the text chat names the parts only.
         DmList equipped_stuff = Dm.list();
         if (line_value != null)
-            Dm.append(ref equipped_stuff, Dm.text("<b>[]</b>", line_value.name));
+            Dm.append(ref equipped_stuff, Dm.text("[] <b>[]</b>", icon2html(line_value, user), line_value.name));
         if (hook_value != null)
-            Dm.append(ref equipped_stuff, Dm.text("<b>[]</b>", hook_value.name));
+            Dm.append(ref equipped_stuff, Dm.text("[] <b>[]</b>", icon2html(hook_value, user), hook_value.name));
         if (bait_value != null)
-            Dm.append(ref equipped_stuff, Dm.text("<b>[]</b>", bait_value));
+            Dm.append(ref equipped_stuff, Dm.text("[] <b>[]</b>", icon2html(bait_value, user), bait_value));
         if (Dm.truthy(length(equipped_stuff)))
             Dm.append(ref dot, span_notice(I18n.T("It has \\a [] equipped.", english_list(equipped_stuff))));
         if (bait_value == null)

@@ -210,9 +210,8 @@ public partial class datum_reagents : datum
 
         if (Dm.truthy(length(mix_message)) && !HAS_TRAIT(my_atom, TRAIT_SILENT_REACTIONS)) //This is only at the end
         {
-            // [icon2html(my_atom, viewers(DEFAULT_MESSAGE_RANGE, src))]: the holder's picture in the chat line (the chat icons, section 76)
-            Dm.Deferred("code/modules/reagents/chemistry/holder/reactions.dm:143", "process: icon2html of the reacting container in the chat line (the 3D client's chat is text: the chat icons)");
-            my_atom.audible_message(span_notice(Dm.text(" []", Dm.jointext(mix_message, ""))));
+            // tg's viewers(DEFAULT_MESSAGE_RANGE, src) has the reagents datum for its center, which is no atom: the container is the center here
+            my_atom.audible_message(span_notice(Dm.text("[] []", icon2html(my_atom, viewers(DEFAULT_MESSAGE_RANGE, my_atom)), Dm.jointext(mix_message, ""))));
         }
 
         if (LAZYLEN(reaction_list) == 0)
@@ -286,8 +285,8 @@ public partial class datum_reagents : datum
             Dm.append(ref mix_message, await end_reaction(equilibrium));
         if (!QDELETED(my_atom) && Dm.truthy(length(mix_message)))
         {
-            Dm.Deferred("code/modules/reagents/chemistry/holder/reactions.dm:204", "force_stop_reacting: icon2html of the container in the chat line (the 3D client's chat is text: the chat icons)");
-            my_atom.audible_message(span_notice(Dm.text(" []", Dm.jointext(mix_message, ""))));
+            // tg's viewers(DEFAULT_MESSAGE_RANGE, src) has the reagents datum for its center, which is no atom: the container is the center here
+            my_atom.audible_message(span_notice(Dm.text("[] []", icon2html(my_atom, viewers(DEFAULT_MESSAGE_RANGE, my_atom)), Dm.jointext(mix_message, ""))));
         }
         await finish_reacting();
     }
@@ -331,15 +330,15 @@ public partial class datum_reagents : datum
         }
 
         //play sounds on the target atom
-        // var/list/seen = viewers(4, get_turf(my_atom)); var/iconhtml = icon2html(cached_my_atom, seen): the chat icon (section 76)
+        DmList seen = viewers(4, get_turf(my_atom));
+        string iconhtml = icon2html(cached_my_atom, seen);
         if (cached_my_atom != null)
         {
             if (!ismob(cached_my_atom) && !HAS_TRAIT(my_atom, TRAIT_SILENT_REACTIONS)) // No bubbling mobs
             {
                 if (Dm.truthy(selected_reaction.mix_sound))
                     playsound(get_turf(cached_my_atom as atom), selected_reaction.mix_sound, 80, TRUE);
-                Dm.Deferred("code/modules/reagents/chemistry/holder/reactions.dm:241", "instant_react: icon2html of the container in the chat line (the 3D client's chat is text: the chat icons)");
-                my_atom.audible_message(span_notice(Dm.text(" []", selected_reaction.mix_message)));
+                my_atom.audible_message(span_notice(Dm.text("[] []", iconhtml, selected_reaction.mix_message)));
             }
 
             //use slime extract
@@ -349,7 +348,7 @@ public partial class datum_reagents : datum
                 extract.extract_uses--;
                 if (extract.extract_uses <= 0) // give the notification that the slime core is dead
                 {
-                    my_atom.visible_message(span_notice(Dm.text(" \\The []'s power is consumed in the reaction.", my_atom)));
+                    my_atom.visible_message(span_notice(Dm.text("[] \\The []'s power is consumed in the reaction.", iconhtml, my_atom)));
                     extract.name = "used slime extract";
                     extract.desc = "This extract has been used up.";
                     extract.can_grind = FALSE;

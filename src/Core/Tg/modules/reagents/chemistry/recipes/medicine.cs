@@ -11,7 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (gaps P5): the medicine reactions' own procs (the oculine flash, the inacusiate bang, the albuterol smoke, the
 // ephedrine blast, the mannitol and neurine attacks, the antihol smoke, the sutures, meshes and poultices); the var-only medicine
-// reactions are live under a live parent. The container's chat icon is a comment (the chat icons, section 76).
+// reactions are live under a live parent.
 
 // tg: code/modules/reagents/chemistry/recipes/medicine.dm:29
 public partial class datum_chemical_reaction_medicine_oculine : datum_chemical_reaction_medicine
@@ -39,8 +39,7 @@ public partial class datum_chemical_reaction_medicine_inacusiate : datum_chemica
     // tg: code/modules/reagents/chemistry/recipes/medicine.dm:77
     public override async DmTask<object> overheated(datum_reagents holder = null, datum_equilibrium equilibrium = null, object step_volume_added = null, params object[] __extra)
     {
-        // [icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, src))]: the container's picture in the chat line (the chat icons)
-        holder.my_atom.audible_message(span_notice(Dm.text("The [] suddenly gives out a loud bang!", holder.my_atom)));
+        holder.my_atom.audible_message(span_notice(Dm.text("[]The [] suddenly gives out a loud bang!", icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)), holder.my_atom)));
         await explode_deafen(holder, equilibrium, 0.5f, 10, 3);
         return null;
     }
@@ -49,7 +48,7 @@ public partial class datum_chemical_reaction_medicine_inacusiate : datum_chemica
     public override async DmTask<object> overly_impure(datum_reagents holder = null, datum_equilibrium equilibrium = null, object step_volume_added = null)
     {
         float power = equilibrium.reacted_vol / 10;
-        holder.my_atom.audible_message(span_notice(Dm.text("The [] suddenly gives out an ear-crushingly loud bang!", holder.my_atom)));
+        holder.my_atom.audible_message(span_notice(Dm.text("[]The [] suddenly gives out an ear-crushingly loud bang!", icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)), holder.my_atom)));
         await explode_deafen(holder, equilibrium, power / 2, power * 2, Dm.max(power / 2, 3));
         await clear_products(holder);
         return null;

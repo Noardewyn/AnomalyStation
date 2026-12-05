@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file. Gaps P2 (D298): the on_hydroponics_apply procs (hydroponics). Gaps RG2 (D339): every other impure and inverse
 // medicine: helgrasp's curse hands, nooartrium's return from the dead, the temporary traumas, the speech mutations, the dulling
-// pigment, newtonium's gravity; sadness's sanity drain and the hug that cures it since gaps MS1. Left (not-translated.md section
-// 225): the chat icon of super melatonin's snore. The var blocks are generated (D111).
+// pigment, newtonium's gravity; sadness's sanity drain and the hug that cures it since gaps MS1. The var blocks are generated (D111).
 
 // tg: code/modules/reagents/chemistry/reagents/impure_reagents/impure_medicine_reagents.dm:794
 public partial class datum_reagent_inverse_sal_acid : datum_reagent_inverse
@@ -348,7 +347,7 @@ public partial class datum_reagent_inverse_healing_tirimol : datum_reagent_inver
     {
         await base.on_mob_delete(affected_mob);
         if (Dm.truthy(affected_mob.IsSleeping()))
-            affected_mob.visible_message(span_notice(I18n.T("[] lets out a hearty snore!", affected_mob))); //small way of letting people know the supersnooze is ended (tg's icon2html of the mob leads the line: the chat icons, a row)
+            affected_mob.visible_message(span_notice(I18n.T("[] [] lets out a hearty snore!", icon2html(affected_mob, viewers(DEFAULT_MESSAGE_RANGE, affected_mob)), affected_mob))); //small way of letting people know the supersnooze is ended
         foreach (datum_reagent reagent in Dm.each_cast<datum_reagent>(cached_reagent_list))
         {
             if (reagent == null)

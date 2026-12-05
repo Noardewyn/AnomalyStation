@@ -850,8 +850,7 @@ public partial class datum_computer_file_program_messenger : datum_computer_file
             string inbound_message = Dm.text("[]", signal.format_message());
 
             string photo_message = Dm.truthy(signal.data["photo"]) ? Dm.text(" (<a href='byond://?src=[];choice=[];skiprefresh=1;target=[]'>Photo Attached</a>)", REF(this), photo_href, REF(chat)) : "";
-            // [icon2html(computer, messaged_mob)]: the chat icons (as at the other icon2html sites)
-            to_chat(messaged_mob, span_infoplain(I18n.T("<b>PDA message from [], </b>\"[]\"[] []", sender_title, inbound_message, photo_message, reply)), type: MESSAGE_TYPE_PDA);
+            to_chat(messaged_mob, span_infoplain(Dm.text("[] []", icon2html(computer, messaged_mob), I18n.T("<b>PDA message from [], </b>\"[]\"[] []", sender_title, inbound_message, photo_message, reply))), type: MESSAGE_TYPE_PDA);
 
             if (Dm.truthy(computer._listen_lookup?[COMSIG_COMPUTER_RECEIVED_MESSAGE]))
                 computer._SendSignal(COMSIG_COMPUTER_RECEIVED_MESSAGE, Dm.list(computer, sender_title, inbound_message, photo_message));

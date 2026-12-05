@@ -11,7 +11,6 @@ namespace Anomaly.Core.Tg;
 
 // The whole file (gaps P5): the category two medicines' own procs (the helbital fires, the aiuri bang, the hercuri freeze, the
 // convermol, tirimol and multiver failures, the syriniver and penthrite steps); the var-only ones are live under a live parent.
-// The container's chat icon is a comment (the chat icons, section 76).
 
 // tg: code/modules/reagents/chemistry/recipes/cat2_medicines.dm:5
 public partial class datum_chemical_reaction_medicine_helbital : datum_chemical_reaction_medicine
@@ -31,8 +30,7 @@ public partial class datum_chemical_reaction_medicine_helbital : datum_chemical_
                 Dm.@new<obj_effect_hotspot>(holder.my_atom.loc);
                 await holder.remove_reagent(typeof(datum_reagent_medicine_c2_helbital), 2);
                 holder.chem_temp += 5;
-                // [icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, src))]: the container's picture in the chat line (the chat icons)
-                holder.my_atom.audible_message(span_notice(Dm.text(" The impurity of the reacting helbital is too great causing [] to let out a hearty burst of flame, evaporating part of the product!", holder.my_atom)));
+                holder.my_atom.audible_message(span_notice(Dm.text("[] The impurity of the reacting helbital is too great causing [] to let out a hearty burst of flame, evaporating part of the product!", icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)), holder.my_atom)));
             }
         }
         return null;
@@ -74,8 +72,7 @@ public partial class datum_chemical_reaction_medicine_aiuri : datum_chemical_rea
             if (Dm.truthy(await living_mob.flash_act(1, length: 5)))
                 await living_mob.set_eye_blur(20 * SECONDS);
         }
-        // [icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, src))]: the container's picture in the chat line (the chat icons)
-        holder.my_atom.audible_message(span_notice(Dm.text(" The [] lets out a loud bang!", holder.my_atom)));
+        holder.my_atom.audible_message(span_notice(Dm.text("[] The [] lets out a loud bang!", icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)), holder.my_atom)));
         playsound(holder.my_atom, Dm.resource("sound/effects/explosion/explosion1.ogg"), 50, 1);
         return dot;
     }
@@ -180,8 +177,7 @@ public partial class datum_chemical_reaction_medicine_multiver : datum_chemical_
         if (monover != null)
         {
             await holder.remove_reagent(typeof(datum_reagent_inverse_healing_monover), monover.volume);
-            // [icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, src))]: the container's picture in the chat line (the chat icons)
-            holder.my_atom.audible_message(span_notice(" The Monover bursts into flames from the heat!"));
+            holder.my_atom.audible_message(span_notice(Dm.text("[] The Monover bursts into flames from the heat!", icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)))));
             explode_fire_square(holder, equilibrium, 1);
             await holder.my_atom.fire_act(holder.chem_temp, monover.volume); //I'm kinda banking on this setting the thing on fire. If you see this, then it didn't!
         }
@@ -199,7 +195,7 @@ public partial class datum_chemical_reaction_medicine_multiver : datum_chemical_
             holder.chem_temp += norm_d_ph * 12; //0 - 48 per second)
         }
         if (Dm.num(delta_ph) < 0.1f)
-            holder.my_atom.visible_message(span_notice(" The Monover begins to glow!"));
+            holder.my_atom.visible_message(span_notice(Dm.text("[] The Monover begins to glow!", icon2html(holder.my_atom, viewers(DEFAULT_MESSAGE_RANGE, holder.my_atom)))));
         return dot;
     }
 }

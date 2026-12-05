@@ -30,10 +30,42 @@ public static class ChatText
         _monoBoldItalic = new FontVariation { BaseFont = mono, VariationEmbolden = 0.6f, VariationTransform = slant };
     }
 
+    /// <summary>The picture of an <c>&lt;img&gt;</c>'s source in a chat line (icon2html's chat icons; the tgui windows' icon textures), null
+    /// when there is none yet.</summary>
+    public static Func<string, Texture2D> Pictures;
+
+    private static readonly Dictionary<(string Family, bool Bold, bool Italic), Font> Families = new();
+
+    // A family of the chat sheet (Comic Sans MS, Papyrus, Courier New, Trebuchet MS, Georgia) in its weight and slant: the system's, as
+    // the browser's is, else its fallback (tg's cursive, sans-serif).
+    internal static Font FamilyFont(string family, bool bold, bool italic)
+    {
+        if (Families.TryGetValue((family, bold, italic), out Font font))
+            return font;
+        var system = new SystemFont { FontNames = new[] { family, "sans-serif" } };
+        var slant = new Transform2D(new Vector2(1, 0), new Vector2(0.2f, 1), Vector2.Zero);
+        font = bold || italic ? new FontVariation { BaseFont = system, VariationEmbolden = bold ? 0.6f : 0, VariationTransform = italic ? slant : Transform2D.Identity } : system;
+        Families[(family, bold, italic)] = font;
+        return font;
+    }
+
+    /// <summary>The face of a style of its own family or monospace (the chat sheet's fonts, code), null for the chat's own font.</summary>
+    public static Font OwnFace(ChatStyle style)
+    {
+        LoadFonts();
+        if (style.Font != null)
+            return FamilyFont(style.Font, style.Bold, style.Italic);
+        if (!style.Mono)
+            return null;
+        return style.Bold && style.Italic ? _monoBoldItalic : style.Bold ? _monoBold : style.Italic ? _monoItalic : _mono;
+    }
+
     // A style's font (null: the label's own) and its size in pixels.
     private static (Font Face, int Size) FontFor(ChatStyle style, int fontSize)
     {
         LoadFonts();
+        if (style.Font != null)
+            return (FamilyFont(style.Font, style.Bold, style.Italic), (int)MathF.Round(fontSize * style.Scale));
         Font face = style.Mono
             ? style.Bold && style.Italic ? _monoBoldItalic : style.Bold ? _monoBold : style.Italic ? _monoItalic : _mono
             : style.Bold && style.Italic ? _boldItalic : style.Bold ? _bold : style.Italic ? _italic : null;
@@ -233,6 +265,17 @@ public static class ChatText
                 if (l.Start <= at && l.Start + l.Length > at) { end = Math.Min(end, l.Start + l.Length); link = l; }
             }
             ChatStyle style = span?.Style ?? ChatStyles.Base;
+            if (style.Image != null)
+            {
+                AppendPicture(text, style, fontSize);
+                at = end;
+                continue;
+            }
+            if (style.Hidden)
+            {
+                at = end;
+                continue;
+            }
             if (link is ChatLink l2)
             {
                 text.PushMeta(l2.Href);
@@ -251,7 +294,30 @@ public static class ChatText
                 text.PushUnderline();
             if (style.Strike)
                 text.PushStrikethrough();
-            text.AddText(plain.Substring(at, end - at));
+            if (style.Glow != 0)
+            {
+                // text-shadow: 0 0 6px (mansus, cyan): a soft outline of the glow's colour
+                text.PushOutlineSize(4);
+                text.PushOutlineColor(ToColor(style.Glow) with { A = 0.45f });
+            }
+            bool animated = style.Effect is ChatStyles.Hypnocolor or ChatStyles.Phobia;
+            if (animated)
+                text.PushCustomfx(new ChatColorFx(style.Effect), new Godot.Collections.Dictionary());
+            string run = plain.Substring(at, end - at);
+            bool separatorStart = style.Separator && StyleAt(spans, at - 1) is not { Separator: true };
+            bool separatorEnd = style.Separator && StyleAt(spans, end) is not { Separator: true };
+            if (separatorStart)
+                AddSeparatorLine(text, " ", true);
+            text.AddText(style.Effect == ChatStyles.UpsideDown ? ChatStyles.TurnUpsideDown(run) : run);
+            if (separatorEnd)
+                AddSeparatorLine(text, " ", false);
+            if (animated)
+                text.Pop();
+            if (style.Glow != 0)
+            {
+                text.Pop();
+                text.Pop();
+            }
             if (style.Strike)
                 text.Pop();
             if (underline)
@@ -270,7 +336,51 @@ public static class ChatText
         }
     }
 
+    // The style at a position of the text, null past its ends or outside every span.
+    private static ChatStyle? StyleAt(IReadOnlyList<ChatSpan> spans, int at)
+    {
+        foreach (ChatSpan s in spans)
+            if (s.Start <= at && s.Start + s.Length > at)
+                return s.Style;
+        return null;
+    }
+
+    // A separator's line beside its text (chat-dark.scss:1071 .separator: a 1px line of hsl(213.6, 37.9%, 74.1%) on each side, 0.25em off).
+    private static void AddSeparatorLine(RichTextLabel text, string gap, bool before)
+    {
+        text.PushColor(ToColor(ChatStyles.Hsl(213.6, 37.9, 74.1)));
+        text.AddText(before ? new string('\u2500', 12) + gap : gap + new string('\u2500', 12));
+        text.Pop();
+    }
+
+    // A picture of the line (tg's img.icon: the font's height, at least 16 px, its width as its proportions say, on the text's bottom;
+    // another picture at its own size).
+    private static void AppendPicture(RichTextLabel text, ChatStyle style, int fontSize)
+    {
+        if (Pictures?.Invoke(style.Image) is not Texture2D picture || picture.GetWidth() <= 0 || picture.GetHeight() <= 0)
+            return;
+        float height = style.IconSized ? Math.Max(16, fontSize * style.Scale) : picture.GetHeight();
+        float width = Math.Max(style.IconSized ? 16 : 1, height * picture.GetWidth() / picture.GetHeight());
+        text.AddImage(picture, (int)MathF.Round(width), (int)MathF.Round(height), inlineAlign: InlineAlignment.Bottom);
+    }
+
     /// <summary>An RGBA colour (0xRRGGBBAA).</summary>
     public static Color ToColor(uint rgba) =>
         new(((rgba >> 24) & 0xFF) / 255f, ((rgba >> 16) & 0xFF) / 255f, ((rgba >> 8) & 0xFF) / 255f, (rgba & 0xFF) / 255f);
+}
+
+/// <summary>tg's chat animations of a colour (<see cref="ChatStyles.Keyframes"/>: the hypnophrase's and the phobia's) on a run of text.</summary>
+public partial class ChatColorFx : RichTextEffect
+{
+    private readonly string _effect;
+
+    public ChatColorFx() { }
+
+    public ChatColorFx(string effect) => _effect = effect;
+
+    public override bool _ProcessCustomFX(CharFXTransform charFX)
+    {
+        charFX.Color = ChatText.ToColor(ChatStyles.AnimatedColor(_effect, charFX.ElapsedTime)) with { A = charFX.Color.A };
+        return true;
+    }
 }

@@ -48,7 +48,6 @@ A package that adds a deferred leaf, a stub or a seam reports it with the row's 
 | `code/controllers/subsystem/overlays.dm:76` | `/atom/proc/cut_overlay`: `STAT_LOG_ENTRY(SSoverlays.stats, type)`, overlay profiling | `/atom/update_icon` (`atom_appearance.dm:88`), with changed overlays | never: profiling (rules 13) | `controllers/subsystem/overlays.cs` |
 | `code/controllers/subsystem/overlays.dm:86` | `/atom/proc/add_overlay`: `STAT_LOG_ENTRY(SSoverlays.stats, type)`, overlay profiling | `/atom/update_icon` (`atom_appearance.dm:96`, `:99`), with changed overlays | never: profiling (rules 13) | `controllers/subsystem/overlays.cs` |
 | `code/game/atom/_atom.dm:979` | `set_hover_maptext`: the screentip maptext measured on the client (client.MeasureText, maptext_y; presentation, DV28) | `set_hover_maptext` | never as such (presentation, DV28) | `game/atom/_atom.cs` |
-| `code/game/atom/atom_examine.dm:202` | `get_examine_icon`: icon2html(src, user), the atom's icon in the chat line (__HELPERS/icons.dm, not declared; the 3D client's chat is text: chat icons, M9) | `get_examine_icon` | the chat icons (later, by the owner: row in section 76) | `game/atom/atom_examine.cs` |
 | `code/game/atoms_movable.dm:172` | `/atom/movable/Initialize`: the unique emissive blocker (`render_target = ref(src)`, `em_block = new(null, src)`, added to `overlays` and `managed_overlays`, `:172-182`; DEVIATION DV12) | every movable `Initialize` with `blocks_emissive` `EMISSIVE_BLOCK_UNIQUE` (`/obj/machinery/door` and its subtypes but the airlock: windoors, pod doors, shutters, firelocks, `door.dm:26`) | never while DV12 stands (lighting planes and emissives are not ported, D24; lead decision D2); was `Dm.NotTranslated` until M3 P3 | `game/atoms_movable.cs` |
 | `code/game/atoms_movable.dm:183` | `/atom/movable/Initialize`: the generic emissive blocker (a static `mutable_appearance/emissive_blocker` copying the atom's icon, flattened into `overlays` and `managed_overlays`, `:183-203`; DEVIATION DV12) | every movable `Initialize` with `blocks_emissive` `EMISSIVE_BLOCK_GENERIC` (every mob, `mob_defines.dm:18`) | never while DV12 stands (lighting planes are not ported, D24; lead decision D2) | `game/atoms_movable.cs` |
 | `code/game/atoms_movable.dm:284` | `/atom/movable/update_emissive_block`: the unique emissive blocker (`SET_PLANE` of `em_block`, or `render_target` and a new `em_block`, `:284-291`; DEVIATION DV12); returns the null `em_block` | `/atom/movable/update_overlays` (`atoms_movable.dm:346`) of an atom with `blocks_emissive` `EMISSIVE_BLOCK_UNIQUE` (the doors but the airlock) | never while DV12 stands (D24; lead decision D2); was `Dm.NotTranslated` until M3 P3 | `game/atoms_movable.cs` |
@@ -357,7 +356,6 @@ the bloodied clothing, bloody hands, the attack's blood (`attack_effects`) and t
 | `code/datums/elements/decals/blood.dm:40` | `generate_appearance`: the emissive stain of glowing blood (`Dm.Deferred`) | blood on an item whose blood glows | D24 (emissives) | `datums/elements/decals/blood.cs` |
 | `code/game/objects/effects/decals/cleanable/blood.dm:122`, `:743`, `:758` | `update_overlays`: the emissive overlay of a glowing blood decal and footprint (`Dm.Deferred`) | glowing blood on the floor | D24 (emissives) | `game/objects/effects/decals/cleanable/blood.cs` |
 | `code/modules/clothing/clothing.dm:669` | `get_blood_overlay`: the emissive overlay of glowing blood on worn clothing (`Dm.Deferred`) | bloodied clothing whose blood glows | D24 (emissives) | `modules/clothing/clothing.cs` |
-| `code/game/objects/effects/decals/cleanable/blood.dm:773` | footprints' `examine`: `icon2html` of the shoe in the chat line (`Dm.Deferred`) | examining footprints | the chat icons (later, by the owner: row in section 76) | `game/objects/effects/decals/cleanable/blood.cs` |
 
 ## 18. The wound engine left for later (M6 slice 2, 2026-10-16)
 
@@ -370,7 +368,6 @@ wound and dismemberment checks, the bleed rate), the scars (`scars/_scars.dm`), 
 
 | Where (tg) | What | Called from | Milestone that translates it | Port file |
 |---|---|---|---|---|
-| `code/modules/surgery/bodyparts/_bodyparts.dm:457`, `:464` | `check_for_injuries`: `icon2html` of the tourniquet and the gauze in the chat line (`Dm.Deferred`) | the self-check of a limb with gauze or a tourniquet | M9 (chat icons) | `modules/surgery/bodyparts/_bodyparts.cs` |
 
 ## 19. The wound types left for later (M6 slice 3, 2026-10-17)
 
@@ -389,7 +386,6 @@ C4's embed chance), and tg's chat links reach `Topic` (D154, protocol version 24
 
 | Where (tg) | What | Called from | Milestone that translates it | Port file |
 |---|---|---|---|---|
-| `code/modules/surgery/bodyparts/_bodyparts.dm:451`; `code/modules/mob/living/carbon/carbon_defense.dm:425` | `icon2html` of an embedded object in the self-check's line (`Dm.Deferred`; the chat is text) | the self-check of a limb with an embedded object | M9 (chat icons) | `modules/surgery/bodyparts/_bodyparts.cs`, `modules/mob/living/carbon/carbon_defense.cs` |
 | `code/modules/client/client_procs.dm:37-160` | tg's `/client/Topic` itself: its per-minute and per-second topic limits (the click bucket instead, DV59), its asset cache, tgui (D148's own action), admin PM, ticket, message, command bar and VV keys (the transports and tools the port replaces, rules 13) | a chat link (`ClientSeam.Topic` runs its `usr` check, its `_src_=usr` and the `src` datum's `Topic`) | not translated (rules 13, D154) | `Infrastructure/ClientSeam.Topic.cs` |
 
 ## 21. Dismemberment left for later (M6 slice 4, 2026-10-17)
@@ -518,7 +514,6 @@ tritium and antinoblium chances, the species' antinoblium and the gas reactions'
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/datums/components/irradiated.dm:184`; `code/game/objects/items/devices/geiger_counter.dm:111` | the geiger counter's scan messages: `icon2html(geiger_counter, user)`, the counter's icon in the chat line (the text is sent) | a scan | M9 (chat icons) | `datums/components/irradiated.cs`, `game/objects/items/devices/geiger_counter.cs` |
 
 ## 30. The cooling loop left for later (M7 slice 4, D163)
 
@@ -650,7 +645,6 @@ The gas analyzer (`gas_analyzer.dm`, whole but the rows below), the atmos handbo
 
 | tg site | What | Reached by | Milestone | Port file |
 |---|---|---|---|---|
-| `code/game/objects/items/devices/scanners/gas_analyzer.dm:222` | `atmos_scan`: `icon2html(icon, ...)`, the target's picture before its name in the chat line (`Dm.Deferred`) | every scan | M9 (chat icons) | `game/objects/items/devices/scanners/gas_analyzer.cs` |
 | `code/_onclick/hud/rendering/render_plate.dm:337` | `set_light_cutoff` of the lighting plane master: the port has no plane masters (rules 13); `mob.sync_lighting_plane_cutoff` still has nothing to set. The cutoffs reach the client as the private block's vision (protocol 31, DV81) and the light grid takes its floor from them | the cutoffs of eyes and glasses | (none: the 3D client's, D24) | `modules/mob/mob.cs` |
 | `code/modules/mob/living/living.dm:2060` | `update_sight`: `eyes.see_invisible` / `invis_view` reach only the server's sight; the client draws no see-invisible layers of its own beyond the observer layer (protocol 22) | | (none) | `modules/mob/living/living.cs` |
 | `code/modules/mapfluff/ruins/spaceruin_code/hauntedtradingpost.dm` | `/obj/structure/holosign/barrier/cyborg/cybersun_ai_shield`: defined in another file, inert (the restaurant's seat projectors and seats came with gaps KT1, section 246) | | with its users | (generated, inert) |
@@ -1054,7 +1048,7 @@ and forced speech the earlier milestones had left as leaves (their rows in the s
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/game/say.dm:178`, `datums/chatmessage.dm:177` | a language's icon in the chat line and over the speaker's head (`Dm.Deferred` since C5: the line goes out without it; the other language leaves of this row were translated in gaps L2, section 173) | a line in any language | with the chat icons (section 76, later by the owner) | `game/say.cs`, `datums/chatmessage.cs` |
+| `datums/chatmessage.dm:177` | a language's icon over the speaker's head (the chat line's, say.dm:178, is translated: DV937) (`Dm.Deferred` since C5: the line goes out without it; the other language leaves of this row were translated in gaps L2, section 173) | a line in any language | runechat's inline pictures (the maptext draws no icons) | `datums/chatmessage.cs` |
 | `code/modules/emoji/emoji_parse.dm` | the chat emojis (`:ai:` as tg's chat spritesheet icon): the text is kept as typed | an OOC line with an emoji | after the core version | `modules/client/verbs/ooc.cs` |
 | `code/modules/client/verbs/ooc.dm:26`, `:29`, `:67`, `:75`, `:104`, `modules/admin/verbs/pray.dm:12`, `:19-49`, `tgui_input/say_modal/speech.dm:46`, `observer_say.dm:42`, `client_procs.dm:210`, `:225`, `:1052`, `living.dm:2821` | the admin side of speech: asay and dsay, an admin's OOC line and colours, the mutes and bans, the OOC and say logs, a prayer's type, signal, requests and the admins' boxed message, the automatic spam mute, the admin say macro and the speech impediment verb (`Dm.Deferred`, comments) | an admin; a prayer (the player's own line is shown) | M10 (the admin tools, D73) | `modules/client/verbs/ooc.cs`, `modules/admin/verbs/pray.cs` and the others named |
 | `code/datums/status_effects/debuffs/speech_debuffs.dm:113` | the social anxiety quirk's stutter strength (`get_quirk`, the quirks) | the quirk | M8 quirks (not ported) | `datums/status_effects/debuffs/speech_debuffs.cs` |
@@ -1111,7 +1105,6 @@ and `convert_integer_to_words` (`__HELPERS/text.dm`), `_globalvars/lists/strings
 |---|---|---|---|---|
 | the blackbox's broadcast count | `SSblackbox.LogBroadcast(frequency)` of a broadcast (`broadcasting.dm:201`, the statistics; the telecomms and announcement game logs are written, gaps A1b) | a broadcast | M10 | `game/machinery/telecomms/broadcasting.cs` |
 | `controllers/subsystem/processing/station.dm:29` | the parallax layer's global effects (`SSparallax.post_station_setup`: the radioactive nebula's green starlight; the station traits came with gaps R2) | the round start | the 3D space view (no parallax) | `controllers/subsystem/processing/station.cs` |
-| `modules/assembly/signaler.dm:177` | the beep line's chat icon (`icon2html`; the suicide and the traitor mail's press are translated) | the chat icons | the chat icons (section 76) | `modules/assembly/signaler.cs` |
 
 ## 74. The PDA, NtOS and the messenger (M9 slice E, D262)
 
@@ -1127,7 +1120,6 @@ the PDA presets (`role_tablet_presets.dm`), `file_system/computer_file.dm`, `pro
 |---|---|---|---|---|
 | `pda.dm:92`, `messenger_program.dm:294`, `:324`, `:767`, `send_rigged_message`, `message.dm` `emag_act` | the detomatix and other virus disks, a rigged PDA's explosion, a silicon's camera picture, the message monitor's emag | antagonists, silicons | M10+ | `pda.cs`, `messenger_program.cs`, `message.cs` |
 | `__HELPERS/chat_filter.dm:67`, `:79` | the PDA word filter's regexes (the filter config is not loaded) | a PDA message | with the config's filters | `__HELPERS/chat_filter.cs` |
-| `modules/emoji/emoji_parse.dm:7`, `:39` | emoji in a PDA message (the chat's emoji sprite sheet) | a message with `:emoji:` | with the chat icons (later, by the owner) | `modules/emoji/emoji_parse.cs` |
 
 ## 75. Grabs, the offering and the hand items (M9 slice F, D263)
 
@@ -1153,7 +1145,6 @@ mob's `blind_examine_check`, tg's `fieldset_block` and `separator_hr` and the hu
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `atom_examine.dm:202`, `cards_ids.dm:269`, `:273`, `_machinery.dm:1235` (the research scanner's parts list), every `icon2html` of the port (examine, scanners, a shown ID) | the chat icons: an examined item's picture before its name, the ID card's picture beside its read (the client's chat draws text only) | an examine, a scan | later, by the owner (2026-10-23; about 3-4 h: a sprite reference in the line, drawn inline by the client) | `game/atom/atom_examine.cs` |
 | `negative_quirks/prosopagnosia.dm:1-20` | the prosopagnosia quirk itself (`see_no_names/allow_ids` is ported, nothing applies it) | a quirk | M10 (the quirks) | `datums/quirks/negative_quirks/prosopagnosia.cs` |
 
 ## 77. M9's leftovers re-tagged (M9 slice H, D265)
@@ -1174,7 +1165,6 @@ X into Y" line of a storage (`storage.dm:607`); the ID card's and PDA's rename w
 | client preferences, key bindings, the savefile, the lobby music, the changelog notice, the message of the day | 37 | M10+ (the character setup) | `client_procs.cs`, `login.cs`, `observer.cs`, `hud.cs` |
 | verbs and the stat panel (the Pull, Sleep, Toggle Open, Invert Pipe, magboots, spray bottle and chamber verbs): the stat panel lists a mob's own command verbs since silicons SI4 (SSverbs, the Commands window); an object's verbs (`set src in view`) and a verb's arguments (the `VERB_ARG` registrations) are not there | 17 | M10 / M10+ | `living.cs`, `client_procs.cs`, the items' files |
 | leaning (the leanable component), the table slam, riding (the fireman carry and the piggyback came with leftovers LO26, section 8 of leftovers.md) | 10 | M10+ (D249) | `turf.g.cs`, `obj.g.cs`, `human.cs` |
-| chat icons (`icon2html`) | 10 | later, by the owner (section 76) | the scanners, `cards_ids.cs`, `atom_examine.cs` |
 | vision: the field of view (eye damage into nearsightedness and blindness, the eye blur and washing the eyes are live, leftovers LO8) | 8 | C (first person) | `_eyes.cs`, `living.cs` |
 | the view's bounds of the HUD (screentip width, action buttons in a changed view) | 6 | M10+ | `hud.cs`, `action_button.cs` |
 | the word filter (configuration's IC/OOC filters; tg's config has none) | 5 | M10+ | `configuration.cs` |
@@ -1351,7 +1341,6 @@ and the console's `attack_ai` (`live-partial.txt` E6), and these deferred leaves
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/modules/power/apc/apc_main.dm:446`, `:463` | `connect_remote_access`, `disconnect_remote_access`: `icon2html(src, remote_control_user)`, the APC's picture in the chat line | the remote access and its end | M10+ (chat icons) | `modules/power/apc/apc_main.cs` |
 
 ## 87. Space heaters and cell chargers (E9, D287)
 
@@ -1467,7 +1456,6 @@ mounted-atom line of a supporting wall, the ID card's tasteful-thickness apprais
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/game/turfs/open/_open.dm:143` | the footprints' `icon2html` of the shoe in the chat line (`Dm.Deferred`; as `blood.dm:773`, `atom_examine.dm:202`): the 3D client's chat draws text only | an examine of a floor with bloody footprints | the chat icons (row in section 76) | `game/turfs/open/_open.cs` |
 
 ## 96. Plumbing: the plumbing machines, the plumbed tanks, the duct stack, the plumbing constructor (E15, D287)
 
@@ -1491,14 +1479,13 @@ Package X3 translates the examine-feeding procs of the live types that no row an
 live and live-base types against tg's `examine`, `examine_more`, `examine_tags`, `examine_descriptor`, `get_examine_*`,
 `get_medhud_examine_info` and the `COMSIG_ATOM_EXAMINE*` handlers): `clothing.dm`'s examine, examine_tags, examine_descriptor, Topic (the
 armour readout) and `armor_to_protection_class`, the shoes', jumpsuit's (with `get_sensor_text`) and winter coat's examines, the limb's
-examine and examine_more, the head's, the human's medical HUD sensor line, the ID card's chat icons, the alert's, the basic mob's, simple
+examine and examine_more, the head's, the human's medical HUD sensor line, the alert's, the basic mob's, simple
 animal's, drone's, construct's (with `get_examine_name`), silicon's and AI's, the vehicle's (with `generate_integrity_message`), the hide's
 and thermoplastic's, the microwave's (with the `RefreshParts` its lines read), the fish's (with its health warnings) and the fishing rod's;
 `/datum/p_Theyve`; the stomach's `apply_organ_damage`. Left out:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `code/game/objects/items/cards_ids.dm:271`, `:274` | the ID card's `get_id_examine_strings` and `get_examine_icon`: `icon2html` of the card's flat icon (`Dm.Deferred`; as `atom_examine.dm:202`) | the human's examine of a worn ID; an ID card's examine title | the chat icons (row in section 76) | `game/objects/items/cards_ids.cs` |
 
 ## 98. The IV drip, the combination safe and the loot panel (G1, D291)
 
@@ -1778,7 +1765,6 @@ foam and smoke family. The deferred leaves and what stays inert:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `holder/reactions.dm:143`, `:204`, `:241`, `equilibrium.dm:383` | `icon2html` of the reacting container in the reaction's chat line (`Dm.Deferred`): the chat is text | every reaction message | the chat icons (section 76) | `holder/reactions.cs`, `equilibrium.cs` |
 | `heretic_grenade.dm` (`rust_sower`), `clown_weapons.dm:216` (`teargas/moustache`) | the heretic's and the clown ops' chem grenades | antagonists | M10+ | (inert) |
 | `wizard` colourful smoke, `blob` foam, foam darts, Foam Force toys | the smoke and foam of other packages (not in F1) | their packages | antagonists, toys | (inert) |
 | `effects_foam.dm`, the foamed metal | drawn as a volume of its own picture, not tg's flat tile picture (DV247 proposed): a mound for the foam, a storey-high block for the walls | always | DV247 | `godot/scripts/Render/FoamVolume.cs` |
@@ -1898,7 +1884,6 @@ and flash, `machinery/launch_pad.dm` with the briefcase launchpad (`storage/brie
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `icon2html` in the bomb's, training bomb's, wires', pizza bomb's and power fist's lines | the item's picture in the chat line | always | chat icons (section 76) | comments |
 | `syndicatebomb.dm:74` GLOB.active_cosmic_fields | a heretic's cosmic field defusing a bomb | the heretic | the heretics | GAP local |
 | `syndicatebomb.dm:687`, `:710` | tg reads `chosen_theme?.name` on a typepath (a runtime in tg): the dimensional core's examine line and balloon after a theme is picked are skipped | a dimensional core with a theme | tg's bug | guards |
 
@@ -1920,7 +1905,7 @@ emergency console's hijack stages and its hijack examine. DV343: an uplink entry
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `uplink_items/stealthy_tools.dm:124`, `:138`, `uplink_items/job.dm:41` | the telecomms and power blackouts' and the organic capital disturbance virus's `spawn_item` (`force_event` of the round events, not ported): the three entries stay inert and hidden | buying them | the round events (no package) | (inert) |
-| `uplink_purchase_log.dm:88`, `datum_traitor.dm:277` | the purchase's picture in the round-end report (`icon2base64html`) and a traitor's badass icon (`icon2html`) (`Dm.Deferred`): the report shows the entries' names, costs and descriptions | the round's end | the chat icons (M10+) | `uplink_purchase_log.cs`, `datum_traitor.cs` |
+| `uplink_purchase_log.dm:88` | the purchase's picture in the round-end report (`icon2base64html`; the traitor's badass icon is translated): the report shows the entries' names, costs and descriptions | the round's end | the chat icons (M10+) | `uplink_purchase_log.cs` |
 | `uplink_items.dm:188-218` | `spawn_item_for_generic_use` and `replace_pin` are translated; their callers (the syndicate research nodes, the surplus crate's pack fill, `general.dm:224`, section 168, the spy's bounties) are not | research, cargo, the spy | research, the packs' own fills, the spy (no package) | `uplink_items.cs` |
 | `check_antagonists.dm:98-117`, `:8`, `:10`, `:33` | the Round Status page's links to tools that are not ported (the Dynamic panel's link works since syndicate A3): call and recall the shuttle, its time, end round, delay round end, CTF, reboot, the player panel, FLW and the variable editor (the holder's keys are not translated; the console's commands stand in, D275) | an admin's click | A3; the admin tools (D275) | `check_antagonists.cs` |
 
@@ -1969,7 +1954,6 @@ and `ghost_direct_control`'s `request_ghost_control` (section 109). `healing_tou
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `polling.dm:98` | `window_flash`, the taskbar flash of a polled player's game window (`Dm.Deferred`) | every poll | the client window (M10+) | `polling.cs` |
-| `polling.dm:182` | the chat line's border picture (`icon2html` of `chat_text_border_icon`; `Dm.Deferred`) | a poll with a border icon (no caller of X2 passes one) | chat icons (section 76) | `polling.cs` |
 | `polling.dm:330` | the subsystem's stat line | the MC panel | rules 13 | `polling.cs` |
 | `polling.dm:298-300` the role bans | `is_banned_from` answers no (DV194), so a role-banned ghost is polled | every poll with `check_jobban` | the role bans (not ported) | (`sql_ban_system.cs`) |
 | `alert.dm:1098` | tg's `update_stacks_overlay` never adds the stacks overlay ("2x"): kept | identical polls at once | tg's bug | `alert.cs` |
@@ -2090,7 +2074,6 @@ DM's two-colour `gradient`. The deferred leaves and what stays inert:
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `cat2_medicines.dm`, `medicine.dm`, `others.dm` (the impure and overheated messages) | `icon2html` of the reacting container in the chat line (comments): the chat is text | those reactions' messages | the chat icons (section 76) | those files |
 | `pyrotechnics.dm:191` (`holyboom`) | `IS_CULTIST` of the victims (a comment): nobody is a cultist; the evil trait's check stands | holy water and potassium | the cult (M10+) | `recipes/pyrotechnics.cs` |
 | `chem_master.dm:127`, `chem_separator.dm:144` | the lightmask's and the flame's emissive twins (DV12) | always | DV12 | `chem_master.cs`, `chem_separator.cs` |
 | live-partial rows of section "Gaps P5" | the condiment's and the saltshaker's `suicide_act` (the suicide verb; the portable mixer's screentips are translated, leftovers LO3) | the suicide verb | M10+ | (stubs) |
@@ -2202,8 +2185,8 @@ storage; the baguettes and the throwing croissant of `bread.dm`; `granters/craft
 inside a container (a box, a crate, a letter) spawned its loot into nullspace.
 
 Translated (stage G4b): `meat_hook.dm` whole and `guns/magic.dm` whole but its fantasy affixes and `vv_edit_var`; `chem_gun.dm` whole
-but its fantasy affixes, with the dart synthesiser of `ammunition/special/syringe.dm`; `pneumatic_cannon.dm` whole (the chat icons of
-its examine left out, section 76) with the cream pie of `pie.dm`, `components/splat.dm` and `components/face_decal.dm` (both whole);
+but its fantasy affixes, with the dart synthesiser of `ammunition/special/syringe.dm`; `pneumatic_cannon.dm` whole
+with the cream pie of `pie.dm`, `components/splat.dm` and `components/face_decal.dm` (both whole);
 `blastcannon.dm` whole; `transfer_valve.dm` whole but the leaves below, its TransferValve window and
 `assembly/helpers.dm`, with the assembly's `holder` hand-declared as an item (the valve is its fuse's holder; a pulse reaches the
 valve's `process_activation`); the bolt rifle base and the rebar crossbows of `guns/ballistic/rifle.dm`, the plain and syndicate rods
@@ -2393,7 +2376,6 @@ are hidden shuttles), `get_overlap`, `ISINRANGE_EX`, `get_linked_z_levels_in_ran
 | `_nuclear_bomb.dm:600-604`; `nuclear_authentication_disk.dm:30` | the minimap blips of the nuke and the disk (`add_minimap_blip`) | a nuke, a disk | the minimap | `_nuclear_bomb.cs`, `nuclear_authentication_disk.cs` |
 | `_nuclear_bomb.dm:676` | the lag switch's `DISABLE_NON_OBSJOBS` when the station is nuked (SSlag_switch is not declared) | a nuked station | the admin tools | `_nuclear_bomb.cs` |
 | `operative.dm:48` | the operatives' callous personality (`add_personality`, the personalities) | an operative's gain | M10+ (personalities) | `operative.cs` |
-| `operative_team.dm:79` | the round-end report's badass icon (`icon2html`) for a team that nuked the station spending no telecrystal | the round's end | chat icons | `operative_team.cs` |
 | `outfits.dm:19`, `:44`, `:101`; `implants/implant_tacmap.dm` | the operatives' tactical map implant and its minimap blips (the operatives, the disk, the nuke): tg's minimap HUD (`modules/minimap/`) is not ported; the port's minimap is D315's own; the implant is inert in the operatives' bodies | an operative's outfit | the owner's decision (D315's minimap) | (generated) |
 | `pray.dm:80` | the nuke codes' request in the admins' requests manager (`GLOB.requests.nuke_request`) and the admins' links of its message (the request itself, its admins' message and the crew's announcement came with gaps CM1) | the communications console | the admin tools | `admin/verbs/pray.cs` |
 | `_event.dm:167` | an admin-forced event's options (`/datum/event_admin_setup`: the admin's prompts) | an admin forcing an event | the admin tools | `_event.cs` |
@@ -2497,7 +2479,6 @@ status effects; the silicon pronoun preference; the suicide verb (`client/verbs/
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `ion.dm:51` | the toy AI's picture in its chat line (`icon2html`: the port's chat shows no inline icons) | the toy AI | presentation | `AI_modules/ion.cs` |
 | `ai_core/law.dm:198` | the rack's admin variable editing (D275; its context tips are translated, leftovers LO2) | admins | M10+ | live-partial |
 
 ## 153. The acid (silicons SI1c, D326)
@@ -2536,7 +2517,7 @@ of stacks, the reagents the cyborgs synthesize; `notify_ghosts`, `on_saboteur`'s
 | `robot/robot_model.dm:935`, `:974`, `:1012`, `admin/verbs/highlander_datum.dm:99` | the syndicate models' tactical map blip and the admins' highlander (`live-partial.txt`) | syndicate cyborgs, admins | SI9 | (generated stubs) |
 | `modules_ninja.dm:494`, `:502` | the space ninja draining a cyborg (`live-partial.txt`) | the ninja | M10+ | (generated stubs) |
 | `_onclick/hud/robot.dm:9`, `:27` | the HUD's navigate and floor changer buttons (as the human's HUD; the language button: gaps L2) | the HUD | M10+ | `_onclick/hud/robot.cs` |
-| `robot.dm` (`GLOB.current_anonymous_theme`), `robot/death.dm` (`SSblackbox.ReportDeath`), `robot/examine.dm` (`icon2html`), `game.dm:204` (`winset` flash) | the admins' anonymous names, the round statistics, the held module's chat icon, the taskbar flash | admins, the chat | presentation, M10+ | the robot's files |
+| `robot.dm` (`GLOB.current_anonymous_theme`), `robot/death.dm` (`SSblackbox.ReportDeath`), `game.dm:204` (`winset` flash) | the admins' anonymous names, the round statistics, the taskbar flash | admins, the chat | presentation, M10+ | the robot's files |
 | `art/statues.dm:416-419`, `:79`, `:94` | the sculptors' personality moods (personalities are not ported), the drake's and dragonman's glowing eyes (DV12) | a chisel, sculptors | M10+ | `art/statues.cs` |
 | `_persistence.dm` | saving and loading the wall engravings and the prison tattoos across rounds | the persistence | M10+ | `persistence/_persistence.cs` |
 
@@ -2732,7 +2713,6 @@ client's NtosPay, AccountingConsole, BankMachine and HoloPay windows.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `account.dm:253-290` | the bank card's picture before its chat line (`icon2html`, chat icons) | every card message | chat icons (section 76) | `modules/economy/account.cs` |
 | `account.dm:120-139` | the CRAB-17's drain (`/obj/structure/checkoutmachine`: `dumpeet` and `stop_dump` are translated, the machine is inert) | a traitor's CRAB-17 | the traitor's uplink items | `modules/economy/account.cs` |
 
 ## 168. Cargo with the economy (gaps P4b, D327)
@@ -2831,7 +2811,7 @@ station machine and an EMP'd one keep Galactic Common, as in a tg round with no 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `code/modules/language/_language.dm:97` | `vv_edit_var`: the view variables' edit of a language's vars (admin tooling) | an admin's view variables | M10+ (rules 13) | `modules/language/_language.cs` |
-| `code/game/say.dm:178`, `datums/chatmessage.dm:177` | a language's icon in the chat line and over the speaker's head (section 70) | a line in any language | with the chat icons (section 76, later by the owner) | `game/say.cs`, `datums/chatmessage.cs` |
+| `datums/chatmessage.dm:177` | a language's icon over the speaker's head (the chat line's, say.dm:178, is translated: DV937) (section 70) | a line in any language | runechat's inline pictures (the maptext draws no icons) | `datums/chatmessage.cs` |
 | `modules/admin/topic.dm:928` | the other caller: an admin's open of a mob's language menu (the station trait that scrambles the bots' languages came with gaps R2, the gizmo's random language with gaps OR2) | an admin | with the admin tools | none |
 
 ## 174. The random events: the anomalies, the vent clogs, the machinery and command events (gaps E1a and E1b, D327)
@@ -3019,7 +2999,6 @@ no holidays.
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `components/listen_prayers.dm:59` | the prayer's symbol in the listener's chat line (`icon2html`) | Santa hearing a prayer | the chat icons (section 70) | `datums/components/listen_prayers.cs` |
 | `arcade/battle.dm:150-168`, `energy_katana.dm:93`, `revolution.dm:234`, `abductor.dm:212`, `cult/runes.dm:315`, `ghostsheet.dm`, `whoopee.dm`, `perceptomatrix.dm`, `loadout_items.dm`, `janitor.dm`, `_customer.dm`, `icecream_vat.dm`, the dullahan, skeleton, zombie, ghost and vampire species, `demon_subtypes.dm`, `basic/clown/clown.dm`, `modules_antag.dm` | their files' `check_holidays` and `GLOB.holidays` reads (the arcade's seasonal enemies, the seasonal species and costumes) | their files | with their files (each calls the translated `check_holidays`) | none |
 
 ## 184. The station traits (gaps R2, D327)
@@ -3052,7 +3031,6 @@ reboot.
 | `neutral_traits.dm:558`, `:566`, `basic/pets/pet_designer.dm` | the pet day's customization window and pets (`/datum/pet_customization` is inert): the trait waits out of the pool | a round with the trait | the pet designer | `neutral_traits.cs` |
 | `job_traits.dm:180` | `GLOB.triple_ai_controller`: the AI triumvirate's admin verb (`admin/verbs/ai_triumvirate.dm`) is not ported, so the human AI keeps one position | the human AI trait | the admin tools | `job_traits.cs` |
 | `__DEFINES/mood.dm:109` (`landmarks.dm:577`, `:584`) | the teetotal and bibulous personalities at a hangover spawn (not ported: nobody has one); the hangover's drunkenness and drugginess are tg's since gaps RG1 | a join at a hangover spawn | the personalities (owner-deferred) | `landmarks.cs` |
-| `wallets.dm:79`, `:83` | the wallet's flattened picture in the examine line (`getFlatIcon`, `icon2html`: the chat icons, as the ID card's) | examining a wallet | the chat icons | `wallets.cs` |
 | (the traits' gear) | the magician's wand of nothing (the wands, 4: wizard) is inert and arrives as a prop; the rest of the traits' gear is live (LO14 recount; the skater's skateboard and the rollerskater's roller skates since leftovers LO18) | the traits | each item's mechanic | (generated, inert) |
 ## 186. The round end's commendations and credits (gaps R5, D327)
 
@@ -3065,7 +3043,6 @@ Translated whole: `__HELPERS/hearted.dm` (`poll_hearts`, `handle_hearts`, `query
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `screen_objects/credits.dm:11-22` | the credits' roll: the contributors' portraits of `config/contributors.dmi` in the order of its icon states (tgstation ships no such file, so tg's servers roll none either) | a host that adds a contributors.dmi | when the server reads icon files (D104) or the client reads the file | `_onclick/hud/screen_objects/credits.cs` |
-| `verbs/ooc.dm:84` | the heart before a hearted player's key in OOC (`emoji-heart` of the chat spritesheet) | a hearted player's OOC line | the chat icons (section 70, the owner: later) | `modules/client/verbs/ooc.cs` |
 | `emergency.dm:245` | the map vote at the shuttle's departure | the shuttle leaving | no map rotation (section 142) | `modules/shuttle/mobile_port/variants/emergency/emergency.cs` |
 
 ## 185. The brain traumas (gaps B1, D327)
@@ -3110,7 +3087,7 @@ is an untrained mind's: the skills are not ported (D243; they came with gaps SL1
 
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
-| `helper_datums/icon_snapshot.dm:14`, `powers/transform.dm:161`, `:167`, `:170` | `getFlatIcon` and `icon2html` of the profile snapshot and the flesh ID (the ID's picture in the examine text and its chat icon) | examining a changeling's flesh ID, `makeImg` | the chat icons (not-translated.md 76) | `icon_snapshot.cs`, `transform.cs` |
+| `helper_datums/icon_snapshot.dm:14`, `powers/transform.dm:161` | `getFlatIcon` of the profile snapshot (the flesh ID's chat picture is its own icon, DV937) | examining a changeling's flesh ID, `makeImg` | the chat icons (not-translated.md 76) | `icon_snapshot.cs`, `transform.cs` |
 | `powers/spiders.dm:22` | Spread Infestation's bloody spider egg cluster (the spider ghost roles, egg clusters and flesh spider are inert): the power spends its chemicals and lays nothing | the power | the spiders (giant spider antagonist) | `spiders.cs` |
 | `powers/expel_worm.dm:28` | the blood worm's expulsion (`leave_host`; the blood worms are not ported): `IsAvailable` never passes | a changeling hosting a blood worm | the blood worm antagonist | `expel_worm.cs` |
 
@@ -3229,7 +3206,6 @@ Translated whole: `structures/janitor.dm`, `suits/wetfloor.dm`, `vehicles/ridden
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `riding/riding_vehicle.dm:400-442` | the speedwagon's riding (the rest of the file is live: the secway's with gaps SE1, the lava and dragon boats' with gaps LV5, the others with leftovers LO18) | riding the admin speedwagon | with the cars (the clown car) | `datums/components/riding/riding_vehicle.cs` |
-| `janitor.dm:121`, `:125`, `:127` | the cart's examine lines' chat icons (`icon2html`): the 3D client's chat is text | examining a loaded cart | the chat icons | `game/objects/structures/janitor.cs` |
 
 
 ## 194. The fabricators (gaps RD1, D333)
@@ -3329,7 +3305,6 @@ Translated whole: `research/experimentor/` (`experimentor.dm` with the Experimen
 magic bolt's base (`:1-29`) and the fireball (`:492-527`). DV496 covers the experimentor's picture.
 | `relics.dm:192-210` | the necrotech monster summon picks the cult's hostile constructs (antagonists, D333), inert: they appear as inert props (the brimdemon, goliath, hivelord, legion, lobstrosity and watcher are live since gaps LV2, the goldgrub, the ice demon and the raptors since gaps LV3) | a revealed necrotech relic's summon | the constructs with the cult | `modules/research/relics.cs` |
 | `projectile/magic.dm:31-490`, `:529-623` | the other magic bolts (death, resurrection, teleport, safety, door, change, animate, locker, flying, bounty, antimagic, fetch, babel, necropotence, wipe, the area bolts, lightning, magic missile, juggernaut, shrink): the wizard's and the cult's spells, inert | a wizard's or a cult's spell | the wizard and the cult (antagonists, D333) | (inert) |
-| `cards_ids.dm:2162`, `:2191-2196` | the cardboard card's chat picture (`icon2html` in its show line, its examine strings and its examine icon): the 3D client's chat is text | showing or examining a cardboard ID | (by design) | `game/objects/items/cards_ids.cs` |
 
 ## 203. The flora and the potted plants (gaps ST1, D333)
 
@@ -3360,8 +3335,8 @@ which were live-partial stubs); `datums/components/electrified_buckle.dm` and `g
 the chairs' and the sofa's `electrify_self` and the tram's electrified rail; the holder's hosts: gibtonite's rig
 (`mining/ores_coins.dm`), the rigged fuel tank (`reagent_dispenser.dm`: `IsSpecialAssembly`, `rig_boom`, the rig and its removal),
 the cup's lid (`cups/_cup.dm`: `attach_assembly`, `on_igniter_activate`), the tank bomb (`tanks/tanks.dm`: `IsSpecialAssembly`,
-`receive_signal`, `bomb_assemble`, `ignite`); the explosive wires' health sensor (`datums/wires/explosive.dm:66`). The beep lines'
-chat icons (`icon2html`) of the timer, health sensor and infrared emitter are left out as at every other such site (section 76).
+`receive_signal`, `bomb_assemble`, `ignite`); the explosive wires' health sensor (`datums/wires/explosive.dm:66`). 
+
 GAP(types): an assembly wired to a door or an APC keeps `holder` null (the port types it an item; tg stores the host there, typed
 the holder, and nothing reads it through that type); gibtonite's `rig_overlay` and the dispenser's `assembliesoverlay` are typed
 mutable appearances, so the holder itself is the overlay, as tg's `add_overlay` takes it; the dispenser's `last_rigger` is typed a
@@ -3481,7 +3456,6 @@ Leaves:
 |---|---|---|---|---|
 | `items/frog_statue.dm` | the frog statue and the frog contract: the wizard's pet frog bound into a statue, recalled and released (the spellbook's purchase) | the wizard's spellbook | the wizard (D333: xenomorphs only for now) | (generated) |
 | `toys.dm:1759-1762` | the Intento's high score award: `user.client.get_award_status(/datum/award/score/intento_score)` and `give_award` (`Dm.Deferred`; the high scores are kept in `GLOB.intento_players`) | a game over with a new best score | the achievements (D332) | `game/objects/items/toys.cs` |
-| `toys.dm:1191` | the xeno figure's "Hiss!" line without `icon2html` of the figure (the 3D client's chat is text, as `atom_examine.dm:202`) | pulling the xeno figure's string | the chat icons (M9) | `game/objects/items/toys.cs` |
 
 ## 213. The structures' leftovers and the mines (gaps ST5, D333)
 
@@ -3664,7 +3638,6 @@ shock absorber and the advanced EMP shield modules. Leaves:
 | `mod_types.dm:23-25`, `mod_control.dm:109`, `:619` (TEMPORARY SEAM, D132; narrowed by gaps MO2) | the space ninja's modules (`modules_ninja.dm` but the cloaking module, the antagonists', D333: the ninja cloak, the camera vision welding module, the hacker, the weapon recall, the adrenaline boost, the energy net, the EMP pulse and the reinforced DNA lock) are inert: a pre-equipped suit is made without them, a theme's inbuilt one is not installed, and `install` refuses one by hand with tg's "not ported yet" balloon (`InertSeam.MissingInitialize`), so that an inert type never runs as the base module (every other module file is live since gaps MO2, section 222) | the space ninja's suits (the ninja's and the empty ninja kind), the administrative suit (its ninja cloak), a module put into a suit | the ninja (M10+) | `mod_types.cs`, `mod_control.cs`; `Gaps/ModsuitsMO1Tests` and `Gaps/ModsuitsMO2MetaTests` pin it |
 | `mod_core.dm:501-656`, `mod_types.dm:18` (TEMPORARY SEAM, D132) | the soul shard core and its wizard kind (`/obj/item/mod/core/soul`, `soul/wizard`, inert): its charge is its wearer's sanity, and its soulstone and its backlash read the cult, heretic and wizard antagonists; a pre-equipped suit with it (the wizard's enchanted suit) is made coreless rather than run it as the base core | the wizard's enchanted suit (the spellbook, an admin), the soul shard core's crafting recipe | the antagonists (D333) | (generated, inert); `mod_types.cs` |
 | `mod_clothes.dm:51` | `handle_cerulean_modsuit` (`Dm.NotTranslated`): the Cerulean species' modsuit icon, cut and blended on the server (icon procs), read only by `cerulean_update_icons.dm` | a Cerulean in a MODsuit (the species is not ported) | M10+ (species) | `modules/mod/mod_clothes.cs` |
-| `modules_general.dm:983` | the fishing glove's examine names the rod where tg draws its picture (`icon2html`): the 3D client's chat is text | examining the module | chat icons (M10+) | `modules/mod/modules/modules_general.cs` |
 | `mod_theme.dm:94-104` | the themes' `New` checking that a theme's variants are made of the same parts: `#ifdef UNIT_TESTS` only, inactive in production as in tg | the unit test build | none | `modules/mod/mod_theme.cs` (comment) |
 | `mod_types.dm` (the ninja's, the wizard's, the syndicate's, the ERT's and the admins' suits) | those suits are live with their themes and, since gaps MO2, with their modules but the space ninja's (the seam above; the uplink sells the Syndicate, elite and infiltrator suits since gaps MO2); the antagonists' outfits and spells that hand them out are the antagonists' (D333) | an admin's spawn | the antagonists (D333) | `modules/mod/mod_types.cs`, `modules/uplink/uplink_items.cs` |
 | `suit_storage_unit.dm:736` | `disable_modlink` on a unit whose MOD slot holds a backpack (tg's slot takes either): tg calls `mod.disable_modlink()` on it and runtimes; the port skips it | a backpack in a suit storage unit whose communication wires are cut | none (a tg runtime) | `game/machinery/suit_storage_unit.cs` |
@@ -3816,7 +3789,6 @@ old argument order (`MOB_VOMIT_BLOOD`, so its `vomit_type` is never read). Left:
 | `toxin_reagents.dm:1227-1243` | rotatium's turned game plane masters: the server animates their `transform`, the client draws no plane master transform | a player on rotatium | presentation (the plane masters' transform) | `modules/reagents/chemistry/reagents/toxin_reagents.cs` |
 | `generic_addictions.dm:85-97` | the hallucinogen withdrawal's `angular_blur` and `wave` filters on the game plane master: added and removed on the server; the client draws only the blur and colour filters of the game plane | a hallucinogen addict in withdrawal | presentation (the plane filters) | `modules/reagents/withdrawal/generic_addictions.cs` |
 | `cat2_medicine_reagents.dm:80` | the helbitaljanken achievement of a won game against death (`Dm.Deferred`) | winning helbital's game | the achievements (D332) | `modules/reagents/chemistry/reagents/cat2_medicine_reagents.cs` |
-| `impure_medicine_reagents.dm:313` | `icon2html` of the snoring body leading super melatonin's line (left out): the chat is text | super melatonin leaving a sleeper | the chat icons | `impure_reagents/impure_medicine_reagents.cs` |
 | `impure_medicine_reagents.dm:541`, `:553` | nooartrium's heart explosion passes the reagent as `explosion_cause`, which the port's `explosion` types as an atom: left null (the explosion logs name the body instead) | a nooartrium heart exploding | never as such (logs only) | `impure_reagents/impure_medicine_reagents.cs` |
 | `sacrifice_knowledge/sacrifice_buff.dm:1-100` | the unholy determination of a heretic's sacrifice (inert) | a heretic's sacrifice | the heretics (D333) | `modules/antagonists/heretic/knowledge/sacrifice_knowledge/sacrifice_buff.cs` |
 | `crossbreeding/_misc.dm:127` (`icons/obj/science/slimecrossing.dmi` `frozen`) | the ice block's 3D model (docs/ai/required-models.md); meanwhile tg's sprite | cryogelidia on a body | the models | (models) |
@@ -4437,7 +4409,6 @@ second argument to `give_payout`, which takes one; `datum_card`'s numbers are te
 | tg site | What is left | Reached by | Milestone | Mirror file |
 |---|---|---|---|---|
 | `arcade/_arcade.dm:90`, `orion.dm:132` | the pulse rifle prize's and the Orion Trail gamer's achievements (`give_award`, `Dm.Deferred`) | a prize; reporting a killer | the achievements (D332) | `arcade/_arcade.cs`, `arcade/orion.cs` |
-| `tcg.dm:65`, `:69`, `tcg_machines.dm:189` | the card's picture in its examine line (`icon2html` of `getFlatIcon`, `Dm.Deferred`) | examining a card or summon | the chat icons (M10+) | `tcg/tcg.cs`, `tcg/tcg_machines.cs` |
 | `tcgsetup.dm:154-185` | `check_card_datums`, the admins' check of every card's vars against their defaults (`vars`, rules 10.7; `Dm.NotTranslated`) | an admin's card check | never (rules 10.7) | `controllers/subsystem/tcgsetup.cs` |
 | `holodeck/items.dm:135`, `slotmachine.dm`, `roulette_machine.dm` | the emissive glow of the ready button and the machines' lights on the emissive plane (DV12) | always | the client's emissives (DV12) | (the files) |
 | the client | the holodeck's program swap, the arcade windows' pictures and mood faces, the slot reels rolling, the roulette's flicks and lights, the summons' holograms, seen in a real client | always | the client checks | (client) |

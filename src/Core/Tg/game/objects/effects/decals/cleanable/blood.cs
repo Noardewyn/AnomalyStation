@@ -729,9 +729,7 @@ public partial class obj_effect_decal_cleanable_blood_footprints : obj_effect_de
             object article = Dm.initial(sole, (obj_item_clothing_shoes p) => p.article);
             if (!Dm.truthy(article))
                 article = Dm.eq(Dm.initial(sole, (obj_item_clothing_shoes p) => p.gender), PLURAL) ? "Some" : "A";
-            // [icon2html(initial(sole.icon), user, initial(sole.icon_state))]: the shoe's picture in the chat line (chat icons, M9)
-            Dm.Deferred("code/game/objects/effects/decals/cleanable/blood.dm:773", "examine: icon2html of the shoe, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)");
-            dot = Dm.add(dot, Dm.text("[] [] <B>[]</B>.", "", article, Dm.initial(sole, (obj_item_clothing_shoes p) => p.name)));
+            dot = Dm.add(dot, Dm.text("[] [] <B>[]</B>.", icon2html(Dm.initial(sole, (obj_item_clothing_shoes p) => p.icon), user, Dm.initial(sole, (obj_item_clothing_shoes p) => p.icon_state)), article, Dm.initial(sole, (obj_item_clothing_shoes p) => p.name)));
         }
 
         foreach (object species in Dm.each(species_types))

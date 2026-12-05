@@ -201,8 +201,7 @@ public partial class obj_item_pizzabox : obj_item
         open = Dm.truthy(open) ? FALSE : TRUE;
         if (Dm.truthy(open) && !Dm.truthy(bomb_defused))
         {
-            // [icon2html(src, hearers(src))]: the box's picture in the chat line (chat icons, not-translated section 76)
-            audible_message(span_warning(I18n.T("*beep*")));
+            audible_message(span_warning(Dm.text("[] []", icon2html(this, hearers(this)), I18n.T("*beep*"))));
             bomb_active = TRUE;
             START_PROCESSING(SSobj, this);
         }

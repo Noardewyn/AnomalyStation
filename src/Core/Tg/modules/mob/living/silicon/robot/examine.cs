@@ -9,8 +9,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (silicons SI2, D326). The chat icon of the held module (icon2html) is left out, as in carbon/examine.cs: the client's
-// chat is text.
+// The whole file (silicons SI2, D326).
 
 // tg: code/modules/mob/living/silicon/robot/examine.dm:1
 public partial class mob_living_silicon_robot : mob_living_silicon
@@ -27,7 +26,7 @@ public partial class mob_living_silicon_robot : mob_living_silicon
 
         obj act_module = get_active_held_item() as obj;
         if (act_module != null)
-            Dm.append(ref dot, I18n.T("[] holding \\a [].", p_Theyre(), act_module)); // [icon2html(act_module, user)]: the chat icons are not declared (as carbon/examine.cs)
+            Dm.append(ref dot, I18n.T("[] holding [] \\a [].", p_Theyre(), icon2html(act_module, user), act_module));
         Dm.append(ref dot, get_status_effect_examinations(user));
         if (Dm.truthy(get_brute_loss()))
         {

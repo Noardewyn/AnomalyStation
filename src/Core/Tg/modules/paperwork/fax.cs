@@ -379,7 +379,7 @@ public partial class obj_machinery_fax : obj_machinery
                 obj_item_paper fax_paper = loaded_item_ref?.resolve() as obj_item_paper;
                 if (fax_paper == null)
                 {
-                    to_chat(usr, span_warning(I18n.T("Fax cannot send all above paper on this protected network, sorry."))); // icon2html(src.icon, usr): the chat is text
+                    to_chat(usr, Dm.text("[][]", icon2html(this.icon, usr), span_warning(I18n.T("Fax cannot send all above paper on this protected network, sorry."))));
                     return dot;
                 }
 

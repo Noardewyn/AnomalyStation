@@ -11,8 +11,7 @@ namespace Anomaly.Core.Tg;
 
 // The whole file: the trading cards (their faces from SStrading_card_game's card datums, tapping, flipping, the radial menu), the
 // card piles (drawing, shuffling, flipping), the packs with their rarity odds, the flipper coin, the card binder and the card datum
-// filled from tg's strings/tcg sets. The cards' pictures in the examine name chaser are chat icons (getFlatIcon, icon2html), a
-// deferred leaf. The var blocks are generated (D111) but for the card datum's numbers, which tg's sets give as text or numbers.
+// filled from tg's strings/tcg sets. The var blocks are generated (D111) but for the card datum's numbers, which tg's sets give as text or numbers.
 
 // tg: code/game/objects/items/tcg/tcg.dm:4
 public partial class obj_item_tcgcard : obj_item
@@ -79,8 +78,8 @@ public partial class obj_item_tcgcard : obj_item
         Dm.append(ref name_chaser, I18n.T("Power/Resolve: []/[]", data_holder.power, data_holder.resolve));
         if (Dm.truthy(data_holder.rules)) //This can sometimes be empty
             Dm.append(ref name_chaser, I18n.T("Ruleset: []", data_holder.rules));
-        // name_chaser += list("[icon2html(get_cached_flat_icon(), user, "extra_classes" = "hugeicon")]"): the card's picture in the chat line
-        Dm.Deferred("code/game/objects/items/tcg/tcg.dm:65", "get_name_chaser: icon2html of the card's flat icon, its picture in the chat line (the 3D client's chat is text: chat icons, M10+)");
+        // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
+        Dm.append(ref name_chaser, Dm.list(Dm.text("[]", icon2html(this, user, extra_classes: "hugeicon"))));
 
         return name_chaser;
     }

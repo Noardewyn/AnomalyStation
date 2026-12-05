@@ -12,7 +12,7 @@ namespace Anomaly.Core.Tg;
 // PARTIAL: the examine base (D128's minimal examine, M4a P1: examine, examine_tags, examine_descriptor,
 // examine_post_descriptor, get_examine_name and the living mob's, get_examine_icon, examine_title, get_name_chaser) and
 // get_visible_name (M2 F1: the root of the human's visible name, human_helpers.dm:43); get_sniff_examine, examine_more and
-// get_id_examine_strings (M9 slice G). Materials (M5 slice 2) are translated; chat icons (icon2html) are a deferred leaf.
+// get_id_examine_strings (M9 slice G). Materials (M5 slice 2) are translated.
 
 // tg: code/game/atom/atom_examine.dm:15
 public partial class atom : datum
@@ -290,9 +290,7 @@ public partial class atom : datum
     // tg: code/game/atom/atom_examine.dm:201
     public virtual object get_examine_icon(mob user = null)
     {
-        // M4a P1: translated (not in P1's list: examinate's title calls it through examine_title, D128).
-        Dm.Deferred("code/game/atom/atom_examine.dm:202", "get_examine_icon: icon2html(src, user), the atom's icon in the chat line (__HELPERS/icons.dm, not declared; the 3D client's chat is text: chat icons, M10+)");
-        return null;
+        return icon2html(this, user);
     }
 
     /**

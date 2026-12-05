@@ -666,9 +666,7 @@ public partial class obj_item_bodypart : obj_item
                 continue;
             bool harmless = Dm.truthy(thing_embed.is_harmless());
             string stuck_wordage = harmless ? I18n.T("stuck to") : I18n.T("embedded in");
-            // [icon2html(embedded_thing, examiner)]: the item's picture in the chat line (chat icons, M9), as the tourniquet's below
-            Dm.Deferred("code/modules/surgery/bodyparts/_bodyparts.dm:451", "check_for_injuries: icon2html of an embedded object, its picture in the chat line (chat icons, M10+)");
-            string embed_text = I18n.T("\t<a href='byond://?src=[];embedded_object=[];embedded_limb=[]'>There is [] \\a [] [] your []!</a>", REF(examiner), REF(embedded_thing), REF(this), "", embedded_thing, stuck_wordage, plaintext_zone);
+            string embed_text = I18n.T("\t<a href='byond://?src=[];embedded_object=[];embedded_limb=[]'>There is [] \\a [] [] your []!</a>", REF(examiner), REF(embedded_thing), REF(this), icon2html(embedded_thing, examiner), embedded_thing, stuck_wordage, plaintext_zone);
             if (harmless)
                 Dm.append(ref check_list, span_italics(span_notice(embed_text)));
             else
@@ -679,9 +677,7 @@ public partial class obj_item_bodypart : obj_item
         obj_item_tourniquet current_tourniquet = LAZYACCESS(applied_items, LIMB_ITEM_TOURNIQUET) as obj_item_tourniquet;
         if (current_tourniquet != null)
         {
-            // [icon2html(current_tourniquet, examiner)]: the item's picture in the chat line (the 3D client's chat is text: chat icons, M9)
-            Dm.Deferred("code/modules/surgery/bodyparts/_bodyparts.dm:457", "check_for_injuries: icon2html of the tourniquet, its picture in the chat line (chat icons, M10+)");
-            string tourniquet_href = I18n.T("<a href='byond://?src=[];remove_tourniquet=[]'>[] \\a []</a>", REF(owner), REF(this), "", current_tourniquet);
+            string tourniquet_href = I18n.T("<a href='byond://?src=[];remove_tourniquet=[]'>[] \\a []</a>", REF(owner), REF(this), icon2html(current_tourniquet, examiner), current_tourniquet);
             string tourniquet_text = I18n.T("\tThere is [] tightly secured around []", tourniquet_href, Dm.eq(body_zone, BODY_ZONE_HEAD) ? I18n.T("your neck!") : I18n.T("it."));
             if (Dm.eq(body_zone, BODY_ZONE_HEAD))
                 Dm.append(ref check_list, span_boldwarning(tourniquet_text));
@@ -690,9 +686,7 @@ public partial class obj_item_bodypart : obj_item
         }
         if (current_gauze != null)
         {
-            // [icon2html(current_gauze, examiner)]: as the tourniquet's (chat icons, M9)
-            Dm.Deferred("code/modules/surgery/bodyparts/_bodyparts.dm:464", "check_for_injuries: icon2html of the gauze, its picture in the chat line (chat icons, M10+)");
-            string gauze_href = I18n.T("<a href='byond://?src=[];gauze_limb=[]'>[] \\a []</a>", REF(examiner), REF(this), "", current_gauze);
+            string gauze_href = I18n.T("<a href='byond://?src=[];gauze_limb=[]'>[] \\a []</a>", REF(examiner), REF(this), icon2html(current_gauze, examiner), current_gauze);
             string gauze_text = I18n.T("\tThere is [] wrapped around your [].", gauze_href, name);
             Dm.append(ref check_list, span_notice(gauze_text));
         }

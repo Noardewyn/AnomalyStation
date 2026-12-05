@@ -517,8 +517,8 @@ proc	/	electrocute_mob	code/modules/power/power.dm:478	victim,power_source,sourc
 proc	/	electrolyzer_reactions_list	code/modules/atmospherics/machinery/components/electrolyzer/electrolyzer_reactions.dm:6		yes	full	global
 proc	/	emissive_appearance	code/__HELPERS/lighting.dm:2	icon,icon_state,offset_spokesman,layer,alpha,appearance_flags,offset_const,effect_type	no	-	global
 proc	/	emissive_blocker	code/__HELPERS/lighting.dm:59	icon,icon_state,offset_spokesman,layer,alpha,appearance_flags,offset_const	no	-	global
-proc	/	emoji_parse	code/modules/emoji/emoji_parse.dm:1	text	yes	partial	global
-proc	/	emoji_sanitize	code/modules/emoji/emoji_parse.dm:35	text	yes	partial	global
+proc	/	emoji_parse	code/modules/emoji/emoji_parse.dm:1	text	yes	full	global
+proc	/	emoji_sanitize	code/modules/emoji/emoji_parse.dm:35	text	yes	full	global
 proc	/	empulse	code/game/objects/empulse.dm:1	epicenter,heavy_range,light_range,emp_source	yes	full	global
 proc	/	enable_debugging	code/__HELPERS/_auxtools_api.dm:7	mode,port	no	-	global
 proc	/	end_cooldown	code/datums/datum.dm:295	source,index	yes	full	global
@@ -856,7 +856,7 @@ proc	/	htmlrendertext	code/__HELPERS/text.dm:67	t	yes	full	global
 proc	/	icon2appearance	code/controllers/subsystem/overlays.dm:35	icon	yes	full	global
 proc	/	icon2base64	code/__HELPERS/icons.dm:874	icon	no	-	global
 proc	/	icon2base64html	code/__HELPERS/icons.dm:1035	target	no	-	global
-proc	/	icon2html	code/__HELPERS/icons.dm:957	thing,target,icon_state,dir,frame,moving,sourceonly,extra_classes	no	-	global
+proc	/	icon2html	code/__HELPERS/icons.dm:957	thing,target,icon_state,dir,frame,moving,sourceonly,extra_classes	yes	full	global
 proc	/	icon_exists	code/__HELPERS/icons.dm:1214	file,state	yes	full	global
 proc	/	icon_exists_or_scream	code/__HELPERS/icons.dm:1248	file,state	no	-	global
 proc	/	icon_metadata	code/__HELPERS/icons.dm:1191	file	no	-	global
@@ -49435,7 +49435,7 @@ proc	/atom	examine_descriptor	code/game/atom/atom_examine.dm:127	user	yes	full	p
 proc	/atom	examine_post_descriptor	code/game/atom/atom_examine.dm:131	user	yes	full	proc root
 proc	/atom	examine_more	code/game/atom/atom_examine.dm:149	user	yes	full	proc root
 proc	/atom	get_examine_name	code/game/atom/atom_examine.dm:181	user	yes	full	proc root
-proc	/atom	get_examine_icon	code/game/atom/atom_examine.dm:201	user	yes	deferred	proc root
+proc	/atom	get_examine_icon	code/game/atom/atom_examine.dm:201	user	yes	full	proc root
 proc	/atom	examine_title	code/game/atom/atom_examine.dm:210	user,thats	yes	full	proc root
 proc	/atom	get_id_examine_strings	code/game/atom/atom_examine.dm:220	user	yes	full	proc root
 proc	/atom	get_name_chaser	code/game/atom/atom_examine.dm:224	user,name_chaser	yes	full	proc root
@@ -65790,7 +65790,7 @@ proc	/obj/item/storage/wallet	refreshID	code/game/objects/items/storage/wallets.
 proc	/obj/item/storage/wallet	Entered	code/game/objects/items/storage/wallets.dm:64	arrived,old_loc,old_locs	yes	full	proc
 proc	/obj/item/storage/wallet	update_overlays	code/game/objects/items/storage/wallets.dm:69		yes	full	proc
 proc	/obj/item/storage/wallet	get_cached_flat_icon	code/game/objects/items/storage/wallets.dm:78		yes	deferred	proc root
-proc	/obj/item/storage/wallet	get_examine_icon	code/game/objects/items/storage/wallets.dm:83	user	yes	deferred	proc
+proc	/obj/item/storage/wallet	get_examine_icon	code/game/objects/items/storage/wallets.dm:83	user	yes	full	proc
 proc	/obj/item/storage/wallet	update_label	code/game/objects/items/storage/wallets.dm:86		yes	full	proc root
 proc	/obj/item/storage/wallet	examine	code/game/objects/items/storage/wallets.dm:92		yes	full	proc
 proc	/obj/item/storage/wallet	get_id_examine_strings	code/game/objects/items/storage/wallets.dm:97	user	yes	full	proc
@@ -66573,7 +66573,7 @@ proc	/obj/item/card/id	on_loc_dropped	code/game/objects/items/cards_ids.dm:240	s
 proc	/obj/item/card/id	retrieve_access	code/game/objects/items/cards_ids.dm:245	source,player_access	yes	full	proc root
 proc	/obj/item/card/id	on_pointed	code/game/objects/items/cards_ids.dm:249	user,pointed,point	yes	full	proc root
 proc	/obj/item/card/id	get_id_examine_strings	code/game/objects/items/cards_ids.dm:269	user	yes	full	proc
-proc	/obj/item/card/id	get_examine_icon	code/game/objects/items/cards_ids.dm:273	user	yes	deferred	proc
+proc	/obj/item/card/id	get_examine_icon	code/game/objects/items/cards_ids.dm:273	user	yes	full	proc
 proc	/obj/item/card/id	can_add_wildcards	code/game/objects/items/cards_ids.dm:284	wildcard_list,try_wildcard	yes	full	proc root
 proc	/obj/item/card/id	add_wildcards	code/game/objects/items/cards_ids.dm:326	wildcard_list,try_wildcard,mode	yes	full	proc root
 proc	/obj/item/card/id	remove_wildcards	code/game/objects/items/cards_ids.dm:382	wildcard_list	yes	full	proc root
@@ -66780,7 +66780,7 @@ proc	/obj/item/card/cardboard	attack_self	code/game/objects/items/cards_ids.dm:2
 proc	/obj/item/card/cardboard	update_name	code/game/objects/items/cards_ids.dm:2166		yes	full	proc
 proc	/obj/item/card/cardboard	update_overlays	code/game/objects/items/cards_ids.dm:2173		yes	full	proc
 proc	/obj/item/card/cardboard	get_id_examine_strings	code/game/objects/items/cards_ids.dm:2191	user	yes	full	proc
-proc	/obj/item/card/cardboard	get_examine_icon	code/game/objects/items/cards_ids.dm:2195	user	yes	deferred	proc
+proc	/obj/item/card/cardboard	get_examine_icon	code/game/objects/items/cards_ids.dm:2195	user	yes	full	proc
 proc	/obj/item/card/cardboard	examine	code/game/objects/items/cards_ids.dm:2198	user	yes	full	proc
 proc	/obj/item/card/cardboard	add_context	code/game/objects/items/cards_ids.dm:2202	source,context,held_item,user	yes	full	proc
 type	/obj/item/card/emag	/obj/item/card	code/game/objects/items/emags.dm:11	live	obj_item_card_emag	1	0
@@ -79749,7 +79749,7 @@ type	/obj/item/changeling/id	/obj/item/changeling	code/modules/antagonists/chang
 proc	/obj/item/changeling/id	equipped	code/modules/antagonists/changeling/powers/transform.dm:150	user,slot,initial	yes	full	proc
 proc	/obj/item/changeling/id	get_cached_flat_icon	code/modules/antagonists/changeling/powers/transform.dm:159		yes	deferred	proc root
 proc	/obj/item/changeling/id	get_id_examine_strings	code/modules/antagonists/changeling/powers/transform.dm:165	user	yes	full	proc
-proc	/obj/item/changeling/id	get_examine_icon	code/modules/antagonists/changeling/powers/transform.dm:169	user	yes	deferred	proc
+proc	/obj/item/changeling/id	get_examine_icon	code/modules/antagonists/changeling/powers/transform.dm:169	user	yes	full	proc
 type	/obj/item/seeds	/obj/item	code/modules/hydroponics/seeds.dm:6	live	obj_item_seeds	1	1
 proc	/obj/item/seeds	Initialize	code/modules/hydroponics/seeds.dm:69	mapload,nogenes	yes	full	proc
 proc	/obj/item/seeds	Destroy	code/modules/hydroponics/seeds.dm:106		yes	full	proc

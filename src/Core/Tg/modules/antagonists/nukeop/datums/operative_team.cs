@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// The whole file (syndicate N1a, D316: is_infiltrator_docked_at_syndiebase; N1b: the team) but the leaves: the report's badass icon
-// (icon2html, the chat icons) and the admin panel's links (HrefToken links, the admin tools, M10: the listing carries their text). The
+// The whole file (syndicate N1a, D316: is_infiltrator_docked_at_syndiebase; N1b: the team) but the leaves: the admin panel's links
+// (HrefToken links, the admin tools, M10: the listing carries their text). The
 // var blocks are generated (D111).
 
 public static partial class GlobalProcs
@@ -133,8 +133,7 @@ public partial class datum_team_nuclear : datum_team
         text += Dm.text("(Syndicates used [] TC) []", TC_uses, purchases);
         if (TC_uses == 0 && Dm.truthy(GLOB.station_was_nuked) && !are_all_operatives_dead())
         {
-            // text += "<BIG>[icon2html('icons/ui/antags/badass.dmi', world, "badass")]</BIG>": the chat icons
-            Dm.Deferred("code/modules/antagonists/nukeop/datums/operative_team.dm:79", "roundend_report: icon2html of the badass icon, operatives who nuked the station with no TC spent (the chat icons)");
+            text += Dm.text("<BIG>[]</BIG>", icon2html(Dm.resource("icons/ui/antags/badass.dmi"), world, "badass"));
         }
 
         parts.Add(text);

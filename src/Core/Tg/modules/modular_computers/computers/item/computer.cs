@@ -759,8 +759,7 @@ public partial class obj_item_modular_computer : obj_item
         if (call_source == null || !Dm.truthy(call_source.alert_able) || Dm.truthy(call_source.alert_silenced) || !Dm.truthy(alerttext)) //Yeah, we're checking alert_able. No, you don't get to make alerts that the user can't silence.
             return FALSE;
         playsound(this, sound, 50, TRUE);
-        // [icon2html(physical, viewers(physical.loc))]: the chat icons (as at the other icon2html sites)
-        (physical.loc as atom)?.visible_message(span_notice(I18n.T("\\The [] displays a [] notification: []", this, call_source.filedesc, alerttext)));
+        (physical.loc as atom)?.visible_message(span_notice(Dm.text("[] []", icon2html(physical, viewers(physical.loc)), I18n.T("\\The [] displays a [] notification: []", this, call_source.filedesc, alerttext))));
         return null;
     }
 

@@ -29,8 +29,7 @@ public partial class obj_item_card_emag : obj_item_card
     {
         if (Dm.truthy(await Adjacent(user)))
         {
-            // icon2html(src, viewers(user)), the card's picture in the chat line, is not declared (chat icons, M9), as the ID card's
-            user.visible_message(span_notice(I18n.T("[] shows you: [].", user, name)), span_notice(I18n.T("You show [].", this)));
+            user.visible_message(span_notice(I18n.T("[] shows you: [] [].", user, icon2html(this, viewers(user)), name)), span_notice(I18n.T("You show [].", this)));
         }
         add_fingerprint(user);
         return null;
@@ -160,7 +159,7 @@ public partial class obj_item_card_emagfake : obj_item_card
     public override async DmTask<object> attack_self(mob user = null, object modifiers = null, params object[] __extra) //for assistants with balls of plasteel
     {
         if (Dm.truthy(await Adjacent(user)))
-            user.visible_message(span_notice(I18n.T("[] shows you: [].", user, name)), span_notice(I18n.T("You show [].", this)));
+            user.visible_message(span_notice(I18n.T("[] shows you: [] [].", user, icon2html(this, viewers(user)), name)), span_notice(I18n.T("You show [].", this)));
         add_fingerprint(user);
         return null;
     }

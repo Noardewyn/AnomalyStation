@@ -129,6 +129,7 @@ public partial class TguiHost : Control
     {
         _windows = windows;
         _textures = textures;
+        ChatText.Pictures = source => IconTexture(source, ""); // the chat line's pictures (icon2html), from the same icons
         Name = "TguiWindows";
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);

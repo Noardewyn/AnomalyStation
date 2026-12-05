@@ -10,8 +10,7 @@ using static Anomaly.Core.Tg.GlobalProcs;
 namespace Anomaly.Core.Tg;
 
 // Gaps P4a (D327): the whole file: the bank accounts with their balance, debt, paydays, transfers and transaction history, the card
-// talk, the civilian bounty slots, the departmental budgets and the remote accounts. The chat line's card picture (icon2html) is a
-// chat icon (not-translated section 76). The var blocks are generated.
+// talk, the civilian bounty slots, the departmental budgets and the remote accounts. The var blocks are generated.
 
 // tg: code/modules/economy/account.dm:1  #define DUMPTIME 3000 (unused; #undef at :373)
 // tg: code/modules/economy/account.dm:3  #define NO_MY_MONEY 10000 (#undef at :374)
@@ -323,8 +322,8 @@ public partial class datum_bank_account : datum
             return;
         foreach (obj card in Dm.each<obj>(bank_cards.Copy()))
         {
-            // var/icon_source = card, or the ID card's get_cached_flat_icon(): the card's picture in the chat line, [icon2html(icon_source,
-            // listener)] before the message (chat icons, not-translated section 76)
+            // DEVIATION(DV937): the atom's own icon in place of its flat icon (the server flattens no icons)
+            object icon_source = card;
             var card_holder = recursive_loc_check(card, typeof(mob)) as mob;
             if (ismob(card_holder)) //If on a mob
             {
@@ -334,7 +333,7 @@ public partial class datum_bank_account : datum
                 if (!HAS_TRAIT(card_holder, TRAIT_DEAF))
                 {
                     card_holder.playsound_local(get_turf(card_holder), "sound/machines/beep/twobeep_high.ogg", 50, TRUE);
-                    to_chat(card_holder, span_notice(Dm.str(message)));
+                    to_chat(card_holder, Dm.text("[] []", icon2html(icon_source, card_holder), span_notice(Dm.str(message))));
                 }
             }
             else if (isturf(card.loc)) //If on the ground
@@ -347,7 +346,7 @@ public partial class datum_bank_account : datum
                     if (!HAS_TRAIT(potential_hearer, TRAIT_DEAF))
                     {
                         potential_hearer.playsound_local(card_location, "sound/machines/beep/twobeep_high.ogg", 50, TRUE);
-                        to_chat(potential_hearer, span_notice(Dm.str(message)));
+                        to_chat(potential_hearer, Dm.text("[] []", icon2html(icon_source, potential_hearer), span_notice(Dm.str(message))));
                     }
                 }
             }
@@ -363,7 +362,7 @@ public partial class datum_bank_account : datum
                     if (!HAS_TRAIT(potential_hearer, TRAIT_DEAF))
                     {
                         potential_hearer.playsound_local(get_turf(sound_atom), "sound/machines/beep/twobeep_high.ogg", 50, TRUE);
-                        to_chat(potential_hearer, span_notice(Dm.str(message)));
+                        to_chat(potential_hearer, Dm.text("[] []", icon2html(icon_source, potential_hearer), span_notice(Dm.str(message))));
                     }
                 }
             }

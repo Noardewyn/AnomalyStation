@@ -23,7 +23,7 @@ public partial class obj_item_mecha_parts_mecha_equipment : obj_item_mecha_parts
         {
             if (Dm.truthy(LAZYLEN(chassis.occupants)))
             {
-                to_chat(chassis.occupants, span_danger(I18n.T("[] is destroyed!", this)));
+                to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_danger(I18n.T("[] is destroyed!", this))));
                 playsound(chassis, destroy_sound, 50);
             }
             Waiting.NoSleep(detach(get_turf(this) as atom));

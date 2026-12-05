@@ -122,6 +122,8 @@ public static class HtmlText
                 }
                 i = close + 1;
             }
+            else if (styles != null && open.Count > 0 && styles[open[^1].Style].Hidden)
+                i++; // display: none (span_hidden)
             else if (ch == '&')
             {
                 int semi = html.IndexOf(';', i + 1, Math.Min(10, html.Length - i - 1));
@@ -313,7 +315,7 @@ public static class HtmlText
             "right" => HtmlAlign.Right,
             "left" => HtmlAlign.Left,
             "justify" => HtmlAlign.Fill,
-            _ => name is "center" or "th" ? HtmlAlign.Center : parent,
+            _ => name is "center" or "th" || ChatStyles.Centred(AttrOf(raw, "class")) ? HtmlAlign.Center : parent,
         };
     }
 
@@ -360,7 +362,7 @@ public static class HtmlText
     private static string TrimMarked(string line)
     {
         int first = 0, last = line.Length - 1;
-        while (first <= last && (IsMark(line[first]) || char.IsWhiteSpace(line[first]))) first++;
+        while (first <= last && (IsMark(line[first]) || (char.IsWhiteSpace(line[first]) && line[first] is not ('\u2003' or '\u2002')))) first++; // a margin's em spaces stay
         while (last >= first && (IsMark(line[last]) || char.IsWhiteSpace(line[last]))) last--;
         if (first > last)
             return Marks(line);
@@ -386,20 +388,37 @@ public static class HtmlText
         }
         else
         {
+            if (name == "img" && !page && AttrOf(raw, "src") is string source && HtmlImages.Drawn(source))
+            {
+                // a picture in the line (icon2html's chat icons): one object character in its own style, its source the style's
+                int picture = StyleIndex(styles, ElementStyle(styles[before], name, raw, page) with { Image = source });
+                if (picture >= 0)
+                    sb.Append((char)(StyleMark + picture)).Append('\uFFFC').Append((char)(StyleMark + before));
+                return;
+            }
             if (VoidTags.Contains(name) || tag.EndsWith('/'))
                 return;
             ChatStyle style = ElementStyle(styles[before], name, raw, page);
-            int index = styles.IndexOf(style);
-            if (index < 0 && styles.Count < MaxStyles)
-            {
-                styles.Add(style);
-                index = styles.Count - 1;
-            }
+            int index = StyleIndex(styles, style);
             open.Add((name, index < 0 ? before : index));
         }
         int now = open.Count > 0 ? open[^1].Style : 0;
         if (now != before)
             sb.Append((char)(StyleMark + now));
+        if (!closing)
+            sb.Append(ChatStyles.Margin(AttrOf(raw, "class"))); // a class's left margin (the scanners' ml-1) in em spaces
+    }
+
+    // The style's index in the line's styles, added when new; -1 past the cap.
+    private static int StyleIndex(List<ChatStyle> styles, ChatStyle style)
+    {
+        int index = styles.IndexOf(style);
+        if (index < 0 && styles.Count < MaxStyles)
+        {
+            styles.Add(style);
+            index = styles.Count - 1;
+        }
+        return index;
     }
 
     // A browser's list markers: an ol's items numbered, a ul's (or a stray li's) bulleted; the marker to write, or "".
@@ -450,6 +469,8 @@ public static class HtmlText
             "big" => parent with { Scale = parent.Scale * 1.2f },
             _ => parent,
         };
+        if (!page && name is "h1" or "h2" or "h3" or "h4" or "h5" or "h6")
+            style = style with { Font = "Georgia" }; // the chat sheet's headings (chat-dark.scss:262)
         style = ChatStyles.Apply(style, AttrOf(raw, "class"));
         if (name == "font" && Maptext.MaptextMarkup.TryColor(AttrOf(raw, "color"), out uint fontColour))
             style = style with { Rgba = fontColour };

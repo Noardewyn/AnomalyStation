@@ -230,8 +230,8 @@ public partial class mob : atom_movable
 
         object spanned = generate_messagepart(message);
         object source = Dm.text("<span class='game'><span class='prefix'>DEAD:</span> <span class='name'>[]</span>[]", name, alt_name);
-        // tg: :155  emoji_parse(spanned): the chat emojis (not-translated.md section 70); the text is kept as typed
-        object rendered = Dm.text(" <span class='message'>[]</span></span>", spanned);
+        // tg: :155
+        object rendered = Dm.text(" <span class='message'>[]</span></span>", emoji_parse(spanned));
         // tg: :156
         log_talk(message, LOG_SAY, tag: "DEAD");
         if (Dm.truthy(Dm.bitand(!Dm.truthy(_listen_lookup?[COMSIG_MOB_DEADSAY]) ? NONE : _SendSignal(COMSIG_MOB_DEADSAY, Dm.list(this, message)), MOB_DEADSAY_SIGNAL_INTERCEPT)))

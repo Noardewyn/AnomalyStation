@@ -307,7 +307,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_ejector : obj_item_mec
             obj crate = Dm.locate_ref(@params["cargoref"]) is obj found && Dm.@in(found, contents) ? found : null;
             if (crate == null)
                 return FALSE;
-            to_chat(chassis.occupants, span_notice(I18n.T("You unload [].", crate)));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("You unload [].", crate))));
             await crate.forceMove(drop_location() as atom);
             if (crate == chassis.ore_box)
                 chassis.ore_box = null;
@@ -368,7 +368,7 @@ public partial class obj_item_mecha_parts_mecha_equipment_ejector_seccage : obj_
             mob passenger = Dm.locate_ref(@params["cargoref"]) is mob found && Dm.@in(found, contents) ? found : null;
             if (passenger == null)
                 return FALSE;
-            to_chat(chassis.occupants, span_notice(I18n.T("You unload [].", passenger)));
+            to_chat(chassis.occupants, Dm.text("[][]", icon2html(this, chassis.occupants), span_notice(I18n.T("You unload [].", passenger))));
             await passenger.forceMove(drop_location() as atom);
             _addtimer(Dm.@new<datum_callback>(GLOBAL_PROC, "/proc/_step", passenger, chassis.dir), 1, file: "code/modules/vehicles/mecha/working/ripley.dm", line: 401); //That's right, one tick. Just enough to cause the tile move animation.
             playsound(chassis, Dm.resource("sound/items/weapons/tap.ogg"), 50, TRUE);

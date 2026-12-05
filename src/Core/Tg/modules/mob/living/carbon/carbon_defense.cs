@@ -456,9 +456,7 @@ public partial class mob_living_carbon : mob_living
                 }
                 bool harmless = Dm.truthy(((datum_embedding)weapon.get_embed()).is_harmless());
                 string stuck_wordage = harmless ? I18n.T("stuck to") : I18n.T("embedded in");
-                // [icon2html(weapon, src)]: the item's picture in the chat line (chat icons, M9)
-                Dm.Deferred("code/modules/mob/living/carbon/carbon_defense.dm:425", "check_self_for_injuries: icon2html of an embedded object, its picture in the chat line (chat icons, M10+)");
-                string embed_text = I18n.T("\t <a href='byond://?src=[];embedded_object=[];embedded_limb=[]'> There is [] \\a [] [] your []!</a>", REF(this), REF(weapon), REF(limb), "", weapon, stuck_wordage, limb.plaintext_zone);
+                string embed_text = I18n.T("\t <a href='byond://?src=[];embedded_object=[];embedded_limb=[]'> There is [] \\a [] [] your []!</a>", REF(this), REF(weapon), REF(limb), icon2html(weapon, this), weapon, stuck_wordage, limb.plaintext_zone);
                 if (harmless)
                     to_chat(this, span_italics(span_notice(embed_text)));
                 else

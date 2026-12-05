@@ -141,15 +141,15 @@ public partial class obj_vehicle_sealed_mecha : obj_vehicle_sealed
         {
             float f = Dm.num(int_dam_flag);
             if (f == MECHA_INT_TEMP_CONTROL)
-                to_chat(occupants, span_boldnotice(I18n.T("Life support system reactivated.")));
+                to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_boldnotice(I18n.T("Life support system reactivated."))));
             else if (f == MECHA_INT_FIRE)
-                to_chat(occupants, span_boldnotice(I18n.T("Internal fire extinguished.")));
+                to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_boldnotice(I18n.T("Internal fire extinguished."))));
             else if (f == MECHA_CABIN_AIR_BREACH)
-                to_chat(occupants, span_boldnotice(I18n.T("Cabin breach has been sealed.")));
+                to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_boldnotice(I18n.T("Cabin breach has been sealed."))));
             else if (f == MECHA_INT_CONTROL_LOST)
-                to_chat(occupants, span_boldnotice(I18n.T("Control module reactivated.")));
+                to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_boldnotice(I18n.T("Control module reactivated."))));
             else if (f == MECHA_INT_SHORT_CIRCUIT)
-                to_chat(occupants, span_boldnotice(I18n.T("Internal capacitor has been reset successfully.")));
+                to_chat(occupants, Dm.text("[][]", icon2html(this, occupants), span_boldnotice(I18n.T("Internal capacitor has been reset successfully."))));
         }
         Dm.mask(ref internal_damage, Dm.bitnot(int_dam_flag));
         diag_hud_set_mechstat();

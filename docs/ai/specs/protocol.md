@@ -3340,11 +3340,10 @@ to the player, never on himself; the pick takes the click bucket as every Contex
 Tests: `Protocol/ProtocolV100TurnOverTests`, `Protocol/CodecV2Tests`, `Client/Render/TurnOverLyingDirTests` (server), `Integration/TurnOverGameplayTests`,
 `Integration/BodyZoneRegionTests`.
 
-## 99. Version 100, also (ui-overhaul.md section 10, slice 3A, DV693: the belt hotbar)
+## 99. Version 100, also (ui-overhaul.md section 10, slice 3A, DV693: the belt hotbar; its meaning changed in version 106, section 110)
 
-**Hotbar** (server to client, State channel, id 34, after the tick's Delta or a join's Snapshot, when it changed or a press was refused;
-`MessagesV100Hotbar.cs`, `Codec.V100Hotbar.cs`): the own human's ten hotbar cells, 1 to 7 the worn belt's contents, 8 and 9 the left and right pocket,
-10 the ID slot, and the names of the items in the own hands.
+**Hotbar** (server to client, State channel, id 34, after the tick's Delta or a join's Snapshot, when it changed; `MessagesV100Hotbar.cs`,
+`Codec.V100Hotbar.cs`). The bytes:
 
 ```
 [u8 flags: bit 0 the bar (a human), bit 1 a belt worn; bits 2-7 zero]
@@ -3352,33 +3351,24 @@ ten cells, cell 1 first: { [u8 state: 0 empty, 1 holding, 2 out] ([tableref pict
 [str(1..128) the left hand's item name, or none] [str(1..128) the right hand's] [u8 refused cell 0..10]
 ```
 
-A cell is holding when its item is in the belt or in its slot, out when that item was taken from the bar and is in either hand. The item entity
-(slice 4B-2, ui-overhaul.md section 12) is that item, in its cell or out in a hand, so the Tab inventory drags, clicks, quick-transfers and blinks the
-item a belt cell holds (two items of one picture are told apart); an empty cell carries none, and 0 in a held or out cell is refused at both ends.
-At most `Limits.MaxHotbarBytes` (1 + 1 + 10 x (1 + 5 + 10) + 2 x 130 + 1 = 423 bytes); a cell holding the item 501 with the private picture 5 is
-`01 0B F5 03`. The picture is the
-item drawn alone, the private row a slot's `ScreenChild` uses (`AppearanceTables.InternVisChild`), interned before the Delta's tables are taken,
-so the Delta or Snapshot before the message carries it. Only a human has a bar (tg's quick-equip keys' `ishuman`): every other mob's message is
-`HotbarMessage.None`, 15 bytes: the id 34, the flags byte 0, ten state bytes 0, two none names (a 0 byte each) and the refused byte 0. Without the bar no cell holds anything and there are no
-names or refusal; without a belt (a belt-slot item with a storage) cells 1 to 7 are empty; an empty cell has no picture; a name is never empty.
-Anything else is refused at both ends (`BadValue`). The refused cell is an event: the press of that cell this tick did nothing (the client's
-blink of slice 3B); the next message carries 0 again. The server reads the cells after the tick (`Replicator.Hotbar.cs`, `BeltHotbar.Peek`)
-and sends them when they differ from the last sent, when the cells' refusal count grew, and in a join.
+At most `Limits.MaxHotbarBytes` (1 + 1 + 10 x (1 + 5 + 10) + 2 x 130 + 1 = 423 bytes). Without the bar no cell holds anything and there are no
+names or refusal; without a belt cells 1 to 7 are empty; an empty cell has no picture and no item (0 in a held or out cell is refused at both
+ends); a name is never empty. Anything else is refused at both ends (`BadValue`). Every mob that is no human gets `HotbarMessage.None`, 15 bytes:
+the id 34, the flags byte 0, ten state bytes 0, two none names (a 0 byte each) and the refused byte 0.
+
+From version 106 (section 110) a human's message has the bar bit and the names of the items in its own hands (tg's held index 1 and 2, plain
+text, at most 128 bytes) and nothing else: no belt bit, ten empty cells, refused cell 0 (`Replicator.Hotbar.cs`); it is sent when the names
+change and in a join. The client keeps the names for the hint strip (`HotbarModel`). Versions 100 to 105 also carried the belt hotbar's ten
+cells (1 to 7 the worn belt's contents, 8 and 9 the pockets, 10 the ID slot), each holding or out with its item's picture and entity, and a
+refused press's cell, from the port's state on the mob (`dm_hotbar`), which is gone.
 
 **HotbarPress** (client to server, an Action of kind 28, `ActionKind.HotbarPress`): `[u8 cell 1..10]` after the kind, no target and no other
-field (`ActionMessage.HotbarCell`; a cell on another kind, or 0, 11 and up, is refused). The server checks it again (`ValidAction`), takes it from
-the overall action bucket and the keybinding bucket (`ActionLimits.Keybinding`, as tg's quick-equip keys), and in the command phase runs
-`BeltHotbar.Press` with usr the player's mob: nothing unless the client's mob is a human, connected, not deleted, and the cell is 1 to 10; the
-press's rules (ui-overhaul.md section 10) then move the item with tg's own procs, or count a refusal (dead or incapacitated, no rule applies, or
-tg refuses the move). The command log keeps the cell in the action's target field (`QueuedCommand.Target`). Examples: `0A 07 1C 03` a press of
-cell 3 in frame 7, `0A 07 1C 00` and `0A 07 1C 0B` refused.
+field (`ActionMessage.HotbarCell`; a cell on another kind, or 0, 11 and up, is refused). The server still checks it (`ValidAction`) and takes it
+from the overall action bucket and the keybinding bucket, and from version 106 does nothing with it (`ServerHost.World`): the bottom slots' keys
+send tg's click on the slot's screen object or an InventoryMove (section 110). Versions 100 to 105 ran the belt hotbar's press with it.
+Examples: `0A 07 1C 03` a press of cell 3 in frame 7, `0A 07 1C 00` and `0A 07 1C 0B` refused.
 
-The cells are the port's state on the mob (`mob_living_carbon_human.dm_hotbar`), brought up to date in each command phase for every player's human
-(`ServerHost.TrackHotbars`, a replay's too) and before each press, so items that come into the belt take the lowest free cell in the order they
-came.
-
-Tests: `Protocol/ProtocolV100HotbarTests`, `Protocol/WireTests` (server), `UiOverhaul/BeltHotbarTests` (core), `Integration/HotbarGameplayTests`,
-`Client/Play/HotbarClientTests`.
+Tests: `Protocol/ProtocolV100HotbarTests`, `Protocol/WireTests` (server), `Integration/HotbarGameplayTests`, `Client/Play/HotbarClientTests`.
 
 ## 100. Version 100, also (ui-overhaul.md section 12, slices 4B-1 and 4C-1, DV696: the Tab inventory's storages, the other container and the moves)
 
@@ -3407,7 +3397,7 @@ place other than a hand once, hands by increasing index; at most 8 carried stora
 container (place 8, so always last; 9 entries in all, `Limits.MaxStorageEntries`), which is never locked or hidden and has no held index; anything
 else is refused at both ends (`BadValue`, a long name `BadString`, too many entries `CountTooLarge`). Every mob that is not a human sends the empty message: `23 00 00`, 3 bytes. The refused item is an
 event: the server's last move of that item, named by this client and its own, did not reach its target (dead or unable to act, tg refused it, the item's
-earlier move or a hotbar press still moving it, or a worn item that came off into the hand and the target then refused); the next message carries 0 again.
+earlier move still moving it (to version 105 a hotbar press too), or a worn item that came off into the hand and the target then refused); the next message carries 0 again.
 
 The server reads the storages after the tick from that session's own mob (`Replicator.Storages.cs`, `CarriedStorages.List`) and does not rebuild the
 message every tick: it takes a cheap print of tg's state (each storage's entity, place, flags and numbers, and its contents' ids, weight classes and
@@ -3432,7 +3422,7 @@ items open: the print's state read 0.02 ms a tick for all of them, no rebuild (`
 open box do nothing while the player stands still.
 
 **InventoryMove** (client to server, an Action of kind 29, `ActionKind.InventoryMove`): `[varuint item >= 1] [u8 target]` after the kind, then by the
-target: `1` a storage `[varuint storage >= 1] [u8 cell 0..64, 0 for none]` (into the worn belt the cell is a bar cell, 1 to 7, which the item takes on the bar once it is in the belt, DV693; a belt cell over 7 does nothing, and tg's order in the belt is left to tg); `2` a worn slot `[varuint tg slot id]`, one of
+target: `1` a storage `[varuint storage >= 1] [u8 cell 0..64, 0 for none]` (since version 106 into the worn belt as into any storage, a place in tg's contents, section 110; version 100 to 105 took it as a bar cell, 1 to 7); `2` a worn slot `[varuint tg slot id]`, one of
 `InventorySlots.Worn` (the suit, the uniform, the gloves, the eyes, the ears, the mask, the head, the feet, the ID, the belt, the back, the neck, suit
 storage, the two pockets: one bit each); `3` a hand `[u8 held index 1..8]`; `4` the floor, nothing. No target and no other field
 (`ActionMessage.MoveItem`, `MoveTo`, `MoveStorage`, `MoveIndex`; the fields on another kind are refused). The server checks the fields again
@@ -3668,3 +3658,17 @@ name and job entry takes its words. The world records it on the client where tg 
 and repeats, 16 names at most; a present string is never empty and a saved name never missing, or the message is refused.
 
 Tests: `Protocol/ProtocolV105PlayerInfoTests`, `Integration/PlayerInfoGameplayTests`, `Client/Play/ChatHighlightTests`.
+
+## 110. Version 106 (ui-overhaul.md section 10, DV693: the bottom slots' keys)
+
+No byte changes; the version marks new meanings, so a client of 105 or earlier is refused instead of misreading them:
+- **Hotbar** (id 34, section 99): a human's message carries only the bar bit and the held items' names; the belt bit, the ten cells and the
+  refused cell are always empty or 0. The belt hotbar is gone.
+- **HotbarPress** (Action kind 28, section 99): still decoded and validated, never acted on.
+- **InventoryMove** (Action kind 29, section 100): a move into the worn belt with a cell (1 to 64) wishes for that place in tg's contents, as a
+  move into any other storage does (tg's `mousedrop_receive`); it was a bar cell (1 to 7) before.
+
+The bottom slots' keys send what already exists: a plain left Click on the own slot's screen entry (tg's slot `Click` with the active hand), and
+an InventoryMove of a stored item to the active hand (the scroll strip's draw).
+
+Tests: `Integration/HotbarGameplayTests`, Core `UiOverhaul/BeltHotbarTests`, `UiOverhaul/CarriedStoragesTests`.

@@ -412,7 +412,7 @@ public sealed partial class ServerHost
             case ActionKind.InventoryMove: // version 100 also (DV696): the item and the target in range; whose they are is CarriedStorages.Move's check
                 if (action.MoveItem < 1 || !Codec.IsValidInventoryMoveTarget(action.MoveTo, action.MoveStorage, action.MoveIndex)) { why = "an inventory move out of range"; return false; }
                 return true;
-            case ActionKind.HotbarPress: // version 100 also (DV693): the cell; whether the mob has a hotbar and can act is BeltHotbar.Press's check
+            case ActionKind.HotbarPress: // version 100 also: the cell, still checked; since version 106 the press does nothing (protocol.md section 110)
                 if (action.HotbarCell < 1 || action.HotbarCell > HotbarMessage.CellCount) { why = "a hotbar press of a cell out of range"; return false; }
                 return true;
             case ActionKind.UiAct: // version 16: the window, the action, the params; whether the window is the player's is tgui_Topic's check
@@ -588,8 +588,8 @@ public sealed partial class ServerHost
             ActionKind.ContextPick => s.ClickBucket.Take(tick),
             // Version 100 also (DV697): the world interact key takes the click bucket (it stands for a click).
             ActionKind.Interact => s.ClickBucket.Take(tick),
-            // Version 100 also (DV693): a hotbar press takes the keybinding bucket (it is a key, as tg's quick-equip keys are).
-            ActionKind.HotbarPress => s.KeybindingBucket.Take(tick),
+            // Version 100 also: a hotbar press takes the keybinding bucket (a key); since version 106 it does nothing.
+            ActionKind.HotbarPress => s.KeybindingBucket.Take(tick), // version 106: still counted, never acted on
             // Version 100 also (DV696): an inventory move takes the click bucket (it is a drop of a drag, or a click); the Tab notice the keybinding bucket (a key).
             ActionKind.InventoryMove => s.ClickBucket.Take(tick),
             ActionKind.InventoryOpen => s.KeybindingBucket.Take(tick),

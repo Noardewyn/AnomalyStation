@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+### Changed
+
+- The belt bar is gone: 1 to 6 are tg's bottom slots; hold a storage's key and scroll to draw from it, and the belt has its own inventory panel.
+- In the inventory the zone selector moves down into the bottom-right buttons, so the storage column is taller.
+- The pull button moves above the resist button, in line with the other bottom-right buttons.
+
 ## [1.22.0-pre-alpha] - 2026-12-04
 
 ### Added

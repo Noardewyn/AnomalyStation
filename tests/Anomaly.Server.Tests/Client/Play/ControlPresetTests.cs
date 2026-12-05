@@ -59,10 +59,10 @@ public class ControlPresetTests
         foreach (string[] pair in EarlierKeys.Split(';').Select(pair => pair.Split('=')))
             Assert.True(pair[1] == keys[pair[0]], $"{pair[0]}: expected '{pair[1]}', got '{keys[pair[0]]}'");
         // the newer actions whose default key an earlier action takes back are left unbound
-        foreach (PlayAction freed in new[] { PlayAction.WorldInteract, PlayAction.LanguageMenu, PlayAction.Navigate, PlayAction.ActionsMenu, PlayAction.Hotbar1, PlayAction.Hotbar9 })
+        foreach (PlayAction freed in new[] { PlayAction.WorldInteract, PlayAction.LanguageMenu, PlayAction.Navigate, PlayAction.ActionsMenu, PlayAction.SlotSuitStorage, PlayAction.SlotRightPocket })
             Assert.Empty(classic.KeysOf(freed));
-        // the others keep the default
-        Assert.Equal(new[] { "Key0", "Kp0" }, classic.KeysOf(PlayAction.Hotbar10));
+        // the others keep the default; 7 to 0 are free in both presets
+        Assert.Null(classic.ActionOf("Key0"));
         Assert.Equal(new[] { "Alt_E" }, classic.KeysOf(PlayAction.AltInteract));
         Assert.Equal(new[] { "Shift_E" }, classic.KeysOf(PlayAction.QuickEquipBelt));
         Assert.Equal(new[] { "Ctrl_MouseLeft" }, classic.KeysOf(PlayAction.QuickTransfer));

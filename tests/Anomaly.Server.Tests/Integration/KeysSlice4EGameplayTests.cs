@@ -52,13 +52,13 @@ public class KeysSlice4EGameplayTests
     private static ClickTarget On(atom thing) => new(TargetKind.Entity, thing.dm_id, 0, 0, 0, 16, 16);
 
     [Fact]
-    public void A_toolbelt_put_on_after_joining_by_the_inventory_drag_fills_the_bar_and_the_hotbar_key_1_takes_its_first_tool()
+    public void A_toolbelt_put_on_after_joining_by_the_inventory_drag_is_listed_and_the_belt_key_held_and_let_go_takes_its_first_tool()
     {
         var (w, alice, body) = Bare(4401);
         using (w)
         {
             int runtimes = w.World.RuntimeErrorCount;
-            Assert.False(alice.Session.Hotbar.BeltWorn, "joined without a belt");
+            Assert.Null(alice.Session.Storages.At(StoragePlace.Belt));
             obj_item_storage_belt_utility_full belt = In(w, () =>
             {
                 var made = Dm.@new<obj_item_storage_belt_utility_full>(get_turf(body));
@@ -70,19 +70,25 @@ public class KeysSlice4EGameplayTests
             Assert.True(alice.Session.InventoryMove(belt.dm_id, InventoryTarget.Slot, 0, (int)ITEM_SLOT_BELT));
             w.Run(Second);
             Assert.Same(belt, In(w, () => body.belt));
-            Assert.True(alice.Session.Hotbar.BeltWorn, "the bar learns of the belt");
+            CarriedStorage listed = alice.Session.Storages.At(StoragePlace.Belt);
+            Assert.NotNull(listed); // the client learns of the belt's contents
             obj_item first = In(w, () => Dm.each<obj_item>(belt.atom_storage.real_location.contents).First());
-            Assert.Equal(HotbarCellState.Holding, alice.Session.Hotbar.StateOf(1));
-            Assert.Equal(first.dm_id, alice.Session.Hotbar.Cells[0].Entity);
+            Assert.Equal(first.dm_id, listed.Items[0].Entity);
 
-            // the number key of an options file from before section 10 (its digits were the action buttons'): the upgrade gives 1 back to the bar
+            // the number key of an options file from before section 10 (its digits were the action buttons'): the upgrades give 3 to the belt's slot
             PlayOptions old = PlayOptions.Parse("options_version=5\n" + string.Concat(Enumerable.Range(1, 9).Select(n => $"bind.action_button{n}=Key{n},Kp{n}\n")));
-            PlayAction? pressed = old.Bindings.ActionOfPress("Key1", shift: false);
-            Assert.Equal(PlayAction.Hotbar1, pressed);
-            Assert.True(alice.Session.HotbarPress(HotbarModel.CellOf(pressed.Value)));
+            PlayAction? pressed = old.Bindings.ActionOfPress("Key3", shift: false);
+            Assert.Equal(PlayAction.SlotBelt, pressed);
+            (int hand, long held) = SlotKeys.ActiveHand(alice.Session.Replica);
+            Assert.Equal(0, held);
+            var keys = new SlotKeys();
+            int cell = SlotKeys.CellOf(pressed.Value);
+            Assert.Equal(SlotKeyAct.None, keys.Press(cell, held, SlotKeys.StorageOf(alice.Session.Storages.Storages, cell), now: 0.0));
+            SlotKeyAct act = keys.Release(cell, SlotKeys.StorageOf(alice.Session.Storages.Storages, cell), now: 0.4);
+            Assert.Equal(new SlotKeyAct(SlotKeyActKind.Draw, cell, first.dm_id), act);
+            Assert.True(SlotKeys.Send(alice.Session, act, SlotKeys.SlotEntry(alice.Session.Replica, cell), hand));
             w.Run(10);
             Assert.Same(first, In(w, () => body.get_active_held_item()));
-            Assert.Equal(HotbarCellState.Out, alice.Session.Hotbar.StateOf(1));
             Assert.Equal(runtimes, w.World.RuntimeErrorCount);
         }
     }

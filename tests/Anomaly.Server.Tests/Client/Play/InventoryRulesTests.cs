@@ -13,11 +13,11 @@ public class InventoryRulesTests
     private const uint Gloves = 1u << 2, LeftPocket = 1u << 15, Back = 1u << 10;
     private const int Active = 1, Other = 2;
 
-    // the places of the test: the active (left) hand holding item 11, the right one item 12; the belt (200) item 203 in bar cell 3; the left pocket
+    // the places of the test: the active (left) hand holding item 11, the right one item 12; the belt (200) item 203 in its panel's cell 2 (wishing for place 3); the left pocket
     // the box 300; worn gloves 900; the backpack (100) item 102 in its panel's cell 1 (wishing for place 2)
     private static readonly InvPlace HandActive = new(InvKind.Hand, 11, Active);
     private static readonly InvPlace HandOther = new(InvKind.Hand, 12, Other);
-    private static readonly InvPlace BeltCell = new(InvKind.Belt, 203, 3, 200, 0);
+    private static readonly InvPlace BeltCell = new(InvKind.Cell, 203, 2, 200, 3);
     private static readonly InvPlace Pocket = new(InvKind.Slot, 300, (int)LeftPocket);
     private static readonly InvPlace Worn = new(InvKind.Slot, 900, (int)Gloves);
     private static readonly InvPlace PanelCell = new(InvKind.Cell, 102, 1, 100, 2);
@@ -70,7 +70,7 @@ public class InventoryRulesTests
             Assert.Equal(0, InventoryRules.MenuItem(none, ClickModifiers.None));
         // on another HUD nothing is an inventory place (Resolve), so no wheel opens there
         var screen = new Dictionary<long, ScreenEntry> { [41] = new ScreenEntry(41, default, "WEST,SOUTH") { HandIndex = 1 } };
-        InvPlace onOther = InventoryRules.Resolve(new ClickTarget(TargetKind.Screen, 41, 0, 0, 0, 16, 16), screen, Array.Empty<StoragePanel>(), 0, Array.Empty<long>(), humanHud: false);
+        InvPlace onOther = InventoryRules.Resolve(new ClickTarget(TargetKind.Screen, 41, 0, 0, 0, 16, 16), screen, Array.Empty<StoragePanel>(), humanHud: false);
         Assert.Equal(0, InventoryRules.MenuItem(onOther, ClickModifiers.None));
     }
 
@@ -129,11 +129,11 @@ public class InventoryRulesTests
         // onto a hand box: to that hand (released on its own hand: nothing)
         Assert.Equal(from.SamePlace(HandOther) ? InvSend.Nothing : InvSend.Move(item, InventoryTarget.Hand, 0, Other), InventoryRules.Drop(from, HandOther with { Item = 0 }, Active));
         Assert.Equal(from.SamePlace(HandActive) ? InvSend.Nothing : InvSend.Move(item, InventoryTarget.Hand, 0, Active), InventoryRules.Drop(from, HandActive, Active));
-        // onto a belt cell n (as Resolve names it: the wish is n): into the belt wishing for bar cell n, held or empty; with no belt worn nothing
-        var beltWithItem = new InvPlace(InvKind.Belt, 205, 5, 200, 5);
+        // onto a cell of the belt's panel (ui-overhaul.md section 10: the belt is a storage like any other): into the belt at that cell's item, an
+        // empty cell simply in
+        var beltWithItem = new InvPlace(InvKind.Cell, 205, 4, 200, 5);
         Assert.Equal(from.SamePlace(beltWithItem) ? InvSend.Nothing : InvSend.Move(item, InventoryTarget.Storage, 200, 5), InventoryRules.Drop(from, beltWithItem, Active));
-        Assert.Equal(InvSend.Move(item, InventoryTarget.Storage, 200, 6), InventoryRules.Drop(from, new InvPlace(InvKind.Belt, 0, 6, 200, 6), Active));
-        Assert.Equal(InvSend.Nothing, InventoryRules.Drop(from, new InvPlace(InvKind.Belt, 0, 6, 0, 0), Active));
+        Assert.Equal(InvSend.Move(item, InventoryTarget.Storage, 200, 0), InventoryRules.Drop(from, new InvPlace(InvKind.Cell, 0, 6, 200, 0), Active));
         // onto a pocket, ID or worn slot's cell: onto that slot (its own: nothing)
         Assert.Equal(from.SamePlace(Worn) ? InvSend.Nothing : InvSend.Move(item, InventoryTarget.Slot, 0, (int)Gloves), InventoryRules.Drop(from, Worn with { Item = 0 }, Active));
         Assert.Equal(from.SamePlace(Pocket) ? InvSend.Nothing : InvSend.Move(item, InventoryTarget.Slot, 0, (int)LeftPocket), InventoryRules.Drop(from, Pocket, Active));
@@ -150,7 +150,7 @@ public class InventoryRulesTests
         // onto the floor in the view (a turf, or nothing at all): dropped
         Assert.Equal(InvSend.Move(item, InventoryTarget.Floor), InventoryRules.Drop(from, new InvPlace(InvKind.Floor), Active));
         // onto a thing in the view or a tg entry that is no inventory place (the doll, a crate's window): from tg's own entries (a hand, a worn slot, a
-        // pocket or the ID slot) tg's drag, as before (D224, D225); from our cells (a panel's, a belt cell of the bar) nothing
+        // pocket or the ID slot) tg's drag, as before (D224, D225); from our cells (a panel's) nothing
         bool tgEntry = from.Kind is InvKind.Hand or InvKind.Slot;
         Assert.Equal(tgEntry ? new InvSend(InvSendKind.TgDrop, item) : InvSend.Nothing, InventoryRules.Drop(from, new InvPlace(InvKind.Thing, 77), Active));
         Assert.Equal(tgEntry ? new InvSend(InvSendKind.TgDrop, item) : InvSend.Nothing, InventoryRules.Drop(from, new InvPlace(InvKind.Hud), Active));
@@ -187,8 +187,8 @@ public class InventoryRulesTests
         Assert.Equal(InvSend.Nothing, InventoryRules.Click(new InvPlace(InvKind.Panel, Storage: 300), ClickModifiers.Shift, Active, held: 11));
         Assert.Equal(InvSend.Nothing, InventoryRules.Click(PanelCell, ClickModifiers.Shift | ClickModifiers.Ctrl, Active, held: 0));
         Assert.Equal(InvSend.Nothing, InventoryRules.Click(PanelCell, ClickModifiers.Alt, Active, held: 0));
-        // a click anywhere else stays what it was (tg's click on a hand or a slot, a belt cell's press, the sprite)
-        foreach (InvPlace other in new[] { HandActive, BeltCell, Pocket, Worn, new InvPlace(InvKind.Sprite), new InvPlace(InvKind.Hud) })
+        // a click anywhere else stays what it was (tg's click on a hand or a slot, the sprite)
+        foreach (InvPlace other in new[] { HandActive, Pocket, Worn, new InvPlace(InvKind.Sprite), new InvPlace(InvKind.Hud) })
             Assert.Null(InventoryRules.Click(other, ClickModifiers.None, Active, held: 11));
     }
 
@@ -233,27 +233,28 @@ public class InventoryRulesTests
     [Fact]
     public void AHudPickNamesTheInventoryPlaceAndTheItemItShows()
     {
-        (List<CarriedStorage> storages, HotbarModel bar) = StorageColumnTests.Carried(9, 9);
-        long[] belt = StorageColumn.BeltOnBar(bar);
-        List<StoragePanel> panels = StorageColumn.Panels(storages, belt);
+        List<CarriedStorage> storages = StorageColumnTests.Carried(9, 9);
+        List<StoragePanel> panels = StorageColumn.Panels(storages);
         Dictionary<long, ScreenEntry> screen = Screen();
-        InvPlace Of(ClickTarget t) => InventoryRules.Resolve(t, screen, panels, 200, belt);
+        InvPlace Of(ClickTarget t) => InventoryRules.Resolve(t, screen, panels);
         // a hand box, by its box or by the item drawn in it; a pocket and a worn slot the same
         Assert.Equal(new InvPlace(InvKind.Hand, 11, 1), Of(Screen(1)));
         Assert.Equal(new InvPlace(InvKind.Hand, 11, 1), Of(Screen(11)));
         Assert.Equal(new InvPlace(InvKind.Hand, 0, 2), Of(Screen(2)));
-        Assert.Equal(new InvPlace(InvKind.Slot, 300, (int)LeftPocket), Of(Screen(300)));
+        Assert.Equal(new InvPlace(InvKind.Slot, 300, (int)LeftPocket, 300), Of(Screen(300))); // the pocket's box is a listed storage: named as the slot's
+        // ui-overhaul.md section 10: a drag onto a bottom slot holding a listed storage goes into that storage; onto it from itself nothing
+        Assert.Equal(InvSend.Move(11, InventoryTarget.Storage, 300, 0), InventoryRules.Drop(HandActive, Of(Screen(300)), Active));
+        Assert.Equal(InvSend.Move(11, InventoryTarget.Slot, 0, (int)LeftPocket), InventoryRules.Drop(HandActive, Pocket with { Item = 0 }, Active));
         Assert.Equal(new InvPlace(InvKind.Slot, 900, (int)Gloves), Of(Screen(4)));
-        // a belt cell: its item on the bar, the worn belt, and the bar cell as the wish (DV693, DV696); with no belt worn no wish
-        Assert.Equal(new InvPlace(InvKind.Belt, 203, 3, 200, 3), Of(Screen(LiveHud.BeltCellId(3))));
-        Assert.Equal(new InvPlace(InvKind.Belt, 0, 6, 0, 0), InventoryRules.Resolve(Screen(LiveHud.BeltCellId(6)), screen, panels, 0, new long[7]));
-        // the panels: the backpack's second cell, the belt's panel's first (the eighth item, its place 8), a header, an empty cell, a cell past the panels
+        // ui-overhaul.md section 10: the belt's items are its panel's cells, each wishing for its place in tg's contents
+        Assert.Equal(new InvPlace(InvKind.Cell, 203, 2, 200, 3), Of(Screen(StorageColumn.CellId(1, 2))));
+        // the panels: the backpack's second cell, the belt's panel's first (its first item, place 1), a header, an empty cell, a cell past the panels
         Assert.Equal(new InvPlace(InvKind.Cell, 102, 1, 100, 2), Of(Screen(StorageColumn.CellId(0, 1))));
-        Assert.Equal(new InvPlace(InvKind.Cell, 208, 0, 200, 0), Of(Screen(StorageColumn.CellId(1, 0))));
+        Assert.Equal(new InvPlace(InvKind.Cell, 201, 0, 200, 1), Of(Screen(StorageColumn.CellId(1, 0))));
         // on any other HUD than the human one nothing is an inventory place: its hand boxes, slots and drags keep tg's paths
-        foreach (long id in new long[] { 1, 11, 3, 300, 4, LiveHud.BeltCellId(3), StorageColumn.CellId(0, 1), StorageColumn.PanelId(2), TabInventory.SpriteId })
+        foreach (long id in new long[] { 1, 11, 3, 300, 4, StorageColumn.CellId(1, 2), StorageColumn.CellId(0, 1), StorageColumn.PanelId(2), TabInventory.SpriteId })
         {
-            InvPlace none = InventoryRules.Resolve(Screen(id), screen, panels, 200, belt, humanHud: false);
+            InvPlace none = InventoryRules.Resolve(Screen(id), screen, panels, humanHud: false);
             Assert.Equal(InvKind.None, none.Kind);
             Assert.Null(InventoryRules.Click(none, ClickModifiers.None, Active, held: 11));
             Assert.Null(InventoryRules.QuickTransfer(none, Active, 100));
@@ -276,9 +277,9 @@ public class InventoryRulesTests
     [Fact]
     public void AMessageThatTakesTheDraggedItemFromItsPlaceEndsTheDrag()
     {
-        (List<CarriedStorage> storages, HotbarModel bar) = StorageColumnTests.Carried(7, 3);
+        List<CarriedStorage> storages = StorageColumnTests.Carried(7, 3);
         Dictionary<long, ScreenEntry> screen = Screen();
-        InvPlace Resolve(ClickTarget t, List<CarriedStorage> now) => InventoryRules.Resolve(t, screen, StorageColumn.Panels(now, null), 200, null);
+        InvPlace Resolve(ClickTarget t, List<CarriedStorage> now) => InventoryRules.Resolve(t, screen, StorageColumn.Panels(now));
         ClickTarget pressedOn = Screen(StorageColumn.CellId(0, 1)); // the backpack's item 102
         InvPlace pressed = Resolve(pressedOn, storages);
         Assert.True(InventoryRules.DragHolds(pressed, Resolve(pressedOn, storages)));
@@ -296,10 +297,10 @@ public class InventoryRulesTests
         // every storage gone (a body that is no human any more): no panel at all
         Assert.False(InventoryRules.DragHolds(pressed, Resolve(pressedOn, new List<CarriedStorage>())));
         // a held item dragged and then put away by the server: the hand box shows none
-        InvPlace held = InventoryRules.Resolve(Screen(11), screen, null, 0, null);
+        InvPlace held = InventoryRules.Resolve(Screen(11), screen, null);
         screen[1] = Entry(1, hand: 1);
-        Assert.False(InventoryRules.DragHolds(held, InventoryRules.Resolve(Screen(11), screen, null, 0, null)));
-        Assert.False(InventoryRules.DragHolds(held, InventoryRules.Resolve(Screen(1), screen, null, 0, null)));
+        Assert.False(InventoryRules.DragHolds(held, InventoryRules.Resolve(Screen(11), screen, null)));
+        Assert.False(InventoryRules.DragHolds(held, InventoryRules.Resolve(Screen(1), screen, null)));
     }
 
     [Fact]
@@ -353,7 +354,7 @@ public class InventoryRulesTests
     [Fact]
     public void TgsStorageWindowIsNotShownForAListedStorageAndIsKeptForAnyOtherContainer()
     {
-        (List<CarriedStorage> storages, _) = StorageColumnTests.Carried(7, 3);
+        List<CarriedStorage> storages = StorageColumnTests.Carried(7, 3);
         // the backpack's window: its items are the backpack's
         Assert.True(InventoryRules.ListedWindow(new long[] { 101, 102 }, storages, actedOn: 0));
         Assert.True(InventoryRules.ListedWindow(new long[] { 301 }, storages, actedOn: 0)); // the pocket box's
@@ -373,14 +374,13 @@ public class InventoryRulesTests
     public void TheOtherContainerIsTheLastPanelEveryDragAndClickWorksWithItAndTgsStorageIsNeverClosedUnseen()
     {
         // slice 4C-2: the server lists the other container last; the column pins it as its last panel, a source and a target as a carried one is
-        (List<CarriedStorage> storages, HotbarModel bar) = StorageColumnTests.Carried(7, 3);
+        List<CarriedStorage> storages = StorageColumnTests.Carried(7, 3);
         CarriedStorage box = StorageColumnTests.Storage(900, StoragePlace.Other, "box", 7, 2, 14, new[] { StorageColumnTests.Item(901), StorageColumnTests.Item(902) });
         var withOther = new List<CarriedStorage>(storages) { box };
-        long[] belt = StorageColumn.BeltOnBar(bar);
-        List<StoragePanel> panels = StorageColumn.Panels(withOther, belt);
-        Assert.Equal(StorageColumn.Panels(storages, belt).Select(p => p.Storage).Append(900L), panels.Select(p => p.Storage));
+        List<StoragePanel> panels = StorageColumn.Panels(withOther);
+        Assert.Equal(StorageColumn.Panels(storages).Select(p => p.Storage).Append(900L), panels.Select(p => p.Storage));
         // wherever a message put it, it is the last panel (the one the layout pins)
-        Assert.Equal(panels.Select(p => p.Storage), StorageColumn.Panels(new[] { box }.Concat(storages).ToList(), belt).Select(p => p.Storage));
+        Assert.Equal(panels.Select(p => p.Storage), StorageColumn.Panels(new[] { box }.Concat(storages).ToList()).Select(p => p.Storage));
         int pinned = panels.Count - 1;
         StoragePanel other = panels[pinned];
         Assert.Equal((StoragePlace.Other, "box", "2 / 14", 7), (other.Place, other.Title, other.Room, other.Cells.Length));
@@ -388,17 +388,17 @@ public class InventoryRulesTests
         Assert.Equal(new[] { 1, 2, 0, 0, 0, 0, 0 }, other.Wishes);
         // the HUD pick names its cells and its header
         Dictionary<long, ScreenEntry> screen = Screen();
-        InvPlace Of(long id) => InventoryRules.Resolve(Screen(id), screen, panels, 200, belt);
+        InvPlace Of(long id) => InventoryRules.Resolve(Screen(id), screen, panels);
         InvPlace item = Of(StorageColumn.CellId(pinned, 1)), empty = Of(StorageColumn.CellId(pinned, 4)), header = Of(StorageColumn.PanelId(pinned));
         Assert.Equal(new InvPlace(InvKind.Cell, 902, 1, 900, 2), item);
         Assert.Equal(new InvPlace(InvKind.Cell, 0, 4, 900, 0), empty);
         Assert.Equal(new InvPlace(InvKind.Panel, Storage: 900), header);
         // a full message (eight carried storages and the other container): the ninth panel's ids are decoded too
         Assert.True(StorageColumn.Decode(StorageColumn.CellId(Limits.MaxStorageEntries - 1, 3), out int ninth, out int cell) && (ninth, cell) == (Limits.MaxStorageEntries - 1, 3));
-        // its item is a source: to a hand box, a belt cell, a worn slot, a carried storage's header and cell, the floor and the Nearby strip; onto a
+        // its item is a source: to a hand box, the belt's panel, a worn slot, a carried storage's header and cell, the floor and the Nearby strip; onto a
         // thing in the view, tg's other entries or the sprite nothing (it is one of our cells)
         Assert.Equal(InvSend.Move(902, InventoryTarget.Hand, 0, Other), InventoryRules.Drop(item, HandOther with { Item = 0 }, Active));
-        Assert.Equal(InvSend.Move(902, InventoryTarget.Storage, 200, 5), InventoryRules.Drop(item, new InvPlace(InvKind.Belt, 0, 5, 200, 5), Active));
+        Assert.Equal(InvSend.Move(902, InventoryTarget.Storage, 200, 5), InventoryRules.Drop(item, new InvPlace(InvKind.Cell, 205, 4, 200, 5), Active));
         Assert.Equal(InvSend.Move(902, InventoryTarget.Slot, 0, (int)Gloves), InventoryRules.Drop(item, Worn with { Item = 0 }, Active));
         Assert.Equal(InvSend.Move(902, InventoryTarget.Storage, 100, 0), InventoryRules.Drop(item, new InvPlace(InvKind.Panel, Storage: 100), Active));
         Assert.Equal(InvSend.Move(902, InventoryTarget.Storage, 100, 2), InventoryRules.Drop(item, PanelCell, Active));
@@ -407,7 +407,7 @@ public class InventoryRulesTests
         Assert.Equal(InvSend.Move(902, InventoryTarget.Storage, 900, 1), InventoryRules.Drop(item, Of(StorageColumn.CellId(pinned, 0)), Active)); // tg's reorder
         foreach (InvPlace view in new[] { new InvPlace(InvKind.Thing, 77), new InvPlace(InvKind.Hud), new InvPlace(InvKind.Sprite), new InvPlace(InvKind.None) })
             Assert.Equal(InvSend.Nothing, InventoryRules.Drop(item, view, Active));
-        // its header, empty cells and item cells are targets: from a hand, a worn slot, a pocket, a carried storage's cell, a belt cell
+        // its header, empty cells and item cells are targets: from a hand, a worn slot, a pocket, a carried storage's cell, the belt's panel's cell
         // (the worn gloves as item 950 here: the shared fixture's 900 is this test's box)
         foreach (InvPlace from in new[] { HandActive, HandOther, Worn with { Item = 950 }, Pocket, PanelCell, BeltCell })
         {
@@ -467,12 +467,11 @@ public class InventoryRulesTests
     [Fact]
     public void TheNearbyStripsCellsAreTgsWorldClickOnTheirItemsAndTheStripIsADropTarget()
     {
-        (List<CarriedStorage> storages, HotbarModel bar) = StorageColumnTests.Carried(7, 3);
-        long[] belt = StorageColumn.BeltOnBar(bar);
-        List<StoragePanel> panels = StorageColumn.Panels(storages, belt);
+        List<CarriedStorage> storages = StorageColumnTests.Carried(7, 3);
+        List<StoragePanel> panels = StorageColumn.Panels(storages);
         Dictionary<long, ScreenEntry> screen = Screen();
         var nearby = new List<StorageItem> { StorageColumnTests.Item(501), StorageColumnTests.Item(502) };
-        InvPlace Of(long id, bool human = true, IReadOnlyList<StorageItem> list = null) => InventoryRules.Resolve(Screen(id), screen, panels, 200, belt, human, list ?? nearby);
+        InvPlace Of(long id, bool human = true, IReadOnlyList<StorageItem> list = null) => InventoryRules.Resolve(Screen(id), screen, panels, human, list ?? nearby);
         // the pick: a cell and its item, the empty cell past the items, the backing and title
         InvPlace first = Of(StorageColumn.StripCellId(0)), second = Of(StorageColumn.StripCellId(1));
         Assert.Equal(new InvPlace(InvKind.Nearby, 501, 0), first);
@@ -481,7 +480,7 @@ public class InventoryRulesTests
         Assert.Equal(new InvPlace(InvKind.Nearby, 0, -1), Of(StorageColumn.StripId));
         Assert.Equal(new InvPlace(InvKind.Nearby, 0, 0), Of(StorageColumn.StripCellId(0), list: new List<StorageItem>())); // nothing nearby: the empty cell
         // no strip shown (null), or another HUD: none of its ids is a place
-        Assert.Equal(InvKind.None, InventoryRules.Resolve(Screen(StorageColumn.StripCellId(0)), screen, panels, 200, belt).Kind);
+        Assert.Equal(InvKind.None, InventoryRules.Resolve(Screen(StorageColumn.StripCellId(0)), screen, panels).Kind);
         Assert.Equal(InvKind.None, Of(StorageColumn.StripCellId(0), human: false).Kind);
         // a click on an item: tg's click on it where it lies; Shift+click: the world's Shift+click (its examine); any other modifier, an empty cell or
         // the title: nothing (never the click on our cell)
@@ -528,7 +527,7 @@ public class InventoryRulesTests
     [Fact]
     public void AMessageBringingAnOtherContainerTheLastDidNotHaveTurnsTheTabInventoryOnOnce()
     {
-        (List<CarriedStorage> storages, _) = StorageColumnTests.Carried(7, 3);
+        List<CarriedStorage> storages = StorageColumnTests.Carried(7, 3);
         var with = new List<CarriedStorage>(storages) { StorageColumnTests.Storage(900, StoragePlace.Other, "box", 7, 0, 14) };
         var another = new List<CarriedStorage>(storages) { StorageColumnTests.Storage(950, StoragePlace.Other, "crate", 7, 0, 14) };
         var model = new StoragesModel();
@@ -586,7 +585,7 @@ public class InventoryRulesTests
     [Fact]
     public void AnOtherContainerStillOpenAtJoinTurnsTabOnOnceTheHumanHudIsUpAndNotIfItWentMeanwhile()
     {
-        (List<CarriedStorage> storages, _) = StorageColumnTests.Carried(7, 3);
+        List<CarriedStorage> storages = StorageColumnTests.Carried(7, 3);
         var with = new List<CarriedStorage>(storages) { StorageColumnTests.Storage(900, StoragePlace.Other, "box", 7, 0, 14) };
         // the first message at join lists it while the HUD is not the human one yet: the flag waits, then fires once on the human HUD
         var model = new StoragesModel();
@@ -614,9 +613,9 @@ public class InventoryRulesTests
         // another item of the backpack onto that panel still moves; the box onto another storage still moves
         Assert.Equal(InvSend.Move(102, InventoryTarget.Storage, 900, 0), InventoryRules.Drop(PanelCell, new InvPlace(InvKind.Panel, Storage: 900), Active));
         Assert.Equal(InvSend.Move(900, InventoryTarget.Storage, 300, 0), InventoryRules.Drop(boxInBag, new InvPlace(InvKind.Panel, Storage: 300), Active));
-        // the worn belt (its slot's item) onto a cell of the bar, its own: nothing
+        // the worn belt (its slot's item) onto its own panel's cell: nothing
         var beltSlot = new InvPlace(InvKind.Slot, 200, (int)(1u << 9));
-        Assert.Equal(InvSend.Nothing, InventoryRules.Drop(beltSlot, new InvPlace(InvKind.Belt, 0, 4, 200, 4), Active));
+        Assert.Equal(InvSend.Nothing, InventoryRules.Drop(beltSlot, new InvPlace(InvKind.Cell, 0, 4, 200, 0), Active));
         // a held storage clicked on its own panel's empty cell or header: nothing; another held item still goes in
         Assert.Equal(InvSend.Nothing, InventoryRules.Click(new InvPlace(InvKind.Cell, 0, 3, 500, 0), ClickModifiers.None, Active, held: 500));
         Assert.Equal(InvSend.Nothing, InventoryRules.Click(new InvPlace(InvKind.Panel, Storage: 500), ClickModifiers.None, Active, held: 500));

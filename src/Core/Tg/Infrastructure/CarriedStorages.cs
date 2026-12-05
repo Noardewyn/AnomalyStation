@@ -80,7 +80,7 @@ public sealed class CarriedStorages
 
     private enum Source { Hand, Slot, Storage }
 
-    // The items a move or a hotbar press is moving now, of every human of the world (one at a time each): two players with the same container open
+    // The items a move is moving now, of every human of the world (one at a time each): two players with the same container open
     // never move one item at once.
     private sealed class Moving
     {
@@ -242,7 +242,7 @@ public sealed class CarriedStorages
 
     /// <summary>
     /// Marks <paramref name="a"/> and <paramref name="b"/> (nulls skipped) as being moved for <paramref name="user"/>, false (nothing marked) when one
-    /// already is, by anyone: a move and a hotbar press never move the same item at once, nor two players' moves an item of a container both have open.
+    /// already is, by anyone: two moves never move the same item at once, nor two players' moves an item of a container both have open.
     /// Every true is followed by <see cref="Release"/>.
     /// </summary>
     public static bool Claim(mob_living_carbon_human user, obj_item a, obj_item b = null)
@@ -257,7 +257,7 @@ public sealed class CarriedStorages
         return true;
     }
 
-    /// <summary>Whether a move or a hotbar press is moving <paramref name="item"/> now (<see cref="Claim"/>).</summary>
+    /// <summary>Whether a move is moving <paramref name="item"/> now (<see cref="Claim"/>).</summary>
     public static bool IsClaimed(mob_living_carbon_human user, obj_item item) => item != null && MovingNow.Contains(item);
 
     /// <summary>Ends a <see cref="Claim"/>.</summary>
@@ -308,20 +308,11 @@ public sealed class CarriedStorages
             return;
         CarriedStorages state = Of(user);
         bool done = false;
-        // DV693, DV696: into the worn belt the wish is the bar's cell: tg's insert takes the item as without one (tg's order in the belt is left to
-        // tg), then the bar gives it that cell (BeltHotbar.PlaceInCell); an item already in the belt only changes cell
-        int barCell = 0;
-        if (to == MoveTarget.Storage && index > 0 && user.belt is obj_item belt && belt.dm_id == storageId)
-            (barCell, index) = (index, 0);
         if (Claim(user, item))
         {
             try
             {
-                done = barCell > 0 && item.loc == user.belt.atom_storage?.real_location
-                    ? CanClickStored(user, item) && Dm.truthy(await user.can_perform_action(user.belt, FORBID_TELEKINESIS_REACH))
-                    : await Apply(user, item, to, storageId, index);
-                if (done && barCell > 0)
-                    BeltHotbar.PlaceInCell(user, item, barCell);
+                done = await Apply(user, item, to, storageId, index);
             }
             catch (Exception e) when (e is not OperationCanceledException)
             {
@@ -416,8 +407,7 @@ public sealed class CarriedStorages
                     if (carried.Item.dm_id == storageId)
                     {
                         storage = carried.Storage;
-                        // DV693, DV696: the worn belt's wish is a bar cell (1 to 7), not a place in tg's contents
-                        return carried.Place != CarriedPlace.Belt || index <= BeltHotbar.BeltCells;
+                        return true;
                     }
                 }
                 // slice 4C-1: the other container as a target asks tg's state only, as tg's window click does (screen_objects.dm:653-667: no reach)
@@ -647,12 +637,7 @@ public sealed class CarriedStorages
             // tg: code/_onclick/click.dm:150-159 (an empty hand's click on a reachable item: UnarmedAttack -> attack_hand -> attempt_pickup into the
             // active hand, its own fallback included)
             await user.UnarmedAttack(item, TRUE, Dm.list());
-            if (!QDELETED(item) && Dm.truthy(user.is_holding(item)))
-            {
-                BeltHotbar.TakenFromBar(user, item, from);
-                return true;
-            }
-            return false;
+            return !QDELETED(item) && Dm.truthy(user.is_holding(item));
         }
         if (to == MoveTarget.Slot)
         {
@@ -710,10 +695,7 @@ public sealed class CarriedStorages
                 await item.pickup(user);
                 item.add_fingerprint(user);
                 if (!QDELETED(item) && item.loc == user && Dm.truthy(await user.put_in_hand(item, index)))
-                {
-                    BeltHotbar.TakenFromBar(user, item, from);
                     return true;
-                }
                 if (QDELETED(item))
                     return true; // a stack that merged into one of its kind on the mob (tg's stack Moved, merge_with_loc)
                 await PutBack(user, item, from);
@@ -771,7 +753,7 @@ public sealed class CarriedStorages
         await user.put_in_hands(item);
     }
 
-    // A stored item is reached into: tg's on_found (a mousetrap snaps) runs as when tg's storage is opened over it or the hotbar takes it, but not for
+    // A stored item is reached into: tg's on_found (a mousetrap snaps) runs as when tg's storage is opened over it, but not for
     // the other container, which tg searched when it was opened (a click in an open window runs no on_found); true when the item stopped the reach,
     // or the item or the user changed meanwhile.
     // tg: code/datums/storage/storage.dm:1080-1084 (show_contents' on_found pass), code/game/objects/items.dm on_found

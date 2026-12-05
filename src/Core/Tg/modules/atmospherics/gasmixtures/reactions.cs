@@ -129,9 +129,11 @@ public partial class datum_gas_reaction_standard_water_vapor : datum_gas_reactio
         turf_open location = holder as turf_open;
         float consumed = 0;
         float sw = air.temperature;
+        // DEVIATION(DV941): a full floor puddle takes no vapor (below), so the tile is not frozen, wetted or washed either (the
+        // HasRoom checks): in tg each of those costs the vapor it condenses.
         if (sw <= WATER_VAPOR_DEPOSITION_POINT) // -INFINITY to WATER_VAPOR_DEPOSITION_POINT
         {
-            if (location != null && Dm.truthy(await location.freeze_turf()))
+            if (location != null && FloorPuddle.HasRoom(location) && Dm.truthy(await location.freeze_turf()))
                 consumed = MOLES_GAS_VISIBLE;
             datum_component_wet_floor wet_floor = location?.GetComponent(typeof(datum_component_wet_floor)) as datum_component_wet_floor;
             if (wet_floor != null && Dm.eq(wet_floor.highest_strength, TURF_WET_PERMAFROST))
@@ -139,11 +141,24 @@ public partial class datum_gas_reaction_standard_water_vapor : datum_gas_reactio
         }
         else if (sw >= WATER_VAPOR_DEPOSITION_POINT && sw <= WATER_VAPOR_CONDENSATION_POINT) // WATER_VAPOR_DEPOSITION_POINT to WATER_VAPOR_CONDENSATION_POINT
         {
-            if (!isgroundlessturf(location) && !isnoslipturf(location))
-                await location.water_vapor_gas_act();
+            if (!isgroundlessturf(location) && !isnoslipturf(location) && FloorPuddle.HasRoom(location))
+            {
+                var spared = FloorPuddle.SpareFromWash(location); // DEVIATION(DV941): the tile's own wash spares its floor puddle.
+                try
+                {
+                    await location.water_vapor_gas_act();
+                }
+                finally
+                {
+                    FloorPuddle.EndSparing(spared); // DEVIATION(DV941): the mark ends with the wash, even if it throws.
+                }
+            }
             consumed = MOLES_GAS_VISIBLE;
         }
 
+        // DEVIATION(DV941): the vapor lands as water in the tile's floor puddle, only as much as the puddle has room for.
+        if (consumed != 0)
+            consumed = await FloorPuddle.Condense(location, sw, consumed);
         if (consumed != 0)
         {
             Dm.remove_at(air.moles, typeof(datum_gas_water_vapor), consumed);

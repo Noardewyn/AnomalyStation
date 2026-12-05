@@ -47,7 +47,8 @@ public static class ReplicatedFields
     public const int MaxLayerInvisibility = Defines.SEE_INVISIBLE_OBSERVER;
 
     /// <summary>Version 22: an entity's layer, 0 for the shared body (invisibility up to <see cref="MaxEntityInvisibility"/>), 1 for the observer layer.</summary>
-    public static byte LayerOf(atom_movable movable) => movable.invisibility > MaxEntityInvisibility ? (byte)1 : (byte)0;
+    public static byte LayerOf(atom_movable movable) => movable.invisibility > MaxEntityInvisibility
+        || movable is obj_effect_decal_cleanable_mixed_spill or obj_effect_decal_cleanable_powder_pile ? (byte)1 : (byte)0;
 
     /// <summary>The entity predicate of protocol version 22 (the ghosts, D151): the observer layer joins the entities.</summary>
     public const string EntityRuleV22 = "a registered /atom/movable whose loc is a turf within the protocol's map range and whose invisibility is at most SEE_INVISIBLE_OBSERVER (60); one above SEE_INVISIBLE_LIVING (25) is an observer-layer entity, sent only to the sessions whose mob's see_invisible reaches it (D151)";

@@ -257,6 +257,10 @@ public partial class datum_reagent_toxin_acid : datum_reagent_toxin
             return dot;
         reac_volume = Dm.round(Dm.num(reac_volume), 0.1f);
         await exposed_turf.acid_act(acidpwr, reac_volume);
+        // DEVIATION(DV953): its coating, unless the turf refused it (space, UNACIDABLE). DV969: on a floor that holds puddles the acid
+        // stays liquid and feeds the coating, so nothing is spent.
+        if (!UrcAcid.StaysLiquid(exposed_turf) && exposed_turf.GetComponent(typeof(datum_component_acid)) is datum_component_acid coating && !QDELETED(coating))
+            FloorPuddle.NoteSpent(this, Dm.num(reac_volume));
         return dot;
     }
 }
@@ -360,21 +364,10 @@ public partial class datum_reagent_toxin_acid_industrial_waste : datum_reagent_t
     // tg: code/modules/reagents/chemistry/reagents/toxin_reagents.dm:1698
     public override async DmTask<object> expose_turf(turf exposed_turf = null, object reac_volume = null)
     {
-        obj_effect_decal_cleanable_greenglow_waste goo = exposed_turf.spawn_unique_cleanable(typeof(obj_effect_decal_cleanable_greenglow_waste)) as obj_effect_decal_cleanable_greenglow_waste; //Following similar logic to how ants spawn their cleanables.
-        if (QDELETED(goo))
-            return null;
-
-        goo.decal_reagent = type;
-        float rounded_volume = Dm.round(Dm.num(reac_volume), 1);
-        goo.reagent_amount = rounded_volume;
-
-        if (Dm.truthy(await goo.lazy_init_reagents()))
-            ((datum_reagents)goo.reagents).maximum_volume = min(Dm.num(((datum_reagents)goo.reagents).maximum_volume) + rounded_volume, 300);
+        // DEVIATION(DV955): the decal holds exactly what was spilled, at any amount; it starts dissolving at 10 u (UrcSolids.Receive).
+        var goo = await UrcSolids.Receive(exposed_turf, this, Dm.num(reac_volume));
         if (Dm.truthy(((datum_reagents)goo.reagents).has_reagent(type, WASTE_REACTION_THRESHOLD)))
-        {
-            goo.pre_dissolve();
             return null; // Otherwise there's too little waste to do anything.
-        }
         return await base.expose_turf(exposed_turf, reac_volume);
     }
 
@@ -419,7 +412,7 @@ public partial class datum_reagent_toxin_acid_industrial_waste : datum_reagent_t
         dropturf = pick(turfs) as turf;
 
         await expose_turf(dropturf, Dm.num(volume) / 2);
-        volume = Dm.round(Dm.num(volume) / 2, 0.01f);
+        // DEVIATION(DV955): the spewed half already left the holder (UrcSource.GiveUp), so tg's halving (volume = round(volume / 2)) is dropped
     }
 }
 
@@ -582,7 +575,10 @@ public partial class datum_reagent_toxin_plasma : datum_reagent_toxin
             return null;
         float temp = holder != null ? holder.chem_temp : T20C;
         if (temp >= LIQUID_PLASMA_BP)
+        {
             exposed_turf.atmos_spawn_air(Dm.text("[]=[];[]", GAS_PLASMA, reac_volume, TURF_TEMPERATURE(temp)));
+            FloorPuddle.NoteSpent(this, Dm.num(reac_volume)); // DEVIATION(DV953): it is now gas
+        }
         return await base.expose_turf(exposed_turf, reac_volume);
     }
 

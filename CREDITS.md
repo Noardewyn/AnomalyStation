@@ -103,3 +103,9 @@ Downloaded by the client only when the player turns the option on (Settings > Sp
 ## Thanks
 
 To Exadv1, who created Space Station 13, and to everyone who has worked on its codebases since.
+
+- The chlorine and fluorine clouds reuse the tgstation contributors' nitryl_old and chem_gas_old states from icons/effects/atmospherics.dmi.
+
+Powder piles use the dust and ash states from icons/obj/debris.dmi and flour from
+icons/effects/tomatodecal.dmi. Dry pours use light_dust_cloud from icons/effects/effects.dmi
+and sound/effects/rustle/rustle1.ogg from the same /tg/station snapshot.

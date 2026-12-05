@@ -858,6 +858,10 @@ public sealed partial class Replicator : IReplicator
         if ((source & (FromAppearance | FromSweep | FromCreated)) != 0)
         {
             uint appearance = _public.InternTop(movable, false);
+            if (s.SpillToolAppearance != 0)
+                s.SpillToolAppearance = _public.InternTop(movable, false, (ushort)Dm.PASS_MOUSE);
+            if (s.FullPileAppearance != 0)
+                s.FullPileAppearance = _public.InternTop(movable, false, (ushort)Dm.TILE_BOUND);
             if (appearance != s.Appearance)
             {
                 s.Appearance = appearance;
@@ -1202,6 +1206,10 @@ public sealed partial class Replicator : IReplicator
             Glide = ReplicatedFields.WireGlide(movable.glide_size),
             LastMoveTick = tick,
             Appearance = _public.InternTop(movable, false),
+            SpillToolAppearance = movable is obj_effect_decal_cleanable_mixed_spill or obj_effect_decal_cleanable_powder_pile
+                ? _public.InternTop(movable, false, (ushort)Dm.PASS_MOUSE) : 0,
+            FullPileAppearance = movable is obj_effect_decal_cleanable_powder_pile
+                ? _public.InternTop(movable, false, (ushort)Dm.TILE_BOUND) : 0,
             IsMob = movable is mob or obj_vehicle_sealed_mecha, // an exosuit walks a capsule of its own (DV358)
             MobListIndex = -1,
             IsVisual = visual,
@@ -1708,6 +1716,8 @@ public sealed partial class Replicator : IReplicator
         public float Glide;
         public long LastMoveTick;
         public uint Appearance; // the public appearance table index, 0 for none
+        public uint SpillToolAppearance; // the same floor residue with mouse passthrough for an eligible viewer
+        public uint FullPileAppearance; // the powder pile covers its whole tile independently of its sprite's alpha
         public int PosX; // 1/256 tile; the tile centre until the entity is a capsule
         public int PosY;
         public byte Yaw;
@@ -2159,6 +2169,7 @@ public sealed partial class Replicator : IReplicator
             UpdateHeldMotion(owner, inputs.OwnEntity); // version 54
             if (owner._interest != null) UpdateInterest(owner, player, inputs.Body, tick, full); // M10 slice C
             else UpdateLayer(owner, player, tick); // version 22
+            UpdateSpillPicking(owner, inputs);
             UpdateBody(player, full); // version 23
             UpdateGamePlane(owner, player, tick, full); // version 29
             UpdateVision(player, full); // version 31

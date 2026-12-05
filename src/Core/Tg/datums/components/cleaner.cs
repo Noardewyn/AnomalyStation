@@ -159,7 +159,10 @@ public partial class datum_component_cleaner : datum_component
                     user.mind?.adjust_experience(typeof(datum_skill_cleaning), round(cleanable_decal.beauty / CLEAN_SKILL_BEAUTY_ADJUSTMENT));
                 all_cleaned[cleanable_decal] = GET_ATOM_BLOOD_DNA(cleanable_decal);
             }
-            if (Dm.truthy(call_wash) && Dm.truthy(await target.wash(cleaning_strength)) && Dm.truthy(grant_xp))
+            // DEVIATION(DV979): a cleanbot's completed scrub washes a measured share out of a floor puddle or powder pile.
+            if (Dm.truthy(call_wash) && Dm.truthy(await (source is mob_living_basic_bot_cleanbot bot
+                && target is obj_effect_decal_cleanable_mixed_spill or obj_effect_decal_cleanable_powder_pile
+                ? FloorPuddle.Scrub(bot, target) : target.wash(cleaning_strength))) && Dm.truthy(grant_xp))
                 user.mind?.adjust_experience(typeof(datum_skill_cleaning), round(CLEAN_SKILL_GENERIC_WASH_XP));
         }
 

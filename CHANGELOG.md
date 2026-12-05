@@ -14,6 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 ### Fixed
 
 - Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
+- Floor spills mix and change phase. Scoop powders, watch cleanbots scrub spills, and detect chlorine and fluorine with an analyzer.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

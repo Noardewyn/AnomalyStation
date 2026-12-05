@@ -37,6 +37,7 @@ public partial class GameScene
     // Version 34 (DV94): the camera's aim this frame (the eye and the crosshair's direction), null when the view does not aim at the world.
     private ShotAim? _aim;
     private PickShape _hitShape;
+    private PickHit _spillSurface;
     private ClickTarget _target;
     private readonly MouseOwner _mouse = new(); // D282: cursor mode and the pointer
     private bool _throwModeOn;
@@ -321,28 +322,16 @@ public partial class GameScene
 
     private string TargetName(in ClickTarget target)
     {
-        string name = BaseTargetName(target);
-        if (target.Kind != TargetKind.Turf || name.Length == 0)
-            return name;
-        // tg names every wall "wall" and every floor "floor": the type tells which (turf/closed/wall/mineral/titanium: "wall (wall/mineral/titanium)").
-        string path = _feed.Replica.TurfTypeAt(target.X, target.Y, target.Z) ?? string.Empty;
-        int slash = path.StartsWith("/turf/", StringComparison.Ordinal) ? path.IndexOf('/', 6) : -1;
-        return slash < 0 ? name : $"{name} ({path.Substring(slash + 1).Replace('_', ' ')})";
-    }
-
-    private string BaseTargetName(in ClickTarget target)
-    {
-        if (KeyChips.ServerName(HintsFor(target)) is string named)
+        string named = KeyChips.ServerName(HintsFor(target));
+        if (target.Kind == TargetKind.Turf)
+            return KeyChips.TurfName(_feed.Replica.TurfTypeAt(target.X, target.Y, target.Z), named);
+        if (named != null)
             return named;
         if (target.Kind == TargetKind.Entity && _feed.Replica.TryGet(target.Id, out ReplicaEntity e) && !string.IsNullOrEmpty(e.State.Name))
             return e.State.Name;
         if (target.Kind == TargetKind.Ceiling)
             return Anomaly.Core.DmShim.I18n.T("Ceiling"); // the server names a ceiling only in reach (DV691)
-        if (target.Kind != TargetKind.Turf)
-            return string.Empty;
-        // Until the cell's hints arrive: what kind of turf it is (a wall was named "floor" before, the owner's play test 2026-10-14).
-        string turf = _feed.Replica.TurfTypeAt(target.X, target.Y, target.Z) ?? string.Empty;
-        return turf.StartsWith("/turf/closed", StringComparison.Ordinal) ? "wall" : turf.StartsWith("/turf/open/space", StringComparison.Ordinal) ? "space" : "floor";
+        return string.Empty;
     }
 
     // ---- the frame ----
@@ -422,6 +411,7 @@ public partial class GameScene
         bool pointerAim = (firstPerson || thirdPerson) && _mouse.CursorMode && !panels && !_drag.Dragging && !PointerHud().IsSet;
         bool aiming = (firstPerson || thirdPerson) && !_mouse.CursorMode && !panels || pointerAim;
         _hit = default;
+        _spillSurface = default;
         _hitShape = null;
         bool reach = false;
         if (aiming)
@@ -457,6 +447,8 @@ public partial class GameScene
                 if (!_hit.IsHit && !_throwModeOn)
                     _hit = _picker.PickInView(ray, exclude);
             }
+            _spillSurface = _hit;
+            _hit = _picker.SpillTarget(_hit, ray, exclude, _feed.Replica, ClickButton.Left, PreviewModifiers(), _throwModeOn);
             _hitShape = _hit.IsHit ? _picker.LastShape : null;
             (_throwRay, _throwThird, _throwLead, _throwExclude) = (ray, thirdPerson, lead, exclude); // the one-key throw's pick (ThrowAtCrosshair)
             reach = WorldPicker.InReach((int)Math.Round(ox), (int)Math.Round(oy), z, _hit, _picker.OpensUp((int)Math.Round(ox), (int)Math.Round(oy), z));
@@ -676,6 +668,13 @@ public partial class GameScene
         return modifiers;
     }
 
+    private ClickModifiers PreviewModifiers()
+    {
+        ClickModifiers held = HeldModifiers();
+        PlayAction? action = _options.Bindings.ActionOfPress("MouseLeft", Input.IsPhysicalKeyPressed(Key.Shift), Input.IsPhysicalKeyPressed(Key.Ctrl));
+        return held != ClickModifiers.None || !KeyBindings.TakesModifiedMouse(action) ? held : KeyBindings.ModifiedClick(action.Value, false, false);
+    }
+
     // version 51: BYOND's DblClick after the second of two clicks on one thing (a ghost follows a mob, jumps to a turf)
     private readonly DoubleClick _doubleClick = new();
 
@@ -732,6 +731,8 @@ public partial class GameScene
             SitOn(target);
             return;
         }
+        if (_throwRay is PickRay ray && _spillSurface.Kind == TargetKind.Entity && target == ClickTarget.Of(_hit))
+            target = ClickTarget.Of(_picker.SpillTarget(_spillSurface, ray, _throwExclude, _feed.Replica, button, modifiers, _throwModeOn));
         ClickTarget aimed = target;
         // DV30: a click on a mob's picture aims at the body part under the crosshair (the server selects it as tg's zone_selected)
         if (target.Kind == TargetKind.Entity && target.IconX != 0)
@@ -1026,6 +1027,7 @@ public partial class GameScene
                 found = _picker.PickToRangeFrom(far, 0, lead + WorldPicker.ViewRange);
             if (_fovOn && found.IsHit && !_fov.CellVisible(found.X, found.Y, _fov.Z))
                 return default;
+            found = _picker.SpillTarget(found, far, 0, _feed.Replica, ClickButton.Left, PreviewModifiers(), _throwModeOn);
             shape = found.IsHit ? _picker.LastShape : null;
             return found;
         }
@@ -1036,6 +1038,7 @@ public partial class GameScene
         _pickWorld.PickExclude = OwnPickExclude;
         PickRay ray = Viewed(new PickRay(origin.X, -origin.Z, origin.Y - TileSpace.WorldY(z), z, dir.X, -dir.Z, dir.Y, WorldPicker.DefaultRange), camera);
         PickHit hit = _picker.Pick(ray, OwnPickExclude);
+        hit = _picker.SpillTarget(hit, ray, OwnPickExclude, _feed.Replica, ClickButton.Left, PreviewModifiers(), _throwModeOn);
         shape = _picker.LastShape;
         return hit;
     }

@@ -53,6 +53,8 @@ client's top-right corner, in its window title and in the first line of the serv
 - The space ruins' own shuttles load at the round's start, and the DJ station ruin loads its rooms.
 - Deployable items that unfold into a machine or a structure no longer fail to set up.
 - Without gravity, a key held through a drift moves you on as soon as you stop at a wall, without a jerk back.
+- Seed packets lying in the world are drawn smaller, closer to their size next to other items.
+- The chat lines shown while the chat is closed stop a quarter of the screen down instead of running off its top over the status icons.
 - Books show black text on a white page with bold headings and numbered or bulleted lists, instead of one long line of raw text.
 - Books, papers and windows lay out their HTML as a browser does: centred text, tables, rules, paragraph spacing, list indents, underline.
 - Formatted text in the newscaster, newspaper, comms console, bounty and other windows uses the window's text colour and shows in full.

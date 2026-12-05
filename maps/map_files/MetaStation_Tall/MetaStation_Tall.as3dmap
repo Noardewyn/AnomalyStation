@@ -7076,7 +7076,7 @@ default /turf/open/space/basic | /area/space
 158,128: /obj/structure/cable | /turf/open/floor/iron | /area/station/engineering/atmos/storage/gas
 159,128: /obj/structure/cable | /obj/effect/turf_decal/tile/yellow{dir = 4} | /turf/open/floor/iron | /area/station/engineering/atmos/storage/gas
 160,128: /obj/structure/cable | /obj/effect/turf_decal/stripes/corner{dir = 4} | /obj/machinery/light_switch/directional/north{pixel_x = 6} | /obj/machinery/button/door/directional/north{id = "atmos"; name = "Atmospherics Lockdown"; pixel_x = -6; req_access = list("atmospherics")} | /obj/effect/turf_decal/tile/yellow{dir = 4} | /turf/open/floor/iron/dark/corner{dir = 1} | /area/station/engineering/atmos/storage/gas
-129,127: /obj/machinery/disposal/bin | /obj/structure/disposalpipe/trunk{dir = 4} | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
+129,127: /obj/machinery/disposal/bin | /obj/structure/disposalpipe/trunk{dir = 4} | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/airalarm/directional/west | /turf/open/floor/iron | /area/station/service/bar
 130,127: /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /obj/structure/disposalpipe/segment{dir = 10} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
 131,127: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/landmark/start/hangover | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
 132,127: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/machinery/holopad | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
@@ -7140,7 +7140,7 @@ default /turf/open/space/basic | /area/space
 158,126: /obj/effect/turf_decal/tile/yellow{dir = 8} | /turf/open/floor/iron/dark/corner | /area/station/engineering/atmos/storage/gas
 159,126: /obj/effect/turf_decal/tile/yellow{dir = 8} | /turf/open/floor/iron/dark/corner | /area/station/engineering/atmos/storage/gas
 160,126: /obj/machinery/airalarm/directional/south | /obj/machinery/disposal/bin | /obj/structure/disposalpipe/trunk{dir = 4} | /obj/effect/turf_decal/tile/yellow{dir = 8} | /turf/open/floor/iron/dark/corner | /area/station/engineering/atmos/storage/gas
-129,125: /obj/machinery/airalarm/directional/west | /obj/machinery/chem_master/condimaster{desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments."; name = "HoochMaster Deluxe"} | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
+129,125: /obj/machinery/chem_master/condimaster{desc = "Looks like a knock-off chem-master. Perhaps useful for separating liquids when mixing drinks precisely. Also dispenses condiments."; name = "HoochMaster Deluxe"} | /obj/effect/turf_decal/bot | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/item/radio/intercom/directional/west | /turf/open/floor/iron | /area/station/service/bar
 130,125: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/disposalpipe/segment | /obj/structure/cable | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
 131,125: /obj/effect/landmark/start/bartender | /obj/effect/decal/cleanable/dirt | /obj/structure/cable | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
 132,125: /obj/structure/cable | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
@@ -7172,12 +7172,12 @@ default /turf/open/space/basic | /area/space
 158,125: /obj/machinery/portable_atmospherics/canister/nitrogen | /obj/effect/turf_decal/bot | /turf/open/floor/iron | /area/station/engineering/atmos/storage/gas
 159,125: /obj/machinery/portable_atmospherics/canister/nitrous_oxide | /obj/machinery/light/small/directional/east | /obj/effect/turf_decal/bot | /turf/open/floor/iron | /area/station/engineering/atmos/storage/gas
 160,125: /turf/closed/wall/r_wall | /area/station/engineering/atmos/storage/gas
-129,124: /obj/machinery/vending/boozeomat | /obj/structure/sign/picture_frame/portrait/bar{pixel_y = -28} | /obj/item/radio/intercom/directional/west | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
+129,124: /obj/machinery/vending/boozeomat | /obj/structure/sign/picture_frame/portrait/bar{pixel_y = -28} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
 130,124: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/decal/cleanable/dirt | /obj/structure/disposalpipe/segment | /obj/structure/cable | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
-131,124: /obj/machinery/reagentgrinder{pixel_x = 6; pixel_y = 6} | /obj/item/reagent_containers/cup/glass/shaker{pixel_x = -6} | /obj/machinery/camera/directional/south{c_tag = "Bar - Counter"} | /obj/structure/table | /obj/machinery/requests_console/directional/south{department = "Bar"; name = "Bar Requests Console"} | /obj/effect/mapping_helpers/requests_console/supplies | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
-132,124: /obj/machinery/chem_dispenser/drinks/beer{dir = 1} | /obj/structure/table | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/light/small/directional/south | /obj/machinery/digital_clock/directional/south | /turf/open/floor/iron | /area/station/service/bar
-133,124: /obj/machinery/chem_dispenser/drinks{dir = 1} | /obj/machinery/newscaster/directional/south | /obj/structure/table | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
-134,124: /obj/effect/decal/cleanable/dirt | /obj/item/book/manual/wiki/barman_recipes{pixel_x = -4; pixel_y = 7} | /obj/structure/table | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
+131,124: /obj/machinery/reagentgrinder{pixel_x = 6; pixel_y = 6} | /obj/item/reagent_containers/cup/glass/shaker{pixel_x = -6} | /obj/structure/table | /obj/machinery/requests_console/directional/south{department = "Bar"; name = "Bar Requests Console"} | /obj/effect/mapping_helpers/requests_console/supplies | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
+132,124: /obj/machinery/chem_dispenser/drinks/beer{dir = 1} | /obj/structure/table | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/light/small/directional/south | /turf/open/floor/iron | /area/station/service/bar
+133,124: /obj/machinery/chem_dispenser/drinks{dir = 1} | /obj/structure/table | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/service/bar
+134,124: /obj/effect/decal/cleanable/dirt | /obj/item/book/manual/wiki/barman_recipes{pixel_x = -4; pixel_y = 7} | /obj/structure/table | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/newscaster/directional/south | /turf/open/floor/iron | /area/station/service/bar
 135,124: /turf/closed/wall | /area/station/service/bar
 136,124: /obj/structure/table | /obj/machinery/microwave{dir = 4} | /obj/effect/turf_decal/trimline/brown/warning{dir = 5} | /obj/machinery/light/directional/west | /obj/effect/turf_decal/tile/bar{dir = 1} | /obj/effect/turf_decal/tile/neutral{dir = 8} | /obj/machinery/firealarm/directional/west | /turf/open/floor/iron/cafeteria | /area/station/service/kitchen
 137,124: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/effect/decal/cleanable/dirt | /obj/machinery/duct | /turf/open/floor/iron/cafeteria | /area/station/service/kitchen
@@ -12764,7 +12764,7 @@ default /turf/open/space/basic | /area/space
 158,137: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/spawner/structure/window/reinforced | /turf/open/floor/plating | /area/station/engineering/break_room
 159,137: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/item/kirbyplants/random | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 8} | /turf/open/floor/iron | /area/station/engineering/break_room
 160,137: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/disposalpipe/segment | /turf/open/floor/iron | /area/station/engineering/break_room
-129,136: /obj/machinery/barsign | /turf/closed/wall | /area/station/commons/lounge
+129,136: /turf/closed/wall | /area/station/commons/lounge
 130,136: /turf/closed/wall | /area/station/commons/lounge
 131,136: /turf/closed/wall | /area/station/commons/lounge
 132,136: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/station/commons/lounge
@@ -12778,7 +12778,7 @@ default /turf/open/space/basic | /area/space
 140,136: /turf/closed/wall | /area/station/commons/lounge
 141,136: /turf/closed/wall | /area/station/commons/lounge
 142,136: /obj/effect/spawner/structure/window | /turf/open/floor/plating | /area/station/commons/lounge
-143,136: /obj/machinery/status_display/evac | /turf/closed/wall | /area/station/commons/lounge
+143,136: /turf/closed/wall | /area/station/commons/lounge
 144,136: /turf/closed/wall | /area/station/service/theater
 145,136: /turf/closed/wall | /area/station/service/theater
 146,136: /turf/closed/wall | /area/station/service/theater
@@ -12797,8 +12797,8 @@ default /turf/open/space/basic | /area/space
 159,136: /obj/item/radio/intercom/directional/west{pixel_y = -10} | /obj/machinery/light_switch/directional/west{pixel_y = 6} | /obj/structure/table/reinforced | /obj/machinery/fax{dir = 4; fax_name = "Engineering Lobby"; name = "Engineering Lobby Fax Machine"} | /obj/effect/turf_decal/tile/yellow/half/contrasted{dir = 8} | /obj/machinery/light/directional/west | /turf/open/floor/iron | /area/station/engineering/break_room
 160,136: /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/disposalpipe/segment | /turf/open/floor/iron | /area/station/engineering/break_room
 129,135: /obj/machinery/vending/cigarette | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/commons/lounge
-130,135: /obj/effect/spawner/random/vending/colavend | /obj/machinery/camera/directional/north{c_tag = "Bar - Fore"} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/commons/lounge
-131,135: /obj/machinery/vending/coffee | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/machinery/computer/security/telescreen/entertainment/directional/north | /turf/open/floor/iron | /area/station/commons/lounge
+130,135: /obj/effect/spawner/random/vending/colavend | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/commons/lounge
+131,135: /obj/machinery/vending/coffee | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/commons/lounge
 132,135: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/machinery/restaurant_portal/bar | /turf/open/floor/wood | /area/station/commons/lounge
 133,135: /obj/effect/decal/cleanable/dirt | /obj/effect/turf_decal/siding/wood/corner{dir = 4} | /turf/open/floor/wood | /area/station/commons/lounge
 134,135: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/disposalpipe/segment{dir = 5} | /turf/open/floor/wood | /area/station/commons/lounge
@@ -12808,11 +12808,11 @@ default /turf/open/space/basic | /area/space
 138,135: /obj/machinery/restaurant_portal/restaurant | /obj/effect/turf_decal/siding/wood{dir = 4} | /obj/structure/extinguisher_cabinet/directional/north | /turf/open/floor/wood | /area/station/commons/lounge
 139,135: /obj/machinery/newscaster/directional/north | /obj/effect/spawner/random/entertainment/slot_machine{pixel_y = 2} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/commons/lounge
 140,135: /obj/machinery/airalarm/directional/north | /obj/effect/spawner/random/entertainment/slot_machine{pixel_y = 2} | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/commons/lounge
-141,135: /obj/machinery/power/apc/auto_name/directional/north | /obj/machinery/camera/directional/north{c_tag = "Bar - Starboard"} | /obj/structure/cable | /obj/effect/spawner/random/entertainment/arcade | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/commons/lounge
+141,135: /obj/machinery/power/apc/auto_name/directional/north | /obj/structure/cable | /obj/effect/spawner/random/entertainment/arcade | /obj/effect/turf_decal/tile/bar/opposingcorners | /turf/open/floor/iron | /area/station/commons/lounge
 142,135: /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood | /area/station/commons/lounge
 143,135: /obj/structure/table/wood | /obj/item/cigarette/pipe | /turf/open/floor/wood | /area/station/commons/lounge
-144,135: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/wood{dir = 10} | /obj/structure/window/spawner/directional/west | /obj/effect/spawner/random/structure/musician/piano/random_piano | /turf/open/floor/wood/large | /area/station/service/theater
-145,135: /obj/effect/turf_decal/siding/wood | /obj/effect/landmark/start/clown | /obj/structure/chair/wood/wings{dir = 8} | /obj/machinery/light/small/directional/north | /obj/structure/fish_mount/bar/directional/north | /turf/open/floor/wood/large | /area/station/service/theater
+144,135: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/turf_decal/siding/wood{dir = 10} | /obj/structure/window/spawner/directional/west | /obj/effect/spawner/random/structure/musician/piano/random_piano{dir = 4} | /turf/open/floor/wood/large | /area/station/service/theater
+145,135: /obj/effect/turf_decal/siding/wood | /obj/effect/landmark/start/clown | /obj/structure/chair/wood/wings{dir = 8} | /obj/machinery/light/small/directional/north | /turf/open/floor/wood/large | /area/station/service/theater
 146,135: /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/station/service/theater
 147,135: /obj/structure/cable | /obj/machinery/power/apc/auto_name/directional/north | /obj/effect/turf_decal/siding/wood | /turf/open/floor/wood/large | /area/station/service/theater
 148,135: /obj/structure/table/wood | /obj/item/staff/broom | /obj/item/wrench | /obj/machinery/airalarm/directional/east | /obj/effect/turf_decal/siding/wood/corner{dir = 8} | /obj/machinery/light_switch/directional/north | /turf/open/floor/wood/large | /area/station/service/theater
@@ -12847,7 +12847,7 @@ default /turf/open/space/basic | /area/space
 145,134: /turf/open/floor/carpet | /area/station/service/theater
 146,134: /obj/machinery/atmospherics/components/unary/vent_pump/on/layer4{dir = 4} | /turf/open/floor/carpet | /area/station/service/theater
 147,134: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/carpet | /area/station/service/theater
-148,134: /obj/structure/table/wood | /obj/item/clothing/head/costume/sombrero/green | /obj/structure/sign/poster/random/directional/east | /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/landmark/start/hangover | /obj/machinery/light/small/directional/east | /turf/open/floor/wood/large | /area/station/service/theater
+148,134: /obj/structure/table/wood | /obj/item/clothing/head/costume/sombrero/green | /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/effect/landmark/start/hangover | /obj/machinery/light/small/directional/east | /turf/open/floor/wood/large | /area/station/service/theater
 149,134: /turf/closed/wall | /area/station/maintenance/starboard/greater
 150,134: /obj/structure/cable | /obj/structure/disposalpipe/segment | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/station/maintenance/starboard/greater
 151,134: /turf/closed/wall/r_wall | /area/station/maintenance/starboard/greater
@@ -12876,10 +12876,10 @@ default /turf/open/space/basic | /area/space
 142,133: /obj/structure/chair/stool/directional/east | /turf/open/floor/wood | /area/station/commons/lounge
 143,133: /obj/structure/table/wood/poker | /obj/effect/spawner/random/entertainment/deck | /turf/open/floor/wood | /area/station/commons/lounge
 144,133: /obj/structure/window/spawner/directional/west | /obj/effect/landmark/start/hangover | /turf/open/floor/carpet | /area/station/service/theater
-145,133: /obj/structure/chair/wood/wings | /turf/open/floor/carpet | /area/station/service/theater
+145,133: /turf/open/floor/carpet | /area/station/service/theater
 146,133: /obj/effect/landmark/start/hangover | /turf/open/floor/carpet | /area/station/service/theater
 147,133: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/cable | /turf/open/floor/carpet | /area/station/service/theater
-148,133: /obj/structure/table/wood | /obj/item/lipstick{pixel_y = 5} | /obj/effect/spawner/random/entertainment/musical_instrument | /obj/structure/sign/poster/random/directional/east | /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood/large | /area/station/service/theater
+148,133: /obj/structure/table/wood | /obj/item/lipstick{pixel_y = 5} | /obj/effect/spawner/random/entertainment/musical_instrument | /obj/effect/turf_decal/siding/wood{dir = 8} | /turf/open/floor/wood/large | /area/station/service/theater
 149,133: /turf/closed/wall | /area/station/maintenance/starboard/greater
 150,133: /obj/structure/cable | /obj/structure/disposalpipe/segment | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /turf/open/floor/plating | /area/station/maintenance/starboard/greater
 151,133: /turf/closed/wall/r_wall | /area/station/maintenance/starboard/greater
@@ -12940,10 +12940,10 @@ default /turf/open/space/basic | /area/space
 142,131: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/chair/stool/directional/east | /turf/open/floor/wood | /area/station/commons/lounge
 143,131: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/table/wood/poker | /turf/open/floor/wood | /area/station/commons/lounge
 144,131: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/window/spawner/directional/west | /turf/open/floor/carpet | /area/station/service/theater
-145,131: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/chair/wood/wings{dir = 1} | /turf/open/floor/carpet | /area/station/service/theater
+145,131: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/carpet | /area/station/service/theater
 146,131: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/carpet | /area/station/service/theater
 147,131: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/structure/disposalpipe/segment | /turf/open/floor/carpet | /area/station/service/theater
-148,131: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/sign/poster/random/directional/east | /obj/structure/table/wood | /obj/item/food/pie/cream | /turf/open/floor/wood/large | /area/station/service/theater
+148,131: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood | /obj/item/food/pie/cream | /turf/open/floor/wood/large | /area/station/service/theater
 149,131: /turf/closed/wall | /area/station/maintenance/starboard/greater
 150,131: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/disposalpipe/segment | /turf/open/floor/plating | /area/station/maintenance/starboard/greater
 151,131: /turf/closed/wall/r_wall | /area/station/maintenance/starboard/greater
@@ -12975,7 +12975,7 @@ default /turf/open/space/basic | /area/space
 145,130: /obj/structure/cable | /turf/open/floor/carpet | /area/station/service/theater
 146,130: /obj/structure/cable | /obj/machinery/atmospherics/components/unary/vent_scrubber/on/layer2{dir = 4} | /turf/open/floor/carpet | /area/station/service/theater
 147,130: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/disposalpipe/segment | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /turf/open/floor/carpet | /area/station/service/theater
-148,130: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood | /obj/effect/spawner/random/trash/soap | /obj/structure/sign/poster/random/directional/east | /obj/machinery/light/small/directional/east | /turf/open/floor/wood/large | /area/station/service/theater
+148,130: /obj/effect/turf_decal/siding/wood{dir = 8} | /obj/structure/table/wood | /obj/effect/spawner/random/trash/soap | /obj/machinery/light/small/directional/east | /turf/open/floor/wood/large | /area/station/service/theater
 149,130: /turf/closed/wall | /area/station/maintenance/starboard/greater
 150,130: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/disposalpipe/segment | /obj/item/stock_parts/power_store/cell/high | /turf/open/floor/plating | /area/station/maintenance/starboard/greater
 151,130: /turf/closed/wall/r_wall | /area/station/maintenance/starboard/greater
@@ -13003,11 +13003,11 @@ default /turf/open/space/basic | /area/space
 141,129: /obj/structure/chair/stool/bar/directional/south | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/landmark/start/assistant | /turf/open/floor/iron | /area/station/commons/lounge
 142,129: /obj/structure/chair/stool/bar/directional/south | /obj/effect/turf_decal/tile/bar/opposingcorners | /obj/effect/turf_decal/siding/wood{dir = 5} | /turf/open/floor/iron | /area/station/commons/lounge
 143,129: /obj/item/kirbyplants/potty | /turf/open/floor/wood/large | /area/station/commons/lounge
-144,129: /obj/structure/window/spawner/directional/west | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/machinery/computer/security/telescreen/entertainment/directional/south | /obj/structure/table/wood | /obj/effect/spawner/random/entertainment/musical_instrument | /obj/item/clothing/glasses/regular/hipster{name = "Hipster Glasses"} | /turf/open/floor/wood/large | /area/station/service/theater
+144,129: /obj/structure/window/spawner/directional/west | /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/structure/table/wood | /obj/effect/spawner/random/entertainment/musical_instrument | /obj/item/clothing/glasses/regular/hipster{name = "Hipster Glasses"} | /turf/open/floor/wood/large | /area/station/service/theater
 145,129: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/machinery/firealarm/directional/south | /obj/structure/table/wood | /obj/item/stack/sheet/cloth/ten | /obj/item/toy/crayon/spraycan | /obj/item/stack/rods/ten | /obj/machinery/light/small/directional/south | /turf/open/floor/wood/large | /area/station/service/theater
 146,129: /obj/effect/turf_decal/siding/wood{dir = 1} | /obj/machinery/light_switch/directional/south | /turf/open/floor/wood/large | /area/station/service/theater
 147,129: /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/disposalpipe/segment | /obj/machinery/atmospherics/pipe/smart/manifold4w/scrubbers/hidden/layer2 | /obj/effect/turf_decal/siding/wood{dir = 1} | /turf/open/floor/wood/large | /area/station/service/theater
-148,129: /obj/machinery/camera/directional/east{c_tag = "Theater - Stage"} | /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/item/radio/intercom/directional/east | /obj/structure/table/wood | /obj/item/clothing/glasses/monocle | /obj/structure/sign/poster/random/directional/south | /turf/open/floor/wood/large | /area/station/service/theater
+148,129: /obj/machinery/camera/directional/east{c_tag = "Theater - Stage"} | /obj/effect/turf_decal/siding/wood/corner{dir = 1} | /obj/item/radio/intercom/directional/east | /obj/structure/table/wood | /obj/item/clothing/glasses/monocle | /turf/open/floor/wood/large | /area/station/service/theater
 149,129: /turf/closed/wall | /area/station/maintenance/starboard/greater
 150,129: /obj/structure/cable | /obj/machinery/atmospherics/pipe/smart/manifold4w/supply/hidden/layer4 | /obj/structure/disposalpipe/segment | /turf/open/floor/plating | /area/station/maintenance/starboard/greater
 151,129: /obj/structure/closet/emcloset | /turf/open/floor/plating | /area/station/maintenance/starboard/greater
@@ -24661,8 +24661,8 @@ default /turf/open/space/basic | /area/space
 160,125: /turf/closed/wall/r_wall | /area/station/engineering/atmos/storage/gas
 129,124: /obj/machinery/light/directional/south | /turf/open/openspace{ceiling = "/turf/open/floor/iron/small"} | /area/station/service/bar
 130,124: /turf/open/openspace{ceiling = "/turf/open/floor/iron/small"} | /area/station/service/bar
-131,124: /turf/open/openspace{ceiling = "/turf/open/floor/iron/small"} | /area/station/service/bar
-132,124: /turf/open/openspace{ceiling = "/turf/open/floor/iron/small"} | /area/station/service/bar
+131,124: /obj/machinery/camera/directional/south{c_tag = "Bar - Counter"} | /turf/open/openspace{ceiling = "/turf/open/floor/iron/small"} | /area/station/service/bar
+132,124: /obj/machinery/digital_clock/directional/south | /turf/open/openspace{ceiling = "/turf/open/floor/iron/small"} | /area/station/service/bar
 133,124: /turf/open/openspace{ceiling = "/turf/open/floor/iron/small"} | /area/station/service/bar
 134,124: /obj/machinery/light/directional/south | /turf/open/openspace{ceiling = "/turf/open/floor/iron/small"} | /area/station/service/bar
 135,124: /turf/closed/wall | /area/station/service/bar
@@ -29688,13 +29688,13 @@ default /turf/open/space/basic | /area/space
 158,137: /obj/structure/window/reinforced/fulltile | /turf/open/openspace | /area/station/engineering/break_room
 159,137: /turf/open/openspace{ceiling = "/turf/open/floor/iron"} | /area/station/engineering/break_room
 160,137: /turf/open/openspace{ceiling = "/turf/open/floor/iron"} | /area/station/engineering/break_room
-129,136: /turf/closed/wall | /area/station/commons/lounge
+129,136: /obj/machinery/barsign | /turf/closed/wall | /area/station/commons/lounge
 130,136: /turf/closed/wall | /area/station/commons/lounge
 131,136: /turf/closed/wall | /area/station/commons/lounge
 132,136: /obj/structure/window/fulltile | /turf/open/openspace | /area/station/commons/lounge
 133,136: /obj/structure/window/fulltile | /turf/open/openspace | /area/station/commons/lounge
-134,136: /turf/closed/wall | /area/station/commons/lounge
-135,136: /turf/closed/wall | /area/station/commons/lounge
+134,136: /obj/structure/window/fulltile | /turf/open/floor/plating | /area/station/commons/lounge
+135,136: /obj/structure/window/fulltile | /turf/open/floor/plating | /area/station/commons/lounge
 136,136: /obj/structure/window/fulltile | /turf/open/openspace | /area/station/commons/lounge
 137,136: /obj/structure/window/fulltile | /turf/open/openspace | /area/station/commons/lounge
 138,136: /turf/closed/wall | /area/station/commons/lounge
@@ -29702,7 +29702,7 @@ default /turf/open/space/basic | /area/space
 140,136: /turf/closed/wall | /area/station/commons/lounge
 141,136: /turf/closed/wall | /area/station/commons/lounge
 142,136: /obj/structure/window/fulltile | /turf/open/openspace | /area/station/commons/lounge
-143,136: /turf/closed/wall | /area/station/commons/lounge
+143,136: /obj/machinery/status_display/evac | /turf/closed/wall | /area/station/commons/lounge
 144,136: /turf/closed/wall | /area/station/service/theater
 145,136: /turf/closed/wall | /area/station/service/theater
 146,136: /turf/closed/wall | /area/station/service/theater
@@ -29721,8 +29721,8 @@ default /turf/open/space/basic | /area/space
 159,136: /turf/open/openspace{ceiling = "/turf/open/floor/iron"} | /area/station/engineering/break_room
 160,136: /turf/open/openspace{ceiling = "/turf/open/floor/iron"} | /area/station/engineering/break_room
 129,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
-130,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
-131,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
+130,135: /obj/machinery/camera/directional/north{c_tag = "Bar - Fore"} | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
+131,135: /obj/machinery/computer/security/telescreen/entertainment/directional/north | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
 132,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
 133,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
 134,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
@@ -29732,11 +29732,11 @@ default /turf/open/space/basic | /area/space
 138,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
 139,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
 140,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
-141,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
+141,135: /obj/machinery/camera/directional/north{c_tag = "Bar - Starboard"} | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
 142,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
 143,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
 144,135: /obj/structure/window/spawner/directional/west | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
-145,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
+145,135: /obj/structure/fish_mount/bar/directional/north | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 146,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 147,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 148,135: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
@@ -29771,7 +29771,7 @@ default /turf/open/space/basic | /area/space
 145,134: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 146,134: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 147,134: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
-148,134: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
+148,134: /obj/structure/sign/poster/random/directional/east | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 149,134: /turf/closed/wall | /area/station/maintenance/starboard/greater
 150,134: /turf/open/floor/plating | /area/station/maintenance/starboard/greater
 151,134: /turf/closed/wall/r_wall | /area/station/maintenance/starboard/greater
@@ -29803,7 +29803,7 @@ default /turf/open/space/basic | /area/space
 145,133: /turf/open/openspace{ceiling = "/turf/open/floor/light"} | /area/station/service/theater
 146,133: /turf/open/openspace{ceiling = "/turf/open/floor/light"} | /area/station/service/theater
 147,133: /turf/open/openspace{ceiling = "/turf/open/floor/light"} | /area/station/service/theater
-148,133: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
+148,133: /obj/structure/sign/poster/random/directional/east | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 149,133: /turf/closed/wall | /area/station/maintenance/starboard/greater
 150,133: /turf/open/floor/plating | /area/station/maintenance/starboard/greater
 151,133: /turf/closed/wall/r_wall | /area/station/maintenance/starboard/greater
@@ -29867,7 +29867,7 @@ default /turf/open/space/basic | /area/space
 145,131: /turf/open/openspace{ceiling = "/turf/open/floor/light"} | /area/station/service/theater
 146,131: /turf/open/openspace{ceiling = "/turf/open/floor/light"} | /area/station/service/theater
 147,131: /turf/open/openspace{ceiling = "/turf/open/floor/light"} | /area/station/service/theater
-148,131: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
+148,131: /obj/structure/sign/poster/random/directional/east | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 149,131: /turf/closed/wall | /area/station/maintenance/starboard/greater
 150,131: /turf/open/floor/plating | /area/station/maintenance/starboard/greater
 151,131: /turf/closed/wall/r_wall | /area/station/maintenance/starboard/greater
@@ -29899,7 +29899,7 @@ default /turf/open/space/basic | /area/space
 145,130: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 146,130: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 147,130: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
-148,130: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
+148,130: /obj/structure/sign/poster/random/directional/east | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 149,130: /turf/closed/wall | /area/station/maintenance/starboard/greater
 150,130: /turf/open/floor/plating | /area/station/maintenance/starboard/greater
 151,130: /turf/closed/wall/r_wall | /area/station/maintenance/starboard/greater
@@ -29927,11 +29927,11 @@ default /turf/open/space/basic | /area/space
 141,129: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
 142,129: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
 143,129: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/commons/lounge
-144,129: /obj/structure/window/spawner/directional/west | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
+144,129: /obj/structure/window/spawner/directional/west | /obj/machinery/computer/security/telescreen/entertainment/directional/south | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 145,129: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 146,129: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 147,129: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
-148,129: /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
+148,129: /obj/structure/sign/poster/random/directional/south | /turf/open/openspace{ceiling = "/turf/open/floor/wood/tile"} | /area/station/service/theater
 149,129: /turf/closed/wall | /area/station/maintenance/starboard/greater
 150,129: /turf/open/floor/plating | /area/station/maintenance/starboard/greater
 151,129: /turf/open/floor/plating | /area/station/maintenance/starboard/greater

@@ -31,6 +31,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
 
 ### Changed
+- MetaStation_Tall: wall fixtures in the bar, theatre and lounge (cameras, signs, intercoms, an air alarm, an APC) moved along their walls.
 - F5 switches between first person and the third person, which is always the free look; the plain third person is gone.
 - Third person: the camera stays inside the room, easing in at walls and ceilings, and shows tall rooms whole; debug panel sets its offset and zoom range.
 - Guidebook: pictures in the guides (icons, characters, items, screenshots) are drawn twice as large.

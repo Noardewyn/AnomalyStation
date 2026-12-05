@@ -409,7 +409,8 @@ public partial class GameScene
             _selfDrag.Cancel();
         UpdateMovePulled(now);
         UpdateThingsHere(); // ui-overhaul.md 18
-        bool pointerAim = (firstPerson || thirdPerson) && _mouse.CursorMode && !panels && !_drag.Dragging && !PointerHud().IsSet;
+        // a tgui window under the pointer takes it: the world behind the window is not hovered (no outline or tooltip of it over the window)
+        bool pointerAim = (firstPerson || thirdPerson) && _mouse.CursorMode && !panels && !_drag.Dragging && !PointerHud().IsSet && !PointerOnWindow();
         bool aiming = (firstPerson || thirdPerson) && !_mouse.CursorMode && !panels || pointerAim;
         _hit = default;
         _spillSurface = default;

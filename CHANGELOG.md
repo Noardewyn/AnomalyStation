@@ -21,6 +21,7 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Fixed
 
+- The thing behind an open window is no longer outlined or named in a tooltip while the mouse is over the window.
 - Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
 - Doomsday announces detonation station-wide, and Enhanced Surveillance relays nearby crew speech to the AI.
 

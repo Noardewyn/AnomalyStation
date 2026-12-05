@@ -1732,7 +1732,7 @@ public partial class GameScene : Node3D
     }
 
     // D346: the own body's eye by its standing picture (BodyEyes), measured while it stands (a lying picture is turned), and what is over
-    // its cell (a body taller than the walls stays under a ceiling); null for a human.
+    // its cell (a body taller than the walls stays under a ceiling); null for a human of normal height (a shorter one: Q17, its height filters).
     private long _bodyTopOf;
     private float _bodyTop;
 
@@ -1748,6 +1748,6 @@ public partial class GameScene : Node3D
         if ((body.State.Posture & PostureBits.Lying) == 0 && _entities.TryGetPictureTop(own, out float top))
             _bodyTop = top;
         bool covered = BodyEyes.Covered(_feed.Replica, (int)Math.Round(pose.X), (int)Math.Round(pose.Y), pose.Z);
-        return BodyEyes.For(body.TypePath, _bodyTop, covered);
+        return BodyEyes.For(body.TypePath, _bodyTop, covered, BodyEyes.HeightCut(_feed.Replica, body.State.Appearance));
     }
 }

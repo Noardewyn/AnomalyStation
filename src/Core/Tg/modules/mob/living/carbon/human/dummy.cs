@@ -13,7 +13,7 @@ namespace Anomaly.Core.Tg;
 // setup_human_dna and log_mob_tag, the consistent dummies and humans, get_consistent_feature_entry and
 // create_consistent_human_dna translated (M2 P2: tg's unit tests allocate /mob/living/carbon/human/consistent, scope.md
 // 2g). M10x slice E1: the preference preview's delete_equipment (its items and organs go back to the wardrobe's stock),
-// has_equipped and wipe_state; not its apply_height (dummy.dm:102: the port's apply_height takes an image, and every mannequin is of medium height). The dummy pool (generate_or_wait_for_human_dummy and its kin) came with gaps B1 (the imaginary friend's picture).
+// has_equipped and wipe_state; DV931 (a dwarf's preview): its apply_height (dummy.dm:102). The dummy pool (generate_or_wait_for_human_dummy and its kin) came with gaps B1 (the imaginary friend's picture).
 
 // tg: code/modules/mob/living/carbon/human/dummy.dm:1
 [DmPath("/mob/living/carbon/human/dummy")]
@@ -193,6 +193,16 @@ public partial class mob_living_carbon_human_dummy : mob_living_carbon_human
 
     // tg: code/modules/mob/living/carbon/human/dummy.dm:93
     public override void log_mob_tag(object text = null, DmList data = null)
+    {
+        return;
+    }
+
+    // To speed up the preference menu, we apply one height filter to the entire mob,
+    // rather than independently applying offsets and filters to each individual overlay
+    // This looks good enough to pass the sniff test and saves a lot of time
+    // tg: code/modules/mob/living/carbon/human/dummy.dm:102 (its appearance == src branch is apply_height_filter_to_self: the port's
+    // apply_height takes an image, which is never the mob)
+    public override void apply_height(image appearance = null, object body_area = null)
     {
         return;
     }

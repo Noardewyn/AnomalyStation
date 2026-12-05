@@ -13,6 +13,12 @@ namespace Anomaly.Core.Tg;
 // MODIFY_PHYSIOLOGY with its two helper macros (M8 slice B: the coagulant's bleed modifier); the
 // constants of this file are generated (Defines), and its other function-like macros come with their users.
 
+public static partial class Defines
+{
+    /// <summary>DEVIATION(DV931): the port's own physiology key, a multiplier of a tool's delay in <c>use_tool</c> (the dwarf's 1/1.15).</summary>
+    public const string PHYS_COEFF_TOOL_SPEED = "tool_speed";
+}
+
 public static partial class GlobalProcs
 {
     /// Checks if the mob can have blood

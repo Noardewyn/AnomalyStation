@@ -922,6 +922,7 @@ dye: a greyscale model tinted at run time).
   wobbling translucent green cube that shows what it swallowed) and the Sholean grapes (a cluster of purple gel spheres),
   with their collapsed corpses; the gel cocoon (`icons/obj/science/vatgrowing.dmi` `gel_cocoon`, a person-sized gel pod) and
   the mending globule (`globule`, a small green gel drop). Meanwhile tg's sprites.
+- **Dwarf** (DV931, docs/ai/specs/dwarf.md): the human body at tg's dwarf height, 1.08 wide; no own art.
 
 ## Medicines and toxins
 - **Ice block** (gaps RG2, `xenobiology/crossbreeding/_misc.dm:127`, `icons/obj/science/slimecrossing.dmi` state `frozen`): a man-high

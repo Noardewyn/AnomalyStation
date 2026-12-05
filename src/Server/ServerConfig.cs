@@ -246,7 +246,8 @@ public sealed class ServerConfig
 
     /// <summary>
     /// D349: every ported species can be picked in Character Setup (<c>--all-species-roundstart</c>, <c>ALL_SPECIES_ROUNDSTART</c>), for
-    /// testing; without it the host writes tg's own <c>ROUNDSTART_RACES</c> (game_options.txt:365-390).
+    /// testing; without it the host writes tg's own <c>ROUNDSTART_RACES</c> (game_options.txt:365-390), then the port's own roundstart
+    /// species, the dwarf (DV931).
     /// </summary>
     public bool AllSpeciesRoundstart { get; init; }
 

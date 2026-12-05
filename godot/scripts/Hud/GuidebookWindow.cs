@@ -15,9 +15,9 @@ namespace Anomaly.Client.Hud;
 /// opens. Left: a search box, the contents in groups, the open page highlighted, and the "/tg/station wiki" panel; middle: the page with its
 /// title, group and last wiki edit, links that open pages and Back; right: "On this page", the page's sections; foot: the page's source and
 /// licence. Ctrl+K or the search box opens the search palette over the window. The wiki's pages are not part of the game: the panel's
-/// "Download the wiki" downloads them into the user data folder (<see cref="WikiDownloader"/>, off the main thread; downloading sends the
-/// player's IP address to the wiki, so it happens only when the player asks), and until then the guidebook has the game's own pages only.
-/// The pages and the search index are loaded off the main thread on the first open and after a download. Moved, resized and remembered as
+/// "Get guides from the wiki" downloads their list into the user data folder (<see cref="WikiDownloader"/>, off the main thread, only when the
+/// player asks), and each listed page is downloaded when the player opens it and presses its Download; until then the guidebook has the game's
+/// own pages only. The pages and the search index are loaded off the main thread on the first open and after each download. Moved, resized and remembered as
 /// every window (<see cref="WindowChrome"/>); colours from the interface theme (DV740).
 /// </summary>
 public partial class GuidebookWindow : PanelContainer
@@ -44,6 +44,7 @@ public partial class GuidebookWindow : PanelContainer
     private VBoxContainer _toc;
     private PanelContainer _side, _tocPanel, _footPanel, _bar;
     private readonly List<int> _sectionParagraphs = new();
+    private string _shownTitle; // the shown page's title in the contents, for its Download (null for the game's own pages)
     private Dictionary<string, (Texture2D Texture, string Sizes)> _images = new(StringComparer.Ordinal);
 
     private Control _overlay;
@@ -135,6 +136,7 @@ public partial class GuidebookWindow : PanelContainer
         _meta.AddThemeFontOverride("font", ThemeDB.FallbackFont);
         _meta.AddThemeFontSizeOverride("font_size", 13);
         page.AddChild(_meta);
+        page.AddChild(BuildPagePanel());
         _body = new RichTextLabel
         {
             BbcodeEnabled = true, ScrollActive = true, SizeFlagsVertical = SizeFlags.ExpandFill, SelectionEnabled = true, FocusMode = FocusModeEnum.None, MetaUnderlined = false,
@@ -341,6 +343,7 @@ public partial class GuidebookWindow : PanelContainer
         GuidebookPage page = PageAt(index);
         bool own = GuidebookGenerated.IsGenerated(info);
         _pageTitle.Text = info.Title;
+        _shownTitle = own ? null : info.Title;
         _meta.Text = own ? info.Group + "  ·  the game's own page, made from its data" : info.Group + (string.IsNullOrEmpty(info.Modified) ? "" : "  ·  last edited on the wiki " + info.Modified);
         _crumbs.Text = info.Group + "  ›  " + info.Title;
         _foot.Text = page.Foot ?? "";
@@ -364,6 +367,7 @@ public partial class GuidebookWindow : PanelContainer
         bool any = false;
         // the page as blocks: each section's heading, then its text, each made once here (the find bar marks them, RenderBody draws them)
         _shown = page;
+        UpdatePagePanel();
         _blocks.Clear();
         for (int s = 0; s < page.Sections.Count; s++)
         {
@@ -459,12 +463,13 @@ public partial class GuidebookWindow : PanelContainer
 
     private static readonly Regex ImageTag = new(@"\[img width=(\d+) height=(\d+)\](" + Regex.Escape(GuidebookImages.ResPrefix) + @"[^\[\]]+)\[/img\]", RegexOptions.Compiled);
 
-    // The widest picture the page shows at its own size; a wider one is drawn smaller (LoadImages makes it that size).
+    // The widest picture the page shows at its size (GuidebookImages.PageSize); a wider one is drawn smaller (LoadImages makes it that size).
     // shortcut: measured when the page opens; a page left open while the window is resized keeps its pictures' sizes until it is opened again.
     private int MaxImageWidth => (int)Math.Max(200, (_body.Size.X > 0 ? _body.Size.X : Size.X - SideWidth - TocWidth - 60) - 24);
 
     private (int Width, int Height) Fit(int width, int height)
     {
+        (width, height) = GuidebookImages.PageSize(width, height);
         int max = MaxImageWidth;
         return width <= max ? (width, height) : (max, Math.Max(1, (int)Math.Round(height * (double)max / width)));
     }
@@ -484,8 +489,8 @@ public partial class GuidebookWindow : PanelContainer
 
     /// <summary>
     /// The page's pictures from the files (Godot does not import the folder): each is read once, made the largest size the page draws it at when
-    /// that is smaller than the picture (nearest-neighbour for the PNG pixel art, smooth for the WebP screenshots; never scaled up,
-    /// GuidebookImages.TextureSize), and put in Godot's resource cache under the path the page's [img] names, where the label finds it and scales
+    /// that is smaller than the picture (nearest-neighbour for the PNG pixel art, never scaled up, GuidebookImages.TextureSize), or the largest
+    /// size for a WebP screenshot (smooth, also when enlarged), and put in Godot's resource cache under the path the page's [img] names, where the label finds it and scales
     /// it to each tag's size. Only the open page's pictures are kept.
     /// </summary>
     private void LoadImages(GuidebookPage page)
@@ -516,8 +521,11 @@ public partial class GuidebookWindow : PanelContainer
             Image image = Image.LoadFromFile(file);
             if (image == null || image.IsEmpty())
                 continue;
-            if (GuidebookImages.TextureSize(image.GetWidth(), image.GetHeight(), sizes) is (int w, int h))
-                image.Resize(w, h, file.EndsWith(".webp", StringComparison.OrdinalIgnoreCase) ? Image.Interpolation.Lanczos : Image.Interpolation.Nearest);
+            bool photo = file.EndsWith(".webp", StringComparison.OrdinalIgnoreCase);
+            if (photo && sizes.Max(x => x.Width) is int pw && pw != image.GetWidth())
+                image.Resize(pw, sizes.Max(x => x.Height), Image.Interpolation.Lanczos); // enlarged smoothly: the label's nearest filter would make it blocky
+            else if (!photo && GuidebookImages.TextureSize(image.GetWidth(), image.GetHeight(), sizes) is (int w, int h))
+                image.Resize(w, h, Image.Interpolation.Nearest);
             ImageTexture texture = ImageTexture.CreateFromImage(image);
             texture.TakeOverPath(path);
             keep[path] = (texture, key);

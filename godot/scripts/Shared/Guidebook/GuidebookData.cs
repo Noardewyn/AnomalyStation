@@ -9,8 +9,8 @@ namespace Anomaly.Client.Shared.Guidebook;
 // The guidebook's data (docs/ai/specs/guidebook.md). Engine-free: compiled into the client and into tests/Anomaly.Server.Tests.
 //
 // The /tg/station wiki's pages are downloaded by the player's game when the player asks (WikiDownloader) into the guidebook's cache
-// folder in the user data folder: wiki/index.json (a GuidebookIndex: the contents) and wiki/pages/<file>.json (one GuidebookPage each),
-// with the pictures in wiki/images/. A page is its sections, each a RichTextLabel's BBCode: [b] [i] [u] [s] [code], [ul]/[ol type=1]
+// folder in the user data folder: wiki/index.json (a GuidebookIndex: the contents, downloaded first) and wiki/pages/<file>.json (one
+// GuidebookPage each, downloaded when the player opens the page and asks for it), with the pictures in wiki/images/. A page is its sections, each a RichTextLabel's BBCode: [b] [i] [u] [s] [code], [ul]/[ol type=1]
 // lists, [indent], [table=N] with [cell]s, images as [img width=W height=H]<GuidebookImages.ResPrefix><name>.png[/img] (.webp for
 // screenshots and photos) and links between pages as [url=gb:<page title>#<anchor>]; a literal "[" is [lb].
 
@@ -28,6 +28,8 @@ public sealed class GuidebookIndex
     public List<string> Groups { get; set; } = new();
     /// <summary>Every page, sorted by title.</summary>
     public List<GuidebookPageInfo> Pages { get; set; } = new();
+    /// <summary>The wiki's redirects to the listed pages (title to "Title" or "Title#Anchor"): a page downloaded later resolves its links and aliases with them.</summary>
+    public Dictionary<string, string> Redirects { get; set; } = new();
 }
 
 /// <summary>One page of the contents.</summary>
@@ -50,6 +52,9 @@ public sealed class GuidebookPage
     /// <summary>The attribution: the wiki page, its address and the licence.</summary>
     public string Foot { get; set; }
     public List<GuidebookSection> Sections { get; set; } = new();
+    /// <summary>A page the contents list whose text is not downloaded yet (one empty section, so its title is still searched).</summary>
+    [JsonIgnore]
+    public bool NotDownloaded { get; set; }
 }
 
 /// <summary>One section: the text before the first heading (no heading, level 0) or a heading and the text up to the next.</summary>
@@ -92,18 +97,19 @@ public sealed class GuidebookData
         Pages = pages;
     }
 
-    /// <summary>Reads index.json's text and each page's file through <paramref name="readPage"/> (given the page's file name).</summary>
+    /// <summary>Reads index.json's text and each page's file through <paramref name="readPage"/> (given the page's file name; null: not downloaded yet).</summary>
     public static GuidebookData Parse(string indexJson, Func<string, string> readPage)
     {
-        GuidebookIndex index = JsonSerializer.Deserialize<GuidebookIndex>(indexJson, Json) ?? throw new FormatException("empty index");
-        if (index.Pages == null || index.Groups == null || index.Groups.Any(g => g == null) || index.Pages.Count > MaxPages
-            || index.Pages.Any(p => p == null || p.Title == null || p.Group == null))
-            throw new FormatException("not a guidebook index");
-        index.Skipped ??= new List<string>();
+        GuidebookIndex index = ParseIndex(indexJson);
         var pages = new List<GuidebookPage>(index.Pages.Count);
         foreach (GuidebookPageInfo info in index.Pages)
         {
-            GuidebookPage page = JsonSerializer.Deserialize<GuidebookPage>(readPage(info.File), Json);
+            if (readPage(info.File) is not string text)
+            {
+                pages.Add(new GuidebookPage { Title = info.Title, Foot = "", NotDownloaded = true, Sections = { new GuidebookSection() } });
+                continue;
+            }
+            GuidebookPage page = JsonSerializer.Deserialize<GuidebookPage>(text, Json);
             // a file on disk: every field the window and the search read must be there (JSON's null for a list or a text is not)
             if (page?.Title == null || page.Sections == null || page.Sections.Any(s => s?.Heading == null || s.Anchor == null || s.Text == null
                     || s.Aliases == null || s.Aliases.Any(a => a == null)))
@@ -113,26 +119,43 @@ public sealed class GuidebookData
         return new GuidebookData(index, pages);
     }
 
+    /// <summary>index.json's text, checked: every field the window reads is there, at most <see cref="MaxPages"/> pages, each named by a plain file name.</summary>
+    public static GuidebookIndex ParseIndex(string indexJson)
+    {
+        GuidebookIndex index = JsonSerializer.Deserialize<GuidebookIndex>(indexJson, Json) ?? throw new FormatException("empty index");
+        if (index.Pages == null || index.Groups == null || index.Groups.Any(g => g == null) || index.Pages.Count > MaxPages
+            || index.Pages.Any(p => p == null || p.Title == null || p.Group == null))
+            throw new FormatException("not a guidebook index");
+        foreach (GuidebookPageInfo info in index.Pages)
+            if (string.IsNullOrEmpty(info.File) || info.File != GuidebookBuilder.SafeName(info.File) || info.File.Trim('.').Length == 0)
+                throw new FormatException("a page file name that is not one of the download's: " + info.File);
+        index.Skipped ??= new List<string>();
+        index.Redirects ??= new Dictionary<string, string>();
+        return index;
+    }
+
     /// <summary>Whether the folder holds downloaded wiki pages.</summary>
     public static bool Exists(string folder) => !string.IsNullOrEmpty(folder) && System.IO.File.Exists(System.IO.Path.Combine(folder, "index.json"));
 
     /// <summary>A guidebook with no wiki pages (the game's own pages are added to it).</summary>
     public static GuidebookData Empty() => new(new GuidebookIndex(), new List<GuidebookPage>());
 
-    /// <summary>The most pages a folder may list (the download writes about 324).</summary>
+    /// <summary>The most pages a folder may list (the contents list 324).</summary>
     public const int MaxPages = 2000;
 
     /// <summary>
-    /// Reads a folder a download wrote. The files are on the player's disk, so they are read as carefully as the download wrote them: at most
-    /// <see cref="MaxPages"/> pages, each named by a plain file name inside pages/ (no folder, no ".."); anything else is a <see cref="FormatException"/>.
+    /// Reads a folder a download wrote: the contents and the pages downloaded so far. The files are on the player's disk, so they are read as
+    /// carefully as the download wrote them (<see cref="ParseIndex"/>); anything else is a <see cref="FormatException"/>.
     /// </summary>
     public static GuidebookData Load(string folder) =>
         Parse(System.IO.File.ReadAllText(System.IO.Path.Combine(folder, "index.json")), file =>
         {
-            if (string.IsNullOrEmpty(file) || file != GuidebookBuilder.SafeName(file) || file.Trim('.').Length == 0)
-                throw new FormatException("a page file name that is not one of the download's: " + file);
-            return System.IO.File.ReadAllText(System.IO.Path.Combine(folder, "pages", file + ".json"));
+            string path = PageFile(folder, file);
+            return System.IO.File.Exists(path) ? System.IO.File.ReadAllText(path) : null;
         });
+
+    /// <summary>A page's file in a download's folder (its name checked by <see cref="ParseIndex"/>).</summary>
+    public static string PageFile(string folder, string file) => System.IO.Path.Combine(folder, "pages", file + ".json");
 
     private static readonly Regex Image = new(@"\[img[^\]]*\].*?\[/img\]", RegexOptions.Compiled);
     private static readonly Regex InlineTag = new(@"\[/?(?:b|i|u|s|code)\]", RegexOptions.Compiled);

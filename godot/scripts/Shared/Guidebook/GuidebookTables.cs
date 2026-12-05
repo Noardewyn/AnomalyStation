@@ -260,11 +260,11 @@ public static class GuidebookTables
     /// <summary>The most rows a table may have to be cut into groups of columns (a navigation box: a header row and a row of lists).</summary>
     public const int MaxSplitRows = 3;
 
-    private static readonly System.Text.RegularExpressions.Regex Picture = new(@"\[img width=(\d+) height=\d+\]", System.Text.RegularExpressions.RegexOptions.Compiled);
+    private static readonly System.Text.RegularExpressions.Regex Picture = new(@"\[img width=(\d+) height=(\d+)\]", System.Text.RegularExpressions.RegexOptions.Compiled);
     private static readonly System.Text.RegularExpressions.Regex Word = new(@"\S+", System.Text.RegularExpressions.RegexOptions.Compiled);
 
     /// <summary>
-    /// The narrowest a cell can be drawn without cutting a word: its longest word (<see cref="CharWidth"/> a character) or its widest picture,
+    /// The narrowest a cell can be drawn without cutting a word: its longest word (<see cref="CharWidth"/> a character) or its widest picture (drawn at <see cref="GuidebookImages.PageSize"/>),
     /// the tables inside it left out (they are measured on their own). An estimate: Godot's table cuts a word that does not fit at any letter.
     /// </summary>
     public static int MinWidth(string cell)
@@ -274,8 +274,9 @@ public static class GuidebookTables
             cell = end > at ? cell.Substring(0, at) + cell.Substring(end + Close.Length) : cell.Substring(0, at);
         int width = 0;
         foreach (System.Text.RegularExpressions.Match img in Picture.Matches(cell))
-            if (int.TryParse(img.Groups[1].Value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int w))
-                width = Math.Max(width, w);
+            if (int.TryParse(img.Groups[1].Value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int w)
+                && int.TryParse(img.Groups[2].Value, System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.InvariantCulture, out int h))
+                width = Math.Max(width, GuidebookImages.PageSize(w, h).Width);
         foreach (System.Text.RegularExpressions.Match word in Word.Matches(GuidebookData.Plain(cell)))
             width = Math.Max(width, word.Length * CharWidth);
         return width;
@@ -298,7 +299,7 @@ public static class GuidebookTables
         long used = 0;
         for (int i = 0; i < columns.Count; i++)
         {
-            long need = widths[i] + (group.Count > 0 ? ColumnGap : 0);
+            long need = (long)widths[i] + (group.Count > 0 ? ColumnGap : 0);
             if (group.Count > 0 && used + need > PaneWidth)
             {
                 groups.Add(group);

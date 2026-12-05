@@ -29,6 +29,11 @@ client's top-right corner, in its window title and in the first line of the serv
 
 - Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
 
+### Changed
+- Guidebook: pictures in the guides (icons, characters, items, screenshots) are drawn twice as large.
+
+- Guidebook: "Get guides from the wiki" fetches only the list; each guide downloads when you open it and press Download, and stays on disk.
+
 ### Fixed
 
 - The inventory always shows your whole character: a sprite set high in its icon, like a monkey's, no longer loses its head and hair.

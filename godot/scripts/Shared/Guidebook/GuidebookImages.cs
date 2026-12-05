@@ -27,6 +27,14 @@ public static class GuidebookImages
         return Path.Combine(folder, "images", name);
     }
 
+    /// <summary>
+    /// The size a picture is drawn at on the page before it is fitted to the page's width: twice its own, since the wiki's pictures are made for
+    /// its narrow column (sprites of 32 pixels, screenshots of about 300) and are hard to read at their own size.
+    /// </summary>
+    public static (int Width, int Height) PageSize(int width, int height) => (Twice(width), Twice(height));
+
+    private static int Twice(int size) => (int)Math.Min(2L * size, int.MaxValue); // a page's [img] size is downloaded text
+
     /// <summary>The longest side of a picture drawn as pixel art in the picture view (a sprite: whole-number steps, no smoothing).</summary>
     public const int PixelArtMaxSide = 256;
 

@@ -127,4 +127,21 @@ public class ProtocolV102ParticleGeneratorTests
         Assert.Empty(sim.Particles);
         Assert.False(sim.Busy);
     }
+
+    [Fact]
+    public void ParticlesStayInsideTheirImage()
+    {
+        // tg's pollen (particles/plant.dm:2): its upward gravity would carry it some 4 tiles up in its life; BYOND draws only its 100 x 100 image
+        var set = ParticleSet.Parse("{\"width\":100,\"height\":100,\"count\":1000,\"spawning\":4,\"lifespan\":7,\"fade\":10,\"gravity\":[0,0.95]}");
+        var sim = new ParticleSim(set, 2);
+        double highest = 0;
+        for (int frame = 0; frame < 120; frame++)
+        {
+            sim.Step(1 / 60.0, (0, 0, 0));
+            foreach (ParticleSim.Particle p in sim.Particles)
+                highest = Math.Max(highest, p.Y / ParticleSet.PixelMetres);
+        }
+        Assert.NotEmpty(sim.Particles);
+        Assert.InRange(highest, 1, 50);
+    }
 }

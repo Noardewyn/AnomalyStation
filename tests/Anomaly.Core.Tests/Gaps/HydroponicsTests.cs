@@ -127,6 +127,89 @@ public class HydroponicsTests
         r.AssertNoRuntimes();
     }
 
+    /// <summary>A wheat plant grown ripe in a fresh tray with a yield of <paramref name="yield"/>.</summary>
+    private static obj_machinery_hydroponics_constructable RipeTray(AudioRoom r, mob_living_carbon_human bob, float yield)
+    {
+        var tray = Tray(r);
+        var seed = Seed<obj_item_seeds_wheat>(r, bob);
+        r.In(() => seed.set_yield(yield));
+        Hold(r, bob, seed);
+        Use(r, bob, tray);
+        Cycle(r, tray, 6);
+        Assert.Equal(HYDROTRAY_PLANT_HARVESTABLE, r.In(() => tray.plant_status));
+        return tray;
+    }
+
+    private static int WheatOn(AudioRoom r, atom where) => r.In(() => Dm.each<obj_item_food_grown_wheat>(where.contents).Count());
+
+    private static int WheatAway(AudioRoom r) => r.In(() => Dm.each<obj_item_food_grown_wheat>().Count(w => w.loc == null));
+
+    [Fact]
+    public void AHarvestPaysOutOneItemAtATime()
+    {
+        // DV935: the crop comes out of the tray one item at a time (PayoutGap apart) and lands at the harvester's feet
+        var (r, bob) = Room(9207);
+        var tray = RipeTray(r, bob, 6);
+        float expected = r.In(() => Dm.num(tray.myseed.getYield()));
+        Assert.True(expected >= 3, "a few items to pay out");
+        turf feet = r.In(() => bob.loc as turf);
+        Hold(r, bob, null);
+        Click(r, bob, tray);
+        Assert.Equal(1, WheatOn(r, feet)); // the first at once, the rest still in the tray
+        Assert.Equal(expected - 1, WheatAway(r));
+        r.Step(5); // one gap (2 ds, 4 ticks) later the next is out
+        Assert.Equal(2, WheatOn(r, feet));
+        r.Step(Second * 3);
+        Assert.Equal(expected, WheatOn(r, feet));
+        Assert.Equal(0, WheatAway(r));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void AHarvestIntoAPlantBagFliesOutAndIntoTheBag()
+    {
+        var (r, bob) = Room(9208);
+        var tray = RipeTray(r, bob, 4);
+        float expected = r.In(() => Dm.num(tray.myseed.getYield()));
+        var bag = r.In(() => Dm.@new<obj_item_storage_bag_plants>(bob.loc));
+        Hold(r, bob, bag);
+        Click(r, bob, tray);
+        Assert.Equal(0, WheatOn(r, bag)); // the first is still in the air
+        r.Step(Second * 3);
+        Assert.Equal(expected, WheatOn(r, bag));
+        Assert.Equal(0, WheatOn(r, r.In(() => bob.loc as turf)));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void ATrayDestroyedMidPayoutLosesNothing()
+    {
+        var (r, bob) = Room(9209);
+        var tray = RipeTray(r, bob, 6);
+        float expected = r.In(() => Dm.num(tray.myseed.getYield()));
+        turf feet = r.In(() => bob.loc as turf);
+        Hold(r, bob, null);
+        Click(r, bob, tray);
+        r.In(() => qdel(tray));
+        r.Step(Second * 3);
+        Assert.Equal(expected, WheatOn(r, feet));
+        r.AssertNoRuntimes();
+    }
+
+    [Fact]
+    public void ARipeMushroomShowsItsLastGrowthStage()
+    {
+        // tg's growing_mushrooms.dmi has no -harvest states: Initialize finds the fungal gene while genes still holds its path
+        // (locate(path) in list matches a path), so the ripe plant shows [icon_grow][growthstages]
+        var (r, _) = Room(9202);
+        var amanita = Place<obj_item_seeds_amanita>(r, 4, 4);
+        var wheat = Place<obj_item_seeds_wheat>(r, 5, 4);
+        Assert.Null(r.In(() => amanita.icon_harvest));
+        Assert.Equal("amanita-grow3", r.In(() => (amanita.get_tray_overlay(1, HYDROTRAY_PLANT_HARVESTABLE) as mutable_appearance).icon_state));
+        Assert.Equal("wheat-harvest", r.In(() => wheat.icon_harvest));
+        r.AssertNoRuntimes();
+    }
+
     [Fact]
     public void WeedsAndPestsComeAndAreHandled()
     {

@@ -35,7 +35,6 @@ client's top-right corner, in its window title and in the first line of the serv
 - The action wheel no longer lists one action twice (a crate's Close on both buttons); an unnamed click shows as "Use" with its button, not "Alt-click".
 - The action wheel no longer lists one action twice (a crate's Close on both buttons) or bare "Left click" and "Alt-click" entries.
 - The action wheel no longer lists one action twice (a crate's Close on both buttons); an unnamed click shows as "Use" with its button, not "Alt-click".
-- Ripe mushrooms in a hydroponics tray show their grown picture instead of a red ERROR sign.
 - The thing behind an open window is no longer outlined or named in a tooltip while the mouse is over the window.
 - Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
 - Doomsday announces detonation station-wide, and Enhanced Surveillance relays nearby crew speech to the AI.
@@ -49,6 +48,13 @@ client's top-right corner, in its window title and in the first line of the serv
 - The space ruins' own shuttles load at the round's start, and the DJ station ruin loads its rooms.
 - Deployable items that unfold into a machine or a structure no longer fail to set up.
 - Without gravity, a key held through a drift moves you on as soon as you stop at a wall, without a jerk back.
+- Books show black text on a white page with bold headings and numbered or bulleted lists, instead of one long line of raw text.
+- Books, papers and windows lay out their HTML as a browser does: centred text, tables, rules, paragraph spacing, list indents, underline.
+- Formatted text in the newscaster, newspaper, comms console, bounty and other windows uses the window's text colour and shows in full.
+- Tables are laid out as in tgui: spans, backgrounds, pictures and nested tables in cells; chat tables keep their columns; code is monospace.
+- Ripe mushrooms in a hydroponics tray show their grown picture instead of a red ERROR sign.
+- Hydroponics trays: auto-grow lights the basin walls gold and orange as in SS13 with a dimmer yellow glow; soil shows in the basin; lights on both sides.
+- Particle effects stay inside their area as in SS13; tray pollen is sparser and drifts up slowly from across the basin instead of streaming up like fire.
 - Wall-mounted things such as air alarms sit centred in the "Things here" grid and the Nearby panel instead of hanging below their cell.
 
 ## [1.22.0-pre-alpha] - 2026-12-04

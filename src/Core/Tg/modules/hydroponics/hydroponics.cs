@@ -158,7 +158,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             qdel(myseed);
             myseed = null;
         }
-        remove_shared_particles(typeof(particles_pollen));
+        remove_shared_particles(typeof(particles_pollen_tray));
         qdel(current_soil);
         current_soil = null;
         return base.Destroy(force);
@@ -466,7 +466,8 @@ public partial class obj_machinery_hydroponics : obj_machinery
         object dot = base.update_appearance(updates);
         if (Dm.truthy(self_sustaining))
         {
-            Waiting.NoSleep(set_light(3));
+            // DEVIATION(DV933): tg's set_light(3) is white at power 1; the port lights at a quarter power in gaia_blessing's yellow
+            Waiting.NoSleep(set_light(3, 0.25f, "#FFD300"));
             return dot;
         }
         if (myseed?.get_gene(typeof(datum_plant_gene_trait_glow)) != null) // Hydroponics needs a refactor, badly.
@@ -567,7 +568,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         age = 0;
         update_appearance();
         if (myseed == null)
-            remove_shared_particles(typeof(particles_pollen));
+            remove_shared_particles(typeof(particles_pollen_tray));
     }
 
     /*
@@ -955,7 +956,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         lastproduce = 0;
         if (Dm.truthy(_listen_lookup?[COMSIG_HYDROTRAY_PLANT_DEATH]))
             _SendSignal(COMSIG_HYDROTRAY_PLANT_DEATH, Dm.list(this));
-        remove_shared_particles(typeof(particles_pollen)); // We shouldn't look like we're pollenating if we're dead.
+        remove_shared_particles(typeof(particles_pollen_tray)); // We shouldn't look like we're pollenating if we're dead.
         if (Dm.truthy(update_icon))
             update_appearance();
     }
@@ -983,13 +984,13 @@ public partial class obj_machinery_hydroponics : obj_machinery
                     T.myseed.set_instability(Dm.round(T.myseed.instability + (1f / 10) * (myseed.instability - T.myseed.instability)));
                 T.myseed.set_yield(Dm.round(T.myseed.yield + (1f / 2) * (myseed.yield - T.myseed.yield)));
                 being_pollinated = TRUE;
-                add_shared_particles(typeof(particles_pollen));
+                add_shared_particles(typeof(particles_pollen_tray));
                 if (myseed.instability >= 20 && prob(70) && Dm.truthy(length(T.myseed.reagents_add)))
                     myseed.perform_reagent_pollination(T.myseed);
             }
         }
         if (!Dm.truthy(being_pollinated))
-            remove_shared_particles(typeof(particles_pollen));
+            remove_shared_particles(typeof(particles_pollen_tray));
     }
 
     /**
@@ -1102,6 +1103,11 @@ public partial class obj_machinery_hydroponics : obj_machinery
 
             if (Dm.truthy(visi_msg))
                 visible_message(span_notice(Dm.text("[].", visi_msg)));
+            // DEVIATION(DV936): water splashes blue (a drainable container already sloshes); anything else drips in its own colour
+            if (Dm.truthy(source_reagents.has_reagent(typeof(datum_reagent_water))))
+                tray_burst(typeof(particles_tray_burst_water), Dm.truthy(reagent_source.is_drainable()) ? null : Dm.resource("sound/effects/slosh.ogg"));
+            else
+                tray_burst(typeof(particles_tray_burst_drips), Dm.resource("sound/effects/bubbles/bubbles.ogg"), mix_color_from_reagents(source_reagents.reagent_list));
 
             foreach (obj_machinery_hydroponics iterating_tray in Dm.each<obj_machinery_hydroponics>(trays))
             {
@@ -1155,6 +1161,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
 
             user.visible_message(span_notice(I18n.T("[] uproots the weeds.", user)), span_notice(I18n.T("You remove the weeds from [].", this)));
             set_weedlevel(0);
+            tray_burst(typeof(particles_tray_burst_weeds), SFX_RUSTLE); // DEVIATION(DV936)
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -1281,8 +1288,13 @@ public partial class obj_machinery_hydroponics : obj_machinery
             if (plant_status == HYDROTRAY_PLANT_HARVESTABLE)
             {
                 DmList harvest = await myseed.harvest(user) as DmList;
+                // DEVIATION(DV935): tg inserts each bounty (obj_item_food_grown) at once; here each flies out of the tray and then into the bag
+                tray_burst(typeof(particles_tray_burst_harvest), SFX_RUSTLE); // DEVIATION(DV936)
+                var bounties = Dm.list();
                 foreach (obj_item_food_grown bounty in Dm.each<obj_item_food_grown>(harvest))
-                    tool.atom_storage?.attempt_insert(bounty, user, TRUE);
+                    Dm.append(ref bounties, bounty);
+                pay_out(bounties, user, tool as obj_item_storage_bag_plants);
+                pay_out(harvest, user); // what is not a grown food stays out of the bag, as in tg
                 return ITEM_INTERACT_SUCCESS;
             }
 
@@ -1290,6 +1302,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
             {
                 to_chat(user, span_notice(I18n.T("You remove the dead plant from [].", this)));
                 await set_seed(null);
+                tray_burst(typeof(particles_tray_burst_dead), Dm.resource("sound/items/potted_plant/potted_plant_pickup1.ogg")); // DEVIATION(DV936)
                 return ITEM_INTERACT_SUCCESS;
             }
 
@@ -1311,6 +1324,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
 
             user.visible_message(span_notice(I18n.T("[] digs out the plants in []!", user, this)), span_notice(I18n.T("You dig out all of []'s plants!", this)));
             await remove_plant();
+            tray_burst(typeof(particles_tray_burst_soil), Dm.resource("sound/effects/soil_plop.ogg")); // DEVIATION(DV936): the shovel's own sound played while digging
             return ITEM_INTERACT_SUCCESS;
         }
 
@@ -1427,12 +1441,18 @@ public partial class obj_machinery_hydroponics : obj_machinery
         if (HAS_SILICON_ACCESS(user)) //How does AI know what plant is?
             return dot;
         if (plant_status == HYDROTRAY_PLANT_HARVESTABLE)
-            return await myseed.harvest(user);
+        {
+            object products = await myseed.harvest(user);
+            tray_burst(typeof(particles_tray_burst_harvest), SFX_RUSTLE); // DEVIATION(DV936)
+            pay_out(products, user); // DEVIATION(DV935)
+            return products;
+        }
 
         else if (plant_status == HYDROTRAY_PLANT_DEAD)
         {
             to_chat(user, span_notice(I18n.T("You remove the dead plant from [].", this)));
             await set_seed(null);
+            tray_burst(typeof(particles_tray_burst_dead), Dm.resource("sound/items/potted_plant/potted_plant_pickup1.ogg")); // DEVIATION(DV936)
         }
         else
         {
@@ -1557,6 +1577,7 @@ public partial class obj_machinery_hydroponics : obj_machinery
         await set_seed(young_plant);
         set_plant_health(myseed.endurance);
         lastcycle = world.time;
+        tray_burst(typeof(particles_tray_burst_planted), Dm.resource("sound/effects/soil_plop.ogg")); // DEVIATION(DV936)
     }
 
     /// Clears the plant from the tray, killing it in the process, optionally clearing weeds as well.

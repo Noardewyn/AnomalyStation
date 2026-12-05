@@ -9,7 +9,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ### Added
 
+- Guidebook: Ctrl+F finds text in a page; Forward, text size, bookmarks, reopening where you left off, bigger pictures; tidier wiki tables.
 - The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
+
+### Fixed
+
+- Fixed heat spreading after wall melts and invisible humanoid NPCs. Added optional Compact Container and opt-in Round Logs on Disk.
 
 ## [1.22.0-pre-alpha] - 2026-12-04
 

@@ -101,6 +101,32 @@ public class HudArtTests
     }
 
     [Fact]
+    public void Storage_cells_follow_the_current_theme_when_the_same_column_is_redrawn()
+    {
+        var files = new MemoryIconFiles();
+        foreach ((UiTheme theme, string sheet) in Styles)
+            AddSheet(files, sheet, (LiveHud.BlankSlotState, Tint(theme)));
+        var library = new IconLibrary(files) { SheetAlias = HudArt.Sheet };
+        UiTheme original = InterfaceThemes.Current;
+        try
+        {
+            foreach (UiTheme theme in Enum.GetValues<UiTheme>().Append(UiTheme.Classic))
+            {
+                InterfaceThemes.Current = theme;
+                var expected = Styles.Any(style => style.Theme == theme) ? theme : UiTheme.Midnight;
+                Assert.True(library.GetSheet(Midnight).TryGetState(LiveHud.BlankSlotState, out IIconState slot));
+                Assert.Equal(Tint(expected), slot.Get(0, 0).Get(0, 0));
+            }
+        }
+        finally
+        {
+            InterfaceThemes.Current = original;
+        }
+
+        static uint Tint(UiTheme theme) => ((uint)theme + 1u) << 24 | 0xFFu;
+    }
+
+    [Fact]
     public void A_state_the_themes_sheet_lacks_is_drawn_from_the_servers_and_a_missing_sheet_leaves_the_other()
     {
         const uint Blue = 0x0000FFFF, Orange = 0xFF8000FF;

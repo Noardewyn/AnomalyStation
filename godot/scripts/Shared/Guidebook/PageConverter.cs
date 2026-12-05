@@ -255,7 +255,9 @@ public sealed class PageConverter
         string style = n.Attr("style");
         if (style != null && Regex.IsMatch(style, @"display\s*:\s*none", RegexOptions.IgnoreCase))
             return true;
-        return n.HasClass("toc") || n.HasClass("mw-editsection");
+        // a tooltip's text shows only while the pointer is over it on the wiki (its chemistry tables put each ingredient's own recipe there,
+        // nested, which written out buried every formula under the recipes of its ingredients)
+        return n.HasClass("toc") || n.HasClass("mw-editsection") || n.HasClass("tooltiptext");
     }
 
     private void Node(HtmlNode n)

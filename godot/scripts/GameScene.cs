@@ -433,7 +433,7 @@ public partial class GameScene : Node3D
         _console.Reparent(layer); // the owner (2026-11-02): the dev console over every window, the chat too
         _guidebook = new GuidebookWindow(); // over the game and Settings, under the Esc menu
         layer.AddChild(_guidebook);
-        _guidebook.Bind(_options, new WindowChrome(_guidebook, "guidebook", _options, SaveOptions), () => _optionsPanel.DescribedSettings());
+        _guidebook.Bind(_options, new WindowChrome(_guidebook, "guidebook", _options, SaveOptions), () => _optionsPanel.DescribedSettings(), SaveOptions);
         _escMenu = new EscMenu();
         layer.AddChild(_escMenu);
         _escMenu.Build((path, loop) => _sound?.Library?.Get(path, loop));
@@ -915,7 +915,7 @@ public partial class GameScene : Node3D
             _escapeSerial = escape.Serial;
             _escMenu.Show(escape.Data);
         }
-        if (_mouse.Windows(WindowsOpen))
+        if (_mouse.Windows(WindowsOpen || _hudLayer?.CompactStorage > 0))
             CursorModeChanged();
         SyncMouse();
         _cursorHint.Visible = _mouse.CursorMode && !PanelsOpen && !InLobby;

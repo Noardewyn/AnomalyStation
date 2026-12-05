@@ -219,6 +219,23 @@ public class EventsE2cTests
     }
 
     [Fact]
+    public void SyndicateTroopersCopyTheirGeneratedAndCachedBodyAndEquipmentOverlays()
+    {
+        var (r, _, _) = Room(62);
+        var first = Place<mob_living_basic_trooper_syndicate_melee>(r, 20, 14);
+        var second = Place<mob_living_basic_trooper_syndicate_melee>(r, 22, 14);
+        r.In(() =>
+        {
+            foreach (var trooper in new[] { first, second })
+            {
+                var layers = Dm.each(trooper.overlays).OfType<IDmAppearance>().ToArray();
+                Assert.Contains(layers, a => a.icon_state == "human_l_arm" && a.alpha > 0);
+                Assert.Contains(layers, a => a.icon_state == "swatsyndie" && a.alpha > 0);
+            }
+        });
+    }
+
+    [Fact]
     public void ASyndicateTrooperShootsTheCrewmanItSeesAndTheTroopersLeaveGibsOrACorpse()
     {
         var (r, _, bob) = Room(4507);

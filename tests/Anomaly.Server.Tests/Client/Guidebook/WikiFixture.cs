@@ -72,7 +72,15 @@ public sealed class WikiFixture : HttpMessageHandler
     public const string Html_Chemist =
         "<div class=\"mw-parser-output\"><p>Mixes medicine. Mind <a href=\"/Space_Law#Major_Crimes\">the crimes</a> "
         + "and <a href=\"/Sec\" class=\"mw-redirect\">security</a>.</p>"
-        + "<p><a href=\"/File:Gavel.png\"><img src=\"/images/9/97/Gavel.png\" width=\"64\" height=\"64\"/></a></p></div>";
+        + "<p><a href=\"/File:Gavel.png\"><img src=\"/images/9/97/Gavel.png\" width=\"64\" height=\"64\"/></a></p>"
+        // a reagent table as the wiki's chemistry pages write it: an ingredient's own recipe in a tooltip (shown only on hover), a list in a
+        // cell, a row named by an anchor that is no section
+        + "<h2><span class=\"mw-headline\" id=\"Medicines\">Medicines</span></h2>"
+        + "<table class=\"wikitable\"><tbody><tr><th>Name</th><th>Formula</th><th>Description</th></tr>"
+        + "<tr><th><span id=\"Bicaridine\"></span>Bicaridine</th>"
+        + "<td>1 part <span class=\"tooltip\"><a href=\"#Carbon\">Carbon</a><div class=\"tooltiptext\">1 part Ash<br/>1 part Soot</div></span><br/>1 part Water</td>"
+        + "<td>Heals bruises, unlike <a href=\"#Bicaridine\">Bicaridine</a>'s cousin.<ul><li>Fast at first</li><li>Slower later<ul><li>never on the dead</li></ul></li></ul></td></tr>"
+        + "</tbody></table></div>";
 
     public const string Html_MetaStation =
         "<div class=\"mw-parser-output\"><p><a href=\"/File:Meta_Logo.png\"><img src=\"/images/thumb/3/33/Meta_Logo.png/800px-Meta_Logo.png\" width=\"800\" height=\"117\"/></a></p>"

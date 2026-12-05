@@ -262,7 +262,8 @@ public partial class obj_machinery_computer_communications : obj_machinery_compu
                 }
 
                 object associates = emagged || Dm.truthy(syndicate) ? I18n.T("the Syndicate") : I18n.T("CentCom");
-                // tg: :258  user.log_talk(message, LOG_SAY, tag = "message to [associates]"): the say log (the admin logs, M10+)
+                // tg: :257
+                user.log_talk(message, LOG_SAY, tag: Dm.text("message to []", associates));
                 deadchat_broadcast(I18n.T(" has messaged [], \"[]\" at [].", associates, message, span_name(Dm.text("[]", get_area_name(user, TRUE)))), span_name(Dm.text("[]", user.real_name)), user, message_type: DEADCHAT_ANNOUNCEMENT);
                 important_action_cooldown = Dm.world.time + IMPORTANT_ACTION_COOLDOWN; // COOLDOWN_START (__DEFINES/cooldowns.dm), inline
                 break;

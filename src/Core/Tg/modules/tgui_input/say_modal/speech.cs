@@ -190,7 +190,11 @@ public partial class mob_living_carbon_human : mob_living_carbon
         if (IS_UNCONSCIOUS_OR_CRIT(this) || !Dm.truthy(client?.tgui_say?.window_open))
             return FALSE;
         client.tgui_say.force_say(alter_phrases, immediate);
-        // tg: :98-101  log_speech_indicators (the admin logs, M10)
+        // tg: :98-101
+        if (Dm.truthy(client.typing_indicators))
+            log_speech_indicators(Dm.text("[] FORCED to stop typing, indicators enabled.", key_name(client)));
+        else
+            log_speech_indicators(Dm.text("[] FORCED to stop typing, indicators DISABLED.", key_name(client)));
         if (Dm.truthy(_listen_lookup?[COMSIG_HUMAN_FORCESAY]))
             _SendSignal(COMSIG_HUMAN_FORCESAY, Dm.list(this, major));
         return null;

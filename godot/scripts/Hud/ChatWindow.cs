@@ -598,6 +598,15 @@ public sealed partial class ChatWindow : Control
         }
     }
 
+    // A line's text: its alignment, rules and tables as tgui's chat draws them (while its text is still the one they were read from).
+    private static void Body(RichTextLabel label, ChatEntry entry, string text, IReadOnlyList<ChatSpan> spans)
+    {
+        if (entry.Blocks != null && text == entry.Plain)
+            ChatText.AppendBlocks(label, text, spans ?? Array.Empty<ChatSpan>(), entry.Links ?? Array.Empty<ChatLink>(), entry.Blocks, LogFontSize, ChatText.ToColor(ChatStyles.Base.Rgba) with { A = 0.5f });
+        else
+            ChatText.Append(label, text, spans, entry.Links, LogFontSize);
+    }
+
     private static void AppendBody(RichTextLabel label, ChatEntry entry, string text, IReadOnlyList<ChatSpan> spans)
     {
         if (entry.Box is ChatBox box)
@@ -616,14 +625,14 @@ public sealed partial class ChatWindow : Control
             label.PushCell();
             label.SetCellRowBackgroundColor(ToColor(box.Bg), ToColor(box.Bg));
             label.SetCellPadding(new Rect2(LogFontSize * 0.75f, LogFontSize * 0.5f, LogFontSize * 0.75f, LogFontSize * 0.5f));
-            ChatText.Append(label, text, spans, entry.Links, LogFontSize);
+            Body(label, entry, text, spans);
             label.Pop();
             label.Pop();
             label.Pop();
             label.Pop();
         }
         else
-            ChatText.Append(label, text, spans, entry.Links, LogFontSize);
+            Body(label, entry, text, spans);
         if (entry.Times > 1)
         {
             // tg's Chat__badge: "x" and the count, white on red

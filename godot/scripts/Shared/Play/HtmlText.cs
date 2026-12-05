@@ -18,10 +18,23 @@ public readonly record struct ChatLink(int Start, int Length, string Href);
 /// <summary>A run of the plain text, <see cref="Length"/> characters from <see cref="Start"/>, in tg's chat style <see cref="Style"/> (<see cref="ChatStyles"/>).</summary>
 public readonly record struct ChatSpan(int Start, int Length, ChatStyle Style);
 
+/// <summary>A browser's horizontal text alignment of a block.</summary>
+public enum HtmlAlign { Left, Center, Right, Fill }
+
+/// <summary>
+/// A block of a page's plain text (<see cref="HtmlText.ToPage"/>), <see cref="Length"/> characters from <see cref="Start"/>: its lines'
+/// alignment and indent (list and quote depth), the table cell it is in (<see cref="Table"/> -1 for none; <see cref="Row"/> and
+/// <see cref="Column"/> from 0, -1 before the first one), whether that table has borders, or an empty horizontal rule.
+/// </summary>
+public readonly record struct HtmlBlock(int Start, int Length, HtmlAlign Align = HtmlAlign.Left, int Indent = 0, int Table = -1, int Row = -1, int Column = -1, bool Border = false, bool Rule = false, int ColSpan = 1, float WidthPx = 0);
+
 public static class HtmlText
 {
     /// <summary>The most characters of a result.</summary>
     public const int MaxChars = 8192;
+
+    /// <summary>The most characters of a page (<see cref="ToPage"/>): a book or a newscaster story is longer than a chat line.</summary>
+    public const int MaxPageChars = 65536;
 
     public static string ToPlain(string html) => ToPlain(html, null);
 
@@ -36,19 +49,41 @@ public static class HtmlText
     /// together they cover the text): an element's <c>class</c> by tg's dark chat sheet (<see cref="ChatStyles"/>), its inline <c>color</c>,
     /// <c>font-weight</c> and <c>font-style</c>, <c>&lt;font color&gt;</c>, and b, strong, i and em (tg's sheet: em is bold, not italic).
     /// </summary>
-    public static string ToPlain(string html, List<ChatLink> links, List<ChatSpan> spans)
+    public static string ToPlain(string html, List<ChatLink> links, List<ChatSpan> spans) => Convert(html, links, spans, null, false);
+
+    /// <summary>
+    /// <see cref="ToPlain(string, List{ChatLink}, List{ChatSpan})"/> (a chat line keeps its text as it is) with the <paramref name="blocks"/>
+    /// of its alignment and its table cells (the chat draws a table's rows at its columns).
+    /// </summary>
+    public static string ToPlain(string html, List<ChatLink> links, List<ChatSpan> spans, List<HtmlBlock> blocks)
+        => Convert(html, links ?? new List<ChatLink>(), spans ?? new List<ChatSpan>(), blocks ?? new List<HtmlBlock>(), false);
+
+    /// <summary>
+    /// <see cref="ToPlain(string, List{ChatLink}, List{ChatSpan})"/> laid out as a browser lays out a page (a tgui window's html, a
+    /// paper): whitespace collapses (but in a pre), paragraphs, headings, lists, quotes and pres have a blank line around them, an em is
+    /// italic, and the text's <paramref name="blocks"/> (cleared first; together they cover the text) carry its alignment, indents,
+    /// table cells and rules.
+    /// </summary>
+    public static string ToPage(string html, List<ChatLink> links, List<ChatSpan> spans, List<HtmlBlock> blocks)
+        => Convert(html, links ?? new List<ChatLink>(), spans ?? new List<ChatSpan>(), blocks ?? new List<HtmlBlock>(), true);
+
+    private static string Convert(string html, List<ChatLink> links, List<ChatSpan> spans, List<HtmlBlock> blocks, bool full)
     {
         links?.Clear();
         spans?.Clear();
+        blocks?.Clear();
         if (string.IsNullOrEmpty(html))
             return string.Empty;
         var hrefs = links == null && spans == null ? null : new List<string>();
         var styles = spans == null ? null : new List<ChatStyle> { ChatStyles.Base };
         var open = spans == null ? null : new List<(string Name, int Style)>();
+        var lists = new List<int>(); // the open lists, innermost last: an ol's items so far, -1 for a ul
+        PageState page = blocks == null ? null : new PageState { Full = full };
+        int cap = page == null ? MaxChars : MaxPageChars;
         bool inLink = false;
-        var sb = new StringBuilder(Math.Min(html.Length, MaxChars));
+        var sb = new StringBuilder(Math.Min(html.Length, cap));
         int i = 0;
-        while (i < html.Length && sb.Length < MaxChars)
+        while (i < html.Length && sb.Length < cap)
         {
             char ch = html[i];
             if (ch == '<')
@@ -62,8 +97,13 @@ public static class HtmlText
                     NewLine(sb);
                 else if ((tag == "td" || tag.StartsWith("td ", StringComparison.Ordinal)) && sb.Length > 0 && !char.IsWhiteSpace(sb[^1]))
                     sb.Append(' '); // a table's cells (a health scan's limb and organ tables) apart
+                int listsBefore = lists.Count;
+                string marker = ListTag(tag, lists);
+                if (page != null)
+                    PageTag(sb, raw, tag, page, lists.Count, listsBefore);
+                sb.Append(marker);
                 if (styles != null)
-                    StyleTag(sb, raw, tag, styles, open);
+                    StyleTag(sb, raw, tag, styles, open, page is { Full: true });
                 if (hrefs != null)
                 {
                     // a link's text is marked with two private-use characters, taken out again below with its span
@@ -87,7 +127,8 @@ public static class HtmlText
                 int semi = html.IndexOf(';', i + 1, Math.Min(10, html.Length - i - 1));
                 if (semi > 0 && TryDecodeEntity(html.AsSpan(i + 1, semi - i - 1), out string decoded))
                 {
-                    sb.Append(decoded);
+                    // on a page a no-break space stays one (a plain space would collapse)
+                    sb.Append(page is { Full: true } && html.AsSpan(i + 1, semi - i - 1) is "nbsp" ? "\u00A0" : decoded);
                     i = semi + 1;
                 }
                 else
@@ -95,6 +136,14 @@ public static class HtmlText
                     sb.Append(ch);
                     i++;
                 }
+            }
+            else if (page is { Full: true, PreDepth: 0 } && ch is ' ' or '\n' or '\r' or '\t')
+            {
+                // a browser's whitespace: a run of it is one space, none at a line's start
+                char last = LastText(sb);
+                if (last != '\0' && last != ' ' && last != '\n')
+                    sb.Append(' ');
+                i++;
             }
             else
             {
@@ -107,7 +156,7 @@ public static class HtmlText
         string carried = string.Empty;
         foreach (string line in sb.ToString().Split('\n'))
         {
-            string trimmed = carried + TrimMarked(line);
+            string trimmed = carried + (page is { Full: true } ? line : TrimMarked(line)); // a page's lines hold no stray whitespace, but a pre's
             carried = string.Empty;
             if (IsBlank(trimmed) && (lines.Count == 0 || IsBlank(lines[^1])))
             {
@@ -119,14 +168,189 @@ public static class HtmlText
         while (lines.Count > 0 && IsBlank(lines[^1]))
             lines.RemoveAt(lines.Count - 1);
         string plain = string.Join('\n', lines);
-        return hrefs == null ? plain : TakeLinks(plain, hrefs, links, styles, spans);
+        return hrefs == null ? plain : TakeLinks(plain, hrefs, links, styles, spans, page?.Layouts, blocks);
+    }
+
+    // The last character of the text so far that is no mark, or \0.
+    private static char LastText(StringBuilder sb)
+    {
+        for (int at = sb.Length - 1; at >= 0; at--)
+            if (!IsMark(sb[at]))
+                return sb[at];
+        return '\0';
+    }
+
+    // The layout marks: BlockMark + the layout's index in the page's layout list (a mark sets the layout of what follows).
+    private const char BlockMark = '\uE900'; // after the style marks, before ChatHighlights' own (U+F100 on)
+    private const int MaxBlocks = 0x800;
+
+    private sealed class PageState
+    {
+        public readonly List<HtmlBlock> Layouts = new() { new HtmlBlock(0, 0) };
+        public readonly List<(string Name, HtmlAlign Align)> Aligns = new();
+        public int Current, QuoteDepth, PreDepth, TableDepth, Tables = -1, Table = -1, Row, Column, ColSpan = 1;
+        public float CellWidth; // the cell's width attribute or style in pixels (tg's health scan columns: width:7em)
+        public bool Full; // a page's layout (margins, whitespace, a page's em), not a chat line's
+        public readonly HashSet<(int Row, int Column)> Taken = new(); // the cells a rowspan from above holds
+        public bool Border;
+    }
+
+    // The block elements whose align attribute, text-align style (and center's and th's own centring) align their lines.
+    private static readonly HashSet<string> AlignTags = new(StringComparer.Ordinal) { "p", "div", "center", "h1", "h2", "h3", "h4", "h5", "h6", "td", "th", "tr", "li", "blockquote", "pre" };
+
+    // The block elements that close an open p before them, as a browser's parser does.
+    private static readonly HashSet<string> ClosesP = new(StringComparer.Ordinal) { "p", "div", "center", "h1", "h2", "h3", "h4", "h5", "h6", "ol", "ul", "table", "blockquote", "pre", "hr" };
+
+    // One tag of a page for its layout: the blank lines of its margins, then its alignment, indent, table cell or rule.
+    private static void PageTag(StringBuilder sb, string raw, string tag, PageState page, int lists, int listsBefore)
+    {
+        bool closing = tag.StartsWith('/');
+        string name = TagName(closing ? tag.Substring(1) : tag);
+        if (name.Length == 0)
+            return;
+        // a browser's default margins (collapsing: runs of blank lines are one, ToPlain's lines)
+        if (page.Full && (name is "p" or "h1" or "h2" or "h3" or "h4" or "h5" or "h6" or "blockquote" or "pre" || (name is "ol" or "ul" && (closing ? lists : listsBefore) == 0)))
+        {
+            NewLine(sb);
+            sb.Append('\n');
+        }
+        switch (name)
+        {
+            case "blockquote":
+                page.QuoteDepth = Math.Max(0, page.QuoteDepth + (closing ? -1 : 1));
+                break;
+            case "pre":
+                page.PreDepth = Math.Max(0, page.PreDepth + (closing ? -1 : 1));
+                break;
+            case "table" when !closing:
+                if (page.TableDepth++ == 0)
+                {
+                    (page.Table, page.Row, page.Column, page.ColSpan) = (++page.Tables, -1, -1, 1);
+                    page.Taken.Clear();
+                    page.Border = int.TryParse(AttrOf(raw, "border"), NumberStyles.Integer, CultureInfo.InvariantCulture, out int border) && border > 0
+                        || (AttrOf(raw, "style")?.Contains("border", StringComparison.OrdinalIgnoreCase) ?? false);
+                }
+                break;
+            case "table":
+                if (page.TableDepth > 0 && --page.TableDepth == 0)
+                    page.Table = -1;
+                break;
+            case "tr" when !closing && page.TableDepth == 1:
+                (page.Row, page.Column, page.ColSpan) = (page.Row + 1, -1, 1);
+                break;
+            case "td" or "th" when !closing && page.TableDepth == 1:
+                page.Row = Math.Max(page.Row, 0);
+                // a browser's grid: the next column no rowspan from above holds; a rowspan holds the columns below for the rows after
+                page.Column += page.ColSpan;
+                while (page.Taken.Contains((page.Row, page.Column)))
+                    page.Column++;
+                page.CellWidth = HtmlTables.WidthOf(raw).Px;
+                page.ColSpan = Math.Clamp(int.TryParse(AttrOf(raw, "colspan"), NumberStyles.Integer, CultureInfo.InvariantCulture, out int colSpan) ? colSpan : 1, 1, 100);
+                int rowSpan = Math.Clamp(int.TryParse(AttrOf(raw, "rowspan"), NumberStyles.Integer, CultureInfo.InvariantCulture, out int rows) ? rows : 1, 1, 100);
+                for (int dr = 1; dr < rowSpan; dr++)
+                    for (int dc = 0; dc < page.ColSpan; dc++)
+                        page.Taken.Add((page.Row + dr, page.Column + dc));
+                break;
+        }
+        if (closing)
+        {
+            int at = page.Aligns.FindLastIndex(e => e.Name == name);
+            if (at >= 0)
+                page.Aligns.RemoveRange(at, page.Aligns.Count - at);
+        }
+        else
+        {
+            // a cell or row closes the open cells (and rows) before it, a block an open p: old html leaves them open
+            if (name is "td" or "th" or "tr")
+                while (page.Aligns.Count > 0 && (page.Aligns[^1].Name is "td" or "th" or "p" || (name == "tr" && page.Aligns[^1].Name == "tr")))
+                    page.Aligns.RemoveAt(page.Aligns.Count - 1);
+            else if (ClosesP.Contains(name) && page.Aligns.Count > 0 && page.Aligns[^1].Name == "p")
+                page.Aligns.RemoveAt(page.Aligns.Count - 1);
+            if (AlignTags.Contains(name) && !tag.EndsWith('/'))
+                page.Aligns.Add((name, AlignOf(name, raw, page.Aligns.Count > 0 ? page.Aligns[^1].Align : HtmlAlign.Left)));
+        }
+        bool inTable = page.TableDepth > 0;
+        var layout = new HtmlBlock(0, 0, page.Aligns.Count > 0 ? page.Aligns[^1].Align : HtmlAlign.Left, lists + page.QuoteDepth,
+            inTable ? page.Table : -1, inTable ? page.Row : -1, inTable ? page.Column : -1, inTable && page.Border, ColSpan: inTable ? page.ColSpan : 1, WidthPx: inTable ? page.CellWidth : 0);
+        if (name == "hr" && !closing)
+        {
+            Mark(sb, page, layout with { Rule = true });
+            page.Current = -1; // the layout after the rule is marked again
+        }
+        if (page.Current < 0 || page.Layouts[page.Current] != layout)
+            Mark(sb, page, layout);
+    }
+
+    private static void Mark(StringBuilder sb, PageState page, HtmlBlock layout)
+    {
+        int index = page.Layouts.IndexOf(layout);
+        if (index < 0 && page.Layouts.Count < MaxBlocks)
+        {
+            page.Layouts.Add(layout);
+            index = page.Layouts.Count - 1;
+        }
+        if (index < 0)
+            return;
+        sb.Append((char)(BlockMark + index));
+        page.Current = index;
+    }
+
+    // An element's alignment: its align attribute, then its text-align style, then center's and th's own centring, else its parent's.
+    private static HtmlAlign AlignOf(string name, string raw, HtmlAlign parent)
+    {
+        string value = AttrOf(raw, "align");
+        string inline = AttrOf(raw, "style");
+        if (inline != null)
+            foreach (string declaration in inline.Split(';'))
+            {
+                int colon = declaration.IndexOf(':');
+                if (colon > 0 && declaration.Substring(0, colon).Trim().Equals("text-align", StringComparison.OrdinalIgnoreCase))
+                    value = declaration.Substring(colon + 1).Trim();
+            }
+        return value?.ToLowerInvariant() switch
+        {
+            "center" or "middle" => HtmlAlign.Center,
+            "right" => HtmlAlign.Right,
+            "left" => HtmlAlign.Left,
+            "justify" => HtmlAlign.Fill,
+            _ => name is "center" or "th" ? HtmlAlign.Center : parent,
+        };
+    }
+
+    /// <summary>
+    /// The text <paramref name="length"/> characters from <paramref name="start"/> of a converted text with its spans and links in it
+    /// (from 0), its whitespace at the ends taken off when <paramref name="trim"/> (a table cell).
+    /// </summary>
+    public static (string Text, List<ChatSpan> Spans, List<ChatLink> Links) Slice(string plain, IReadOnlyList<ChatSpan> spans, IReadOnlyList<ChatLink> links, int start, int length, bool trim)
+    {
+        int end = start + length;
+        if (trim)
+        {
+            while (start < end && char.IsWhiteSpace(plain[start])) start++;
+            while (end > start && char.IsWhiteSpace(plain[end - 1])) end--;
+        }
+        var outSpans = new List<ChatSpan>();
+        foreach (ChatSpan s in spans)
+        {
+            int a = Math.Max(s.Start, start), b = Math.Min(s.Start + s.Length, end);
+            if (b > a)
+                outSpans.Add(s with { Start = a - start, Length = b - a });
+        }
+        var outLinks = new List<ChatLink>();
+        foreach (ChatLink l in links)
+        {
+            int a = Math.Max(l.Start, start), b = Math.Min(l.Start + l.Length, end);
+            if (b > a)
+                outLinks.Add(l with { Start = a - start, Length = b - a });
+        }
+        return (plain.Substring(start, end - start), outSpans, outLinks);
     }
 
     // The style marks: StyleMark + the style's index in the line's style list (a mark sets the style of what follows).
     private const char StyleMark = '\uE100';
-    private const int MaxStyles = 0x1000;
+    private const int MaxStyles = 0x800;
 
-    private static bool IsMark(char ch) => ch is LinkOpen or LinkClose || (ch >= StyleMark && ch < StyleMark + MaxStyles);
+    private static bool IsMark(char ch) => ch is LinkOpen or LinkClose || (ch >= StyleMark && ch < StyleMark + MaxStyles) || (ch >= BlockMark && ch < BlockMark + MaxBlocks);
 
     private static bool IsBlank(string line) => line.All(ch => IsMark(ch) || char.IsWhiteSpace(ch));
 
@@ -146,7 +370,7 @@ public static class HtmlText
     private static readonly HashSet<string> VoidTags = new(StringComparer.Ordinal) { "br", "img", "hr", "input", "meta", "link", "wbr", "col", "area", "base", "source" };
 
     // One tag of the HTML for the styles: an opening one pushes its element's style, a closing one pops back to its element's parent.
-    private static void StyleTag(StringBuilder sb, string raw, string tag, List<ChatStyle> styles, List<(string Name, int Style)> open)
+    private static void StyleTag(StringBuilder sb, string raw, string tag, List<ChatStyle> styles, List<(string Name, int Style)> open, bool page)
     {
         bool closing = tag.StartsWith('/');
         string name = TagName(closing ? tag.Substring(1) : tag);
@@ -164,7 +388,7 @@ public static class HtmlText
         {
             if (VoidTags.Contains(name) || tag.EndsWith('/'))
                 return;
-            ChatStyle style = ElementStyle(styles[before], name, raw);
+            ChatStyle style = ElementStyle(styles[before], name, raw, page);
             int index = styles.IndexOf(style);
             if (index < 0 && styles.Count < MaxStyles)
             {
@@ -178,7 +402,24 @@ public static class HtmlText
             sb.Append((char)(StyleMark + now));
     }
 
-    private static string TagName(string tag)
+    // A browser's list markers: an ol's items numbered, a ul's (or a stray li's) bulleted; the marker to write, or "".
+    private static string ListTag(string tag, List<int> lists)
+    {
+        bool closing = tag.StartsWith('/');
+        string name = TagName(closing ? tag.Substring(1) : tag);
+        if (name is "ol" or "ul")
+        {
+            if (!closing)
+                lists.Add(name != "ol" ? -1 : int.TryParse(AttrOf(tag, "start"), NumberStyles.Integer, CultureInfo.InvariantCulture, out int first) ? first - 1 : 0);
+            else if (lists.Count > 0)
+                lists.RemoveAt(lists.Count - 1);
+        }
+        else if (name == "li" && !closing)
+            return lists.Count == 0 || lists[^1] < 0 ? "• " : (++lists[^1]).ToString(CultureInfo.InvariantCulture) + ". ";
+        return "";
+    }
+
+    internal static string TagName(string tag)
     {
         int end = 0;
         while (end < tag.Length && char.IsAsciiLetterOrDigit(tag[end]))
@@ -186,19 +427,34 @@ public static class HtmlText
         return tag.Substring(0, end);
     }
 
-    // An element's style inside its parent's: the tag's own (tg's sheet: em bold and upright), its classes, then its inline style.
-    private static ChatStyle ElementStyle(ChatStyle parent, string name, string raw)
+    // An element's style inside its parent's: the tag's own (tg's chat sheet: em bold and upright; a page's em is a browser's, italic),
+    // its classes, then its inline style.
+    private static ChatStyle ElementStyle(ChatStyle parent, string name, string raw, bool page)
     {
         ChatStyle style = name switch
         {
-            "b" or "strong" => parent with { Bold = true },
-            "i" => parent with { Italic = true },
-            "em" => parent with { Bold = true, Italic = false },
+            "b" or "strong" or "th" => parent with { Bold = true },
+            "code" or "pre" or "tt" or "kbd" or "samp" => parent with { Mono = true },
+            "i" or "cite" or "var" => parent with { Italic = true },
+            "em" => page ? parent with { Italic = true } : parent with { Bold = true, Italic = false },
+            "u" or "ins" => parent with { Underline = true },
+            "s" or "strike" or "del" => parent with { Strike = true },
+            // a browser's default heading and small/big sizes
+            "h1" => parent with { Bold = true, Scale = parent.Scale * 2f },
+            "h2" => parent with { Bold = true, Scale = parent.Scale * 1.5f },
+            "h3" => parent with { Bold = true, Scale = parent.Scale * 1.17f },
+            "h4" => parent with { Bold = true },
+            "h5" => parent with { Bold = true, Scale = parent.Scale * 0.83f },
+            "h6" => parent with { Bold = true, Scale = parent.Scale * 0.67f },
+            "small" => parent with { Scale = parent.Scale * 0.83f },
+            "big" => parent with { Scale = parent.Scale * 1.2f },
             _ => parent,
         };
         style = ChatStyles.Apply(style, AttrOf(raw, "class"));
         if (name == "font" && Maptext.MaptextMarkup.TryColor(AttrOf(raw, "color"), out uint fontColour))
             style = style with { Rgba = fontColour };
+        if (name == "font" && FontSizeScale(AttrOf(raw, "size")) is float fontScale)
+            style = style with { Scale = fontScale };
         string inline = AttrOf(raw, "style");
         if (inline != null)
         {
@@ -215,13 +471,43 @@ public static class HtmlText
                     style = style with { Bold = value is "bold" or "bolder" or "700" or "800" or "900" };
                 else if (property == "font-style")
                     style = style with { Italic = value is "italic" or "oblique" };
+                else if (property == "text-decoration" || property == "text-decoration-line")
+                    style = style with { Underline = value.Contains("underline", StringComparison.Ordinal), Strike = value.Contains("line-through", StringComparison.Ordinal) };
+                else if (property == "font-size" && CssSizeScale(value, style.Scale) is float scale)
+                    style = style with { Scale = scale };
             }
         }
         return style;
     }
 
+    // The browser's base text size in pixels (tgui's 12px) that a CSS size in px is a scale of.
+    private const float BasePx = 12f;
+
+    // A CSS font-size as a text scale (px of the base size; em and % of the parent's), clamped to a readable range; or null.
+    private static float? CssSizeScale(string value, float parent)
+    {
+        static float? Number(string text) => float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float n) ? n : null;
+        float? scale = value.EndsWith("px", StringComparison.Ordinal) ? Number(value[..^2]) / BasePx
+            : value.EndsWith("pt", StringComparison.Ordinal) ? Number(value[..^2]) * (4f / 3f) / BasePx
+            : value.EndsWith("em", StringComparison.Ordinal) ? Number(value[..^2]) * parent
+            : value.EndsWith('%') ? Number(value[..^1]) / 100f * parent
+            : value switch { "small" => 0.83f, "large" => 1.2f, "x-large" => 1.5f, "xx-large" => 2f, "smaller" => parent * 0.83f, "larger" => parent * 1.2f, _ => null };
+        return scale is float s ? Math.Clamp(s, 0.5f, 3f) : null;
+    }
+
+    // An html font size (1 to 7, or +n/-n of 3) as a text scale: the browser's 10, 13, 16, 18, 24, 32 and 48 px of its 16 px.
+    private static float? FontSizeScale(string value)
+    {
+        if (string.IsNullOrEmpty(value) || !int.TryParse(value, NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int size))
+            return null;
+        if (value[0] is '+' or '-')
+            size += 3;
+        float[] px = { 10, 13, 16, 18, 24, 32, 48 };
+        return px[Math.Clamp(size, 1, 7) - 1] / 16f;
+    }
+
     // An attribute's value (quoted with ' or ", or bare), or null.
-    private static string AttrOf(string raw, string attribute)
+    internal static string AttrOf(string raw, string attribute)
     {
         int at = 0;
         while ((at = raw.IndexOf(attribute, at, StringComparison.OrdinalIgnoreCase)) >= 0)
@@ -256,14 +542,22 @@ public static class HtmlText
 
     // The marks out of the text, each marked run a link of the next href (an unclosed one runs to the end; an empty one is no link),
     // and the runs of the styles (each from its mark to the next).
-    private static string TakeLinks(string marked, List<string> hrefs, List<ChatLink> links, List<ChatStyle> styles, List<ChatSpan> spans)
+    private static string TakeLinks(string marked, List<string> hrefs, List<ChatLink> links, List<ChatStyle> styles, List<ChatSpan> spans, List<HtmlBlock> layouts, List<HtmlBlock> blocks)
     {
         var sb = new StringBuilder(marked.Length);
         int next = 0, start = -1;
         int style = 0, styleStart = 0;
+        int block = 0, blockStart = 0;
         foreach (char ch in marked)
         {
-            if (ch >= StyleMark && ch < StyleMark + MaxStyles)
+            if (ch >= BlockMark && ch < BlockMark + MaxBlocks)
+            {
+                if (blocks != null && (sb.Length > blockStart || layouts[block].Rule))
+                    blocks.Add(layouts[block] with { Start = blockStart, Length = sb.Length - blockStart });
+                block = ch - BlockMark;
+                blockStart = sb.Length;
+            }
+            else if (ch >= StyleMark && ch < StyleMark + MaxStyles)
             {
                 if (sb.Length > styleStart)
                     spans?.Add(new ChatSpan(styleStart, sb.Length - styleStart, styles[style]));
@@ -286,6 +580,8 @@ public static class HtmlText
             links?.Add(new ChatLink(start, sb.Length - start, hrefs[next]));
         if (spans != null && sb.Length > styleStart)
             spans.Add(new ChatSpan(styleStart, sb.Length - styleStart, styles[style]));
+        if (blocks != null && (sb.Length > blockStart || layouts[block].Rule))
+            blocks.Add(layouts[block] with { Start = blockStart, Length = sb.Length - blockStart });
         return sb.ToString();
     }
 
@@ -329,7 +625,8 @@ public static class HtmlText
 
     private static void NewLine(StringBuilder sb)
     {
-        if (sb.Length > 0 && sb[^1] != '\n')
+        char last = LastText(sb); // a mark at the end is no text: a line of marks alone is not ended again
+        if (last != '\0' && last != '\n')
             sb.Append('\n');
     }
 
@@ -347,7 +644,7 @@ public static class HtmlText
             end++;
         switch (tag.Substring(0, end))
         {
-            case "br" or "p" or "div" or "li" or "tr" or "hr" or "h1" or "h2" or "h3" or "h4" or "table" or "ul" or "ol":
+            case "br" or "p" or "div" or "li" or "tr" or "hr" or "h1" or "h2" or "h3" or "h4" or "h5" or "h6" or "table" or "ul" or "ol" or "center" or "blockquote" or "pre":
                 return true;
         }
         return false;

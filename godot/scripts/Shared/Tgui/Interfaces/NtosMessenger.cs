@@ -228,7 +228,7 @@ public static class NtosMessenger
                 log.Add(new UiNode(UiKind.Divider) { Key = "unread", Rule = true, Text = "Unread Messages" }); // tg: ChatDivider
             var bubble = new List<UiNode>
             {
-                new UiNode(UiKind.Box) { Key = "text", Wrap = true, Text = TguiFormat.DecodeHtmlEntities(entry.Str("message")), Tooltip = entry.Str("timestamp") },
+                new UiNode(UiKind.Box) { Key = "text", Wrap = true, Text = HtmlText.ToPlain(entry.Str("message")), Tooltip = entry.Str("timestamp") },
             };
             if (entry.Truthy("everyone"))
                 bubble.Add(new UiNode(UiKind.Box) { Key = "everyone", Opacity = 0.5, Text = "Sent to everyone" });

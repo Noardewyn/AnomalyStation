@@ -106,7 +106,7 @@ public static class CivCargoHoldTerminal
             var button = new UiNode(UiKind.Button) { Key = "pick", Fluid = true, Color = "green", OnClick = () => c.Act("pick", ("value", pickValue)) }.With(
                 new UiNode(UiKind.Box) { Key = "name", Text = name },
                 htmlInfo
-                    ? new UiNode(UiKind.Box) { Key = "infoBox", Color = "black", Background = "linen", TextAlign = "left" }.With(new UiNode(UiKind.Html) { Key = "info", TextValue = info ?? "" })
+                    ? new UiNode(UiKind.Box) { Key = "infoBox", Color = "black", Background = "linen", TextAlign = "left" }.With(new UiNode(UiKind.Html) { Key = "info", Color = "black", TextValue = info ?? "" })
                     : new UiNode(UiKind.Box) { Key = "infoBox", Color = "black", Background = "linen", TextAlign = "left", Text = info },
                 new UiNode(UiKind.Box) { Key = "payout", Text = "Payout: " + value + " cr" });
             row.With(new UiNode(UiKind.StackItem) { Key = "choice:" + pickValue, Grow = 0.5 }.With(button));

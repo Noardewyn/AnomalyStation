@@ -5,7 +5,7 @@ using Anomaly.Client.Shared.Tgui;
 
 namespace Anomaly.Client.Hud.Tgui;
 
-// Gaps S3 (D298): PaperSheet's page (UiKind.PaperPage): the paper's HTML as the chat draws it (with its pictures, TguiRender.AppendHtml), as tall as its text, on the paper's colour,
+// Gaps S3 (D298): PaperSheet's page (UiKind.PaperPage): the paper's HTML laid out as a page (with its pictures and tables, HtmlView), as tall as its text, on the paper's colour,
 // tg's stamps over it at their places and turns, and tg's PaperSheetStamper: the held stamp follows the mouse half-transparent (Shift
 // turns it toward the mouse, Stamper.tsx findStampPosition) and a left click stamps there.
 
@@ -15,25 +15,15 @@ public partial class TguiPaperPage : Control
     private const float Padding = 10; // tg: Preview.tsx:532 the page's p="10px"
 
     public UiNode Node;
-    private RichTextLabel _text;
+    private Control _text;
     private Control _ghost;
     private double _x, _y, _rotation;
 
     public static Control Build(UiNode node, TguiRenderEnv env)
     {
         var page = new TguiPaperPage { Node = node, MouseFilter = node.Ghost != null ? MouseFilterEnum.Stop : MouseFilterEnum.Pass, ClipContents = true };
-        page._text = new RichTextLabel
-        {
-            BbcodeEnabled = false,
-            FitContent = true,
-            ScrollActive = false,
-            SelectionEnabled = node.Ghost == null,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            MouseFilter = node.Ghost != null ? MouseFilterEnum.Ignore : MouseFilterEnum.Pass,
-        };
-        ChatText.Style(page._text, 13);
-        page._text.AddThemeColorOverride("default_color", Colors.Black);
-        TguiRender.AppendHtml(page._text, node.TextValue, env); // the text and its pictures (the command report's logo)
+        // the text, its pictures (the command report's logo) and its tables, black on the paper
+        page._text = HtmlView.Build(node.TextValue, env, Colors.Black, null, node.Ghost == null, node.Ghost != null ? MouseFilterEnum.Ignore : MouseFilterEnum.Pass);
         page.AddChild(page._text);
         page._text.MinimumSizeChanged += page.UpdateMinimumSize;
         foreach (UiNode child in node.Children)

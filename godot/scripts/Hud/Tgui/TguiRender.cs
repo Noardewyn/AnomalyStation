@@ -1267,34 +1267,47 @@ public static class TguiRender
             });
             return centre;
         }
-        var text = new RichTextLabel
+        // unstyled text takes the window's text colour (or the node's), not the chat's light blue
+        Color baseColor = node.Color == null ? TguiTheme.Text : TguiTheme.Named(node.Color) ?? TguiTheme.Hex(node.Color);
+        HtmlView view = HtmlView.Build(node.TextValue, env, baseColor, meta => node.OnInput?.Invoke(meta), true);
+        view.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
+        if (!node.Fill)
+            return view; // a piece of a window (a story, a message) is as tall as its text, as tg's html Box
+        // a whole page (browse()) scrolls on its own
+        var scroll = new ScrollContainer
         {
-            ScrollActive = true,
-            SelectionEnabled = true,
-            BbcodeEnabled = false,
+            HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled,
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
         };
-        ChatText.Style(text, 13);
-        AppendHtml(text, node.TextValue, env);
-        text.MetaClicked += meta => node.OnInput?.Invoke(meta.AsString());
-        return text;
+        scroll.AddChild(view);
+        return scroll;
     }
 
     /// <summary>
     /// DV685: a page's HTML with its pictures (tg's photo window, the command report's logo on a paper) between its text pieces, each text
-    /// piece drawn as tg's chat lines and each picture centred at its size (in pixels, or in percent of the page's width).
+    /// piece laid out as a browser lays it out (ChatText.AppendBlocks) and each picture centred at its size (in pixels, or in percent of
+    /// the page's width); the content's narrowest and widest widths (a table cell's sizes).
     /// </summary>
-    public static void AppendHtml(RichTextLabel text, string html, TguiRenderEnv env)
+    public static (float Min, float Max) AppendHtml(RichTextLabel text, string html, TguiRenderEnv env, Color? baseColor = null)
     {
+        const float IndentPx = 16; // a RichTextLabel indent level
+        uint chatBase = ChatStyles.Base.Rgba, pageBase = baseColor?.ToRgba32() ?? chatBase;
+        float min = 0, max = 0;
         foreach (HtmlPiece piece in HtmlImages.Split(html ?? ""))
         {
             if (piece.Source == null)
             {
                 var links = new List<ChatLink>();
                 var spans = new List<ChatSpan>();
-                string plain = HtmlText.ToPlain(piece.Html, links, spans);
-                ChatText.Append(text, plain, spans, links, 13);
+                var blocks = new List<HtmlBlock>();
+                string plain = HtmlText.ToPage(piece.Html, links, spans, blocks);
+                if (pageBase != chatBase)
+                    spans = spans.Select(s => s.Style.Rgba == chatBase ? s with { Style = s.Style with { Rgba = pageBase } } : s).ToList();
+                ChatText.AppendBlocks(text, plain, spans, links, blocks, 13, ChatText.ToColor(pageBase) with { A = 0.5f });
+                (float pieceMin, float pieceMax) = ChatText.Measure(plain, spans, 13);
+                float indent = blocks.Count > 0 ? blocks.Max(b => b.Indent) * IndentPx : 0;
+                (min, max) = (Math.Max(min, pieceMin + indent), Math.Max(max, pieceMax + indent));
             }
             else if (env.Icon?.Invoke(piece.Source, "") is Texture2D picture)
             {
@@ -1304,8 +1317,11 @@ public static class TguiRender
                 else
                     text.AddImage(picture, piece.Width, piece.Height);
                 text.Pop();
+                float width = piece.WidthPercent > 0 ? 0 : piece.Width > 0 ? piece.Width : picture.GetWidth();
+                (min, max) = (Math.Max(min, width), Math.Max(max, width));
             }
         }
+        return (min, max);
     }
 
     private static Control TextArea(UiNode node, TguiRenderEnv env)

@@ -38,7 +38,7 @@ public static class MessageMonitor
         return new UiNode(UiKind.Section) { Fill = true, Scrollable = true, Title = "Stored Messages", Buttons = Home(c) }.With(new UiNode(UiKind.Table).With(
             new[] { Header("Delete", "Sender", "Recipient", "Message") }.Concat(messages.Select(message => new UiNode(UiKind.TableRow) { Key = "message:" + message.Str("ref"), Candystripe = true }.With(
                 new UiNode(UiKind.TableCell).With(new UiNode(UiKind.Button) { Key = "delete", Icon = "trash", Color = "red", OnClick = () => c.Act("delete_message", ("ref", message.Str("ref"))) }),
-                Cell(message.Str("sender")), Cell(message.Str("recipient")), Cell(TguiFormat.DecodeHtmlEntities(message.Str("message"))))))));
+                Cell(message.Str("sender")), Cell(message.Str("recipient")), Cell(HtmlText.ToPlain(message.Str("message"))))))));
     }
 
     // tg: MessageMonitor.tsx:147

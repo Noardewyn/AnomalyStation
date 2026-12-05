@@ -8,7 +8,7 @@ namespace Anomaly.Client.Shared;
 
 /// <summary>The look of a run of chat text: its colour (<c>0xRRGGBBAA</c>), bold, italic, its font scale, its background (0: none) and the
 /// colour of the announcement box (<c>chat_alert_*</c>) it is in, if any.</summary>
-public readonly record struct ChatStyle(uint Rgba, bool Bold, bool Italic, float Scale = 1f, uint Bg = 0, string Alert = null);
+public readonly record struct ChatStyle(uint Rgba, bool Bold, bool Italic, float Scale = 1f, uint Bg = 0, string Alert = null, bool Underline = false, bool Strike = false, bool Mono = false);
 
 /// <summary>tg's dark chat style sheet: the classes of its spans (<c>notice</c>, <c>warning</c>, <c>radio</c>, ...) as text styles.</summary>
 public static class ChatStyles

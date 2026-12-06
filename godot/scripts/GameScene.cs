@@ -88,9 +88,11 @@ public partial class GameScene : Node3D
     // DV68: a ghost's orbit (and a noclip one) passes through walls as the ghost does; any other stays inside the own mob's room.
     private bool OrbitCollides => !_wasGhost && _session?.Prediction.Params.NoClip != true;
 
-    // The dev switch farcam (SightFlags.FarCamera): the camera rises over the walls and ceilings, the levels above not drawn, as it did before
-    // it was kept inside the room.
+    // The dev switch farcam (SightFlags.FarCamera): the camera rises over the walls and ceilings, as it did before it was kept inside the room,
+    // every level of the own stack drawn, and it backs off FarCameraReach times as far as the options' farthest.
     private bool OrbitFar => _feed?.Replica != null && (_feed.Replica.OwnVision.Sight & SightFlags.FarCamera) != 0;
+
+    private const float FarCameraReach = 10f;
 
     private bool OrbitInRoom => OrbitCollides && !OrbitFar;
 
@@ -812,9 +814,9 @@ public partial class GameScene : Node3D
             _fov.Update(_feed.Replica.IsOpaque, pose.X, pose.Y, pose.Z);
         _fovShadow.Apply(_fovOn ? _fov : null, 1f);
         // in a ghost's third person the levels above the own one are not drawn, so they do not cover it (its ceilings are already off); a camera
-        // that stays inside the room draws them all, a tall room's upper level too
+        // that stays inside the room draws them all, a tall room's upper level too, and so does the far camera
         // (the map editor: the levels above the edited one, unless it shows them, and the levels that are no part of its stack)
-        _hideAbove = EditorOn ? EditorHideAbove : _rig.Mode == CameraMode.Orbit && hasOwn && !cameraEye && !(OrbitInRoom && !ghost) ? (int)pose.Z : 0;
+        _hideAbove = EditorOn ? EditorHideAbove : _rig.Mode == CameraMode.Orbit && hasOwn && !cameraEye && !OrbitFar && !(OrbitInRoom && !ghost) ? (int)pose.Z : 0;
         _map.SetSight(_fovOn ? _fov : null, EditorOn ? _editorLevel : hasOwn ? pose.Z : 0, _hideAbove);
         if (_light != null)
             _light.LevelsAboveHidden = _hideAbove != 0;
@@ -843,9 +845,9 @@ public partial class GameScene : Node3D
         _rig.FovDegrees = ScopeZoom.FovDegrees(_options.FovDegrees, _scopeZoom);
         _rig.MouseSensitivity = _options.MouseSensitivity / _scopeZoom;
         _rig.OrbitOffset = new Vector3(_options.OrbitOffset.X, _options.OrbitOffset.Y, _options.OrbitOffset.Z);
-        (_rig.OrbitMinDistance, _rig.OrbitMaxDistance) = (_options.OrbitMinDistance, _options.OrbitMaxDistance);
+        (_rig.OrbitMinDistance, _rig.OrbitMaxDistance) = (_options.OrbitMinDistance, _options.OrbitMaxDistance * (OrbitFar ? FarCameraReach : 1f));
         // D361: and every zoom (a scope, binoculars, farsight) draws the dark distance fog back by as much, easing with it
-        float fogReach = ScopeZoom.Reach(_scopeZoom);
+        float fogReach = ScopeZoom.Reach(_scopeZoom) * (OrbitFar && _rig.Mode == CameraMode.Orbit ? FarCameraReach : 1f); // (the far camera's, as far back as it goes)
         if (fogReach != _fogReach && !EditorOn)
         {
             Render.LookLayer.ApplyFogReach(Quality.Environment, _options, fogReach);

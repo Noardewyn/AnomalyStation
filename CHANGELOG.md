@@ -14,7 +14,7 @@ client's top-right corner, in its window title and in the first line of the serv
 - A new playable species, the Dwarf: short and broad, tough against blows and poison, quick with tools, slower on foot.
 - The blob now fills its tiles to the ceiling with murky, see-through jelly in its strain's colour: you can't walk or shoot through it.
 - Floor spills mix and change phase. Scoop powders, watch cleanbots scrub spills, and detect chlorine and fluorine with an analyzer.
-- Dev Player tab: a per-player Far camera switch lets the third-person view rise over the walls and ceilings again.
+- Dev Player tab: a per-player Far camera switch lets the third-person view rise over the walls, back off ten times as far and see every level.
 - Dev Player tab: the player list names each player's character, and the switches wrap to the panel's width.
 - Lavaland's geysers bubble in the caves: the plumbing pump draws their chemicals, and a mining scanner discovers them for points.
 - Space around the station is no longer empty: seven levels of space ruins and an empty one, and drifting off an edge carries you to the next.

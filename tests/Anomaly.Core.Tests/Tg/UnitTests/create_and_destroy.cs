@@ -199,8 +199,8 @@ public sealed class datum_unit_test_create_and_destroy : TgUnitTest
         uncreatables.Add(typeof(obj_effect_meteor_dark_matteor));
         // ADAPTED: the infected assistants' corpses dress in the assistant's outfit, whose ID trim reads SSid_access (outfit.dm:213), which the
         // harness world does not initialize (tg's runs with every subsystem; the other job corpses are generated-only and skipped). Gaps E3; the bitrunner's and the cyber police's corpses (the
-        // bitrunning domains) dress in outfits with an ID trim too
-        foreach (Type t in new[] { typeof(obj_effect_mob_spawn_corpse_human_assistant_beesease_infection), typeof(obj_effect_mob_spawn_corpse_human_assistant_brainrot_infection), typeof(obj_effect_mob_spawn_corpse_human_assistant_spanishflu_infection), typeof(obj_effect_mob_spawn_corpse_human_bitrunner), typeof(obj_effect_mob_spawn_corpse_human_cyber_police) })
+        // bitrunning domains) and CentCom's intern dress in outfits with an ID trim too
+        foreach (Type t in new[] { typeof(obj_effect_mob_spawn_corpse_human_assistant_beesease_infection), typeof(obj_effect_mob_spawn_corpse_human_assistant_brainrot_infection), typeof(obj_effect_mob_spawn_corpse_human_assistant_spanishflu_infection), typeof(obj_effect_mob_spawn_corpse_human_bitrunner), typeof(obj_effect_mob_spawn_corpse_human_cyber_police), typeof(obj_effect_mob_spawn_corpse_human_intern) })
             uncreatables.Add(t);
         uncreatables.Add(typeof(obj_item_storage_box_syndie_kit_induction_kit_clown)); // tg's own stack trace, see VarBlockLeaves
         // ADAPTED: the second syndi-kit picks its kit at random (uplink_kits.dm:186, pick_weight): its bees kit holds the beesease bottle,

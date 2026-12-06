@@ -151,7 +151,9 @@ public static class TgStrings
         // the ecto sniffer's paranormal activity levels (machinery/ecto_sniffer.dm:36, world.file2list)
         "strings/spook_levels.txt",
         // the voice gizmos' words (research/gizmo/gizmo_voice.dm:2, GLOBAL_LIST_INIT through world.file2list)
-        "strings/gizmo_words.txt"
+        "strings/gizmo_words.txt",
+        // the title screen turf's splashes (turfs/closed/indestructible.dm:97, through strings(): SPLASH_FILE)
+        "strings/splashes.json"
     ).AddRange(GeneticsFiles).AddRange(CardFiles).AddRange(AdventureFiles);
 
 

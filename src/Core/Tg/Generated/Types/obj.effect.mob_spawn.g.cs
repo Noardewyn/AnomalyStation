@@ -2824,9 +2824,9 @@ public partial class obj_effect_mob_spawn_corpse_human_commander : obj_effect_mo
     }
 }
 
-// tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:53
-[DmPath("/obj/effect/mob_spawn/corpse/human/intern"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_mob_spawn_corpse_human_intern : obj_effect_mob_spawn_corpse_human
+// tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:53 (the var block of a hand-written class)
+[DmPath("/obj/effect/mob_spawn/corpse/human/intern")]
+public partial class obj_effect_mob_spawn_corpse_human_intern
 {
     // tg: code/modules/mob_spawn/corpses/nanotrasen_corpses.dm:53
     public obj_effect_mob_spawn_corpse_human_intern()

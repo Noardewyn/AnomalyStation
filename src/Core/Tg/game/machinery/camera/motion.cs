@@ -9,8 +9,8 @@ using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
 
-// Silicons SI4 (D326): the motion-sensitive cameras, but the thunderdome's (CentCom's arena: its entertainment telescreens' notify is
-// not ported).
+// Silicons SI4 (D326): the motion-sensitive cameras and the thunderdome camera that makes the entertainment telescreens show
+// the arena fight.
 
 // tg: code/game/machinery/camera/motion.dm:1
 public partial class obj_machinery_camera : obj_machinery
@@ -114,6 +114,57 @@ public partial class obj_machinery_camera : obj_machinery
         {
             if (isliving(proximity_check_mob))
                 new_target(proximity_check_mob as mob);
+        }
+        return null;
+    }
+}
+
+// tg: code/game/machinery/camera/motion.dm:65
+public partial class obj_machinery_camera_motion_thunderdome : obj_machinery_camera_motion
+{
+    // tg: code/game/machinery/camera/motion.dm:70
+    public override object Initialize(object mapload = null, params object[] __extra)
+    {
+        object dot = base.Initialize(mapload, __extra);
+        Waiting.NoSleep(proximity_monitor.set_range(7));
+        return dot;
+    }
+
+    // tg: code/game/machinery/camera/motion.dm:74
+    public override async DmTask<object> HasProximity(atom_movable proximity_check_mob = null)
+    {
+        if (!isliving(proximity_check_mob) || get_area(proximity_check_mob) != get_area(this))
+            return null;
+        Dm.combine(ref localMotionTargets, WEAKREF(proximity_check_mob));
+        if (!Dm.truthy(detectTime))
+        {
+            foreach (obj_machinery_computer_security_telescreen_entertainment TV in Dm.each<obj_machinery_computer_security_telescreen_entertainment>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_computer_security_telescreen_entertainment)) as DmList))
+                await TV.notify(TRUE, null);
+        }
+        detectTime = world.time + 30 * SECONDS;
+        return null;
+    }
+
+    // tg: code/game/machinery/camera/motion.dm:83
+    public override object process(object seconds_per_tick = null, params object[] __extra)
+    {
+        if (!Dm.truthy(detectTime))
+            return null;
+
+        foreach (datum_weakref targetref in Dm.each<datum_weakref>(localMotionTargets.Copy()))
+        {
+            mob target = targetref.resolve() as mob;
+            if (QDELETED(target) || Dm.eq(target.stat, DEAD) || get_dist(this, target) > 7 || get_area(this) != get_area(target))
+                Dm.remove(ref localMotionTargets, targetref);
+        }
+
+        if (Dm.truthy(length(localMotionTargets)))
+            detectTime = world.time + 30 * SECONDS;
+        else if (world.time > detectTime)
+        {
+            detectTime = 0;
+            foreach (obj_machinery_computer_security_telescreen_entertainment TV in Dm.each<obj_machinery_computer_security_telescreen_entertainment>(SSmachines.get_machines_by_type_and_subtypes(typeof(obj_machinery_computer_security_telescreen_entertainment)) as DmList))
+                Waiting.NoSleep(TV.notify(FALSE, null));
         }
         return null;
     }

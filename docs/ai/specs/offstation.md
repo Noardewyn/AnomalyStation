@@ -150,3 +150,14 @@ built in a shuttle area gets the shuttle skipover (the two calls `_open.cs` had 
 shuttle bookkeeping kept by turf to the new turf, since a replaced turf is a new object in the port. Tests:
 `Offstation/CustomShuttleTests` (15), `Client/Tgui/ShuttleBlueprintsWindowTests` (3).
 
+**OS6: CentCom's inert types (2026-12-06).** `datums/ert.dm` (the 15 ERT teams) and `outfits/ert.dm` (the ERT, official, intern,
+death commando and other CentCom outfits) are whole; the admins' Summon ERT verb stays AD6's. Live with them: the ERT spawn,
+prisonwarp, thunderdome and new player landmarks, the wizard's start and the 44 navigate destinations (the Navigate verb that
+reads them is not ported), the thunderdome motion camera, the fake glass, the speaking tile and the rupee, the CTF spawner
+landmark (`ctf_controller.setup_rules` left out: the CTF game controller is not ported), the intern corpse and the supply pod
+loading bays (`GLOB.supplypod_loading_bays`). The splash screen turf keeps its blank icon (no `SStitle`; the port's lobby is
+its own) and its examine picks from `strings/splashes.json`, now shipped. The speaking tile's time-waste achievement is left
+out (achievements are not ported). The intern corpse joins the bitrunner corpses in the create-and-destroy skip list (its ID
+trim reads `SSid_access`). Every type `CentCom.as3dmap` places is live but the CAS decks. Tests: `Offstation/CentcomTypesTests`
+(13).
+

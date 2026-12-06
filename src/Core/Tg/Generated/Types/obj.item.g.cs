@@ -32267,9 +32267,9 @@ public partial class obj_item_nitrium_crystal
     }
 }
 
-// tg: code/modules/awaymissions/super_secret_room.dm:118
-[DmPath("/obj/item/rupee"), DmGeneratedOnly, DmInert]
-public partial class obj_item_rupee : obj_item
+// tg: code/modules/awaymissions/super_secret_room.dm:118 (the var block of a hand-written class)
+[DmPath("/obj/item/rupee")]
+public partial class obj_item_rupee
 {
     // tg: code/modules/awaymissions/super_secret_room.dm:118
     public obj_item_rupee()

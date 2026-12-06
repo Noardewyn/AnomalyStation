@@ -332,6 +332,16 @@ public partial class datum_controller_global_vars : datum_controller
             Dm.kv(SUPPLY_PACK_RARE_DISCOUNTABLE, 1));
         Dm.append(ref gvars_datum_init_order, "pack_discount_odds");
     }
+
+    // tg: code/_globalvars/lists/cargo.dm:11  GLOBAL_LIST_EMPTY(supplypod_loading_bays)
+    public DmList supplypod_loading_bays;
+
+    // tg: code/_globalvars/lists/cargo.dm:11  (GLOBAL_MANAGED(supplypod_loading_bays, list()), __DEFINES/__globals.dm:5)
+    public virtual void InitGlobalsupplypod_loading_bays()
+    {
+        supplypod_loading_bays = Dm.list();
+        Dm.append(ref gvars_datum_init_order, "supplypod_loading_bays");
+    }
 }
 
 // tg: code/_globalvars/lists/cargo.dm:13 (global procs)

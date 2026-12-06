@@ -5704,9 +5704,9 @@ public partial class datum_closet_teleport_controller
 [DmPath("/datum/closet_teleport_controller/eigenstates")]
 public partial class datum_closet_teleport_controller_eigenstates { }
 
-// tg: code/datums/ert.dm:3
-[DmPath("/datum/ert"), DmGeneratedOnly, DmInert]
-public partial class datum_ert : datum
+// tg: code/datums/ert.dm:3 (the var block of a hand-written class)
+[DmPath("/datum/ert")]
+public partial class datum_ert
 {
     public Type team = typeof(datum_team_ert); // tg: code/datums/ert.dm:3
     public float opendoors = 1; // tg: code/datums/ert.dm:5
@@ -5734,7 +5734,7 @@ public partial class datum_ert : datum
 }
 
 // tg: code/datums/ert.dm:40
-[DmPath("/datum/ert/blue"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/blue"), DmGeneratedOnly]
 public partial class datum_ert_blue : datum_ert
 {
     // tg: code/datums/ert.dm:40
@@ -5746,7 +5746,7 @@ public partial class datum_ert_blue : datum_ert
 }
 
 // tg: code/datums/ert.dm:44
-[DmPath("/datum/ert/amber"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/amber"), DmGeneratedOnly]
 public partial class datum_ert_amber : datum_ert
 {
     // tg: code/datums/ert.dm:44
@@ -5757,7 +5757,7 @@ public partial class datum_ert_amber : datum_ert
 }
 
 // tg: code/datums/ert.dm:47
-[DmPath("/datum/ert/red"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/red"), DmGeneratedOnly]
 public partial class datum_ert_red : datum_ert
 {
     // tg: code/datums/ert.dm:47
@@ -5776,7 +5776,7 @@ public partial class datum_ert_red : datum_ert
 }
 
 // tg: code/datums/ert.dm:52
-[DmPath("/datum/ert/deathsquad"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/deathsquad"), DmGeneratedOnly]
 public partial class datum_ert_deathsquad : datum_ert
 {
     // tg: code/datums/ert.dm:53
@@ -5798,7 +5798,7 @@ public partial class datum_ert_deathsquad : datum_ert
 }
 
 // tg: code/datums/ert.dm:60
-[DmPath("/datum/ert/marine"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/marine"), DmGeneratedOnly]
 public partial class datum_ert_marine : datum_ert
 {
     // tg: code/datums/ert.dm:60
@@ -5818,9 +5818,9 @@ public partial class datum_ert_marine : datum_ert
     }
 }
 
-// tg: code/datums/ert.dm:67
-[DmPath("/datum/ert/centcom_official"), DmGeneratedOnly, DmInert]
-public partial class datum_ert_centcom_official : datum_ert
+// tg: code/datums/ert.dm:67 (the var block of a hand-written class)
+[DmPath("/datum/ert/centcom_official")]
+public partial class datum_ert_centcom_official
 {
     // tg: code/datums/ert.dm:67
     public datum_ert_centcom_official()
@@ -5844,7 +5844,7 @@ public partial class datum_ert_centcom_official : datum_ert
 }
 
 // tg: code/datums/ert.dm:81
-[DmPath("/datum/ert/inquisition"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/inquisition"), DmGeneratedOnly]
 public partial class datum_ert_inquisition : datum_ert
 {
     // tg: code/datums/ert.dm:82
@@ -5865,7 +5865,7 @@ public partial class datum_ert_inquisition : datum_ert
 }
 
 // tg: code/datums/ert.dm:88
-[DmPath("/datum/ert/janitor"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/janitor"), DmGeneratedOnly]
 public partial class datum_ert_janitor : datum_ert
 {
     // tg: code/datums/ert.dm:89
@@ -5888,7 +5888,7 @@ public partial class datum_ert_janitor : datum_ert
 }
 
 // tg: code/datums/ert.dm:97
-[DmPath("/datum/ert/intern"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/intern"), DmGeneratedOnly]
 public partial class datum_ert_intern : datum_ert
 {
     // tg: code/datums/ert.dm:98
@@ -5912,7 +5912,7 @@ public partial class datum_ert_intern : datum_ert
 }
 
 // tg: code/datums/ert.dm:107
-[DmPath("/datum/ert/intern/unarmed"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/intern/unarmed"), DmGeneratedOnly]
 public partial class datum_ert_intern_unarmed : datum_ert_intern
 {
     // tg: code/datums/ert.dm:108
@@ -5931,7 +5931,7 @@ public partial class datum_ert_intern_unarmed : datum_ert_intern
 }
 
 // tg: code/datums/ert.dm:112
-[DmPath("/datum/ert/erp"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/erp"), DmGeneratedOnly]
 public partial class datum_ert_erp : datum_ert
 {
     // tg: code/datums/ert.dm:113
@@ -5954,7 +5954,7 @@ public partial class datum_ert_erp : datum_ert
 }
 
 // tg: code/datums/ert.dm:121
-[DmPath("/datum/ert/bounty_hunters"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/bounty_hunters"), DmGeneratedOnly]
 public partial class datum_ert_bounty_hunters : datum_ert
 {
     // tg: code/datums/ert.dm:122
@@ -5979,7 +5979,7 @@ public partial class datum_ert_bounty_hunters : datum_ert
 }
 
 // tg: code/datums/ert.dm:132
-[DmPath("/datum/ert/militia"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/militia"), DmGeneratedOnly]
 public partial class datum_ert_militia : datum_ert
 {
     // tg: code/datums/ert.dm:133
@@ -6003,7 +6003,7 @@ public partial class datum_ert_militia : datum_ert
 }
 
 // tg: code/datums/ert.dm:142
-[DmPath("/datum/ert/medical"), DmGeneratedOnly, DmInert]
+[DmPath("/datum/ert/medical"), DmGeneratedOnly]
 public partial class datum_ert_medical : datum_ert
 {
     // tg: code/datums/ert.dm:142

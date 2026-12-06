@@ -594,9 +594,9 @@ public partial class obj_effect_landmark_start_depsec_science : obj_effect_landm
     }
 }
 
-// tg: code/game/objects/effects/landmarks.dm:258
-[DmPath("/obj/effect/landmark/start/wizard"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_start_wizard : obj_effect_landmark_start
+// tg: code/game/objects/effects/landmarks.dm:258 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/start/wizard")]
+public partial class obj_effect_landmark_start_wizard
 {
     // tg: code/game/objects/effects/landmarks.dm:258
     public obj_effect_landmark_start_wizard()
@@ -659,9 +659,9 @@ public partial class obj_effect_landmark_start_nukeop_elevator
     }
 }
 
-// tg: code/game/objects/effects/landmarks.dm:330
-[DmPath("/obj/effect/landmark/start/new_player"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_start_new_player : obj_effect_landmark_start
+// tg: code/game/objects/effects/landmarks.dm:330 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/start/new_player")]
+public partial class obj_effect_landmark_start_new_player
 {
     // tg: code/game/objects/effects/landmarks.dm:330
     public obj_effect_landmark_start_new_player()
@@ -811,9 +811,9 @@ public partial class obj_effect_landmark_secequipment
     }
 }
 
-// tg: code/game/objects/effects/landmarks.dm:393
-[DmPath("/obj/effect/landmark/prisonwarp"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_prisonwarp : obj_effect_landmark
+// tg: code/game/objects/effects/landmarks.dm:393 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/prisonwarp")]
+public partial class obj_effect_landmark_prisonwarp
 {
     // tg: code/game/objects/effects/landmarks.dm:393
     public obj_effect_landmark_prisonwarp()
@@ -823,9 +823,9 @@ public partial class obj_effect_landmark_prisonwarp : obj_effect_landmark
     }
 }
 
-// tg: code/game/objects/effects/landmarks.dm:402
-[DmPath("/obj/effect/landmark/ert_spawn"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_ert_spawn : obj_effect_landmark
+// tg: code/game/objects/effects/landmarks.dm:402 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/ert_spawn")]
+public partial class obj_effect_landmark_ert_spawn
 {
     // tg: code/game/objects/effects/landmarks.dm:402
     public obj_effect_landmark_ert_spawn()
@@ -875,9 +875,9 @@ public partial class obj_effect_landmark_holding_facility
 [DmPath("/obj/effect/landmark/thunderdome"), DmGeneratedOnly]
 public partial class obj_effect_landmark_thunderdome : obj_effect_landmark { }
 
-// tg: code/game/objects/effects/landmarks.dm:429
-[DmPath("/obj/effect/landmark/thunderdome/observe"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_thunderdome_observe : obj_effect_landmark_thunderdome
+// tg: code/game/objects/effects/landmarks.dm:429 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/thunderdome/observe")]
+public partial class obj_effect_landmark_thunderdome_observe
 {
     // tg: code/game/objects/effects/landmarks.dm:429
     public obj_effect_landmark_thunderdome_observe()
@@ -887,9 +887,9 @@ public partial class obj_effect_landmark_thunderdome_observe : obj_effect_landma
     }
 }
 
-// tg: code/game/objects/effects/landmarks.dm:438
-[DmPath("/obj/effect/landmark/thunderdome/one"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_thunderdome_one : obj_effect_landmark_thunderdome
+// tg: code/game/objects/effects/landmarks.dm:438 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/thunderdome/one")]
+public partial class obj_effect_landmark_thunderdome_one
 {
     // tg: code/game/objects/effects/landmarks.dm:438
     public obj_effect_landmark_thunderdome_one()
@@ -899,9 +899,9 @@ public partial class obj_effect_landmark_thunderdome_one : obj_effect_landmark_t
     }
 }
 
-// tg: code/game/objects/effects/landmarks.dm:447
-[DmPath("/obj/effect/landmark/thunderdome/two"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_thunderdome_two : obj_effect_landmark_thunderdome
+// tg: code/game/objects/effects/landmarks.dm:447 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/thunderdome/two")]
+public partial class obj_effect_landmark_thunderdome_two
 {
     // tg: code/game/objects/effects/landmarks.dm:447
     public obj_effect_landmark_thunderdome_two()
@@ -911,9 +911,9 @@ public partial class obj_effect_landmark_thunderdome_two : obj_effect_landmark_t
     }
 }
 
-// tg: code/game/objects/effects/landmarks.dm:456
-[DmPath("/obj/effect/landmark/thunderdome/admin"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_thunderdome_admin : obj_effect_landmark_thunderdome
+// tg: code/game/objects/effects/landmarks.dm:456 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/thunderdome/admin")]
+public partial class obj_effect_landmark_thunderdome_admin
 {
     // tg: code/game/objects/effects/landmarks.dm:456
     public obj_effect_landmark_thunderdome_admin()
@@ -990,9 +990,9 @@ public partial class obj_effect_landmark_flaps_install
     }
 }
 
-// tg: code/game/objects/effects/landmarks.dm:622
-[DmPath("/obj/effect/landmark/navigate_destination"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_navigate_destination : obj_effect_landmark
+// tg: code/game/objects/effects/landmarks.dm:622 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/navigate_destination")]
+public partial class obj_effect_landmark_navigate_destination
 {
     public object location; // tg: code/game/objects/effects/landmarks.dm:624
 
@@ -1005,7 +1005,7 @@ public partial class obj_effect_landmark_navigate_destination : obj_effect_landm
 }
 
 // tg: code/game/objects/effects/landmarks.dm:641
-[DmPath("/obj/effect/landmark/navigate_destination/bridge"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/bridge"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_bridge : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:641
@@ -1016,7 +1016,7 @@ public partial class obj_effect_landmark_navigate_destination_bridge : obj_effec
 }
 
 // tg: code/game/objects/effects/landmarks.dm:644
-[DmPath("/obj/effect/landmark/navigate_destination/hop"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/hop"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_hop : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:644
@@ -1027,7 +1027,7 @@ public partial class obj_effect_landmark_navigate_destination_hop : obj_effect_l
 }
 
 // tg: code/game/objects/effects/landmarks.dm:647
-[DmPath("/obj/effect/landmark/navigate_destination/vault"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/vault"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_vault : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:647
@@ -1038,7 +1038,7 @@ public partial class obj_effect_landmark_navigate_destination_vault : obj_effect
 }
 
 // tg: code/game/objects/effects/landmarks.dm:650
-[DmPath("/obj/effect/landmark/navigate_destination/teleporter"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/teleporter"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_teleporter : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:650
@@ -1049,7 +1049,7 @@ public partial class obj_effect_landmark_navigate_destination_teleporter : obj_e
 }
 
 // tg: code/game/objects/effects/landmarks.dm:653
-[DmPath("/obj/effect/landmark/navigate_destination/gateway"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/gateway"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_gateway : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:653
@@ -1060,7 +1060,7 @@ public partial class obj_effect_landmark_navigate_destination_gateway : obj_effe
 }
 
 // tg: code/game/objects/effects/landmarks.dm:656
-[DmPath("/obj/effect/landmark/navigate_destination/eva"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/eva"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_eva : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:656
@@ -1071,7 +1071,7 @@ public partial class obj_effect_landmark_navigate_destination_eva : obj_effect_l
 }
 
 // tg: code/game/objects/effects/landmarks.dm:659
-[DmPath("/obj/effect/landmark/navigate_destination/aiupload"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/aiupload"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_aiupload : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:659
@@ -1082,7 +1082,7 @@ public partial class obj_effect_landmark_navigate_destination_aiupload : obj_eff
 }
 
 // tg: code/game/objects/effects/landmarks.dm:662
-[DmPath("/obj/effect/landmark/navigate_destination/minisat_access_ai"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/minisat_access_ai"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_minisat_access_ai : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:662
@@ -1093,7 +1093,7 @@ public partial class obj_effect_landmark_navigate_destination_minisat_access_ai 
 }
 
 // tg: code/game/objects/effects/landmarks.dm:665
-[DmPath("/obj/effect/landmark/navigate_destination/minisat_access_tcomms"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/minisat_access_tcomms"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_minisat_access_tcomms : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:665
@@ -1104,7 +1104,7 @@ public partial class obj_effect_landmark_navigate_destination_minisat_access_tco
 }
 
 // tg: code/game/objects/effects/landmarks.dm:668
-[DmPath("/obj/effect/landmark/navigate_destination/minisat_access_tcomms_ai"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/minisat_access_tcomms_ai"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_minisat_access_tcomms_ai : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:668
@@ -1115,7 +1115,7 @@ public partial class obj_effect_landmark_navigate_destination_minisat_access_tco
 }
 
 // tg: code/game/objects/effects/landmarks.dm:671
-[DmPath("/obj/effect/landmark/navigate_destination/tcomms"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/tcomms"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_tcomms : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:671
@@ -1126,7 +1126,7 @@ public partial class obj_effect_landmark_navigate_destination_tcomms : obj_effec
 }
 
 // tg: code/game/objects/effects/landmarks.dm:675
-[DmPath("/obj/effect/landmark/navigate_destination/sec"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/sec"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_sec : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:675
@@ -1137,7 +1137,7 @@ public partial class obj_effect_landmark_navigate_destination_sec : obj_effect_l
 }
 
 // tg: code/game/objects/effects/landmarks.dm:678
-[DmPath("/obj/effect/landmark/navigate_destination/det"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/det"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_det : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:678
@@ -1148,7 +1148,7 @@ public partial class obj_effect_landmark_navigate_destination_det : obj_effect_l
 }
 
 // tg: code/game/objects/effects/landmarks.dm:681
-[DmPath("/obj/effect/landmark/navigate_destination/research"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/research"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_research : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:681
@@ -1159,7 +1159,7 @@ public partial class obj_effect_landmark_navigate_destination_research : obj_eff
 }
 
 // tg: code/game/objects/effects/landmarks.dm:684
-[DmPath("/obj/effect/landmark/navigate_destination/engineering"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/engineering"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_engineering : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:684
@@ -1170,7 +1170,7 @@ public partial class obj_effect_landmark_navigate_destination_engineering : obj_
 }
 
 // tg: code/game/objects/effects/landmarks.dm:687
-[DmPath("/obj/effect/landmark/navigate_destination/techstorage"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/techstorage"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_techstorage : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:687
@@ -1181,7 +1181,7 @@ public partial class obj_effect_landmark_navigate_destination_techstorage : obj_
 }
 
 // tg: code/game/objects/effects/landmarks.dm:690
-[DmPath("/obj/effect/landmark/navigate_destination/atmos"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/atmos"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_atmos : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:690
@@ -1192,7 +1192,7 @@ public partial class obj_effect_landmark_navigate_destination_atmos : obj_effect
 }
 
 // tg: code/game/objects/effects/landmarks.dm:693
-[DmPath("/obj/effect/landmark/navigate_destination/med"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/med"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_med : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:693
@@ -1203,7 +1203,7 @@ public partial class obj_effect_landmark_navigate_destination_med : obj_effect_l
 }
 
 // tg: code/game/objects/effects/landmarks.dm:696
-[DmPath("/obj/effect/landmark/navigate_destination/chemfactory"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/chemfactory"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_chemfactory : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:696
@@ -1214,7 +1214,7 @@ public partial class obj_effect_landmark_navigate_destination_chemfactory : obj_
 }
 
 // tg: code/game/objects/effects/landmarks.dm:699
-[DmPath("/obj/effect/landmark/navigate_destination/cargo"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/cargo"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_cargo : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:699
@@ -1225,7 +1225,7 @@ public partial class obj_effect_landmark_navigate_destination_cargo : obj_effect
 }
 
 // tg: code/game/objects/effects/landmarks.dm:703
-[DmPath("/obj/effect/landmark/navigate_destination/bar"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/bar"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_bar : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:703
@@ -1236,7 +1236,7 @@ public partial class obj_effect_landmark_navigate_destination_bar : obj_effect_l
 }
 
 // tg: code/game/objects/effects/landmarks.dm:706
-[DmPath("/obj/effect/landmark/navigate_destination/dorms"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/dorms"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_dorms : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:706
@@ -1247,7 +1247,7 @@ public partial class obj_effect_landmark_navigate_destination_dorms : obj_effect
 }
 
 // tg: code/game/objects/effects/landmarks.dm:709
-[DmPath("/obj/effect/landmark/navigate_destination/court"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/court"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_court : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:709
@@ -1258,7 +1258,7 @@ public partial class obj_effect_landmark_navigate_destination_court : obj_effect
 }
 
 // tg: code/game/objects/effects/landmarks.dm:712
-[DmPath("/obj/effect/landmark/navigate_destination/tools"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/tools"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_tools : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:712
@@ -1269,7 +1269,7 @@ public partial class obj_effect_landmark_navigate_destination_tools : obj_effect
 }
 
 // tg: code/game/objects/effects/landmarks.dm:715
-[DmPath("/obj/effect/landmark/navigate_destination/library"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/library"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_library : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:715
@@ -1280,7 +1280,7 @@ public partial class obj_effect_landmark_navigate_destination_library : obj_effe
 }
 
 // tg: code/game/objects/effects/landmarks.dm:718
-[DmPath("/obj/effect/landmark/navigate_destination/chapel"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/chapel"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_chapel : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:718
@@ -1291,7 +1291,7 @@ public partial class obj_effect_landmark_navigate_destination_chapel : obj_effec
 }
 
 // tg: code/game/objects/effects/landmarks.dm:721
-[DmPath("/obj/effect/landmark/navigate_destination/minisat_access_chapel_library"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/minisat_access_chapel_library"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_minisat_access_chapel_library : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:721
@@ -1302,7 +1302,7 @@ public partial class obj_effect_landmark_navigate_destination_minisat_access_cha
 }
 
 // tg: code/game/objects/effects/landmarks.dm:725
-[DmPath("/obj/effect/landmark/navigate_destination/kitchen"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/kitchen"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_kitchen : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:725
@@ -1313,7 +1313,7 @@ public partial class obj_effect_landmark_navigate_destination_kitchen : obj_effe
 }
 
 // tg: code/game/objects/effects/landmarks.dm:728
-[DmPath("/obj/effect/landmark/navigate_destination/hydro"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/hydro"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_hydro : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:728
@@ -1324,7 +1324,7 @@ public partial class obj_effect_landmark_navigate_destination_hydro : obj_effect
 }
 
 // tg: code/game/objects/effects/landmarks.dm:731
-[DmPath("/obj/effect/landmark/navigate_destination/janitor"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/janitor"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_janitor : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:731
@@ -1335,7 +1335,7 @@ public partial class obj_effect_landmark_navigate_destination_janitor : obj_effe
 }
 
 // tg: code/game/objects/effects/landmarks.dm:734
-[DmPath("/obj/effect/landmark/navigate_destination/lawyer"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/lawyer"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_lawyer : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:734
@@ -1346,7 +1346,7 @@ public partial class obj_effect_landmark_navigate_destination_lawyer : obj_effec
 }
 
 // tg: code/game/objects/effects/landmarks.dm:738
-[DmPath("/obj/effect/landmark/navigate_destination/dockarrival"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/dockarrival"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_dockarrival : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:738
@@ -1357,7 +1357,7 @@ public partial class obj_effect_landmark_navigate_destination_dockarrival : obj_
 }
 
 // tg: code/game/objects/effects/landmarks.dm:741
-[DmPath("/obj/effect/landmark/navigate_destination/dockesc"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/dockesc"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_dockesc : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:741
@@ -1368,7 +1368,7 @@ public partial class obj_effect_landmark_navigate_destination_dockesc : obj_effe
 }
 
 // tg: code/game/objects/effects/landmarks.dm:744
-[DmPath("/obj/effect/landmark/navigate_destination/dockescpod"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/dockescpod"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_dockescpod : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:744
@@ -1379,7 +1379,7 @@ public partial class obj_effect_landmark_navigate_destination_dockescpod : obj_e
 }
 
 // tg: code/game/objects/effects/landmarks.dm:747
-[DmPath("/obj/effect/landmark/navigate_destination/dockescpod1"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/dockescpod1"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_dockescpod1 : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:747
@@ -1390,7 +1390,7 @@ public partial class obj_effect_landmark_navigate_destination_dockescpod1 : obj_
 }
 
 // tg: code/game/objects/effects/landmarks.dm:750
-[DmPath("/obj/effect/landmark/navigate_destination/dockescpod2"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/dockescpod2"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_dockescpod2 : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:750
@@ -1401,7 +1401,7 @@ public partial class obj_effect_landmark_navigate_destination_dockescpod2 : obj_
 }
 
 // tg: code/game/objects/effects/landmarks.dm:753
-[DmPath("/obj/effect/landmark/navigate_destination/dockescpod3"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/dockescpod3"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_dockescpod3 : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:753
@@ -1412,7 +1412,7 @@ public partial class obj_effect_landmark_navigate_destination_dockescpod3 : obj_
 }
 
 // tg: code/game/objects/effects/landmarks.dm:756
-[DmPath("/obj/effect/landmark/navigate_destination/dockescpod4"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/dockescpod4"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_dockescpod4 : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:756
@@ -1423,7 +1423,7 @@ public partial class obj_effect_landmark_navigate_destination_dockescpod4 : obj_
 }
 
 // tg: code/game/objects/effects/landmarks.dm:759
-[DmPath("/obj/effect/landmark/navigate_destination/dockaux"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/dockaux"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_dockaux : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:759
@@ -1434,7 +1434,7 @@ public partial class obj_effect_landmark_navigate_destination_dockaux : obj_effe
 }
 
 // tg: code/game/objects/effects/landmarks.dm:763
-[DmPath("/obj/effect/landmark/navigate_destination/incinerator"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/incinerator"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_incinerator : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:763
@@ -1445,7 +1445,7 @@ public partial class obj_effect_landmark_navigate_destination_incinerator : obj_
 }
 
 // tg: code/game/objects/effects/landmarks.dm:766
-[DmPath("/obj/effect/landmark/navigate_destination/disposals"), DmGeneratedOnly, DmInert]
+[DmPath("/obj/effect/landmark/navigate_destination/disposals"), DmGeneratedOnly]
 public partial class obj_effect_landmark_navigate_destination_disposals : obj_effect_landmark_navigate_destination
 {
     // tg: code/game/objects/effects/landmarks.dm:766
@@ -2468,9 +2468,9 @@ public partial class obj_effect_landmark_bitrunning_mob_segment
     }
 }
 
-// tg: code/modules/capture_the_flag/ctf_map_loading.dm:4
-[DmPath("/obj/effect/landmark/ctf"), DmGeneratedOnly, DmInert]
-public partial class obj_effect_landmark_ctf : obj_effect_landmark
+// tg: code/modules/capture_the_flag/ctf_map_loading.dm:4 (the var block of a hand-written class)
+[DmPath("/obj/effect/landmark/ctf")]
+public partial class obj_effect_landmark_ctf
 {
     public string game_id = "centcom"; // tg: code/modules/capture_the_flag/ctf_map_loading.dm:5
     public DmList map_bounds; // tg: code/modules/capture_the_flag/ctf_map_loading.dm:6

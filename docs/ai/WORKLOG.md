@@ -35,8 +35,12 @@ None. The owner confirmed all ten at C0 (D95, 2026-10-07; `docs/ai/C0-report.md`
   shuttle or area by its name, so two "Unnamed Shuttle"s were one (names that repeat now get a number); also DV938, signal
   handler marks, I18n on the christening, a shared static in the window tests. Open: `remove_turf` tracks a turf it does not
   listen to, so a second change of it before it rejoins a frame leaves a stale key (tg does the same; rare).
-- **Next**: OS6 (CentCom), then one quick run over OS5 and OS6, the batch's Meta suites and the visual check. Heretic and cult
-  pieces stay out (antagonists not ported).
+- **OS6** (same day): CentCom's inert types (results in `offstation.md`). The opus review found the speaking tile searching
+  around itself instead of `usr` (`orange(7)`) and an always-null `SStitle` accessor declared in a turf file (now `__gap`
+  locals, rules 2.5): fixed. The quick run over OS5 and OS6 found only sweeps creating types tg crashes on by design (the
+  baseturf skipovers, the loading bay base area) and an inert-area test whose root went live: fixed, the touched tests pass.
+- **Next**: the batch's Meta suites one at a time, then the visual check in game. Heretic and cult pieces stay out
+  (antagonists not ported).
 
 ## 2026-12-05 — D367: the off-station campaign, OS2 (the whiteship and its kin)
 

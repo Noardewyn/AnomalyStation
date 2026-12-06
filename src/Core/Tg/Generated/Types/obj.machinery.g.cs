@@ -6395,9 +6395,9 @@ public partial class obj_machinery_camera_motion_directional_west : obj_machiner
     }
 }
 
-// tg: code/game/machinery/camera/motion.dm:65
-[DmPath("/obj/machinery/camera/motion/thunderdome"), DmGeneratedOnly, DmInert]
-public partial class obj_machinery_camera_motion_thunderdome : obj_machinery_camera_motion
+// tg: code/game/machinery/camera/motion.dm:65 (the var block of a hand-written class)
+[DmPath("/obj/machinery/camera/motion/thunderdome")]
+public partial class obj_machinery_camera_motion_thunderdome
 {
     // tg: code/game/machinery/camera/motion.dm:65
     public obj_machinery_camera_motion_thunderdome()

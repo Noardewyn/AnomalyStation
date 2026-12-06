@@ -14880,9 +14880,9 @@ public partial class obj_structure_signpost_void
     }
 }
 
-// tg: code/modules/awaymissions/super_secret_room.dm:2
-[DmPath("/obj/structure/speaking_tile"), DmGeneratedOnly, DmInert]
-public partial class obj_structure_speaking_tile : obj_structure
+// tg: code/modules/awaymissions/super_secret_room.dm:2 (the var block of a hand-written class)
+[DmPath("/obj/structure/speaking_tile")]
+public partial class obj_structure_speaking_tile
 {
     public float speaking = 0; // tg: code/modules/awaymissions/super_secret_room.dm:10
     public float times_spoken_to = 0; // tg: code/modules/awaymissions/super_secret_room.dm:11

@@ -103,6 +103,8 @@ public partial class datum_preference_choiced_facial_hairstyle : datum_preferenc
         object gender = preferences.read_preference(typeof(datum_preference_choiced_gender));
         object species_type = preferences.read_preference(typeof(datum_preference_choiced_species));
         datum_species species_real = GLOB.species_prototypes[species_type] as datum_species;
+        if (species_real is datum_species_dwarf) // DEVIATION(DV931): every dwarf's new or random character wears tg's dwarf beard
+            return datum_species_dwarf.Beard;
         if (!Dm.truthy(gender) || species_real == null || !Dm.truthy(species_real.sexes))
             return base.create_informed_default_value(preferences);
 

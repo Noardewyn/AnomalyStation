@@ -162,6 +162,7 @@ public partial class datum_mutation_dwarfism : datum_mutation
         if (!Dm.truthy(dot))
             return dot;
         ADD_TRAIT(owner, TRAIT_DWARF, GENETIC_MUTATION);
+        await owner.update_mob_height(); // DEVIATION(DV931): a dwarf already has TRAIT_DWARF (no trait signal), and goes shorter still
         owner.visible_message(span_danger(I18n.T("[] suddenly shrinks!", owner)), span_notice(I18n.T("Everything around you seems to grow..")));
         return dot;
     }
@@ -172,6 +173,7 @@ public partial class datum_mutation_dwarfism : datum_mutation
         if (Dm.truthy(await base.on_losing(owner)))
             return null;
         REMOVE_TRAIT(owner, TRAIT_DWARF, GENETIC_MUTATION);
+        await owner.update_mob_height(); // DEVIATION(DV931): a dwarf keeps TRAIT_DWARF from his species (no trait signal): back to dwarf height
         owner.visible_message(span_danger(I18n.T("[] suddenly grows!", owner)), span_notice(I18n.T("Everything around you seems to shrink..")));
         return null;
     }

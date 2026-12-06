@@ -5,6 +5,7 @@ using Anomaly.Core.Kernel;
 using static Anomaly.Core.DmShim.Dm;
 using static Anomaly.Core.Tg.Builtins;
 using static Anomaly.Core.Tg.Defines;
+using static Anomaly.Core.Tg.DwarfDefines;
 using static Anomaly.Core.Tg.GlobalProcs;
 
 namespace Anomaly.Core.Tg;
@@ -1391,6 +1392,8 @@ public partial class obj_item : obj
         }
 
         delay = Dm.mul(delay, Dm.mul(toolspeed, skill_modifier));
+        if (user != null) // DEVIATION(DV931): the port's tool-speed physiology key (the dwarf's 1/1.15); tg has none
+            delay = Dm.mul(delay, GET_PHYSIOLOGY(user, PHYS_COEFF_TOOL_SPEED));
 
 
         // Play tool sound at the beginning of tool usage.

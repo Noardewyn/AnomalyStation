@@ -319,7 +319,7 @@ The six were rerun filtered and pass.
 
 ## 10. Gaps SP1: the roundstart species, part 1 (2026-11-19, D338; no protocol version change)
 
-**Selectable.** The server's config writes tg's `ROUNDSTART_RACES` for the ported species, the human, the felinid and the lizard (DV543);
+**Selectable.** The server's config writes tg's `ROUNDSTART_RACES` for the ported species, the human, the felinid and the lizard (DV543), and after them the port's own roundstart species (`ServerHost.PortRoundstartRaces`: the dwarf, DV931);
 `get_selectable_species` and the species preference read it. The species preference's constant data (tg's `species.dm`
 `compile_constant_data`: name, description, lore, perks, diet, the enabled features) and the species middleware's spritesheet (each
 species' dummy in the consistent assistant's clothes, flattened, scaled to 64 px and cropped as tg's) go with the window's static data

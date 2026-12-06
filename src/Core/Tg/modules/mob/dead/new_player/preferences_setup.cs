@@ -113,8 +113,10 @@ public partial class datum_preferences : datum
 
         // Apply visual quirks: if(SSquirks?.initialized), the quirks are not translated (SSquirks): none to apply
 
-        // Height is applied universally once to save on filters: mannequin.apply_height(mannequin, ENTIRE_BODY); the port's apply_height
-        // takes an image, and a mannequin is of medium height (apply_height returns at once for it)
+        // Height is applied universally once to save on filters
+        // mannequin.apply_height(mannequin, ENTIRE_BODY): the port's apply_height takes an image; this is its ENTIRE_BODY branch on the mob.
+        // It also clears a former height's filters from the reused mannequin (a dwarf's preview, then a human's: DV931).
+        mannequin.apply_height_filter_to_self();
         return mannequin.appearance;
     }
 }

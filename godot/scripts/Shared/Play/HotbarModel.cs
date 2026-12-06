@@ -19,6 +19,12 @@ public sealed class HotbarModel
     /// <summary>A belt with a storage is worn (else the seven belt cells are empty).</summary>
     public bool BeltWorn { get; private set; }
 
+    /// <summary>
+    /// Version 106 (protocol.md section 110): the server runs the slot keys (<see cref="Anomaly.Client.Shared.SlotKeys"/>, the bottom bar's six slots) instead of the
+    /// belt hotbar; the client's keys, bar and panels follow it. False until the server says so, as a server of version 105 ran the belt hotbar.
+    /// </summary>
+    public bool SlotKeys { get; private set; }
+
     /// <summary>The ten cells, cell 1 first.</summary>
     public IReadOnlyList<HotbarCell> Cells { get; private set; } = HotbarMessage.None.Cells;
 
@@ -45,6 +51,7 @@ public sealed class HotbarModel
     {
         message ??= HotbarMessage.None;
         Bar = message.Bar;
+        SlotKeys = message.SlotKeys;
         BeltWorn = message.BeltWorn;
         Cells = message.Cells;
         LeftHand = message.LeftHand;

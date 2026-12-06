@@ -308,10 +308,11 @@ public sealed class CarriedStorages
             return;
         CarriedStorages state = Of(user);
         bool done = false;
-        // DV693, DV696: into the worn belt the wish is the bar's cell: tg's insert takes the item as without one (tg's order in the belt is left to
-        // tg), then the bar gives it that cell (BeltHotbar.PlaceInCell); an item already in the belt only changes cell
+        // DV693, DV696: with the belt hotbar, into the worn belt the wish is the bar's cell: tg's insert takes the item as without one (tg's order in
+        // the belt is left to tg), then the bar gives it that cell (BeltHotbar.PlaceInCell); an item already in the belt only changes cell. With the
+        // slot keys the wish is a place in tg's contents, as into any storage
         int barCell = 0;
-        if (to == MoveTarget.Storage && index > 0 && user.belt is obj_item belt && belt.dm_id == storageId)
+        if (to == MoveTarget.Storage && index > 0 && user.belt is obj_item belt && belt.dm_id == storageId && InventoryKeys.BeltHotbarIn(World.Current))
             (barCell, index) = (index, 0);
         if (Claim(user, item))
         {
@@ -416,8 +417,8 @@ public sealed class CarriedStorages
                     if (carried.Item.dm_id == storageId)
                     {
                         storage = carried.Storage;
-                        // DV693, DV696: the worn belt's wish is a bar cell (1 to 7), not a place in tg's contents
-                        return carried.Place != CarriedPlace.Belt || index <= BeltHotbar.BeltCells;
+                        // DV693, DV696: with the belt hotbar the worn belt's wish is a bar cell (1 to 7), not a place in tg's contents
+                        return carried.Place != CarriedPlace.Belt || index <= BeltHotbar.BeltCells || !InventoryKeys.BeltHotbarIn(World.Current);
                     }
                 }
                 // slice 4C-1: the other container as a target asks tg's state only, as tg's window click does (screen_objects.dm:653-667: no reach)

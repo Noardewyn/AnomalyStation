@@ -7,6 +7,8 @@ namespace Anomaly.Server.Replication;
 // Version 100 also (DV693, ui-overhaul.md section 10, slice 3A; protocol.md section 99): the own human's ten hotbar cells and the names of the items
 // in its hands, read after the tick (BeltHotbar.Peek: the cells as the next command phase will keep them) and sent when they change, when a press
 // was refused, and in a join. A cell's picture is its item drawn alone, as a slot's vis_contents child (the same private row the HUD's slot uses).
+// Version 106 (protocol.md section 110): with the slot keys' mode (InventoryKeys) the message says so (SlotKeys) and carries only the held items'
+// names: no cells, no belt, no refusal, and the human has no cells (BeltHotbar is never looked at).
 
 public sealed partial class Replicator
 {
@@ -20,7 +22,7 @@ public sealed partial class Replicator
         /// <summary>The Hotbar message of the last <see cref="Update"/>, or null when nothing changed.</summary>
         public HotbarMessage PendingHotbar { get; set; }
 
-        private void UpdateHotbar(client player, long tick, bool full)
+        private void UpdateHotbar(client player, long tick, bool full, bool slotKeys)
         {
             long lookedBefore = _hotbarLookedAt;
             _hotbarLookedAt = tick;
@@ -28,8 +30,12 @@ public sealed partial class Replicator
             BeltHotbar kept = null;
             if (player?.mob is mob_living_carbon_human human && human.gc_destroyed == null)
             {
-                kept = human.dm_hotbar;
-                now = Read(human);
+                kept = slotKeys ? null : human.dm_hotbar;
+                now = slotKeys ? new HotbarMessage { Bar = true, SlotKeys = true, LeftHand = HandName(human, 1), RightHand = HandName(human, 2) } : Read(human);
+            }
+            else if (slotKeys)
+            {
+                now = new HotbarMessage { SlotKeys = true };
             }
             byte refused = 0;
             if (kept != _hotbarOf)
@@ -49,7 +55,7 @@ public sealed partial class Replicator
             _hotbarSent = now;
             PendingHotbar = refused == 0 ? now : new HotbarMessage
             {
-                Bar = now.Bar, BeltWorn = now.BeltWorn, Cells = now.Cells, LeftHand = now.LeftHand, RightHand = now.RightHand, RefusedCell = refused,
+                Bar = now.Bar, BeltWorn = now.BeltWorn, SlotKeys = now.SlotKeys, Cells = now.Cells, LeftHand = now.LeftHand, RightHand = now.RightHand, RefusedCell = refused,
             };
         }
 

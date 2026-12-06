@@ -942,8 +942,13 @@ public partial class GameScene : Node3D
         _hudLayer.InventoryOpen = InventoryShown; // DV694: the inventory overlay (the inventory key), never for cursor mode alone
         _hudLayer.SelfDrag = _selfDrag.Holding; // DV695: the hint strip reads "Yourself" while the own body is dragged
         _hudLayer.SelfDragPicture = _selfDrag.HintPicture(_feed.Replica); // with the own body's picture, as the drag mark shows it
-        _hudLayer.Hotbar = _session.Hotbar; // ui-overhaul.md section 10: the bar's cells
+        // ui-overhaul.md section 10: the server's inventory key mode (protocol 106): only its keys are live, and the HUD's bottom row follows it
+        _options.Bindings.SlotKeysLive = _session.Hotbar.SlotKeys;
+        if (!_session.Hotbar.SlotKeys)
+            _slotKeys.Cancel();
+        _hudLayer.Hotbar = _session.Hotbar; // ui-overhaul.md section 10: the belt hotbar's cells, the held items' names, the mode
         _hudLayer.Storages = _session.Storages; // slice 4B-2: the right column's panels
+        _hudLayer.SlotKeys = _slotKeys; // ui-overhaul.md section 10: the held slot key's scroll strip
         UpdateActionSlots(); // section 15: the slots follow the server's action buttons; the row draws the slotted ones
         UpdateStripView(); // slice 4D-1: the strip view's window and target
         // slice T5c: the doll's part under the free pointer, so its eyes and mouth show tg's hover pictures
@@ -1034,6 +1039,8 @@ public partial class GameScene : Node3D
                 _sayModel.Close();
             return;
         }
+        if (key.PhysicalKeycode == Key.Escape && _slotKeys.Cancel())
+            return; // ui-overhaul.md section 10: Esc cancels a held slot key's strip, nothing taken
         if (key.PhysicalKeycode == Key.Escape)
         {
             // D282, D292: a focused text field lets the keyboard go, else the top window closes, else Esc opens and closes the menu
@@ -1054,7 +1061,7 @@ public partial class GameScene : Node3D
         if (key.CtrlPressed && !_console.IsOpen && _tguiHost?.Typing != true && WindowScaleKey(key.PhysicalKeycode))
             return;
         if (!_console.IsOpen && !_optionsPanel.IsOpen && OnThingsHereKey(key))
-            return; // ui-overhaul.md 18: the "Things here" grid's number keys, never the hotbar's while it is open
+            return; // ui-overhaul.md 18: the "Things here" grid's number keys, never the slot keys' while it is open
         if (!_console.IsOpen && !_optionsPanel.IsOpen && OnServerRadialKey(key))
             return;
         if (_optionsPanel.IsOpen || _console.IsOpen)
@@ -1080,6 +1087,7 @@ public partial class GameScene : Node3D
     // The action of a key press (key: the physical key's name), or of a lone Ctrl or Shift let go (ModifierTap).
     private void RunKeyAction(PlayAction? action, string key)
     {
+        _pressKey = key; // ui-overhaul.md section 10: the physical key a slot key's hold ends on
         switch (action)
         {
             case PlayAction.Rest:

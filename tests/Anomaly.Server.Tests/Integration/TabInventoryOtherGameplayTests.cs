@@ -64,17 +64,15 @@ public class TabInventoryOtherGameplayTests
         int active = In(w, () => (int)Dm.num(body.active_hand_index));
         var screen = (long Id) => new ClickTarget(TargetKind.Screen, Id, 0, 0, 0, 16, 16);
 
-        // the client's HUD this frame: the panels (the other container last), the bar's belt items, the strip's items
+        // the client's HUD this frame: the panels (the other container last), the strip's items
         List<StoragePanel> panels = null;
-        long[] onBar = null;
         List<StorageItem> nearby = null;
         void Refresh()
         {
-            onBar = StorageColumn.BeltOnBar(session.Hotbar);
-            panels = StorageColumn.Panels(session.Storages.Storages, onBar);
+            panels = StorageColumn.Panels(session.Storages.Storages);
             nearby = NearbyItems.Of(session.Replica);
         }
-        InvPlace Pick(ClickTarget target) => InventoryRules.Resolve(target, session.Replica.Screen, panels, session.Storages.At(StoragePlace.Belt)?.Entity ?? 0, onBar,
+        InvPlace Pick(ClickTarget target) => InventoryRules.Resolve(target, session.Replica.Screen, panels,
             nearby: nearby);
         long HandEntry(int index) => session.Replica.Screen.Values.Single(e => e.HandIndex == index).Id;
         void Send(InvSend send)

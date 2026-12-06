@@ -365,6 +365,8 @@ public sealed partial class ServerHost
     // last tick take their cells in the order they came, as the replicator showed them (BeltHotbar.Peek after that tick).
     private void TrackHotbars()
     {
+        if (!InventoryKeys.BeltHotbarIn(World))
+            return; // the slot keys' mode keeps no cells
         foreach (Session s in _sessions)
         {
             if (s.Client != null && MobOf(s) is mob_living_carbon_human human)

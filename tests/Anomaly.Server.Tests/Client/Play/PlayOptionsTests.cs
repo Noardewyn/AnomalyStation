@@ -85,8 +85,11 @@ public class PlayOptionsTests
             foreach (string key in keys.KeysOf(action))
             {
                 Assert.True(KeyBindings.IsValidKeyName(key), key);
-                // slice 4B-2: the quick transfer shares Pull's Ctrl+left click, acting only on an item of the Tab inventory (KeyBindings.SharesKeys)
+                // slice 4B-2: the quick transfer shares Pull's Ctrl+left click, acting only on an item of the Tab inventory (KeyBindings.SharesKeys);
+                // ui-overhaul.md section 10: a slot key shares its hotbar cell's key, one of the two modes live
                 if (action == PlayAction.QuickTransfer && keys.Has(PlayAction.Pull, key))
+                    continue;
+                if (SlotKeys.CellOf(action) is int slot and > 0 && keys.Has((PlayAction)((int)PlayAction.Hotbar1 + slot - 1), key))
                     continue;
                 Assert.True(seen.Add(key), key + " is bound twice");
             }
@@ -98,11 +101,17 @@ public class PlayOptionsTests
     {
         KeyBindings keys = KeyBindings.Defaults();
         Assert.Equal(PlayAction.Inventory, keys.ActionOf("I"));
-        // ui-overhaul.md section 10: the numbers are the hotbar's, Shift and a number tg's action buttons
+        // ui-overhaul.md section 10: the numbers 1 to 0 are the belt hotbar's cells (the default server), 1 to 6 the bottom slots' with the slot keys'
+        // server; Shift and a number tg's action buttons either way
         Assert.Equal(PlayAction.ActionButton1, keys.ActionOf("Shift_Key1"));
         Assert.Equal(PlayAction.ActionButton9, keys.ActionOfPress("Key9", shift: true));
-        Assert.Equal(PlayAction.Hotbar1, keys.ActionOf("Key1"));
-        Assert.Equal(PlayAction.Hotbar9, keys.ActionOf("Kp9"));
+        Assert.Equal(PlayAction.Hotbar1, keys.ActionOfPress("Key1", shift: false));
+        Assert.Equal(PlayAction.Hotbar9, keys.ActionOfPress("Kp9", shift: false));
+        keys.SlotKeysLive = true;
+        Assert.Equal(PlayAction.SlotSuitStorage, keys.ActionOfPress("Key1", shift: false));
+        Assert.Equal(PlayAction.SlotRightPocket, keys.ActionOfPress("Kp6", shift: false));
+        Assert.Null(keys.ActionOfPress("Kp9", shift: false));
+        Assert.Equal(PlayAction.ActionButton9, keys.ActionOfPress("Key9", shift: true));
         Assert.Equal("Action button 3", KeyBindings.TitleOf(PlayAction.ActionButton3));
     }
 
@@ -558,17 +567,17 @@ public class PlayOptionsTests
         [PlayAction.EmoteWheel] = new[] { "Y" },
         [PlayAction.Inventory] = new[] { "I" },
         [PlayAction.CloseWindows] = new[] { "Shift_Escape" },
-        // ui-overhaul.md section 10: the hotbar on 1 to 9 and 0, the number row and the keypad
-        [PlayAction.Hotbar1] = new[] { "Key1", "Kp1" },
-        [PlayAction.Hotbar2] = new[] { "Key2", "Kp2" },
-        [PlayAction.Hotbar3] = new[] { "Key3", "Kp3" },
-        [PlayAction.Hotbar4] = new[] { "Key4", "Kp4" },
-        [PlayAction.Hotbar5] = new[] { "Key5", "Kp5" },
-        [PlayAction.Hotbar6] = new[] { "Key6", "Kp6" },
-        [PlayAction.Hotbar7] = new[] { "Key7", "Kp7" },
-        [PlayAction.Hotbar8] = new[] { "Key8", "Kp8" },
-        [PlayAction.Hotbar9] = new[] { "Key9", "Kp9" },
+        // ui-overhaul.md section 10: the bottom slots on 1 to 6, the number row and the keypad, in tg's order; 7 to 0 free
+        [PlayAction.Hotbar1] = new[] { "Key1", "Kp1" }, [PlayAction.Hotbar2] = new[] { "Key2", "Kp2" }, [PlayAction.Hotbar3] = new[] { "Key3", "Kp3" },
+        [PlayAction.Hotbar4] = new[] { "Key4", "Kp4" }, [PlayAction.Hotbar5] = new[] { "Key5", "Kp5" }, [PlayAction.Hotbar6] = new[] { "Key6", "Kp6" },
+        [PlayAction.Hotbar7] = new[] { "Key7", "Kp7" }, [PlayAction.Hotbar8] = new[] { "Key8", "Kp8" }, [PlayAction.Hotbar9] = new[] { "Key9", "Kp9" },
         [PlayAction.Hotbar10] = new[] { "Key0", "Kp0" },
+        [PlayAction.SlotSuitStorage] = new[] { "Key1", "Kp1" },
+        [PlayAction.SlotId] = new[] { "Key2", "Kp2" },
+        [PlayAction.SlotBelt] = new[] { "Key3", "Kp3" },
+        [PlayAction.SlotBack] = new[] { "Key4", "Kp4" },
+        [PlayAction.SlotLeftPocket] = new[] { "Key5", "Kp5" },
+        [PlayAction.SlotRightPocket] = new[] { "Key6", "Kp6" },
         [PlayAction.ActionButton1] = new[] { "Shift_Key1" }, // section 10: Shift and the digit
         [PlayAction.ActionButton2] = new[] { "Shift_Key2" }, // section 10: Shift and the digit
         [PlayAction.ActionButton3] = new[] { "Shift_Key3" }, // section 10: Shift and the digit
@@ -763,7 +772,7 @@ public class PlayOptionsTests
             PlayAction action = KeyBindings.ActionOfId(pair[0]).Value;
             if (action is >= PlayAction.ActionButton1 and <= PlayAction.ActionButton9)
             {
-                // slice 4E (options version 6): the action buttons left on the plain digits move to Shift and the digits, the digits go back to the hotbar
+                // slice 4E (options version 6): the action buttons left on the plain digits move to Shift and the digits, the digits go back to the slots
                 Assert.Equal(new[] { "Shift_" + pair[1].Split(',')[0] }, options.Bindings.KeysOf(action));
                 continue;
             }
@@ -776,9 +785,9 @@ public class PlayOptionsTests
             }
             Assert.True(string.Join(",", options.Bindings.KeysOf(action)) == pair[1], $"{pair[0]}: {string.Join(",", options.Bindings.KeysOf(action))}, saved {pair[1]}");
         }
-        // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys, slice
-        // 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key and DV722's point key, and the give and analyzer keys
-        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 1 - 12 - 1 - 1 + 2, lines);
+        // every action of the time, the give key among them: today's actions less slice E's three menu keys, section 10's ten hotbar keys and six slot
+        // keys, slice 4B-2's quick transfer, slice 4E's twelve keys, section 15's actions menu key and DV722's point key, and the give and analyzer keys
+        Assert.Equal(Enum.GetValues<PlayAction>().Length - 3 - 10 - 6 - 1 - 12 - 1 - 1 + 2, lines);
         // slice 4E: quick equip stays on E there, as R is that file's throw key; the world interact key then has none
         Assert.Equal(new[] { "E" }, options.Bindings.KeysOf(PlayAction.QuickEquip));
         Assert.Empty(options.Bindings.KeysOf(PlayAction.WorldInteract));

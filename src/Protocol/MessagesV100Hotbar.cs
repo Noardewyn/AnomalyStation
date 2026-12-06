@@ -5,6 +5,8 @@ namespace Anomaly.Protocol;
 //   (1 to 7 the worn belt's contents, 8 and 9 the left and right pocket, 10 the ID slot), each empty, holding its item or out (its item in a hand,
 //   taken from the cell), with the item's picture as the HUD draws a slot's item; whether a belt is worn; the names of the items in the own hands.
 // - HotbarPress (client to server, an Action of kind 28): a press of one cell (ActionMessage.HotbarCell, MessagesV2.cs).
+// Version 106 (protocol.md section 110): the Hotbar message also says the server runs the slot keys (SlotKeys, flag bit 2) instead of the belt hotbar;
+// then it carries no cell, no belt and no refusal.
 
 /// <summary>Version 100: what a hotbar cell shows.</summary>
 public enum HotbarCellState : byte
@@ -53,6 +55,9 @@ public sealed class HotbarMessage : IEquatable<HotbarMessage>
     /// <summary>A belt with a storage is worn (else the seven belt cells are empty).</summary>
     public bool BeltWorn { get; init; }
 
+    /// <summary>Version 106: the server runs the slot keys (ui-overhaul.md section 10), not the belt hotbar: every cell empty, no belt, no refusal.</summary>
+    public bool SlotKeys { get; init; }
+
     /// <summary>The ten cells, cell 1 first.</summary>
     public IReadOnlyList<HotbarCell> Cells
     {
@@ -78,12 +83,12 @@ public sealed class HotbarMessage : IEquatable<HotbarMessage>
     /// <summary>The same state with no refusal (what the server compares to decide whether the state changed).</summary>
     public HotbarMessage WithoutRefusal() => RefusedCell == 0 ? this : new HotbarMessage
     {
-        Bar = Bar, BeltWorn = BeltWorn, Cells = _cells, LeftHand = LeftHand, RightHand = RightHand,
+        Bar = Bar, BeltWorn = BeltWorn, SlotKeys = SlotKeys, Cells = _cells, LeftHand = LeftHand, RightHand = RightHand,
     };
 
     public bool Equals(HotbarMessage other)
     {
-        if (other is null || Bar != other.Bar || BeltWorn != other.BeltWorn || RefusedCell != other.RefusedCell
+        if (other is null || Bar != other.Bar || BeltWorn != other.BeltWorn || SlotKeys != other.SlotKeys || RefusedCell != other.RefusedCell
             || !string.Equals(LeftHand, other.LeftHand, StringComparison.Ordinal) || !string.Equals(RightHand, other.RightHand, StringComparison.Ordinal))
             return false;
         for (int i = 0; i < CellCount; i++)
@@ -96,8 +101,8 @@ public sealed class HotbarMessage : IEquatable<HotbarMessage>
 
     public override bool Equals(object obj) => Equals(obj as HotbarMessage);
 
-    public override int GetHashCode() => HashCode.Combine(Bar, BeltWorn, RefusedCell, _cells[0], _cells[CellCount - 1], LeftHand, RightHand);
+    public override int GetHashCode() => HashCode.Combine(Bar, BeltWorn, SlotKeys, RefusedCell, _cells[0], _cells[CellCount - 1], LeftHand, RightHand);
 
     public override string ToString()
-        => $"Hotbar(bar {Bar}, belt {BeltWorn}, [{string.Join(", ", Array.ConvertAll(_cells, c => c.State == HotbarCellState.Empty ? "-" : c.State + ":" + c.Appearance + "#" + c.Entity))}], left {LeftHand}, right {RightHand}, refused {RefusedCell})";
+        => $"Hotbar(bar {Bar}, belt {BeltWorn}, slot keys {SlotKeys}, [{string.Join(", ", Array.ConvertAll(_cells, c => c.State == HotbarCellState.Empty ? "-" : c.State + ":" + c.Appearance + "#" + c.Entity))}], left {LeftHand}, right {RightHand}, refused {RefusedCell})";
 }

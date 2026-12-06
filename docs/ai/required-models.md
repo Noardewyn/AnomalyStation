@@ -385,11 +385,13 @@ sprite, a standing picture turned by its `dir`, until its model exists.
 
 ## The blob
 
-The blob's structures (the blob B1, `modules/antagonists/blob/structures/`, `docs/ai/specs/blob.md`) are drawn as tg's sprites of
-`icons/mob/nonhuman-player/blob.dmi`, tinted by the strain's colour: fixed-frame billboards until slice B2's blob carpet (a render kind
-built from the same sheet, not a model) covers the floor tiles.
+The blob's structures (the blob B1, `modules/antagonists/blob/structures/`, `docs/ai/specs/blob.md`): the normal, strong and
+reflective blobs are drawn by the client's jelly blob (B2, DV916): murky see-through jelly filling each tile to just under the
+ceiling, with tendrils and veins inside over a carpet of flesh, its membrane built from the tiles of `icons/mob/nonhuman-player/blob.dmi`
+and tinted by the strain's colour, not a model. The special blobs stand as tg's sprites in a 0.3 m dip of the jelly until they have
+models.
 
-- **The special blobs standing on the carpet**: the core (`blank_blob` with the `blob` and `blob_core_overlay` overlays, its light),
+- **The special blobs standing in the jelly's dip**: the core (`blank_blob` with the `blob` and `blob_core_overlay` overlays, its light),
   the node (`blank_blob` with `blob` and `blob_node_overlay`), the factory (`blob_factory`) and the resource blob (`blob_resource`).
   Lumpy organic growths about a person's height, each with the strain's tint on its flesh and its overlay's eye, pod or bulb untinted;
   the factory's pods open when it makes a spore (B5).

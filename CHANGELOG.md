@@ -7,6 +7,12 @@ client's top-right corner, in its window title and in the first line of the serv
 
 ## [Unreleased]
 
+## [1.23.0-pre-alpha] - 2026-12-06
+
+### Protocol
+
+- Network protocol 106: clients and servers older than 1.23.0-pre-alpha cannot connect to this version.
+
 ### Added
 
 - New 3D shower, toilet and washbasin: water falls and splashes, swirls down the flush, runs from the tap and fills the basin; 3D chain-link fences.

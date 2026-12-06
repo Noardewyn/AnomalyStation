@@ -222,6 +222,34 @@ public class WorldPickerTests
     }
 
     [Fact]
+    public void TheOwnSeatGivesTheClickToTheThingBesideIt()
+    {
+        // MetaStation's theatre: seated in the wing chair east of the piano, the chair's west wing stood across the look at the piano.
+        double east = PickFixture.CentreOf(6), north = PickFixture.CentreOf(3);
+        PickShape wing = PickShape.BoxOf(30, PickSurface.StaticProp, 6, 3, 1, east - 0.7, north - 0.6, 0.4, east - 0.5, north + 0.6, 1.6, 2.0);
+        wing.Yields = true;
+        PickShape piano = PickShape.BoxOf(31, PickSurface.StaticProp, 5, 3, 1, PickFixture.CentreOf(5) - 0.9, north - 0.6, 0, PickFixture.CentreOf(5) + 0.9, north + 0.6, 1.2, 2.0);
+        piano.Yields = true;
+        var world = new PickFixture();
+        world.AddStatic(wing);
+        world.AddStatic(piano);
+        PickRay atPiano = PickFixture.RayTo(6, 3, PickFixture.CentreOf(5), north, 1.0);
+        Assert.Equal(30, new WorldPicker(world).Pick(atPiano, exclude: 1).Id);
+        var seated = new WorldPicker(world) { SeatTile = (6, 3, 1) };
+        Assert.Equal(31, seated.Pick(atPiano, exclude: 1).Id);
+        Assert.Same(piano, seated.LastShape);
+        // nothing past the wing: the seat keeps the click
+        PickRay atWing = PickFixture.RayTo(6, 3, east - 0.6, north, 0.5);
+        Assert.Equal(30, seated.Pick(atWing, exclude: 1).Id);
+        Assert.Same(wing, seated.LastShape);
+        // another model past the seat on its own tile does not take the click from it either (the seat's click unbuckles)
+        PickShape under = PickShape.BoxOf(32, PickSurface.StaticProp, 6, 3, 1, east - 1.0, north - 0.6, 0, east - 0.8, north + 0.6, 0.3, 2.0);
+        under.Yields = true;
+        world.AddStatic(under);
+        Assert.Equal(30, seated.Pick(atWing, exclude: 1).Id);
+    }
+
+    [Fact]
     public void ADoorBehindAModelOnItsTileDoesNotTakeTheClick()
     {
         // The owner's report (2026-11-05): MetaStation's Cargo Desk, a bell on a table with an open firelock and shutters and a shut windoor on the far edge: the

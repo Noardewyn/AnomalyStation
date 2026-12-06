@@ -72,8 +72,27 @@ public sealed class WorldPicker : IWorldPicker
     /// </summary>
     public bool SeeIntoWalls { get; set; }
 
+    /// <summary>
+    /// The tile of the seat the own mob is buckled to (0, 0, 0: none). The eye sits inside the seat's model, so its boxes (a wing chair's wing, an
+    /// armrest) stood across the view of what is beside it: a model on this tile gives the click to the next thing of another tile the ray meets
+    /// past it (the piano beside the chair), and keeps it otherwise (looking down at the seat, whose click unbuckles).
+    /// </summary>
+    public (int X, int Y, int Z) SeatTile { get; set; }
+
     /// <inheritdoc />
-    public PickHit Pick(in PickRay ray, long exclude, bool entitiesOnly = false) => Pick(OnOwnLevel(ray), exclude, 0, entitiesOnly, 0);
+    public PickHit Pick(in PickRay ray, long exclude, bool entitiesOnly = false)
+    {
+        PickRay own = OnOwnLevel(ray);
+        PickHit hit = Pick(own, exclude, 0, entitiesOnly, 0);
+        if (SeatTile == default || LastShape is not { Yields: true } seat || (seat.TileX, seat.TileY, seat.TileZ) != SeatTile)
+            return hit;
+        // only a thing of another tile: what lies under the seat on its own tile never takes the click from it (a click on the seat unbuckles)
+        PickHit past = Pick(own, exclude, seat.EntityId, true, 0);
+        if (past.IsHit && (past.X, past.Y, past.Z) != SeatTile)
+            return past;
+        LastShape = seat;
+        return hit;
+    }
 
     // DEVIATION(DV976): the server marks a residue's appearance for this viewer using their live held item and the pile's coverage.
     // A transparent pixel already missed the residue in the first pick. A wet pixel passes a plain tool click down on the same tile.

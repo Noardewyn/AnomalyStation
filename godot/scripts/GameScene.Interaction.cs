@@ -425,6 +425,8 @@ public partial class GameScene
             PickRay ray = thirdPerson ? ThirdPersonRay(camera, z, pointerAim, out lead) : MakeRay(camera, z, WorldPicker.DefaultRange);
             _picker.PickEmptyCeilings = Input.IsKeyPressed(Key.Alt) || HoldsACeilingTool();
             _picker.SeeIntoWalls = _entities.TRayShown; // DV356
+            _picker.SeatTile = _feed.Replica != null && _feed.Replica.TryGet(_feed.OwnEntity, out ReplicaEntity me) && PostureBits.IsBuckled(me.State.Posture)
+                ? (me.State.X, me.State.Y, me.State.Z) : default;
             if (thirdPerson)
             {
                 // The ranges are the eye's: from the camera they start where the ray comes level with the own mob.
